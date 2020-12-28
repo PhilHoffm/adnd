@@ -1,7 +1,7 @@
 {
   "name": "osric",
   "title": "OSRIC",
-  "description": "The OSRIC system for FoundryVTT!",
+  "description": "OSRIC OGL Advanced Roleplaying system for FoundryVTT!",
   "version": "1.0.0",
   "minimumCoreVersion": "0.7.5",
   "compatibleCoreVersion": "0.7.9",
@@ -18,10 +18,11 @@
       "path": "lang/en.json"
     }
   ],
-  "gridDistance": 5,
+  "gridDistance": 10,
   "gridUnits": "ft",
-  "primaryTokenAttribute": "health",
-  "secondaryTokenAttribute": "power",
+  "primaryTokenAttribute": "attributes.hp.value",
+  "secondaryTokenAttribute": "attributes.ac.value",
+  "initiative": "1d10",
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/system.json",
   "download": "https://gitlab.com/foundryprojects/systems/osric/-/archive/main/osric-main.zip",

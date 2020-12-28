@@ -2,8 +2,6 @@
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
  */
-
-import { OSRIC } from '../config.js'
 export class OSRICActorSheet extends ActorSheet {
 
   /** @override */
@@ -23,12 +21,15 @@ export class OSRICActorSheet extends ActorSheet {
   getData() {
     const data = super.getData();
     data.dtypes = ["String", "Number", "Boolean"];
+    data.config = CONFIG.OSRIC;
+
     for (let attr of Object.values(data.data.attributes)) {
       attr.isCheckbox = attr.dtype === "Boolean";
     }
 
     for (let [key, abil] of Object.entries(data.data.abilities)){
-      abil.label = game.i18n.localize(OSRIC.abilitiesShort[key])
+      abil.label = game.i18n.localize(data.config.abilitiesShort[key])
+      abil.labelExtended = game.i18n.localize(data.config.abilities[key])
     }
 
     // Prepare items.
@@ -59,8 +60,6 @@ export class OSRICActorSheet extends ActorSheet {
     "weapon"
         
     const gear = [];
-    const armorType = [];
-    const containerType = [];
     const classType = [];
     const kitType = [];
     const skillType = [];
@@ -83,18 +82,7 @@ export class OSRICActorSheet extends ActorSheet {
     for (let i of sheetData.items) {
       let item = i.data;
       i.img = i.img || DEFAULT_TOKEN;
-      // Append to gear.
-      if (i.type === 'item') {
-        gear.push(i);
-      }
-      // Append to features.
-      else if (i.type === 'armor') {
-        armorType.push(i);
-      }
-      else if (i.type === 'container') {
-        containerType.push(i);
-      }
-      else if (i.type === 'class') {
+      if (i.type === 'class') {
         classType.push(i);
       }
       else if (i.type === 'kit') {
@@ -103,21 +91,21 @@ export class OSRICActorSheet extends ActorSheet {
       else if (i.type === 'skill') {
         skillType.push(i);
       }
-      else if (i.type === 'weapon') {
-        weaponType.push(i);
-      }
+      // else if (i.type === 'weapon') {
+      //   weaponType.push(i);
+      // }
       // Append to spells.
       else if (i.type === 'power') {
         if (i.data.spellLevel != undefined) {
           powerType[i.data.spellLevel].push(i);
         }
+      } else {
+        gear.push(i);
       }
     }
 
     // Assign and return
     actorData.gear = gear;
-    actorData.armorType = armorType;
-    actorData.containerType = containerType;
     actorData.classType = classType;
     actorData.kitType = kitType;
     actorData.skillType = skillType;
@@ -206,9 +194,15 @@ export class OSRICActorSheet extends ActorSheet {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
+//    console.log("element",JSON.stringify(element));
+//    console.log("dataset",JSON.stringify(dataset));
+
     if (dataset.roll) {
       let roll = new Roll(dataset.roll, this.actor.data.data);
       let label = dataset.label ? `Rolling ${dataset.label}` : '';
+      if (dataset.target) {
+        label = label + " target " + dataset.target;
+      }
       roll.roll().toMessage({
         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
         flavor: label

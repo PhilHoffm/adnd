@@ -3,8 +3,13 @@ import { OSRICActor } from "./actor/actor.js";
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
+import { OSRIC } from './config.js';
 
 Hooks.once('init', async function() {
+
+  console.log("osric | Initializing OSRIC System");
+
+  CONFIG.OSRIC = OSRIC;  
 
   game.osric = {
     OSRICActor,

@@ -50,9 +50,12 @@
           "ac": {
             "value": 10
           },
+          "thaco" :{
+            "value": 20
+          },
           "hp": {
             "value": 4,
-            "min": 0,
+            "min": -10,
             "max": 4,
             "temp": 0,
             "tempmax": 0
@@ -95,9 +98,6 @@
         "movement": "",
         "hitdice": "1",
         "hpCalculation": "",
-        "thaco": {
-          "value": 20
-        },
         "numberAttacks": "",
         "damage": "1d6",
         "specialAttacks": "",
@@ -220,7 +220,21 @@
 
     "weapon": {
       "templates": ["itemDescription","itemDetails"],
-      "damage": []
+      "attack": {
+        "speed": 1,
+        "type": "melee",
+        "perRound": "1/1",
+        "modifier": 0,
+        "magicBonus": 0,
+        "magicRank": 0
+      },
+      "damage": {
+        "type": "slashing",
+        "normal": "1d6",
+        "large": "1d8",
+        "modifier": 0,
+        "magicBonus": 0
+      }
     },
 
     "power": {

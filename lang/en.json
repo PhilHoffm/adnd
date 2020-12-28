@@ -1,6 +1,7 @@
 {
     "OSRIC.ActorName" : "Character Name",
     "OSRIC.NewItem": "New {itemType}",
+
     "OSRIC.AbilityCha": "Charisma",
     "OSRIC.AbilityCon": "Constitution",
     "OSRIC.AbilityDex": "Dexterity",
@@ -13,8 +14,21 @@
     "OSRIC.AbilityIntShort": "Int",
     "OSRIC.AbilityStrShort": "Str",
     "OSRIC.AbilityWisShort": "Wis",
+
     "OSRIC.ArmorClass": "Armor Class",
     "OSRIC.ArmorClassShort": "AC",
     "OSRIC.HitPoints": "Hit Points",
-    "OSRIC.HitPointsShort": "HP"
+    "OSRIC.HitPointsShort": "HP",
+    "OSRIC.THACO": "THACO",
+
+    "OSRIC.Melee":"Melee",
+    "OSRIC.Ranged":"Ranged",
+    "OSRIC.Thrown":"Thrown",
+
+    "OSRIC.Slashing":"Slashing",
+    "OSRIC.Piercing":"Piercing",
+    "OSRIC.Bludgeoning":"Bludgeoning"
+
+
+
 }

@@ -18,11 +18,11 @@ export class OSRICItemSheet extends ItemSheet {
   get template() {
     const path = "systems/osric/templates/item";
     // Return a single sheet for all item types.
-    return `${path}/item-sheet.html`;
+    //return `${path}/item-sheet.html`;
     // Alternatively, you could use the following return statement to do a
     // unique item sheet by type, like `weapon-sheet.html`.
 
-    // return `${path}/${this.item.data.type}-sheet.html`;
+    return `${path}/${this.item.data.type}-sheet.html`;
   }
 
   /* -------------------------------------------- */
@@ -30,6 +30,7 @@ export class OSRICItemSheet extends ItemSheet {
   /** @override */
   getData() {
     const data = super.getData();
+    data.config = CONFIG.OSRIC;
     return data;
   }
 
