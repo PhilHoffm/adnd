@@ -22,8 +22,8 @@
   "gridUnits": "ft",
   "primaryTokenAttribute": "health",
   "secondaryTokenAttribute": "power",
-  "url": "",
-  "manifest": "",
-  "download": "",
+  "url": "https://gitlab.com/foundryprojects/systems/osric",
+  "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/system.json",
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/archive/main/osric-main.zip",
   "license": "LICENSE.txt"
 }
