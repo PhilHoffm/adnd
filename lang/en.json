@@ -1,0 +1,20 @@
+{
+    "OSRIC.ActorName" : "Character Name",
+    "OSRIC.NewItem": "New {itemType}",
+    "OSRIC.AbilityCha": "Charisma",
+    "OSRIC.AbilityCon": "Constitution",
+    "OSRIC.AbilityDex": "Dexterity",
+    "OSRIC.AbilityInt": "Intelligence",
+    "OSRIC.AbilityStr": "Strength",
+    "OSRIC.AbilityWis": "Wisdom",
+    "OSRIC.AbilityChaShort": "Cha",
+    "OSRIC.AbilityConShort": "Con",
+    "OSRIC.AbilityDexShort": "Dex",
+    "OSRIC.AbilityIntShort": "Int",
+    "OSRIC.AbilityStrShort": "Str",
+    "OSRIC.AbilityWisShort": "Wis",
+    "OSRIC.ArmorClass": "Armor Class",
+    "OSRIC.ArmorClassShort": "AC",
+    "OSRIC.HitPoints": "Hit Points",
+    "OSRIC.HitPointsShort": "HP"
+}

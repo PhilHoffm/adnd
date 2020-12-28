@@ -2,6 +2,8 @@
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
  */
+
+import { OSRIC } from '../config.js'
 export class OSRICActorSheet extends ActorSheet {
 
   /** @override */
@@ -24,7 +26,103 @@ export class OSRICActorSheet extends ActorSheet {
     for (let attr of Object.values(data.data.attributes)) {
       attr.isCheckbox = attr.dtype === "Boolean";
     }
+
+    for (let [key, abil] of Object.entries(data.data.abilities)){
+      abil.label = game.i18n.localize(OSRIC.abilitiesShort[key])
+    }
+
+    // Prepare items.
+    if (this.actor.data.type == 'character') {
+      this._prepareCharacterItems(data);
+    }    
     return data;
+  }
+
+/**
+ * Organize and classify Items for Character sheets.
+ *
+ * @param {Object} actorData The actor to prepare.
+ *
+ * @return {undefined}
+ */
+  _prepareCharacterItems(sheetData) {
+    const actorData = sheetData.actor;
+
+    // Initialize containers.
+    "item",
+    "armor",
+    "container",
+    "class",
+    "kit",
+    "power",
+    "skill",
+    "weapon"
+        
+    const gear = [];
+    const armorType = [];
+    const containerType = [];
+    const classType = [];
+    const kitType = [];
+    const skillType = [];
+    const weaponType = [];
+    const powerType = {
+      0: [],
+      1: [],
+      2: [],
+      3: [],
+      4: [],
+      5: [],
+      6: [],
+      7: [],
+      8: [],
+      9: []
+    };
+
+    // Iterate through items, allocating to containers
+    // let totalWeight = 0;
+    for (let i of sheetData.items) {
+      let item = i.data;
+      i.img = i.img || DEFAULT_TOKEN;
+      // Append to gear.
+      if (i.type === 'item') {
+        gear.push(i);
+      }
+      // Append to features.
+      else if (i.type === 'armor') {
+        armorType.push(i);
+      }
+      else if (i.type === 'container') {
+        containerType.push(i);
+      }
+      else if (i.type === 'class') {
+        classType.push(i);
+      }
+      else if (i.type === 'kit') {
+        kitType.push(i);
+      }
+      else if (i.type === 'skill') {
+        skillType.push(i);
+      }
+      else if (i.type === 'weapon') {
+        weaponType.push(i);
+      }
+      // Append to spells.
+      else if (i.type === 'power') {
+        if (i.data.spellLevel != undefined) {
+          powerType[i.data.spellLevel].push(i);
+        }
+      }
+    }
+
+    // Assign and return
+    actorData.gear = gear;
+    actorData.armorType = armorType;
+    actorData.containerType = containerType;
+    actorData.classType = classType;
+    actorData.kitType = kitType;
+    actorData.skillType = skillType;
+    actorData.weaponType = weaponType;
+    actorData.powerType = powerType;
   }
 
   /** @override */
@@ -53,6 +151,19 @@ export class OSRICActorSheet extends ActorSheet {
 
     // Rollable abilities.
     html.find('.rollable').click(this._onRoll.bind(this));
+
+    // Drag events for macros.
+    if (this.actor.owner) {
+      let handler = ev => this._onDragStart(ev);
+      // Find all items on the character sheet.
+      html.find('li.item').each((i, li) => {
+        // Ignore for the header row.
+        if (li.classList.contains("item-header")) return;
+        // Add draggable attribute and dragstart listener.
+        li.setAttribute("draggable", true);
+        li.addEventListener("dragstart", handler, false);
+      });
+    }    
   }
 
   /* -------------------------------------------- */
@@ -71,6 +182,7 @@ export class OSRICActorSheet extends ActorSheet {
     const data = duplicate(header.dataset);
     // Initialize a default name.
     const name = `New ${type.capitalize()}`;
+    //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
     const itemData = {
       name: name,
