@@ -150,111 +150,156 @@
       }
     }
   },
+
   "Item": {
-    "types": ["item"],
+    "types": [
+      "item",
+      "armor",
+      "container",
+      "class",
+      "kit",
+      "power",
+      "skill",
+      "weapon"
+    ],
     "templates": {
-      "base": {
+      "itemDescription": {
         "description": ""
+      },
+      "itemDetails": {
+        "attributes": {
+          "type": "",
+          "subtype":"",
+          "magic": false,
+          "properties":"",
+          "identified": true
+        },
+        "quantity": {
+          "value":0
+        },
+        "weight": {
+          "value": 0
+        },
+        "cost":""
       }
     },
+
     "item": {
-      "templates": ["base"],
-      "attributes": {
-        "type": "",
-        "subtype":"",
-        "magic": false,
-        "properties":"",
-        "identified": true
+      "templates": [
+        "itemDescription",
+        "itemDetails"
+      ]
+    },
+
+    "class": {
+      "templates": ["itemDescription"],
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 0,
+      "hitDice":"1d8",
+      "lastHitDice": 9,
+      "conMod": "",
+      "dexMod": "",
+      "thaco": 20,
+      "nonWeaponProfs": 0,
+      "weaponProfs": 0,
+      "powers": [],
+      "skills": [],
+      "saves": [],
+      "spellSlots": []
+    },
+
+    "armor": {
+      "templates": ["itemDescription","itemDetails"],
+      "protection" :{
+        "ac": 10,
+        "modifier": 0,
+        "encumbrance": ""
+      }
+    },
+
+    "weapon": {
+      "templates": ["itemDescription","itemDetails"],
+      "damage": []
+    },
+
+    "power": {
+      "templates": ["itemDescription","action","saveCheck"],
+      "type": ["arcane","divine"],
+      "level": 1,
+      "school":"",
+      "sphere":"",
+      "range": "",
+      "components": {
+        "verbal": true,
+        "somatic": true,
+        "material": true
       },
-      "quantity": 1,
-      "cost":"",
-      "weight": 0
-    }
-  },
-  
-  "class": {
-    "templates": {
-      "base": {
-        "description":"",
-        "level": 1,
-        "xp": 0,
-        "xpNeeded": 0,
-        "hitDice":"1d8",
-        "lastHitDice": 9,
-        "conMod": "",
-        "dexMod": "",
-        "thaco": 20,
-        "nonWeaponProfs": 0,
-        "weaponProfs": 0,
-        "powers": [],
-        "skills": [],
-        "saves": [],
-        "spellSlots": []
+      "materials": {
+        "value": null,
+        "consumed": false,
+        "cost": 0,
+        "count": 0
+      },
+      "durationText": "",
+      "castingTime": 1,
+      "areaOfEffect": "",
+      "savingThrow": "",
+      "memorization": {
+        "memorized": 0,
+        "cast": 0
       }
-    }
-  },
+    },
 
-  "power": {
-    "templates" : {
-      "base": {
-        "description":"",
-        "level": 1,
-        "school":"",
-        "sphere":"",
-        "range": "",
-        "components": {
-          "verbal": true,
-          "somatic": true,
-          "material": true
-        },
-        "materials": {
-          "value": "",
-          "consumed": false,
-          "cost": 0,
-          "count": 0
-        },
-        "duration": 0,
-        "castingTime": 1,
-        "areaOfEffect": "",
-        "savingThrow": "",
-        "memorization": {
-          "memorized": 0,
-          "cast": 0
-        }
-      }
-    }
-  },
+    "kit": {
+      "templates": ["itemDescription"],
+      "skills": [],
+      "powers": [],
+      "nonWeaponProfs": 0,
+      "weaponProfs": 0
+    },
 
-  "skill": {
-    "templates": {
-      "base": {
-        "description":"",
-        "type": "ability",
+    "skill": {
+      "templates": ["itemDescription"],
+      "group": "general",
+      "type": "ability",
+      "value": 0,
+      "modifiers": [],
+      "cost": 1
+    },
+
+    "container": {
+      "templates": ["itemDescription","itemDetails"],
+      "capacity": {
         "value": 0,
-        "modifiers": [],
-        "cost": 1
+        "weightreduction": 0
       }
-    }
-  },
+    },
 
-  "save": {
-    "templates": {
-      "base": {
-        "type": "spell",
-        "value": 0
-      }
-    }
-  },
+    "saveCheck": {
+      "type": ["paralyzation","poison","death","rod","staff","wand","petrification","polymorph","breath","spell"],
+      "value": 0,
+      "modifier": 0
+    },
 
-  "action": {
-    "templates": {
-      "base": {
-        "type": "",
-        "save": "",
-        "modifier": "",
-        "value": ""
+    "abilityCheck": {
+      "type": ["strength","dexterity","intelligence","constitution","wisdom","charisma"],
+      "value": 0,
+      "modifier": 0
+    },
+  
+    "action": {
+      "templates": ["itemDescription","saveCheck","abilityCheck"],
+      "ability": ["strength","dexterity","none"],
+      "type": ["range","melee","cast","castmelee","castrange"],
+      "modifier": "",
+      "chatFluff": "",
+      "value": null,
+      "duration": {
+        "type": "rounds",
+        "value": null
       }
     }
+
   }
-
 }
