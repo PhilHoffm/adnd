@@ -186,6 +186,10 @@
   padding: 0 8px;
 }
 
+.osric .selector {
+  width: 98%;
+}
+
 .osric .resource-label {
   font-weight: bold;
   text-transform: uppercase;

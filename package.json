@@ -15,9 +15,25 @@
   "license": "MIT",
   "private": true,
   "dependencies": {
-    "gulp": "^4.0.2",
     "gulp-autoprefixer": "^7.0.1",
-    "gulp-sass": "^4.1.0",
     "gulp-sourcemaps": "^2.6.5"
-  }
+  },
+  "main": "gulpfile.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "devDependencies": {
+    "del": "^6.0.0",
+    "gulp": "^4.0.2",
+    "gulp-sass": "^4.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/foundryprojects/systems/osric.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://gitlab.com/foundryprojects/systems/osric/issues"
+  },
+  "homepage": "https://gitlab.com/foundryprojects/systems/osric#readme"
 }

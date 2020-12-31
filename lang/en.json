@@ -1,4 +1,7 @@
 {
+    "OSRIC.name": "OSRIC",
+    "OSRIC.title": "OSRIC, Advanced Roleplaying System",
+
     "OSRIC.ActorName" : "Character Name",
     "OSRIC.NewItem": "New {itemType}",
 
@@ -27,8 +30,12 @@
 
     "OSRIC.Slashing":"Slashing",
     "OSRIC.Piercing":"Piercing",
-    "OSRIC.Bludgeoning":"Bludgeoning"
+    "OSRIC.Bludgeoning":"Bludgeoning",
 
 
+    "SETTINGS.OsricInitiativeDiceFaces": "Initiative dice faces",
+    "SETTINGS.OsricInitiativeDiceFacesTT": "Number of faces of the dice for initative (d10 default)",
 
+
+    "LASTENTRYFOREVER":"LEAVEMEALONE"
 }

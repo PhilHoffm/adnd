@@ -8,7 +8,7 @@ export class OSRICActorSheet extends ActorSheet {
   static get defaultOptions() {
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "actor"],
-      template: "systems/osric/templates/actor/actor-sheet.html",
+      template: "systems/osric/templates/actor/actor-sheet.hbs",
       width: 600,
       height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
@@ -35,7 +35,9 @@ export class OSRICActorSheet extends ActorSheet {
     // Prepare items.
     if (this.actor.data.type == 'character') {
       this._prepareCharacterItems(data);
-    }    
+    }
+
+
     return data;
   }
 
@@ -49,68 +51,81 @@ export class OSRICActorSheet extends ActorSheet {
   _prepareCharacterItems(sheetData) {
     const actorData = sheetData.actor;
 
-    // Initialize containers.
-    "item",
-    "armor",
-    "container",
-    "class",
-    "kit",
-    "power",
-    "skill",
-    "weapon"
-        
-    const gear = [];
-    const classType = [];
-    const kitType = [];
-    const skillType = [];
-    const weaponType = [];
-    const powerType = {
-      0: [],
-      1: [],
-      2: [],
-      3: [],
-      4: [],
-      5: [],
-      6: [],
-      7: [],
-      8: [],
-      9: []
-    };
+    //console.log("items",JSON.stringify(actorData.items));
 
-    // Iterate through items, allocating to containers
-    // let totalWeight = 0;
-    for (let i of sheetData.items) {
-      let item = i.data;
-      i.img = i.img || DEFAULT_TOKEN;
-      if (i.type === 'class') {
-        classType.push(i);
-      }
-      else if (i.type === 'kit') {
-        kitType.push(i);
-      }
-      else if (i.type === 'skill') {
-        skillType.push(i);
-      }
-      // else if (i.type === 'weapon') {
-      //   weaponType.push(i);
-      // }
-      // Append to spells.
-      else if (i.type === 'power') {
-        if (i.data.spellLevel != undefined) {
-          powerType[i.data.spellLevel].push(i);
-        }
+    actorData.weapons = sheetData.items.filter(function (item) { return item.type === 'weapon'});
+    actorData.skills = sheetData.items.filter(function (item) { return item.type === 'skill'});
+    actorData.powers = sheetData.items.filter(function (item) { return item.type === 'power'});
+    actorData.armors = sheetData.items.filter(function (item) { return item.type === 'armor'});
+    actorData.containers = sheetData.items.filter(function (item) { return item.type === 'container'});
+    actorData.kits = sheetData.items.filter(function (item) { return item.type === 'kit'});
+    actorData.classes = sheetData.items.filter(function (item) { return item.type === 'class'});
+    actorData.gear = sheetData.items.filter(function (item) { return item.type === 'item'});
+
+    //TODO find a better way to do this
+    // populate item.label to include count
+    for (let [key, itm] of Object.entries(actorData.items)){
+      if (itm.data.quantity > 1) {
+        itm.label = itm.name + " x" + itm.data.quantity;
       } else {
-        gear.push(i);
+        itm.label = itm.name
       }
     }
 
-    // Assign and return
-    actorData.gear = gear;
-    actorData.classType = classType;
-    actorData.kitType = kitType;
-    actorData.skillType = skillType;
-    actorData.weaponType = weaponType;
-    actorData.powerType = powerType;
+    // const gear = [];
+    // const classType = [];
+    // const kitType = [];
+    // const skillType = [];
+    // const weaponType = [];
+    // const powerType = {
+    //   0: [],
+    //   1: [],
+    //   2: [],
+    //   3: [],
+    //   4: [],
+    //   5: [],
+    //   6: [],
+    //   7: [],
+    //   8: [],
+    //   9: []
+    // };
+
+    // // Iterate through items, allocating to containers
+    // // let totalWeight = 0;
+    // for (let i of sheetData.items) {
+    //   let item = i.data;
+    //   i.img = i.img || DEFAULT_TOKEN;
+
+      
+    //   if (i.type === 'class') {
+    //     classType.push(i);
+    //   }
+    //   else if (i.type === 'kit') {
+    //     kitType.push(i);
+    //   }
+    //   else if (i.type === 'skill') {
+    //     skillType.push(i);
+    //   }
+    //   // else if (i.type === 'weapon') {
+    //   //   weaponType.push(i);
+    //   // }
+    //   // Append to spells.
+    //   else if (i.type === 'power') {
+    //     if (i.data.spellLevel != undefined) {
+    //       powerType[i.data.spellLevel].push(i);
+    //     }
+    //   } else {
+    //     gear.push(i);
+    //   }
+    // }
+
+    // // Assign and return
+    // actorData.gear = gear;
+    // actorData.classType = classType;
+    // actorData.kitType = kitType;
+    // actorData.skillType = skillType;
+    // actorData.weaponType = weaponType;
+    // actorData.powerType = powerType;
   }
 
   /** @override */

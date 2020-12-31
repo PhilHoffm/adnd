@@ -1,21 +1,33 @@
 // Import Modules
-import { OSRICActor } from "./actor/actor.js";
-import { OSRICActorSheet } from "./actor/actor-sheet.js";
-import { OSRICItem } from "./item/item.js";
-import { OSRICItemSheet } from "./item/item-sheet.js";
 import { OSRIC } from './config.js';
+import { registerSystemSettings } from "./settings.js";
+
+// Actor entries
+import { OSRICActor } from "./actor/actor.js";
+import { OSRICItem } from "./item/item.js";
+
+// Applications
+import { OSRICActorSheet } from "./actor/actor-sheet.js";
+import { OSRICItemSheet } from "./item/item-sheet.js";
+
+// Import Helpers
+// import * as chat from "./chat.js";
+// import * as dice from "./dice.js";
 
 Hooks.once('init', async function() {
 
   console.log("osric | Initializing OSRIC System");
 
-  CONFIG.OSRIC = OSRIC;  
-
   game.osric = {
     OSRICActor,
     OSRICItem,
+    config: OSRIC,
+//    dice: dice,
+//    chat: chat,
     rollItemMacro
   };
+
+  CONFIG.OSRIC = OSRIC;  
 
   /**
    * Set an initiative formula for the system
@@ -29,6 +41,9 @@ Hooks.once('init', async function() {
   // Define custom Entity classes
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
+
+  // Register System Settings
+  registerSystemSettings();
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);

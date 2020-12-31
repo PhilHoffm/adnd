@@ -22,7 +22,7 @@ export class OSRICItemSheet extends ItemSheet {
     // Alternatively, you could use the following return statement to do a
     // unique item sheet by type, like `weapon-sheet.html`.
 
-    return `${path}/${this.item.data.type}-sheet.html`;
+    return `${path}/${this.item.data.type}-sheet.hbs`;
   }
 
   /* -------------------------------------------- */
@@ -30,7 +30,9 @@ export class OSRICItemSheet extends ItemSheet {
   /** @override */
   getData() {
     const data = super.getData();
+
     data.config = CONFIG.OSRIC;
+
     return data;
   }
 
