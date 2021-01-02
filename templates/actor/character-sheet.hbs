@@ -1,0 +1,300 @@
+<form class="{{cssClass}} flexcol" autocomplete="off">
+  {{!-- Sheet Header --}}
+  <header class="sheet-header">
+    {{!-- <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100" width="100"/> --}}
+    <div class="header-fields">
+      <table>
+      
+        <tr>
+          <th>
+            <label for="name" class="resource-label">{{ localize "OSRIC.CharacterName" }}</label>
+          </th>
+          <td colspan="5">
+            <input name="name" type="text" value="{{actor.name}}" placeholder="Name"/>     
+          </td>
+        </tr>
+
+        <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
+          </th>
+          <td>
+            <input name="classname" type="text" value="{{actor.classname}}" placeholder="Fighter"/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.kit" }}</label>
+          </th>
+          <td>
+            <input name="kit" type="text" value="{{actor.kit}}" placeholder=""/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.level" }}</label>
+          </th>
+          <td>
+            <input name="level" type="text" value="{{actor.level}}"  data-dtype="Number" />     
+          </td>
+        </tr>
+      
+        <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.race" }}</label>
+          </th>
+          <td colspan="3">
+            <input name="race" type="text" value="{{actor.race}}"  placeholder="Human"/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
+          </th>
+          <td>
+            <input name="alignment" type="text" value="{{actor.alignment}}"  placeholder="Neutral"/>     
+          </td>
+        </tr>
+
+          <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.deity" }}</label>
+          </th>
+          <td colspan="3">
+            <input name="deity" type="text" value="{{actor.deity}}"  placeholder=""/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.origin" }}</label>
+          </th>
+          <td>
+            <input name="origin" type="text" value="{{actor.origin}}"  placeholder=""/>     
+          </td>
+        </tr>
+
+      </table>
+
+      <table>
+        <caption>{{ localize "OSRIC.combatname" }}</caption>
+        <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}" data-dtype="Number"/>
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number"/>
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number"/>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </header>
+
+  {{!-- Sheet Tab Navigation --}}
+  <nav class="sheet-tabs tabs" data-group="primary">
+      <a class="item" data-tab="main">Main</a>
+      <a class="item" data-tab="items">Gear</a>
+      <a class="item" data-tab="powerType">Spells</a>
+      <a class="item" data-tab="skillType">Skills</a>
+      {{!-- <a class="item" data-tab="containerType">Containers</a>
+      <a class="item" data-tab="classType">Class</a> --}}
+      <a class="item" data-tab="description">Details</a>
+  </nav>
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body">
+    {{!-- Main Tab --}}
+    <div class="tab main" data-group="primary" data-tab="main">
+      <table>
+          <caption>{{ localize "OSRIC.ability.names" }}</caption>
+        {{#each data.abilities as |ability key|}}
+        <tr>
+          <th>
+            <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20" data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+          </th>
+          <td>
+            <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number"/>
+          </td>
+        </tr>
+        {{/each}}
+      </table>
+
+      <table>
+        <caption>{{ localize "OSRIC.save.names" }}</caption>
+        {{#each data.saves as |save key|}}
+        <tr>
+          <th>
+            <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20" data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
+          </th>
+          <td>
+            <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number"/>
+          </td>
+        </tr>
+        {{/each}}
+      </table>
+    </div>
+
+    {{!-- Biography Tab --}}
+    <div class="tab biography" data-group="primary" data-tab="description">
+      <table>
+        <caption>{{ localize "OSRIC.characterdescription" }}</caption>
+        <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.age" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.age" value="{{data.age}}" placeholder=""/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.sex" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.sex" value="{{data.sex}}" placeholder=""/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.height" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.height" value="{{data.height}}" placeholder=""/>     
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.weight" }}</label>
+          </th>
+          <td>
+            <input type="text" name="data.weight" value="{{data.weight}}" placeholder=""/>     
+          </td>
+        </tr>
+      </table>
+
+        {{editor content=data.biography target="data.biography" button=true owner=owner editable=editable}}
+    </div>
+
+    {{!-- Owned Items Tab --}}
+    <div class="tab items" data-group="primary" data-tab="items">
+        <ol class="items-list">
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+              <div class="item-name">Name</div>
+              <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i> Add item</a>
+              </div>
+            </li>
+
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+              <span align="center" class="item-name">Weapons</span>
+            </li>
+            {{#each actor.weapons as |item id|}}
+              <li class="item flexrow" data-item-id="{{item._id}}">
+                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                  <h4 class="item-name">{{item.name}}</h4>
+                  <div class="item-controls">
+                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                  </div>
+              </li>
+            {{/each}}
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+                <span align="center" class="item-name">Armor</span>
+            </li>
+            {{#each actor.armors as |item id|}}
+              <li class="item flexrow" data-item-id="{{item._id}}">
+                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                  <h4 class="item-name">{{item.name}}</h4>
+                  <div class="item-controls">
+                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                  </div>
+              </li>
+            {{/each}}
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+                <span align="center" class="item-name">Containers</span>
+            </li>
+            {{#each actor.containers as |item id|}}
+              <li class="item flexrow" data-item-id="{{item._id}}">
+                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                  <h4 class="item-name">{{item.name}}</h4>
+                  <div class="item-controls">
+                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                  </div>
+              </li>
+            {{/each}}
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+                <span align="center" class="item-name">Gear</span>
+            </li>
+            {{#each actor.gear as |item id|}}
+              <li class="item flexrow" data-item-id="{{item._id}}">
+                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                  <h4 class="item-name">{{item.label}}</h4>
+                  <div class="item-controls">
+                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                  </div>
+              </li>
+            {{/each}}
+
+        </ol>
+    </div>
+
+    {{!-- Owned skillType Tab --}}
+    <div class="tab skillType" data-group="primary" data-tab="skillType">
+        <ol class="items-list">
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+              <div class="item-name">Name</div>
+              <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i> Add skill</a>
+              </div>
+            </li>
+            {{#each actor.skills as |item id|}}
+            <li class="item flexrow" data-item-id="{{item._id}}">
+                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                <h4 class="item-name">{{item.name}}</h4>
+                <div class="item-controls">
+                    <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                    <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+            {{/each}}
+        </ol>
+    </div>
+
+
+    {{!-- Owned powerType Tab --}}
+    <div class="tab powerType" data-group="primary" data-tab="spells">
+        <ol class="items-list">
+            <li class="item flexrow item-header">
+              <div class="item-image"></div>
+              <div class="item-name">Name</div>
+              <div class="item-controls"></div>
+            </li>
+            {{#each actor.powers as |powers powerLevel|}}
+                <li class="item flexrow item-header">
+                  <div class="item-name">Level {{powerLevel}} Powers</div>
+                  <div class="item-controls">
+                    <a class="item-control item-create" title="Create item" data-type="power" data-spell-level="{{powerLevel}}"><i class="fas fa-plus"></i> Add LVL {{powerLevel}}</a>
+                  </div>
+                </li>
+                {{#each powers as |item id|}}
+                    <li class="item flexrow" data-item-id="{{item._id}}">
+                        <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
+                        <h4 class="item-name">{{item.name}}</h4>
+                        <div class="item-controls">
+                            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                        </div>
+                    </li>
+                {{/each}}
+            {{/each}}
+        </ol>
+    </div>
+  </section>
+</form>
+

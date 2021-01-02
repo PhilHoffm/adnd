@@ -88,9 +88,9 @@
             "value": 20
           },
           "hp": {
-            "value": 4,
+            "value": 0,
             "min": -10,
-            "max": 4,
+            "max": 0,
             "temp": 0,
             "tempmax": 0
           },
@@ -177,12 +177,12 @@
             "value":0
           }
         }
-      },
-
-      "npc": {
-        "templates": ["base","creature"]
       }
+    },
+    "npc": {
+      "templates": ["base","creature"]
     }
+
   },
 
   "Item": {

@@ -4,13 +4,44 @@
         "title": "OSRIC, Advanced Roleplaying System",
     
         "ActorName" : "Character Name",
+        "Name" : "Name",
         "CharacterName" : "Character Name",
         "NewItem": "New {itemType}",
+
+        "type":"Type",
+
         "characterdescription": "Character Description",
+
+        "NPCName" : "NPC Name",
+        "npcdescription":"NPC Description",
+
         "age":"Age",
         "sex":"Sex",
         "height":"Height",
         "weight":"Weight",
+
+        "numberAppearing":"Number Appearing",
+        "climate": "Climate",
+        "frequency": "Frequency",
+        "organization": "Organization",
+        "diet": "Diet",
+        "activity": "Activity",
+        "intelligence": "Intelligence",
+        "treasureType": "Treasure Type",
+        "hitdice":"Hit Dice",
+        "hpCalculation":"HP Calculation",
+        "movement":"Movement",
+        "numberAttacks": "# Attacks",
+        "damage":"Damage",
+        "specialAttacks":"Special Attacks",
+        "specialDefenses":"Special Defenses",
+        "magicResist":"Magic Resist",
+        "morale":"Morale",
+        "size":"Size",
+        "xp":"XP",
+        "exp":"Experience",
+        "source":"Source",
+
     
         "ability" : {
             "name": "Ability",

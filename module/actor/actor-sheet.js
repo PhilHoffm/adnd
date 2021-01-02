@@ -15,6 +15,13 @@ export class OSRICActorSheet extends ActorSheet {
     });
   }
 
+
+  /** @override */
+  get template() {
+    const path = "systems/osric/templates/actor";
+    return `${path}/${this.actor.data.type}-sheet.hbs`;
+  }
+
   /* -------------------------------------------- */
 
   /** @override */
@@ -23,9 +30,13 @@ export class OSRICActorSheet extends ActorSheet {
     data.dtypes = ["String", "Number", "Boolean"];
     data.config = CONFIG.OSRIC;
 
-    for (let attr of Object.values(data.data.attributes)) {
-      attr.isCheckbox = attr.dtype === "Boolean";
-    }
+    data.isPC = (this.actor.data.type === "character");
+
+    //console.log("actor-sheet.js","getData","data",JSON.stringify(data));
+
+    // for (let attr of Object.values(data.data.attributes)) {
+    //   attr.isCheckbox = attr.dtype === "Boolean";
+    // }
 
     for (let [key, abil] of Object.entries(data.data.abilities)){
       abil.label = game.i18n.localize(data.config.abilitiesShort[key])
@@ -33,7 +44,10 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // Prepare items.
-    if (this.actor.data.type == 'character') {
+    if (data.isPC) {
+      this._prepareCharacterItems(data);
+    } else {
+      // TODO NPC specific prepare...
       this._prepareCharacterItems(data);
     }
 
