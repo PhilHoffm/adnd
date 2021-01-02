@@ -1,40 +1,52 @@
 {
-    "OSRIC.name": "OSRIC",
-    "OSRIC.title": "OSRIC, Advanced Roleplaying System",
+    "OSRIC": {
+        "name": "OSRIC",
+        "title": "OSRIC, Advanced Roleplaying System",
+    
+        "ActorName" : "Character Name",
+        "CharacterName" : "Character Name",
+        "NewItem": "New {itemType}",
+    
+        "ability" : {
+            "name": "Ability",
+            "cha": "Charisma",
+            "con": "Constitution",
+            "dex": "Dexterity",
+            "int": "Intelligence",
+            "str": "Strength",
+            "wis": "Wisdom",
+            "chaabbr": "Cha",
+            "conabbr": "Con",
+            "dexabbr": "Dex",
+            "intabbr": "Int",
+            "strabbr": "Str",
+            "wisabbr": "Wis"
+            
+        },
 
-    "OSRIC.ActorName" : "Character Name",
-    "OSRIC.NewItem": "New {itemType}",
+        "ArmorClass": "Armor Class",
+        "ArmorClassShort": "AC",
+        "HitPoints": "Hit Points",
+        "HitPointsShort": "HP",
+        "THACO": "THACO",
 
-    "OSRIC.AbilityCha": "Charisma",
-    "OSRIC.AbilityCon": "Constitution",
-    "OSRIC.AbilityDex": "Dexterity",
-    "OSRIC.AbilityInt": "Intelligence",
-    "OSRIC.AbilityStr": "Strength",
-    "OSRIC.AbilityWis": "Wisdom",
-    "OSRIC.AbilityChaShort": "Cha",
-    "OSRIC.AbilityConShort": "Con",
-    "OSRIC.AbilityDexShort": "Dex",
-    "OSRIC.AbilityIntShort": "Int",
-    "OSRIC.AbilityStrShort": "Str",
-    "OSRIC.AbilityWisShort": "Wis",
+        "weapon" : {
+            "name": "Weapon",
+            "melee":"Melee",
+            "ranged":"Ranged",
+            "thrown":"Thrown",
+            "slashing":"Slashing",
+            "bludgeoning":"Bludgeoning",
+            "piercing":"Piercing"
+        }
+    
+    },
+    
 
-    "OSRIC.ArmorClass": "Armor Class",
-    "OSRIC.ArmorClassShort": "AC",
-    "OSRIC.HitPoints": "Hit Points",
-    "OSRIC.HitPointsShort": "HP",
-    "OSRIC.THACO": "THACO",
-
-    "OSRIC.Melee":"Melee",
-    "OSRIC.Ranged":"Ranged",
-    "OSRIC.Thrown":"Thrown",
-
-    "OSRIC.Slashing":"Slashing",
-    "OSRIC.Piercing":"Piercing",
-    "OSRIC.Bludgeoning":"Bludgeoning",
-
-
-    "SETTINGS.OsricInitiativeDiceFaces": "Initiative dice faces",
-    "SETTINGS.OsricInitiativeDiceFacesTT": "Number of faces of the dice for initative (d10 default)",
+    "SETTINGS" :{
+        "OsricInitiativeDiceFaces": "Initiative dice faces",
+        "OsricInitiativeDiceFacesTT": "Number of faces of the dice for initative (d10 default)"
+    },
 
 
     "LASTENTRYFOREVER":"LEAVEMEALONE"

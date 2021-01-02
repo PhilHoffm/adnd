@@ -72,60 +72,6 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    // const gear = [];
-    // const classType = [];
-    // const kitType = [];
-    // const skillType = [];
-    // const weaponType = [];
-    // const powerType = {
-    //   0: [],
-    //   1: [],
-    //   2: [],
-    //   3: [],
-    //   4: [],
-    //   5: [],
-    //   6: [],
-    //   7: [],
-    //   8: [],
-    //   9: []
-    // };
-
-    // // Iterate through items, allocating to containers
-    // // let totalWeight = 0;
-    // for (let i of sheetData.items) {
-    //   let item = i.data;
-    //   i.img = i.img || DEFAULT_TOKEN;
-
-      
-    //   if (i.type === 'class') {
-    //     classType.push(i);
-    //   }
-    //   else if (i.type === 'kit') {
-    //     kitType.push(i);
-    //   }
-    //   else if (i.type === 'skill') {
-    //     skillType.push(i);
-    //   }
-    //   // else if (i.type === 'weapon') {
-    //   //   weaponType.push(i);
-    //   // }
-    //   // Append to spells.
-    //   else if (i.type === 'power') {
-    //     if (i.data.spellLevel != undefined) {
-    //       powerType[i.data.spellLevel].push(i);
-    //     }
-    //   } else {
-    //     gear.push(i);
-    //   }
-    // }
-
-    // // Assign and return
-    // actorData.gear = gear;
-    // actorData.classType = classType;
-    // actorData.kitType = kitType;
-    // actorData.skillType = skillType;
-    // actorData.weaponType = weaponType;
-    // actorData.powerType = powerType;
   }
 
   /** @override */
