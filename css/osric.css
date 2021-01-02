@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Martel:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
 /* Global styles */
 .window-app {
-  font-family: "Roboto", sans-serif;
+  font-family: "Friz Quadrata", sans-serif;
 }
 
 .rollable:hover, .rollable:focus {
@@ -116,7 +116,7 @@
 
 /* Styles limited to osric sheets */
 .osric .item-form {
-  font-family: "Roboto", sans-serif;
+  font-family: "Friz Quadrata", sans-serif;
 }
 
 .osric .sheet-header {
@@ -192,7 +192,6 @@
 
 .osric .resource-label {
   font-weight: bold;
-  text-transform: uppercase;
 }
 
 .osric .tabs {
@@ -207,6 +206,19 @@
 }
 
 .osric .tabs .item.active {
+  text-decoration: underline;
+  text-shadow: none;
+}
+
+.osric .tabs .actor {
+  height: 20px;
+  border-top: 1px solid #AAA;
+  border-bottom: 1px solid #AAA;
+  line-height: 20px;
+  font-weight: bold;
+}
+
+.osric .tabs .actor.active {
   text-decoration: underline;
   text-shadow: none;
 }
@@ -249,4 +261,14 @@
   -ms-flex: 0 0 86px;
   flex: 0 0 86px;
   text-align: right;
+}
+
+.osric .npc-label {
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.osric .character-label {
+  font-weight: bold;
+  text-transform: uppercase;
 }

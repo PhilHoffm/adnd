@@ -4,22 +4,23 @@
     <div class="npc header-fields">
 
       <table>
-      
+
         <tr>
           <th>
             <label for="name" class="resource-label">{{ localize "OSRIC.NPCName" }}</label>
           </th>
           <td>
-            <input name="name" type="text" value="{{actor.name}}" placeholder="Name"/>     
+            <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
           </td>
         </tr>
-        
+
         <tr>
           <th>
             <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
           </th>
           <td>
-            <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}" data-dtype="Number"/>
+            <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}"
+              data-dtype="Number" />
           </td>
         </tr>
 
@@ -28,7 +29,7 @@
             <label for="data.movement" class="resource-label">{{ localize "OSRIC.movement" }}</label>
           </th>
           <td>
-            <input name="data.movement" type="text" value="{{actor.movement}}" placeholder="12"/>     
+            <input name="data.movement" type="text" value="{{actor.movement}}" placeholder="12" />
           </td>
         </tr>
 
@@ -37,19 +38,20 @@
             <label for="data.hitdice" class="resource-label">{{ localize "OSRIC.hitdice" }}</label>
           </th>
           <td>
-            <input name="data.hitdice" type="text" value="{{actor.hitdice}}" placeholder="1"/>     
+            <input name="data.hitdice" type="text" value="{{actor.hitdice}}" placeholder="1" />
           </td>
           <th>
             <label for="data.hpCalculation" class="resource-label">{{ localize "OSRIC.hpCalculation" }}</label>
           </th>
           <td>
-            <input name="data.hpCalculation" type="text" value="{{actor.hpCalculation}}" placeholder=""/>     
+            <input name="data.hpCalculation" type="text" value="{{actor.hpCalculation}}" placeholder="" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
           </th>
           <td>
-            <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}" data-dtype="Number" placeholder="0"/>     
+            <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}" data-dtype="Number"
+              placeholder="0" />
           </td>
         </tr>
         <tr>
@@ -57,7 +59,7 @@
             <label for="data.movement" class="resource-label">{{ localize "OSRIC.movement" }}</label>
           </th>
           <td>
-            <input name="data.movement" type="text" value="{{actor.movement}}" placeholder="12"/>     
+            <input name="data.movement" type="text" value="{{actor.movement}}" placeholder="12" />
           </td>
         </tr>
         <tr>
@@ -65,7 +67,8 @@
             <label for="data.attributes.thaco.value" class="resource-label">{{ localize "OSRIC.thaco" }}</label>
           </th>
           <td>
-            <input name="data.attributes.thaco.value" type="text" value="{{actor.attributes.thaco.value}}" data-dtype="Number"/>     
+            <input name="data.attributes.thaco.value" type="text" value="{{actor.attributes.thaco.value}}"
+              data-dtype="Number" />
           </td>
         </tr>
         <tr>
@@ -73,7 +76,7 @@
             <label for="data.numberAttacks" class="resource-label">{{ localize "OSRIC.numberAttacks" }}</label>
           </th>
           <td>
-            <input name="data.numberAttacks" type="text" value="{{actor.numberAttacks}}" placeholder="1"/>     
+            <input name="data.numberAttacks" type="text" value="{{actor.numberAttacks}}" placeholder="1" />
           </td>
         </tr>
         <tr>
@@ -81,7 +84,7 @@
             <label for="data.damage" class="resource-label">{{ localize "OSRIC.damage" }}</label>
           </th>
           <td>
-            <input name="data.damage" type="text" value="{{actor.damage}}" placeholder="1d4"/>     
+            <input name="data.damage" type="text" value="{{actor.damage}}" placeholder="1d4" />
           </td>
         </tr>
         <tr>
@@ -89,7 +92,7 @@
             <label for="data.specialAttacks" class="resource-label">{{ localize "OSRIC.specialAttacks" }}</label>
           </th>
           <td>
-            <input name="data.specialAttacks" type="text" value="{{actor.specialAttacks}}"/>     
+            <input name="data.specialAttacks" type="text" value="{{actor.specialAttacks}}" />
           </td>
         </tr>
         <tr>
@@ -97,7 +100,7 @@
             <label for="data.specialDefenses" class="resource-label">{{ localize "OSRIC.specialDefenses" }}</label>
           </th>
           <td>
-            <input name="data.specialDefenses" type="text" value="{{actor.specialDefenses}}"/>     
+            <input name="data.specialDefenses" type="text" value="{{actor.specialDefenses}}" />
           </td>
         </tr>
         <tr>
@@ -105,7 +108,7 @@
             <label for="data.magicResist" class="resource-label">{{ localize "OSRIC.magicResist" }}</label>
           </th>
           <td>
-            <input name="data.magicResist" type="text" value="{{actor.magicResist}}"/>     
+            <input name="data.magicResist" type="text" value="{{actor.magicResist}}" />
           </td>
         </tr>
         <tr>
@@ -113,7 +116,7 @@
             <label for="data.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
           </th>
           <td>
-            <input name="data.size" type="text" value="{{actor.size}}"/>     
+            <input name="data.size" type="text" value="{{actor.size}}" />
           </td>
         </tr>
         <tr>
@@ -121,7 +124,7 @@
             <label for="data.morale" class="resource-label">{{ localize "OSRIC.morale" }}</label>
           </th>
           <td>
-            <input name="data.morale" type="text" value="{{actor.morale}}"/>     
+            <input name="data.morale" type="text" value="{{actor.morale}}" />
           </td>
         </tr>
         <tr>
@@ -129,7 +132,7 @@
             <label for="data.xp" class="resource-label">{{ localize "OSRIC.xp" }}</label>
           </th>
           <td>
-            <input name="data.xp" type="text" value="{{actor.xp}}" data-dtype="Number"/>
+            <input name="data.xp" type="text" value="{{actor.xp}}" data-dtype="Number" />
           </td>
         </tr>
         <tr>
@@ -137,7 +140,7 @@
             <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
           </th>
           <td>
-            <input type="text" name="data.alignment" value="{{data.alignment}}" placeholder=""/>     
+            <input type="text" name="data.alignment" value="{{data.alignment}}" placeholder="" />
           </td>
         </tr>
 
@@ -149,13 +152,13 @@
 
   {{!-- Sheet Tab Navigation --}}
   <nav class="sheet-tabs tabs" data-group="primary">
-      <a class="item" data-tab="main">Main</a>
-      <a class="item" data-tab="items">Gear</a>
-      <a class="item" data-tab="powerType">Spells</a>
-      <a class="item" data-tab="skillType">Skills</a>
-      {{!-- <a class="item" data-tab="containerType">Containers</a>
-      <a class="item" data-tab="classType">Class</a> --}}
-      <a class="item" data-tab="description">Details</a>
+    <a class="actor" data-tab="main">Main</a>
+    <a class="actor" data-tab="items">Gear</a>
+    <a class="actor" data-tab="powerType">Spells</a>
+    <a class="actor" data-tab="skillType">Skills</a>
+    {{!-- <a class="actor" data-tab="containerType">Containers</a>
+    <a class="actor" data-tab="classType">Class</a> --}}
+    <a class="actor" data-tab="description">Details</a>
   </nav>
 
   {{!-- Sheet Body --}}
@@ -163,14 +166,15 @@
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
       <table>
-          <caption>{{ localize "OSRIC.ability.names" }}</caption>
+        <caption>{{ localize "OSRIC.ability.names" }}</caption>
         {{#each data.abilities as |ability key|}}
         <tr>
           <th>
-            <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20" data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+            <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20"
+              data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
           </th>
           <td>
-            <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number"/>
+            <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
           </td>
         </tr>
         {{/each}}
@@ -181,10 +185,11 @@
         {{#each data.saves as |save key|}}
         <tr>
           <th>
-            <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20" data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
+            <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20"
+              data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
           </th>
           <td>
-            <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number"/>
+            <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
           </td>
         </tr>
         {{/each}}
@@ -200,7 +205,7 @@
             <label class="resource-label">{{ localize "OSRIC.numberAppearing" }}</label>
           </th>
           <td>
-            <input type="text" name="data.numberAppearing" value="{{data.numberAppearing}}" placeholder="1"/>     
+            <input type="text" name="data.numberAppearing" value="{{data.numberAppearing}}" placeholder="1" />
           </td>
         </tr>
         <tr>
@@ -208,7 +213,7 @@
             <label class="resource-label">{{ localize "OSRIC.climate" }}</label>
           </th>
           <td>
-            <input type="text" name="data.climate" value="{{data.climate}}" placeholder=""/>     
+            <input type="text" name="data.climate" value="{{data.climate}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -216,7 +221,7 @@
             <label class="resource-label">{{ localize "OSRIC.frequency" }}</label>
           </th>
           <td>
-            <input type="text" name="data.frequency" value="{{data.frequency}}" placeholder=""/>     
+            <input type="text" name="data.frequency" value="{{data.frequency}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -224,7 +229,7 @@
             <label class="resource-label">{{ localize "OSRIC.organization" }}</label>
           </th>
           <td>
-            <input type="text" name="data.organization" value="{{data.organization}}" placeholder=""/>     
+            <input type="text" name="data.organization" value="{{data.organization}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -232,7 +237,7 @@
             <label class="resource-label">{{ localize "OSRIC.diet" }}</label>
           </th>
           <td>
-            <input type="text" name="data.diet" value="{{data.diet}}" placeholder=""/>     
+            <input type="text" name="data.diet" value="{{data.diet}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -240,7 +245,7 @@
             <label class="resource-label">{{ localize "OSRIC.activity" }}</label>
           </th>
           <td>
-            <input type="text" name="data.activity" value="{{data.activity}}" placeholder=""/>     
+            <input type="text" name="data.activity" value="{{data.activity}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -248,7 +253,7 @@
             <label class="resource-label">{{ localize "OSRIC.intelligence" }}</label>
           </th>
           <td>
-            <input type="text" name="data.intelligence" value="{{data.intelligence}}" placeholder=""/>     
+            <input type="text" name="data.intelligence" value="{{data.intelligence}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -256,7 +261,7 @@
             <label class="resource-label">{{ localize "OSRIC.treasureType" }}</label>
           </th>
           <td>
-            <input type="text" name="data.treasureType" value="{{data.treasureType}}" placeholder=""/>     
+            <input type="text" name="data.treasureType" value="{{data.treasureType}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -264,7 +269,7 @@
             <label class="resource-label">{{ localize "OSRIC.type" }}</label>
           </th>
           <td>
-            <input type="text" name="data.type" value="{{data.type}}" placeholder=""/>     
+            <input type="text" name="data.type" value="{{data.type}}" placeholder="" />
           </td>
         </tr>
         <tr>
@@ -272,137 +277,139 @@
             <label class="resource-label">{{ localize "OSRIC.source" }}</label>
           </th>
           <td>
-            <input type="text" name="data.source" value="{{data.source}}" placeholder=""/>     
+            <input type="text" name="data.source" value="{{data.source}}" placeholder="" />
           </td>
         </tr>
       </table>
 
-        {{editor content=data.biography target="data.biography" button=true owner=owner editable=editable}}
+      {{editor content=data.biography target="data.biography" button=true owner=owner editable=editable}}
     </div>
 
     {{!-- Owned Items Tab --}}
     <div class="tab items" data-group="primary" data-tab="items">
-        <ol class="items-list">
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-              <div class="item-name">Name</div>
-              <div class="item-controls">
-                <a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i> Add item</a>
-              </div>
-            </li>
+      <ol class="items-list">
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <div class="item-name">Name</div>
+          <div class="item-controls">
+            <a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i> Add
+              item</a>
+          </div>
+        </li>
 
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-              <span align="center" class="item-name">Weapons</span>
-            </li>
-            {{#each actor.weapons as |item id|}}
-              <li class="item flexrow" data-item-id="{{item._id}}">
-                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                  <h4 class="item-name">{{item.name}}</h4>
-                  <div class="item-controls">
-                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                  </div>
-              </li>
-            {{/each}}
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-                <span align="center" class="item-name">Armor</span>
-            </li>
-            {{#each actor.armors as |item id|}}
-              <li class="item flexrow" data-item-id="{{item._id}}">
-                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                  <h4 class="item-name">{{item.name}}</h4>
-                  <div class="item-controls">
-                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                  </div>
-              </li>
-            {{/each}}
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-                <span align="center" class="item-name">Containers</span>
-            </li>
-            {{#each actor.containers as |item id|}}
-              <li class="item flexrow" data-item-id="{{item._id}}">
-                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                  <h4 class="item-name">{{item.name}}</h4>
-                  <div class="item-controls">
-                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                  </div>
-              </li>
-            {{/each}}
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-                <span align="center" class="item-name">Gear</span>
-            </li>
-            {{#each actor.gear as |item id|}}
-              <li class="item flexrow" data-item-id="{{item._id}}">
-                  <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                  <h4 class="item-name">{{item.label}}</h4>
-                  <div class="item-controls">
-                      <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                      <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                  </div>
-              </li>
-            {{/each}}
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <span align="center" class="item-name">Weapons</span>
+        </li>
+        {{#each actor.weapons as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.name}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <span align="center" class="item-name">Armor</span>
+        </li>
+        {{#each actor.armors as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.name}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <span align="center" class="item-name">Containers</span>
+        </li>
+        {{#each actor.containers as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.name}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <span align="center" class="item-name">Gear</span>
+        </li>
+        {{#each actor.gear as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.label}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
 
-        </ol>
+      </ol>
     </div>
 
     {{!-- Owned skillType Tab --}}
     <div class="tab skillType" data-group="primary" data-tab="skillType">
-        <ol class="items-list">
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-              <div class="item-name">Name</div>
-              <div class="item-controls">
-                <a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i> Add skill</a>
-              </div>
-            </li>
-            {{#each actor.skills as |item id|}}
-            <li class="item flexrow" data-item-id="{{item._id}}">
-                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                <h4 class="item-name">{{item.name}}</h4>
-                <div class="item-controls">
-                    <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                    <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                </div>
-            </li>
-            {{/each}}
-        </ol>
+      <ol class="items-list">
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <div class="item-name">Name</div>
+          <div class="item-controls">
+            <a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i> Add
+              skill</a>
+          </div>
+        </li>
+        {{#each actor.skills as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.name}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
+      </ol>
     </div>
 
 
     {{!-- Owned powerType Tab --}}
     <div class="tab powerType" data-group="primary" data-tab="spells">
-        <ol class="items-list">
-            <li class="item flexrow item-header">
-              <div class="item-image"></div>
-              <div class="item-name">Name</div>
-              <div class="item-controls"></div>
-            </li>
-            {{#each actor.powers as |powers powerLevel|}}
-                <li class="item flexrow item-header">
-                  <div class="item-name">Level {{powerLevel}} Powers</div>
-                  <div class="item-controls">
-                    <a class="item-control item-create" title="Create item" data-type="power" data-spell-level="{{powerLevel}}"><i class="fas fa-plus"></i> Add LVL {{powerLevel}}</a>
-                  </div>
-                </li>
-                {{#each powers as |item id|}}
-                    <li class="item flexrow" data-item-id="{{item._id}}">
-                        <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24"/></div>
-                        <h4 class="item-name">{{item.name}}</h4>
-                        <div class="item-controls">
-                            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                        </div>
-                    </li>
-                {{/each}}
-            {{/each}}
-        </ol>
+      <ol class="items-list">
+        <li class="item flexrow item-header">
+          <div class="item-image"></div>
+          <div class="item-name">Name</div>
+          <div class="item-controls"></div>
+        </li>
+        {{#each actor.powers as |powers powerLevel|}}
+        <li class="item flexrow item-header">
+          <div class="item-name">Level {{powerLevel}} Powers</div>
+          <div class="item-controls">
+            <a class="item-control item-create" title="Create item" data-type="power"
+              data-spell-level="{{powerLevel}}"><i class="fas fa-plus"></i> Add LVL {{powerLevel}}</a>
+          </div>
+        </li>
+        {{#each powers as |item id|}}
+        <li class="item flexrow" data-item-id="{{item._id}}">
+          <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+          <h4 class="item-name">{{item.name}}</h4>
+          <div class="item-controls">
+            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+          </div>
+        </li>
+        {{/each}}
+        {{/each}}
+      </ol>
     </div>
   </section>
 </form>
-
