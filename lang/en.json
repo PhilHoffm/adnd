@@ -6,9 +6,15 @@
         "ActorName" : "Character Name",
         "CharacterName" : "Character Name",
         "NewItem": "New {itemType}",
+        "characterdescription": "Character Description",
+        "age":"Age",
+        "sex":"Sex",
+        "height":"Height",
+        "weight":"Weight",
     
         "ability" : {
             "name": "Ability",
+            "names": "Abilities",
             "cha": "Charisma",
             "con": "Constitution",
             "dex": "Dexterity",
@@ -24,20 +30,44 @@
             
         },
 
-        "ArmorClass": "Armor Class",
-        "ArmorClassShort": "AC",
-        "HitPoints": "Hit Points",
-        "HitPointsShort": "HP",
-        "THACO": "THACO",
+
+        "armorclass": "Armor Class",
+        "armorclassabbr": "AC",
+        "alignment": "Alignment",
+        "classname":"Class",
+        "combatname":"Combat",
+        "deity": "Deity",
+        "hitpoints": "Hit Points",
+        "hp": "HP",
+        "kit":"Kit",
+        "level": "Level",
+        "origin": "Origin",
+        "race": "Race",
+        "thaco": "THACO",
 
         "weapon" : {
             "name": "Weapon",
+            "names": "Weapons",
             "melee":"Melee",
             "ranged":"Ranged",
             "thrown":"Thrown",
             "slashing":"Slashing",
             "bludgeoning":"Bludgeoning",
             "piercing":"Piercing"
+        },
+        "save": {
+            "name": "Save",
+            "names":"Saves",
+            "paralyzation": "Paralyzation",
+            "poison":"Poison",
+            "death":"Death",
+            "rod":"Rod",
+            "staff":"Staff",
+            "wand":"Wand",
+            "petrification":"Petrification",
+            "polmorph":"Polymorph",
+            "breath":"Breath",
+            "spell":"Spell"
         }
     
     },

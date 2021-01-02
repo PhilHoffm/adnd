@@ -11,7 +11,7 @@ export class OSRICActorSheet extends ActorSheet {
       template: "systems/osric/templates/actor/actor-sheet.hbs",
       width: 600,
       height: 600,
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
+      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
   }
 
@@ -71,7 +71,6 @@ export class OSRICActorSheet extends ActorSheet {
         itm.label = itm.name
       }
     }
-
   }
 
   /** @override */

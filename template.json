@@ -26,7 +26,9 @@
           },
           "cha": {
             "value": 10
-          },
+          }
+        },
+        "abilitiesPercent": {
           "strPercent": {
             "value": 0
           },
@@ -44,6 +46,38 @@
           },
           "chaPercent": {
             "value": 0
+          }
+        },
+        "saves": {
+          "paralyzation": {
+            "value":20
+          },
+          "poison": {
+            "value":20
+          },
+          "death": {
+            "value":20
+          },
+          "rod": {
+            "value":20
+          },
+          "staff": {
+            "value":20
+          },
+          "wand": {
+            "value":20
+          },
+          "petrification": {
+            "value":20
+          },
+          "polmorph": {
+            "value":20
+          },
+          "breath": {
+            "value":20
+          },
+          "spell": {
+            "value":20
           }
         },
         "attributes": {
