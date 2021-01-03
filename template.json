@@ -2,12 +2,15 @@
   "Actor": {
     "types": ["character","npc"],
     "templates": {
+
       "base": {
         "power": {
           "value": 5,
           "min": 0,
           "max": 5
         },
+
+
         "abilities": {
           "str": {
             "value": 10
@@ -28,6 +31,8 @@
             "value": 10
           }
         },
+
+
         "abilitiesPercent": {
           "strPercent": {
             "value": 0
@@ -48,6 +53,8 @@
             "value": 0
           }
         },
+
+
         "saves": {
           "paralyzation": {
             "value":20
@@ -80,6 +87,8 @@
             "value":20
           }
         },
+
+
         "attributes": {
           "ac": {
             "value": 10
@@ -101,16 +110,20 @@
           "movement": {
             "value": 12,
             "unit": "ft"
-          }
+          },
+          "size":""
         },        
+
         "details": {
           "biography": {
             "value": "",
-            "public": ""
-          },
-          "alignment": "",
-          "race": ""
+            "public": "",
+
+            "alignment": ""
+
+          }
         },        
+
         "currency": {
           "pp": 0,
           "gp": 0,
@@ -139,46 +152,51 @@
         "magicResist": {
           "value": 0
         },
-        "size": "",
         "morale": "",
         "xp" : {
           "value": 0
         },
-        "type": "",
-        "source":""
+        "details": {
+          "type": "",
+          "source":""
+        }
       }
     },
 
     "character": {
       "templates": ["base"],
+
       "details": {
         "player": "<unknown>",
         "age": "18",
         "height": "5'10",
         "weight":"150",
-        "size":"medium",
         "diety": "",
         "background": "",
         "notes": "",
+        "race": "",
         "classList": [],
         "xp": {
           "value": 0,
           "min": 0,
           "max": 0
+        }
+      },
+
+      "attributes": {
+        "level": {
+          "value": 1
         },
-        "attributes": {
-          "level": {
-            "value": 1
-          },
-          "weaponProfs": {
-            "value":0
-          },
-          "nonWeaponProfs": {
-            "value":0
-          }
+        "weaponProfs": {
+          "value":0
+        },
+        "nonWeaponProfs": {
+          "value":0
         }
       }
     },
+
+
     "npc": {
       "templates": ["base","creature"]
     }

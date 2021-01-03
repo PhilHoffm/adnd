@@ -1,21 +1,21 @@
 <form class="{{cssClass}}" autocomplete="off">
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
         <div class="header-fields">
-            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
             <div class="grid grid-3col">
-              <div class="resource">
-                <label class="resource-label">Quantity</label>
-                  <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number"/>
-              </div>
-              <div class="resource">
-                <label class="resource-label">Weight</label>
-                  <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number"/>
-              </div>
-              <div class="resource">
-                <label class="resource-label">Cost</label>
-                  <input type="text" name="data.cost" value="{{data.cost}}"/>
-              </div>
+                <div class="resource">
+                    <label class="resource-label">Quantity</label>
+                    <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
+                </div>
+                <div class="resource">
+                    <label class="resource-label">Weight</label>
+                    <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
+                </div>
+                <div class="resource">
+                    <label class="resource-label">Cost</label>
+                    <input type="text" name="data.cost" value="{{data.cost}}" />
+                </div>
             </div>
         </div>
     </header>
@@ -52,20 +52,22 @@
                         <td>
                             <select class="selector" name="data.attack.type">
                                 {{#select data.attack.type}}
-                                {{#each config.WeaponTypes as |name type|}}
+                                {{#each config.weaponTypes as |name type|}}
                                 <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
                                 {{/select}}
                             </select>
                         </td>
                         <td>
-                            <input name="data.attack.speed" type="text" value="{{data.attack.speed}}" data-dtype="Number" />
+                            <input name="data.attack.speed" type="text" value="{{data.attack.speed}}"
+                                data-dtype="Number" />
                         </td>
                         <td>
-                            <input name="data.attack.perRound" type="text" value="{{data.attack.perRound}}"/>
+                            <input name="data.attack.perRound" type="text" value="{{data.attack.perRound}}" />
                         </td>
                         <td>
-                            <input name="data.attack.modifier" type="text" value="{{data.attack.modifier}}" data-dtype="Number" />
+                            <input name="data.attack.modifier" type="text" value="{{data.attack.modifier}}"
+                                data-dtype="Number" />
                         </td>
                     </tr>
                     <tr>
@@ -86,19 +88,20 @@
                             <input name="data.damage.large" type="text" value="{{data.damage.large}}" />
                         </td>
                         <td>
-                            <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}" data-dtype="Number" />
+                            <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}"
+                                data-dtype="Number" />
                         </td>
                         <td>
                             <select class="selector" name="data.damage.type">
                                 {{#select data.damage.type}}
-                                {{#each config.WeaponDamageTypes as |name type|}}
+                                {{#each config.weaponDamageTypes as |name type|}}
                                 <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
                                 {{/select}}
                             </select>
                         </td>
                     </tr>
-                    
+
 
                     <tr>
                         <th colspan="4" style="text-align:center;">MAGIC</th>
@@ -110,13 +113,16 @@
                     </tr>
                     <tr>
                         <td>
-                            <input name="data.attack.magicBonus" type="text" value="{{data.attack.magicBonus}}" data-dtype="Number" />
+                            <input name="data.attack.magicBonus" type="text" value="{{data.attack.magicBonus}}"
+                                data-dtype="Number" />
                         </td>
                         <td>
-                            <input name="data.damage.magicBonus" type="text" value="{{data.damage.magicBonus}}" data-dtype="Number" />
+                            <input name="data.damage.magicBonus" type="text" value="{{data.damage.magicBonus}}"
+                                data-dtype="Number" />
                         </td>
                         <td>
-                            <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}" data-dtype="Number" />
+                            <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}"
+                                data-dtype="Number" />
                         </td>
 
                     </tr>

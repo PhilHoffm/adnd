@@ -65,7 +65,7 @@ export class OSRICActorSheet extends ActorSheet {
   _prepareCharacterItems(sheetData) {
     const actorData = sheetData.actor;
 
-    //console.log("items",JSON.stringify(actorData.items));
+    //console.log("actor-------------->",JSON.stringify(actorData));
 
     actorData.weapons = sheetData.items.filter(function (item) { return item.type === 'weapon'});
     actorData.skills = sheetData.items.filter(function (item) { return item.type === 'skill'});

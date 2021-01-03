@@ -1,45 +1,68 @@
 export const OSRIC = {};
 
 OSRIC.abilities = {
-    "str": "OSRIC.ability.str",
-    "dex": "OSRIC.ability.dex",
-    "con": "OSRIC.ability.con",
-    "int": "OSRIC.ability.int",
-    "wis": "OSRIC.ability.wis",
-    "cha": "OSRIC.ability.cha"
+    "str": "OSRIC.abilityTypes.str",
+    "dex": "OSRIC.abilityTypes.dex",
+    "con": "OSRIC.abilityTypes.con",
+    "int": "OSRIC.abilityTypes.int",
+    "wis": "OSRIC.abilityTypes.wis",
+    "cha": "OSRIC.abilityTypes.cha"
 };
 OSRIC.abilitiesShort = {
-    "str": "OSRIC.ability.strabbr",
-    "dex": "OSRIC.ability.dexabbr",
-    "con": "OSRIC.ability.conabbr",
-    "int": "OSRIC.ability.intabbr",
-    "wis": "OSRIC.ability.wisabbr",
-    "cha": "OSRIC.ability.chaabbr"
+    "str": "OSRIC.abilityTypes.strabbr",
+    "dex": "OSRIC.abilityTypes.dexabbr",
+    "con": "OSRIC.abilityTypes.conabbr",
+    "int": "OSRIC.abilityTypes.intabbr",
+    "wis": "OSRIC.abilityTypes.wisabbr",
+    "cha": "OSRIC.abilityTypes.chaabbr"
 };
 OSRIC.saves = {
-    "paralyzation": "OSRIC.save.paralyzation",
-    "poison":       "OSRIC.save.poison",
-    "death":        "OSRIC.save.death",
-    "rod":          "OSRIC.save.rod",
-    "staff":        "OSRIC.save.staff",
-    "wand":         "OSRIC.save.wand",
-    "petrification":"OSRIC.save.petrification",
-    "polmorph":     "OSRIC.save.polymorph",
-    "breath":       "OSRIC.save.breath",
-    "spell":        "OSRIC.save.spell"
+    "paralyzation": "OSRIC.saveTypes.paralyzation",
+    "poison":       "OSRIC.saveTypes.poison",
+    "death":        "OSRIC.saveTypes.death",
+    "rod":          "OSRIC.saveTypes.rod",
+    "staff":        "OSRIC.saveTypes.staff",
+    "wand":         "OSRIC.saveTypes.wand",
+    "petrification":"OSRIC.saveTypes.petrification",
+    "polmorph":     "OSRIC.saveTypes.polymorph",
+    "breath":       "OSRIC.saveTypes.breath",
+    "spell":        "OSRIC.saveTypes.spell"
 },
 
-OSRIC.ArmorClass = "OSRIC.ArmorClass",
-OSRIC.ArmorClassShort = "OSRIC.ArmorClassShort",
-OSRIC.HitPoints = "OSRIC.HitPoints",
-OSRIC.HitPointsShort = "OSRIC.HitPointsShort"
-OSRIC.WeaponTypes = {
-    "melee":  "OSRIC.weapon.melee",
-    "ranged": "OSRIC.weapon.ranged",
-    "thrown": "OSRIC.weapon.thrown"
+OSRIC.ArmorClass =      "OSRIC.ArmorClass";
+OSRIC.ArmorClassShort = "OSRIC.ArmorClassShort";
+OSRIC.HitPoints =       "OSRIC.HitPoints";
+OSRIC.HitPointsShort =  "OSRIC.HitPointsShort";
+
+OSRIC.weaponTypes = {
+    "melee":  "OSRIC.weaponTypes.melee",
+    "ranged": "OSRIC.weaponTypes.ranged",
+    "thrown": "OSRIC.weaponTypes.thrown"
 };
-OSRIC.WeaponDamageTypes = {
-    "slashing":     "OSRIC.weapon.slashing",
-    "piercing":     "OSRIC.weapon.piercing",
-    "bludgeoning":  "OSRIC.weapon.bludgeoning"
+OSRIC.weaponDamageTypes = {
+    "slashing":     "OSRIC.damageTypes.slashing",
+    "piercing":     "OSRIC.damageTypes.piercing",
+    "bludgeoning":  "OSRIC.damageTypes.bludgeoning"
 };
+
+OSRIC.alignmentTypes = {
+    "n":"OSRIC.alignmentTypes.n",
+    "ng":"OSRIC.alignmentTypes.ng",
+    "ne":"OSRIC.alignmentTypes.ne",
+    "cn":"OSRIC.alignmentTypes.cn",
+    "cg":"OSRIC.alignmentTypes.cg",
+    "ce":"OSRIC.alignmentTypes.ce",
+    "ln":"OSRIC.alignmentTypes.ln",
+    "lg":"OSRIC.alignmentTypes.lg",
+    "le":"OSRIC.alignmentTypes.le"
+}
+
+OSRIC.sizeTypes = {
+    "tiny":"OSRIC.sizeTypes.tiny",
+    "small":"OSRIC.sizeTypes.small",
+    "medium":"OSRIC.sizeTypes.medium",
+    "large":"OSRIC.sizeTypes.large",
+    "huge":"OSRIC.sizeTypes.huge",
+    "gargantuan":"OSRIC.sizeTypes.gargantuan",
+
+}

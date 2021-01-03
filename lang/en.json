@@ -32,20 +32,24 @@
         "hpCalculation":"HP Calculation",
         "movement":"Movement",
         "numberAttacks": "# Attacks",
-        "damage":"Damage",
         "specialAttacks":"Special Attacks",
         "specialDefenses":"Special Defenses",
         "magicResist":"Magic Resist",
         "morale":"Morale",
-        "size":"Size",
         "xp":"XP",
         "exp":"Experience",
         "source":"Source",
 
-    
-        "ability" : {
-            "name": "Ability",
-            "names": "Abilities",
+        "damage":"Damage",
+        "damageTypes": {
+            "slashing":"Slashing",
+            "piercing":"Piercing",
+            "bludgeoning":"Bludgeoning"
+        },
+
+        "ability":"Ability",
+        "abilities":"Abilities",
+        "abilityTypes" : {
             "cha": "Charisma",
             "con": "Constitution",
             "dex": "Dexterity",
@@ -61,10 +65,21 @@
             
         },
 
+        "alignment":"Alignment",
+        "alignmentTypes": {
+            "n":"Neutral",
+            "ng":"Neutral Good",
+            "ne":"Neutral Evil",
+            "cn":"Chaotic Neutral",
+            "cg":"Chaotic Good",
+            "ce":"Chaotic Evil",
+            "ln":"Lawful Neutral",
+            "lg":"Lawful Good",
+            "le":"Lawful Evil"
+        },
 
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
-        "alignment": "Alignment",
         "classname":"Class",
         "combatname":"Combat",
         "deity": "Deity",
@@ -76,19 +91,16 @@
         "race": "Race",
         "thaco": "THACO",
 
-        "weapon" : {
-            "name": "Weapon",
-            "names": "Weapons",
+        "weapon":"Weapon",
+        "weapons":"Weapons",
+        "weaponTypes" : {
             "melee":"Melee",
             "ranged":"Ranged",
-            "thrown":"Thrown",
-            "slashing":"Slashing",
-            "bludgeoning":"Bludgeoning",
-            "piercing":"Piercing"
+            "thrown":"Thrown"
         },
-        "save": {
-            "name": "Save",
-            "names":"Saves",
+        "save":"Save",
+        "saves":"Saves",
+        "saveType": {
             "paralyzation": "Paralyzation",
             "poison":"Poison",
             "death":"Death",
@@ -99,7 +111,19 @@
             "polmorph":"Polymorph",
             "breath":"Breath",
             "spell":"Spell"
+        },
+
+        "size":"Size",
+        
+        "sizeTypes": {
+            "tiny":"Tiny",
+            "small":"Small",
+            "medium":"Medium",
+            "large":"Large",
+            "huge":"Huge",
+            "gargantuan":"Gargantuan"
         }
+    
     
     },
     

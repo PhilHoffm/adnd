@@ -47,7 +47,13 @@
             <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
           </th>
           <td>
-            <input name="alignment" type="text" value="{{actor.alignment}}" placeholder="Neutral" />
+            <select class="selector" name="details.alignment">
+              {{#select actor.details.alignment}}
+              {{#each config.alignmentTypes as |name type|}}
+              <option value="{{type}}">{{localize name}}</option>
+              {{/each}}
+              {{/select}}
+            </select>
           </td>
         </tr>
 
@@ -75,20 +81,19 @@
             <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
           </th>
           <td>
-            <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}"
-              data-dtype="Number" />
+            <input type="text" name="attributes.ac.value" value="{{actor.attributes.ac.value}}" data-dtype="Number" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
           </th>
           <td>
-            <input type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" />
+            <input type="text" name="attributes.hp.max" value="{{actor.attributes.hp.max}}" data-dtype="Number" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
           </th>
           <td>
-            <input type="text" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}"
+            <input type="text" name="attributes.thaco.value" value="{{actor.attributes.thaco.value}}"
               data-dtype="Number" />
           </td>
         </tr>
@@ -112,7 +117,7 @@
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
       <table>
-        <caption>{{ localize "OSRIC.ability.names" }}</caption>
+        <caption>{{ localize "OSRIC.abilities" }}</caption>
         {{#each data.abilities as |ability key|}}
         <tr>
           <th>
@@ -127,7 +132,7 @@
       </table>
 
       <table>
-        <caption>{{ localize "OSRIC.save.names" }}</caption>
+        <caption>{{ localize "OSRIC.saves" }}</caption>
         {{#each data.saves as |save key|}}
         <tr>
           <th>
@@ -151,30 +156,44 @@
             <label class="resource-label">{{ localize "OSRIC.age" }}</label>
           </th>
           <td>
-            <input type="text" name="data.age" value="{{data.age}}" placeholder="" />
+            <input type="text" name="age" value="{{actor.age}}" placeholder="" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.sex" }}</label>
           </th>
           <td>
-            <input type="text" name="data.sex" value="{{data.sex}}" placeholder="" />
+            <input type="text" name="sex" value="{{actor.sex}}" placeholder="" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.height" }}</label>
           </th>
           <td>
-            <input type="text" name="data.height" value="{{data.height}}" placeholder="" />
+            <input type="text" name="height" value="{{actor.height}}" placeholder="" />
           </td>
           <th>
             <label class="resource-label">{{ localize "OSRIC.weight" }}</label>
           </th>
           <td>
-            <input type="text" name="data.weight" value="{{data.weight}}" placeholder="" />
+            <input type="text" name="weight" value="{{actor.weight}}" placeholder="" />
+          </td>
+        </tr>
+        <tr>
+          <th>
+            <label for="actor.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
+          </th>
+          <td>
+            <select class="selector" name="attributes.size">
+              {{#select actor.attributes.size}}
+              {{#each config.sizeTypes as |name type|}}
+              <option value="{{type}}">{{localize name}}</option>
+              {{/each}}
+              {{/select}}
+            </select>
           </td>
         </tr>
       </table>
 
-      {{editor content=data.biography target="data.biography" button=true owner=owner editable=editable}}
+      {{editor content=actor.biography target="actor.biography" button=true owner=owner editable=editable}}
     </div>
 
     {{!-- Owned Items Tab --}}
