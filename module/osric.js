@@ -65,6 +65,8 @@ Hooks.once('init', async function() {
   Handlebars.registerHelper('toLowerCase', function(str) {
     return str.toLowerCase();
   });
+
+  preloadHandlebarsTemplates();
 });
 
 Hooks.once("ready", async function() {
@@ -120,4 +122,16 @@ function rollItemMacro(itemName) {
 
   // Trigger the item roll
   return item.roll();
+}
+
+async function preloadHandlebarsTemplates() {
+  const templatePaths = [
+    "systems/osric/templates/partials/ability-block.hbs",
+    "systems/osric/templates/partials/save-block.hbs",
+    "systems/osric/templates/partials/gearlist-block.hbs",
+    "systems/osric/templates/partials/skilllist-block.hbs",
+    "systems/osric/templates/partials/powerlist-block.hbs",
+  ];
+
+  return loadTemplates(templatePaths);
 }

@@ -1,0 +1,16 @@
+<section>
+    <table style="width:40%;align-content:right;float:right;">
+        <caption>{{ localize "OSRIC.saves" }}</caption>
+        {{#each data.saves as |save key|}}
+        <tr>
+            <th>
+                <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20"
+                    data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
+            </th>
+            <td>
+                <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</section>

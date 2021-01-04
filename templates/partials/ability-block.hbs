@@ -1,0 +1,16 @@
+<section>
+    <table style="width:60%;;align-content:left;float:left;">
+        <caption>{{ localize "OSRIC.abilities" }}</caption>
+        {{#each data.abilities as |ability key|}}
+        <tr>
+            <th>
+                <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20"
+                    data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+            </th>
+            <td>
+                <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</section>
