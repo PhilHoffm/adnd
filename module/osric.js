@@ -126,11 +126,11 @@ function rollItemMacro(itemName) {
 
 async function preloadHandlebarsTemplates() {
   const templatePaths = [
-    "systems/osric/templates/partials/ability-block.hbs",
-    "systems/osric/templates/partials/save-block.hbs",
-    "systems/osric/templates/partials/gearlist-block.hbs",
-    "systems/osric/templates/partials/skilllist-block.hbs",
-    "systems/osric/templates/partials/powerlist-block.hbs",
+    "systems/osric/templates/parts/ability-block.hbs",
+    "systems/osric/templates/parts/save-block.hbs",
+    "systems/osric/templates/parts/gearlist-block.hbs",
+    "systems/osric/templates/parts/skilllist-block.hbs",
+    "systems/osric/templates/parts/powerlist-block.hbs",
   ];
 
   return loadTemplates(templatePaths);

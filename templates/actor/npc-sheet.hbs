@@ -104,10 +104,10 @@
         </tr>
         <tr>
           <th>
-            <label for="actor.magicResist" class="resource-label">{{ localize "OSRIC.magicResist" }}</label>
+            <label for="actor.resistances.magicResist" class="resource-label">{{ localize "OSRIC.magicResist" }}</label>
           </th>
           <td>
-            <input name="magicResist" type="text" value="{{actor.magicResist}}" />
+            <input name="magicResist" type="text" value="{{actor.resistances.magicResist.value}}" />
           </td>
         </tr>
         <tr>
@@ -176,24 +176,24 @@
     {{!-- Main --}}
     <div class="main" data-group="primary" data-tab="main">
       <div class="ability-block">
-        {{> "systems/osric/templates/partials/ability-block.hbs"}}
+        {{> "systems/osric/templates/parts/ability-block.hbs"}}
       </div>
       <div class="save-block">
-        {{> "systems/osric/templates/partials/save-block.hbs"}}
+        {{> "systems/osric/templates/parts/save-block.hbs"}}
       </div>
     </div>
 
     {{!-- Owned Items Tab --}}
     <div class="items" data-group="primary" data-tab="items">
       <div class="save-block">
-        {{> "systems/osric/templates/partials/gearlist-block.hbs"}}
+        {{> "systems/osric/templates/parts/gearlist-block.hbs"}}
       </div>
     </div>
 
     {{!-- Owned skillType --}}
     <div class="skillType" data-group="primary" data-tab="skillType">
       <div class="save-block">
-        {{> "systems/osric/templates/partials/skilllist-block.hbs"}}
+        {{> "systems/osric/templates/parts/skilllist-block.hbs"}}
       </div>
     </div>
 
@@ -201,7 +201,7 @@
     {{!-- Owned powerType --}}
     <div class="powerType" data-group="primary" data-tab="spells">
       <div class="save-block">
-        {{> "systems/osric/templates/partials/powerlist-block.hbs"}}
+        {{> "systems/osric/templates/parts/powerlist-block.hbs"}}
       </div>
     </div>
 

@@ -149,8 +149,11 @@
         "damage": "1d6",
         "specialAttacks": "",
         "specialDefenses": "",
-        "magicResist": {
-          "value": 0
+        "resistances": {
+          "magicResist": {
+            "value": 0
+          },
+          "magicToHit": 0
         },
         "morale": "",
         "xp" : {
@@ -263,10 +266,13 @@
 
     "armor": {
       "templates": ["itemDescription","itemDetails"],
+      "damagePoints":0,
       "protection" :{
+        "type":"",
         "ac": 10,
         "modifier": 0,
-        "encumbrance": ""
+        "bulk": "",
+        "magic": false
       }
     },
 
@@ -278,7 +284,13 @@
         "perRound": "1/1",
         "modifier": 0,
         "magicBonus": 0,
-        "magicRank": 0
+        "magicRank": 0,
+        "range": {
+          "short":"",
+          "medium":"",
+          "long":""
+        },
+        "primary": false
       },
       "damage": {
         "type": "slashing",
@@ -291,7 +303,7 @@
 
     "power": {
       "templates": ["itemDescription","action","saveCheck"],
-      "type": ["arcane","divine"],
+      "type": "",
       "level": 1,
       "school":"",
       "sphere":"",
@@ -343,13 +355,13 @@
     },
 
     "saveCheck": {
-      "type": ["paralyzation","poison","death","rod","staff","wand","petrification","polymorph","breath","spell"],
+      "type": "",
       "value": 0,
       "modifier": 0
     },
 
     "abilityCheck": {
-      "type": ["strength","dexterity","intelligence","constitution","wisdom","charisma"],
+      "type": "",
       "value": 0,
       "modifier": 0
     },

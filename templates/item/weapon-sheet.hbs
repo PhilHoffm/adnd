@@ -37,15 +37,19 @@
         {{!-- Attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
             <div>
-                <table>
-                    <tr>
-                        <th colspan="4" style="text-align:center;">ATTACK</th>
+                <table style="width:100%">
+                    <tr align="center">
+                        <th colspan="0" style="column-span:all;text-align:center;">ATTACK</th>
                     </tr>
                     <tr>
                         <th>Type</th>
                         <th>Speed</th>
                         <th>#Attacks</th>
                         <th>Modifier</th>
+                        {{#if (eq data.attack.type 'melee')}}
+                        {{else}}
+                        <th>Range</th>
+                        {{/if}}
                     </tr>
                     <tr>
                         {{!-- <td colspan="1" style="width:100;text-align:center;"> --}}
@@ -69,9 +73,20 @@
                             <input name="data.attack.modifier" type="text" value="{{data.attack.modifier}}"
                                 data-dtype="Number" />
                         </td>
+                        {{#if (eq data.attack.type 'melee')}}
+                        {{else}}
+                        <td>
+                            <input style="width:30%;" name="data.attack.range.short" type="text"
+                                value="{{data.attack.range.short}}" data-dtype="Number" />/
+                            <input style="width:30%;" name="data.attack.range.medium" type="text"
+                                value="{{data.attack.range.medium}}" data-dtype="Number" />/
+                            <input style="width:30%;" name="data.attack.range.long" type="text"
+                                value="{{data.attack.range.long}}" data-dtype="Number" />
+                        </td>
+                        {{/if}}
                     </tr>
                     <tr>
-                        <th colspan="4" style="text-align:center;">DAMAGE</th>
+                        <th style="column-span:all;text-align:center;">DAMAGE</th>
                     </tr>
 
                     <tr>
@@ -104,7 +119,7 @@
 
 
                     <tr>
-                        <th colspan="4" style="text-align:center;">MAGIC</th>
+                        <th style="column-span:all;text-align:center;">MAGIC</th>
                     </tr>
                     <tr>
                         <th>Attack Bonus</th>
