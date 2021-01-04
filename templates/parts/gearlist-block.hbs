@@ -3,15 +3,15 @@
         <li class="item flexrow item-header">
             <div class="item-image"></div>
             <div class="item-name">Name</div>
-            <div class="item-controls">
-                <a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i> Add
-                    item</a>
-            </div>
         </li>
 
         <li class="item flexrow item-header">
             <div class="item-image"></div>
             <span align="center" class="item-name">Weapons</span>
+            <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="weapon"><i
+                        class="fas fa-plus"></i>Add weapon</a>
+            </div>
         </li>
         {{#each actor.weapons as |item id|}}
         <li class="item flexrow" data-item-id="{{item._id}}">
@@ -26,6 +26,10 @@
         <li class="item flexrow item-header">
             <div class="item-image"></div>
             <span align="center" class="item-name">Armor</span>
+            <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="armor"><i class="fas fa-plus"></i>Add
+                    armor</a>
+            </div>
         </li>
         {{#each actor.armors as |item id|}}
         <li class="item flexrow" data-item-id="{{item._id}}">
@@ -40,6 +44,10 @@
         <li class="item flexrow item-header">
             <div class="item-image"></div>
             <span align="center" class="item-name">Containers</span>
+            <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="container"><i
+                        class="fas fa-plus"></i>Add bag</a>
+            </div>
         </li>
         {{#each actor.containers as |item id|}}
         <li class="item flexrow" data-item-id="{{item._id}}">
@@ -54,6 +62,10 @@
         <li class="item flexrow item-header">
             <div class="item-image"></div>
             <span align="center" class="item-name">Gear</span>
+            <div class="item-controls">
+                <a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i> Add
+                    gear</a>
+            </div>
         </li>
         {{#each actor.gear as |item id|}}
         <li class="item flexrow" data-item-id="{{item._id}}">
