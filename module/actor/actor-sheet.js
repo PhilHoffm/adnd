@@ -1,3 +1,5 @@
+import { OSRIC } from '../config.js';
+
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -105,11 +107,13 @@ export class OSRICActorSheet extends ActorSheet {
     });
 
     // Delete Inventory Item
-    html.find('.item-delete').click(ev => {
-      const li = $(ev.currentTarget).parents(".item");
-      this.actor.deleteOwnedItem(li.data("itemId"));
-      li.slideUp(200, () => this.render(false));
-    });
+    // html.find('.item-delete').click(ev => {
+    //   const li = $(ev.currentTarget).parents(".item");
+    //   this.actor.deleteOwnedItem(li.data("itemId"));
+    //   li.slideUp(200, () => this.render(false));
+    // });
+
+    html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
     // Rollable abilities.
     html.find('.rollable').click(this._onRoll.bind(this));
@@ -184,4 +188,41 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+  /**
+   * Confirm a click to delete item
+   * @param {Event} event 
+   */
+  _confirmItemDelete(event) {
+    let d = new Dialog({
+      title: game.i18n.localize('OSRIC.confirm'),
+      content: game.i18n.localize('OSRIC.areyousure'),
+      buttons: {
+       yes: {
+        icon: '<i class="fas fa-check"></i>',
+        label: game.i18n.localize('OSRIC.yes'),
+        callback: () => this._onItemDelete(event)
+       },
+       cancel: {
+        icon: '<i class="fas fa-times"></i>',
+        label: game.i18n.localize('OSRIC.cancel'),
+       }
+      },
+      default: "cancel",
+      //render: html => console.log("Register interactivity in the rendered dialog"),
+      //close: html => console.log("This always is logged no matter which option is chosen")
+     });
+     d.render(true);    
+  }
+
+  /**
+   * Handle deleting of items
+   * @param {Event} event 
+   */
+  _onItemDelete(event) {
+    const li = $(event.currentTarget).parents(".item");
+    this.actor.deleteOwnedItem(li.data("itemId"));
+    li.slideUp(200, () => this.render(false));
+  }
+
 }
+

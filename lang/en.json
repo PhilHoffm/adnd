@@ -1,5 +1,12 @@
 {
     "OSRIC": {
+        
+        "confirm": "Confirmation Required",
+        "yes":"Yes",
+        "no":"No",
+        "cancel":"Cancel",
+        "areyousure":"Are you sure you want to delete this?",
+
         "name": "OSRIC",
         "title": "OSRIC, Advanced Roleplaying System",
     
