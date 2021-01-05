@@ -34,15 +34,98 @@ export class OSRICActorSheet extends ActorSheet {
 
     data.isPC = (this.actor.data.type === "character");
 
-    //console.log("actor-sheet.js","getData","data",JSON.stringify(data));
+    // console.log("actor-sheet.js","getData","data",JSON.stringify(data));
+    // console.log("actor-sheet.js","getData","this",JSON.stringify(this));
 
     // for (let attr of Object.values(data.data.attributes)) {
     //   attr.isCheckbox = attr.dtype === "Boolean";
     // }
 
+
     for (let [key, abil] of Object.entries(data.data.abilities)){
       abil.label = game.i18n.localize(data.config.abilitiesShort[key])
       abil.labelExtended = game.i18n.localize(data.config.abilities[key])
+    }
+
+    for (let [key, abl] of Object.entries(data.data.abilities)) {
+      // console.log("key", key);
+      // console.log("abl", JSON.stringify(abl));
+      // console.log("abl.value", abl.value);
+      // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
+      switch (key) {
+        case "str":
+          abl.details = new Array(OSRIC.strengthTableMax);
+          for (let i=0; i<OSRIC.strengthTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.strengthTable[abl.value][i];  
+          }
+          abl.details[0].label = "hit";
+          abl.details[1].label = "dmg";
+          abl.details[2].label = "wal";
+          abl.details[3].label = "mpr";
+          abl.details[4].label = "odr";
+          abl.details[5].label = "bbl";
+          break;
+
+        case "dex":
+          abl.details = new Array(OSRIC.dexterityTableMax);
+          for (let i=0; i<OSRIC.dexterityTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.dexterityTable[abl.value][i];  
+          }
+          abl.details[0].label = "rea";
+          abl.details[1].label = "mis";
+          abl.details[2].label = "def";
+          break;
+        case "con":
+          abl.details = new Array(OSRIC.constitutionTableMax);
+          for (let i=0; i<OSRIC.constitutionTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.constitutionTable[abl.value][i];  
+          }
+          abl.details[0].label = "hpi";
+          abl.details[1].label = "ssh";
+          abl.details[2].label = "rrs";
+          abl.details[3].label = "psa";
+          abl.details[4].label = "reg";
+          break;
+        case "int":
+          abl.details = new Array(OSRIC.intelligenceTableMax);
+          for (let i=0; i<OSRIC.intelligenceTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.intelligenceTable[abl.value][i];  
+          }
+          abl.details[0].label = "#la";
+          abl.details[1].label = "lvl";
+          abl.details[2].label = "c2l";
+          abl.details[3].label = "max";
+          abl.details[4].label = "imm";
+          break;
+        case "wis":
+          abl.details = new Array(OSRIC.wisdomTableMax);
+          for (let i=0; i<OSRIC.wisdomTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.wisdomTable[abl.value][i];  
+          }
+          abl.details[0].label = "mda";
+          abl.details[1].label = "bsp";
+          abl.details[2].label = "csf";
+          abl.details[3].label = "imm";
+          break;
+        case "cha":
+          abl.details = new Array(OSRIC.charismaTableMax);
+          for (let i=0; i<OSRIC.charismaTableMax; i++){
+            abl.details[i] = {};
+            abl.details[i].value = OSRIC.charismaTable[abl.value][i];  
+          }
+          abl.details[0].label = "#he";
+          abl.details[1].label = "lba";
+          abl.details[2].label = "rdj";
+          break;
+
+        default:
+          break;
+      }
     }
 
     // Prepare items.

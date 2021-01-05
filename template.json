@@ -236,6 +236,9 @@
           "value": 0
         },
         "cost":""
+      },
+      "itemSound": {
+        "soundEffect":""
       }
     },
 
@@ -277,7 +280,7 @@
     },
 
     "weapon": {
-      "templates": ["itemDescription","itemDetails"],
+      "templates": ["itemDescription","itemDetails","itemSound"],
       "attack": {
         "speed": 1,
         "type": "melee",
@@ -302,7 +305,7 @@
     },
 
     "power": {
-      "templates": ["itemDescription","action","saveCheck"],
+      "templates": ["itemDescription","action","saveCheck","itemSound"],
       "type": "",
       "level": 1,
       "school":"",
@@ -322,32 +325,36 @@
       "durationText": "",
       "castingTime": 1,
       "areaOfEffect": "",
-      "savingThrow": "",
+      "savingThrow": ""
+    },
+
+    "spell": {
+      "templates": ["power"],
       "memorization": {
         "memorized": 0,
         "cast": 0
       }
+
     },
 
     "kit": {
       "templates": ["itemDescription"],
-      "skills": [],
-      "powers": [],
       "nonWeaponProfs": 0,
       "weaponProfs": 0
     },
 
     "skill": {
-      "templates": ["itemDescription"],
+      "templates": ["itemDescription","itemSound"],
       "group": "general",
       "type": "ability",
       "value": 0,
       "modifiers": [],
+      "formula":"",
       "cost": 1
     },
 
     "container": {
-      "templates": ["itemDescription","itemDetails"],
+      "templates": ["itemDescription","itemDetails","itemSound"],
       "capacity": {
         "value": 0,
         "weightreduction": 0
@@ -357,13 +364,15 @@
     "saveCheck": {
       "type": "",
       "value": 0,
-      "modifier": 0
+      "modifier": 0,
+      "formula": ""
     },
 
     "abilityCheck": {
       "type": "",
       "value": 0,
-      "modifier": 0
+      "modifier": 0,
+      "formula": ""
     },
   
     "action": {
