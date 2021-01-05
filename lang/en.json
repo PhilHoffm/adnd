@@ -129,9 +129,55 @@
             "large":"Large",
             "huge":"Huge",
             "gargantuan":"Gargantuan"
+        },
+    
+        "abilityFields": {
+            "str": {
+                "hit": "Hit Point Adjustment",
+                "dmg": "Damage Adjustment",
+                "allow" : "Weight Allowance",
+                "press": "Max Press",
+                "open": "Open Doors",
+                "bendbars": "Bend Bars/Lift Gates",
+                "encumbrance": {
+                    "light": "Light",
+                    "moderate": "Moderate",
+                    "heavy": "Heavy",
+                    "severe": "Severe",
+                    "max":"Max"
+                }
+            },
+            "dex" : {
+                "reaction": "Reaction Adjustment",
+                "missile":"Missile Adjustment",
+                "defensive": "Defensive Adjustment"
+            },
+            "int": {
+                "languages":"Number of Languages",
+                "level":"Spell Level",
+                "chance": "Chance to Learn",
+                "max": "Max # Spells/Level",
+                "imm":"Immunity"
+            },
+            "con": {
+                "hp":"Hit Points",
+                "shock":"System Shock",
+                "survival":"Resurrection Survival",
+                "poison":"Poison Save Adjustment",
+                "regen":"Regeneration"
+            },
+            "wis": {
+                "magic":"Magic Adjustment",
+                "bonus":"Spell Bonuses",
+                "failure":"Spell Failure",
+                "imm":"Imminity"
+            },
+            "cha": {
+                "max":"Max Henchmen",
+                "loyalty":"Loyalty Base",
+                "reaction":"Reaction Adjustment"
+            }
         }
-    
-    
     },
     
 

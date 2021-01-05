@@ -47,6 +47,26 @@ export class OSRICActorSheet extends ActorSheet {
       abil.labelExtended = game.i18n.localize(data.config.abilities[key])
     }
 
+    this._buildAbilityFields(data);
+
+    // Prepare items.
+    if (data.isPC) {
+      this._prepareCharacterItems(data);
+    } else {
+      // TODO NPC specific prepare...
+      this._prepareCharacterItems(data);
+    }
+
+
+    return data;
+  }
+
+
+  /**
+   * 
+   * @param {*} data 
+   */
+  _buildAbilityFields(data) {
     for (let [key, abl] of Object.entries(data.data.abilities)) {
       // console.log("key", key);
       // console.log("abl", JSON.stringify(abl));
@@ -73,9 +93,9 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.dexterityTable[abl.value][i];  
           }
-          abl.details[0].label = "rea";
-          abl.details[1].label = "mis";
-          abl.details[2].label = "def";
+          abl.details[0].label = OSRIC.dexterityTable[0][0];
+          abl.details[1].label = OSRIC.dexterityTable[0][1];
+          abl.details[2].label = OSRIC.dexterityTable[0][2];
           break;
         case "con":
           abl.details = new Array(OSRIC.constitutionTableMax);
@@ -83,11 +103,11 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.constitutionTable[abl.value][i];  
           }
-          abl.details[0].label = "hpi";
-          abl.details[1].label = "ssh";
-          abl.details[2].label = "rrs";
-          abl.details[3].label = "psa";
-          abl.details[4].label = "reg";
+          abl.details[0].label = OSRIC.constitutionTable[0][0];
+          abl.details[1].label = OSRIC.constitutionTable[0][1];
+          abl.details[2].label = OSRIC.constitutionTable[0][2];
+          abl.details[3].label = OSRIC.constitutionTable[0][3];
+          abl.details[4].label = OSRIC.constitutionTable[0][4];
           break;
         case "int":
           abl.details = new Array(OSRIC.intelligenceTableMax);
@@ -95,11 +115,11 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.intelligenceTable[abl.value][i];  
           }
-          abl.details[0].label = "#la";
-          abl.details[1].label = "lvl";
-          abl.details[2].label = "c2l";
-          abl.details[3].label = "max";
-          abl.details[4].label = "imm";
+          abl.details[0].label = OSRIC.intelligenceTable[0][0];
+          abl.details[1].label = OSRIC.intelligenceTable[0][1];
+          abl.details[2].label = OSRIC.intelligenceTable[0][2];
+          abl.details[3].label = OSRIC.intelligenceTable[0][3];
+          abl.details[4].label = OSRIC.intelligenceTable[0][4];
           break;
         case "wis":
           abl.details = new Array(OSRIC.wisdomTableMax);
@@ -107,10 +127,10 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.wisdomTable[abl.value][i];  
           }
-          abl.details[0].label = "mda";
-          abl.details[1].label = "bsp";
-          abl.details[2].label = "csf";
-          abl.details[3].label = "imm";
+          abl.details[0].label = OSRIC.wisdomTable[0][0];
+          abl.details[1].label = OSRIC.wisdomTable[0][1];
+          abl.details[2].label = OSRIC.wisdomTable[0][2];
+          abl.details[3].label = OSRIC.wisdomTable[0][3];
           break;
         case "cha":
           abl.details = new Array(OSRIC.charismaTableMax);
@@ -118,26 +138,15 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.charismaTable[abl.value][i];  
           }
-          abl.details[0].label = "#he";
-          abl.details[1].label = "lba";
-          abl.details[2].label = "rdj";
+          abl.details[0].label = OSRIC.charismaTable[0][0];
+          abl.details[1].label = OSRIC.charismaTable[0][1];
+          abl.details[2].label = OSRIC.charismaTable[0][2];
           break;
 
         default:
           break;
       }
     }
-
-    // Prepare items.
-    if (data.isPC) {
-      this._prepareCharacterItems(data);
-    } else {
-      // TODO NPC specific prepare...
-      this._prepareCharacterItems(data);
-    }
-
-
-    return data;
   }
 
 /**

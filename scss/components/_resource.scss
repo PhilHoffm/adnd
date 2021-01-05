@@ -2,3 +2,16 @@
   font-weight: bold;
   //text-transform: uppercase;
 }
+
+.resource-numberfield {
+  width: 30px;
+  padding: 2px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #a7a6a6;
+}
+tr:nth-child(odd) {
+  background-color: #e7e7e7;
+}

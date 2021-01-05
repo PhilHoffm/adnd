@@ -1,5 +1,5 @@
 <section>
-    <table style="width:40%;align-content:right;float:right;">
+    <table style="width:20%;align-content:right;float:right;">
         <caption>{{ localize "OSRIC.saves" }}</caption>
         {{#each data.saves as |save key|}}
         <tr>
@@ -8,7 +8,9 @@
                     data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
             </th>
             <td>
-                <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
+                <div class="resource-numberfield">
+                    <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
+                </div>
             </td>
         </tr>
         {{/each}}

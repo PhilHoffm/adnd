@@ -1,5 +1,5 @@
 <section>
-    <table style="width:60%;;align-content:left;float:left;">
+    <table style="width:79%;;align-content:left;float:left;">
         {{!-- {{log "CONFIG-=>" this.config.strengthTable}} --}}
         {{!-- {{log "VALUE=>" config.strengthTable[data.abilities.str.value]}} --}}
         <caption>{{ localize "OSRIC.abilities" }}</caption>
@@ -10,13 +10,18 @@
                     data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
             </th>
             <td>
-                <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+                <div class="resource-numberfield">
+                    <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}"
+                        data-dtype="Number" />
+                </div>
             </td>
-            {{#each ability.details}}
-            <td>
-                <label data-value={{value}} data-label="{{label}}">{{label}} {{value}}</label>
-            </td>
-            {{/each}}
+            <div class="ability-field">
+                {{#each ability.details}}
+                <td style="font-size:0.75em;padding: 2px;">
+                    <label data-value={{value}} data-label="{{localize label}}">{{localize label}} {{value}}</label>
+                </td>
+                {{/each}}
+            </div>
         </tr>
         {{/each}}
     </table>

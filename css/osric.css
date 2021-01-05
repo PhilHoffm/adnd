@@ -84,7 +84,7 @@ html * {
   -ms-flex-align: center;
   align-items: center;
   text-align: center;
-  padding: 5px;
+  padding: 2px;
   border: 1px solid #999;
 }
 
@@ -125,8 +125,8 @@ html * {
 
 .osric .sheet-header {
   -webkit-box-flex: 0;
-  -ms-flex: 0 0 40px;
-  flex: 0 0 40px;
+  -ms-flex: 0 0 37px;
+  flex: 0 0 37px;
   overflow: hidden;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -140,7 +140,7 @@ html * {
   -webkit-box-pack: start;
   -ms-flex-pack: start;
   justify-content: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 2px;
 }
 
 .osric .sheet-header .profile-img {
@@ -158,9 +158,9 @@ html * {
 }
 
 .osric .sheet-header h1.charname {
-  height: 50px;
+  height: 30px;
   padding: 0px;
-  margin: 5px 0;
+  margin: 1px 0;
   border-bottom: 0;
 }
 
@@ -187,7 +187,7 @@ html * {
 }
 
 .osric .tox .tox-edit-area {
-  padding: 0 8px;
+  padding: 0 4px;
 }
 
 .osric .selector {
@@ -196,6 +196,20 @@ html * {
 
 .osric .resource-label {
   font-weight: bold;
+}
+
+.osric .resource-numberfield {
+  width: 30px;
+  padding: 2px;
+  text-align: center;
+}
+
+.osric tr:nth-child(even) {
+  background-color: #a7a6a6;
+}
+
+.osric tr:nth-child(odd) {
+  background-color: #e7e7e7;
 }
 
 .osric .tabs {
@@ -216,9 +230,6 @@ html * {
 
 .osric .tabs .actor {
   height: 20px;
-  border-top: 1px solid #AAA;
-  border-bottom: 1px solid #AAA;
-  line-height: 20px;
   font-weight: bold;
 }
 
