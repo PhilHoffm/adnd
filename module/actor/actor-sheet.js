@@ -59,12 +59,12 @@ export class OSRICActorSheet extends ActorSheet {
             abl.details[i] = {};
             abl.details[i].value = OSRIC.strengthTable[abl.value][i];  
           }
-          abl.details[0].label = "hit";
-          abl.details[1].label = "dmg";
-          abl.details[2].label = "wal";
-          abl.details[3].label = "mpr";
-          abl.details[4].label = "odr";
-          abl.details[5].label = "bbl";
+          abl.details[0].label = OSRIC.strengthTable[0][0];
+          abl.details[1].label = OSRIC.strengthTable[0][1];
+          abl.details[2].label = OSRIC.strengthTable[0][2];
+          abl.details[3].label = OSRIC.strengthTable[0][3];
+          abl.details[4].label = OSRIC.strengthTable[0][4];
+          abl.details[5].label = OSRIC.strengthTable[0][5];
           break;
 
         case "dex":

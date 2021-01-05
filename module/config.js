@@ -70,6 +70,7 @@ OSRIC.sizeTypes = {
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 OSRIC.strengthTableMax = 6; // do this for now
 OSRIC.strengthTable = {
+  0:  ["hit adj","dam adj","weight allowance","max press","open door","bend bars","light enc","moderate enc","heavy enc","severe enc","max enc"],
   1:  [-5,-4,1,3,"1(0)",0 ,2,3,4,5,7],
   2:  [-3,-2,1,5,"1(0)",0 ,2,3,4,5,7],
   3:  [-3,-1,5,10,"2(0)",0 ,2,3,4,5,7],
