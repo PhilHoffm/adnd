@@ -16,9 +16,22 @@
                 </div>
             </td>
             <div class="ability-field">
-                {{#each ability.details}}
+                {{#each ability.fields as | field fkey|}}
                 <td style="font-size:0.75em;padding: 2px;">
-                    <label data-value={{value}} data-label="{{localize label}}">{{localize label}} {{value}}</label>
+                    <table>
+                        <tr>
+                            <th>
+                                <label data-value={{field.value}}>{{localize
+                                    field.label}}</label>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="font-size:1.3em;text-align: center;">
+                                <label data-value="{{field.value}}"
+                                    data-label="{{localize field.label}}">{{field.value}}</label>
+                            </td>
+                        </tr>
+                    </table>
                 </td>
                 {{/each}}
             </div>

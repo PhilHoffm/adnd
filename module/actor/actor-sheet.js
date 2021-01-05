@@ -74,73 +74,140 @@ export class OSRICActorSheet extends ActorSheet {
       // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
       switch (key) {
         case "str":
-          abl.details = new Array(OSRIC.strengthTableMax);
-          for (let i=0; i<OSRIC.strengthTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.strengthTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.strengthTable[0][0];
-          abl.details[1].label = OSRIC.strengthTable[0][1];
-          abl.details[2].label = OSRIC.strengthTable[0][2];
-          abl.details[3].label = OSRIC.strengthTable[0][3];
-          abl.details[4].label = OSRIC.strengthTable[0][4];
-          abl.details[5].label = OSRIC.strengthTable[0][5];
+          abl.fields = {
+            hit: {
+              value :  OSRIC.strengthTable[abl.value][0],
+              label :  OSRIC.strengthTable[0][0]
+            },
+            dmg: {
+              value :  OSRIC.strengthTable[abl.value][1],
+              label :  OSRIC.strengthTable[0][1]
+            }
+            ,
+            allow: {
+              value :  OSRIC.strengthTable[abl.value][2],
+              label :  OSRIC.strengthTable[0][2]
+            }
+            ,
+            press: {
+              value :  OSRIC.strengthTable[abl.value][3],
+              label :  OSRIC.strengthTable[0][3]
+            }
+            ,
+            open: {
+              value :  OSRIC.strengthTable[abl.value][4],
+              label :  OSRIC.strengthTable[0][4]
+            },
+            bendbars: {
+              value :  OSRIC.strengthTable[abl.value][5],
+              label :  OSRIC.strengthTable[0][5]
+            }            
+          };
           break;
 
         case "dex":
-          abl.details = new Array(OSRIC.dexterityTableMax);
-          for (let i=0; i<OSRIC.dexterityTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.dexterityTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.dexterityTable[0][0];
-          abl.details[1].label = OSRIC.dexterityTable[0][1];
-          abl.details[2].label = OSRIC.dexterityTable[0][2];
+          abl.fields = {
+            reaction: {
+              value :  OSRIC.dexterityTable[abl.value][0],
+              label :  OSRIC.dexterityTable[0][0]
+            },
+            missile: {
+              value :  OSRIC.dexterityTable[abl.value][1],
+              label :  OSRIC.dexterityTable[0][1]
+            },
+            defensive: {
+              value :  OSRIC.dexterityTable[abl.value][2],
+              label :  OSRIC.dexterityTable[0][2]
+            }
+          };
           break;
+
         case "con":
-          abl.details = new Array(OSRIC.constitutionTableMax);
-          for (let i=0; i<OSRIC.constitutionTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.constitutionTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.constitutionTable[0][0];
-          abl.details[1].label = OSRIC.constitutionTable[0][1];
-          abl.details[2].label = OSRIC.constitutionTable[0][2];
-          abl.details[3].label = OSRIC.constitutionTable[0][3];
-          abl.details[4].label = OSRIC.constitutionTable[0][4];
+          abl.fields = {
+            hp: {
+              value :  OSRIC.constitutionTable[abl.value][0],
+              label :  OSRIC.constitutionTable[0][0]
+            },
+            shock: {
+              value :  OSRIC.constitutionTable[abl.value][1],
+              label :  OSRIC.constitutionTable[0][1]
+            },
+            survival: {
+              value :  OSRIC.constitutionTable[abl.value][2],
+              label :  OSRIC.constitutionTable[0][2]
+            },
+            poison: {
+              value :  OSRIC.constitutionTable[abl.value][3],
+              label :  OSRIC.constitutionTable[0][3]
+            },
+            regen: {
+              value :  OSRIC.constitutionTable[abl.value][4],
+              label :  OSRIC.constitutionTable[0][4]
+            }            
+          };
           break;
+
         case "int":
-          abl.details = new Array(OSRIC.intelligenceTableMax);
-          for (let i=0; i<OSRIC.intelligenceTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.intelligenceTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.intelligenceTable[0][0];
-          abl.details[1].label = OSRIC.intelligenceTable[0][1];
-          abl.details[2].label = OSRIC.intelligenceTable[0][2];
-          abl.details[3].label = OSRIC.intelligenceTable[0][3];
-          abl.details[4].label = OSRIC.intelligenceTable[0][4];
+          abl.fields = {
+            languages: {
+              value :  OSRIC.intelligenceTable[abl.value][0],
+              label :  OSRIC.intelligenceTable[0][0]
+            },
+            level: {
+              value :  OSRIC.intelligenceTable[abl.value][1],
+              label :  OSRIC.intelligenceTable[0][1]
+            },
+            chance: {
+              value :  OSRIC.intelligenceTable[abl.value][2],
+              label :  OSRIC.intelligenceTable[0][2]
+            },
+            max: {
+              value :  OSRIC.intelligenceTable[abl.value][3],
+              label :  OSRIC.intelligenceTable[0][3]
+            },
+            imm: {
+              value :  OSRIC.intelligenceTable[abl.value][4],
+              label :  OSRIC.intelligenceTable[0][4]
+            }            
+          };
           break;
+
         case "wis":
-          abl.details = new Array(OSRIC.wisdomTableMax);
-          for (let i=0; i<OSRIC.wisdomTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.wisdomTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.wisdomTable[0][0];
-          abl.details[1].label = OSRIC.wisdomTable[0][1];
-          abl.details[2].label = OSRIC.wisdomTable[0][2];
-          abl.details[3].label = OSRIC.wisdomTable[0][3];
+          abl.fields = {
+            magic: {
+              value :  OSRIC.wisdomTable[abl.value][0],
+              label :  OSRIC.wisdomTable[0][0]
+            },
+            bonus: {
+              value :  OSRIC.wisdomTable[abl.value][1],
+              label :  OSRIC.wisdomTable[0][1]
+            },
+            failure: {
+              value :  OSRIC.wisdomTable[abl.value][2],
+              label :  OSRIC.wisdomTable[0][2]
+            },
+            imm: {
+              value :  OSRIC.wisdomTable[abl.value][3],
+              label :  OSRIC.wisdomTable[0][3]
+            }          
+          };          
           break;
+
         case "cha":
-          abl.details = new Array(OSRIC.charismaTableMax);
-          for (let i=0; i<OSRIC.charismaTableMax; i++){
-            abl.details[i] = {};
-            abl.details[i].value = OSRIC.charismaTable[abl.value][i];  
-          }
-          abl.details[0].label = OSRIC.charismaTable[0][0];
-          abl.details[1].label = OSRIC.charismaTable[0][1];
-          abl.details[2].label = OSRIC.charismaTable[0][2];
+          abl.fields = {
+            max: {
+              value :  OSRIC.charismaTable[abl.value][0],
+              label :  OSRIC.charismaTable[0][0]
+            },
+            loyalty: {
+              value :  OSRIC.charismaTable[abl.value][1],
+              label :  OSRIC.charismaTable[0][1]
+            },
+            reaction: {
+              value :  OSRIC.charismaTable[abl.value][2],
+              label :  OSRIC.charismaTable[0][2]
+            }            
+          };
           break;
 
         default:
@@ -148,6 +215,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
   }
+
 
 /**
  * Organize and classify Items for Character sheets.
