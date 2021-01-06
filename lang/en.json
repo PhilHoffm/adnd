@@ -107,7 +107,7 @@
         },
         "save":"Save",
         "saves":"Saves",
-        "saveType": {
+        "saveTypes": {
             "paralyzation": "Paralyzation",
             "poison":"Poison",
             "death":"Death",
@@ -117,7 +117,10 @@
             "petrification":"Petrification",
             "polmorph":"Polymorph",
             "breath":"Breath",
-            "spell":"Spell"
+            "spell":"Spell",
+            "ppd":"Paralyzation, Poison, Death",
+            "rsw":"Rod, Staff, Wand",
+            "pp":"Petrification, Polymorph"
         },
 
         "size":"Size",
@@ -133,8 +136,8 @@
     
         "abilityFields": {
             "str": {
-                "hit": "Hit Point Adjustment",
-                "dmg": "Damage Adjustment",
+                "hit": "Hit Adj",
+                "dmg": "Damage Adj",
                 "allow" : "Weight Allowance",
                 "press": "Max Press",
                 "open": "Open Doors",
@@ -148,26 +151,26 @@
                 }
             },
             "dex" : {
-                "reaction": "Reaction Adjustment",
-                "missile":"Missile Adjustment",
-                "defensive": "Defensive Adjustment"
+                "reaction": "Reaction Adj",
+                "missile":"Missile Adj",
+                "defensive": "Def. Adj"
             },
             "int": {
-                "languages":"Number of Languages",
+                "languages":"# Languages",
                 "level":"Spell Level",
                 "chance": "Chance to Learn",
-                "max": "Max # Spells/Level",
+                "max": "Max Spells/Level",
                 "imm":"Immunity"
             },
             "con": {
                 "hp":"Hit Points",
                 "shock":"System Shock",
                 "survival":"Resurrection Survival",
-                "poison":"Poison Save Adjustment",
+                "poison":"Poison Adj",
                 "regen":"Regeneration"
             },
             "wis": {
-                "magic":"Magic Adjustment",
+                "magic":"Magic Adj",
                 "bonus":"Spell Bonuses",
                 "failure":"Spell Failure",
                 "imm":"Imminity"
@@ -175,7 +178,7 @@
             "cha": {
                 "max":"Max Henchmen",
                 "loyalty":"Loyalty Base",
-                "reaction":"Reaction Adjustment"
+                "reaction":"Reaction Adj"
             }
         }
     },

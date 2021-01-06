@@ -49,6 +49,10 @@ export class OSRICActorSheet extends ActorSheet {
 
     this._buildAbilityFields(data);
 
+    for (let [key, sav] of Object.entries(data.data.saves)){
+      sav.label = game.i18n.localize(data.config.saves[key])
+    }
+
     // Prepare items.
     if (data.isPC) {
       this._prepareCharacterItems(data);

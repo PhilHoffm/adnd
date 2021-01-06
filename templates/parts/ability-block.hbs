@@ -1,21 +1,21 @@
 <section>
-    <table style="width:79%;;align-content:left;float:left;">
-        {{!-- {{log "CONFIG-=>" this.config.strengthTable}} --}}
-        {{!-- {{log "VALUE=>" config.strengthTable[data.abilities.str.value]}} --}}
-        <caption>{{ localize "OSRIC.abilities" }}</caption>
-        {{#each data.abilities as |ability key|}}
-        <tr>
-            <th>
-                <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20"
-                    data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
-            </th>
-            <td>
-                <div class="resource-numberfield">
-                    <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}"
-                        data-dtype="Number" />
-                </div>
-            </td>
-            <div class="ability-field">
+    <div class="row-stripe-soft">
+        <table style="width:79%;;align-content:left;float:left;">
+            {{!-- {{log "CONFIG-=>" this.config.strengthTable}} --}}
+            {{!-- {{log "VALUE=>" config.strengthTable[data.abilities.str.value]}} --}}
+            <caption>{{ localize "OSRIC.abilities" }}</caption>
+            {{#each data.abilities as |ability key|}}
+            <tr>
+                <th>
+                    <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20"
+                        data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                </th>
+                <td>
+                    <div class="resource-numberfield">
+                        <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}"
+                            data-dtype="Number" />
+                    </div>
+                </td>
                 {{#each ability.fields as | field fkey|}}
                 <td style="font-size:0.75em;padding: 2px;">
                     <table>
@@ -31,11 +31,13 @@
                                     data-label="{{localize field.label}}">{{field.value}}</label>
                             </td>
                         </tr>
+
                     </table>
                 </td>
                 {{/each}}
-            </div>
-        </tr>
-        {{/each}}
-    </table>
+            </tr>
+            {{/each}}
+        </table>
+    </div>
+
 </section>

@@ -5,13 +5,28 @@
 
 .resource-numberfield {
   width: 30px;
-  padding: 2px;
+  padding: 0px;
   text-align: center;
+  background-color: #fafafa;
 }
 
-tr:nth-child(even) {
-  background-color: #a7a6a6;
+.row-stripe tr{
+  background-color: #ffffff;
 }
-tr:nth-child(odd) {
+.row-stripe tr:nth-child(even) {
+  background-color: #8b8b8b;
+}
+.row-stripe tr:nth-child(odd) {
   background-color: #e7e7e7;
 }
+
+.row-stripe-soft tr{
+  background-color: #fafafa;
+}
+.row-stripe-soft tr:nth-child(even) {
+  background-color: #b5b6b5;
+}
+.row-stripe-soft tr:nth-child(odd) {
+  background-color: #e7e7e7;
+}
+

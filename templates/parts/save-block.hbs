@@ -1,18 +1,20 @@
 <section>
-    <table style="width:20%;align-content:right;float:right;">
-        <caption>{{ localize "OSRIC.saves" }}</caption>
-        {{#each data.saves as |save key|}}
-        <tr>
-            <th>
-                <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20"
-                    data-target="{{save.value}}" data-label="{{key}}">{{key}}</label>
-            </th>
-            <td>
-                <div class="resource-numberfield">
-                    <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
-                </div>
-            </td>
-        </tr>
-        {{/each}}
-    </table>
+    <div class="row-stripe-soft">
+        <table style="width:20%;align-content:right;float:right;">
+            <caption>{{ localize "OSRIC.saves" }}</caption>
+            {{#each data.saves as |save key|}}
+            <tr>
+                <th>
+                    <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20"
+                        data-target="{{save.value}}" data-label="{{save.label}}">{{save.label}}</label>
+                </th>
+                <td>
+                    <div class="resource-numberfield">
+                        <input type="text" name="data.saves.{{key}}.value" value="{{save.value}}" data-dtype="Number" />
+                    </div>
+                </td>
+            </tr>
+            {{/each}}
+        </table>
+    </div>
 </section>

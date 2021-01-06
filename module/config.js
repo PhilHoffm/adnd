@@ -26,7 +26,10 @@ OSRIC.saves = {
     "petrification":"OSRIC.saveTypes.petrification",
     "polmorph":     "OSRIC.saveTypes.polymorph",
     "breath":       "OSRIC.saveTypes.breath",
-    "spell":        "OSRIC.saveTypes.spell"
+    "spell":        "OSRIC.saveTypes.spell",
+    "ppd":          "OSRIC.saveTypes.ppd",
+    "rsw":          "OSRIC.saveTypes.rsw",
+    "pp":           "OSRIC.saveTypes.pp"    
 },
 
 OSRIC.ArmorClass =      "OSRIC.ArmorClass";

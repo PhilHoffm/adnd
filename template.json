@@ -56,28 +56,13 @@
 
 
         "saves": {
-          "paralyzation": {
+          "ppd": {
             "value":20
           },
-          "poison": {
+          "rsw": {
             "value":20
           },
-          "death": {
-            "value":20
-          },
-          "rod": {
-            "value":20
-          },
-          "staff": {
-            "value":20
-          },
-          "wand": {
-            "value":20
-          },
-          "petrification": {
-            "value":20
-          },
-          "polmorph": {
+          "pp": {
             "value":20
           },
           "breath": {

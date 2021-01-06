@@ -200,15 +200,32 @@ html * {
 
 .osric .resource-numberfield {
   width: 30px;
-  padding: 2px;
+  padding: 0px;
   text-align: center;
+  background-color: #fafafa;
 }
 
-.osric tr:nth-child(even) {
-  background-color: #a7a6a6;
+.osric .row-stripe tr {
+  background-color: #ffffff;
 }
 
-.osric tr:nth-child(odd) {
+.osric .row-stripe tr:nth-child(even) {
+  background-color: #8b8b8b;
+}
+
+.osric .row-stripe tr:nth-child(odd) {
+  background-color: #e7e7e7;
+}
+
+.osric .row-stripe-soft tr {
+  background-color: #fafafa;
+}
+
+.osric .row-stripe-soft tr:nth-child(even) {
+  background-color: #b5b6b5;
+}
+
+.osric .row-stripe-soft tr:nth-child(odd) {
   background-color: #e7e7e7;
 }
 
