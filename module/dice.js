@@ -56,12 +56,12 @@ export function rollSave(event) {
 
 /**
  * 
- * @param {Actor or Item} source 
- * @param {*} data 
- * @param {Flavor label for roll} sLabel 
- * @param {Dice formula} sFormula 
- * @param {Target of roll} nTarget 
- * @param {Target is ascending?} bAscendingCheck 
+ * @param {Object} source   Actor or Item
+ * @param {Object} data     Data path of modifiers
+ * @param {String} sLabel   Flavor label for roll
+ * @param {String} sFormula  Dice formula
+ * @param {Number} nTarget   Target of roll
+ * @param {Boolean} bAscendingCheck  Target is ascending?
  */
 export function osricRoll(source=null,data=null, sLabel="Rolling ", sFormula="d20", nTarget=20, bAscendingCheck=true) {
     

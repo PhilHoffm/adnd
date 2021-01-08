@@ -12,7 +12,7 @@ import { OSRICItemSheet } from "./item/item-sheet.js";
 
 // Import Helpers
 // import * as chat from "./chat.js";
-// import * as dice from "./dice.js";
+import * as dice from "./dice.js";
 
 Hooks.once('init', async function() {
 
@@ -22,7 +22,7 @@ Hooks.once('init', async function() {
     OSRICActor,
     OSRICItem,
     config: OSRIC,
-//    dice: dice,
+    dice: dice,
 //    chat: chat,
     rollItemMacro
   };
