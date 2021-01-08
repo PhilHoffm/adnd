@@ -3,7 +3,7 @@
  * 
  * @param {*} event 
  */
-export async function rollAbility(event) {
+export function rollAbility(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -63,7 +63,7 @@ export function rollSave(event) {
  * @param {Number} nTarget   Target of roll
  * @param {Boolean} bAscendingCheck  Target is ascending?
  */
-export function osricRoll(source=null,data=null, sLabel="Rolling ", sFormula="d20", nTarget=20, bAscendingCheck=true) {
+async function osricRoll(source=null,data=null, sLabel="Rolling ", sFormula="d20", nTarget=20, bAscendingCheck=true) {
     
     // console.log("dice.js","osricRoll","source",JSON.stringify(source));
     // console.log("dice.js","osricRoll","data",JSON.stringify(data));
