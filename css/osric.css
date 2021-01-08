@@ -178,8 +178,12 @@ html * {
 
 .osric .sheet-body,
 .osric .sheet-body .tab,
-.osric .sheet-body .tab .editor {
+.osric .sheet-body .tab {
   height: 100%;
+}
+
+.osric .editor .editor-content {
+  min-height: 400px;
 }
 
 .osric .tox .tox-editor-container {

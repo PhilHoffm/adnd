@@ -40,8 +40,12 @@
 
 .sheet-body,
 .sheet-body .tab,
-.sheet-body .tab .editor {
+.sheet-body .tab {
   height: 100%;
+}
+
+.editor .editor-content {
+  min-height: 400px;
 }
 
 .tox {
