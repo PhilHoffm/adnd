@@ -1,11 +1,11 @@
 <section>
     <div class="row-stripe-soft">
-        <table style="width:20%;align-content:right;float:right;">
+        <table style="width:20%;align-content:right">
             <caption>{{ localize "OSRIC.saves" }}</caption>
             {{#each data.saves as |save key|}}
-            <tr>
+            <tr aria-colspan="0">
                 <th>
-                    <label for="data.saves.{{key}}.value" class="resource-label rollable" data-roll="d20"
+                    <label for="data.saves.{{key}}.value" class="resource-label save-check rollable" data-roll="d20"
                         data-target="{{save.value}}" data-label="{{save.label}}">{{save.label}}</label>
                 </th>
                 <td>

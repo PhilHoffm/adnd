@@ -138,10 +138,10 @@
             "str": {
                 "hit": "Hit Adj",
                 "dmg": "Damage Adj",
-                "allow" : "Weight Allowance",
+                "allow" : "Carry",
                 "press": "Max Press",
                 "open": "Open Doors",
-                "bendbars": "Bend Bars/Lift Gates",
+                "bendbars": "Bend Bars",
                 "encumbrance": {
                     "light": "Light",
                     "moderate": "Moderate",
@@ -158,14 +158,14 @@
             "int": {
                 "languages":"# Languages",
                 "level":"Spell Level",
-                "chance": "Chance to Learn",
-                "max": "Max Spells/Level",
+                "chance": "Learn Chance",
+                "max": "Max Spells",
                 "imm":"Immunity"
             },
             "con": {
                 "hp":"Hit Points",
                 "shock":"System Shock",
-                "survival":"Resurrection Survival",
+                "survival":"Res. Survival",
                 "poison":"Poison Adj",
                 "regen":"Regeneration"
             },

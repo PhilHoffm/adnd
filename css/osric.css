@@ -199,34 +199,11 @@ html * {
 }
 
 .osric .resource-numberfield {
+  font-size: 1.4em;
   width: 30px;
   padding: 0px;
   text-align: center;
   background-color: #fafafa;
-}
-
-.osric .row-stripe tr {
-  background-color: #ffffff;
-}
-
-.osric .row-stripe tr:nth-child(even) {
-  background-color: #8b8b8b;
-}
-
-.osric .row-stripe tr:nth-child(odd) {
-  background-color: #e7e7e7;
-}
-
-.osric .row-stripe-soft tr {
-  background-color: #fafafa;
-}
-
-.osric .row-stripe-soft tr:nth-child(even) {
-  background-color: #b5b6b5;
-}
-
-.osric .row-stripe-soft tr:nth-child(odd) {
-  background-color: #e7e7e7;
 }
 
 .osric .tabs {
@@ -300,7 +277,24 @@ html * {
   text-transform: uppercase;
 }
 
+.osric .npc-sheet {
+  background: white;
+  padding: 0px;
+  margin: 0px;
+}
+
+.osric .npc-th {
+  text-align: left;
+  color: #4169e1;
+  font-weight: bold;
+}
+
 .osric .character-label {
   font-weight: bold;
   text-transform: uppercase;
+}
+
+.osric table, .osric tr, .osric th, .osric td {
+  padding: 1px;
+  text-align: center;
 }

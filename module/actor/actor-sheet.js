@@ -1,4 +1,5 @@
 import { OSRIC } from '../config.js';
+import * as dice from "../dice.js";
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -280,7 +281,11 @@ export class OSRICActorSheet extends ActorSheet {
     html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
     // Rollable abilities.
-    html.find('.rollable').click(this._onRoll.bind(this));
+    html.find('.ability-check').click(dice.rollAbility.bind(this));
+    html.find('.save-check').click(dice.rollSave.bind(this));
+    //html.find('.rollable .skill').click(dice.rollSave.bind(this));
+    //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
+    //html.find('.rollable').click(this._onRoll.bind(this));
 
     // Drag events for macros.
     if (this.actor.owner) {

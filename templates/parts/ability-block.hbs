@@ -1,14 +1,15 @@
 <section>
     <div class="row-stripe-soft">
-        <table style="width:79%;;align-content:left;float:left;">
+        <table style="width:79%;;align-content:left;">
             {{!-- {{log "CONFIG-=>" this.config.strengthTable}} --}}
             {{!-- {{log "VALUE=>" config.strengthTable[data.abilities.str.value]}} --}}
             <caption>{{ localize "OSRIC.abilities" }}</caption>
             {{#each data.abilities as |ability key|}}
             <tr>
                 <th>
-                    <label for="data.abilities.{{key}}.value" class="resource-label rollable" data-roll="d20"
-                        data-target="{{ability.value}}" data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                    <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check"
+                        data-roll="d20" data-target="{{ability.value}}"
+                        data-label="{{ability.labelExtended}}">{{ability.label}}</label>
                 </th>
                 <td>
                     <div class="resource-numberfield">
@@ -17,10 +18,10 @@
                     </div>
                 </td>
                 {{#each ability.fields as | field fkey|}}
-                <td style="font-size:0.75em;padding: 2px;">
+                <td style="font-size:0.78em;padding: 0px;">
                     <table>
                         <tr>
-                            <th>
+                            <th style="">
                                 <label data-value={{field.value}}>{{localize
                                     field.label}}</label>
                             </th>
@@ -31,10 +32,22 @@
                                     data-label="{{localize field.label}}">{{field.value}}</label>
                             </td>
                         </tr>
-
                     </table>
                 </td>
                 {{/each}}
+                {{#if (eq key "str")}}
+                {{else}}
+                {{!-- <td rowspan="0">
+                    <table>
+                        <tr>
+                            <th rowspan="0"><label></label></th>
+                        </tr>
+                        <tr>
+                            <td rowspan="0"><label></label></td>
+                        </tr>
+                    </table>
+                </td> --}}
+                {{/if}}
             </tr>
             {{/each}}
         </table>
