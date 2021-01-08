@@ -1,15 +1,13 @@
 <form class="{{cssClass}} flexcol" autocomplete="off">
   {{!-- Sheet Header --}}
   <header class="sheet-header">
-    {{!-- <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100"
-      width="100" /> --}}
     <div class="header-fields">
       <table>
         <tr>
           <th>
             <label for="name" class="resource-label">{{ localize "OSRIC.CharacterName" }}</label>
           </th>
-          <td colspan="5">
+          <td>
             <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
           </td>
         </tr>
@@ -33,7 +31,7 @@
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
       <div class="main" data-group="primary" data-tab="main">
-        <table>
+        <table style="width:80%;float:left;">
           <tr>
             <th>
               <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
@@ -80,17 +78,28 @@
             <th>
               <label class="resource-label">{{ localize "OSRIC.deity" }}</label>
             </th>
-            <td colspan="3">
+            <td colspan="5">
               <input name="deity" type="text" value="{{actor.deity}}" placeholder="" />
             </td>
+          </tr>
+          <tr>
             <th>
               <label class="resource-label">{{ localize "OSRIC.origin" }}</label>
             </th>
-            <td>
+            <td colspan="5">
               <input name="origin" type="text" value="{{actor.origin}}" placeholder="" />
             </td>
           </tr>
         </table>
+
+        <table style="float:right;align-content:right;width:20%">
+          <td>
+            <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100"
+              width="100" />
+
+          </td>
+        </table>
+
 
         <table>
           <caption>{{ localize "OSRIC.combatname" }}</caption>
@@ -152,20 +161,6 @@
             <input type="text" name="sex" value="{{actor.sex}}" placeholder="" />
           </td>
           <th>
-            <label class="resource-label">{{ localize "OSRIC.height" }}</label>
-          </th>
-          <td>
-            <input type="text" name="height" value="{{actor.height}}" placeholder="" />
-          </td>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.weight" }}</label>
-          </th>
-          <td>
-            <input type="text" name="weight" value="{{actor.weight}}" placeholder="" />
-          </td>
-        </tr>
-        <tr>
-          <th>
             <label for="actor.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
           </th>
           <td>
@@ -176,6 +171,19 @@
               {{/each}}
               {{/select}}
             </select>
+          </td>
+        <tr>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.height" }}</label>
+          </th>
+          <td>
+            <input type="text" name="height" value="{{actor.height}}" placeholder="" />
+          </td>
+          <th>
+            <label class="resource-label">{{ localize "OSRIC.weight" }}</label>
+          </th>
+          <td>
+            <input type="text" name="weight" value="{{actor.weight}}" placeholder="" />
           </td>
         </tr>
       </table>

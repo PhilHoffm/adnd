@@ -91,12 +91,19 @@ async function osricRoll(source=null,data=null, sLabel="Rolling ", sFormula="d20
     // Create a Chat Message
     if ( roll ) {
         let bSuccess = false;
+        const naturalRoll   = roll.dice[0].total;
+        const bFumbled      = naturalRoll == 1;
+        const bCriticaled   = naturalRoll == 20;
         if (bAscendingCheck) {
             bSuccess = roll.total >= nTarget;
         } else {
             bSuccess = roll.total <= nTarget;
         }
         sLabel += ". [" + (bSuccess ? "SUCCESS!":"FAILED!") + "]";
+        if (!bAscendingCheck) {
+            sLabel += " by " +  Math.abs((nTarget-roll.total));
+        }
+        roll.bSuccess = bSuccess;
         roll.toMessage({speaker: speaker,flavor: sLabel}, {});
     }
     return roll;    

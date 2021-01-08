@@ -7,9 +7,11 @@
             {{#each data.abilities as |ability key|}}
             <tr>
                 <th>
-                    <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check"
-                        data-roll="d20" data-target="{{ability.value}}"
-                        data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                    <div class="resource-label-ability">
+                        <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check"
+                            data-roll="d20" data-target="{{ability.value}}"
+                            data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                    </div>
                 </th>
                 <td>
                     <div class="resource-numberfield">

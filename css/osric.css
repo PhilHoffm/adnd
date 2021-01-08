@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Friz Quadrata:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
 html * {
-  font-size: 0.97em;
+  font-size: 0.98em;
 }
 
 /* Global styles */
@@ -200,6 +200,12 @@ html * {
 
 .osric .resource-label {
   font-weight: bold;
+}
+
+.osric .resource-label-ability {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 1.3em;
 }
 
 .osric .resource-numberfield {
