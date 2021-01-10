@@ -10,8 +10,12 @@ export function rollDamage(event) {
     const bLargeDMG = (dataset.damagesizetype === 'large');
     const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
 
-    if (Object.keys(aTargets).length > 0) {
-        aTargets.forEach(target => {
+    let nCount = 0;
+    aTargets.forEach(target => {nCount++});
+
+    //if (Object.keys(aTargets).length > 0) {
+    if (nCount > 0) {
+            aTargets.forEach(target => {
             adjustHPRoll(sourceActor,target,sourceItem,bDamage,bLargeDMG);
         });
     } else {
@@ -28,7 +32,6 @@ export function rollAttack(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
     const aTargets = game.user.targets || undefined;
-
     let sourceActor = this.actor;
     let sFormula = dataset.roll || "d20";
     let data = this.actor.data.data;
@@ -36,8 +39,13 @@ export function rollAttack(event) {
 
     let label = sourceItem.name + ` attack`;
 
-    //TODO this seems crude, figure out JS way to get this to work, .length doesnt
-    if (Object.keys(aTargets).length > 0) {
+    //TODO there has to be a better way to get the correct size of a object.
+    // using aTargets.length doesn't work
+    // using Object.keys(aTargets).length doesn't work (always at least 1 even when no targets)
+    let nCount = 0;
+    aTargets.forEach(target => {nCount++});
+    //if (Object.keys(aTargets).length > 0) {
+    if (nCount > 0) {
         aTargets.forEach(target => {
             // console.log("TARGET name:",target.data.name)
             // console.log("TARGET data:",target.data)
