@@ -112,8 +112,8 @@
           <label for="actor.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
         </th>
         <td>
-          <select class="selector" name="actor.attributes.size">
-            {{#select attributes.size}}
+          <select class="selector" name="attributes.size">
+            {{#select actor.attributes.size}}
             {{#each config.sizeTypes as |name type|}}
             <option value="{{type}}">{{localize name}}</option>
             {{/each}}
@@ -142,8 +142,8 @@
           <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
         </th>
         <td>
-          <select class="selector" name="actor.details.alignment">
-            {{#select details.alignment}}
+          <select class="selector" name="details.alignment">
+            {{#select actor.details.alignment}}
             {{#each config.alignmentTypes as |name type|}}
             <option value="{{type}}">{{localize name}}</option>
             {{/each}}

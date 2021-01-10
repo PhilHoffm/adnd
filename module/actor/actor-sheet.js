@@ -313,6 +313,7 @@ export class OSRICActorSheet extends ActorSheet {
     html.find('.ability-check').click(dice.rollAbility.bind(this));
     html.find('.save-check').click(dice.rollSave.bind(this));
     html.find('.attack-roll').click(dice.rollAttack.bind(this));
+    html.find('.healthchange-roll').click(dice.rollDamage.bind(this));
     
     //html.find('.rollable .skill').click(dice.rollSave.bind(this));
     //html.find('.rollable .percentage').click(dice.rollSave.bind(this));

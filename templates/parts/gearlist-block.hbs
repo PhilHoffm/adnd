@@ -20,7 +20,10 @@
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
             <h4 class="item-name rollable attack-roll" data-roll="d20" data-id="{{item._id}}">{{item.name}}</h4>
             <div>
-                <label>{{item.data.damage.normal}}</label>/<label>{{item.data.damage.large}}</label>
+                <label class="item-name rollable healthchange-roll"
+                    data-id="{{item._id}}">{{item.data.damage.normal}}</label>/<label
+                    class="item-name rollable healthchange-roll" data-id="{{item._id}}"
+                    data-damagesizetype="large">{{item.data.damage.large}}</label>
             </div>
             <div class=" item-controls">
                 <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
