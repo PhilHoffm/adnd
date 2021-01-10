@@ -254,6 +254,35 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+
+
+  // TODO implement this...
+  /**
+   * Used for added edit/delete context menu to items
+   * 
+   */
+  itemContextMenu = [
+    {
+      name: "Edit",
+      //icon: '<i class="fa-edit"></i>',
+      icon: '<i class="fas fa-edit"></i>',
+      callback: element => {
+        console.log("element",element);        
+        const item = this.actor.getOwnedItem(element[0].dataset.id);
+        item.sheet.render(true);
+      }
+    },
+    {
+      name: "Delete",
+      icon: '<i class="fas fa-trash"></i>',
+//      icon: '<i class=fa-trash"></i>',
+      callback: element => {
+        const item = this.actor.getOwnedItem(element[0].dataset.id);
+        this.actor.deleteOwnedItem(item);
+      }
+    }
+  ]
+
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
@@ -283,9 +312,13 @@ export class OSRICActorSheet extends ActorSheet {
     // Rollable abilities.
     html.find('.ability-check').click(dice.rollAbility.bind(this));
     html.find('.save-check').click(dice.rollSave.bind(this));
+    html.find('.attack-roll').click(dice.rollAttack.bind(this));
+    
     //html.find('.rollable .skill').click(dice.rollSave.bind(this));
     //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
     //html.find('.rollable').click(this._onRoll.bind(this));
+
+    new ContextMenu(html,".weapon-card",this.itemContextMenu);
 
     // Drag events for macros.
     if (this.actor.owner) {
@@ -298,7 +331,8 @@ export class OSRICActorSheet extends ActorSheet {
         li.setAttribute("draggable", true);
         li.addEventListener("dragstart", handler, false);
       });
-    }    
+    }
+
   }
 
   /* -------------------------------------------- */
@@ -394,4 +428,3 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 }
-
