@@ -5,18 +5,12 @@ export function rollDamage(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
     
-    console.log("dataset",dataset)
-
     const aTargets = game.user.targets;
     let sourceItem = sourceActor.getOwnedItem(dataset.id);
     const bLargeDMG = (dataset.damagesizetype === 'large');
     const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
 
-    console.log("dataset.damagesizetype",dataset.damagesizetype)
-    //TODO this seems crude, figure out JS way to get this to work, .length doesnt
-    let nTargetCount = 0;
-    aTargets.forEach(target => {nTargetCount+=1;} );
-    if (nTargetCount > 0) {
+    if (Object.keys(aTargets).length > 0) {
         aTargets.forEach(target => {
             adjustHPRoll(sourceActor,target,sourceItem,bDamage,bLargeDMG);
         });
@@ -35,31 +29,15 @@ export function rollAttack(event) {
     const dataset = element.dataset;
     const aTargets = game.user.targets || undefined;
 
-    //console.log("dice.js","rollAttack","aTargets",aTargets);
-    // console.log("dice.js","rollAttack","event",event);
-    // console.log("dice.js","rollAttack","element",element);
-    
     let sourceActor = this.actor;
     let sFormula = dataset.roll || "d20";
     let data = this.actor.data.data;
     let sourceItem = this.actor.getOwnedItem(dataset.id);
 
-    // console.log("dice.js","rollAttack","sourceActor--->",sourceActor);
-    // console.log("dice.js","rollAttack","sourceItem--->",sourceItem);
-     //console.log("dice.js","rollAttack","data--->",data);
-    // console.log("dice.js","rollAttack","dataset--->",JSON.stringify(dataset));
-    // console.log("dice.js","rollAttack","dataset.id--->",dataset.id);
-
     let label = sourceItem.name + ` attack`;
 
-    //console.log("aTargets",aTargets)
-    //console.log("aTargets.length:",aTargets.length)
-
     //TODO this seems crude, figure out JS way to get this to work, .length doesnt
-    let nTargetCount = 0;
-    aTargets.forEach(target => {nTargetCount+=1;} );
-
-    if (nTargetCount > 0) {
+    if (Object.keys(aTargets).length > 0) {
         aTargets.forEach(target => {
             // console.log("TARGET name:",target.data.name)
             // console.log("TARGET data:",target.data)
