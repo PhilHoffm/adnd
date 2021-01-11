@@ -10,11 +10,7 @@ export function rollDamage(event) {
     const bLargeDMG = (dataset.damagesizetype === 'large');
     const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
 
-    let nCount = 0;
-    aTargets.forEach(target => {nCount++});
-
-    //if (Object.keys(aTargets).length > 0) {
-    if (nCount > 0) {
+    if (aTargets.size > 0) {
             aTargets.forEach(target => {
             adjustHPRoll(sourceActor,target,sourceItem,bDamage,bLargeDMG);
         });
@@ -39,13 +35,7 @@ export function rollAttack(event) {
 
     let label = sourceItem.name + ` attack`;
 
-    //TODO there has to be a better way to get the correct size of a object.
-    // using aTargets.length doesn't work
-    // using Object.keys(aTargets).length doesn't work (always at least 1 even when no targets)
-    let nCount = 0;
-    aTargets.forEach(target => {nCount++});
-    //if (Object.keys(aTargets).length > 0) {
-    if (nCount > 0) {
+    if (aTargets.size > 0) {
         aTargets.forEach(target => {
             // console.log("TARGET name:",target.data.name)
             // console.log("TARGET data:",target.data)
@@ -60,7 +50,7 @@ export function rollAttack(event) {
                roll => {
                 //TODO add option to not auto-roll-damage?
                 if (roll.bSuccess) {
-                    const sTargetSize = target.data.actorData.attributes.size;
+                    const sTargetSize = target.data.actorData.attributes ? target.data.actorData.attributes.size: target.actor.data.data.attributes.size;
                     const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
                    adjustHPRoll(sourceActor,target,sourceItem,true,bLargeDMG);
                }
@@ -83,13 +73,18 @@ export function rollAttack(event) {
 async function osricAttackRoll(source=null,data=null, sLabel="Attacking ", sFormula="d20", tokenTarget=undefined) {
     // console.log("dice.js","osricRoll","source",JSON.stringify(source));
     // console.log("dice.js","osricRoll","data",JSON.stringify(data));
+    
+    console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
+
     const nTHACO     = source.data.attributes.thaco.value;
     let bHasTarget   = false;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
     if (tokenTarget !== undefined) {
         bHasTarget = true;
-        nTargetAC = tokenTarget.data.actorData.attributes.ac.value;
+        nTargetAC = tokenTarget.data.actorData.attributes ? 
+                    tokenTarget.data.actorData.attributes.ac.value : 
+                    tokenTarget.actor.data.data.attributes.ac.value;
         sNameTarget = tokenTarget.data.name || "Unknown";
     }
 
@@ -178,19 +173,17 @@ async function adjustHPRoll(sourceActor,targetToken=undefined,weaponItem,bDamage
         let sFlavor = undefined;
         if (bHasTarget) {
             const sNameTarget = targetToken.name;
-            const nTargetHPMax = targetActor.attributes.hp.max;
-            const nTargetHPMin = targetActor.attributes.hp.min;
-            const nTargetHPOriginalValue = targetActor.attributes.hp.value;
+            let hpPath = targetToken.actor.data.data.attributes.hp;
+            if (targetActor.attributes && targetActor.attributes.hp ) {
+                hpPath = targetActor.attributes.hp;
+            }
+            const nTargetHPOriginalValue = hpPath.value;
             if (bDamage) {
-                targetActor.attributes.hp.value -= roll.total;
-                if (targetActor.attributes.hp.value < nTargetHPMin) {
-                    targetActor.attributes.hp.value = nTargetHPMin;
-                }
+                Math.clamped((hpPath.value -= roll.total),
+                hpPath.min,hpPath.max);
             } else {
-                targetActor.attributes.hp.value += roll.total;
-                if (targetActor.attributes.hp.value > nTargetHPMax) {
-                    targetActor.attributes.hp.value = nTargetHPMax;
-                }
+                Math.clamped((hpPath.value += roll.total),
+                hpPath.min,hpPath.max);
             }
             
             //const nDiffHP = Math.abs(nTargetHPOriginalValue - targetActor.attributes.hp.value);

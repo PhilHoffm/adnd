@@ -18,6 +18,9 @@ Hooks.once('init', async function() {
 
   console.log("osric | Initializing OSRIC System");
 
+  // DEBUG hooks
+  //CONFIG.debug.hooks = true;
+
   game.osric = {
     OSRICActor,
     OSRICItem,
@@ -68,6 +71,14 @@ Hooks.once('init', async function() {
 
   preloadHandlebarsTemplates();
 });
+
+Hooks.on("createToken", async function(scene,token,flags,id) {
+  console.log("Hooks:createToken",{scene, token, flags , id});
+})
+
+// Hooks.on("hoverToken", async function(token,onControl) {
+//   console.log("Hooks:hoverToken",{token, onControl});
+// })
 
 Hooks.once("ready", async function() {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
