@@ -50,7 +50,7 @@ export function rollAttack(event) {
                roll => {
                 //TODO add option to not auto-roll-damage?
                 if (roll.bSuccess) {
-                    const sTargetSize = target.data.actorData.attributes ? target.data.actorData.attributes.size: target.actor.data.data.attributes.size;
+                    const sTargetSize = target.actor.data.data.attributes.size;
                     const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
                    adjustHPRoll(sourceActor,target,sourceItem,true,bLargeDMG);
                }
@@ -71,21 +71,19 @@ export function rollAttack(event) {
  * @param {Object} tokenTarget  Token Object
  */
 async function osricAttackRoll(source=null,data=null, sLabel="Attacking ", sFormula="d20", tokenTarget=undefined) {
-    // console.log("dice.js","osricRoll","source",JSON.stringify(source));
-    // console.log("dice.js","osricRoll","data",JSON.stringify(data));
-    
-    console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
+
+    // console.log("dice.js","osricRoll","source",source);
+    // console.log("dice.js","osricRoll","data",data);
+    // console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
 
     const nTHACO     = source.data.attributes.thaco.value;
     let bHasTarget   = false;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
     if (tokenTarget !== undefined) {
-        bHasTarget = true;
-        nTargetAC = tokenTarget.data.actorData.attributes ? 
-                    tokenTarget.data.actorData.attributes.ac.value : 
-                    tokenTarget.actor.data.data.attributes.ac.value;
-        sNameTarget = tokenTarget.data.name || "Unknown";
+        bHasTarget  = true;
+        nTargetAC   = tokenTarget.actor.data.data.attributes.ac.value;
+        sNameTarget = tokenTarget.data.name || tokenTarget.actor.name;
     }
 
     //let roll = new Roll(dataset.roll, this.actor.data.data);
@@ -117,6 +115,10 @@ async function osricAttackRoll(source=null,data=null, sLabel="Attacking ", sForm
         const bFumbled      = naturalRoll == 1;
         const bCriticaled   = naturalRoll == 20;
         const bSuccess      = nACHit <= nTargetAC;
+
+        // console.log("ACHIT",nACHit);
+        // console.log("nTHACO",nTHACO);
+        // console.log("roll.total",roll.total);
 
         if (bHasTarget) {
             sLabel += " against " + sNameTarget + " target AC:" + nTargetAC + " " + (bSuccess ? "HIT":"MISSED");
@@ -174,9 +176,6 @@ async function adjustHPRoll(sourceActor,targetToken=undefined,weaponItem,bDamage
         if (bHasTarget) {
             const sNameTarget = targetToken.name;
             let hpPath = targetToken.actor.data.data.attributes.hp;
-            if (targetActor.attributes && targetActor.attributes.hp ) {
-                hpPath = targetActor.attributes.hp;
-            }
             const nTargetHPOriginalValue = hpPath.value;
             if (bDamage) {
                 Math.clamped((hpPath.value -= roll.total),

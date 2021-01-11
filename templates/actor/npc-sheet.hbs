@@ -17,32 +17,32 @@
           <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
         </th>
         <td>
-          <input type="text" name="attributes.ac.value" value="{{actor.attributes.ac.value}}" data-dtype="Number" />
+          <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}" data-dtype="Number" />
         </td>
       </tr>
 
       <tr>
         <th class="npc-th">
-          <label for="actor.movement" class="resource-label">{{ localize "OSRIC.movement" }}</label>
+          <label for="data.movement" class="resource-label">{{ localize "OSRIC.movement" }}</label>
         </th>
         <td>
-          <input name="movement" type="text" value="{{actor.movement}}" placeholder="12" />
+          <input name="data.movement" type="text" value="{{data.movement}}" placeholder="12" />
         </td>
       </tr>
 
       <tr>
         <th class="npc-th">
-          <label for="actor.hitdice" class="resource-label">{{ localize "OSRIC.hitdice" }}</label>
+          <label for="data.hitdice" class="resource-label">{{ localize "OSRIC.hitdice" }}</label>
         </th>
         <td>
-          <input name="hitdice" type="text" value="{{actor.hitdice}}" placeholder="1" />
+          <input name="data.hitdice" type="text" value="{{data.hitdice}}" placeholder="1" />
         </td>
       <tr>
         <th class="npc-th">
-          <label for="actor.hpCalculation" class="resource-label">{{ localize "OSRIC.hpCalculation" }}</label>
+          <label for="data.hpCalculation" class="resource-label">{{ localize "OSRIC.hpCalculation" }}</label>
         </th>
         <td>
-          <input name="hpCalculation" type="text" value="{{actor.hpCalculation}}" placeholder="" />
+          <input name="data.hpCalculation" type="text" value="{{data.hpCalculation}}" placeholder="" />
         </td>
 
       </tr>
@@ -51,69 +51,69 @@
           <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
         </th>
         <td>
-          <input type="text" name="attributes.hp.value" value="{{actor.attributes.hp.value}}" data-dtype="Number"
-            placeholder="0" />
+          <input type="text" name="data.attributes.hp.value" value="{{actor.data.attributes.hp.value}}"
+            data-dtype="Number" placeholder="0" />
         </td>
 
       </tr>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.attributes.thaco.value" class="resource-label">{{ localize "OSRIC.thaco" }}</label>
+          <label for="data.attributes.thaco.value" class="resource-label">{{ localize "OSRIC.thaco" }}</label>
         </th>
         <td>
-          <input name="attributes.thaco.value" type="text" value="{{actor.attributes.thaco.value}}"
+          <input name="data.attributes.thaco.value" type="text" value="{{data.attributes.thaco.value}}"
             data-dtype="Number" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.numberAttacks" class="resource-label">{{ localize "OSRIC.numberAttacks" }}</label>
+          <label for="data.numberAttacks" class="resource-label">{{ localize "OSRIC.numberAttacks" }}</label>
         </th>
         <td>
-          <input name="numberAttacks" type="text" value="{{actor.numberAttacks}}" placeholder="1" />
+          <input name="numberAttacks" type="text" value="{{data.numberAttacks}}" placeholder="1" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.damage" class="resource-label">{{ localize "OSRIC.damage" }}</label>
+          <label for="data.damage" class="resource-label">{{ localize "OSRIC.damage" }}</label>
         </th>
         <td>
-          <input name="damage" type="text" value="{{actor.damage}}" placeholder="1d4" />
+          <input name="data.damage" type="text" value="{{data.damage}}" placeholder="1d4" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.specialAttacks" class="resource-label">{{ localize "OSRIC.specialAttacks" }}</label>
+          <label for="data.specialAttacks" class="resource-label">{{ localize "OSRIC.specialAttacks" }}</label>
         </th>
         <td>
-          <input name="specialAttacks" type="text" value="{{actor.specialAttacks}}" />
+          <input name="data.specialAttacks" type="text" value="{{data.specialAttacks}}" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.specialDefenses" class="resource-label">{{ localize "OSRIC.specialDefenses" }}</label>
+          <label for="data.specialDefenses" class="resource-label">{{ localize "OSRIC.specialDefenses" }}</label>
         </th>
         <td>
-          <input name="specialDefenses" type="text" value="{{actor.specialDefenses}}" />
+          <input name="data.specialDefenses" type="text" value="{{data.specialDefenses}}" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.resistances.magicResist" class="resource-label">{{ localize "OSRIC.magicResist"
+          <label for="data.resistances.magicResist.value" class="resource-label">{{ localize "OSRIC.magicResist"
             }}</label>
         </th>
         <td>
-          <input name="magicResist" type="text" value="{{actor.resistances.magicResist.value}}" />
+          <input name="data.resistances.magicResist.value" type="text" value="{{data.resistances.magicResist.value}}" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
+          <label for="data.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
         </th>
         <td>
-          <select class="selector" name="attributes.size">
-            {{#select actor.attributes.size}}
+          <select class="selector" name="data.attributes.size">
+            {{#select data.attributes.size}}
             {{#each config.sizeTypes as |name type|}}
             <option value="{{type}}">{{localize name}}</option>
             {{/each}}
@@ -123,18 +123,18 @@
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.morale" class="resource-label">{{ localize "OSRIC.morale" }}</label>
+          <label for="data.morale" class="resource-label">{{ localize "OSRIC.morale" }}</label>
         </th>
         <td>
-          <input name="morale" type="text" value="{{actor.morale}}" />
+          <input name="data.morale" type="text" value="{{data.morale}}" />
         </td>
       </tr>
       <tr>
         <th class="npc-th">
-          <label for="actor.xp" class="resource-label">{{ localize "OSRIC.xp" }}</label>
+          <label for="data.xp.value" class="resource-label">{{ localize "OSRIC.xp" }}</label>
         </th>
         <td>
-          <input name="xp" type="text" value="{{actor.xp}}" data-dtype="Number" />
+          <input name="data.xp.value" type="text" value="{{data.xp.value}}" data-dtype="Number" />
         </td>
       </tr>
       <tr>
@@ -142,8 +142,8 @@
           <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
         </th>
         <td>
-          <select class="selector" name="details.alignment">
-            {{#select actor.details.alignment}}
+          <select class="selector" name="data.details.alignment">
+            {{#select data.details.alignment}}
             {{#each config.alignmentTypes as |name type|}}
             <option value="{{type}}">{{localize name}}</option>
             {{/each}}
@@ -281,7 +281,7 @@
       </tr>
     </table>
 
-    {{editor content=data.details.biography target="data.details.biography" button=true owner=owner
+    {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner
     editable=editable}}
 
   </div>

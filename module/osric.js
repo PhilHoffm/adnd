@@ -72,14 +72,28 @@ Hooks.once('init', async function() {
   preloadHandlebarsTemplates();
 });
 
-Hooks.on("createToken", async function(scene,token,flags,id) {
-  console.log("Hooks:createToken",{scene, token, flags , id});
+/**
+ * Hook to run when a token is created
+ */
+Hooks.on("createToken", async function(scene,tokenData,flags,id) {
+  console.log("Hooks:createToken",{scene, tokenData, flags , id});
+  let token = new Token(tokenData);
+  token.actor.data.data.attributes.hp.value = 77;
+  token.actor.data.data.attributes.hp.max   = 77;
 })
 
-// Hooks.on("hoverToken", async function(token,onControl) {
-//   console.log("Hooks:hoverToken",{token, onControl});
+/**
+ *  Hover over token hook
+ */
+// Hooks.on("hoverToken", async function(tokenData,onControl) {
+//   // console.log("Hooks:hoverToken",{tokenData, onControl});
+//   // token.actor.data.data.attributes.hp.value = 15;
+//   // token.actor.data.data.attributes.hp.max = 15;
 // })
 
+/**
+ * Hook for macros on items
+ */
 Hooks.once("ready", async function() {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
   Hooks.on("hotbarDrop", (bar, data, slot) => createOSRICMacro(data, slot));

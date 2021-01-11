@@ -1,0 +1,52 @@
+<form class="{{cssClass}} flexcol" autocomplete="off">
+    <div class="npc-sheet">
+
+        {{log "THIS------------>" this}}
+        {{log "ACTOR------------>" actor}}
+
+        <ul class="summary">
+            <li>
+                <label for="name" class="resource-label">{{ localize "OSRIC.NPCName" }}</label>
+                <input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
+            </li>
+
+            <li>
+                <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+                <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}"
+                    data-dtype="Number" />
+
+            </li>
+            <li>
+                <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
+                <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}"
+                    data-dtype="Number" placeholder="0" />
+
+            </li>
+
+            <li>
+                <label for="data.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
+                <select class="selector" name="data.attributes.size">
+                    {{#select data.attributes.size}}
+                    {{#each config.sizeTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+
+            </li>
+            <li>
+                <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
+                <select class="selector" name="data.details.alignment">
+                    {{#select data.details.alignment}}
+                    {{#each config.alignmentTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+
+            </li>
+
+        </ul>
+
+    </div>
+</form>
