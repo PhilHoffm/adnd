@@ -74,12 +74,45 @@ Hooks.once('init', async function() {
 
 /**
  * Hook to run when a token is created
+ * Roll hp using static hp, hp calculation or hitdice
  */
 Hooks.on("createToken", async function(scene,tokenData,flags,id) {
   console.log("Hooks:createToken",{scene, tokenData, flags , id});
+
   let token = new Token(tokenData);
-  token.actor.data.data.attributes.hp.value = 77;
-  token.actor.data.data.attributes.hp.max   = 77;
+  if (token.actor.data.type === 'npc') {
+    //console.log("Hooks:createToken:token",{token});
+    const hitdice  = String(token.actor.data.data.hitdice);
+    const hpCalc   = String(token.actor.data.data.hpCalculation);
+    const hpStatic = parseInt(token.actor.data.data.attributes.hp.value);
+    let formula = "";
+    // console.log("Hooks:createToken:hitdice",{hitdice});
+    // console.log("Hooks:createToken:hpStatic",{hpStatic});
+
+    let hp = 0;
+    if (hpStatic > 0) {
+      hp = hpStatic;
+    } else if (hpCalc.length > 0) {
+      formula=hpCalc;
+      console.log("Hooks:createToken:hpCalc",{formula});
+    } else if (hitdice.length > 0) {
+      const aHitDice = hitdice.match(/^(\d+)(.*)/);
+      const sHitDice = aHitDice[1]
+      const sRemaining = aHitDice [2];
+      formula =  sHitDice+"d8"+sRemaining;
+      console.log("Hooks:createToken:hitdice",{aHitDice,sHitDice,sRemaining,formula});
+    } 
+
+    if (formula.length > 0 ) {
+      const roll = new Roll(formula);
+      roll.evaluate();
+      hp = roll.total;
+    }
+    console.log("Hooks:createToken:hp",{hp});
+    token.actor.data.data.attributes.hp.value = hp;
+    token.actor.data.data.attributes.hp.max   = hp;
+
+  }
 })
 
 /**
