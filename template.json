@@ -83,7 +83,7 @@
           },
           "hp": {
             "value": 0,
-            "min": -10,
+            "min": 0,
             "max": 0,
             "temp": 0,
             "tempmax": 0
@@ -160,6 +160,7 @@
         "height": "5'10",
         "weight":"150",
         "diety": "",
+        "origin": "",
         "background": "",
         "notes": "",
         "race": "",

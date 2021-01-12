@@ -43,13 +43,16 @@ export class OSRICActorSheet extends ActorSheet {
     // }
 
 
+    // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)){
       abil.label = game.i18n.localize(data.config.abilitiesShort[key])
       abil.labelExtended = game.i18n.localize(data.config.abilities[key])
     }
 
+    // ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
+    // save labels
     for (let [key, sav] of Object.entries(data.data.saves)){
       sav.label = game.i18n.localize(data.config.saves[key])
     }
@@ -234,14 +237,14 @@ export class OSRICActorSheet extends ActorSheet {
 
     //console.log("actor-------------->",JSON.stringify(actorData));
 
-    actorData.weapons = sheetData.items.filter(function (item) { return item.type === 'weapon'});
-    actorData.skills = sheetData.items.filter(function (item) { return item.type === 'skill'});
-    actorData.powers = sheetData.items.filter(function (item) { return item.type === 'power'});
-    actorData.armors = sheetData.items.filter(function (item) { return item.type === 'armor'});
+    actorData.weapons    = sheetData.items.filter(function (item) { return item.type === 'weapon'});
+    actorData.skills     = sheetData.items.filter(function (item) { return item.type === 'skill'});
+    actorData.powers     = sheetData.items.filter(function (item) { return item.type === 'power'});
+    actorData.armors     = sheetData.items.filter(function (item) { return item.type === 'armor'});
     actorData.containers = sheetData.items.filter(function (item) { return item.type === 'container'});
-    actorData.kits = sheetData.items.filter(function (item) { return item.type === 'kit'});
-    actorData.classes = sheetData.items.filter(function (item) { return item.type === 'class'});
-    actorData.gear = sheetData.items.filter(function (item) { return item.type === 'item'});
+    actorData.kits       = sheetData.items.filter(function (item) { return item.type === 'kit'});
+    actorData.classes    = sheetData.items.filter(function (item) { return item.type === 'class'});
+    actorData.gear       = sheetData.items.filter(function (item) { return item.type === 'item'});
 
     //TODO find a better way to do this
     // populate item.label to include count

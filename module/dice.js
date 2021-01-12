@@ -5,7 +5,8 @@ export function rollDamage(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
     
-    const aTargets = game.user.targets;
+    const aTargets = game.user.targets;         // these are "targeted"
+    //const aTargets =canvas.tokens.controlled; // these are "selected"
     let sourceItem = sourceActor.getOwnedItem(dataset.id);
     const bLargeDMG = (dataset.damagesizetype === 'large');
     const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
@@ -27,7 +28,8 @@ export function rollAttack(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
-    const aTargets = game.user.targets || undefined;
+    const aTargets = game.user.targets || undefined; // these are "targeted"
+    //const aTargets =canvas.tokens.controlled;      // these are "selected"
     let sourceActor = this.actor;
     let sFormula = dataset.roll || "d20";
     let data = this.actor.data.data;
@@ -72,11 +74,11 @@ export function rollAttack(event) {
  */
 async function osricAttackRoll(source=null,data=null, sLabel="Attacking ", sFormula="d20", tokenTarget=undefined) {
 
-    // console.log("dice.js","osricRoll","source",source);
+    //console.log("dice.js","osricRoll","source",source);
     // console.log("dice.js","osricRoll","data",data);
     // console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
 
-    const nTHACO     = source.data.attributes.thaco.value;
+    const nTHACO     = source.data.data.attributes.thaco.value;
     let bHasTarget   = false;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
@@ -151,8 +153,6 @@ async function adjustHPRoll(sourceActor,targetToken=undefined,weaponItem,bDamage
 
     // TODO get modifiers for str/dex for melee/missile/thrown weapons
 
-    //TODO get damage types and do something with them (reduction/immune/vuln)
-
     const _roll = () => {
         // Execute the roll
         let roll = new Roll(formulaDamage, sourceActor.data.data);
@@ -168,7 +168,7 @@ async function adjustHPRoll(sourceActor,targetToken=undefined,weaponItem,bDamage
 
     // Create the Roll instance
     const roll = _roll();
-    //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
+    //await _rollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
 
     // Create a Chat Message
     if ( roll ) {
@@ -177,15 +177,22 @@ async function adjustHPRoll(sourceActor,targetToken=undefined,weaponItem,bDamage
             const sNameTarget = targetToken.name;
             let hpPath = targetToken.actor.data.data.attributes.hp;
             const nTargetHPOriginalValue = hpPath.value;
+            let nTargetHPResult = nTargetHPOriginalValue;
+            let nHPAdjustment = Math.max(roll.total,1);
+
+            //TODO get damage types and do something with them (reduction/immune/vuln)
+
             if (bDamage) {
-                Math.clamped((hpPath.value -= roll.total),
+                nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
                 hpPath.min,hpPath.max);
             } else {
-                Math.clamped((hpPath.value += roll.total),
+                nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
                 hpPath.min,hpPath.max);
             }
-            
-            //const nDiffHP = Math.abs(nTargetHPOriginalValue - targetActor.attributes.hp.value);
+            // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
+            //console.log("targetToken==========>",targetToken)
+            const updates = {"data.attributes.hp.value":nTargetHPResult};
+            targetToken.actor.update(updates);            
 
             sFlavor = sNameTarget + (bDamage?" took ":" recieved ") + roll.total + (bDamage?" damage":" healing")  + (bLargeDMG?" [LARGE]":"") + ".";// + ", change of " + nDiffHP + " health.";
 
