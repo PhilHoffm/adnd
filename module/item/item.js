@@ -35,6 +35,6 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       flavor: label
     });
-  }  
+  }
 
 }

@@ -14,7 +14,7 @@ import { OSRICItemSheet } from "./item/item-sheet.js";
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
 
-Hooks.once('init', async function() {
+Hooks.once('init', async function () {
 
   console.log("osric | Initializing OSRIC System");
 
@@ -26,11 +26,11 @@ Hooks.once('init', async function() {
     OSRICItem,
     config: OSRIC,
     dice: dice,
-//    chat: chat,
+    //    chat: chat,
     rollItemMacro
   };
 
-  CONFIG.OSRIC = OSRIC;  
+  CONFIG.OSRIC = OSRIC;
 
   /**
    * Set an initiative formula for the system
@@ -55,7 +55,7 @@ Hooks.once('init', async function() {
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
-  Handlebars.registerHelper('concat', function() {
+  Handlebars.registerHelper('concat', function () {
     var outStr = '';
     for (var arg in arguments) {
       if (typeof arguments[arg] != 'object') {
@@ -65,7 +65,7 @@ Hooks.once('init', async function() {
     return outStr;
   });
 
-  Handlebars.registerHelper('toLowerCase', function(str) {
+  Handlebars.registerHelper('toLowerCase', function (str) {
     return str.toLowerCase();
   });
 
@@ -75,9 +75,9 @@ Hooks.once('init', async function() {
 /**
  * Hook to run when a token is created
  */
-Hooks.on("createToken", async function(scene,tokenData,flags,id) {
-  console.log("Hooks:createToken",{scene, tokenData, flags , id});
-  
+Hooks.on("createToken", async function (scene, tokenData, flags, id) {
+  console.log("Hooks:createToken", { scene, tokenData, flags, id });
+
   let token = new Token(tokenData);
 
   if (token.actor.data.type === 'npc') {
@@ -99,7 +99,7 @@ Hooks.on("createToken", async function(scene,tokenData,flags,id) {
 /**
  * Hook for macros on items
  */
-Hooks.once("ready", async function() {
+Hooks.once("ready", async function () {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
   Hooks.on("hotbarDrop", (bar, data, slot) => createOSRICMacro(data, slot));
 });
@@ -170,40 +170,40 @@ async function preloadHandlebarsTemplates() {
  *  Roll hp using static hp, hp calculation or hitdice
  * @param {Object} token NPC Token instance
  */
-async function _postNPCTokenCreate(token){
-  
-  console.log("_postNPCTokenCreate:token",{token});
+async function _postNPCTokenCreate(token) {
+
+  console.log("_postNPCTokenCreate:token", { token });
   //token.data.actorLink = true;
-  console.log("_postNPCTokenCreate:createToken:actorId---------------------------------------->",token.data.actorId);
+  console.log("_postNPCTokenCreate:createToken:actorId---------------------------------------->", token.data.actorId);
 
   // wont run this if the npc token already has a .max value
   if (token.actor.data.data.attributes.hp.max === 0) {
-    const hitdice  = String(token.actor.data.data.hitdice);
-    const hpCalc   = String(token.actor.data.data.hpCalculation);
+    const hitdice = String(token.actor.data.data.hitdice);
+    const hpCalc = String(token.actor.data.data.hpCalculation);
     const hpStatic = parseInt(token.actor.data.data.attributes.hp.value);
     let formula = "";
-  
+
     let hp = 0;
     if (hpStatic > 0) {
       hp = hpStatic;
     } else if (hpCalc.length > 0) {
-      formula=hpCalc;
-      console.log("_postNPCTokenCreate:createToken:hpCalc",{formula});
+      formula = hpCalc;
+      console.log("_postNPCTokenCreate:createToken:hpCalc", { formula });
     } else if (hitdice.length > 0) {
       const aHitDice = hitdice.match(/^(\d+)(.*)/);
       const sHitDice = aHitDice[1]
-      const sRemaining = aHitDice [2];
-      formula =  sHitDice+"d8"+sRemaining;
-      console.log("_postNPCTokenCreate:createToken:hitdice",{aHitDice,sHitDice,sRemaining,formula});
-    } 
-  
-    if (formula.length > 0 ) {
+      const sRemaining = aHitDice[2];
+      formula = sHitDice + "d8" + sRemaining;
+      console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
+    }
+
+    if (formula.length > 0) {
       hp = new Roll(formula).roll().total;
     }
     // at least 1 hp
-    hp = Math.max(hp,1);
-  
-    console.log("_postNPCTokenCreate:createToken:hp",{hp});
+    hp = Math.max(hp, 1);
+
+    console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
     // let actor = game.actors.get(token.data.actorId);
     // actor.data.data.attributes.hp.value = hp;
@@ -211,11 +211,11 @@ async function _postNPCTokenCreate(token){
     // actor.data.data.attributes.hp.min   = 0;
 
     const updates = {
-      "data.attributes.hp.value":hp,
-      "data.attributes.hp.max":hp,
-      "data.attributes.hp.min":0
-  };
-    
+      "data.attributes.hp.value": hp,
+      "data.attributes.hp.max": hp,
+      "data.attributes.hp.min": 0
+    };
+
     token.actor.update(updates);
 
     // const allowed = await Hooks.call("modifyTokenAttribute", {
@@ -224,10 +224,10 @@ async function _postNPCTokenCreate(token){
     //     isDelta: false,
     //     isBar: true
     // }, updates);
-  
+
     // token.actor.data.data.attributes.hp.value = hp;
     // token.actor.data.data.attributes.hp.max   = hp;
-  
+
 
     //TODO set name with #NUMBER that is unique
   }
