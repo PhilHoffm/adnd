@@ -22,9 +22,9 @@
             <h4 class="item-name rollable chatCard-roll" data-id="{{item._id}}">{{item.name}}</h4>
             <div>
                 <label class="item-name rollable healthchange-roll"
-                    data-id="{{item._id}}">{{item.data.damage.normal}}</label>/<label
+                    data-id="{{item._id}}">{{item.data.damage.normal}}</label>{{#if item.data.damage.large}}/<label
                     class="item-name rollable healthchange-roll" data-id="{{item._id}}"
-                    data-damagesizetype="large">{{item.data.damage.large}}</label>
+                    data-damagesizetype="large">{{item.data.damage.large}}</label>{{/if}}
             </div>
             <div class=" item-controls">
                 <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>

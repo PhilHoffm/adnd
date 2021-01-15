@@ -319,8 +319,8 @@ export class OSRICActorSheet extends ActorSheet {
       // Rollable abilities.
       html.find('.ability-check').click(dice.rollAbility.bind(this));
       html.find('.save-check').click(dice.rollSave.bind(this));
-      html.find('.attack-roll').click(dice.rollAttack.bind(this));
-      html.find('.healthchange-roll').click(dice.rollDamage.bind(this));
+      html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
+      html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
 
       // Roll handlers, click handlers, etc. would go here.
       html.find('.chatCard-roll').click(this._itemChatRoll.bind(this));
@@ -465,4 +465,40 @@ export class OSRICActorSheet extends ActorSheet {
       $(value).toggleClass('hidden');
     });
   }
+
+  /**
+   * 
+   * @param {*} event 
+   */
+  rollAttackFromItem(event) {
+
+    console.log("actor-sheet.js", "rollAttackFromItem");
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    let sourceActor = this.actor;
+    let sourceItem = this.actor.getOwnedItem(dataset.id);
+
+    return dice.rollAttack(dataset, sourceActor, sourceItem);
+  }
+
+  /**
+   * 
+   * @param {*} event 
+   */
+  rollDamageFromItem(event) {
+
+    console.log("actor-sheet.js", "rollDamageFromItem");
+
+    event.preventDefault();
+    let sourceActor = this.actor;
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    let sourceItem = sourceActor.getOwnedItem(dataset.id);
+
+    return dice.rollDamage(dataset, sourceActor, sourceItem);
+  }
+
+
 }

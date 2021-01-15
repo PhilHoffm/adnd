@@ -42,8 +42,11 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
+    console.log("_chatRoll", " ...this.data", this.data)
+
     let cardData = {
-      ...this.data,
+      item: this.data,
+      actor: this.actor,
       owner: this.actor.id
     };
 
@@ -53,22 +56,36 @@ export class OSRICItem extends Item {
     chatData.roll = true;
 
     return ChatMessage.create(chatData);
-
-
   }
 
+  /**
+   * 
+   * @param {*} event 
+   */
   static chatAction(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
 
+    console.log("chatAction", "dataset.actorId", dataset.actorId);
+    console.log("chatAction", "dataset.itemId", dataset.itemId);
+
+    let actor = game.actors.get(dataset.actorId);
+    console.log("chatAction", "actor", actor)
+
+    let item = actor.getOwnedItem(dataset.itemId);
+    console.log("chatAction", "item", item)
+
+
     console.log("chatAction", "ACTION:", dataset.action);
     switch (dataset.action) {
 
       case "attack-roll":
+        dice.rollAttack(dataset, actor, item);
         break;
 
       case "healthchange-roll":
+        dice.rollDamage(dataset, actor, item);
         break;
 
       default:
