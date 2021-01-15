@@ -44,7 +44,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     // ability labels
-    for (let [key, abil] of Object.entries(data.data.abilities)){
+    for (let [key, abil] of Object.entries(data.data.abilities)) {
       abil.label = game.i18n.localize(data.config.abilitiesShort[key])
       abil.labelExtended = game.i18n.localize(data.config.abilities[key])
     }
@@ -53,7 +53,7 @@ export class OSRICActorSheet extends ActorSheet {
     this._buildAbilityFields(data);
 
     // save labels
-    for (let [key, sav] of Object.entries(data.data.saves)){
+    for (let [key, sav] of Object.entries(data.data.saves)) {
       sav.label = game.i18n.localize(data.config.saves[key])
     }
 
@@ -84,48 +84,48 @@ export class OSRICActorSheet extends ActorSheet {
         case "str":
           abl.fields = {
             hit: {
-              value :  OSRIC.strengthTable[abl.value][0],
-              label :  OSRIC.strengthTable[0][0]
+              value: OSRIC.strengthTable[abl.value][0],
+              label: OSRIC.strengthTable[0][0]
             },
             dmg: {
-              value :  OSRIC.strengthTable[abl.value][1],
-              label :  OSRIC.strengthTable[0][1]
+              value: OSRIC.strengthTable[abl.value][1],
+              label: OSRIC.strengthTable[0][1]
             }
             ,
             allow: {
-              value :  OSRIC.strengthTable[abl.value][2],
-              label :  OSRIC.strengthTable[0][2]
+              value: OSRIC.strengthTable[abl.value][2],
+              label: OSRIC.strengthTable[0][2]
             }
             ,
             press: {
-              value :  OSRIC.strengthTable[abl.value][3],
-              label :  OSRIC.strengthTable[0][3]
+              value: OSRIC.strengthTable[abl.value][3],
+              label: OSRIC.strengthTable[0][3]
             }
             ,
             open: {
-              value :  OSRIC.strengthTable[abl.value][4],
-              label :  OSRIC.strengthTable[0][4]
+              value: OSRIC.strengthTable[abl.value][4],
+              label: OSRIC.strengthTable[0][4]
             },
             bendbars: {
-              value :  OSRIC.strengthTable[abl.value][5],
-              label :  OSRIC.strengthTable[0][5]
-            }            
+              value: OSRIC.strengthTable[abl.value][5],
+              label: OSRIC.strengthTable[0][5]
+            }
           };
           break;
 
         case "dex":
           abl.fields = {
             reaction: {
-              value :  OSRIC.dexterityTable[abl.value][0],
-              label :  OSRIC.dexterityTable[0][0]
+              value: OSRIC.dexterityTable[abl.value][0],
+              label: OSRIC.dexterityTable[0][0]
             },
             missile: {
-              value :  OSRIC.dexterityTable[abl.value][1],
-              label :  OSRIC.dexterityTable[0][1]
+              value: OSRIC.dexterityTable[abl.value][1],
+              label: OSRIC.dexterityTable[0][1]
             },
             defensive: {
-              value :  OSRIC.dexterityTable[abl.value][2],
-              label :  OSRIC.dexterityTable[0][2]
+              value: OSRIC.dexterityTable[abl.value][2],
+              label: OSRIC.dexterityTable[0][2]
             }
           };
           break;
@@ -133,88 +133,88 @@ export class OSRICActorSheet extends ActorSheet {
         case "con":
           abl.fields = {
             hp: {
-              value :  OSRIC.constitutionTable[abl.value][0],
-              label :  OSRIC.constitutionTable[0][0]
+              value: OSRIC.constitutionTable[abl.value][0],
+              label: OSRIC.constitutionTable[0][0]
             },
             shock: {
-              value :  OSRIC.constitutionTable[abl.value][1],
-              label :  OSRIC.constitutionTable[0][1]
+              value: OSRIC.constitutionTable[abl.value][1],
+              label: OSRIC.constitutionTable[0][1]
             },
             survival: {
-              value :  OSRIC.constitutionTable[abl.value][2],
-              label :  OSRIC.constitutionTable[0][2]
+              value: OSRIC.constitutionTable[abl.value][2],
+              label: OSRIC.constitutionTable[0][2]
             },
             poison: {
-              value :  OSRIC.constitutionTable[abl.value][3],
-              label :  OSRIC.constitutionTable[0][3]
+              value: OSRIC.constitutionTable[abl.value][3],
+              label: OSRIC.constitutionTable[0][3]
             },
             regen: {
-              value :  OSRIC.constitutionTable[abl.value][4],
-              label :  OSRIC.constitutionTable[0][4]
-            }            
+              value: OSRIC.constitutionTable[abl.value][4],
+              label: OSRIC.constitutionTable[0][4]
+            }
           };
           break;
 
         case "int":
           abl.fields = {
             languages: {
-              value :  OSRIC.intelligenceTable[abl.value][0],
-              label :  OSRIC.intelligenceTable[0][0]
+              value: OSRIC.intelligenceTable[abl.value][0],
+              label: OSRIC.intelligenceTable[0][0]
             },
             level: {
-              value :  OSRIC.intelligenceTable[abl.value][1],
-              label :  OSRIC.intelligenceTable[0][1]
+              value: OSRIC.intelligenceTable[abl.value][1],
+              label: OSRIC.intelligenceTable[0][1]
             },
             chance: {
-              value :  OSRIC.intelligenceTable[abl.value][2],
-              label :  OSRIC.intelligenceTable[0][2]
+              value: OSRIC.intelligenceTable[abl.value][2],
+              label: OSRIC.intelligenceTable[0][2]
             },
             max: {
-              value :  OSRIC.intelligenceTable[abl.value][3],
-              label :  OSRIC.intelligenceTable[0][3]
+              value: OSRIC.intelligenceTable[abl.value][3],
+              label: OSRIC.intelligenceTable[0][3]
             },
             imm: {
-              value :  OSRIC.intelligenceTable[abl.value][4],
-              label :  OSRIC.intelligenceTable[0][4]
-            }            
+              value: OSRIC.intelligenceTable[abl.value][4],
+              label: OSRIC.intelligenceTable[0][4]
+            }
           };
           break;
 
         case "wis":
           abl.fields = {
             magic: {
-              value :  OSRIC.wisdomTable[abl.value][0],
-              label :  OSRIC.wisdomTable[0][0]
+              value: OSRIC.wisdomTable[abl.value][0],
+              label: OSRIC.wisdomTable[0][0]
             },
             bonus: {
-              value :  OSRIC.wisdomTable[abl.value][1],
-              label :  OSRIC.wisdomTable[0][1]
+              value: OSRIC.wisdomTable[abl.value][1],
+              label: OSRIC.wisdomTable[0][1]
             },
             failure: {
-              value :  OSRIC.wisdomTable[abl.value][2],
-              label :  OSRIC.wisdomTable[0][2]
+              value: OSRIC.wisdomTable[abl.value][2],
+              label: OSRIC.wisdomTable[0][2]
             },
             imm: {
-              value :  OSRIC.wisdomTable[abl.value][3],
-              label :  OSRIC.wisdomTable[0][3]
-            }          
-          };          
+              value: OSRIC.wisdomTable[abl.value][3],
+              label: OSRIC.wisdomTable[0][3]
+            }
+          };
           break;
 
         case "cha":
           abl.fields = {
             max: {
-              value :  OSRIC.charismaTable[abl.value][0],
-              label :  OSRIC.charismaTable[0][0]
+              value: OSRIC.charismaTable[abl.value][0],
+              label: OSRIC.charismaTable[0][0]
             },
             loyalty: {
-              value :  OSRIC.charismaTable[abl.value][1],
-              label :  OSRIC.charismaTable[0][1]
+              value: OSRIC.charismaTable[abl.value][1],
+              label: OSRIC.charismaTable[0][1]
             },
             reaction: {
-              value :  OSRIC.charismaTable[abl.value][2],
-              label :  OSRIC.charismaTable[0][2]
-            }            
+              value: OSRIC.charismaTable[abl.value][2],
+              label: OSRIC.charismaTable[0][2]
+            }
           };
           break;
 
@@ -225,30 +225,30 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-/**
- * Organize and classify Items for Character sheets.
- *
- * @param {Object} actorData The actor to prepare.
- *
- * @return {undefined}
- */
+  /**
+   * Organize and classify Items for Character sheets.
+   *
+   * @param {Object} actorData The actor to prepare.
+   *
+   * @return {undefined}
+   */
   _prepareCharacterItems(sheetData) {
     const actorData = sheetData.actor;
 
     //console.log("actor-------------->",JSON.stringify(actorData));
 
-    actorData.weapons    = sheetData.items.filter(function (item) { return item.type === 'weapon'});
-    actorData.skills     = sheetData.items.filter(function (item) { return item.type === 'skill'});
-    actorData.powers     = sheetData.items.filter(function (item) { return item.type === 'power'});
-    actorData.armors     = sheetData.items.filter(function (item) { return item.type === 'armor'});
-    actorData.containers = sheetData.items.filter(function (item) { return item.type === 'container'});
-    actorData.kits       = sheetData.items.filter(function (item) { return item.type === 'kit'});
-    actorData.classes    = sheetData.items.filter(function (item) { return item.type === 'class'});
-    actorData.gear       = sheetData.items.filter(function (item) { return item.type === 'item'});
+    actorData.weapons = sheetData.items.filter(function (item) { return item.type === 'weapon' });
+    actorData.skills = sheetData.items.filter(function (item) { return item.type === 'skill' });
+    actorData.powers = sheetData.items.filter(function (item) { return item.type === 'power' });
+    actorData.armors = sheetData.items.filter(function (item) { return item.type === 'armor' });
+    actorData.containers = sheetData.items.filter(function (item) { return item.type === 'container' });
+    actorData.kits = sheetData.items.filter(function (item) { return item.type === 'kit' });
+    actorData.classes = sheetData.items.filter(function (item) { return item.type === 'class' });
+    actorData.gear = sheetData.items.filter(function (item) { return item.type === 'item' });
 
     //TODO find a better way to do this
     // populate item.label to include count
-    for (let [key, itm] of Object.entries(actorData.items)){
+    for (let [key, itm] of Object.entries(actorData.items)) {
       if (itm.data.quantity > 1) {
         itm.label = itm.name + " x" + itm.data.quantity;
       } else {
@@ -270,7 +270,6 @@ export class OSRICActorSheet extends ActorSheet {
       //icon: '<i class="fa-edit"></i>',
       icon: '<i class="fas fa-edit"></i>',
       callback: element => {
-        console.log("element",element);        
         const item = this.actor.getOwnedItem(element[0].dataset.id);
         item.sheet.render(true);
       }
@@ -278,10 +277,9 @@ export class OSRICActorSheet extends ActorSheet {
     {
       name: "Delete",
       icon: '<i class="fas fa-trash"></i>',
-//      icon: '<i class=fa-trash"></i>',
+      //      icon: '<i class=fa-trash"></i>',
       callback: element => {
-        const item = this.actor.getOwnedItem(element[0].dataset.id);
-        this.actor.deleteOwnedItem(item);
+        this.actor.deleteOwnedItem(element[0].dataset.id);
       }
     }
   ]
@@ -293,36 +291,46 @@ export class OSRICActorSheet extends ActorSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
-    // Add Inventory Item
-    html.find('.item-create').click(this._onItemCreate.bind(this));
+    // owner specific listeners
+    if (this.actor.owner) {
+      // mouseover/out
+      html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
-    // Update Inventory Item
-    html.find('.item-edit').click(ev => {
-      const li = $(ev.currentTarget).parents(".item");
-      const item = this.actor.getOwnedItem(li.data("itemId"));
-      item.sheet.render(true);
-    });
 
-    // Delete Inventory Item
-    // html.find('.item-delete').click(ev => {
-    //   const li = $(ev.currentTarget).parents(".item");
-    //   this.actor.deleteOwnedItem(li.data("itemId"));
-    //   li.slideUp(200, () => this.render(false));
-    // });
+      // Add Inventory Item
+      html.find('.item-create').click(this._onItemCreate.bind(this));
 
-    html.find('.item-delete').click(event => this._confirmItemDelete(event));
+      // Update Inventory Item
+      html.find('.item-edit').click(ev => {
+        const li = $(ev.currentTarget).parents(".item");
+        const item = this.actor.getOwnedItem(li.data("id"));
+        item.sheet.render(true);
+      });
 
-    // Rollable abilities.
-    html.find('.ability-check').click(dice.rollAbility.bind(this));
-    html.find('.save-check').click(dice.rollSave.bind(this));
-    html.find('.attack-roll').click(dice.rollAttack.bind(this));
-    html.find('.healthchange-roll').click(dice.rollDamage.bind(this));
-    
-    //html.find('.rollable .skill').click(dice.rollSave.bind(this));
-    //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
-    //html.find('.rollable').click(this._onRoll.bind(this));
+      // Delete Inventory Item
+      // html.find('.item-delete').click(ev => {
+      //   const li = $(ev.currentTarget).parents(".item");
+      //   this.actor.deleteOwnedItem(li.data("itemId"));
+      //   li.slideUp(200, () => this.render(false));
+      // });
 
-    new ContextMenu(html,".weapon-card",this.itemContextMenu);
+      html.find('.item-delete').click(event => this._confirmItemDelete(event));
+
+      // Rollable abilities.
+      html.find('.ability-check').click(dice.rollAbility.bind(this));
+      html.find('.save-check').click(dice.rollSave.bind(this));
+      html.find('.attack-roll').click(dice.rollAttack.bind(this));
+      html.find('.healthchange-roll').click(dice.rollDamage.bind(this));
+
+      // Roll handlers, click handlers, etc. would go here.
+      html.find('.chatCard-roll').click(this._itemChatRoll.bind(this));
+
+      //html.find('.rollable .skill').click(dice.rollSave.bind(this));
+      //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
+      //html.find('.rollable').click(this._onRoll.bind(this));
+
+      new ContextMenu(html, ".weapon-card", this.itemContextMenu);
+    }
 
     // Drag events for macros.
     if (this.actor.owner) {
@@ -379,8 +387,8 @@ export class OSRICActorSheet extends ActorSheet {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-//    console.log("element",JSON.stringify(element));
-//    console.log("dataset",JSON.stringify(dataset));
+    //    console.log("element",JSON.stringify(element));
+    //    console.log("dataset",JSON.stringify(dataset));
 
     if (dataset.roll) {
       let roll = new Roll(dataset.roll, this.actor.data.data);
@@ -400,25 +408,28 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {Event} event 
    */
   _confirmItemDelete(event) {
+
+    console.log("actor-sheet.js", "_confirmItemDelete");
+
     let d = new Dialog({
       title: game.i18n.localize('OSRIC.confirm'),
       content: game.i18n.localize('OSRIC.areyousure'),
       buttons: {
-       yes: {
-        icon: '<i class="fas fa-check"></i>',
-        label: game.i18n.localize('OSRIC.yes'),
-        callback: () => this._onItemDelete(event)
-       },
-       cancel: {
-        icon: '<i class="fas fa-times"></i>',
-        label: game.i18n.localize('OSRIC.cancel'),
-       }
+        yes: {
+          icon: '<i class="fas fa-check"></i>',
+          label: game.i18n.localize('OSRIC.yes'),
+          callback: () => this._onItemDelete(event)
+        },
+        cancel: {
+          icon: '<i class="fas fa-times"></i>',
+          label: game.i18n.localize('OSRIC.cancel'),
+        }
       },
       default: "cancel",
       //render: html => console.log("Register interactivity in the rendered dialog"),
       //close: html => console.log("This always is logged no matter which option is chosen")
-     });
-     d.render(true);    
+    });
+    d.render(true);
   }
 
   /**
@@ -427,8 +438,31 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
-    this.actor.deleteOwnedItem(li.data("itemId"));
+    this.actor.deleteOwnedItem(li.data("id"));
     li.slideUp(200, () => this.render(false));
   }
 
+
+  /**
+   * Handle clickable rolls.
+   * @param {Event} event   The originating click event
+   * @private
+   */
+  async _itemChatRoll(event) {
+    const itemID = event.currentTarget.closest(".item").dataset.id;
+    const item = this.actor.getOwnedItem(itemID);
+    item._chatRoll();
+  }
+
+  /**
+   * Toggle hidden controls on mouseover event.
+   * 
+   * @param {Event} event 
+   */
+  _onToggleHidden(event) {
+    const hidden = event.currentTarget.getElementsByClassName('item-control');
+    $.each(hidden, function (index, value) {
+      $(value).toggleClass('hidden');
+    });
+  }
 }

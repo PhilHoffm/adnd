@@ -1,3 +1,5 @@
+import * as dice from "../dice.js";
+
 /**
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
@@ -57,5 +59,7 @@ export class OSRICItemSheet extends ItemSheet {
     if (!this.options.editable) return;
 
     // Roll handlers, click handlers, etc. would go here.
+
   }
+
 }

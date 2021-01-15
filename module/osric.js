@@ -85,6 +85,9 @@ Hooks.on("createToken", async function (scene, tokenData, flags, id) {
   }
 })
 
+Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
+Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
+
 /**
  *  Hover over token hook
  */

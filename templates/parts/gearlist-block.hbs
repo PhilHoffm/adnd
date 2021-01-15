@@ -15,10 +15,11 @@
     </li>
 
     {{#each actor.weapons as |item id|}}
-    <div class="item weapon-card" data-id="{{item._id}}">
+    <div class="item weapon-card reveal-hidden" data-id="{{item._id}}">
         <li class="flexrow">
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-            <h4 class="item-name rollable attack-roll" data-roll="d20" data-id="{{item._id}}">{{item.name}}</h4>
+            <div class="item-name rollable attack-roll" data-id="{{item._id}}">{{localize "OSRIC.chat.attack"}}</div>
+            <h4 class="item-name rollable chatCard-roll" data-id="{{item._id}}">{{item.name}}</h4>
             <div>
                 <label class="item-name rollable healthchange-roll"
                     data-id="{{item._id}}">{{item.data.damage.normal}}</label>/<label
@@ -26,8 +27,8 @@
                     data-damagesizetype="large">{{item.data.damage.large}}</label>
             </div>
             <div class=" item-controls">
-                <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+                <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
             </div>
         </li>
     </div>
@@ -45,8 +46,8 @@
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
         <h4 class="item-name">{{item.name}}</h4>
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
         </div>
     </li>
     {{/each}}
@@ -63,8 +64,8 @@
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
         <h4 class="item-name">{{item.name}}</h4>
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
         </div>
     </li>
     {{/each}}
@@ -80,8 +81,8 @@
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
         <h4 class="item-name">{{item.label}}</h4>
         <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-            <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
         </div>
     </li>
     {{/each}}

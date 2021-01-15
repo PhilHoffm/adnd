@@ -1,0 +1,24 @@
+<div class="sheet-card">
+    {{log "chatCard-weapon.hbs THIS-->" this}}
+    <div class="weapon-card item" data-id={{_id}}>
+        <div class="weapon-name">
+            {{name}}
+        </div>
+        <div class="weapon-description">
+            {{{data.description}}}
+        </div>
+        <div class="card-buttons">
+            <div class="attack-roll" data-id="{{_id}}">
+                <button data-action="attack-roll">
+                    {{localize "OSRIC.chat.attack"}}
+                </button>
+                <div class="item-name rollable healthchange-roll" data-id="{{_id}}">
+                    <button data-action="healthchange-roll">
+                        {{localize "OSRIC.chat.damage"}} ({{data.damage.normal}}{{#if
+                        data.damage.large}}/{{data.damage.large}}{{/if}})
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>

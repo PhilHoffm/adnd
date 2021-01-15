@@ -17,6 +17,44 @@
 
         "type":"Type",
 
+        "ability":"Ability",
+        "abilities":"Abilities",
+        "abilityTypes" : {
+            "cha": "Charisma",
+            "con": "Constitution",
+            "dex": "Dexterity",
+            "int": "Intelligence",
+            "str": "Strength",
+            "wis": "Wisdom",
+            "chaabbr": "Cha",
+            "conabbr": "Con",
+            "dexabbr": "Dex",
+            "intabbr": "Int",
+            "strabbr": "Str",
+            "wisabbr": "Wis"
+        },
+
+        "alignment":"Alignment",
+        "alignmentTypes": {
+            "n":"Neutral",
+            "ng":"Neutral Good",
+            "ne":"Neutral Evil",
+            "cn":"Chaotic Neutral",
+            "cg":"Chaotic Good",
+            "ce":"Chaotic Evil",
+            "ln":"Lawful Neutral",
+            "lg":"Lawful Good",
+            "le":"Lawful Evil"
+        },
+
+        "chat": {
+            "attack":"Attack",
+            "damage":"Damage",
+            "crit": "Critical",
+            "fumble":"Fumble",
+            "situational":"Situation Adjustment"
+        },
+        
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",
@@ -52,37 +90,6 @@
             "slashing":"Slashing",
             "piercing":"Piercing",
             "bludgeoning":"Bludgeoning"
-        },
-
-        "ability":"Ability",
-        "abilities":"Abilities",
-        "abilityTypes" : {
-            "cha": "Charisma",
-            "con": "Constitution",
-            "dex": "Dexterity",
-            "int": "Intelligence",
-            "str": "Strength",
-            "wis": "Wisdom",
-            "chaabbr": "Cha",
-            "conabbr": "Con",
-            "dexabbr": "Dex",
-            "intabbr": "Int",
-            "strabbr": "Str",
-            "wisabbr": "Wis"
-            
-        },
-
-        "alignment":"Alignment",
-        "alignmentTypes": {
-            "n":"Neutral",
-            "ng":"Neutral Good",
-            "ne":"Neutral Evil",
-            "cn":"Chaotic Neutral",
-            "cg":"Chaotic Good",
-            "ce":"Chaotic Evil",
-            "ln":"Lawful Neutral",
-            "lg":"Lawful Good",
-            "le":"Lawful Evil"
         },
 
         "armorclass": "Armor Class",

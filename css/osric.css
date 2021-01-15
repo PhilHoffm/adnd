@@ -3,6 +3,10 @@ html * {
   font-size: 0.98em;
 }
 
+.hidden {
+  display: none;
+}
+
 /* Global styles */
 .window-app {
   font-family: "Friz Quadrata", sans-serif;

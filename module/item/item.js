@@ -1,8 +1,17 @@
+import * as dice from "../dice.js";
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
 export class OSRICItem extends Item {
+
+  chatTemplate = {
+    "armor": "systems/osric/templates/parts/chatCard-armor.hbs",
+    "skill": "systems/osric/templates/parts/chatCard-skill.hbs",
+    "weapon": "systems/osric/templates/parts/chatCard-weapon.hbs",
+    "power": "systems/osric/templates/parts/chatCard-power.hbs"
+  }
+
   /**
    * Augment the basic Item data model with additional dynamic data.
    */
@@ -13,28 +22,58 @@ export class OSRICItem extends Item {
     const itemData = this.data;
     const actorData = this.actor ? this.actor.data : {};
     const data = itemData.data;
+
   }
+
 
   /**
-   * Handle clickable rolls.
-   * @param {Event} event   The originating click event
-   * @private
+   * Chat message helpers 
+   * 
+   * @param {*} html 
    */
-  async roll() {
-    // Basic template rendering data
-    const token = this.actor.token;
-    const item = this.data;
-    const actorData = this.actor ? this.actor.data.data : {};
-    const itemData = item.data;
-
-    // Define the roll formula.
-    let roll = new Roll('d20', actorData);
-    let label = `Rolling ${item.name}`;
-    // Roll and send to chat.
-    roll.roll().toMessage({
-      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      flavor: label
-    });
+  static chatListeners(html) {
+    html.on('click', '.card-buttons button', this.chatAction.bind(this));
+    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
   }
 
+  async _chatRoll() {
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker()
+    };
+
+    let cardData = {
+      ...this.data,
+      owner: this.actor.id
+    };
+
+    chatData.content = await renderTemplate(this.chatTemplate[this.type], cardData);
+
+    //TODO check this for correctness later
+    chatData.roll = true;
+
+    return ChatMessage.create(chatData);
+
+
+  }
+
+  static chatAction(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    console.log("chatAction", "ACTION:", dataset.action);
+    switch (dataset.action) {
+
+      case "attack-roll":
+        break;
+
+      case "healthchange-roll":
+        break;
+
+      default:
+        break;
+    }
+  }
 }
+
