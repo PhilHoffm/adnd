@@ -42,9 +42,11 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("_chatRoll", " ...this.data", this.data)
+    // console.log("_chatRoll", " ...this.data", this.data)
+    // console.log("_chatRoll", " this", this)
 
     let cardData = {
+      ...this.data,
       item: this.data,
       actor: this.actor,
       owner: this.actor.id
@@ -54,7 +56,6 @@ export class OSRICItem extends Item {
 
     //TODO check this for correctness later
     chatData.roll = true;
-
     return ChatMessage.create(chatData);
   }
 
@@ -67,14 +68,16 @@ export class OSRICItem extends Item {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
+    //console.log("chatAction", "element", element);
+
     console.log("chatAction", "dataset.actorId", dataset.actorId);
     console.log("chatAction", "dataset.itemId", dataset.itemId);
 
     let actor = game.actors.get(dataset.actorId);
-    console.log("chatAction", "actor", actor)
+    //console.log("chatAction", "actor", actor)
 
     let item = actor.getOwnedItem(dataset.itemId);
-    console.log("chatAction", "item", item)
+    //console.log("chatAction", "item", item)
 
 
     console.log("chatAction", "ACTION:", dataset.action);
@@ -92,5 +95,7 @@ export class OSRICItem extends Item {
         break;
     }
   }
+
+
 }
 

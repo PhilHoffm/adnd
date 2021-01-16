@@ -1,35 +1,5 @@
-// /**
-//  * rollDamage from weapon in inventory
-//  * 
-//  * @param {*} event 
-//  */
-// export function rollDamage(event) {
-
-//     console.log("dice.js", "rollDamage");
-
-//     event.preventDefault();
-//     let sourceActor = this.actor;
-//     const element = event.currentTarget;
-//     const dataset = element.dataset;
-
-//     const aTargets = game.user.targets;         // these are "targeted"
-//     //const aTargets =canvas.tokens.controlled; // these are "selected"
-//     let sourceItem = sourceActor.getOwnedItem(dataset.id);
-//     const bLargeDMG = (dataset.damagesizetype === 'large');
-//     const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
-
-//     if (aTargets.size > 0) {
-//         aTargets.forEach(target => {
-//             adjustHPRoll(sourceActor, target, sourceItem, bDamage, bLargeDMG);
-//         });
-//     } else {
-//         return adjustHPRoll(sourceActor, undefined, sourceItem, bDamage, bLargeDMG);
-//     }
-// }
-
-
 /**
- * Roll damage from a chat-Card
+ * Roll damage
  * 
  * @param {Object} dataset 
  * @param {Actor} sourceActor 
@@ -53,55 +23,8 @@ export async function rollDamage(dataset, sourceActor, sourceItem) {
     }
 }
 
-
-// /**
-//  * 
-//  * @param {*} event 
-//  */
-// export function _rollAttack(event) {
-
-//     console.log("dice.js", "rollAttack");
-
-//     event.preventDefault();
-//     const element = event.currentTarget;
-//     const dataset = element.dataset;
-//     const aTargets = game.user.targets || undefined; // these are "targeted"
-//     //const aTargets =canvas.tokens.controlled;      // these are "selected"
-//     let sourceActor = this.actor;
-//     let sFormula = dataset.roll || "d20";
-//     let data = this.actor.data.data;
-//     let sourceItem = this.actor.getOwnedItem(dataset.id);
-
-//     let label = sourceItem.name + ` attack`;
-
-//     if (aTargets.size > 0) {
-//         aTargets.forEach(target => {
-//             // console.log("TARGET name:",target.data.name)
-//             // console.log("TARGET data:",target.data)
-//             // const targetActor = target.data.actorData;
-//             // nTarget = targetActor.attributes.ac.value;
-
-//             let promise = new Promise(function (resolve, reject) {
-//                 resolve(osricAttackRoll(sourceActor, data, label, sFormula, target));
-//             });
-
-//             promise.then(
-//                 roll => {
-//                     //TODO add option to not auto-roll-damage?
-//                     if (roll.bSuccess) {
-//                         const sTargetSize = target.actor.data.data.attributes.size;
-//                         const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
-//                         adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG);
-//                     }
-//                 });
-//         });
-//     } else {
-//         return osricAttackRoll(sourceActor, data, label, sFormula);
-//     }
-// }
-
 /**
- * Attack roll from chat-Card
+ * Attack roll
  * 
  * @param {*} dataset 
  * @param {*} sourceActor 

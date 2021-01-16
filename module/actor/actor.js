@@ -3,6 +3,9 @@
  * @extends {Actor}
  */
 export class OSRICActor extends Actor {
+
+
+  
   /**
    * Augment the basic actor data with additional dynamic data.
    */

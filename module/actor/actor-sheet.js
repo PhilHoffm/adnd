@@ -363,6 +363,8 @@ export class OSRICActorSheet extends ActorSheet {
     const data = duplicate(header.dataset);
     // Initialize a default name.
     const name = `New ${type.capitalize()}`;
+    //const bNPC = (this.actor.data.type === 'npc');
+
     //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
     const itemData = {
@@ -374,6 +376,11 @@ export class OSRICActorSheet extends ActorSheet {
     delete itemData.data["type"];
 
     // Finally, create the item!
+    // if (bNPC) {
+    //   return this.actor.createOwnedItem(itemData, {});
+    // } else {
+    //   return this.actor.createOwnedItem(itemData);
+    // }
     return this.actor.createOwnedItem(itemData);
   }
 
