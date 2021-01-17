@@ -498,6 +498,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     console.log("actor-sheet.js", "rollDamageFromItem");
 
+    console.log("actor-sheet.js", "thisrollDamageFromItem", "this", this);
+
     event.preventDefault();
     let sourceActor = this.actor;
     const element = event.currentTarget;

@@ -91,13 +91,13 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _onDamageControl(event) {
     event.preventDefault();
-    const a = event.currentTarget;
+    const element = event.currentTarget;
+    const dataset = element.dataset;
 
-    //console.log("_onDamageControl", "this", this)
-    console.log("_onDamageControl", "this.item", this.item)
+    //    console.log("_onDamageControl", "dataset", dataset);
 
     // Add new damage component
-    if (a.classList.contains("add-damage")) {
+    if (element.classList.contains("add-damage")) {
 
       //await this._onSubmit(event);  // Submit any unsaved changes
       await super._onSubmit(event);
@@ -108,12 +108,12 @@ export class OSRICItemSheet extends ItemSheet {
     }
 
     // Remove a damage component
-    if (a.classList.contains("delete-damage")) {
+    if (element.classList.contains("delete-damage")) {
       //await this._onSubmit(event);  // Submit any unsaved changes
       await super._onSubmit(event);
-      const li = a.closest(".damage-part");
+      //const li = element.closest(".damage-part");
       const damage = duplicate(this.item.data.data.damage);
-      damage.parts.splice(Number(li.dataset.damagePart), 1);
+      damage.parts.splice(Number(dataset.damagePart), 1);
       return this.item.update({ "data.damage.parts": damage.parts });
     }
   }

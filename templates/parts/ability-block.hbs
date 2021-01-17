@@ -1,6 +1,7 @@
 <section>
     <div class="row-stripe-soft">
         <table>
+            {{log "ability-block.hbs:THIS" this}}
             {{!-- {{log "CONFIG-=>" this.config.strengthTable}} --}}
             {{!-- {{log "VALUE=>" config.strengthTable[data.abilities.str.value]}} --}}
             <caption>{{ localize "OSRIC.abilities" }}</caption>
@@ -37,19 +38,6 @@
                     </table>
                 </td>
                 {{/each}}
-                {{#if (eq key "str")}}
-                {{else}}
-                {{!-- <td rowspan="0">
-                    <table>
-                        <tr>
-                            <th rowspan="0"><label></label></th>
-                        </tr>
-                        <tr>
-                            <td rowspan="0"><label></label></td>
-                        </tr>
-                    </table>
-                </td> --}}
-                {{/if}}
             </tr>
             {{/each}}
         </table>

@@ -152,13 +152,34 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     const targetActor = bHasTarget ? targetToken.data.actorData : undefined;
     let formulaDamage = (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal);
 
+    console.log("sourceActor", sourceActor)
+    console.log("weaponITem", weaponItem)
+
     //console.log("formulaDamage",formulaDamage);
 
     // TODO get modifiers for str/dex for melee/missile/thrown weapons
+    let bonusFormula = [];
+    switch (weaponItem.data.data.attack.type) {
+        case "melee":
+        case "thrown":
+            bonusFormula.push("@abilities.str.fields.dmg");
+            break
+        case "ranged":
+            break
+        default:
+            break
+    }
+
+    // TODO get data.damage.parts* and append to formula
+    if (weaponItem.data.data.damage.parts.length > 0) {
+        formulaDamage += weaponItem.data.data.damage.parts.join(" + ");
+    }
 
     const _roll = () => {
         // Execute the roll
-        let roll = new Roll(formulaDamage, sourceActor.data.data);
+        const lastFormula = formulaDamage + " + " + bonusFormula.join(" + ");
+        console.log("lastFormula", lastFormula)
+        let roll = new Roll(lastFormula, sourceActor.data.data);
         try {
             roll.roll();
         } catch (err) {
