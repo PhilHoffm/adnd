@@ -73,23 +73,7 @@ Hooks.once('init', async function () {
 });
 
 /**
- * Hook to run when a token is created
- */
-Hooks.on("createToken", async function (scene, tokenData, flags, id) {
-
-  console.log("Hooks:createToken", { scene, tokenData, flags, id });
-
-  let token = new Token(tokenData);
-
-  if (token.actor.data.type === 'npc') {
-    await _postNPCTokenCreate(token);
-  } else {
-    // TODO consider forcing PC tokens to actorLink = true here?
-  }
-})
-
-/**
- * Set default values for new actors' tokens
+ * Hook to set default values for new actors
  */
 Hooks.on("preCreateActor", (createData) => {
 
@@ -132,7 +116,23 @@ Hooks.on("preCreateActor", (createData) => {
   // }
 
 })
+/**
+ * Hook to run when a token is created
+ */
+Hooks.on("createToken", async function (scene, tokenData, flags, id) {
 
+  console.log("Hooks:createToken", { scene, tokenData, flags, id });
+
+  let token = new Token(tokenData);
+
+  if (token.actor.data.type === 'npc') {
+    _postNPCTokenCreate(token);
+  }
+})
+
+/**
+ * hooks to add listeners for chat
+ */
 Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
 Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
 
@@ -221,7 +221,7 @@ async function preloadHandlebarsTemplates() {
  *  Roll hp using static hp, hp calculation or hitdice
  * @param {Object} token NPC Token instance
  */
-async function _postNPCTokenCreate(token) {
+function _postNPCTokenCreate(token) {
 
   console.log("_postNPCTokenCreate:token", { token });
 
@@ -254,11 +254,6 @@ async function _postNPCTokenCreate(token) {
 
     console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
-    // let actor = game.actors.get(token.data.actorId);
-    // actor.data.data.attributes.hp.value = hp;
-    // actor.data.data.attributes.hp.max   = hp;
-    // actor.data.data.attributes.hp.min   = 0;
-
     const updates = {
       "data.attributes.hp.value": hp,
       "data.attributes.hp.max": hp,
@@ -266,18 +261,6 @@ async function _postNPCTokenCreate(token) {
     };
 
     token.actor.update(updates);
-
-    // const allowed = await Hooks.call("modifyTokenAttribute", {
-    //     attribute: "attributes.hp",
-    //     value: nTargetHPResult,
-    //     isDelta: false,
-    //     isBar: true
-    // }, updates);
-
-    // token.actor.data.data.attributes.hp.value = hp;
-    // token.actor.data.data.attributes.hp.max   = hp;
-
-
     //TODO set name with #NUMBER that is unique
   }
 }
