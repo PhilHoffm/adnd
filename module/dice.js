@@ -49,7 +49,7 @@ export async function rollAttack(dataset, sourceActor, sourceItem) {
             // nTarget = targetActor.attributes.ac.value;
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricAttackRoll(sourceActor, data, label, sFormula, target));
+                resolve(osricAttackRoll(sourceActor, target, sourceItem, label));
             });
 
             promise.then(
@@ -63,7 +63,7 @@ export async function rollAttack(dataset, sourceActor, sourceItem) {
                 });
         });
     } else {
-        return osricAttackRoll(sourceActor, data, label, sFormula);
+        return osricAttackRoll(sourceActor, undefined, sourceItem, label);
     }
 }
 
@@ -75,30 +75,55 @@ export async function rollAttack(dataset, sourceActor, sourceItem) {
  * @param {String} sFormula   "d20"
  * @param {Object} tokenTarget  Token Object
  */
-async function osricAttackRoll(source = null, data = null, sLabel = "Attacking ", sFormula = "d20", tokenTarget = undefined) {
+//async function osricAttackRoll(source = null, data = null, sLabel = "Attacking ", sFormula = "d20", tokenTarget = undefined) {
+async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ") {
+
+    let sFormula = "d20";
 
     //console.log("dice.js","osricRoll","source",source);
     // console.log("dice.js","osricRoll","data",data);
     // console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
 
-    const nTHACO = source.data.data.attributes.thaco.value;
+    const nTHACO = sourceActor.data.data.attributes.thaco.value;
     let bHasTarget = false;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
-    if (tokenTarget !== undefined) {
+    if (targetToken !== undefined) {
         bHasTarget = true;
-        nTargetAC = tokenTarget.actor.data.data.attributes.ac.value;
-        sNameTarget = tokenTarget.data.name || tokenTarget.actor.name;
+        nTargetAC = targetToken.actor.data.data.attributes.ac.value;
+        sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
 
     //let roll = new Roll(dataset.roll, this.actor.data.data);
-    let speaker = ChatMessage.getSpeaker({ actor: source });
+    let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
 
     //TODO check weapon type for melee/range/thrown and add in @attributes.dex.missle or @attributes.str.{hit|damage}
 
+    let bonusFormula = [];
+    if (weaponItem) {
+        switch (weaponItem.data.data.attack.type) {
+            case "melee":
+                bonusFormula.push("@abilities.str.hit");
+                break
+            case "thrown":
+                bonusFormula.push("@abilities.str.hit");
+                bonusFormula.push("@abilities.dex.missile");
+                break
+            case "ranged":
+                bonusFormula.push("@abilities.dex.missile");
+                break
+            default:
+                break
+        }
+
+    }
+
+
     const _roll = () => {
+        const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
+        console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
         // Execute the roll
-        let roll = new Roll(sFormula, data);
+        let roll = new Roll(lastFormula, sourceActor.data.data);
         try {
             roll.roll();
         } catch (err) {
@@ -153,6 +178,7 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     let formulaDamage = (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal);
 
     console.log("sourceActor", sourceActor)
+    console.log("sourceActor.data.data", sourceActor.data.data)
     console.log("weaponITem", weaponItem)
 
     //console.log("formulaDamage",formulaDamage);
@@ -162,7 +188,7 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     switch (weaponItem.data.data.attack.type) {
         case "melee":
         case "thrown":
-            bonusFormula.push("@abilities.str.fields.dmg");
+            bonusFormula.push("@abilities.str.dmg");
             break
         case "ranged":
             break
@@ -172,13 +198,21 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
 
     // TODO get data.damage.parts* and append to formula
     if (weaponItem.data.data.damage.parts.length > 0) {
-        formulaDamage += weaponItem.data.data.damage.parts.join(" + ");
+        let partsFormulas = [];
+        //TODO do something with partsDamageTypes
+        let partsDamageTypes = []
+        weaponItem.data.data.damage.parts.forEach(partFormula => {
+            console.log("partFormula", partFormula[0])
+            partsFormulas.push(partFormula[0]);
+            partsDamageTypes.push(partFormula[1]);
+        });
+        formulaDamage += " + " + partsFormulas.join(" + ");
     }
 
     const _roll = () => {
         // Execute the roll
         const lastFormula = formulaDamage + " + " + bonusFormula.join(" + ");
-        console.log("lastFormula", lastFormula)
+        //console.log("lastFormula", lastFormula)
         let roll = new Roll(lastFormula, sourceActor.data.data);
         try {
             roll.roll();
