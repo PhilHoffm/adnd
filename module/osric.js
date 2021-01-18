@@ -71,8 +71,15 @@ Hooks.once('init', async function () {
 
   Handlebars.registerHelper('checklength', function (v1, v2, options) {
     'use strict';
-    if (v1.length > v2) {
-      return options.fn(this);
+    if (v1.length) {
+      if (v1.length > v2) {
+        return options.fn(this);
+      }
+    } else {
+      if (v1.size > v2) {
+        return options.fn(this);
+      }
+
     }
     return options.inverse(this);
   });

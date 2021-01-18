@@ -90,7 +90,17 @@
         "damageTypes": {
             "slashing":"Slashing",
             "piercing":"Piercing",
-            "bludgeoning":"Bludgeoning"
+            "bludgeoning":"Bludgeoning",
+            "acid":"Acid",
+            "cold":"Cold",
+            "fire":"Fire",
+            "force":"Force",
+            "gas":"Gas",
+            "lightning":"Lightning",
+            "necrotic":"Necrotic",
+            "poison":"Poison",
+            "radiant":"Radiant",
+            "none":"None"
         },
 
         "armorclass": "Armor Class",

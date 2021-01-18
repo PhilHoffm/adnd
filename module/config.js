@@ -45,7 +45,17 @@ OSRIC.weaponTypes = {
 OSRIC.weaponDamageTypes = {
     "slashing": "OSRIC.damageTypes.slashing",
     "piercing": "OSRIC.damageTypes.piercing",
-    "bludgeoning": "OSRIC.damageTypes.bludgeoning"
+    "bludgeoning": "OSRIC.damageTypes.bludgeoning",
+    "acid": "OSRIC.damageTypes.acid",
+    "cold": "OSRIC.damageTypes.cold",
+    "fire": "OSRIC.damageTypes.fire",
+    "force": "OSRIC.damageTypes.force",
+    "gas": "OSRIC.damageTypes.gas",
+    "lightning": "OSRIC.damageTypes.lightning",
+    "necrotic": "OSRIC.damageTypes.necrotic",
+    "poison": "OSRIC.damageTypes.poison",
+    "radiant": "OSRIC.damageTypes.radiant",
+    "none": "OSRIC.damageTypes.none"
 };
 
 OSRIC.alignmentTypes = {

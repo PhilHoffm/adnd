@@ -81,7 +81,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     if (element.classList.contains("add-damage")) {
       let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
-      //otherdmg = Object.values(otherdmg)
+      otherdmg = Object.values(otherdmg)
 
 
       console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
