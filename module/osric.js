@@ -71,16 +71,19 @@ Hooks.once('init', async function () {
 
   Handlebars.registerHelper('checklength', function (v1, v2, options) {
     'use strict';
-    if (v1.length) {
-      if (v1.length > v2) {
+
+    if (typeof v1 === 'object') {
+      const vTest = Object.values(v1);
+      if (vTest.length > v2) {
         return options.fn(this);
       }
     } else {
-      if (v1.size > v2) {
+      if (v1.length > v2) {
         return options.fn(this);
       }
 
     }
+
     return options.inverse(this);
   });
 

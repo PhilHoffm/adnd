@@ -197,14 +197,16 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     }
 
     // TODO get data.damage.parts* and append to formula
-    if (weaponItem.data.data.damage.parts.length > 0) {
+    const otherdmg = Object.values(weaponItem.data.data.damage.otherdmg);
+
+    if (otherdmg.length) {
         let partsFormulas = [];
         //TODO do something with partsDamageTypes
         let partsDamageTypes = []
-        weaponItem.data.data.damage.parts.forEach(partFormula => {
-            console.log("partFormula", partFormula[0])
-            partsFormulas.push(partFormula[0]);
-            partsDamageTypes.push(partFormula[1]);
+        otherdmg.forEach(partFormula => {
+            console.log("partFormula", partFormula)
+            partsFormulas.push(partFormula.formula);
+            partsDamageTypes.push(partFormula.type);
         });
         formulaDamage += " + " + partsFormulas.join(" + ");
     }

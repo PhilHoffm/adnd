@@ -115,29 +115,29 @@
                         {{/each}}
                         {{/select}}
                     </select>
-
                     <a class="damage-other-control delete-damage" data-index="{{index}}"><i
                             class="fas fa-minus"></i></a>
                     {{/each}}
                 </div>
-
-                <div style="text-align: center;">
-                    <label>MAGIC</label>
-                </div>
-                <div class="weapon-magic grid grid-3col">
-                    <label>Attack Mod</label>
-                    <label>Damage Mod</label>
-                    <label>Potency</label>
-                    <input name="data.attack.magicBonus" type="text" value="{{data.attack.magicBonus}}"
-                        data-dtype="Number" />
-                    <input name="data.damage.magicBonus" type="text" value="{{data.damage.magicBonus}}"
-                        data-dtype="Number" />
-                    <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}"
-                        data-dtype="Number" />
-                </div>
                 {{/checklength}}
+
+
             </ol>
+            <div style="text-align: center;">
+                <label>MAGIC</label>
+            </div>
+            <div class="weapon-magic grid grid-3col">
+                <label>Attack Mod</label>
+                <label>Damage Mod</label>
+                <label>Potency</label>
+                <input name="data.attack.magicBonus" type="text" value="{{data.attack.magicBonus}}"
+                    data-dtype="Number" />
+                <input name="data.damage.magicBonus" type="text" value="{{data.damage.magicBonus}}"
+                    data-dtype="Number" />
+                <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}" data-dtype="Number" />
+            </div>
         </div>
+
 
     </section>
 </form>
