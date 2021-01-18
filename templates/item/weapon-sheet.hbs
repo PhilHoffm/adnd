@@ -95,34 +95,65 @@
             <ol>
                 <div class="" style="text-align: center;">
                     <label>Additional Damage Formula</label>
-                    <a class="damage-control add-damage"><i class="fas fa-plus"></i></a>
+                    {{!-- <a class="damage-control add-damage"><i class="fas fa-plus"></i></a> --}}
+                    <a class="damage-other-control add-damage"><i class="fas fa-plus"></i></a>
                 </div>
 
-                {{log "data.damage.parts.length" data.damage.parts.length}}
+                {{!-- {{log "data.damage.parts.length" data.damage.parts.length}}
                 {{log "config.weaponDamageTypes" config.weaponDamageTypes}}
                 {{#if data.damage.parts.length}}
                 <div class="weapon-damage grid grid-3col">
                     <label>Formula</label>
                     <label>Type</label>
                     <label>Remove</label>
-                    {{!-- //TODO this does not work right (damage type) --}}
+                    {{log "data.damage" data.damage}}
                     {{#each data.damage.parts as |part i| }}
+                    {{log "part 1" part}}
+                    {{log "part i" i}}
                     <input type="text" name="data.damage.parts.{{i}}.0" value="{{lookup this '0'}}" />
-                    <select class="selector" name="data.damage.parts.{{i}}.1">
-                        {{#select (lookup this '1') }}
-                        {{!-- <option value="">{{ localize "OSRIC.none" }}</option> --}}
+                    <select name="data.damage.parts.{{i}}.1">
+                        {{log "THIS 1" this}}
+                        {{#select (lookup this "1") }}
                         {{#each config.weaponDamageTypes as |name type|}}
+                        {{log "NAME" name}}
+                        {{log "TYPE" type}}
                         <option value="{{type}}">{{name}}</option>
                         {{/each}}
-                        {{!-- {{#each ../config.healingTypes as |name type|}}
-                        <option value="{{type}}">{{name}}</option>
-                        {{/each}} --}}
                         {{/select}}
                     </select>
+
                     <a class="damage-control delete-damage" data-damage-part="{{i}}"><i class="fas fa-minus"></i></a>
                     {{/each}}
                 </div>
-                {{/if}}
+                {{/if}} --}}
+
+                <div class="weapon-damageother grid grid-3col">
+                    <label>Formula</label>
+                    <label>Type</label>
+                    <label>Remove</label>
+                    {{#each data.damage.otherdmg as |dmg index| }}
+                    <div data-index="{{index}}">
+                        {{log "config.weaponDamageTypes" config.weaponDamageTypes}}
+                        {{log "CONFIG" config}}
+                        <input type="text" name="data.damage.otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                        {{!-- <input type="text" name="data.damage.otherdmg.{{index}}.type" value="{{dmg.type}}" /> --}}
+
+                        <select name="data.damage.otherdmg.{{index}}.type">
+                            {{#select dmg.type}}
+                            {{log "dmg.type" dmg.type}}
+                            {{#each config.weaponDamageTypes as |name type|}}
+                            {{log "NAME" name}}
+                            {{log "TYPE" type}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+
+                        <a class="damage-other-control delete-damage" data-index="{{index}}"><i
+                                class="fas fa-minus"></i></a>
+                    </div>
+                    {{/each}}
+                </div>
 
                 <div style="text-align: center;">
                     <label>MAGIC</label>

@@ -1,3 +1,5 @@
+import { OSRIC } from '../config.js';
+
 /**
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
@@ -56,67 +58,61 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
-    html.find(".damage-control").click(this._onDamageControl.bind(this));
+    html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
     // Roll handlers, click handlers, etc. would go here.
 
   }
 
-  /* -------------------------------------------- */
-  /*  Form Submission                             */
-  /* -------------------------------------------- */
-
-  /** @override */
-  _getSubmitData(updateData = {}) {
-
-    // Create the expanded update data object
-    const fd = new FormDataExtended(this.form, { editors: this.editors });
-    let data = fd.toObject();
-    if (updateData) data = mergeObject(data, updateData);
-    else data = expandObject(data);
-
-    // Handle Damage array
-    const damage = data.data?.damage;
-    if (damage) damage.parts = Object.values(damage?.parts || {}).map(d => [d[0] || "", d[1] || ""]);
-
-    // Return the flattened submission data
-    return flattenObject(data);
-  }
-
   /**
-   * Add or remove a damage part from the damage formula
-   * @param {Event} event     The original click event
-   * @return {Promise}
-   * @private
+   * Add/remove additional damage formula/types
+   * 
+   * @param {*} event 
    */
-  async _onDamageControl(event) {
+  _onDamageOtherControl(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    //    console.log("_onDamageControl", "dataset", dataset);
+    // console.log("_onDamageOtherControl", "event", event);
+    // console.log("_onDamageOtherControl", "element", element);
+    // console.log("_onDamageOtherControl", "dataset", dataset);
 
-    // Add new damage component
+
     if (element.classList.contains("add-damage")) {
+      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      //otherdmg = Object.values(otherdmg)
 
-      //await this._onSubmit(event);  // Submit any unsaved changes
-      await super._onSubmit(event);
-      const damage = this.item.data.data.damage;
-      return this.item.update({
-        "data.damage.parts": damage.parts.concat([["1d4", "none"]])
+
+      console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
+
+      let newDMG = {};
+      newDMG.type = "slashing";
+      newDMG.formula = "1d4";
+      otherdmg.push(newDMG);
+
+      this.item.update({
+        "data.damage.otherdmg": otherdmg
       });
+
     }
 
-    // Remove a damage component
     if (element.classList.contains("delete-damage")) {
-      //await this._onSubmit(event);  // Submit any unsaved changes
-      await super._onSubmit(event);
-      //const li = element.closest(".damage-part");
-      const damage = duplicate(this.item.data.data.damage);
-      damage.parts.splice(Number(dataset.damagePart), 1);
-      return this.item.update({ "data.damage.parts": damage.parts });
+      let index = Number(dataset.index);
+      console.log("_onDamageOtherControl", "index", index);
+
+      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      otherdmg = Object.values(otherdmg);
+
+      console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
+      console.log("_onDamageOtherControl", "delete-damage typeof otherdmg", typeof otherdmg);
+
+      otherdmg.splice(index, 1);
+      this.item.update({
+        "data.damage.otherdmg": otherdmg,
+      });
+
     }
   }
-
 
 }

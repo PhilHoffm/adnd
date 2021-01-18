@@ -285,7 +285,7 @@
         "type": "slashing",
         "normal": "1d6",
         "large": "1d8",
-        "parts":[],
+        "otherdmg":[],
         "modifier": 0,
         "magicBonus": 0
       }
@@ -361,7 +361,7 @@
       "modifier": 0,
       "formula": ""
     },
-  
+
     "action": {
       "templates": ["itemDescription","saveCheck","abilityCheck"],
       "ability": ["strength","dexterity","none"],

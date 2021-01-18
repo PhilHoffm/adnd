@@ -59,6 +59,9 @@ export class OSRICActor extends Actor {
 
 
   /**
+   * This populates the ability fields for the sheet display and
+   * it also populates values that can be used for modifiers such as 
+   * @abilities.str.dmg 
    * 
    * @param {*} data 
    */
