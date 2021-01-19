@@ -58,6 +58,14 @@ OSRIC.weaponDamageTypes = {
     "none": "OSRIC.damageTypes.none"
 };
 
+OSRIC.resistTypes = {
+    "resist": "OSRIC.resistTypes.resist",
+    "immune": "OSRIC.resistTypes.immune",
+    "vulnerable": "OSRIC.resistTypes.vulnerable",
+    "perdice": "OSRIC.resistTypes.perdice"
+};
+
+
 OSRIC.alignmentTypes = {
     "n": "OSRIC.alignmentTypes.n",
     "ng": "OSRIC.alignmentTypes.ng",

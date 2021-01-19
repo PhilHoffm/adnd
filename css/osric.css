@@ -3,6 +3,14 @@ html * {
   font-size: 0.98em;
 }
 
+.fa-minus {
+  color: red;
+}
+
+.fa-plus {
+  color: green;
+}
+
 .hidden {
   display: none;
 }
@@ -23,7 +31,7 @@ html * {
   display: grid;
   grid-column: span 2 / span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 1px;
   margin: 10px 0;
   padding: 0;
 }

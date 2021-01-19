@@ -23,6 +23,13 @@ export class OSRICItem extends Item {
     const actorData = this.actor ? this.actor.data : {};
     const data = itemData.data;
 
+    // console.log("item.js", "prepareData", "data.damage.otherdmg", data.damage.otherdmg)
+    // if (data.damage.otherdmg && typeof data.damage.otherdmg === 'object') {
+    //   console.log("item.js", "prepareData", "typeof data.damage.otherdmg", typeof data.damage.otherdmg)
+    //   let otherdmg = duplicate(data.damage.otherdmg);
+    //   otherdmg = Object.values(otherdmg);
+    // }
+
   }
 
 

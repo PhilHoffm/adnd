@@ -174,7 +174,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
  */
 async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bDamage = true, bLargeDMG = false, bCritical = false,) {
     const bHasTarget = (targetToken !== undefined);
-    const targetActor = bHasTarget ? targetToken.data.actorData : undefined;
+    const targetActor = bHasTarget ? targetToken.actor : undefined;
     let formulaDamage = (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal);
 
     console.log("sourceActor", sourceActor)
@@ -196,26 +196,26 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
             break
     }
 
-    // TODO get data.damage.parts* and append to formula
     const otherdmg = Object.values(weaponItem.data.data.damage.otherdmg);
 
+    let damageFormulas = [formulaDamage + " + " + bonusFormula.join(" + ")];
+    let damageTypes = [weaponItem.data.data.damage.type]
+
     if (otherdmg.length) {
-        let partsFormulas = [];
         //TODO do something with partsDamageTypes
-        let partsDamageTypes = []
         otherdmg.forEach(partFormula => {
             console.log("partFormula", partFormula)
-            partsFormulas.push(partFormula.formula);
-            partsDamageTypes.push(partFormula.type);
+            damageFormulas.push(partFormula.formula);
+            damageTypes.push(partFormula.type);
         });
-        formulaDamage += " + " + partsFormulas.join(" + ");
+        //formulaDamage += " + " + partsFormulas.join(" + ");
     }
 
-    const _roll = () => {
+    const _roll = (localFormula) => {
         // Execute the roll
-        const lastFormula = formulaDamage + " + " + bonusFormula.join(" + ");
+        //const lastFormula = formulaDamage + " + " + bonusFormula.join(" + ");
         //console.log("lastFormula", lastFormula)
-        let roll = new Roll(lastFormula, sourceActor.data.data);
+        let roll = new Roll(localFormula, sourceActor.data.data);
         try {
             roll.roll();
         } catch (err) {
@@ -226,43 +226,101 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         return roll;
     };
 
-    // Create the Roll instance
-    const roll = _roll();
-    //await _rollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
+    let damageTotal = 0;
 
-    // Create a Chat Message
-    if (roll) {
-        let sFlavor = undefined;
-        if (bHasTarget) {
-            const sNameTarget = targetToken.name;
-            let hpPath = targetToken.actor.data.data.attributes.hp;
-            const nTargetHPOriginalValue = hpPath.value;
-            let nTargetHPResult = nTargetHPOriginalValue;
-            let nHPAdjustment = Math.max(roll.total, 1);
+    // calculate damage and result damage resists
+    //let finalRoll = undefined;
+    damageFormulas.forEach((value, index) => {
+        const diceRoll = value;
+        const damageType = damageTypes[index];
+        const roll = _roll(diceRoll);
+        // if (finalRoll === undefined) {
+        //     finalRoll = roll.toJSON();
+        //     console.log("finalRoll", finalRoll);
+        // }
+        if (roll) {
+            // finalRoll.dice.push(roll.dice);
+            // finalRoll.results.push(roll.results);
+            // finalRoll.terms.push(roll.terms);
+            let rollTotal = roll.total;
+            if (bHasTarget) {
+                targetActor.data.resists.forEach(item => {
+                    if (damageType === item.data.kind) {
+                        console.log("target resisting ", damageType);
+                        switch (item.data.type) {
+                            case "resist":
+                                rollTotal = Math.round(rollTotal * 0.5);
+                                break
+                            case "immune":
+                                rollTotal = 0;
+                                break
+                            case "vulnerable":
+                                rollTotal *= 2;
+                                break
+                            case "perdice":
+                                rollTotal = 0;
+                                // best effort to not lose modifiers outside of die rolls
+                                const otherTerms = roll.total - roll.results[0];
+                                for (let dieRoll of roll.dice) {
+                                    console.log("switch diceRoll dieRoll", dieRoll);
+                                    for (let rolled of dieRoll.results) {
+                                        rollTotal += Math.max((rolled.result + (item.data.value)), 1);
+                                        rolled.result = Math.max((rolled.result + (item.data.value)), 1);
+                                    }
+                                }
+                                rollTotal += otherTerms;
+                                break
+                            default:
+                                break
 
-            //TODO get damage types and do something with them (reduction/immune/vuln)
+                        }
 
-            if (bDamage) {
-                nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
-                    hpPath.min, hpPath.max);
-            } else {
-                nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
-                    hpPath.min, hpPath.max);
+                    }
+                })
             }
-            // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
-            //console.log("targetToken==========>",targetToken)
-            const updates = { "data.attributes.hp.value": nTargetHPResult };
-            targetToken.actor.update(updates);
 
-            sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + roll.total + (bDamage ? " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + ".";// + ", change of " + nDiffHP + " health.";
+            console.log("Adjusted total = ", rollTotal);
+            damageTotal += rollTotal;
 
-        } else {
-            sFlavor = weaponItem.name + (bDamage ? " does " : " does ") + roll.total + (bDamage ? " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + "."
+            //-----------------
+            if (roll) {
+                let sFlavor = undefined;
+                if (bHasTarget) {
+                    const sNameTarget = targetToken.name;
+                    let hpPath = targetToken.actor.data.data.attributes.hp;
+                    const nTargetHPOriginalValue = hpPath.value;
+                    let nTargetHPResult = nTargetHPOriginalValue;
+                    //let nHPAdjustment = Math.max(roll.total, 1);
+                    let nHPAdjustment = Math.max(rollTotal, 1);
+
+                    //TODO get damage types and do something with them (reduction/immune/vuln)
+
+                    if (bDamage) {
+                        nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
+                            hpPath.min, hpPath.max);
+                    } else {
+                        nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
+                            hpPath.min, hpPath.max);
+                    }
+                    // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
+                    //console.log("targetToken==========>",targetToken)
+                    const updates = { "data.attributes.hp.value": nTargetHPResult };
+                    targetToken.actor.update(updates);
+
+                    sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + ".";// + ", change of " + nDiffHP + " health.";
+
+                } else {
+                    sFlavor = weaponItem.name + (bDamage ? " does " : " does ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + "."
+                }
+                let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
+                roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
+            }
+
+            //-----------------            
         }
-        let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
-        roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
-    }
-
+    });
+    // console.log("damageTotal = ", damageTotal);
+    // console.log("finalRoll = ", finalRoll);
 }
 
 /**

@@ -81,10 +81,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     if (element.classList.contains("add-damage")) {
       let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
-      otherdmg = Object.values(otherdmg)
+      otherdmg = Object.values(otherdmg);
 
-
-      console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
+      // console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
 
       let newDMG = {};
       newDMG.type = "slashing";
@@ -104,8 +103,8 @@ export class OSRICItemSheet extends ItemSheet {
       let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
 
-      console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
-      console.log("_onDamageOtherControl", "delete-damage typeof otherdmg", typeof otherdmg);
+      // console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
+      // console.log("_onDamageOtherControl", "delete-damage typeof otherdmg", typeof otherdmg);
 
       otherdmg.splice(index, 1);
       this.item.update({

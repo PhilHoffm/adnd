@@ -103,6 +103,13 @@
             "none":"None"
         },
 
+        "resistTypes": {
+            "resist":"Resist",
+            "immune":"Immunity",
+            "vulnerable":"Vulnerable",
+            "perdice":"Per-Dice Modification"
+        },
+
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
         "classname":"Class",

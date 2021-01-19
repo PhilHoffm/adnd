@@ -168,40 +168,16 @@ export class OSRICActorSheet extends ActorSheet {
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
 
+    const bRender = (type === 'resist');
     // Finally, create the item!
     // if (bNPC) {
     //   return this.actor.createOwnedItem(itemData, {});
     // } else {
     //   return this.actor.createOwnedItem(itemData);
     // }
-    return this.actor.createOwnedItem(itemData);
+    return this.actor.createOwnedItem(itemData, { renderSheet: true });
   }
 
-  /**
-   * Handle clickable rolls.
-   * @param {Event} event   The originating click event
-   * @private
-   */
-  _onRoll(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    //    console.log("element",JSON.stringify(element));
-    //    console.log("dataset",JSON.stringify(dataset));
-
-    if (dataset.roll) {
-      let roll = new Roll(dataset.roll, this.actor.data.data);
-      let label = dataset.label ? `Rolling ${dataset.label}` : '';
-      if (dataset.target) {
-        label = label + " target " + dataset.target;
-      }
-      roll.roll().toMessage({
-        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        flavor: label
-      });
-    }
-  }
 
   /**
    * Confirm a click to delete item

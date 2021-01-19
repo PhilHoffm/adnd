@@ -9,7 +9,6 @@ import { OSRICItem } from "./item/item.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
-
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
@@ -22,6 +21,8 @@ Hooks.once('init', async function () {
   //CONFIG.debug.hooks = true;
 
   game.osric = {
+    applications: {
+    },
     OSRICActor,
     OSRICItem,
     config: OSRIC,

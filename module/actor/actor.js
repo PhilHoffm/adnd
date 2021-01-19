@@ -257,6 +257,8 @@ export class OSRICActor extends Actor {
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
+    data.resists = data.items.filter(function (item) { return item.type === 'resist' });
+
     //TODO find a better way to do this
     // populate item.label to include count
     for (let [key, itm] of Object.entries(data.items)) {
