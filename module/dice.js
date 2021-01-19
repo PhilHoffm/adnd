@@ -267,12 +267,14 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                     for (let dieRoll of roll.dice) {
                         console.log("perdice dieRoll", dieRoll);
                         for (let rolled of dieRoll.results) {
+                            console.log("perdice dieRoll result", rolled.result);
                             rollTotal += Math.max((rolled.result + (perdiceValue)), 1);
-                            // we set the adjusted value but right now this does nothing.
+                            // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
                             rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
                         }
                     }
                     rollTotal += otherTerms;
+                    console.log("perdice rollTotal", rollTotal);
                 }
 
                 // // per dice modifications first!
