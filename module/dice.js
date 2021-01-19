@@ -238,45 +238,120 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         //     finalRoll = roll.toJSON();
         //     console.log("finalRoll", finalRoll);
         // }
+        console.log("Roll total before resists = ", roll.total);
         if (roll) {
             // finalRoll.dice.push(roll.dice);
             // finalRoll.results.push(roll.results);
             // finalRoll.terms.push(roll.terms);
             let rollTotal = roll.total;
             if (bHasTarget) {
-                targetActor.data.resists.forEach(item => {
+                const perdices = targetActor.data.resists.filter(function (item) { return item.data.type === 'perdice' });
+                const resists = targetActor.data.resists.filter(function (item) { return item.data.type === 'resist' });
+                const immunties = targetActor.data.resists.filter(function (item) { return item.data.type === 'immune' });
+                const vulns = targetActor.data.resists.filter(function (item) { return item.data.type === 'vulnerable' });
+
+
+                // calculate the total "perdiceValue"
+                let perdiceValue = 0;
+                perdices.forEach(item => {
                     if (damageType === item.data.kind) {
-                        console.log("target resisting ", damageType);
-                        switch (item.data.type) {
-                            case "resist":
-                                rollTotal = Math.round(rollTotal * 0.5);
-                                break
-                            case "immune":
-                                rollTotal = 0;
-                                break
-                            case "vulnerable":
-                                rollTotal *= 2;
-                                break
-                            case "perdice":
-                                rollTotal = 0;
-                                // best effort to not lose modifiers outside of die rolls
-                                const otherTerms = roll.total - roll.results[0];
-                                for (let dieRoll of roll.dice) {
-                                    console.log("switch diceRoll dieRoll", dieRoll);
-                                    for (let rolled of dieRoll.results) {
-                                        rollTotal += Math.max((rolled.result + (item.data.value)), 1);
-                                        rolled.result = Math.max((rolled.result + (item.data.value)), 1);
-                                    }
-                                }
-                                rollTotal += otherTerms;
-                                break
-                            default:
-                                break
-
-                        }
-
+                        console.log("target perdices resisting ", damageType);
+                        perdiceValue += item.data.value;
                     }
-                })
+                });
+                // process perdice modifications first!
+                if (perdiceValue != 0) {
+                    rollTotal = 0;
+                    // best effort to not lose modifiers outside of die rolls
+                    const otherTerms = roll.total - roll.results[0];
+                    for (let dieRoll of roll.dice) {
+                        console.log("perdice dieRoll", dieRoll);
+                        for (let rolled of dieRoll.results) {
+                            rollTotal += Math.max((rolled.result + (perdiceValue)), 1);
+                            // we set the adjusted value but right now this does nothing.
+                            rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                        }
+                    }
+                    rollTotal += otherTerms;
+                }
+
+                // // per dice modifications first!
+                // perdices.forEach(item => {
+                //     if (damageType === item.data.kind) {
+                //         console.log("target perdices resisting ", damageType);
+                //         rollTotal = 0;
+                //         // best effort to not lose modifiers outside of die rolls
+                //         const otherTerms = roll.total - roll.results[0];
+                //         for (let dieRoll of roll.dice) {
+                //             console.log("switch diceRoll dieRoll", dieRoll);
+                //             for (let rolled of dieRoll.results) {
+                //                 rollTotal += Math.max((rolled.result + (item.data.value)), 1);
+                //                 rolled.result = Math.max((rolled.result + (item.data.value)), 1);
+                //             }
+                //         }
+                //         rollTotal += otherTerms;
+                //     }
+                // });
+
+                // resists 50% reduced damage
+                resists.forEach(item => {
+                    if (damageType === item.data.kind) {
+                        console.log("target resists resisting ", damageType);
+                        rollTotal = Math.round(rollTotal * 0.5);
+                    }
+                });
+
+                // immunities, 
+                immunties.forEach(item => {
+                    if (damageType === item.data.kind) {
+                        console.log("target immunties resisting ", damageType);
+                        rollTotal = 0;
+                    }
+                });
+
+                // vulnerable, double damage
+                vulns.forEach(item => {
+                    if (damageType === item.data.kind) {
+                        console.log("target vulns resisting ", damageType);
+                        rollTotal *= 2;
+                    }
+                });
+
+
+                // targetActor.data.resists.forEach(item => {
+                //     if (damageType === item.data.kind) {
+                //         console.log("target resisting ", damageType);
+                //         switch (item.data.type) {
+                //             case "resist":
+                //                 rollTotal = Math.round(rollTotal * 0.5);
+                //                 break
+                //             case "immune":
+                //                 rollTotal = 0;
+                //                 break
+                //             case "vulnerable":
+                //                 rollTotal *= 2;
+                //                 break
+                //             case "perdice":
+                //                 rollTotal = 0;
+                //                 // best effort to not lose modifiers outside of die rolls
+                //                 const otherTerms = roll.total - roll.results[0];
+                //                 for (let dieRoll of roll.dice) {
+                //                     console.log("switch diceRoll dieRoll", dieRoll);
+                //                     for (let rolled of dieRoll.results) {
+                //                         rollTotal += Math.max((rolled.result + (item.data.value)), 1);
+                //                         rolled.result = Math.max((rolled.result + (item.data.value)), 1);
+                //                     }
+                //                 }
+                //                 rollTotal += otherTerms;
+                //                 break
+                //             default:
+                //                 break
+
+                //         }
+
+                //     }
+                // });
+
             }
 
             console.log("Adjusted total = ", rollTotal);
