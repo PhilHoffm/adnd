@@ -296,24 +296,30 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                 // });
 
                 // resists 50% reduced damage
+                let bResisted = false;
                 resists.forEach(item => {
-                    if (damageType === item.data.kind) {
+                    if (damageType === item.data.kind && !bResisted) {
+                        bResisted = true;
                         console.log("target resists resisting ", damageType);
                         rollTotal = Math.round(rollTotal * 0.5);
                     }
                 });
 
                 // immunities, 
+                let bImmuned = false;
                 immunties.forEach(item => {
-                    if (damageType === item.data.kind) {
+                    if (damageType === item.data.kind && !bImmuned) {
+                        bImmuned = true;
                         console.log("target immunties resisting ", damageType);
                         rollTotal = 0;
                     }
                 });
 
                 // vulnerable, double damage
+                let bVulned = false;
                 vulns.forEach(item => {
-                    if (damageType === item.data.kind) {
+                    if (damageType === item.data.kind && bVulned) {
+                        bVulned = true;
                         console.log("target vulns resisting ", damageType);
                         rollTotal *= 2;
                     }
