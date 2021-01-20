@@ -107,6 +107,7 @@
             "resist":"Resist",
             "immune":"Immunity",
             "vulnerable":"Vulnerable",
+            "magicpotency":"Magic Pontency",
             "perdice":"Per-Dice Modification"
         },
 

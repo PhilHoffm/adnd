@@ -9,6 +9,7 @@ import { OSRICItem } from "./item/item.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
+import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
@@ -54,6 +55,8 @@ Hooks.once('init', async function () {
   Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
+  Items.unregisterSheet("core", ActiveEffectConfig);
+  Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('concat', function () {
@@ -231,6 +234,7 @@ async function preloadHandlebarsTemplates() {
     "systems/osric/templates/parts/gearlist-block.hbs",
     "systems/osric/templates/parts/skilllist-block.hbs",
     "systems/osric/templates/parts/powerlist-block.hbs",
+    "systems/osric/templates/parts/active-effects.hbs"
   ];
 
   return loadTemplates(templatePaths);

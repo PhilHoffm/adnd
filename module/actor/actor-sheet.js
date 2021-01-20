@@ -1,6 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as dice from "../dice.js";
-
+import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -46,6 +46,9 @@ export class OSRICActorSheet extends ActorSheet {
     for (let [key, sav] of Object.entries(data.data.saves)) {
       sav.label = game.i18n.localize(data.config.saves[key])
     }
+
+    // Prepare active effects
+    data.effects = prepareActiveEffectCategories(this.entity.effects);
 
     return data;
   }
@@ -121,6 +124,9 @@ export class OSRICActorSheet extends ActorSheet {
       //html.find('.rollable .skill').click(dice.rollSave.bind(this));
       //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
       //html.find('.rollable').click(this._onRoll.bind(this));
+
+      // Active Effect management
+      html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.entity));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }

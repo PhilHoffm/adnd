@@ -97,8 +97,6 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     //let roll = new Roll(dataset.roll, this.actor.data.data);
     let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
 
-    //TODO check weapon type for melee/range/thrown and add in @attributes.dex.missle or @attributes.str.{hit|damage}
-
     let bonusFormula = [];
     if (weaponItem) {
         switch (weaponItem.data.data.attack.type) {
@@ -150,6 +148,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         // console.log("nTHACO",nTHACO);
         // console.log("roll.total",roll.total);
 
+        //TODO add in checks for mirror image/displacement/stoneskin here.
+
         if (bHasTarget) {
             sLabel += " against " + sNameTarget + " target AC:" + nTargetAC + " " + (bSuccess ? "HIT" : "MISSED");
             sLabel += " by " + Math.abs((nTargetAC - nACHit));
@@ -199,7 +199,8 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     const otherdmg = Object.values(weaponItem.data.data.damage.otherdmg);
 
     let damageFormulas = [formulaDamage + " + " + bonusFormula.join(" + ")];
-    let damageTypes = [weaponItem.data.data.damage.type]
+    let damageTypes = [weaponItem.data.data.damage.type];
+    let weaponMagicPotency = weaponItem.data.data.damage.type;
 
     if (otherdmg.length) {
         //TODO do something with partsDamageTypes
@@ -238,6 +239,7 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         //     finalRoll = roll.toJSON();
         //     console.log("finalRoll", finalRoll);
         // }
+
         console.log("Roll total before resists = ", roll.total);
         if (roll) {
             // finalRoll.dice.push(roll.dice);
@@ -245,6 +247,14 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
             // finalRoll.terms.push(roll.terms);
             let rollTotal = roll.total;
             if (bHasTarget) {
+
+                //TODO add magic to hit check, requires +1 magic to hit/etc.
+                // what is npc's magic resist?
+                if (weaponMagicPotency > 0) {
+
+                }
+
+
                 const perdices = targetActor.data.resists.filter(function (item) { return item.data.type === 'perdice' });
                 const resists = targetActor.data.resists.filter(function (item) { return item.data.type === 'resist' });
                 const immunties = targetActor.data.resists.filter(function (item) { return item.data.type === 'immune' });
@@ -276,24 +286,6 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                     rollTotal += otherTerms;
                     console.log("perdice rollTotal", rollTotal);
                 }
-
-                // // per dice modifications first!
-                // perdices.forEach(item => {
-                //     if (damageType === item.data.kind) {
-                //         console.log("target perdices resisting ", damageType);
-                //         rollTotal = 0;
-                //         // best effort to not lose modifiers outside of die rolls
-                //         const otherTerms = roll.total - roll.results[0];
-                //         for (let dieRoll of roll.dice) {
-                //             console.log("switch diceRoll dieRoll", dieRoll);
-                //             for (let rolled of dieRoll.results) {
-                //                 rollTotal += Math.max((rolled.result + (item.data.value)), 1);
-                //                 rolled.result = Math.max((rolled.result + (item.data.value)), 1);
-                //             }
-                //         }
-                //         rollTotal += otherTerms;
-                //     }
-                // });
 
                 // resists 50% reduced damage
                 let bResisted = false;
@@ -474,7 +466,7 @@ export function rollSave(event) {
  * @param {String} sLabel   Flavor label for roll
  * @param {String} sFormula  Dice formula
  * @param {Number} nTarget   Target of roll
- * @param {Boolean} bAscendingCheck  Target is ascending?
+ * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
  */
 async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
 

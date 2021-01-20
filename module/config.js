@@ -62,6 +62,7 @@ OSRIC.resistTypes = {
     "resist": "OSRIC.resistTypes.resist",
     "immune": "OSRIC.resistTypes.immune",
     "vulnerable": "OSRIC.resistTypes.vulnerable",
+    "magicpotency": "OSRIC.resistTypes.magicpotency",
     "perdice": "OSRIC.resistTypes.perdice"
 };
 

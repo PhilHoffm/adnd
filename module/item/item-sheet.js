@@ -1,4 +1,5 @@
 import { OSRIC } from '../config.js';
+import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -35,6 +36,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     data.config = CONFIG.OSRIC;
 
+    // Prepare Active Effects
+    data.effects = prepareActiveEffectCategories(this.entity.effects);
+
     return data;
   }
 
@@ -61,6 +65,10 @@ export class OSRICItemSheet extends ItemSheet {
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
     // Roll handlers, click handlers, etc. would go here.
+    html.find(".effect-control").click(ev => {
+      if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
+      onManageActiveEffect(ev, this.item)
+    });
 
   }
 

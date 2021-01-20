@@ -23,6 +23,7 @@
     <a class="actor" data-tab="skillType">Skills</a>
     {{!-- <a class="item" data-tab="containerType">Containers</a>
     <a class="item" data-tab="classType">Class</a> --}}
+    <a class="actor" data-tab="effects">Effects</a>
     <a class="actor" data-tab="description">Details</a>
   </nav>
 
@@ -111,8 +112,8 @@
             <th>
               <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
               <input class="resource-numberfield" type="text" name="data.attributes.hp.value"
-                value="{{data.attributes.hp.value}}" data-dtype="Number" />/<input class="resource-numberfield" type="text" name="data.attributes.hp.max"
-                value="{{data.attributes.hp.max}}" data-dtype="Number" />
+                value="{{data.attributes.hp.value}}" data-dtype="Number" />/<input class="resource-numberfield"
+                type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" />
             </th>
             <th>
               <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
@@ -208,6 +209,11 @@
       <div class="save-block">
         {{> "systems/osric/templates/parts/powerlist-block.hbs"}}
       </div>
+    </div>
+
+    {{!-- Effects Tab --}}
+    <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+      {{> "systems/osric/templates/parts/active-effects.hbs"}}
     </div>
 
   </section>
