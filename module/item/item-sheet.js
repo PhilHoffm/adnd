@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import { createActionIn, deleteActionIn } from "../utils.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -64,13 +65,107 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
+    html.find(".action-create").click(event => createActionIn(event, this.item, this.item.data));
+    html.find('.action-delete').click(event => deleteActionIn(event, this.item, this.item.data));
+
     // Roll handlers, click handlers, etc. would go here.
     html.find(".effect-control").click(ev => {
       if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
       onManageActiveEffect(ev, this.item)
     });
 
+
+    // // Add Inventory Item
+    // html.find('.item-create').click(this._onItemCreate.bind(this));
+
+    // // Update Inventory Item
+    // html.find('.item-edit').click(ev => {
+    //   const li = $(ev.currentTarget).parents(".item");
+    //   const item = this.actor.getOwnedItem(li.data("id"));
+    //   item.sheet.render(true);
+    // });
+
+    // html.find('.item-delete').click(event => this._confirmItemDelete(event));
+
   }
+
+
+  // /**
+  //  * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
+  //  * @param {Event} event   The originating click event
+  //  * @private
+  //  */
+  // _onItemCreate(event) {
+  //   event.preventDefault();
+  //   console.log("item------<this<<<<", this.item)
+  //   const header = event.currentTarget;
+  //   // Get the type of item to create.
+  //   const type = header.dataset.type;
+  //   // Grab any data associated with this control.
+  //   const data = duplicate(header.dataset);
+  //   // Initialize a default name.
+  //   const name = `New ${type.capitalize()}`;
+  //   //const bNPC = (this.actor.data.type === 'npc');
+
+  //   //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
+  //   // Prepare the item object.
+  //   const itemData = {
+  //     name: name,
+  //     type: type,
+  //     data: data
+  //   };
+  //   // Remove the type from the dataset since it's in the itemData.type prop.
+  //   delete itemData.data["type"];
+
+  //   // Finally, create the item!
+  //   // if (bNPC) {
+  //   //   return this.actor.createOwnedItem(itemData, {});
+  //   // } else {
+  //   //   return this.actor.createOwnedItem(itemData);
+  //   // }
+  //   return this.item.createOwned(itemData);
+  // }
+
+
+  // /**
+  //  * Confirm a click to delete item
+  //  * @param {Event} event 
+  //  */
+  // _confirmItemDelete(event) {
+
+  //   console.log("actor-sheet.js", "_confirmItemDelete");
+
+  //   let d = new Dialog({
+  //     title: game.i18n.localize('OSRIC.confirm'),
+  //     content: game.i18n.localize('OSRIC.areyousure'),
+  //     buttons: {
+  //       yes: {
+  //         icon: '<i class="fas fa-check"></i>',
+  //         label: game.i18n.localize('OSRIC.yes'),
+  //         callback: () => this._onItemDelete(event)
+  //       },
+  //       cancel: {
+  //         icon: '<i class="fas fa-times"></i>',
+  //         label: game.i18n.localize('OSRIC.cancel'),
+  //       }
+  //     },
+  //     default: "cancel",
+  //     //render: html => console.log("Register interactivity in the rendered dialog"),
+  //     //close: html => console.log("This always is logged no matter which option is chosen")
+  //   });
+  //   d.render(true);
+  // }
+
+  // /**
+  //  * Handle deleting of items
+  //  * @param {Event} event 
+  //  */
+  // _onItemDelete(event) {
+  //   const li = $(event.currentTarget).parents(".item");
+  //   this.actor.deleteOwnedItem(li.data("id"));
+  //   li.slideUp(200, () => this.render(false));
+  // }
+
 
   /**
    * Add/remove additional damage formula/types

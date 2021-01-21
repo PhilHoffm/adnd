@@ -111,6 +111,29 @@
             "perdice":"Per-Dice Modification"
         },
 
+        "actions": {
+            "abilityTypes": {
+                "str": "Strength",
+                "dex": "Dexterity",
+                "none":"None"
+            },
+            "type":{
+                "range":"Ranged",
+                "melee":"Melee",
+                "cast":"Cast",
+                "castmelee":"Cast-MeleeTouch",
+                "castrange":"Cast-RangeTouch"
+            },
+            "duration": {
+                "type": {
+                    "round":"Rounds",
+                    "turn": "Turns",
+                    "hour": "Hours",
+                    "day": "Days"
+                }
+            }
+        },
+
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
         "classname":"Class",

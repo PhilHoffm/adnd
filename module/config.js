@@ -88,6 +88,27 @@ OSRIC.sizeTypes = {
     "gargantuan": "OSRIC.sizeTypes.gargantuan",
 };
 
+OSRIC.actions = {};
+OSRIC.actions.abilityTypes = {
+    "str": "OSRIC.actions.abilityTypes.str",
+    "dex": "OSRIC.actions.abilityTypes.dex",
+    "none": "OSRIC.actions.abilityTypes.none"
+};
+OSRIC.actions.types = {
+    "str": "OSRIC.actions.type.range",
+    "dex": "OSRIC.actions.type.melee",
+    "cast": "OSRIC.actions.type.cast",
+    "castmelee": "OSRIC.actions.type.castmelee",
+    "castrange": "OSRIC.actions.type.castrange"
+};
+OSRIC.actions.durationTypes = {
+    "round": "OSRIC.duration.type.round",
+    "turn": "OSRIC.duration.type.turn",
+    "hour": "OSRIC.duration.type.hour",
+    "day": "OSRIC.duration.type.day"
+};
+
+
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 OSRIC.strengthTableMax = 6; // do this for now
 OSRIC.strengthTable = {

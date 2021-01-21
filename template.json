@@ -357,23 +357,36 @@
     },
 
     "saveCheck": {
-      "type": "",
-      "value": 0,
-      "modifier": 0,
-      "formula": ""
+      "saveCheck": {
+        "type": "",
+        "value": 0,
+        "modifier": 0,
+        "formula": ""
+      }
     },
 
     "abilityCheck": {
-      "type": "",
-      "value": 0,
-      "modifier": 0,
-      "formula": ""
+      "abilityCheck": {
+        "type": "",
+        "value": 0,
+        "modifier": 0,
+        "formula": ""
+      }
+    },
+
+    "simpleCheck": {
+      "simpleCheck": {
+        "type": "",
+        "value": 0,
+        "modifier": 0,
+        "formula": ""
+      }
     },
 
     "action": {
-      "templates": ["itemDescription","saveCheck","abilityCheck"],
-      "ability": ["strength","dexterity","none"],
-      "type": ["range","melee","cast","castmelee","castrange"],
+      "templates": ["itemDescription"],
+      "ability": "",
+      "type": "",
       "modifier": "",
       "chatFluff": "",
       "value": null,
@@ -382,6 +395,5 @@
         "value": null
       }
     }
-
   }
 }
