@@ -1,15 +1,21 @@
 <section>
     {{#each item.data.actions as |action index|}}
-    <div class="grid grid-6col">
+    <div class="grid grid-5col">
         {{!-- <label>Name</label> --}}
         <label>Type</label>
         <label>Ability</label>
         <label>Mod</label>
+        {{#includes action.type 'damage||heal'}}
+        {{#includes action.type 'damage'}}
+        <label>Dmg Type</label>
+        {{/includes}}
+        {{else}}
         <label>Value</label>
+        {{/includes}}
         <label>Formula</label>
         <label></label>
     </div>
-    <div class="item grid grid-6col reveal-hidden">
+    <div class="item grid grid-5col reveal-hidden">
         {{!--li_disabled class="item action flexrow" data-id="{{index}}"> --}}
         {{!-- <label>{{item.name}}</label> --}}
         <select name="data.actions.{{index}}.type">
@@ -29,7 +35,22 @@
 
         <input name="data.actions.{{index}}.modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
 
+        {{#includes action.type 'damage||heal'}}
+        {{#if (eq action.type 'damage') }}
+        <select name="data.actions.{{index}}.damagetype">
+            {{#select action.damagetype}}
+            {{#each ../config.weaponDamageTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+        {{/if}}
+        {{else}}
         <input name="data.actions.{{index}}.value" type="text" value="{{action.value}}" />
+
+        {{/includes}}
+
+
         <input name="data.actions.{{index}}.formula" type="text" value="{{action.formula}}" />
 
         <div class=" item-controls">
@@ -38,35 +59,18 @@
         </div>
     </div>
 
-    {{#if (eq action.type 'damage') }}
-    <div class="grid grid-2col">
-        <label>Damage Type</label>
-        <label>Formula</label>
-    </div>
-    <div class="grid grid-2col">
-        <select name="data.actions.{{index}}.damagetype">
-            {{#select action.damagetype}}
-            {{#each ../config.weaponDamageTypes as |name type|}}
-            <option value="{{type}}">{{localize name}}</option>
-            {{/each}}
-            {{/select}}
-        </select>
-        <input name="data.actions.{{index}}.damageformula" type="text" value="{{action.damageformula}}" />
-    </div>
+    {{#includes action.type 'damage||heal'}}
     {{else}}
-    <div class="grid grid-8col">
+    <div class="grid grid-7col">
         <label>Save</label>
         <label>Mod</label>
-        <label>Value</label>
         <label>Formula</label>
-
         <label>Check</label>
         <label>Mod</label>
-        <label>Value</label>
         <label>Formula</label>
     </div>
 
-    <div class="grid grid-8col">
+    <div class="grid grid-7col">
         <select name="data.actions.{{index}}.saveCheck.type">
             {{#select action.saveCheck.type}}
             {{#each ../config.saveTypes as |name type|}}
@@ -77,7 +81,6 @@
         <input name="data.actions.{{index}}.saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
             data-dtype="Number" />
 
-        <input name="data.actions.{{index}}.saveCheck.value" type="text" value="{{action.saveCheck.value}}" />
         <input name="data.actions.{{index}}.saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
 
 
@@ -92,11 +95,10 @@
         <input name="data.actions.{{index}}.abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
             data-dtype="Number" />
 
-        <input name="data.actions.{{index}}.abilityCheck.value" type="text" value="{{action.abilityCheck.value}}" />
         <input name="data.actions.{{index}}.abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
 
     </div>
-    {{/if}}
+    {{/includes}}
 
 
 

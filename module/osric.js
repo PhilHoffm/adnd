@@ -93,6 +93,23 @@ Hooks.once('init', async function () {
     return options.inverse(this);
   });
 
+  Handlebars.registerHelper('includes', function (data, content, options) {
+    let contents = undefined
+    if (content.match("(\|\|)")) {
+      contents = content.split("\|\|");
+    } else {
+      contents = [content];
+    }
+    for (let word of contents) {
+      if (data === word) {
+        console.log("includes", "FOUND IN CONTENTS", contents);
+        return options.fn(this);
+      }
+    }
+    console.log("includes", "NOT FOUND IN CONTENTS", contents);
+    return options.inverse(this);
+  });
+
   preloadHandlebarsTemplates();
 });
 
