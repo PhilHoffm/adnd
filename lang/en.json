@@ -122,7 +122,10 @@
                 "melee":"Melee",
                 "cast":"Cast",
                 "castmelee":"Cast-MeleeTouch",
-                "castrange":"Cast-RangeTouch"
+                "castrange":"Cast-RangeTouch",
+                "damage":"Damage",
+                "heal":"Heal",
+                "effect":"Effect"
             },
             "duration": {
                 "type": {
@@ -164,7 +167,7 @@
             "staff":"Staff",
             "wand":"Wand",
             "petrification":"Petrification",
-            "polmorph":"Polymorph",
+            "polymorph":"Polymorph",
             "breath":"Breath",
             "spell":"Spell",
             "ppd":"Paralyzation, Poison, Death",

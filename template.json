@@ -385,11 +385,14 @@
 
     "action": {
       "templates": ["itemDescription"],
-      "ability": "",
-      "type": "",
-      "modifier": "",
+      "ability": "none",
+      "type": "cast",
+      "modifier": 0,
       "chatFluff": "",
       "value": null,
+      "speed": 1,
+      "damagetype":"slashing",
+      "damageFormula":"1d6",
       "duration": {
         "type": "rounds",
         "value": null

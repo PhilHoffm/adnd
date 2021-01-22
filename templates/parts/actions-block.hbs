@@ -1,0 +1,104 @@
+<section>
+    {{#each item.data.actions as |action index|}}
+    <div class="grid grid-6col">
+        {{!-- <label>Name</label> --}}
+        <label>Type</label>
+        <label>Ability</label>
+        <label>Mod</label>
+        <label>Value</label>
+        <label>Formula</label>
+        <label></label>
+    </div>
+    <div class="item grid grid-6col reveal-hidden">
+        {{!--li_disabled class="item action flexrow" data-id="{{index}}"> --}}
+        {{!-- <label>{{item.name}}</label> --}}
+        <select name="data.actions.{{index}}.type">
+            {{#select action.type}}
+            {{#each ../config.actions.types as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+        <select name="data.actions.{{index}}.ability">
+            {{#select action.ability}}
+            {{#each ../config.actions.abilityTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+
+        <input name="data.actions.{{index}}.modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
+
+        <input name="data.actions.{{index}}.value" type="text" value="{{action.value}}" />
+        <input name="data.actions.{{index}}.formula" type="text" value="{{action.formula}}" />
+
+        <div class=" item-controls">
+            <a class="item-control action-delete hidden" data-id="{{index}}" title="Delete Item"><i
+                    class="fas fa-trash"></i></a>
+        </div>
+    </div>
+
+    {{#if (eq action.type 'damage') }}
+    <div class="grid grid-2col">
+        <label>Damage Type</label>
+        <label>Formula</label>
+    </div>
+    <div class="grid grid-2col">
+        <select name="data.actions.{{index}}.damagetype">
+            {{#select action.damagetype}}
+            {{#each ../config.weaponDamageTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+        <input name="data.actions.{{index}}.damageformula" type="text" value="{{action.damageformula}}" />
+    </div>
+    {{else}}
+    <div class="grid grid-8col">
+        <label>Save</label>
+        <label>Mod</label>
+        <label>Value</label>
+        <label>Formula</label>
+
+        <label>Check</label>
+        <label>Mod</label>
+        <label>Value</label>
+        <label>Formula</label>
+    </div>
+
+    <div class="grid grid-8col">
+        <select name="data.actions.{{index}}.saveCheck.type">
+            {{#select action.saveCheck.type}}
+            {{#each ../config.saveTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+        <input name="data.actions.{{index}}.saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
+            data-dtype="Number" />
+
+        <input name="data.actions.{{index}}.saveCheck.value" type="text" value="{{action.saveCheck.value}}" />
+        <input name="data.actions.{{index}}.saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
+
+
+        <select name="data.actions.{{index}}.abilityCheck.type">
+            {{#select action.abilityCheck.type}}
+            {{#each ../config.abilityTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+            {{/each}}
+            {{/select}}
+        </select>
+
+        <input name="data.actions.{{index}}.abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
+            data-dtype="Number" />
+
+        <input name="data.actions.{{index}}.abilityCheck.value" type="text" value="{{action.abilityCheck.value}}" />
+        <input name="data.actions.{{index}}.abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
+
+    </div>
+    {{/if}}
+
+
+
+    {{/each}}
+</section>

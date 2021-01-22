@@ -11,6 +11,7 @@ export async function createActionIn(event, target, data) {
     // console.log("utils.js", "createActionIn", "data", data);
 
     let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
+    actionBundle = Object.values(actionBundle);
 
     let action = duplicate(game.system.template.Item['action']);
     if (action.templates instanceof Array) {
@@ -21,7 +22,8 @@ export async function createActionIn(event, target, data) {
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
     action = mergeObject(action, game.system.template.Item['saveCheck']);
     action = mergeObject(action, game.system.template.Item['abilityCheck']);
-
+    action._id = randomID(16);
+    action.id = action._id;
     delete action.templates;
 
     actionBundle.push(action);
@@ -29,10 +31,18 @@ export async function createActionIn(event, target, data) {
     await target.update({ "data.actions": actionBundle });
 }
 
-export async function deleteActionIn(event, target, data, dataPath = "data.actions") {
-    console.log("utils.js", "delectActionIn", "event", event);
-    console.log("utils.js", "delectActionIn", "target", target);
-    console.log("utils.js", "delectActionIn", "data", data);
-    console.log("utils.js", "delectActionIn", "dataPath", dataPath);
+export async function deleteActionIn(event, target) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    //console.log("utils.js", "delectActionIn", "event", event);
+    //console.log("utils.js", "delectActionIn", "target", target);
+    //console.log("utils.js", "delectActionIn", "actionId", actionId);
+    //const actionId = $(event.currentTarget).parents(".action").data("id");
+    const actionId = dataset.id;
 
+    let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
+    actionBundle = Object.values(actionBundle);
+    actionBundle.splice(actionId, 1);
+    await target.update({ "data.actions": actionBundle });
 }

@@ -8,6 +8,16 @@ OSRIC.abilities = {
     "wis": "OSRIC.abilityTypes.wis",
     "cha": "OSRIC.abilityTypes.cha"
 };
+OSRIC.abilityTypes = {
+    "none": "OSRIC.actions.abilityTypes.none",
+    "str": "OSRIC.abilityTypes.str",
+    "dex": "OSRIC.abilityTypes.dex",
+    "con": "OSRIC.abilityTypes.con",
+    "int": "OSRIC.abilityTypes.int",
+    "wis": "OSRIC.abilityTypes.wis",
+    "cha": "OSRIC.abilityTypes.cha",
+};
+
 OSRIC.abilitiesShort = {
     "str": "OSRIC.abilityTypes.strabbr",
     "dex": "OSRIC.abilityTypes.dexabbr",
@@ -30,6 +40,15 @@ OSRIC.saves = {
     "ppd": "OSRIC.saveTypes.ppd",
     "rsw": "OSRIC.saveTypes.rsw",
     "pp": "OSRIC.saveTypes.pp"
+};
+
+OSRIC.saveTypes = {
+    "spell": "OSRIC.saveTypes.spell",
+    "ppd": "OSRIC.saveTypes.ppd",
+    "rsw": "OSRIC.saveTypes.rsw",
+    "pp": "OSRIC.saveTypes.pp",
+    "breath": "OSRIC.saveTypes.breath",
+    "none": "OSRIC.actions.abilityTypes.none",
 };
 
 OSRIC.ArmorClass = "OSRIC.ArmorClass";
@@ -95,11 +114,14 @@ OSRIC.actions.abilityTypes = {
     "none": "OSRIC.actions.abilityTypes.none"
 };
 OSRIC.actions.types = {
-    "str": "OSRIC.actions.type.range",
-    "dex": "OSRIC.actions.type.melee",
     "cast": "OSRIC.actions.type.cast",
+    "damage": "OSRIC.actions.type.damage",
+    "heal": "OSRIC.actions.type.heal",
+    "effect": "OSRIC.actions.type.effect",
     "castmelee": "OSRIC.actions.type.castmelee",
-    "castrange": "OSRIC.actions.type.castrange"
+    "castrange": "OSRIC.actions.type.castrange",
+    "range": "OSRIC.actions.type.range",
+    "melee": "OSRIC.actions.type.melee",
 };
 OSRIC.actions.durationTypes = {
     "round": "OSRIC.duration.type.round",

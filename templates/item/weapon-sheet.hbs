@@ -179,50 +179,7 @@
                     <a class="item-control action-control action-create"><i class="fas fa-plus"></i></a>
                 </div>
             </li>
-            <section>
-                <li class="item flexrow">
-                    {{!-- <label>Name</label> --}}
-                    <label>Ability</label>
-                    <label>Type</label>
-                    <label>Mod</label>
-                    <label>Value</label>
-                </li>
-                {{#each item.data.actions as |action index|}}
-                <div class="item reveal-hidden" data-id="{{action._id}}">
-                    <li class="item flexrow" data-id="{{action._id}}">
-                        {{!-- <label>{{item.name}}</label> --}}
-                        <select name="data.actions.{{index}}.ability">
-                            {{#select action.ability}}
-                            {{#each ../config.actions.abilityTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-
-
-                        <select name="data.actions.{{index}}.type">
-                            {{#select action.type}}
-                            {{#each ../config.actions.types as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-
-                        <input name="data.actions.{{index}}.modifier" type="text" value="{{action.modifier}}"
-                            data-dtype="Number" />
-
-                        <input name="data.actions.{{index}}.value" type="text" value="{{action.value}}" />
-
-                        <div class=" item-controls">
-                            <a class="item-control action-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                            <a class="item-control action-delete hidden" title="Delete Item"><i
-                                    class="fas fa-trash"></i></a>
-                        </div>
-                    </li>
-                </div>
-                {{/each}}
-
-            </section>
+            {{> "systems/osric/templates/parts/actions-block.hbs"}}
         </div>
 
     </section>

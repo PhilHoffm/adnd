@@ -65,8 +65,10 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
-    html.find(".action-create").click(event => createActionIn(event, this.item, this.item.data));
-    html.find('.action-delete').click(event => deleteActionIn(event, this.item, this.item.data));
+    html.find(".action-create").click(event => createActionIn(event, this.item));
+    html.find('.action-delete').click(event => deleteActionIn(event, this.item));
+
+    html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
     // Roll handlers, click handlers, etc. would go here.
     html.find(".effect-control").click(ev => {
@@ -166,6 +168,19 @@ export class OSRICItemSheet extends ItemSheet {
   //   li.slideUp(200, () => this.render(false));
   // }
 
+
+
+  /**
+  * Toggle hidden controls on mouseover event.
+  * 
+  * @param {Event} event 
+  */
+  _onToggleHidden(event) {
+    const hidden = event.currentTarget.getElementsByClassName('item-control');
+    $.each(hidden, function (index, value) {
+      $(value).toggleClass('hidden');
+    });
+  }
 
   /**
    * Add/remove additional damage formula/types
