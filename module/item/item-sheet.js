@@ -1,6 +1,8 @@
 import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
-import { createActionIn, deleteActionIn } from "../utils.js";
+import { createActionIn, deleteActionIn, getActionIn } from "../utils.js";
+// import { ActionSheet } from "../apps/action-sheet-asDialog.js";
+import { ActionSheet } from "../apps/action-sheet.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -67,6 +69,22 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find(".action-create").click(event => createActionIn(event, this.item));
     html.find('.action-delete').click(event => deleteActionIn(event, this.item));
+    // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
+    html.find('.action-edit').click(this._onActionEdit.bind(this));
+
+    // html.find('.action-edit').click(event => {
+    //   console.log("ev.currentTarget", ev.currentTarget)
+    //   console.log("ev.currentTarget.dataset", ev.currentTarget.dataset)
+    //   const actionId = ev.currentTarget.dataset.id;
+    //   this.dialogActionSheet(actionId);
+    //   //const action = getActionIn(this.item, actionId);
+    //   //console.log("item-sheet.js", "action-edit", "action", action);
+    //   //const configuration = await ActionSheet.create(action).bind(action);
+    //   //      if (!configuration) return;
+
+    //   // new ActionSheet(action).render(true).bind(action);
+    //   //action.sheet.render(true);
+    // });
 
     html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
@@ -75,7 +93,6 @@ export class OSRICItemSheet extends ItemSheet {
       if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
       onManageActiveEffect(ev, this.item)
     });
-
 
     // // Add Inventory Item
     // html.find('.item-create').click(this._onItemCreate.bind(this));
@@ -90,6 +107,44 @@ export class OSRICItemSheet extends ItemSheet {
     // html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
   }
+
+
+  /**
+   * Open the ActionSheet window to edit a record 
+   * 
+   * @param {*} event 
+   */
+  _onActionEdit(event) {
+    event.preventDefault();
+    const actionId = event.currentTarget.dataset.id;
+    new ActionSheet(this.item, { actionId: actionId }).render(true);
+  }
+
+
+  // async dialogActionSheet(event) {
+  //   event.preventDefault();
+  //   const actionId = event.currentTarget.dataset.id;
+  //   // console.log("item-sheet.js", "dialogActionSheet", "actionId", actionId);
+
+  //   let dataUpdate = duplicate(this.item.data.data.actions);
+  //   console.log("item-sheet.js", "dialogActionSheet", "dataUpdate", dataUpdate);
+
+  //   // const action = getActionIn(this.item, actionId);
+  //   // console.log("item-sheet.js", "dialogActionSheet", "action", action);
+
+  //   // let configuration = await ActionSheet.create(this.item, action, actionId);
+  //   let configuration = await ActionSheet.create(this.item, dataUpdate[actionId], actionId);
+  //   console.log("item-sheet.js", "dialogActionSheet", "configuration", configuration);
+  //   if (configuration) {
+  //     // let updateList = []
+  //     for (const [key, value] of Object.entries(configuration)) {
+  //       setProperty(dataUpdate[actionId], key, value);
+  //       // this.item.update({ [`data.actions[${actionId}].${key}`]: value });
+  //     }
+  //     // now set all the changes just made on the item.
+  //     this.item.update({ "data.actions": dataUpdate });
+  //   }
+  // }
 
 
   // /**

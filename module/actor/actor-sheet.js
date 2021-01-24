@@ -174,14 +174,13 @@ export class OSRICActorSheet extends ActorSheet {
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
 
-    const bRender = (type === 'resist');
     // Finally, create the item!
     // if (bNPC) {
     //   return this.actor.createOwnedItem(itemData, {});
     // } else {
     //   return this.actor.createOwnedItem(itemData);
     // }
-    return this.actor.createOwnedItem(itemData, { renderSheet: true });
+    return this.actor.createOwnedItem(itemData);
   }
 
 

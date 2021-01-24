@@ -1,0 +1,108 @@
+<form class="{{cssClass}}" autocomplete="off">
+    <header>
+        <h4>Action</h4>
+        <label>Name</label><input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+    </header>
+
+    {{!-- {{log "action-sheet.hbs THIS" this}}
+    {{log "action-sheet.hbs DATA" data}}
+    {{log "action-sheet.hbs CONFIG" config}}
+    {{log "action-sheet.hbs ACTION" action}}
+    {{log "action-sheet.hbs Action ID" actionId}} --}}
+    <section>
+
+        <div class="grid grid-5col">
+            {{!-- <label>Name</label> --}}
+            <label>Type</label>
+            <label>Ability</label>
+            <label>Mod</label>
+            {{#includes action.type 'damage||heal'}}
+            {{#includes action.type 'damage'}}
+            <label>Dmg Type</label>
+            {{/includes}}
+            {{else}}
+            <label>Property</label>
+            {{/includes}}
+            <label>Formula</label>
+        </div>
+        <div class="item grid grid-5col reveal-hidden">
+            {{!--li_disabled class="item action flexrow" data-id="{{index}}"> --}}
+            {{!-- <label>{{item.name}}</label> --}}
+            <select name="type">
+                {{#select action.type}}
+                {{#each config.actions.types as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+            <select name="ability">
+                {{#select action.ability}}
+                {{#each config.actions.abilityTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+
+            <input name="modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
+
+            {{#includes action.type 'damage||heal'}}
+            {{#if (eq action.type 'damage') }}
+            <select name="damagetype">
+                {{#select action.damagetype}}
+                {{#each config.weaponDamageTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+            {{/if}}
+            {{else}}
+            <input name="properties" type="text" value={{action.properties}} />
+
+            {{/includes}}
+
+
+            <input name="formula" type="text" value="{{action.formula}}" />
+
+        </div>
+
+        {{#includes action.type 'damage||heal'}}
+        {{else}}
+        <div class="grid grid-7col">
+            <label>Save</label>
+            <label>Mod</label>
+            <label>Formula</label>
+            <label>Check</label>
+            <label>Mod</label>
+            <label>Formula</label>
+        </div>
+
+        <div class="grid grid-7col">
+            <select name="saveCheck.type">
+                {{#select action.saveCheck.type}}
+                {{#each config.saveTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+            <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}" data-dtype="Number" />
+
+            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
+
+
+            <select name="abilityCheck.type">
+                {{#select action.abilityCheck.type}}
+                {{#each config.abilityTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+
+            <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
+                data-dtype="Number" />
+
+            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
+
+        </div>
+        {{/includes}}
+    </section>
+</form>

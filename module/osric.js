@@ -10,6 +10,8 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+// import { ActionSheet } from "./apps/action-sheet-asDialog.js";
+import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
@@ -25,6 +27,7 @@ Hooks.once('init', async function () {
 
   game.osric = {
     applications: {
+      ActionSheet
     },
     OSRICActor,
     OSRICItem,
@@ -95,6 +98,7 @@ Hooks.once('init', async function () {
 
   Handlebars.registerHelper('includes', function (data, content, options) {
     let contents = undefined
+
     if (content.match("(\|\|)")) {
       contents = content.split("\|\|");
     } else {
@@ -102,12 +106,40 @@ Hooks.once('init', async function () {
     }
     for (let word of contents) {
       if (data === word) {
-        console.log("includes", "FOUND IN CONTENTS", contents);
+        // console.log("includes", "FOUND IN CONTENTS", contents);
         return options.fn(this);
       }
     }
-    console.log("includes", "NOT FOUND IN CONTENTS", contents);
+    // console.log("includes", "NOT FOUND IN CONTENTS", contents);
     return options.inverse(this);
+  });
+
+  Handlebars.registerHelper('contains', function (data, content, options) {
+    let bFound = false;
+    let contents = undefined
+
+    if (content.match("(\&\&)")) {
+      contents = content.split("\&\&");
+    } else {
+      contents = [content];
+    }
+    for (let word of contents) {
+      if (data === word) {
+        bFound = true;
+      } else {
+        // missing a word, end and false
+        bFound = false;
+        break;
+      }
+    }
+
+    if (bFound) {
+      // console.log("includes", "FOUND ALL CONTENTS", contents);
+      return options.fn(this);
+    } else {
+      // console.log("includes", "NOT FOUND IN CONTENTS", contents);
+      return options.inverse(this);
+    }
   });
 
   preloadHandlebarsTemplates();

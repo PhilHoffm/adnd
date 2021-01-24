@@ -14,16 +14,22 @@ export async function createActionIn(event, target, data) {
     actionBundle = Object.values(actionBundle);
 
     let action = duplicate(game.system.template.Item['action']);
+
     if (action.templates instanceof Array) {
         action.templates.forEach((t) => {
             action = mergeObject(action, game.system.template.Item.templates[t]);
         });
     }
+
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
     action = mergeObject(action, game.system.template.Item['saveCheck']);
     action = mergeObject(action, game.system.template.Item['abilityCheck']);
-    action._id = randomID(16);
-    action.id = action._id;
+    if (!action._id) {
+        action._id = randomID(16);
+    }
+    if (!action.id) {
+        action.id = action._id;
+    }
     delete action.templates;
 
     actionBundle.push(action);
@@ -45,4 +51,11 @@ export async function deleteActionIn(event, target) {
     actionBundle = Object.values(actionBundle);
     actionBundle.splice(actionId, 1);
     await target.update({ "data.actions": actionBundle });
+}
+
+export function getActionIn(target, actionId) {
+    const actionBundle = getProperty(target, "data.data.actions");
+    console.log('utils.js', 'getActionIn', 'actionBundle', actionBundle);
+    const action = actionBundle[actionId];
+    return action;
 }

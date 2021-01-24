@@ -1,15 +1,13 @@
 {
   "Actor": {
-    "types": ["character","npc"],
+    "types": ["character", "npc"],
     "templates": {
-
       "base": {
         "power": {
           "value": 5,
           "min": 0,
           "max": 5
         },
-
 
         "abilities": {
           "str": {
@@ -32,7 +30,6 @@
           }
         },
 
-
         "abilitiesPercent": {
           "strPercent": {
             "value": 0
@@ -54,31 +51,29 @@
           }
         },
 
-
         "saves": {
           "ppd": {
-            "value":20
+            "value": 20
           },
           "rsw": {
-            "value":20
+            "value": 20
           },
           "pp": {
-            "value":20
+            "value": 20
           },
           "breath": {
-            "value":20
+            "value": 20
           },
           "spell": {
-            "value":20
+            "value": 20
           }
         },
-
 
         "attributes": {
           "ac": {
             "value": 10
           },
-          "thaco" :{
+          "thaco": {
             "value": 20
           },
           "hp": {
@@ -96,8 +91,8 @@
             "value": 12,
             "unit": "ft"
           },
-          "size":""
-        },        
+          "size": ""
+        },
 
         "details": {
           "biography": {
@@ -105,9 +100,8 @@
             "public": "",
 
             "alignment": ""
-
           }
-        },        
+        },
 
         "currency": {
           "pp": 0,
@@ -115,7 +109,7 @@
           "ep": 0,
           "sp": 0,
           "cp": 0
-        }        
+        }
       },
 
       "creature": {
@@ -141,12 +135,12 @@
           "magicToHit": 0
         },
         "morale": "",
-        "xp" : {
+        "xp": {
           "value": 0
         },
         "details": {
           "type": "",
-          "source":""
+          "source": ""
         }
       }
     },
@@ -158,7 +152,7 @@
         "player": "<unknown>",
         "age": "18",
         "height": "5'10",
-        "weight":"150",
+        "weight": "150",
         "diety": "",
         "origin": "",
         "background": "",
@@ -177,19 +171,17 @@
           "value": 1
         },
         "weaponProfs": {
-          "value":0
+          "value": 0
         },
         "nonWeaponProfs": {
-          "value":0
+          "value": 0
         }
       }
     },
 
-
     "npc": {
-      "templates": ["base","creature"]
+      "templates": ["base", "creature"]
     }
-
   },
 
   "Item": {
@@ -202,7 +194,8 @@
       "power",
       "resist",
       "skill",
-      "weapon"
+      "weapon",
+      "action"
     ],
     "templates": {
       "itemDescription": {
@@ -211,37 +204,34 @@
       "itemDetails": {
         "attributes": {
           "type": "",
-          "subtype":"",
+          "subtype": "",
           "magic": false,
-          "properties":"",
+          "properties": "",
           "identified": true
         },
         "quantity": {
-          "value":0
+          "value": 0
         },
         "weight": {
           "value": 0
         },
-        "cost":""
+        "cost": ""
       },
       "itemSound": {
-        "soundEffect":""
+        "soundEffect": ""
       }
     },
 
     "item": {
-      "templates": [
-        "itemDescription",
-        "itemDetails"
-      ]
+      "templates": ["itemDescription", "itemDetails"]
     },
-  
+
     "class": {
       "templates": ["itemDescription"],
       "level": 1,
       "xp": 0,
       "xpNeeded": 0,
-      "hitDice":"1d8",
+      "hitDice": "1d8",
       "lastHitDice": 9,
       "conMod": "",
       "dexMod": "",
@@ -255,10 +245,10 @@
     },
 
     "armor": {
-      "templates": ["itemDescription","itemDetails"],
-      "damagePoints":0,
-      "protection" :{
-        "type":"",
+      "templates": ["itemDescription", "itemDetails"],
+      "damagePoints": 0,
+      "protection": {
+        "type": "",
         "ac": 10,
         "modifier": 0,
         "bulk": "",
@@ -268,13 +258,13 @@
 
     "resist": {
       "templates": ["itemDescription"],
-      "type":"",
-      "kind":"",
-      "value":0
+      "type": "",
+      "kind": "",
+      "value": 0
     },
 
     "weapon": {
-      "templates": ["itemDescription","itemDetails","itemSound"],
+      "templates": ["itemDescription", "itemDetails", "itemSound"],
       "attack": {
         "speed": 1,
         "type": "melee",
@@ -283,9 +273,9 @@
         "magicBonus": 0,
         "magicRank": 0,
         "range": {
-          "short":"",
-          "medium":"",
-          "long":""
+          "short": "",
+          "medium": "",
+          "long": ""
         },
         "primary": false
       },
@@ -293,18 +283,18 @@
         "type": "slashing",
         "normal": "1d6",
         "large": "1d8",
-        "otherdmg":[],
+        "otherdmg": [],
         "modifier": 0,
         "magicBonus": 0
       }
     },
 
     "power": {
-      "templates": ["itemDescription","action","saveCheck","itemSound"],
+      "templates": ["itemDescription", "action", "saveCheck", "itemSound"],
       "type": "",
       "level": 1,
-      "school":"",
-      "sphere":"",
+      "school": "",
+      "sphere": "",
       "range": "",
       "components": {
         "verbal": true,
@@ -329,7 +319,6 @@
         "memorized": 0,
         "cast": 0
       }
-
     },
 
     "kit": {
@@ -339,17 +328,17 @@
     },
 
     "skill": {
-      "templates": ["itemDescription","itemSound"],
+      "templates": ["itemDescription", "itemSound"],
       "group": "general",
       "type": "ability",
       "value": 0,
       "modifiers": [],
-      "formula":"",
+      "formula": "",
       "cost": 1
     },
 
     "container": {
-      "templates": ["itemDescription","itemDetails","itemSound"],
+      "templates": ["itemDescription", "itemDetails", "itemSound"],
       "capacity": {
         "value": 0,
         "weightreduction": 0
@@ -388,11 +377,10 @@
       "ability": "none",
       "type": "cast",
       "modifier": 0,
-      "chatFluff": "",
-      "value": null,
+      "formula": "",
       "speed": 1,
-      "damagetype":"slashing",
-      "damageFormula":"1d6",
+      "damagetype": "slashing",
+      "properties":"",
       "duration": {
         "type": "rounds",
         "value": null
