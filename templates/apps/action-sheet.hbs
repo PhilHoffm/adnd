@@ -56,7 +56,7 @@
             </select>
             {{/if}}
             {{else}}
-            <input name="properties" type="text" value={{action.properties}} />
+            <input name="properties" type="text" value="{{action.properties}}" />
 
             {{/includes}}
 
@@ -66,6 +66,41 @@
         </div>
 
         {{#includes action.type 'damage||heal'}}
+        <ol>
+
+            <li class="item flexrow item-header">
+                <span align="center" class="item-name">Additional Damage Formula</span>
+                <div class="item-controls">
+                    <a class="item-control action-control add-damage"><i class="fas fa-plus"></i></a>
+                </div>
+            </li>
+
+            <li class="item flexrow">
+                {{#checklength action.otherdmg 0}}
+                <div class="weapon-damageother grid grid-3col">
+                    <label>Formula</label>
+                    <label>Type</label>
+                    <label>Remove</label>
+                    {{#each action.otherdmg as |dmg index| }}
+                    <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+
+                    <select name="otherdmg.{{index}}.type">
+                        {{#select dmg.type}}
+                        {{#each ../config.weaponDamageTypes as |name type|}}
+                        <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
+                        {{/select}}
+                    </select>
+                    <div class="item-controls">
+                        <a class="item-control action-control delete-damage" data-index={{index}}><i
+                                class="fas fa-minus"></i></a>
+                    </div>
+                    {{/each}}
+                </div>
+                {{/checklength}}
+            </li>
+        </ol>
+
         {{else}}
         <div class="grid grid-7col">
             <label>Save</label>

@@ -1,14 +1,18 @@
 <section>
-    <div class="grid grid-4col">
+    <div class="grid grid-7col">
+        <label>Name</label>
         <label>Type</label>
         <label>Ability</label>
         <label>Mod</label>
         <label>Formula</label>
+        <label></label>
+        <label></label>
     </div>
     {{#each item.data.actions as |action index|}}
-    <div class="grid grid-5col reveal-hidden">
-        <label>{{action.type}}</label>
-        <label>{{action.ability}}</label>
+    <div class="grid grid-7col reveal-hidden">
+        <label>{{action.name}}</label>
+        <label>{{capfirst action.type}}</label>
+        <label>{{capfirst action.ability}}</label>
         <label>{{action.mod}}</label>
         <label>{{action.formula}}</label>
         <div class="item-controls" data=id="{{index}}">

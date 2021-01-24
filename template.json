@@ -194,8 +194,7 @@
       "power",
       "resist",
       "skill",
-      "weapon",
-      "action"
+      "weapon"
     ],
     "templates": {
       "itemDescription": {
@@ -378,6 +377,7 @@
       "type": "cast",
       "modifier": 0,
       "formula": "",
+      "otherdmg": [],
       "speed": 1,
       "damagetype": "slashing",
       "properties":"",
