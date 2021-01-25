@@ -16,7 +16,7 @@ export class ActionSheet extends FormApplication {
             title: "Item Action",
             template: "systems/osric/templates/apps/action-sheet.hbs",
             width: 500,
-            height: "auto",
+            height: 400,
             actionId: undefined
         });
     }

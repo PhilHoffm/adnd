@@ -10,134 +10,172 @@
     {{log "action-sheet.hbs ACTION" action}}
     {{log "action-sheet.hbs Action ID" actionId}} --}}
     <section>
-
-        <div class="grid grid-5col">
-            {{!-- <label>Name</label> --}}
-            <label>Type</label>
-            <label>Ability</label>
-            <label>Mod</label>
-            {{#includes action.type 'damage||heal'}}
-            {{#includes action.type 'damage'}}
-            <label>Dmg Type</label>
-            {{/includes}}
-            {{else}}
-            <label>Property</label>
-            {{/includes}}
-            <label>Formula</label>
-        </div>
-        <div class="item grid grid-5col reveal-hidden">
-            {{!--li_disabled class="item action flexrow" data-id="{{index}}"> --}}
-            {{!-- <label>{{item.name}}</label> --}}
-            <select name="type">
-                {{#select action.type}}
-                {{#each config.actions.types as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
-            <select name="ability">
-                {{#select action.ability}}
-                {{#each config.actions.abilityTypes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
-
-            <input name="modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
-
-            {{#includes action.type 'damage||heal'}}
-            {{#if (eq action.type 'damage') }}
-            <select name="damagetype">
-                {{#select action.damagetype}}
-                {{#each config.weaponDamageTypes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
+        <div class="item">
+            <table>
+                <caption>Action</caption>
+                <tr>
+                    <th>Type</th>
+                    <th>Ability</th>
+                    <th>Modifier</th>
+                    <th>Properties</th>
+                    <th>Formula</th>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="type">
+                            {{#select action.type}}
+                            {{#each config.actions.types as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <select name="ability">
+                            {{#select action.ability}}
+                            {{#each config.actions.abilityTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <input size="4" name="modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
+                    </td>
+                    <td>
+                        <input size="30" name="properties" type="text" value="{{action.properties}}" />
+                    </td>
+                    <td>
+                        <input size="30" name="formula" type="text" value="{{action.formula}}" />
+                    </td>
+                </tr>
+            </table>
+            {{#if (eq action.type 'cast')}}
+            <table>
+                <caption>Save</caption>
+                <tr>
+                    <th>Type</th>
+                    <th>Modifier</th>
+                    <th>Formula</th>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="saveCheck.type">
+                            {{#select action.saveCheck.type}}
+                            {{#each config.saveTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
+                            data-dtype="Number" />
+                    </td>
+                    <td>
+                        <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
+                    </td>
+                </tr>
+                </tr>
+            </table>
+            <table>
+                <caption>Ability</caption>
+                <tr>
+                    <th>Type</th>
+                    <th>Modifier</th>
+                    <th>Formula</th>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="abilityCheck.type">
+                            {{#select action.abilityCheck.type}}
+                            {{#each config.abilityTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
+                            data-dtype="Number" />
+                    </td>
+                    <td>
+                        <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
+                    </td>
+                </tr>
+            </table>
             {{/if}}
-            {{else}}
-            <input name="properties" type="text" value="{{action.properties}}" />
 
-            {{/includes}}
+            {{!-- {{Damage specific section}} --}}
+            {{#if (eq action.type 'damage')}}
+            <table>
+                <caption>Damage</caption>
+                <tr>
+                    <td>Type</td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="damagetype">
+                            {{#select action.damagetype}}
+                            {{#each config.weaponDamageTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        <span>Additional Damage Formula</span>
+                    </th>
+                    <th></th>
+                    <th>
+                        <a align="right" class="item-control action-control add-damage"><i align="right"
+                                class="fas fa-plus"></i></a>
+                    </th>
 
-
-            <input name="formula" type="text" value="{{action.formula}}" />
-
-        </div>
-
-        {{#includes action.type 'damage||heal'}}
-        <ol>
-
-            <li class="item flexrow item-header">
-                <span align="center" class="item-name">Additional Damage Formula</span>
-                <div class="item-controls">
-                    <a class="item-control action-control add-damage"><i class="fas fa-plus"></i></a>
-                </div>
-            </li>
-
-            <li class="item flexrow">
+                </tr>
                 {{#checklength action.otherdmg 0}}
-                <div class="weapon-damageother grid grid-3col">
-                    <label>Formula</label>
-                    <label>Type</label>
-                    <label>Remove</label>
-                    {{#each action.otherdmg as |dmg index| }}
-                    <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
-
-                    <select name="otherdmg.{{index}}.type">
-                        {{#select dmg.type}}
-                        {{#each ../config.weaponDamageTypes as |name type|}}
-                        <option value="{{type}}">{{localize name}}</option>
-                        {{/each}}
-                        {{/select}}
-                    </select>
-                    <div class="item-controls">
-                        <a class="item-control action-control delete-damage" data-index={{index}}><i
-                                class="fas fa-minus"></i></a>
-                    </div>
-                    {{/each}}
-                </div>
-                {{/checklength}}
-            </li>
-        </ol>
-
-        {{else}}
-        <div class="grid grid-7col">
-            <label>Save</label>
-            <label>Mod</label>
-            <label>Formula</label>
-            <label>Check</label>
-            <label>Mod</label>
-            <label>Formula</label>
-        </div>
-
-        <div class="grid grid-7col">
-            <select name="saveCheck.type">
-                {{#select action.saveCheck.type}}
-                {{#each config.saveTypes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
+                <tr>
+                    <th>Formula</th>
+                    <th>Type</th>
+                    <th>Remove</th>
+                </tr>
+                {{#each action.otherdmg as |dmg index| }}
+                <tr>
+                    <td>
+                        <select name="otherdmg.{{index}}.type">
+                            {{#select dmg.type}}
+                            {{#each ../config.weaponDamageTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                    </td>
+                    <td>
+                        <div class="item-controls">
+                            <a class="item-control action-control delete-damage" data-index={{index}}><i
+                                    class="fas fa-minus"></i></a>
+                        </div>
+                    </td>
+                </tr>
                 {{/each}}
-                {{/select}}
-            </select>
-            <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}" data-dtype="Number" />
-
-            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
-
-
-            <select name="abilityCheck.type">
-                {{#select action.abilityCheck.type}}
-                {{#each config.abilityTypes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
-
-            <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
-                data-dtype="Number" />
-
-            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
-
         </div>
-        {{/includes}}
+        {{/checklength}}
+
+        </table>
+        {{/if}}
+
+        {{!-- {{Heal specific section}} --}}
+        {{#if (eq action.type 'heal')}}
+        {{/if}}
+
+        {{!-- {{Effect specific section}} --}}
+        {{#if (eq action.type 'effect')}}
+        {{/if}}
+        </div>
     </section>
 </form>
