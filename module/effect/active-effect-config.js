@@ -7,15 +7,24 @@
  * @param {object} [options]        Additional options which modify this application instance
  */
 export class OSRICActiveEffectConfig extends ActiveEffectConfig {
-    /** @override */
-    static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
-            classes: ["sheet", "active-effect-sheet"],
-            title: "EFFECT.ConfigTitle",
-            template: "templates/effects/active-effect-config.hbs",
-            width: 560,
-            height: "auto",
-            tabs: [{ navSelector: ".tabs", contentSelector: "form", initial: "details" }]
-        });
+    // /** @override */
+    // static get defaultOptions() {
+    //     return mergeObject(super.defaultOptions, {
+    //         classes: ["sheet", "active-effect-sheet"],
+    //         title: "EFFECT.ConfigTitle",
+    //         template: "templates/effects/active-effect-config.hbs",
+    //         width: 560,
+    //         height: "auto",
+    //         tabs: [{ navSelector: ".tabs", contentSelector: "form", initial: "details" }]
+    //     });
+    // }
+
+    get template() {
+        return "systems/osric/templates/effects/active-effect-config.hbs";
+    }
+
+    getData() {
+        let data = super.getData();
+        return data;
     }
 }  

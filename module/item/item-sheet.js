@@ -66,7 +66,6 @@ export class OSRICItemSheet extends ItemSheet {
     if (!this.options.editable) return;
 
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
-    // html.find(".action-control").click(this._onActionDamageOtherControl.bind(this));
 
     html.find(".action-create").click(event => createActionIn(event, this.item));
     html.find('.action-delete').click(event => deleteActionIn(event, this.item));

@@ -27,7 +27,7 @@ Hooks.once('init', async function () {
 
   game.osric = {
     applications: {
-      ActionSheet
+      ActionSheet,
     },
     OSRICActor,
     OSRICItem,
@@ -51,6 +51,8 @@ Hooks.once('init', async function () {
   // Define custom Entity classes
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
+  // use my custom edit config
+  CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
 
   // Register System Settings
   registerSystemSettings();

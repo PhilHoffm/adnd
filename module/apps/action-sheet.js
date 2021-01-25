@@ -1,3 +1,5 @@
+import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+
 /**
  * A specialized form used to select from a checklist of attributes, traits, or properties
  * @implements {FormApplication}
@@ -40,6 +42,11 @@ export class ActionSheet extends FormApplication {
         data.config = CONFIG.OSRIC;
         const actionId = this.options.actionId;
         const actionData = duplicate(item.data.data.actions[actionId]);
+
+        // Prepare Active Effects
+        // for (let action of item.data.actions) {
+        //     action.effects = prepareActiveEffectCategories(action.effects);
+        // }
 
         return {
             data: data,
