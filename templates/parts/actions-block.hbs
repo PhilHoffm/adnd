@@ -1,30 +1,31 @@
 <section>
-    <div class="grid grid-7col">
-        <label>Name</label>
-        <label>Type</label>
-        <label>Ability</label>
-        <label>Mod</label>
-        <label>Formula</label>
-        <label></label>
-        <label></label>
-    </div>
-    {{#each item.data.actions as |action index|}}
-    <div class="grid grid-7col reveal-hidden">
-        <label>{{action.name}}</label>
-        <label>{{capfirst action.type}}</label>
-        <label>{{capfirst action.ability}}</label>
-        <label>{{action.mod}}</label>
-        <label>{{action.formula}}</label>
-        <div class="item-controls" data=id="{{index}}">
-            <li class="item flexrow item-header">
-                <a class="item-control action-edit hidden" title="Edit Item" data-id="{{index}}"><i
-                        class="fas fa-edit"></i></a>
-                <a class="item-control action-delete hidden" data-id="{{index}}" title="Delete Item"><i
-                        class="fas fa-trash"></i></a>
+    <table style="text-align:center;border-radius: 1px;border: 2px solid gray;">
+        <tr style="border-radius: 1px;border: 2px solid gray;">
+            <th>Name</th>
+            <th>Type</th>
+            <th>Mod</th>
+            <th>Formula</th>
+            <th colspan="2"></th>
+        </tr>
+        {{#each item.data.actions as |action index|}}
+        <tr class="reveal-hidden" style="border-radius: 1px;border: 2px solid gray;">
+            <td>{{action.name}}</td>
+            <td>{{capfirst action.type}}</td>
+            <td>{{action.mod}}</td>
+            <td>{{action.formula}}</td>
+            <td style="text-align:right">
+                <div class="item-controls" data=id="{{index}}">
+                    <li class="item flexrow item-header">
+                        <a class="item-control action-edit hidden" title="Edit Item" data-id="{{index}}"><i
+                                class="fas fa-edit"></i></a>
+                        <a class="item-control action-delete hidden" data-id="{{index}}" title="Delete Item"><i
+                                class="fas fa-trash"></i></a>
 
-            </li>
-        </div>
-    </div>
-    {{/each}}
+                    </li>
+                </div>
+            </td>
+        </tr>
+        {{/each}}
+    </table>
 
 </section>

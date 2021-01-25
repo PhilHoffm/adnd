@@ -53,8 +53,8 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        console.log('action-sheet.js', "_updateObject", "event", event);
-        console.log('action-sheet.js', "_updateObject", "formData", formData);
+        // console.log('action-sheet.js', "_updateObject", "event", event);
+        // console.log('action-sheet.js', "_updateObject", "formData", formData);
         const actionId = this.options.actionId;
         const item = this.object;
 
@@ -72,14 +72,14 @@ export class ActionSheet extends FormApplication {
     }
 
     async _onActionDamageOtherControl(event) {
-        console.log("_onActionDamageOtherControl", "event", event);
+        // console.log("_onActionDamageOtherControl", "event", event);
         event.preventDefault();
         const element = event.currentTarget;
         const dataset = element.dataset;
         const item = this.object;
         const actionId = this.options.actionId;
 
-        console.log("_onDamageOtherControl", "actionId", actionId);
+        // console.log("_onDamageOtherControl", "actionId", actionId);
 
         // let dataUpdate = duplicate(item.data.data.actions);
 

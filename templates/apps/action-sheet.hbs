@@ -1,7 +1,19 @@
 <form class="{{cssClass}}" autocomplete="off">
     <header>
         <h4>Action</h4>
-        <label>Name</label><input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+        <div class="grid grid-2col">
+            <label>Name</label>
+            <label>Type</label>
+            <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+            <select name="type">
+                {{#select action.type}}
+                {{#each config.actions.types as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+                {{/select}}
+            </select>
+        </div>
+
     </header>
 
     {{!-- {{log "action-sheet.hbs THIS" this}}
@@ -14,22 +26,12 @@
             <table>
                 <caption>Action</caption>
                 <tr>
-                    <th>Type</th>
                     <th>Ability</th>
                     <th>Modifier</th>
                     <th>Properties</th>
                     <th>Formula</th>
                 </tr>
                 <tr>
-                    <td>
-                        <select name="type">
-                            {{#select action.type}}
-                            {{#each config.actions.types as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
                     <td>
                         <select name="ability">
                             {{#select action.ability}}
@@ -137,8 +139,8 @@
                 </tr>
                 {{#checklength action.otherdmg 0}}
                 <tr>
-                    <th>Formula</th>
                     <th>Type</th>
+                    <th>Formula</th>
                     <th>Remove</th>
                 </tr>
                 {{#each action.otherdmg as |dmg index| }}
@@ -175,6 +177,7 @@
 
         {{!-- {{Effect specific section}} --}}
         {{#if (eq action.type 'effect')}}
+        {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}}
         {{/if}}
         </div>
     </section>
