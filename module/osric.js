@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
-import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+// import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // import { ActionSheet } from "./apps/action-sheet-asDialog.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
@@ -52,7 +52,7 @@ Hooks.once('init', async function () {
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
   // use my custom edit config
-  CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
+  // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
 
   // Register System Settings
   registerSystemSettings();
@@ -63,7 +63,8 @@ Hooks.once('init', async function () {
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
   Items.unregisterSheet("core", ActiveEffectConfig);
-  Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
+
+  // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('concat', function () {

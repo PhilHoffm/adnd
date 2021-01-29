@@ -1,6 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as dice from "../dice.js";
-import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import { prepareActiveEffectCategories } from "../effects.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}

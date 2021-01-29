@@ -1,5 +1,5 @@
 import { OSRIC } from '../config.js';
-import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import { prepareActiveEffectCategories } from "../effects.js";
 import { createActionIn, deleteActionIn, getActionIn } from "../utils.js";
 // import { ActionSheet } from "../apps/action-sheet-asDialog.js";
 import { ActionSheet } from "../apps/action-sheet.js";

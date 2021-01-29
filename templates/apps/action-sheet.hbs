@@ -177,7 +177,49 @@
 
         {{!-- {{Effect specific section}} --}}
         {{#if (eq action.type 'effect')}}
-        {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}}
+        {{!-- {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}} --}}
+        <ol class="items-list effects-list">
+
+        </ol>
+        <ol class="actioneffect-list">
+            <li class="actioneffect-header flexrow">
+                <div class="actioneffect-controls flexrow">
+                    <a class="actioneffect-control" data-action="create" title='Create'>
+                        <i class="fas fa-plus"></i>Add</a>
+                </div>
+            </li>
+
+            {{log "ACTION====" action}}
+
+            {{#each action.effectList as |effect effectId|}}
+            <li class="actioneffect flexrow" data-effect-id="{{effect.id}}">
+                <div class="effect-type">
+                    <input type="text" name="action.effectList.{{effectId}}.type" value="{{effect.type}}" />
+                </div>
+
+                <div class="effect-subtype">
+                    <input type="text" name="action.effectList.{{effectId}}.subtype" value="{{effect.subtype}}" />
+                </div>
+                <div class="effect-value effect-value flexrow">{{effect.value}}
+                    <input type="text" name="action.effectList.{{effectId}}.value" value="{{effect.value}}" />
+                </div>
+                <div class="effect-durationtype">{{effect.durationType}}
+                    <input type="text" name="action.effectList.{{effectId}}.durationType"
+                        value="{{effect.durationType}}" />
+                </div>
+                <div class="effect-durationformula">{{effect.durationFormula}}
+                    <input type="text" name="action.effectList.{{effectId}}.durationFormula"
+                        value="{{effect.durationFormula}}" />
+                </div>
+                <div class="item-controls effect-controls flexrow">
+                    <a class="actioneffect-control" data-action="delete" title='Delete'>
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </li>
+            {{/each}}
+        </ol>
+
         {{/if}}
         </div>
     </section>

@@ -371,6 +371,14 @@
       }
     },
 
+    "actionEffect": {
+      "type":"",
+      "subtype":"",
+      "durationFormula":"",
+      "durationType":"rounds",
+      "value":""
+    },
+
     "action": {
       "templates": ["itemDescription"],
       "ability": "none",
@@ -378,6 +386,7 @@
       "modifier": 0,
       "formula": "",
       "otherdmg": [],
+      "effectList":[],
 
       "speed": 1,
       "damagetype": "slashing",
@@ -385,23 +394,6 @@
       "duration": {
         "type": "rounds",
         "value": null
-      },
-      "effects": {
-        "temporary": {
-          "type":"temporary",
-          "label":"Temporary Effects",
-          "effects":[]
-        },
-        "passive": {
-          "type":"passive",
-          "label":"Passive Effects",
-          "effects":[]
-        },
-        "inactive": {
-          "type":"inactive",
-          "label":"Inactive Effects",
-          "effects":[]
-        }
       }
     }
   }

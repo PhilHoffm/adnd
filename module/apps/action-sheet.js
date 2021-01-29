@@ -1,4 +1,4 @@
-import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+// import { onManageAction_ActiveEffect } from "../effects.js";
 
 /**
  * A specialized form used to select from a checklist of attributes, traits, or properties
@@ -31,6 +31,8 @@ export class ActionSheet extends FormApplication {
         if (!this.options.editable) return;
 
         html.find(".action-control").click(this._onActionDamageOtherControl.bind(this));
+
+        html.find(".actioneffect-control").click(ev => { this.onManage_ActionEffects(ev) });
     }
 
     /** @override */
@@ -122,4 +124,87 @@ export class ActionSheet extends FormApplication {
 
     }
 
+    // async onManage_ActionEffects(event) {
+    //     event.preventDefault();
+    //     const element = event.currentTarget;
+    //     const dataset = element.dataset;
+    //     const li = element.closest("li");
+    //     const effect = li.dataset.effectId ? item.data.data.actions[actionId].effects.get(li.dataset.effectId) : null;
+    //     const effectType = li.dataset.effectType;
+
+    //     const actionId = this.options.actionId;
+    //     const item = this.object;
+
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "element", element);
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "li", li);
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "li.dataset", li.dataset);
+
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "effectType", effectType);
+    //     console.log("action-sheet.js", "onManage_ActionEffects", "effect", effect);
+
+    //     onManageAction_ActiveEffect(dataset.action, effectType, item, item.data.data.actions, effect, actionId);
+    // }
+
+    async onManage_ActionEffects(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const actionId = this.options.actionId;
+        const item = this.object;
+        const dataset = element.dataset;
+        const li = element.closest("li");
+        const actionToPerform = dataset.action;
+        const effectId = li.dataset.effectId;
+
+        console.log("action-sheet.js", "onManage_ActionEffects", "element", element);
+        console.log("action-sheet.js", "onManage_ActionEffects", "dataset", dataset);
+        console.log("action-sheet.js", "onManage_ActionEffects", "li", li);
+        console.log("action-sheet.js", "onManage_ActionEffects", "actionToPerform", actionToPerform);
+        console.log("action-sheet.js", "onManage_ActionEffects", "effectId", effectId);
+
+        switch (actionToPerform) {
+            case 'create':
+                let newActionEffect = duplicate(game.system.template.Item['actionEffect']);
+
+                if (newActionEffect.templates instanceof Array) {
+                    newActionEffect.templates.forEach((t) => {
+                        newActionEffect = mergeObject(newActionEffect, game.system.template.Item.templates[t]);
+                    });
+                }
+
+                if (!newActionEffect._id) {
+                    newActionEffect._id = randomID(16);
+                }
+                if (!newActionEffect.id) {
+                    newActionEffect.id = newActionEffect._id;
+                }
+                delete newActionEffect.templates;
+
+                console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
+
+                let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
+                actionBundle[actionId].effectList[newActionEffect.id] = newActionEffect;
+
+                console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[actionId]", actionBundle[actionId]);
+
+                // item.data.data.actions[actionId].effectList[newActionEffect.id] = newActionEffect;
+
+                await item.update({ "data.actions": actionBundle });
+
+                console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
+
+                break
+
+            case 'delete':
+                const actionsList = duplicate(item.data.data.actions);
+                delete actionsList[actionId].effectList[effectId];
+                await item.update({ "data.actions": actionsList });
+
+            default:
+                console.log("action-sheet.js", "onManage_ActionEffects", "Unknown actionToPerform type=", actionToPerform);
+                break
+        }
+
+
+    }
 }
