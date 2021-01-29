@@ -1,4 +1,6 @@
 <form class="{{cssClass}}" autocomplete="off">
+    {{log "DATA===" data}}
+    {{log "ACTION===" action}}
     <header>
         <h4>Action</h4>
         <div class="grid grid-2col">
@@ -189,26 +191,24 @@
                 </div>
             </li>
 
-            {{log "ACTION====" action}}
-
-            {{#each action.effectList as |effect effectId|}}
-            <li class="actioneffect flexrow" data-effect-id="{{effect.id}}">
+            {{#each action.effectList as |effect effectIndex|}}
+            {{log "EFFECT=" effect}}
+            <li class="actioneffect flexrow" data-effect-id="{{effectIndex}}">
                 <div class="effect-type">
-                    <input type="text" name="action.effectList.{{effectId}}.type" value="{{effect.type}}" />
+                    <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
                 </div>
 
                 <div class="effect-subtype">
-                    <input type="text" name="action.effectList.{{effectId}}.subtype" value="{{effect.subtype}}" />
+                    <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
                 </div>
                 <div class="effect-value effect-value flexrow">{{effect.value}}
-                    <input type="text" name="action.effectList.{{effectId}}.value" value="{{effect.value}}" />
+                    <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
                 </div>
-                <div class="effect-durationtype">{{effect.durationType}}
-                    <input type="text" name="action.effectList.{{effectId}}.durationType"
-                        value="{{effect.durationType}}" />
+                <div class="effect-durationtype">
+                    <input type="text" name="effectList.{{effectIndex}}.durationType" value="{{effect.durationType}}" />
                 </div>
-                <div class="effect-durationformula">{{effect.durationFormula}}
-                    <input type="text" name="action.effectList.{{effectId}}.durationFormula"
+                <div class="effect-durationformula">
+                    <input type="text" name="effectList.{{effectIndex}}.durationFormula"
                         value="{{effect.durationFormula}}" />
                 </div>
                 <div class="item-controls effect-controls flexrow">
