@@ -1,31 +1,294 @@
 <form class="{{cssClass}}" autocomplete="off">
     {{log "DATA===" data}}
     {{log "ACTION===" action}}
-    <header>
-        <h4>Action</h4>
-        <div class="grid grid-2col">
-            <label>Name</label>
-            <label>Type</label>
-            <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
-            <select name="type">
-                {{#select action.type}}
-                {{#each config.actions.types as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
+    <header class="actions-header-title resource-title">
+        <div class="action-title">
+            <h4>Action</h4>
         </div>
-
     </header>
+    <ol class="actions-header">
+        <li class="actions-header flexrow">
+            <div class="action-name">Name</div>
+            <div class="action-type">Type</div>
+            {{#if (eq action.type 'damage')}}
+            <div class="action-damagetype">Damage Type</div>
+            {{/if}}
+        </li>
+    </ol>
 
-    {{!-- {{log "action-sheet.hbs THIS" this}}
-    {{log "action-sheet.hbs DATA" data}}
-    {{log "action-sheet.hbs CONFIG" config}}
-    {{log "action-sheet.hbs ACTION" action}}
-    {{log "action-sheet.hbs Action ID" actionId}} --}}
+    <ol class="actions-list">
+        <li class="actions-list-data flexrow">
+            <div class="action-name">
+                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+            </div>
+
+            <div class="action-type">
+                <select name="type">
+                    {{#select action.type}}
+                    {{#each config.actions.types as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+
+            </div>
+            {{#if (eq action.type 'damage')}}
+            <div class="action-damagetype">
+                <select name="damagetype">
+                    {{#select action.damagetype}}
+                    {{#each config.weaponDamageTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+            {{/if}}
+        </li>
+    </ol>
+
     <section>
-        <div class="item">
-            <table>
+        <div class="action-items">
+            <ol class="action-ability-header flexrow resource-title">
+                <li class="action-ability-header">
+                    <div class="action-ability-title">
+                        <h4>Ability</h4>
+                    </div>
+                </li>
+            </ol>
+
+            <ol class="actions-list">
+                <li class="actions-header flexrow">
+                    <div class="action-ability">Ability</div>
+                    <div class="action-modifier">Modifier</div>
+                    <div class="action-properties">Properties</div>
+                    <div class="action-formula">Formula</div>
+                </li>
+
+                <ol class="actions-list">
+                    <li class="actions-list-data flexrow">
+                        <div class="action-ability">
+                            <select name="ability">
+                                {{#select action.ability}}
+                                {{#each config.actions.abilityTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        <div class="action-modifier">
+                            <input size="4" name="modifier" type="text" value="{{action.modifier}}"
+                                data-dtype="Number" />
+                        </div>
+                        <div class="action-properties">
+                            <input size="4" name="properties" type="text" value="{{action.properties}}" />
+                        </div>
+                        <div class="action-formula">
+                            <input size="4" name="formula" type="text" value="{{action.formula}}" />
+                        </div>
+
+                    </li>
+                </ol>
+            </ol>
+
+            {{#if (eq action.type 'cast')}}
+            <ol class="action-save-header resource-title">
+                <li class="action-save-header">
+                    <div class="action-save-title">
+                        <h4>Save</h4>
+                    </div>
+                </li>
+            </ol>
+
+            <ol class="actions-list action-save">
+                <li class="actions-save flexrow">
+                    <div class="action-save-type">Type</div>
+                    <div class="action-save-modifier">Modifier</div>
+                    <div class="action-save-formula">Formula</div>
+                </li>
+
+                <ol class="actions-save">
+                    <li class="action-save flexrow">
+                        <div class="action-save-type">
+                            <select name="saveCheck.type">
+                                {{#select action.saveCheck.type}}
+                                {{#each config.saveTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        <div class="action-save-modifier">
+                            <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
+                                data-dtype="Number" />
+                        </div>
+                        <div class="action-save-formula">
+                            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
+                        </div>
+                    </li>
+                </ol>
+            </ol>
+
+            <ol class="action-check-header resource-title">
+                <li class="action-check-header">
+                    <div class="action-check-title">
+                        <h4>Check</h4>
+                    </div>
+                </li>
+            </ol>
+            <ol class="actions-list action-check">
+                <li class="actions-check flexrow">
+                    <div class="action-check-type">Type</div>
+                    <div class="action-check-modifier">Modifier</div>
+                    <div class="action-check-formula">Formula</div>
+                </li>
+
+                <ol class="actions-check">
+                    <li class="action-check flexrow">
+                        <div class="action-check-type">
+                            <select name="abilityCheck.type">
+                                {{#select action.abilityCheck.type}}
+                                {{#each config.abilityTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        <div class="action-check-modifier">
+                            <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
+                                data-dtype="Number" />
+                        </div>
+                        <div class="action-check-formula">
+                            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
+                        </div>
+                    </li>
+                </ol>
+            </ol>
+            {{/if}}
+
+            {{#if (eq action.type 'damage')}}
+            <ol class="action-damageother-header resource-title">
+                <li class="action-damageother-header">
+                    <div class="action-damageother-title">
+                        <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i
+                                    align="right" class="fas fa-plus"></i></a></h4>
+
+                    </div>
+                </li>
+            </ol>
+            <ol class="actions-list action-damageother">
+                {{#checklength action.otherdmg 0}}
+                <li class="actions-damageother flexrow">
+                    <div class="action-damageother-type">Type</div>
+                    <div class="action-damageother-formula">Formula</div>
+                    <div class="action-damageother-remove"></div>
+                </li>
+
+                {{#each action.otherdmg as |dmg index| }}
+                <ol class="actions-damageother">
+                    <li class="action-damageother flexrow">
+                        <div class="action-damageother-type">
+                            <select name="otherdmg.{{index}}.type">
+                                {{#select dmg.type}}
+                                {{#each ../config.weaponDamageTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        <div class="action-damageother-formula">
+                            <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                        </div>
+                        <div class="action-damageother-remove action-controls">
+                            <a class="item-control action-control delete-damage" data-index={{index}}><i
+                                    class="fas fa-minus"></i></a>
+                        </div>
+                    </li>
+                </ol>
+                {{/each}}
+                {{/checklength}}
+            </ol>
+            {{/if}}
+
+            {{!-- {{Heal specific section}} --}}
+            {{#if (eq action.type 'heal')}}
+            {{/if}}
+
+
+            {{!-- {{Effect specific section}} --}}
+            {{#if (eq action.type 'effect')}}
+            <ol class="action-effects-header resource-title">
+                <li class="action-effects-header">
+                    <div class="action-effects-title">
+                        <h4>Effects<a class="action-effect-control" data-action="create" title='Create'><i
+                                    class="fas fa-plus"></i></a></h4>
+                    </div>
+                </li>
+            </ol>
+            {{!-- {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}} --}}
+            <ol class="actions-effects">
+                {{#each action.effectList as |effect effectIndex|}}
+                {{log "EFFECT=" effect}}
+                <li class="action-effect flexrow" data-effect-id="{{effectIndex}}">
+                    <div class="action-effect-type">
+                        <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
+                    </div>
+
+                    <div class="action-effect-subtype">
+                        <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
+                    </div>
+                    <div class="action-effect-value effect-value flexrow">{{effect.value}}
+                        <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
+                    </div>
+                    <div class="action-effect-durationtype">
+                        <input type="text" name="effectList.{{effectIndex}}.durationType"
+                            value="{{effect.durationType}}" />
+                    </div>
+                    <div class="action-effect-durationformula">
+                        <input type="text" name="effectList.{{effectIndex}}.durationFormula"
+                            value="{{effect.durationFormula}}" />
+                    </div>
+                    <div class="action-effect-controls effect-controls flexrow">
+                        <a class="action-effect-control" data-action="delete" title='Delete'>
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </li>
+                {{/each}}
+            </ol>
+            {{/if}}
+
+
+            {{!-- <h4>Action</h4>
+            <div class="grid grid-2col">
+                <label>Name</label>
+                <label>Type</label>
+                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+                <select name="type">
+                    {{#select action.type}}
+                    {{#each config.actions.types as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+
+                {{#if (eq action.type 'damage')}}
+                <select name="damagetype">
+                    {{#select action.damagetype}}
+                    {{#each config.weaponDamageTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+                {{/if}}
+
+            </div> --}}
+
+            {{!-- {{log "action-sheet.hbs THIS" this}}
+            {{log "action-sheet.hbs DATA" data}}
+            {{log "action-sheet.hbs CONFIG" config}}
+            {{log "action-sheet.hbs ACTION" action}}
+            {{log "action-sheet.hbs Action ID" actionId}} --}}
+            {{!-- <table>
                 <caption>Action</caption>
                 <tr>
                     <th>Ability</th>
@@ -53,8 +316,10 @@
                         <input size="30" name="formula" type="text" value="{{action.formula}}" />
                     </td>
                 </tr>
-            </table>
-            {{#if (eq action.type 'cast')}}
+            </table> --}}
+
+
+            {{!-- {{#if (eq action.type 'cast')}}
             <table>
                 <caption>Save</caption>
                 <tr>
@@ -82,6 +347,115 @@
                 </tr>
                 </tr>
             </table>
+            {{/if}} --}}
+
+            {{!-- {{Damage specific section}} --}}
+            {{!-- {{#if (eq action.type 'damage')}}
+            <table>
+                <caption>Damage</caption>
+                <tr>
+                    <td>Type</td>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="damagetype">
+                            {{#select action.damagetype}}
+                            {{#each config.weaponDamageTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
+                    </td>
+                    <td>
+                        <table>
+                            <tr>
+                                <th>
+                                    <span>Additional Damage Formula</span>
+                                </th>
+                                <th></th>
+                                <th>
+                                    <a align="right" class="item-control action-control add-damage"><i align="right"
+                                            class="fas fa-plus"></i></a>
+                                </th>
+
+                            </tr>
+                            {{#checklength action.otherdmg 0}}
+                            <tr>
+                                <th>Type</th>
+                                <th>Formula</th>
+                                <th>Remove</th>
+                            </tr>
+                            {{#each action.otherdmg as |dmg index| }}
+                            <tr>
+                                <td>
+                                    <select name="otherdmg.{{index}}.type">
+                                        {{#select dmg.type}}
+                                        {{#each ../config.weaponDamageTypes as |name type|}}
+                                        <option value="{{type}}">{{localize name}}</option>
+                                        {{/each}}
+                                        {{/select}}
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
+                                </td>
+                                <td>
+                                    <div class="item-controls">
+                                        <a class="item-control action-control delete-damage" data-index={{index}}><i
+                                                class="fas fa-minus"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {{/each}}
+                            {{/checklength}}
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            {{/if}} --}}
+
+            {{!-- {{Effect specific section}} --}}
+            {{!-- {{#if (eq action.type 'effect')}}
+            <ol class="actioneffect-list">
+                <li class="actioneffect-header flexrow">
+                    <div class="actioneffect-controls flexrow">
+                        <a class="actioneffect-control" data-action="create" title='Create'>
+                            <i class="fas fa-plus"></i>Add</a>
+                    </div>
+                </li>
+
+                {{#each action.effectList as |effect effectIndex|}}
+                {{log "EFFECT=" effect}}
+                <li class="actioneffect flexrow" data-effect-id="{{effectIndex}}">
+                    <div class="effect-type">
+                        <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
+                    </div>
+
+                    <div class="effect-subtype">
+                        <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
+                    </div>
+                    <div class="effect-value effect-value flexrow">{{effect.value}}
+                        <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
+                    </div>
+                    <div class="effect-durationtype">
+                        <input type="text" name="effectList.{{effectIndex}}.durationType"
+                            value="{{effect.durationType}}" />
+                    </div>
+                    <div class="effect-durationformula">
+                        <input type="text" name="effectList.{{effectIndex}}.durationFormula"
+                            value="{{effect.durationFormula}}" />
+                    </div>
+                    <div class="item-controls effect-controls flexrow">
+                        <a class="actioneffect-control" data-action="delete" title='Delete'>
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </li>
+                {{/each}}
+            </ol>
+            {{/if}} --}}
+
+            {{!-- {{#if (eq action.type 'cast')}}
             <table>
                 <caption>Ability</caption>
                 <tr>
@@ -108,119 +482,8 @@
                     </td>
                 </tr>
             </table>
-            {{/if}}
+            {{/if}} --}}
 
-            {{!-- {{Damage specific section}} --}}
-            {{#if (eq action.type 'damage')}}
-            <table>
-                <caption>Damage</caption>
-                <tr>
-                    <td>Type</td>
-                </tr>
-                <tr>
-                    <td>
-                        <select name="damagetype">
-                            {{#select action.damagetype}}
-                            {{#each config.weaponDamageTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <th>
-                        <span>Additional Damage Formula</span>
-                    </th>
-                    <th></th>
-                    <th>
-                        <a align="right" class="item-control action-control add-damage"><i align="right"
-                                class="fas fa-plus"></i></a>
-                    </th>
-
-                </tr>
-                {{#checklength action.otherdmg 0}}
-                <tr>
-                    <th>Type</th>
-                    <th>Formula</th>
-                    <th>Remove</th>
-                </tr>
-                {{#each action.otherdmg as |dmg index| }}
-                <tr>
-                    <td>
-                        <select name="otherdmg.{{index}}.type">
-                            {{#select dmg.type}}
-                            {{#each ../config.weaponDamageTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                    <td>
-                        <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
-                    </td>
-                    <td>
-                        <div class="item-controls">
-                            <a class="item-control action-control delete-damage" data-index={{index}}><i
-                                    class="fas fa-minus"></i></a>
-                        </div>
-                    </td>
-                </tr>
-                {{/each}}
-        </div>
-        {{/checklength}}
-
-        </table>
-        {{/if}}
-
-        {{!-- {{Heal specific section}} --}}
-        {{#if (eq action.type 'heal')}}
-        {{/if}}
-
-        {{!-- {{Effect specific section}} --}}
-        {{#if (eq action.type 'effect')}}
-        {{!-- {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}} --}}
-        <ol class="items-list effects-list">
-
-        </ol>
-        <ol class="actioneffect-list">
-            <li class="actioneffect-header flexrow">
-                <div class="actioneffect-controls flexrow">
-                    <a class="actioneffect-control" data-action="create" title='Create'>
-                        <i class="fas fa-plus"></i>Add</a>
-                </div>
-            </li>
-
-            {{#each action.effectList as |effect effectIndex|}}
-            {{log "EFFECT=" effect}}
-            <li class="actioneffect flexrow" data-effect-id="{{effectIndex}}">
-                <div class="effect-type">
-                    <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
-                </div>
-
-                <div class="effect-subtype">
-                    <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
-                </div>
-                <div class="effect-value effect-value flexrow">{{effect.value}}
-                    <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
-                </div>
-                <div class="effect-durationtype">
-                    <input type="text" name="effectList.{{effectIndex}}.durationType" value="{{effect.durationType}}" />
-                </div>
-                <div class="effect-durationformula">
-                    <input type="text" name="effectList.{{effectIndex}}.durationFormula"
-                        value="{{effect.durationFormula}}" />
-                </div>
-                <div class="item-controls effect-controls flexrow">
-                    <a class="actioneffect-control" data-action="delete" title='Delete'>
-                        <i class="fas fa-trash"></i>
-                    </a>
-                </div>
-            </li>
-            {{/each}}
-        </ol>
-
-        {{/if}}
         </div>
     </section>
 </form>

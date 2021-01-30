@@ -32,7 +32,7 @@ export class ActionSheet extends FormApplication {
 
         html.find(".action-control").click(this._onActionDamageOtherControl.bind(this));
 
-        html.find(".actioneffect-control").click(ev => { this.onManage_ActionEffects(ev) });
+        html.find(".action-effect-control").click(ev => { this.onManage_ActionEffects(ev) });
     }
 
     /** @override */
@@ -87,22 +87,28 @@ export class ActionSheet extends FormApplication {
         const dataset = element.dataset;
         const item = this.object;
         const actionId = this.options.actionId;
+        const index = Number(dataset.index);
+
 
         // console.log("_onDamageOtherControl", "actionId", actionId);
 
-        // let dataUpdate = duplicate(item.data.data.actions);
+        // let otherdmg = duplicate(item.data.data.actions[actionId].otherdmg);
+        // otherdmg = Object.values(otherdmg);
 
-        let otherdmg = duplicate(item.data.data.actions[actionId].otherdmg);
-        otherdmg = Object.values(otherdmg);
+        let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
+        actionBundle = Object.values(actionBundle);
+
 
         if (element.classList.contains("add-damage")) {
             // console.log("_onActionDamageOtherControl", "add-damage otherdmg", otherdmg);
             let newDMG = {};
             newDMG.type = "slashing";
             newDMG.formula = "1d4";
-            otherdmg.push(newDMG);
+            newDMG.id = randomID(16);
+            newDMG._id = newDMG.id;
+            actionBundle[actionId].otherdmg.push(newDMG);
 
-            await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
+            // await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
 
             // setProperty(dataUpdate[actionId], 'otherdmg', otherdmg);
             // // now set all the changes just made on the item.
@@ -110,16 +116,17 @@ export class ActionSheet extends FormApplication {
         }
 
         if (element.classList.contains("delete-damage")) {
-            let index = Number(dataset.index);
-            otherdmg.splice(index, 1);
+            actionBundle[actionId].otherdmg.splice(index, 1);
 
-            await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
+            // otherdmg.splice(index, 1);
+            // await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
 
             // setProperty(dataUpdate[actionId], 'otherdmg', otherdmg);
             // // now set all the changes just made on the item.
             // await item.update({ "data.actions": dataUpdate });
         }
 
+        await item.update({ "data.actions": actionBundle });
         this.render();
 
     }
@@ -133,11 +140,11 @@ export class ActionSheet extends FormApplication {
         const actionToPerform = dataset.action;
         const effectId = li.dataset.effectId;
 
-        console.log("action-sheet.js", "onManage_ActionEffects", "element", element);
-        console.log("action-sheet.js", "onManage_ActionEffects", "dataset", dataset);
-        console.log("action-sheet.js", "onManage_ActionEffects", "li", li);
-        console.log("action-sheet.js", "onManage_ActionEffects", "actionToPerform", actionToPerform);
-        console.log("action-sheet.js", "onManage_ActionEffects", "effectId", effectId);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "element", element);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "dataset", dataset);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "li", li);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "actionToPerform", actionToPerform);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "effectId", effectId);
 
         switch (actionToPerform) {
             case 'create':
@@ -162,8 +169,6 @@ export class ActionSheet extends FormApplication {
                 // let actionBundle = duplicate(getProperty(item, "data.data.actionEffects") || []);
                 let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
                 actionBundle = Object.values(actionBundle);
-                // await setProperty(actionBundle, newActionEffect.id, newActionEffect);
-                // actionBundle[actionId].effectList[newActionEffect.id] = newActionEffect;
                 actionBundle[actionId].effectList.push(newActionEffect);
 
                 console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[newActionEffect.id]", actionBundle[newActionEffect.id]);
@@ -181,6 +186,7 @@ export class ActionSheet extends FormApplication {
                 await item.update({ "data.actions": deleteBundle });
                 this.render();
                 break
+
             default:
                 console.log("action-sheet.js", "onManage_ActionEffects", "Unknown actionToPerform type=", actionToPerform);
                 break

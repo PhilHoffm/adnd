@@ -62,8 +62,8 @@ Hooks.once('init', async function () {
   Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
-  Items.unregisterSheet("core", ActiveEffectConfig);
 
+  // Items.unregisterSheet("core", ActiveEffectConfig);
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:

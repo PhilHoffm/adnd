@@ -23,6 +23,12 @@ html * {
   display: none;
 }
 
+ol, ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
 .window-app {
   font-family: "Friz Quadrata", sans-serif;
 }
@@ -323,6 +329,11 @@ html * {
   padding: 0px;
   text-align: center;
   background-color: #fafafa;
+}
+
+.osric .resource-title {
+  font-weight: bold;
+  text-align: center;
 }
 
 .osric .tabs {
