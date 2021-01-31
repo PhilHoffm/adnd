@@ -32,15 +32,15 @@ export class OSRICActorSheet extends ActorSheet {
     const data = super.getData();
     data.dtypes = ["String", "Number", "Boolean"];
     data.config = CONFIG.OSRIC;
+    data.isPC = (this.actor.data.type === "character");
 
-    //data.isPC = (this.actor.data.type === "character");
+    // console.log("actor-sheet.js", "getData()", "data", data);
 
     // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)) {
       abil.label = game.i18n.localize(data.config.abilitiesShort[key])
       abil.labelExtended = game.i18n.localize(data.config.abilities[key])
     }
-
 
     // save labels
     for (let [key, sav] of Object.entries(data.data.saves)) {
@@ -52,8 +52,6 @@ export class OSRICActorSheet extends ActorSheet {
 
     return data;
   }
-
-
 
   // TODO implement this...
   /**

@@ -1,5 +1,5 @@
 import { OSRIC } from '../config.js';
-
+import * as effectManager from "../effects.js";
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
@@ -39,15 +39,19 @@ export class OSRICActor extends Actor {
     const data = actorData.data;
     const isPC = (actorData.type === "character");
 
-    // console.log("actor-sheet.js", "prepareDerivedData", "this", this)
-    // console.log("actor-sheet.js", "prepareDerivedData", "actorData", actorData)
+    console.log("actor.js", "prepareDerivedData", "this", this)
+    console.log("actor.js", "prepareDerivedData", "actorData", actorData)
     // console.log("actor-sheet.js", "prepareDerivedData", "data", data)
 
-    // ability fields like opendoors, spell failure
+
+    // @abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
+    // @mods.* values
+    this._prepareMods(actorData);
+
     // Prepare items.
-    if (data.isPC) {
+    if (isPC) {
       this._prepareCharacterItems(actorData);
     } else {
       // TODO NPC specific prepare...
@@ -56,16 +60,109 @@ export class OSRICActor extends Actor {
 
   }
 
+  /**
+   * 
+   * @param {ActorData} data 
+   */
+  _prepareMods(data) {
+    console.log("actor.js", "_prepareMods", "data", data)
+    // so we can use '{min(10,@level.arcane)}d6' or + @mods.attack.melee
+    // these will need to take into account str/dex, situational, effects/etc..
+    // add data.level.{divine|arcane|highest}
+    // add data.mods.attack.{melee|range|thrown}
+    // add data.mods.damage.{melee|range|thrown}
+    data.data.level = {};
+    data.data.level.divine = 0;
+    data.data.level.arcane = 0;
+    data.data.level.highest = 0;
+
+    data.data.mods = {};
+    data.data.mods.attack = {};
+    data.data.mods.damage = {};
+
+    const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
+    // console.log("actor.js", "_prepareMods", "activeEffectsList", activeEffectsList)
+
+    const attacksList = effectManager.getEffectsByChangesKey('ATTACK', activeEffectsList);
+    const atkMod = effectManager.getEffectChangesValueTotal('ATTACK', attacksList);
+
+    const damageList = effectManager.getEffectsByChangesKey('DAMAGE', activeEffectsList);
+    const dmgMod = effectManager.getEffectChangesValueTotal('DAMAGE', damageList);
+
+    const meleeAttacksList = effectManager.getEffectsByChangesKey('MELEEATTACK', activeEffectsList);
+    const meleeAttackMod = effectManager.getEffectChangesValueTotal('MELEEATTACK', meleeAttacksList);
+
+    const meleeDamageList = effectManager.getEffectsByChangesKey('MELEEDAMAGE', activeEffectsList);
+    const meleeDamageMod = effectManager.getEffectChangesValueTotal('MELEEDAMAGE', meleeDamageList);
+
+    const rangeAttacksList = effectManager.getEffectsByChangesKey('RANGEATTACK', activeEffectsList);
+    const rangeAttackMod = effectManager.getEffectChangesValueTotal('RANGEATTACK', rangeAttacksList);
+
+    const rangeDamageList = effectManager.getEffectsByChangesKey('RANGEDAMAGE', activeEffectsList);
+    const rangeDamageMod = effectManager.getEffectChangesValueTotal('RANGEDAMAGE', rangeDamageList);
+
+    // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
+    // console.log("actor.js", "_prepareMods", "atkMod", atkMod)
+    // console.log("actor.js", "_prepareMods", "dmgMod", dmgMod)
+    // console.log("actor.js", "_prepareMods", "meleeAttackMod", meleeAttackMod)
+    // console.log("actor.js", "_prepareMods", "meleeDamageMod", meleeDamageMod)
+    // console.log("actor.js", "_prepareMods", "rangeAttackMod", rangeAttackMod)
+    // console.log("actor.js", "_prepareMods", "rangeDamageMod", rangeDamageMod)
+
+    // melee
+    data.data.mods.attack.melee = data.data.abilities.str.hit + atkMod + meleeAttackMod;
+    data.data.mods.damage.melee = data.data.abilities.str.dmg + dmgMod + meleeDamageMod;
+    // range
+    data.data.mods.attack.range = data.data.abilities.dex.missile + atkMod + rangeAttackMod;
+    data.data.mods.damage.range = dmgMod + rangeDamageMod;
+    // thrown
+    data.data.mods.attack.thrown = data.data.abilities.dex.missile + data.data.abilities.str.hit;
+    data.data.mods.damage.thrown = data.data.abilities.str.dmg + dmgMod + meleeAttackMod;
+  }
+
+  /**
+   * Organize and classify Items for Character sheets.
+   *
+   * @param {Object} actorData The actor to prepare.
+   *
+   * @return {undefined}
+   */
+  _prepareCharacterItems(data) {
+    // console.log("actor-sheet.js", "_prepareCharacterItems", "data-->", data);
+
+    data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
+    data.skills = data.items.filter(function (item) { return item.type === 'skill' });
+    data.powers = data.items.filter(function (item) { return item.type === 'power' });
+    data.armors = data.items.filter(function (item) { return item.type === 'armor' });
+    data.containers = data.items.filter(function (item) { return item.type === 'container' });
+    data.kits = data.items.filter(function (item) { return item.type === 'kit' });
+    data.classes = data.items.filter(function (item) { return item.type === 'class' });
+    data.gear = data.items.filter(function (item) { return item.type === 'item' });
+
+    data.resists = data.items.filter(function (item) { return item.type === 'resist' });
+
+    //TODO find a better way to do this, should be in item-sheet prep? or at least actor-sheet
+    // populate item.label to include count
+    for (let [key, itm] of Object.entries(data.items)) {
+      if (itm.data.quantity > 1) {
+        itm.label = itm.name + " x" + itm.data.quantity;
+      } else {
+        itm.label = itm.name
+      }
+    }
+  }
+
 
 
   /**
-   * This populates the ability fields for the sheet display and
-   * it also populates values that can be used for modifiers such as 
-   * @abilities.str.dmg 
-   * 
-   * @param {*} data 
-   */
+     * This populates the ability fields for the sheet display and
+     * it also populates values that can be used for modifiers such as 
+     * @abilities.str.dmg 
+     * 
+     * @param {*} data 
+     */
   _buildAbilityFields(data) {
+    // console.log('actor-sheet.js', "_buildAbilityFields", "data", data);
     for (let [key, abl] of Object.entries(data.abilities)) {
       // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
       switch (key) {
@@ -237,40 +334,5 @@ export class OSRICActor extends Actor {
       }
     }
   }
-
-  /**
-   * Organize and classify Items for Character sheets.
-   *
-   * @param {Object} actorData The actor to prepare.
-   *
-   * @return {undefined}
-   */
-  _prepareCharacterItems(data) {
-    //console.log("actor-sheet.js", "_prepareCharacterItems", "data-->", data);
-
-    data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
-    data.skills = data.items.filter(function (item) { return item.type === 'skill' });
-    data.powers = data.items.filter(function (item) { return item.type === 'power' });
-    data.armors = data.items.filter(function (item) { return item.type === 'armor' });
-    data.containers = data.items.filter(function (item) { return item.type === 'container' });
-    data.kits = data.items.filter(function (item) { return item.type === 'kit' });
-    data.classes = data.items.filter(function (item) { return item.type === 'class' });
-    data.gear = data.items.filter(function (item) { return item.type === 'item' });
-
-    data.resists = data.items.filter(function (item) { return item.type === 'resist' });
-
-    //TODO find a better way to do this
-    // populate item.label to include count
-    for (let [key, itm] of Object.entries(data.items)) {
-      if (itm.data.quantity > 1) {
-        itm.label = itm.name + " x" + itm.data.quantity;
-      } else {
-        itm.label = itm.name
-      }
-    }
-  }
-
-
-
 
 }

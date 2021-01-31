@@ -92,3 +92,46 @@ export function prepareActiveEffectCategories(effects) {
 //             return effect.update({ disabled: !effect.data.disabled });
 //     }
 // }
+
+export function findActiveEffect(name, effects) {
+
+    for (let effect of effects) {
+        if (!effect.disabled) {
+            console.log("effects.js", "findEffect", "ACTIVE effect", effect);
+        } else {
+            console.log("effects.js", "findEffect", "DISABLED effect", effect);
+        }
+
+    }
+}
+
+/**
+   * get the changes.key that matches 'keymatch' string
+   * 
+   * getEffectsByChangesKey("ATTACK", effects);
+   * 
+   * @param {String} keymatch 
+   * @param {List of Effects} effects 
+   */
+export function getEffectsByChangesKey(keymatch, effects) {
+    return effects.filter((e) => e.changes.find((ee) => ee.key === keymatch));
+}
+
+/**
+ * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
+ * First, collect a list of effects that contain the values you want.
+ * hand off to this function and get a total from all values appened together
+ * 
+ * getEffectChangesValueTotal("ATTACK",effectList)
+ * 
+ * @param {String} keymatch 
+ * @param {List of effects} effectList 
+ */
+export function getEffectChangesValueTotal(keymatch, effectList) {
+    let formula = "";
+    effectList.forEach(element => {
+        element.changes.forEach(chg => { if (keymatch === chg.key) formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value });
+    });
+
+    return formula;
+}
