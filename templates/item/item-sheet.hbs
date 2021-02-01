@@ -24,7 +24,6 @@
     <nav class="sheet-tabs tabs" data-group="primary">
         <a class="item" data-tab="description">Description</a>
         <a class="item" data-tab="attributes">Attributes</a>
-        <a class="item" data-tab="resists">Resists</a>
     </nav>
 
     {{!-- Sheet Body --}}
@@ -39,24 +38,6 @@
         <div class="tab attributes" data-group="primary" data-tab="attributes">
             {{!-- As you add new fields, add them in here! --}}
         </div>
-
-        {{!-- Resists Tab --}}
-        <div class="tab resists" data-group="primary" data-tab="resists">
-            <div class="resists">
-                <li class="item flexrow item-header">
-                    <div class="item-image"></div>
-                    <span align="center" class="item-name">Resist</span>
-                    <div class="item-controls">
-                        <a class="item-control item-create" title="Create feature" data-type="resist"><i
-                                class="fas fa-plus"></i></a>
-                    </div>
-                </li>
-                {{!-- resist block --}}
-                {{> "systems/osric/templates/parts/resists-block.hbs"}}
-
-            </div>
-        </div>
-
 
     </section>
 </form>

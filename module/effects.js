@@ -93,17 +93,6 @@ export function prepareActiveEffectCategories(effects) {
 //     }
 // }
 
-export function findActiveEffect(name, effects) {
-
-    for (let effect of effects) {
-        if (!effect.disabled) {
-            console.log("effects.js", "findEffect", "ACTIVE effect", effect);
-        } else {
-            console.log("effects.js", "findEffect", "DISABLED effect", effect);
-        }
-
-    }
-}
 
 /**
    * get the changes.key that matches 'keymatch' string

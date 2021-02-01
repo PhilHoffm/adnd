@@ -192,7 +192,6 @@
       "class",
       "kit",
       "power",
-      "resist",
       "skill",
       "weapon"
     ],
@@ -253,13 +252,6 @@
         "bulk": "",
         "magic": false
       }
-    },
-
-    "resist": {
-      "templates": ["itemDescription"],
-      "type": "",
-      "kind": "",
-      "value": 0
     },
 
     "weapon": {

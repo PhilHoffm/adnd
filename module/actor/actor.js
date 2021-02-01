@@ -50,6 +50,9 @@ export class OSRICActor extends Actor {
     // @mods.* values
     this._prepareMods(actorData);
 
+    // @resists, @immunities, @vulnerabilities
+    this._prepareResists(actorData);
+
     // Prepare items.
     if (isPC) {
       this._prepareCharacterItems(actorData);
@@ -66,6 +69,7 @@ export class OSRICActor extends Actor {
    */
   _prepareMods(data) {
     console.log("actor.js", "_prepareMods", "data", data)
+
     // so we can use '{min(10,@level.arcane)}d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
     // add data.level.{divine|arcane|highest}
@@ -89,25 +93,17 @@ export class OSRICActor extends Actor {
     const damageList = effectManager.getEffectsByChangesKey('DAMAGE', activeEffectsList);
     const dmgMod = effectManager.getEffectChangesValueTotal('DAMAGE', damageList);
 
-    const meleeAttacksList = effectManager.getEffectsByChangesKey('MELEEATTACK', activeEffectsList);
-    const meleeAttackMod = effectManager.getEffectChangesValueTotal('MELEEATTACK', meleeAttacksList);
+    const meleeAttacksList = effectManager.getEffectsByChangesKey('ATTACKMELEE', activeEffectsList);
+    const meleeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKMELEE', meleeAttacksList);
 
-    const meleeDamageList = effectManager.getEffectsByChangesKey('MELEEDAMAGE', activeEffectsList);
-    const meleeDamageMod = effectManager.getEffectChangesValueTotal('MELEEDAMAGE', meleeDamageList);
+    const meleeDamageList = effectManager.getEffectsByChangesKey('DAMAGEMELEE', activeEffectsList);
+    const meleeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGEMELEE', meleeDamageList);
 
-    const rangeAttacksList = effectManager.getEffectsByChangesKey('RANGEATTACK', activeEffectsList);
-    const rangeAttackMod = effectManager.getEffectChangesValueTotal('RANGEATTACK', rangeAttacksList);
+    const rangeAttacksList = effectManager.getEffectsByChangesKey('ATTACKRANGE', activeEffectsList);
+    const rangeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKRANGE', rangeAttacksList);
 
-    const rangeDamageList = effectManager.getEffectsByChangesKey('RANGEDAMAGE', activeEffectsList);
-    const rangeDamageMod = effectManager.getEffectChangesValueTotal('RANGEDAMAGE', rangeDamageList);
-
-    // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
-    // console.log("actor.js", "_prepareMods", "atkMod", atkMod)
-    // console.log("actor.js", "_prepareMods", "dmgMod", dmgMod)
-    // console.log("actor.js", "_prepareMods", "meleeAttackMod", meleeAttackMod)
-    // console.log("actor.js", "_prepareMods", "meleeDamageMod", meleeDamageMod)
-    // console.log("actor.js", "_prepareMods", "rangeAttackMod", rangeAttackMod)
-    // console.log("actor.js", "_prepareMods", "rangeDamageMod", rangeDamageMod)
+    const rangeDamageList = effectManager.getEffectsByChangesKey('DAMAGERANGE', activeEffectsList);
+    const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
 
     // melee
     data.data.mods.attack.melee = data.data.abilities.str.hit + atkMod + meleeAttackMod;
@@ -117,7 +113,99 @@ export class OSRICActor extends Actor {
     data.data.mods.damage.range = dmgMod + rangeDamageMod;
     // thrown
     data.data.mods.attack.thrown = data.data.abilities.dex.missile + data.data.abilities.str.hit;
-    data.data.mods.damage.thrown = data.data.abilities.str.dmg + dmgMod + meleeAttackMod;
+    data.data.mods.damage.thrown = data.data.abilities.str.dmg + dmgMod;
+
+    // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
+    // console.log("actor.js", "_prepareMods", "atkMod", atkMod)
+    // console.log("actor.js", "_prepareMods", "dmgMod", dmgMod)
+    // console.log("actor.js", "_prepareMods", "meleeAttackMod", meleeAttackMod)
+    // console.log("actor.js", "_prepareMods", "meleeDamageMod", meleeDamageMod)
+    // console.log("actor.js", "_prepareMods", "rangeAttackMod", rangeAttackMod)
+    // console.log("actor.js", "_prepareMods", "rangeDamageMod", rangeDamageMod)
+  }
+
+
+  /**
+   * Populate resists for actor
+   * 
+   * @param {Object} ActorData 
+   * 
+   */
+  _prepareResists(data) {
+    const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
+    const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
+    const resists = this._resistHelper(resistList);
+    // console.log("actor.js", "_prepareResists", "resists-->", resists);
+    data.resists = resists;
+
+    const immuneList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
+    const immunities = this._resistHelper(immuneList);
+    // console.log("actor.js", "_prepareResists", "immunities-->", immunities);
+    data.immunities = immunities;
+
+    const vulnerableList = effectManager.getEffectsByChangesKey('VULNERABLE', activeEffectsList);
+    const vulnerabilities = this._resistHelper(vulnerableList);
+    // console.log("actor.js", "_prepareResists", "vulnerabilities-->", vulnerabilities);
+    data.vulnerabilities = vulnerabilities;
+  }
+
+  /**
+   * Returns a structured resist, resist of amount or resist per dice
+   * 
+   * @param {List of effects} list 
+   * 
+   * @return the resists structure objects
+   * 
+   */
+  _resistHelper(list) {
+    let resists = {};
+
+    list.forEach(element => {
+      element.changes.forEach(chg => {
+        const params = chg.value.split(" ");
+        switch (params.length) {
+          case 1:
+            if (!resists[params[0]]) {
+              resists[params[0]] = {
+                'simple': true
+              }
+            }
+            break
+
+          case 2:
+            if (!resists[params[0]] && params[1]) {
+              resists[params[0]] = {
+                'hasAmount': true,
+                'value': chg.value,
+                'amount': params[1]
+              };
+            } else if (params[1]) {
+              const newAmount = params[1];
+              resists[params[0]].amount += " + " + newAmount;
+            }
+            break
+
+          case 3:
+            if (!resists[params[0]] && params[1].toUpperCase() === 'PERDICE' && params[2]) {
+              resists[params[0]] = {
+                'perDice': true,
+                'value': chg.value,
+                'amount': params[2]
+              };
+            } else if (params[1].toUpperCase() === 'PERDICE' && params[2]) {
+              const newPerDice = params[2];
+              resists[params[0]].amount += " + " + newPerDice;
+            }
+            break
+
+          default:
+            console.log("Invalid value parameters on resist for " + element.label);
+            break
+        }
+      });
+    });
+
+    return resists;
   }
 
   /**
@@ -128,7 +216,7 @@ export class OSRICActor extends Actor {
    * @return {undefined}
    */
   _prepareCharacterItems(data) {
-    // console.log("actor-sheet.js", "_prepareCharacterItems", "data-->", data);
+    // console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
     data.skills = data.items.filter(function (item) { return item.type === 'skill' });
@@ -139,7 +227,8 @@ export class OSRICActor extends Actor {
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
-    data.resists = data.items.filter(function (item) { return item.type === 'resist' });
+
+    // data.resists = data.items.filter(function (item) { return item.type === 'resist' });
 
     //TODO find a better way to do this, should be in item-sheet prep? or at least actor-sheet
     // populate item.label to include count
@@ -151,8 +240,6 @@ export class OSRICActor extends Actor {
       }
     }
   }
-
-
 
   /**
      * This populates the ability fields for the sheet display and
