@@ -102,24 +102,27 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         switch (weaponItem.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@abilities.str.hit");
+                bonusFormula.push("@mods.attack.melee");
                 break
             case "thrown":
                 bonusFormula.push("@abilities.str.hit");
                 bonusFormula.push("@abilities.dex.missile");
+                bonusFormula.push("@mods.attack.thrown");
                 break
             case "ranged":
                 bonusFormula.push("@abilities.dex.missile");
+                bonusFormula.push("@mods.attack.range");
                 break
             default:
                 break
         }
-
     }
 
+    // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
 
     const _roll = () => {
         const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
-        console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
+        // console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
         // Execute the roll
         let roll = new Roll(lastFormula, sourceActor.data.data);
         try {
@@ -177,25 +180,30 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     const targetActor = bHasTarget ? targetToken.actor : undefined;
     let formulaDamage = (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal);
 
-    console.log("dice.js", "adjustHPRoll", "sourceActor", sourceActor)
-    console.log("dice.js", "adjustHPRoll", "sourceActor.data.data", sourceActor.data.data)
-    console.log("dice.js", "adjustHPRoll", "targetActor", targetActor)
-    console.log("dice.js", "adjustHPRoll", "weaponITem", weaponItem)
-
-
+    // console.log("dice.js", "adjustHPRoll", "sourceActor", sourceActor)
+    // console.log("dice.js", "adjustHPRoll", "sourceActor.data.data", sourceActor.data.data)
+    // console.log("dice.js", "adjustHPRoll", "targetActor", targetActor)
+    // console.log("dice.js", "adjustHPRoll", "weaponITem", weaponItem)
     //console.log("formulaDamage",formulaDamage);
 
     // TODO get modifiers for str/dex for melee/missile/thrown weapons
     let bonusFormula = [];
-    switch (weaponItem.data.data.attack.type) {
-        case "melee":
-        case "thrown":
-            bonusFormula.push("@abilities.str.dmg");
-            break
-        case "ranged":
-            break
-        default:
-            break
+    if (weaponItem) {
+        switch (weaponItem.data.data.attack.type) {
+            case "melee":
+                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@mods.damage.melee");
+                break
+            case "thrown":
+                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@mods.damage.thrown");
+                break
+            case "ranged":
+                bonusFormula.push("@mods.damage.range");
+                break
+            default:
+                break
+        }
     }
 
     const otherdmg = Object.values(weaponItem.data.data.damage.otherdmg);
@@ -207,7 +215,7 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     if (otherdmg.length) {
         //TODO do something with partsDamageTypes
         otherdmg.forEach(partFormula => {
-            console.log("dice.js", "adjustHPRoll", "partFormula", partFormula)
+            // console.log("dice.js", "adjustHPRoll", "partFormula", partFormula)
             damageFormulas.push(partFormula.formula);
             damageTypes.push(partFormula.type);
         });
@@ -266,7 +274,7 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                 let perDiceFormula = "";
                 for (let ef in resistsPerdice) {
                     if (damageType === ef.toLowerCase()) {
-                        console.log("dice.js", "adjustHPRoll", "perDiceFormula ef-->", ef);
+                        // console.log("dice.js", "adjustHPRoll", "perDiceFormula ef-->", ef);
                         perDiceFormula += (perDiceFormula.length > 0 ? " + " + resistsPerdice[ef].amount : resistsPerdice[ef].amount);
                     }
                 }
@@ -406,6 +414,8 @@ export function rollAbility(event) {
             label += " target " + nTarget;
         }
 
+        //TODO add @mods.check.*
+
         return osricRoll(source, data, label, sFormula, nTarget, false);
     }
     return null;
@@ -428,12 +438,16 @@ export function rollSave(event) {
         let sFormula = dataset.roll;
         let data = this.actor.data.data;
         const nTarget = dataset.target;
+        //TODO set saveType
+        //const saveType = dataset.saveTarget;
 
         let label = `Saving versus ${dataset.label}`;
 
         if (nTarget) {
             label += " target " + nTarget;
         }
+
+        //TODO add @mods.save[saveType]?
 
         return osricRoll(source, data, label, sFormula, nTarget, true);
     }

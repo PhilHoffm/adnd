@@ -39,8 +39,8 @@ export class OSRICActor extends Actor {
     const data = actorData.data;
     const isPC = (actorData.type === "character");
 
-    console.log("actor.js", "prepareDerivedData", "this", this)
-    console.log("actor.js", "prepareDerivedData", "actorData", actorData)
+    // console.log("actor.js", "prepareDerivedData", "this", this)
+    // console.log("actor.js", "prepareDerivedData", "actorData", actorData)
     // console.log("actor-sheet.js", "prepareDerivedData", "data", data)
 
 
@@ -68,7 +68,7 @@ export class OSRICActor extends Actor {
    * @param {ActorData} data 
    */
   _prepareMods(data) {
-    console.log("actor.js", "_prepareMods", "data", data)
+    // console.log("actor.js", "_prepareMods", "data", data)
 
     // so we can use '{min(10,@level.arcane)}d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
@@ -106,14 +106,14 @@ export class OSRICActor extends Actor {
     const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
 
     // melee
-    data.data.mods.attack.melee = data.data.abilities.str.hit + atkMod + meleeAttackMod;
-    data.data.mods.damage.melee = data.data.abilities.str.dmg + dmgMod + meleeDamageMod;
+    data.data.mods.attack.melee = atkMod + meleeAttackMod;
+    data.data.mods.damage.melee = dmgMod + meleeDamageMod;
     // range
-    data.data.mods.attack.range = data.data.abilities.dex.missile + atkMod + rangeAttackMod;
+    data.data.mods.attack.range = atkMod + rangeAttackMod;
     data.data.mods.damage.range = dmgMod + rangeDamageMod;
     // thrown
-    data.data.mods.attack.thrown = data.data.abilities.dex.missile + data.data.abilities.str.hit;
-    data.data.mods.damage.thrown = data.data.abilities.str.dmg + dmgMod;
+    data.data.mods.attack.thrown = dmgMod;
+    data.data.mods.damage.thrown = dmgMod;
 
     // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
     // console.log("actor.js", "_prepareMods", "atkMod", atkMod)
