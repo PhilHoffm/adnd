@@ -1,0 +1,300 @@
+<form class="{{cssClass}}" autocomplete="off">
+    <header class="sheet-header">
+        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="title"><input name="name" type="text" value="{{item.name}}" placeholder="Class Name" /></h1>
+        </div>
+    </header>
+
+    {{log "THIS" this}}
+    {{log "ITEM" item}}
+
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Proficiencies</h4>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-weaponprofs-start">Starting Weapon slots</div>
+            <div class="class-weaponprofs-start">Gained at Level Weapon slot</div>
+            <div class="class-weaponprofs-start">Starting Non-Weapon slots</div>
+            <div class="class-weaponprofs-start">Gained at Level Non-Weapon slot</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-weaponprofs-start">
+                <input name="data.proficiencies.weapon.starting" type="text"
+                    value="{{data.proficiencies.weapon.starting}}" data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="data.proficiencies.weapon.earnLevel" type="text"
+                    value="{{data.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="data.proficiencies.nonweapon.starting" type="text"
+                    value="{{data.proficiencies.nonweapon.starting}}" data-dtype="Number" />
+            </div>
+            <div class="class-weaponprofs-start">
+                <input name="data.proficiencies.nonweapon.earnLevel" type="text"
+                    value="{{data.proficiencies.nonweapon.earnLevel}}" data-dtype="Number" />
+            </div>
+        </li>
+    </ol>
+
+    <br>
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Stat Formulas</h4>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-weaponprofs-start">AC Formula</div>
+            <div class="class-weaponprofs-start">HP Formula</div>
+            <div class="class-weaponprofs-start">Last HD Level</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-features-dex">
+                <input name="data.proficiencies.features.acDexFormula" type="text"
+                    value="{{data.proficiencies.features.acDexFormula}}" placeholder="@abilities.dex.defensive" />
+            </div>
+            <div class="class-features-con">
+                <input name="data.proficiencies.features.hpConFormula" type="text"
+                    value="{{data.proficiencies.features.hpConFormula}}" placeholder="@abilities.con.hp" />
+            </div>
+            <div class="class-features-lasthd">
+                <input name="data.proficiencies.lastHitDice" type="text" value="{{data.proficiencies.lastHitDice}}"
+                    data-dtype="Number" placeholder="9" />
+            </div>
+        </li>
+    </ol>
+
+
+
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Advancement</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-thaco">THACO</div>
+            <div class="class-xp">XP Needed</div>
+            <div class="class-hdformula">HD</div>
+            <div class="class-turn">Turn Level</div>
+            <div class="class-move">Move</div>
+            <div class="class-ac">AC</div>
+            <div class="class-title">Title</div>
+            <div class="class-rank-add">
+                <a class="rank-controls create-rank" data-action="create"><i class="fas fa-plus"></i></a>
+            </div>
+
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        {{#each item.data.ranks as |rank index| }}
+        <li class="class-rank-header flexrow" data-index={{index}}>
+            <div class="class-level">
+                <input name="data.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
+            </div>
+            <div class="class-thaco">
+                <input name="data.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
+            </div>
+            <div class="class-xp">
+                <input name="data.ranks.{{index}}.xp" type="text" value="{{rank.xp}}" data-dtype="Number" />
+            </div>
+            <div class="class-hdformula">
+                <input name="data.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" placeholder="1d6" />
+            </div>
+            <div class="class-turn">
+                <input name="data.ranks.{{index}}.turn" type="text" value="{{rank.turn}}" data-dtype="Number" />
+            </div>
+            <div class="class-move">
+                <input name="data.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+            </div>
+            <div class="class-ac">
+                <input name="data.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+            </div>
+            <div class="class-title">
+                <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
+            </div>
+            <div class="class-rank-remove">
+                <a class="rank-controls remove-rank" data-action="remove"><i class="fas fa-minus"></i></a>
+            </div>
+
+        </li>
+        {{/each}}
+    </ol>
+
+    <br>
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Saves</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-ppd">{{localize "OSRIC.saveTypes.ppd"}}</div>
+            <div class="class-rsw">{{localize "OSRIC.saveTypes.rsw"}}</div>
+            <div class="class-pp">{{localize "OSRIC.saveTypes.pp"}}</div>
+            <div class="class-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
+            <div class="class-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        {{#each item.data.ranks as |rank index| }}
+        <li class="class-rank-header flexrow" data-index={{index}}>
+            <div class="class-level">
+                <label>{{rank.level}}</label>
+            </div>
+            <div class="class-ppd">
+                <input name="data.ranks.{{index}}.ppd" type="text" value="{{rank.ppd}}" data-dtype="Number" />
+            </div>
+            <div class="class-rsw">
+                <input name="data.ranks.{{index}}.rsw" type="text" value="{{rank.rsw}}" data-dtype="Number" />
+            </div>
+            <div class="class-pp">
+                <input name="data.ranks.{{index}}.pp" type="text" value="{{rank.pp}}" data-dtype="Number" />
+            </div>
+            <div class="class-breath">
+                <input name="data.ranks.{{index}}.breath" type="text" value="{{rank.breath}}" data-dtype="Number" />
+            </div>
+            <div class="class-spell">
+                <input name="data.ranks.{{index}}.spell" type="text" value="{{rank.spell}}" data-dtype="Number" />
+            </div>
+        </li>
+        {{/each}}
+    </ol>
+
+    <br>
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Arcane Spell Slots</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-spell-level0">0</div>
+            <div class="class-spell-level1">1</div>
+            <div class="class-spell-level2">2</div>
+            <div class="class-spell-level3">3</div>
+            <div class="class-spell-level4">4</div>
+            <div class="class-spell-level5">5</div>
+            <div class="class-spell-level6">6</div>
+            <div class="class-spell-level7">7</div>
+            <div class="class-spell-level8">8</div>
+            <div class="class-spell-level9">9</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        {{#each item.data.ranks as |rank index| }}
+        <li class="class-rank-header flexrow">
+            <div class="class-level">
+                <label>{{rank.level}}</label>
+            </div>
+            <div class="class-spell-level0">
+                <input name="data.ranks.{{index}}.arcane.0" type="text" value="{{rank.arcane.[0]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level1">
+                <input name="data.ranks.{{index}}.arcane.1" type="text" value="{{rank.arcane.[1]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level2">
+                <input name="data.ranks.{{index}}.arcane.2" type="text" value="{{rank.arcane.[2]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level3">
+                <input name="data.ranks.{{index}}.arcane.3" type="text" value="{{rank.arcane.[3]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level4">
+                <input name="data.ranks.{{index}}.arcane.4" type="text" value="{{rank.arcane.[4]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level5">
+                <input name="data.ranks.{{index}}.arcane.5" type="text" value="{{rank.arcane.[5]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level6">
+                <input name="data.ranks.{{index}}.arcane.6" type="text" value="{{rank.arcane.[6]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level7">
+                <input name="data.ranks.{{index}}.arcane.7" type="text" value="{{rank.arcane.[7]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level8">
+                <input name="data.ranks.{{index}}.arcane.8" type="text" value="{{rank.arcane.[8]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level9">
+                <input name="data.ranks.{{index}}.arcane.9" type="text" value="{{rank.arcane.[9]}}"
+                    data-dtype="Number" />
+            </div>
+        </li>
+        {{/each}}
+    </ol>
+
+    <br>
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Divine Spell Slots</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-spell-level0">0</div>
+            <div class="class-spell-level1">1</div>
+            <div class="class-spell-level2">2</div>
+            <div class="class-spell-level3">3</div>
+            <div class="class-spell-level4">4</div>
+            <div class="class-spell-level5">5</div>
+            <div class="class-spell-level6">6</div>
+            <div class="class-spell-level7">7</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        {{#each item.data.ranks as |rank index| }}
+        <li class="class-rank-header flexrow">
+            <div class="class-level">
+                <label>{{rank.level}}</label>
+            </div>
+            <div class="class-spell-level0">
+                <input name="data.ranks.{{index}}.divine.0" type="text" value="{{rank.divine.[0]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level1">
+                <input name="data.ranks.{{index}}.divine.1" type="text" value="{{rank.divine.[1]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level2">
+                <input name="data.ranks.{{index}}.divine.2" type="text" value="{{rank.divine.[2]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level3">
+                <input name="data.ranks.{{index}}.divine.3" type="text" value="{{rank.divine.[3]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level4">
+                <input name="data.ranks.{{index}}.divine.4" type="text" value="{{rank.divine.[4]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level5">
+                <input name="data.ranks.{{index}}.divine.5" type="text" value="{{rank.divine.[5]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level6">
+                <input name="data.ranks.{{index}}.divine.6" type="text" value="{{rank.divine.[6]}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="class-spell-level7">
+                <input name="data.ranks.{{index}}.divine.7" type="text" value="{{rank.divine.[7]}}"
+                    data-dtype="Number" />
+            </div>
+        </li>
+        {{/each}}
+    </ol>
+
+
+</form>

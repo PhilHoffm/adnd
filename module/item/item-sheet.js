@@ -72,6 +72,8 @@ export class OSRICItemSheet extends ItemSheet {
     // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
     html.find('.action-edit').click(this._onActionEdit.bind(this));
 
+    html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
+
     // html.find('.action-edit').click(event => {
     //   console.log("ev.currentTarget", ev.currentTarget)
     //   console.log("ev.currentTarget.dataset", ev.currentTarget.dataset)
@@ -287,4 +289,73 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
+  /**
+   * manage create/remove of class ranks
+   * 
+   * @param {*} event 
+   */
+  async onManage_ClassRanks(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const actionToPerform = dataset.action;
+    const index = li.dataset.index;
+
+    // console.log("action-sheet.js", "onManage_ClassRanks", "item", item);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "event", event);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "element", element);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "dataset", dataset);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "li", li);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "actionToPerform", actionToPerform);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "index", index);
+
+    switch (actionToPerform) {
+      case "create":
+        let rankBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        rankBundle = Object.values(rankBundle);
+
+        let newRank = undefined;
+        if (rankBundle.length) {
+          // use previous level rank as a copy for next rank
+          const previousRank = rankBundle.length - 1;
+          newRank = duplicate(rankBundle[previousRank]);
+          newRank.level = rankBundle[previousRank].level + 1;
+          newRank.xp = 0;
+          newRank.title = "";
+        } else {
+          newRank = duplicate(game.system.template.Item['rank']);
+          if (newRank.templates instanceof Array) {
+            newRank.templates.forEach((t) => {
+              newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
+            });
+          }
+
+          if (!newRank._id) {
+            newRank._id = randomID(16);
+          }
+          if (!newRank.id) {
+            newRank.id = newRank._id;
+          }
+          delete newRank.templates;
+        }
+
+        rankBundle.push(newRank);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "rankBundle", rankBundle);
+        await item.update({ "data.ranks": rankBundle });
+        break
+
+      case "remove":
+        let deleteBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        deleteBundle = Object.values(deleteBundle);
+        deleteBundle.splice(index, 1);
+        await item.update({ "data.ranks": deleteBundle });
+        break
+
+      default:
+        break
+
+    }
+  }
 }

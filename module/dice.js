@@ -326,10 +326,10 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                         rollTotal *= 2;
                     }
                 }
+                console.log("Adjusted total = ", rollTotal);
             }
 
-            console.log("Adjusted total = ", rollTotal);
-            damageTotal += rollTotal;
+            // damageTotal += rollTotal;
 
             //-----------------
             if (roll) {

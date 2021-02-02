@@ -164,7 +164,7 @@ export class ActionSheet extends FormApplication {
                 }
                 delete newActionEffect.templates;
 
-                console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
+                // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
                 // let actionBundle = duplicate(getProperty(item, "data.data.actionEffects") || []);
                 let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
@@ -176,7 +176,7 @@ export class ActionSheet extends FormApplication {
 
                 await item.update({ "data.actions": actionBundle });
 
-                console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
+                // console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
                 this.render();
                 break
 

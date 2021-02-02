@@ -224,22 +224,46 @@
       "templates": ["itemDescription", "itemDetails"]
     },
 
+    "rank":{
+      "level":0,
+      "thaco": 20,
+      "turnLevel":0,
+      "xp":0,
+      "hdFormula":"1d6",
+      "baseMove":null,
+      "baseAC":null,
+      "title":"",
+      "ppd":20,
+      "rsw":20,
+      "pp":20,
+      "breath":20,
+      "spell":20,
+      "divine":[0,0,0,0,0,0,0,0],
+      "arcane":[0,0,0,0,0,0,0,0,0,0],
+      "arcaneLevel":0,
+      "divineLevel":0,
+    },
+
     "class": {
       "templates": ["itemDescription"],
-      "level": 1,
-      "xp": 0,
-      "xpNeeded": 0,
-      "hitDice": "1d8",
-      "lastHitDice": 9,
-      "conMod": "",
-      "dexMod": "",
-      "thaco": 20,
-      "nonWeaponProfs": 0,
-      "weaponProfs": 0,
+      "features":{
+        "acDexFormula":"",
+        "hpConFormula":""
+      },
+      "proficiencies": {
+        "weapon":{
+          "starting":0,
+          "earnLevel":3
+        },
+        "nonweapon":{
+          "starting":0,
+          "earnLevel":3
+        }
+      },
+
       "powers": [],
       "skills": [],
-      "saves": [],
-      "spellSlots": []
+      "lastHitDice": 9
     },
 
     "armor": {
