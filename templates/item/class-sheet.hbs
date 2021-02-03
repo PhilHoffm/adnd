@@ -46,14 +46,14 @@
     <br>
     <ol class="class-ranks-header">
         <li class="class-rank-header">
-            <h4 align="center">Stat Formulas</h4>
+            <h4 align="center">Calculations</h4>
         </li>
     </ol>
     <ol class="class-rank-header">
         <li class="class-rank-header flexrow">
-            <div class="class-weaponprofs-start">AC Formula</div>
-            <div class="class-weaponprofs-start">HP Formula</div>
-            <div class="class-weaponprofs-start">Last HD Level</div>
+            <div class="class-weaponprofs-start">AC</div>
+            <div class="class-weaponprofs-start">HP</div>
+            <div class="class-weaponprofs-start">Last CON Level</div>
         </li>
     </ol>
     <ol class="class-rank-header">
@@ -73,25 +73,20 @@
         </li>
     </ol>
 
-
-
+    <br>
     <ol class="class-ranks-header">
         <li class="class-rank-header">
-            <h4 align="center">Advancement</h4>
+            <h4 align="center">Advancement
+                <a class="rank-controls create-rank" data-action="create"><i class="fas fa-plus"></i></a>
+            </h4>
         </li>
         <li class="class-rank-header flexrow">
             <div class="class-level">Level</div>
             <div class="class-thaco">THACO</div>
             <div class="class-xp">XP Needed</div>
             <div class="class-hdformula">HD</div>
-            <div class="class-turn">Turn Level</div>
-            <div class="class-move">Move</div>
-            <div class="class-ac">AC</div>
             <div class="class-title">Title</div>
-            <div class="class-rank-add">
-                <a class="rank-controls create-rank" data-action="create"><i class="fas fa-plus"></i></a>
-            </div>
-
+            <div class="class-title"></div>
         </li>
     </ol>
     <ol class="class-rank-header">
@@ -109,6 +104,34 @@
             <div class="class-hdformula">
                 <input name="data.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" placeholder="1d6" />
             </div>
+            <div class="class-title">
+                <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
+            </div>
+            <div class="class-rank-remove">
+                <a class="rank-controls remove-rank" data-action="remove"><i class="fas fa-minus"></i></a>
+            </div>
+        </li>
+        {{/each}}
+    </ol>
+
+    <br>
+    <ol class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Misc Advancement</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-turn">Turn Rank</div>
+            <div class="class-move">Move</div>
+            <div class="class-ac">AC</div>
+        </li>
+    </ol>
+    <ol class="class-rank-header">
+        {{#each item.data.ranks as |rank index| }}
+        <li class="class-rank-header flexrow" data-index={{index}}>
+            <div class="class-level">
+                <label>{{rank.level}}</label>
+            </div>
             <div class="class-turn">
                 <input name="data.ranks.{{index}}.turn" type="text" value="{{rank.turn}}" data-dtype="Number" />
             </div>
@@ -118,16 +141,11 @@
             <div class="class-ac">
                 <input name="data.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
             </div>
-            <div class="class-title">
-                <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
-            </div>
-            <div class="class-rank-remove">
-                <a class="rank-controls remove-rank" data-action="remove"><i class="fas fa-minus"></i></a>
-            </div>
-
         </li>
         {{/each}}
     </ol>
+
+    <br>
 
     <br>
     <ol class="class-ranks-header">
@@ -175,6 +193,7 @@
         </li>
         <li class="class-rank-header flexrow">
             <div class="class-level">Level</div>
+            <div class="class-casterlevel">Caster Level</div>
             <div class="class-spell-level0">0</div>
             <div class="class-spell-level1">1</div>
             <div class="class-spell-level2">2</div>
@@ -192,6 +211,10 @@
         <li class="class-rank-header flexrow">
             <div class="class-level">
                 <label>{{rank.level}}</label>
+            </div>
+            <div class="class-spell-arcanelevel">
+                <input name="data.ranks.{{index}}.arcaneLevel" type="text" value="{{rank.arcaneLevel}}"
+                    data-dtype="Number" />
             </div>
             <div class="class-spell-level0">
                 <input name="data.ranks.{{index}}.arcane.0" type="text" value="{{rank.arcane.[0]}}"
@@ -244,6 +267,7 @@
         </li>
         <li class="class-rank-header flexrow">
             <div class="class-level">Level</div>
+            <div class="class-casterlevel">Caster Level</div>
             <div class="class-spell-level0">0</div>
             <div class="class-spell-level1">1</div>
             <div class="class-spell-level2">2</div>
@@ -259,6 +283,10 @@
         <li class="class-rank-header flexrow">
             <div class="class-level">
                 <label>{{rank.level}}</label>
+            </div>
+            <div class="class-spell-divinelevel">
+                <input name="data.ranks.{{index}}.divineLevel" type="text" value="{{rank.divineLevel}}"
+                    data-dtype="Number" />
             </div>
             <div class="class-spell-level0">
                 <input name="data.ranks.{{index}}.divine.0" type="text" value="{{rank.divine.[0]}}"

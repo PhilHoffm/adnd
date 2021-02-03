@@ -23,7 +23,7 @@ Hooks.once('init', async function () {
   console.log("OSRIC: game.system.template", game.system.template);
 
   // DEBUG hooks
-  //CONFIG.debug.hooks = true;
+  // CONFIG.debug.hooks = true;
 
   game.osric = {
     applications: {
@@ -197,6 +197,16 @@ Hooks.on("preCreateActor", (createData) => {
   // }
 
 })
+
+/**
+ * Hook to capture the drop item on actor sheet
+ * 
+ */
+Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
+  console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
+  // {type: "Item", id: "38zdyoSjh5XAGnzA"}
+});
+
 /**
  * Hook to run when a token is created
  */

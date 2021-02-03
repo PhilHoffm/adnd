@@ -39,9 +39,9 @@ export class OSRICActor extends Actor {
     const data = actorData.data;
     const isPC = (actorData.type === "character");
 
-    // console.log("actor.js", "prepareDerivedData", "this", this)
-    // console.log("actor.js", "prepareDerivedData", "actorData", actorData)
-    // console.log("actor-sheet.js", "prepareDerivedData", "data", data)
+    console.log("actor.js", "prepareDerivedData", "this", this)
+    console.log("actor.js", "prepareDerivedData", "actorData", actorData)
+    console.log("actor-sheet.js", "prepareDerivedData", "data", data)
 
 
     // @abilities.*, ability fields like opendoors, spell failure
@@ -126,7 +126,7 @@ export class OSRICActor extends Actor {
 
 
   /**
-   * Populate resists for actor
+   * Populate resists for actor from effects on actor
    * 
    * @param {Object} ActorData 
    * 

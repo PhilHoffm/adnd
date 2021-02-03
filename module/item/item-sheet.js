@@ -323,6 +323,8 @@ export class OSRICItemSheet extends ItemSheet {
           newRank = duplicate(rankBundle[previousRank]);
           newRank.level = rankBundle[previousRank].level + 1;
           newRank.xp = 0;
+          newRank.arcaneLevel = rankBundle[previousRank].arcaneLevel > 0 ? rankBundle[previousRank].arcaneLevel + 1 : 0;
+          newRank.divineLevel = rankBundle[previousRank].divineLevel > 0 ? rankBundle[previousRank].divineLevel + 1 : 0;
           newRank.title = "";
         } else {
           newRank = duplicate(game.system.template.Item['rank']);
