@@ -346,7 +346,9 @@
     "skill": {
       "templates": ["itemDescription", "itemSound"],
       "features" :{
+        "group":"",
         "groups": [],
+        "property":"",
         "properties":[],
         "type": "",
         "ability":"",

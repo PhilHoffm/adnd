@@ -74,6 +74,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
 
+    html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
+    html.find(".skill-properties-controls").click(this.onManage_SkillProperties.bind(this));
+
     // html.find('.action-edit').click(event => {
     //   console.log("ev.currentTarget", ev.currentTarget)
     //   console.log("ev.currentTarget.dataset", ev.currentTarget.dataset)
@@ -289,6 +292,70 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
+  async onManage_SkillGroups(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const index = dataset.index;
+
+    console.log("action-sheet.js", "onManage_SkillGroups", "item", item);
+
+    switch (actionToPerform) {
+      case "add":
+        if (item.data.data.features.group) {
+          let featureBundle = getProperty(item, "data.data.features");
+          featureBundle.groups.push(featureBundle.group);
+          featureBundle.group = "";
+          await item.update({ "data.features": featureBundle });
+        }
+        break
+
+      case "remove":
+        let deleteBundle = getProperty(item, "data.data.features");
+        deleteBundle.groups.splice(index, 1);
+        await item.update({ "data.features": deleteBundle });
+        this.render();
+        break
+
+      default:
+        break
+
+    }
+  }
+
+  async onManage_SkillProperties(event) {
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const index = dataset.index;
+
+    console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
+
+    switch (actionToPerform) {
+      case "add":
+        if (item.data.data.features.property) {
+          let featureBundle = getProperty(item, "data.data.features");
+          featureBundle.properties.push(featureBundle.property);
+          featureBundle.property = "";
+          await item.update({ "data.features": featureBundle });
+          this.render();
+        }
+        break
+
+      case "remove":
+        let deleteBundle = getProperty(item, "data.data.features");
+        deleteBundle.properties.splice(index, 1);
+        await item.update({ "data.features": deleteBundle });
+        break
+
+      default:
+        break
+
+    }
+  }
   /**
    * manage create/remove of class ranks
    * 

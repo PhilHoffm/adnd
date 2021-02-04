@@ -24,13 +24,13 @@
     {{log "THIS" this}}
     {{log "ITEM" item}}
     <br>
-    <ul class="skill-ranks-header">
-        <li class="skill-rank-header">
+    <ul class="skills-header">
+        <li class="skill-header">
             <h4 align="center">Skills</h4>
         </li>
     </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
             <div class="skill-start">Target Type</div>
             <div class="skill-ability">Ability</div>
             <div class="skill-formula">Formula</div>
@@ -40,8 +40,8 @@
             {{/if}}
         </li>
     </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
             <div class="skill-type">
                 <select class="selector" name="data.features.type">
                     {{#select data.features.type}}
@@ -75,36 +75,12 @@
     </ul>
 
     <br>
-    {{!-- TODO Set this to allow adding group and custom properties.
-    These are arrays of strings --}}
-    <ul class="skill-ranks-header">
-        <li class="skill-rank-header">
-            <h4 align="center">Misc (TODO)</h4>
-        </li>
-    </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
-            <div class="skill-groups">Groups</div>
-            <div class="skill-properties">Properties</div>
-        </li>
-    </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
-            <div class="skill-groups">
-                <input name="data.features.groups" type="text" value="{{data.features.groups}}" />
-            </div>
-            <div class="skill-formula">
-                <input name="data.features.properties" type="text" value="{{data.features.properties}}" />
-            </div>
-        </li>
-    </ul>
-
     <br>
-    <ul class="skill-ranks-header">
-        <li class="skill-rank-header">
+    <ul class="skills-header">
+        <li class="skill-header">
             <h4 align="center">Modifiers</h4>
         </li>
-        <li class="skill-rank-header flexrow">
+        <li class="skill-header flexrow">
             <div class="skill-start">Formula</div>
             <div class="skill-type">
                 <input name="data.features.modifiers.formula" type="text" value="{{data.features.modifiers.formula}}"
@@ -112,8 +88,8 @@
             </div>
         </li>
     </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
             <div class="skill-start">Class</div>
             <div class="skill-start">Ability</div>
             <div class="skill-start">Armor</div>
@@ -123,8 +99,8 @@
             <div class="skill-start">Other</div>
         </li>
     </ul>
-    <ul class="skill-rank-header">
-        <li class="skill-rank-header flexrow">
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
             <div class="skill-class">
                 <input name="data.features.modifiers.class" type="text" value="{{data.features.modifiers.class}}"
                     data-dtype="Number" />
@@ -156,9 +132,58 @@
         </li>
     </ul>
 
+    {{!-- TODO Set this to allow adding group and custom properties.
+    These are arrays of strings --}}
+    <ul class="skills-header">
+        <li class="skill-header">
+            <h4 align="center">Misc (TODO)</h4>
+        </li>
+    </ul>
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
+            <div class="skill-groups">Groups</div>
+        </li>
+    </ul>
+    <ul class="skill-header">
+        <li class="skill-header">
+            <div class="skill-groups">
+                <a class="skill-groups-controls add-group" data-action="add"><i class="fas fa-plus"></i><input
+                        name="data.features.group" type="text" value="{{data.features.group}}" />
+                </a>
+            </div>
+            {{#each data.features.groups as |grp index| }}
+            <div class="skill-groups">
+                <a class="skill-groups-controls remove-group" data-index={{index}} data-action="remove">{{grp}}<i
+                        class="fas fa-minus"></i></a>
+            </div>
+            {{/each}}
+        </li>
+    </ul>
+    <ul class="skill-header">
+        <li class="skill-header flexrow">
+            <div class="skill-properties">Properties</div>
+        </li>
+    </ul>
+    <ul class="skill-header">
+        <li class="skill-header">
+            <div class="skill-properties">
+                <a class="skill-properties-controls add-property" data-action="add"><i class="fas fa-plus"></i><input
+                        name="data.features.property" type="text" value="{{data.features.property}}" />
+                </a>
+            </div>
+            {{#each data.features.properties as |prop index| }}
+            <div class="skill-groups">
+                <a class="skill-properties-controls remove-property" data-index={{index}}
+                    data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
+                {{/each}}
+            </div>
+        </li>
+    </ul>
+
+
     <br>
-    <ul class="skill-ranks-header">
-        <li class="skill-rank-header">
+    <ul class="skills-header">
+        <li class="skill-header">
             <h4 align="center">Description</h4>
         </li>
     </ul>
