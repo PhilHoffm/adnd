@@ -204,7 +204,7 @@
           "type": "",
           "subtype": "",
           "magic": false,
-          "properties": "",
+          "properties": [],
           "identified": true
         },
         "quantity": {
@@ -344,7 +344,7 @@
     },
 
     "skill": {
-      "templates": ["itemDescription", "itemSound"],
+      "templates": ["itemDescription", "itemDetails", "itemSound"],
       "features" :{
         "group":"",
         "groups": [],

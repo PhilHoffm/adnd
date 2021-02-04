@@ -30,8 +30,10 @@ export class ActionSheet extends FormApplication {
         // Everything below here is only needed if the sheet is editable
         if (!this.options.editable) return;
 
+        //manage the "other" damage on actions (add/remove)
         html.find(".action-control").click(this._onActionDamageOtherControl.bind(this));
 
+        //manage "effects" on actions (add/remove)
         html.find(".action-effect-control").click(ev => { this.onManage_ActionEffects(ev) });
     }
 
@@ -80,6 +82,11 @@ export class ActionSheet extends FormApplication {
         this.render();
     }
 
+    /**
+     * Manage other damage objects on action
+     * 
+     * @param {*} event 
+     */
     async _onActionDamageOtherControl(event) {
         // console.log("_onActionDamageOtherControl", "event", event);
         event.preventDefault();
@@ -130,6 +137,13 @@ export class ActionSheet extends FormApplication {
         this.render();
 
     }
+
+    /**
+     * Manage effects on action objects
+     * 
+     * 
+     * @param {*} event 
+     */
     async onManage_ActionEffects(event) {
         event.preventDefault();
         const element = event.currentTarget;

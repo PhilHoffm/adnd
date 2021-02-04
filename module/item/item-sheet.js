@@ -65,31 +65,21 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
-    html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
-
+    // action-sheet (contained on items/actors)
     html.find(".action-create").click(event => createActionIn(event, this.item));
     html.find('.action-delete').click(event => deleteActionIn(event, this.item));
     // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
     html.find('.action-edit').click(this._onActionEdit.bind(this));
 
+    // class-sheet
     html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
 
+    // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
     html.find(".skill-properties-controls").click(this.onManage_SkillProperties.bind(this));
 
-    // html.find('.action-edit').click(event => {
-    //   console.log("ev.currentTarget", ev.currentTarget)
-    //   console.log("ev.currentTarget.dataset", ev.currentTarget.dataset)
-    //   const actionId = ev.currentTarget.dataset.id;
-    //   this.dialogActionSheet(actionId);
-    //   //const action = getActionIn(this.item, actionId);
-    //   //console.log("item-sheet.js", "action-edit", "action", action);
-    //   //const configuration = await ActionSheet.create(action).bind(action);
-    //   //      if (!configuration) return;
-
-    //   // new ActionSheet(action).render(true).bind(action);
-    //   //action.sheet.render(true);
-    // });
+    // "other" damage for weapons/items
+    html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
     html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
@@ -98,18 +88,6 @@ export class OSRICItemSheet extends ItemSheet {
       if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
       onManageActiveEffect(ev, this.item)
     });
-
-    // // Add Inventory Item
-    // html.find('.item-create').click(this._onItemCreate.bind(this));
-
-    // // Update Inventory Item
-    // html.find('.item-edit').click(ev => {
-    //   const li = $(ev.currentTarget).parents(".item");
-    //   const item = this.actor.getOwnedItem(li.data("id"));
-    //   item.sheet.render(true);
-    // });
-
-    // html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
   }
 
@@ -123,6 +101,216 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     const actionId = event.currentTarget.dataset.id;
     new ActionSheet(this.item, { actionId: actionId }).render(true);
+  }
+
+  /**
+  * Toggle hidden controls on mouseover event.
+  * 
+  * @param {Event} event 
+  */
+  _onToggleHidden(event) {
+    const hidden = event.currentTarget.getElementsByClassName('item-control');
+    $.each(hidden, function (index, value) {
+      $(value).toggleClass('hidden');
+    });
+  }
+
+  /**
+   * Add/remove additional damage formula/types
+   * 
+   * @param {*} event 
+   */
+  _onDamageOtherControl(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    // console.log("_onDamageOtherControl", "event", event);
+    // console.log("_onDamageOtherControl", "element", element);
+    // console.log("_onDamageOtherControl", "dataset", dataset);
+
+
+    if (element.classList.contains("add-damage")) {
+      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      otherdmg = Object.values(otherdmg);
+
+      // console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
+
+      let newDMG = {};
+      newDMG.type = "slashing";
+      newDMG.formula = "1d4";
+      otherdmg.push(newDMG);
+
+      this.item.update({
+        "data.damage.otherdmg": otherdmg
+      });
+
+    }
+
+    if (element.classList.contains("delete-damage")) {
+      let index = Number(dataset.index);
+      console.log("_onDamageOtherControl", "index", index);
+
+      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      otherdmg = Object.values(otherdmg);
+
+      // console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
+      // console.log("_onDamageOtherControl", "delete-damage typeof otherdmg", typeof otherdmg);
+
+      otherdmg.splice(index, 1);
+      this.item.update({
+        "data.damage.otherdmg": otherdmg,
+      });
+
+    }
+  }
+
+  /**
+   * Manage skill groups array
+   * 
+   * @param {*} event 
+   */
+  async onManage_SkillGroups(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const index = dataset.index;
+
+    console.log("action-sheet.js", "onManage_SkillGroups", "item", item);
+
+    switch (actionToPerform) {
+      case "add":
+        if (item.data.data.features.group) {
+          let featureBundle = getProperty(item, "data.data.features");
+          featureBundle.groups.push(featureBundle.group);
+          featureBundle.group = "";
+          await item.update({ "data.features": featureBundle });
+        }
+        break
+
+      case "remove":
+        let deleteBundle = getProperty(item, "data.data.features");
+        deleteBundle.groups.splice(index, 1);
+        await item.update({ "data.features": deleteBundle });
+        this.render();
+        break
+
+      default:
+        break
+
+    }
+  }
+
+  /**
+   * Manage skill property array
+   * 
+   * @param {*} event 
+   */
+  async onManage_SkillProperties(event) {
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const index = dataset.index;
+
+    console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
+
+    switch (actionToPerform) {
+      case "add":
+        if (item.data.data.features.property) {
+          let featureBundle = getProperty(item, "data.data.features");
+          let attributesBundle = getProperty(item, "data.data.attributes");
+          attributesBundle.properties.push(featureBundle.property);
+          featureBundle.property = "";
+          await item.update({ "data.features": featureBundle });
+          await item.update({ "data.features": attributesBundle });
+          this.render();
+        }
+        break
+
+      case "remove":
+        let deleteBundle = getProperty(item, "data.data.attributes");
+        deleteBundle.properties.splice(index, 1);
+        await item.update({ "data.features": deleteBundle });
+        break
+
+      default:
+        break
+
+    }
+  }
+  /**
+   * manage create/remove of class ranks
+   * 
+   * @param {*} event 
+   */
+  async onManage_ClassRanks(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const actionToPerform = dataset.action;
+    const index = li.dataset.index;
+
+    // console.log("action-sheet.js", "onManage_ClassRanks", "item", item);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "event", event);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "element", element);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "dataset", dataset);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "li", li);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "actionToPerform", actionToPerform);
+    // console.log("action-sheet.js", "onManage_ClassRanks", "index", index);
+
+    switch (actionToPerform) {
+      case "create":
+        let rankBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        rankBundle = Object.values(rankBundle);
+
+        let newRank = undefined;
+        if (rankBundle.length) {
+          // use previous level rank as a copy for next rank
+          const previousRank = rankBundle.length - 1;
+          newRank = duplicate(rankBundle[previousRank]);
+          newRank.level = rankBundle[previousRank].level + 1;
+          newRank.xp = 0;
+          newRank.arcaneLevel = rankBundle[previousRank].arcaneLevel > 0 ? rankBundle[previousRank].arcaneLevel + 1 : 0;
+          newRank.divineLevel = rankBundle[previousRank].divineLevel > 0 ? rankBundle[previousRank].divineLevel + 1 : 0;
+          newRank.title = "";
+        } else {
+          newRank = duplicate(game.system.template.Item['rank']);
+          if (newRank.templates instanceof Array) {
+            newRank.templates.forEach((t) => {
+              newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
+            });
+          }
+
+          if (!newRank._id) {
+            newRank._id = randomID(16);
+          }
+          if (!newRank.id) {
+            newRank.id = newRank._id;
+          }
+          delete newRank.templates;
+        }
+
+        rankBundle.push(newRank);
+        // console.log("action-sheet.js", "onManage_ActionEffects", "rankBundle", rankBundle);
+        await item.update({ "data.ranks": rankBundle });
+        break
+
+      case "remove":
+        let deleteBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        deleteBundle = Object.values(deleteBundle);
+        deleteBundle.splice(index, 1);
+        await item.update({ "data.ranks": deleteBundle });
+        break
+
+      default:
+        break
+
+    }
   }
 
 
@@ -229,202 +417,4 @@ export class OSRICItemSheet extends ItemSheet {
   // }
 
 
-
-  /**
-  * Toggle hidden controls on mouseover event.
-  * 
-  * @param {Event} event 
-  */
-  _onToggleHidden(event) {
-    const hidden = event.currentTarget.getElementsByClassName('item-control');
-    $.each(hidden, function (index, value) {
-      $(value).toggleClass('hidden');
-    });
-  }
-
-  /**
-   * Add/remove additional damage formula/types
-   * 
-   * @param {*} event 
-   */
-  _onDamageOtherControl(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    // console.log("_onDamageOtherControl", "event", event);
-    // console.log("_onDamageOtherControl", "element", element);
-    // console.log("_onDamageOtherControl", "dataset", dataset);
-
-
-    if (element.classList.contains("add-damage")) {
-      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
-      otherdmg = Object.values(otherdmg);
-
-      // console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
-
-      let newDMG = {};
-      newDMG.type = "slashing";
-      newDMG.formula = "1d4";
-      otherdmg.push(newDMG);
-
-      this.item.update({
-        "data.damage.otherdmg": otherdmg
-      });
-
-    }
-
-    if (element.classList.contains("delete-damage")) {
-      let index = Number(dataset.index);
-      console.log("_onDamageOtherControl", "index", index);
-
-      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
-      otherdmg = Object.values(otherdmg);
-
-      // console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
-      // console.log("_onDamageOtherControl", "delete-damage typeof otherdmg", typeof otherdmg);
-
-      otherdmg.splice(index, 1);
-      this.item.update({
-        "data.damage.otherdmg": otherdmg,
-      });
-
-    }
-  }
-
-  async onManage_SkillGroups(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const item = this.object;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const index = dataset.index;
-
-    console.log("action-sheet.js", "onManage_SkillGroups", "item", item);
-
-    switch (actionToPerform) {
-      case "add":
-        if (item.data.data.features.group) {
-          let featureBundle = getProperty(item, "data.data.features");
-          featureBundle.groups.push(featureBundle.group);
-          featureBundle.group = "";
-          await item.update({ "data.features": featureBundle });
-        }
-        break
-
-      case "remove":
-        let deleteBundle = getProperty(item, "data.data.features");
-        deleteBundle.groups.splice(index, 1);
-        await item.update({ "data.features": deleteBundle });
-        this.render();
-        break
-
-      default:
-        break
-
-    }
-  }
-
-  async onManage_SkillProperties(event) {
-    const element = event.currentTarget;
-    const item = this.object;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const index = dataset.index;
-
-    console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
-
-    switch (actionToPerform) {
-      case "add":
-        if (item.data.data.features.property) {
-          let featureBundle = getProperty(item, "data.data.features");
-          featureBundle.properties.push(featureBundle.property);
-          featureBundle.property = "";
-          await item.update({ "data.features": featureBundle });
-          this.render();
-        }
-        break
-
-      case "remove":
-        let deleteBundle = getProperty(item, "data.data.features");
-        deleteBundle.properties.splice(index, 1);
-        await item.update({ "data.features": deleteBundle });
-        break
-
-      default:
-        break
-
-    }
-  }
-  /**
-   * manage create/remove of class ranks
-   * 
-   * @param {*} event 
-   */
-  async onManage_ClassRanks(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const item = this.object;
-    const dataset = element.dataset;
-    const li = element.closest("li");
-    const actionToPerform = dataset.action;
-    const index = li.dataset.index;
-
-    // console.log("action-sheet.js", "onManage_ClassRanks", "item", item);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "event", event);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "element", element);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "dataset", dataset);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "li", li);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "actionToPerform", actionToPerform);
-    // console.log("action-sheet.js", "onManage_ClassRanks", "index", index);
-
-    switch (actionToPerform) {
-      case "create":
-        let rankBundle = duplicate(getProperty(item, "data.data.ranks") || []);
-        rankBundle = Object.values(rankBundle);
-
-        let newRank = undefined;
-        if (rankBundle.length) {
-          // use previous level rank as a copy for next rank
-          const previousRank = rankBundle.length - 1;
-          newRank = duplicate(rankBundle[previousRank]);
-          newRank.level = rankBundle[previousRank].level + 1;
-          newRank.xp = 0;
-          newRank.arcaneLevel = rankBundle[previousRank].arcaneLevel > 0 ? rankBundle[previousRank].arcaneLevel + 1 : 0;
-          newRank.divineLevel = rankBundle[previousRank].divineLevel > 0 ? rankBundle[previousRank].divineLevel + 1 : 0;
-          newRank.title = "";
-        } else {
-          newRank = duplicate(game.system.template.Item['rank']);
-          if (newRank.templates instanceof Array) {
-            newRank.templates.forEach((t) => {
-              newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
-            });
-          }
-
-          if (!newRank._id) {
-            newRank._id = randomID(16);
-          }
-          if (!newRank.id) {
-            newRank.id = newRank._id;
-          }
-          delete newRank.templates;
-        }
-
-        rankBundle.push(newRank);
-        // console.log("action-sheet.js", "onManage_ActionEffects", "rankBundle", rankBundle);
-        await item.update({ "data.ranks": rankBundle });
-        break
-
-      case "remove":
-        let deleteBundle = duplicate(getProperty(item, "data.data.ranks") || []);
-        deleteBundle = Object.values(deleteBundle);
-        deleteBundle.splice(index, 1);
-        await item.update({ "data.ranks": deleteBundle });
-        break
-
-      default:
-        break
-
-    }
-  }
 }
