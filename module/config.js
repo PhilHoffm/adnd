@@ -106,6 +106,10 @@ OSRIC.sizeTypes = {
     "huge": "OSRIC.sizeTypes.huge",
     "gargantuan": "OSRIC.sizeTypes.gargantuan",
 };
+OSRIC.skillTypes = {
+    "ascending": "OSRIC.skillTypes.ascending",
+    "decending": "OSRIC.skillTypes.decending",
+};
 
 OSRIC.actions = {};
 OSRIC.actions.abilityTypes = {

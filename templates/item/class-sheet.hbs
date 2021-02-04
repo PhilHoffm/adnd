@@ -9,20 +9,20 @@
     {{log "THIS" this}}
     {{log "ITEM" item}}
 
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Proficiencies</h4>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-weaponprofs-start">Starting Weapon slots</div>
             <div class="class-weaponprofs-start">Gained at Level Weapon slot</div>
             <div class="class-weaponprofs-start">Starting Non-Weapon slots</div>
             <div class="class-weaponprofs-start">Gained at Level Non-Weapon slot</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-weaponprofs-start">
                 <input name="data.proficiencies.weapon.starting" type="text"
@@ -41,22 +41,22 @@
                     value="{{data.proficiencies.nonweapon.earnLevel}}" data-dtype="Number" />
             </div>
         </li>
-    </ol>
+    </ul>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Calculations</h4>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-weaponprofs-start">AC</div>
             <div class="class-weaponprofs-start">HP</div>
             <div class="class-weaponprofs-start">Last CON Level</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-features-dex">
                 <input name="data.proficiencies.features.acDexFormula" type="text"
@@ -71,10 +71,10 @@
                     data-dtype="Number" placeholder="9" />
             </div>
         </li>
-    </ol>
+    </ul>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Advancement
                 <a class="rank-controls create-rank" data-action="create"><i class="fas fa-plus"></i></a>
@@ -88,8 +88,8 @@
             <div class="class-title">Title</div>
             <div class="class-title"></div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         {{#each item.data.ranks as |rank index| }}
         <li class="class-rank-header flexrow" data-index={{index}}>
             <div class="class-level">
@@ -112,10 +112,10 @@
             </div>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Misc Advancement</h4>
         </li>
@@ -125,8 +125,8 @@
             <div class="class-move">Move</div>
             <div class="class-ac">AC</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         {{#each item.data.ranks as |rank index| }}
         <li class="class-rank-header flexrow" data-index={{index}}>
             <div class="class-level">
@@ -143,12 +143,12 @@
             </div>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
     <br>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Saves</h4>
         </li>
@@ -160,8 +160,8 @@
             <div class="class-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
             <div class="class-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         {{#each item.data.ranks as |rank index| }}
         <li class="class-rank-header flexrow" data-index={{index}}>
             <div class="class-level">
@@ -184,10 +184,10 @@
             </div>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Arcane Spell Slots</h4>
         </li>
@@ -205,8 +205,8 @@
             <div class="class-spell-level8">8</div>
             <div class="class-spell-level9">9</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         {{#each item.data.ranks as |rank index| }}
         <li class="class-rank-header flexrow">
             <div class="class-level">
@@ -258,10 +258,10 @@
             </div>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
     <br>
-    <ol class="class-ranks-header">
+    <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Divine Spell Slots</h4>
         </li>
@@ -277,8 +277,8 @@
             <div class="class-spell-level6">6</div>
             <div class="class-spell-level7">7</div>
         </li>
-    </ol>
-    <ol class="class-rank-header">
+    </ul>
+    <ul class="class-rank-header">
         {{#each item.data.ranks as |rank index| }}
         <li class="class-rank-header flexrow">
             <div class="class-level">
@@ -322,7 +322,18 @@
             </div>
         </li>
         {{/each}}
-    </ol>
+    </ul>
 
-
+    <br>
+    <ul class="skill-ranks-header">
+        <li class="skill-rank-header">
+            <h4 align="center">Description</h4>
+        </li>
+    </ul>
+    <ul>
+        <li>
+            {{editor content=data.description target="data.description" button=true owner=owner
+            editable=editable}}
+        </li>
+    </ul>
 </form>

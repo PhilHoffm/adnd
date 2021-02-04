@@ -136,7 +136,10 @@
                 }
             }
         },
-
+        "skillTypes": {
+            "ascending":"High",
+            "decending":"Low"
+        },
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
         "classname":"Class",

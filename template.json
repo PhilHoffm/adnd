@@ -350,10 +350,11 @@
         "properties":[],
         "type": "",
         "ability":"",
-        "value": 0,
+        "value": 20,
+        "modifierFormula":"",
         "formula": "",
         "cost": 1,
-        "modifier": {
+        "modifiers": {
           "formula":"",
           "class":0,
           "kit":0,

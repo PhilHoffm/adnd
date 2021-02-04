@@ -1,9 +1,172 @@
 <form class="{{cssClass}}" autocomplete="off">
     <header class="sheet-header">
         <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-        <div class="header-fields">
-            <h1 class="title"><input name="name" type="text" value="{{item.name}}" placeholder="Skill Name" /></h1>
-        </div>
+        <ul>
+            <li>
+                <div class="header-fields">
+                    <h1 class="title"><input name="name" type="text" value="{{item.name}}" placeholder="Skill Name" />
+                    </h1>
+                </div>
+
+            </li>
+            <li>
+                <div class="header-fields skill-start">Cost</div>
+                <div class="header-fields skill-cost">
+                    <input name="data.features.cost" type="text" value="{{data.features.cost}}" data-dtype="Number" />
+                </div>
+
+            </li>
+        </ul>
+
     </header>
+
+
+    {{log "THIS" this}}
+    {{log "ITEM" item}}
+    <br>
+    <ul class="skill-ranks-header">
+        <li class="skill-rank-header">
+            <h4 align="center">Skills</h4>
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-start">Target Type</div>
+            <div class="skill-ability">Ability</div>
+            <div class="skill-formula">Formula</div>
+            <div class="skill-modifierFormula">Modifier</div>
+            {{#if (eq data.features.ability 'none')}}
+            <div class="skill-value">Target Value</div>
+            {{/if}}
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-type">
+                <select class="selector" name="data.features.type">
+                    {{#select data.features.type}}
+                    {{#each config.skillTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+            <div class="skill-ability">
+                <select class="selector" name="data.features.ability">
+                    {{#select data.features.ability}}
+                    {{#each config.abilityTypes as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+            <div class="skill-formula">
+                <input name="data.features.formula" type="text" value="{{data.features.formula}}" placeholder="1d20" />
+            </div>
+            <div class="skill-modifierFormula">
+                <input name="data.features.modifierFormula" type="text" value="{{data.features.modifierFormula}}" />
+            </div>
+            {{#if (eq data.features.ability 'none')}}
+            <div class="skill-value">
+                <input name="data.features.value" type="text" value="{{data.features.value}}" data-dtype="Number" />
+            </div>
+            {{/if}}
+        </li>
+    </ul>
+
+    <br>
+    {{!-- TODO Set this to allow adding group and custom properties.
+    These are arrays of strings --}}
+    <ul class="skill-ranks-header">
+        <li class="skill-rank-header">
+            <h4 align="center">Misc (TODO)</h4>
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-groups">Groups</div>
+            <div class="skill-properties">Properties</div>
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-groups">
+                <input name="data.features.groups" type="text" value="{{data.features.groups}}" />
+            </div>
+            <div class="skill-formula">
+                <input name="data.features.properties" type="text" value="{{data.features.properties}}" />
+            </div>
+        </li>
+    </ul>
+
+    <br>
+    <ul class="skill-ranks-header">
+        <li class="skill-rank-header">
+            <h4 align="center">Modifiers</h4>
+        </li>
+        <li class="skill-rank-header flexrow">
+            <div class="skill-start">Formula</div>
+            <div class="skill-type">
+                <input name="data.features.modifiers.formula" type="text" value="{{data.features.modifiers.formula}}"
+                    placeholder="@mods.skill" />
+            </div>
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-start">Class</div>
+            <div class="skill-start">Ability</div>
+            <div class="skill-start">Armor</div>
+            <div class="skill-start">Race</div>
+            <div class="skill-start">Item</div>
+            <div class="skill-start">Kit</div>
+            <div class="skill-start">Other</div>
+        </li>
+    </ul>
+    <ul class="skill-rank-header">
+        <li class="skill-rank-header flexrow">
+            <div class="skill-class">
+                <input name="data.features.modifiers.class" type="text" value="{{data.features.modifiers.class}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-ability">
+                <input name="data.features.modifiers.ability" type="text" value="{{data.features.modifiers.ability}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-armor">
+                <input name="data.features.modifiers.armor" type="text" value="{{data.features.modifiers.armor}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-race">
+                <input name="data.features.modifiers.race" type="text" value="{{data.features.modifiers.race}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-item">
+                <input name="data.features.modifiers.item" type="text" value="{{data.features.modifiers.item}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-kit">
+                <input name="data.features.modifiers.kit" type="text" value="{{data.features.modifiers.kit}}"
+                    data-dtype="Number" />
+            </div>
+            <div class="skill-other">
+                <input name="data.features.modifiers.other" type="text" value="{{data.features.modifiers.abilotherity}}"
+                    data-dtype="Number" />
+            </div>
+        </li>
+    </ul>
+
+    <br>
+    <ul class="skill-ranks-header">
+        <li class="skill-rank-header">
+            <h4 align="center">Description</h4>
+        </li>
+    </ul>
+    <ul>
+        <li>
+            {{editor content=data.description target="data.description" button=true owner=owner
+            editable=editable}}
+        </li>
+    </ul>
 
 </form>
