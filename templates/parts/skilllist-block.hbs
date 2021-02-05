@@ -5,12 +5,11 @@
             <div class="item-name">Name</div>
             <div class="item-controls">
                 <a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i>
-                    Add
-                    skill</a>
+                    Add</a>
             </div>
         </li>
         {{#each actor.skills as |item id|}}
-        <li class="item flexrow" data-item-id="{{item._id}}">
+        <li class="item flexrow" data-id="{{item._id}}">
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
             <h4 class="item-name">{{item.name}}</h4>
             <div class="item-controls">

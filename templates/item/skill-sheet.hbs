@@ -167,14 +167,14 @@
     <ul class="skill-header">
         <li class="skill-header">
             <div class="skill-properties">
-                <input name="data.features.property" type="text" value="{{data.features.property}}" />
-                <a class="skill-properties-controls add-property" data-action="add"><i class="fas fa-plus"></i>
+                <input name="data.property" type="text" value="{{data.property}}" />
+                <a class="item-properties-controls add-property" data-action="add"><i class="fas fa-plus"></i>
                 </a>
             </div>
             {{#each data.attributes.properties as |prop index| }}
             <div class="skill-groups">
-                <a class="skill-properties-controls remove-property" data-index={{index}}
-                    data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
+                <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove">{{prop}}<i
+                        class="fas fa-minus"></i></a>
             </div>
             {{/each}}
         </li>

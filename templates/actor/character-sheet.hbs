@@ -19,7 +19,7 @@
   <nav class="sheet-tabs tabs" data-group="primary">
     <a class="actor" data-tab="main">Main</a>
     <a class="actor" data-tab="items">Gear</a>
-    <a class="actor" data-tab="powerType">Spells</a>
+    <a class="actor" data-tab="spellType">Spells</a>
     <a class="actor" data-tab="skillType">Skills</a>
     {{!-- <a class="item" data-tab="containerType">Containers</a>
     <a class="item" data-tab="classType">Class</a> --}}
@@ -205,9 +205,9 @@
 
 
     {{!-- Owned powerType Tab --}}
-    <div class="tab powerType" data-group="primary" data-tab="spells">
-      <div class="save-block">
-        {{> "systems/osric/templates/parts/powerlist-block.hbs"}}
+    <div class="tab spellType" data-group="primary" data-tab="spellType">
+      <div class="spell-block">
+        {{> "systems/osric/templates/parts/memorization-block.hbs"}}
       </div>
     </div>
 

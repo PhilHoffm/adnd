@@ -126,6 +126,8 @@ export class OSRICActorSheet extends ActorSheet {
       // Active Effect management
       html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.entity));
 
+      html.find('.memorization-controls').click(this.memorizationControl.bind(this));
+
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
 
@@ -244,6 +246,51 @@ export class OSRICActorSheet extends ActorSheet {
       $(value).toggleClass('hidden');
     });
   }
+
+
+  /**
+   * Manage memorization slots
+   * 
+   * @param {*} event 
+   */
+  async memorizationControl(event) {
+
+    console.log("actor-sheet.js", "memorizationControl");
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const li = element.closest("li");
+    const index = li.dataset.index;
+    const level = li.dataset.level || 0;
+
+    console.log("actor-sheet.js", "memorizationControl", "element", element);
+    console.log("actor-sheet.js", "memorizationControl", "dataset", dataset);
+    console.log("actor-sheet.js", "memorizationControl", "li.dataset", li.dataset);
+    console.log("actor-sheet.js", "memorizationControl", "level", level);
+    console.log("actor-sheet.js", "memorizationControl", "index", index);
+
+    if (actionToPerform) {
+      let memorizationSlots = this.actor.getFlag("osric", "memorizationSlots") || [];
+      switch (actionToPerform) {
+        case "create":
+          memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
+          break
+
+        case "clear":
+          memorizationSlots[index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
+          break
+
+        case "remove":
+          memorizationSlots.splice(index, 1);
+          break
+      }
+      await this.actor.setFlag("osric", "memorizationSlots", memorizationSlots);
+    }
+
+  }
+
 
   /**
    * 

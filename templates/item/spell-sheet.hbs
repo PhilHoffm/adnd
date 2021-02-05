@@ -92,13 +92,13 @@
         <li class="spell-header">
             <div class="spell-properties">
                 <input name="data.property" type="text" value="{{data.property}}" />
-                <a class="spell-properties-controls add-property" data-action="add">
+                <a class="item-properties-controls add-property" data-action="add">
                     <i class="fas fa-plus"></i></a>
             </div>
             {{#each data.attributes.properties as |prop index| }}
             <div class="spell-groups">
-                <a class="spell-properties-controls remove-property" data-index={{index}}
-                    data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
+                <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove">{{prop}}<i
+                        class="fas fa-minus"></i></a>
             </div>
             {{/each}}
         </li>

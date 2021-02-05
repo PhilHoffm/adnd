@@ -243,25 +243,26 @@ export class OSRICActor extends Actor {
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
     data.skills = data.items.filter(function (item) { return item.type === 'skill' });
-    data.powers = data.items.filter(function (item) { return item.type === 'power' });
+    data.spells = data.items.filter(function (item) { return item.type === 'spell' });
     data.armors = data.items.filter(function (item) { return item.type === 'armor' });
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
+    data.memorizationSlots = this.getFlag("osric", "memorizationSlots") || [];
 
     // data.resists = data.items.filter(function (item) { return item.type === 'resist' });
 
     //TODO find a better way to do this, should be in item-sheet prep? or at least actor-sheet
     // populate item.label to include count
-    for (let [key, itm] of Object.entries(data.items)) {
-      if (itm.data.quantity > 1) {
-        itm.label = itm.name + " x" + itm.data.quantity;
-      } else {
-        itm.label = itm.name
-      }
-    }
+    // for (let [key, itm] of Object.entries(data.items)) {
+    //   if (itm.data.quantity > 1) {
+    //     itm.label = itm.name + " x" + itm.data.quantity;
+    //   } else {
+    //     itm.label = itm.name
+    //   }
+    // }
   }
 
   /**

@@ -76,9 +76,8 @@ export class OSRICItemSheet extends ItemSheet {
 
     // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
-    html.find(".skill-properties-controls").click(this.onManage_SkillProperties.bind(this));
     // spell-sheet
-    html.find(".spell-properties-controls").click(this.onManage_ItemProperties.bind(this));
+    html.find(".item-properties-controls").click(this.onManage_ItemProperties.bind(this));
 
     // "other" damage for weapons/items
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
@@ -297,39 +296,39 @@ export class OSRICItemSheet extends ItemSheet {
    * 
    * @param {*} event 
    */
-  async onManage_SkillProperties(event) {
-    const element = event.currentTarget;
-    const item = this.object;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const index = dataset.index;
+  // async onManage_SkillProperties(event) {
+  //   const element = event.currentTarget;
+  //   const item = this.object;
+  //   const dataset = element.dataset;
+  //   const actionToPerform = dataset.action;
+  //   const index = dataset.index;
 
-    console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
+  //   console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
 
-    switch (actionToPerform) {
-      case "add":
-        if (item.data.data.features.property) {
-          let featureBundle = getProperty(item, "data.data.features");
-          let attributesBundle = getProperty(item, "data.data.attributes");
-          attributesBundle.properties.push(featureBundle.property);
-          featureBundle.property = "";
-          await item.update({ "data.features": featureBundle });
-          await item.update({ "data.attributes": attributesBundle });
-          // this.render();
-        }
-        break
+  //   switch (actionToPerform) {
+  //     case "add":
+  //       if (item.data.data.features.property) {
+  //         let featureBundle = getProperty(item, "data.data.features");
+  //         let attributesBundle = getProperty(item, "data.data.attributes");
+  //         attributesBundle.properties.push(featureBundle.property);
+  //         featureBundle.property = "";
+  //         await item.update({ "data.features": featureBundle });
+  //         await item.update({ "data.attributes": attributesBundle });
+  //         // this.render();
+  //       }
+  //       break
 
-      case "remove":
-        let deleteBundle = getProperty(item, "data.data.attributes");
-        deleteBundle.properties.splice(index, 1);
-        await item.update({ "data.features": deleteBundle });
-        break
+  //     case "remove":
+  //       let deleteBundle = getProperty(item, "data.data.attributes");
+  //       deleteBundle.properties.splice(index, 1);
+  //       await item.update({ "data.features": deleteBundle });
+  //       break
 
-      default:
-        break
+  //     default:
+  //       break
 
-    }
-  }
+  //   }
+  // }
   /**
    * manage create/remove of class ranks
    * 
