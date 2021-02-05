@@ -25,16 +25,19 @@
     {{/each}}
 </ol> --}}
 
+{{log "THIS" this}}
+{{log "ACTOR" actor}}
+
 <ol class="spells-list">
+    {{#if actor.flags.osric.arcaneSlots}}
     <li class="spell flexrow item-header">
         <div class="item-image"></div>
-        <div class="item-name">Memorization Slots</div>
-        <div class="item-controls">
+        <div class="item-name">Arcane</div>
+        {{!-- <div class="item-controls">
             <a class="memorization-controls" data-action="create" title="Create item"><i class="fas fa-plus"></i>
                 Add</a>
-        </div>
+        </div> --}}
     </li>
-    {{#if actor.memorizationSlots}}
     <li class="spell flexrow">
         <div>IMG</div>
         <div>Name</div>
@@ -42,8 +45,8 @@
         <div>Status</div>
         <div></div>
     </li>
-    {{#each actor.memorizationSlots as |slot index|}}
-    <li class="spell flexrow" data-level={{slot.level}} data-index={{index}}>
+    {{#each actor.flags.osric.arcaneSlots as |slot index|}}
+    <li class="spell flexrow" data-level={{slot.level}} data-index={{index}} data-type='arcaneSlots'>
         <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
         <div>
             <h4 class="spell-name">{{slot.name}}</h4>
@@ -53,10 +56,41 @@
         <div class="memorization-controls">
             <a class="memorization-controls memslot-clear" data-action="clear" title="Clear slot"><i
                     class="fas fa-edit"></i></a>
-            <a class="memorization-controls memslot-delete" data-action="remove" title="Delete slot"><i
-                    class="fas fa-trash"></i></a>
+            {{!-- <a class="memorization-controls memslot-delete" data-action="remove" title="Delete slot"><i
+                    class="fas fa-trash"></i></a> --}}
         </div>
     </li>
     {{/each}}
     {{/if}}
+
+    {{#if actor.flags.osric.divineSlots}}
+    <li class="spell flexrow item-header">
+        <div class="item-image"></div>
+        <div class="item-name">Divine</div>
+    </li>
+    <li class="spell flexrow">
+        <div>IMG</div>
+        <div>Name</div>
+        <div>Level</div>
+        <div>Status</div>
+        <div></div>
+    </li>
+    {{#each actor.flags.osric.divineSlots as |slot index|}}
+    <li class="spell flexrow" data-level={{slot.level}} data-index={{index}} data-type='divineSlots'>
+        <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
+        <div>
+            <h4 class="spell-name">{{slot.name}}</h4>
+        </div>
+        <div>{{slot.level}}</div>
+        <div>{{#if slot.cast}}Used{{else}}Ready{{/if}}</div>
+        <div class="memorization-controls">
+            <a class="memorization-controls memslot-clear" data-action="clear" title="Clear slot"><i
+                    class="fas fa-edit"></i></a>
+            {{!-- <a class="memorization-controls memslot-delete" data-action="remove" title="Delete slot"><i
+                    class="fas fa-trash"></i></a> --}}
+        </div>
+    </li>
+    {{/each}}
+    {{/if}}
+
 </ol>

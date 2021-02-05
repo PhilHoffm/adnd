@@ -262,6 +262,7 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = element.dataset;
     const actionToPerform = dataset.action;
     const li = element.closest("li");
+    const type = li.dataset.type;
     const index = li.dataset.index;
     const level = li.dataset.level || 0;
 
@@ -272,7 +273,7 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "memorizationControl", "index", index);
 
     if (actionToPerform) {
-      let memorizationSlots = this.actor.getFlag("osric", "memorizationSlots") || [];
+      let memorizationSlots = this.actor.getFlag("osric", type) || [];
       switch (actionToPerform) {
         case "create":
           memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
@@ -286,7 +287,7 @@ export class OSRICActorSheet extends ActorSheet {
           memorizationSlots.splice(index, 1);
           break
       }
-      await this.actor.setFlag("osric", "memorizationSlots", memorizationSlots);
+      await this.actor.setFlag("osric", type, memorizationSlots);
     }
 
   }

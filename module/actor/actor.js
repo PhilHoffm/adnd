@@ -50,6 +50,9 @@ export class OSRICActor extends Actor {
     // @mods.* values
     this._prepareMods(actorData);
 
+    // actor.data.spellSlots.{arcane|divine}
+    this._prepareSpellSlots(actorData);
+
     // @resists, @immunities, @vulnerabilities
     this._prepareResists(actorData);
 
@@ -62,6 +65,125 @@ export class OSRICActor extends Actor {
     }
 
   }
+
+
+  /**
+   * Calculate total spell slots for each level that can be memorized
+   * 
+   * @param {Object} ActorData 
+   */
+  _prepareSpellSlots(actorData) {
+
+    console.log("actor.js", "_prepareSpellSlots", "actorData", actorData);
+
+    // build casting structure
+    actorData.casting = {
+      slots: {
+        arcane: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        divine: [0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    }
+
+    const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
+
+    // arcane
+    actorData.casting.slots.arcane.forEach((slotValue, index) => {
+      // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
+      const effectList = effectManager.getEffectsByChangesKey(`ARCANESLOT${index}`, activeEffectsList);
+      const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARCANESLOT${index}`, effectList));
+
+      // add in base, bonuses and the mod from effects
+      actorData.casting.slots.arcane[index] =
+        actorData.data.spellSlots.arcane.value[index] +
+        actorData.data.spellSlots.arcane.bonus[index] + mod;
+
+      // now check that we have enough memorization slots opened for these slots
+
+      const slotType = 'arcaneSlots';
+      const totalSlots = actorData.casting.slots.arcane[index];
+      const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
+
+      // determine if we need to add/remove slots
+      if (totalMemSlots < totalSlots) {
+        this.addMemslotForLevel(this, slotType, index);
+      } else if (totalMemSlots > totalSlots) {
+        this.removeMemslotForLevel(this, slotType, index);
+      }
+
+    });
+
+    // divine
+    actorData.casting.slots.divine.forEach((slotValue, index) => {
+      // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
+      const effectList = effectManager.getEffectsByChangesKey(`DIVINESLOT${index}`, activeEffectsList);
+      const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`DIVINESLOT${index}`, effectList));
+
+      // add in base, bonuses and the mod from effects
+      actorData.casting.slots.divine[index] =
+        actorData.data.spellSlots.divine.value[index] +
+        actorData.data.spellSlots.divine.bonus[index] + mod;
+
+      const slotType = 'divineSlots';
+      const totalSlots = actorData.casting.slots.divine[index];
+      const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
+
+      // determine if we need to add/remove slots
+      if (totalMemSlots < totalSlots) {
+        this.addMemslotForLevel(this, slotType, index);
+      } else if (totalMemSlots > totalSlots) {
+        this.removeMemslotForLevel(this, slotType, index);
+      }
+
+    });
+
+  }
+
+
+  //TODO move memslot management to utils code?
+  /**
+   * Return the number of "type" "level" spell slots that exist
+   * 
+   * @param {Object} actorData 
+   * @param {String} type 
+   * @param {Number} level 
+   */
+  getTotalMemslotsForLevel(actor, type, level) {
+    let count = 0;
+    let memSlots = actor.getFlag("osric", type) || [];
+    memSlots.forEach((slot) => {
+      if (slot.level == level) {
+        count++;
+      }
+    });
+    return count;
+  }
+  /**
+   * Add a memorization slot of "type" and "level"
+   * 
+   * @param {Object} actorData 
+   * @param {String} type 
+   * @param {Number} level 
+   */
+  async addMemslotForLevel(actorData, type, level) {
+    let memSlots = actorData.getFlag("osric", type) || [];
+    memSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
+    await actorData.setFlag("osric", type, memSlots);
+  }
+  /**
+   * Remove (the last) mem slot of "type" and "level"
+   * 
+   * @param {Object} actorData 
+   * @param {String} type 
+   * @param {Number} level 
+   */
+  async removeMemslotForLevel(actorData, type, level) {
+    let memSlots = actorData.getFlag("osric", type) || [];
+    if (memSlots.length) {
+      memSlots.splice(memSlots.length - 1, 1);
+      await actorData.setFlag("osric", type, memSlots);
+    }
+  }
+
 
   /**
    * 

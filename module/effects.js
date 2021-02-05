@@ -124,3 +124,24 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
 
     return formula;
 }
+
+/**
+ * Evaluate a formula to it's total number value
+ * 
+ * @param {String} formula 
+ */
+export function evaluateFormulaValue(formula) {
+    if (formula) {
+        const fRoll = new Roll(String(formula));
+        try {
+            fRoll.evaluate();
+        } catch (err) {
+            console.error("effects.js", "evaluateFormulaValue formula:" + formula);
+            console.error("effects.js", "evaluateFormulaValue error:" + err);
+            return 0;
+        }
+        return fRoll.total;
+    } else {
+        return 0;
+    }
+}
