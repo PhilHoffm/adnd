@@ -170,11 +170,15 @@
         "level": {
           "value": 1
         },
-        "weaponProfs": {
-          "value": 0
-        },
-        "nonWeaponProfs": {
-          "value": 0
+        "proficiencies": {
+          "weapon": {
+            "value":0,
+            "used":0
+          },
+          "skill": {
+            "value":0,
+            "used":0
+          }
         }
       }
     },
@@ -191,243 +195,240 @@
       "container",
       "class",
       "kit",
-      "power",
+      "spell",
       "skill",
       "weapon"
     ],
     "templates": {
-      "itemDescription": {
-        "description": ""
-      },
-      "itemDetails": {
-        "attributes": {
-          "type": "",
-          "subtype": "",
-          "magic": false,
-          "properties": [],
-          "identified": true
-        },
-        "quantity": {
-          "value": 0
-        },
-        "weight": {
-          "value": 0
-        },
-        "cost": ""
-      },
-      "itemSound": {
-        "soundEffect": ""
-      }
+    "itemDescription": {
+      "description": ""
     },
-
-    "item": {
-      "templates": ["itemDescription", "itemDetails"]
-    },
-
-    "rank":{
-      "level":0,
-      "thaco": 20,
-      "turnLevel":0,
-      "xp":0,
-      "hdFormula":"1d6",
-      "baseMove":null,
-      "baseAC":null,
-      "title":"",
-      "ppd":20,
-      "rsw":20,
-      "pp":20,
-      "breath":20,
-      "spell":20,
-      "divine":[0,0,0,0,0,0,0,0],
-      "arcane":[0,0,0,0,0,0,0,0,0,0],
-      "arcaneLevel":0,
-      "divineLevel":0
-    },
-
-    "class": {
-      "templates": ["itemDescription"],
-      "features":{
-        "acDexFormula":"",
-        "hpConFormula":""
-      },
-      "proficiencies": {
-        "weapon":{
-          "starting":0,
-          "earnLevel":3
-        },
-        "nonweapon":{
-          "starting":0,
-          "earnLevel":3
-        }
-      },
-
-      "powers": [],
-      "skills": [],
-      "lastHitDice": 9
-    },
-
-    "armor": {
-      "templates": ["itemDescription", "itemDetails"],
-      "damagePoints": 0,
-      "protection": {
+    "itemDetails": {
+      "attributes": {
         "type": "",
-        "ac": 10,
-        "modifier": 0,
-        "bulk": "",
-        "magic": false
-      }
-    },
-
-    "weapon": {
-      "templates": ["itemDescription", "itemDetails", "itemSound"],
-      "attack": {
-        "speed": 1,
-        "type": "melee",
-        "perRound": "1/1",
-        "modifier": 0,
-        "magicBonus": 0,
-        "magicRank": 0,
-        "range": {
-          "short": "",
-          "medium": "",
-          "long": ""
-        },
-        "primary": false
+        "subtype": "",
+        "magic": false,
+        "properties": [],
+        "identified": true
       },
-      "damage": {
-        "type": "slashing",
-        "normal": "1d6",
-        "large": "1d8",
-        "otherdmg": [],
-        "modifier": 0,
-        "magicBonus": 0
+      "quantity": {
+        "value": 0
+      },
+      "weight": {
+        "value": 0
+      },
+      "cost": ""
+    },
+    "itemSound": {
+      "soundEffect": ""
+    }
+  },
+
+  "item": {
+    "templates": ["itemDescription", "itemDetails"]
+  },
+
+  "rank":{
+    "level":0,
+    "thaco": 20,
+    "turnLevel":0,
+    "xp":0,
+    "hdFormula":"1d6",
+    "baseMove":null,
+    "baseAC":null,
+    "title":"",
+    "ppd":20,
+    "rsw":20,
+    "pp":20,
+    "breath":20,
+    "spell":20,
+    "divine":[0,0,0,0,0,0,0,0],
+    "arcane":[0,0,0,0,0,0,0,0,0,0],
+    "arcaneLevel":0,
+    "divineLevel":0
+  },
+
+  "class": {
+    "templates": ["itemDescription"],
+    "features":{
+      "acDexFormula":"",
+      "hpConFormula":""
+    },
+    "proficiencies": {
+      "weapon":{
+        "starting":0,
+        "earnLevel":3
+      },
+      "skill":{
+        "starting":0,
+        "earnLevel":3
       }
     },
 
-    "power": {
-      "templates": ["itemDescription", "action", "saveCheck", "itemSound"],
-      "properties":"",
+    "powers": [],
+    "skills": [],
+    "lastHitDice": 9
+  },
+
+  "armor": {
+    "templates": ["itemDescription", "itemDetails"],
+    "damagePoints": 0,
+    "protection": {
       "type": "",
-      "level": 1,
-      "school": "",
-      "sphere": "",
-      "range": "",
-      "components": {
-        "verbal": true,
-        "somatic": true,
-        "material": true
-      },
-      "materials": {
-        "value": null,
-        "consumed": false,
-        "cost": 0,
-        "count": 0
-      },
-      "durationText": "",
-      "castingTime": 1,
-      "areaOfEffect": "",
-      "savingThrow": ""
-    },
-
-    "spell": {
-      "templates": ["power"],
-      "memorization": {
-        "memorized": 0,
-        "cast": 0
-      }
-    },
-
-    "kit": {
-      "templates": ["itemDescription"],
-      "nonWeaponProfs": 0,
-      "weaponProfs": 0
-    },
-
-    "skill": {
-      "templates": ["itemDescription", "itemDetails", "itemSound"],
-      "features" :{
-        "group":"",
-        "groups": [],
-        "property":"",
-        "properties":[],
-        "type": "",
-        "ability":"",
-        "value": 20,
-        "modifierFormula":"",
-        "formula": "",
-        "cost": 1,
-        "modifiers": {
-          "formula":"",
-          "class":0,
-          "kit":0,
-          "ability":0,
-          "armor":0,
-          "item":0,
-          "race":0,
-          "other":0
-        }
-      }
-    },
-
-    "container": {
-      "templates": ["itemDescription", "itemDetails", "itemSound"],
-      "capacity": {
-        "value": 0,
-        "weightreduction": 0
-      }
-    },
-
-    "saveCheck": {
-      "saveCheck": {
-        "type": "",
-        "value": 0,
-        "modifier": 0,
-        "formula": ""
-      }
-    },
-
-    "abilityCheck": {
-      "abilityCheck": {
-        "type": "",
-        "value": 0,
-        "modifier": 0,
-        "formula": ""
-      }
-    },
-
-    "simpleCheck": {
-      "simpleCheck": {
-        "type": "",
-        "value": 0,
-        "modifier": 0,
-        "formula": ""
-      }
-    },
-
-    "actionEffect": {
-      "type":"",
-      "subtype":"",
-      "durationFormula":"",
-      "durationType":"rounds",
-      "value":""
-    },
-
-    "action": {
-      "templates": ["itemDescription"],
-      "ability": "none",
-      "type": "cast",
+      "ac": 10,
       "modifier": 0,
-      "formula": "",
-      "otherdmg": [],
-      "effectList":[],
+      "bulk": "",
+      "magic": false
+    }
+  },
 
+  "weapon": {
+    "templates": ["itemDescription", "itemDetails", "itemSound"],
+    "attack": {
       "speed": 1,
-      "damagetype": "slashing",
-      "properties":"",
-      "duration": {
-        "type": "rounds",
-        "value": null
+      "type": "melee",
+      "perRound": "1/1",
+      "modifier": 0,
+      "magicBonus": 0,
+      "magicRank": 0,
+      "range": {
+        "short": "",
+        "medium": "",
+        "long": ""
+      },
+      "primary": false
+    },
+    "damage": {
+      "type": "slashing",
+      "normal": "1d6",
+      "large": "1d8",
+      "otherdmg": [],
+      "modifier": 0,
+      "magicBonus": 0
+    }
+  },
+
+  "spell": {
+    "templates": ["itemDescription", "itemDetails", "itemSound"],
+    "type": "",
+    "level": 1,
+    "school": "",
+    "sphere": "",
+    "range": "",
+    "components": {
+      "verbal": true,
+      "somatic": true,
+      "material": true
+    },
+    "materials": {
+      "value": null,
+      "consumed": false,
+      "cost": 0,
+      "count": 0
+    },
+    "durationText": "",
+    "castingTime": 1,
+    "areaOfEffect": "",
+    "savingThrow": ""
+  },
+
+  "memorization": {
+      "spellId":"",
+      "cast": false
+    }
+  },
+
+  "kit": {
+    "templates": ["itemDescription"],
+    "proficiencies": {
+      "weapon":0,
+      "skill":0
+    }
+  },
+
+  "skill": {
+    "templates": ["itemDescription", "itemDetails", "itemSound"],
+    "features" :{
+      "group":"",
+      "groups": [],
+      "property":"",
+      "type": "",
+      "ability":"",
+      "value": 20,
+      "modifierFormula":"",
+      "formula": "",
+      "cost": 1,
+      "modifiers": {
+        "formula":"",
+        "class":0,
+        "kit":0,
+        "ability":0,
+        "armor":0,
+        "item":0,
+        "race":0,
+        "other":0
       }
+    }
+  },
+
+  "container": {
+    "templates": ["itemDescription", "itemDetails", "itemSound"],
+    "capacity": {
+      "value": 0,
+      "weightreduction": 0
+    }
+  },
+
+  "saveCheck": {
+    "saveCheck": {
+      "type": "",
+      "value": 0,
+      "modifier": 0,
+      "formula": ""
+    }
+  },
+
+  "abilityCheck": {
+    "abilityCheck": {
+      "type": "",
+      "value": 0,
+      "modifier": 0,
+      "formula": ""
+    }
+  },
+
+  "simpleCheck": {
+    "simpleCheck": {
+      "type": "",
+      "value": 0,
+      "modifier": 0,
+      "formula": ""
+    }
+  },
+
+  "actionEffect": {
+    "type":"",
+    "subtype":"",
+    "durationFormula":"",
+    "durationType":"rounds",
+    "value":""
+  },
+
+  "action": {
+    "templates": ["itemDescription"],
+    "ability": "none",
+    "type": "cast",
+    "modifier": 0,
+    "formula": "",
+    "otherdmg": [],
+    "effectList":[],
+
+    "speed": 1,
+    "damagetype": "slashing",
+    "properties":[],
+    "duration": {
+      "type": "rounds",
+      "value": null
     }
   }
 }

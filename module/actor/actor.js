@@ -83,6 +83,7 @@ export class OSRICActor extends Actor {
     data.data.mods = {};
     data.data.mods.attack = {};
     data.data.mods.damage = {};
+    data.data.mods.levels = {};
 
     const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
     // console.log("actor.js", "_prepareMods", "activeEffectsList", activeEffectsList)
@@ -114,6 +115,28 @@ export class OSRICActor extends Actor {
     // thrown
     data.data.mods.attack.thrown = dmgMod;
     data.data.mods.damage.thrown = dmgMod;
+
+    // level
+    const levelList = effectManager.getEffectsByChangesKey('LEVEL', activeEffectsList);
+    const levelMod = effectManager.getEffectChangesValueTotal('LEVEL', levelList);
+
+    data.data.mods.levels.level = levelMod;
+    // arcane level
+    const arcaneLevelList = effectManager.getEffectsByChangesKey('LEVELARCANE', activeEffectsList);
+    const arcaneLevelMod = effectManager.getEffectChangesValueTotal('LEVELARCANE', arcaneLevelList);
+
+    data.data.mods.levels.arcane = levelMod + arcaneLevelMod;
+    // divine level
+    const divineLevelList = effectManager.getEffectsByChangesKey('LEVELDIVINE', activeEffectsList);
+    const divineLevelMod = effectManager.getEffectChangesValueTotal('LEVELDIVINE', divineLevelList);
+
+    data.data.mods.levels.divine = levelMod + divineLevelMod;
+
+    // turn, this boosts the effect TURN ability
+    const turnList = effectManager.getEffectsByChangesKey('TURNRANK', activeEffectsList);
+    const turnMod = effectManager.getEffectChangesValueTotal('TURNRANK', turnList);
+
+    data.data.mods.levels.turnrank = turnMod;
 
     // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
     // console.log("actor.js", "_prepareMods", "atkMod", atkMod)

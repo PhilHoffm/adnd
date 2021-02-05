@@ -21,12 +21,12 @@
     </header>
 
 
-    {{log "THIS" this}}
-    {{log "ITEM" item}}
+    {{!-- {{log "THIS" this}}
+    {{log "ITEM" item}} --}}
     <br>
     <ul class="skills-header">
         <li class="skill-header">
-            <h4 align="center">Skills</h4>
+            <h4 align="center">Skill</h4>
         </li>
     </ul>
     <ul class="skill-header">
@@ -126,7 +126,7 @@
                     data-dtype="Number" />
             </div>
             <div class="skill-other">
-                <input name="data.features.modifiers.other" type="text" value="{{data.features.modifiers.abilotherity}}"
+                <input name="data.features.modifiers.other" type="text" value="{{data.features.modifiers.other}}"
                     data-dtype="Number" />
             </div>
         </li>
@@ -167,16 +167,16 @@
     <ul class="skill-header">
         <li class="skill-header">
             <div class="skill-properties">
-                <a class="skill-properties-controls add-property" data-action="add"><i class="fas fa-plus"></i><input
-                        name="data.features.property" type="text" value="{{data.features.property}}" />
+                <input name="data.features.property" type="text" value="{{data.features.property}}" />
+                <a class="skill-properties-controls add-property" data-action="add"><i class="fas fa-plus"></i>
                 </a>
             </div>
-            {{#each data.features.properties as |prop index| }}
+            {{#each data.attributes.properties as |prop index| }}
             <div class="skill-groups">
                 <a class="skill-properties-controls remove-property" data-index={{index}}
                     data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
-                {{/each}}
             </div>
+            {{/each}}
         </li>
     </ul>
 

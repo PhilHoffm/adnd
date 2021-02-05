@@ -1,0 +1,120 @@
+<form class="{{cssClass}}" autocomplete="off">
+    <header class="sheet-header">
+        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="title"><input name="name" type="text" value="{{item.name}}" placeholder="Spell Name" /></h1>
+        </div>
+    </header>
+
+    {{!-- {{log "THIS" this}}
+    {{log "ITEM" item}}
+    {{log "DATA" data}} --}}
+
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-start">Level</div>
+            <div class="spell-start">Type</div>
+            <div class="spell-start">School</div>
+            <div class="spell-start">Sphere</div>
+            <div class="spell-start">Range</div>
+        </li>
+    </ul>
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-class">
+                <input name="data.level" type="text" value="{{data.level}}" data-dtype="Number" />
+            </div>
+            <div class="spell-class">
+                <input name="data.type" type="text" value="{{data.type}}" placeholder="Arcane" />
+            </div>
+            <div class="spell-class">
+                <input name="data.school" type="text" value="{{data.school}}" />
+            </div>
+            <div class="spell-class">
+                <input name="data.sphere" type="text" value="{{data.sphere}}" />
+            </div>
+            <div class="spell-class">
+                <input name="data.range" type="text" value="{{data.range}}" />
+            </div>
+        </li>
+    </ul>
+
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-start">Duration</div>
+            <div class="spell-start">Cast Time</div>
+            <div class="spell-start">Area of Effect</div>
+            <div class="spell-start">Save</div>
+        </li>
+    </ul>
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-class">
+                <input name="data.durationText" type="text" value="{{data.durationText}}" />
+            </div>
+            <div class="spell-class">
+                <input name="data.castingTime" type="text" value="{{data.castingTime}}" />
+            </div>
+            <div class="spell-class">
+                <input name="data.areaOfEffect" type="text" value="{{data.areaOfEffect}}" />
+            </div>
+            <div class="spell-class">
+                <input name="data.savingThrow" type="text" value="{{data.savingThrow}}" />
+            </div>
+
+        </li>
+    </ul>
+
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-start">Components</div>
+        </li>
+    </ul>
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-class">
+                V<input name="data.components.verbal" type="checkbox" {{checked data.components.verbal}} />
+                S<input name="data.components.somatic" type="checkbox" {{checked data.components.somatic}} />
+                M<input name="data.components.material" type="checkbox" {{checked data.components.material}} />
+            </div>
+
+        </li>
+    </ul>
+
+    {{!-- //TODO make this look better. --}}
+
+    <ul class="spell-header">
+        <li class="spell-header flexrow">
+            <div class="spell-properties">Properties</div>
+        </li>
+    </ul>
+    <ul class="spell-header">
+        <li class="spell-header">
+            <div class="spell-properties">
+                <input name="data.property" type="text" value="{{data.property}}" />
+                <a class="spell-properties-controls add-property" data-action="add">
+                    <i class="fas fa-plus"></i></a>
+            </div>
+            {{#each data.attributes.properties as |prop index| }}
+            <div class="spell-groups">
+                <a class="spell-properties-controls remove-property" data-index={{index}}
+                    data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
+            </div>
+            {{/each}}
+        </li>
+    </ul>
+
+    <br>
+    <ul class="spells-header">
+        <li class="spell-header">
+            <h4 align="center">Description</h4>
+        </li>
+    </ul>
+    <ul>
+        <li>
+            {{editor content=data.description target="data.description" button=true owner=owner
+            editable=editable}}
+        </li>
+    </ul>
+
+</form>

@@ -77,6 +77,8 @@ export class OSRICItemSheet extends ItemSheet {
     // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
     html.find(".skill-properties-controls").click(this.onManage_SkillProperties.bind(this));
+    // spell-sheet
+    html.find(".spell-properties-controls").click(this.onManage_ItemProperties.bind(this));
 
     // "other" damage for weapons/items
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
@@ -89,8 +91,51 @@ export class OSRICItemSheet extends ItemSheet {
       onManageActiveEffect(ev, this.item)
     });
 
+    this.form.ondrop = event => this._onDrop(event);
   }
 
+
+  //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
+  async addAction(data) {
+    let actions = this.getFlag("osric", "actions") || [];
+    actions.push(data);
+    await this.setFlag("osric", "actions", actions);
+
+    // DEBUG OUTPUT
+    // for (let action of this.data.flags.osric.actions) {
+    //   console.log(`${action.name}: ${action.data.damage} damage with ${action.data.reach} reach`);
+    // }
+  }
+  //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
+  /**
+   * Capture ondrop event
+   * 
+   * @param {*} event 
+   */
+  async _onDrop(event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    console.log("item-sheet.js", "_onDrop", "event", event);
+    let data;
+    try {
+      data = JSON.parse(event.dataTransfer.getData('text/plain'));
+      // if (data.type !== "Item" && data.type !== "Actor") return;
+    }
+    catch (err) {
+      console.log("Drop error");
+      console.log(event.dataTransfer.getData('text/plain'));
+      console.log(err);
+      return false;
+    }
+
+    let item = game.items.get(data.id);
+    // await this.object.addAction(item.data);
+    console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
+    console.log("Drop completed");
+    console.log(item.data)
+    return false;
+  }
 
   /**
    * Open the ActionSheet window to edit a record 
@@ -166,6 +211,50 @@ export class OSRICItemSheet extends ItemSheet {
   }
 
   /**
+   * Manage properties on Item
+   * 
+   * @param {*} event 
+   */
+  async onManage_ItemProperties(event) {
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const index = dataset.index;
+
+    console.log("action-sheet.js", "onManage_ItemProperties", "item", item);
+
+    switch (actionToPerform) {
+      case "add":
+        if (item.data.data.property) {
+          let property = getProperty(item, "data.data.property");
+          let attributesBundle = getProperty(item, "data.data.attributes");
+          if (!attributesBundle.properties.includes(property)) {
+            attributesBundle.properties.push(property);
+            property = ""
+            await item.update({ "data.property": property });
+            await item.update({ "data.attributes": attributesBundle });
+          } else {
+            property = ""
+            await item.update({ "data.property": property });
+          }
+        }
+        break
+
+      case "remove":
+        let deleteBundle = getProperty(item, "data.data.attributes.properties");
+        deleteBundle.splice(index, 1);
+        await item.update({ "data.attributes.properties": deleteBundle });
+        break
+
+      default:
+        console.log("action-sheet.js", "onManage_ItemProperties", "UNKNOWN actionToPerform", actionToPerform);
+        break
+
+    }
+  }
+
+  /**
    * Manage skill groups array
    * 
    * @param {*} event 
@@ -225,8 +314,8 @@ export class OSRICItemSheet extends ItemSheet {
           attributesBundle.properties.push(featureBundle.property);
           featureBundle.property = "";
           await item.update({ "data.features": featureBundle });
-          await item.update({ "data.features": attributesBundle });
-          this.render();
+          await item.update({ "data.attributes": attributesBundle });
+          // this.render();
         }
         break
 
