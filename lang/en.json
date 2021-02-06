@@ -50,8 +50,12 @@
 
         "chat": {
             "attack":"Attack",
-            "damage":"Damage",
+            "cast":"Cast",
             "crit": "Critical",
+            "damage":"Damage",
+            "effect": "Effect",
+            "save": "Save",
+            "check": "Ability Check",
             "fumble":"Fumble",
             "situational":"Situation Adjustment"
         },

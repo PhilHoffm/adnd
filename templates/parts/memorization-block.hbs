@@ -46,15 +46,15 @@
         <div></div>
     </li>
     {{#each actor.flags.osric.arcaneSlots as |slot index|}}
-    <li class="item spell memorization-slot flexrow" data-level={{slot.level}} data-index={{index}}
-        data-type='arcaneSlots'>
+    <li class="item spell memorization-slot flexrow" data-id="{{slot.id}}" data-level="{{slot.level}}"
+        data-index="{{index}}" data-type='arcaneSlots'>
         <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
         <div>
-            <h4 class="spell-name">{{slot.name}}</h4>
+            <h4 class="spell-name rollable chatCard-roll" data-id={{slot.id}}>{{slot.name}}</h4>
         </div>
         <div>{{slot.level}}</div>
         <div>{{#if slot.cast}}Used{{else}}Ready{{/if}}</div>
-        <div class="memorization-controls">
+        <div class=" memorization-controls">
             <a class="memorization-controls memslot-clear" data-action="clear" title="Clear slot"><i
                     class="fas fa-edit"></i></a>
             {{!-- <a class="memorization-controls memslot-delete" data-action="remove" title="Delete slot"><i
@@ -77,8 +77,8 @@
         <div></div>
     </li>
     {{#each actor.flags.osric.divineSlots as |slot index|}}
-    <li class="item spell memorization-slot flexrow" data-level={{slot.level}} data-index={{index}}
-        data-type='divineSlots'>
+    <li class="item spell memorization-slot flexrow" data-id="{{slot.id}}" data-level="{{slot.level}}"
+        data-index="{{index}}" data-type='divineSlots'>
         <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
         <div>
             <h4 class="spell-name">{{slot.name}}</h4>

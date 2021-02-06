@@ -48,6 +48,8 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // Prepare active effects
+    // console.log("actor-sheet.js", "getData this.entity", this.entity);
+    // console.log("actor-sheet.js", "getData data.entity", data.entity);
     data.effects = prepareActiveEffectCategories(this.entity.effects);
 
     return data;
@@ -194,7 +196,7 @@ export class OSRICActorSheet extends ActorSheet {
       console.log(err);
       return false;
     }
-    console.log("actor-sheet.js", "_onDropSpell", { data });
+    // console.log("actor-sheet.js", "_onDropSpell", { data });
 
     //let item = game.items.get(data.id);
     const item = this.actor.getOwnedItem(data.id);
@@ -317,7 +319,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async memorizationControl(event) {
 
-    console.log("actor-sheet.js", "memorizationControl");
+    // console.log("actor-sheet.js", "memorizationControl");
 
     event.preventDefault();
     const element = event.currentTarget;

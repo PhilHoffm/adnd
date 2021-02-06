@@ -33,6 +33,8 @@ export function onManageActiveEffect(event, owner) {
  */
 export function prepareActiveEffectCategories(effects) {
 
+    // console.error("effects.js", "prepareActiveEffectCategories effects:", effects);
+
     // Define effect header categories
     const categories = {
         temporary: {
@@ -59,6 +61,7 @@ export function prepareActiveEffectCategories(effects) {
         else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
+
     return categories;
 }
 
