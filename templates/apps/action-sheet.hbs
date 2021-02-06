@@ -1,6 +1,6 @@
 <form class="{{cssClass}}" autocomplete="off">
-    {{log "DATA===" data}}
-    {{log "ACTION===" action}}
+    {{!-- {{log "DATA===" data}}
+    {{log "ACTION===" action}} --}}
     <header class="actions-header-title resource-title">
         <div class="action-title">
             <h4>Action</h4>
@@ -227,7 +227,7 @@
             {{!-- {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}} --}}
             <ol class="actions-effects">
                 {{#each action.effectList as |effect effectIndex|}}
-                {{log "EFFECT=" effect}}
+                {{!-- {{log "EFFECT=" effect}} --}}
                 <li class="action-effect flexrow" data-effect-id="{{effectIndex}}">
                     <div class="action-effect-type">
                         <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />

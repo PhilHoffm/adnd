@@ -380,7 +380,7 @@ export class OSRICActor extends Actor {
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
-    data.memorizationSlots = this.getFlag("osric", "memorizationSlots") || [];
+    // data.memorizationSlots = this.getFlag("osric", "memorizationSlots") || [];
 
     // data.resists = data.items.filter(function (item) { return item.type === 'resist' });
 
