@@ -1,0 +1,121 @@
+<section>
+    <ul class="classlist-header">
+        <li class="class-header">
+            <h4 align="center">Class</h4>
+        </li>
+    </ul>
+    <ul class="classlist-header">
+        <li class="class-header flexrow">
+            <label class="resource-label">EXP Earned</label>
+            <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+            <label class="resource-label">HP</label>
+            <label class="resource-label">MAX</label>
+            <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
+        </li>
+        <li class="class-header flexrow">
+            <div>
+                <input type="text" name="data.details.xp" id="exp" value={{data.details.xp}}>
+            </div>
+            <div>
+                <input class="resource" type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}"
+                    data-dtype="Number" />
+            </div>
+            <div>
+                <input class="resource" type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}"
+                    data-dtype="Number" />
+            </div>
+            <div>
+                <input class="resource" type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
+                    data-dtype="Number" />
+            </div>
+            <div>
+                <input class="resource" type="text" name="data.attributes.thaco.value"
+                    value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+            </div>
+        </li>
+    </ul>
+
+    <br>
+    <ul>
+        {{log "ACTOR----------->" actor}}
+        {{log "data.saves----------->" data.saves}}
+        <li class="class-header flexrow">
+            <label class="resource-label">{{ localize "OSRIC.saveTypes.ppd" }}</label>
+            <label class="resource-label">{{ localize "OSRIC.saveTypes.rsw" }}</label>
+            <label class="resource-label">{{ localize "OSRIC.saveTypes.pp" }}</label>
+            <label class="resource-label">{{ localize "OSRIC.saveTypes.breath" }}</label>
+            <label class="resource-label">{{ localize "OSRIC.saveTypes.spell" }}</label>
+        </li>
+        <li class="class-header flexrow">
+            <input name="data.saves.ppd.value" type="text" value="{{data.saves.ppd.value}}" data-dtype="Number" />
+            <input name="data.saves.rsw.value" type="text" value="{{data.saves.rsw.value}}" data-dtype="Number" />
+            <input name="data.saves.pp.value" type="text" value="{{data.saves.pp.value}}" data-dtype="Number" />
+            <input name="data.saves.breath.value" type="text" value="{{data.saves.breath.value}}" data-dtype="Number" />
+            <input name="data.saves.spell.value" type="text" value="{{data.saves.spell.value}}" data-dtype="Number" />
+        </li>
+    </ul>
+
+    <br>
+    <ul class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Arcane Spell Slots</h4>
+        </li>
+        <li class="class-rank-header">
+            <h4 align="center">Spell Levels</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-casterlevel">Arcane Level</div>
+            <div class="class-null"></div>
+            {{#each data.spellInfo.arcane.value as |lvl index| }}
+            <div class="class-spell-levelX">{{index}}</div>
+            {{/each}}
+        </li>
+    </ul>
+    <ul class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-spell-arcanelevel">
+                <input name="data.spellInfo.level.arcane.value" type="text"
+                    value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
+            </div>
+            <div></div>
+            {{#each data.spellInfo.arcane.value as |lvl index| }}
+            <div class="class-spell-levelX">
+                <input id="spell_slots" name="data.spellInfo.arcane.value.{{index}}" type="text" value="{{lvl}}"
+                    data-dtype="Number" />
+            </div>
+            {{/each}}
+        </li>
+    </ul>
+
+    <br>
+    <ul class="class-ranks-header">
+        <li class="class-rank-header">
+            <h4 align="center">Divine Spell Slots</h4>
+        </li>
+        <li class="class-rank-header">
+            <h4 align="center">Spell Levels</h4>
+        </li>
+        <li class="class-rank-header flexrow">
+            <div class="class-casterlevel">Divine Level</div>
+            <div class="class-null"></div>
+            {{#each data.spellInfo.divine.value as |lvl index| }}
+            <div class="class-spell-levelX">{{index}}</div>
+            {{/each}}
+        </li>
+    </ul>
+    <ul class="class-rank-header">
+        <li class="class-rank-header flexrow">
+            <div class="class-spell-divinelevel">
+                <input name="data.spellInfo.level.divine.value" type="text"
+                    value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
+            </div>
+            <div></div>
+            {{#each data.spellInfo.divine.value as |lvl index| }}
+            <div class="class-spell-levelX">
+                <input id="spell_slots" name="data.spellInfo.divine.value.{{index}}" type="text" value="{{lvl}}"
+                    data-dtype="Number" />
+            </div>
+            {{/each}}
+        </li>
+    </ul>
+</section>

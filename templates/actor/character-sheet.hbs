@@ -24,6 +24,7 @@
     {{!-- <a class="item" data-tab="containerType">Containers</a>
     <a class="item" data-tab="classType">Class</a> --}}
     <a class="actor" data-tab="effects">Effects</a>
+    <a class="actor" data-tab="classlist">Class</a>
     <a class="actor" data-tab="description">Details</a>
   </nav>
 
@@ -44,13 +45,14 @@
               <label class="resource-label">{{ localize "OSRIC.level" }}</label>
             </th>
             <td>
-              <input name="data.level" type="text" value="{{data.level}}" data-dtype="Number" />
+              <input name="data.attributes.level.value" type="text" value="{{data.attributes.level.value}}"
+                data-dtype="Number" />
             </td>
             <th>
               <label class="resource-label">{{ localize "OSRIC.kit" }}</label>
             </th>
             <td>
-              <input name="data.kit" type="text" value="{{data.kit}}" placeholder="" />
+              <input name="data.details.kit" type="text" value="{{data.details.kit}}" placeholder="" />
             </td>
           </tr>
 
@@ -106,19 +108,15 @@
           <tr>
             <th>
               <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-              <input class="resource-numberfield" type="text" name="data.attributes.ac.value"
-                value="{{data.attributes.ac.value}}" data-dtype="Number" />
+              <label class="resource-numberfield">{{data.attributes.ac.value}}</label>
             </th>
             <th>
               <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
-              <input class="resource-numberfield" type="text" name="data.attributes.hp.value"
-                value="{{data.attributes.hp.value}}" data-dtype="Number" />/<input class="resource-numberfield"
-                type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" />
+              <label class="resource-numberfield">{{data.attributes.hp.value}}</label>
             </th>
             <th>
               <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-              <input class="resource-numberfield" type="text" name="data.attributes.thaco.value"
-                value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+              <label class="resource-numberfield">{{data.attributes.thaco.value}}</label>
             </th>
           </tr>
         </table>
@@ -214,6 +212,12 @@
     {{!-- Effects Tab --}}
     <div class="tab effects flexcol" data-group="primary" data-tab="effects">
       {{> "systems/osric/templates/parts/active-effects.hbs"}}
+    </div>
+
+
+    {{!-- Class Tab --}}
+    <div class="tab effects flexcol" data-group="primary" data-tab="classlist">
+      {{> "systems/osric/templates/parts/classlist-block.hbs"}}
     </div>
 
   </section>

@@ -69,14 +69,24 @@
           }
         },
 
-        "spellSlots": {
+        "spellInfo": {
+          "level": {
+            "arcane":{
+              "value":0,
+              "bonus":0
+            },
+            "divine":{
+              "value":0,
+              "bonus":0
+            }
+          },
           "arcane": {
             "value":[0,0,0,0,0,0,0,0,0,0],
             "bonus":[0,0,0,0,0,0,0,0,0,0]
           },
           "divine": {
-            "value":[0,0,0,0,0,0,0,0,0],
-            "bonus":[0,0,0,0,0,0,0,0,0]
+            "value":[0,0,0,0,0,0,0,0],
+            "bonus":[0,0,0,0,0,0,0,0]
           }
         },
 
@@ -170,11 +180,7 @@
         "notes": "",
         "race": "",
         "classList": [],
-        "xp": {
-          "value": 0,
-          "min": 0,
-          "max": 0
-        }
+        "xp": 0
       },
 
       "attributes": {
