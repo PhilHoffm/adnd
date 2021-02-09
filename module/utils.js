@@ -13,7 +13,11 @@ export async function createActionIn(event, target, data) {
     let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
     actionBundle = Object.values(actionBundle);
 
+    console.log("utils.js", "createActionIn", "game.system.template.Item", game.system.template.Item);
+
     let action = duplicate(game.system.template.Item['action']);
+
+    console.log("utils.js", "createActionIn", "action", action);
 
     if (action.templates instanceof Array) {
         action.templates.forEach((t) => {

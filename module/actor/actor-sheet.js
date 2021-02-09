@@ -132,6 +132,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
 
+      html.find('.action-edit').click(this._onActionEdit.bind(this));
+
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
 

@@ -352,7 +352,6 @@
   "memorization": {
       "spellId":"",
       "cast": false
-    }
   },
 
   "kit": {
@@ -448,4 +447,9 @@
       "value": null
     }
   }
+
+
+ }
+
+ 
 }

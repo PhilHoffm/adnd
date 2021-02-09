@@ -117,4 +117,15 @@
         </li>
     </ul>
 
+    {{!-- Actions Tab --}}
+    <div class="actions">
+        <li class="item flexrow item-header">
+            <span align="center" class="item-name">Actions</span>
+            <div class="item-controls">
+                <a class="item-control action-control action-create"><i class="fas fa-plus"></i></a>
+            </div>
+        </li>
+        {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions }}
+    </div>
+
 </form>
