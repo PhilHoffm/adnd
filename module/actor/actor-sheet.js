@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as dice from "../dice.js";
+import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -132,7 +133,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
 
-      html.find('.action-edit').click(this._onActionEdit.bind(this));
+      html.find('.action-edit').click(utils._onActionEdit.bind(this));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }

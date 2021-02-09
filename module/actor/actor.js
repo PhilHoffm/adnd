@@ -53,6 +53,9 @@ export class OSRICActor extends Actor {
     // actor.data.spellInfo.{arcane|divine}
     this._prepareSpellSlots(actorData);
 
+    // @caster.levels.{arcane|divine} TOTAL (base+mods)
+    this._prepareCasterLevels(actorData);
+
     // @resists, @immunities, @vulnerabilities
     this._prepareResists(actorData);
 
@@ -67,6 +70,27 @@ export class OSRICActor extends Actor {
   }
 
 
+  _prepareCasterLevels(actorData) {
+
+    console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
+
+    // build casting structure
+    actorData.data.caster = {
+      levels: {
+        arcane: 0,
+        divine: 0
+      }
+    }
+    actorData.data.caster.levels.arcane = parseInt(
+      actorData.data.spellInfo.level.arcane.value +
+      actorData.data.mods.levels.arcane);
+
+    actorData.data.caster.levels.divine = parseInt(
+      actorData.data.spellInfo.level.divine.value +
+      actorData.data.mods.levels.divine);
+
+  }
+
   /**
    * Calculate total spell slots for each level that can be memorized
    * 
@@ -77,7 +101,7 @@ export class OSRICActor extends Actor {
     // console.log("actor.js", "_prepareSpellSlots", "actorData", actorData);
 
     // build casting structure
-    actorData.casting = {
+    actorData.data.casting = {
       slots: {
         arcane: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         divine: [0, 0, 0, 0, 0, 0, 0, 0]
@@ -87,20 +111,20 @@ export class OSRICActor extends Actor {
     const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
 
     // arcane
-    actorData.casting.slots.arcane.forEach((slotValue, index) => {
+    actorData.data.casting.slots.arcane.forEach((slotValue, index) => {
       // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
       const effectList = effectManager.getEffectsByChangesKey(`ARCANESLOT${index}`, activeEffectsList);
       const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARCANESLOT${index}`, effectList));
 
       // add in base, bonuses and the mod from effects
-      actorData.casting.slots.arcane[index] =
+      actorData.data.casting.slots.arcane[index] =
         actorData.data.spellInfo.arcane.value[index] +
         actorData.data.spellInfo.arcane.bonus[index] + mod;
 
       // now check that we have enough memorization slots opened for these slots
 
       const slotType = 'arcaneSlots';
-      const totalSlots = actorData.casting.slots.arcane[index];
+      const totalSlots = actorData.data.casting.slots.arcane[index];
       const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
 
       // determine if we need to add/remove slots
@@ -113,18 +137,18 @@ export class OSRICActor extends Actor {
     });
 
     // divine
-    actorData.casting.slots.divine.forEach((slotValue, index) => {
+    actorData.data.casting.slots.divine.forEach((slotValue, index) => {
       // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
       const effectList = effectManager.getEffectsByChangesKey(`DIVINESLOT${index}`, activeEffectsList);
       const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`DIVINESLOT${index}`, effectList));
 
       // add in base, bonuses and the mod from effects
-      actorData.casting.slots.divine[index] =
+      actorData.data.casting.slots.divine[index] =
         actorData.data.spellInfo.divine.value[index] +
         actorData.data.spellInfo.divine.bonus[index] + mod;
 
       const slotType = 'divineSlots';
-      const totalSlots = actorData.casting.slots.divine[index];
+      const totalSlots = actorData.data.casting.slots.divine[index];
       const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
 
       // determine if we need to add/remove slots
@@ -205,11 +229,6 @@ export class OSRICActor extends Actor {
     // add data.level.{divine|arcane|highest}
     // add data.mods.attack.{melee|range|thrown}
     // add data.mods.damage.{melee|range|thrown}
-    data.data.level = {};
-    data.data.level.divine = 0;
-    data.data.level.arcane = 0;
-    data.data.level.highest = 0;
-
     data.data.mods = {};
     data.data.mods.attack = {};
     data.data.mods.damage = {};

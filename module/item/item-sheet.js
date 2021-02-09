@@ -1,6 +1,6 @@
 import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
-import { createActionIn, deleteActionIn, getActionIn } from "../utils.js";
+import * as utils from "../utils.js";
 // import { ActionSheet } from "../apps/action-sheet-asDialog.js";
 import { ActionSheet } from "../apps/action-sheet.js";
 
@@ -66,10 +66,10 @@ export class OSRICItemSheet extends ItemSheet {
     if (!this.options.editable) return;
 
     // action-sheet (contained on items/actors)
-    html.find(".action-create").click(event => createActionIn(event, this.item));
-    html.find('.action-delete').click(event => deleteActionIn(event, this.item));
+    html.find(".action-create").click(event => utils.createActionIn(event, this.item));
+    html.find('.action-delete').click(event => utils.deleteActionIn(event, this.item));
     // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
-    html.find('.action-edit').click(this._onActionEdit.bind(this));
+    html.find('.action-edit').click(utils._onActionEdit.bind(this));
 
     // class-sheet
     html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
@@ -136,16 +136,16 @@ export class OSRICItemSheet extends ItemSheet {
     return false;
   }
 
-  /**
-   * Open the ActionSheet window to edit a record 
-   * 
-   * @param {*} event 
-   */
-  _onActionEdit(event) {
-    event.preventDefault();
-    const actionId = event.currentTarget.dataset.id;
-    new ActionSheet(this.item, { actionId: actionId }).render(true);
-  }
+  // /**
+  //  * Open the ActionSheet window to edit a record 
+  //  * 
+  //  * @param {*} event 
+  //  */
+  // _onActionEdit(event) {
+  //   event.preventDefault();
+  //   const actionId = event.currentTarget.dataset.id;
+  //   new ActionSheet(this.item, { actionId: actionId }).render(true);
+  // }
 
   /**
   * Toggle hidden controls on mouseover event.

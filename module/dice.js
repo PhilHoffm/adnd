@@ -245,6 +245,11 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         const diceRoll = value;
         const damageType = damageTypes[index];
         const roll = _roll(diceRoll);
+
+        // const EvalRoll = new Roll(`(min(10,@caster.levels.arcane))d6`, sourceActor.data.data).roll()
+        // console.log("dice.js", "adjustHPRoll", "EvalTest total", EvalRoll.total);
+        // console.log("dice.js", "adjustHPRoll", "EvalTest result", EvalRoll);
+
         // if (finalRoll === undefined) {
         //     finalRoll = roll.toJSON();
         //     console.log("finalRoll", finalRoll);

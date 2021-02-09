@@ -1,4 +1,4 @@
-
+import { ActionSheet } from "./apps/action-sheet.js";
 /**
  * 
  * @param {Object} target  The object to put the action in
@@ -63,3 +63,15 @@ export function getActionIn(target, actionId) {
     const action = actionBundle[actionId];
     return action;
 }
+
+/**
+ * Open the ActionSheet window to edit a record 
+ * 
+ * @param {*} event 
+ */
+export function _onActionEdit(event) {
+    event.preventDefault();
+    const actionId = event.currentTarget.dataset.id;
+    new ActionSheet(this.item, { actionId: actionId }).render(true);
+}
+
