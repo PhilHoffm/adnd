@@ -9,8 +9,10 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
 
     console.log("dice.js", "rollCast", "dataset", { dataset, actionId, action });
 
-    let sFormula = saveFormula ? `d20 + ${saveFormula}` : `d20`;
-
+    let sFormula = "d20";
+    if (action.saveCheck.type !== 'none') {
+        if (saveFormula) (sFormula = `${sFormula} + ${saveFormula}`);
+    }
 
     if (aTargets.size > 0) {
         aTargets.forEach(token => {

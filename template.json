@@ -70,6 +70,10 @@
         },
 
         "spellInfo": {
+          "memorization":{
+            "arcane":[],
+            "divine":[]
+          },
           "level": {
             "arcane":{
               "value":0,
@@ -234,7 +238,8 @@
       "weight": {
         "value": 0
       },
-      "cost": ""
+      "cost": "",
+      "actions":[]
     },
     "itemSound": {
       "soundEffect": ""
