@@ -26,20 +26,43 @@
                 {{localize "OSRIC.chat.cast"}} TBD-CAST
             </button>
             {{/if}}
-            {{/each}}
-            <button data-action="save-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
-                {{localize "OSRIC.chat.save"}} TBD-SAVE vs. {{action.saveCheck.type}}
-            </button>
 
-            <button data-action="effect-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
+            {{#if (eq action.type 'save')}}
+            <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{index}}">
+                {{localize "OSRIC.chat.save"}} TBD-SAVE
+            </button>
+            {{/if}}
+
+            {{#if (eq action.type 'damage')}}
+            <button data-action="action-damage-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{index}}">
+                {{localize "OSRIC.chat.damage"}} TBD-DAMAGE
+            </button>
+            {{/if}}
+
+            {{#if (eq action.type 'heal')}}
+            <button data-action="action-heal-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{index}}">
+                {{localize "OSRIC.chat.heal"}} TBD-HEAL
+            </button>
+            {{/if}}
+
+            {{#if (eq action.type 'effect')}}
+            <button data-action="effect-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{index}}">
                 {{localize "OSRIC.chat.effect"}} TBD-EFFECT
             </button>
-            <button data-action="check-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
+            {{/if}}
+
+            {{#if (eq action.type 'check')}}
+            <button data-action="check-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{index}}">
                 {{localize "OSRIC.chat.check"}} TBD-CHECK
             </button>
-            <button data-action="healthchange-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
-                {{localize "OSRIC.chat.damage"}} TBD-Damage
-            </button>
+            {{/if}}
+
+            {{/each}}
 
         </div>
     </div>

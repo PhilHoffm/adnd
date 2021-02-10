@@ -229,7 +229,28 @@
                     </div>
                 </li>
             </ol>
-            {{!-- {{> "systems/osric/templates/parts/active-effects.hbs" effects=action.effects}} --}}
+            <ol class="actions-effects">
+                <li class="action-effect resource flexrow">
+                    <div class="action-effect-type">
+                        Type
+                    </div>
+                    <div class="action-effect-subtype">
+                        Subtype
+                    </div>
+                    <div class="action-effect-value">
+                        Value
+                    </div>
+                    <div class="action-effect-duration">
+                        Duration
+                    </div>
+                    <div class="action-effect-formula">
+                        Duration Formula
+                    </div>
+                    <div class="action-effect-delete">
+
+                    </div>
+                </li>
+            </ol>
             <ol class="actions-effects">
                 {{#each action.effectList as |effect effectIndex|}}
                 {{!-- {{log "EFFECT=" effect}} --}}
@@ -241,7 +262,7 @@
                     <div class="action-effect-subtype">
                         <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
                     </div>
-                    <div class="action-effect-value effect-value flexrow">{{effect.value}}
+                    <div class="action-effect-value effect-value flexrow">
                         <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
                     </div>
                     <div class="action-effect-durationtype">

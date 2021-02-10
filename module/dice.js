@@ -2,25 +2,28 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
     console.log("dice.js", "rollCast");
     const aTargets = game.user.targets;         // these are "targeted"
 
-    const saveType = dataset.checkType;
-    const saveFormula = dataset.checkFormula;
     const actionId = dataset.actionId;
     const action = sourceItem.data.data.actions[actionId];
+    const bSaveCheck = action.saveCheck.type !== 'none';
 
     console.log("dice.js", "rollCast", "dataset", { dataset, actionId, action });
 
     let sFormula = "d20";
-    if (action.saveCheck.type !== 'none') {
-        if (saveFormula) (sFormula = `${sFormula} + ${saveFormula}`);
+
+    const saveType = action.saveCheck.type;
+    if (bSaveCheck) {
+        if (action.saveCheck.formula) (sFormula = `${sFormula} + ${action.saveCheck.formula}`);
     }
 
-    if (aTargets.size > 0) {
+    if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`) + `, target ${nTarget}`, sFormula, nTarget, true));
+                resolve(osricRoll(targetActor, targetActor.data.data,
+                    `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`) + `, target ${nTarget}`,
+                    sFormula, nTarget, true));
             });
 
             promise.then(
