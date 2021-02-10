@@ -1,11 +1,13 @@
-export async function rollCastWithSave(dataset, sourceActor, sourceItem) {
+export async function rollCast(dataset, sourceActor, sourceItem) {
     console.log("dice.js", "rollCast");
     const aTargets = game.user.targets;         // these are "targeted"
 
     const saveType = dataset.checkType;
     const saveFormula = dataset.checkFormula;
+    const actionId = dataset.actionId;
+    const action = sourceItem.data.data.actions[actionId];
 
-    // console.log("dice.js", "rollCast", "dataset", { dataset, saveFormula, saveType });
+    console.log("dice.js", "rollCast", "dataset", { dataset, actionId, action });
 
     let sFormula = saveFormula ? `d20 + ${saveFormula}` : `d20`;
 

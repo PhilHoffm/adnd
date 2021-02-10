@@ -18,16 +18,19 @@
             {{log "chatCard-spells.hbs ITEM" item}}
             {{log "chatCard-spells.hbs ACTOR" actor}}
             {{log "chatCard-spells.hbs OWNER" owner}} --}}
-            {{#each item.data.actions as |action key|}}
+            {{#each item.data.actions as |action index|}}
             {{!-- {{log "chatCard-spells.hbs action" action}} --}}
             {{#if (eq action.type 'cast')}}
             <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-check-type="{{action.saveCheck.type}}" data-check-formula="{{action.saveCheck.formula}}">
-                {{localize "OSRIC.chat.cast"}} TBD-CAST/SAVE vs. {{action.saveCheck.type}}
-                ({{action.saveCheck.formula}})
+                data-action-id="{{index}}">
+                {{localize "OSRIC.chat.cast"}} TBD-CAST
             </button>
             {{/if}}
             {{/each}}
+            <button data-action="save-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
+                {{localize "OSRIC.chat.save"}} TBD-SAVE vs. {{action.saveCheck.type}}
+            </button>
+
             <button data-action="effect-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
                 {{localize "OSRIC.chat.effect"}} TBD-EFFECT
             </button>

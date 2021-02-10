@@ -103,7 +103,7 @@ export class OSRICItem extends Item {
         break;
 
       case "cast-roll":
-        dice.rollCastWithSave(dataset, actor, item);
+        dice.rollCast(dataset, actor, item);
         break;
 
       default:
