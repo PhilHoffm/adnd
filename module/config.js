@@ -42,6 +42,15 @@ OSRIC.saves = {
     "pp": "OSRIC.saveTypes.pp"
 };
 
+OSRIC.targeting = {
+    "target": "OSRIC.targeting.target",
+    "self": "OSRIC.targeting.self"
+};
+OSRIC.successAction = {
+    "half": "OSRIC.successAction.half",
+    "remove": "OSRIC.successAction.remove"
+};
+
 OSRIC.saveTypes = {
     "spell": "OSRIC.saveTypes.spell",
     "ppd": "OSRIC.saveTypes.ppd",

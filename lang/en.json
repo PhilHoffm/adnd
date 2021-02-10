@@ -239,6 +239,14 @@
                 "loyalty":"Loyalty Base",
                 "reaction":"Reaction Adj"
             }
+        },
+        "targeting": {
+            "target": "Target",
+            "self": "Self"
+        },
+        "successAction" : {
+            "half":"Half-Damage",
+            "remove":"Remove Target"
         }
     },
     

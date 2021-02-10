@@ -1,3 +1,44 @@
+export async function rollCastWithSave(dataset, sourceActor, sourceItem) {
+    console.log("dice.js", "rollCast");
+    const aTargets = game.user.targets;         // these are "targeted"
+
+    const saveType = dataset.checkType;
+    const saveFormula = dataset.checkFormula;
+
+    // console.log("dice.js", "rollCast", "dataset", { dataset, saveFormula, saveType });
+
+    let sFormula = saveFormula ? `d20 + ${saveFormula}` : `d20`;
+
+
+    if (aTargets.size > 0) {
+        aTargets.forEach(token => {
+            const targetActor = token.actor;
+            const nTarget = targetActor.data.data.saves[saveType].value;
+
+            let promise = new Promise(function (resolve, reject) {
+                resolve(osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`) + `, target ${nTarget}`, sFormula, nTarget, true));
+            });
+
+            promise.then(
+                roll => {
+                    //TODO add option flag to mark for half-damage/untarget if saved/etc??
+                    if (roll.bSuccess) {
+                        console.log("dice.js", "rollCast", "SAVED!");
+                    } else {
+                        console.log("dice.js", "rollCast", "FAILED SAVE!");
+                    }
+                });
+        });
+
+        //TODO mark spell/slot/whatever used here?
+
+    } else {
+        // we really need a target to cast on...
+    }
+
+
+}
+
 /**
  * Roll damage
  * 
@@ -7,7 +48,7 @@
  */
 export async function rollDamage(dataset, sourceActor, sourceItem) {
 
-    console.log("dice.js", "rollDamageFromChat");
+    console.log("dice.js", "rollDamage");
 
     const aTargets = game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
@@ -364,6 +405,8 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                 } else {
                     sFlavor = weaponItem.name + (bDamage ? " does " : " does ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + "."
                 }
+
+                //TODO add in options in chatCard to "undo" damage for the DM
                 let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
                 roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
             }
@@ -376,19 +419,19 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
 }
 
 /**
- * Iterate through oObject looking for 
- * keyFilter boolean and see if it's "true"
+ * Iterate through data looking for 
+ * tag boolean and see if it's "true"
  * 
- * @param {Key to Evaluate} keyFilter 
- * @param {Object} oObject 
+ * @param {Key to Evaluate} tag 
+ * @param {Object} data 
  * 
  * @return {ArrayObject}
  */
-function helperResistFind(keyFilter, oObject) {
+function helperResistFind(tag = 'simple', data = {}) {
     let filteredList = {};
-    for (let key in oObject) {
-        if (oObject[key][keyFilter]) {
-            filteredList[key] = oObject[key];
+    for (let key in data) {
+        if (data[key][tag]) {
+            filteredList[key] = data[key];
         }
     }
     return filteredList;
@@ -461,6 +504,9 @@ export function rollSave(event) {
 }
 
 /**
+ * General use roll for skills or saves. 
+ * Give it a target and direction to check. 
+ * Ascending means roll >= to target, not ascending means roll <= target.
  * 
  * @param {Object} source   Actor or Item
  * @param {Object} data     Data path of modifiers
@@ -493,7 +539,7 @@ async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormu
     };
 
     // Create the Roll instance
-    const roll = _roll();
+    const roll = await _roll();
     //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
 
     // Create a Chat Message
@@ -512,7 +558,7 @@ async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormu
             sLabel += " by " + Math.abs((nTarget - roll.total));
         }
         roll.bSuccess = bSuccess;
-        roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+        await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
     }
     return roll;
 }

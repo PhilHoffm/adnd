@@ -99,6 +99,9 @@ Hooks.once('init', async function () {
     return options.inverse(this);
   });
 
+  /**
+   * Does the object contain any of these items.
+   */
   Handlebars.registerHelper('includes', function (data, content, options) {
     let contents = undefined
 
@@ -117,6 +120,10 @@ Hooks.once('init', async function () {
     return options.inverse(this);
   });
 
+  /**
+   * Does the object contains ALL of these list of objects
+   * 
+   */
   Handlebars.registerHelper('contains', function (data, content, options) {
     let bFound = false;
     let contents = undefined

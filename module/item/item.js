@@ -50,8 +50,9 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // console.log("_chatRoll", " ...this.data", this.data)
-    // console.log("_chatRoll", " this", this)
+    // console.log("items.js", "_chatRoll", " this", this)
+    // console.log("items.js", "_chatRoll", " ...this.data", this.data)
+    // console.log("items.js", "_chatRoll", " this.actor", this.actor)
 
     let cardData = {
       ...this.data,
@@ -76,19 +77,21 @@ export class OSRICItem extends Item {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    //console.log("chatAction", "element", element);
+    // console.log("item.js", "chatAction", "element", element);
+    // console.log("item.js", "chatAction", "dataset", dataset);
 
-    console.log("chatAction", "dataset.actorId", dataset.actorId);
-    console.log("chatAction", "dataset.itemId", dataset.itemId);
+    // console.log("item.js", "chatAction", "dataset.actorId", dataset.actorId);
+    // console.log("item.js", "chatAction", "dataset.itemId", dataset.itemId);
 
     let actor = game.actors.get(dataset.actorId);
     //console.log("chatAction", "actor", actor)
 
-    let item = actor.getOwnedItem(dataset.itemId);
+    let item = dataset.itemId ? actor.getOwnedItem(dataset.itemId) : undefined;
+
     //console.log("chatAction", "item", item)
 
 
-    console.log("chatAction", "ACTION:", dataset.action);
+    console.log("item.js", "chatAction", "ACTION:", dataset.action);
     switch (dataset.action) {
 
       case "attack-roll":
@@ -97,6 +100,10 @@ export class OSRICItem extends Item {
 
       case "healthchange-roll":
         dice.rollDamage(dataset, actor, item);
+        break;
+
+      case "cast-roll":
+        dice.rollCastWithSave(dataset, actor, item);
         break;
 
       default:

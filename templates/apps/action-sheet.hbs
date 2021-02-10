@@ -47,6 +47,7 @@
     </ol>
 
     <section>
+        {{#includes action.type 'melee||range||castmelee||castrange||damage||heal'}}
         <div class="action-items">
             <ol class="action-ability-header flexrow resource-title">
                 <li class="action-ability-header">
@@ -89,8 +90,9 @@
                     </li>
                 </ol>
             </ol>
+            {{/includes}}
 
-            {{#if (eq action.type 'cast')}}
+            {{#includes action.type "cast||castmelee||castrange"}}
             <ol class="action-save-header resource-title">
                 <li class="action-save-header">
                     <div class="action-save-title">
@@ -128,6 +130,9 @@
                 </ol>
             </ol>
 
+            {{!-- //TODO add OSRIC.successAction (action.successAction) and OSRIC.targeting (action.targeting)
+            dropdowns. --}}
+
             <ol class="action-check-header resource-title">
                 <li class="action-check-header">
                     <div class="action-check-title">
@@ -163,7 +168,7 @@
                     </li>
                 </ol>
             </ol>
-            {{/if}}
+            {{/includes}}
 
             {{#if (eq action.type 'damage')}}
             <ol class="action-damageother-header resource-title">

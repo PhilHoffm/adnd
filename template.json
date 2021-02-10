@@ -400,7 +400,7 @@
       "type": "",
       "value": 0,
       "modifier": 0,
-      "formula": ""
+      "formula": "",
     }
   },
 
@@ -434,6 +434,8 @@
     "templates": ["itemDescription"],
     "ability": "none",
     "type": "cast",
+    "targeting":"",
+    "successAction":"",
     "modifier": 0,
     "formula": "",
     "otherdmg": [],

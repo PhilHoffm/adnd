@@ -72,7 +72,7 @@ export class OSRICActor extends Actor {
 
   _prepareCasterLevels(actorData) {
 
-    console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
+    // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
     actorData.data.caster = {
