@@ -99,6 +99,11 @@ export class OSRICItemSheet extends ItemSheet {
     let actions = this.getFlag("osric", "actions") || [];
     actions.push(data);
     await this.setFlag("osric", "actions", actions);
+
+    // DEBUG OUTPUT
+    // for (let action of this.data.flags.osric.actions) {
+    //   console.log(`${action.name}: ${action.data.damage} damage with ${action.data.reach} reach`);
+    // }
   }
   //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
   /**

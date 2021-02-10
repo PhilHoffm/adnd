@@ -45,9 +45,12 @@ export class ActionSheet extends FormApplication {
         const data = item.data;
         data.config = CONFIG.OSRIC;
         const actionId = this.options.actionId;
-        const actions = item.getFlag("osric", "actions") || [];
-        // const actionData = duplicate(item.data.data.actions[actionId]);
-        const actionData = actions[actionId];
+        const actionData = duplicate(item.data.data.actions[actionId]);
+
+        // Prepare Active Effects
+        // for (let action of item.data.actions) {
+        //     action.effects = prepareActiveEffectCategories(action.effects);
+        // }
 
         return {
             data: data,
@@ -66,16 +69,14 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const item = this.object;
 
-        // let dataUpdate = duplicate(item.data.data.actions);
-        const dataUpdate = item.getFlag("osric", "actions") || [];
+        let dataUpdate = duplicate(item.data.data.actions);
 
         for (const [key, value] of Object.entries(formData)) {
             await setProperty(dataUpdate[actionId], key, value);
         }
 
         // now set all the changes just made on the item.
-        // await item.update({ "data.actions": dataUpdate });
-        await item.setFlag("osric", "actions", dataUpdate);
+        await item.update({ "data.actions": dataUpdate });
 
         // render after the changes for possible dynamic options using handlebars 
         this.render();
@@ -101,8 +102,7 @@ export class ActionSheet extends FormApplication {
         // let otherdmg = duplicate(item.data.data.actions[actionId].otherdmg);
         // otherdmg = Object.values(otherdmg);
 
-        // let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
-        let actionBundle = item.getFlag("osric", "actions") || [];
+        let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
         actionBundle = Object.values(actionBundle);
 
 
@@ -133,8 +133,7 @@ export class ActionSheet extends FormApplication {
             // await item.update({ "data.actions": dataUpdate });
         }
 
-        await item.setFlag("osric", "actions", actionBundle);
-        // await item.update({ "data.actions": actionBundle });
+        await item.update({ "data.actions": actionBundle });
         this.render();
 
     }
@@ -182,27 +181,23 @@ export class ActionSheet extends FormApplication {
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
                 // let actionBundle = duplicate(getProperty(item, "data.data.actionEffects") || []);
-                // let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
-                let actionBundle = item.getFlag("osric", "actions") || [];
+                let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);
 
                 console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[newActionEffect.id]", actionBundle[newActionEffect.id]);
 
 
-                // await item.update({ "data.actions": actionBundle });
-                await item.setFlag("osric", "actions", actionBundle);
+                await item.update({ "data.actions": actionBundle });
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
                 this.render();
                 break
 
             case 'delete':
-                // let deleteBundle = duplicate(getProperty(item, "data.data.actions") || []);
-                let deleteBundle = item.getFlag("osric", "actions") || [];
+                let deleteBundle = duplicate(getProperty(item, "data.data.actions") || []);
                 deleteBundle[actionId].effectList.splice(effectId, 1);
-                // await item.update({ "data.actions": deleteBundle });
-                await item.setFlag("osric", "actions", deleteBundle);
+                await item.update({ "data.actions": deleteBundle });
                 this.render();
                 break
 

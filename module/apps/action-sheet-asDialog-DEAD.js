@@ -51,6 +51,12 @@ export class ActionSheet extends Dialog {
     });
   }
 
+  // getData() {
+  //   // console.log('action-sheet.js', "getData", "this", this);
+  //   // const formData = duplicate(this.item.data.data.actions[this.actionId]);
+  //   // return { action: formData };
+  // }
+
   _updateObject(event, formData) {
     console.log('action-sheet.js', "_updateObject", "event", event);
     console.log('action-sheet.js', "_updateObject", "formData", formData);

@@ -70,7 +70,6 @@
         },
 
         "spellInfo": {
-          "memorizations":[],
           "level": {
             "arcane":{
               "value":0,
@@ -222,7 +221,6 @@
       "description": ""
     },
     "itemDetails": {
-      "actions":[],
       "attributes": {
         "type": "",
         "subtype": "",
@@ -236,8 +234,7 @@
       "weight": {
         "value": 0
       },
-      "cost": "",
-      "actions": []
+      "cost": ""
     },
     "itemSound": {
       "soundEffect": ""
