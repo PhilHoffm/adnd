@@ -199,10 +199,15 @@ export class OSRICActorSheet extends ActorSheet {
       console.log(err);
       return false;
     }
-    // console.log("actor-sheet.js", "_onDropSpell", { data });
+    console.log("actor-sheet.js", "_onDropSpell", { data });
 
     //let item = game.items.get(data.id);
     const item = this.actor.getOwnedItem(data.id);
+
+    console.log("actor-sheet.js", "_onDropSpell", item);
+    console.log("actor-sheet.js", "_onDropSpell level 1", parseInt(level));
+    console.log("actor-sheet.js", "_onDropSpell level 2", item.data.data.level);
+    console.log("actor-sheet.js", "_onDropSpell type", item.data.data.type);
 
     if (item && parseInt(level) === item.data.data.level && `${item.data.data.type.toLowerCase()}Slots` === type) {
       let memSlots = this.actor.getFlag("osric", type) || [];
