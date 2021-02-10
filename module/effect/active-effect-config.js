@@ -32,20 +32,6 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
     async _updateObject(event, formData) {
         console.log('action-effect-config.js', "_updateObject", "event", event);
         console.log('action-effect-config.js', "_updateObject", "formData", formData);
-        // const actionId = this.options.actionId;
-        // const item = this.object;
-
-        // let dataUpdate = duplicate(item.data.data.actions);
-
-        // for (const [key, value] of Object.entries(formData)) {
-        //     setProperty(dataUpdate[actionId], key, value);
-        // }
-
-        // // now set all the changes just made on the item.
-        // await item.update({ "data.actions": dataUpdate });
-
-        // // render after the changes for possible dynamic options using handlebars 
-        // this.render();
     }
 
 

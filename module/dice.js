@@ -5,7 +5,8 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
     const saveType = dataset.checkType;
     const saveFormula = dataset.checkFormula;
     const actionId = dataset.actionId;
-    const action = sourceItem.data.data.actions[actionId];
+    const actionsBundle = sourceItem.getFlag("osric", "actions") || [];
+    const action = actionsBundle[actionId];
 
     console.log("dice.js", "rollCast", "dataset", { dataset, actionId, action });
 
