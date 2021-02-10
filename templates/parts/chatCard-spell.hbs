@@ -22,7 +22,7 @@
             {{!-- {{log "chatCard-spells.hbs action" action}} --}}
             {{#if (eq action.type 'cast')}}
             <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{index}}">
+                data-action-id="{{../index}}">
                 {{localize "OSRIC.chat.cast"}} TBD-CAST
             </button>
             {{/if}}
