@@ -10,8 +10,11 @@ export async function createActionIn(event, target, data) {
     console.log("utils.js", "createActionIn", "target", target);
     // console.log("utils.js", "createActionIn", "data", data);
 
-    let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
-    actionBundle = Object.values(actionBundle);
+    // let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
+
+    let actionBundle = target.getFlag("osric", "actions") || [];
+
+    // actionBundle = Object.values(actionBundle);
 
     console.log("utils.js", "createActionIn", "game.system.template.Item", game.system.template.Item);
 
@@ -38,7 +41,8 @@ export async function createActionIn(event, target, data) {
 
     actionBundle.push(action);
 
-    await target.update({ "data.actions": actionBundle });
+    await target.setFlag("osric", "actions", actionBundle);
+    // await target.update({ "data.actions": actionBundle });
 }
 
 export async function deleteActionIn(event, target) {
@@ -51,14 +55,17 @@ export async function deleteActionIn(event, target) {
     //const actionId = $(event.currentTarget).parents(".action").data("id");
     const actionId = dataset.id;
 
-    let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
-    actionBundle = Object.values(actionBundle);
+    let actionBundle = target.getFlag("osric", "actions") || [];
+    // let actionBundle = duplicate(getProperty(target, "data.data.actions") || []);
+    // actionBundle = Object.values(actionBundle);
     actionBundle.splice(actionId, 1);
-    await target.update({ "data.actions": actionBundle });
+    await target.setFlag("osric", "actions", actionBundle);
+    // await target.update({ "data.actions": actionBundle });
 }
 
 export function getActionIn(target, actionId) {
-    const actionBundle = getProperty(target, "data.data.actions");
+    // const actionBundle = getProperty(target, "data.data.actions");
+    const actionBundle = target.getFlag("osric", "actions") || [];
     console.log('utils.js', 'getActionIn', 'actionBundle', actionBundle);
     const action = actionBundle[actionId];
     return action;
