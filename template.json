@@ -234,7 +234,8 @@
       "weight": {
         "value": 0
       },
-      "cost": ""
+      "cost": "",
+      "actions": []
     },
     "itemSound": {
       "soundEffect": ""
