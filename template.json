@@ -70,7 +70,6 @@
         },
 
         "spellInfo": {
-          "memorization": [],
           "level": {
             "arcane":{
               "value":0,
@@ -235,8 +234,7 @@
       "weight": {
         "value": 0
       },
-      "cost": "",
-      "actions":[]
+      "cost": ""
     },
     "itemSound": {
       "soundEffect": ""
