@@ -245,7 +245,7 @@
             "self": "Self"
         },
         "successAction" : {
-            "half":"Half-Damage",
+            "halve":"Half-Damage",
             "remove":"Remove Target"
         }
     },

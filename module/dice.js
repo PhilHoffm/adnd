@@ -43,8 +43,21 @@ export async function rollCast(event, sourceActor, sourceItem) {
                 roll => {
                     //TODO add option flag to mark for half-damage/untarget if saved/etc??
                     if (roll.bSuccess) {
-                        //TODO add sound for success
                         console.log("dice.js", "rollCast", "SAVED!");
+
+                        //TODO add sound for success
+
+                        switch (action.successAction) {
+
+                            //TODO flag this target for half-damage from next attack?... or auto damage and 1/2?
+                            case "halve":
+                                break;
+
+                            //TODO remove this target from sourceActors target list
+                            case "remove":
+                                break;
+                        }
+
                     } else {
                         //TODO add sound for failure
                         console.log("dice.js", "rollCast", "FAILED SAVE!");

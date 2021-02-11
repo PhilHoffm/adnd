@@ -10,6 +10,9 @@
         <li class="actions-header flexrow">
             <div class="action-name">Name</div>
             <div class="action-type">Type</div>
+            {{#if (eq action.type 'cast')}}
+            <div class="action-success">Success Action</div>
+            {{/if}}
             {{#if (eq action.type 'damage')}}
             <div class="action-damagetype">Damage Type</div>
             {{/if}}
@@ -32,6 +35,17 @@
                 </select>
 
             </div>
+            {{#if (eq action.type 'cast')}}
+            <div class="action-targeting-success">
+                <select name="successAction">
+                    {{#select action.successAction}}
+                    {{#each config.successAction as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+            {{/if}}
             {{#if (eq action.type 'damage')}}
             <div class="action-damagetype">
                 <select name="damagetype">
@@ -93,6 +107,42 @@
             {{/includes}}
 
             {{#includes action.type "cast||castmelee||castrange"}}
+            {{!-- <ol class="action-save-header resource-title">
+                <li class="action-targeting-header">
+                    <div class="action-targeting-title">
+                        <h4>Targeting</h4>
+                    </div>
+                </li>
+            </ol>
+            <ol class="actions-list action-save">
+                <li class="actions-save flexrow">
+                    <div class="action-targeting-type">Target</div>
+                    <div class="action-targeting-success">Success Action</div>
+                </li>
+                <ol class="actions-save">
+                    <li class="action-save flexrow">
+                        <div class="action-targeting-type">
+                            <select name="targeting">
+                                {{#select action.targeting}}
+                                {{#each config.targeting as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        <div class="action-targeting-success">
+                            <select name="successAction">
+                                {{#select action.successAction}}
+                                {{#each config.successAction as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                    </li>
+                </ol>
+            </ol> --}}
+
             <ol class="action-save-header resource-title">
                 <li class="action-save-header">
                     <div class="action-save-title">
