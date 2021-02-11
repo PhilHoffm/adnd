@@ -15,6 +15,8 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
         if (action.saveCheck.formula) (sFormula = `${sFormula} + ${action.saveCheck.formula}`);
     }
 
+    //TODO add sound triggered using spell sound if configured
+
     if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
             const targetActor = token.actor;
@@ -30,12 +32,15 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
                 roll => {
                     //TODO add option flag to mark for half-damage/untarget if saved/etc??
                     if (roll.bSuccess) {
+                        //TODO add sound for success
                         console.log("dice.js", "rollCast", "SAVED!");
                     } else {
+                        //TODO add sound for failure
                         console.log("dice.js", "rollCast", "FAILED SAVE!");
                     }
                 });
         });
+
 
         //TODO mark spell/slot/whatever used here?
 

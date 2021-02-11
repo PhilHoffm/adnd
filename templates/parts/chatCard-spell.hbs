@@ -27,11 +27,15 @@
             </button>
             {{/if}}
 
-            {{#if (eq action.type 'save')}}
+            {{#if (eq action.type 'cast')}}
+            {{#if (eq action.saveCheck.type 'none')}}
+            {{!-- Do nothing --}}
+            {{else}}
             <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
                 data-action-id="{{index}}">
                 {{localize "OSRIC.chat.save"}} TBD-SAVE
             </button>
+            {{/if}}
             {{/if}}
 
             {{#if (eq action.type 'damage')}}
