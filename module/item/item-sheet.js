@@ -106,7 +106,7 @@ export class OSRICItemSheet extends ItemSheet {
   //   // }
   // }
 
-  
+
   //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
   /**
    * Capture ondrop event
@@ -293,44 +293,7 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
-  /**
-   * Manage skill property array
-   * 
-   * @param {*} event 
-   */
-  // async onManage_SkillProperties(event) {
-  //   const element = event.currentTarget;
-  //   const item = this.object;
-  //   const dataset = element.dataset;
-  //   const actionToPerform = dataset.action;
-  //   const index = dataset.index;
-
-  //   console.log("action-sheet.js", "onManage_SkillProperties", "item", item);
-
-  //   switch (actionToPerform) {
-  //     case "add":
-  //       if (item.data.data.features.property) {
-  //         let featureBundle = getProperty(item, "data.data.features");
-  //         let attributesBundle = getProperty(item, "data.data.attributes");
-  //         attributesBundle.properties.push(featureBundle.property);
-  //         featureBundle.property = "";
-  //         await item.update({ "data.features": featureBundle });
-  //         await item.update({ "data.attributes": attributesBundle });
-  //         // this.render();
-  //       }
-  //       break
-
-  //     case "remove":
-  //       let deleteBundle = getProperty(item, "data.data.attributes");
-  //       deleteBundle.properties.splice(index, 1);
-  //       await item.update({ "data.features": deleteBundle });
-  //       break
-
-  //     default:
-  //       break
-
-  //   }
-  // }
+  
   /**
    * manage create/remove of class ranks
    * 

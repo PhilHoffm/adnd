@@ -357,22 +357,26 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (actionToPerform) {
       // let memorizationSlots = this.actor.getFlag("osric", type) || [];
-      let memorizationSlots = this.getMemorizations(type);
+      let memorizationSlots = this.actor.getMemorizations(type);
       switch (actionToPerform) {
         case "create":
           memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-          break
+          break;
 
         case "clear":
           memorizationSlots[index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
-          break
+          break;
 
         case "remove":
           memorizationSlots.splice(index, 1);
-          break
+          break;
+
+        case "toggle":
+          memorizationSlots[index].cast = !memorizationSlots[index].cast;
+          break;
       }
       // await this.actor.setFlag("osric", type, memorizationSlots);
-      await this.setMemorizations(type, memorizationSlots);
+      await this.actor.setMemorizations(type, memorizationSlots);
     }
 
   }
