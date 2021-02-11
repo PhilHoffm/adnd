@@ -125,13 +125,13 @@ export class OSRICActor extends Actor {
 
       const slotType = 'arcaneSlots';
       const totalSlots = actorData.data.casting.slots.arcane[index];
-      const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
+      const totalMemSlots = this.getTotalMemslotsForLevel(slotType, index);
 
       // determine if we need to add/remove slots
       if (totalMemSlots < totalSlots) {
-        this.addMemslotForLevel(this, slotType, index);
+        this.addMemslotForLevel(slotType, index);
       } else if (totalMemSlots > totalSlots) {
-        this.removeMemslotForLevel(this, slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
+        this.removeMemslotForLevel(slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
       }
 
     });
@@ -149,13 +149,13 @@ export class OSRICActor extends Actor {
 
       const slotType = 'divineSlots';
       const totalSlots = actorData.data.casting.slots.divine[index];
-      const totalMemSlots = this.getTotalMemslotsForLevel(this, slotType, index);
+      const totalMemSlots = this.getTotalMemslotsForLevel(slotType, index);
 
       // determine if we need to add/remove slots
       if (totalMemSlots < totalSlots) {
-        this.addMemslotForLevel(this, slotType, index);
+        this.addMemslotForLevel(slotType, index);
       } else if (totalMemSlots > totalSlots) {
-        this.removeMemslotForLevel(this, slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
+        this.removeMemslotForLevel(slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
       }
 
     });
@@ -171,9 +171,10 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    * @param {Number} level 
    */
-  getTotalMemslotsForLevel(actor, type, level) {
+  getTotalMemslotsForLevel(type, level) {
     let count = 0;
-    let memSlots = actor.getFlag("osric", type) || [];
+    let memSlots = this.getMemorizations(type);
+    // let memSlots = actor.getFlag("osric", type) || [];
     memSlots.forEach((slot) => {
       if (slot.level == level) {
         count++;
@@ -188,11 +189,13 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    * @param {Number} level 
    */
-  async addMemslotForLevel(actorData, type, level) {
-    let memSlots = actorData.getFlag("osric", type) || [];
+  async addMemslotForLevel(type, level) {
+    //let memSlots = actorData.getFlag("osric", type) || [];
+    let memSlots = this.getMemorizations(type);
     memSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
     memSlots.sort((a, b) => (a.level > b.level) ? 1 : -1);
-    await actorData.setFlag("osric", type, memSlots);
+    //await actorData.setFlag("osric", type, memSlots);
+    await this.setMemorizations(type, memSlots);
   }
   /**
    * Remove first mem slot of "type" and "level"
@@ -201,8 +204,9 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    * @param {Number} level 
    */
-  async removeMemslotForLevel(actorData, type, level, howMany) {
-    let memSlots = actorData.getFlag("osric", type) || [];
+  async removeMemslotForLevel(type, level, howMany) {
+    let memSlots = this.getMemorizations(type);
+    // let memSlots = actorData.getFlag("osric", type) || [];
     let deleted = 0;
     if (memSlots.length) {
       memSlots.forEach((slot, index) => {
@@ -213,20 +217,56 @@ export class OSRICActor extends Actor {
         }
       });
     }
-    await actorData.setFlag("osric", type, memSlots);
+    // await actorData.setFlag("osric", type, memSlots);
+    await this.setMemorizations(type, memSlots);
   }
 
 
-  async memslotToggleUse(bValue, slotIndex, slotType) {
-    let memorizationSlots = this.getFlag("osric", slotType) || [];
+  /**
+   * 
+   * @param {Number} slotIndex 
+   * @param {String} slotType arcaneSlots or divineSlots
+   * @param {Boolean} bValue  Set true or false
+   */
+  async memslotToggleUse(slotType, slotIndex, bValue) {
+    let memorizationSlots = this.getMemorizations(slotType);
     memorizationSlots[slotIndex].cast = bValue;
-    await this.setFlag("osric", slotType, memorizationSlots);
+    this.setMemorizations(slotType, memorizationSlots);
   }
 
-  isMemslotUsed(slotIndex, slotType) {
-    let memorizationSlots = this.getFlag("osric", slotType) || [];
+  /**
+   * 
+   * @param {String} slotType  arcaneSlots or divineSlots
+   * @param {Number} slotIndex 
+   * 
+   */
+  isMemslotUsed(slotType, slotIndex) {
+    // let memorizationSlots = this.getFlag("osric", slotType) || [];
+    let memorizationSlots = this.getMemorizations(slotType);
     return (memorizationSlots[slotIndex].cast);
   }
+
+  /**
+   * 
+   * Set the memorization data for type
+   * 
+   * @param {String} slotType arcaneSlots or divineSlots
+   * @param {Object} data Array of data objects 
+   */
+  async setMemorizations(slotType, data = {}) {
+    await this.setFlag("osric", slotType, data);
+  }
+
+  /**
+   * Get the memorizations array for "arcane" or "divine"
+   * 
+   * @param {String} type 
+   */
+  getMemorizations(slotType) {
+    const memSlots = this.getFlag("osric", slotType) || [];
+    return memSlots;
+  }
+
 
   /**
    * 
@@ -235,7 +275,7 @@ export class OSRICActor extends Actor {
   _prepareMods(data) {
     // console.log("actor.js", "_prepareMods", "data", data)
 
-    // so we can use '{min(10,@level.arcane)}d6' or + @mods.attack.melee
+    // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
     // add data.level.{divine|arcane|highest}
     // add data.mods.attack.{melee|range|thrown}

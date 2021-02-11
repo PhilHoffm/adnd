@@ -205,7 +205,8 @@ export class OSRICActorSheet extends ActorSheet {
     const item = this.actor.getOwnedItem(data.id);
 
     if (item && parseInt(level) === item.data.data.level && `${item.data.data.type.toLowerCase()}Slots` === type) {
-      let memSlots = this.actor.getFlag("osric", type) || [];
+      // let memSlots = this.actor.getFlag("osric", type) || [];
+      let memSlots = this.getMemorizations(type);
       memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item.id });
       await this.actor.setFlag("osric", type, memSlots);
     } else {
@@ -355,7 +356,8 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "memorizationControl", "index", index);
 
     if (actionToPerform) {
-      let memorizationSlots = this.actor.getFlag("osric", type) || [];
+      // let memorizationSlots = this.actor.getFlag("osric", type) || [];
+      let memorizationSlots = this.getMemorizations(type);
       switch (actionToPerform) {
         case "create":
           memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
@@ -369,7 +371,8 @@ export class OSRICActorSheet extends ActorSheet {
           memorizationSlots.splice(index, 1);
           break
       }
-      await this.actor.setFlag("osric", type, memorizationSlots);
+      // await this.actor.setFlag("osric", type, memorizationSlots);
+      await this.setMemorizations(type, memorizationSlots);
     }
 
   }

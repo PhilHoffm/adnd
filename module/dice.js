@@ -16,7 +16,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
     let sFormula = "d20";
 
-    if (sourceActor.isMemslotUsed(slotIndex, slotType)) {
+    if (sourceActor.isMemslotUsed(slotType, slotIndex)) {
         //TODO mention the spell slot is already used.
         console.log("dice.js", "rollCast", "spell slot used already!");
     }
@@ -58,7 +58,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
     }
 
     //TODO mark spell/slot/whatever used here?
-    sourceActor.memslotToggleUse(true, slotIndex, slotType)
+    sourceActor.memslotToggleUse(slotType, slotIndex, true);
 }
 
 /**
