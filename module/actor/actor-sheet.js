@@ -298,8 +298,23 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _itemChatRoll(event) {
     const itemID = event.currentTarget.closest(".item").dataset.id;
+    const slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index;
+    const slotType = event.currentTarget.closest(".memorization-slot").dataset.type;
+    const slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level;
+    let data = undefined;
+    console.log("actor-sheet.js", "_itemChatRoll", "event", event);
+    console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { slotIndex, slotType, slotLevel });
+
+    if (slotType) {
+      data = {
+        slotIndex: slotIndex,
+        slotType: slotType,
+        slotLevel: slotLevel
+      }
+    }
+
     const item = this.actor.getOwnedItem(itemID);
-    item._chatRoll();
+    item._chatRoll(data);
   }
 
   /**

@@ -1,14 +1,25 @@
-export async function rollCast(dataset, sourceActor, sourceItem) {
+export async function rollCast(event, sourceActor, sourceItem) {
     console.log("dice.js", "rollCast");
-    const aTargets = game.user.targets;         // these are "targeted"
+    const element = event.currentTarget;
+    const dataset = element.dataset;
 
+    const slotIndex = event.currentTarget.closest(".card-buttons").dataset.index;
+    const slotType = event.currentTarget.closest(".card-buttons").dataset.type;
     const actionId = dataset.actionId;
     const action = sourceItem.data.data.actions[actionId];
+
+    const aTargets = game.user.targets;         // these are "targeted"
+
     const bSaveCheck = action.saveCheck.type !== 'none';
 
-    console.log("dice.js", "rollCast", "dataset", { dataset, actionId, action });
+    console.log("dice.js", "rollCast", "dataset", { event, actionId, action, slotIndex, slotType });
 
     let sFormula = "d20";
+
+    if (sourceActor.isMemslotUsed(slotIndex, slotType)) {
+        //TODO mention the spell slot is already used.
+        console.log("dice.js", "rollCast", "spell slot used already!");
+    }
 
     const saveType = action.saveCheck.type;
     if (bSaveCheck) {
@@ -42,13 +53,12 @@ export async function rollCast(dataset, sourceActor, sourceItem) {
         });
 
 
-        //TODO mark spell/slot/whatever used here?
-
     } else {
         // we really need a target to cast on...
     }
 
-
+    //TODO mark spell/slot/whatever used here?
+    sourceActor.memslotToggleUse(true, slotIndex, slotType)
 }
 
 /**

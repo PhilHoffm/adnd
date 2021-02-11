@@ -10,7 +10,10 @@
         <div class="spell-description">
             {{{item.data.description}}}
         </div>
-        <div class="card-buttons">
+        <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
+            {{!-- {{log "chatCard-spells.hbs slotType" slotType}}
+            {{log "chatCard-spells.hbs slotIndex" slotIndex}}
+            {{log "chatCard-spells.hbs slotLevel" slotLevel}} --}}
             {{!-- <button data-action="cast-roll" data-actor-id={{owner}} data-item-id="{{item._id}}">
                 {{localize "OSRIC.chat.cast"}}
             </button> --}}

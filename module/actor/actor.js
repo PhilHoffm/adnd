@@ -217,6 +217,17 @@ export class OSRICActor extends Actor {
   }
 
 
+  async memslotToggleUse(bValue, slotIndex, slotType) {
+    let memorizationSlots = this.getFlag("osric", slotType) || [];
+    memorizationSlots[slotIndex].cast = bValue;
+    await this.setFlag("osric", slotType, memorizationSlots);
+  }
+
+  isMemslotUsed(slotIndex, slotType) {
+    let memorizationSlots = this.getFlag("osric", slotType) || [];
+    return (memorizationSlots[slotIndex].cast);
+  }
+
   /**
    * 
    * @param {ActorData} data 

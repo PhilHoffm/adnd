@@ -44,7 +44,7 @@ export class OSRICItem extends Item {
     //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
   }
 
-  async _chatRoll() {
+  async _chatRoll(data = {}) {
     let chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker()
@@ -58,7 +58,8 @@ export class OSRICItem extends Item {
       ...this.data,
       item: this.data,
       actor: this.actor,
-      owner: this.actor.id
+      owner: this.actor.id,
+      ...data
     };
 
     chatData.content = await renderTemplate(this.chatTemplate[this.type], cardData);
@@ -103,7 +104,7 @@ export class OSRICItem extends Item {
         break;
 
       case "cast-roll":
-        dice.rollCast(dataset, actor, item);
+        dice.rollCast(event, actor, item);
         break;
 
       default:
