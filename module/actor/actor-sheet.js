@@ -206,7 +206,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (item && parseInt(level) === item.data.data.level && `${item.data.data.type.toLowerCase()}Slots` === type) {
       // let memSlots = this.actor.getFlag("osric", type) || [];
-      let memSlots = this.getMemorizations(type);
+      let memSlots = this.actor.getMemorizations(type);
       memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item.id });
       await this.actor.setFlag("osric", type, memSlots);
     } else {
@@ -299,9 +299,12 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _itemChatRoll(event) {
     const itemID = event.currentTarget.closest(".item").dataset.id;
-    const slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index;
-    const slotType = event.currentTarget.closest(".memorization-slot").dataset.type;
-    const slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level;
+    let slotIndex, slotType, slotLevel = undefined;
+    if (event.currentTarget.closest(".memorization-slot")) {
+      slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index || undefined;
+      slotType = event.currentTarget.closest(".memorization-slot").dataset.type || undefined;
+      slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
+    }
     let data = undefined;
     console.log("actor-sheet.js", "_itemChatRoll", "event", event);
     console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { slotIndex, slotType, slotLevel });

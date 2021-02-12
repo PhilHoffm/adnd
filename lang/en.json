@@ -245,6 +245,7 @@
             "self": "Self"
         },
         "successAction" : {
+            "none": "Nothing",
             "halve":"Half-Damage",
             "remove":"Remove Target"
         }

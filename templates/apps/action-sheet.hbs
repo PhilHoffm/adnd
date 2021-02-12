@@ -12,6 +12,7 @@
             <div class="action-type">Type</div>
             {{#if (eq action.type 'cast')}}
             <div class="action-success">Success Action</div>
+            <div class="action-speed">Speed</div>
             {{/if}}
             {{#if (eq action.type 'damage')}}
             <div class="action-damagetype">Damage Type</div>
@@ -44,6 +45,9 @@
                     {{/each}}
                     {{/select}}
                 </select>
+            </div>
+            <div class="action-speed">
+                <input name="modifier" type="text" value="{{action.speed}}" data-dtype="Number" />
             </div>
             {{/if}}
             {{#if (eq action.type 'damage')}}
@@ -106,7 +110,7 @@
             </ol>
             {{/includes}}
 
-            {{#includes action.type "cast||castmelee||castrange"}}
+            {{#includes action.type "cast||castmelee||castrange||melee||range"}}
             {{!-- <ol class="action-save-header resource-title">
                 <li class="action-targeting-header">
                     <div class="action-targeting-title">

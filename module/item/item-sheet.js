@@ -65,11 +65,14 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
+    //TODO replace individual commands with the _onManage_action()
     // action-sheet (contained on items/actors)
     html.find(".action-create").click(event => utils.createActionIn(event, this.item));
     html.find('.action-delete').click(event => utils.deleteActionIn(event, this.item));
     // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
     html.find('.action-edit').click(utils._onActionEdit.bind(this));
+
+    html.find('.action-controls').click(this._onManage_action.bind(this));
 
     // class-sheet
     html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
@@ -293,7 +296,7 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
-  
+
   /**
    * manage create/remove of class ranks
    * 
@@ -469,5 +472,54 @@ export class OSRICItemSheet extends ItemSheet {
   //   li.slideUp(200, () => this.render(false));
   // }
 
+  _getActions() {
+    let actionBundle = duplicate(getProperty(this.item, "data.data.actions") || []);
+    return Object.values(actionBundle);
+  }
 
+  async _setActions(actionBundle) {
+    await this.item.update({ "data.actions": actionBundle });
+  }
+
+  async _onManage_action(event) {
+    console.log("item-sheet.js", "_onManage_action");
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const li = element.closest("li");
+    const index = li.dataset.id;
+
+    let actionBundle = await this._getActions();
+    console.log("item-sheet.js", "_onManage_action", { item, dataset, actionToPerform, index, actionBundle });
+
+
+
+    console.log("item-sheet.js", "_onManage_action", "actionBundle[index - 1]", typeof actionBundle[index - 1]);
+    console.log("item-sheet.js", "_onManage_action", "actionBundle[index + 1]", typeof actionBundle[index + 1]);
+
+    switch (actionToPerform) {
+      case "moveup":
+        if (index > 0) {
+          actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
+        }
+        break;
+
+      case "movedown":
+        if (index < actionBundle.length - 1) {
+          actionBundle.splice(index + 1, 0, actionBundle.splice(index, 1)[0]);
+        }
+        break;
+
+      case "edit":
+        break;
+
+      case "delete":
+        break;
+    }
+
+    await this._setActions(actionBundle)
+  }
 }

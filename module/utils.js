@@ -36,6 +36,9 @@ export async function createActionIn(event, target, data) {
     }
     delete action.templates;
 
+    // console.log("utils.js", "createActionIn", "actionBundle", actionBundle);
+
+    action.order = actionBundle.length + 1;
     actionBundle.push(action);
 
     await target.update({ "data.actions": actionBundle });
