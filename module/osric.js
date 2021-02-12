@@ -301,7 +301,8 @@ async function nextRound() {
   //TODO check for systemsetting that doesn't want to re-roll each round?
   let combat = game.combat;
   const combatantIds = combat.combatants.reduce((arr, c) => {
-    arr.push(c._id);
+    // filter just NPCs?
+    if (!c.actor.hasPlayerOwner) arr.push(c._id);
     return arr;
   }, []);
   await combat.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
