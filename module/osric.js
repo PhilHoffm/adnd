@@ -120,6 +120,13 @@ Hooks.once('init', async function () {
     return options.inverse(this);
   });
 
+  Handlebars.registerHelper('sum', function () {
+      return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
+  });
+
+  // Handlebars.registerHelper('length', function (aList) {
+  //     return (aList.length || 0);
+  // });
   /**
    * Does the object contains ALL of these list of objects
    * 

@@ -1,7 +1,6 @@
 import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
-import * as utils from "../utils.js";
-// import { ActionSheet } from "../apps/action-sheet-asDialog.js";
+// import * as utils from "../utils.js";
 import { ActionSheet } from "../apps/action-sheet.js";
 
 /**
@@ -67,10 +66,10 @@ export class OSRICItemSheet extends ItemSheet {
 
     //TODO replace individual commands with the _onManage_action()
     // action-sheet (contained on items/actors)
-    html.find(".action-create").click(event => utils.createActionIn(event, this.item));
-    html.find('.action-delete').click(event => utils.deleteActionIn(event, this.item));
-    // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
-    html.find('.action-edit').click(utils._onActionEdit.bind(this));
+    // html.find(".action-create").click(event => utils.createActionIn(event, this.item));
+    // html.find('.action-delete').click(event => utils.deleteActionIn(event, this.item));
+    // // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
+    // html.find('.action-edit').click(utils._onActionEdit.bind(this));
 
     html.find('.action-controls').click(this._onManage_action.bind(this));
 
@@ -493,14 +492,32 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li.dataset.id;
 
     let actionBundle = await this._getActions();
-    console.log("item-sheet.js", "_onManage_action", { item, dataset, actionToPerform, index, actionBundle });
 
-
-
-    console.log("item-sheet.js", "_onManage_action", "actionBundle[index - 1]", typeof actionBundle[index - 1]);
-    console.log("item-sheet.js", "_onManage_action", "actionBundle[index + 1]", typeof actionBundle[index + 1]);
+    // console.log("item-sheet.js", "_onManage_action", { item, dataset, actionToPerform, index, actionBundle });
 
     switch (actionToPerform) {
+      case "create":
+        let action = duplicate(game.system.template.Item['action']);
+        if (action.templates instanceof Array) {
+          action.templates.forEach((t) => {
+            action = mergeObject(action, game.system.template.Item.templates[t]);
+          });
+        }
+
+        // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
+        action = mergeObject(action, game.system.template.Item['saveCheck']);
+        action = mergeObject(action, game.system.template.Item['abilityCheck']);
+        if (!action._id) {
+          action._id = randomID(16);
+        }
+        if (!action.id) {
+          action.id = action._id;
+        }
+        delete action.templates;
+
+        actionBundle.push(action);
+        break;
+
       case "moveup":
         if (index > 0) {
           actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
@@ -514,12 +531,16 @@ export class OSRICItemSheet extends ItemSheet {
         break;
 
       case "edit":
+        new ActionSheet(this.item, { actionId: index }).render(true);
         break;
 
       case "delete":
+        actionBundle.splice(index, 1);
         break;
     }
 
-    await this._setActions(actionBundle)
+    if (actionToPerform !== 'edit') {
+      await this._setActions(actionBundle);
+    }
   }
 }

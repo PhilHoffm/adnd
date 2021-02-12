@@ -14,15 +14,20 @@
             <td>{{action.mod}}</td>
             <td>{{action.formula}}</td>
             <td style="text-align:right">
-                <div class="item-controls">
-                    <li class="item flexrow item-header" data-id="{{index}}">
+                <div class="action-control">
+                    <li class="flexrow item-header" data-id="{{index}}">
+                        {{#if (eq index 0)}}
+                        {{else}}
                         <a class="item-control action-controls action-moveup hidden" title="Move up in order"
-                            data-action="moveup" data-id="{{index}}"><i class="fas fa-arrow-up"></i></a>
+                            data-action="moveup"><i class="fas fa-arrow-up"></i></a>
+                        {{/if}}
+                        {{#if (eq ../actions.length (sum index 1) )}}
+                        {{else}}
                         <a class="item-control action-controls action-movedown hidden" title="Move down in order"
-                            data-action="movedown" data-id="{{index}}"><i class="fas fa-arrow-down"></i></a>
-                        <a class="item-control action-edit hidden" title="Edit Item" data-action="edit"
-                            data-id="{{index}}"><i class="fas fa-edit"></i></a>
-                        <a class="item-control action-delete hidden" data-id="{{index}}" data-action="delete"
+                            data-action="movedown"><i class="fas fa-arrow-down"></i></a>
+                        {{/if}}
+                        <a class="item-control action-controls action-edit hidden" title="Edit Item" data-action="edit"><i class="fas fa-edit"></i></a>
+                        <a class="item-control action-controls action-delete hidden" data-action="delete"
                             title="Delete Item"><i class="fas fa-trash"></i></a>
 
                     </li>
