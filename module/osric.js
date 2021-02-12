@@ -39,10 +39,7 @@ Hooks.once('init', async function () {
 
   CONFIG.OSRIC = OSRIC;
 
-  /**
-   * Set an initiative formula for the system
-   * @type {String}
-   */
+  Combat.prototype._sortCombatants = sortCombatants;
   CONFIG.Combat.initiative = {
     formula: "1d10",
     decimals: 2
@@ -121,7 +118,7 @@ Hooks.once('init', async function () {
   });
 
   Handlebars.registerHelper('sum', function () {
-      return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
+    return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
   });
 
   // Handlebars.registerHelper('length', function (aList) {
@@ -259,6 +256,16 @@ Hooks.once("ready", async function () {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
   Hooks.on("hotbarDrop", (bar, data, slot) => createOSRICMacro(data, slot));
 });
+
+/**
+ * Sort initiative lowest to highest
+ * 
+ * @param {Token} a 
+ * @param {Token} b 
+ */
+function sortCombatants(a, b) {
+  return ((a.initiative > b.initiative) ? 1 : -1);
+}
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */
