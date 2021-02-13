@@ -10,7 +10,6 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
-// import { ActionSheet } from "./apps/action-sheet-asDialog.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
@@ -265,7 +264,7 @@ Hooks.once("ready", async function () {
  * 
  */
 Hooks.on("preUpdateCombat", (combat, data) => {
-  console.log("osric.js", "Hook: preUpdateCombat", { combat, data });
+  // console.log("osric.js", "Hook: preUpdateCombat", { combat, data });
   combat.combatants.forEach(entry => {
     const token = canvas.tokens.get(entry.tokenId);
     // console.log("osric.js", "Hook: preUpdateCombat", { token });
