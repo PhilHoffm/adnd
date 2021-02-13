@@ -48,7 +48,7 @@ OSRIC.targeting = {
 };
 OSRIC.successAction = {
     "none": "OSRIC.successAction.none",
-    "half": "OSRIC.successAction.halve",
+    "halve": "OSRIC.successAction.halve",
     "remove": "OSRIC.successAction.remove"
 };
 OSRIC.resources = {

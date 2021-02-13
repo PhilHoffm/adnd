@@ -261,6 +261,20 @@ Hooks.once("ready", async function () {
 });
 
 /**
+ * Hook to reset any saveCache flags on new turn (clear them)
+ * 
+ */
+Hooks.on("preUpdateCombat", (combat, data) => {
+  console.log("osric.js", "Hook: preUpdateCombat", { combat, data });
+  combat.combatants.forEach(entry => {
+    const token = canvas.tokens.get(entry.tokenId);
+    // console.log("osric.js", "Hook: preUpdateCombat", { token });
+    token.unsetFlag("osric", "saveCache");
+  });
+});
+
+
+/**
  * Sort initiative lowest to highest
  * 
  * @param {Token} a 
@@ -442,7 +456,7 @@ function _postNPCTokenCreate(token) {
       "data.attributes.hp.min": 0
     };
 
-    token.actor.update(updates);
+    token.actor.B(updates);
     //TODO set name with #NUMBER that is unique
   }
 }

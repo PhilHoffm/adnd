@@ -15,6 +15,9 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
     if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
+            const test = token.getFlag("osric", "saveCache");
+            console.log("dice.js", "processSave", "test", { test });
+
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
 
@@ -28,7 +31,8 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                 roll => {
                     //TODO add option flag to mark for half-damage/untarget if saved/etc??
                     if (roll.bSuccess) {
-                        console.log("dice.js", "processSave", "SAVED!");
+                        console.log("dice.js", "processSave", "SAVED1!", { token });
+                        console.log("dice.js", "processSave", "SAVED2!", action.successAction);
 
                         //TODO add sound for success
 
@@ -36,13 +40,13 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             //TODO flag this target for half-damage from next attack?... or auto damage and 1/2?
                             case "halve":
+                                token.setFlag("osric", "saveCache", { save: 'halve', source: sourceActor.id })
                                 break;
 
                             //TODO remove this target from sourceActors target list
                             case "remove":
-                                console.log("dice.js", "processSave", "REMOVE TARGET!1", game.user.targets);
-                                console.log("dice.js", "processSave", "REMOVE TARGET!2", token);
                                 game.user.targets.delete(token);
+                                game.user.updateTokenTargets([]);
                                 break;
                         }
 
@@ -56,6 +60,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
     } else {
         // we really need a target to cast on...
+        ui.notifications.error(`A target is required to force a save check.`);
     }
 }
 
