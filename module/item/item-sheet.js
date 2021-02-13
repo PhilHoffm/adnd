@@ -392,7 +392,7 @@ export class OSRICItemSheet extends ItemSheet {
     const li = element.closest("li");
     const index = li.dataset.id;
 
-    return action._onManage_action(this.item, index, actionToPerform);
+    return action.onManage_action(this.item, index, actionToPerform);
   }
 
 }

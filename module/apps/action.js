@@ -1,28 +1,54 @@
-import { ActionSheet } from "../apps/action-sheet.js";
 /**
- * Get the actions for this object
+ * 
+ * Action Management
+ * 
+ * Actions are objects on Item or Actors that are a
+ * flexible system used to cast/melee/range/damage/heal/effects
+ * 
  * 
  */
-function _getActions(object) {
-    console.log("action.js", "_getActions", { object });
+import { ActionSheet } from "../apps/action-sheet.js";
+
+/**
+ * Get the .actions objects on this object and return them
+ * 
+ * @param {Object} object 
+ */
+function getActions(object) {
+    console.log("action.js", "getActions", { object });
     let actionBundle = duplicate(getProperty(object, "data.data.actions") || []);
     return Object.values(actionBundle);
 }
 
-export async function _setActions(object, actionBundle) {
-    console.log("action.js", "_setActions", { object, actionBundle });
+/**
+ * 
+ * Set the .actions objects to new value using actionBundle as source on object
+ * 
+ * @param {Object} object 
+ * @param {Object} actionBundle 
+ */
+export async function setActions(object, actionBundle) {
+    console.log("action.js", "setActions", { object, actionBundle });
     return await object.update({ "data.actions": actionBundle });
 }
 
-export async function _onManage_action(object, index, actionToPerform) {
-    console.log("action.js", "_onManage_action", { object, index, actionToPerform });
+/**
+ * 
+ * Manage action entries for Item or Actor 
+ * 
+ * @param {Object} object Item or Actor
+ * @param {Number} index  The index number of the action to manipulate 
+ * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
+ */
+export async function onManage_action(object, index, actionToPerform) {
+    console.log("action.js", "onManage_action", { object, index, actionToPerform });
 
     if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
     } else {
-        let actionBundle = _getActions(object);
+        let actionBundle = getActions(object);
 
-        // console.log("item-sheet.js", "_onManage_action", { item, dataset, actionToPerform, index, actionBundle });
+        // console.log("item-sheet.js", "onManage_action", { item, dataset, actionToPerform, index, actionBundle });
 
         switch (actionToPerform) {
             case "create":
@@ -68,6 +94,6 @@ export async function _onManage_action(object, index, actionToPerform) {
                 break;
         }
 
-        return await _setActions(object, actionBundle);
+        return await setActions(object, actionBundle);
     }
 }

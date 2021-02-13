@@ -401,7 +401,7 @@ export class OSRICActorSheet extends ActorSheet {
     const li = element.closest("li");
     const index = li.dataset.id;
 
-    return action._onManage_action(this.actor, index, actionToPerform);
+    return action.onManage_action(this.actor, index, actionToPerform);
   }
 
   /**
