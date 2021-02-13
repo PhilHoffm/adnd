@@ -140,40 +140,38 @@ export class OSRICActorSheet extends ActorSheet {
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
 
-    // Drag events for macros.
-    if (this.actor.owner) {
-      let handler = ev => this._onDragStart(ev);
-      // Find all items on the character sheet.
-      html.find('li.item').each((i, li) => {
-        // Ignore for the header row.
-        if (li.classList.contains("item-header")) return;
-        // Add draggable attribute and dragstart listener.
-        li.setAttribute("draggable", true);
-        li.addEventListener("dragstart", handler, false);
-      });
-    }
+    // Item Dragging
+    let handler = ev => this._onDragItemStart(ev);
+    html.find('li.item').each((i, li) => {
+      li.setAttribute("draggable", true);
+      li.addEventListener("dragstart", handler, false);
+    });
 
   }
 
   /* -------------------------------------------- */
 
   /**
-   * When drag starts, capture the ID and send it.
+   * When an item is dragged we populate data for the transfer
    * 
    * @param {*} event 
    */
-  _onDragStart(event) {
-    // Get the Compendium pack
+  _onDragItemStart(event) {
+    // let itemId = event.currentTarget.getAttribute("data-item-id");
     const element = event.currentTarget;
     const li = element.closest("li");
     const itemId = li.dataset.id;
     const type = li.dataset.type;
-    // Set the transfer data
+
+    const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
     event.dataTransfer.setData("text/plain", JSON.stringify({
-      type: type,
-      id: itemId
+      type: "Item",
+      actorId: this.actor._id,
+      data: item,
+      root: event.currentTarget.getAttribute("root")
     }));
   }
+
 
   /**
    * Capture when owned spell that is dropped on memorization slot
@@ -185,15 +183,18 @@ export class OSRICActorSheet extends ActorSheet {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
+    // console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
 
     const type = dataset.type;
     const level = dataset.level;
     const index = dataset.index;
 
+    // console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
+
     let data;
     try {
       data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+      // console.log("actor-sheet.js", "_onDropSpell", { data });
       if (data.type !== "Item") return;
     }
     catch (err) {
@@ -203,21 +204,18 @@ export class OSRICActorSheet extends ActorSheet {
     }
     // console.log("actor-sheet.js", "_onDropSpell", { data });
 
-    //let item = game.items.get(data.id);
-    const item = this.actor.getOwnedItem(data.id);
+    const item = data.data;
+    // console.log("actor-sheet.js", "_onDropSpell", { item });
 
-    if (item && parseInt(level) === item.data.data.level && `${item.data.data.type.toLowerCase()}Slots` === type) {
-      // let memSlots = this.actor.getFlag("osric", type) || [];
+    if (item && parseInt(level) === item.data.level && `${item.data.type.toLowerCase()}Slots` === type) {
       let memSlots = this.actor.getMemorizations(type);
-      memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item.id });
+      memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item._id });
       await this.actor.setFlag("osric", type, memSlots);
     } else {
-      console.log("actor-sheet.js", "_onDropSpell", "item", item);
-      console.log("actor-sheet.js", "_onDropSpell", "level", level);
-      console.log("actor-sheet.js", "_onDropSpell", "level", parseInt(level));
-      console.log("actor-sheet.js", "_onDropSpell", "type", type);
+      console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
     }
   }
+
   /**
    * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
    * @param {Event} event   The originating click event
