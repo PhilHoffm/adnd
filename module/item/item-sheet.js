@@ -1,7 +1,7 @@
 import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 // import * as utils from "../utils.js";
-import { ActionSheet } from "../apps/action-sheet.js";
+import * as action from "../apps/action.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -96,20 +96,8 @@ export class OSRICItemSheet extends ItemSheet {
   }
 
 
-  // // drop item on item to manage containers/spells/memorization/powers/actions in items?
-  // async addAction(data) {
-  //   let actions = this.getFlag("osric", "actions") || [];
-  //   actions.push(data);
-  //   await this.setFlag("osric", "actions", actions);
-
-  //   // DEBUG OUTPUT
-  //   // for (let action of this.data.flags.osric.actions) {
-  //   //   console.log(`${action.name}: ${action.data.damage} damage with ${action.data.reach} reach`);
-  //   // }
-  // }
-
-
   //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
+
   /**
    * Capture ondrop event
    * 
@@ -225,7 +213,7 @@ export class OSRICItemSheet extends ItemSheet {
     const actionToPerform = dataset.action;
     const index = dataset.index;
 
-    console.log("action-sheet.js", "onManage_ItemProperties", "item", item);
+    console.log("item-sheet.js", "onManage_ItemProperties", "item", item);
 
     switch (actionToPerform) {
       case "add":
@@ -368,7 +356,6 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
-
   // async dialogActionSheet(event) {
   //   event.preventDefault();
   //   const actionId = event.currentTarget.dataset.id;
@@ -394,153 +381,18 @@ export class OSRICItemSheet extends ItemSheet {
   //   }
   // }
 
-
-  // /**
-  //  * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
-  //  * @param {Event} event   The originating click event
-  //  * @private
-  //  */
-  // _onItemCreate(event) {
-  //   event.preventDefault();
-  //   console.log("item------<this<<<<", this.item)
-  //   const header = event.currentTarget;
-  //   // Get the type of item to create.
-  //   const type = header.dataset.type;
-  //   // Grab any data associated with this control.
-  //   const data = duplicate(header.dataset);
-  //   // Initialize a default name.
-  //   const name = `New ${type.capitalize()}`;
-  //   //const bNPC = (this.actor.data.type === 'npc');
-
-  //   //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
-  //   // Prepare the item object.
-  //   const itemData = {
-  //     name: name,
-  //     type: type,
-  //     data: data
-  //   };
-  //   // Remove the type from the dataset since it's in the itemData.type prop.
-  //   delete itemData.data["type"];
-
-  //   // Finally, create the item!
-  //   // if (bNPC) {
-  //   //   return this.actor.createOwnedItem(itemData, {});
-  //   // } else {
-  //   //   return this.actor.createOwnedItem(itemData);
-  //   // }
-  //   return this.item.createOwned(itemData);
-  // }
-
-
-  // /**
-  //  * Confirm a click to delete item
-  //  * @param {Event} event 
-  //  */
-  // _confirmItemDelete(event) {
-
-  //   console.log("actor-sheet.js", "_confirmItemDelete");
-
-  //   let d = new Dialog({
-  //     title: game.i18n.localize('OSRIC.confirm'),
-  //     content: game.i18n.localize('OSRIC.areyousure'),
-  //     buttons: {
-  //       yes: {
-  //         icon: '<i class="fas fa-check"></i>',
-  //         label: game.i18n.localize('OSRIC.yes'),
-  //         callback: () => this._onItemDelete(event)
-  //       },
-  //       cancel: {
-  //         icon: '<i class="fas fa-times"></i>',
-  //         label: game.i18n.localize('OSRIC.cancel'),
-  //       }
-  //     },
-  //     default: "cancel",
-  //     //render: html => console.log("Register interactivity in the rendered dialog"),
-  //     //close: html => console.log("This always is logged no matter which option is chosen")
-  //   });
-  //   d.render(true);
-  // }
-
-  // /**
-  //  * Handle deleting of items
-  //  * @param {Event} event 
-  //  */
-  // _onItemDelete(event) {
-  //   const li = $(event.currentTarget).parents(".item");
-  //   this.actor.deleteOwnedItem(li.data("id"));
-  //   li.slideUp(200, () => this.render(false));
-  // }
-
-  _getActions() {
-    let actionBundle = duplicate(getProperty(this.item, "data.data.actions") || []);
-    return Object.values(actionBundle);
-  }
-
-  async _setActions(actionBundle) {
-    await this.item.update({ "data.actions": actionBundle });
-  }
-
   async _onManage_action(event) {
     console.log("item-sheet.js", "_onManage_action");
 
     event.preventDefault();
     const element = event.currentTarget;
-    const item = this.object;
+    // const item = this.object;
     const dataset = element.dataset;
     const actionToPerform = dataset.action;
     const li = element.closest("li");
     const index = li.dataset.id;
 
-    let actionBundle = await this._getActions();
-
-    // console.log("item-sheet.js", "_onManage_action", { item, dataset, actionToPerform, index, actionBundle });
-
-    switch (actionToPerform) {
-      case "create":
-        let action = duplicate(game.system.template.Item['action']);
-        if (action.templates instanceof Array) {
-          action.templates.forEach((t) => {
-            action = mergeObject(action, game.system.template.Item.templates[t]);
-          });
-        }
-
-        // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-        action = mergeObject(action, game.system.template.Item['saveCheck']);
-        action = mergeObject(action, game.system.template.Item['abilityCheck']);
-        if (!action._id) {
-          action._id = randomID(16);
-        }
-        if (!action.id) {
-          action.id = action._id;
-        }
-        delete action.templates;
-
-        actionBundle.push(action);
-        break;
-
-      case "moveup":
-        if (index > 0) {
-          actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
-        }
-        break;
-
-      case "movedown":
-        if (index < actionBundle.length - 1) {
-          actionBundle.splice(index + 1, 0, actionBundle.splice(index, 1)[0]);
-        }
-        break;
-
-      case "edit":
-        new ActionSheet(this.item, { actionId: index }).render(true);
-        break;
-
-      case "delete":
-        actionBundle.splice(index, 1);
-        break;
-    }
-
-    if (actionToPerform !== 'edit') {
-      await this._setActions(actionBundle);
-    }
+    return action._onManage_action(this.item, index, actionToPerform);
   }
+
 }

@@ -2,6 +2,7 @@ import { OSRIC } from '../config.js';
 import * as dice from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import * as action from "../apps/action.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -135,7 +136,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
 
-      // html.find('.action-edit').click(utils._onActionEdit.bind(this));
+      html.find('.action-controls').click(this._onManage_action.bind(this));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
@@ -384,6 +385,24 @@ export class OSRICActorSheet extends ActorSheet {
 
   }
 
+  /**
+   * This manages the events tied to action edit/add/remove/etc
+   * 
+   * @param {*} event 
+   */
+  async _onManage_action(event) {
+    console.log("actor-sheet.js", "_onManage_action");
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    // const item = this.object;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const li = element.closest("li");
+    const index = li.dataset.id;
+
+    return action._onManage_action(this.actor, index, actionToPerform);
+  }
 
   /**
    * 

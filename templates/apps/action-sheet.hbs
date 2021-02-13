@@ -78,7 +78,6 @@
             <ol class="actions-list">
                 <li class="actions-header flexrow">
                     <div class="action-ability">Ability</div>
-                    <div class="action-modifier">Modifier</div>
                     <div class="action-properties">Properties</div>
                     <div class="action-formula">Formula</div>
                 </li>
@@ -93,10 +92,6 @@
                                 {{/each}}
                                 {{/select}}
                             </select>
-                        </div>
-                        <div class="action-modifier">
-                            <input size="4" name="modifier" type="text" value="{{action.modifier}}"
-                                data-dtype="Number" />
                         </div>
                         <div class="action-properties">
                             <input size="4" name="properties" type="text" value="{{action.properties}}" />
@@ -215,7 +210,6 @@
             <ol class="actions-list action-save">
                 <li class="actions-save flexrow">
                     <div class="action-save-type">Type</div>
-                    <div class="action-save-modifier">Modifier</div>
                     <div class="action-save-formula">Formula</div>
                 </li>
 
@@ -229,10 +223,6 @@
                                 {{/each}}
                                 {{/select}}
                             </select>
-                        </div>
-                        <div class="action-save-modifier">
-                            <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
-                                data-dtype="Number" />
                         </div>
                         <div class="action-save-formula">
                             <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
@@ -254,7 +244,6 @@
             <ol class="actions-list action-check">
                 <li class="actions-check flexrow">
                     <div class="action-check-type">Type</div>
-                    <div class="action-check-modifier">Modifier</div>
                     <div class="action-check-formula">Formula</div>
                 </li>
 
@@ -268,10 +257,6 @@
                                 {{/each}}
                                 {{/select}}
                             </select>
-                        </div>
-                        <div class="action-check-modifier">
-                            <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
-                                data-dtype="Number" />
                         </div>
                         <div class="action-check-formula">
                             <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />

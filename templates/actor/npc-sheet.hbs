@@ -51,8 +51,7 @@
           <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
         </th>
         <td>
-          <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}" data-dtype="Number"
-            />
+          <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}" data-dtype="Number" />
         </td>
 
       </tr>
@@ -165,8 +164,8 @@
     </table>
 
 
-
     {{!-- Main --}}
+    <br>
     <table style="">
       <td style="width:79%;align-content:left;vertical-align: top;">
         <div class="ability-block">
@@ -180,6 +179,19 @@
         </div>
       </td>
     </table>
+
+    {{!-- Actions --}}
+    <br>
+    <div class="actions">
+      <li class="item flexrow item-header">
+        <span align="center" class="item-name">Actions</span>
+        <div class="item-controls">
+          <a class="item-control action-controls action-create" data-action="create"><i class="fas fa-plus"></i></a>
+        </div>
+      </li>
+      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions }}
+    </div>
+
 
     {{!-- Owned Items Tab --}}
     <div class="gear-block">
@@ -196,7 +208,6 @@
       {{> "systems/osric/templates/parts/memorization-block.hbs"}}
     </div>
 
-
     <table>
       <caption>{{ localize "OSRIC.npcdescription" }}</caption>
       <tr>
@@ -204,7 +215,7 @@
           <label class="resource-label">{{ localize "OSRIC.numberAppearing" }}</label>
         </th>
         <td>
-          <input type="text" name="numberAppearing" value="{{data.numberAppearing}}"/>
+          <input type="text" name="numberAppearing" value="{{data.numberAppearing}}" />
         </td>
       </tr>
       <tr>
