@@ -111,6 +111,63 @@
             {{/includes}}
 
             {{#includes action.type "cast||castmelee||castrange||melee||range"}}
+
+            <ol class="action-resource-header flexrow resource-title">
+                <li class="action-resource-header">
+                    <div class="action-resource-title">
+                        <h4>Resource Consumed</h4>
+                    </div>
+                </li>
+            </ol>
+            <ol class="actions-list">
+                <li class="actions-header flexrow">
+                    <div class="action-resource-type">Type</div>
+                    {{#if (eq action.resource.type 'item')}}
+                    <div class="action-resource-item">Item</div>
+                    {{else}}
+                    {{#if (eq action.resource.type 'none')}}
+                    {{else}}
+                    <div class="action-resource-value">Count</div>
+                    <div class="action-resource-max">Max</div>
+                    {{/if}}
+                    {{/if}}
+                </li>
+                <ol class="actions-list">
+                    <li class="actions-list-data flexrow">
+                        <div class="action-resource-type">
+                            <select name="resource.type">
+                                {{#select action.resource.type}}
+                                {{#each config.resources as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                                {{/select}}
+                            </select>
+                        </div>
+                        {{#if (eq action.resource.type 'item')}}
+                        <div class="action-resource-item">
+                            TBD
+                            {{!-- <input size="4" name="resource.itemId" type="text"
+                                value="{{action.resource.itemId}}" /> --}}
+                        </div>
+                        {{else}}
+                        {{#if (eq action.resource.type 'none')}}
+                        {{else}}
+                        <div class="action-resource-value">
+                            <input size="4" name="resource.value" type="text" value="{{action.resource.value}}"
+                                data-dtype="Number" />
+                        </div>
+                        <div class="action-resource-max">
+                            <input size="4" name="resource.max" type="text" value="{{action.resource.max}}" />
+                        </div>
+                        {{/if}}
+                        {{/if}}
+
+                    </li>
+                </ol>
+
+            </ol>
+
+
             {{!-- <ol class="action-save-header resource-title">
                 <li class="action-targeting-header">
                     <div class="action-targeting-title">

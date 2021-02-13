@@ -50,6 +50,7 @@ Hooks.once('init', async function () {
   // Define custom Entity classes
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
+
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
 
@@ -279,11 +280,11 @@ function sortCombatants(a, b) {
 }
 
 /**
- * @override to force rolling initiative each round
+ * @override to force rolling initiative each round in combat.*
  * 
  */
 async function nextRound() {
-  console.log("osric.js", "nextRound");
+  console.log("osric.js", "nextRound", this);
   let turn = 0;
   if (this.settings.skipDefeated) {
     turn = this.turns.findIndex(t => {
@@ -299,17 +300,39 @@ async function nextRound() {
   advanceTime += CONFIG.time.roundTime;
 
   //TODO check for systemsetting that doesn't want to re-roll each round?
-  let combat = game.combat;
-  const combatantIds = combat.combatants.reduce((arr, c) => {
+  const combatantIds = this.combatants.reduce((arr, c) => {
     // filter just NPCs?
-    if (!c.actor.hasPlayerOwner) arr.push(c._id);
+    if (!c.actor.hasPlayerOwner) {
+      arr.push(c._id);
+    } else {
+      //TODO reset PC initiative to 0?
+      // setDefeatedStatus(c);
+      // c.initiative = 0;
+    }
     return arr;
   }, []);
-  await combat.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
+
+  await this.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
   // end reroll section
 
   return this.update({ round: this.round + 1, turn: turn }, { advanceTime });
 }
+
+// /**
+//  * Toggle the defeated status of a token
+//  * 
+//  * @param {*} c 
+//  */
+// async function setDefeatedStatus(c, bStatus = false) {
+//   await game.combat.updateCombatant({ _id: c._id, defeated: bStatus });
+//   const token = canvas.tokens.get(c.tokenId);
+//   if (!token) return;
+
+//   // Push the defeated status to the token
+//   let status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
+//   let effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
+//   await token.toggleEffect(effect, { overlay: true, active: bStatus });
+// }
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */

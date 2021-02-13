@@ -248,6 +248,14 @@
             "none": "Nothing",
             "halve":"Half-Damage",
             "remove":"Remove Target"
+        },
+        "resources": {
+            "none":"No Resource",
+            "charged":"Charged",
+            "daily":"Daily",
+            "weekly":"Weekly",
+            "monthly":"Monthly",
+            "item":"Item in Inventory"
         }
     },
     

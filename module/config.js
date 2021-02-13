@@ -51,6 +51,14 @@ OSRIC.successAction = {
     "half": "OSRIC.successAction.halve",
     "remove": "OSRIC.successAction.remove"
 };
+OSRIC.resources = {
+    "none": "OSRIC.resources.none",
+    "charged": "OSRIC.resources.charged",
+    "daily": "OSRIC.resources.daily",
+    "weekly": "OSRIC.resources.weekly",
+    "monthly": "OSRIC.resources.monthly",
+    "item": "OSRIC.resources.item"
+};
 
 OSRIC.saveTypes = {
     "spell": "OSRIC.saveTypes.spell",

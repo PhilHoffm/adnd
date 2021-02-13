@@ -53,6 +53,8 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "getData data.entity", data.entity);
     data.effects = prepareActiveEffectCategories(this.entity.effects);
 
+    console.log("actor-sheet.js", "getData", "this", this)
+
     return data;
   }
 

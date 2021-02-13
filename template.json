@@ -439,9 +439,19 @@
     "formula": "",
     "otherdmg": [],
     "effectList":[],
-
     "speed": 0,
     "damagetype": "slashing",
+    
+    "resource": {
+      "type":"",
+      "itemId":"",
+      "count": {
+        "mine":0,
+        "max":1,
+        "value":1
+      }
+    },
+
     "properties":[]
   }
 

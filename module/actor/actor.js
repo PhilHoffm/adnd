@@ -6,8 +6,6 @@ import * as effectManager from "../effects.js";
  */
 export class OSRICActor extends Actor {
 
-
-
   /**
    * Augment the basic actor data with additional dynamic data.
    */
@@ -39,7 +37,7 @@ export class OSRICActor extends Actor {
     const data = actorData.data;
     const isPC = (actorData.type === "character");
 
-    // console.log("actor.js", "prepareDerivedData", "this", this)
+    console.log("actor.js", "prepareDerivedData======", "this", this)
     // console.log("actor.js", "prepareDerivedData", "actorData", actorData)
     // console.log("actor-sheet.js", "prepareDerivedData", "data", data)
 
@@ -67,6 +65,10 @@ export class OSRICActor extends Actor {
       this._prepareCharacterItems(actorData);
     }
 
+    // const test = game.combats;
+    // console.log("actor.js", "prepareDerivedData======", "test", test)
+    // set the defeated status indicator if hp below min
+    // this.setDefeatedStatus(this.data.data.attributes.hp.value <= this.data.data.attributes.hp.min);
   }
 
 
@@ -644,6 +646,33 @@ export class OSRICActor extends Actor {
           break;
       }
     }
+
   }
+
+  /**
+   * Toggle the defeated status of a token
+   * 
+   * @param {*} c 
+   */
+  // async setDefeatedStatus(bStatus = true) {
+  //   console.log("", "setDefeatedStatus", "game", game)
+  //   try {
+  //     await game.combat.updateCombatant({ _id: this._id, defeated: bStatus });
+  //     const token = canvas.tokens.get(this.tokenId);
+  //     console.log("", "setDefeatedStatus", "TRY1", token)
+  //     console.log("", "setDefeatedStatus", "TRY2", this)
+  //     if (!token) return;
+
+  //     // Push the defeated status to the token
+  //     let status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
+  //     let effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
+  //     await token.toggleEffect(effect, { overlay: true, active: bStatus });
+
+  //   } catch (error) {
+  //     // do nothing..
+  //     console.log("", "setDefeatedStatus", "failed game", game)
+  //   }
+
+  // }
 
 }

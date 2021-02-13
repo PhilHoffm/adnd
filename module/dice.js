@@ -1,31 +1,16 @@
-export async function rollCast(event, sourceActor, sourceItem) {
-    console.log("dice.js", "rollCast");
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    const slotIndex = event.currentTarget.closest(".card-buttons").dataset.index;
-    const slotType = event.currentTarget.closest(".card-buttons").dataset.type;
-    const actionId = dataset.actionId;
-    const action = sourceItem.data.data.actions[actionId];
-
+/**
+ * 
+ * This process save checks from spell/actions issued from chat cards.
+ * 
+ * @param {*} sourceActor 
+ * @param {*} sourceItem 
+ * @param {*} action 
+ * @param {*} sFormula 
+ */
+async function processSave(sourceActor, sourceItem, action, sFormula) {
     const aTargets = game.user.targets;         // these are "targeted"
-
-    const bSaveCheck = action.saveCheck.type !== 'none';
-
-    console.log("dice.js", "rollCast", "dataset", { event, actionId, action, slotIndex, slotType });
-
-    let sFormula = "d20";
-
-    if (sourceActor.isMemslotUsed(slotType, slotIndex)) {
-        //TODO mention the spell slot is already used.
-        console.log("dice.js", "rollCast", "spell slot used already!");
-    }
-
     const saveType = action.saveCheck.type;
-    if (bSaveCheck) {
-        if (action.saveCheck.formula) (sFormula = `${sFormula} + ${action.saveCheck.formula}`);
-    }
-
+    const bSaveCheck = saveType !== 'none';
     //TODO add sound triggered using spell sound if configured
 
     if (aTargets.size > 0 && bSaveCheck) {
@@ -43,7 +28,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
                 roll => {
                     //TODO add option flag to mark for half-damage/untarget if saved/etc??
                     if (roll.bSuccess) {
-                        console.log("dice.js", "rollCast", "SAVED!");
+                        console.log("dice.js", "processSave", "SAVED!");
 
                         //TODO add sound for success
 
@@ -55,12 +40,15 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
                             //TODO remove this target from sourceActors target list
                             case "remove":
+                                console.log("dice.js", "processSave", "REMOVE TARGET!1", game.user.targets);
+                                console.log("dice.js", "processSave", "REMOVE TARGET!2", token);
+                                game.user.targets.delete(token);
                                 break;
                         }
 
                     } else {
                         //TODO add sound for failure
-                        console.log("dice.js", "rollCast", "FAILED SAVE!");
+                        console.log("dice.js", "processSave", "FAILED SAVE!");
                     }
                 });
         });
@@ -69,6 +57,62 @@ export async function rollCast(event, sourceActor, sourceItem) {
     } else {
         // we really need a target to cast on...
     }
+}
+
+/**
+ * This is triggered when someone clicks the "SAVE" button in a chat card.
+ * 
+ * @param {*} event 
+ * @param {*} sourceActor 
+ * @param {*} sourceItem 
+ */
+export async function rollCastSave(event, sourceActor, sourceItem) {
+    console.log("dice.js", "rollCast");
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionId = dataset.actionId;
+    const action = sourceItem.data.data.actions[actionId];
+    console.log("dice.js", "rollCastSave", "dataset", { event, actionId, action, slotIndex, slotType });
+    let sFormula = `d20 + ${action.saveCheck.formula}`;
+
+    processSave(sourceActor, sourceItem, action, sFormula);
+}
+
+
+/**
+ * 
+ * This is run when the "cast" option in a chat card is pressed
+ * 
+ * @param {*} event 
+ * @param {*} sourceActor 
+ * @param {*} sourceItem 
+ */
+export async function rollCast(event, sourceActor, sourceItem) {
+    console.log("dice.js", "rollCast");
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    const slotIndex = event.currentTarget.closest(".card-buttons").dataset.index;
+    const slotType = event.currentTarget.closest(".card-buttons").dataset.type;
+    const actionId = dataset.actionId;
+    const action = sourceItem.data.data.actions[actionId];
+    const bSaveCheck = action.saveCheck.type !== 'none';
+
+    console.log("dice.js", "rollCast", "dataset", { event, actionId, action, slotIndex, slotType });
+
+    let sFormula = "d20";
+
+    if (sourceActor.isMemslotUsed(slotType, slotIndex)) {
+        //TODO mention the spell slot is already used.
+        console.log("dice.js", "rollCast", "spell slot used already!");
+    }
+
+    //TODO add sound triggered using spell sound if configured
+    if (bSaveCheck) {
+        processSave(sourceActor, sourceItem, action, `${sFormula} + ${action.saveCheck.formula}`);
+    }
+
+    //TODO processCheck here?
 
     //TODO mark spell/slot/whatever used here?
     sourceActor.memslotToggleUse(slotType, slotIndex, true);
