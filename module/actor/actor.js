@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as effectManager from "../effects.js";
+import * as action from "../apps/action.js";
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
@@ -56,6 +57,8 @@ export class OSRICActor extends Actor {
 
     // @resists, @immunities, @vulnerabilities
     this._prepareResists(actorData);
+
+    action.buildActionGroups(this, this.data.data.actionList = {});
 
     // Prepare items.
     if (isPC) {

@@ -70,6 +70,8 @@ export async function onManage_action(object, index, actionToPerform) {
                 }
                 delete action.templates;
 
+                action.name = "New";
+
                 actionBundle.push(action);
                 break;
 
@@ -96,4 +98,35 @@ export async function onManage_action(object, index, actionToPerform) {
 
         return await setActions(object, actionBundle);
     }
+}
+
+/**
+ * 
+ * //TODO finish this?
+ * 
+ * I'd like to be able to use something like this and have the actions
+ * in groups that are by name. So I can then reference them by the group when
+ * pulling them into dice/chatCards.
+ * 
+ * Right now this requires a lot of "index" reorganizing. test out using object/key instead?
+ * 
+ * @param {*} object 
+ * @param {*} data 
+ */
+export function buildActionGroups(object, data) {
+    console.log("action.js", "buildActionGroups", { object });
+    if (object.data.data.actions) {
+        let groupList = new Array();
+        object.data.data.actions.forEach((action) => {
+            if (!groupList.includes(action.name)) {
+                groupList.push(action.name)
+            }
+        });
+
+        groupList.forEach((actionName) => {
+            data[actionName] = object.data.data.actions.filter((action) => { return action.name === actionName })
+        });
+    }
+
+    return data;
 }

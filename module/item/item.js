@@ -30,9 +30,7 @@ export class OSRICItem extends Item {
     //   let otherdmg = duplicate(data.damage.otherdmg);
     //   otherdmg = Object.values(otherdmg);
     // }
-
   }
-
 
   /**
    * Chat message helpers 

@@ -192,7 +192,7 @@
             <a class="item-control action-controls action-create" data-action="create"><i class="fas fa-plus"></i></a>
           </div>
         </li>
-        {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions }}
+        {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=actor.data.actionList }}
       </div>
 
       {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner
