@@ -1,0 +1,61 @@
+<div class="sheet-card" style="background: rgb(240, 239, 209);">
+    {{log "chatCard-spell.hbs THIS-->" this}}
+    {{log "chatCard-spell.hbs actions-->" actions}}
+
+    <div class="action-card item">
+        <div class="action-name">
+            {{actionGroup}}
+        </div>
+
+        {{#each actions as |action index|}}
+        {{#if (eq action.type 'cast')}}
+        <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.cast"}} TBD-CAST
+        </button>
+        {{/if}}
+
+        {{#if (eq action.type 'cast')}}
+        {{#if (eq action.saveCheck.type 'none')}}
+        {{!-- Do nothing --}}
+        {{else}}
+        <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.save"}} TBD-SAVE
+        </button>
+        {{/if}}
+        {{/if}}
+
+        {{#if (eq action.type 'damage')}}
+        <button data-action="action-damage-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.damage"}} TBD-DAMAGE
+        </button>
+        {{/if}}
+
+        {{#if (eq action.type 'heal')}}
+        <button data-action="action-heal-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.heal"}} TBD-HEAL
+        </button>
+        {{/if}}
+
+        {{#if (eq action.type 'effect')}}
+        <button data-action="effect-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.effect"}} TBD-EFFECT
+        </button>
+        {{/if}}
+
+        {{#if (eq action.type 'check')}}
+        <button data-action="check-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+            data-action-id="{{index}}">
+            {{localize "OSRIC.chat.check"}} TBD-CHECK
+        </button>
+        {{/if}}
+
+        {{/each}}
+
+    </div>
+</div>
+</div>

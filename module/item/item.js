@@ -10,6 +10,7 @@ export class OSRICItem extends Item {
     "skill": "systems/osric/templates/parts/chatCard-skill.hbs",
     "weapon": "systems/osric/templates/parts/chatCard-weapon.hbs",
     "spell": "systems/osric/templates/parts/chatCard-spell.hbs",
+    "action": "systems/osric/templates/parts/chatCard-action.hbs",
     "power": "systems/osric/templates/parts/chatCard-power.hbs"
   }
 

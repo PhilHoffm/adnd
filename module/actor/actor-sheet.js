@@ -125,6 +125,8 @@ export class OSRICActorSheet extends ActorSheet {
       // Roll handlers, click handlers, etc. would go here.
       html.find('.chatCard-roll').click(this._itemChatRoll.bind(this));
 
+      html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
+
       //html.find('.rollable .skill').click(dice.rollSave.bind(this));
       //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
       //html.find('.rollable').click(this._onRoll.bind(this));
@@ -292,6 +294,24 @@ export class OSRICActorSheet extends ActorSheet {
     li.slideUp(200, () => this.render(false));
   }
 
+
+  async _actionChatRoll(event) {
+    console.log("actor-sheet.js", "_actionChatRoll", "event", event);
+    const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
+    console.log("actor-sheet.js", "_actionChatRoll", "actionGroup", actionGroup);
+    console.log("actor-sheet.js", "_actionChatRoll", "this", this);
+    console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
+
+    let data = undefined;
+    if (actionGroup) {
+      data = {
+        actionGroup: actionGroup,
+        type: 'action'
+      }
+    }
+
+    this.actor._chatRoll(data);
+  }
 
   /**
    * Handle clickable rolls.

@@ -32,6 +32,13 @@ export async function setActions(object, actionBundle) {
     return await object.update({ "data.actions": actionBundle });
 }
 
+function reIndexActions(actionBundle) {
+    let index = 0;
+    actionBundle.forEach((action) => {
+        action.index = index;
+        index++;
+    });
+}
 /**
  * 
  * Manage action entries for Item or Actor 
@@ -72,18 +79,22 @@ export async function onManage_action(object, index, actionToPerform) {
 
                 action.name = "New";
 
+                action.index = actionBundle.length;
+
                 actionBundle.push(action);
                 break;
 
             case "moveup":
                 if (index > 0) {
                     actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
+                    reIndexActions(actionBundle);
                 }
                 break;
 
             case "movedown":
                 if (index < actionBundle.length - 1) {
                     actionBundle.splice(index + 1, 0, actionBundle.splice(index, 1)[0]);
+                    reIndexActions(actionBundle);
                 }
                 break;
 
@@ -93,6 +104,7 @@ export async function onManage_action(object, index, actionToPerform) {
 
             case "delete":
                 actionBundle.splice(index, 1);
+                reIndexActions(actionBundle);
                 break;
         }
 

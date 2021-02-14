@@ -7,6 +7,10 @@ import * as action from "../apps/action.js";
  */
 export class OSRICActor extends Actor {
 
+  chatTemplate = {
+    "action": "systems/osric/templates/parts/chatCard-action.hbs"
+  }
+
   /**
    * Augment the basic actor data with additional dynamic data.
    */
@@ -650,6 +654,83 @@ export class OSRICActor extends Actor {
       }
     }
 
+  }
+
+
+  /**
+     * Chat message helpers 
+     * 
+     * @param {*} html 
+     */
+  static chatListeners(html) {
+    html.on('click', '.card-buttons button', this.chatAction.bind(this));
+    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
+  }
+
+  async _chatRoll(data = {}) {
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker()
+    };
+
+    console.log("actor.js", "_chatRoll", " this", this)
+    console.log("actor.js", "_chatRoll", " this.data", this.data)
+    // console.log("actor.js", "_chatRoll", " this.actor", this.actor)
+    console.log("actor.js", "_chatRoll", " data", data)
+
+    let cardData = {
+      ...this.data,
+      actions: this.data.data.actionList[data.actionGroup],
+      actor: this,
+      owner: this.id,
+      ...data
+    };
+
+    chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
+
+    //TODO check this for correctness later
+    chatData.roll = true;
+    return ChatMessage.create(chatData);
+  }
+
+
+  /**
+     * 
+     * @param {*} event 
+     */
+  static chatAction(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    console.log("actor.js", "chatAction", "element", element);
+    console.log("actor.js", "chatAction", "dataset", dataset);
+
+    // console.log("actor.js", "chatAction", "dataset.actorId", dataset.actorId);
+    // console.log("actor.js", "chatAction", "dataset.itemId", dataset.itemId);
+
+    let actor = this;
+    console.log("actor.js", "chatAction", "actor", actor)
+
+
+    console.log("actor.js", "chatAction", "ACTION:", dataset.action);
+    switch (dataset.action) {
+
+      case "attack-roll":
+        // dice.rollAttack(dataset, actor, item);
+        break;
+
+      case "healthchange-roll":
+        // dice.rollDamage(dataset, actor, item);
+        break;
+
+      case "cast-roll":
+        // dice.rollCast(event, actor, item);
+        break;
+
+      default:
+        break;
+    }
   }
 
   /**
