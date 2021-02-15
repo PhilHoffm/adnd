@@ -189,7 +189,11 @@
           <a class="item-control action-controls action-create" data-action="create"><i class="fas fa-plus"></i></a>
         </div>
       </li>
-      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=actor.actionList }}
+      {{log "npc-sheet.hbs THIS" this}}
+      {{log "npc-sheet.hbs actor" actor}}
+      {{log "npc-sheet.hbs data" data}}
+
+      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=data.actionList }}
     </div>
 
 

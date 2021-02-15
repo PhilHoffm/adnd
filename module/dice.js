@@ -76,8 +76,15 @@ export async function rollCastSave(event, sourceActor, sourceItem) {
     const element = event.currentTarget;
     const dataset = element.dataset;
     const actionId = dataset.actionId;
-    const action = sourceItem.data.data.actions[actionId];
-    console.log("dice.js", "rollCastSave", "dataset", { event, actionId, action, slotIndex, slotType });
+    const closest = event.currentTarget.closest(".card-buttons");
+    const bCastSpell = !closest.classList.contains("chatCard-action");
+    let action;
+    if (bCastSpell) {
+        action = action = sourceItem.data.data.actions[actionId];
+    } else {
+        action = sourceActor.data.data.actions[actionId];
+    }
+    console.log("dice.js", "rollCastSave", "dataset", { event, actionId, action });
     let sFormula = `d20 + ${action.saveCheck.formula}`;
 
     processSave(sourceActor, sourceItem, action, sFormula);
@@ -97,19 +104,34 @@ export async function rollCast(event, sourceActor, sourceItem) {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    const slotIndex = event.currentTarget.closest(".card-buttons").dataset.index;
-    const slotType = event.currentTarget.closest(".card-buttons").dataset.type;
     const actionId = dataset.actionId;
-    const action = sourceItem.data.data.actions[actionId];
+
+    const closest = event.currentTarget.closest(".card-buttons");
+    const bCastSpell = !closest.classList.contains("chatCard-action");
+
+
+    let slotIndex, slotType, action;
+    if (bCastSpell) {
+        slotIndex = closest.dataset.index;
+        slotType = closest.dataset.type;
+        action = sourceItem.data.data.actions[actionId];
+    } else {
+        action = sourceActor.data.data.actions[actionId];
+    }
+
+    // console.log("dice.js", "rollCast", "dataset", { event, dataset, actionId, action, slotIndex, slotType });
+
     const bSaveCheck = action.saveCheck.type !== 'none';
 
-    console.log("dice.js", "rollCast", "dataset", { event, actionId, action, slotIndex, slotType });
+    // console.log("dice.js", "rollCast", "dataset", { slotType });
 
     let sFormula = "d20";
 
-    if (sourceActor.isMemslotUsed(slotType, slotIndex)) {
+    if (bCastSpell && sourceActor.isMemslotUsed(slotType, slotIndex)) {
         //TODO mention the spell slot is already used.
         console.log("dice.js", "rollCast", "spell slot used already!");
+        ui.notifications.error(`${sourceItem.name} has no more uses left.`);
+        return;
     }
 
     //TODO add sound triggered using spell sound if configured
@@ -120,7 +142,10 @@ export async function rollCast(event, sourceActor, sourceItem) {
     //TODO processCheck here?
 
     //TODO mark spell/slot/whatever used here?
-    sourceActor.memslotToggleUse(slotType, slotIndex, true);
+    if (bCastSpell) {
+        sourceActor.memslotToggleUse(slotType, slotIndex, true);
+    }
+
 }
 
 /**

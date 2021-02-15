@@ -123,6 +123,7 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
 
       // Roll handlers, click handlers, etc. would go here.
+      html.find('.spellCard-roll').click(this._itemChatRoll.bind(this));
       html.find('.chatCard-roll').click(this._itemChatRoll.bind(this));
 
       html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
@@ -298,9 +299,9 @@ export class OSRICActorSheet extends ActorSheet {
   async _actionChatRoll(event) {
     console.log("actor-sheet.js", "_actionChatRoll", "event", event);
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    console.log("actor-sheet.js", "_actionChatRoll", "actionGroup", actionGroup);
-    console.log("actor-sheet.js", "_actionChatRoll", "this", this);
-    console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
+    // console.log("actor-sheet.js", "_actionChatRoll", "actionGroup", actionGroup);
+    // console.log("actor-sheet.js", "_actionChatRoll", "this", this);
+    // console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
 
     let data = undefined;
     if (actionGroup) {

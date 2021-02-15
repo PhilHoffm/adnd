@@ -34,15 +34,10 @@ export class OSRICItem extends Item {
   }
 
   /**
-   * Chat message helpers 
+   * Send data from chat click roll to a chatCard template
    * 
-   * @param {*} html 
+   * @param {*} data 
    */
-  static chatListeners(html) {
-    html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
-  }
-
   async _chatRoll(data = {}) {
     let chatData = {
       user: game.user._id,
@@ -58,6 +53,7 @@ export class OSRICItem extends Item {
       item: this.data,
       actor: this.actor,
       owner: this.actor.id,
+      actions: this.data.data.actions,
       ...data
     };
 
@@ -66,6 +62,16 @@ export class OSRICItem extends Item {
     //TODO check this for correctness later
     chatData.roll = true;
     return ChatMessage.create(chatData);
+  }
+
+  /**
+ * Chat message helpers 
+ * 
+ * @param {*} html 
+ */
+  static chatListeners(html) {
+    html.on('click', '.card-buttons button', this.chatAction.bind(this));
+    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
   }
 
   /**
@@ -104,6 +110,10 @@ export class OSRICItem extends Item {
 
       case "cast-roll":
         dice.rollCast(event, actor, item);
+        break;
+
+      case "save-roll":
+        dice.rollCastSave(event, actor, item)
         break;
 
       default:

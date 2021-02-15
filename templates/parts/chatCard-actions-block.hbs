@@ -1,0 +1,60 @@
+{{#each actions as |action index|}}
+{{!-- {{log "chatCard-spells.hbs action" action}} --}}
+<div class="actionChat-list">
+    {{#if (eq action.type 'cast')}}
+    {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
+    <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type
+        'none')}}{{else}} (versus {{capfirst action.saveCheck.type}}){{/if}}
+    </button>
+    {{/if}}
+
+    {{#if (eq action.type 'cast')}}
+    {{#if (eq action.saveCheck.type 'none')}}
+    {{!-- Do nothing --}}
+    {{else}}
+    <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.save"}} versus {{capfirst action.saveCheck.type}}
+    </button>
+    {{/if}}
+    {{/if}}
+
+    {{#includes action.type 'melee||range'}}
+    <button data-action="action-attack-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.attack"}} TBD-ATTACK
+    </button>
+    {{/includes}}
+
+    {{#if (eq action.type 'damage')}}
+    <button data-action="action-damage-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.damage"}} TBD-DAMAGE
+    </button>
+    {{/if}}
+
+    {{#if (eq action.type 'heal')}}
+    <button data-action="action-heal-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.heal"}} TBD-HEAL
+    </button>
+    {{/if}}
+
+    {{#if (eq action.type 'effect')}}
+    <button data-action="effect-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.effect"}} TBD-EFFECT
+    </button>
+    {{/if}}
+
+    {{#if (eq action.type 'check')}}
+    <button data-action="check-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}">
+        {{localize "OSRIC.chat.check"}} TBD-CHECK
+    </button>
+    {{/if}}
+
+    {{/each}}
+</div>

@@ -406,7 +406,8 @@ async function preloadHandlebarsTemplates() {
     "systems/osric/templates/parts/memorization-block.hbs",
     "systems/osric/templates/parts/active-effects.hbs",
     "systems/osric/templates/parts/classlist-block.hbs",
-    "systems/osric/templates/parts/actions-block.hbs"
+    "systems/osric/templates/parts/actions-block.hbs",
+    "systems/osric/templates/parts/chatCard-actions-block.hbs"
   ];
 
   return loadTemplates(templatePaths);
@@ -458,4 +459,6 @@ function _postNPCTokenCreate(token) {
     token.actor.B(updates);
     //TODO set name with #NUMBER that is unique
   }
+
+
 }

@@ -657,15 +657,15 @@ export class OSRICActor extends Actor {
   }
 
 
-  /**
-     * Chat message helpers 
-     * 
-     * @param {*} html 
-     */
-  static chatListeners(html) {
-    html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
-  }
+  // /**
+  //    * Chat message helpers 
+  //    * 
+  //    * @param {*} html 
+  //    */
+  // static chatListeners(html) {
+  //   html.on('click', '.card-buttons button', this.chatAction.bind(this));
+  //   //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
+  // }
 
   async _chatRoll(data = {}) {
     let chatData = {
@@ -680,9 +680,9 @@ export class OSRICActor extends Actor {
 
     let cardData = {
       ...this.data,
-      actions: this.data.data.actionList[data.actionGroup],
       actor: this,
       owner: this.id,
+      actions: this.data.data.actionList[data.actionGroup],
       ...data
     };
 
@@ -693,45 +693,6 @@ export class OSRICActor extends Actor {
     return ChatMessage.create(chatData);
   }
 
-
-  /**
-     * 
-     * @param {*} event 
-     */
-  static chatAction(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    console.log("actor.js", "chatAction", "element", element);
-    console.log("actor.js", "chatAction", "dataset", dataset);
-
-    // console.log("actor.js", "chatAction", "dataset.actorId", dataset.actorId);
-    // console.log("actor.js", "chatAction", "dataset.itemId", dataset.itemId);
-
-    let actor = this;
-    console.log("actor.js", "chatAction", "actor", actor)
-
-
-    console.log("actor.js", "chatAction", "ACTION:", dataset.action);
-    switch (dataset.action) {
-
-      case "attack-roll":
-        // dice.rollAttack(dataset, actor, item);
-        break;
-
-      case "healthchange-roll":
-        // dice.rollDamage(dataset, actor, item);
-        break;
-
-      case "cast-roll":
-        // dice.rollCast(event, actor, item);
-        break;
-
-      default:
-        break;
-    }
-  }
 
   /**
    * Toggle the defeated status of a token
