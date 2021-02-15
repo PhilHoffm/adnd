@@ -328,18 +328,33 @@ export class OSRICActorSheet extends ActorSheet {
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
     let data = undefined;
+    console.log("actor-sheet.js", "_itemChatRoll", "this", this);
+    console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
     console.log("actor-sheet.js", "_itemChatRoll", "event", event);
     console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { slotIndex, slotType, slotLevel });
+
+    const item = this.actor.getOwnedItem(itemID);
 
     if (slotType) {
       data = {
         slotIndex: slotIndex,
         slotType: slotType,
-        slotLevel: slotLevel
+        slotLevel: slotLevel,
+        item: item,
+        actor: this.actor,
+        token: this.actor.token,
+        actions: item.data.data.actions
+      }
+    } else {
+      data = {
+        item: item,
+        actor: this.actor,
+        token: this.actor.token,
+        actions: this.actor.data.data.actions
       }
     }
 
-    const item = this.actor.getOwnedItem(itemID);
+    console.log("actor-sheet.js", "_itemChatRoll", "item=================>", item);
     item._chatRoll(data);
   }
 
@@ -432,6 +447,9 @@ export class OSRICActorSheet extends ActorSheet {
   rollAttackFromItem(event) {
 
     console.log("actor-sheet.js", "rollAttackFromItem");
+
+    console.log("actor-sheet.js", "rollAttackFromItem", { event });
+    console.log("actor-sheet.js", "rollAttackFromItem", this);
 
     event.preventDefault();
     const element = event.currentTarget;

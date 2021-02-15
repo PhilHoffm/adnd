@@ -23,7 +23,8 @@ export class OSRICActor extends Actor {
 
     // Make separate methods for each Actor type (character, npc, etc.) to keep
     // things organized.
-    if (actorData.type === 'character') this._prepareCharacterData(actorData);
+    // if (actorData.type === 'character') this._prepareCharacterData(actorData);
+    this._prepareCharacterData(actorData);
   }
 
   /**
@@ -673,7 +674,7 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("actor.js", "_chatRoll", " this", this)
+    console.log("actor.js", "_chatRoll", " ========================================this", this)
     console.log("actor.js", "_chatRoll", " this.data", this.data)
     // console.log("actor.js", "_chatRoll", " this.actor", this.actor)
     console.log("actor.js", "_chatRoll", " data", data)
@@ -681,6 +682,7 @@ export class OSRICActor extends Actor {
     let cardData = {
       ...this.data,
       actor: this,
+      token: this.token,
       owner: this.id,
       actions: this.data.data.actionList[data.actionGroup],
       ...data
@@ -712,7 +714,6 @@ export class OSRICActor extends Actor {
   //     let status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
   //     let effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
   //     await token.toggleEffect(effect, { overlay: true, active: bStatus });
-
   //   } catch (error) {
   //     // do nothing..
   //     console.log("", "setDefeatedStatus", "failed game", game)

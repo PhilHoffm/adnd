@@ -230,7 +230,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     let sFormula = "d20";
 
-    //console.log("dice.js","osricRoll","source",source);
+    console.log("dice.js", "osricRoll", { sourceActor, targetToken, weaponItem, sLabel });
     // console.log("dice.js","osricRoll","data",data);
     // console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
 

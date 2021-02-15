@@ -456,7 +456,7 @@ function _postNPCTokenCreate(token) {
       "data.attributes.hp.min": 0
     };
 
-    token.actor.B(updates);
+    token.actor.update(updates);
     //TODO set name with #NUMBER that is unique
   }
 

@@ -44,16 +44,19 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // console.log("items.js", "_chatRoll", " this", this)
+    console.log("items.js", "_chatRoll", { data });
+    console.log("items.js", "_chatRoll", this);
+
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)
 
     let cardData = {
       ...this.data,
-      item: this.data,
-      actor: this.actor,
-      owner: this.actor.id,
-      actions: this.data.data.actions,
+      item: data.item,
+      actor: data.actor,
+      owner: data.actor.id,
+      actions: data.actions,
+      token: data.actor.token,
       ...data
     };
 
@@ -83,18 +86,21 @@ export class OSRICItem extends Item {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    // console.log("item.js", "chatAction", "element", element);
+    console.log("item.js", "[[[[[[[[[[chatAction]]]]]]]]]]]]]", { element, dataset });
+    console.log("item.js", "chatAction", this);
     // console.log("item.js", "chatAction", "dataset", dataset);
 
     // console.log("item.js", "chatAction", "dataset.actorId", dataset.actorId);
     // console.log("item.js", "chatAction", "dataset.itemId", dataset.itemId);
 
     let actor = game.actors.get(dataset.actorId);
-    //console.log("chatAction", "actor", actor)
+    console.log("chatAction", "-----------actor", actor)
+    let actorToken = game.actors.tokens[dataset];
+    console.log("chatAction", "-----------actor", actor)
 
     let item = dataset.itemId ? actor.getOwnedItem(dataset.itemId) : undefined;
 
-    //console.log("chatAction", "item", item)
+    console.log("chatAction", "item", item)
 
 
     console.log("item.js", "chatAction", "ACTION:", dataset.action);
