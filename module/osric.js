@@ -123,6 +123,11 @@ Hooks.once('init', async function () {
     return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
   });
 
+  Handlebars.registerHelper('localizekey', function (data, content, options) {
+    console.log("localizekey", { data, content, options })
+    return (game.i18n.localize(data[content]));
+  });
+
   // Handlebars.registerHelper('length', function (aList) {
   //     return (aList.length || 0);
   // });

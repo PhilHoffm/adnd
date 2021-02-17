@@ -25,6 +25,8 @@ export class OSRICItem extends Item {
     const actorData = this.actor ? this.actor.data : {};
     const data = itemData.data;
 
+    data.config = CONFIG.OSRIC;
+
     // console.log("item.js", "prepareData", "data.damage.otherdmg", data.damage.otherdmg)
     // if (data.damage.otherdmg && typeof data.damage.otherdmg === 'object') {
     //   console.log("item.js", "prepareData", "typeof data.damage.otherdmg", typeof data.damage.otherdmg)
@@ -89,13 +91,9 @@ export class OSRICItem extends Item {
     const dataset = element.dataset;
 
     console.log("item.js", "chatAction", { element, dataset });
-    // console.log("item.js", "chatAction", "dataset", dataset);
-
-    // console.log("item.js", "chatAction", "dataset.actorId", dataset.actorId);
-    // console.log("item.js", "chatAction", "dataset.itemId", dataset.itemId);
-
     let actor = game.actors.get(dataset.actorId);
     const bIsPC = actor.hasPlayerOwner;
+    // linked actors work fine, npcs are not linked so we do this
     if (!bIsPC) {
       actor = game.actors.tokens[dataset.tokenId];
     }

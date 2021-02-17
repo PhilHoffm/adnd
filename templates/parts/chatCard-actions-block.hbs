@@ -1,3 +1,5 @@
+{{!-- {{log "chatCard-spells.hbs config" config}} --}}
+{{!-- {{log "chatCard-spells.hbs data" data}} --}}
 {{#each actions as |action index|}}
 {{!-- {{log "chatCard-spells.hbs action" action}} --}}
 <div class="actionChat-list">
@@ -6,7 +8,7 @@
     <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
         data-action-id="{{action.index}}">
         {{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type
-        'none')}}{{else}} (versus {{capfirst action.saveCheck.type}}){{/if}}
+        'none')}}{{else}} (versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}){{/if}}
     </button>
     {{/if}}
 
@@ -16,7 +18,7 @@
     {{else}}
     <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
         data-action-id="{{action.index}}">
-        {{localize "OSRIC.chat.save"}} versus {{capfirst action.saveCheck.type}}
+        {{localize "OSRIC.chat.save"}} versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}
     </button>
     {{/if}}
     {{/if}}
