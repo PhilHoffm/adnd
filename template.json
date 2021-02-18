@@ -422,11 +422,10 @@
   },
 
   "actionEffect": {
-    "type":"",
-    "subtype":"",
+    "key":"",
+    "mode":0,
     "durationFormula":"",
     "durationType":"rounds",
-    "mode":"",
     "value":""
   },
 

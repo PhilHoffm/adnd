@@ -327,11 +327,11 @@
             </ol>
             <ol class="actions-effects">
                 <li class="action-effect resource flexrow">
-                    <div class="action-effect-type">
-                        Type
+                    <div class="action-effect-key">
+                        Attribute Key
                     </div>
-                    <div class="action-effect-subtype">
-                        Subtype
+                    <div class="action-effect-mode">
+                        Mode
                     </div>
                     <div class="action-effect-value">
                         Value
@@ -348,15 +348,22 @@
                 </li>
             </ol>
             <ol class="actions-effects">
+                {{!-- {{log "DATA.CONST" data.const}} --}}
                 {{#each action.effectList as |effect effectIndex|}}
                 {{!-- {{log "EFFECT=" effect}} --}}
                 <li class="action-effect flexrow" data-effect-id="{{effectIndex}}">
                     <div class="action-effect-type">
-                        <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
+                        <input type="text" name="effectList.{{effectIndex}}.key" value="{{effect.key}}" />
                     </div>
 
-                    <div class="action-effect-subtype">
-                        <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
+                    <div class="action-effect-mode">
+                        <select name="effectList.{{effectIndex}}.mode">
+                            {{#select effect.mode}}
+                            {{#each ../config.actions.effect_modes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                            {{/each}}
+                            {{/select}}
+                        </select>
                     </div>
                     <div class="action-effect-value effect-value flexrow">
                         <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />

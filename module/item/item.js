@@ -47,9 +47,6 @@ export class OSRICItem extends Item {
     };
 
     console.log("items.js", "_chatRoll", { data });
-    console.log("items.js", "_chatRoll", this);
-    console.log("items.js", "_chatRoll>>>>>>>>>>>1", data.actor.id);
-    console.log("items.js", "_chatRoll>>>>>>>>>>>2", data.actor);
 
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)

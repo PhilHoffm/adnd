@@ -151,7 +151,14 @@ OSRIC.actions.durationTypes = {
     "hour": "OSRIC.duration.type.hour",
     "day": "OSRIC.duration.type.day"
 };
-
+OSRIC.actions.effect_modes = {
+    0: "OSRIC.actions.effect_modes.custom",
+    1: "OSRIC.actions.effect_modes.multiply",
+    2: "OSRIC.actions.effect_modes.add",
+    3: "OSRIC.actions.effect_modes.downgrade",
+    4: "OSRIC.actions.effect_modes.upgrade",
+    5: "OSRIC.actions.effect_modes.override",
+};
 
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 OSRIC.strengthTableMax = 6; // do this for now

@@ -47,8 +47,8 @@ function reIndexActions(actionBundle) {
  * @param {Number} index  The index number of the action to manipulate 
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
-export async function onManage_action(object, index, actionToPerform) {
-    console.log("action.js", "onManage_action", { object, index, actionToPerform });
+export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
+    console.log("action.js", "onManage_action", { object, index, actionToPerform, actionGroup });
 
     if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
@@ -77,10 +77,8 @@ export async function onManage_action(object, index, actionToPerform) {
                 }
                 delete action.templates;
 
-                action.name = "New";
-
                 action.index = actionBundle.length;
-
+                action.name = actionGroup ? actionGroup : 'New';
                 actionBundle.push(action);
                 break;
 

@@ -44,6 +44,7 @@ export class ActionSheet extends FormApplication {
         const item = this.object;
         const data = item.data;
         data.config = CONFIG.OSRIC;
+        data.const = CONST;
         const actionId = this.options.actionId;
         const actionData = duplicate(item.data.data.actions[actionId]);
 

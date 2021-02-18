@@ -131,6 +131,14 @@
                 "heal":"Heal",
                 "effect":"Effect"
             },
+            "effect_modes": {
+                "custom": "Custom",
+                "multiply": "Multiply",
+                "add": "Add",
+                "downgrade": "Downgrade",
+                "upgrade": "Upgrade",
+                "override": "Override"
+            },
             "duration": {
                 "type": {
                     "round":"Rounds",

@@ -182,18 +182,9 @@
 
     {{!-- Actions --}}
     <br>
-    <div class="actions">
-      <li class="item flexrow item-header">
-        <span align="center" class="item-name">Actions</span>
-        <div class="item-controls">
-          <a class="item-control action-controls action-create" data-action="create"><i class="fas fa-plus"></i></a>
-        </div>
-      </li>
-      {{log "npc-sheet.hbs THIS" this}}
-      {{log "npc-sheet.hbs actor" actor}}
-      {{log "npc-sheet.hbs data" data}}
-
-      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=data.actionList }}
+    <div class="actions-section">
+      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=data.actionList
+      }}
     </div>
 
 

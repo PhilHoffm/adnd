@@ -34,9 +34,10 @@ export class OSRICActorSheet extends ActorSheet {
     const data = super.getData();
     data.dtypes = ["String", "Number", "Boolean"];
     data.config = CONFIG.OSRIC;
+    data.const = CONST;
     data.isPC = (this.actor.data.type === "character");
 
-    // console.log("actor-sheet.js", "getData()", "data", data);
+    console.log("actor-sheet.js", "getData()", "data", data);
 
     // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)) {
@@ -436,8 +437,9 @@ export class OSRICActorSheet extends ActorSheet {
     const actionToPerform = dataset.action;
     const li = element.closest("li");
     const index = li.dataset.id;
+    const actionGroup = li.dataset.actionGroup || "";
 
-    return action.onManage_action(this.actor, index, actionToPerform);
+    return action.onManage_action(this.actor, index, actionToPerform, actionGroup);
   }
 
   /**
