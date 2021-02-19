@@ -144,6 +144,7 @@ OSRIC.actions.types = {
     "castrange": "OSRIC.actions.type.castrange",
     "range": "OSRIC.actions.type.range",
     "melee": "OSRIC.actions.type.melee",
+    "thrown": "OSRIC.actions.type.thrown",
 };
 OSRIC.actions.durationTypes = {
     "round": "OSRIC.duration.type.round",

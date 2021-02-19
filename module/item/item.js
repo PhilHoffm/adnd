@@ -1,3 +1,4 @@
+import * as action from "../apps/action.js";
 import * as dice from "../dice.js";
 /**
  * Extend the basic Item with some very simple modifications.
@@ -88,6 +89,8 @@ export class OSRICItem extends Item {
     const dataset = element.dataset;
 
     console.log("item.js", "chatAction", { element, dataset });
+    const actionId = dataset.actionId;
+
     let actor = game.actors.get(dataset.actorId);
     const bIsPC = actor.hasPlayerOwner;
     // linked actors work fine, npcs are not linked so we do this
@@ -97,14 +100,19 @@ export class OSRICItem extends Item {
     let item = dataset.itemId ? actor.getOwnedItem(dataset.itemId) : undefined;
 
 
-    // console.log("item.js", "chatAction", "item", item)
+    console.log("item.js", "chatAction", { item, actor })
 
 
     console.log("item.js", "chatAction", "ACTION:", dataset.action);
     switch (dataset.action) {
 
+      case "action-attack-roll":
+        const actionEntry = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
+        dice.rollAttack(actor, item, actionEntry);
+        break;
+
       case "attack-roll":
-        dice.rollAttack(dataset, actor, item);
+        dice.rollAttack(actor, item);
         break;
 
       case "healthchange-roll":

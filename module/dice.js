@@ -176,20 +176,19 @@ export async function rollDamage(dataset, sourceActor, sourceItem) {
 /**
  * Attack roll
  * 
- * @param {*} dataset 
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollAttack(dataset, sourceActor, sourceItem) {
+export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined) {
 
-    console.log("dice.js", "rollAttackFromChat", { dataset, sourceActor, sourceItem });
+    console.log("dice.js", "rollAttackFromChat", { sourceActor, sourceItem, sourceAction });
 
     const aTargets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
-    let sFormula = dataset.roll || "d20";
-    let data = sourceActor.data.data;
+    // let sFormula = dataset.roll || "d20";
+    // let data = sourceActor.data.data;
 
-    let label = sourceItem.name + ` attack`;
+    const label = sourceItem ? `${sourceItem.name} attack` : `(Action) ${sourceAction.name}`;
 
     if (aTargets.size > 0) {
         aTargets.forEach(target => {
@@ -199,21 +198,21 @@ export async function rollAttack(dataset, sourceActor, sourceItem) {
             // nTarget = targetActor.attributes.ac.value;
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricAttackRoll(sourceActor, target, sourceItem, label));
+                resolve(osricAttackRoll(sourceActor, target, sourceItem, label, sourceActor));
             });
 
             promise.then(
                 roll => {
                     //TODO add option to not auto-roll-damage?
-                    if (roll.bSuccess) {
+                    if (roll.bSuccess && sourceItem) {
                         const sTargetSize = target.actor.data.data.attributes.size;
                         const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
-                        adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG);
+                        adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG, sourceAction);
                     }
                 });
         });
     } else {
-        return osricAttackRoll(sourceActor, undefined, sourceItem, label);
+        return osricAttackRoll(sourceActor, undefined, sourceItem, label, sourceAction);
     }
 }
 
@@ -226,7 +225,7 @@ export async function rollAttack(dataset, sourceActor, sourceItem) {
  * @param {Object} tokenTarget  Token Object
  */
 //async function osricAttackRoll(source = null, data = null, sLabel = "Attacking ", sFormula = "d20", tokenTarget = undefined) {
-async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ") {
+async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined) {
 
     let sFormula = "d20";
 
@@ -266,6 +265,35 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             default:
                 break
         }
+    } else if (sourceAction) {
+        bonusFormula.push(sourceAction.formula);
+        switch (sourceAction.type) {
+            case "melee":
+                if (sourceAction.ability === 'str') {
+                    bonusFormula.push("@abilities.str.hit");
+                }
+                bonusFormula.push("@mods.attack.melee");
+                break;
+            case "thrown":
+                if (sourceAction.ability === 'str') {
+                    bonusFormula.push("@abilities.str.hit");
+                }
+                if (sourceAction.ability === 'dex') {
+                    bonusFormula.push("@abilities.dex.missile");
+                }
+                bonusFormula.push("@mods.attack.thrown");
+                break;
+            case "ranged":
+                if (sourceAction.ability === 'dex') {
+                    bonusFormula.push("@abilities.dex.missile");
+                }
+                bonusFormula.push("@mods.attack.range");
+                break;
+
+            default:
+                break;
+        }
+
     }
 
     // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
@@ -328,7 +356,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bDamage = true, bLargeDMG = false, bCritical = false,) {
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
-    let formulaDamage = (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal);
+    let formulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
 
     // console.log("dice.js", "adjustHPRoll", "sourceActor", sourceActor)
     // console.log("dice.js", "adjustHPRoll", "sourceActor.data.data", sourceActor.data.data)

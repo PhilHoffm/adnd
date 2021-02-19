@@ -459,7 +459,7 @@ export class OSRICActorSheet extends ActorSheet {
     let sourceActor = this.actor;
     let sourceItem = this.actor.getOwnedItem(dataset.id);
 
-    return dice.rollAttack(dataset, sourceActor, sourceItem);
+    return dice.rollAttack(sourceActor, sourceItem);
   }
 
   /**

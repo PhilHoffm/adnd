@@ -22,6 +22,17 @@ function getActions(object) {
 
 /**
  * 
+ * Get a single action in object at index actionId
+ * 
+ * @param {Object} object  Actor/Item 
+ * @param {Number} actionId Index of action to retreive 
+ */
+export function getAction(object, actionId) {
+    console.log("action.js", "getAction", { object, actionId });
+    return (getActions(object)[actionId]);
+}
+/**
+ * 
  * Set the .actions objects to new value using actionBundle as source on object
  * 
  * @param {Object} object 

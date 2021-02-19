@@ -25,8 +25,8 @@
 
         {{#includes action.type 'melee||range'}}
             <button data-action="action-attack-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}">
-                {{localize "OSRIC.chat.attack"}} TBD-ATTACK
+                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+                {{localize "OSRIC.chat.attack"}}
             </button>
         {{/includes}}
 
