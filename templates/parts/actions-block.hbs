@@ -12,7 +12,7 @@
 
 
             {{#each actionList as |actionGroup actionGroupName|}}
-                {{log "actionGroupName" actionGroupName}}
+                {{!-- {{log "actionGroupName" actionGroupName}} --}}
                 <br>
                 <ul class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}">
@@ -71,26 +71,31 @@
                             {{/if}}
 
                             {{#if (eq action.type 'damage')}}
-                                {{#if action.damagetype}}
-                                    <div class="action-damagetype">
-                                        {{action.damagetype}}
+                                <div class="action-damagetype">
+                                    Type:{{action.damagetype}}
+                                </div>
+
+                                {{#each action.otherdmg as |otherdmg dmgindex|}}
+
+                                    <div class="action-otherdmg-dmg">
+                                        +[{{otherdmg.formula}}/{{otherdmg.type}}]
                                     </div>
-                                {{/if}}
+
+                                {{/each}}
+
                             {{/if}}
 
                             {{!-- Action saveCheck --}}
-                            {{#if (eq action.saveCheck.type 'none')}}
-                            {{else}}
+                            {{#includes action.type 'cast||castmelee||castrange'}}
                                 <div class="action-saveCheck-type">
                                     Save:{{action.saveCheck.type}}
                                 </div>
-                            {{/if}}
-
-                            {{#if action.saveCheck.formula}}
-                                <div class="action-saveCheck-formula">
-                                    Formula:{{action.saveCheck.formula}}
-                                </div>
-                            {{/if}}
+                                {{#if action.saveCheck.formula}}
+                                    <div class="action-saveCheck-formula">
+                                        Formula:{{action.saveCheck.formula}}
+                                    </div>
+                                {{/if}}
+                            {{/includes}}
 
                             {{!-- Action abilityCheck --}}
                             {{#if (eq action.abilityCheck.type 'none')}}

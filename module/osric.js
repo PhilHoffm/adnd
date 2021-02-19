@@ -124,13 +124,15 @@ Hooks.once('init', async function () {
   });
 
   Handlebars.registerHelper('localizekey', function (data, content, options) {
-    console.log("localizekey", { data, content, options })
-    return (game.i18n.localize(data[content]));
+    // console.log("localizekey", { data, content, options })
+    const result = data[content] || "";
+    return (game.i18n.localize(result));
   });
 
   // Handlebars.registerHelper('length', function (aList) {
   //     return (aList.length || 0);
   // });
+
   /**
    * Does the object contains ALL of these list of objects
    * 
@@ -391,6 +393,7 @@ async function createOSRICMacro(data, slot) {
  * @return {Promise}
  */
 function rollItemMacro(itemName) {
+  console.log("osric.js", "rollItemMacro", "itemName", itemName)
   const speaker = ChatMessage.getSpeaker();
   let actor;
   if (speaker.token) actor = game.actors.tokens[speaker.token];
@@ -419,7 +422,10 @@ async function preloadHandlebarsTemplates() {
 }
 
 /**
- *  Roll hp using static hp, hp calculation or hitdice
+ * Do somethings when NPC token first placed.
+ *  
+ * Roll hp using static hp, hp calculation or hitdice
+ * 
  * @param {Object} token NPC Token instance
  */
 function _postNPCTokenCreate(token) {

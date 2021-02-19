@@ -19,6 +19,7 @@ export class OSRICActor extends Actor {
 
     const actorData = this.data;
     const data = actorData.data;
+    data.config = CONFIG.OSRIC;
     const flags = actorData.flags;
 
     // Make separate methods for each Actor type (character, npc, etc.) to keep
