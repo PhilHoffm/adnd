@@ -12,7 +12,15 @@
             </button>
         {{/if}}
 
-        {{#if (eq action.type 'cast')}}
+        {{#includes action.type 'melee||range'}}
+            <button data-action="action-attack-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+                {{localize "OSRIC.chat.attack"}}
+            </button>
+        {{/includes}}
+
+        {{!-- {{#includes action.type 'cast||castmelee||castrange||melee||range'}} --}}
+        {{#includes action.type 'cast'}}
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
@@ -21,13 +29,6 @@
                     {{localize "OSRIC.chat.save"}} versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}
                 </button>
             {{/if}}
-        {{/if}}
-
-        {{#includes action.type 'melee||range'}}
-            <button data-action="action-attack-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
-                {{localize "OSRIC.chat.attack"}}
-            </button>
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}

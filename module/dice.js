@@ -11,12 +11,16 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     const aTargets = game.user.targets;         // these are "targeted"
     const saveType = action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
-    //TODO add sound triggered using spell sound if configured
+
+    console.log("dice.js", "processSave", { sourceActor, sourceItem, action, sFormula });
 
     if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
-            const test = token.getFlag("osric", "saveCache");
-            console.log("dice.js", "processSave", "test", { test });
+            // clear any previous save flags.
+            token.unsetFlag("osric", "saveCache");
+
+            // const cache = token.getFlag("osric", "saveCache");
+            // console.log("dice.js", "processSave", "cache", { cache });
 
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
@@ -29,13 +33,11 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
             promise.then(
                 roll => {
-                    //TODO add option flag to mark for half-damage/untarget if saved/etc??
                     if (roll.bSuccess) {
                         console.log("dice.js", "processSave", "SAVED1!", { token });
                         console.log("dice.js", "processSave", "SAVED2!", action.successAction);
 
                         //TODO add sound for success
-
                         switch (action.successAction) {
 
                             //TODO flag this target for half-damage from next attack?... or auto damage and 1/2?
@@ -134,7 +136,6 @@ export async function rollCast(event, sourceActor, sourceItem) {
         return;
     }
 
-    //TODO add sound triggered using spell sound if configured
     if (bSaveCheck) {
         processSave(sourceActor, sourceItem, action, `${sFormula} + ${action.saveCheck.formula}`);
     }
@@ -146,6 +147,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
         sourceActor.memslotToggleUse(slotType, slotIndex, true);
     }
 
+    //TODO add sound triggered using spell sound if configured
 }
 
 /**
@@ -208,7 +210,10 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
                         const sTargetSize = target.actor.data.data.attributes.size;
                         const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
                         adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG, sourceAction);
+                    } else if (roll.bSuccess && sourceAction && sourceAction.saveCheck.type !== 'none') {
+                        processSave(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.saveCheck.formula}`);
                     }
+                    //TODO add processCheck entry here
                 });
         });
     } else {
