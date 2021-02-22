@@ -343,6 +343,10 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     let bonusFormula = [];
     if (weaponItem) {
+        // add in modifier to hit from identified magic items
+        if (weaponItem.attributes.identified) {
+            bonusFormula.push(weaponItem.damage.magicBonus);
+        }
         switch (weaponItem.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@abilities.str.hit");
@@ -451,13 +455,17 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bDamage = true, bLargeDMG = false, bCritical = false,) {
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
-    let formulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
+    // let formulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
 
-    // console.log("dice.js", "adjustHPRoll", "sourceActor", sourceActor)
-    // console.log("dice.js", "adjustHPRoll", "sourceActor.data.data", sourceActor.data.data)
-    // console.log("dice.js", "adjustHPRoll", "targetActor", targetActor)
-    // console.log("dice.js", "adjustHPRoll", "weaponITem", weaponItem)
-    //console.log("formulaDamage",formulaDamage);
+    // add in magic bonus damage
+    const weaponFormulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
+    const weaponFormulaBonusDamage = weaponItem ? weaponItem.data.data.damage.magicBonus : "";
+
+    // addin bonus magic damage if the weapon is identified
+    let formulaDamage = weaponFormulaDamage +
+        ((weaponFormulaBonusDamage.length && weaponItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+
+    console.log("dice.js", "adjustHPRoll", "sourceActor", { sourceActor, targetToken, weaponItem, bDamage, bLargeDMG, bCritical })
 
     // TODO get modifiers for str/dex for melee/missile/thrown weapons
     let bonusFormula = [];
@@ -510,8 +518,6 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         return roll;
     };
 
-    let damageTotal = 0;
-
     // calculate damage and result damage resists
     //let finalRoll = undefined;
     damageFormulas.forEach((value, index) => {
@@ -519,20 +525,8 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
         const damageType = damageTypes[index];
         const roll = _roll(diceRoll);
 
-        // const EvalRoll = new Roll(`(min(10,@caster.levels.arcane))d6`, sourceActor.data.data).roll()
-        // console.log("dice.js", "adjustHPRoll", "EvalTest total", EvalRoll.total);
-        // console.log("dice.js", "adjustHPRoll", "EvalTest result", EvalRoll);
-
-        // if (finalRoll === undefined) {
-        //     finalRoll = roll.toJSON();
-        //     console.log("finalRoll", finalRoll);
-        // }
-
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
         if (roll) {
-            // finalRoll.dice.push(roll.dice);
-            // finalRoll.results.push(roll.results);
-            // finalRoll.terms.push(roll.terms);
             let rollTotal = roll.total;
             if (bHasTarget) {
 
@@ -544,8 +538,6 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
 
                 //TODO resistAmount
                 // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
-                //TODO vulnerabilities perdice???
-                // const vulnerabilitiesPerDice = targetActor.data.resists.filter(function (eff) { return eff.perDice });
 
                 // calculate the total "perdiceValue"
                 const resistsPerdice = helperResistFind('perDice', targetActor.data.resists);
