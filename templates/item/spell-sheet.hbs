@@ -107,10 +107,10 @@
             </datalist> --}}
 
             {{#each data.attributes.properties as |prop index| }}
-            <div class="spell-groups">
-                <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove"
-                    title="Click to remove property">{{prop}}<i class="fas fa-minus"></i></a>
-            </div>
+                <div class="spell-groups">
+                    <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove"
+                        title="Click to remove property">{{prop}}<i class="fas fa-minus"></i></a>
+                </div>
             {{/each}}
         </li>
     </ul>
@@ -120,13 +120,6 @@
     {{!-- Actions Tab --}}
     <br>
     <div class="actions">
-        <li class="item flexrow item-header">
-            <span align="center" class="item-name">Actions</span>
-            <div class="item-controls">
-                <a class="item-control action-controls action-create" data-action="create"><i
-                        class="fas fa-plus"></i></a>
-            </div>
-        </li>
         {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=item.data.actionList }}
     </div>
 

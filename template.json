@@ -409,7 +409,7 @@
 
   "abilityCheck": {
     "abilityCheck": {
-      "type": "strength",
+      "type": "none",
       "formula": ""
     }
   },

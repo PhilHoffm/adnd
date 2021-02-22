@@ -298,9 +298,8 @@ export class OSRICActorSheet extends ActorSheet {
 
 
   async _actionChatRoll(event) {
-    console.log("actor-sheet.js", "_actionChatRoll", "event", event);
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    // console.log("actor-sheet.js", "_actionChatRoll", "actionGroup", actionGroup);
+    // console.log("actor-sheet.js", "_actionChatRoll", { event, actionGroup });
     // console.log("actor-sheet.js", "_actionChatRoll", "this", this);
     // console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
 
@@ -331,8 +330,7 @@ export class OSRICActorSheet extends ActorSheet {
     let data = undefined;
     console.log("actor-sheet.js", "_itemChatRoll", "this", this);
     console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
-    console.log("actor-sheet.js", "_itemChatRoll", "event", event);
-    console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { slotIndex, slotType, slotLevel });
+    console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     const item = this.actor.getOwnedItem(itemID);
 
@@ -428,7 +426,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _onManage_action(event) {
-    console.log("actor-sheet.js", "_onManage_action");
+    console.log("actor-sheet.js", "_onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;

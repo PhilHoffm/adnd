@@ -388,7 +388,7 @@ export class OSRICItemSheet extends ItemSheet {
   // }
 
   async _onManage_action(event) {
-    console.log("item-sheet.js", "_onManage_action");
+    console.log("item-sheet.js", "_onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -397,8 +397,9 @@ export class OSRICItemSheet extends ItemSheet {
     const actionToPerform = dataset.action;
     const li = element.closest("li");
     const index = li.dataset.id;
+    const actionGroup = li.dataset.actionGroup || "";
 
-    return action.onManage_action(this.item, index, actionToPerform);
+    return action.onManage_action(this.item, index, actionToPerform, actionGroup);
   }
 
 }

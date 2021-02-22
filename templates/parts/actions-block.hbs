@@ -12,7 +12,7 @@
 
 
             {{#each actionList as |actionGroup actionGroupName|}}
-                {{!-- {{log "actionGroupName" actionGroupName}} --}}
+                {{log "actionGroupName" actionGroupName}}
                 <br>
                 <ul class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}">
@@ -24,13 +24,6 @@
                         </div>
                     </li>
                 </ul>
-                {{!-- <ul class="action-header">
-                <li class="action-header flexrow">
-                    <div class="action-start">Type</div>
-                    <div class="action-start">Formula</div>
-                    <div class="action-actions"></div>
-                </li>
-            </ul> --}}
                 {{#each actionGroup as |action gindex|}}
                     {{!-- {{log "action" action}}
             {{log "ACTIONGROUP" actionGroup}}
