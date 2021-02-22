@@ -95,7 +95,8 @@ export class OSRICItem extends Item {
     const bIsPC = actor.hasPlayerOwner;
     // linked actors work fine, npcs are not linked so we do this
     if (!bIsPC) {
-      actor = game.actors.tokens[dataset.tokenId];
+      const tokenId = dataset.tokenId;
+      actor = game.actors.tokens[tokenId];
     }
     let item = dataset.itemId ? actor.getOwnedItem(dataset.itemId) : undefined;
 

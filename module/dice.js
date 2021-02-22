@@ -271,7 +271,7 @@ export async function rollDamage(dataset, sourceActor, sourceItem) {
  */
 export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined) {
 
-    console.log("dice.js", "rollAttackFromChat", { sourceActor, sourceItem, sourceAction });
+    console.log("dice.js", "rollAttack", { sourceActor, sourceItem, sourceAction });
 
     const aTargets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
@@ -300,6 +300,8 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
                         adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG, sourceAction);
                     } else if (roll.bSuccess && sourceAction && sourceAction.saveCheck.type !== 'none') {
                         processSave(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.saveCheck.formula}`);
+                    } else if (roll.bSuccess && sourceAction && sourceAction.abilityCheck.type !== 'none') {
+                        processAbilityCheck(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.abilityCheck.formula}`);
                     }
                     //TODO add processCheck entry here
                 });
