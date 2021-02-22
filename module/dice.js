@@ -491,22 +491,17 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
 
     let damageFormulas = [formulaDamage + " + " + bonusFormula.join(" + ")];
     let damageTypes = [weaponItem.data.data.damage.type];
-    let weaponMagicPotency = weaponItem.data.data.damage.type;
+    let weaponMagicPotency = weaponItem.data.data.attack.magicPotency || 0;
 
     if (otherdmg.length) {
-        //TODO do something with partsDamageTypes
         otherdmg.forEach(partFormula => {
             // console.log("dice.js", "adjustHPRoll", "partFormula", partFormula)
             damageFormulas.push(partFormula.formula);
             damageTypes.push(partFormula.type);
         });
-        //formulaDamage += " + " + partsFormulas.join(" + ");
     }
 
     const _roll = (localFormula) => {
-        // Execute the roll
-        //const lastFormula = formulaDamage + " + " + bonusFormula.join(" + ");
-        //console.log("lastFormula", lastFormula)
         let roll = new Roll(localFormula, sourceActor.data.data);
         try {
             roll.roll();
@@ -530,72 +525,77 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
             let rollTotal = roll.total;
             if (bHasTarget) {
 
-                //TODO add magic to hit check, requires +1 magic to hit/etc.
                 // what is npc's magic resist?
-                if (weaponMagicPotency > 0) {
-
-                }
 
                 //TODO resistAmount
                 // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
-                // calculate the total "perdiceValue"
-                const resistsPerdice = helperResistFind('perDice', targetActor.data.resists);
-                let perDiceFormula = "";
-                for (let ef in resistsPerdice) {
-                    if (damageType === ef.toLowerCase()) {
-                        // console.log("dice.js", "adjustHPRoll", "perDiceFormula ef-->", ef);
-                        perDiceFormula += (perDiceFormula.length > 0 ? " + " + resistsPerdice[ef].amount : resistsPerdice[ef].amount);
-                    }
-                }
-                // process perdice modifications first!
-                if (perDiceFormula.length > 0) {
-                    const pRoll = new Roll(perDiceFormula);
-                    pRoll.evaluate();
-                    const perdiceValue = pRoll.total;
+                //TODO add magic to hit check, requires +1 magic to hit/etc.
+                //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
+                if (weaponMagicPotency < targetActor.magicToHit) {
                     rollTotal = 0;
-                    // best effort to not lose modifiers outside of die rolls
-                    const otherTerms = roll.total - roll.results[0];
-                    for (let dieRoll of roll.dice) {
-                        for (let rolled of dieRoll.results) {
-                            rollTotal += Math.max((rolled.result + (perdiceValue)), 1);
-                            // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
-                            // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                } else {
+
+                    // calculate the total "perdiceValue"
+                    const resistsPerdice = helperResistFind('perDice', targetActor.data.resists);
+                    let perDiceFormula = "";
+                    for (let ef in resistsPerdice) {
+                        if (damageType === ef.toLowerCase()) {
+                            // console.log("dice.js", "adjustHPRoll", "perDiceFormula ef-->", ef);
+                            perDiceFormula += (perDiceFormula.length > 0 ? " + " + resistsPerdice[ef].amount : resistsPerdice[ef].amount);
                         }
                     }
-                    rollTotal += otherTerms;
-                    console.log("dice.js", "adjustHPRoll", "perdice rollTotal", rollTotal);
-                }
-
-                // resists 50% reduced damage
-                const resistStandard = helperResistFind('simple', targetActor.data.resists);
-                let bResisted = false;
-                for (let ef in resistStandard) {
-                    if (damageType === ef.toLowerCase() && !bResisted) {
-                        bResisted = true;
-                        rollTotal = Math.round(rollTotal * 0.5);
-                    }
-                }
-
-                // immunities, 
-                const immunitiesStandard = helperResistFind('simple', targetActor.data.immunities);
-                let bImmuned = false;
-                for (let ef in immunitiesStandard) {
-                    if (damageType === ef.toLowerCase() && !bImmuned) {
-                        bImmuned = true;
+                    // process perdice modifications first!
+                    if (perDiceFormula.length > 0) {
+                        const pRoll = new Roll(perDiceFormula);
+                        pRoll.evaluate();
+                        const perdiceValue = pRoll.total;
                         rollTotal = 0;
+                        // best effort to not lose modifiers outside of die rolls
+                        const otherTerms = roll.total - roll.results[0];
+                        for (let dieRoll of roll.dice) {
+                            for (let rolled of dieRoll.results) {
+                                rollTotal += Math.max((rolled.result + (perdiceValue)), 1);
+                                // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
+                                // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                            }
+                        }
+                        rollTotal += otherTerms;
+                        console.log("dice.js", "adjustHPRoll", "perdice rollTotal", rollTotal);
+                    }
+
+                    // resists 50% reduced damage
+                    const resistStandard = helperResistFind('simple', targetActor.data.resists);
+                    let bResisted = false;
+                    for (let ef in resistStandard) {
+                        if (damageType === ef.toLowerCase() && !bResisted) {
+                            bResisted = true;
+                            rollTotal = Math.round(rollTotal * 0.5);
+                        }
+                    }
+
+                    // immunities, 
+                    const immunitiesStandard = helperResistFind('simple', targetActor.data.immunities);
+                    let bImmuned = false;
+                    for (let ef in immunitiesStandard) {
+                        if (damageType === ef.toLowerCase() && !bImmuned) {
+                            bImmuned = true;
+                            rollTotal = 0;
+                        }
+                    }
+
+                    // vulnerable, double damage
+                    const vulnerabilitiesStandard = helperResistFind('simple', targetActor.data.vulnerabilities);
+                    let bVulned = false;
+                    for (let ef in vulnerabilitiesStandard) {
+                        if (damageType === ef.toLowerCase() && !bVulned) {
+                            bVulned = true;
+                            rollTotal *= 2;
+                        }
                     }
                 }
 
-                // vulnerable, double damage
-                const vulnerabilitiesStandard = helperResistFind('simple', targetActor.data.vulnerabilities);
-                let bVulned = false;
-                for (let ef in vulnerabilitiesStandard) {
-                    if (damageType === ef.toLowerCase() && !bVulned) {
-                        bVulned = true;
-                        rollTotal *= 2;
-                    }
-                }
+
                 console.log("Adjusted total = ", rollTotal);
             }
 

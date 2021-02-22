@@ -312,7 +312,7 @@
       "perRound": "1/1",
       "modifier": 0,
       "magicBonus": 0,
-      "magicRank": 0,
+      "magicPotency": 0,
       "range": {
         "short": "",
         "medium": "",
