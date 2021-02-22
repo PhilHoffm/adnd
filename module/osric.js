@@ -124,7 +124,7 @@ Hooks.once('init', async function () {
   });
 
   Handlebars.registerHelper('localizekey', function (data, content, options) {
-    // console.log("localizekey", { data, content, options })
+    // console.log("localizekey", { data, content, options });
     const result = data[content] || "";
     return (game.i18n.localize(result));
   });

@@ -124,7 +124,11 @@ export class OSRICItem extends Item {
         break;
 
       case "save-roll":
-        dice.rollCastSave(event, actor, item)
+        dice.rollCastSave(event, actor, item);
+        break;
+
+      case "ability-roll":
+        dice.rollCastAbility(event, actor, item);
         break;
 
       default:

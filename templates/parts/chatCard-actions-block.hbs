@@ -1,7 +1,7 @@
 {{!-- {{log "chatCard-actions-block.hbs config" config}} --}}
 {{!-- {{log "chatCard-actions-block.hbs data" data}} --}}
 {{#each actions as |action index|}}
-    {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
+    {{log "chatCard-actions-block.hbs action" action}}
     <div class="actionChat-list">
         {{#if (eq action.type 'cast')}}
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
@@ -52,11 +52,16 @@
             </button>
         {{/if}}
 
-        {{#if (eq action.type 'check')}}
-            <button data-action="check-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}">
-                {{localize "OSRIC.chat.check"}} TBD-CHECK
-            </button>
+        {{#if (eq action.type 'cast')}}
+            {{#if (eq action.abilityCheck.type 'none')}}
+                {{!-- Do nothing --}}
+            {{else}}
+                <button data-action="ability-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+                    data-action-id="{{action.index}}">
+                    {{localize "OSRIC.chat.check"}} versus
+                    {{localizekey ../data.config.abilities action.abilityCheck.type}}
+                </button>
+            {{/if}}
         {{/if}}
 
 {{/each}}

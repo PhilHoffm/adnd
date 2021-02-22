@@ -1,5 +1,90 @@
 /**
  * 
+ * @param {Object} sourceActor  Actor triggering the ability check
+ * @param {Object} sourceItem   Item triggering the ability check (NA)
+ * @param {Object} action   Source action for this check
+ * @param {String} sFormula  Formula used for this check
+ */
+async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
+    const aTargets = game.user.targets;         // these are "targeted"
+    const abilityType = action.abilityCheck.type;
+    const bAbilityCheck = action.abilityCheck.type !== 'none';
+
+
+    console.log("dice.js", "processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
+
+    if (aTargets.size > 0 && bAbilityCheck) {
+        aTargets.forEach(token => {
+            const targetActor = token.actor;
+            const nTarget = targetActor.data.data.abilities[abilityType].value;
+
+            console.log("dice.js", "processAbilityCheck", { token, targetActor, nTarget });
+
+            let promise = new Promise(function (resolve, reject) {
+                resolve(osricRoll(targetActor, targetActor.data.data,
+                    game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
+                    sFormula, nTarget, false));
+            });
+
+            promise.then(
+                roll => {
+                    if (roll.bSuccess) {
+                        console.log("dice.js", "processAbilityCheck", "Success!", { token });
+                        console.log("dice.js", "processAbilityCheck", "Success!", action.successAction);
+
+                        //TODO add sound for success
+                        switch (action.successAction) {
+
+                            //TODO remove this target from sourceActors target list
+                            case "remove":
+                                game.user.targets.delete(token);
+                                game.user.updateTokenTargets([]);
+                                break;
+                        }
+
+                    } else {
+                        //TODO add sound for failure
+                        console.log("dice.js", "processAbilityCheck", "FAILED Ability CHECK!");
+                    }
+                });
+        });
+
+
+    } else {
+        // we really need a target to cast on...
+        ui.notifications.error(`A target is required to force a ability check.`);
+    }
+}
+
+/**
+ * 
+ * 
+ * @param {*} event 
+ * @param {Object} sourceActor  The actor triggering the ability check
+ * @param {Object} sourceItem   The item triggering the ability check (NA)
+ */
+export async function rollCastAbility(event, sourceActor, sourceItem) {
+    console.log("dice.js", "rollCastAbility");
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionId = dataset.actionId;
+    const closest = event.currentTarget.closest(".card-buttons");
+    const bCastSpell = !closest.classList.contains("chatCard-action");
+    let action;
+    if (bCastSpell) {
+        action = action = sourceItem.data.data.actions[actionId];
+    } else {
+        action = sourceActor.data.data.actions[actionId];
+    }
+    console.log("dice.js", "rollCastAbility", "dataset", { event, actionId, action });
+    let sFormula = "d20" + (action.abilityCheck.formula ? `+ ${action.abilityCheck.formula}` : '');
+
+    processAbilityCheck(sourceActor, sourceItem, action, sFormula);
+}
+
+
+/**
+ * 
  * This process save checks from spell/actions issued from chat cards.
  * 
  * @param {*} sourceActor 
@@ -124,13 +209,13 @@ export async function rollCast(event, sourceActor, sourceItem) {
     // console.log("dice.js", "rollCast", "dataset", { event, dataset, actionId, action, slotIndex, slotType });
 
     const bSaveCheck = action.saveCheck.type !== 'none';
+    const bAbilityCheck = action.abilityCheck.type !== 'none';
 
     // console.log("dice.js", "rollCast", "dataset", { slotType });
 
     let sFormula = "d20";
 
     if (bCastSpell && sourceActor.isMemslotUsed(slotType, slotIndex)) {
-        //TODO mention the spell slot is already used.
         console.log("dice.js", "rollCast", "spell slot used already!");
         ui.notifications.error(`${sourceItem.name} has no more uses left.`);
         return;
@@ -138,6 +223,9 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
     if (bSaveCheck) {
         processSave(sourceActor, sourceItem, action, `${sFormula} + ${action.saveCheck.formula}`);
+    }
+    if (bAbilityCheck) {
+        processAbilityCheck(sourceActor, sourceItem, action, `${sFormula} + ${action.abilityCheck.formula}`);
     }
 
     //TODO processCheck here?
