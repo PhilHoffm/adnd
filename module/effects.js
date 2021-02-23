@@ -139,12 +139,59 @@ export function evaluateFormulaValue(formula) {
         try {
             fRoll.evaluate();
         } catch (err) {
-            console.error("effects.js", "evaluateFormulaValue formula:" + formula);
-            console.error("effects.js", "evaluateFormulaValue error:" + err);
+            ui.notifications.error(`effects.js, evaludateFormulaValue error: ${err}`);
+            console.error("effects.js", "evaluateFormulaValue", { formula, err });
             return 0;
         }
         return fRoll.total;
     } else {
         return 0;
     }
+}
+
+/**
+ * 
+ * @param {*} sourceActor  The actor source of the action triggering the effect application
+ * @param {*} targetActor  the actor target of the action effect.
+ * @param {*} action  The action that contains the effect to apply to targetActor
+ */
+export function applyActionEffect(sourceActor, targetActor, action) {
+    const effect = new ActiveEffect({}, targetActor);
+    //TODO add in data path to handle @mod, @level/etc.
+    const effectDuration = new Roll(String(action.actionEffect.durationFormula)).roll().total;
+    effect._id = randomID(16);
+    effect.label = action.name;
+    effect.icon = action.img;
+    effect.origon = `${sourceActor._id}`;
+    effect.transfer = false;
+
+    effect.duration.startTime = game.time.worldTime;
+    if (game.combat) {
+        effect.duration.startRound = game.combat.round;
+        effect.duration.startTurn = game.combat.turn;
+    }
+    switch (action.actionEffect.durationType) {
+        case "rounds":
+            effect.duration.rounds = parseInt(effectDuration);
+            break;
+        case "turns":
+            effect.duration.turns = parseInt(effectDuration);
+            break;
+        case "seconds":
+            effect.duration.seconds = parseInt(effectDuration);
+            break;
+
+        default:
+            effect.duration.rounds = parseInt(effectDuration);
+            break;
+    };
+    //TODO get the "combat._id" if they are in combat and add here?
+    // effect.duration.combat = ???
+
+    effect.changes.key = action.actionEffect.key;
+    effect.changes.value = action.actionEffect.value;
+    effect.changes.mode = action.actionEffect.mode;
+    // TODO what does .priority do?
+    // effect.changes.priority = 
+
 }

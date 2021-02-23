@@ -87,18 +87,19 @@ export class OSRICItem extends Item {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
+    const parentDataset = element.parentNode.dataset;
 
-    console.log("item.js", "chatAction", { element, dataset });
-    const actionId = dataset.actionId;
+    console.log("item.js", "chatAction", { element, dataset, parentDataset });
+    const actionId = parentDataset.actionId;
 
-    let actor = game.actors.get(dataset.actorId);
+    let actor = game.actors.get(parentDataset.actorId);
     const bIsPC = actor.hasPlayerOwner;
     // linked actors work fine, npcs are not linked so we do this
     if (!bIsPC) {
-      const tokenId = dataset.tokenId;
+      const tokenId = parentDataset.tokenId;
       actor = game.actors.tokens[tokenId];
     }
-    let item = dataset.itemId ? actor.getOwnedItem(dataset.itemId) : undefined;
+    let item = parentDataset.itemId ? actor.getOwnedItem(parentDataset.itemId) : undefined;
 
 
     console.log("item.js", "chatAction", { item, actor })
@@ -120,6 +121,9 @@ export class OSRICItem extends Item {
       case "action-heal-roll":
         const actionHeal = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
         dice.rollDamage(actor, item, actionHeal);
+        break;
+
+      case "action-effect-roll":
         break;
 
       case "attack-roll":

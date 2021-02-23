@@ -2,19 +2,18 @@
 {{!-- {{log "chatCard-actions-block.hbs data" data}} --}}
 {{#each actions as |action index|}}
     {{log "chatCard-actions-block.hbs action" action}}
-    <div class="actionChat-list">
+    <div class="actionChat-list" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
+        data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
         {{#if (eq action.type 'cast')}}
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
-            <button data-action="cast-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}">
+            <button data-action="cast-roll">
                 {{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type
         'none')}}{{else}} (versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}){{/if}}
             </button>
         {{/if}}
 
         {{#includes action.type 'melee||range'}}
-            <button data-action="action-attack-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+            <button data-action="action-attack-roll">
                 {{localize "OSRIC.chat.attack"}}
             </button>
         {{/includes}}
@@ -24,30 +23,26 @@
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
-                <button data-action="save-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                    data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+                <button data-action="save-roll">
                     {{localize "OSRIC.chat.save"}} versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}
                 </button>
             {{/if}}
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
-            <button data-action="action-damage-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+            <button data-action="action-damage-roll">
                 {{localize "OSRIC.chat.damage"}}
             </button>
         {{/if}}
 
         {{#if (eq action.type 'heal')}}
-            <button data-action="action-heal-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+            <button data-action="action-heal-roll">
                 {{localize "OSRIC.chat.heal"}}
             </button>
         {{/if}}
 
         {{#if (eq action.type 'effect')}}
-            <button data-action="effect-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+            <button data-action="action-effect-roll">
                 {{localize "OSRIC.chat.effect"}} TBD-EFFECT
             </button>
         {{/if}}
@@ -56,8 +51,7 @@
             {{#if (eq action.abilityCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
-                <button data-action="ability-roll" data-actor-id="{{../owner}}" data-item-id="{{../item._id}}"
-                    data-action-id="{{action.index}}" data-token-id="{{../token.id}}">
+                <button data-action="ability-roll">
                     {{localize "OSRIC.chat.check"}} versus
                     {{localizekey ../data.config.abilities action.abilityCheck.type}}
                 </button>

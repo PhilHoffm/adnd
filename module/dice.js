@@ -569,6 +569,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
+    // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
+    const targetMagicPotency = targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0;
 
     const _roll = (localFormula) => {
         let roll = new Roll(localFormula, sourceActor.data.data);
@@ -599,7 +601,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
                 //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
-                if (magicPotency < targetActor.data.data.resistances.magicToHit) {
+                if (magicPotency < targetMagicPotency) {
                     rollTotal = 0;
                 } else {
 
@@ -687,7 +689,6 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                             hpPath.min, hpPath.max);
                     }
                     // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
-                    //console.log("targetToken==========>",targetToken)
                     const updates = { "data.attributes.hp.value": nTargetHPResult };
                     targetToken.actor.update(updates);
 
