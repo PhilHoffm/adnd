@@ -1,5 +1,6 @@
 import * as action from "../apps/action.js";
 import * as dice from "../dice.js";
+import * as effectManager from "../effects.js";
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
@@ -124,6 +125,8 @@ export class OSRICItem extends Item {
         break;
 
       case "action-effect-roll":
+        const actionEffect = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
+        effectManager.applyEffect(actor, actionEffect);
         break;
 
       case "attack-roll":

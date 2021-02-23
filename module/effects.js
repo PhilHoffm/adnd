@@ -155,43 +155,70 @@ export function evaluateFormulaValue(formula) {
  * @param {*} targetActor  the actor target of the action effect.
  * @param {*} action  The action that contains the effect to apply to targetActor
  */
-export function applyActionEffect(sourceActor, targetActor, action) {
-    const effect = new ActiveEffect({}, targetActor);
+async function applyActionEffect(sourceActor, targetActor, action) {
+    console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
+    const effectDuration = new Roll(String(action.effectList[0].durationFormula)).roll().total;
+
+    const effect = ActiveEffect.create({
+        label: action.name,
+        icon: action.img,
+        // origin: `${targetActor.uuid}`,
+        _id: randomID(16),
+        "duration.rounds": effectDuration,
+        // transfer: false,
+        "duration.startTime": game.time.worldTime,
+        "changes.key": action.effectList[0].key,
+        "changes.value": action.effectList[0].value,
+        "changes.mode": action.effectList[0].mode
+    }, targetActor);
+
+    await effect.create();
+
+    console.log("effects.js", "applyActionEffect", { effect });
+
     //TODO add in data path to handle @mod, @level/etc.
-    const effectDuration = new Roll(String(action.actionEffect.durationFormula)).roll().total;
-    effect._id = randomID(16);
-    effect.label = action.name;
-    effect.icon = action.img;
-    effect.origon = `${sourceActor._id}`;
-    effect.transfer = false;
+    //TODO right now we're only allowing one effect to be applied per, so [0]
 
-    effect.duration.startTime = game.time.worldTime;
-    if (game.combat) {
-        effect.duration.startRound = game.combat.round;
-        effect.duration.startTurn = game.combat.turn;
-    }
-    switch (action.actionEffect.durationType) {
-        case "rounds":
-            effect.duration.rounds = parseInt(effectDuration);
-            break;
-        case "turns":
-            effect.duration.turns = parseInt(effectDuration);
-            break;
-        case "seconds":
-            effect.duration.seconds = parseInt(effectDuration);
-            break;
+    // effect._id = randomID(16);
 
-        default:
-            effect.duration.rounds = parseInt(effectDuration);
-            break;
-    };
-    //TODO get the "combat._id" if they are in combat and add here?
-    // effect.duration.combat = ???
+    // effect.duration.startTime = game.time.worldTime;
 
-    effect.changes.key = action.actionEffect.key;
-    effect.changes.value = action.actionEffect.value;
-    effect.changes.mode = action.actionEffect.mode;
+    // if (game.combat) {
+    //     effect.duration.startRound = game.combat.round;
+    //     effect.duration.startTurn = game.combat.turn;
+    //     //TODO get the "combat._id" if they are in combat and add here?
+    //     // effect.duration.combat = game.combat.id;
+    // }
+
+    // effect.changes.key = action.effectList[0].key;
+    // effect.changes.value = action.effectList[0].value;
+    // effect.changes.mode = action.effectList[0].mode;
+
     // TODO what does .priority do?
     // effect.changes.priority = 
 
+    // effect.apply(targetActor, );
+
+    // return effect;
+}
+
+export async function applyEffect(sourceActor, sourceAction) {
+
+    console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
+
+    const targets = game.user.targets || undefined; // these are "targeted"
+    //const aTargets =canvas.tokens.controlled;      // these are "selected"
+    if (targets.size > 0) {
+        targets.forEach(target => {
+            console.log("effects.js", "applyEffect", { target });
+            // applyActionEffect(sourceActor, target.actor, sourceAction)
+            let promise = new Promise(function (resolve, reject) {
+                resolve(applyActionEffect(sourceActor, target.actor, sourceAction));
+            });
+
+            promise.then();
+        });
+    } else {
+        ui.notifications.error(`Need target to apply effect.`);
+    }
 }

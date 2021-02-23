@@ -430,6 +430,7 @@
   },
 
   "action": {
+    "icon":"",
     "templates": ["itemDescription"],
     "ability": "none",
     "type": "cast",
