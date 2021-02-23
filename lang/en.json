@@ -53,6 +53,7 @@
             "cast":"Cast",
             "crit": "Critical",
             "damage":"Damage",
+            "heal":"Heal",
             "effect": "Effect",
             "save": "Save",
             "check": "Ability Check",

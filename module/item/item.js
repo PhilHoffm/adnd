@@ -108,8 +108,18 @@ export class OSRICItem extends Item {
     switch (dataset.action) {
 
       case "action-attack-roll":
-        const actionEntry = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        dice.rollAttack(actor, item, actionEntry);
+        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
+        dice.rollAttack(actor, item, actionAttack);
+        break;
+
+      case "action-damage-roll":
+        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
+        dice.rollDamage(actor, item, actionDamage);
+        break;
+
+      case "action-heal-roll":
+        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
+        dice.rollDamage(actor, item, actionHeal);
         break;
 
       case "attack-roll":
@@ -117,7 +127,7 @@ export class OSRICItem extends Item {
         break;
 
       case "healthchange-roll":
-        dice.rollDamage(dataset, actor, item);
+        dice.rollDamage(actor, item);
         break;
 
       case "cast-roll":

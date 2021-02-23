@@ -476,7 +476,7 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = element.dataset;
     let sourceItem = sourceActor.getOwnedItem(dataset.id);
 
-    return dice.rollDamage(dataset, sourceActor, sourceItem);
+    return dice.rollDamage(sourceActor, sourceItem);
   }
 
 

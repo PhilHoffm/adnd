@@ -245,22 +245,130 @@ export async function rollCast(event, sourceActor, sourceItem) {
  * @param {Actor} sourceActor 
  * @param {Item} sourceItem 
  */
-export async function rollDamage(dataset, sourceActor, sourceItem) {
+export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage, target = undefined) {
 
-    console.log("dice.js", "rollDamage");
+    console.log("dice.js", "rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
+    const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
 
-    const aTargets = game.user.targets;         // these are "targeted"
+    const aTargets = target ? { target } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
-    const bLargeDMG = (dataset.damagesizetype === 'large');
-    const bDamage = true; // TODO we'll need to check if the item heals at some point and flip this
+
+    let damageFlavor, damageFormulas, largeDamageFormulas, magicPotency;
+
+    if (sourceItem) {
+        const bHasTarget = (target !== undefined);
+        const targetActor = bHasTarget ? target.actor : undefined;
+
+        // add in magic bonus damage
+        const weaponFormulaDamage = sourceItem.data.data.damage.normal;
+        const weaponFormulaBonusDamage = sourceItem.data.data.damage.magicBonus;
+
+        const largeWeaponFormulaDamage = sourceItem.data.data.damage.large;
+
+        // addin bonus magic damage if the weapon is identified
+        const formulaDamage = weaponFormulaDamage +
+            ((weaponFormulaBonusDamage.length && sourceItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+
+        const largeFormulaDamage = largeWeaponFormulaDamage +
+            ((weaponFormulaBonusDamage.length && sourceItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+
+        console.log("dice.js", "rollAttack", { sourceActor, target, targetActor, sourceItem, bDamage })
+
+        let bonusFormula = [];
+        switch (sourceItem.data.data.attack.type) {
+            case "melee":
+                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@mods.damage.melee");
+                break
+            case "thrown":
+                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@mods.damage.thrown");
+                break
+            case "ranged":
+                bonusFormula.push("@mods.damage.range");
+                break
+            default:
+                break
+        }
+
+        const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
+
+        damageFormulas = [{
+            formula: formulaDamage + " + " + bonusFormula.join(" + "),
+            type: sourceItem.data.data.damage.type
+        }];
+        largeDamageFormulas = [{
+            formula: largeFormulaDamage + " + " + bonusFormula.join(" + "),
+            type: sourceItem.data.data.damage.type
+        }];
+        magicPotency = sourceItem.data.data.attack.magicPotency || 0;
+
+        if (otherdmg.length) {
+            otherdmg.forEach(partFormula => {
+                damageFormulas.push({
+                    formula: partFormula.formula,
+                    type: partFormula.type
+                });
+                largeDamageFormulas.push({
+                    formula: partFormula.formula,
+                    type: partFormula.type
+                });
+            });
+        }
+
+    } else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
+        bDamage = (sourceAction.type === 'damage');
+        let formulaDamage = sourceAction.formula;
+        let bonusFormula = [];
+        switch (sourceAction.ability) {
+            case "str":
+                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@mods.damage.melee");
+                break;
+            case "dex":
+                bonusFormula.push("@mods.damage.range");
+                break;
+
+            case "none":
+                break;
+
+            default:
+                break
+        }
+        const otherdmg = Object.values(sourceAction.otherdmg);
+
+        damageFormulas = [{
+            formula: formulaDamage + " + " + bonusFormula.join(" + "),
+            type: sourceAction.damagetype
+        }];
+        magicPotency = 0; //TODO add potency to actions??
+        damageFlavor = "";
+
+        if (otherdmg.length) {
+            otherdmg.forEach(partFormula => {
+                damageFormulas.push({
+                    formula: partFormula.formula,
+                    type: partFormula.type
+                });
+            });
+        }
+    }
 
     if (aTargets.size > 0) {
         aTargets.forEach(target => {
-            adjustHPRoll(sourceActor, target, sourceItem, bDamage, bLargeDMG);
+            const sTargetSize = target.actor.data.data.attributes.size;
+            const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
+            if (sourceItem) damageFlavor = bLargeDMG ? "[LARGE]" : "";
+            if (sourceItem && bLargeDMG) {
+                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, largeDamageFormulas, bDamage, magicPotency);
+            } else {
+                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, damageFormulas, bDamage, magicPotency);
+            }
         });
     } else {
-        return adjustHPRoll(sourceActor, undefined, sourceItem, bDamage, bLargeDMG);
+        return adjustHPRoll(sourceActor, damageFlavor, sourceName, target, damageFormulas, bDamage, magicPotency);
     }
+
 }
 
 /**
@@ -295,10 +403,11 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
                 roll => {
                     //TODO add option to not auto-roll-damage?
                     if (roll.bSuccess && sourceItem) {
-                        const sTargetSize = target.actor.data.data.attributes.size;
-                        const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
-                        adjustHPRoll(sourceActor, target, sourceItem, true, bLargeDMG, sourceAction);
-                    } else if (roll.bSuccess && sourceAction && sourceAction.saveCheck.type !== 'none') {
+                        rollDamage(sourceActor, sourceItem, sourceAction, true)
+                    } else if (roll.bSuccess && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
+                        rollDamage(sourceActor, sourceItem, sourceAction, (sourceAction.type === 'damage'), target)
+                    }
+                    else if (roll.bSuccess && sourceAction && sourceAction.saveCheck.type !== 'none') {
                         processSave(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.saveCheck.formula}`);
                     } else if (roll.bSuccess && sourceAction && sourceAction.abilityCheck.type !== 'none') {
                         processAbilityCheck(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.abilityCheck.formula}`);
@@ -445,61 +554,21 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
 /**
  * 
- * @param {Object} sourceActor  Actor record
- * @param {Object} targetToken  Token Targeted
- * @param {Object} weaponItem   Weapon item
- * @param {Boolean} bDamage  Is this damage or heal?
- * @param {Boolean} bLargeDMG are we using large weapon damage?
- * @param {Boolean} bCritical Is this a critical?
+ * @param {*} sourceActor  Actor source of the damage
+ * @param {*} damageFlavor Text appended to damage details [LARGE] /etc...
+ * @param {*} sourceName   Text of the item/action causing the damage "Longsword" "Kick"
+ * @param {*} targetToken  Token that is targeted (if any)
+ * @param {*} damageFormulas Array of objects dmg.formular and dmg.type
+ * @param {*} bDamage   Is the value damage or healing
+ * @param {*} magicPotency Magic damage potency 1,2,3,4,5/etc longsword +1 etc
  */
-async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bDamage = true, bLargeDMG = false, bCritical = false,) {
+async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", targetToken = undefined,
+    damageFormulas = {}, bDamage = true, magicPotency = 0) {
+
+    console.log("dice.js", "adjustHPRoll", { sourceActor, damageFlavor, sourceName, targetToken, damageFormulas, bDamage, magicPotency });
+
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
-    // let formulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
-
-    // add in magic bonus damage
-    const weaponFormulaDamage = weaponItem ? (bLargeDMG ? weaponItem.data.data.damage.large : weaponItem.data.data.damage.normal) : "";
-    const weaponFormulaBonusDamage = weaponItem ? weaponItem.data.data.damage.magicBonus : "";
-
-    // addin bonus magic damage if the weapon is identified
-    let formulaDamage = weaponFormulaDamage +
-        ((weaponFormulaBonusDamage.length && weaponItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
-
-    console.log("dice.js", "adjustHPRoll", "sourceActor", { sourceActor, targetToken, weaponItem, bDamage, bLargeDMG, bCritical })
-
-    // TODO get modifiers for str/dex for melee/missile/thrown weapons
-    let bonusFormula = [];
-    if (weaponItem) {
-        switch (weaponItem.data.data.attack.type) {
-            case "melee":
-                bonusFormula.push("@abilities.str.dmg");
-                bonusFormula.push("@mods.damage.melee");
-                break
-            case "thrown":
-                bonusFormula.push("@abilities.str.dmg");
-                bonusFormula.push("@mods.damage.thrown");
-                break
-            case "ranged":
-                bonusFormula.push("@mods.damage.range");
-                break
-            default:
-                break
-        }
-    }
-
-    const otherdmg = Object.values(weaponItem.data.data.damage.otherdmg);
-
-    let damageFormulas = [formulaDamage + " + " + bonusFormula.join(" + ")];
-    let damageTypes = [weaponItem.data.data.damage.type];
-    let weaponMagicPotency = weaponItem.data.data.attack.magicPotency || 0;
-
-    if (otherdmg.length) {
-        otherdmg.forEach(partFormula => {
-            // console.log("dice.js", "adjustHPRoll", "partFormula", partFormula)
-            damageFormulas.push(partFormula.formula);
-            damageTypes.push(partFormula.type);
-        });
-    }
 
     const _roll = (localFormula) => {
         let roll = new Roll(localFormula, sourceActor.data.data);
@@ -514,10 +583,9 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
     };
 
     // calculate damage and result damage resists
-    //let finalRoll = undefined;
-    damageFormulas.forEach((value, index) => {
-        const diceRoll = value;
-        const damageType = damageTypes[index];
+    damageFormulas.forEach((dmg) => {
+        const diceRoll = dmg.formula;
+        const damageType = dmg.type;
         const roll = _roll(diceRoll);
 
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
@@ -525,14 +593,13 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
             let rollTotal = roll.total;
             if (bHasTarget) {
 
-                // what is npc's magic resist?
+                // Handle damage resists first
 
                 //TODO resistAmount
                 // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
-                //TODO add magic to hit check, requires +1 magic to hit/etc.
                 //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
-                if (weaponMagicPotency < targetActor.magicToHit) {
+                if (magicPotency < targetActor.data.data.resistances.magicToHit) {
                     rollTotal = 0;
                 } else {
 
@@ -624,10 +691,10 @@ async function adjustHPRoll(sourceActor, targetToken = undefined, weaponItem, bD
                     const updates = { "data.attributes.hp.value": nTargetHPResult };
                     targetToken.actor.update(updates);
 
-                    sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + ".";// + ", change of " + nDiffHP + " health.";
+                    sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
 
                 } else {
-                    sFlavor = weaponItem.name + (bDamage ? " does " : " does ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (bLargeDMG ? " [LARGE]" : "") + "."
+                    sFlavor = sourceName + (bDamage ? " does " : " does ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
                 }
 
                 //TODO add in options in chatCard to "undo" damage for the DM
