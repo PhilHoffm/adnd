@@ -161,20 +161,35 @@ async function applyActionEffect(sourceActor, targetActor, action) {
 
     const effect = ActiveEffect.create({
         label: action.name,
-        icon: action.img,
-        // origin: `${targetActor.uuid}`,
+        icon: action.icon,
+        origin: `${targetActor.uuid}`,
         _id: randomID(16),
         "duration.rounds": effectDuration,
-        // transfer: false,
+        transfer: false,
         "duration.startTime": game.time.worldTime,
-        "changes.key": action.effectList[0].key,
-        "changes.value": action.effectList[0].value,
-        "changes.mode": action.effectList[0].mode
     }, targetActor);
 
+    console.log("effects.js", "applyActionEffect", { effect });
+
+    effect.data.changes = [];
+    effect.data.changes[0] = {
+        "key": action.effectList[0].key,
+        "value": action.effectList[0].value,
+        "mode": action.effectList[0].mode
+    };
     await effect.create();
 
-    console.log("effects.js", "applyActionEffect", { effect });
+    // targetActor.createEmbeddedEntity("ActiveEffect", effect.data);
+
+    // let dataEffects = duplicate(Object.values(targetActor.effects));
+
+    // console.log("effects.js", "applyActionEffect", { dataEffects });
+    // console.log("effects.js", "applyActionEffect", typeof dataEffects);
+
+    // dataEffects.push(effect);
+    // targetActor.update("effects", dataEffects);
+
+
 
     //TODO add in data path to handle @mod, @level/etc.
     //TODO right now we're only allowing one effect to be applied per, so [0]
@@ -211,12 +226,12 @@ export async function applyEffect(sourceActor, sourceAction) {
     if (targets.size > 0) {
         targets.forEach(target => {
             console.log("effects.js", "applyEffect", { target });
-            // applyActionEffect(sourceActor, target.actor, sourceAction)
-            let promise = new Promise(function (resolve, reject) {
-                resolve(applyActionEffect(sourceActor, target.actor, sourceAction));
-            });
+            applyActionEffect(sourceActor, target.actor, sourceAction);
+            // let promise = new Promise(function (resolve, reject) {
+            //     resolve(applyActionEffect(sourceActor, target.actor, sourceAction));
+            // });
 
-            promise.then();
+            // promise.then();
         });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
