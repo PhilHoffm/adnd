@@ -157,64 +157,43 @@ export function evaluateFormulaValue(formula) {
  */
 async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
-    const effectDuration = new Roll(String(action.effectList[0].durationFormula)).roll().total;
+    action.effectList.forEach(ef => {
+        const effectDuration = new Roll(String(ef.durationFormula)).roll().total;
 
-    const effect = ActiveEffect.create({
-        label: action.name,
-        icon: action.icon,
-        origin: `${targetActor.uuid}`,
-        _id: randomID(16),
-        "duration.rounds": effectDuration,
-        transfer: false,
-        "duration.startTime": game.time.worldTime,
-    }, targetActor);
+        const effect = ActiveEffect.create({
+            label: action.name,
+            icon: action.icon,
+            origin: `${targetActor.uuid}`,
+            _id: randomID(16),
+            "duration.rounds": effectDuration,
+            transfer: false,
+            "duration.startTime": game.time.worldTime,
+            "changes": [
+                {
+                    "key": ef.key,
+                    "value": ef.value,
+                    "mode": ef.mode
+                }
+            ]
+        }, targetActor).create();
 
-    console.log("effects.js", "applyActionEffect", { effect });
+        console.log("effects.js", "applyActionEffect", { effect });
+        // await effect.create();
+        //TODO add in data path to handle @mod, @level/etc.
+        //TODO right now we're only allowing one effect to be applied per, so [0]
 
-    effect.data.changes = [];
-    effect.data.changes[0] = {
-        "key": action.effectList[0].key,
-        "value": action.effectList[0].value,
-        "mode": action.effectList[0].mode
-    };
-    await effect.create();
-
-    // targetActor.createEmbeddedEntity("ActiveEffect", effect.data);
-
-    // let dataEffects = duplicate(Object.values(targetActor.effects));
-
-    // console.log("effects.js", "applyActionEffect", { dataEffects });
-    // console.log("effects.js", "applyActionEffect", typeof dataEffects);
-
-    // dataEffects.push(effect);
-    // targetActor.update("effects", dataEffects);
-
+        // if (game.combat) {
+        //     effect.duration.startRound = game.combat.round;
+        //     effect.duration.startTurn = game.combat.turn;
+        //     //TODO get the "combat._id" if they are in combat and add here?
+        //     // effect.duration.combat = game.combat.id;
+        // }
 
 
-    //TODO add in data path to handle @mod, @level/etc.
-    //TODO right now we're only allowing one effect to be applied per, so [0]
+        // TODO what does .priority do?
+        // effect.changes.priority = 
+    });
 
-    // effect._id = randomID(16);
-
-    // effect.duration.startTime = game.time.worldTime;
-
-    // if (game.combat) {
-    //     effect.duration.startRound = game.combat.round;
-    //     effect.duration.startTurn = game.combat.turn;
-    //     //TODO get the "combat._id" if they are in combat and add here?
-    //     // effect.duration.combat = game.combat.id;
-    // }
-
-    // effect.changes.key = action.effectList[0].key;
-    // effect.changes.value = action.effectList[0].value;
-    // effect.changes.mode = action.effectList[0].mode;
-
-    // TODO what does .priority do?
-    // effect.changes.priority = 
-
-    // effect.apply(targetActor, );
-
-    // return effect;
 }
 
 export async function applyEffect(sourceActor, sourceAction) {
