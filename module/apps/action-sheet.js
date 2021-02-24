@@ -35,6 +35,8 @@ export class ActionSheet extends FormApplication {
 
         //manage "effects" on actions (add/remove)
         html.find(".action-effect-control").click(ev => { this.onManage_ActionEffects(ev) });
+
+        html.find(".action-image").click(ev => { this.onEditImage(ev) });
     }
 
     /** @override */
@@ -210,6 +212,28 @@ export class ActionSheet extends FormApplication {
 
     }
 
+    /**
+     * edit image/icon for action
+     * 
+     * @param {*} event 
+     */
+    onEditImage(event) {
+        // console.log("action-sheet.js", "onEditImage", { event });
+        if (event.currentTarget.dataset.edit === 'img') {
+            const fp = new FilePicker({
+                type: "image",
+                current: this.img,
+                callback: path => {
+                    event.currentTarget.src = path;
+                    this._onSubmit(event);
+                },
+                top: this.position.top + 40,
+                left: this.position.left + 10
+            });
+            // console.log("action-sheet.js", "onEditImage", { fp });
+            return fp.browse();
+        }
+    }
 
     // async onManage_ActionEffects(event) {
     //     event.preventDefault();

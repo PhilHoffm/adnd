@@ -437,9 +437,9 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     let sFormula = "d20";
 
-    console.log("dice.js", "osricRoll", { sourceActor, targetToken, weaponItem, sLabel });
-    // console.log("dice.js","osricRoll","data",data);
-    // console.log("dice.js","osricRoll","tokenTarget",tokenTarget);
+    console.log("dice.js", "osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
+    // console.log("dice.js","osricAttackRoll","data",data);
+    // console.log("dice.js","osricAttackRoll","tokenTarget",tokenTarget);
 
     const nTHACO = sourceActor.data.data.attributes.thaco.value;
     let bHasTarget = false;

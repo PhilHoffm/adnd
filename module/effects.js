@@ -192,7 +192,26 @@ async function applyActionEffect(sourceActor, targetActor, action) {
 
         // TODO what does .priority do?
         // effect.changes.priority = 
+
     });
+
+    let cardData = {
+        "action": action,
+        "target": targetActor,
+        "actor": sourceActor,
+        "owner": sourceActor.id
+    };
+
+    let chatData = {
+        user: game.user._id,
+        speaker: ChatMessage.getSpeaker()
+    };
+
+    chatData.content = await renderTemplate("systems/osric/templates/parts/chatCard-action-effectApplied.hbs", cardData);
+
+    //TODO check this for correctness later
+    chatData.roll = true;
+    ChatMessage.create(chatData);
 
 }
 
