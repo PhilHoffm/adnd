@@ -66,8 +66,9 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
 export async function rollCastAbility(event, sourceActor, sourceItem) {
     console.log("dice.js", "rollCastAbility");
     const element = event.currentTarget;
-    const dataset = element.dataset;
-    const actionId = dataset.actionId;
+    // const dataset = element.dataset;
+    const parentDataset = element.parentNode.dataset;
+    const actionId = parentDataset.actionId;
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
     let action;
@@ -161,8 +162,10 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 export async function rollCastSave(event, sourceActor, sourceItem) {
     console.log("dice.js", "rollCast");
     const element = event.currentTarget;
-    const dataset = element.dataset;
-    const actionId = dataset.actionId;
+    // const dataset = element.dataset;
+    const parentDataset = element.parentNode.dataset;
+    const actionId = parentDataset.actionId;
+    // const actionId = dataset.actionId;
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
     let action;
@@ -171,7 +174,7 @@ export async function rollCastSave(event, sourceActor, sourceItem) {
     } else {
         action = sourceActor.data.data.actions[actionId];
     }
-    console.log("dice.js", "rollCastSave", "dataset", { event, actionId, action });
+    console.log("dice.js", "rollCastSave", { event, actionId, action });
     let sFormula = `d20 + ${action.saveCheck.formula}`;
 
     processSave(sourceActor, sourceItem, action, sFormula);
@@ -189,9 +192,10 @@ export async function rollCastSave(event, sourceActor, sourceItem) {
 export async function rollCast(event, sourceActor, sourceItem) {
     console.log("dice.js", "rollCast");
     const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    const actionId = dataset.actionId;
+    // const dataset = element.dataset;
+    const parentDataset = element.parentNode.dataset;
+    const actionId = parentDataset.actionId;
+    // const actionId = dataset.actionId;
 
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
