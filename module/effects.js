@@ -157,14 +157,15 @@ export function evaluateFormulaValue(formula) {
  */
 async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
-    action.effectList.forEach(ef => {
-        const effectDuration = new Roll(String(ef.durationFormula)).roll().total;
 
+    let effectId;
+    action.effectList.forEach(async function (ef) {
+        const effectDuration = new Roll(String(ef.durationFormula)).roll().total;
         const effect = ActiveEffect.create({
             label: action.name,
-            icon: action.icon,
+            icon: action.img,
+            id: randomID(16),
             origin: `${targetActor.uuid}`,
-            _id: randomID(16),
             "duration.rounds": effectDuration,
             transfer: false,
             "duration.startTime": game.time.worldTime,
@@ -175,8 +176,9 @@ async function applyActionEffect(sourceActor, targetActor, action) {
                     "mode": ef.mode
                 }
             ]
-        }, targetActor).create();
-
+        }, targetActor);
+        await effect.create();
+        effectId = effect.id;
         console.log("effects.js", "applyActionEffect", { effect });
         // await effect.create();
         //TODO add in data path to handle @mod, @level/etc.
@@ -193,25 +195,28 @@ async function applyActionEffect(sourceActor, targetActor, action) {
         // TODO what does .priority do?
         // effect.changes.priority = 
 
+        let cardData = {
+            "action": action,
+            "target": targetActor,
+            "actor": sourceActor,
+            "owner": sourceActor.id,
+            "effect": effect,
+            "game": game,
+        };
+
+        let chatData = {
+            user: game.user._id,
+            speaker: ChatMessage.getSpeaker()
+        };
+
+        chatData.content = await renderTemplate("systems/osric/templates/parts/chatCard-action-effectApplied.hbs", cardData);
+
+        //TODO check this for correctness later
+        chatData.roll = true;
+        ChatMessage.create(chatData);
     });
 
-    let cardData = {
-        "action": action,
-        "target": targetActor,
-        "actor": sourceActor,
-        "owner": sourceActor.id
-    };
 
-    let chatData = {
-        user: game.user._id,
-        speaker: ChatMessage.getSpeaker()
-    };
-
-    chatData.content = await renderTemplate("systems/osric/templates/parts/chatCard-action-effectApplied.hbs", cardData);
-
-    //TODO check this for correctness later
-    chatData.roll = true;
-    ChatMessage.create(chatData);
 
 }
 
@@ -233,5 +238,22 @@ export async function applyEffect(sourceActor, sourceAction) {
         });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
+    }
+}
+
+export function undoEffect(actor, effectId) {
+    let found = false;
+    actor.data.effects.forEach(ef => {
+        console.log("undoEffect", "ef", ef);
+        if (ef.id === effectId) {
+            ef.delete();
+            found = true;
+        }
+    });
+
+    if (!found) {
+        ui.notifications.error(`Unable to find effect :${effectId} on ${actor.name}.`);
+    } else {
+        ui.notifications.error(`Removed effect :${effectId} on ${actor.name}.`);
     }
 }

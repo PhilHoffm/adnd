@@ -675,11 +675,8 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("actor.js", "_chatRoll", " ========================================this", this)
-    console.log("actor.js", "_chatRoll", " ========================================ID", this.id)
-    console.log("actor.js", "_chatRoll", " this.data", this.data)
-    // console.log("actor.js", "_chatRoll", " this.actor", this.actor)
-    console.log("actor.js", "_chatRoll", " data", data)
+    console.log("actor.js", "_chatRoll", " this ", this);
+    console.log("actor.js", "_chatRoll", { data });
 
     let cardData = {
       ...this.data,

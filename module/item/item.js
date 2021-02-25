@@ -88,12 +88,15 @@ export class OSRICItem extends Item {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
+    const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
 
-    console.log("item.js", "chatAction", { element, dataset, parentDataset });
+    console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
     const actionId = parentDataset.actionId;
+    const effectId = parentDataset.effectId;
 
     let actor = game.actors.get(parentDataset.actorId);
+
     const bIsPC = actor.hasPlayerOwner;
     // linked actors work fine, npcs are not linked so we do this
     if (!bIsPC) {
@@ -102,12 +105,18 @@ export class OSRICItem extends Item {
     }
     let item = parentDataset.itemId ? actor.getOwnedItem(parentDataset.itemId) : undefined;
 
+    let target;
+    if (parentDataset.targetId) {
+      target = game.actors.get(parentDataset.targetId);
+      if (!target || !target.hasPlayerOwner) {
+        target = game.actors.tokens[parentDataset.targetId];
+      }
+    }
 
-    console.log("item.js", "chatAction", { item, actor })
+    console.log("item.js", "chatAction", { item, actor, actionId, effectId })
 
-
-    console.log("item.js", "chatAction", "ACTION:", dataset.action);
-    switch (dataset.action) {
+    console.log("item.js", "chatAction", "ACTION:", performAction);
+    switch (performAction) {
 
       case "action-attack-roll":
         const actionAttack = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
@@ -127,6 +136,10 @@ export class OSRICItem extends Item {
       case "action-effect-roll":
         const actionEffect = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
         effectManager.applyEffect(actor, actionEffect);
+        break;
+
+      case "undo-action-effect":
+        effectManager.undoEffect(target, effectId);
         break;
 
       case "attack-roll":

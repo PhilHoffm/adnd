@@ -1,5 +1,9 @@
 <div class="sheet-card" style="background: rgba(219, 192, 133, 0.74);">
-    <div class="action-effect-card item">
+
+    {{log "EFFECT" effect}}
+
+    <div class="card-buttons action-effect-card item" data-actor-id="{{actor.id}}" data-target-id="{{target.token.id}}"
+        data-effect-id="{{effect.id}}">
         <div class="action-image">
             <img src="{{action.img}}" title="{{action.name}}" width="48" height="48" />
         </div>
@@ -7,5 +11,10 @@
             {{{action.name}}} applied to {{target.name}} successfully.
         </div>
         {{!-- //TODO add undo option for this here for GMs. --}}
+        {{#if game.user.isGM }}
+            <button class="undo-action" data-action="undo-action-effect">
+                {{localize "OSRIC.chat.undo"}}
+            </button>
+        {{/if}}
     </div>
 </div>

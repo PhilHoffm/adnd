@@ -58,7 +58,8 @@
             "save": "Save",
             "check": "Ability Check",
             "fumble":"Fumble",
-            "situational":"Situation Adjustment"
+            "situational":"Situation Adjustment",
+            "undo":"Undo"
         },
         
         "characterdescription": "Character Description",
