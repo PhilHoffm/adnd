@@ -14,7 +14,8 @@
 
         {{#includes action.type 'melee||range'}}
             <button data-action="action-attack-roll">
-                {{localize "OSRIC.chat.attack"}}
+                <img src="{{action.img}}" title="{{action.name}}" width="24"
+                    height="24" />{{localize "OSRIC.chat.attack"}}
             </button>
         {{/includes}}
 
@@ -24,26 +25,31 @@
                 {{!-- Do nothing --}}
             {{else}}
                 <button data-action="save-roll">
-                    {{localize "OSRIC.chat.save"}} versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}
+                    <img src="{{action.img}}" title="{{action.name}}" width="24"
+                        height="24" />{{localize "OSRIC.chat.save"}} versus
+                    {{localizekey ../data.config.saveTypes action.saveCheck.type}}
                 </button>
             {{/if}}
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
             <button data-action="action-damage-roll">
-                {{localize "OSRIC.chat.damage"}}
+                <img src="{{action.img}}" title="{{action.name}}" width="24"
+                    height="24" />{{localize "OSRIC.chat.damage"}}
             </button>
         {{/if}}
 
         {{#if (eq action.type 'heal')}}
             <button data-action="action-heal-roll">
-                {{localize "OSRIC.chat.heal"}}
+                <img src="{{action.img}}" title="{{action.name}}" width="24"
+                    height="24" />{{localize "OSRIC.chat.heal"}}
             </button>
         {{/if}}
 
         {{#if (eq action.type 'effect')}}
             <button data-action="action-effect-roll">
-                {{localize "OSRIC.chat.effect"}}
+                <img src="{{action.img}}" title="{{action.name}}" width="24"
+                    height="24" />{{localize "OSRIC.chat.effect"}}
             </button>
         {{/if}}
 
@@ -52,7 +58,8 @@
                 {{!-- Do nothing --}}
             {{else}}
                 <button data-action="ability-roll">
-                    {{localize "OSRIC.chat.check"}} versus
+                    <img src="{{action.img}}" title="{{action.name}}" width="24"
+                        height="24" />{{localize "OSRIC.chat.check"}} versus
                     {{localizekey ../data.config.abilities action.abilityCheck.type}}
                 </button>
             {{/if}}
