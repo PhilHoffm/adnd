@@ -151,6 +151,8 @@ export function evaluateFormulaValue(formula) {
 
 /**
  * 
+ * Create ActiveEffect from sourceActor on targetActor using action properties
+ * 
  * @param {*} sourceActor  The actor source of the action triggering the effect application
  * @param {*} targetActor  the actor target of the action effect.
  * @param {*} action  The action that contains the effect to apply to targetActor
@@ -158,13 +160,12 @@ export function evaluateFormulaValue(formula) {
 async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
 
-    let effectId;
     action.effectList.forEach(async function (ef) {
         const effectDuration = new Roll(String(ef.durationFormula)).roll().total;
         const effect = ActiveEffect.create({
             label: action.name,
             icon: action.img,
-            id: randomID(16),
+            // id: randomID(16),
             origin: `${targetActor.uuid}`,
             "duration.rounds": effectDuration,
             transfer: false,
@@ -177,9 +178,9 @@ async function applyActionEffect(sourceActor, targetActor, action) {
                 }
             ]
         }, targetActor);
-        await effect.create();
-        effectId = effect.id;
-        console.log("effects.js", "applyActionEffect", { effect });
+        const appliedEffect = await effect.create();
+        console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
+        console.log("effects.js", "applyActionEffect", effect.data);
         // await effect.create();
         //TODO add in data path to handle @mod, @level/etc.
         //TODO right now we're only allowing one effect to be applied per, so [0]
@@ -200,7 +201,7 @@ async function applyActionEffect(sourceActor, targetActor, action) {
             "target": targetActor,
             "actor": sourceActor,
             "owner": sourceActor.id,
-            "effect": effect,
+            "effect": appliedEffect,
             "game": game,
         };
 
@@ -215,45 +216,40 @@ async function applyActionEffect(sourceActor, targetActor, action) {
         chatData.roll = true;
         ChatMessage.create(chatData);
     });
-
-
-
 }
 
+/**
+ * Apply effect to sourceActor's targets using sourceAction properties
+ * 
+ * @param {*} sourceActor 
+ * @param {*} sourceAction 
+ */
 export async function applyEffect(sourceActor, sourceAction) {
-
     console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
-
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     if (targets.size > 0) {
         targets.forEach(target => {
             console.log("effects.js", "applyEffect", { target });
             applyActionEffect(sourceActor, target.actor, sourceAction);
-            // let promise = new Promise(function (resolve, reject) {
-            //     resolve(applyActionEffect(sourceActor, target.actor, sourceAction));
-            // });
-
-            // promise.then();
         });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
     }
 }
 
-export function undoEffect(actor, effectId) {
-    let found = false;
-    actor.data.effects.forEach(ef => {
-        console.log("undoEffect", "ef", ef);
-        if (ef.id === effectId) {
-            ef.delete();
-            found = true;
-        }
-    });
-
-    if (!found) {
-        ui.notifications.error(`Unable to find effect :${effectId} on ${actor.name}.`);
+/**
+ * Remove effect on actor by ID
+ * 
+ * @param {*} actor 
+ * @param {*} effectId 
+ */
+export async function undoEffect(actor, effectId) {
+    const deleted = await actor.deleteEmbeddedEntity("ActiveEffect", effectId);
+    // console.log("effects.js", "undoEffect", { deleted });
+    if (!deleted) {
+        ui.notifications.error(`Unable to find effect ${effectId} on ${actor.name}.`);
     } else {
-        ui.notifications.error(`Removed effect :${effectId} on ${actor.name}.`);
+        ui.notifications.error(`Removed effect ${deleted.label} on ${actor.name}.`);
     }
 }

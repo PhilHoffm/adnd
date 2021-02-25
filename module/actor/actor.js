@@ -720,4 +720,7 @@ export class OSRICActor extends Actor {
 
   // }
 
+  _addEffect() {
+    
+  }
 }
