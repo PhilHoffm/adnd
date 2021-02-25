@@ -1,6 +1,7 @@
 import * as action from "../apps/action.js";
 import * as dice from "../dice.js";
 import * as effectManager from "../effects.js";
+
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
@@ -113,15 +114,15 @@ export class OSRICItem extends Item {
       }
     }
 
-    const targets = game.user.targets || undefined; // these are "targeted"
-    // const targetsByTokenID = targets.map(a => a.id);
-    let targetsByTokenID = [];
-    targets.forEach(element => {
-      console.log("item.js", "chatAction", "forEach:", element);
-      targetsByTokenID.push(element.id);
-    });
+    // const targets = game.user.targets || undefined; // these are "targeted"
+    // // const targetsByTokenID = targets.map(a => a.id);
+    // let targetsByTokenID = [];
+    // targets.forEach(element => {
+    //   console.log("item.js", "chatAction", "forEach:", element);
+    //   targetsByTokenID.push(element.id);
+    // });
 
-    console.log("item.js", "chatAction", { item, actor, actionId, effectId, targets, targetsByTokenID })
+    console.log("item.js", "chatAction", { item, actor, actionId, effectId })
 
     console.log("item.js", "chatAction", "ACTION:", performAction);
     switch (performAction) {
@@ -143,18 +144,7 @@ export class OSRICItem extends Item {
 
       case "action-effect-roll":
         const actionEffect = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        if (game.user.isGM) {
-          effectManager.applyEffect(actor, actionEffect, targetsByTokenID);
-        } else {
-          // Emit a socket event
-          game.socket.emit('system.osric', {
-            operation: 'applyEffect',
-            user: game.user.id,
-            actor: actor,
-            actionEffect: actionEffect,
-            targetsByID: targetsByTokenID
-          });
-        }
+        effectManager.applyEffect(actor, actionEffect);
         break;
 
       case "undo-action-effect":

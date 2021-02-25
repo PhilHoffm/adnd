@@ -1,3 +1,5 @@
+import * as utilitiesManager from "./utilities.js";
+
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
  * @param {MouseEvent} event      The left-click event on the effect control
@@ -157,7 +159,7 @@ export function evaluateFormulaValue(formula) {
  * @param {*} targetActor  the actor target of the action effect.
  * @param {*} action  The action that contains the effect to apply to targetActor
  */
-async function applyActionEffect(sourceActor, targetActor, action) {
+export async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
 
     action.effectList.forEach(async function (ef) {
@@ -225,19 +227,24 @@ async function applyActionEffect(sourceActor, targetActor, action) {
  * @param {*} sourceActor 
  * @param {*} sourceAction 
  */
-export async function applyEffect(sourceActor, sourceAction, targetsById) {
-    console.log("effects.js", "applyEffect", { sourceActor, sourceAction, targetsById });
-    console.log("effects.js", "applyEffect", typeof targets);
-    // const targets = game.user.targets || undefined; // these are "targeted"
+export async function applyEffect(sourceActor, sourceAction) {
+    console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
+    const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
-    if (targetsById.length) {
-        targetsById.forEach(targetId => {
-            console.log("effects.js", "applyEffect", { targetId });
-            const targetActor = game.actors.tokens[targetId];
-            if (targetActor) {
-                console.log("effects.js", "applyEffect=================", { targetActor });
-                applyActionEffect(sourceActor, targetActor, sourceAction);
+    if (targets.size) {
+        targets.forEach(target => {
+            console.log("effects.js", "applyEffect", { target });
+            if (game.user.isGM) {
+                applyActionEffect(sourceActor, target.actor, sourceAction);
+            } else {
+                utilitiesManager.runAsGM({
+                    operation: 'applyActionEffect',
+                    user: game.user.id,
+                    sourceActor: sourceActor,
+                    targetTokenId: target.id,
+                    sourceAction: sourceAction
+                });
             }
         });
     } else {

@@ -26,6 +26,8 @@ Hooks.once('init', async function () {
   // CONFIG.debug.hooks = true;
 
   game.osric = {
+    // Variable we use to make sure we don't run the same request if we have multiple GMs.
+    runAsGMRequestIds: [],
     applications: {
       ActionSheet,
     },
@@ -50,6 +52,7 @@ Hooks.once('init', async function () {
   // Define custom Entity classes
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
+
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
@@ -254,19 +257,31 @@ Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html))
  * 
  */
 Hooks.on("ready", async () => {
+
   game.socket.on('system.osric', (data) => {
-
-    //TODO need to make sure we only use on GM, otherwise will run for each GM online
-
     console.log("osric.js", "game.socket.on", { data });
 
-    switch (data.operation) {
+    if (!game.osric.runAsGMRequestIds[data.requestId]) {
+      game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
 
-      case "applyEffect":
-        effectManager.applyEffect(data.actor, data.actionEffect, data.targetsByID);
-        break;
+      switch (data.operation) {
+        case "applyActionEffect":
+          /**
+           * "data" is serialized and deserialized so the type is mixed up
+           * Because of that we just exchange IDs when we need protos/etc.
+           */
+          const targetActor = game.actors.tokens[data.targetTokenId];
+          effectManager.applyActionEffect(data.sourceActor, targetActor, data.sourceAction);
+          break;
 
-    };
+        default:
+          console.log("osric.js", "game.socket.on Unknown asGM request ", { data });
+          break;
+      };
+    } else {
+      // requestId already processed
+      console.log("osric.js", "game.socket.on Unknown asGM request DUPLICATE ", { data });
+    }
 
   });
 });
