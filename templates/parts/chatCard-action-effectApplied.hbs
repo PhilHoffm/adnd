@@ -1,5 +1,5 @@
 <div class="sheet-card" style="background: rgba(219, 192, 133, 0.74);">
-
+    {{log "GAME---" game}}
     {{log "EFFECT" effect}}
 
     <div class="card-buttons action-effect-card item" data-actor-id="{{actor.id}}" data-target-id="{{target.token.id}}"
@@ -10,7 +10,10 @@
         <div class="action-description-applied">
             {{{action.name}}} applied to {{target.name}} successfully.
         </div>
-        {{!-- //TODO add undo option for this here for GMs. --}}
+        {{!-- //TODO add undo option for this here for GMs. 
+        This doesn't work as expect.
+        it will show the undo if the person running the command that generates is a host,
+        not if the person "viewing" the ouput is a GM --}}
         {{#if game.user.isGM }}
             <button class="undo-action" data-action="undo-action-effect">
                 {{localize "OSRIC.chat.undo"}}

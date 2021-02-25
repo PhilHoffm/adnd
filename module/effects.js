@@ -161,7 +161,7 @@ async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
 
     action.effectList.forEach(async function (ef) {
-        const effectDuration = new Roll(String(ef.durationFormula)).roll().total;
+        const effectDuration = ef.durationFormula ? new Roll(String(ef.durationFormula)).roll().total : 0
         const effect = ActiveEffect.create({
             label: action.name,
             icon: action.img,

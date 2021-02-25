@@ -135,7 +135,7 @@ export async function onManage_action(object, index, actionToPerform = 'create',
  * @param {*} data 
  */
 export function buildActionGroups(object, data) {
-    console.log("action.js", "buildActionGroups", { object });
+    console.log("action.js", "buildActionGroups", { object, game });
     if (object.data.data.actions) {
         let groupList = new Array();
         object.data.data.actions.forEach((action) => {
