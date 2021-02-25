@@ -14,6 +14,7 @@ import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
+import * as effectManager from "./effects.js";
 
 Hooks.once('init', async function () {
 
@@ -246,6 +247,29 @@ Hooks.on("createToken", async function (scene, tokenData, flags, id) {
  */
 Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
 Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
+
+/**
+ * 
+ * Hook to capture socket requests to run action as GM
+ * 
+ */
+Hooks.on("ready", async () => {
+  game.socket.on('system.osric', (data) => {
+
+    //TODO need to make sure we only use on GM, otherwise will run for each GM online
+
+    console.log("osric.js", "game.socket.on", { data });
+
+    switch (data.operation) {
+
+      case "applyEffect":
+        effectManager.applyEffect(data.actor, data.actionEffect, data.targetsByID);
+        break;
+
+    };
+
+  });
+});
 
 /**
  *  Hover over token hook

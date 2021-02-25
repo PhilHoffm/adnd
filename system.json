@@ -6,6 +6,7 @@
   "minimumCoreVersion": "0.7.5",
   "compatibleCoreVersion": "0.7.9",
   "templateVersion": 2,
+  "socket": true,
   "author": "Mike Wilson aka Celestian",
   "esmodules": ["module/osric.js"],
   "styles": ["css/osric.css"],

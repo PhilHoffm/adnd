@@ -386,6 +386,7 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
     console.log("dice.js", "rollAttack", { sourceActor, sourceItem, sourceAction });
 
     const aTargets = game.user.targets || undefined; // these are "targeted"
+    console.log("dice.js", "rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // let sFormula = dataset.roll || "d20";
     // let data = sourceActor.data.data;
@@ -457,8 +458,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let bonusFormula = [];
     if (weaponItem) {
         // add in modifier to hit from identified magic items
-        if (weaponItem.attributes.identified) {
-            bonusFormula.push(weaponItem.damage.magicBonus);
+        if (weaponItem.data.data.attributes.identified) {
+            bonusFormula.push(weaponItem.data.data.damage.magicBonus);
         }
         switch (weaponItem.data.data.attack.type) {
             case "melee":
@@ -573,8 +574,6 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
-    // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
-    const targetMagicPotency = targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0;
 
     const _roll = (localFormula) => {
         let roll = new Roll(localFormula, sourceActor.data.data);
@@ -598,6 +597,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
+                // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
+                const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
 
                 // Handle damage resists first
 

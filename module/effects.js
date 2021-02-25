@@ -161,6 +161,7 @@ async function applyActionEffect(sourceActor, targetActor, action) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
 
     action.effectList.forEach(async function (ef) {
+        console.log("effects.js", "applyActionEffect", { ef });
         const effectDuration = ef.durationFormula ? new Roll(String(ef.durationFormula)).roll().total : 0
         const effect = ActiveEffect.create({
             label: action.name,
@@ -224,14 +225,20 @@ async function applyActionEffect(sourceActor, targetActor, action) {
  * @param {*} sourceActor 
  * @param {*} sourceAction 
  */
-export async function applyEffect(sourceActor, sourceAction) {
-    console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
-    const targets = game.user.targets || undefined; // these are "targeted"
+export async function applyEffect(sourceActor, sourceAction, targetsById) {
+    console.log("effects.js", "applyEffect", { sourceActor, sourceAction, targetsById });
+    console.log("effects.js", "applyEffect", typeof targets);
+    // const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
-    if (targets.size > 0) {
-        targets.forEach(target => {
-            console.log("effects.js", "applyEffect", { target });
-            applyActionEffect(sourceActor, target.actor, sourceAction);
+    // game.actors.tokens[]
+    if (targetsById.length) {
+        targetsById.forEach(targetId => {
+            console.log("effects.js", "applyEffect", { targetId });
+            const targetActor = game.actors.tokens[targetId];
+            if (targetActor) {
+                console.log("effects.js", "applyEffect=================", { targetActor });
+                applyActionEffect(sourceActor, targetActor, sourceAction);
+            }
         });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
