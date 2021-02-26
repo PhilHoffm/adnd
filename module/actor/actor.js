@@ -666,7 +666,7 @@ export class OSRICActor extends Actor {
   //    */
   // static chatListeners(html) {
   //   html.on('click', '.card-buttons button', this.chatAction.bind(this));
-  //   //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
+  //   //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
   // }
 
   async _chatRoll(data = {}) {

@@ -13,9 +13,10 @@ import { OSRICItemSheet } from "./item/item-sheet.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
-import * as dice from "./dice.js";
+import * as diceManager from "./dice.js";
 import * as effectManager from "./effects.js";
 import * as chatManager from "./chat.js";
+import * as utilitiesManager from "./utilities.js";
 
 Hooks.once('init', async function () {
 
@@ -35,7 +36,7 @@ Hooks.once('init', async function () {
     OSRICActor,
     OSRICItem,
     config: OSRIC,
-    dice: dice,
+    diceManager: diceManager,
     //    chat: chat,
     rollItemMacro
   };
@@ -268,32 +269,9 @@ Hooks.on("ready", async () => {
 
   game.socket.on('system.osric', (data) => {
     console.log("osric.js", "game.socket.on", { data });
-
-    if (!game.osric.runAsGMRequestIds[data.requestId]) {
-      game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
-
-      switch (data.operation) {
-        case "applyActionEffect":
-          /**
-           * "data" is serialized and deserialized so the type is mixed up
-           * Because of that we just exchange IDs when we need protos/etc.
-           */
-          let source = canvas.tokens.get(data.sourceId);
-          let target = canvas.tokens.get(data.targetId);
-          console.log("osric.js", "game.socket.on", { targetToken });
-          effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
-          break;
-
-        default:
-          console.log("osric.js", "game.socket.on Unknown asGM request ", { data });
-          break;
-      };
-    } else {
-      // requestId already processed
-      console.log("osric.js", "game.socket.on Unknown asGM request DUPLICATE ", { data });
-    }
-
+    utilitiesManager.processGMCommand(data);
   });
+
 });
 
 /**

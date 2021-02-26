@@ -1,5 +1,5 @@
 import { OSRIC } from '../config.js';
-import * as dice from "../dice.js";
+import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 import * as action from "../apps/action.js";
@@ -118,8 +118,8 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
       // Rollable abilities.
-      html.find('.ability-check').click(dice.rollAbility.bind(this));
-      html.find('.save-check').click(dice.rollSave.bind(this));
+      html.find('.ability-check').click(diceManager.rollAbility.bind(this));
+      html.find('.save-check').click(diceManager.rollSave.bind(this));
       html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
       html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
 
@@ -129,8 +129,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
 
-      //html.find('.rollable .skill').click(dice.rollSave.bind(this));
-      //html.find('.rollable .percentage').click(dice.rollSave.bind(this));
+      //html.find('.rollable .skill').click(diceManager.rollSave.bind(this));
+      //html.find('.rollable .percentage').click(diceManager.rollSave.bind(this));
       //html.find('.rollable').click(this._onRoll.bind(this));
 
       // Active Effect management
@@ -458,7 +458,7 @@ export class OSRICActorSheet extends ActorSheet {
     let sourceActor = this.actor;
     let sourceItem = this.actor.getOwnedItem(dataset.id);
 
-    return dice.rollAttack(sourceActor, sourceItem);
+    return diceManager.rollAttack(sourceActor, sourceItem);
   }
 
   /**
@@ -477,7 +477,7 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = element.dataset;
     let sourceItem = sourceActor.getOwnedItem(dataset.id);
 
-    return dice.rollDamage(sourceActor, sourceItem);
+    return diceManager.rollDamage(sourceActor, sourceItem);
   }
 
 

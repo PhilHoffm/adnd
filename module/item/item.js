@@ -1,5 +1,5 @@
 import * as action from "../apps/action.js";
-import * as dice from "../dice.js";
+import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
 
 /**
@@ -78,7 +78,7 @@ export class OSRICItem extends Item {
  */
   static chatListeners(html) {
     html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    //html.on('click', '.card-buttons button', dice.rollAttack.bind(this));
+    //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
   }
 
   /**
@@ -114,17 +114,17 @@ export class OSRICItem extends Item {
 
       case "action-attack-roll":
         const actionAttack = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        dice.rollAttack(source.actor, item, actionAttack);
+        diceManager.rollAttack(source.actor, item, actionAttack);
         break;
 
       case "action-damage-roll":
         const actionDamage = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        dice.rollDamage(source.actor, item, actionDamage);
+        diceManager.rollDamage(source.actor, item, actionDamage);
         break;
 
       case "action-heal-roll":
         const actionHeal = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        dice.rollDamage(source.actor, item, actionHeal);
+        diceManager.rollDamage(source.actor, item, actionHeal);
         break;
 
       case "action-effect-roll":
@@ -137,23 +137,23 @@ export class OSRICItem extends Item {
         break;
 
       case "attack-roll":
-        dice.rollAttack(source.actor, item);
+        diceManager.rollAttack(source.actor, item);
         break;
 
       case "healthchange-roll":
-        dice.rollDamage(source.actor, item);
+        diceManager.rollDamage(source.actor, item);
         break;
 
       case "cast-roll":
-        dice.rollCast(event, source.actor, item);
+        diceManager.rollCast(event, source.actor, item);
         break;
 
       case "save-roll":
-        dice.rollCastSave(event, source.actor, item);
+        diceManager.rollCastSave(event, source.actor, item);
         break;
 
       case "ability-roll":
-        dice.rollCastAbility(event, source.actor, item);
+        diceManager.rollCastAbility(event, source.actor, item);
         break;
 
       default:
