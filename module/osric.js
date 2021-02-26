@@ -15,6 +15,7 @@ import { ActionSheet } from "./apps/action-sheet.js";
 // import * as chat from "./chat.js";
 import * as dice from "./dice.js";
 import * as effectManager from "./effects.js";
+import * as chatManager from "./chat.js";
 
 Hooks.once('init', async function () {
 
@@ -251,6 +252,13 @@ Hooks.on("createToken", async function (scene, tokenData, flags, id) {
 Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
 Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
 
+// intercept messages and show/hide buttons based on owner/isGM
+Hooks.on("renderChatMessage", (app, html, data) => {
+
+  chatManager.setVisibilityChatActionButtons(app, html, data);
+
+});
+
 /**
  * 
  * Hook to capture socket requests to run action as GM
@@ -270,8 +278,10 @@ Hooks.on("ready", async () => {
            * "data" is serialized and deserialized so the type is mixed up
            * Because of that we just exchange IDs when we need protos/etc.
            */
-          const targetActor = game.actors.tokens[data.targetTokenId];
-          effectManager.applyActionEffect(data.sourceActor, targetActor, data.sourceAction);
+          let source = canvas.tokens.get(data.sourceId);
+          let target = canvas.tokens.get(data.targetId);
+          console.log("osric.js", "game.socket.on", { targetToken });
+          effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
           break;
 
         default:
@@ -454,7 +464,7 @@ async function preloadHandlebarsTemplates() {
     "systems/osric/templates/parts/active-effects.hbs",
     "systems/osric/templates/parts/classlist-block.hbs",
     "systems/osric/templates/parts/actions-block.hbs",
-    "systems/osric/templates/parts/chatCard-actions-block.hbs"
+    "systems/osric/templates/parts/chat/chatCard-actions-block.hbs"
   ];
 
   return loadTemplates(templatePaths);

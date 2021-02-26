@@ -9,12 +9,12 @@ import * as effectManager from "../effects.js";
 export class OSRICItem extends Item {
 
   chatTemplate = {
-    "armor": "systems/osric/templates/parts/chatCard-armor.hbs",
-    "skill": "systems/osric/templates/parts/chatCard-skill.hbs",
-    "weapon": "systems/osric/templates/parts/chatCard-weapon.hbs",
-    "spell": "systems/osric/templates/parts/chatCard-spell.hbs",
-    "action": "systems/osric/templates/parts/chatCard-action.hbs",
-    "power": "systems/osric/templates/parts/chatCard-power.hbs"
+    "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
+    "skill": "systems/osric/templates/parts/chat/chatCard-skill.hbs",
+    "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
+    "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
+    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
+    "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
   }
 
   /**
@@ -94,57 +94,42 @@ export class OSRICItem extends Item {
 
     console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
     const actionId = parentDataset.actionId;
+    const sourceId = parentDataset.sourceId;
+    const targetId = parentDataset.targetId
     const effectId = parentDataset.effectId;
 
-    let actor = game.actors.get(parentDataset.actorId);
+    // let actor = game.actors.get(parentDataset.actorId);
+    let source = canvas.tokens.get(parentDataset.sourceId);
 
-    const bIsPC = actor.hasPlayerOwner;
-    // linked actors work fine, npcs are not linked so we do this
-    if (!bIsPC) {
-      const tokenId = parentDataset.tokenId;
-      actor = game.actors.tokens[tokenId];
-    }
-    let item = parentDataset.itemId ? actor.getOwnedItem(parentDataset.itemId) : undefined;
+    let item = parentDataset.itemId ? source.actor.getOwnedItem(parentDataset.itemId) : undefined;
 
     let target;
-    if (parentDataset.targetId) {
-      target = game.actors.get(parentDataset.targetId);
-      if (!target || !target.hasPlayerOwner) {
-        target = game.actors.tokens[parentDataset.targetId];
-      }
+    if (targetId) {
+      target = canvas.tokens.get(targetId);
     }
 
-    // const targets = game.user.targets || undefined; // these are "targeted"
-    // // const targetsByTokenID = targets.map(a => a.id);
-    // let targetsByTokenID = [];
-    // targets.forEach(element => {
-    //   console.log("item.js", "chatAction", "forEach:", element);
-    //   targetsByTokenID.push(element.id);
-    // });
-
-    console.log("item.js", "chatAction", { item, actor, actionId, effectId })
-
+    console.log("item.js", "chatAction", { item, source, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
     switch (performAction) {
 
       case "action-attack-roll":
-        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        dice.rollAttack(actor, item, actionAttack);
+        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
+        dice.rollAttack(source.actor, item, actionAttack);
         break;
 
       case "action-damage-roll":
-        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        dice.rollDamage(actor, item, actionDamage);
+        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
+        dice.rollDamage(source.actor, item, actionDamage);
         break;
 
       case "action-heal-roll":
-        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        dice.rollDamage(actor, item, actionHeal);
+        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
+        dice.rollDamage(source.actor, item, actionHeal);
         break;
 
       case "action-effect-roll":
-        const actionEffect = item ? action.getAction(item, actionId) : action.getAction(actor, actionId);
-        effectManager.applyEffect(actor, actionEffect);
+        const actionEffect = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
+        effectManager.applyEffect(source, actionEffect);
         break;
 
       case "undo-action-effect":
@@ -152,23 +137,23 @@ export class OSRICItem extends Item {
         break;
 
       case "attack-roll":
-        dice.rollAttack(actor, item);
+        dice.rollAttack(source.actor, item);
         break;
 
       case "healthchange-roll":
-        dice.rollDamage(actor, item);
+        dice.rollDamage(source.actor, item);
         break;
 
       case "cast-roll":
-        dice.rollCast(event, actor, item);
+        dice.rollCast(event, source.actor, item);
         break;
 
       case "save-roll":
-        dice.rollCastSave(event, actor, item);
+        dice.rollCastSave(event, source.actor, item);
         break;
 
       case "ability-roll":
-        dice.rollCastAbility(event, actor, item);
+        dice.rollCastAbility(event, source.actor, item);
         break;
 
       default:

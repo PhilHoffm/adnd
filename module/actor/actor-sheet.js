@@ -330,6 +330,7 @@ export class OSRICActorSheet extends ActorSheet {
     let data = undefined;
     console.log("actor-sheet.js", "_itemChatRoll", "this", this);
     console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
+    console.log("actor-sheet.js", "_itemChatRoll", "this.token", this.token);
     console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     const item = this.actor.getOwnedItem(itemID);
@@ -341,7 +342,7 @@ export class OSRICActorSheet extends ActorSheet {
         slotLevel: slotLevel,
         item: item,
         actor: this.actor,
-        token: this.actor.token,
+        token: this.token,
         actions: item.data.data.actions
       }
     } else {

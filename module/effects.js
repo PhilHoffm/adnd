@@ -156,11 +156,13 @@ export function evaluateFormulaValue(formula) {
  * Create ActiveEffect from sourceActor on targetActor using action properties
  * 
  * @param {*} sourceActor  The actor source of the action triggering the effect application
- * @param {*} targetActor  the actor target of the action effect.
- * @param {*} action  The action that contains the effect to apply to targetActor
+ * @param {*} targetActor The token target of the action effect.
+ * @param {*} action The action that contains the effect to apply to targetActor
+ * @param {*} chatUser The user that executed the application (used for when GM has to apply the effect)
+ * 
  */
-export async function applyActionEffect(sourceActor, targetActor, action) {
-    console.log("effects.js", "applyActionEffect", { sourceActor, targetActor, action });
+export async function applyActionEffect(source, target, action, chatUser = game.user._id) {
+    console.log("effects.js", "applyActionEffect", { source, target, action });
 
     action.effectList.forEach(async function (ef) {
         console.log("effects.js", "applyActionEffect", { ef });
@@ -169,7 +171,7 @@ export async function applyActionEffect(sourceActor, targetActor, action) {
             label: action.name,
             icon: action.img,
             // id: randomID(16),
-            origin: `${targetActor.uuid}`,
+            origin: `${target.actor.uuid}`,
             "duration.rounds": effectDuration,
             transfer: false,
             "duration.startTime": game.time.worldTime,
@@ -180,7 +182,7 @@ export async function applyActionEffect(sourceActor, targetActor, action) {
                     "mode": ef.mode
                 }
             ]
-        }, targetActor);
+        }, target.actor);
         const appliedEffect = await effect.create();
         console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
         console.log("effects.js", "applyActionEffect", effect.data);
@@ -201,19 +203,19 @@ export async function applyActionEffect(sourceActor, targetActor, action) {
 
         let cardData = {
             "action": action,
-            "target": targetActor,
-            "actor": sourceActor,
-            "owner": sourceActor.id,
+            "target": target,
+            "source": source,
+            "owner": source.actor.id,
             "effect": appliedEffect,
             "game": game,
         };
 
         let chatData = {
-            user: game.user._id,
+            user: chatUser,
             speaker: ChatMessage.getSpeaker()
         };
 
-        chatData.content = await renderTemplate("systems/osric/templates/parts/chatCard-action-effectApplied.hbs", cardData);
+        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
 
         //TODO check this for correctness later
         chatData.roll = true;
@@ -227,8 +229,8 @@ export async function applyActionEffect(sourceActor, targetActor, action) {
  * @param {*} sourceActor 
  * @param {*} sourceAction 
  */
-export async function applyEffect(sourceActor, sourceAction) {
-    console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
+export async function applyEffect(source, sourceAction) {
+    console.log("effects.js", "applyEffect", { source, sourceAction });
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
@@ -236,13 +238,13 @@ export async function applyEffect(sourceActor, sourceAction) {
         targets.forEach(target => {
             console.log("effects.js", "applyEffect", { target });
             if (game.user.isGM) {
-                applyActionEffect(sourceActor, target.actor, sourceAction);
+                applyActionEffect(source, target, sourceAction);
             } else {
                 utilitiesManager.runAsGM({
                     operation: 'applyActionEffect',
                     user: game.user.id,
-                    sourceActor: sourceActor,
-                    targetTokenId: target.id,
+                    sourceId: source.id,
+                    targetId: target.id,
                     sourceAction: sourceAction
                 });
             }
@@ -258,12 +260,13 @@ export async function applyEffect(sourceActor, sourceAction) {
  * @param {*} actor 
  * @param {*} effectId 
  */
-export async function undoEffect(actor, effectId) {
-    const deleted = await actor.deleteEmbeddedEntity("ActiveEffect", effectId);
+export async function undoEffect(token, effectId) {
+    console.log("effects.js", "undoEffect", { token, effectId });
+    const deleted = await token.actor.deleteEmbeddedEntity("ActiveEffect", effectId);
     // console.log("effects.js", "undoEffect", { deleted });
     if (!deleted) {
-        ui.notifications.error(`Unable to find effect ${effectId} on ${actor.name}.`);
+        ui.notifications.error(`Unable to find effect ${effectId} on ${token.name}.`);
     } else {
-        ui.notifications.error(`Removed effect ${deleted.label} on ${actor.name}.`);
+        ui.notifications.error(`Removed effect ${deleted.label} on ${token.name}.`);
     }
 }

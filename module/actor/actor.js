@@ -8,7 +8,7 @@ import * as action from "../apps/action.js";
 export class OSRICActor extends Actor {
 
   chatTemplate = {
-    "action": "systems/osric/templates/parts/chatCard-action.hbs"
+    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs"
   }
 
   /**
@@ -721,6 +721,6 @@ export class OSRICActor extends Actor {
   // }
 
   _addEffect() {
-    
+
   }
 }
