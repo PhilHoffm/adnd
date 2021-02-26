@@ -670,7 +670,7 @@ export class OSRICActor extends Actor {
     let cardData = {
       ...this.data,
       actor: this,
-      token: this.token,
+      token: this.getActiveTokens(true)[0],
       owner: this.id,
       actions: this.data.data.actionList[data.actionGroup],
       ...data
