@@ -342,14 +342,14 @@ export class OSRICActorSheet extends ActorSheet {
         slotLevel: slotLevel,
         item: item,
         actor: this.actor,
-        token: this.token,
+        source: this.token,
         actions: item.data.data.actions
       }
     } else {
       data = {
         item: item,
         actor: this.actor,
-        token: this.actor.token,
+        source: this.token,
         actions: this.actor.data.data.actions
       }
     }
