@@ -1,3 +1,5 @@
+import * as utilitiesManager from "./utilities.js";
+
 /**
  * 
  * @param {Object} sourceActor  Actor triggering the ability check
@@ -564,7 +566,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
  * @param {*} sourceName   Text of the item/action causing the damage "Longsword" "Kick"
  * @param {*} targetToken  Token that is targeted (if any)
  * @param {*} damageFormulas Array of objects dmg.formular and dmg.type
- * @param {*} bDamage   Is the value damage or healing
+ * @param {*} bDamage   Is the hp adjustment damage or healing
  * @param {*} magicPotency Magic damage potency 1,2,3,4,5/etc longsword +1 etc
  */
 async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", targetToken = undefined,
@@ -694,8 +696,18 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                             hpPath.min, hpPath.max);
                     }
                     // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
-                    const updates = { "data.attributes.hp.value": nTargetHPResult };
-                    targetToken.actor.update(updates);
+                    if (game.user.isGM) {
+                        // const updates = { "data.attributes.hp.value": nTargetHPResult };
+                        // targetToken.actor.update(updates);
+                        utilitiesManager.setActorHealth(targetToken, nTargetHPResult);
+                    } else {
+                        utilitiesManager.runAsGM({
+                            operation: 'adjustTargetHealth',
+                            user: game.user.id,
+                            targetId: targetToken.id,
+                            targetHPresult: nTargetHPResult
+                        });
+                    }
 
                     sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
 

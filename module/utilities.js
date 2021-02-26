@@ -28,29 +28,37 @@ export function runAsGM(data = {}) {
  * 
  * @param {*} data Requested command data
  */
-export function processGMCommand(data = {}) {
+export async function processGMCommand(data = {}) {
     if (!game.osric.runAsGMRequestIds[data.requestId]) {
+
+        console.log("utilities.js", "processGMCommand", { data });
+
         // We do this to make sure the command is only run once if more than 
         // one GM is on the server
         game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
 
+        /**
+         * "data" is serialized and deserialized so the type is lost.
+         * Because of that we just exchange IDs when we need protos/etc 
+         * and load them where needed
+         * 
+         */
+        let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
+        let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
+
+        console.log("utilities.js", "processGMCommand", { data, source, target });
+
         switch (data.operation) {
             case "applyActionEffect":
-                /**
-                 * "data" is serialized and deserialized so the type is lost.
-                 * Because of that we just exchange IDs when we need protos/etc 
-                 * and load them where needed
-                 * 
-                 */
-                let source = canvas.tokens.get(data.sourceId);
-                let target = canvas.tokens.get(data.targetId);
-
-                console.log("utilities.js", "processGMCommand", { data, source, target });
-
-                effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
+                await effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
                 break;
 
             //TODO allow players to apply damage to their targets
+            case "adjustTargetHealth":
+                // const updates = { "data.attributes.hp.value": data.targetHPresult };
+                // await target.actor.update(updates);
+                setActorHealth(target, data.targetHPresult);
+                break;
 
             default:
                 console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
@@ -60,4 +68,15 @@ export function processGMCommand(data = {}) {
         // requestId already processed
         console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
     }
+}
+
+/**
+ * 
+ * Set new health value on token.
+ * 
+ * @param {*} token  Token's health to adjust
+ * @param {*} value  The new value of target tokens health
+ */
+export async function setActorHealth(token, value) {
+    await token.actor.update({ "data.attributes.hp.value": value });
 }

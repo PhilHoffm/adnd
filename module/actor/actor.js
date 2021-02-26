@@ -658,17 +658,6 @@ export class OSRICActor extends Actor {
 
   }
 
-
-  // /**
-  //    * Chat message helpers 
-  //    * 
-  //    * @param {*} html 
-  //    */
-  // static chatListeners(html) {
-  //   html.on('click', '.card-buttons button', this.chatAction.bind(this));
-  //   //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
-  // }
-
   async _chatRoll(data = {}) {
     let chatData = {
       user: game.user._id,

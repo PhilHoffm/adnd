@@ -95,13 +95,14 @@ export class OSRICItem extends Item {
     console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
     const actionId = parentDataset.actionId;
     const sourceId = parentDataset.sourceId;
-    const targetId = parentDataset.targetId
+    const targetId = parentDataset.targetId;
     const effectId = parentDataset.effectId;
+    const itemId = parentDataset.itemId;
 
     // let actor = game.actors.get(parentDataset.actorId);
-    let source = canvas.tokens.get(parentDataset.sourceId);
+    let source = canvas.tokens.get(sourceId);
 
-    let item = parentDataset.itemId ? source.actor.getOwnedItem(parentDataset.itemId) : undefined;
+    let item = itemId ? source.actor.getOwnedItem(itemId) : undefined;
 
     let target;
     if (targetId) {
@@ -160,196 +161,6 @@ export class OSRICItem extends Item {
         break;
     }
   }
-
-  // getContainerContent(itemId) {
-  //   return this.items.get(itemId);
-  // }
-
-  // async deleteContainerContent(data) {
-  //   let embeddedName = "ContainerContent";
-  //   const user = game.user;
-  //   const options = { noHook: false };
-
-  //   // Iterate over data to create
-  //   data = data instanceof Array ? data : [data];
-  //   const ids = new Set(data);
-
-  //   // Iterate over elements of the collection
-  //   const inventory = duplicate(getProperty(this.data, "data.inventoryItems") || []).filter((d) => {
-  //     if (!ids.has(d._id)) return true;
-
-  //     // Call pre-update hooks to ensure the update is allowed to proceed
-  //     if (!options.noHook) {
-  //       const allowed = Hooks.call(`preDelete${embeddedName}`, this, d, options, user._id);
-  //       if (allowed === false) {
-  //         console.debug(`${vtt} | ${embeddedName} update prevented by preUpdate hook`);
-  //         return true;
-  //       }
-  //     }
-
-  //     // Remove entity from collection
-  //     return false;
-  //   }, []);
-
-  //   // Trigger the Socket workflow
-  //   await this.update({ "data.inventoryItems": inventory });
-  // }
-
-  // async updateContainerContents(data) {
-  //   let embeddedName = "ContainerContent";
-  //   const user = game.user;
-  //   const options = { diff: true };
-
-  //   // Structure the update data
-  //   const pending = new Map();
-  //   data = data instanceof Array ? data : [data];
-  //   for (let d of data) {
-  //     if (!d._id) throw new Error("You must provide an id for every Embedded Entity in an update operation");
-  //     pending.set(d._id, d);
-  //   }
-
-  //   // Difference each update against existing data
-  //   const updates = this.items.reduce((arr, d) => {
-  //     if (!pending.has(d._id)) return arr;
-  //     let update = pending.get(d._id);
-
-  //     // Diff the update against current data
-  //     if (options.diff) {
-  //       update = diffObject(d, expandObject(update));
-  //       if (isObjectEmpty(update)) return arr;
-  //       update["_id"] = d._id;
-  //     }
-
-  //     // Call pre-update hooks to ensure the update is allowed to proceed
-  //     if (!options.noHook) {
-  //       const allowed = Hooks.call(`preUpdate${embeddedName}`, this, d, update, options, user._id);
-  //       if (allowed === false) {
-  //         console.debug(`${vtt} | ${embeddedName} update prevented by preUpdate hook`);
-  //         return arr;
-  //       }
-  //     }
-
-  //     // Stage the update
-  //     arr.push(update);
-  //     return arr;
-  //   }, []);
-  //   if (!updates.length) return [];
-  //   let inventory = duplicate(this.data.data.inventoryItems).map((o) => {
-  //     for (let u of updates) {
-  //       if (u._id === o._id) return mergeObject(o, u);
-  //     }
-  //     return o;
-  //   });
-
-  //   // Filter items with duplicate _id
-  //   {
-  //     let ids = [];
-  //     inventory = inventory.filter((i) => {
-  //       if (ids.includes(i._id)) return false;
-  //       ids.push(i._id);
-  //       return true;
-  //     });
-  //   }
-
-  //   await this.update({ "data.inventoryItems": inventory });
-  // }
-
-  // async createContainerContent(data, options = { raw: false }) {
-  //   let embeddedName = "ContainerContent";
-  //   const user = game.user;
-  //   const itemOptions = { temporary: false, renderSheet: false };
-
-  //   // Iterate over data to create
-  //   data = data instanceof Array ? data : [data];
-  //   if (!(itemOptions.temporary || itemOptions.noHook)) {
-  //     for (let d of data) {
-  //       const allowed = Hooks.call(`preCreate${embeddedName}`, this, d, itemOptions, user._id);
-  //       if (allowed === false) {
-  //         console.debug(`${vtt} | ${embeddedName} creation prevented by preCreate hook`);
-  //         return null;
-  //       }
-  //     }
-  //   }
-
-  //   // Trigger the Socket workflow
-  //   let inventory = duplicate(getProperty(this.data, "data.inventoryItems") || []);
-  //   const items = data.map((o) => {
-  //     if (!options.raw) {
-  //       let template = duplicate(game.system.template.Item[o.type]);
-  //       if (template.templates instanceof Array) {
-  //         template.templates.forEach((t) => {
-  //           template = mergeObject(template, game.system.template.Item.templates[t]);
-  //         });
-  //       }
-  //       delete template.templates;
-
-  //       o.data = mergeObject(template, o.data || {});
-  //     }
-
-  //     if (!o._id) o._id = randomID(16);
-  //     return o;
-  //   });
-  //   inventory.push(...items);
-
-  //   // Filter items with duplicate _id
-  //   {
-  //     let ids = [];
-  //     inventory = inventory.filter((i) => {
-  //       if (ids.includes(i._id)) return false;
-  //       ids.push(i._id);
-  //       return true;
-  //     });
-  //   }
-
-  //   await this.update({ "data.inventoryItems": inventory });
-  // }
-
-
-  // _onItemCreate(event) {
-  //   event.preventDefault();
-  //   const header = event.currentTarget;
-  //   const type = header.dataset.type;
-  //   const typeName = header.dataset.typeName || header.dataset.type;
-  //   const itemData = {
-  //     name: `New ${typeName.capitalize()}`,
-  //     type: type,
-  //     data: duplicate(header.dataset),
-  //   };
-  //   delete itemData.data["type"];
-  //   return this.item.createContainerContent(itemData);
-  // }
-
-  // _onItemEdit(event) {
-  //   event.preventDefault();
-  //   const li = event.currentTarget.closest(".item");
-  //   const item = this.item.getContainerContent(li.dataset.itemId);
-  //   item.sheet.render(true);
-  // }
-
-  // _onItemDelete(event) {
-  //   event.preventDefault();
-
-  //   const button = event.currentTarget;
-  //   if (button.disabled) return;
-
-  //   const li = event.currentTarget.closest(".item");
-  //   if (keyboard.isDown("Shift")) {
-  //     this.item.deleteContainerContent(li.dataset.itemId);
-  //   } else {
-  //     button.disabled = true;
-
-  //     const msg = `<p>${game.i18n.localize("PF1.DeleteItemConfirmation")}</p>`;
-  //     Dialog.confirm({
-  //       title: game.i18n.localize("PF1.DeleteItem"),
-  //       content: msg,
-  //       yes: () => {
-  //         this.item.deleteContainerContent(li.dataset.itemId);
-  //         button.disabled = false;
-  //       },
-  //       no: () => (button.disabled = false),
-  //     });
-  //   }
-  // }
 
 
 }
