@@ -67,7 +67,7 @@
             <div class="class-casterlevel">Arcane Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.arcane.value as |lvl index| }}
-            <div class="class-spell-levelX">{{index}}</div>
+                <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </li>
     </ul>
@@ -79,10 +79,10 @@
             </div>
             <div></div>
             {{#each data.spellInfo.arcane.value as |lvl index| }}
-            <div class="class-spell-levelX">
-                <input id="spell_slots" name="data.spellInfo.arcane.value.{{index}}" type="text" value="{{lvl}}"
-                    data-dtype="Number" />
-            </div>
+                <div class="class-spell-levelX">
+                    <input class="spell_slots" name="data.spellInfo.arcane.value.{{index}}" type="text" value="{{lvl}}"
+                        data-dtype="Number" />
+                </div>
             {{/each}}
         </li>
     </ul>
@@ -99,7 +99,7 @@
             <div class="class-casterlevel">Divine Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.divine.value as |lvl index| }}
-            <div class="class-spell-levelX">{{index}}</div>
+                <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </li>
     </ul>
@@ -111,10 +111,10 @@
             </div>
             <div></div>
             {{#each data.spellInfo.divine.value as |lvl index| }}
-            <div class="class-spell-levelX">
-                <input id="spell_slots" name="data.spellInfo.divine.value.{{index}}" type="text" value="{{lvl}}"
-                    data-dtype="Number" />
-            </div>
+                <div class="class-spell-levelX">
+                    <input class="spell_slots" name="data.spellInfo.divine.value.{{index}}" type="text" value="{{lvl}}"
+                        data-dtype="Number" />
+                </div>
             {{/each}}
         </li>
     </ul>

@@ -667,10 +667,12 @@ export class OSRICActor extends Actor {
     console.log("actor.js", "_chatRoll", " this ", this);
     console.log("actor.js", "_chatRoll", { data });
 
+    const token = this.hasPlayerOwner ? this.getActiveTokens(true)[0] : this.token;
+
     let cardData = {
       ...this.data,
       actor: this,
-      token: this.getActiveTokens(true)[0],
+      token: token,
       owner: this.id,
       actions: this.data.data.actionList[data.actionGroup],
       ...data
