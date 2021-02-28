@@ -22,7 +22,7 @@ export class OSRICActor extends Actor {
     data.config = CONFIG.OSRIC;
     const flags = actorData.flags;
 
-    
+
     // Make separate methods for each Actor type (character, npc, etc.) to keep
     // things organized.
     // if (actorData.type === 'character') this._prepareCharacterData(actorData);
@@ -660,22 +660,17 @@ export class OSRICActor extends Actor {
   }
 
   /**
-   * 
-   * Return the first token for this actor avaliable.
-   * 
+   * return the token for this actor
    */
-  getPCToken() {
-    return this.getActiveTokens(true)[0] || undefined;
+  getToken() {
+    return this.hasPlayerOwner ? this.getActiveTokens(true)[0] : this.token;
   }
 
   /**
-   * 
-   * Return the first token id for this PC actor
-   * 
+   * return the tokenid for this actor 
    */
-  getPCTokenId() {
-    const sourceToken = this.getPCToken();
-    return sourceToken.id;
+  getTokenId() {
+    return this.getToken().id;
   }
 
   async _chatRoll(data = {}) {
@@ -687,12 +682,12 @@ export class OSRICActor extends Actor {
     console.log("actor.js", "_chatRoll", " this ", this);
     console.log("actor.js", "_chatRoll", { data });
 
-    const token = this.hasPlayerOwner ? this.getActiveTokens(true)[0] : this.token;
+    const token = this.getToken();
 
     let cardData = {
       ...this.data,
       actor: this,
-      token: token,
+      source: token,
       owner: this.id,
       actions: this.data.data.actionList[data.actionGroup],
       ...data

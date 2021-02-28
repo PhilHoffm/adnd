@@ -58,7 +58,7 @@ export class OSRICItem extends Item {
       ...this.data,
       item: data.item,
       actor: data.actor,
-      source: data.token,
+      source: data.source,
       owner: data.actor.id,
       actions: data.actions,
       ...data

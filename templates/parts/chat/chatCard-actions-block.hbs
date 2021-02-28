@@ -1,10 +1,10 @@
-{{log "chatCard-actions-block.hbs config" config}}
+{{!-- {{log "chatCard-actions-block.hbs config" config}}
 {{log "chatCard-actions-block.hbs data" data}}
+{{log "chatCard-actions-block.hbs actions" actions}}
+{{log "chatCard-actions-block.hbs source" source}}
+{{log "chatCard-actions-block.hbs actor" actor}} --}}
 {{#each actions as |action index|}}
-    {{log "chatCard-actions-block.hbs action" action}}
-    {{log "chatCard-actions-block.hbs token" token}}
-    {{log "chatCard-actions-block.hbs actor" actor}}
-    <div class="actionChat-list" data-source-id="{{../token.id}}" data-actor-id="{{../owner}}"
+    <div class="actionChat-list" data-source-id="{{../source.id}}" data-actor-id="{{../owner}}"
         data-item-id="{{../item._id}}" data-action-id="{{action.index}}">
         {{#if (eq action.type 'cast')}}
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}

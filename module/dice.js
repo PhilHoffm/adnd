@@ -114,7 +114,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                     operation: "unsetFlag",
                     user: game.user.id,
                     targetId: token.id,
-                    sourceId: sourceActor.getPCTokenId(),
+                    sourceId: sourceActor.getTokenId(),
                     flag: {
                         tag: 'saveCache',
                     }
@@ -149,13 +149,11 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                                     token.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
 
                                 } else {
-                                    const sourceToken = sourceActor.getActiveTokens(true)[0];
-                                    const sourceTokenId = sourceToken.id;
                                     utilitiesManager.runAsGM({
                                         operation: "setFlag",
                                         user: game.user.id,
                                         targetId: token.id,
-                                        sourceId: sourceActor.getPCTokenId(),
+                                        sourceId: sourceActor.getToken(),
                                         flag: {
                                             tag: 'saveCache',
                                             data: { save: 'halve', sourceId: sourceActor.id }
@@ -166,8 +164,14 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             //TODO remove this target from sourceActors target list
                             case "remove":
-                                game.user.targets.delete(token);
-                                game.user.updateTokenTargets([]);
+                                console.log("dice.js", "processSave removing target:", { token });
+                                game.user.targets.forEach((target) => {
+                                    if (target.id === token.id) {
+                                        target.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
+                                    }
+                                });
+                                // game.user.targets.delete(token);
+                                // game.user.updateTokenTargets([]);
                                 break;
                         }
 
