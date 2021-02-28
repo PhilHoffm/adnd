@@ -18,13 +18,12 @@
   {{!-- Sheet Tab Navigation --}}
   <nav class="sheet-tabs tabs" data-group="primary">
     <a class="actor" data-tab="main">Main</a>
+    <a class="actor" data-tab="actions">Actions</a>
     <a class="actor" data-tab="items">Gear</a>
-    <a class="actor" data-tab="spellType">Spells</a>
     <a class="actor" data-tab="skillType">Skills</a>
     {{!-- <a class="item" data-tab="containerType">Containers</a>
     <a class="item" data-tab="classType">Class</a> --}}
     <a class="actor" data-tab="effects">Effects</a>
-    <a class="actor" data-tab="actions">Actions</a>
     <a class="actor" data-tab="classlist">Class</a>
     <a class="actor" data-tab="description">Details</a>
   </nav>
@@ -191,13 +190,23 @@
 
 
     <div class="tab items" data-group="primary" data-tab="actions">
-      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=actor.data.actionList
+      <div class="weapon-block">
+        {{> "systems/osric/templates/parts/weaponlist-block.hbs"}}
+      </div>
+
+      <div class="spell-block">
+        {{> "systems/osric/templates/parts/memorization-block.hbs"}}
+      </div>
+
+      <div class="actions-block">
+        {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=actor.data.actionList
       }}
+      </div>
     </div>
 
     {{!-- Owned Items Tab --}}
     <div class="tab items" data-group="primary" data-tab="items">
-      <div class="save-block">
+      <div class="gear-block">
         {{> "systems/osric/templates/parts/gearlist-block.hbs"}}
       </div>
     </div>
@@ -211,11 +220,11 @@
 
 
     {{!-- Owned powerType Tab --}}
-    <div class="tab spellType" data-group="primary" data-tab="spellType">
+    {{!-- <div class="tab spellType" data-group="primary" data-tab="spellType">
       <div class="spell-block">
         {{> "systems/osric/templates/parts/memorization-block.hbs"}}
       </div>
-    </div>
+    </div> --}}
 
     {{!-- Effects Tab --}}
     <div class="tab effects flexcol" data-group="primary" data-tab="effects">

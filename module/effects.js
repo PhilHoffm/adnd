@@ -166,17 +166,17 @@ export async function applyActionEffect(source, target, action, chatUser = game.
 
     action.effectList.forEach(async function (ef) {
         console.log("effects.js", "applyActionEffect", { ef });
-        const effectDuration = ef.durationFormula ? new Roll(String(ef.durationFormula)).roll().total : 0
+        const effectDuration = ef.durationFormula ? new Roll(String(ef.durationFormula), source.actor.data.data).roll().total : 0
         const effect = ActiveEffect.create({
             label: action.name,
             icon: action.img,
             // id: randomID(16),
             origin: `${target.actor.uuid}`,
             "duration.rounds": effectDuration,
+            "duration.startTime": game.time.worldTime,
             "duration.startRound": game.combat?.round,
             "duration.startTurn": game.combat?.turn,
             transfer: false,
-            "duration.startTime": game.time.worldTime,
             "changes": [
                 {
                     "key": ef.key,
@@ -187,10 +187,6 @@ export async function applyActionEffect(source, target, action, chatUser = game.
         }, target.actor);
         const appliedEffect = await effect.create();
         console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
-        console.log("effects.js", "applyActionEffect", effect.data);
-        // await effect.create();
-        //TODO add in data path to handle @mod, @level/etc.
-        //TODO right now we're only allowing one effect to be applied per, so [0]
 
         // if (game.combat) {
         //     effect.duration.startRound = game.combat.round;

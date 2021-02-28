@@ -113,9 +113,9 @@
         <td>
           <select class="selector" name="data.attributes.size">
             {{#select data.attributes.size}}
-            {{#each config.sizeTypes as |name type|}}
-            <option value="{{type}}">{{localize name}}</option>
-            {{/each}}
+              {{#each config.sizeTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+              {{/each}}
             {{/select}}
           </select>
         </td>
@@ -143,9 +143,9 @@
         <td>
           <select class="selector" name="data.details.alignment">
             {{#select data.details.alignment}}
-            {{#each config.alignmentTypes as |name type|}}
-            <option value="{{type}}">{{localize name}}</option>
-            {{/each}}
+              {{#each config.alignmentTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+              {{/each}}
             {{/select}}
           </select>
         </td>
@@ -180,6 +180,14 @@
       </td>
     </table>
 
+    <div class="weapon-block">
+      {{> "systems/osric/templates/parts/weaponlist-block.hbs"}}
+    </div>
+
+    <div class="spell-block">
+      {{> "systems/osric/templates/parts/memorization-block.hbs"}}
+    </div>
+
     {{!-- Actions --}}
     <br>
     <div class="actions-section">
@@ -199,8 +207,12 @@
     </div>
 
     {{!-- Owned powerType --}}
-    <div class="spell-block">
+    {{!-- <div class="spell-block">
       {{> "systems/osric/templates/parts/memorization-block.hbs"}}
+    </div> --}}
+
+    <div class="classlist-block">
+      {{> "systems/osric/templates/parts/classlist-block.hbs"}}
     </div>
 
     <table>
@@ -290,8 +302,8 @@
 
     {{!-- Effects Tab --}}
     {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="effects"> --}}
-      {{> "systems/osric/templates/parts/active-effects.hbs"}}
-      {{!-- </div> --}}
+    {{> "systems/osric/templates/parts/active-effects.hbs"}}
+    {{!-- </div> --}}
 
 
     {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner

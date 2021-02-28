@@ -437,6 +437,7 @@ async function preloadHandlebarsTemplates() {
     "systems/osric/templates/parts/ability-block.hbs",
     "systems/osric/templates/parts/save-block.hbs",
     "systems/osric/templates/parts/gearlist-block.hbs",
+    "systems/osric/templates/parts/weaponlist-block.hbs",
     "systems/osric/templates/parts/skilllist-block.hbs",
     "systems/osric/templates/parts/memorization-block.hbs",
     "systems/osric/templates/parts/active-effects.hbs",
