@@ -1,4 +1,6 @@
 
+import * as effectManager from "./effects.js";
+
 /**
  * 
  * Request a action to be performed by the connected GM
@@ -29,45 +31,60 @@ export function runAsGM(data = {}) {
  * @param {*} data Requested command data
  */
 export async function processGMCommand(data = {}) {
-    if (!game.osric.runAsGMRequestIds[data.requestId]) {
 
-        console.log("utilities.js", "processGMCommand", { data });
-
-        // We do this to make sure the command is only run once if more than 
-        // one GM is on the server
-        game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
-
-        /**
-         * "data" is serialized and deserialized so the type is lost.
-         * Because of that we just exchange IDs when we need protos/etc 
-         * and load them where needed
-         * 
-         */
-        let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
-        let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
-
-        console.log("utilities.js", "processGMCommand", { data, source, target });
-
-        switch (data.operation) {
-            case "applyActionEffect":
-                await effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
-                break;
-
-            //TODO allow players to apply damage to their targets
-            case "adjustTargetHealth":
-                // const updates = { "data.attributes.hp.value": data.targetHPresult };
-                // await target.actor.update(updates);
-                setActorHealth(target, data.targetHPresult);
-                break;
-
-            default:
-                console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
-                break;
-        };
+    let findGM = game.users.entities.find(user => user.isGM && user.active);
+    if (!findGM) {
+        ui.notifications.error(`No GM connected to process requested command.`);
     } else {
-        // requestId already processed
-        console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
+        if (!game.osric.runAsGMRequestIds[data.requestId]) {
+
+            console.log("utilities.js", "processGMCommand", { data });
+
+            // We do this to make sure the command is only run once if more than 
+            // one GM is on the server
+            game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
+
+            /**
+             * "data" is serialized and deserialized so the type is lost.
+             * Because of that we just exchange IDs when we need protos/etc 
+             * and load them where needed
+             * 
+             */
+            let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
+            let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
+
+            console.log("utilities.js", "processGMCommand", { data, source, target });
+
+            switch (data.operation) {
+                case "applyActionEffect":
+                    await effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
+                    break;
+
+                //TODO allow players to apply damage to their targets
+                case "adjustTargetHealth":
+                    // const updates = { "data.attributes.hp.value": data.targetHPresult };
+                    // await target.actor.update(updates);
+                    setActorHealth(target, data.targetHPresult);
+                    break;
+
+                case "unsetFlag":
+                    target.unsetFlag("osric", data.flag.tag);
+                    break;
+
+                case "setFlag":
+                    target.setFlag("osric", data.flag.tag, data.flag.data);
+                    break;
+
+                default:
+                    console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
+                    break;
+            };
+        } else {
+            // requestId already processed
+            console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
+        }
     }
+
 }
 
 /**

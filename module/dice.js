@@ -105,7 +105,22 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
             // clear any previous save flags.
-            token.unsetFlag("osric", "saveCache");
+            if (game.user.isGM) {
+                token.unsetFlag("osric", "saveCache");
+            } else {
+                const sourceToken = sourceActor.getActiveTokens(true)[0];
+                const sourceTokenId = sourceToken.id;
+                utilitiesManager.runAsGM({
+                    operation: "unsetFlag",
+                    user: game.user.id,
+                    targetId: token.id,
+                    sourceId: sourceTokenId,
+                    flag: {
+                        tag: 'saveCache',
+                    }
+                });
+            }
+
 
             // const cache = token.getFlag("osric", "saveCache");
             // console.log("dice.js", "processSave", "cache", { cache });
@@ -130,7 +145,23 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             //TODO flag this target for half-damage from next attack?... or auto damage and 1/2?
                             case "halve":
-                                token.setFlag("osric", "saveCache", { save: 'halve', source: sourceActor.id })
+                                if (game.user.isGM) {
+                                    token.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
+
+                                } else {
+                                    const sourceToken = sourceActor.getActiveTokens(true)[0];
+                                    const sourceTokenId = sourceToken.id;
+                                    utilitiesManager.runAsGM({
+                                        operation: "setFlag",
+                                        user: game.user.id,
+                                        targetId: token.id,
+                                        sourceId: sourceTokenId,
+                                        flag: {
+                                            tag: 'saveCache',
+                                            data: { save: 'halve', sourceId: sourceActor.id }
+                                        }
+                                    });
+                                }
                                 break;
 
                             //TODO remove this target from sourceActors target list
@@ -599,6 +630,11 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
+                const saveCache = targetToken.getFlag("osric", "saveCache");
+                console.log("dice.js", "adjustHPRoll", "saveCache", saveCache, sourceActor.id);
+                //TODO need to also check the sourceActor.id == saveCache.sourceId
+                const halfDamage = (saveCache.save === 'halve');
+
                 // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
 
@@ -611,7 +647,11 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 if (magicPotency < targetMagicPotency) {
                     rollTotal = 0;
                 } else {
-
+                    // did they previously save and now damage is being sent
+                    // half damage if so.
+                    if (halfDamage) {
+                        rollTotal = Math.round(rollTotal * 0.5);
+                    }
                     // calculate the total "perdiceValue"
                     const resistsPerdice = helperResistFind('perDice', targetActor.data.resists);
                     let perDiceFormula = "";

@@ -262,6 +262,9 @@ export async function applyEffect(source, sourceAction) {
  */
 export async function undoEffect(token, effectId) {
     console.log("effects.js", "undoEffect", { token, effectId });
+
+    if (!game.user.isGM) return;
+
     const deleted = await token.actor.deleteEmbeddedEntity("ActiveEffect", effectId);
     // console.log("effects.js", "undoEffect", { deleted });
     if (!deleted) {
