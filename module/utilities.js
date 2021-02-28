@@ -5,13 +5,13 @@ import * as effectManager from "./effects.js";
  * 
  * Request a action to be performed by the connected GM
  * 
- *        utilitiesManager.runAsGM({
- *           operation: 'applyEffect',
- *           user: game.user.id,
- *           actor: actor,
- *           actionEffect: actionEffect,
- *           targetsByID: targetsByTokenID
- *         })
+ *           utilitiesManager.runAsGM({
+ *               operation: 'applyActionEffect',
+ *               user: game.user.id,
+ *               sourceId: source.id,
+ *               targetId: target.id,
+ *               sourceAction: sourceAction
+ *           });
  * 
  * @param {Object} data Requested command data
  */
@@ -32,7 +32,7 @@ export function runAsGM(data = {}) {
  */
 export async function processGMCommand(data = {}) {
 
-    let findGM = game.users.entities.find(user => user.isGM && user.active);
+    const findGM = game.users.entities.find(user => user.isGM && user.active);
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
     } else {
@@ -56,6 +56,7 @@ export async function processGMCommand(data = {}) {
             console.log("utilities.js", "processGMCommand", { data, source, target });
 
             switch (data.operation) {
+
                 case "applyActionEffect":
                     await effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
                     break;
@@ -82,6 +83,7 @@ export async function processGMCommand(data = {}) {
         } else {
             // requestId already processed
             console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
+            ui.notifications.error(`Duplicate asGM request command.`);
         }
     }
 

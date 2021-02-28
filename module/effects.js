@@ -173,6 +173,8 @@ export async function applyActionEffect(source, target, action, chatUser = game.
             // id: randomID(16),
             origin: `${target.actor.uuid}`,
             "duration.rounds": effectDuration,
+            "duration.startRound": game.combat?.round,
+            "duration.startTurn": game.combat?.turn,
             transfer: false,
             "duration.startTime": game.time.worldTime,
             "changes": [

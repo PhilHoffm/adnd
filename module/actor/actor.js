@@ -22,6 +22,7 @@ export class OSRICActor extends Actor {
     data.config = CONFIG.OSRIC;
     const flags = actorData.flags;
 
+    
     // Make separate methods for each Actor type (character, npc, etc.) to keep
     // things organized.
     // if (actorData.type === 'character') this._prepareCharacterData(actorData);
@@ -656,6 +657,25 @@ export class OSRICActor extends Actor {
       }
     }
 
+  }
+
+  /**
+   * 
+   * Return the first token for this actor avaliable.
+   * 
+   */
+  getPCToken() {
+    return this.getActiveTokens(true)[0] || undefined;
+  }
+
+  /**
+   * 
+   * Return the first token id for this PC actor
+   * 
+   */
+  getPCTokenId() {
+    const sourceToken = this.getPCToken();
+    return sourceToken.id;
   }
 
   async _chatRoll(data = {}) {

@@ -114,7 +114,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                     operation: "unsetFlag",
                     user: game.user.id,
                     targetId: token.id,
-                    sourceId: sourceTokenId,
+                    sourceId: sourceActor.getPCTokenId(),
                     flag: {
                         tag: 'saveCache',
                     }
@@ -155,7 +155,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                                         operation: "setFlag",
                                         user: game.user.id,
                                         targetId: token.id,
-                                        sourceId: sourceTokenId,
+                                        sourceId: sourceActor.getPCTokenId(),
                                         flag: {
                                             tag: 'saveCache',
                                             data: { save: 'halve', sourceId: sourceActor.id }
