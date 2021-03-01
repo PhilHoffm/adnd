@@ -1,6 +1,7 @@
 import * as action from "../apps/action.js";
 import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
+import * as utilitiesManager from "../utilities.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -107,6 +108,7 @@ export class OSRICItem extends Item {
     let target;
     if (targetId) {
       target = canvas.tokens.get(targetId);
+      console.log("item.js", "chatAction target:", target);
     }
 
     console.log("item.js", "chatAction", { item, source, actionId, effectId })
@@ -135,6 +137,27 @@ export class OSRICItem extends Item {
 
       case "undo-action-effect":
         effectManager.undoEffect(target, effectId);
+        break;
+
+      case "undo-healthadjust":
+        console.log("item.js", "", "undo-healthadjust");
+        if (game.user.isGM) {
+          const bDamage = parentDataset.isDamage;
+          const adjustment = parentDataset.hpAdjustment;
+          let hpPath = target.actor.data.data.attributes.hp;
+          let nTargetHPResult = hpPath.value;
+          // if it was damage, then we heal, if it was heal, we damage
+          if (!bDamage) {
+            nTargetHPResult = Math.clamped((hpPath.value - adjustment),
+              hpPath.min, hpPath.max);
+          } else {
+            nTargetHPResult = Math.clamped((hpPath.value + adjustment),
+              hpPath.min, hpPath.max);
+          }
+          console.log("item.js", "", "undo-healthadjust", { target, bDamage, adjustment, hpPath, nTargetHPResult });
+          utilitiesManager.setActorHealth(target, nTargetHPResult);
+          ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${target.name}.`);
+        }
         break;
 
       case "attack-roll":

@@ -1,0 +1,18 @@
+<div class="dice-roll card-buttons" data-source-id="{{sourceId}}" data-target-id="{{targetId}}"
+    data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
+    {{#if flavor}}
+        <div class="dice-flavor">
+            {{flavor}}
+        </div>
+    {{/if}}
+    <div class="dice-result">
+        <div class="dice-formula">{{formula}}</div>
+        {{{tooltip}}}
+        <h4 class="dice-total">{{total}}</h4>
+    </div>
+    {{#if targetId}}
+        <button class="undo-healthadjust" data-action="undo-healthadjust">
+            {{localize "OSRIC.chat.undo"}}
+        </button>
+    {{/if}}
+</div>

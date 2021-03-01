@@ -32,6 +32,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
             switch (buttonAction) {
 
                 case "undo-action-effect":
+                case "undo-healthadjust":
                     if (!isGM) btn.style.display = "none";
                     break;
 

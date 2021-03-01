@@ -627,7 +627,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     };
 
     // calculate damage and result damage resists
-    damageFormulas.forEach((dmg) => {
+    damageFormulas.forEach(async (dmg) => {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         const roll = _roll(diceRoll);
@@ -639,7 +639,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 const saveCache = targetToken.getFlag("osric", "saveCache");
                 console.log("dice.js", "adjustHPRoll", "saveCache", saveCache, sourceActor.id);
                 //TODO need to also check the sourceActor.id == saveCache.sourceId
-                const halfDamage = (saveCache.save === 'halve');
+                const halfDamage = saveCache ? (saveCache.save === 'halve') : false;
 
                 // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
@@ -726,13 +726,13 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             //-----------------
             if (roll) {
                 let sFlavor = undefined;
+                let nHPAdjustment = Math.max(rollTotal, 1);
                 if (bHasTarget) {
                     const sNameTarget = targetToken.name;
                     let hpPath = targetToken.actor.data.data.attributes.hp;
                     const nTargetHPOriginalValue = hpPath.value;
                     let nTargetHPResult = nTargetHPOriginalValue;
                     //let nHPAdjustment = Math.max(roll.total, 1);
-                    let nHPAdjustment = Math.max(rollTotal, 1);
 
                     if (bDamage) {
                         nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
@@ -741,7 +741,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
                             hpPath.min, hpPath.max);
                     }
-                    // const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult):(nTargetHPOriginalValue + nTargetHPResult);
+                    const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult) : (nTargetHPOriginalValue + nTargetHPResult);
                     if (game.user.isGM) {
                         // const updates = { "data.attributes.hp.value": nTargetHPResult };
                         // targetToken.actor.update(updates);
@@ -763,7 +763,32 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
                 //TODO add in options in chatCard to "undo" damage for the DM
                 let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
-                roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
+                // roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
+
+                let cardData = {
+                    speaker: speaker,
+                    flavor: sFlavor,
+                    formula: roll.formula,
+                    isDamage: bDamage,
+                    adjustment: nHPAdjustment,
+                    "roll": roll,
+                    "targetId": targetToken?.id,
+                    "sourceId": sourceActor.getTokenId(),
+                    "owner": sourceActor.id,
+                    "game": game,
+                };
+
+                let chatData = {
+                    user: game.user._id,
+                    speaker: ChatMessage.getSpeaker()
+                };
+
+                chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+
+                //TODO check this for correctness later
+                chatData.roll = true;
+                ChatMessage.create(chatData);
+
             }
 
             //-----------------            
