@@ -75,6 +75,9 @@ export class OSRICActor extends Actor {
       this._prepareCharacterItems(actorData);
     }
 
+    // setup Armor values based on worn/etc
+    this._prepareArmorClass(actorData);
+
     // const test = game.combats;
     // console.log("actor.js", "prepareDerivedData======", "test", test)
     // set the defeated status indicator if hp below min
@@ -103,6 +106,122 @@ export class OSRICActor extends Actor {
 
   }
 
+  _prepareArmorClass(actorData) {
+    console.log("actor.js", "_prepareArmorClass", actorData);
+
+    actorData.data.armorClass = {};
+
+    let bestArmor = actorData.data.attributes.ac.value;
+    let bestArmorMod = 0;
+    let shieldArmor = 0;
+    let ringArmor = 0;
+    let cloakArmor = 0;
+    let otherArmor = 0;
+    actorData.armors.forEach((item) => {
+      console.log("actor.js", "_prepareArmorClass", "item", item);
+      switch (item.data.protection.type) {
+        case "armor":
+          if (item.data.protection.ac < bestArmor) {
+            bestArmor = item.data.protection.ac;
+            bestArmorMod = item.data.protection.modifier;
+          }
+          break;
+
+        case "shield":
+          shieldArmor += item.data.protection.modifier;
+          break;
+
+        case "ring":
+          ringArmor += item.data.protection.modifier;
+          break;
+
+        case "cloak":
+          cloakArmor += item.data.protection.modifier;
+          break;
+
+        default:
+          otherArmor += item.data.protection.modifier;
+          break;
+      }
+
+    });
+
+    const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
+
+    const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
+    const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList));
+
+    const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
+    const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList));
+
+    //TODO implement armor for melee/range attacks
+    const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
+    const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
+
+    const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
+    const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
+
+    console.log("actor.js", "_prepareArmorClass", baseEffectList, baseValue);
+    if (baseEffectList.length && baseValue < bestArmor) {
+      bestArmor = baseValue;
+    }
+
+    actorData.data.armorClass.armor = bestArmor - bestArmorMod;
+    actorData.data.armorClass.shield = -(shieldArmor);
+    actorData.data.armorClass.ring = -(ringArmor);
+    actorData.data.armorClass.cloak = -(cloakArmor);
+    actorData.data.armorClass.other = -(otherArmor);
+    actorData.data.armorClass.dex = actorData.data.abilities.dex.defensive;
+    actorData.data.armorClass.modEffects = -(acModValue);
+
+    //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
+
+    // complete AC with everything
+    actorData.data.armorClass.normal =
+      actorData.data.armorClass.armor +
+      actorData.data.armorClass.shield +
+      actorData.data.armorClass.ring +
+      actorData.data.armorClass.cloak +
+      actorData.data.armorClass.modEffects +
+      actorData.data.armorClass.other +
+      actorData.data.armorClass.dex;
+
+    // remove shield
+    actorData.data.armorClass.shieldless =
+      actorData.data.armorClass.armor +
+      actorData.data.armorClass.ring +
+      actorData.data.armorClass.cloak +
+      actorData.data.armorClass.modEffects +
+      actorData.data.armorClass.other +
+      actorData.data.armorClass.dex;
+
+    // remove dex/shield
+    actorData.data.armorClass.rear =
+      actorData.data.armorClass.armor +
+      actorData.data.armorClass.ring +
+      actorData.data.armorClass.cloak +
+      actorData.data.armorClass.modEffects +
+      actorData.data.armorClass.other;
+
+    // ignore armor base AC but keep mods
+    actorData.data.armorClass.touch =
+      actorData.data.attributes.ac.value +
+      actorData.data.armorClass.shield +
+      actorData.data.armorClass.ring +
+      actorData.data.armorClass.cloak +
+      actorData.data.armorClass.modEffects +
+      actorData.data.armorClass.other +
+      actorData.data.armorClass.dex - bestArmorMod;
+
+    actorData.data.armorClass.nodex =
+      actorData.data.armorClass.armor +
+      actorData.data.armorClass.shield +
+      actorData.data.armorClass.ring +
+      actorData.data.armorClass.cloak +
+      actorData.data.armorClass.modEffects +
+      actorData.data.armorClass.other;
+
+  }
   /**
    * Calculate total spell slots for each level that can be memorized
    * 
@@ -673,6 +792,12 @@ export class OSRICActor extends Actor {
     return this.getToken().id;
   }
 
+  /**
+   * 
+   * _chatRoll: create chatCard for action/item/etc
+   * 
+   * @param {*} data 
+   */
   async _chatRoll(data = {}) {
     let chatData = {
       user: game.user._id,

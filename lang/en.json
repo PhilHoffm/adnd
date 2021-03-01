@@ -47,6 +47,13 @@
             "lg":"Lawful Good",
             "le":"Lawful Evil"
         },
+        "armorTypes": {
+            "armor": "Armor",
+            "shield": "Shield",
+            "ring":"Ring",
+            "cloak": "Cloak",
+            "other":"Other"
+        },
 
         "chat": {
             "attack":"Attack",

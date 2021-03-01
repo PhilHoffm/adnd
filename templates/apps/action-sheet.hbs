@@ -11,10 +11,10 @@
             <div class="action-icon">Icon</div>
             <div class="action-name">Name</div>
             <div class="action-type">Type</div>
-            {{#if (eq action.type 'cast')}}
+            {{#includes action.type 'melee||range||castmelee||castrange'}}
                 <div class="action-success">Success Action</div>
                 <div class="action-speed">Speed</div>
-            {{/if}}
+            {{/includes}}
             {{#if (eq action.type 'damage')}}
                 <div class="action-damagetype">Damage Type</div>
             {{/if}}

@@ -26,6 +26,14 @@ OSRIC.abilitiesShort = {
     "wis": "OSRIC.abilityTypes.wisabbr",
     "cha": "OSRIC.abilityTypes.chaabbr"
 };
+OSRIC.armorTypes = {
+    "armor": "OSRIC.armorTypes.armor",
+    "shield": "OSRIC.armorTypes.shield",
+    "ring": "OSRIC.armorTypes.ring",
+    "cloak": "OSRIC.armorTypes.cloak",
+    "other": "OSRIC.armorTypes.other"
+};
+
 OSRIC.saves = {
     "paralyzation": "OSRIC.saveTypes.paralyzation",
     "poison": "OSRIC.saveTypes.poison",

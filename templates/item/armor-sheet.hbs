@@ -37,7 +37,50 @@
 
         {{!-- Attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{!-- As you add new fields, add them in here! --}}
+            <ol class="armor-header">
+                <li class="armors-header flexrow">
+                    <div class="type-type">Type ??</div>
+                    <div class="armor-ac">AC</div>
+                    <div class="armor-mod">Adj</div>
+                    <div class="armor-bulk">Bulk</div>
+                    <div class="armor-bulk">Damage Points</div>
+                    <div class="armor-magic">Magic</div>
+                </li>
+            </ol>
+            {{log "armor-sheet.hbs THIS" this}}
+            {{log "armor-sheet.hbs ITEM" item}}
+            {{log "armor-sheet.hbs DATA" data}}
+            <ol class="armors-list">
+                <li class="armors-list-data flexrow">
+                    <div class="type-type">
+                        <select class="selector" name="data.protection.type">
+                            {{#select data.protection.type}}
+                                {{#each config.armorTypes as |name type|}}
+                                    <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+
+                    </div>
+                    <div class="type-ac">
+                        <input name="data.protection.ac" type="text" value="{{data.protection.ac}}"
+                            data-dtype="Number" />
+                    </div>
+                    <div class="type-mod">
+                        <input name="data.protection.modifier" type="text" value="{{data.protection.modifier}}"
+                            data-dtype="Number" />
+                    </div>
+                    <div class="type-bulk">
+                        <input name="data.protection.bulk" type="text" value="{{data.protection.bulk}}" />
+                    </div>
+                    <div class="type-dmgpoints">
+                        <input name="data.damagePoints" type="text" value="{{data.damagePoints}}" data-dtype="Number" />
+                    </div>
+                    <div class="type-magic">
+                        <input type="checkbox" name="data.protection.magic" {{ checked data.protection.magic }} />
+                    </div>
+                </li>
+            </ol>
         </div>
 
         {{!-- Effects Tab --}}

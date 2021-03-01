@@ -130,6 +130,7 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
     return formula;
 }
 
+
 /**
  * Evaluate a formula to it's total number value
  * 

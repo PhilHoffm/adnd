@@ -165,9 +165,9 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                             //TODO remove this target from sourceActors target list
                             case "remove":
                                 console.log("dice.js", "processSave removing target:", { token });
-                                game.user.targets.forEach((target) => {
-                                    if (target.id === token.id) {
-                                        target.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
+                                game.user.targets.forEach((saved) => {
+                                    if (saved.id === token.id) {
+                                        saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
                                     }
                                 });
                                 // game.user.targets.delete(token);

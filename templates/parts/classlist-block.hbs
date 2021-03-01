@@ -1,10 +1,12 @@
 <section>
+    {{log "data----------->" data}}
+    {{log "this----------->" this}}
     <ul class="classlist-header">
         <li class="class-header">
             <h4 align="center">Class</h4>
         </li>
     </ul>
-    {{#if (eq data.type 'character')}}
+    {{#if (eq entity.type 'character')}}
         <ul class="classlist-header">
             <li class="class-header flexrow">
                 <label class="resource-label">EXP Earned</label>

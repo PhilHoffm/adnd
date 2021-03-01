@@ -105,10 +105,14 @@
 
         <table>
           <caption>{{ localize "OSRIC.combatname" }}</caption>
+          {{log "character-sheet.hbs data" data}}
           <tr>
             <th>
               <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-              <label class="resource-numberfield">{{data.attributes.ac.value}}</label>
+              <label class="resource-numberfield" title="Normal">{{data.armorClass.normal}}/</label>
+              <label class="resource-numberfield" title="Shieldless">{{data.armorClass.shieldless}}/</label>
+              <label class="resource-numberfield" title="Rear">{{data.armorClass.rear}}</label>
+              {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
             </th>
             <th>
               <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
