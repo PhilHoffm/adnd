@@ -768,7 +768,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 let cardData = {
                     speaker: speaker,
                     flavor: sFlavor,
-                    formula: roll.formula,
+                    tooltip: roll.formula,
                     isDamage: bDamage,
                     adjustment: nHPAdjustment,
                     "roll": roll,

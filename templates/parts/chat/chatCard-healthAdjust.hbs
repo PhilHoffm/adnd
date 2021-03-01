@@ -1,18 +1,21 @@
-<div class="dice-roll card-buttons" data-source-id="{{sourceId}}" data-target-id="{{targetId}}"
-    data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
+<div class="dice-roll">
+    {{log "chatCard-healthadjust.hbs ROLL" roll}}
+    {{log "chatCard-healthadjust.hbs targetId" targetId}}
     {{#if flavor}}
         <div class="dice-flavor">
             {{flavor}}
         </div>
     {{/if}}
     <div class="dice-result">
-        <div class="dice-formula">{{formula}}</div>
-        {{{tooltip}}}
-        <h4 class="dice-total">{{total}}</h4>
+        <div class="dice-formula">{{roll.formula}}</div>
+        <h4 class="dice-total">{{roll.total}}</h4>
     </div>
     {{#if targetId}}
-        <button class="undo-healthadjust" data-action="undo-healthadjust">
-            {{localize "OSRIC.chat.undo"}}
-        </button>
+        <div class="card-buttons" data-source-id="{{sourceId}}" data-target-id="{{targetId}}"
+            data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
+            <button class="undo-healthadjust" data-action="undo-healthadjust">
+                {{localize "OSRIC.chat.undo"}}
+            </button>
+        </div>
     {{/if}}
 </div>
