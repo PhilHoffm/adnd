@@ -130,7 +130,7 @@ Hooks.once('init', async function () {
   });
 
   Handlebars.registerHelper('localizekey', function (data, content, options) {
-    // console.log("localizekey", { data, content, options });
+    console.log("localizekey", { data, content, options });
     const result = data[content] || "";
     return (game.i18n.localize(result));
   });
@@ -306,6 +306,31 @@ Hooks.on("preUpdateCombat", (combat, data) => {
   });
 });
 
+/**
+ * 
+ * If needed you can manipulate data in updatedData before it's
+ * sent to .update() and not trigger an additional derivedData() event
+ * 
+ */
+Hooks.on("preUpdateActor", (actor, updatedData) => {
+  // console.log("osric.js", "Hook: preUpdateActor", { actor, updatedData });
+  // if (updatedData.data.spellInfo) {
+  //   console.log("osric.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+  //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
+  //   updatedData.data.spellInfo = slotBundle;
+  // }
+
+  // console.log("osric.js", "Hook: preUpdateActor __END");
+});
+
+Hooks.on("updateActiveEffect", (actor, updatedData) => {
+  // console.log("osric.js", "Hook: updateActiveEffect", { actor, updatedData });
+
+  // const slotBundle = actor.buildSpellInfoBundle(actor.data);
+  // actor.update({ "data.spellInfo": slotBundle });
+
+  // console.log("osric.js", "Hook: updateActiveEffect __END");
+});
 
 /**
  * Sort initiative lowest to highest
@@ -492,7 +517,8 @@ function _postNPCTokenCreate(token) {
     const updates = {
       "data.attributes.hp.value": hp,
       "data.attributes.hp.max": hp,
-      "data.attributes.hp.min": 0
+      "data.attributes.hp.min": 0,
+      "data.tokenId": token.id
     };
 
     token.actor.update(updates);

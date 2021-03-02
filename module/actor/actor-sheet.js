@@ -32,12 +32,13 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   getData() {
     const data = super.getData();
+
+    console.log("actor-sheet.js", "getData", { data })
+
     data.dtypes = ["String", "Number", "Boolean"];
     data.config = CONFIG.OSRIC;
     data.const = CONST;
     data.isPC = (this.actor.data.type === "character");
-
-    console.log("actor-sheet.js", "getData()", "data", data);
 
     // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)) {
@@ -51,11 +52,13 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // Prepare active effects
-    // console.log("actor-sheet.js", "getData this.entity", this.entity);
-    // console.log("actor-sheet.js", "getData data.entity", data.entity);
     data.effects = prepareActiveEffectCategories(this.entity.effects);
 
-    console.log("actor-sheet.js", "getData", "this", this)
+    console.log("actor-sheet.js getData", "this", this)
+    console.log("actor-sheet.js", "getData this.entity", this.entity);
+    console.log("actor-sheet.js", "getData this.actor", this.actor);
+
+    // this.actor._prepareSpellSlots();
 
     return data;
   }
@@ -188,18 +191,18 @@ export class OSRICActorSheet extends ActorSheet {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    // console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
+    console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
 
     const type = dataset.type;
     const level = dataset.level;
     const index = dataset.index;
 
-    // console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
+    console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
 
     let data;
     try {
       data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-      // console.log("actor-sheet.js", "_onDropSpell", { data });
+      console.log("actor-sheet.js", "_onDropSpell", { data });
       if (data.type !== "Item") return;
     }
     catch (err) {
@@ -207,15 +210,19 @@ export class OSRICActorSheet extends ActorSheet {
       console.log(err);
       return false;
     }
-    // console.log("actor-sheet.js", "_onDropSpell", { data });
+    console.log("actor-sheet.js", "_onDropSpell", { data });
 
     const item = data.data;
-    // console.log("actor-sheet.js", "_onDropSpell", { item });
+    console.log("actor-sheet.js", "_onDropSpell", { item });
 
-    if (item && parseInt(level) === item.data.level && `${item.data.type.toLowerCase()}Slots` === type) {
+    const slotType = `${item.data.type.toLowerCase()}Slots`;
+    if (item && parseInt(level) === item.data.level && slotType === type) {
       let memSlots = this.actor.getMemorizations(type);
+      console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
       memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item._id });
-      await this.actor.setFlag("osric", type, memSlots);
+      console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
+      this.actor.setMemorizations(slotType, memSlots);
+      // await this.actor.setFlag("osric", type, memSlots);
     } else {
       console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
     }
@@ -378,7 +385,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async memorizationControl(event) {
 
-    // console.log("actor-sheet.js", "memorizationControl");
+    console.log("actor-sheet.js", "memorizationControl");
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -389,14 +396,10 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level || 0;
 
-    // console.log("actor-sheet.js", "memorizationControl", "element", element);
-    // console.log("actor-sheet.js", "memorizationControl", "dataset", dataset);
-    // console.log("actor-sheet.js", "memorizationControl", "li.dataset", li.dataset);
-    // console.log("actor-sheet.js", "memorizationControl", "level", level);
-    // console.log("actor-sheet.js", "memorizationControl", "index", index);
+    console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
+
 
     if (actionToPerform) {
-      // let memorizationSlots = this.actor.getFlag("osric", type) || [];
       let memorizationSlots = this.actor.getMemorizations(type);
       switch (actionToPerform) {
         case "create":

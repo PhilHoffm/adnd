@@ -70,10 +70,10 @@
            },
            "spellInfo":{
               "memorization":{
-                 "arcane":[
+                 "arcaneSlots":[
                     
                  ],
-                 "divine":[
+                 "divineSlots":[
                     
                  ]
               },

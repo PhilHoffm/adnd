@@ -1,8 +1,8 @@
-{{!-- {{log "chatCard-actions-block.hbs config" config}}
+{{log "chatCard-actions-block.hbs config" config}}
 {{log "chatCard-actions-block.hbs data" data}}
 {{log "chatCard-actions-block.hbs actions" actions}}
 {{log "chatCard-actions-block.hbs source" source}}
-{{log "chatCard-actions-block.hbs actor" actor}} --}}
+{{log "chatCard-actions-block.hbs actor" actor}}
 {{#each actions as |action index|}}
     <div class="actionChat-list" data-source-id="{{../source.id}}" data-actor-id="{{../owner}}"
         data-item-id="{{../item._id}}" data-action-id="{{action.index}}">
@@ -10,7 +10,7 @@
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
             <button data-action="cast-roll">
                 {{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type
-        'none')}}{{else}} (versus {{localizekey ../data.config.saveTypes action.saveCheck.type}}){{/if}}
+        'none')}}{{else}} (versus {{localizekey ../config.saveTypes action.saveCheck.type}}){{/if}}
             </button>
         {{/if}}
 
@@ -30,7 +30,7 @@
                     <img src="{{action.img}}" title="{{action.name}}" width="24"
                         height="24" />{{localize "OSRIC.chat.save"}}
                     versus
-                    {{localizekey ../data.config.saveTypes action.saveCheck.type}}
+                    {{localizekey ../config.saveTypes action.saveCheck.type}}
                 </button>
             {{/if}}
         {{/includes}}
@@ -64,7 +64,7 @@
                     <img src="{{action.img}}" title="{{action.name}}" width="24"
                         height="24" />{{localize "OSRIC.chat.check"}}
                     versus
-                    {{localizekey ../data.config.abilities action.abilityCheck.type}}
+                    {{localizekey ../config.abilities action.abilityCheck.type}}
                 </button>
             {{/if}}
         {{/includes}}

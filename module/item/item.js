@@ -23,11 +23,11 @@ export class OSRICItem extends Item {
    */
   prepareData() {
     super.prepareData();
-
+    console.log("item.js", "prepareData");
     // Get the Item's data
-    const itemData = this.data;
-    const actorData = this.actor ? this.actor.data : {};
-    const data = itemData.data;
+    // const itemData = this.data;
+    // const actorData = this.actor ? this.actor.data : {};
+    const data = this.data;
 
     data.config = CONFIG.OSRIC;
 
@@ -45,6 +45,7 @@ export class OSRICItem extends Item {
    * @param {*} data 
    */
   async _chatRoll(data = {}) {
+    console.log("item.js", "_chatRoll");
     let chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker()
@@ -87,6 +88,7 @@ export class OSRICItem extends Item {
    * @param {*} event 
    */
   static async chatAction(event) {
+    console.log("item.js", "chatAction");
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;

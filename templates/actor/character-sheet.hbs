@@ -1,4 +1,9 @@
 <form class="{{cssClass}} flexcol" autocomplete="off">
+
+  {{log "character-sheet.hbs actor" actor}}
+  {{log "character-sheet.hbs data" data}}
+  {{log "character-sheet.hbs this" this}}
+
   {{!-- Sheet Header --}}
   <header class="sheet-header">
     <div class="header-fields">
@@ -105,13 +110,12 @@
 
         <table>
           <caption>{{ localize "OSRIC.combatname" }}</caption>
-          {{log "character-sheet.hbs data" data}}
           <tr>
             <th>
               <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-              <label class="resource-numberfield" title="Normal">{{data.armorClass.normal}}/</label>
-              <label class="resource-numberfield" title="Shieldless">{{data.armorClass.shieldless}}/</label>
-              <label class="resource-numberfield" title="Rear">{{data.armorClass.rear}}</label>
+              <label class="resource-numberfield" title="Normal">{{actor.armorClass.normal}}/</label>
+              <label class="resource-numberfield" title="Shieldless">{{actor.armorClass.shieldless}}/</label>
+              <label class="resource-numberfield" title="Rear">{{actor.armorClass.rear}}</label>
               {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
             </th>
             <th>

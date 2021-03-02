@@ -487,7 +487,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         bHasTarget = true;
         // nTargetAC = targetToken.actor.data.data.attributes.ac.value;
         //TODO implement .shieldless/.nodex/.rear ac application
-        nTargetAC = targetToken.actor.data.data.armorClass.normal;
+        nTargetAC = targetToken.actor.data.armorClass.normal;
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
 

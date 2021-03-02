@@ -35,6 +35,9 @@ export class OSRICActor extends Actor {
   _prepareCharacterData(actorData) {
     const data = actorData.data;
 
+    // actor.data.spellInfo.{arcane|divine}
+    this._prepareSpellSlots();
+
     // Make modifications to data here. For example:
 
   }
@@ -55,9 +58,6 @@ export class OSRICActor extends Actor {
 
     // @mods.* values
     this._prepareMods(actorData);
-
-    // actor.data.spellInfo.{arcane|divine}
-    this._prepareSpellSlots(actorData);
 
     // @caster.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(actorData);
@@ -84,7 +84,10 @@ export class OSRICActor extends Actor {
     // this.setDefeatedStatus(this.data.data.attributes.hp.value <= this.data.data.attributes.hp.min);
   }
 
-
+  /**
+  * 
+  * @param {*} actorData 
+  */
   _prepareCasterLevels(actorData) {
 
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
@@ -109,7 +112,7 @@ export class OSRICActor extends Actor {
   _prepareArmorClass(actorData) {
     console.log("actor.js", "_prepareArmorClass", actorData);
 
-    actorData.data.armorClass = {};
+    actorData.armorClass = {};
 
     let bestArmor = actorData.data.attributes.ac.value;
     let bestArmorMod = 0;
@@ -166,60 +169,60 @@ export class OSRICActor extends Actor {
       bestArmor = baseValue;
     }
 
-    actorData.data.armorClass.armor = bestArmor - bestArmorMod;
-    actorData.data.armorClass.shield = -(shieldArmor);
-    actorData.data.armorClass.ring = -(ringArmor);
-    actorData.data.armorClass.cloak = -(cloakArmor);
-    actorData.data.armorClass.other = -(otherArmor);
-    actorData.data.armorClass.dex = actorData.data.abilities.dex.defensive;
-    actorData.data.armorClass.modEffects = -(acModValue);
+    actorData.armorClass.armor = bestArmor - bestArmorMod;
+    actorData.armorClass.shield = -(shieldArmor);
+    actorData.armorClass.ring = -(ringArmor);
+    actorData.armorClass.cloak = -(cloakArmor);
+    actorData.armorClass.other = -(otherArmor);
+    actorData.armorClass.dex = actorData.data.abilities.dex.defensive;
+    actorData.armorClass.modEffects = -(acModValue);
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
     // complete AC with everything
-    actorData.data.armorClass.normal =
-      actorData.data.armorClass.armor +
-      actorData.data.armorClass.shield +
-      actorData.data.armorClass.ring +
-      actorData.data.armorClass.cloak +
-      actorData.data.armorClass.modEffects +
-      actorData.data.armorClass.other +
-      actorData.data.armorClass.dex;
+    actorData.armorClass.normal =
+      actorData.armorClass.armor +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      actorData.armorClass.dex;
 
     // remove shield
-    actorData.data.armorClass.shieldless =
-      actorData.data.armorClass.armor +
-      actorData.data.armorClass.ring +
-      actorData.data.armorClass.cloak +
-      actorData.data.armorClass.modEffects +
-      actorData.data.armorClass.other +
-      actorData.data.armorClass.dex;
+    actorData.armorClass.shieldless =
+      actorData.armorClass.armor +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      actorData.armorClass.dex;
 
     // remove dex/shield
-    actorData.data.armorClass.rear =
-      actorData.data.armorClass.armor +
-      actorData.data.armorClass.ring +
-      actorData.data.armorClass.cloak +
-      actorData.data.armorClass.modEffects +
-      actorData.data.armorClass.other;
+    actorData.armorClass.rear =
+      actorData.armorClass.armor +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other;
 
     // ignore armor base AC but keep mods
-    actorData.data.armorClass.touch =
+    actorData.armorClass.touch =
       actorData.data.attributes.ac.value +
-      actorData.data.armorClass.shield +
-      actorData.data.armorClass.ring +
-      actorData.data.armorClass.cloak +
-      actorData.data.armorClass.modEffects +
-      actorData.data.armorClass.other +
-      actorData.data.armorClass.dex - bestArmorMod;
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      actorData.armorClass.dex - bestArmorMod;
 
-    actorData.data.armorClass.nodex =
-      actorData.data.armorClass.armor +
-      actorData.data.armorClass.shield +
-      actorData.data.armorClass.ring +
-      actorData.data.armorClass.cloak +
-      actorData.data.armorClass.modEffects +
-      actorData.data.armorClass.other;
+    actorData.armorClass.nodex =
+      actorData.armorClass.armor +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other;
 
   }
   /**
@@ -230,67 +233,11 @@ export class OSRICActor extends Actor {
   _prepareSpellSlots(actorData) {
 
     // console.log("actor.js", "_prepareSpellSlots", "actorData", actorData);
-
-    // build casting structure
-    actorData.data.casting = {
-      slots: {
-        arcane: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        divine: [0, 0, 0, 0, 0, 0, 0, 0]
-      }
-    }
-
-    const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
-
-    // arcane
-    actorData.data.casting.slots.arcane.forEach((slotValue, index) => {
-      // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
-      const effectList = effectManager.getEffectsByChangesKey(`ARCANESLOT${index}`, activeEffectsList);
-      const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARCANESLOT${index}`, effectList));
-
-      // add in base, bonuses and the mod from effects
-      actorData.data.casting.slots.arcane[index] =
-        actorData.data.spellInfo.arcane.value[index] +
-        actorData.data.spellInfo.arcane.bonus[index] + mod;
-
-      // now check that we have enough memorization slots opened for these slots
-
-      const slotType = 'arcaneSlots';
-      const totalSlots = actorData.data.casting.slots.arcane[index];
-      const totalMemSlots = this.getTotalMemslotsForLevel(slotType, index);
-
-      // determine if we need to add/remove slots
-      if (totalMemSlots < totalSlots) {
-        this.addMemslotForLevel(slotType, index);
-      } else if (totalMemSlots > totalSlots) {
-        this.removeMemslotForLevel(slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
-      }
-
-    });
-
-    // divine
-    actorData.data.casting.slots.divine.forEach((slotValue, index) => {
-      // console.log("actor.js", "_prepareSpellSlots", "slot&index", { slot, index });
-      const effectList = effectManager.getEffectsByChangesKey(`DIVINESLOT${index}`, activeEffectsList);
-      const mod = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`DIVINESLOT${index}`, effectList));
-
-      // add in base, bonuses and the mod from effects
-      actorData.data.casting.slots.divine[index] =
-        actorData.data.spellInfo.divine.value[index] +
-        actorData.data.spellInfo.divine.bonus[index] + mod;
-
-      const slotType = 'divineSlots';
-      const totalSlots = actorData.data.casting.slots.divine[index];
-      const totalMemSlots = this.getTotalMemslotsForLevel(slotType, index);
-
-      // determine if we need to add/remove slots
-      if (totalMemSlots < totalSlots) {
-        this.addMemslotForLevel(slotType, index);
-      } else if (totalMemSlots > totalSlots) {
-        this.removeMemslotForLevel(slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
-      }
-
-    });
-
+    const slotBundle = this.buildSpellInfoBundle();
+    console.log("actor.js", "_prepareSpellSlots", "slotBundle", slotBundle);
+    // actorData.data.spellInfo = slotBundle;
+    this.data.data.spellInfo = slotBundle;
+    console.log("actor.js", "_prepareSpellSlots _END", "this.data.data", this.data.data);
   }
 
 
@@ -302,15 +249,19 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    * @param {Number} level 
    */
-  getTotalMemslotsForLevel(type, level) {
+  getTotalMemslotsForLevel(memSlots, type, level) {
+    // console.log("actor.js", "getTotalMemslotsForLevel", { memSlots, type, level });
     let count = 0;
-    let memSlots = this.getMemorizations(type);
+    // let memSlots = this.getMemorizations(type);
     // let memSlots = actor.getFlag("osric", type) || [];
-    memSlots.forEach((slot) => {
+    memSlots[type].forEach((slot) => {
+      // console.log("actor.js", "getTotalMemslotsForLevel", { slot });
       if (slot.level == level) {
         count++;
       }
     });
+
+    // console.log("actor.js", "getTotalMemslotsForLevel", { count });
     return count;
   }
   /**
@@ -319,14 +270,24 @@ export class OSRICActor extends Actor {
    * @param {Object} actorData 
    * @param {String} type 
    * @param {Number} level 
+   * @param {Number} totalCount of slots you should have when done
    */
-  async addMemslotForLevel(type, level) {
+  addMemslotForLevel(memSlots, type, level, totalCount) {
     //let memSlots = actorData.getFlag("osric", type) || [];
-    let memSlots = this.getMemorizations(type);
-    memSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-    memSlots.sort((a, b) => (a.level > b.level) ? 1 : -1);
+    // console.log("actor.js", "addMemslotForLevel", { type, level });
+    // let memSlots = this.getMemorizations(type);
+    // console.log("actor.js", "addMemslotForLevel", { memSlots });
+    let slotCount = this.getTotalMemslotsForLevel(memSlots, type, level);
+    while (slotCount < totalCount) {
+      // console.log("actor.js", "addMemslotForLevel ADDING SLOT", slotCount);
+      memSlots[type].push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
+      slotCount++;
+    }
+    memSlots[type].sort((a, b) => (a.level > b.level) ? 1 : -1);
     //await actorData.setFlag("osric", type, memSlots);
-    await this.setMemorizations(type, memSlots);
+    // this.setMemorizations(type, memSlots);
+    // console.log("actor.js", "addMemslotForLevel", { memSlots });
+    return memSlots;
   }
   /**
    * Remove first mem slot of "type" and "level"
@@ -335,21 +296,23 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    * @param {Number} level 
    */
-  async removeMemslotForLevel(type, level, howMany) {
-    let memSlots = this.getMemorizations(type);
-    // let memSlots = actorData.getFlag("osric", type) || [];
+
+  removeMemslotForLevel(memSlots, type, level, howMany) {
+    // console.log("actor.js", "removeMemslotForLevel", { memSlots, type, level, howMany });
     let deleted = 0;
-    if (memSlots.length) {
-      memSlots.forEach((slot, index) => {
+    while (memSlots[type].length && deleted < howMany) {
+      memSlots[type].forEach((slot, index) => {
         if (slot.level == level && deleted < howMany) {
-          memSlots.splice(index, 1);
-          memSlots.sort((a, b) => (a.level > b.level) ? 1 : -1);
+          memSlots[type].splice(index, 1);
           deleted++;
         }
       });
     }
+    memSlots[type].sort((a, b) => (a.level > b.level) ? 1 : -1);
     // await actorData.setFlag("osric", type, memSlots);
-    await this.setMemorizations(type, memSlots);
+    // this.setMemorizations(type, memSlots);
+    // console.log("actor.js", "removeMemslotForLevel", { memSlots });
+    return memSlots;
   }
 
 
@@ -385,7 +348,14 @@ export class OSRICActor extends Actor {
    * @param {Object} data Array of data objects 
    */
   async setMemorizations(slotType, data = {}) {
-    await this.setFlag("osric", slotType, data);
+    console.log("actor.js", "setMemorizations", { slotType, data });
+    console.log("actor.js", "setMemorizations", "this", this);
+    // const mem = duplicate(this.data.memorizations) || [];
+    let memSlots = duplicate(getProperty(this, `data.data.spellInfo.memorization`));
+    // console.log("actor.js", "setMemorizations", { memSlots });
+    memSlots[slotType] = data;
+    await this.update({ "data.spellInfo.memorization": memSlots });
+    // console.log("actor.js", "setMemorizations", { memSlots });
   }
 
   /**
@@ -394,10 +364,52 @@ export class OSRICActor extends Actor {
    * @param {String} type 
    */
   getMemorizations(slotType) {
-    const memSlots = this.getFlag("osric", slotType) || [];
+    console.log("actor.js", "getMemorizations", { slotType });
+    console.log("actor.js", "getMemorizations", "this", this);
+    const memSlots = duplicate(getProperty(this, `data.data.spellInfo.memorization.${slotType}`) || []);
+    console.log("actor.js", "getMemorizations RETURNING:", { memSlots });
     return memSlots;
   }
 
+
+  buildSpellInfoBundle() {
+    let slotBundle = duplicate(this.data.data.spellInfo);
+    console.log("actor.js", "buildSpellInfoBundle", { slotBundle });
+    console.log("actor.js", "buildSpellInfoBundle", Object.values(slotBundle.arcane.value));
+    let slotType = 'arcaneSlots';
+    // slotBundle = mergeObject(updatedData.data.spellInfo, slotBundle, { overwrite: false });
+    Object.values(slotBundle.arcane.value).forEach((value, index) => {
+      const totalSlots = value;
+      const totalMemSlots = this.getTotalMemslotsForLevel(slotBundle.memorization, slotType, index);
+
+      console.log("actor.js", "buildSpellInfoBundle arcane", { slotType, totalSlots, totalMemSlots });
+
+      // determine if we need to add/remove slots
+      if (totalMemSlots < totalSlots) {
+        slotBundle.memorization = this.addMemslotForLevel(slotBundle.memorization, slotType, index, totalSlots);
+      } else if (totalMemSlots > totalSlots) {
+        const removeCount = totalMemSlots - totalSlots;
+        slotBundle.memorization = this.removeMemslotForLevel(slotBundle.memorization, slotType, index, removeCount);
+      }
+    });
+
+    slotType = 'divineSlots';
+    Object.values(slotBundle.divine.value).forEach((value, index) => {
+      const totalSlots = value;
+      const totalMemSlots = this.getTotalMemslotsForLevel(slotBundle.memorization, slotType, index);
+
+      console.log("actor.js", "buildSpellInfoBundle divine", { slotType, totalSlots, totalMemSlots });
+
+      // determine if we need to add/remove slots
+      if (totalMemSlots < totalSlots) {
+        slotBundle.memorization = this.addMemslotForLevel(slotBundle.memorization, slotType, index, totalSlots);
+      } else if (totalMemSlots > totalSlots) {
+        slotBundle.memorization = this.removeMemslotForLevel(slotBundle.memorization, slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
+      }
+    });
+
+    return slotBundle;
+  }
 
   /**
    * 

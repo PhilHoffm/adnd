@@ -28,8 +28,12 @@
 {{log "THIS" this}}
 {{log "ACTOR" actor}} --}}
 
+{{log "memorization-block.hbs this" this}}
+{{log "memorization-block.hbs actor" actor}}
+{{log "memorization-block.hbs actor.data.spellInfo" actor.data.spellInfo}}
+
 <ol class="spells-list">
-    {{#if actor.flags.osric.arcaneSlots}}
+    {{#if actor.data.spellInfo.memorization.arcaneSlots}}
         <li class="spell flexrow item-header">
             <div class="item-image"></div>
             <div class="item-name">Arcane</div>
@@ -45,7 +49,7 @@
             <div>Status</div>
             <div></div>
         </li>
-        {{#each actor.flags.osric.arcaneSlots as |slot index|}}
+        {{#each actor.data.spellInfo.memorization.arcaneSlots as |slot index|}}
             <li class="item spell memorization-slot flexrow" data-id="{{slot.id}}" data-level="{{slot.level}}"
                 data-index="{{index}}" data-type='arcaneSlots'>
                 <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
@@ -66,7 +70,7 @@
         {{/each}}
     {{/if}}
 
-    {{#if actor.flags.osric.divineSlots}}
+    {{#if actor.data.spellInfo.memorization.divineSlots}}
         <li class="spell flexrow item-header">
             <div class="item-image"></div>
             <div class="item-name">Divine</div>
@@ -78,7 +82,7 @@
             <div>Status</div>
             <div></div>
         </li>
-        {{#each actor.flags.osric.divineSlots as |slot index|}}
+        {{#each actor.data.data.spellInfo.memorization.divineSlots as |slot index|}}
             <li class="item spell memorization-slot flexrow" data-id="{{slot.id}}" data-level="{{slot.level}}"
                 data-index="{{index}}" data-type='divineSlots'>
                 <div class="spell-image"><img src="{{slot.img}}" title="{{slot.name}}" width="24" height="24" /></div>
