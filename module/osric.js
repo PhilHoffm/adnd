@@ -5,6 +5,7 @@ import { registerSystemSettings } from "./settings.js";
 // Actor entries
 import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
+import { OSRICCombat } from "./combat/combat.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -35,6 +36,7 @@ Hooks.once('init', async function () {
     },
     OSRICActor,
     OSRICItem,
+    // OSRICCombat,
     config: OSRIC,
     diceManager: diceManager,
     //    chat: chat,
@@ -43,17 +45,19 @@ Hooks.once('init', async function () {
 
   CONFIG.OSRIC = OSRIC;
 
-  Combat.prototype._sortCombatants = sortCombatants;
-  Combat.prototype.nextRound = nextRound;
+  // Combat.prototype._sortCombatants = sortCombatants;
+  // Combat.prototype.nextRound = nextRound;
   // Combat.prototype.rollInitiative = rollInitiative;
   CONFIG.Combat.initiative = {
     formula: "1d10",
     decimals: 2
   };
 
+  CONFIG.time.roundTime = 60;
   // Define custom Entity classes
   CONFIG.Actor.entityClass = OSRICActor;
   CONFIG.Item.entityClass = OSRICItem;
+  CONFIG.Combat.entityClass = OSRICCombat;
 
 
   // use my custom edit config
@@ -332,63 +336,63 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
   // console.log("osric.js", "Hook: updateActiveEffect __END");
 });
 
-/**
- * Sort initiative lowest to highest
- * 
- * @param {Token} a 
- * @param {Token} b 
- */
-function sortCombatants(a, b) {
-  // return ((a.initiative > b.initiative) ? 1 : -1);
-  const ia = Number.isNumeric(a.initiative) ? a.initiative : 9999;
-  const ib = Number.isNumeric(b.initiative) ? b.initiative : 9999;
-  // just changed from ib - ia to ia-ib to get ascending sort
-  let ci = ia - ib;
-  if (ci !== 0) return ci;
-  let [an, bn] = [a.token?.name || "", b.token?.name || ""];
-  let cn = an.localeCompare(bn);
-  if (cn !== 0) return cn;
-  return a.tokenId - b.tokenId;
-}
+// /**
+//  * Sort initiative lowest to highest
+//  * 
+//  * @param {Token} a 
+//  * @param {Token} b 
+//  */
+// function sortCombatants(a, b) {
+//   // return ((a.initiative > b.initiative) ? 1 : -1);
+//   const ia = Number.isNumeric(a.initiative) ? a.initiative : 9999;
+//   const ib = Number.isNumeric(b.initiative) ? b.initiative : 9999;
+//   // just changed from ib - ia to ia-ib to get ascending sort
+//   let ci = ia - ib;
+//   if (ci !== 0) return ci;
+//   let [an, bn] = [a.token?.name || "", b.token?.name || ""];
+//   let cn = an.localeCompare(bn);
+//   if (cn !== 0) return cn;
+//   return a.tokenId - b.tokenId;
+// }
 
-/**
- * @override to force rolling initiative each round in combat.*
- * 
- */
-async function nextRound() {
-  console.log("osric.js", "nextRound", this);
-  let turn = 0;
-  if (this.settings.skipDefeated) {
-    turn = this.turns.findIndex(t => {
-      return !(t.defeated ||
-        t.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-    });
-    if (turn === -1) {
-      ui.notifications.warn(game.i18n.localize("COMBAT.NoneRemaining"));
-      turn = 0;
-    }
-  }
-  let advanceTime = Math.max(this.turns.length - this.data.turn, 1) * CONFIG.time.turnTime;
-  advanceTime += CONFIG.time.roundTime;
+// /**
+//  * @override to force rolling initiative each round in combat.*
+//  * 
+//  */
+// async function nextRound() {
+//   console.log("osric.js", "nextRound", this);
+//   let turn = 0;
+//   if (this.settings.skipDefeated) {
+//     turn = this.turns.findIndex(t => {
+//       return !(t.defeated ||
+//         t.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
+//     });
+//     if (turn === -1) {
+//       ui.notifications.warn(game.i18n.localize("COMBAT.NoneRemaining"));
+//       turn = 0;
+//     }
+//   }
+//   let advanceTime = Math.max(this.turns.length - this.data.turn, 1) * CONFIG.time.turnTime;
+//   advanceTime += CONFIG.time.roundTime;
 
-  //TODO check for systemsetting that doesn't want to re-roll each round?
-  const combatantIds = this.combatants.reduce((arr, c) => {
-    // filter just NPCs?
-    if (!c.actor.hasPlayerOwner) {
-      arr.push(c._id);
-    } else {
-      //TODO reset PC initiative to 0?
-      // setDefeatedStatus(c);
-      // c.initiative = 0;
-    }
-    return arr;
-  }, []);
+//   //TODO check for systemsetting that doesn't want to re-roll each round?
+//   const combatantIds = this.combatants.reduce((arr, c) => {
+//     // filter just NPCs?
+//     if (!c.actor.hasPlayerOwner) {
+//       arr.push(c._id);
+//     } else {
+//       //TODO reset PC initiative to 0?
+//       // setDefeatedStatus(c);
+//       // c.initiative = 0;
+//     }
+//     return arr;
+//   }, []);
 
-  await this.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
-  // end reroll section
+//   await this.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
+//   // end reroll section
 
-  return this.update({ round: this.round + 1, turn: turn }, { advanceTime });
-}
+//   return this.update({ round: this.round + 1, turn: turn }, { advanceTime });
+// }
 
 // /**
 //  * Toggle the defeated status of a token

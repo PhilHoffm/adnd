@@ -42,7 +42,7 @@
                 </select>
 
             </div>
-            {{#if (eq action.type 'cast')}}
+            {{#includes action.type 'melee||range||castmelee||castrange'}}
                 <div class="action-targeting-success">
                     <select name="successAction">
                         {{#select action.successAction}}
@@ -55,7 +55,7 @@
                 <div class="action-speed">
                     <input name="modifier" type="text" value="{{action.speed}}" data-dtype="Number" />
                 </div>
-            {{/if}}
+            {{/includes}}
             {{#if (eq action.type 'damage')}}
                 <div class="action-damagetype">
                     <select name="damagetype">

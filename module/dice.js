@@ -763,7 +763,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
                 //TODO add in options in chatCard to "undo" damage for the DM
                 let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
-                // roll.toMessage({ speaker: speaker, flavor: sFlavor }, {});
+                // roll.toMessage({ speaker: speaker, flavor: sFlavor }, { create: false });
 
                 let cardData = {
                     speaker: speaker,
