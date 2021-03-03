@@ -1,8 +1,8 @@
 <div class="sheet-card" style="background: rgb(240, 239, 209);">
     {{log "chatCard-weapon.hbs THIS-->" this}}
     {{log "chatCard-weapon.hbs ITEM-->" item}}
-    {{log "chatCard-weapon.hbs SOURCE-->" source}}
-    {{log "chatCard-weapon.hbs actor-->" actor}}
+    {{log "chatCard-weapon.hbs SOURCE-->" sourceToken}}
+    {{log "chatCard-weapon.hbs actor-->" sourceActor}}
     <div class="weapon-card item">
         <div class="weapon-name">
             {{item.name}}
@@ -10,8 +10,8 @@
         <div class="weapon-description">
             {{{item.data.data.description}}}
         </div>
-        <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{actor.id}}"
-            data-item-id="{{item.id}}">
+        <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
+            data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
             <button data-action="attack-roll">
                 {{localize "OSRIC.chat.attack"}}
             </button>

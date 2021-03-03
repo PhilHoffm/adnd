@@ -59,9 +59,9 @@ export class OSRICItem extends Item {
     let cardData = {
       ...this.data,
       item: data.item,
-      actor: data.actor,
-      source: data.source,
-      owner: data.actor.id,
+      sourceActor: data.sourceActor,
+      sourceToken: data.sourceToken,
+      owner: data.sourceActor.id,
       actions: data.actions,
       ...data
     };
@@ -100,13 +100,14 @@ export class OSRICItem extends Item {
     // const sourceId = parentDataset.sourceId;
     // const targetId = parentDataset.targetId;
     const sourceActorId = parentDataset.sourceActorId;
+    const sourceTokenId = parentDataset.sourceTokenId;
     const targetActorId = parentDataset.targetActorId;
     const effectId = parentDataset.effectId;
     const itemId = parentDataset.itemId;
 
-
-    const sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
+    let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
     const targetActor = targetActorId ? game.actors.get(targetActorId) : undefined;
+    const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
 
     // let actor, source, item;
     // if (sourceId) {
@@ -116,7 +117,11 @@ export class OSRICItem extends Item {
     //   actor = game.actors.get(parentDataset.actorId);
     // }
 
-    const item = itemId ? sourceActor?.getOwnedItem(itemId) : undefined;
+    if (sourceActor.data.type === 'npc' && sourceToken) {
+      sourceActor = sourceToken.actor;
+    }
+
+    const item = itemId ? sourceActor.getOwnedItem(itemId) : undefined;
 
     // let target;
     // if (targetId) {
@@ -124,7 +129,7 @@ export class OSRICItem extends Item {
     //   console.log("item.js", "chatAction target:", target);
     // }
 
-    console.log("item.js", "chatAction", { item, sourceActor, actionId, effectId })
+    console.log("item.js", "chatAction", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
     switch (performAction) {
 

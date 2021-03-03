@@ -110,10 +110,6 @@ export async function setActorHealth(targetActor, value) {
  * @param {Boolean} bValue  Set true or false
  */
 export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
-    // let memorizationSlots = this.getMemorizations(slotType);
-    // memorizationSlots[slotIndex].cast = bValue;
-    // this.setMemorizations(slotType, memorizationSlots);
-
     let memSlots = duplicate(actor.data.data.spellInfo.memorization);
     memSlots[slotType][slotLevel][slotIndex].cast = bValue;
     await actor.update({ "data.spellInfo.memorization": memSlots })
@@ -126,6 +122,7 @@ export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValu
  * 
  */
 export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
-    const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
+    console.log("utilitis.js", "isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
+    const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
     return spellUsed;
 }
