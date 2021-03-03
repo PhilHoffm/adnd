@@ -12,6 +12,9 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
     console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
+    console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", { chatCard });
+    console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", chatCard.length);
+
     if (chatCard.length > 0) {
         console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
         let actor = game.actors.get(data.message.speaker.actor);
@@ -34,10 +37,12 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
                 case "undo-action-effect":
                 case "undo-healthadjust":
                     if (!isGM) btn.style.display = "none";
+                    console.log("chat.js", "setVisibilityChatActionButtons", "!isGM");
                     break;
 
                 default:
                     if (!isGM && !isOwner) btn.style.display = "none";
+                    console.log("chat.js", "setVisibilityChatActionButtons", "!isGM !Owner");
                     break;
             }
 

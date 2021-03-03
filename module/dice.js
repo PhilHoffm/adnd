@@ -616,9 +616,12 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     };
 
     // calculate damage and result damage resists
+    let damageTotalDone = 0;
+    let damageTypes = [];
     damageFormulas.forEach(async (dmg) => {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
+        if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const roll = _roll(diceRoll);
 
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
@@ -710,79 +713,94 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 console.log("Adjusted total = ", rollTotal);
             }
 
-            // damageTotal += rollTotal;
+            //TODO switch to a single damage listed after figuring out individual resists/etc
+            damageTotalDone += rollTotal;
 
-            //-----------------
-            if (roll) {
-                let sFlavor = undefined;
-                let nHPAdjustment = Math.max(rollTotal, 1);
-                if (bHasTarget) {
-                    const sNameTarget = targetToken.name;
-                    let hpPath = targetToken.actor.data.data.attributes.hp;
-                    const nTargetHPOriginalValue = hpPath.value;
-                    let nTargetHPResult = nTargetHPOriginalValue;
-                    //let nHPAdjustment = Math.max(roll.total, 1);
 
-                    if (bDamage) {
-                        nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
-                            hpPath.min, hpPath.max);
-                    } else {
-                        nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
-                            hpPath.min, hpPath.max);
-                    }
-                    const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult) : (nTargetHPOriginalValue + nTargetHPResult);
-                    if (game.user.isGM) {
-                        // const updates = { "data.attributes.hp.value": nTargetHPResult };
-                        // targetToken.actor.update(updates);
-                        utilitiesManager.setActorHealth(targetToken, nTargetHPResult);
-                    } else {
-                        utilitiesManager.runAsGM({
-                            operation: 'adjustTargetHealth',
-                            user: game.user.id,
-                            targetActorId: targetToken.actor.id,
-                            targetHPresult: nTargetHPResult
-                        });
-                    }
-
-                    sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
-
-                } else {
-                    sFlavor = sourceName + (bDamage ? " does " : " does ") + rollTotal + (bDamage ? " " + game.i18n.localize("OSRIC.damageTypes." + damageType) + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
-                }
-
-                //TODO add in options in chatCard to "undo" damage for the DM
-                let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
-                // roll.toMessage({ speaker: speaker, flavor: sFlavor }, { create: false });
-
-                let cardData = {
-                    speaker: speaker,
-                    flavor: sFlavor,
-                    tooltip: roll.formula,
-                    isDamage: bDamage,
-                    adjustment: nHPAdjustment,
-                    "roll": roll,
-                    "sourceActorId": sourceActor.id,
-                    "targetActorId": targetToken?.actor.id,
-                    "owner": sourceActor.id,
-                    "game": game,
-                };
-
-                let chatData = {
-                    user: game.user._id,
-                    speaker: ChatMessage.getSpeaker()
-                };
-
-                chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
-
-                //TODO check this for correctness later
-                chatData.roll = true;
-                ChatMessage.create(chatData);
-
-            }
-
-            //-----------------            
         }
     });
+    if (damageTotalDone) {
+        let damageTypesLocalized = []
+        damageTypes.forEach((dmgType) => {
+            damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
+        });
+        const damageTypeString = damageTypesLocalized.join();
+        console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone, damageTypeString });
+
+        //-----------------
+        let sFlavor = undefined;
+        console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone });
+        let nHPAdjustment = Math.max(damageTotalDone, 1);
+        console.log("dice.js", "adjustHPRoll", "nHPAdjustment", { nHPAdjustment });
+        if (bHasTarget) {
+            const sNameTarget = targetToken.name;
+            let hpPath = targetToken.actor.data.data.attributes.hp;
+            const nTargetHPOriginalValue = hpPath.value;
+            let nTargetHPResult = nTargetHPOriginalValue;
+            //let nHPAdjustment = Math.max(roll.total, 1);
+
+            if (bDamage) {
+                nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
+                    hpPath.min, hpPath.max);
+            } else {
+                nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
+                    hpPath.min, hpPath.max);
+            }
+            const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult) : (nTargetHPOriginalValue + nTargetHPResult);
+
+            console.log("dice.js", "adjustHPRoll", "nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult });
+            //BUG when there are multiple damage types there is some "await" problem where it is not waiting before looping to next 
+            //BUG so calculations are wrong.
+            if (game.user.isGM) {
+                // const updates = { "data.attributes.hp.value": nTargetHPResult };
+                // targetToken.actor.update(updates);
+                await utilitiesManager.setActorHealth(targetToken.actor, nTargetHPResult);
+            } else {
+                utilitiesManager.runAsGM({
+                    operation: 'adjustTargetHealth',
+                    user: game.user.id,
+                    targetTokenId: targetToken.id,
+                    targetActorId: targetToken.actor.id,
+                    targetHPresult: nTargetHPResult
+                });
+            }
+
+            sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
+
+        } else {
+            sFlavor = sourceName + (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
+        }
+
+        //TODO add in options in chatCard to "undo" damage for the DM
+        let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
+        // roll.toMessage({ speaker: speaker, flavor: sFlavor }, { create: false });
+
+        let cardData = {
+            speaker: speaker,
+            flavor: sFlavor,
+            tooltip: 'TODO ADD ROLL FORUMLAS',
+            isDamage: bDamage,
+            adjustment: nHPAdjustment,
+            "roll": 'TODO ADD ROLL',
+            "sourceActorId": sourceActor.id,
+            "targetActorId": targetToken?.actor.id,
+            "targetToken": targetToken,
+            "owner": sourceActor.id,
+            "game": game,
+        };
+
+        let chatData = {
+            user: game.user._id,
+            speaker: ChatMessage.getSpeaker()
+        };
+
+        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+
+        //TODO check this for correctness later
+        chatData.roll = true;
+        ChatMessage.create(chatData);
+        //-----------------      
+    }
     // console.log("damageTotal = ", damageTotal);
     // console.log("finalRoll = ", finalRoll);
 }

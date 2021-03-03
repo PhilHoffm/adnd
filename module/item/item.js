@@ -102,12 +102,13 @@ export class OSRICItem extends Item {
     const sourceActorId = parentDataset.sourceActorId;
     const sourceTokenId = parentDataset.sourceTokenId;
     const targetActorId = parentDataset.targetActorId;
+    const targetTokenId = parentDataset.targetTokenId;
     const effectId = parentDataset.effectId;
     const itemId = parentDataset.itemId;
 
     let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
-    const targetActor = targetActorId ? game.actors.get(targetActorId) : undefined;
     const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
+    const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
 
     // let actor, source, item;
     // if (sourceId) {
@@ -120,6 +121,8 @@ export class OSRICItem extends Item {
     if (sourceActor.data.type === 'npc' && sourceToken) {
       sourceActor = sourceToken.actor;
     }
+
+    const targetActor = targetToken ? targetToken.actor : undefined;
 
     const item = itemId ? sourceActor.getOwnedItem(itemId) : undefined;
 
@@ -181,7 +184,8 @@ export class OSRICItem extends Item {
               hpPath.min, hpPath.max);
           }
           console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath, nTargetHPResult });
-          utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
+          await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
+          if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
           ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);
         }
         break;

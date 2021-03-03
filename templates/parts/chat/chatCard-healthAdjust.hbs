@@ -1,6 +1,7 @@
-<div class="dice-roll">
+<div class="card-buttons dice-roll">
     {{log "chatCard-healthadjust.hbs ROLL" roll}}
     {{log "chatCard-healthadjust.hbs targetId" targetId}}
+    {{log "chatCard-healthadjust.hbs targetToken" targetToken}}
     {{#if flavor}}
         <div class="dice-flavor">
             {{flavor}}
@@ -10,8 +11,8 @@
         <div class="dice-formula">{{roll.formula}}</div>
         <h4 class="dice-total">{{roll.total}}</h4>
     </div>
-    {{#if targetId}}
-        <div class="card-buttons" data-source-actor-id="{{sourceActorId}}" data-target-actor-id="{{sourceActorId}}"
+    {{#if targetToken}}
+        <div class="card-buttons" data-source-actor-id="{{sourceActorId}}" data-target-token-id="{{targetToken.id}}"
             data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
             <button class="undo-healthadjust" data-action="undo-healthadjust">
                 {{localize "OSRIC.chat.undo"}}

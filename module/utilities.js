@@ -55,20 +55,21 @@ export async function processGMCommand(data = {}) {
 
             const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
             const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+            const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
             console.log("utilities.js", "processGMCommand", { data, sourceActor, targetActor });
 
             switch (data.operation) {
 
                 case "applyActionEffect":
-                    await effectManager.applyActionEffect(sourceActor, targetActor, data.sourceAction, data.user);
+                    await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);
                     break;
 
                 //TODO allow players to apply damage to their targets
                 case "adjustTargetHealth":
                     // const updates = { "data.attributes.hp.value": data.targetHPresult };
                     // await target.actor.update(updates);
-                    setActorHealth(targetActor, data.targetHPresult);
+                    setActorHealth(targetToken.actor, data.targetHPresult);
                     break;
 
                 case "unsetFlag":
