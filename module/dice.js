@@ -774,6 +774,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 // const updates = { "data.attributes.hp.value": nTargetHPResult };
                 // targetToken.actor.update(updates);
                 await utilitiesManager.setActorHealth(targetToken.actor, nTargetHPResult);
+                if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
             } else {
                 utilitiesManager.runAsGM({
                     operation: 'adjustTargetHealth',

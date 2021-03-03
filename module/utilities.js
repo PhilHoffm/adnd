@@ -70,6 +70,7 @@ export async function processGMCommand(data = {}) {
                     // const updates = { "data.attributes.hp.value": data.targetHPresult };
                     // await target.actor.update(updates);
                     setActorHealth(targetToken.actor, data.targetHPresult);
+                    if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
                     break;
 
                 case "unsetFlag":

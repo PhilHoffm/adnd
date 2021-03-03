@@ -172,7 +172,7 @@ export class OSRICItem extends Item {
       case "undo-healthadjust":
         console.log("item.js", "", "undo-healthadjust");
         if (game.user.isGM) {
-          const bDamage = parentDataset.isDamage;
+          const bDamage = (parentDataset.isDamage === 'true');
           const adjustment = parentDataset.hpAdjustment;
           let hpPath = targetActor.data.data.attributes.hp;
           let nTargetHPResult = hpPath.value;
