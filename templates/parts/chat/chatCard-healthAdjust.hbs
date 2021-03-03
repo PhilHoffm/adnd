@@ -3,12 +3,11 @@
     {{log "chatCard-healthadjust.hbs targetId" targetId}}
     {{log "chatCard-healthadjust.hbs targetToken" targetToken}}
     {{#if flavor}}
-        <div class="dice-flavor">
-            {{flavor}}
-        </div>
+        <div class="dice-flavor">{{flavor}}</div>
     {{/if}}
     <div class="dice-result">
         <div class="dice-formula">{{roll.formula}}</div>
+        {{roll.result}}
         <h4 class="dice-total">{{roll.total}}</h4>
     </div>
     {{#if targetToken}}
@@ -19,4 +18,6 @@
             </button>
         </div>
     {{/if}}
+
+
 </div>

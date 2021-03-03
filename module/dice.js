@@ -607,6 +607,11 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         let roll = new Roll(localFormula, sourceActor.data.data);
         try {
             roll.roll();
+            // this generates chatCards, I just want dice rolls!
+            // roll.toMessage({ speaker: speaker }, { create: true });
+            if (game.dice3d) {
+                game.dice3d.showForRoll(roll, game.user);
+            }
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -618,13 +623,24 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     // calculate damage and result damage resists
     let damageTotalDone = 0;
     let damageTypes = [];
+    const rolled = {
+        formulas: [],
+        results: [],
+        totals: [],
+        totalValues: 0,
+    };
     damageFormulas.forEach(async (dmg) => {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const roll = _roll(diceRoll);
-
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
+        rolled.formulas.push(roll.formula);
+        rolled.results.push(roll.result);
+        rolled.totals.push(roll.total);
+        rolled.totalValues += parseInt(roll.total);
+
+        console.log("dice.js", "adjustHPRoll", "Roll", roll, roll.terms, roll.results, roll.total);
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
@@ -716,7 +732,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             //TODO switch to a single damage listed after figuring out individual resists/etc
             damageTotalDone += rollTotal;
 
-
+            //TODO merge roll into one roll and display below???
         }
     });
     if (damageTotalDone) {
@@ -725,7 +741,10 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
         });
         const damageTypeString = damageTypesLocalized.join();
-        console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone, damageTypeString });
+        const formulasString = rolled.formulas.join(" + ");
+        const resultsString = rolled.results.join(" + ");
+        const totalsString = rolled.totals.join(" + ");
+        console.log("dice.js", "adjustHPRoll", "damageTotalDone", { rolled, damageTotalDone, damageTypeString });
 
         //-----------------
         let sFlavor = undefined;
@@ -772,16 +791,21 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         }
 
         //TODO add in options in chatCard to "undo" damage for the DM
-        let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
         // roll.toMessage({ speaker: speaker, flavor: sFlavor }, { create: false });
 
+        let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
+        const roll = {
+            formula: formulasString,
+            result: resultsString,
+            total: rolled.totalValues,
+        }
         let cardData = {
             speaker: speaker,
             flavor: sFlavor,
-            tooltip: 'TODO ADD ROLL FORUMLAS',
+            tooltip: resultsString,
             isDamage: bDamage,
             adjustment: nHPAdjustment,
-            "roll": 'TODO ADD ROLL',
+            "roll": roll,
             "sourceActorId": sourceActor.id,
             "targetActorId": targetToken?.actor.id,
             "targetToken": targetToken,

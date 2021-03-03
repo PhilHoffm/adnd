@@ -118,7 +118,8 @@ export class OSRICItem extends Item {
     //   actor = game.actors.get(parentDataset.actorId);
     // }
 
-    if (sourceActor.data.type === 'npc' && sourceToken) {
+    if ((!sourceActor && sourceToken) ||
+      (sourceActor.data.type === 'npc' && sourceToken)) {
       sourceActor = sourceToken.actor;
     }
 
