@@ -139,6 +139,15 @@ Hooks.once('init', async function () {
     return (game.i18n.localize(result));
   });
 
+  Handlebars.registerHelper('for', function (from, to, incr, block) {
+    var accum = '';
+    for (var i = from; i < to; i += incr) {
+      block.data.forindex = i;
+      accum += block.fn(i);
+    }
+    return accum;
+  });
+
   // Handlebars.registerHelper('length', function (aList) {
   //     return (aList.length || 0);
   // });
@@ -306,7 +315,7 @@ Hooks.on("preUpdateCombat", (combat, data) => {
   combat.combatants.forEach(entry => {
     const token = canvas.tokens.get(entry.tokenId);
     // console.log("osric.js", "Hook: preUpdateCombat", { token });
-    token.unsetFlag("osric", "saveCache");
+    token?.unsetFlag("osric", "saveCache");
   });
 });
 

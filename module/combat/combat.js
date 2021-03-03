@@ -39,6 +39,7 @@ export class OSRICCombat extends Combat {
         let advanceTime = Math.max(this.turns.length - this.data.turn, 1) * CONFIG.time.turnTime;
         advanceTime += CONFIG.time.roundTime;
 
+        // allows all to roll initiative
         this.resetAll();
 
         //TODO check for systemsetting that doesn't want to re-roll each round?
@@ -54,7 +55,8 @@ export class OSRICCombat extends Combat {
             return arr;
         }, []);
 
-        await this.rollInitiative(combatantIds, { messageOptions: { rollMode: 'blindroll' } });
+        // this forces npcs to auto-roll initiative
+        await this.rollInitiative(combatantIds, { messageOptions: { create: false, rollMode: 'blindroll' } });
         // end reroll section
 
         return this.update({ round: this.round + 1, turn: turn }, { advanceTime });

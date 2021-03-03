@@ -75,7 +75,9 @@
                  ],
                  "divineSlots":[
                     
-                 ]
+                 ],
+                 "arcane":[],
+                 "divine":[]
               },
               "level":{
                  "arcane":{

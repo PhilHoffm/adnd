@@ -238,10 +238,11 @@ export async function rollCast(event, sourceActor, sourceItem) {
     const bCastSpell = !closest.classList.contains("chatCard-action");
 
 
-    let slotIndex, slotType, action;
+    let slotIndex, slotType, slotLevel, action;
     if (bCastSpell) {
         slotIndex = closest.dataset.index;
         slotType = closest.dataset.type;
+        slotLevel = closest.dataset.level;
         action = sourceItem.data.data.actions[actionId];
     } else {
         action = sourceActor.data.data.actions[actionId];
@@ -255,8 +256,8 @@ export async function rollCast(event, sourceActor, sourceItem) {
     // console.log("dice.js", "rollCast", "dataset", { slotType });
 
     let sFormula = "d20";
-
-    if (bCastSpell && sourceActor.isMemslotUsed(slotType, slotIndex)) {
+    // const spellUsed = sourceActor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
+    if (bCastSpell && sourceActor.isMemslotUsed(slotType, slotLevel, slotIndex)) {
         console.log("dice.js", "rollCast", "spell slot used already!");
         ui.notifications.error(`${sourceItem.name} has no more uses left.`);
         return;
@@ -273,7 +274,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
     //TODO mark spell/slot/whatever used here?
     if (bCastSpell) {
-        sourceActor.memslotToggleUse(slotType, slotIndex, true);
+        sourceActor.memslotSetUse(slotType, slotLevel, slotIndex, true);
     }
 
     //TODO add sound triggered using spell sound if configured

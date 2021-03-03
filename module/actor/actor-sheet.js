@@ -60,9 +60,50 @@ export class OSRICActorSheet extends ActorSheet {
 
     // this.actor._prepareSpellSlots();
 
+    this._prepareMemorizationSlotData(data);
+
     return data;
   }
 
+  /**
+   * 
+   * We use this to add values that can easily be accessed from
+   * handlebars to generate specific output in the spell/memorization
+   * section
+   * 
+   * Currently we only care if the value is 1 (not enough) or 2 (to full)
+   * 
+   * @param {*} data 
+   */
+  _prepareMemorizationSlotData(data) {
+    console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
+
+    // data.actor.memorizations = {};
+
+    let memorizations = {};
+
+    memorizations.arcane = new Array();
+    memorizations.divine = new Array();
+
+    const types = ["arcane", "divine"];
+    types.forEach((type) => {
+      Object.values(data.actor.data.spellInfo[type].value).forEach((slotCount, index) => {
+        const memCount = data.actor.data.spellInfo.memorization[type][index]?.length || 0;
+        memorizations[type][index] = {};
+        if (memCount < slotCount) {
+          memorizations[type][index] = 1 //.notEnough = true;
+        } else if (memCount > slotCount) {
+          memorizations[type][index] = 2 //.tooFull = true;
+        } else if (slotCount === 0 && memCount === 0) {
+          memorizations[type][index] = 0 // .empty = true;
+        } else if (memCount === slotCount) {
+          memorizations[type][index] = 3 //.full = true;
+        }
+      });
+    });
+
+    data.actor.memorizations = memorizations;
+  }
   // TODO implement this...
   /**
    * Used for added edit/delete context menu to items
@@ -141,7 +182,9 @@ export class OSRICActorSheet extends ActorSheet {
 
       html.find('.memorization-controls').click(this.memorizationControl.bind(this));
 
-      html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
+      // html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
+
+      html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
       html.find('.action-controls').click(this._onManage_action.bind(this));
 
@@ -185,18 +228,162 @@ export class OSRICActorSheet extends ActorSheet {
    * Capture when owned spell that is dropped on memorization slot
    * @param {*} event 
    */
+  // async _onDropSpell_SAVE(event) {
+  //   event.preventDefault();
+  //   event.stopPropagation();
+  //   const element = event.currentTarget;
+  //   const dataset = element.dataset;
+
+  //   console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
+
+  //   const type = dataset.type;
+  //   const level = dataset.level;
+  //   const index = dataset.index;
+
+  //   console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
+
+  //   let data;
+  //   try {
+  //     data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+  //     console.log("actor-sheet.js", "_onDropSpell", { data });
+  //     if (data.type !== "Item") return;
+  //   }
+  //   catch (err) {
+  //     console.log("Drop error");
+  //     console.log(err);
+  //     return false;
+  //   }
+  //   console.log("actor-sheet.js", "_onDropSpell", { data });
+
+  //   const item = data.data;
+  //   console.log("actor-sheet.js", "_onDropSpell", { item });
+
+  //   const slotType = `${item.data.type.toLowerCase()}Slots`;
+  //   if (item && parseInt(level) === item.data.level && slotType === type) {
+  //     let memSlots = this.actor.getMemorizations(type);
+  //     console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
+  //     memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item._id });
+  //     console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
+  //     this.actor.setMemorizations(slotType, memSlots);
+  //     // await this.actor.setFlag("osric", type, memSlots);
+  //   } else {
+  //     console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
+  //   }
+  // }
+
+
+  /**
+   * Manage memorization slots
+   * 
+   * @param {*} event 
+   */
+  // async memorizationControl_SAVE(event) {
+
+  //   console.log("actor-sheet.js", "memorizationControl");
+
+  //   event.preventDefault();
+  //   const element = event.currentTarget;
+  //   const dataset = element.dataset;
+  //   const actionToPerform = dataset.action;
+  //   const li = element.closest("li");
+  //   const type = li.dataset.type;
+  //   const index = li.dataset.index;
+  //   const level = li.dataset.level || 0;
+
+  //   console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
+
+
+  //   if (actionToPerform) {
+  //     let memorizationSlots = this.actor.getMemorizations(type);
+  //     switch (actionToPerform) {
+  //       case "create":
+  //         memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
+  //         break;
+
+  //       case "clear":
+  //         memorizationSlots[index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
+  //         break;
+
+  //       case "remove":
+  //         memorizationSlots.splice(index, 1);
+  //         break;
+
+  //       case "toggle":
+  //         memorizationSlots[index].cast = !memorizationSlots[index].cast;
+  //         break;
+  //     }
+  //     // await this.actor.setFlag("osric", type, memorizationSlots);
+  //     await this.actor.setMemorizations(type, memorizationSlots);
+  //   }
+
+  // }
+
+  /**
+   * 
+   * Remove, reset events for memorization slots
+   * 
+   * @param {*} event 
+   */
+  async memorizationControl(event) {
+
+    console.log("actor-sheet.js", "memorizationControl", this);
+
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
+    const li = element.closest("li");
+    const type = li.dataset.type;
+    const index = li.dataset.index;
+    const level = li.dataset.level || 0;
+
+    console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
+
+
+    if (actionToPerform) {
+      let memSlots = duplicate(this.actor.data.data.spellInfo.memorization);
+      switch (actionToPerform) {
+        // case "create":
+        //   memSlots[type][level].push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
+        //   break;
+
+        // case "clear":
+        //   memSlots[type][level][index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
+        //   break;
+
+        case "remove":
+          memSlots[type][level].splice(index, 1);
+          break;
+
+        case "toggle":
+          memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+          break;
+      }
+      await this.actor.update({ "data.spellInfo.memorization": memSlots })
+    }
+  }
+
+  /**
+   * 
+   * Catch a dropped spell ontop of a memorization window to allow memorization
+   * 
+   * @param {*} event 
+   */
   async _onDropSpell(event) {
     event.preventDefault();
     event.stopPropagation();
     const element = event.currentTarget;
-    const dataset = element.dataset;
+    const li = element.closest("li");
+    // const dataset = element.dataset;
+    const dataset = li.dataset;
+    const actor = this.actor;
+
 
     console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
 
     const type = dataset.type;
     const level = dataset.level;
-    const index = dataset.index;
-
+    const index = dataset.index; // use this to replace existing spell
     console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
 
     let data;
@@ -215,14 +402,14 @@ export class OSRICActorSheet extends ActorSheet {
     const item = data.data;
     console.log("actor-sheet.js", "_onDropSpell", { item });
 
-    const slotType = `${item.data.type.toLowerCase()}Slots`;
-    if (item && parseInt(level) === item.data.level && slotType === type) {
-      let memSlots = this.actor.getMemorizations(type);
+    const spellType = item.data.type.toLowerCase();
+    if (item && parseInt(level) === item.data.level && spellType === type) {
+      let memSlots = duplicate(actor.data.data.spellInfo.memorization);
       console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
-      memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item._id });
+      if (!memSlots[type][level]) memSlots[type][level] = new Array();
+      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item._id }));
       console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
-      this.actor.setMemorizations(slotType, memSlots);
-      // await this.actor.setFlag("osric", type, memSlots);
+      await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else {
       console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
     }
@@ -241,7 +428,8 @@ export class OSRICActorSheet extends ActorSheet {
     // Grab any data associated with this control.
     const data = duplicate(header.dataset);
     // Initialize a default name.
-    const name = `New ${type.capitalize()}`;
+    const name = `New ${type.capitalize()
+      }`;
     //const bNPC = (this.actor.data.type === 'npc');
 
     //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
@@ -378,51 +566,6 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  /**
-   * Manage memorization slots
-   * 
-   * @param {*} event 
-   */
-  async memorizationControl(event) {
-
-    console.log("actor-sheet.js", "memorizationControl");
-
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const li = element.closest("li");
-    const type = li.dataset.type;
-    const index = li.dataset.index;
-    const level = li.dataset.level || 0;
-
-    console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
-
-
-    if (actionToPerform) {
-      let memorizationSlots = this.actor.getMemorizations(type);
-      switch (actionToPerform) {
-        case "create":
-          memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-          break;
-
-        case "clear":
-          memorizationSlots[index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
-          break;
-
-        case "remove":
-          memorizationSlots.splice(index, 1);
-          break;
-
-        case "toggle":
-          memorizationSlots[index].cast = !memorizationSlots[index].cast;
-          break;
-      }
-      // await this.actor.setFlag("osric", type, memorizationSlots);
-      await this.actor.setMemorizations(type, memorizationSlots);
-    }
-
-  }
 
   /**
    * This manages the events tied to action edit/add/remove/etc

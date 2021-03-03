@@ -322,10 +322,14 @@ export class OSRICActor extends Actor {
    * @param {String} slotType arcaneSlots or divineSlots
    * @param {Boolean} bValue  Set true or false
    */
-  async memslotToggleUse(slotType, slotIndex, bValue) {
-    let memorizationSlots = this.getMemorizations(slotType);
-    memorizationSlots[slotIndex].cast = bValue;
-    this.setMemorizations(slotType, memorizationSlots);
+  async memslotSetUse(slotType, slotLevel, slotIndex, bValue) {
+    // let memorizationSlots = this.getMemorizations(slotType);
+    // memorizationSlots[slotIndex].cast = bValue;
+    // this.setMemorizations(slotType, memorizationSlots);
+
+    let memSlots = duplicate(this.actor.data.data.spellInfo.memorization);
+    memSlots[slotType][slotLevel][slotIndex].cast = bValue;
+    await this.update({ "data.spellInfo.memorization": memSlots })
   }
 
   /**
@@ -334,10 +338,12 @@ export class OSRICActor extends Actor {
    * @param {Number} slotIndex 
    * 
    */
-  isMemslotUsed(slotType, slotIndex) {
-    // let memorizationSlots = this.getFlag("osric", slotType) || [];
-    let memorizationSlots = this.getMemorizations(slotType);
-    return (memorizationSlots[slotIndex].cast);
+  isMemslotUsed(slotType, slotLevel, slotIndex) {
+    // // let memorizationSlots = this.getFlag("osric", slotType) || [];
+    // let memorizationSlots = this.getMemorizations(slotType);
+    // return (memorizationSlots[slotIndex].cast);
+    const spellUsed = this.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
+    return spellUsed;
   }
 
   /**
