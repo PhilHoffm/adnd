@@ -237,11 +237,13 @@ export async function applyEffect(sourceActor, sourceAction) {
         targets.forEach(target => {
             console.log("effects.js", "applyEffect", { target });
             if (game.user.isGM) {
-                applyActionEffect(sourceActor, target, sourceAction);
+                applyActionEffect(sourceActor, target.actor, sourceAction);
             } else {
                 utilitiesManager.runAsGM({
                     operation: 'applyActionEffect',
                     user: game.user.id,
+                    sourceId: source.id,
+                    targetId: target.id,
                     targetActorId: target.actor.id,
                     sourceActorId: sourceActor.id,
                     sourceAction: sourceAction
@@ -261,7 +263,7 @@ export async function applyEffect(sourceActor, sourceAction) {
  */
 // export async function undoEffect(token, effectId) {
 export async function undoEffect(targetActor, effectId) {
-    console.log("effects.js", "undoEffect", { token, effectId });
+    console.log("effects.js", "undoEffect", { targetActor, effectId });
 
     if (!game.user.isGM) return;
 
