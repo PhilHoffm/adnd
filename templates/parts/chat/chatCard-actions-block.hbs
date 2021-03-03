@@ -4,7 +4,7 @@
 {{log "chatCard-actions-block.hbs source" source}}
 {{log "chatCard-actions-block.hbs actor" actor}}
 {{#each actions as |action index|}}
-    <div class="actionChat-list" data-source-id="{{../source.id}}" data-actor-id="{{../owner}}"
+    <div class="actionChat-list" data-actor-id="{{../owner}}" data-source-actor-id="{{../actor.id}}"
         data-item-id="{{../item._id}}" data-action-id="{{action.index}}">
         {{#if (eq action.type 'cast')}}
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}

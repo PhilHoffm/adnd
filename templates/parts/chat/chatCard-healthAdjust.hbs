@@ -11,7 +11,7 @@
         <h4 class="dice-total">{{roll.total}}</h4>
     </div>
     {{#if targetId}}
-        <div class="card-buttons" data-source-id="{{sourceId}}" data-target-id="{{targetId}}"
+        <div class="card-buttons" data-source-actor-id="{{sourceActorId}}" data-target-actor-id="{{sourceActorId}}"
             data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
             <button class="undo-healthadjust" data-action="undo-healthadjust">
                 {{localize "OSRIC.chat.undo"}}

@@ -31,9 +31,6 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
             promise.then(
                 roll => {
                     if (roll.bSuccess) {
-                        console.log("dice.js", "processAbilityCheck", "Success!", { token });
-                        console.log("dice.js", "processAbilityCheck", "Success!", action.successAction);
-
                         //TODO add sound for success
                         switch (action.successAction) {
 
@@ -108,8 +105,6 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             if (game.user.isGM) {
                 token.unsetFlag("osric", "saveCache");
             } else {
-                const sourceToken = sourceActor.getActiveTokens(true)[0];
-                const sourceTokenId = sourceToken.id;
                 utilitiesManager.runAsGM({
                     operation: "unsetFlag",
                     user: game.user.id,
@@ -121,9 +116,6 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                 });
             }
 
-
-            // const cache = token.getFlag("osric", "saveCache");
-            // console.log("dice.js", "processSave", "cache", { cache });
 
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
@@ -137,9 +129,6 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             promise.then(
                 roll => {
                     if (roll.bSuccess) {
-                        console.log("dice.js", "processSave", "SAVED1!", { token });
-                        console.log("dice.js", "processSave", "SAVED2!", action.successAction);
-
                         //TODO add sound for success
                         switch (action.successAction) {
 
@@ -147,13 +136,12 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                             case "halve":
                                 if (game.user.isGM) {
                                     token.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
-
                                 } else {
                                     utilitiesManager.runAsGM({
                                         operation: "setFlag",
                                         user: game.user.id,
                                         targetId: token.id,
-                                        sourceId: sourceActor.getToken(),
+                                        sourceId: sourceActor.getTokenId(),
                                         flag: {
                                             tag: 'saveCache',
                                             data: { save: 'halve', sourceId: sourceActor.id }
@@ -257,7 +245,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
     let sFormula = "d20";
     // const spellUsed = sourceActor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
-    if (bCastSpell && sourceActor.isMemslotUsed(slotType, slotLevel, slotIndex)) {
+    if (bCastSpell && utilitiesManager.isMemslotUsed(sourceActor, slotType, slotLevel, slotIndex)) {
         console.log("dice.js", "rollCast", "spell slot used already!");
         ui.notifications.error(`${sourceItem.name} has no more uses left.`);
         return;
@@ -274,7 +262,7 @@ export async function rollCast(event, sourceActor, sourceItem) {
 
     //TODO mark spell/slot/whatever used here?
     if (bCastSpell) {
-        sourceActor.memslotSetUse(slotType, slotLevel, slotIndex, true);
+        utilitiesManager.memslotSetUse(sourceActor, slotType, slotLevel, slotIndex, true);
     }
 
     //TODO add sound triggered using spell sound if configured
@@ -751,7 +739,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         utilitiesManager.runAsGM({
                             operation: 'adjustTargetHealth',
                             user: game.user.id,
-                            targetId: targetToken.id,
+                            targetActorId: targetToken.actor.id,
                             targetHPresult: nTargetHPResult
                         });
                     }
@@ -773,8 +761,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                     isDamage: bDamage,
                     adjustment: nHPAdjustment,
                     "roll": roll,
-                    "targetId": targetToken?.id,
-                    "sourceId": sourceActor.getTokenId(),
+                    "sourceActorId": sourceActor.id,
+                    "targetActorId": targetToken?.actor.id,
                     "owner": sourceActor.id,
                     "game": game,
                 };

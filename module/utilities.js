@@ -50,30 +50,33 @@ export async function processGMCommand(data = {}) {
              * and load them where needed
              * 
              */
-            let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
-            let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
+            // let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
+            // let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
 
-            console.log("utilities.js", "processGMCommand", { data, source, target });
+            const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+            const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+
+            console.log("utilities.js", "processGMCommand", { data, sourceActor, targetActor });
 
             switch (data.operation) {
 
                 case "applyActionEffect":
-                    await effectManager.applyActionEffect(source, target, data.sourceAction, data.user);
+                    await effectManager.applyActionEffect(sourceActor, targetActor, data.sourceAction, data.user);
                     break;
 
                 //TODO allow players to apply damage to their targets
                 case "adjustTargetHealth":
                     // const updates = { "data.attributes.hp.value": data.targetHPresult };
                     // await target.actor.update(updates);
-                    setActorHealth(target, data.targetHPresult);
+                    setActorHealth(targetActor, data.targetHPresult);
                     break;
 
                 case "unsetFlag":
-                    target.unsetFlag("osric", data.flag.tag);
+                    targetActor.unsetFlag("osric", data.flag.tag);
                     break;
 
                 case "setFlag":
-                    target.setFlag("osric", data.flag.tag, data.flag.data);
+                    targetActor.setFlag("osric", data.flag.tag, data.flag.data);
                     break;
 
                 default:
@@ -96,6 +99,33 @@ export async function processGMCommand(data = {}) {
  * @param {*} token  Token's health to adjust
  * @param {*} value  The new value of target tokens health
  */
-export async function setActorHealth(token, value) {
-    await token.actor.update({ "data.attributes.hp.value": value });
+export async function setActorHealth(targetActor, value) {
+    await targetActor.update({ "data.attributes.hp.value": value });
+}
+
+/**
+ * 
+ * @param {Number} slotIndex 
+ * @param {String} slotType arcaneSlots or divineSlots
+ * @param {Boolean} bValue  Set true or false
+ */
+export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
+    // let memorizationSlots = this.getMemorizations(slotType);
+    // memorizationSlots[slotIndex].cast = bValue;
+    // this.setMemorizations(slotType, memorizationSlots);
+
+    let memSlots = duplicate(actor.data.data.spellInfo.memorization);
+    memSlots[slotType][slotLevel][slotIndex].cast = bValue;
+    await actor.update({ "data.spellInfo.memorization": memSlots })
+}
+
+/**
+ * 
+ * @param {String} slotType  arcaneSlots or divineSlots
+ * @param {Number} slotIndex 
+ * 
+ */
+export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
+    const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
+    return spellUsed;
 }

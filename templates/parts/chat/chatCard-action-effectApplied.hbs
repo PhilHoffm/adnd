@@ -1,10 +1,10 @@
 <div class="sheet-card" style="background: rgba(219, 192, 133, 0.74);">
-    {{!-- {{log "EFFECT" effect}}
-    {{log "SOURCE" source}}
-    {{log "TARGET" target}} --}}
+    {{log "chatCard-action-effectApplied.hbs EFFECT" effect}}
+    {{log "chatCard-action-effectApplied.hbs sourceActor" sourceActor}}
+    {{log "chatCard-action-effectApplied.hbs targetActor" targetActor}}
 
-    <div class="card-buttons action-effect-card item" data-source-id="{{source.id}}" data-target-id="{{target.id}}"
-        data-effect-id="{{effect._id}}">
+    <div class="card-buttons action-effect-card item" data-source-actor-id="{{sourceActor.id}}"
+        data-target-actor-id="{{targetActor.id}}" data-effect-id="{{effect._id}}">
         <div class="action-image">
             <img src="{{action.img}}" title="{{action.name}}" width="48" height="48" />
         </div>

@@ -97,48 +97,67 @@ export class OSRICItem extends Item {
 
     console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
     const actionId = parentDataset.actionId;
-    const sourceId = parentDataset.sourceId;
-    const targetId = parentDataset.targetId;
+    // const sourceId = parentDataset.sourceId;
+    // const targetId = parentDataset.targetId;
+    const sourceActorId = parentDataset.sourceActorId;
+    const targetActorId = parentDataset.targetActorId;
     const effectId = parentDataset.effectId;
     const itemId = parentDataset.itemId;
 
-    // let actor = game.actors.get(parentDataset.actorId);
-    let source = canvas.tokens.get(sourceId);
 
-    let item = itemId ? source.actor.getOwnedItem(itemId) : undefined;
+    const sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
+    const targetActor = targetActorId ? game.actors.get(targetActorId) : undefined;
 
-    let target;
-    if (targetId) {
-      target = canvas.tokens.get(targetId);
-      console.log("item.js", "chatAction target:", target);
-    }
+    // let actor, source, item;
+    // if (sourceId) {
+    //   source = canvas.tokens.get(sourceId);
+    //   actor = source.actor;
+    // } else {
+    //   actor = game.actors.get(parentDataset.actorId);
+    // }
 
-    console.log("item.js", "chatAction", { item, source, actionId, effectId })
+    const item = itemId ? sourceActor?.getOwnedItem(itemId) : undefined;
+
+    // let target;
+    // if (targetId) {
+    //   target = canvas.tokens.get(targetId);
+    //   console.log("item.js", "chatAction target:", target);
+    // }
+
+    console.log("item.js", "chatAction", { item, sourceActor, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
     switch (performAction) {
 
       case "action-attack-roll":
-        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        diceManager.rollAttack(source.actor, item, actionAttack);
+        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
+        diceManager.rollAttack(sourceActor, item, actionAttack);
         break;
 
       case "action-damage-roll":
-        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        diceManager.rollDamage(source.actor, item, actionDamage);
+        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
+        diceManager.rollDamage(sourceActor, item, actionDamage);
         break;
 
       case "action-heal-roll":
-        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        diceManager.rollDamage(source.actor, item, actionHeal);
+        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
+        diceManager.rollDamage(sourceActor, item, actionHeal);
         break;
 
       case "action-effect-roll":
-        const actionEffect = item ? action.getAction(item, actionId) : action.getAction(source.actor, actionId);
-        effectManager.applyEffect(source, actionEffect);
+        if (sourceActor) {
+          const actionEffect = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
+          effectManager.applyEffect(sourceActor, actionEffect);
+        } else {
+          ui.notifications.error(`Action effects require sourceActor.`);
+        }
         break;
 
       case "undo-action-effect":
-        effectManager.undoEffect(target, effectId);
+        if (targetActor) {
+          effectManager.undoEffect(targetActor, effectId);
+        } else {
+          ui.notifications.error(`Action requires a target.`);
+        }
         break;
 
       case "undo-healthadjust":
@@ -146,7 +165,7 @@ export class OSRICItem extends Item {
         if (game.user.isGM) {
           const bDamage = parentDataset.isDamage;
           const adjustment = parentDataset.hpAdjustment;
-          let hpPath = target.actor.data.data.attributes.hp;
+          let hpPath = targetActor.data.data.attributes.hp;
           let nTargetHPResult = hpPath.value;
           // if it was damage, then we heal, if it was heal, we damage
           if (!bDamage) {
@@ -156,30 +175,30 @@ export class OSRICItem extends Item {
             nTargetHPResult = Math.clamped((hpPath.value + adjustment),
               hpPath.min, hpPath.max);
           }
-          console.log("item.js", "", "undo-healthadjust", { target, bDamage, adjustment, hpPath, nTargetHPResult });
-          utilitiesManager.setActorHealth(target, nTargetHPResult);
-          ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${target.name}.`);
+          console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath, nTargetHPResult });
+          utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
+          ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);
         }
         break;
 
       case "attack-roll":
-        diceManager.rollAttack(source.actor, item);
+        diceManager.rollAttack(sourceActor, item);
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(source.actor, item);
+        diceManager.rollDamage(sourceActor, item);
         break;
 
       case "cast-roll":
-        diceManager.rollCast(event, source.actor, item);
+        diceManager.rollCast(event, sourceActor, item);
         break;
 
       case "save-roll":
-        diceManager.rollCastSave(event, source.actor, item);
+        diceManager.rollCastSave(event, sourceActor, item);
         break;
 
       case "ability-roll":
-        diceManager.rollCastAbility(event, source.actor, item);
+        diceManager.rollCastAbility(event, sourceActor, item);
         break;
 
       default:
