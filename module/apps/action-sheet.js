@@ -100,11 +100,6 @@ export class ActionSheet extends FormApplication {
         const index = Number(dataset.index);
 
 
-        // console.log("_onDamageOtherControl", "actionId", actionId);
-
-        // let otherdmg = duplicate(item.data.data.actions[actionId].otherdmg);
-        // otherdmg = Object.values(otherdmg);
-
         let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
         actionBundle = Object.values(actionBundle);
 
@@ -117,23 +112,10 @@ export class ActionSheet extends FormApplication {
             newDMG.id = randomID(16);
             newDMG._id = newDMG.id;
             actionBundle[actionId].otherdmg.push(newDMG);
-
-            // await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
-
-            // setProperty(dataUpdate[actionId], 'otherdmg', otherdmg);
-            // // now set all the changes just made on the item.
-            // await item.update({ "data.actions": dataUpdate });
         }
 
         if (element.classList.contains("delete-damage")) {
             actionBundle[actionId].otherdmg.splice(index, 1);
-
-            // otherdmg.splice(index, 1);
-            // await setProperty(item.data.data.actions[actionId], 'otherdmg', otherdmg);
-
-            // setProperty(dataUpdate[actionId], 'otherdmg', otherdmg);
-            // // now set all the changes just made on the item.
-            // await item.update({ "data.actions": dataUpdate });
         }
 
         await item.update({ "data.actions": actionBundle });

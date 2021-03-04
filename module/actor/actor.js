@@ -34,10 +34,6 @@ export class OSRICActor extends Actor {
    */
   _prepareCharacterData(actorData) {
     const data = actorData.data;
-
-    // actor.data.spellInfo.{arcane|divine}
-    // this._prepareSpellSlots();
-
     // Make modifications to data here. For example:
 
   }
@@ -225,197 +221,6 @@ export class OSRICActor extends Actor {
       actorData.armorClass.other;
 
   }
-  // /**
-  //  * Calculate total spell slots for each level that can be memorized
-  //  * 
-  //  * @param {Object} ActorData 
-  //  */
-  // _prepareSpellSlots(actorData) {
-
-  //   // console.log("actor.js", "_prepareSpellSlots", "actorData", actorData);
-  //   const slotBundle = this.buildSpellInfoBundle();
-  //   console.log("actor.js", "_prepareSpellSlots", "slotBundle", slotBundle);
-  //   // actorData.data.spellInfo = slotBundle;
-  //   this.data.data.spellInfo = slotBundle;
-  //   console.log("actor.js", "_prepareSpellSlots _END", "this.data.data", this.data.data);
-  // }
-
-
-  // //TODO move memslot management to utils code?
-  // /**
-  //  * Return the number of "type" "level" spell slots that exist
-  //  * 
-  //  * @param {Object} actorData 
-  //  * @param {String} type 
-  //  * @param {Number} level 
-  //  */
-  // getTotalMemslotsForLevel(memSlots, type, level) {
-  //   // console.log("actor.js", "getTotalMemslotsForLevel", { memSlots, type, level });
-  //   let count = 0;
-  //   // let memSlots = this.getMemorizations(type);
-  //   // let memSlots = actor.getFlag("osric", type) || [];
-  //   memSlots[type].forEach((slot) => {
-  //     // console.log("actor.js", "getTotalMemslotsForLevel", { slot });
-  //     if (slot.level == level) {
-  //       count++;
-  //     }
-  //   });
-
-  //   // console.log("actor.js", "getTotalMemslotsForLevel", { count });
-  //   return count;
-  // }
-  /**
-   * Add a memorization slot of "type" and "level"
-   * 
-   * @param {Object} actorData 
-   * @param {String} type 
-   * @param {Number} level 
-   * @param {Number} totalCount of slots you should have when done
-   */
-  // addMemslotForLevel(memSlots, type, level, totalCount) {
-  //   //let memSlots = actorData.getFlag("osric", type) || [];
-  //   // console.log("actor.js", "addMemslotForLevel", { type, level });
-  //   // let memSlots = this.getMemorizations(type);
-  //   // console.log("actor.js", "addMemslotForLevel", { memSlots });
-  //   let slotCount = this.getTotalMemslotsForLevel(memSlots, type, level);
-  //   while (slotCount < totalCount) {
-  //     // console.log("actor.js", "addMemslotForLevel ADDING SLOT", slotCount);
-  //     memSlots[type].push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-  //     slotCount++;
-  //   }
-  //   memSlots[type].sort((a, b) => (a.level > b.level) ? 1 : -1);
-  //   //await actorData.setFlag("osric", type, memSlots);
-  //   // this.setMemorizations(type, memSlots);
-  //   // console.log("actor.js", "addMemslotForLevel", { memSlots });
-  //   return memSlots;
-  // }
-  /**
-   * Remove first mem slot of "type" and "level"
-   * 
-   * @param {Object} actorData 
-   * @param {String} type 
-   * @param {Number} level 
-   */
-
-  // removeMemslotForLevel(memSlots, type, level, howMany) {
-  //   // console.log("actor.js", "removeMemslotForLevel", { memSlots, type, level, howMany });
-  //   let deleted = 0;
-  //   while (memSlots[type].length && deleted < howMany) {
-  //     memSlots[type].forEach((slot, index) => {
-  //       if (slot.level == level && deleted < howMany) {
-  //         memSlots[type].splice(index, 1);
-  //         deleted++;
-  //       }
-  //     });
-  //   }
-  //   memSlots[type].sort((a, b) => (a.level > b.level) ? 1 : -1);
-  //   // await actorData.setFlag("osric", type, memSlots);
-  //   // this.setMemorizations(type, memSlots);
-  //   // console.log("actor.js", "removeMemslotForLevel", { memSlots });
-  //   return memSlots;
-  // }
-
-
-  // /**
-  //  * 
-  //  * @param {Number} slotIndex 
-  //  * @param {String} slotType arcaneSlots or divineSlots
-  //  * @param {Boolean} bValue  Set true or false
-  //  */
-  // async memslotSetUse(slotType, slotLevel, slotIndex, bValue) {
-  //   // let memorizationSlots = this.getMemorizations(slotType);
-  //   // memorizationSlots[slotIndex].cast = bValue;
-  //   // this.setMemorizations(slotType, memorizationSlots);
-
-  //   let memSlots = duplicate(this.actor.data.data.spellInfo.memorization);
-  //   memSlots[slotType][slotLevel][slotIndex].cast = bValue;
-  //   await this.update({ "data.spellInfo.memorization": memSlots })
-  // }
-
-  // /**
-  //  * 
-  //  * @param {String} slotType  arcaneSlots or divineSlots
-  //  * @param {Number} slotIndex 
-  //  * 
-  //  */
-  // isMemslotUsed(slotType, slotLevel, slotIndex) {
-  //   // // let memorizationSlots = this.getFlag("osric", slotType) || [];
-  //   // let memorizationSlots = this.getMemorizations(slotType);
-  //   // return (memorizationSlots[slotIndex].cast);
-  //   const spellUsed = this.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
-  //   return spellUsed;
-  // }
-
-  // /**
-  //  * 
-  //  * Set the memorization data for type
-  //  * 
-  //  * @param {String} slotType arcaneSlots or divineSlots
-  //  * @param {Object} data Array of data objects 
-  //  */
-  // async setMemorizations(slotType, data = {}) {
-  //   console.log("actor.js", "setMemorizations", { slotType, data });
-  //   console.log("actor.js", "setMemorizations", "this", this);
-  //   // const mem = duplicate(this.data.memorizations) || [];
-  //   let memSlots = duplicate(getProperty(this, `data.data.spellInfo.memorization`));
-  //   // console.log("actor.js", "setMemorizations", { memSlots });
-  //   memSlots[slotType] = data;
-  //   await this.update({ "data.spellInfo.memorization": memSlots });
-  //   // console.log("actor.js", "setMemorizations", { memSlots });
-  // }
-
-  // /**
-  //  * Get the memorizations array for "arcane" or "divine"
-  //  * 
-  //  * @param {String} type 
-  //  */
-  // getMemorizations(slotType) {
-  //   console.log("actor.js", "getMemorizations", { slotType });
-  //   console.log("actor.js", "getMemorizations", "this", this);
-  //   const memSlots = duplicate(getProperty(this, `data.data.spellInfo.memorization.${slotType}`) || []);
-  //   console.log("actor.js", "getMemorizations RETURNING:", { memSlots });
-  //   return memSlots;
-  // }
-
-
-  // buildSpellInfoBundle() {
-  //   let slotBundle = duplicate(this.data.data.spellInfo);
-  //   console.log("actor.js", "buildSpellInfoBundle", { slotBundle });
-  //   console.log("actor.js", "buildSpellInfoBundle", Object.values(slotBundle.arcane.value));
-  //   let slotType = 'arcaneSlots';
-  //   // slotBundle = mergeObject(updatedData.data.spellInfo, slotBundle, { overwrite: false });
-  //   Object.values(slotBundle.arcane.value).forEach((value, index) => {
-  //     const totalSlots = value;
-  //     const totalMemSlots = this.getTotalMemslotsForLevel(slotBundle.memorization, slotType, index);
-
-  //     console.log("actor.js", "buildSpellInfoBundle arcane", { slotType, totalSlots, totalMemSlots });
-
-  //     // determine if we need to add/remove slots
-  //     if (totalMemSlots < totalSlots) {
-  //       slotBundle.memorization = this.addMemslotForLevel(slotBundle.memorization, slotType, index, totalSlots);
-  //     } else if (totalMemSlots > totalSlots) {
-  //       const removeCount = totalMemSlots - totalSlots;
-  //       slotBundle.memorization = this.removeMemslotForLevel(slotBundle.memorization, slotType, index, removeCount);
-  //     }
-  //   });
-
-  //   slotType = 'divineSlots';
-  //   Object.values(slotBundle.divine.value).forEach((value, index) => {
-  //     const totalSlots = value;
-  //     const totalMemSlots = this.getTotalMemslotsForLevel(slotBundle.memorization, slotType, index);
-
-  //     console.log("actor.js", "buildSpellInfoBundle divine", { slotType, totalSlots, totalMemSlots });
-
-  //     // determine if we need to add/remove slots
-  //     if (totalMemSlots < totalSlots) {
-  //       slotBundle.memorization = this.addMemslotForLevel(slotBundle.memorization, slotType, index, totalSlots);
-  //     } else if (totalMemSlots > totalSlots) {
-  //       slotBundle.memorization = this.removeMemslotForLevel(slotBundle.memorization, slotType, index, Math.min(1, (totalMemSlots - totalSlots)));
-  //     }
-  //   });
-
-  //   return slotBundle;
-  // }
 
   /**
    * 
@@ -487,13 +292,6 @@ export class OSRICActor extends Actor {
 
     data.data.mods.levels.turnrank = turnMod;
 
-    // console.log("actor.js", "_prepareMods", "attacksList", attacksList)
-    // console.log("actor.js", "_prepareMods", "atkMod", atkMod)
-    // console.log("actor.js", "_prepareMods", "dmgMod", dmgMod)
-    // console.log("actor.js", "_prepareMods", "meleeAttackMod", meleeAttackMod)
-    // console.log("actor.js", "_prepareMods", "meleeDamageMod", meleeDamageMod)
-    // console.log("actor.js", "_prepareMods", "rangeAttackMod", rangeAttackMod)
-    // console.log("actor.js", "_prepareMods", "rangeDamageMod", rangeDamageMod)
   }
 
 
@@ -507,7 +305,7 @@ export class OSRICActor extends Actor {
     const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
     const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
     const resists = this._resistHelper(resistList);
-    console.log("actor.js", "_prepareResists", "resists-->", resists);
+    // console.log("actor.js", "_prepareResists", "resists-->", resists);
     data.resists = resists;
 
     const immuneList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
@@ -599,19 +397,6 @@ export class OSRICActor extends Actor {
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
-    // data.memorizationSlots = this.getFlag("osric", "memorizationSlots") || [];
-
-    // data.resists = data.items.filter(function (item) { return item.type === 'resist' });
-
-    //TODO find a better way to do this, should be in item-sheet prep? or at least actor-sheet
-    // populate item.label to include count
-    // for (let [key, itm] of Object.entries(data.items)) {
-    //   if (itm.data.quantity > 1) {
-    //     itm.label = itm.name + " x" + itm.data.quantity;
-    //   } else {
-    //     itm.label = itm.name
-    //   }
-    // }
   }
 
   /**

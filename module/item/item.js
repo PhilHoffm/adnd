@@ -30,13 +30,6 @@ export class OSRICItem extends Item {
     const data = this.data;
 
     data.config = CONFIG.OSRIC;
-
-    // console.log("item.js", "prepareData", "data.damage.otherdmg", data.damage.otherdmg)
-    // if (data.damage.otherdmg && typeof data.damage.otherdmg === 'object') {
-    //   console.log("item.js", "prepareData", "typeof data.damage.otherdmg", typeof data.damage.otherdmg)
-    //   let otherdmg = duplicate(data.damage.otherdmg);
-    //   otherdmg = Object.values(otherdmg);
-    // }
   }
 
   /**
@@ -85,6 +78,9 @@ export class OSRICItem extends Item {
 
   /**
    * 
+   * This is the general function used when buttons are clicked in chat. Lots of various
+   * options have to be accounted for.
+   * 
    * @param {*} event 
    */
   static async chatAction(event) {
@@ -92,28 +88,32 @@ export class OSRICItem extends Item {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
+    // what command are we doing?
     const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
 
+    // options specific to buttons
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
 
     console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
+    // an "action" record
     const actionId = parentDataset.actionId;
-    // const sourceId = parentDataset.sourceId;
-    // const targetId = parentDataset.targetId;
+    // source Actor and Token Id if avaliable
     const sourceActorId = parentDataset.sourceActorId;
     const sourceTokenId = parentDataset.sourceTokenId;
-    // const targetActorId = parentDataset.targetActorId;
+    // Target token id if avaliable
     const targetTokenId = parentDataset.targetTokenId;
+    // effect id (used to find and undo an effect application)
     const effectId = parentDataset.effectId;
+    // item (weapon or spell) record id
     const itemId = parentDataset.itemId;
 
     /**
      * We have to do some checking through here to make sure we use token.actor for npcs
      * and the actor for pcs. This is because of unlinked (npc) and linked (pc) tokens.
      * 
-     * If you do not do this the actor (for npcs) will be the 
+     * If you do not do this the actor (for npcs) it will be the 
      * "world" npc and not the token on the map
      * 
      */
@@ -121,6 +121,7 @@ export class OSRICItem extends Item {
     const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
     const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
 
+    // if no source actor but source token or the source actor is npc
     if ((!sourceActor && sourceToken) ||
       (sourceActor.data.type === 'npc' && sourceToken)) {
       sourceActor = sourceToken.actor;
@@ -131,13 +132,12 @@ export class OSRICItem extends Item {
 
     const item = itemId ? sourceActor.getOwnedItem(itemId) : undefined;
 
-    let slotIndex, slotType, slotLevel;
-    if (bCastSpell) {
-      slotIndex = closest.dataset.index;
-      slotType = closest.dataset.type;
-      slotLevel = closest.dataset.level;
-    }
+    // these are values used for spells that are memorized
+    const slotIndex = bCastSpell ? closest.dataset.index : undefined;
+    const slotType = bCastSpell ? closest.dataset.type : undefined;
+    const slotLevel = bCastSpell ? closest.dataset.level : undefined;
 
+    // action item or from actor
     const sourceAction = (item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId));
 
     console.log("item.js", "chatAction", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
@@ -197,7 +197,6 @@ export class OSRICItem extends Item {
         diceManager.rollDamage(sourceActor, item);
         break;
 
-      //TODO revamp these functions to not require event and hand off all the needed data
       case "cast-roll":
         diceManager.rollCast(sourceActor, item, bCastSpell, slotIndex, slotType, slotLevel, sourceAction);
         break;
