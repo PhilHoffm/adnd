@@ -62,22 +62,22 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
  * @param {Object} sourceActor  The actor triggering the ability check
  * @param {Object} sourceItem   The item triggering the ability check (NA)
  */
-export async function rollCastAbility(event, sourceActor, sourceItem) {
+export async function rollCastAbility(sourceActor, sourceItem, sourceAction) {
     console.log("dice.js", "rollCastAbility");
-    const element = event.currentTarget;
-    // const dataset = element.dataset;
-    const parentDataset = element.parentNode.dataset;
-    const actionId = parentDataset.actionId;
-    const closest = event.currentTarget.closest(".card-buttons");
-    const bCastSpell = !closest.classList.contains("chatCard-action");
-    let action;
-    if (bCastSpell) {
-        action = action = sourceItem.data.data.actions[actionId];
-    } else {
-        action = sourceActor.data.data.actions[actionId];
-    }
-    console.log("dice.js", "rollCastAbility", "dataset", { event, actionId, action });
-    let sFormula = "d20" + (action.abilityCheck.formula ? `+ ${action.abilityCheck.formula}` : '');
+    // const element = event.currentTarget;
+    // // const dataset = element.dataset;
+    // const parentDataset = element.parentNode.dataset;
+    // const actionId = parentDataset.actionId;
+    // const closest = event.currentTarget.closest(".card-buttons");
+    // const bCastSpell = !closest.classList.contains("chatCard-action");
+    // let action;
+    // if (bCastSpell) {
+    //     action = action = sourceItem.data.data.actions[actionId];
+    // } else {
+    //     action = sourceActor.data.data.actions[actionId];
+    // }
+    console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
+    let sFormula = "d20" + (sourceAction.abilityCheck.formula ? `+ ${sourceAction.abilityCheck.formula}` : '');
 
     processAbilityCheck(sourceActor, sourceItem, action, sFormula);
 }
@@ -184,25 +184,25 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollCastSave(event, sourceActor, sourceItem) {
+export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
     console.log("dice.js", "rollCast");
-    const element = event.currentTarget;
-    // const dataset = element.dataset;
-    const parentDataset = element.parentNode.dataset;
-    const actionId = parentDataset.actionId;
-    // const actionId = dataset.actionId;
-    const closest = event.currentTarget.closest(".card-buttons");
-    const bCastSpell = !closest.classList.contains("chatCard-action");
-    let action;
-    if (bCastSpell) {
-        action = action = sourceItem.data.data.actions[actionId];
-    } else {
-        action = sourceActor.data.data.actions[actionId];
-    }
-    console.log("dice.js", "rollCastSave", { event, actionId, action });
-    let sFormula = `d20 + ${action.saveCheck.formula}`;
+    // const element = event.currentTarget;
+    // // const dataset = element.dataset;
+    // const parentDataset = element.parentNode.dataset;
+    // const actionId = parentDataset.actionId;
+    // // const actionId = dataset.actionId;
+    // const closest = event.currentTarget.closest(".card-buttons");
+    // const bCastSpell = !closest.classList.contains("chatCard-action");
+    // let action;
+    // if (bCastSpell) {
+    //     action = action = sourceItem.data.data.actions[actionId];
+    // } else {
+    //     action = sourceActor.data.data.actions[actionId];
+    // }
+    console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
+    let sFormula = `d20 + ${sourceAction.saveCheck.formula}`;
 
-    processSave(sourceActor, sourceItem, action, sFormula);
+    processSave(sourceActor, sourceItem, sourceAction, sFormula);
 }
 
 
@@ -214,32 +214,34 @@ export async function rollCastSave(event, sourceActor, sourceItem) {
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollCast(event, sourceActor, sourceItem) {
-    console.log("dice.js", "rollCast");
-    const element = event.currentTarget;
-    // const dataset = element.dataset;
-    const parentDataset = element.parentNode.dataset;
-    const actionId = parentDataset.actionId;
-    // const actionId = dataset.actionId;
+export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
+    slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
 
-    const closest = event.currentTarget.closest(".card-buttons");
-    const bCastSpell = !closest.classList.contains("chatCard-action");
+    console.log("dice.js", "rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
+    // const element = event.currentTarget;
+    // // const dataset = element.dataset;
+    // const parentDataset = element.parentNode.dataset;
+    // const actionId = parentDataset.actionId;
+    // // const actionId = dataset.actionId;
+
+    // const closest = event.currentTarget.closest(".card-buttons");
+    // const bCastSpell = !closest.classList.contains("chatCard-action");
 
 
-    let slotIndex, slotType, slotLevel, action;
-    if (bCastSpell) {
-        slotIndex = closest.dataset.index;
-        slotType = closest.dataset.type;
-        slotLevel = closest.dataset.level;
-        action = sourceItem.data.data.actions[actionId];
-    } else {
-        action = sourceActor.data.data.actions[actionId];
-    }
+    // let slotIndex, slotType, slotLevel, action;
+    // if (bCastSpell) {
+    //     slotIndex = closest.dataset.index;
+    //     slotType = closest.dataset.type;
+    //     slotLevel = closest.dataset.level;
+    //     action = sourceItem.data.data.actions[actionId];
+    // } else {
+    //     action = sourceActor.data.data.actions[actionId];
+    // }
 
     // console.log("dice.js", "rollCast", "dataset", { event, dataset, actionId, action, slotIndex, slotType });
 
-    const bSaveCheck = action.saveCheck.type !== 'none';
-    const bAbilityCheck = action.abilityCheck.type !== 'none';
+    const bSaveCheck = sourceAction.saveCheck.type !== 'none';
+    const bAbilityCheck = sourceAction.abilityCheck.type !== 'none';
 
     // console.log("dice.js", "rollCast", "dataset", { slotType });
 
@@ -252,10 +254,10 @@ export async function rollCast(event, sourceActor, sourceItem) {
     }
 
     if (bSaveCheck) {
-        processSave(sourceActor, sourceItem, action, `${sFormula} + ${action.saveCheck.formula}`);
+        processSave(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.saveCheck.formula}`);
     }
     if (bAbilityCheck) {
-        processAbilityCheck(sourceActor, sourceItem, action, `${sFormula} + ${action.abilityCheck.formula}`);
+        processAbilityCheck(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.abilityCheck.formula}`);
     }
 
     //TODO processCheck here?

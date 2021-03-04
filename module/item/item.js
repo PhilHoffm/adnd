@@ -95,67 +95,71 @@ export class OSRICItem extends Item {
     const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
 
+    const closest = event.currentTarget.closest(".card-buttons");
+    const bCastSpell = !closest.classList.contains("chatCard-action");
+
     console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
     const actionId = parentDataset.actionId;
     // const sourceId = parentDataset.sourceId;
     // const targetId = parentDataset.targetId;
     const sourceActorId = parentDataset.sourceActorId;
     const sourceTokenId = parentDataset.sourceTokenId;
-    const targetActorId = parentDataset.targetActorId;
+    // const targetActorId = parentDataset.targetActorId;
     const targetTokenId = parentDataset.targetTokenId;
     const effectId = parentDataset.effectId;
     const itemId = parentDataset.itemId;
 
+    /**
+     * We have to do some checking through here to make sure we use token.actor for npcs
+     * and the actor for pcs. This is because of unlinked (npc) and linked (pc) tokens.
+     * 
+     * If you do not do this the actor (for npcs) will be the 
+     * "world" npc and not the token on the map
+     * 
+     */
     let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
     const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
     const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
-
-    // let actor, source, item;
-    // if (sourceId) {
-    //   source = canvas.tokens.get(sourceId);
-    //   actor = source.actor;
-    // } else {
-    //   actor = game.actors.get(parentDataset.actorId);
-    // }
 
     if ((!sourceActor && sourceToken) ||
       (sourceActor.data.type === 'npc' && sourceToken)) {
       sourceActor = sourceToken.actor;
     }
 
+    // targets are always tokens!
     const targetActor = targetToken ? targetToken.actor : undefined;
 
     const item = itemId ? sourceActor.getOwnedItem(itemId) : undefined;
 
-    // let target;
-    // if (targetId) {
-    //   target = canvas.tokens.get(targetId);
-    //   console.log("item.js", "chatAction target:", target);
-    // }
+    let slotIndex, slotType, slotLevel;
+    if (bCastSpell) {
+      slotIndex = closest.dataset.index;
+      slotType = closest.dataset.type;
+      slotLevel = closest.dataset.level;
+    }
+
+    const sourceAction = (item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId));
 
     console.log("item.js", "chatAction", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
+
     switch (performAction) {
 
       case "action-attack-roll":
-        const actionAttack = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
-        diceManager.rollAttack(sourceActor, item, actionAttack);
+        diceManager.rollAttack(sourceActor, item, sourceAction);
         break;
 
       case "action-damage-roll":
-        const actionDamage = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
-        diceManager.rollDamage(sourceActor, item, actionDamage);
+        diceManager.rollDamage(sourceActor, item, sourceAction);
         break;
 
       case "action-heal-roll":
-        const actionHeal = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
-        diceManager.rollDamage(sourceActor, item, actionHeal);
+        diceManager.rollDamage(sourceActor, item, sourceAction);
         break;
 
       case "action-effect-roll":
         if (sourceActor) {
-          const actionEffect = item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId);
-          effectManager.applyEffect(sourceActor, actionEffect);
+          effectManager.applyEffect(sourceActor, sourceAction);
         } else {
           ui.notifications.error(`Action effects require sourceActor.`);
         }
@@ -170,21 +174,15 @@ export class OSRICItem extends Item {
         break;
 
       case "undo-healthadjust":
-        console.log("item.js", "", "undo-healthadjust");
         if (game.user.isGM) {
           const bDamage = (parentDataset.isDamage === 'true');
-          const adjustment = parentDataset.hpAdjustment;
+          const adjustment = parseInt(parentDataset.hpAdjustment);
           let hpPath = targetActor.data.data.attributes.hp;
-          let nTargetHPResult = hpPath.value;
+          console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
           // if it was damage, then we heal, if it was heal, we damage
-          if (!bDamage) {
-            nTargetHPResult = Math.clamped((hpPath.value - adjustment),
-              hpPath.min, hpPath.max);
-          } else {
-            nTargetHPResult = Math.clamped((hpPath.value + adjustment),
-              hpPath.min, hpPath.max);
-          }
-          console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath, nTargetHPResult });
+          const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
+          const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
+          console.log("item.js", "", "undo-healthadjust", { newValue, nTargetHPResult });
           await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
           if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
           ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);
@@ -199,16 +197,17 @@ export class OSRICItem extends Item {
         diceManager.rollDamage(sourceActor, item);
         break;
 
+      //TODO revamp these functions to not require event and hand off all the needed data
       case "cast-roll":
-        diceManager.rollCast(event, sourceActor, item);
+        diceManager.rollCast(sourceActor, item, bCastSpell, slotIndex, slotType, slotLevel, sourceAction);
         break;
 
       case "save-roll":
-        diceManager.rollCastSave(event, sourceActor, item);
+        diceManager.rollCastSave(sourceActor, item, sourceAction);
         break;
 
       case "ability-roll":
-        diceManager.rollCastAbility(event, sourceActor, item);
+        diceManager.rollCastAbility(sourceActor, item, sourceAction);
         break;
 
       default:
