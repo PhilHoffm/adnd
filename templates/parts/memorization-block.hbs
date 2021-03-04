@@ -7,63 +7,140 @@
 {{log "memorization-block.hbs actor.data.spellInfo" actor.data.spellInfo}}
 
 <ol class="spells-list">
-    {{#each actor.data.spellInfo.arcane.value as | slotCount level|}}
-        {{!-- If the slot count is > 0 then we proceed --}}
-        {{#if slotCount}}
-            <ul class="spells-header">
-                <li class="spell-header">
-                    <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
-                </li>
-            </ul>
-
-            {{!-- {{log "../actor.memorizations.arcane" (lookup ../actor.memorizations.arcane level) }} --}}
-            {{#if (eq (lookup ../actor.memorizations.arcane level) 1) }}
-                <li data-level="{{level}}" data-index="0" data-type='arcane'>
-                    <div class="memorization-slot-empty">
-                        Drop spell HERE to memorize a level {{level}} spell.
-                    </div>
-                </li>
-            {{/if}}
-            {{#if (eq (lookup ../actor.memorizations.arcane level) 2) }}
-                <li data-level="{{level}}" data-type='arcane'>
-                    <div class="memorization-slot-toofull">
-                        TO MANY LEVEL {{level}} SPELLS MEMORIZED
-                    </div>
-                </li>
-            {{/if}}
-
-            <li class="spell-memorization-header flexrow">
-                <div></div>
-                <div>Name</div>
-                <div>Level</div>
-                <div>Status</div>
-                <div></div>
+    {{#if actor.hasArcane}}
+        <ul class="spells-header">
+            <li class="spell-header">
+                <h4 align="center">Arcane Memorization</h4>
             </li>
+        </ul>
 
-            {{!-- {{log "DID actor.data.spellInfo.memorization.arcane" ../actor.data.spellInfo.memorization.arcane}} --}}
-            {{#if (lookup ../actor.data.spellInfo.memorization.arcane level)}}
-                {{#each (lookup ../actor.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
-                    {{!-- {{log "===============DID IT====================" memslot}} --}}
-                    <li class="spell-memorization-slots memorization-slot item flexrow" data-id="{{memslot.id}}"
-                        data-level="{{memslot.level}}" data-index="{{slotindex}}" data-type='arcane'>
-                        <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
-                                height="24" />
-                        </div>
-                        <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
-                        <div class="spell-memorization-slot-level">{{memslot.level}}</div>
-                        <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                        <div class="memorization-controls">
-                            <a class="memorization-controls memslot-remove" data-action="remove" title="Clear slot"><i
-                                    class="fas fa-eraser"></i></a>
-                            <a class="memorization-controls memslot-toggle" data-action="toggle" title="Toggle slot"><i
-                                    class="fas fa-recycle"></i></a>
+        {{#each actor.data.spellInfo.arcane.value as | slotCount level|}}
+            {{!-- If the slot count is > 0 then we proceed --}}
+            {{#if slotCount}}
+                <ul class="spells-header">
+                    <li class="spell-header">
+                        <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
+                    </li>
+                </ul>
+
+                {{!-- {{log "../actor.memorizations.arcane" (lookup ../actor.memorizations.arcane level) }} --}}
+                {{#if (eq (lookup ../actor.memorizations.arcane level) 1) }}
+                    <li data-level="{{level}}" data-index="0" data-type='arcane'>
+                        <div class="memorization-slot-empty">
+                            Drop spell HERE to memorize a level {{level}} spell.
                         </div>
                     </li>
-                {{/each}}
-            {{/if}}
+                {{/if}}
+                {{#if (eq (lookup ../actor.memorizations.arcane level) 2) }}
+                    <li data-level="{{level}}" data-type='arcane'>
+                        <div class="memorization-slot-toofull">
+                            TO MANY LEVEL {{level}} SPELLS MEMORIZED
+                        </div>
+                    </li>
+                {{/if}}
 
-        {{/if}}
-    {{/each}}
+                <li class="spell-memorization-header flexrow">
+                    <div></div>
+                    <div>Name</div>
+                    <div>Level</div>
+                    <div>Status</div>
+                    <div></div>
+                </li>
+
+                {{!-- {{log "DID actor.data.spellInfo.memorization.arcane" ../actor.data.spellInfo.memorization.arcane}} --}}
+                {{#if (lookup ../actor.data.spellInfo.memorization.arcane level)}}
+                    {{#each (lookup ../actor.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
+                        {{!-- {{log "===============DID IT====================" memslot}} --}}
+                        <li class="spell-memorization-slots memorization-slot item flexrow" data-id="{{memslot.id}}"
+                            data-level="{{memslot.level}}" data-index="{{slotindex}}" data-type='arcane'>
+                            <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
+                                    height="24" />
+                            </div>
+                            <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
+                            <div class="spell-memorization-slot-level">{{memslot.level}}</div>
+                            <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
+                            <div class="memorization-controls">
+                                <a class="memorization-controls memslot-remove" data-action="remove"
+                                    title="Clear slot"><i class="fas fa-eraser"></i></a>
+                                <a class="memorization-controls memslot-toggle" data-action="toggle"
+                                    title="Toggle slot"><i class="fas fa-recycle"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
+                {{/if}}
+
+            {{/if}}
+        {{/each}}
+    {{/if}}
+
+    {{#if actor.hasDivine}}
+
+        {{!-- Divine memorizations --}}
+        <br>
+        <ul class="spells-header">
+            <li class="spell-header">
+                <h4 align="center">Divine Memorization</h4>
+            </li>
+        </ul>
+
+        {{#each actor.data.spellInfo.divine.value as | slotCount level|}}
+            {{!-- If the slot count is > 0 then we proceed --}}
+            {{#if slotCount}}
+                <ul class="spells-header">
+                    <li class="spell-header">
+                        <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
+                    </li>
+                </ul>
+
+                {{!-- {{log "../actor.memorizations.divine" (lookup ../actor.memorizations.divine level) }} --}}
+                {{#if (eq (lookup ../actor.memorizations.divine level) 1) }}
+                    <li data-level="{{level}}" data-index="0" data-type='divine'>
+                        <div class="memorization-slot-empty">
+                            Drop spell HERE to memorize a level {{level}} spell.
+                        </div>
+                    </li>
+                {{/if}}
+                {{#if (eq (lookup ../actor.memorizations.divine level) 2) }}
+                    <li data-level="{{level}}" data-type='divine'>
+                        <div class="memorization-slot-toofull">
+                            TO MANY LEVEL {{level}} SPELLS MEMORIZED
+                        </div>
+                    </li>
+                {{/if}}
+
+                <li class="spell-memorization-header flexrow">
+                    <div></div>
+                    <div>Name</div>
+                    <div>Level</div>
+                    <div>Status</div>
+                    <div></div>
+                </li>
+
+                {{!-- {{log "DID actor.data.spellInfo.memorization.divine" ../actor.data.spellInfo.memorization.divine}} --}}
+                {{#if (lookup ../actor.data.spellInfo.memorization.divine level)}}
+                    {{#each (lookup ../actor.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
+                        {{!-- {{log "===============DID IT====================" memslot}} --}}
+                        <li class="spell-memorization-slots memorization-slot item flexrow" data-id="{{memslot.id}}"
+                            data-level="{{memslot.level}}" data-index="{{slotindex}}" data-type='divine'>
+                            <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
+                                    height="24" />
+                            </div>
+                            <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
+                            <div class="spell-memorization-slot-level">{{memslot.level}}</div>
+                            <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
+                            <div class="memorization-controls">
+                                <a class="memorization-controls memslot-remove" data-action="remove"
+                                    title="Clear slot"><i class="fas fa-eraser"></i></a>
+                                <a class="memorization-controls memslot-toggle" data-action="toggle"
+                                    title="Toggle slot"><i class="fas fa-recycle"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
+                {{/if}}
+
+            {{/if}}
+        {{/each}}
+    {{/if}}
 
     <br>
     <ul class="spells-header">

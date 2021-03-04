@@ -283,7 +283,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
     const aTargets = target ? { target } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
-    let damageFlavor, damageFormulas, largeDamageFormulas, magicPotency;
+    let damageFlavor, damageFormulas, largeDamageFormulas;
 
     if (sourceItem) {
         const bHasTarget = (target !== undefined);
@@ -331,7 +331,6 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
             formula: largeFormulaDamage + " + " + bonusFormula.join(" + "),
             type: sourceItem.data.data.damage.type
         }];
-        magicPotency = sourceItem.data.data.attack.magicPotency || 0;
 
         if (otherdmg.length) {
             otherdmg.forEach(partFormula => {
@@ -371,7 +370,6 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
             formula: formulaDamage + " + " + bonusFormula.join(" + "),
             type: sourceAction.damagetype
         }];
-        magicPotency = 0; //TODO add potency to actions??
         damageFlavor = "";
 
         if (otherdmg.length) {
@@ -390,13 +388,13 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
             const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
             if (sourceItem) damageFlavor = bLargeDMG ? "[LARGE]" : "";
             if (sourceItem && bLargeDMG) {
-                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, largeDamageFormulas, bDamage, magicPotency);
+                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, largeDamageFormulas, bDamage);
             } else {
-                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, damageFormulas, bDamage, magicPotency);
+                adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, damageFormulas, bDamage);
             }
         });
     } else {
-        return adjustHPRoll(sourceActor, damageFlavor, sourceName, target, damageFormulas, bDamage, magicPotency);
+        return adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, damageFormulas, bDamage);
     }
 
 }
@@ -591,14 +589,14 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
  * @param {*} damageFlavor Text appended to damage details [LARGE] /etc...
  * @param {*} sourceName   Text of the item/action causing the damage "Longsword" "Kick"
  * @param {*} targetToken  Token that is targeted (if any)
+ * @param {*} sourceItem  Item that is the source of the damage (if any)
  * @param {*} damageFormulas Array of objects dmg.formular and dmg.type
  * @param {*} bDamage   Is the hp adjustment damage or healing
- * @param {*} magicPotency Magic damage potency 1,2,3,4,5/etc longsword +1 etc
  */
-async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", targetToken = undefined,
-    damageFormulas = {}, bDamage = true, magicPotency = 0) {
+async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", targetToken = undefined, sourceItem = undefined,
+    damageFormulas = {}, bDamage = true) {
 
-    console.log("dice.js", "adjustHPRoll", { sourceActor, damageFlavor, sourceName, targetToken, damageFormulas, bDamage, magicPotency });
+    console.log("dice.js", "adjustHPRoll", { sourceActor, damageFlavor, sourceName, targetToken, sourceItem, damageFormulas, bDamage });
 
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
@@ -657,8 +655,12 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 //TODO resistAmount
                 // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
+
                 //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
-                if (magicPotency < targetMagicPotency) {
+                // magic tohit bonus, longsword +1, +2, +3 /etc ...
+                const magicPotency = sourceItem?.data.data.attack.magicPotency || 0;
+                if (sourceItem && sourceItem.type === 'weapon' &&
+                    magicPotency < targetMagicPotency) {
                     rollTotal = 0;
                 } else {
                     // did they previously save and now damage is being sent
@@ -701,6 +703,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         if (damageType === ef.toLowerCase() && !bResisted) {
                             bResisted = true;
                             rollTotal = Math.round(rollTotal * 0.5);
+                            console.log("dice.js", "adjustHPRoll", "resistStandard", rollTotal);
                         }
                     }
 
@@ -729,10 +732,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                 console.log("Adjusted total = ", rollTotal);
             }
 
-            //TODO switch to a single damage listed after figuring out individual resists/etc
             damageTotalDone += rollTotal;
-
-            //TODO merge roll into one roll and display below???
+            console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone, rollTotal });
         }
     });
     if (damageTotalDone) {

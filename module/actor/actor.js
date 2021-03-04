@@ -507,7 +507,7 @@ export class OSRICActor extends Actor {
     const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
     const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
     const resists = this._resistHelper(resistList);
-    // console.log("actor.js", "_prepareResists", "resists-->", resists);
+    console.log("actor.js", "_prepareResists", "resists-->", resists);
     data.resists = resists;
 
     const immuneList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);

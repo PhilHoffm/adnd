@@ -85,9 +85,14 @@ export class OSRICActorSheet extends ActorSheet {
     memorizations.arcane = new Array();
     memorizations.divine = new Array();
 
+    let hasDivine = false;
+    let hasArcane = false;
     const types = ["arcane", "divine"];
     types.forEach((type) => {
       Object.values(data.actor.data.spellInfo[type].value).forEach((slotCount, index) => {
+        if (type === 'arcane' && slotCount > 0) hasArcane = true;
+        if (type === 'divine' && slotCount > 0) hasDivine = true;
+
         const memCount = data.actor.data.spellInfo.memorization[type][index]?.length || 0;
         memorizations[type][index] = {};
         if (memCount < slotCount) {
@@ -103,6 +108,8 @@ export class OSRICActorSheet extends ActorSheet {
     });
 
     data.actor.memorizations = memorizations;
+    data.actor.hasArcane = hasArcane;
+    data.actor.hasDivine = hasDivine;
   }
   // TODO implement this...
   /**
@@ -410,6 +417,9 @@ export class OSRICActorSheet extends ActorSheet {
       memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item._id }));
       console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
+    } else if (item) {
+      if (parseInt(level) != item.data.level) ui.notifications.error(`Level ${item.data.level} is not a valid spell level for this slot.`);
+      if (spellType !== type) ui.notifications.error(`${spellType} is not a valid type for this slot.`);
     } else {
       console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
     }
