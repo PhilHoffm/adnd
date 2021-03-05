@@ -214,7 +214,24 @@ export class OSRICItem extends Item {
     }
   }
 
+  /**
+   * 
+   * This runs a item dropped into macro bar, looking for actions
+   * 
+   * //TODO needs to be sorted out to support memorized spells.
+   * 
+   * @param {*} actor 
+   */
+  runMacro(actor) {
+    const data = {
+      item: this,
+      sourceActor: actor,
+      actions: this.data.data.actions
+    }
 
+    console.log("actor-sheet.js", "runMacro", "item=================>", this);
+    this._chatRoll(data);
+  }
 }
 
 

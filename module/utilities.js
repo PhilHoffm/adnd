@@ -98,12 +98,13 @@ export async function processGMCommand(data = {}) {
  * 
  * Set new health value on token.
  * 
- * @param {*} token  Token's health to adjust
+ * @param {*} targetActor  targetActor's health to adjust
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
     await targetActor.update({ "data.attributes.hp.value": value });
-    setStatusMarkers(targetActor.data);
+    // set status markers for health values
+    setHealthStatusMarkers(targetActor.data);
 }
 /**
  * 
@@ -111,7 +112,7 @@ export async function setActorHealth(targetActor, value) {
  * 
  * @param {*} actorData 
  */
-async function setStatusMarkers(actorData) {
+async function setHealthStatusMarkers(actorData) {
     console.log("utilities.js", "setDefeatedStatus", { actorData });
     // this is something we create on the actor when dropped on map
     const myTokenId = actorData.data.tokenId;
@@ -123,9 +124,8 @@ async function setStatusMarkers(actorData) {
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
         console.log("utilities.js", "setDefeatedStatus", { defeated, status, effect });
-        if (!defeated && alreadyDown) {
-            await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
-        } else if (defeated && !alreadyDown) {
+        // check to see if they need defeated mark or remove defeated mark
+        if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
             await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
         }
     }

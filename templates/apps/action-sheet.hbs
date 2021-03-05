@@ -11,7 +11,7 @@
             <div class="action-icon">Icon</div>
             <div class="action-name">Name</div>
             <div class="action-type">Type</div>
-            {{#includes action.type 'melee||range||castmelee||castrange'}}
+            {{#includes action.type 'cast||melee||range||castmelee||castrange'}}
                 <div class="action-success">Success Action</div>
                 <div class="action-speed">Speed</div>
             {{/includes}}
@@ -42,7 +42,7 @@
                 </select>
 
             </div>
-            {{#includes action.type 'melee||range||castmelee||castrange'}}
+            {{#includes action.type 'cast||melee||range||castmelee||castrange'}}
                 <div class="action-targeting-success">
                     <select name="successAction">
                         {{#select action.successAction}}
@@ -71,7 +71,7 @@
     </ol>
 
     <section>
-        {{#includes action.type 'melee||range||castmelee||castrange||damage||heal'}}
+        {{#includes action.type 'melee||range||damage||heal'}}
             <div class="action-items">
                 <ol class="action-ability-header flexrow resource-title">
                     <li class="action-ability-header">

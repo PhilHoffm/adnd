@@ -119,7 +119,6 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                         //TODO add sound for success
                         switch (action.successAction) {
 
-                            //TODO flag this target for half-damage from next attack?... or auto damage and 1/2?
                             case "halve":
                                 if (game.user.isGM) {
                                     token.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
@@ -137,7 +136,6 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                                 }
                                 break;
 
-                            //TODO remove this target from sourceActors target list
                             case "remove":
                                 console.log("dice.js", "processSave removing target:", { token });
                                 game.user.targets.forEach((saved) => {

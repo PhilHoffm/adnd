@@ -18,6 +18,7 @@ import * as diceManager from "./dice.js";
 import * as effectManager from "./effects.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
+import * as macrosManager from "./macros.js";
 
 Hooks.once('init', async function () {
 
@@ -39,8 +40,11 @@ Hooks.once('init', async function () {
     // OSRICCombat,
     config: OSRIC,
     diceManager: diceManager,
+    macrosManager: macrosManager,
+    chatManager: chatManager,
+    effectManager: effectManager,
     //    chat: chat,
-    rollItemMacro
+    rollItemMacro: macrosManager.rollItemMacro,
   };
 
   CONFIG.OSRIC = OSRIC;
@@ -220,10 +224,10 @@ Hooks.on("preCreateActor", (createData) => {
         {
           "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
           "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
-          "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display bars to be on always for owner
+          "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
           "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
           "token.name": createData.name                                   // Set token name to actor name
-        })
+        }, { insertValues: true })                                        // sometimes npcs dont have token.bar1, this makes sure it is created
 
     }
   }
@@ -308,7 +312,7 @@ Hooks.on("ready", async () => {
  */
 Hooks.once("ready", async function () {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-  Hooks.on("hotbarDrop", (bar, data, slot) => createOSRICMacro(data, slot));
+  Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
 });
 
 /**
@@ -350,73 +354,56 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
   // console.log("osric.js", "Hook: updateActiveEffect __END");
 });
 
+// /* -------------------------------------------- */
+// /*  Hotbar Macros                               */
+// /* -------------------------------------------- */
 
 // /**
-//  * Toggle the defeated status of a token
-//  * 
-//  * @param {*} c 
+//  * Create a Macro from an Item drop.
+//  * Get an existing item macro if one exists, otherwise create a new one.
+//  * @param {Object} data     The dropped data
+//  * @param {number} slot     The hotbar slot to use
+//  * @returns {Promise}
 //  */
-// async function setDefeatedStatus(c, bStatus = false) {
-//   await game.combat.updateCombatant({ _id: c._id, defeated: bStatus });
-//   const token = canvas.tokens.get(c.tokenId);
-//   if (!token) return;
+// async function createOSRICMacro(data, slot) {
+//   if (data.type !== "Item") return;
+//   if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
+//   const item = data.data;
 
-//   // Push the defeated status to the token
-//   let status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
-//   let effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
-//   await token.toggleEffect(effect, { overlay: true, active: bStatus });
+//   // Create the macro command
+//   const command = `game.osric.rollItemMacro("${item.name}");`;
+//   let macro = game.macros.entities.find(m => (m.name === item.name) && (m.command === command));
+//   if (!macro) {
+//     macro = await Macro.create({
+//       name: item.name,
+//       type: "script",
+//       img: item.img,
+//       command: command,
+//       flags: { "osric.itemMacro": true }
+//     });
+//   }
+//   game.user.assignHotbarMacro(macro, slot);
+//   return false;
 // }
 
-/* -------------------------------------------- */
-/*  Hotbar Macros                               */
-/* -------------------------------------------- */
+// /**
+//  * Create a Macro from an Item drop.
+//  * Get an existing item macro if one exists, otherwise create a new one.
+//  * @param {string} itemName
+//  * @return {Promise}
+//  */
+// function rollItemMacro(itemName) {
+//   console.log("osric.js", "rollItemMacro", "itemName", itemName)
+//   const speaker = ChatMessage.getSpeaker();
+//   let actor;
+//   if (speaker.token) actor = game.actors.tokens[speaker.token];
+//   if (!actor) actor = game.actors.get(speaker.actor);
+//   const item = actor ? actor.items.find(i => i.name === itemName) : null;
+//   if (!item) return ui.notifications.warn(`Your controlled Actor does not have an item named ${itemName}`);
 
-/**
- * Create a Macro from an Item drop.
- * Get an existing item macro if one exists, otherwise create a new one.
- * @param {Object} data     The dropped data
- * @param {number} slot     The hotbar slot to use
- * @returns {Promise}
- */
-async function createOSRICMacro(data, slot) {
-  if (data.type !== "Item") return;
-  if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
-  const item = data.data;
-
-  // Create the macro command
-  const command = `game.boilerplate.rollItemMacro("${item.name}");`;
-  let macro = game.macros.entities.find(m => (m.name === item.name) && (m.command === command));
-  if (!macro) {
-    macro = await Macro.create({
-      name: item.name,
-      type: "script",
-      img: item.img,
-      command: command,
-      flags: { "boilerplate.itemMacro": true }
-    });
-  }
-  game.user.assignHotbarMacro(macro, slot);
-  return false;
-}
-
-/**
- * Create a Macro from an Item drop.
- * Get an existing item macro if one exists, otherwise create a new one.
- * @param {string} itemName
- * @return {Promise}
- */
-function rollItemMacro(itemName) {
-  console.log("osric.js", "rollItemMacro", "itemName", itemName)
-  const speaker = ChatMessage.getSpeaker();
-  let actor;
-  if (speaker.token) actor = game.actors.tokens[speaker.token];
-  if (!actor) actor = game.actors.get(speaker.actor);
-  const item = actor ? actor.items.find(i => i.name === itemName) : null;
-  if (!item) return ui.notifications.warn(`Your controlled Actor does not have an item named ${itemName}`);
-
-  // Trigger the item roll
-  return item.roll();
-}
+//   // Trigger the item roll
+//   return item.roll();
+// }
 
 async function preloadHandlebarsTemplates() {
   const templatePaths = [
