@@ -45,9 +45,6 @@ export class OSRICActor extends Actor {
     const isPC = (actorData.type === "character");
 
     console.log("actor.js", "prepareDerivedData======", "this", this)
-    // console.log("actor.js", "prepareDerivedData", "actorData", actorData)
-    // console.log("actor-sheet.js", "prepareDerivedData", "data", data)
-
 
     // @abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
@@ -74,12 +71,29 @@ export class OSRICActor extends Actor {
     // setup Armor values based on worn/etc
     this._prepareArmorClass(actorData);
 
-    // const test = game.combats;
-    // console.log("actor.js", "prepareDerivedData======", "test", test)
-    // set the defeated status indicator if hp below min
-    // this.setDefeatedStatus(this.data.data.attributes.hp.value <= this.data.data.attributes.hp.min);
   }
 
+  /**
+   * 
+   * If the actor hp is at min or lower, mark them defeated
+   * 
+   * @param {*} actorData 
+   */
+  // async setDefeatedStatus(actorData) {
+  //   console.log("actor.js", "_prepareStatusMarkers", { actorData })
+  //   console.log("actor.js", "_prepareStatusMarkers", canvas);
+  //   const myTokenId = actorData.data.tokenId;
+  //   const actorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
+
+  //   if (actorsToken) {
+  //     const defeated = actorData.data.attributes.hp.value <= actorData.data.attributes.hp.min;
+  //     if (defeated) {
+  //       const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
+  //       const effect = actorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
+  //       await actorsToken.toggleEffect(effect, { overlay: true, active: defeated });
+  //     }
+  //   }
+  // }
   /**
   * 
   * @param {*} actorData 

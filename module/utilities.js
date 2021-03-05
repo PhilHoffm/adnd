@@ -103,7 +103,34 @@ export async function processGMCommand(data = {}) {
  */
 export async function setActorHealth(targetActor, value) {
     await targetActor.update({ "data.attributes.hp.value": value });
+    setStatusMarkers(targetActor.data);
 }
+/**
+ * 
+ * If the actor hp is at min or lower, mark them defeated
+ * 
+ * @param {*} actorData 
+ */
+async function setStatusMarkers(actorData) {
+    console.log("utilities.js", "setDefeatedStatus", { actorData });
+    // this is something we create on the actor when dropped on map
+    const myTokenId = actorData.data.tokenId;
+    const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
+
+    if (thisActorsToken) {
+        const defeated = actorData.data.attributes.hp.value <= actorData.data.attributes.hp.min;
+        const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
+        const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
+        const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
+        console.log("utilities.js", "setDefeatedStatus", { defeated, status, effect });
+        if (!defeated && alreadyDown) {
+            await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
+        } else if (defeated && !alreadyDown) {
+            await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
+        }
+    }
+}
+
 
 /**
  * 

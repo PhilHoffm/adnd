@@ -24,7 +24,7 @@ export class OSRICCombat extends Combat {
  * 
  */
     async nextRound() {
-        console.log("osric.js", "nextRound", this);
+        console.log("combat.js", "nextRound", this);
         let turn = 0;
         if (this.settings.skipDefeated) {
             turn = this.turns.findIndex(t => {
