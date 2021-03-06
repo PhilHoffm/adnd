@@ -165,62 +165,63 @@ export function evaluateFormulaValue(formula) {
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user._id) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetToken, action });
 
-    action.effectList.forEach(async function (ef) {
-        console.log("effects.js", "applyActionEffect", { ef });
-        const effectDuration = ef.durationFormula ? new Roll(String(ef.durationFormula), sourceActor.data.data).roll().total : 0
-        const effect = ActiveEffect.create({
-            label: action.name,
-            icon: action.img,
-            // id: randomID(16),
-            origin: `${targetToken.actor.uuid}`,
-            "duration.rounds": effectDuration,
-            "duration.startTime": game.time.worldTime,
-            "duration.startRound": game.combat?.round,
-            "duration.startTurn": game.combat?.turn,
-            transfer: false,
-            "changes": [
-                {
-                    "key": ef.key,
-                    "value": ef.value,
-                    "mode": ef.mode
-                }
-            ]
-        }, targetToken.actor);
-        const appliedEffect = await effect.create();
-        console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
+    // action.effectList.forEach(async function (ef) {
+    // console.log("effects.js", "applyActionEffect", { ef });
+    const effectDuration = action.effect.duration.formula ? new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll().total : 0
+    const effect = ActiveEffect.create({
+        label: action.name,
+        icon: action.img,
+        // id: randomID(16),
+        origin: `${targetToken.actor.uuid}`,
+        "duration.rounds": effectDuration,
+        "duration.startTime": game.time.worldTime,
+        "duration.startRound": game.combat?.round,
+        "duration.startTurn": game.combat?.turn,
+        transfer: false,
+        "changes": action.effect.changes,
+        // "changes": [
+        //     {
+        //         "key": ef.key,
+        //         "value": ef.value,
+        //         "mode": ef.mode
+        //     }
+        // ]
+    }, targetToken.actor);
+    const appliedEffect = await effect.create();
+    console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
 
-        // if (game.combat) {
-        //     effect.duration.startRound = game.combat.round;
-        //     effect.duration.startTurn = game.combat.turn;
-        //     //TODO get the "combat._id" if they are in combat and add here?
-        //     // effect.duration.combat = game.combat.id;
-        // }
+    // if (game.combat) {
+    //     effect.duration.startRound = game.combat.round;
+    //     effect.duration.startTurn = game.combat.turn;
+    //     //TODO get the "combat._id" if they are in combat and add here?
+    //     // effect.duration.combat = game.combat.id;
+    // }
 
 
-        // TODO what does .priority do?
-        // effect.changes.priority = 
+    // TODO what does .priority do?
+    // effect.changes.priority = 
 
-        let cardData = {
-            "action": action,
-            "targetActor": targetToken.actor,
-            "targetToken": targetToken,
-            "sourceActor": sourceActor,
-            "owner": sourceActor.id,
-            "effect": appliedEffect,
-            "game": game,
-        };
+    let cardData = {
+        "action": action,
+        "targetActor": targetToken.actor,
+        "targetToken": targetToken,
+        "sourceActor": sourceActor,
+        "owner": sourceActor.id,
+        "effect": appliedEffect,
+        "game": game,
+    };
 
-        let chatData = {
-            user: chatUser,
-            speaker: ChatMessage.getSpeaker()
-        };
+    let chatData = {
+        user: chatUser,
+        speaker: ChatMessage.getSpeaker()
+    };
 
-        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
+    chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
 
-        //TODO check this for correctness later
-        chatData.roll = true;
-        ChatMessage.create(chatData);
-    });
+    //TODO check this for correctness later
+    chatData.roll = true;
+    ChatMessage.create(chatData);
+    // });
 }
 
 /**

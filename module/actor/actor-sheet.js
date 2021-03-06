@@ -2,7 +2,7 @@ import { OSRIC } from '../config.js';
 import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
-import * as action from "../apps/action.js";
+import * as actionManager from "../apps/action.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -525,7 +525,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.id;
     const actionGroup = li.dataset.actionGroup || "";
 
-    return action.onManage_action(this.actor, index, actionToPerform, actionGroup);
+    return actionManager.onManage_action(this.actor, index, actionToPerform, actionGroup);
   }
 
   // /**

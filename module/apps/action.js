@@ -14,7 +14,7 @@ import { ActionSheet } from "../apps/action-sheet.js";
  * 
  * @param {Object} object 
  */
-function getActions(object) {
+export function getActions(object) {
     console.log("action.js", "getActions", { object });
     let actionBundle = duplicate(getProperty(object, "data.data.actions") || []);
     return Object.values(actionBundle);

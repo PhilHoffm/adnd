@@ -1,4 +1,5 @@
 // import { onManageAction_ActiveEffect } from "../effects.js";
+import * as actionManager from "../apps/action.js";
 
 /**
  * A specialized form used to select from a checklist of attributes, traits, or properties
@@ -37,6 +38,8 @@ export class ActionSheet extends FormApplication {
         html.find(".action-effect-control").click(ev => { this.onManage_ActionEffects(ev) });
 
         html.find(".action-image").click(ev => { this.onEditImage(ev) });
+
+        html.find(".effect-control").click(this._onEffectControl.bind(this));
     }
 
     /** @override */
@@ -239,5 +242,35 @@ export class ActionSheet extends FormApplication {
     //     onManageAction_ActiveEffect(dataset.action, effectType, item, item.data.data.actions, effect, actionId);
     // }
 
+    /* ----------------------------------------- */
 
+    /**
+     * Provide centralized handling of mouse clicks on control buttons.
+     * Delegate responsibility out to action-specific handlers depending on the button action.
+     * @param {MouseEvent} event      The originating click event
+     * @private
+     */
+    async _onEffectControl(event) {
+        event.preventDefault();
+        console.log("action-sheet.js", "_addEffectChange event", event);
+        const element = event.currentTarget;
+        const actionId = this.options.actionId;
+        switch (element.dataset.action) {
+            case "add":
+                const actions = duplicate(this.object.data.data.actions);
+                actions[actionId].effect.changes.push({ mode: 0, key: "", value: "", })
+                await this.object.update({ "data.actions": actions });
+                // console.log("action-sheet.js", "_addEffectChange this.object", this.object);
+                break;
+            case "delete":
+                const index = element.closest("li").dataset.index;
+                let actionBundle = actionManager.getActions(this.object);
+                actionBundle[actionId].effect.changes.splice(index, 1);
+                await this.object.update({ "data.actions": actionBundle });
+                break;
+        }
+        this.render();
+    }
+
+    /* ----------------------------------------- */
 }
