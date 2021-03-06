@@ -34,9 +34,8 @@
             <div class="skill-start">Target Type</div>
             <div class="skill-ability">Ability</div>
             <div class="skill-formula">Formula</div>
-            <div class="skill-modifierFormula">Modifier</div>
             {{#if (eq data.features.ability 'none')}}
-            <div class="skill-value">Target Value</div>
+                <div class="skill-value">Target Value</div>
             {{/if}}
         </li>
     </ul>
@@ -45,31 +44,28 @@
             <div class="skill-type">
                 <select class="selector" name="data.features.type">
                     {{#select data.features.type}}
-                    {{#each config.skillTypes as |name type|}}
-                    <option value="{{type}}">{{localize name}}</option>
-                    {{/each}}
+                        {{#each config.skillTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
                     {{/select}}
                 </select>
             </div>
             <div class="skill-ability">
                 <select class="selector" name="data.features.ability">
                     {{#select data.features.ability}}
-                    {{#each config.abilityTypes as |name type|}}
-                    <option value="{{type}}">{{localize name}}</option>
-                    {{/each}}
+                        {{#each config.abilityTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
                     {{/select}}
                 </select>
             </div>
             <div class="skill-formula">
                 <input name="data.features.formula" type="text" value="{{data.features.formula}}" />
             </div>
-            <div class="skill-modifierFormula">
-                <input name="data.features.modifierFormula" type="text" value="{{data.features.modifierFormula}}" />
-            </div>
             {{#if (eq data.features.ability 'none')}}
-            <div class="skill-value">
-                <input name="data.features.value" type="text" value="{{data.features.value}}" data-dtype="Number" />
-            </div>
+                <div class="skill-value">
+                    <input name="data.features.value" type="text" value="{{data.features.value}}" data-dtype="Number" />
+                </div>
             {{/if}}
         </li>
     </ul>
@@ -151,10 +147,10 @@
                 </a>
             </div>
             {{#each data.features.groups as |grp index| }}
-            <div class="skill-groups">
-                <a class="skill-groups-controls remove-group" data-index={{index}} data-action="remove">{{grp}}<i
-                        class="fas fa-minus"></i></a>
-            </div>
+                <div class="skill-groups">
+                    <a class="skill-groups-controls remove-group" data-index={{index}} data-action="remove">{{grp}}<i
+                            class="fas fa-minus"></i></a>
+                </div>
             {{/each}}
         </li>
     </ul>
@@ -171,10 +167,10 @@
                 </a>
             </div>
             {{#each data.attributes.properties as |prop index| }}
-            <div class="skill-groups">
-                <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove">{{prop}}<i
-                        class="fas fa-minus"></i></a>
-            </div>
+                <div class="skill-groups">
+                    <a class="item-properties-controls remove-property" data-index={{index}}
+                        data-action="remove">{{prop}}<i class="fas fa-minus"></i></a>
+                </div>
             {{/each}}
         </li>
     </ul>

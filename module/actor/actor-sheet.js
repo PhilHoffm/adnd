@@ -171,6 +171,7 @@ export class OSRICActorSheet extends ActorSheet {
       // Rollable abilities.
       html.find('.ability-check').click(diceManager.rollAbility.bind(this));
       html.find('.save-check').click(diceManager.rollSave.bind(this));
+      html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
       //TODO I disabled this for now, using chatCard attack/dmg
       // html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
@@ -528,6 +529,47 @@ export class OSRICActorSheet extends ActorSheet {
     return actionManager.onManage_action(this.actor, index, actionToPerform, actionGroup);
   }
 
+  _rollSkillCheck(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const itemId = element.closest("li")?.dataset.id || undefined;
+    console.log("actor-sheet.js", "_rollSkillCheck", { event, element, itemId });
+    if (itemId) {
+      const sourceItem = this.actor.getOwnedItem(itemId);
+      if (sourceItem.data.data.features.ability !== 'none') {
+        const actor = this.actor;
+        const data = actor.data.data;
+        let target = data.abilities[sourceItem.data.data.features.ability].value;
+        const formula = sourceItem.data.data.features.formula;
+        const ascending = (sourceItem.data.data.features.type === 'ascending');
+        const abilityName = game.i18n.localize(`OSRIC.abilityTypes.${sourceItem.data.data.features.ability}`);
+        const targetType = ascending ? "above" : "below";
+        // "formula":"",
+        // "class":0,
+        // "kit":0,
+        // "ability":0,
+        // "armor":0,
+        // "item":0,
+        // "race":0,
+        // "other":0
+
+        let mod = 0;
+        ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
+          mod += sourceItem.data.data.features.modifiers[modType];
+        });
+        // not sure what use the formula will be in future but here it is.
+        const modForumula = sourceItem.data.data.features.modifiers.formula ? new Roll(String(sourceItem.data.data.features.modifiers.formula), data).roll().total : 0
+        // total up all the mods into target. On skill checks we add mods to the "target" (the higher the easier to success)
+        target += mod + modForumula;
+        console.log("actor-sheet.js", "_rollSkillCheck", { target, mod });
+
+        const label = `Checking ${abilityName} target at or ${targetType} ${target}`;
+        return diceManager.osricRoll(actor, data, label, formula, target, ascending);
+      } else {
+        console.log("actor-sheet.js", "_rollSkillCheck TBD");
+      }
+    }
+  }
   // /**
   //  * 
   //  * @param {*} event 

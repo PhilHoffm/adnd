@@ -879,9 +879,9 @@ export function rollSave(event) {
  * @param {Number} nTarget   Target of roll
  * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
  */
-async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
+export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
 
-    console.log("dice.js", "osricRoll");
+    console.log("dice.js", "osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     // console.log("dice.js","osricRoll","source",JSON.stringify(source));
     // console.log("dice.js","osricRoll","data",JSON.stringify(data));

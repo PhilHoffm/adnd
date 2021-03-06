@@ -467,10 +467,9 @@
                
             ],
             "property":"",
-            "type":"",
-            "ability":"",
+            "type":"high",
+            "ability":"none",
             "value":20,
-            "modifierFormula":"",
             "formula":"1d20",
             "cost":1,
             "modifiers":{

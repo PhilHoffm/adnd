@@ -165,7 +165,6 @@ export function evaluateFormulaValue(formula) {
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user._id) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetToken, action });
 
-    // action.effectList.forEach(async function (ef) {
     // console.log("effects.js", "applyActionEffect", { ef });
     const effectDuration = action.effect.duration.formula ? new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll().total : 0
     const effect = ActiveEffect.create({
@@ -179,13 +178,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "duration.startTurn": game.combat?.turn,
         transfer: false,
         "changes": action.effect.changes,
-        // "changes": [
-        //     {
-        //         "key": ef.key,
-        //         "value": ef.value,
-        //         "mode": ef.mode
-        //     }
-        // ]
     }, targetToken.actor);
     const appliedEffect = await effect.create();
     console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
