@@ -535,39 +535,39 @@ export class OSRICActorSheet extends ActorSheet {
     const itemId = element.closest("li")?.dataset.id || undefined;
     console.log("actor-sheet.js", "_rollSkillCheck", { event, element, itemId });
     if (itemId) {
+      const actor = this.actor;
+      const data = actor.data.data;
       const sourceItem = this.actor.getOwnedItem(itemId);
+      const ascending = (sourceItem.data.data.features.type === 'ascending');
+      const targetType = ascending ? "above" : "below";
+      const formula = sourceItem.data.data.features.formula;
+      let target, checkName, label;
+      // this is an ability check type.
       if (sourceItem.data.data.features.ability !== 'none') {
-        const actor = this.actor;
-        const data = actor.data.data;
-        let target = data.abilities[sourceItem.data.data.features.ability].value;
-        const formula = sourceItem.data.data.features.formula;
-        const ascending = (sourceItem.data.data.features.type === 'ascending');
-        const abilityName = game.i18n.localize(`OSRIC.abilityTypes.${sourceItem.data.data.features.ability}`);
-        const targetType = ascending ? "above" : "below";
-        // "formula":"",
-        // "class":0,
-        // "kit":0,
-        // "ability":0,
-        // "armor":0,
-        // "item":0,
-        // "race":0,
-        // "other":0
-
-        let mod = 0;
-        ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
-          mod += sourceItem.data.data.features.modifiers[modType];
-        });
-        // not sure what use the formula will be in future but here it is.
-        const modForumula = sourceItem.data.data.features.modifiers.formula ? new Roll(String(sourceItem.data.data.features.modifiers.formula), data).roll().total : 0
-        // total up all the mods into target. On skill checks we add mods to the "target" (the higher the easier to success)
-        target += mod + modForumula;
-        console.log("actor-sheet.js", "_rollSkillCheck", { target, mod });
-
-        const label = `Checking ${abilityName} target at or ${targetType} ${target}`;
-        return diceManager.osricRoll(actor, data, label, formula, target, ascending);
+        target = data.abilities[sourceItem.data.data.features.ability].value;
+        checkName = game.i18n.localize(`OSRIC.abilityTypes.${sourceItem.data.data.features.ability}`);
       } else {
-        console.log("actor-sheet.js", "_rollSkillCheck TBD");
+        // this is a skill check, general type
+        checkName = sourceItem.name;
+        target = sourceItem.data.data.features.value;
       }
+      /// apply modifiers, set label, run roll
+      let mod = 0;
+      ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
+        mod += sourceItem.data.data.features.modifiers[modType];
+      });
+      // not sure what use the formula will be in future but here it is.
+      const modForumula = sourceItem.data.data.features.modifiers.formula ? new Roll(String(sourceItem.data.data.features.modifiers.formula), data).roll().total : 0;
+      // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
+      if (ascending) {
+        target -= mod + modForumula;
+      } else {
+        target += mod + modForumula;
+      }
+      console.log("actor-sheet.js", "_rollSkillCheck", { target, mod, ascending, modForumula, targetType });
+
+      label = `Checking ${checkName}, target at or ${targetType} ${target}`;
+      return diceManager.osricRoll(actor, data, label, formula, target, ascending);
     }
   }
   // /**

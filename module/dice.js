@@ -920,6 +920,8 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         sLabel += ". " + (bSuccess ? "SUCCESS!" : "FAILED!");
         if (!bAscendingCheck) {
             sLabel += " by " + Math.abs((nTarget - roll.total));
+        } else {
+            sLabel += " by " + Math.abs((roll.total - nTarget));
         }
         roll.bSuccess = bSuccess;
         await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
