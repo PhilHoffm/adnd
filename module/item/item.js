@@ -223,20 +223,25 @@ export class OSRICItem extends Item {
    * @param {*} actor 
    */
   runMacro(actor, type, macroData) {
-    let data = {
-      item: this,
-      sourceActor: actor,
-      actions: this.data.data.actions,
-    }
+    if (type === 'skill') {
+      diceManager.rollSkillCheck(actor, this);
+    } else {
+      let data = {
+        item: this,
+        sourceActor: actor,
+        actions: this.data.data.actions,
+      }
 
-    if (type === 'memorization') {
-      data.slotIndex = macroData.index;
-      data.slotLevel = macroData.level;
-      data.slotType = macroData.type;
-    }
+      if (type === 'memorization') {
+        data.slotIndex = macroData.index;
+        data.slotLevel = macroData.level;
+        data.slotType = macroData.type;
+      }
 
-    console.log("actor-sheet.js", "runMacro", "item=================>", this);
-    this._chatRoll(data);
+      console.log("actor-sheet.js", "runMacro", "item=================>", this);
+      this._chatRoll(data);
+
+    }
   }
 }
 

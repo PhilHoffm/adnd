@@ -536,38 +536,8 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "_rollSkillCheck", { event, element, itemId });
     if (itemId) {
       const actor = this.actor;
-      const data = actor.data.data;
       const sourceItem = this.actor.getOwnedItem(itemId);
-      const ascending = (sourceItem.data.data.features.type === 'ascending');
-      const targetType = ascending ? "above" : "below";
-      const formula = sourceItem.data.data.features.formula;
-      let target, checkName, label;
-      // this is an ability check type.
-      if (sourceItem.data.data.features.ability !== 'none') {
-        target = data.abilities[sourceItem.data.data.features.ability].value;
-        checkName = game.i18n.localize(`OSRIC.abilityTypes.${sourceItem.data.data.features.ability}`);
-      } else {
-        // this is a skill check, general type
-        checkName = sourceItem.name;
-        target = sourceItem.data.data.features.value;
-      }
-      /// apply modifiers, set label, run roll
-      let mod = 0;
-      ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
-        mod += sourceItem.data.data.features.modifiers[modType];
-      });
-      // not sure what use the formula will be in future but here it is.
-      const modForumula = sourceItem.data.data.features.modifiers.formula ? new Roll(String(sourceItem.data.data.features.modifiers.formula), data).roll().total : 0;
-      // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
-      if (ascending) {
-        target -= mod + modForumula;
-      } else {
-        target += mod + modForumula;
-      }
-      console.log("actor-sheet.js", "_rollSkillCheck", { target, mod, ascending, modForumula, targetType });
-
-      label = `Checking ${checkName}, target at or ${targetType} ${target}`;
-      return diceManager.osricRoll(actor, data, label, formula, target, ascending);
+      return diceManager.rollSkillCheck(actor, sourceItem);
     }
   }
   // /**
