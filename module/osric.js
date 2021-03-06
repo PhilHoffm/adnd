@@ -188,9 +188,26 @@ Hooks.once('init', async function () {
     }
   });
 
+  /**
+   * Capitalize the first letter handlebars helper
+   */
   Handlebars.registerHelper('capfirst', function (str) {
     if (typeof str !== "string") return '';
     return str.charAt(0).toUpperCase() + str.slice(1);
+  });
+
+  /**
+   * Concat handlebars helper
+   * 
+   * {{#each data.abilities as |ability key|}}
+   * <label>{{localize (concat "systemName.abilities." key)}}</label>
+   * {{/each}}
+   * 
+   */
+  Handlebars.registerHelper('concat', function () {
+    var arg = Array.prototype.slice.call(arguments, 0);
+    arg.pop();
+    return arg.join('');
   });
 
   preloadHandlebarsTemplates();

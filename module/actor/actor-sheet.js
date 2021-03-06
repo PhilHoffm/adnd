@@ -171,8 +171,10 @@ export class OSRICActorSheet extends ActorSheet {
       // Rollable abilities.
       html.find('.ability-check').click(diceManager.rollAbility.bind(this));
       html.find('.save-check').click(diceManager.rollSave.bind(this));
-      html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
-      html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
+
+      //TODO I disabled this for now, using chatCard attack/dmg
+      // html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
+      // html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
 
       // Roll handlers, click handlers, etc. would go here.
       html.find('.spellCard-roll').click(this._itemChatRoll.bind(this));
@@ -221,109 +223,38 @@ export class OSRICActorSheet extends ActorSheet {
     const itemId = li.dataset.id;
     const type = li.dataset.type;
 
-    const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
-    event.dataTransfer.setData("text/plain", JSON.stringify({
-      type: "Item",
-      actorId: this.actor._id,
-      data: item,
-      root: event.currentTarget.getAttribute("root")
-    }));
+    // specific to memslots
+    const controlType = li.dataset.controlType;
+    const index = li.dataset.index;
+    const level = li.dataset.level;
+
+    console.log("actor-sheet.js", "_onDragItemStart", { element, li, itemId, type, controlType, index, level });
+
+    if (controlType === 'memorization') {
+      // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
+      const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
+      event.dataTransfer.setData("text/plain", JSON.stringify({
+        type: "Memorization",
+        actorId: this.actor._id,
+        data: {
+          type: type,
+          index: index,
+          level: level,
+          img: item.img,
+          name: item.name,
+        },
+        root: event.currentTarget.getAttribute("root")
+      }));
+    } else {
+      const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
+      event.dataTransfer.setData("text/plain", JSON.stringify({
+        type: "Item",
+        actorId: this.actor._id,
+        data: item,
+        root: event.currentTarget.getAttribute("root")
+      }));
+    }
   }
-
-
-  /**
-   * Capture when owned spell that is dropped on memorization slot
-   * @param {*} event 
-   */
-  // async _onDropSpell_SAVE(event) {
-  //   event.preventDefault();
-  //   event.stopPropagation();
-  //   const element = event.currentTarget;
-  //   const dataset = element.dataset;
-
-  //   console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
-
-  //   const type = dataset.type;
-  //   const level = dataset.level;
-  //   const index = dataset.index;
-
-  //   console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
-
-  //   let data;
-  //   try {
-  //     data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-  //     console.log("actor-sheet.js", "_onDropSpell", { data });
-  //     if (data.type !== "Item") return;
-  //   }
-  //   catch (err) {
-  //     console.log("Drop error");
-  //     console.log(err);
-  //     return false;
-  //   }
-  //   console.log("actor-sheet.js", "_onDropSpell", { data });
-
-  //   const item = data.data;
-  //   console.log("actor-sheet.js", "_onDropSpell", { item });
-
-  //   const slotType = `${item.data.type.toLowerCase()}Slots`;
-  //   if (item && parseInt(level) === item.data.level && slotType === type) {
-  //     let memSlots = this.actor.getMemorizations(type);
-  //     console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
-  //     memSlots[index] = ({ name: item.name, level: level, img: item.img, cast: false, id: item._id });
-  //     console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
-  //     this.actor.setMemorizations(slotType, memSlots);
-  //     // await this.actor.setFlag("osric", type, memSlots);
-  //   } else {
-  //     console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
-  //   }
-  // }
-
-
-  /**
-   * Manage memorization slots
-   * 
-   * @param {*} event 
-   */
-  // async memorizationControl_SAVE(event) {
-
-  //   console.log("actor-sheet.js", "memorizationControl");
-
-  //   event.preventDefault();
-  //   const element = event.currentTarget;
-  //   const dataset = element.dataset;
-  //   const actionToPerform = dataset.action;
-  //   const li = element.closest("li");
-  //   const type = li.dataset.type;
-  //   const index = li.dataset.index;
-  //   const level = li.dataset.level || 0;
-
-  //   console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
-
-
-  //   if (actionToPerform) {
-  //     let memorizationSlots = this.actor.getMemorizations(type);
-  //     switch (actionToPerform) {
-  //       case "create":
-  //         memorizationSlots.push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-  //         break;
-
-  //       case "clear":
-  //         memorizationSlots[index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
-  //         break;
-
-  //       case "remove":
-  //         memorizationSlots.splice(index, 1);
-  //         break;
-
-  //       case "toggle":
-  //         memorizationSlots[index].cast = !memorizationSlots[index].cast;
-  //         break;
-  //     }
-  //     // await this.actor.setFlag("osric", type, memorizationSlots);
-  //     await this.actor.setMemorizations(type, memorizationSlots);
-  //   }
-
-  // }
 
   /**
    * 
@@ -597,44 +528,44 @@ export class OSRICActorSheet extends ActorSheet {
     return action.onManage_action(this.actor, index, actionToPerform, actionGroup);
   }
 
-  /**
-   * 
-   * @param {*} event 
-   */
-  rollAttackFromItem(event) {
+  // /**
+  //  * 
+  //  * @param {*} event 
+  //  */
+  // rollAttackFromItem(event) {
 
-    console.log("actor-sheet.js", "rollAttackFromItem");
+  //   console.log("actor-sheet.js", "rollAttackFromItem");
 
-    console.log("actor-sheet.js", "rollAttackFromItem", { event });
-    console.log("actor-sheet.js", "rollAttackFromItem", this);
+  //   console.log("actor-sheet.js", "rollAttackFromItem", { event });
+  //   console.log("actor-sheet.js", "rollAttackFromItem", this);
 
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-    let sourceActor = this.actor;
-    let sourceItem = this.actor.getOwnedItem(dataset.id);
+  //   event.preventDefault();
+  //   const element = event.currentTarget;
+  //   const dataset = element.dataset;
+  //   let sourceActor = this.actor;
+  //   let sourceItem = this.actor.getOwnedItem(dataset.id);
 
-    return diceManager.rollAttack(sourceActor, sourceItem);
-  }
+  //   return diceManager.rollAttack(sourceActor, sourceItem);
+  // }
 
-  /**
-   * 
-   * @param {*} event 
-   */
-  rollDamageFromItem(event) {
+  // /**
+  //  * 
+  //  * @param {*} event 
+  //  */
+  // rollDamageFromItem(event) {
 
-    console.log("actor-sheet.js", "rollDamageFromItem");
+  //   console.log("actor-sheet.js", "rollDamageFromItem");
 
-    console.log("actor-sheet.js", "thisrollDamageFromItem", "this", this);
+  //   console.log("actor-sheet.js", "thisrollDamageFromItem", "this", this);
 
-    event.preventDefault();
-    let sourceActor = this.actor;
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-    let sourceItem = sourceActor.getOwnedItem(dataset.id);
+  //   event.preventDefault();
+  //   let sourceActor = this.actor;
+  //   const element = event.currentTarget;
+  //   const dataset = element.dataset;
+  //   let sourceItem = sourceActor.getOwnedItem(dataset.id);
 
-    return diceManager.rollDamage(sourceActor, sourceItem);
-  }
+  //   return diceManager.rollDamage(sourceActor, sourceItem);
+  // }
 
 
 }

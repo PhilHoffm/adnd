@@ -51,8 +51,9 @@
                 {{#if (lookup ../actor.data.spellInfo.memorization.arcane level)}}
                     {{#each (lookup ../actor.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
                         {{!-- {{log "===============DID IT====================" memslot}} --}}
-                        <li class="spell-memorization-slots memorization-slot item flexrow" data-id="{{memslot.id}}"
-                            data-level="{{memslot.level}}" data-index="{{slotindex}}" data-type='arcane'>
+                        <li class="spell-memorization-slots memorization-slot item flexrow"
+                            data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
+                            data-index="{{slotindex}}" data-type='arcane'>
                             <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
                                     height="24" />
                             </div>
@@ -120,8 +121,9 @@
                 {{#if (lookup ../actor.data.spellInfo.memorization.divine level)}}
                     {{#each (lookup ../actor.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
                         {{!-- {{log "===============DID IT====================" memslot}} --}}
-                        <li class="spell-memorization-slots memorization-slot item flexrow" data-id="{{memslot.id}}"
-                            data-level="{{memslot.level}}" data-index="{{slotindex}}" data-type='divine'>
+                        <li class="spell-memorization-slots memorization-slot item flexrow"
+                            data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
+                            data-index="{{slotindex}}" data-type='divine'>
                             <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
                                     height="24" />
                             </div>
