@@ -90,6 +90,7 @@
         "hitdice":"Hit Dice",
         "hpCalculation":"HP Calculation",
         "movement":"Movement",
+        "move":"Move",
         "numberAttacks": "# Attacks",
         "specialAttacks":"Special Attacks",
         "specialDefenses":"Special Defenses",

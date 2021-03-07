@@ -1,4 +1,4 @@
-import * as action from "../apps/action.js";
+import * as actionManager from "../apps/action.js";
 import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
 import * as utilitiesManager from "../utilities.js";
@@ -10,12 +10,12 @@ import * as utilitiesManager from "../utilities.js";
 export class OSRICItem extends Item {
 
   chatTemplate = {
-    "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
+    // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
     "skill": "systems/osric/templates/parts/chat/chatCard-skill.hbs",
     "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
     "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
-    "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
+    // "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
   }
 
   /**
@@ -138,7 +138,7 @@ export class OSRICItem extends Item {
     const slotLevel = bCastSpell ? closest.dataset.level : undefined;
 
     // action item or from actor
-    const sourceAction = (item ? action.getAction(item, actionId) : action.getAction(sourceActor, actionId));
+    const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
     console.log("item.js", "chatAction", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
@@ -216,9 +216,7 @@ export class OSRICItem extends Item {
 
   /**
    * 
-   * This runs a item in macro bar, looking for actions
-   * 
-   * //TODO needs to be sorted out to support memorized spells.
+   * This runs a item in macro bar, looking for actions, skill item or memslots
    * 
    * @param {*} actor 
    */
@@ -226,6 +224,7 @@ export class OSRICItem extends Item {
     if (type === 'skill') {
       diceManager.rollSkillCheck(actor, this);
     } else {
+      // weapon
       let data = {
         item: this,
         sourceActor: actor,
@@ -238,7 +237,7 @@ export class OSRICItem extends Item {
         data.slotType = macroData.type;
       }
 
-      console.log("actor-sheet.js", "runMacro", "item=================>", this);
+      // console.log("actor-sheet.js", "runMacro", "item=================>", this);
       this._chatRoll(data);
 
     }

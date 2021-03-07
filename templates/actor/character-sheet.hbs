@@ -112,19 +112,23 @@
           <caption>{{ localize "OSRIC.combatname" }}</caption>
           <tr>
             <th>
-              <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+              <label class="resource-label">{{ localize "OSRIC.armorclassabbr" }}</label>
               <label class="resource-numberfield" title="Normal">{{actor.armorClass.normal}}/</label>
               <label class="resource-numberfield" title="Shieldless">{{actor.armorClass.shieldless}}/</label>
               <label class="resource-numberfield" title="Rear">{{actor.armorClass.rear}}</label>
               {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
             </th>
             <th>
-              <label class="resource-label">{{ localize "OSRIC.hitpoints" }}</label>
+              <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
               <label class="resource-numberfield">{{data.attributes.hp.value}}</label>
             </th>
             <th>
               <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
               <label class="resource-numberfield">{{data.attributes.thaco.value}}</label>
+            </th>
+            <th>
+              <label class="resource-label">{{ localize "OSRIC.move" }}</label>
+              <label class="resource-numberfield">{{data.attributes.movement.value}}</label>
             </th>
           </tr>
         </table>

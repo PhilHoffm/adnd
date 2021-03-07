@@ -349,8 +349,8 @@
             "itemDescription"
          ],
          "features":{
-            "acDexFormula":"",
-            "hpConFormula":""
+            "acDexFormula":"@abilities.dex.defensive",
+            "hpConFormula":"@abilities.con.hp"
          },
          "proficiencies":{
             "weapon":{

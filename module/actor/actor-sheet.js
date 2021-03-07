@@ -173,30 +173,22 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.save-check').click(diceManager.rollSave.bind(this));
       html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
-      //TODO I disabled this for now, using chatCard attack/dmg
-      // html.find('.attack-roll').click(this.rollAttackFromItem.bind(this));
-      // html.find('.healthchange-roll').click(this.rollDamageFromItem.bind(this));
-
       // Roll handlers, click handlers, etc. would go here.
       html.find('.spellCard-roll').click(this._itemChatRoll.bind(this));
       html.find('.chatCard-roll').click(this._itemChatRoll.bind(this));
-
+      // direct action roll
       html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
-
-      //html.find('.rollable .skill').click(diceManager.rollSave.bind(this));
-      //html.find('.rollable .percentage').click(diceManager.rollSave.bind(this));
-      //html.find('.rollable').click(this._onRoll.bind(this));
 
       // Active Effect management
       html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.entity));
 
+      // memorization controls
       html.find('.memorization-controls').click(this.memorizationControl.bind(this));
-
-      // html.find('.memorization-slot').on("drop", this._onDropSpell.bind(this));
-
       html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
+      // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
+
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
@@ -265,7 +257,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async memorizationControl(event) {
 
-    console.log("actor-sheet.js", "memorizationControl", this);
+    // console.log("actor-sheet.js", "memorizationControl", this);
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -465,10 +457,10 @@ export class OSRICActorSheet extends ActorSheet {
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
     let data = undefined;
-    console.log("actor-sheet.js", "_itemChatRoll", "this", this);
-    console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
-    console.log("actor-sheet.js", "_itemChatRoll", "this.token", this.token);
-    console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
+    // console.log("actor-sheet.js", "_itemChatRoll", "this", this);
+    // console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
+    // console.log("actor-sheet.js", "_itemChatRoll", "this.token", this.token);
+    // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     const item = this.actor.getOwnedItem(itemID);
 
@@ -491,7 +483,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-sheet.js", "_itemChatRoll", "item=================>", item);
+    // console.log("actor-sheet.js", "_itemChatRoll", "item=================>", item);
     item._chatRoll(data);
   }
 
@@ -529,6 +521,13 @@ export class OSRICActorSheet extends ActorSheet {
     return actionManager.onManage_action(this.actor, index, actionToPerform, actionGroup);
   }
 
+  /**
+   * 
+   * Process a click on a skill to make a skill check
+   * 
+   * @param {*} event 
+   * @returns 
+   */
   _rollSkillCheck(event) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -540,44 +539,5 @@ export class OSRICActorSheet extends ActorSheet {
       return diceManager.rollSkillCheck(actor, sourceItem);
     }
   }
-  // /**
-  //  * 
-  //  * @param {*} event 
-  //  */
-  // rollAttackFromItem(event) {
-
-  //   console.log("actor-sheet.js", "rollAttackFromItem");
-
-  //   console.log("actor-sheet.js", "rollAttackFromItem", { event });
-  //   console.log("actor-sheet.js", "rollAttackFromItem", this);
-
-  //   event.preventDefault();
-  //   const element = event.currentTarget;
-  //   const dataset = element.dataset;
-  //   let sourceActor = this.actor;
-  //   let sourceItem = this.actor.getOwnedItem(dataset.id);
-
-  //   return diceManager.rollAttack(sourceActor, sourceItem);
-  // }
-
-  // /**
-  //  * 
-  //  * @param {*} event 
-  //  */
-  // rollDamageFromItem(event) {
-
-  //   console.log("actor-sheet.js", "rollDamageFromItem");
-
-  //   console.log("actor-sheet.js", "thisrollDamageFromItem", "this", this);
-
-  //   event.preventDefault();
-  //   let sourceActor = this.actor;
-  //   const element = event.currentTarget;
-  //   const dataset = element.dataset;
-  //   let sourceItem = sourceActor.getOwnedItem(dataset.id);
-
-  //   return diceManager.rollDamage(sourceActor, sourceItem);
-  // }
-
 
 }

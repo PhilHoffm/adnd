@@ -929,8 +929,16 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
     return roll;
 }
 
+/**
+ * 
+ * Roll a skill check for actor using skillItem (item)
+ * 
+ * @param {*} actor  The actor to perform the check
+ * @param {*} skillItem  The skill item object
+ * @returns 
+ */
 export function rollSkillCheck(actor, skillItem) {
-    console.log("dice.js", "rollSkillCheck", { actor, skillItem });
+    // console.log("dice.js", "rollSkillCheck", { actor, skillItem });
     const data = actor.data.data;
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
@@ -961,7 +969,7 @@ export function rollSkillCheck(actor, skillItem) {
     } else {
         target += mod + modForumula;
     }
-    console.log("dice.js", "rollSkillCheck", { target, mod, ascending, modForumula, targetType });
+    // console.log("dice.js", "rollSkillCheck", { target, mod, ascending, modForumula, targetType });
 
     const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
     return osricRoll(actor, data, label, formula, target, ascending);
