@@ -6,6 +6,35 @@
             <h4 align="center">Class</h4>
         </li>
     </ul>
+
+    <ol class="class-list">
+        <li class="item flexrow class-header">
+            <div class="class-image"></div>
+            <div class="class-name">Name</div>
+            <div class="class-controls">
+                <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
+                    Add</a>
+            </div>
+        </li>
+        {{#each actor.classes as |item id|}}
+            <li class="class item flexrow" data-id="{{item._id}}">
+                <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                <h4 class="class-name">{{item.name}}</h4>
+                <div class="class-advancement-level">XLVL</div>
+                <div class="class-level-exp">XP/NXP</div>
+                <div class="class-controls">
+                    <a class="class-control class-addlevel" data-action="addlevel" title="Add level"><i
+                            class="fas fa-plus"></i></a>
+                    <a class="class-control class-removelevel" data-action="removelevel" title="Remove level"><i
+                            class="fas fa-minus"></i></a>
+                    <a class="item-control item-edit" title="Edit class"><i class="fas fa-edit"></i></a>
+                    <a class="item-control item-delete" title="Delete class"><i class="fas fa-trash"></i></a>
+                </div>
+            </li>
+        {{/each}}
+    </ol>
+
+    <br>
     {{#if (eq entity.type 'character')}}
         <ul class="classlist-header">
             <li class="class-header flexrow">

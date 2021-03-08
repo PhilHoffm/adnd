@@ -348,9 +348,11 @@
          "templates":[
             "itemDescription"
          ],
+         "advancement": [],
          "features":{
             "acDexFormula":"@abilities.dex.defensive",
-            "hpConFormula":"@abilities.con.hp"
+            "hpConFormula":"@abilities.con.hp",
+            "lastHitDice":9
          },
          "proficiencies":{
             "weapon":{
@@ -367,8 +369,7 @@
          ],
          "skills":[
             
-         ],
-         "lastHitDice":9
+         ]
       },
       "armor":{
          "templates":[

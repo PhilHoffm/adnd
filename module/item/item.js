@@ -23,15 +23,28 @@ export class OSRICItem extends Item {
    */
   prepareData() {
     super.prepareData();
-    console.log("item.js", "prepareData");
+    console.log("item.js", "prepareData this", this);
     // Get the Item's data
     // const itemData = this.data;
     // const actorData = this.actor ? this.actor.data : {};
     const data = this.data;
 
     data.config = CONFIG.OSRIC;
+
+    if (this.type === 'class' && this.isOwned) {
+      this._prepareClassData(data);
+    }
   }
 
+  _prepareClassData(data) {
+    console.log("item.js", "_prepareClassData data", data);
+    let history = {};
+
+    data.data.advancement.forEach((lvl) => {
+      console.log("item.js", "_prepareClassData lvl", lvl);
+    });
+
+  }
   /**
    * Send data from chat click roll to a chatCard template
    * 

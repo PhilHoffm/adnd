@@ -189,6 +189,9 @@ export class OSRICActorSheet extends ActorSheet {
       // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
 
+      // management of class options
+      html.find('.class-controls').click(this._classControl.bind(this));
+
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
@@ -539,5 +542,93 @@ export class OSRICActorSheet extends ActorSheet {
       return diceManager.rollSkillCheck(actor, sourceItem);
     }
   }
+
+  /**
+   * 
+   * controls to manage class on an actor-sheet
+   * 
+   * @param {*} event 
+   */
+  async _classControl(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const actionToPerform = event.target.parentNode.dataset.action;
+    const itemId = element.closest("li")?.dataset.id || undefined;
+    const actor = this.actor;
+
+    // const itemId = element.closest("li")?.dataset.id || undefined;
+    const sourceItem = this.actor.getOwnedItem(itemId);
+    console.log("actor-sheet.js", "_classControl", { event, element, actionToPerform, itemId, actor, sourceItem });
+
+    switch (actionToPerform) {
+
+      case "addlevel":
+        this._addLevel(sourceItem);
+        break;
+
+      case "removelevel":
+        this._removeLevel(sourceItem);
+        break;
+
+    }
+  }
+
+  async _addLevel(sourceItem) {
+    console.log("actor-sheet.js", "_addLevel", sourceItem);
+    const actor = this.actor;
+    const advancementAdd = Object.values(duplicate(sourceItem.data.data.advancement));
+    const attributesAdd = duplicate(actor.data.data.attributes);
+    const addHP = (Math.floor(Math.random() * Math.floor(8)) + 1);
+    advancementAdd.push({
+      "level": advancementAdd.length + 1,
+      "hp": addHP
+    });
+    attributesAdd.hp.max += addHP;
+    attributesAdd.hp.value = attributesAdd.hp.max;
+    await sourceItem.update({ "data.advancement": advancementAdd });
+    await actor.update({ "data.attributes": attributesAdd });
+  }
+
+  async _removeLevel(sourceItem) {
+    console.log("actor-sheet.js", "_removeLevel", sourceItem);
+    const actor = this.actor;
+    const advancementRemove = Object.values(duplicate(sourceItem.data.data.advancement));
+    if (advancementRemove.length) {
+      const previousHP = advancementRemove[advancementRemove.length - 1].hp;
+      //TODO reconfigure saves for current level (checking for other classes)
+      //TODO reconfigure THACO for current level (checking for other classes)
+      //TODO reconfigure PROFS for current level (checking for other classes)
+      //TODO reconfigure SKILLS for current level (checking for other classes)
+      //TODO reconfigure ACTIONS for current level (checking for other classes)
+      const attributesRemove = duplicate(actor.data.data.attributes);
+      attributesRemove.hp.max -= previousHP;
+      if (attributesRemove.hp.value > attributesRemove.hp.max) {
+        attributesRemove.hp.value = attributesRemove.hp.max;
+      }
+      console.log("actor-sheet.js", "_removeLevel previousHP", previousHP);
+      advancementRemove.pop();
+      await sourceItem.update({ "data.advancement": advancementRemove });
+      await actor.update({ "data.attributes": attributesRemove });
+    }
+  }
+
+  //TODO ...
+  _reconfigureSaves(dataBundle) {
+    const actor = this.actor;
+  }
+  _reconfigureActions(dataBundle) {
+    const actor = this.actor;
+  }
+  _reconfigureAbilities(dataBundle) {
+    const actor = this.actor;
+  }
+  _reconfigureAttributes(dataBundle) {
+    const actor = this.actor;
+  }
+  _reconfigureSpellInfo(dataBundle) {
+    const actor = this.actor;
+  }
+
+
 
 }

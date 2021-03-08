@@ -6,8 +6,9 @@
         </div>
     </header>
 
-    {{!-- {{log "THIS" this}}
-    {{log "ITEM" item}} --}}
+    {{log "class-sheet.hbs THIS" this}}
+    {{log "class-sheet.hbs ITEM" item}}
+    {{log "class-sheet.hbs DATA" data}}
 
     <ul class="class-ranks-header">
         <li class="class-rank-header">
@@ -59,15 +60,13 @@
     <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-features-dex">
-                <input name="data.proficiencies.features.acDexFormula" type="text"
-                    value="{{data.proficiencies.features.acDexFormula}}" />
+                <input name="data.features.acDexFormula" type="text" value="{{data.features.acDexFormula}}" />
             </div>
             <div class="class-features-con">
-                <input name="data.proficiencies.features.hpConFormula" type="text"
-                    value="{{data.proficiencies.features.hpConFormula}}" />
+                <input name="data.features.hpConFormula" type="text" value="{{data.features.hpConFormula}}" />
             </div>
             <div class="class-features-lasthd">
-                <input name="data.proficiencies.lastHitDice" type="text" value="{{data.proficiencies.lastHitDice}}"
+                <input name="data.features.lastHitDice" type="text" value="{{data.features.lastHitDice}}"
                     data-dtype="Number" />
             </div>
         </li>

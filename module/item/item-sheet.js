@@ -41,8 +41,8 @@ export class OSRICItemSheet extends ItemSheet {
     // Prepare Active Effects
     data.effects = prepareActiveEffectCategories(this.entity.effects);
 
-    console.log("item.js", "prepareData", "this", this);
-    console.log("item.js", "prepareData", "data", data);
+    console.log("item-sheet.js", "prepareData", "this", this);
+    console.log("item-sheet.js", "prepareData", "data", data);
 
     action.buildActionGroups(this.entity, data.data.actionList = {});
 
