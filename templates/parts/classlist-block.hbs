@@ -17,11 +17,12 @@
             </div>
         </li>
         {{#each actor.classes as |item id|}}
+            {{log "classlist-block.hbs item----------->" item}}
             <li class="class item flexrow" data-id="{{item._id}}">
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                 <h4 class="class-name">{{item.name}}</h4>
-                <div class="class-advancement-level">XLVL</div>
-                <div class="class-level-exp">XP/NXP</div>
+                <div class="class-advancement-level">Level {{item.classDetails.level}}</div>
+                <div class="class-level-exp">Next {{item.classDetails.neededxp}}</div>
                 <div class="class-controls">
                     <a class="class-control class-addlevel" data-action="addlevel" title="Add level"><i
                             class="fas fa-plus"></i></a>

@@ -1,4 +1,4 @@
-import { OSRIC } from '../config.js';
+// import { OSRIC } from '../config.js';
 import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
@@ -62,8 +62,32 @@ export class OSRICActorSheet extends ActorSheet {
 
     this._prepareMemorizationSlotData(data);
 
+    // prep dynamic data for class details
+    this._prepareClassData(data);
+
     return data;
   }
+
+  /**
+   * Set dynamic data for level/xp/xpneeded for display
+   * 
+   * @param {*} data 
+   */
+  _prepareClassData(data) {
+    console.log("item.js", "_prepareClassData data", data);
+    data.actor.classes.forEach((classEntry) => {
+      classEntry.data.advancement.forEach((entry, index) => {
+        classEntry.classDetails = {
+          "level": entry.level,
+          "xp": classEntry.xp || 0,
+          "neededxp": classEntry.data.ranks[index + 1]?.xp || 0
+        }
+        console.log("item.js", "_prepareClassData classEntry", classEntry);
+      });
+    });
+
+  }
+
 
   /**
    * 
@@ -557,78 +581,165 @@ export class OSRICActorSheet extends ActorSheet {
     const actor = this.actor;
 
     // const itemId = element.closest("li")?.dataset.id || undefined;
-    const sourceItem = this.actor.getOwnedItem(itemId);
-    console.log("actor-sheet.js", "_classControl", { event, element, actionToPerform, itemId, actor, sourceItem });
+    const sourceClass = this.actor.getOwnedItem(itemId);
+    console.log("actor-sheet.js", "_classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
     switch (actionToPerform) {
 
       case "addlevel":
-        this._addLevel(sourceItem);
+        this._addLevel(sourceClass);
         break;
 
       case "removelevel":
-        this._removeLevel(sourceItem);
+        this._removeLevel(sourceClass);
         break;
 
     }
   }
 
-  async _addLevel(sourceItem) {
-    console.log("actor-sheet.js", "_addLevel", sourceItem);
-    const actor = this.actor;
-    const advancementAdd = Object.values(duplicate(sourceItem.data.data.advancement));
-    const attributesAdd = duplicate(actor.data.data.attributes);
-    const addHP = (Math.floor(Math.random() * Math.floor(8)) + 1);
-    advancementAdd.push({
-      "level": advancementAdd.length + 1,
-      "hp": addHP
-    });
-    attributesAdd.hp.max += addHP;
-    attributesAdd.hp.value = attributesAdd.hp.max;
-    await sourceItem.update({ "data.advancement": advancementAdd });
-    await actor.update({ "data.attributes": attributesAdd });
+  async _addLevel(sourceClass) {
+    console.log("actor-sheet.js", "_addLevel", sourceClass);
+    this._updateForClass(sourceClass, true);
   }
 
-  async _removeLevel(sourceItem) {
-    console.log("actor-sheet.js", "_removeLevel", sourceItem);
-    const actor = this.actor;
-    const advancementRemove = Object.values(duplicate(sourceItem.data.data.advancement));
-    if (advancementRemove.length) {
-      const previousHP = advancementRemove[advancementRemove.length - 1].hp;
-      //TODO reconfigure saves for current level (checking for other classes)
-      //TODO reconfigure THACO for current level (checking for other classes)
-      //TODO reconfigure PROFS for current level (checking for other classes)
-      //TODO reconfigure SKILLS for current level (checking for other classes)
-      //TODO reconfigure ACTIONS for current level (checking for other classes)
-      const attributesRemove = duplicate(actor.data.data.attributes);
-      attributesRemove.hp.max -= previousHP;
-      if (attributesRemove.hp.value > attributesRemove.hp.max) {
-        attributesRemove.hp.value = attributesRemove.hp.max;
+  async _removeLevel(sourceClass) {
+    console.log("actor-sheet.js", "_removeLevel", sourceClass);
+    this._updateForClass(sourceClass, false);
+  }
+
+  async _updateForClass(sourceClass, levelup) {
+    console.log("actor-sheet.js", "_updateForClass", sourceClass, levelup);
+
+    // the actors data
+    let dataBundle = duplicate(this.actor.data.data);
+    // the advancement records from all level ups
+    let advancementBundle = Object.values(duplicate(sourceClass.data.data.advancement));
+    // the record we store on the class item to track what happened in this level
+    let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
+
+    const maxLevel = Object.values(sourceClass.data.data.ranks).length;
+    const currentLevel = advancementBundle.length;
+
+    if (levelup && (currentLevel >= maxLevel)) {
+      ui.notifications.warn(`Already highest level in "${sourceClass.name}".`);
+    } else if (!levelup && currentLevel <= 1) {
+      ui.notifications.warn(`Already lowest level in "${sourceClass.name}".`);
+    } else {
+      dataBundle, advancementBundle, advancement =
+        this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
+
+      // set level to the new level or previous level depending on levelup
+      const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
+      const levelIndex = level - 1;
+
+      dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
+      dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
+      dataBundle = this._reconfigureAttributes(sourceClass, dataBundle, levelIndex);
+      dataBundle = this._reconfigureSaves(sourceClass, dataBundle, levelIndex);
+      dataBundle = this._reconfigureSpellInfo(sourceClass, dataBundle, levelIndex);
+
+      // pop last entry in advancement records if removing level
+      if (!levelup) {
+        advancementBundle.pop();
+      } else {
+        advancementBundle.push(advancement);
       }
-      console.log("actor-sheet.js", "_removeLevel previousHP", previousHP);
-      advancementRemove.pop();
-      await sourceItem.update({ "data.advancement": advancementRemove });
-      await actor.update({ "data.attributes": attributesRemove });
+
+      console.log("actor-sheet.js", "_updateForClass dataBundle", dataBundle);
+      console.log("actor-sheet.js", "_updateForClass advancementBundle", advancementBundle);
+      console.log("actor-sheet.js", "_updateForClass advancement", advancement);
+
+      await sourceClass.update({ "data.advancement": advancementBundle });
+      await this.actor.update({ "data": dataBundle });
     }
   }
 
   //TODO ...
-  _reconfigureSaves(dataBundle) {
-    const actor = this.actor;
+  _reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup) {
+    if (levelup) {
+      //TODO get actual HD formula/etc
+      const addHP = (Math.floor(Math.random() * Math.floor(8)) + 1);
+      dataBundle.attributes.hp.max += addHP;
+      dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+      // update item advancement records
+      advancement.level = advancementBundle.length + 1;
+      advancement.hp = addHP;
+    } else {
+      if (advancementBundle.length) {
+        const previousHP = advancementBundle[advancementBundle.length - 1].hp;
+        dataBundle.attributes.hp.max -= previousHP;
+        if (dataBundle.attributes.hp.value > dataBundle.attributes.hp.max) {
+          dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+        }
+      }
+    }
+    return dataBundle, advancementBundle, advancement;
   }
-  _reconfigureActions(dataBundle) {
+  _reconfigureSaves(sourceClass, dataBundle, levelIndex) {
     const actor = this.actor;
-  }
-  _reconfigureAbilities(dataBundle) {
-    const actor = this.actor;
-  }
-  _reconfigureAttributes(dataBundle) {
-    const actor = this.actor;
-  }
-  _reconfigureSpellInfo(dataBundle) {
-    const actor = this.actor;
-  }
+    let saves = {
+      "ppd": {
+        "value": 20
+      },
+      "rsw": {
+        "value": 20
+      },
+      "pp": {
+        "value": 20
+      },
+      "breath": {
+        "value": 20
+      },
+      "spell": {
+        "value": 20
+      }
+    };
 
+    // check all active classes for save values for this level
+    actor.data.classes.forEach((classEntry) => {
+      console.log("", "_reconfigureSaves classEntry", classEntry);
+      // saves.forEach((saveType, key) => {
+      for (let [key, saveType] of Object.entries(saves)) {
+        console.log("", "_reconfigureSaves saveType", saveType, key);
+        const currentRanks = Object.values(classEntry.data.ranks);
+        if (levelIndex <= currentRanks.length - 1) {
+          const classSaveValue = currentRanks[levelIndex][key];
+          console.log("", "_reconfigureSaves classSaveValue", classSaveValue);
+          if (saveType.value > classSaveValue) {
+            saves[key].value = classSaveValue;
+          }
+        }
+
+      };
+    });
+
+    console.log("", "_reconfigureSaves saves", saves);
+
+    // set new save values on character
+    // dataBundle.saves.forEach((entry, key) => {
+    for (let [key, cSaveType] of Object.entries(dataBundle.saves)) {
+      console.log("", "_reconfigureSaves cSaveType", cSaveType, key);
+      dataBundle.saves[key].value = saves[key].value;
+    };
+
+    return dataBundle;
+  }
+  _reconfigureActions(sourceClass, dataBundle, levelIndex) {
+    const actor = this.actor;
+    return dataBundle;
+  }
+  _reconfigureAbilities(sourceClass, dataBundle, levelIndex) {
+    const actor = this.actor;
+    return dataBundle;
+  }
+  _reconfigureAttributes(sourceClass, dataBundle, levelIndex) {
+    const actor = this.actor;
+    return dataBundle;
+  }
+  _reconfigureSpellInfo(sourceClass, dataBundle, levelIndex) {
+    const actor = this.actor;
+    return dataBundle;
+  }
 
 
 }

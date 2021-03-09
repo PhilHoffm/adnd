@@ -348,6 +348,7 @@
          "templates":[
             "itemDescription"
          ],
+         "active": true,
          "advancement": [],
          "features":{
             "acDexFormula":"@abilities.dex.defensive",

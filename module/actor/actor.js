@@ -19,7 +19,7 @@ export class OSRICActor extends Actor {
 
     const actorData = this.data;
     const data = actorData.data;
-    data.config = CONFIG.OSRIC;
+    data.config = OSRIC;
     const flags = actorData.flags;
 
 
@@ -409,6 +409,8 @@ export class OSRICActor extends Actor {
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
+    data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.active });
+    data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.active });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
   }
