@@ -310,7 +310,7 @@
          "thaco":20,
          "turnLevel":0,
          "xp":0,
-         "hdFormula":"1d6",
+         "hdformula":"1d6",
          "baseMove":null,
          "baseAC":null,
          "title":"",

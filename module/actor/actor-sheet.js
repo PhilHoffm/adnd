@@ -599,16 +599,16 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _addLevel(sourceClass) {
     console.log("actor-sheet.js", "_addLevel", sourceClass);
-    this._updateForClass(sourceClass, true);
+    this._updateForLevelChange(sourceClass, true);
   }
 
   async _removeLevel(sourceClass) {
     console.log("actor-sheet.js", "_removeLevel", sourceClass);
-    this._updateForClass(sourceClass, false);
+    this._updateForLevelChange(sourceClass, false);
   }
 
-  async _updateForClass(sourceClass, levelup) {
-    console.log("actor-sheet.js", "_updateForClass", sourceClass, levelup);
+  async _updateForLevelChange(sourceClass, levelup) {
+    console.log("actor-sheet.js", "_updateForLevelChange", sourceClass, levelup);
 
     // the actors data
     let dataBundle = duplicate(this.actor.data.data);
@@ -630,13 +630,11 @@ export class OSRICActorSheet extends ActorSheet {
 
       // set level to the new level or previous level depending on levelup
       const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
+
       const levelIndex = level - 1;
 
-      dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
-      dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
-      dataBundle = this._reconfigureAttributes(sourceClass, dataBundle, levelIndex);
-      dataBundle = this._reconfigureSaves(sourceClass, dataBundle, levelIndex);
-      dataBundle = this._reconfigureSpellInfo(sourceClass, dataBundle, levelIndex);
+      // update for classes data
+      await this._updateFromClasses(levelIndex, sourceClass, dataBundle);
 
       // pop last entry in advancement records if removing level
       if (!levelup) {
@@ -645,24 +643,56 @@ export class OSRICActorSheet extends ActorSheet {
         advancementBundle.push(advancement);
       }
 
-      console.log("actor-sheet.js", "_updateForClass dataBundle", dataBundle);
-      console.log("actor-sheet.js", "_updateForClass advancementBundle", advancementBundle);
-      console.log("actor-sheet.js", "_updateForClass advancement", advancement);
-
+      console.log("actor-sheet.js", "_updateForLevelChange advancementBundle", advancementBundle);
+      console.log("actor-sheet.js", "_updateForLevelChange advancement", advancement);
       await sourceClass.update({ "data.advancement": advancementBundle });
-      await this.actor.update({ "data": dataBundle });
     }
   }
 
-  //TODO ...
+  /**
+   * 
+   * Update various features/attributes for class/level change
+   * 
+   * @param {*} levelIndex 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   */
+  async _updateFromClasses(levelIndex, sourceClass, dataBundle) {
+
+    dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
+    dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
+    dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
+    dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
+    dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
+
+    console.log("actor-sheet.js", "_updateFromClasses dataBundle", dataBundle);
+    await this.actor.update({ "data": dataBundle });
+  }
+
+  /**
+   * 
+   * Reconfigure health for level change
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @param {*} advancementBundle 
+   * @param {*} advancement 
+   * @param {*} levelup 
+   * @returns 
+   */
   _reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup) {
+    const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
-      //TODO get actual HD formula/etc
-      const addHP = (Math.floor(Math.random() * Math.floor(8)) + 1);
+      advancement.level = advancementBundle.length + 1;
+      const levelIndex = advancement.level - 1;
+      const hpFormula = currentRanks[levelIndex].hdformula;
+
+      //TODO sort out multi-classing HP
+
+      let addHP = new Roll(String(hpFormula), this.actor.data.data).roll().total;
       dataBundle.attributes.hp.max += addHP;
       dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
       // update item advancement records
-      advancement.level = advancementBundle.length + 1;
       advancement.hp = addHP;
     } else {
       if (advancementBundle.length) {
@@ -675,7 +705,16 @@ export class OSRICActorSheet extends ActorSheet {
     }
     return dataBundle, advancementBundle, advancement;
   }
-  _reconfigureSaves(sourceClass, dataBundle, levelIndex) {
+
+  /**
+   * 
+   * Reconfigure saves for class add/level changes
+   * 
+   * @param {*} dataBundle actor.data.data
+   * @param {*} levelIndex the index of the level to configure for (level-1)
+   * @returns 
+   */
+  _reconfigureSaves(dataBundle, levelIndex) {
     const actor = this.actor;
     let saves = {
       "ppd": {
@@ -698,7 +737,6 @@ export class OSRICActorSheet extends ActorSheet {
     // check all active classes for save values for this level
     actor.data.classes.forEach((classEntry) => {
       console.log("", "_reconfigureSaves classEntry", classEntry);
-      // saves.forEach((saveType, key) => {
       for (let [key, saveType] of Object.entries(saves)) {
         console.log("", "_reconfigureSaves saveType", saveType, key);
         const currentRanks = Object.values(classEntry.data.ranks);
@@ -709,14 +747,12 @@ export class OSRICActorSheet extends ActorSheet {
             saves[key].value = classSaveValue;
           }
         }
-
       };
     });
 
     console.log("", "_reconfigureSaves saves", saves);
 
     // set new save values on character
-    // dataBundle.saves.forEach((entry, key) => {
     for (let [key, cSaveType] of Object.entries(dataBundle.saves)) {
       console.log("", "_reconfigureSaves cSaveType", cSaveType, key);
       dataBundle.saves[key].value = saves[key].value;
@@ -724,20 +760,94 @@ export class OSRICActorSheet extends ActorSheet {
 
     return dataBundle;
   }
+
+  //TODO _reconfigureActions
   _reconfigureActions(sourceClass, dataBundle, levelIndex) {
     const actor = this.actor;
     return dataBundle;
   }
+
+  //TODO _reconfigureAbilities
   _reconfigureAbilities(sourceClass, dataBundle, levelIndex) {
     const actor = this.actor;
     return dataBundle;
   }
-  _reconfigureAttributes(sourceClass, dataBundle, levelIndex) {
+
+  /**
+   * 
+   * Reconfigure attributes for class/level change
+   * 
+   * @param {*} dataBundle 
+   * @param {*} levelIndex 
+   * @returns 
+   */
+  _reconfigureAttributes(dataBundle, levelIndex) {
     const actor = this.actor;
+    let ac = 10;
+    let move = 12;
+    let thaco = 20;
+
+    actor.data.classes.forEach((classEntry) => {
+      const currentRanks = Object.values(classEntry.data.ranks);
+      if (levelIndex <= currentRanks.length - 1) {
+        if (currentRanks[levelIndex].baseAC < ac) ac = currentRanks[levelIndex].baseAC;
+        if (currentRanks[levelIndex].thaco < thaco) thaco = currentRanks[levelIndex].thaco;
+        if (currentRanks[levelIndex].baseMove > move) move = currentRanks[levelIndex].baseMove;
+      }
+    });
+
+    dataBundle.attributes.ac.value = ac;
+    dataBundle.attributes.thaco.value = thaco;
+    dataBundle.attributes.movement.value = move;
+
     return dataBundle;
   }
-  _reconfigureSpellInfo(sourceClass, dataBundle, levelIndex) {
-    const actor = this.actor;
+
+  /**
+   * Recalculate all spell slots and cast level
+   * 
+   * @param {*} dataBundle actor.data.data
+   * @param {*} levelIndex the index of the level to configure for (level-1)
+   * @returns 
+   */
+  _reconfigureSpellInfo(dataBundle, levelIndex) {
+    console.log("", "_reconfigureSpellInfo", dataBundle, levelIndex);
+
+    // set spell cast level to 0
+    dataBundle.spellInfo.level.arcane.value = 0;
+    dataBundle.spellInfo.level.divine.value = 0;
+    // iterate over each level of spell reset to 0
+    Object.values(dataBundle.spellInfo.divine.value).forEach((value, spellLevel) => {
+      dataBundle.spellInfo.divine.value[spellLevel] = 0;
+    });
+    Object.values(dataBundle.spellInfo.arcane.value).forEach((value, spellLevel) => {
+      dataBundle.spellInfo.arcane.value[spellLevel] = 0;
+    });
+
+    // go through each class and add in spell slots for levelIndex
+    this.actor.data.classes.forEach((classEntry) => {
+      const currentRanks = Object.values(classEntry.data.ranks);
+      if (levelIndex <= currentRanks.length - 1) {
+
+        // set "effective cast level"
+        if (dataBundle.spellInfo.level.arcane.value < currentRanks[levelIndex].arcaneLevel) {
+          dataBundle.spellInfo.level.arcane.value = currentRanks[levelIndex].arcaneLevel;
+        }
+
+        if (dataBundle.spellInfo.level.divine.value < currentRanks[levelIndex].divineLevel) {
+          dataBundle.spellInfo.level.divine.value = currentRanks[levelIndex].divineLevel;
+        }
+
+        // iterate over each level of spell and add slots in total
+        Object.values(dataBundle.spellInfo.divine.value).forEach((value, spellLevel) => {
+          dataBundle.spellInfo.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
+        });
+        Object.values(dataBundle.spellInfo.arcane.value).forEach((value, spellLevel) => {
+          dataBundle.spellInfo.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
+        });
+      }
+    });
+
     return dataBundle;
   }
 
