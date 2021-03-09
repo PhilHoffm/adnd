@@ -74,18 +74,22 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareClassData(data) {
-    console.log("item.js", "_prepareClassData data", data);
+    let className = "";
+    let levelName = "";
     data.actor.classes.forEach((classEntry) => {
+      className += (className.length ? `/${classEntry.name}` : classEntry.name);
+      const maxLevel = classEntry.data.advancement[classEntry.data.advancement.length - 1].level;
+      levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
       classEntry.data.advancement.forEach((entry, index) => {
         classEntry.classDetails = {
           "level": entry.level,
           "xp": classEntry.xp || 0,
           "neededxp": classEntry.data.ranks[index + 1]?.xp || 0
         }
-        console.log("item.js", "_prepareClassData classEntry", classEntry);
       });
     });
 
+    data.data.classname = `${className} ${levelName}`;
   }
 
 
