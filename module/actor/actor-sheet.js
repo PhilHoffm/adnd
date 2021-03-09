@@ -78,7 +78,7 @@ export class OSRICActorSheet extends ActorSheet {
     let levelName = "";
     data.actor.classes.forEach((classEntry) => {
       className += (className.length ? `/${classEntry.name}` : classEntry.name);
-      const maxLevel = classEntry.data.advancement[classEntry.data.advancement.length - 1].level;
+      const maxLevel = classEntry.data.advancement.length ? classEntry.data.advancement[classEntry.data.advancement.length - 1].level : 0;
       levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
       classEntry.data.advancement.forEach((entry, index) => {
         classEntry.classDetails = {
@@ -695,8 +695,6 @@ export class OSRICActorSheet extends ActorSheet {
     const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
       advancement.level = advancementBundle.length + 1;
-      const levelIndex = advancement.level - 1;
-      const hpFormula = currentRanks[levelIndex].hdformula;
       const activeClassCount = Object.values(this.actor.data.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.data.deactiveClasses).length;
 
@@ -707,9 +705,20 @@ export class OSRICActorSheet extends ActorSheet {
         this._reconfigureMulticlassHealth(sourceClass, dataBundle);
       }
 
-      let addHP = new Roll(String(hpFormula), this.actor.data.data).roll().total;
+      const levelIndex = advancement.level - 1;
+      const hpFormula = currentRanks[levelIndex].hdformula;
+      const roll = new Roll(String(hpFormula), this.actor.data.data).roll();
+      let speaker = ChatMessage.getSpeaker({ actor: this.actor });
+      // if (game.dice3d) {
+      //   game.dice3d.showForRoll(roll, game.user);
+      // }
+      let addHP = roll.total;
       addHP = Math.ceil(addHP / activeClassCount);
       console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
+
+      const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
+      roll.toMessage({ speaker: speaker, flavor: label }, {});
+
       dataBundle.attributes.hp.max += addHP;
       dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
       // update item advancement records
