@@ -611,8 +611,8 @@ export class OSRICActorSheet extends ActorSheet {
     this._updateForLevelChange(sourceClass, false);
   }
 
-  async _updateForLevelChange(sourceClass, levelup) {
-    console.log("actor-sheet.js", "_updateForLevelChange", sourceClass, levelup);
+  async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
+    console.log("actor-sheet.js", "_updateForLevelChange", duplicate(sourceClass), levelup);
 
     // the actors data
     let dataBundle = duplicate(this.actor.data.data);
@@ -631,7 +631,7 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       // dataBundle, advancementBundle, advancement =
       //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
-      this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
+      this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop);
 
       // set level to the new level or previous level depending on levelup
       const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
@@ -691,14 +691,17 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelup 
    * @returns 
    */
-  async _configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup) {
+  async _configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop) {
     const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
       advancement.level = advancementBundle.length + 1;
-      const activeClassCount = Object.values(this.actor.data.activeClasses).length;
+      let activeClassCount = Object.values(this.actor.data.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.data.deactiveClasses).length;
 
       console.log("actor-sheet.js", "_configureHealth", activeClassCount, deactiveClassCount);
+
+      // if we're processing a class add from a new drag/dropped, we add 1 to the list.
+      activeClassCount += processingDrop ? 1 : 0;
 
       // if 1st level and more than 1 active class, we must recalculate hit points for multiclassing
       if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
@@ -712,8 +715,7 @@ export class OSRICActorSheet extends ActorSheet {
       // if (game.dice3d) {
       //   game.dice3d.showForRoll(roll, game.user);
       // }
-      let addHP = roll.total;
-      addHP = Math.ceil(addHP / activeClassCount);
+      const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
       console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
 
       const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
@@ -749,7 +751,8 @@ export class OSRICActorSheet extends ActorSheet {
         const otherClassSource = this.actor.getOwnedItem(classEntry._id);
         let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
         // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
-        let addHP = Math.ceil(thisAdvancementBundle[0].hp / activeClassCount);
+        const previousHP = thisAdvancementBundle[0].hp || 1;
+        let addHP = Math.ceil(previousHP / activeClassCount);
         console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP);
         dataBundle.attributes.hp.max += addHP;
         dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;

@@ -27,7 +27,7 @@ Hooks.once('init', async function () {
   console.log("OSRIC: game.system.template", game.system.template);
 
   // DEBUG hooks
-  // CONFIG.debug.hooks = true;
+  CONFIG.debug.hooks = true;
 
   game.osric = {
     // Variable we use to make sure we don't run the same request if we have multiple GMs.
@@ -369,6 +369,20 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
   // actor.update({ "data.spellInfo": slotBundle });
 
   // console.log("osric.js", "Hook: updateActiveEffect __END");
+});
+
+Hooks.on("createOwnedItem", (actor, newItem, dataBundle, sourceItemId) => {
+  console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, dataBundle, sourceItemId });
+
+  // Class item initiatites a level up to 1 process
+  if (newItem.type === 'class') {
+    if (actor.sheet) {
+      console.log("osric.js", "Hook: createOwnedItem actor.sheet", actor.sheet);
+      const sourceClassItem = actor.getOwnedItem(newItem._id);
+      actor.sheet._updateForLevelChange(sourceClassItem, true, true);
+    }
+  }
+
 });
 
 // /* -------------------------------------------- */
