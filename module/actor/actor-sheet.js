@@ -625,8 +625,9 @@ export class OSRICActorSheet extends ActorSheet {
     } else if (!levelup && currentLevel <= 1) {
       ui.notifications.warn(`Already lowest level in "${sourceClass.name}".`);
     } else {
-      dataBundle, advancementBundle, advancement =
-        this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
+      // dataBundle, advancementBundle, advancement =
+      //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
+      this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
 
       // set level to the new level or previous level depending on levelup
       const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
@@ -659,11 +660,17 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _updateFromClasses(levelIndex, sourceClass, dataBundle) {
 
-    dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
-    dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
-    dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
-    dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
-    dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
+    // dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
+    // dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
+    // dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
+    // dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
+    // dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
+
+    this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
+    this._reconfigureActions(sourceClass, dataBundle, levelIndex);
+    this._reconfigureAttributes(dataBundle, levelIndex);
+    this._reconfigureSaves(dataBundle, levelIndex);
+    this._reconfigureSpellInfo(dataBundle, levelIndex);
 
     console.log("actor-sheet.js", "_updateFromClasses dataBundle", dataBundle);
     await this.actor.update({ "data": dataBundle });
@@ -671,7 +678,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**
    * 
-   * Reconfigure health for level change
+   * Configure health for level change
    * 
    * @param {*} sourceClass 
    * @param {*} dataBundle 
@@ -680,16 +687,25 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelup 
    * @returns 
    */
-  _reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup) {
+  async _configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup) {
     const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
       advancement.level = advancementBundle.length + 1;
       const levelIndex = advancement.level - 1;
       const hpFormula = currentRanks[levelIndex].hdformula;
+      const activeClassCount = Object.values(this.actor.data.activeClasses).length;
+      const deactiveClassCount = Object.values(this.actor.data.deactiveClasses).length;
 
-      //TODO sort out multi-classing HP
+      console.log("actor-sheet.js", "_configureHealth", activeClassCount, deactiveClassCount);
+
+      // if 1st level and more than 1 active class, we must recalculate hit points for multiclassing
+      if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
+        this._reconfigureMulticlassHealth(sourceClass, dataBundle);
+      }
 
       let addHP = new Roll(String(hpFormula), this.actor.data.data).roll().total;
+      addHP = Math.ceil(addHP / activeClassCount);
+      console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
       dataBundle.attributes.hp.max += addHP;
       dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
       // update item advancement records
@@ -704,6 +720,33 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
     return dataBundle, advancementBundle, advancement;
+  }
+
+  async _reconfigureMulticlassHealth(sourceClass, dataBundle) {
+    console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { sourceClass, dataBundle });
+    const currentRanks = Object.values(sourceClass.data.data.ranks);
+    const activeClassCount = Object.values(this.actor.data.classes).length;
+    // reset health to zero, multi-classing (more than 1 class, and level 1)
+    dataBundle.attributes.hp.max = 0;
+    dataBundle.attributes.hp.value = 0;
+
+    // go through previous classes and reset health rolls since we're multiclass
+    this.actor.data.classes.forEach(async (classEntry) => {
+      if (classEntry._id !== sourceClass._id) {
+        const otherClassSource = this.actor.getOwnedItem(classEntry._id);
+        let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
+        // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
+        let addHP = Math.ceil(thisAdvancementBundle[0].hp / activeClassCount);
+        console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP);
+        dataBundle.attributes.hp.max += addHP;
+        dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+        // set new hp
+        thisAdvancementBundle[0].hp = addHP;
+        console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { classEntry, thisAdvancementBundle });
+        await otherClassSource.update({ "data.advancement": thisAdvancementBundle });
+      }
+    });
+    return dataBundle;
   }
 
   /**
