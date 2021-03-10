@@ -377,7 +377,6 @@ Hooks.on("createOwnedItem", (actor, newItem, dataBundle, sourceItemId) => {
   // Class item initiatites a level up to 1 process
   if (newItem.type === 'class') {
     if (actor.sheet) {
-      console.log("osric.js", "Hook: createOwnedItem actor.sheet", actor.sheet);
       const sourceClassItem = actor.getOwnedItem(newItem._id);
       actor.sheet._updateForLevelChange(sourceClassItem, true, true);
     }

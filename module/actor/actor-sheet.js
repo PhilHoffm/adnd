@@ -703,28 +703,32 @@ export class OSRICActorSheet extends ActorSheet {
       // if we're processing a class add from a new drag/dropped, we add 1 to the list.
       activeClassCount += processingDrop ? 1 : 0;
 
-      // if 1st level and more than 1 active class, we must recalculate hit points for multiclassing
+      // if 1st level and more than 1 active class, and no deactive classes,
+      // we must recalculate hit points for multiclassing
       if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
         this._reconfigureMulticlassHealth(sourceClass, dataBundle);
+      } else if (advancement.level > 1 &&
+        deactiveClassCount > 0 && this.getMaxDeactiveLevel() > advancement.level) {
+        // this is a dual class character that has not made it past previous class
+        // so they do not get HD rolled
+        advancement.hp = 0;
+      } else {
+        const levelIndex = advancement.level - 1;
+
+        const hpFormula = currentRanks[levelIndex].hdformula;
+        const roll = new Roll(String(hpFormula), this.actor.data.data).roll();
+        let speaker = ChatMessage.getSpeaker({ actor: this.actor });
+        const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
+        console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
+
+        const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
+        roll.toMessage({ speaker: speaker, flavor: label }, {});
+
+        dataBundle.attributes.hp.max += addHP;
+        dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+        // update item advancement records
+        advancement.hp = addHP;
       }
-
-      const levelIndex = advancement.level - 1;
-      const hpFormula = currentRanks[levelIndex].hdformula;
-      const roll = new Roll(String(hpFormula), this.actor.data.data).roll();
-      let speaker = ChatMessage.getSpeaker({ actor: this.actor });
-      // if (game.dice3d) {
-      //   game.dice3d.showForRoll(roll, game.user);
-      // }
-      const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
-      console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
-
-      const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
-      roll.toMessage({ speaker: speaker, flavor: label }, {});
-
-      dataBundle.attributes.hp.max += addHP;
-      dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
-      // update item advancement records
-      advancement.hp = addHP;
     } else {
       if (advancementBundle.length) {
         const previousHP = advancementBundle[advancementBundle.length - 1].hp;
@@ -910,5 +914,49 @@ export class OSRICActorSheet extends ActorSheet {
     return dataBundle;
   }
 
+  /**
+   * 
+   * @returns max level of and classes
+   */
+  getMaxLevel() {
+    let maxLevel = 1;
+    this.actor.data.classes.forEach((classEntry) => {
+      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
+    return maxLevel;
+  }
+
+  /**
+   * 
+   * @returns max level for active class
+   */
+  getMaxActiveLevel() {
+    let maxLevel = 1;
+    this.actor.data.classes.forEach((classEntry) => {
+      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
+    return maxLevel;
+  }
+
+  /**
+   * 
+   * @returns max level for deactive class
+   */
+  getMaxDeactiveLevel() {
+    let maxLevel = 1;
+    this.actor.data.classes.forEach((classEntry) => {
+      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
+    return maxLevel;
+  }
 
 }

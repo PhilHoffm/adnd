@@ -10,7 +10,10 @@
     <ol class="class-list">
         <li class="item flexrow class-header">
             <div class="class-image"></div>
+            <div class="class-active">Active</div>
             <div class="class-name">Name</div>
+            <div class="class-name">Level</div>
+            <div class="class-name">XP Next</div>
             <div class="class-controls">
                 <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
                     Add</a>
@@ -20,9 +23,12 @@
             {{log "classlist-block.hbs item----------->" item}}
             <li class="class item flexrow" data-id="{{item._id}}">
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                <div class="class-active"><input type="checkbox" name="item.data.active"
+                        title="Deactivate when ready to dual class into another class."
+                        {{ checked item.data.active }} /></div>
                 <h4 class="class-name">{{item.name}}</h4>
-                <div class="class-advancement-level">Level {{item.classDetails.level}}</div>
-                <div class="class-level-exp">Next {{item.classDetails.neededxp}}</div>
+                <div class="class-advancement-level">{{item.classDetails.level}}</div>
+                <div class="class-level-exp">{{item.classDetails.neededxp}}</div>
                 <div class="class-controls">
                     <a class="class-control class-addlevel" data-action="addlevel" title="Add level"><i
                             class="fas fa-plus"></i></a>
