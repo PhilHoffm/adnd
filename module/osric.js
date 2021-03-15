@@ -248,15 +248,7 @@ Hooks.on("preCreateActor", (createData) => {
 
     }
   }
-
-  // Set custom default token
-  // if (!createData.img)
-  //   createData.img = "systems/tokens/unknown.png"
-  // if (createData.type == "vehicle") {
-  //   createData.img = "systems/tokens/vehicle.png"
-  // }
-
-})
+});
 
 /**
  * Hook to capture the drop item on actor sheet
@@ -443,6 +435,7 @@ async function preloadHandlebarsTemplates() {
     "systems/osric/templates/parts/weaponlist-block.hbs",
     "systems/osric/templates/parts/skilllist-block.hbs",
     "systems/osric/templates/parts/memorization-block.hbs",
+    "systems/osric/templates/parts/item-charges-block.hbs",
     "systems/osric/templates/parts/active-effects.hbs",
     "systems/osric/templates/parts/classlist-block.hbs",
     "systems/osric/templates/parts/actions-block.hbs",

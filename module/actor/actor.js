@@ -413,6 +413,13 @@ export class OSRICActor extends Actor {
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.active });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
 
+    data.inventory = data.items.filter(function (item) {
+      return item.type !== 'kit' &&
+        item.type !== 'skill' &&
+        item.type !== 'class' &&
+        item.type !== 'spell'
+    });
+
   }
 
   /**

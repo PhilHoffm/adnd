@@ -16,6 +16,10 @@
         "CharacterName" : "Character Name",
         "NewItem": "New {itemType}",
 
+        "select": "Select",
+        "choose": "Choose",
+        "noinventory": "No inventory found",
+
         "type":"Type",
 
         "ability":"Ability",

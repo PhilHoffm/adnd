@@ -15,14 +15,19 @@
             <div class="class-name">Level</div>
             <div class="class-name">XP Next</div>
             <div class="class-controls">
+                {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
+                a class created and then dropped onto the PC
                 <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
-                    Add</a>
+                    Add</a> --}}
             </div>
         </li>
         {{#each actor.classes as |item id|}}
-            {{log "classlist-block.hbs item----------->" item}}
+            {{!-- {{log "classlist-block.hbs item----------->" item}} --}}
             <li class="class item flexrow" data-id="{{item._id}}">
+
+                {{!-- style="background-image: url('{{item.img}}')" --}}
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+
                 <div class="class-active"><input type="checkbox" name="item.data.active"
                         title="Deactivate when ready to dual class into another class."
                         {{ checked item.data.active }} /></div>

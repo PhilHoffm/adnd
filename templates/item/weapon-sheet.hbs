@@ -42,8 +42,11 @@
 
         {{!-- Attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
+
+            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
+
             <div style="text-align: center;">
-                <label>ATTACK</label>
+                <h2>ATTACK</h2>
             </div>
             <div class="weapon-attack grid grid-5col">
                 <label>Type</label>
@@ -81,7 +84,7 @@
             </div>
 
             <div style="text-align: center;">
-                <label>DAMAGE</label>
+                <h2>DAMAGE</h2>
             </div>
             <div class="weapon-damage grid grid-4col">
                 <label>Normal</label>
@@ -141,7 +144,7 @@
             </ol>
 
             <div style="text-align: center;">
-                <label>MAGIC</label>
+                <h2>MAGIC</h2>
             </div>
             <div class="weapon-magic grid grid-3col">
                 <label>Attack Mod</label>
