@@ -43,6 +43,12 @@ export async function setActions(object, actionBundle) {
     return await object.update({ "data.actions": actionBundle });
 }
 
+/**
+ * 
+ * This reindexes the actionBundle to take into account moves/removals/etc to maintain ordering
+ * 
+ * @param {*} actionBundle 
+ */
 function reIndexActions(actionBundle) {
     let index = 0;
     actionBundle.forEach((action) => {
@@ -123,13 +129,11 @@ export async function onManage_action(object, index, actionToPerform = 'create',
 
 /**
  * 
- * //TODO finish this?
  * 
- * I'd like to be able to use something like this and have the actions
- * in groups that are by name. So I can then reference them by the group when
- * pulling them into dice/chatCards.
+ * This allows us to have have the actions in groups that are by name. 
+ * So I can then reference them by the group when pulling them into dice/chatCards.
  * 
- * Right now this requires a lot of "index" reorganizing. test out using object/key instead?
+ * Right now this requires a lot of "index" reorganizing. test out using object/key instead at somepoint?
  * 
  * @param {*} object 
  * @param {*} data 

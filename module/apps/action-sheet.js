@@ -247,6 +247,7 @@ export class ActionSheet extends FormApplication {
     /**
      * Provide centralized handling of mouse clicks on control buttons.
      * Delegate responsibility out to action-specific handlers depending on the button action.
+     * 
      * @param {MouseEvent} event      The originating click event
      * @private
      */

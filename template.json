@@ -286,13 +286,14 @@
             "weight":{
                "value":0
             },
-            "charges": {
+            "charges":{
                "value":0,
                "min":0,
                "max":0
             },
             "cost":"",
             "actions":[
+               
             ]
          },
          "itemSound":{
@@ -352,8 +353,10 @@
          "templates":[
             "itemDescription"
          ],
-         "active": true,
-         "advancement": [],
+         "active":true,
+         "advancement":[
+            
+         ],
          "features":{
             "acDexFormula":"@abilities.dex.defensive",
             "hpConFormula":"@abilities.con.hp",
@@ -501,6 +504,12 @@
             "weightreduction":0
          }
       },
+      "ability":{
+         "templates":[
+            "itemDescription",
+            "itemSound"
+         ]
+      },
       "saveCheck":{
          "saveCheck":{
             "type":"spell",
@@ -560,7 +569,7 @@
             "type":"",
             "itemId":"",
             "count":{
-               "mine":0,
+               "min":0,
                "max":1,
                "value":1
             }
