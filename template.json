@@ -259,12 +259,14 @@
       "types":[
          "item",
          "armor",
+         "weapon",
          "container",
          "class",
+         "race",
          "kit",
+         "ability",
          "spell",
-         "skill",
-         "weapon"
+         "skill"
       ],
       "templates":{
          "itemDescription":{
@@ -508,6 +510,11 @@
          "templates":[
             "itemDescription",
             "itemSound"
+         ]
+      },
+      "race":{
+         "templates":[
+            "itemDescription"
          ]
       },
       "saveCheck":{

@@ -1,9 +1,14 @@
 <section>
 
+    {{log "actions-block.hbs item" item}}
+    {{log "actions-block.hbs data" data}}
+    {{log "actions-block.hbs actions" actions}}
+    {{log "actions-block.hbs actionList" actionList}}
+
     <div class="action-block">
         <div class="actions">
             <li class="item flexrow item-header">
-                <span align="center" class="item-name">Actions</span>
+                <h2 class="header item-name">Actions</h2>
                 <div class="item-controls">
                     <a class="item-control action-controls action-create" title="Create new action"
                         data-action="create"><i class="fas fa-plus"></i></a>
