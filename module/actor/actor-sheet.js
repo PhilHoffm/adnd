@@ -639,7 +639,7 @@ export class OSRICActorSheet extends ActorSheet {
       const levelIndex = level - 1;
 
       // update for classes data
-      await this._updateFromClasses(levelIndex, sourceClass, dataBundle);
+      await this._updateFromClasses(levelIndex, sourceClass, dataBundle, advancement);
 
       // pop last entry in advancement records if removing level
       if (!levelup) {
@@ -661,8 +661,9 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @param {*} sourceClass 
    * @param {*} dataBundle 
+   * @param {*} advancement 
    */
-  async _updateFromClasses(levelIndex, sourceClass, dataBundle) {
+  async _updateFromClasses(levelIndex, sourceClass, dataBundle, advancement) {
 
     // dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
     // dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
@@ -675,6 +676,8 @@ export class OSRICActorSheet extends ActorSheet {
     this._reconfigureAttributes(dataBundle, levelIndex);
     this._reconfigureSaves(dataBundle, levelIndex);
     this._reconfigureSpellInfo(dataBundle, levelIndex);
+    this._reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement);
+    this._reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement);
 
     console.log("actor-sheet.js", "_updateFromClasses dataBundle", dataBundle);
     await this.actor.update({ "data": dataBundle });
@@ -703,16 +706,17 @@ export class OSRICActorSheet extends ActorSheet {
       // if we're processing a class add from a new drag/dropped, we add 1 to the list.
       activeClassCount += processingDrop ? 1 : 0;
 
-      // if 1st level and more than 1 active class, and no deactive classes,
-      // we must recalculate hit points for multiclassing
-      if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
-        this._reconfigureMulticlassHealth(sourceClass, dataBundle);
-      } else if (advancement.level > 1 &&
+      if (advancement.level > 1 &&
         deactiveClassCount > 0 && this.getMaxDeactiveLevel() > advancement.level) {
         // this is a dual class character that has not made it past previous class
         // so they do not get HD rolled
         advancement.hp = 0;
       } else {
+        // if 1st level and more than 1 active class, and no deactive classes,
+        // we must recalculate hit points for multiclassing
+        if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
+          this._reconfigureMulticlassHealth(sourceClass, dataBundle);
+        }
         const levelIndex = advancement.level - 1;
 
         const hpFormula = currentRanks[levelIndex].hdformula;
@@ -741,10 +745,19 @@ export class OSRICActorSheet extends ActorSheet {
     return dataBundle, advancementBundle, advancement;
   }
 
+  /**
+   * 
+   * IF multi-class character and level 1 we have to re-roll 
+   * previous classes if adding another one.
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @returns 
+   */
   async _reconfigureMulticlassHealth(sourceClass, dataBundle) {
     console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { sourceClass, dataBundle });
     const currentRanks = Object.values(sourceClass.data.data.ranks);
-    const activeClassCount = Object.values(this.actor.data.classes).length;
+    const activeClassCount = Object.values(this.actor.data.classes).length + 1; // we're adding a class, so add 1
     // reset health to zero, multi-classing (more than 1 class, and level 1)
     dataBundle.attributes.hp.max = 0;
     dataBundle.attributes.hp.value = 0;
@@ -757,7 +770,7 @@ export class OSRICActorSheet extends ActorSheet {
         // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
         const previousHP = thisAdvancementBundle[0].hp || 1;
         let addHP = Math.ceil(previousHP / activeClassCount);
-        console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP);
+        console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP, " from ", previousHP);
         dataBundle.attributes.hp.max += addHP;
         dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
         // set new hp
@@ -825,16 +838,65 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   //TODO _reconfigureActions
+  /**
+   * 
+   * 
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @param {*} levelIndex 
+   * @returns 
+   */
   _reconfigureActions(sourceClass, dataBundle, levelIndex) {
     const actor = this.actor;
     return dataBundle;
   }
 
   //TODO _reconfigureAbilities
+  /**
+   * 
+   * Manage ability score changes??
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @param {*} levelIndex 
+   * @returns 
+   */
   _reconfigureAbilities(sourceClass, dataBundle, levelIndex) {
     const actor = this.actor;
     return dataBundle;
   }
+
+  //TODO deal with skills added for this level.
+  /**
+   * 
+   * Manage skil items added for this level
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @param {*} levelIndex 
+   * @param {*} advancement 
+   */
+  _reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement) {
+    // each skill added will be in the advancement for the level as
+    // advancement.skill[] = skillId
+  }
+
+  //TODO deal with power/spells/actions added for this level
+  /**
+   * 
+   * Manage power/spells/actions through "ability" item
+   * 
+   * @param {*} sourceClass 
+   * @param {*} dataBundle 
+   * @param {*} levelIndex 
+   * @param {*} advancement 
+   */
+  _reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement) {
+    // each power added will be in the advancement for the level as
+    // advancement.ability[] = abilityId
+  }
+
 
   /**
    * 
