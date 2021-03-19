@@ -236,7 +236,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
 
     let damageFlavor, damageFormulas, largeDamageFormulas;
 
-    if (sourceItem) {
+    if (sourceItem && sourceItem.type === 'weapon') {
         const bHasTarget = (target !== undefined);
         const targetActor = bHasTarget ? target.actor : undefined;
 
@@ -609,7 +609,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
                 //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
                 // magic tohit bonus, longsword +1, +2, +3 /etc ...
-                const magicPotency = sourceItem?.data.data.attack.magicPotency || 0;
+                const magicPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
                 if (sourceItem && sourceItem.type === 'weapon' &&
                     magicPotency < targetMagicPotency) {
                     rollTotal = 0;
