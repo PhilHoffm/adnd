@@ -152,7 +152,13 @@
                 "add": "Add",
                 "downgrade": "Downgrade",
                 "upgrade": "Upgrade",
-                "override": "Override"
+                "override": "Override",
+                "0": "Custom",
+                "1": "Multiply",
+                "2": "Add",
+                "3": "Downgrade",
+                "4": "Upgrade",
+                "5": "Override"
             },
             "duration": {
                 "type": {

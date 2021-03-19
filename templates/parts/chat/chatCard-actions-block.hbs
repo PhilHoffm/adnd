@@ -10,7 +10,7 @@
             {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
             <button data-action="cast-roll">
                 {{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type
-        'none')}}{{else}} (versus {{localizekey ../config.saveTypes action.saveCheck.type}}){{/if}}
+        'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}
             </button>
         {{/if}}
 
@@ -30,7 +30,7 @@
                     <img src="{{action.img}}" title="{{action.name}}" width="24"
                         height="24" />{{localize "OSRIC.chat.save"}}
                     versus
-                    {{localizekey ../config.saveTypes action.saveCheck.type}}
+                    {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}
                 </button>
             {{/if}}
         {{/includes}}
@@ -64,7 +64,7 @@
                     <img src="{{action.img}}" title="{{action.name}}" width="24"
                         height="24" />{{localize "OSRIC.chat.check"}}
                     versus
-                    {{localizekey ../config.abilities action.abilityCheck.type}}
+                    {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}
                 </button>
             {{/if}}
         {{/includes}}

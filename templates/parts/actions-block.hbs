@@ -116,7 +116,7 @@
                             {{#if (eq action.type 'effect')}}
                                 {{#each action.effect.changes as |change i|}}
                                     <div class="action-actionEffect-mode">
-                                        [{{localizekey ../../../config.actions.effect_modes change.mode}}/{{change.key}}/{{change.value}}]
+                                        [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]
                                     </div>
                                 {{/each}}
                             {{/if}}
