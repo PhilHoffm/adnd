@@ -174,6 +174,13 @@ export class OSRICActor extends Actor {
     const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
     const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
 
+    const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
+    const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
+
+    const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
+    const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
+
+
     console.log("actor.js", "_prepareArmorClass", baseEffectList, baseValue);
     if (baseEffectList.length && baseValue < bestArmor) {
       bestArmor = baseValue;

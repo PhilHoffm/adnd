@@ -837,7 +837,7 @@ export class OSRICActorSheet extends ActorSheet {
     return dataBundle;
   }
 
-  //TODO _reconfigureActions
+  //TODO _reconfigureActions, this has been moved to the ability (or feature?) item type
   /**
    * 
    * 

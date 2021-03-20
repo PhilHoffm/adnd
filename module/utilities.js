@@ -65,10 +65,7 @@ export async function processGMCommand(data = {}) {
                     await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);
                     break;
 
-                //TODO allow players to apply damage to their targets
                 case "adjustTargetHealth":
-                    // const updates = { "data.attributes.hp.value": data.targetHPresult };
-                    // await target.actor.update(updates);
                     setActorHealth(targetToken.actor, data.targetHPresult);
                     if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
                     break;

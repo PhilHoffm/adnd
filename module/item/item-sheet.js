@@ -70,12 +70,6 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
-    //TODO replace individual commands with the _onManage_action()
-    // action-sheet (contained on items/actors)
-    // html.find(".action-create").click(event => utils.createActionIn(event, this.item));
-    // html.find('.action-delete').click(event => utils.deleteActionIn(event, this.item));
-    // // html.find('.action-edit').click(event => this.dialogActionSheet.bind(this));
-    // html.find('.action-edit').click(utils._onActionEdit.bind(this));
 
     html.find('.action-controls').click(this._onManage_action.bind(this));
 

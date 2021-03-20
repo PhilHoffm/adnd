@@ -34,7 +34,6 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
                         //TODO add sound for success
                         switch (action.successAction) {
 
-                            //TODO remove this target from sourceActors target list
                             case "remove":
                                 game.user.targets.delete(token);
                                 game.user.updateTokenTargets([]);
@@ -211,7 +210,6 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
 
     //TODO processCheck here?
 
-    //TODO mark spell/slot/whatever used here?
     if (bCastSpell) {
         utilitiesManager.memslotSetUse(sourceActor, slotType, slotLevel, slotIndex, true);
     }
@@ -742,9 +740,6 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         } else {
             sFlavor = sourceName + (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
         }
-
-        //TODO add in options in chatCard to "undo" damage for the DM
-        // roll.toMessage({ speaker: speaker, flavor: sFlavor }, { create: false });
 
         let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
         const roll = {
