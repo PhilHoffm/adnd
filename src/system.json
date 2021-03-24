@@ -25,7 +25,7 @@
   "secondaryTokenAttribute": "attributes.ac",
   "initiative": "1d10",
   "url": "https://gitlab.com/foundryprojects/systems/osric",
-  "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/osric/-/archive/main/osric-main.zip",
+  "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/tree/main/src/system.json",
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/archive/main/osric-main.zip?path=src",
   "license": "LICENSE.txt"
 }

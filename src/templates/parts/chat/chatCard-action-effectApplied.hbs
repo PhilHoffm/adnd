@@ -5,13 +5,12 @@
     {{log "chatCard-action-effectApplied.hbs targetToken" targetToken}}
 
     <div class="card-buttons action-effect-card item" data-source-actor-id="{{sourceActor.id}}"
-        data-target-token-id="{{targetToken.id}}"
-        data-effect-id="{{effect._id}}">
+        data-target-token-id="{{targetToken.id}}" data-effect-id="{{effect._id}}">
         <div class="action-image">
             <img src="{{action.img}}" title="{{action.name}}" width="48" height="48" />
         </div>
         <div class="action-description-applied">
-            {{{action.name}}} applied to {{target.name}} successfully.
+            {{{action.name}}} applied to {{targetToken.name}} successfully.
         </div>
         <button class="undo-action" data-action="undo-action-effect">
             {{localize "OSRIC.chat.undo"}}
