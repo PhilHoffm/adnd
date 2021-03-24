@@ -63,3 +63,7 @@ README.txt
 # FG ignore stuff
 db.session.*.xml
 db.script.*.xml
+
+# FoundryVTT Dev
+dist
+foundryconfig.json
