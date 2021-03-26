@@ -286,6 +286,7 @@ ol, ul {
 }
 
 .osric .sheet-tabs {
+  transform: rotate(90deg);
   -webkit-box-flex: 0;
   -ms-flex: 0;
   flex: 0;
