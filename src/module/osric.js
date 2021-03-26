@@ -1,6 +1,7 @@
 // Import Modules
 import { OSRIC } from './config.js';
 import { registerSystemSettings } from "./settings.js";
+import { preloadHandlebarsTemplates } from "./preloadTemplates.js";
 
 // Actor entries
 import { OSRICActor } from "./actor/actor.js";
@@ -210,7 +211,7 @@ Hooks.once('init', async function () {
     return arg.join('');
   });
 
-  preloadHandlebarsTemplates();
+  await preloadHandlebarsTemplates();
 });
 
 /**
@@ -426,24 +427,6 @@ Hooks.on("createOwnedItem", (actor, newItem, dataBundle, sourceItemId) => {
 //   // Trigger the item roll
 //   return item.roll();
 // }
-
-async function preloadHandlebarsTemplates() {
-  const templatePaths = [
-    "systems/osric/templates/parts/ability-block.hbs",
-    "systems/osric/templates/parts/save-block.hbs",
-    "systems/osric/templates/parts/gearlist-block.hbs",
-    "systems/osric/templates/parts/weaponlist-block.hbs",
-    "systems/osric/templates/parts/skilllist-block.hbs",
-    "systems/osric/templates/parts/memorization-block.hbs",
-    "systems/osric/templates/parts/item-charges-block.hbs",
-    "systems/osric/templates/parts/active-effects.hbs",
-    "systems/osric/templates/parts/classlist-block.hbs",
-    "systems/osric/templates/parts/actions-block.hbs",
-    "systems/osric/templates/parts/chat/chatCard-actions-block.hbs"
-  ];
-
-  return loadTemplates(templatePaths);
-}
 
 /**
  * Do somethings when NPC token first placed.

@@ -1,0 +1,46 @@
+<table>
+<caption>{{ localize "OSRIC.characterdescription" }}</caption>
+<tr>
+    <th>
+    <label class="resource-label">{{ localize "OSRIC.age" }}</label>
+    </th>
+    <td>
+    <input type="text" name="data.details.age" value="{{data.details.age}}" />
+    </td>
+    <th>
+    <label class="resource-label">{{ localize "OSRIC.sex" }}</label>
+    </th>
+    <td>
+    <input type="text" name="data.details.sex" value="{{data.details.sex}}" />
+    </td>
+    <th>
+    <label for="data.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
+    </th>
+    <td>
+    <select class="selector" name="data.attributes.size">
+        {{#select data.attributes.size}}
+        {{#each config.sizeTypes as |name type|}}
+            <option value="{{type}}">{{localize name}}</option>
+        {{/each}}
+        {{/select}}
+    </select>
+    </td>
+<tr>
+    <th>
+    <label class="resource-label">{{ localize "OSRIC.height" }}</label>
+    </th>
+    <td>
+    <input type="text" name="data.details.height" value="{{data.details.height}}" />
+    </td>
+    <th>
+    <label class="resource-label">{{ localize "OSRIC.weight" }}</label>
+    </th>
+    <td>
+    <input type="text" name="data.details.weight" value="{{data.details.weight}}" />
+    </td>
+</tr>
+</table>
+
+<br>
+{{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner
+editable=editable}}
