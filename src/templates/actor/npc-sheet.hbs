@@ -306,8 +306,8 @@
     {{!-- </div> --}}
 
 
-    {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner
-    editable=editable}}
-
+    <div class="resizable-editor" data-editor-size="320">
+      {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}
+    </div>
   </div>
 </form>
