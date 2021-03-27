@@ -12,10 +12,10 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   static get defaultOptions() {
     return mergeObject(super.defaultOptions, {
-      classes: ["osric", "sheet", "actor"],
+      classes: ["osric", "sheet", "actor", "character"],
       template: "systems/osric/templates/actor/character-sheet.hbs",
-      width: 600,
-      height: 600,
+      width: 550,
+      height: 450,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
   }
