@@ -43,5 +43,4 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  InitiativeAscending
 }
