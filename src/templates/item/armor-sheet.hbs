@@ -4,11 +4,7 @@
     </header>
 
     {{!-- Sheet Tab Navigation --}}
-    <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="description">Description</a>
-        <a class="item" data-tab="attributes">Attributes</a>
-        <a class="item" data-tab="effects">Effects</a>
-    </nav>
+    {{> "systems/osric/templates/parts/item/item-nav.hbs"}}
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
@@ -25,7 +21,7 @@
 
             <ol class="armor-header">
                 <li class="armors-header flexrow">
-                    <div class="type-type">Type ??</div>
+                    <div class="type-type">Type</div>
                     <div class="armor-ac">AC</div>
                     <div class="armor-mod">Adj</div>
                     <div class="armor-bulk">Bulk</div>
@@ -33,9 +29,9 @@
                     <div class="armor-magic">Magic</div>
                 </li>
             </ol>
-            {{log "armor-sheet.hbs THIS" this}}
+            {{!-- {{log "armor-sheet.hbs THIS" this}}
             {{log "armor-sheet.hbs ITEM" item}}
-            {{log "armor-sheet.hbs DATA" data}}
+            {{log "armor-sheet.hbs DATA" data}} --}}
             <ol class="armors-list">
                 <li class="armors-list-data flexrow">
                     <div class="type-type">
