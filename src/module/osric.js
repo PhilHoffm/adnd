@@ -82,6 +82,11 @@ Hooks.once('init', async function () {
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
+  Handlebars.registerHelper('or', (a, b) => {
+      return a || b;
+    }
+  );
+  
   Handlebars.registerHelper('concat', function () {
     var outStr = '';
     for (var arg in arguments) {
