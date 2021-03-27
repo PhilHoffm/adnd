@@ -157,7 +157,7 @@ function buildLess() {
  */
 function buildSASS() {
   return gulp
-    .src("src/*.scss")
+    .src("src/scss/*.scss")
     .pipe(sass().on("error", sass.logError))
     .pipe(gulp.dest("dist"));
 }
@@ -173,7 +173,6 @@ async function copyFiles() {
     "templates",
     "module",
     "packs",
-    "owb.js",
     "module.json",
     "system.json",
     "template.json"
