@@ -39,26 +39,15 @@ export class OSRICCombat extends Combat {
         let advanceTime = Math.max(this.turns.length - this.data.turn, 1) * CONFIG.time.turnTime;
         advanceTime += CONFIG.time.roundTime;
 
-        // allows all to roll initiative
-        this.resetAll();
-
-        //TODO check for systemsetting that doesn't want to re-roll each round?
-        const combatantIds = this.combatants.reduce((arr, c) => {
-            // filter just NPCs?
-            if (!c.actor.hasPlayerOwner) {
-                arr.push(c._id);
-            } else {
-                //TODO reset PC initiative to 0?
-                // setDefeatedStatus(c);
-                // c.initiative = 0;
-            }
-            return arr;
-        }, []);
-
-        // this forces npcs to auto-roll initiative
-        await this.rollInitiative(combatantIds, { messageOptions: { create: false, rollMode: 'blindroll' } });
-        // end reroll section
-
+        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+        if (rollInitEachRound) {
+            // allows all to roll initiative
+            await this.resetAll();
+            // get npcs and roll their initiative
+            const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
+            console.log("combat.js", "nextRound", "npcs", npcs);
+            await this.rollInitiative(npcs.map(t => t._id), { messageOptions: { rollMode: 'selfroll' } });
+        }
         return this.update({ round: this.round + 1, turn: turn }, { advanceTime });
     }
 }

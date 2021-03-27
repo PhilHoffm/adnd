@@ -3,6 +3,8 @@ export const registerSystemSettings = function () {
   /**
      * Register initiative dice setting
      */
+
+  //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
     name: "SETTINGS.OsricinitiativeFormula",
     hint: "SETTINGS.OsricinitiativeFormulaTT",
@@ -17,6 +19,16 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "InitiativeAscending", {
     name: "SETTINGS.OsricInitiativeAscending",
     hint: "SETTINGS.OsricInitiativeAscendingTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+
+  //const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+  game.settings.register("osric", "rollInitEachRound", {
+    name: "SETTINGS.OsricrollInitEachRound",
+    hint: "SETTINGS.OsricrollInitEachRoundTT",
     scope: "world",
     config: true,
     default: true,

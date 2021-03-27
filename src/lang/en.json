@@ -300,8 +300,10 @@
         "OsricautoDamageTT": "Should damage be automatically rolled if a hit is scored?",
 
         "OsricautoCheck": "Auto check on success",
-        "OsricautoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?"       
+        "OsricautoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
 
+        "OsricrollInitEachRound": "Initiative each round",
+        "OsricrollInitEachRoundTT": "Auto-roll initiative each round for NPCs?"       
     },
 
 

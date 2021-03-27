@@ -69,6 +69,7 @@ Hooks.once('init', async function () {
 
   // Register System Settings
   registerSystemSettings();
+  CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
