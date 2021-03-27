@@ -1,16 +1,47 @@
-export const registerSystemSettings = function() {
+export const registerSystemSettings = function () {
 
-/**
-   * Register initiative dice setting
-   */
-  game.settings.register("osric", "initiativeDiceFaces", {
-    name: "SETTINGS.OsricInitiativeDiceFaces",
-    hint: "SETTINGS.OsricInitiativeDiceFacesTT",
+  /**
+     * Register initiative dice setting
+     */
+  game.settings.register("osric", "initiativeFormula", {
+    name: "SETTINGS.OsricinitiativeFormula",
+    hint: "SETTINGS.OsricinitiativeFormulaTT",
     scope: "world",
     config: true,
-    default: 10,
-    type: Number,
-    onChange: initiativeDiceFaces => CONFIG.Combat.initiative.formula = "1d"+initiativeDiceFaces
+    default: "1d10",
+    type: String,
+    onChange: initiativeFormula => CONFIG.Combat.initiative.formula = initiativeFormula
   });
 
+  //const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
+  game.settings.register("osric", "InitiativeAscending", {
+    name: "SETTINGS.OsricInitiativeAscending",
+    hint: "SETTINGS.OsricInitiativeAscendingTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+
+  //const autoDamage = game.settings.get("osric", "autoDamage");
+  game.settings.register("osric", "autoDamage", {
+    name: "SETTINGS.OsricautoDamage",
+    hint: "SETTINGS.OsricautoDamageTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+  });
+
+  //const autoCheck = game.settings.get("osric", "autoCheck");
+  game.settings.register("osric", "autoCheck", {
+    name: "SETTINGS.OsricautoCheck",
+    hint: "SETTINGS.OsricautoCheckTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+  });
+
+  InitiativeAscending
 }

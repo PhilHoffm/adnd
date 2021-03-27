@@ -379,15 +379,16 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
 
             promise.then(
                 roll => {
-                    //TODO add option to not auto-roll-damage?
-                    if (roll.bSuccess && sourceItem) {
+                    const autoDamage = game.settings.get("osric", "autoDamage");
+                    const autoCheck = game.settings.get("osric", "autoCheck");
+                    if (roll.bSuccess && sourceItem && autoDamage) {
                         rollDamage(sourceActor, sourceItem, sourceAction, true)
-                    } else if (roll.bSuccess && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
+                    } else if (roll.bSuccess && autoDamage && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
                         rollDamage(sourceActor, sourceItem, sourceAction, (sourceAction.type === 'damage'), target)
                     }
-                    else if (roll.bSuccess && sourceAction && sourceAction.saveCheck.type !== 'none') {
+                    else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.saveCheck.type !== 'none') {
                         processSave(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.saveCheck.formula}`);
-                    } else if (roll.bSuccess && sourceAction && sourceAction.abilityCheck.type !== 'none') {
+                    } else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.abilityCheck.type !== 'none') {
                         processAbilityCheck(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.abilityCheck.formula}`);
                     }
                     //TODO add processCheck entry here

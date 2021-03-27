@@ -10,8 +10,8 @@ export class OSRICCombat extends Combat {
         // return ((a.initiative > b.initiative) ? 1 : -1);
         const ia = Number.isNumeric(a.initiative) ? a.initiative : 9999;
         const ib = Number.isNumeric(b.initiative) ? b.initiative : 9999;
-        // just changed from ib - ia to ia-ib to get ascending sort
-        let ci = ia - ib;
+        const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
+        let ci = ascendingInitiative ? ia - ib : ib - ia;
         if (ci !== 0) return ci;
         let [an, bn] = [a.token?.name || "", b.token?.name || ""];
         let cn = an.localeCompare(bn);

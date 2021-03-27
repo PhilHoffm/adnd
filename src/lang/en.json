@@ -290,8 +290,18 @@
     
 
     "SETTINGS" :{
-        "OsricInitiativeDiceFaces": "Initiative dice faces",
-        "OsricInitiativeDiceFacesTT": "Number of faces of the dice for initative (d10 default)"
+        "OsricinitiativeFormula": "Initiative dice formula",
+        "OsricinitiativeFormulaTT": "Formula of the dice rolls for initative.",
+
+        "OsricInitiativeAscending": "Ascending initiative",
+        "OsricInitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
+
+        "OsricautoDamage": "Auto damage on success",
+        "OsricautoDamageTT": "Should damage be automatically rolled if a hit is scored?",
+
+        "OsricautoCheck": "Auto check on success",
+        "OsricautoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?"       
+
     },
 
 
