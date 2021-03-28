@@ -169,23 +169,23 @@
     <table style="">
       <td style="width:79%;align-content:left;vertical-align: top;">
         <div class="ability-block">
-          {{> "systems/osric/templates/parts/ability-block.hbs"}}
+          {{> "systems/osric/templates/parts/actor/ability-block.hbs"}}
         </div>
 
       </td>
       <td style="vertical-align: top;width:20%;align-content:left">
         <div class="save-block">
-          {{> "systems/osric/templates/parts/save-block.hbs"}}
+          {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
         </div>
       </td>
     </table>
 
     <div class="weapon-block">
-      {{> "systems/osric/templates/parts/weaponlist-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/weaponlist-block.hbs"}}
     </div>
 
     <div class="spell-block">
-      {{> "systems/osric/templates/parts/memorization-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/memorization-block.hbs"}}
     </div>
 
     {{!-- Actions --}}
@@ -198,21 +198,21 @@
 
     {{!-- Owned Items Tab --}}
     <div class="gear-block">
-      {{> "systems/osric/templates/parts/gearlist-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs"}}
     </div>
 
     {{!-- Owned skillType --}}
     <div class="skill-block">
-      {{> "systems/osric/templates/parts/skilllist-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/tabs/skills-tab.hbs"}}
     </div>
 
     {{!-- Owned powerType --}}
     {{!-- <div class="spell-block">
-      {{> "systems/osric/templates/parts/memorization-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/memorization-block.hbs"}}
     </div> --}}
 
     <div class="classlist-block">
-      {{> "systems/osric/templates/parts/classlist-block.hbs"}}
+      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
     </div>
 
     <table>
@@ -306,8 +306,8 @@
     {{!-- </div> --}}
 
 
-    {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner
-    editable=editable}}
-
+    <div class="resizable-editor" data-editor-size="320">
+      {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}
+    </div>
   </div>
 </form>

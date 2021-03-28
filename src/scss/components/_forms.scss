@@ -34,18 +34,40 @@
   }
 }
 
-.sheet-tabs {
-  flex: 0;
-}
-
-.sheet-body,
-.sheet-body .tab,
-.sheet-body .tab {
-  height: 100%;
+&.sheet nav.sheet-tabs {
+  position: absolute;
+  transform: rotate(90deg);
+  width: 400px;
+  bottom: 200px;
+  right: -209px;
+  border-top: none;
+  height: 18px;
+  z-index: -1;
+  .item {
+    padding: 1px 10px 0;
+    margin-left: -5px;
+    text-indent: 4px;
+    line-height: 16px;
+    background: url("/ui/parchment.jpg");
+    border-top-right-radius: 4px;
+    border-top-left-radius: 80px;
+    border-top: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 6px 1px $c-dark;
+    font-size: 12px;
+    filter: brightness(0.9);
+    &.active {
+      filter: none;
+      z-index: 1;
+      font-weight: bold;
+      text-shadow: none;
+      margin-bottom: -1px;
+    }
+  }
 }
 
 .editor .editor-content {
-  min-height: 400px;
+  min-height: 300px;
 }
 
 .tox {
