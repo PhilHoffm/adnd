@@ -15,7 +15,7 @@ export class OSRICActorSheet extends ActorSheet {
       classes: ["osric", "sheet", "actor", "character"],
       template: "systems/osric/templates/actor/character-sheet.hbs",
       width: 550,
-      height: 450,
+      height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
   }
