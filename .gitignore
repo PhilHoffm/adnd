@@ -57,12 +57,10 @@ conf/*
 .svn*
 format
 svn.ico
+
 Desktop.ini
 README.txt
-
-# FG ignore stuff
-db.session.*.xml
-db.script.*.xml
+rungulp.bat
 
 # FoundryVTT Dev
 dist
