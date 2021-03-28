@@ -1,28 +1,8 @@
 <form class="{{cssClass}}" autocomplete="off">
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-        <ul>
-            <li>
-                <div class="header-fields">
-                    <h1 class="title"><input name="name" type="text" value="{{item.name}}" placeholder="Skill Name" />
-                    </h1>
-                </div>
-
-            </li>
-            <li>
-                <div class="header-fields skill-start">Cost</div>
-                <div class="header-fields skill-cost">
-                    <input name="data.features.cost" type="text" value="{{data.features.cost}}" data-dtype="Number" />
-                </div>
-
-            </li>
-        </ul>
-
+        {{> "systems/osric/templates/parts/item/item-header.hbs"}}
     </header>
 
-
-    {{!-- {{log "THIS" this}}
-    {{log "ITEM" item}} --}}
     <br>
     <ul class="skills-header">
         <li class="skill-header">
