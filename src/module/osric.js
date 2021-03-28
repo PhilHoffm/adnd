@@ -28,7 +28,7 @@ Hooks.once('init', async function () {
   console.log("OSRIC: game.system.template", game.system.template);
 
   // DEBUG hooks
-  CONFIG.debug.hooks = true;
+  // CONFIG.debug.hooks = true;
 
   game.osric = {
     // Variable we use to make sure we don't run the same request if we have multiple GMs.
@@ -83,10 +83,10 @@ Hooks.once('init', async function () {
 
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('or', (a, b) => {
-      return a || b;
-    }
+    return a || b;
+  }
   );
-  
+
   Handlebars.registerHelper('concat', function () {
     var outStr = '';
     for (var arg in arguments) {
