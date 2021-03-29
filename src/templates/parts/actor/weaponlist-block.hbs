@@ -1,10 +1,4 @@
 <ol class="items-list">
-    <li class="item flexrow item-header">
-        <div class="item-image"></div>
-        {{#if actor.items}}
-            <div class="item-name">Name</div>
-        {{/if}}
-    </li>
 
     <li class="item flexrow item-header">
         <div class="item-image"></div>
@@ -14,6 +8,12 @@
         </div>
     </li>
 
+    <li class="item flexrow item-header">
+        <div class="item-image"></div>
+        {{#if actor.items}}
+            <div class="item-name">Name</div>
+        {{/if}}
+    </li>
     {{#each actor.weapons as |item id|}}
         <div class="item weapon-card reveal-hidden" data-id="{{item._id}}">
             <li class="item flexrow" data-id="{{item._id}}" data-type="{{item.type}}">
