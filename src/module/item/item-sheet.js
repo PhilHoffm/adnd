@@ -47,9 +47,32 @@ export class OSRICItemSheet extends ItemSheet {
 
     action.buildActionGroups(this.entity, data.data.actionList = {});
 
+    this._prepareSubItems(data);
+
     return data;
   }
 
+  /* -------------------------------------------- */
+
+  _prepareSubItems(data) {
+
+    // console.log("item.js", "_prepareSubItems", { data });
+
+    data.data.items = {};
+    data.data.abilityList = {};
+
+    if (data.data.itemList) {
+      data.data.itemList.forEach((itemId) => {
+        let item = game.items.get(itemId);
+        // console.log("item.js", "_prepareSubItems item", item);
+        if (item.type === 'ability') {
+          data.data.abilityList[itemId] = item;
+        }
+        data.data.items[itemId] = item;
+      });
+    }
+
+  }
 
   /* -------------------------------------------- */
 
