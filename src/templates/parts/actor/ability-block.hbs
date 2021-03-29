@@ -20,26 +20,30 @@
                             data-dtype="Number" />
                     </div>
                 </td>
-                {{#each ability.fields as | field fkey|}}
+                {{!-- {{#each ability.fields as | field fkey|}} --}}
                 {{!-- {{log "FIELD" field}}
                 {{log "FKEY" fkey}} --}}
                 <td style="font-size:0.98em;padding: 0px;">
                     <table>
                         <tr>
+                            {{#each ability.fields as | field fkey|}}
                             <th>
                                 <label data-value={{field.value}}>{{localize
                                     field.label}}</label>
                             </th>
+                            {{/each}}
                         </tr>
                         <tr>
+                            {{#each ability.fields as | field fkey|}}
                             <td style="font-size:1.3em;text-align: center;">
                                 <label data-value="{{field.value}}"
                                     data-label="{{localize field.label}}">{{field.value}}</label>
                             </td>
+                            {{/each}}
                         </tr>
                     </table>
                 </td>
-                {{/each}}
+                {{!-- {{/each}} --}}
             </tr>
             {{/each}}
         </table>

@@ -6,13 +6,8 @@
   </header>
 
   {{!-- Sheet Tab Navigation --}}
-  <nav class="sheet-tabs tabs" data-group="primary">
-    <a class="item" data-tab="main">Main</a>
-    <a class="item" data-tab="actions">Actions</a>
-    <a class="item" data-tab="items">Gear</a>
-    {{!-- <a class="item" data-tab="effects">Effects</a> --}}
-    {{!-- <a class="item" data-tab="classlist">Class</a> --}}
-    <a class="item" data-tab="description">Details</a>
+  <nav class="sheet-tabs tabs side" data-group="primary">
+    {{> "systems/osric/templates/parts/actor/character-nav.hbs" }}
   </nav>
 
   {{!-- Sheet Body --}}
