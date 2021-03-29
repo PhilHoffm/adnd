@@ -2,6 +2,7 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 // import * as utils from "../utils.js";
 import * as action from "../apps/action.js";
+import { OSRICItem } from "./item.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -92,8 +93,50 @@ export class OSRICItemSheet extends ItemSheet {
       onManageActiveEffect(ev, this.item)
     });
 
+    // Add Inventory Item
+    html.find('.item-create').click(this._onItemCreate.bind(this));
+
     this.form.ondrop = event => this._onDrop(event);
   }
+
+  /**
+   * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
+   * @param {Event} event   The originating click event
+   * @private
+   */
+  async _onItemCreate(event) {
+    event.preventDefault();
+    const header = event.currentTarget;
+    // Get the type of item to create.
+    const type = header.dataset.type;
+    // Grab any data associated with this control.
+    const data = duplicate(header.dataset);
+    // Initialize a default name.
+    const name = `New ${type.capitalize()
+      }`;
+
+    // Prepare the item object.
+    const itemData = {
+      name: name,
+      type: type,
+      data: data
+    };
+    // Remove the type from the dataset since it's in the itemData.type prop.
+    // delete itemData.data["type"];
+
+    console.log("item-sheet.js", "_onItemCreate", { event, type, data, name, itemData });
+    console.log("item-sheet.js", "_onItemCreate", "this", this, this.object);
+
+    //Create item and add it to a list of "owned" item ids on this item.
+    const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
+    console.log("item-sheet.js", "_onItemCreate", { created });
+    const bundle = duplicate(this.object.data.data.itemList || []);
+
+    bundle.push(created._id);
+
+    this.object.update({ 'data.itemList': bundle });
+  }
+
 
 
   //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?

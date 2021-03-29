@@ -416,6 +416,7 @@ export class OSRICActor extends Actor {
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
+    data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.active });
     data.gear = data.items.filter(function (item) { return item.type === 'item' });
@@ -423,6 +424,7 @@ export class OSRICActor extends Actor {
     data.inventory = data.items.filter(function (item) {
       return item.type !== 'kit' &&
         item.type !== 'skill' &&
+        item.type !== 'ability' &&
         item.type !== 'class' &&
         item.type !== 'spell'
     });
