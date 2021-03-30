@@ -1,14 +1,15 @@
 <form class="{{cssClass}}" autocomplete="off">
-
   {{!-- Sheet Header --}}
   <header class="sheet-header flexrow">
     {{> "systems/osric/templates/parts/actor/character-header.hbs" }}
   </header>
 
   {{!-- Sheet Tab Navigation --}}
-  <nav class="sheet-tabs tabs side" data-group="primary">
+  {{#if this.config.alt_charsheet}}
+    {{> "systems/osric/templates/parts/actor/character-nav-alt.hbs" }}
+  {{else}}
     {{> "systems/osric/templates/parts/actor/character-nav.hbs" }}
-  </nav>
+  {{/if}}
 
   {{!-- Sheet Body --}}
   <section class="sheet-body">
