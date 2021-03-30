@@ -1022,3 +1022,12 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 }
+
+export class OSRICActorSheetAlternate extends OSRICActorSheet {
+    /** @override */
+    getData() {
+      const data = super.getData();
+      data.config.alt_charsheet = true;
+      return data;
+    }
+}

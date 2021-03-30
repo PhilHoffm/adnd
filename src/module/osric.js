@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 
 // Applications
-import { OSRICActorSheet } from "./actor/actor-sheet.js";
+import { OSRICActorSheet, OSRICActorSheetAlternate } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
@@ -64,6 +64,9 @@ Hooks.once('init', async function () {
   CONFIG.Item.entityClass = OSRICItem;
   CONFIG.Combat.entityClass = OSRICCombat;
 
+  // Charsheet tweaks
+  CONFIG.sidetab = false;
+
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
@@ -75,6 +78,7 @@ Hooks.once('init', async function () {
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
+  Actors.registerSheet("osric", OSRICActorSheetAlternate, { makeDefault: false });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
 
@@ -84,7 +88,7 @@ Hooks.once('init', async function () {
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('or', (a, b) => {
     return a || b;
-  }
+    }
   );
 
   Handlebars.registerHelper('concat', function () {
