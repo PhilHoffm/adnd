@@ -2,9 +2,9 @@
 {{log "THIS" this}}
 {{log "ACTOR" actor}} --}}
 
-{{log "actor/memorization-block.hbs this" this}}
+{{!-- {{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
-{{log "actor/memorization-block.hbs actor.data.spellInfo" actor.data.spellInfo}}
+{{log "actor/memorization-block.hbs actor.data.spellInfo" actor.data.spellInfo}} --}}
 
 <ol class="spells-list">
     {{#if actor.hasArcane}}
@@ -144,7 +144,7 @@
         {{/each}}
     {{/if}}
 
-    <br>
+    <hr>
     <ul class="spells-header">
         <li class="spell-header">
             <h4 align="center">Spells in Books</h4>

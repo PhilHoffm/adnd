@@ -1,56 +1,55 @@
-<div class="main" data-group="primary" data-tab="main">
 <table style="width:80%;float:left;">
     <tr>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
-    </th>
-    <td colspan="3">
-        <label class="resource-label">{{data.classname}}</label>
-    </td>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.kit" }}</label>
-    </th>
-    <td>
-        <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
-    </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
+        </th>
+        <td colspan="3">
+            <label class="resource-label">{{data.classname}}</label>
+        </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.kit" }}</label>
+        </th>
+        <td>
+            <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
+        </td>
     </tr>
 
     <tr>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.race" }}</label>
-    </th>
-    <td colspan="3">
-        <input name="data.race" type="text" value="{{data.race}}" placeholder="Human" />
-    </td>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
-    </th>
-    <td>
-        <select class="selector" name="data.details.alignment">
-        {{#select data.details.alignment}}
-            {{#each config.alignmentTypes as |name type|}}
-            <option value="{{type}}">{{localize name}}</option>
-            {{/each}}
-        {{/select}}
-        </select>
-    </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.race" }}</label>
+        </th>
+        <td colspan="3">
+            <input name="data.race" type="text" value="{{data.race}}" placeholder="Human" />
+        </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
+        </th>
+        <td>
+            <select class="selector" name="data.details.alignment">
+            {{#select data.details.alignment}}
+                {{#each config.alignmentTypes as |name type|}}
+                <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+            {{/select}}
+            </select>
+        </td>
     </tr>
 
     <tr>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.deity" }}</label>
-    </th>
-    <td colspan="5">
-        <input name="data.details.diety" type="text" value="{{data.details.diety}}" />
-    </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.deity" }}</label>
+        </th>
+        <td colspan="5">
+            <input name="data.details.deity" type="text" value="{{data.details.deity}}" />
+        </td>
     </tr>
     <tr>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.origin" }}</label>
-    </th>
-    <td colspan="5">
-        <input name="data.details.origin" type="text" value="{{data.details.origin}}" />
-    </td>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.origin" }}</label>
+        </th>
+        <td colspan="5">
+            <input name="data.details.origin" type="text" value="{{data.details.origin}}" />
+        </td>
     </tr>
 </table>
 
@@ -65,40 +64,37 @@
 <table>
     <caption>{{ localize "OSRIC.combatname" }}</caption>
     <tr>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.armorclassabbr" }}</label>
-        <label class="resource-numberfield" title="Normal">{{actor.armorClass.normal}}/</label>
-        <label class="resource-numberfield" title="Shieldless">{{actor.armorClass.shieldless}}/</label>
-        <label class="resource-numberfield" title="Rear">{{actor.armorClass.rear}}</label>
-        {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
-    </th>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
-        <label class="resource-numberfield">{{data.attributes.hp.value}}</label>
-    </th>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-        <label class="resource-numberfield">{{data.attributes.thaco.value}}</label>
-    </th>
-    <th>
-        <label class="resource-label">{{ localize "OSRIC.move" }}</label>
-        <label class="resource-numberfield">{{data.attributes.movement.value}}</label>
-    </th>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.armorclassabbr" }}</label>
+            <label class="resource-numberfield" title="Normal">{{actor.armorClass.normal}}/</label>
+            <label class="resource-numberfield" title="Shieldless">{{actor.armorClass.shieldless}}/</label>
+            <label class="resource-numberfield" title="Rear">{{actor.armorClass.rear}}</label>
+            {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
+        </th>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
+            <label class="resource-numberfield">{{data.attributes.hp.value}}</label>
+        </th>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
+            <label class="resource-numberfield">{{data.attributes.thaco.value}}</label>
+        </th>
+        <th>
+            <label class="resource-label">{{ localize "OSRIC.move" }}</label>
+            <label class="resource-numberfield">{{data.attributes.movement.value}}</label>
+        </th>
     </tr>
 </table>
 
-<table style="">
+<table>
     <td style="width:79%;align-content:left;vertical-align: top;">
-    <div class="ability-block">
-        {{> "systems/osric/templates/parts/actor/ability-block.hbs"}}
-    </div>
-
+        <div class="ability-block">
+            {{> "systems/osric/templates/parts/actor/ability-block.hbs"}}
+        </div>
     </td>
     <td style="vertical-align: top;width:20%;align-content:left">
-    <div class="save-block">
-        {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
-    </div>
+        <div class="save-block">
+            {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
+        </div>
     </td>
 </table>
-
-</div>

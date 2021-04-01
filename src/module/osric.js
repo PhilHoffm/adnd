@@ -91,6 +91,12 @@ Hooks.once('init', async function () {
     }
   );
 
+  Handlebars.registerHelper('getDmgIcon', (dmgType) => {
+    let idx = Object.keys(CONFIG.OSRIC.dmgTypeIcons).find(k => (k === dmgType));
+    return CONFIG.OSRIC.dmgTypeIcons[idx];
+    }
+  );
+
   Handlebars.registerHelper('concat', function () {
     var outStr = '';
     for (var arg in arguments) {

@@ -103,6 +103,11 @@ OSRIC.weaponDamageTypes = {
     "none": "OSRIC.damageTypes.none"
 };
 
+OSRIC.dmgTypeIcons = {
+    "fire": "icons/svg/fire.svg",
+    "lightning": "/icons/svg/lightning.svg"
+}
+
 OSRIC.resistTypes = {
     "resist": "OSRIC.resistTypes.resist",
     "immune": "OSRIC.resistTypes.immune",
