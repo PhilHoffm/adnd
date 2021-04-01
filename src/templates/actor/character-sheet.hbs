@@ -21,21 +21,15 @@
     {{!-- Biography Tab --}}
     <div class="tab" data-group="primary" data-tab="description">
       {{> "systems/osric/templates/parts/actor/tabs/description-tab.hbs"}}
+      <hr>
       {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+      <hr>
       {{> "systems/osric/templates/parts/active-effects.hbs"}}
     </div>
 
-    {{!-- weapons --}}
+    {{!-- Weapons & Spells Tab--}}
     <div class="tab" data-group="primary" data-tab="actions">
       {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
-
-      {{!-- Removed this for now, we'll see how we end up. I think using "abilities" 
-            items should be how this is managed and tracked. --}}
-
-      {{!-- <div class="actions-block">
-        {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=actor.data.actionList
-      }}
-      </div> --}}
     </div>
 
     {{!-- Owned Items Tab --}}
