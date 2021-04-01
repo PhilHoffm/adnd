@@ -8,6 +8,9 @@ import * as actionManager from "../apps/action.js";
  * @extends {ActorSheet}
  */
 export class OSRICActorSheet extends ActorSheet {
+  constructor(...args) {
+    super(...args);
+  }
 
   /** @override */
   static get defaultOptions() {
@@ -164,10 +167,49 @@ export class OSRICActorSheet extends ActorSheet {
     }
   ]
 
+  _onItemSummary(event) {
+    event.preventDefault();
+    let li = $(event.currentTarget).parents(".item");
+    let item = this.actor.getOwnedItem(li.data("id"));
+    console.log(item)
+    let description = TextEditor.enrichHTML(item.data.data.description);
+    // Toggle summary
+    if (li.hasClass("expanded")) {
+      let summary = li.parents(".item-entry").children(".item-summary");
+      summary.slideUp(200, () => summary.remove());
+    } else {
+      // Add item tags
+      let div = $(
+        `<div class="item-summary">${description}</div>`
+      );
+      li.parents(".item-entry").append(div.hide());
+      div.slideDown(200);
+    }
+    li.toggleClass("expanded");
+  }
+
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
 
+    html.find(".item .item-name").click((event) => this._onItemSummary(event));
+
+    html.find(".inventory .item-header .item-caret").click((event) => {
+      let items = $(event.currentTarget.parentElement.parentElement).children(
+        ".item-list"
+      );
+      if (items.css("display") == "none") {
+        let el = $(event.currentTarget).find(".fas.fa-caret-right");
+        el.removeClass("fa-caret-right");
+        el.addClass("fa-caret-down");
+        items.slideDown(200);
+      } else {
+        let el = $(event.currentTarget).find(".fas.fa-caret-down");
+        el.removeClass("fa-caret-down");
+        el.addClass("fa-caret-right");
+        items.slideUp(200);
+      }
+    });
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 

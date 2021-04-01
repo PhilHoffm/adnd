@@ -3,6 +3,13 @@
   min-height: 470px;
 }
 
+.icon-row {
+  .icon {
+    border: 0px;
+    filter: brightness(0);
+  }
+}
+
 .items-list {
   list-style: none;
   margin: 1px 0;
@@ -22,10 +29,6 @@
     .item-image {
       flex: 0 0 24px;
       margin-right: 1px;
-    }
-
-    img {
-      display: block;
     }
   }
 
