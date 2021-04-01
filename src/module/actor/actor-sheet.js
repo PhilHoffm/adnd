@@ -150,7 +150,6 @@ export class OSRICActorSheet extends ActorSheet {
   itemContextMenu = [
     {
       name: "Edit",
-      //icon: '<i class="fa-edit"></i>',
       icon: '<i class="fas fa-edit"></i>',
       callback: element => {
         const item = this.actor.getOwnedItem(element[0].dataset.id);
@@ -160,7 +159,6 @@ export class OSRICActorSheet extends ActorSheet {
     {
       name: "Delete",
       icon: '<i class="fas fa-trash"></i>',
-      //      icon: '<i class=fa-trash"></i>',
       callback: element => {
         this.actor.deleteOwnedItem(element[0].dataset.id);
       }
@@ -171,7 +169,6 @@ export class OSRICActorSheet extends ActorSheet {
     event.preventDefault();
     let li = $(event.currentTarget).parents(".item");
     let item = this.actor.getOwnedItem(li.data("id"));
-    console.log(item)
     let description = TextEditor.enrichHTML(item.data.data.description);
     // Toggle summary
     if (li.hasClass("expanded")) {
@@ -188,28 +185,30 @@ export class OSRICActorSheet extends ActorSheet {
     li.toggleClass("expanded");
   }
 
+  _onCategory(event) {
+    let items = $(event.currentTarget.parentElement.parentElement).children(
+      ".item-list"
+    );
+    if (items.css("display") == "none") {
+      let el = $(event.currentTarget).find(".fas.fa-caret-right");
+      el.removeClass("fa-caret-right");
+      el.addClass("fa-caret-down");
+      items.slideDown(200);
+    } else {
+      let el = $(event.currentTarget).find(".fas.fa-caret-down");
+      el.removeClass("fa-caret-down");
+      el.addClass("fa-caret-right");
+      items.slideUp(200);
+    }
+  }
+
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
 
     html.find(".item .item-name").click((event) => this._onItemSummary(event));
+    html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
 
-    html.find(".inventory .item-header .item-caret").click((event) => {
-      let items = $(event.currentTarget.parentElement.parentElement).children(
-        ".item-list"
-      );
-      if (items.css("display") == "none") {
-        let el = $(event.currentTarget).find(".fas.fa-caret-right");
-        el.removeClass("fa-caret-right");
-        el.addClass("fa-caret-down");
-        items.slideDown(200);
-      } else {
-        let el = $(event.currentTarget).find(".fas.fa-caret-down");
-        el.removeClass("fa-caret-down");
-        el.addClass("fa-caret-right");
-        items.slideUp(200);
-      }
-    });
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
