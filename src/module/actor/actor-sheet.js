@@ -421,6 +421,57 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+
+  /**
+   * @override
+   * Handle dropping of an item reference or item data onto an Actor Sheet
+   * @param {DragEvent} event     The concluding DragEvent which contains drop data
+   * @param {Object} data         The data transfer extracted from the event
+   * @return {Promise<Object>}    A data object which describes the result of the drop
+   * @private
+   */
+  async _onDropItem(event, data) {
+
+    console.log("actor-sheet.js", "_onDropItem", { event, data });
+
+    if (!this.actor.owner) return false;
+    const item = await Item.fromDropData(data);
+    const itemData = duplicate(item.data);
+
+    console.log("actor-sheet.js", "_onDropItem itemData", { item, itemData });
+
+    if (item.data.data.itemList) {
+      console.log("actor-sheet.js", "_onDropItem itemList", item.data.data.itemList);
+      let newSubItemData = [];
+      itemData.data.itemList = [];
+      item.data.data.itemList.forEach(async (subItemId) => {
+        console.log("actor-sheet.js", "_onDropItem subItemId 1", subItemId);
+        const newSubItem = await game.items.get(subItemId);
+        const newItemData = duplicate(newSubItem.data);
+        console.log("actor-sheet.js", "_onDropItem newItemData 1", newItemData);
+        if (newItemData) {
+          // create dataBundle to create all at once
+          newSubItemData.push(newItemData);
+          // itemList is list of items that are "subitems" of this item.
+          itemData.data.itemList.push(newSubItem._id);
+        }
+      });
+      console.log("actor-sheet.js", "_onDropItem newSubItemData 1", newSubItemData);
+      // bulk create items attached to this item
+      const created = await this.actor.createEmbeddedEntity("OwnedItem", newSubItemData);
+      console.log("actor-sheet.js", "_onDropItem created", created);
+    }
+
+    // Handle item sorting within the same Actor
+    const actor = this.actor;
+    let sameActor = (data.actorId === actor._id) || (actor.isToken && (data.tokenId === actor.token.id));
+    if (sameActor) return this._onSortItem(event, itemData);
+
+    // Create the owned item
+    return this._onDropItemCreate(itemData);
+  }
+
+
   /**
    * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
    * @param {Event} event   The originating click event
@@ -1065,10 +1116,10 @@ export class OSRICActorSheet extends ActorSheet {
 }
 
 export class OSRICActorSheetAlternate extends OSRICActorSheet {
-    /** @override */
-    getData() {
-      const data = super.getData();
-      data.config.alt_charsheet = true;
-      return data;
-    }
+  /** @override */
+  getData() {
+    const data = super.getData();
+    data.config.alt_charsheet = true;
+    return data;
+  }
 }

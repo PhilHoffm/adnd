@@ -25,27 +25,8 @@ export class OSRICItem extends Item {
     super.prepareData();
     console.log("item.js", "prepareData this", this);
     const data = this.data;
-
-    // this._prepareSubItems(data.data);
   }
 
-  _prepareSubItems(data) {
-
-    console.log("item.js", "_prepareSubItems", { data });
-
-    let items = {};
-
-    //BUG this doesn't work... can't load from game.items as game.items isnt populated yet... how to get around this?
-    if (data.itemList) {
-      data.itemList.forEach((item) => {
-        console.log("item.js", "_prepareSubItems", { item });
-        console.log("item.js", "_prepareSubItems", { game });
-        console.log("item.js", "_prepareSubItems game.items", game.items);
-        // items[item._id] = game.items.get(item._id);
-      });
-    }
-
-  }
   /**
    * Send data from chat click roll to a chatCard template
    * 

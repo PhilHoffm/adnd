@@ -88,13 +88,13 @@ Hooks.once('init', async function () {
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('or', (a, b) => {
     return a || b;
-    }
+  }
   );
 
   Handlebars.registerHelper('getDmgIcon', (dmgType) => {
     let idx = Object.keys(CONFIG.OSRIC.dmgTypeIcons).find(k => (k === dmgType));
     return CONFIG.OSRIC.dmgTypeIcons[idx];
-    }
+  }
   );
 
   Handlebars.registerHelper('concat', function () {
@@ -268,15 +268,6 @@ Hooks.on("preCreateActor", (createData) => {
 });
 
 /**
- * Hook to capture the drop item on actor sheet
- * 
- */
-Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
-  console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
-  // {type: "Item", id: "38zdyoSjh5XAGnzA"}
-});
-
-/**
  * Hook to run when a token is created
  */
 Hooks.on("createToken", async function (scene, tokenData, flags, id) {
@@ -320,6 +311,9 @@ Hooks.on("ready", async () => {
     utilitiesManager.processGMCommand(data);
   });
 
+  // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
+  Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
+
 });
 
 /**
@@ -333,13 +327,13 @@ Hooks.on("ready", async () => {
 //   console.log("hoverToken:token",{tokenData});
 // })
 
-/**
- * Hook for macros on items
- */
-Hooks.once("ready", async function () {
-  // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-  Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
-});
+// /**
+//  * Hook for macros on items
+//  */
+// Hooks.once("ready", async function () {
+//   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
+//   Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
+// });
 
 /**
  * Hook to reset any saveCache flags on new turn (clear them)
@@ -380,8 +374,22 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
   // console.log("osric.js", "Hook: updateActiveEffect __END");
 });
 
-Hooks.on("createOwnedItem", (actor, newItem, dataBundle, sourceItemId) => {
-  console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, dataBundle, sourceItemId });
+/**
+ * Hook to capture the drop item on actor sheet
+ * 
+ */
+ Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
+  console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
+  // {type: "Item", id: "38zdyoSjh5XAGnzA"}
+});
+
+
+Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
+  console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, options, sourceItemId });
+
+  const sourceItem = game.items.get(sourceItemId);
+
+  console.log("osric.js", "Hook: createOwnedItem sourceItem", sourceItem);
 
   // Class item initiatites a level up to 1 process
   if (newItem.type === 'class') {
