@@ -467,7 +467,7 @@ export class OSRICActorSheet extends ActorSheet {
         // itemList is list of items that are "subitems" of this item.
         itemListBundle.push(subItem._id);
       });
-      itemData.itemList = itemListBundle;
+      itemData.data.itemList = itemListBundle;
     }
 
     // Handle item sorting within the same Actor

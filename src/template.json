@@ -270,7 +270,8 @@
       ],
       "templates":{
          "itemDescription":{
-            "description":""
+            "description":"",
+            "itemList": []
          },
          "itemDetails":{
             "attributes":{
@@ -310,8 +311,7 @@
          "templates":[
             "itemDescription",
             "itemDetails"
-         ],
-         "itemList": []
+         ]
       },
       "rank":{
          "level":0,
