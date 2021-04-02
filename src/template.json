@@ -310,7 +310,8 @@
          "templates":[
             "itemDescription",
             "itemDetails"
-         ]
+         ],
+         "itemList": []
       },
       "rank":{
          "level":0,

@@ -441,25 +441,33 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "_onDropItem itemData", { item, itemData });
 
     if (item.data.data.itemList) {
+      let subItemsDataBundle = [];
       console.log("actor-sheet.js", "_onDropItem itemList", item.data.data.itemList);
-      let newSubItemData = [];
-      itemData.data.itemList = [];
       item.data.data.itemList.forEach(async (subItemId) => {
         console.log("actor-sheet.js", "_onDropItem subItemId 1", subItemId);
-        const newSubItem = await game.items.get(subItemId);
+        const newSubItem = game.items.get(subItemId);
+        console.log("actor-sheet.js", "_onDropItem newSubItem 1", newSubItem);
         const newItemData = duplicate(newSubItem.data);
-        console.log("actor-sheet.js", "_onDropItem newItemData 1", newItemData);
         if (newItemData) {
+          console.log("actor-sheet.js", "_onDropItem newItemData 1", newItemData);
           // create dataBundle to create all at once
-          newSubItemData.push(newItemData);
-          // itemList is list of items that are "subitems" of this item.
-          itemData.data.itemList.push(newSubItem._id);
+          delete newItemData["_id"];
+          delete newItemData["permission"];
+          delete newItemData["folder"];
+          subItemsDataBundle.push(newItemData);
+          console.log("actor-sheet.js", "_onDropItem subItemsDataBundle 1", subItemsDataBundle);
         }
       });
-      console.log("actor-sheet.js", "_onDropItem newSubItemData 1", newSubItemData);
       // bulk create items attached to this item
-      const created = await this.actor.createEmbeddedEntity("OwnedItem", newSubItemData);
+      console.log("actor-sheet.js", "_onDropItem subItemsDataBundle 2", subItemsDataBundle);
+      const created = await this.actor.createEmbeddedEntity("OwnedItem", subItemsDataBundle);
       console.log("actor-sheet.js", "_onDropItem created", created);
+      const itemListBundle = [];
+      created.forEach((subItem) => {
+        // itemList is list of items that are "subitems" of this item.
+        itemListBundle.push(subItem._id);
+      });
+      itemData.itemList = itemListBundle;
     }
 
     // Handle item sorting within the same Actor
@@ -467,6 +475,7 @@ export class OSRICActorSheet extends ActorSheet {
     let sameActor = (data.actorId === actor._id) || (actor.isToken && (data.tokenId === actor.token.id));
     if (sameActor) return this._onSortItem(event, itemData);
 
+    console.log("actor-sheet.js", "_onDropItem itemData", itemData);
     // Create the owned item
     return this._onDropItemCreate(itemData);
   }
