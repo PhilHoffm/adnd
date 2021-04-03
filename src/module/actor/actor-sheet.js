@@ -429,6 +429,8 @@ export class OSRICActorSheet extends ActorSheet {
    * create those on the actor and then update the new item dropped onto actor's
    * .itemList with the sub-items.
    * 
+   * derived data for the item-sheet creates a .items list simiar to actors then
+   * 
    * Handle dropping of an item reference or item data onto an Actor Sheet
    * @param {DragEvent} event     The concluding DragEvent which contains drop data
    * @param {Object} data         The data transfer extracted from the event
@@ -466,6 +468,7 @@ export class OSRICActorSheet extends ActorSheet {
         itemListBundle.push(subItem._id);
       });
       itemData.data.itemList = itemListBundle;
+      // itemData.data.itemList = created.filter(subItem => { return subItem._id });
     }
 
     // Handle item sorting within the same Actor

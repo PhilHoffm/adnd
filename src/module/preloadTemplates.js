@@ -19,6 +19,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/memorization-block.hbs",
         "systems/osric/templates/parts/actor/skills-block.hbs",
         "systems/osric/templates/parts/actor/classlist-block.hbs",
+        "systems/osric/templates/parts/actor/race-block.hbs",
         "systems/osric/templates/parts/actor/abilityList-block.hbs",
         // NPC
         "systems/osric/templates/parts/actor/npc-nav.hbs",
