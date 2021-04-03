@@ -424,6 +424,11 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**
    * @override
+   * 
+   * We override this so we can look for .itemList records and if they exist then
+   * create those on the actor and then update the new item dropped onto actor's
+   * .itemList with the sub-items.
+   * 
    * Handle dropping of an item reference or item data onto an Actor Sheet
    * @param {DragEvent} event     The concluding DragEvent which contains drop data
    * @param {Object} data         The data transfer extracted from the event
@@ -442,26 +447,19 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (item.data.data.itemList) {
       let subItemsDataBundle = [];
-      console.log("actor-sheet.js", "_onDropItem itemList", item.data.data.itemList);
       item.data.data.itemList.forEach(async (subItemId) => {
-        console.log("actor-sheet.js", "_onDropItem subItemId 1", subItemId);
         const newSubItem = game.items.get(subItemId);
-        console.log("actor-sheet.js", "_onDropItem newSubItem 1", newSubItem);
         const newItemData = duplicate(newSubItem.data);
         if (newItemData) {
-          console.log("actor-sheet.js", "_onDropItem newItemData 1", newItemData);
           // create dataBundle to create all at once
           delete newItemData["_id"];
           delete newItemData["permission"];
           delete newItemData["folder"];
           subItemsDataBundle.push(newItemData);
-          console.log("actor-sheet.js", "_onDropItem subItemsDataBundle 1", subItemsDataBundle);
         }
       });
       // bulk create items attached to this item
-      console.log("actor-sheet.js", "_onDropItem subItemsDataBundle 2", subItemsDataBundle);
       const created = await this.actor.createEmbeddedEntity("OwnedItem", subItemsDataBundle);
-      console.log("actor-sheet.js", "_onDropItem created", created);
       const itemListBundle = [];
       created.forEach((subItem) => {
         // itemList is list of items that are "subitems" of this item.
@@ -475,7 +473,6 @@ export class OSRICActorSheet extends ActorSheet {
     let sameActor = (data.actorId === actor._id) || (actor.isToken && (data.tokenId === actor.token.id));
     if (sameActor) return this._onSortItem(event, itemData);
 
-    console.log("actor-sheet.js", "_onDropItem itemData", itemData);
     // Create the owned item
     return this._onDropItemCreate(itemData);
   }
