@@ -65,7 +65,7 @@ export class OSRICItemSheet extends ItemSheet {
       data.data.itemList.forEach((itemId) => {
         let item = game.items.get(itemId);
         // console.log("item.js", "_prepareSubItems item", item);
-        if (item.type === 'ability') {
+        if (item && item.type === 'ability') {
           data.data.abilityList[itemId] = item;
         }
         data.data.items[itemId] = item;

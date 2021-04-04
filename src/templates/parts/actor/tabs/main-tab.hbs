@@ -19,18 +19,32 @@
             <label class="resource-label">{{ localize "OSRIC.race" }}</label>
         </th>
         <td colspan="3">
-            <input name="data.race" type="text" value="{{data.race}}" placeholder="Human" />
+
+            {{#if data.details.race}}
+                <li class="race item grid grid-2col" data-type="race" data-id={{data.details.race._id}}>
+                    <h4 class="race-name">{{data.details.race.name}}</h4>
+                    <div class="race-controls">
+                        <a class="item-control item-edit" data-type="race" title="Edit race"><i
+                                class="fas fa-edit"></i></a>
+                        <a class="item-control item-delete" title="Delete race"><i class="fas fa-trash"></i></a>
+                    </div>
+                </li>
+            {{else}}
+                <h4 class="race-name">No Race Selected</h4>
+            {{/if}}
+
+            {{!-- <label class="actor-race">{{data.details.race.name}}</label> --}}
         </td>
         <th>
             <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
         </th>
         <td>
             <select class="selector" name="data.details.alignment">
-            {{#select data.details.alignment}}
-                {{#each config.alignmentTypes as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-            {{/select}}
+                {{#select data.details.alignment}}
+                    {{#each config.alignmentTypes as |name type|}}
+                        <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                {{/select}}
             </select>
         </td>
     </tr>
@@ -55,7 +69,7 @@
 
 <table style="float:right;align-content:right;width:20%">
     <td>
-    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+        <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
 
     </td>
 </table>

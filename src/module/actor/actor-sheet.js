@@ -223,6 +223,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       // Update Inventory Item
       html.find('.item-edit').click(ev => {
+        // console.log("actor-sheet.js item-edit", "ev", ev);
         const li = $(ev.currentTarget).parents(".item");
         const item = this.actor.getOwnedItem(li.data("id"));
         item.sheet.render(true);
@@ -446,6 +447,12 @@ export class OSRICActorSheet extends ActorSheet {
     const itemData = duplicate(item.data);
 
     console.log("actor-sheet.js", "_onDropItem itemData", { item, itemData });
+    console.log("actor-sheet.js", "_onDropItem this.actor", this.actor);
+    if (itemData.type === 'race' && this.actor.data.race.length) {
+      ui.notifications.error(`Actor already has a race.`);
+      return null;
+    }
+
 
     if (item.data.data.itemList) {
       let subItemsDataBundle = [];
@@ -553,6 +560,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
+    // console.log("actor-sheet.js", "_onItemDelete", { li });
     this.actor.deleteOwnedItem(li.data("id"));
     li.slideUp(200, () => this.render(false));
   }

@@ -406,7 +406,7 @@ export class OSRICActor extends Actor {
    *
    * @return {undefined}
    */
-  _prepareCharacterItems(data) {
+  async _prepareCharacterItems(data) {
     // console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
@@ -419,7 +419,19 @@ export class OSRICActor extends Actor {
     data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.active });
-    data.gear = data.items.filter(function (item) { return item.type === 'item' });
+
+    // data.gear = data.items.filter(function (item) { return item.type === 'item' });
+    // this is for test period, I want all items in gear to check various things
+    data.gear = data.items.filter(function (item) { return item });
+
+    data.race = data.items.filter(function (item) { return item.type === 'race' });
+
+    console.log("actor.js", "_prepareCharacterItems", "data.race -->", data.race);
+    console.log("actor.js", "_prepareCharacterItems", "data -->", data);
+    console.log("actor.js", "_prepareCharacterItems", "data.race.length -->", data.race.length);
+    if (data.race.length) {
+      data.data.details.race = data.race[0];
+    }
 
     data.inventory = data.items.filter(function (item) {
       return item.type !== 'kit' &&
@@ -686,7 +698,32 @@ export class OSRICActor extends Actor {
 
   // }
 
-  _addEffect() {
+  // _addEffect() {
 
+  // }
+
+  /**
+   * @override We override to remove sub-items also
+   * 
+   * Delete an owned item by its id. This redirects its arguments to the deleteEmbeddedEntity method.
+   * @see {Entity#deleteEmbeddedEntity}
+   *
+   * @param {string} itemId       The ID of the item to delete
+   * @param {Object} options      Item deletion options
+   * @return {Promise.<Object>}   A Promise resolving to the deleted Owned Item data
+   */
+  async deleteOwnedItem(itemId, options = {}) {
+    // we check to see if the item has sub-items and if so delete them
+    const source = this.getOwnedItem(itemId);
+    // console.log("actor.js", "deleteOwnedItem source", { source });
+    if (source && source.data.data.itemList && source.data.data.itemList.length) {
+      console.log("actor.js", "deleteOwnedItem", { source });
+      source.data.data.itemList.forEach((subItemId) => {
+        this.deleteOwnedItem(subItemId);
+      })
+    }
+
+    return this.deleteEmbeddedEntity("OwnedItem", itemId, options);
   }
+
 }
