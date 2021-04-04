@@ -14,14 +14,15 @@
             {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
         </div>
 
-        {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="abilityList"> --}}
-        {{> "systems/osric/templates/parts/actor/abilityList-block.hbs"}}
-        {{!-- </div> --}}
-
         {{!-- Effects Tab --}}
         {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="effects"> --}}
         {{> "systems/osric/templates/parts/active-effects.hbs"}}
         {{!-- </div> --}}
+
+        {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="abilityList"> --}}
+        {{> "systems/osric/templates/parts/actor/abilityList-block.hbs"}}
+        {{!-- </div> --}}
+
 
     </section>
 </form>
