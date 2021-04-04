@@ -95,6 +95,16 @@ export class OSRICItemSheet extends ItemSheet {
     if (!this.options.editable) return;
 
 
+    // Update sub-items on items
+    html.find('.item-delete').click(event => this._confirmItemDelete(event));
+    // Update sub-items on items
+    html.find('.item-edit').click(ev => {
+      // console.log("item-sheet.js item-edit", "ev", ev);
+      const li = $(ev.currentTarget).parents(".item");
+      const item = game.items.get(li.data("id")); //this.actor.getOwnedItem(li.data("id"));
+      item.sheet.render(true);
+    });
+
     html.find('.action-controls').click(this._onManage_action.bind(this));
 
     // class-sheet
@@ -174,6 +184,8 @@ export class OSRICItemSheet extends ItemSheet {
     event.stopPropagation();
 
     console.log("item-sheet.js", "_onDrop", "event", event);
+
+    console.log("item-sheet.js", "_onDrop", "this", this);
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
@@ -186,11 +198,16 @@ export class OSRICItemSheet extends ItemSheet {
       return false;
     }
 
-    let item = game.items.get(data.id);
-    // await this.object.addAction(item.data);
-    console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
-    console.log("Drop completed");
-    console.log(item.data)
+    const bundle = duplicate(this.object.data.data.itemList || []);
+    bundle.push(data.id);
+    this.object.update({ 'data.itemList': bundle });
+
+    // let item = game.items.get(data.id);
+    // // await this.object.addAction(item.data);
+    // console.log("item-sheet.js", "_onDrop", "event.dataTransfer.getData('text/plain')", event.dataTransfer.getData('text/plain'))
+    // console.log("Drop completed", { item });
+    // console.log(item.data)
+
     return false;
   }
 
@@ -462,4 +479,52 @@ export class OSRICItemSheet extends ItemSheet {
     return action.onManage_action(this.item, index, actionToPerform, actionGroup);
   }
 
+  /**
+     * Confirm a click to delete item
+     * @param {Event} event 
+     */
+  _confirmItemDelete(event) {
+
+    console.log("item-sheet.js", "_confirmItemDelete");
+
+    let d = new Dialog({
+      title: game.i18n.localize('OSRIC.confirm'),
+      content: game.i18n.localize('OSRIC.areyousure'),
+      buttons: {
+        yes: {
+          icon: '<i class="fas fa-check"></i>',
+          label: game.i18n.localize('OSRIC.yes'),
+          callback: () => this._onItemDelete(event)
+        },
+        cancel: {
+          icon: '<i class="fas fa-times"></i>',
+          label: game.i18n.localize('OSRIC.cancel'),
+        }
+      },
+      default: "cancel",
+      //render: html => console.log("Register interactivity in the rendered dialog"),
+      //close: html => console.log("This always is logged no matter which option is chosen")
+    });
+    d.render(true);
+  }
+
+  /**
+   * Handle deleting of items
+   * @param {Event} event 
+   */
+  _onItemDelete(event) {
+    const li = $(event.currentTarget).parents(".item");
+    console.log("item-sheet.js", "_onItemDelete", { li });
+    const index = li.data("index")
+    const bundle = duplicate(this.object.data.data.itemList || []);
+    bundle.splice(index, 1);
+    this.object.update({ 'data.itemList': bundle });
+    // li.slideUp(200, () => this.render(false));
+  }
+
+
 }
+
+
+
+
