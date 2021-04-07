@@ -470,12 +470,27 @@ export class OSRICActorSheet extends ActorSheet {
       // bulk create items attached to this item
       const created = await this.actor.createEmbeddedEntity("OwnedItem", subItemsDataBundle);
       const itemListBundle = [];
-      created.forEach((subItem) => {
-        // itemList is list of items that are "subitems" of this item.
-        itemListBundle.push(subItem._id);
-      });
+
+      console.log("actor-sheet.js", "_onDropItem created", { created });
+      console.log("actor-sheet.js", "_onDropItem created type", typeof created);
+      // console.log("actor-sheet.js", "_onDropItem created.length", created.length);
+      // console.log("actor-sheet.js", "_onDropItem created.size", created.size);
+      console.log("actor-sheet.js", "_onDropItem created OBJ", Object.values(created));
+
+      // if there is only a single item, it's the object...
+      if (!created.length) {
+        // console.log("actor-sheet.js", "_onDropItem created created._id", created._id);
+        itemListBundle.push(created._id);
+      } else {
+        created.forEach((subItem) => {
+          // console.log("actor-sheet.js", "_onDropItem created subItem", subItem);
+          // itemList is list of items that are "subitems" of this item.
+          itemListBundle.push(subItem._id);
+        });
+      }
       itemData.data.itemList = itemListBundle;
       // itemData.data.itemList = created.filter(subItem => { return subItem._id });
+
     }
 
     // Handle item sorting within the same Actor
