@@ -594,8 +594,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             if (bHasTarget) {
                 const saveCache = targetToken.getFlag("osric", "saveCache");
                 console.log("dice.js", "adjustHPRoll", "saveCache", saveCache, sourceActor.id);
-                //TODO need to also check the sourceActor.id == saveCache.sourceId
-                const halfDamage = saveCache ? (saveCache.save === 'halve') : false;
+                const halfDamage = saveCache ? (saveCache.save === 'halve' && saveCache.soureId === sourceActor.id) : false;
 
                 // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;

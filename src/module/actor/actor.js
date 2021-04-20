@@ -424,11 +424,11 @@ export class OSRICActor extends Actor {
     // this is for test period, I want all items in gear to check various things
     data.gear = data.items.filter(function (item) { return item });
 
+    // find a race item and set it to the details.race
     data.race = data.items.filter(function (item) { return item.type === 'race' });
-
-    console.log("actor.js", "_prepareCharacterItems", "data.race -->", data.race);
-    console.log("actor.js", "_prepareCharacterItems", "data -->", data);
-    console.log("actor.js", "_prepareCharacterItems", "data.race.length -->", data.race.length);
+    // console.log("actor.js", "_prepareCharacterItems", "data.race -->", data.race);
+    // console.log("actor.js", "_prepareCharacterItems", "data -->", data);
+    // console.log("actor.js", "_prepareCharacterItems", "data.race.length -->", data.race.length);
     if (data.race.length) {
       data.data.details.race = data.race[0];
     }
