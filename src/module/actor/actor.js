@@ -63,10 +63,13 @@ export class OSRICActor extends Actor {
     // Prepare items.
     if (isPC) {
       this._prepareCharacterItems(actorData);
+
+      this._prepareClassLevels(actorData);
     } else {
       // TODO NPC specific prepare...
       this._prepareCharacterItems(actorData);
     }
+
 
     // setup Armor values based on worn/etc
     this._prepareArmorClass(actorData);
@@ -441,6 +444,23 @@ export class OSRICActor extends Actor {
         item.type !== 'spell'
     });
 
+  }
+
+  /**
+   * 
+   * Derived data for class/levels
+   * 
+   * @param {*} actorData 
+   */
+  _prepareClassLevels(actorData) {
+    console.log("actor.js", "_prepareClassLevels", "actorData", actorData);
+
+    actorData.classes.forEach((classEntry) => {
+      console.log("actor.js", "_prepareClassLevels", "classEntry", classEntry);
+      classEntry.data.advancement.forEach((advancementEntry) => {
+        console.log("actor.js", "_prepareClassLevels", "advancementEntry", advancementEntry);
+      });
+    });
   }
 
   /**
