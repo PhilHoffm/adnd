@@ -446,9 +446,13 @@ export class OSRICActor extends Actor {
 
   }
 
+  //TODO Explore derived data for class/level management?
   /**
    * 
    * Derived data for class/levels
+   * 
+   * This doesn't appear to be doable. Various values need to be updated that 
+   * cause derived data updates to run which causes infinite loops.
    * 
    * @param {*} actorData 
    */
