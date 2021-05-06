@@ -169,6 +169,7 @@ async function copyFiles() {
   const statics = [
     "lang",
     "fonts",
+    "icons",
     "assets",
     "templates",
     "module",
