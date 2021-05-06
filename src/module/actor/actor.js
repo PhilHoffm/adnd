@@ -64,7 +64,7 @@ export class OSRICActor extends Actor {
     if (isPC) {
       this._prepareCharacterItems(actorData);
 
-      this._prepareClassLevels(actorData);
+      // this._prepareClassLevels(actorData);
     } else {
       // TODO NPC specific prepare...
       this._prepareCharacterItems(actorData);
@@ -456,16 +456,16 @@ export class OSRICActor extends Actor {
    * 
    * @param {*} actorData 
    */
-  _prepareClassLevels(actorData) {
-    console.log("actor.js", "_prepareClassLevels", "actorData", actorData);
+  // _prepareClassLevels(actorData) {
+  //   console.log("actor.js", "_prepareClassLevels", "actorData", actorData);
 
-    actorData.classes.forEach((classEntry) => {
-      console.log("actor.js", "_prepareClassLevels", "classEntry", classEntry);
-      classEntry.data.advancement.forEach((advancementEntry) => {
-        console.log("actor.js", "_prepareClassLevels", "advancementEntry", advancementEntry);
-      });
-    });
-  }
+  //   actorData.classes.forEach((classEntry) => {
+  //     console.log("actor.js", "_prepareClassLevels", "classEntry", classEntry);
+  //     classEntry.data.advancement.forEach((advancementEntry) => {
+  //       console.log("actor.js", "_prepareClassLevels", "advancementEntry", advancementEntry);
+  //     });
+  //   });
+  // }
 
   /**
      * This populates the ability fields for the sheet display and

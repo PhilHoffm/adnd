@@ -1,5 +1,18 @@
 export const OSRIC = {};
 
+OSRIC.icons.general = {
+    combat = {
+        "cast": "general/RangedColor.png",
+        "damage": "general/DamageColor.png",
+        "heal": "general/HealColor.png",
+        "effect": "general/EffectColor.png",
+        "castmelee": "general/MeleeColor.png",
+        "castrange": "general/RangedColor.png",
+        "range": "general/RangedColor.png",
+        "melee": "general/MeleeColor.png",
+        "thrown": "general/RangedColor.png",
+    },
+}
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",
