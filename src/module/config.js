@@ -2,15 +2,15 @@ export const OSRIC = {};
 
 OSRIC.icons.general = {
     combat = {
-        "cast": "general/RangedColor.png",
-        "damage": "general/DamageColor.png",
-        "heal": "general/HealColor.png",
-        "effect": "general/EffectColor.png",
-        "castmelee": "general/MeleeColor.png",
-        "castrange": "general/RangedColor.png",
-        "range": "general/RangedColor.png",
-        "melee": "general/MeleeColor.png",
-        "thrown": "general/RangedColor.png",
+        "cast": "systems/osric/icons/general/RangedColor.png",
+        "damage": "systems/osric/icons/general/DamageColor.png",
+        "heal": "systems/osric/icons/general/HealColor.png",
+        "effect": "systems/osric/icons/general/EffectColor.png",
+        "castmelee": "systems/osric/icons/general/MeleeColor.png",
+        "castrange": "systems/osric/icons/general/RangedColor.png",
+        "range": "systems/osric/icons/general/RangedColor.png",
+        "melee": "systems/osric/icons/general/MeleeColor.png",
+        "thrown": "systems/osric/icons/general/RangedColor.png",
     },
 }
 OSRIC.abilities = {
