@@ -1,3 +1,5 @@
+import { OSRIC } from './config.js';
+
 /**
  * 
  * Action Management
@@ -93,6 +95,9 @@ export async function onManage_action(object, index, actionToPerform = 'create',
                     action.id = action._id;
                 }
                 delete action.templates;
+
+                // set the default image on action to "cast" as it's the default new action type.
+                action.img = OSRIC.icons.general.combat.cast;
 
                 action.index = actionBundle.length;
                 action.name = actionGroup ? actionGroup : 'New';

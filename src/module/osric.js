@@ -268,6 +268,24 @@ Hooks.on("preCreateActor", (createData) => {
 });
 
 /**
+ * Hook to set defaults for new items
+ * 
+ */
+Hooks.on("preCreateItem", (createData, options, userId) => {
+  console.log("osric.js", "preCreateItem", { createData, options, userId });
+  // switch (createData.type) {
+  //   case 'weapon':
+  //     break;
+  //   case 'spell':
+  //     break;
+
+  //   default:
+  //     break;
+  // }
+
+});
+
+/**
  * Hook to run when a token is created
  */
 Hooks.on("createToken", async function (scene, tokenData, flags, id) {
@@ -378,7 +396,7 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
  * Hook to capture the drop item on actor sheet
  * 
  */
- Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
+Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
   console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
   // {type: "Item", id: "38zdyoSjh5XAGnzA"}
 });
