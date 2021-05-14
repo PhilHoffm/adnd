@@ -275,8 +275,10 @@ Hooks.on("preCreateItem", (createData, options, userId) => {
   console.log("osric.js", "preCreateItem", { createData, options, userId });
   // switch (createData.type) {
   //   case 'weapon':
+  //     createData.img = OSRIC.icons.general.combat.melee;
   //     break;
   //   case 'spell':
+  //     createData.img = OSRIC.icons.general.combat.cast;
   //     break;
 
   //   default:
