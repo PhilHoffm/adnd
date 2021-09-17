@@ -1,18 +1,35 @@
 export const OSRIC = {};
 
-OSRIC.icons.general = {
-    combat = {
-        "cast": "systems/osric/icons/general/RangedColor.png",
-        "damage": "systems/osric/icons/general/DamageColor.png",
-        "heal": "systems/osric/icons/general/HealColor.png",
-        "effect": "systems/osric/icons/general/EffectColor.png",
-        "castmelee": "systems/osric/icons/general/MeleeColor.png",
-        "castrange": "systems/osric/icons/general/RangedColor.png",
-        "range": "systems/osric/icons/general/RangedColor.png",
-        "melee": "systems/osric/icons/general/MeleeColor.png",
-        "thrown": "systems/osric/icons/general/RangedColor.png",
-    },
+// OSRIC.icons.general = {
+//     combat = {
+//         "cast": "systems/osric/icons/general/RangedColor.png",
+//         "damage": "systems/osric/icons/general/DamageColor.png",
+//         "heal": "systems/osric/icons/general/HealColor.png",
+//         "effect": "systems/osric/icons/general/EffectColor.png",
+//         "castmelee": "systems/osric/icons/general/MeleeColor.png",
+//         "castrange": "systems/osric/icons/general/RangedColor.png",
+//         "range": "systems/osric/icons/general/RangedColor.png",
+//         "melee": "systems/osric/icons/general/MeleeColor.png",
+//         "thrown": "systems/osric/icons/general/RangedColor.png",
+//     },
+// }
+
+OSRIC.icons = {
+    "general": {
+        "combat": {
+            "cast": "systems/osric/icons/general/RangedColor.png",
+            "damage": "systems/osric/icons/general/DamageColor.png",
+            "heal": "systems/osric/icons/general/HealColor.png",
+            "effect": "systems/osric/icons/general/EffectColor.png",
+            "castmelee": "systems/osric/icons/general/MeleeColor.png",
+            "castrange": "systems/osric/icons/general/RangedColor.png",
+            "range": "systems/osric/icons/general/RangedColor.png",
+            "melee": "systems/osric/icons/general/MeleeColor.png",
+            "thrown": "systems/osric/icons/general/RangedColor.png",
+        }
+    }
 }
+
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",

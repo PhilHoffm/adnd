@@ -1,4 +1,4 @@
-import { OSRIC } from './config.js';
+import { OSRIC } from '../config.js';
 
 /**
  * 

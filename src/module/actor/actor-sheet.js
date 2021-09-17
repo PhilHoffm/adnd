@@ -34,28 +34,31 @@ export class OSRICActorSheet extends ActorSheet {
 
   /** @override */
   getData() {
-    const data = super.getData();
+    // TODO Data returned has changed, it's now deeper, so sheetData.data.abilities 
+    // is now sheetData.data.data.abilities 
+    // this needs to be fixed before life can go on 
+    const sheetData = super.getData();
 
-    console.log("actor-sheet.js", "getData", { data })
+    console.log("actor-sheet.js", "getData", { sheetData })
 
-    data.dtypes = ["String", "Number", "Boolean"];
-    data.config = CONFIG.OSRIC;
-    data.const = CONST;
-    data.isPC = (this.actor.data.type === "character");
+    sheetData.dtypes = ["String", "Number", "Boolean"];
+    sheetData.config = CONFIG.OSRIC;
+    sheetData.const = CONST;
+    sheetData.isPC = (this.actor.data.type === "character");
 
     // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)) {
-      abil.label = game.i18n.localize(data.config.abilitiesShort[key])
-      abil.labelExtended = game.i18n.localize(data.config.abilities[key])
+      abil.label = game.i18n.localize(sheetData.config.abilitiesShort[key])
+      abil.labelExtended = game.i18n.localize(sheetData.config.abilities[key])
     }
 
     // save labels
     for (let [key, sav] of Object.entries(data.data.saves)) {
-      sav.label = game.i18n.localize(data.config.saves[key])
+      sav.label = game.i18n.localize(sheetData.config.saves[key])
     }
 
     // Prepare active effects
-    data.effects = prepareActiveEffectCategories(this.entity.effects);
+    sheetData.effects = prepareActiveEffectCategories(this.entity.effects);
 
     console.log("actor-sheet.js getData", "this", this)
     console.log("actor-sheet.js", "getData this.entity", this.entity);
@@ -63,12 +66,12 @@ export class OSRICActorSheet extends ActorSheet {
 
     // this.actor._prepareSpellSlots();
 
-    this._prepareMemorizationSlotData(data);
+    this._prepareMemorizationSlotData(sheetData);
 
     // prep dynamic data for class details
-    this._prepareClassData(data);
+    this._prepareClassData(sheetData);
 
-    return data;
+    return sheetData;
   }
 
   /**
