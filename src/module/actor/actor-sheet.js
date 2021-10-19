@@ -38,6 +38,7 @@ export class OSRICActorSheet extends ActorSheet {
     // is now sheetData.data.data.abilities 
     // this needs to be fixed before life can go on 
     // https://foundryvtt.wiki/en/migrations/foundry-core-0_8_x
+    // and https://gitlab.com/foundrynet/foundryvtt/-/issues/4321
     const sheetData = super.getData();
 
     console.log("actor-sheet.js", "getData", { sheetData })
