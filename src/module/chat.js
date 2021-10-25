@@ -19,7 +19,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
         console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
         let actor = game.actors.get(data.message.speaker.actor);
 
-        const isOwner = (actor && actor.owner);
+        const isOwner = (actor && actor.Isowner);
         // const isAuthor = (actor && (actor._id == data.author.id));
         const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
 

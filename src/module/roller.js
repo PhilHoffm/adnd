@@ -9,7 +9,7 @@ async function roller(formula, data) {
     let rolled = undefined;
 
     let promise = new Promise(function (resolve, reject) {
-        resolve(new Roll(formula, data));
+        resolve(await new Roll(formula, data).roll({ async: true }));
     });
 
     promise.then(

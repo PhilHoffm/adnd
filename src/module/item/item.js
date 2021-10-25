@@ -35,7 +35,7 @@ export class OSRICItem extends Item {
   async _chatRoll(data = {}) {
     console.log("item.js", "_chatRoll");
     let chatData = {
-      user: game.user._id,
+      user: game.user.id,
       speaker: ChatMessage.getSpeaker()
     };
 
@@ -125,7 +125,7 @@ export class OSRICItem extends Item {
     // targets are always tokens!
     const targetActor = targetToken ? targetToken.actor : undefined;
 
-    const item = itemId ? sourceActor.getOwnedItem(itemId) : undefined;
+    const item = itemId ? sourceActor.items.get(itemId) : undefined;
 
     // these are values used for spells that are memorized
     const slotIndex = bCastSpell ? closest.dataset.index : undefined;

@@ -138,7 +138,7 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  */
 export function evaluateFormulaValue(formula) {
     if (formula) {
-        const fRoll = new Roll(String(formula));
+        const fRoll = await new Roll(String(formula)).roll({ async: true });
         try {
             fRoll.evaluate();
         } catch (err) {
@@ -162,11 +162,12 @@ export function evaluateFormulaValue(formula) {
  * @param {*} chatUser The user that executed the application (used for when GM has to apply the effect)
  * 
  */
-export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user._id) {
+export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
     console.log("effects.js", "applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
-    const effectDuration = action.effect.duration.formula ? new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll().total : 0
+    let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true }).total;
+    const effectDuration = action.effect.duration.formula ? durationRollResult : 0
     const effect = ActiveEffect.create({
         label: action.name,
         icon: action.img,

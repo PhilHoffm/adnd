@@ -60,9 +60,9 @@ Hooks.once('init', async function () {
 
   CONFIG.time.roundTime = 60;
   // Define custom Entity classes
-  CONFIG.Actor.entityClass = OSRICActor;
-  CONFIG.Item.entityClass = OSRICItem;
-  CONFIG.Combat.entityClass = OSRICCombat;
+  CONFIG.Actor.documentClass = OSRICActor;
+  CONFIG.Item.documentClass = OSRICItem;
+  CONFIG.Combat.documentClass = OSRICCombat;
 
   // Charsheet tweaks
   CONFIG.sidetab = false;
@@ -414,7 +414,7 @@ Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
   // Class item initiatites a level up to 1 process
   if (newItem.type === 'class') {
     if (actor.sheet) {
-      const sourceClassItem = actor.getOwnedItem(newItem._id);
+      const sourceClassItem = actor.items.get(newItem._id);
       actor.sheet._updateForLevelChange(sourceClassItem, true, true);
     }
   }
@@ -505,7 +505,7 @@ function _postNPCTokenCreate(token) {
     }
 
     if (formula.length > 0) {
-      hp = new Roll(formula).roll().total;
+      hp = await new Roll(formula).roll({ async: true }).total;
     }
     // at least 1 hp
     hp = Math.max(hp, 1);

@@ -671,7 +671,7 @@ export class OSRICActor extends Actor {
    */
   async _chatRoll(data = {}) {
     let chatData = {
-      user: game.user._id,
+      user: game.user.id,
       speaker: ChatMessage.getSpeaker()
     };
 
@@ -738,12 +738,12 @@ export class OSRICActor extends Actor {
    */
   async deleteOwnedItem(itemId, options = {}) {
     // we check to see if the item has sub-items and if so delete them
-    const source = this.getOwnedItem(itemId);
+    const source = this.items.get(itemId);
     // console.log("actor.js", "deleteOwnedItem source", { source });
     if (source && source.data.data.itemList && source.data.data.itemList.length) {
       console.log("actor.js", "deleteOwnedItem", { source });
       source.data.data.itemList.forEach((subItemId) => {
-        this.deleteOwnedItem(subItemId);
+        this.deleteEmbeddedDocuments("Item", [subItemId]);
       })
     }
 

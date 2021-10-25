@@ -35,21 +35,29 @@ export class OSRICItemSheet extends ItemSheet {
 
   /** @override */
   getData() {
-    const data = super.getData();
+    const baseData = super.getData();
 
-    data.config = CONFIG.OSRIC;
+    const sheetData = {
+      owner: this.item.isOwner,
+      editable: this.isEditable,
+      item: baseData.item,
+      data: baseData.item.data.data,
+      config: CONFIG.OSRIC,
+    };
+
+    sheetData.config = CONFIG.OSRIC;
 
     // Prepare Active Effects
-    data.effects = prepareActiveEffectCategories(this.entity.effects);
+    sheetData.effects = prepareActiveEffectCategories(this.entity.effects);
 
     console.log("item-sheet.js", "prepareData", "this", this);
-    console.log("item-sheet.js", "prepareData", "data", data);
+    console.log("item-sheet.js", "prepareData", "data", sheetData);
 
-    action.buildActionGroups(this.entity, data.data.actionList = {});
+    action.buildActionGroups(this.entity, sheetData.data.actionList = {});
 
-    this._prepareSubItems(data);
+    this._prepareSubItems(sheetData);
 
-    return data;
+    return sheetData;
   }
 
   /* -------------------------------------------- */
@@ -101,7 +109,7 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.item-edit').click(ev => {
       // console.log("item-sheet.js item-edit", "ev", ev);
       const li = $(ev.currentTarget).parents(".item");
-      const item = game.items.get(li.data("id")); //this.actor.getOwnedItem(li.data("id"));
+      const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
       item.sheet.render(true);
     });
 

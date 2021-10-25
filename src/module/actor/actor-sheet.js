@@ -157,7 +157,7 @@ export class OSRICActorSheet extends ActorSheet {
       name: "Edit",
       icon: '<i class="fas fa-edit"></i>',
       callback: element => {
-        const item = this.actor.getOwnedItem(element[0].dataset.id);
+        const item = this.actor.items.get(element[0].dataset.id);
         item.sheet.render(true);
       }
     },
@@ -165,7 +165,7 @@ export class OSRICActorSheet extends ActorSheet {
       name: "Delete",
       icon: '<i class="fas fa-trash"></i>',
       callback: element => {
-        this.actor.deleteOwnedItem(element[0].dataset.id);
+        this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
       }
     }
   ]
@@ -173,7 +173,7 @@ export class OSRICActorSheet extends ActorSheet {
   _onItemSummary(event) {
     event.preventDefault();
     let li = $(event.currentTarget).parents(".item");
-    let item = this.actor.getOwnedItem(li.data("id"));
+    let item = this.actor.items.get(li.data("id"));
     let description = TextEditor.enrichHTML(item.data.data.description);
     // Toggle summary
     if (li.hasClass("expanded")) {
@@ -218,7 +218,7 @@ export class OSRICActorSheet extends ActorSheet {
     if (!this.options.editable) return;
 
     // owner specific listeners
-    if (this.actor.owner) {
+    if (this.actor.Isowner) {
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
@@ -230,14 +230,14 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-edit').click(ev => {
         // console.log("actor-sheet.js item-edit", "ev", ev);
         const li = $(ev.currentTarget).parents(".item");
-        const item = this.actor.getOwnedItem(li.data("id"));
+        const item = this.actor.items.get(li.data("id"));
         item.sheet.render(true);
       });
 
       // Delete Inventory Item
       // html.find('.item-delete').click(ev => {
       //   const li = $(ev.currentTarget).parents(".item");
-      //   this.actor.deleteOwnedItem(li.data("itemId"));
+      //   this.actor.deleteEmbeddedDocuments("Item",[li.data("itemId")]);
       //   li.slideUp(200, () => this.render(false));
       // });
 
@@ -447,7 +447,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     console.log("actor-sheet.js", "_onDropItem", { event, data });
 
-    if (!this.actor.owner) return false;
+    if (!this.actor.Isowner) return false;
     const item = await Item.fromDropData(data);
     const itemData = duplicate(item.data);
 
@@ -542,7 +542,7 @@ export class OSRICActorSheet extends ActorSheet {
     // } else {
     //   return this.actor.createOwnedItem(itemData);
     // }
-    return this.actor.createOwnedItem(itemData);
+    return this.actor.createEmbeddedDocuments("Item", [itemData]);
   }
 
 
@@ -582,7 +582,7 @@ export class OSRICActorSheet extends ActorSheet {
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
     // console.log("actor-sheet.js", "_onItemDelete", { li });
-    this.actor.deleteOwnedItem(li.data("id"));
+    this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     li.slideUp(200, () => this.render(false));
   }
 
@@ -623,7 +623,7 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_itemChatRoll", "this.token", this.token);
     // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
-    const item = this.actor.getOwnedItem(itemID);
+    const item = this.actor.items.get(itemID);
 
     if (slotType) {
       data = {
@@ -696,7 +696,7 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "_rollSkillCheck", { event, element, itemId });
     if (itemId) {
       const actor = this.actor;
-      const sourceItem = this.actor.getOwnedItem(itemId);
+      const sourceItem = this.actor.items.get(itemId);
       return diceManager.rollSkillCheck(actor, sourceItem);
     }
   }
@@ -715,7 +715,7 @@ export class OSRICActorSheet extends ActorSheet {
     const actor = this.actor;
 
     // const itemId = element.closest("li")?.dataset.id || undefined;
-    const sourceClass = this.actor.getOwnedItem(itemId);
+    const sourceClass = this.actor.items.get(itemId);
     console.log("actor-sheet.js", "_classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
     switch (actionToPerform) {
@@ -850,7 +850,7 @@ export class OSRICActorSheet extends ActorSheet {
         const levelIndex = advancement.level - 1;
 
         const hpFormula = currentRanks[levelIndex].hdformula;
-        const roll = new Roll(String(hpFormula), this.actor.data.data).roll();
+        const roll = await new Roll(String(hpFormula), this.actor.data.data).roll({ async: true });
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
         const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
         console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
@@ -895,7 +895,7 @@ export class OSRICActorSheet extends ActorSheet {
     // go through previous classes and reset health rolls since we're multiclass
     this.actor.data.classes.forEach(async (classEntry) => {
       if (classEntry._id !== sourceClass._id) {
-        const otherClassSource = this.actor.getOwnedItem(classEntry._id);
+        const otherClassSource = this.actor.items.get(classEntry._id);
         let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
         // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
         const previousHP = thisAdvancementBundle[0].hp || 1;
@@ -1113,7 +1113,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const classSource = this.actor.items.get(classEntry._id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
@@ -1128,7 +1128,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxActiveLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const classSource = this.actor.items.get(classEntry._id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
@@ -1143,7 +1143,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxDeactiveLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.getOwnedItem(classEntry._id);
+      const classSource = this.actor.items.get(classEntry._id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });

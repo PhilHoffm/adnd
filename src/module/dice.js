@@ -491,7 +491,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
         // console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
         // Execute the roll
-        let roll = new Roll(lastFormula, sourceActor.data.data);
+        let roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
         try {
             roll.roll();
         } catch (err) {
@@ -552,7 +552,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     const targetActor = bHasTarget ? targetToken.actor : undefined;
 
     const _roll = (localFormula) => {
-        let roll = new Roll(localFormula, sourceActor.data.data);
+        let roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
         try {
             roll.roll();
             // this generates chatCards, I just want dice rolls!
@@ -628,7 +628,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                     }
                     // process perdice modifications first!
                     if (perDiceFormula.length > 0) {
-                        const pRoll = new Roll(perDiceFormula);
+                        const pRoll = await new Roll(perDiceFormula).roll({ async: true });
                         pRoll.evaluate();
                         const perdiceValue = pRoll.total;
                         rollTotal = 0;
@@ -762,7 +762,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         };
 
         let chatData = {
-            user: game.user._id,
+            user: game.user.id,
             speaker: ChatMessage.getSpeaker()
         };
 
@@ -886,7 +886,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
 
     const _roll = () => {
         // Execute the roll
-        let roll = new Roll(sFormula, data);
+        let roll = await new Roll(sFormula, data).roll({ async: true });
         try {
             roll.roll();
         } catch (err) {
@@ -957,7 +957,8 @@ export function rollSkillCheck(actor, skillItem) {
         mod += skillItem.data.data.features.modifiers[modType];
     });
     // not sure what use the formula will be in future but here it is.
-    const modForumula = skillItem.data.data.features.modifiers.formula ? new Roll(String(skillItem.data.data.features.modifiers.formula), data).roll().total : 0;
+    let modRollResult = await new Roll(String(skillItem.data.data.features.modifiers.formula), data).roll({ async: true }).total
+    const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (ascending) {
         target -= mod + modForumula;
