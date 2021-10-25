@@ -39,6 +39,8 @@ export class OSRICActorSheet extends ActorSheet {
     // this needs to be fixed before life can go on 
     // https://foundryvtt.wiki/en/migrations/foundry-core-0_8_x
     // and https://gitlab.com/foundrynet/foundryvtt/-/issues/4321
+    // I've corrected this in the item-sheet so might be able to use that as an example?
+    // This vid has some details: https://www.youtube.com/watch?v=h80c6OUcKtY
     const sheetData = super.getData();
 
     console.log("actor-sheet.js", "getData", { sheetData })
