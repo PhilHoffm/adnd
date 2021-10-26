@@ -487,7 +487,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
 
-    const _roll = () => {
+    const _roll = async () => {
         const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
         // console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
         // Execute the roll
@@ -551,7 +551,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     const bHasTarget = (targetToken !== undefined);
     const targetActor = bHasTarget ? targetToken.actor : undefined;
 
-    const _roll = (localFormula) => {
+    const _roll = async (localFormula) => {
         let roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
         try {
             roll.roll();
@@ -884,7 +884,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
     //let roll = new Roll(dataset.roll, this.actor.data.data);
     let speaker = ChatMessage.getSpeaker({ actor: source });
 
-    const _roll = () => {
+    const _roll = async () => {
         // Execute the roll
         let roll = await new Roll(sFormula, data).roll({ async: true });
         try {
@@ -932,7 +932,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @param {*} skillItem  The skill item object
  * @returns 
  */
-export function rollSkillCheck(actor, skillItem) {
+export async function rollSkillCheck(actor, skillItem) {
     // console.log("dice.js", "rollSkillCheck", { actor, skillItem });
     const data = actor.data.data;
     const ascending = (skillItem.data.data.features.type === 'ascending');

@@ -479,7 +479,7 @@ Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
  * 
  * @param {Object} token NPC Token instance
  */
-function _postNPCTokenCreate(token) {
+async function _postNPCTokenCreate(token) {
 
   console.log("_postNPCTokenCreate:token", { token });
 

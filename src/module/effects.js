@@ -136,7 +136,7 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  * 
  * @param {String} formula 
  */
-export function evaluateFormulaValue(formula) {
+export async function evaluateFormulaValue(formula) {
     if (formula) {
         const fRoll = await new Roll(String(formula)).roll({ async: true });
         try {
