@@ -41,32 +41,43 @@ export class OSRICActorSheet extends ActorSheet {
     // and https://gitlab.com/foundrynet/foundryvtt/-/issues/4321
     // I've corrected this in the item-sheet so might be able to use that as an example?
     // This vid has some details: https://www.youtube.com/watch?v=h80c6OUcKtY
-    const sheetData = super.getData();
+    const baseData = super.getData();
+    console.log("actor-sheet.js", "getData", { baseData })
+    // const sheetData = super.getData();
+
+    const sheetData = {
+      actor: baseData,
+      data: baseData.actor.data.data,
+      config: CONFIG.OSRIC,
+      dtypes: ["String", "Number", "Boolean"],
+      const: CONST,
+      isPC: (baseData.actor.data.type === "character"),
+    };
 
     console.log("actor-sheet.js", "getData", { sheetData })
 
-    sheetData.dtypes = ["String", "Number", "Boolean"];
-    sheetData.config = CONFIG.OSRIC;
-    sheetData.const = CONST;
-    sheetData.isPC = (this.actor.data.type === "character");
+    // sheetData.dtypes = ["String", "Number", "Boolean"];
+    // sheetData.config = CONFIG.OSRIC;
+    // sheetData.const = CONST;
+    // sheetData.isPC = (this.actor.data.type === "character");
 
     // ability labels
-    for (let [key, abil] of Object.entries(data.data.abilities)) {
+    for (let [key, abil] of Object.entries(sheetData.data.abilities)) {
       abil.label = game.i18n.localize(sheetData.config.abilitiesShort[key])
       abil.labelExtended = game.i18n.localize(sheetData.config.abilities[key])
     }
 
     // save labels
-    for (let [key, sav] of Object.entries(data.data.saves)) {
+    for (let [key, sav] of Object.entries(sheetData.data.saves)) {
       sav.label = game.i18n.localize(sheetData.config.saves[key])
     }
 
     // Prepare active effects
-    sheetData.effects = prepareActiveEffectCategories(this.entity.effects);
+    baseData.effects = prepareActiveEffectCategories(baseData.effects);
 
     console.log("actor-sheet.js getData", "this", this)
-    console.log("actor-sheet.js", "getData this.entity", this.entity);
-    console.log("actor-sheet.js", "getData this.actor", this.actor);
+    // console.log("actor-sheet.js", "getData this.entity", this.entity);
+    console.log("actor-sheet.js", "getData baseData.actor", baseData.actor);
 
     // this.actor._prepareSpellSlots();
 
@@ -83,23 +94,25 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * @param {*} data 
    */
-  _prepareClassData(data) {
+  _prepareClassData(sheetData) {
+    console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
     let className = "";
     let levelName = "";
-    data.actor.classes.forEach((classEntry) => {
+    sheetData.actor.document.data.classes.forEach((classEntry) => {
       className += (className.length ? `/${classEntry.name}` : classEntry.name);
-      const maxLevel = classEntry.data.advancement.length ? classEntry.data.advancement[classEntry.data.advancement.length - 1].level : 0;
+      console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
+      const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
       levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
-      classEntry.data.advancement.forEach((entry, index) => {
+      classEntry.data.data.advancement.forEach((entry, index) => {
         classEntry.classDetails = {
           "level": entry.level,
           "xp": classEntry.xp || 0,
-          "neededxp": classEntry.data.ranks[index + 1]?.xp || 0
+          "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
         }
       });
     });
 
-    data.data.classname = `${className} ${levelName}`;
+    sheetData.data.classname = `${className} ${levelName}`;
   }
 
 
@@ -127,11 +140,11 @@ export class OSRICActorSheet extends ActorSheet {
     let hasArcane = false;
     const types = ["arcane", "divine"];
     types.forEach((type) => {
-      Object.values(data.actor.data.spellInfo[type].value).forEach((slotCount, index) => {
+      Object.values(data.actor.data.data.spellInfo[type].value).forEach((slotCount, index) => {
         if (type === 'arcane' && slotCount > 0) hasArcane = true;
         if (type === 'divine' && slotCount > 0) hasDivine = true;
 
-        const memCount = data.actor.data.spellInfo.memorization[type][index]?.length || 0;
+        const memCount = data.actor.data.data.spellInfo.memorization[type][index]?.length || 0;
         memorizations[type][index] = {};
         if (memCount < slotCount) {
           memorizations[type][index] = 1 //.notEnough = true;
