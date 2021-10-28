@@ -151,11 +151,11 @@
         </li>
     </ul>
     {{#each actor.spells as |item id|}}
-        <div class="item weapon-card reveal-hidden" data-id="{{item._id}}">
-            <li class="item spell flexrow" data-type="Item" data-id="{{item._id}}">
+        <div class="item weapon-card reveal-hidden" data-id="{{item.id}}">
+            <li class="item spell flexrow" data-type="Item" data-id="{{item.id}}">
                 <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
                 </div>
-                <h4 class="item-name" data-id="{{item._id}}">{{item.name}}</h4>
+                <h4 class="item-name" data-id="{{item.id}}">{{item.name}}</h4>
                 <div class=" item-controls">
                     <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
                     <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>

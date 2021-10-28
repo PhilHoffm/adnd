@@ -23,7 +23,7 @@
         </li>
         {{#each actor.classes as |item id|}}
             {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
-            <li class="class item flexrow" data-id="{{item._id}}">
+            <li class="class item flexrow" data-id="{{item.id}}">
 
                 {{!-- style="background-image: url('{{item.img}}')" --}}
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>

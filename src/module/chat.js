@@ -20,7 +20,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
         let actor = game.actors.get(data.message.speaker.actor);
 
         const isOwner = (actor && actor.Isowner);
-        // const isAuthor = (actor && (actor._id == data.author.id));
+        // const isAuthor = (actor && (actor.id == data.author.id));
         const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
 
         // Otherwise conceal action buttons except for saving throw

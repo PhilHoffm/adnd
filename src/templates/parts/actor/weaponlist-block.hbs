@@ -18,14 +18,14 @@
         </li>
         {{#each actor.weapons as |item id|}}
         <li class="item-entry">
-            <div class="item flexrow weapon-card reveal-hidden" data-id="{{item._id}}" data-type="{{item.type}}">
-                <div class="item-image rollable chatCard-roll" data-id="{{item._id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+            <div class="item flexrow weapon-card reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
+                <div class="item-image rollable chatCard-roll" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                 <div class="item-name flexrow"><h4>{{item.name}}</h4></div>
-                <div class="flexrow"><h4 class="rollable chatCard-roll" data-id="{{item._id}}">{{localize "OSRIC.chat.attack"}}</h4></div>
+                <div class="flexrow"><h4 class="rollable chatCard-roll" data-id="{{item.id}}">{{localize "OSRIC.chat.attack"}}</h4></div>
                 <div >
                     <label class="item-name rollable healthchange-roll"
-                        data-id="{{item._id}}">{{item.data.damage.normal}}</label>{{#if item.data.damage.large}}/<label
-                            class="item-name rollable healthchange-roll" data-id="{{item._id}}"
+                        data-id="{{item.id}}">{{item.data.damage.normal}}</label>{{#if item.data.damage.large}}/<label
+                            class="item-name rollable healthchange-roll" data-id="{{item.id}}"
                             data-damagesizetype="large">{{item.data.damage.large}}</label>{{/if}}
                 </div>
                 <div class="icon-row flexrow">

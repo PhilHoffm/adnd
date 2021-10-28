@@ -186,7 +186,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // if (game.combat) {
     //     effect.duration.startRound = game.combat.round;
     //     effect.duration.startTurn = game.combat.turn;
-    //     //TODO get the "combat._id" if they are in combat and add here?
+    //     //TODO get the "combat.id" if they are in combat and add here?
     //     // effect.duration.combat = game.combat.id;
     // }
 

@@ -46,8 +46,10 @@ export class OSRICActorSheet extends ActorSheet {
     // const sheetData = super.getData();
 
     const sheetData = {
-      actor: baseData,
+      actor: this.object,
       data: baseData.actor.data.data,
+      items: baseData.items,
+      effects: baseData.effects,
       config: CONFIG.OSRIC,
       dtypes: ["String", "Number", "Boolean"],
       const: CONST,
@@ -73,11 +75,11 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // Prepare active effects
-    baseData.effects = prepareActiveEffectCategories(baseData.effects);
+    sheetData.effects = prepareActiveEffectCategories(sheetData.effects);
 
     console.log("actor-sheet.js getData", "this", this)
     // console.log("actor-sheet.js", "getData this.entity", this.entity);
-    console.log("actor-sheet.js", "getData baseData.actor", baseData.actor);
+    console.log("actor-sheet.js", "getData baseData.actor", sheetData.actor);
 
     // this.actor._prepareSpellSlots();
 
@@ -98,7 +100,7 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
     let className = "";
     let levelName = "";
-    sheetData.actor.document.data.classes.forEach((classEntry) => {
+    sheetData.actor.data.classes.forEach((classEntry) => {
       className += (className.length ? `/${classEntry.name}` : classEntry.name);
       console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
       const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
@@ -321,7 +323,7 @@ export class OSRICActorSheet extends ActorSheet {
       const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
-        actorId: this.actor._id,
+        actorId: this.actor.id,
         data: {
           type: type,
           index: index,
@@ -335,7 +337,7 @@ export class OSRICActorSheet extends ActorSheet {
       const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Item",
-        actorId: this.actor._id,
+        actorId: this.actor.id,
         data: item,
         root: event.currentTarget.getAttribute("root")
       }));
@@ -431,7 +433,7 @@ export class OSRICActorSheet extends ActorSheet {
       let memSlots = duplicate(actor.data.data.spellInfo.memorization);
       console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
-      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item._id }));
+      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item.id }));
       console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else if (item) {
@@ -500,23 +502,23 @@ export class OSRICActorSheet extends ActorSheet {
       if (created) {
         // if there is only a single item, it's the object...
         if (!created.length) {
-          // console.log("actor-sheet.js", "_onDropItem created created._id", created._id);
-          itemListBundle.push(created._id);
+          // console.log("actor-sheet.js", "_onDropItem created created.id", created.id);
+          itemListBundle.push(created.id);
         } else {
           created.forEach((subItem) => {
             // console.log("actor-sheet.js", "_onDropItem created subItem", subItem);
             // itemList is list of items that are "subitems" of this item.
-            itemListBundle.push(subItem._id);
+            itemListBundle.push(subItem.id);
           });
         }
       }
       itemData.data.itemList = itemListBundle;
-      // itemData.data.itemList = created.filter(subItem => { return subItem._id });
+      // itemData.data.itemList = created.filter(subItem => { return subItem.id });
     }
 
     // Handle item sorting within the same Actor
     const actor = this.actor;
-    let sameActor = (data.actorId === actor._id) || (actor.isToken && (data.tokenId === actor.token.id));
+    let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
     if (sameActor) return this._onSortItem(event, itemData);
 
     // Create the owned item
@@ -909,8 +911,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     // go through previous classes and reset health rolls since we're multiclass
     this.actor.data.classes.forEach(async (classEntry) => {
-      if (classEntry._id !== sourceClass._id) {
-        const otherClassSource = this.actor.items.get(classEntry._id);
+      if (classEntry.id !== sourceClass.id) {
+        const otherClassSource = this.actor.items.get(classEntry.id);
         let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
         // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
         const previousHP = thisAdvancementBundle[0].hp || 1;
@@ -1128,7 +1130,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry._id);
+      const classSource = this.actor.items.get(classEntry.id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
@@ -1143,7 +1145,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxActiveLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry._id);
+      const classSource = this.actor.items.get(classEntry.id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
@@ -1158,7 +1160,7 @@ export class OSRICActorSheet extends ActorSheet {
   getMaxDeactiveLevel() {
     let maxLevel = 1;
     this.actor.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry._id);
+      const classSource = this.actor.items.get(classEntry.id);
       const advBundle = Object.values(classSource.data.data.advancement);
       if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });

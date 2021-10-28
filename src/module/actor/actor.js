@@ -705,7 +705,7 @@ export class OSRICActor extends Actor {
   // async setDefeatedStatus(bStatus = true) {
   //   console.log("", "setDefeatedStatus", "game", game)
   //   try {
-  //     await game.combat.updateCombatant({ _id: this._id, defeated: bStatus });
+  //     await game.combat.updateCombatant({ _id: this.id, defeated: bStatus });
   //     const token = canvas.tokens.get(this.tokenId);
   //     console.log("", "setDefeatedStatus", "TRY1", token)
   //     console.log("", "setDefeatedStatus", "TRY2", this)
