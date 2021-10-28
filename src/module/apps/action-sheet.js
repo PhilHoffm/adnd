@@ -113,7 +113,6 @@ export class ActionSheet extends FormApplication {
             newDMG.type = "slashing";
             newDMG.formula = "1d4";
             newDMG.id = randomID(16);
-            newDMG._id = newDMG.id;
             actionBundle[actionId].otherdmg.push(newDMG);
         }
 
@@ -158,11 +157,8 @@ export class ActionSheet extends FormApplication {
                     });
                 }
 
-                if (!newActionEffect._id) {
-                    newActionEffect._id = randomID(16);
-                }
                 if (!newActionEffect.id) {
-                    newActionEffect.id = newActionEffect._id;
+                    newActionEffect.id = randomID(16);
                 }
                 delete newActionEffect.templates;
 

@@ -173,7 +173,7 @@ export class OSRICItemSheet extends ItemSheet {
     console.log("item-sheet.js", "_onItemCreate", { created });
     const bundle = duplicate(this.object.data.data.itemList || []);
 
-    bundle.push(created._id);
+    bundle.push(created.id);
 
     this.object.update({ 'data.itemList': bundle });
   }
@@ -420,11 +420,8 @@ export class OSRICItemSheet extends ItemSheet {
             });
           }
 
-          if (!newRank._id) {
-            newRank._id = randomID(16);
-          }
           if (!newRank.id) {
-            newRank.id = newRank._id;
+            newRank.id = randomID(16);
           }
           delete newRank.templates;
         }

@@ -88,11 +88,8 @@ export async function onManage_action(object, index, actionToPerform = 'create',
                 // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
                 action = mergeObject(action, game.system.template.Item['saveCheck']);
                 action = mergeObject(action, game.system.template.Item['abilityCheck']);
-                if (!action._id) {
-                    action._id = randomID(16);
-                }
                 if (!action.id) {
-                    action.id = action._id;
+                    action.id = randomID(16);
                 }
                 delete action.templates;
 

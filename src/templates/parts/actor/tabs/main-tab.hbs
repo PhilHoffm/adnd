@@ -22,8 +22,8 @@
 
             {{!-- {{log "main-tab.hbs data" data}} --}}
 
-            {{#if data.details.race._id}}
-                <li class="race item grid grid-2col" data-type="race" data-id={{data.details.race._id}}>
+            {{#if data.details.race.id}}
+                <li class="race item grid grid-2col" data-type="race" data-id={{data.details.race.id}}>
                     <h4 class="race-name">{{data.details.race.name}}</h4>
                     <div class="race-controls">
                         <a class="item-control item-edit" data-type="race" title="Edit race"><i

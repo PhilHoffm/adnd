@@ -44,12 +44,12 @@ export async function createOSRICMacro(data, slot) {
         // console.log("macros.js", "createOSRICMacro", { item })
         if (item.type === 'weapon' || item.type === 'skill') {
             // Create the macro command
-            // newMacro.id = item._id;
+            // newMacro.id = item.id;
             newMacro.name = item.name;
             newMacro.img = item.img;
-            newMacro.command = `game.osric.rollItemMacro("${item.type};${item._id};${item.name}");`;
+            newMacro.command = `game.osric.rollItemMacro("${item.type};${item.id};${item.name}");`;
 
-            macro = game.macros.entities.find(m => (m.id === item._id) && (m.command === newMacro.command));
+            macro = game.macros.entities.find(m => (m.id === item.id) && (m.command === newMacro.command));
         } else {
             ui.notifications.warn(`Cannot create macro for "${item.type}" items.`);
             return;

@@ -290,11 +290,14 @@ Hooks.on("preCreateItem", (createData, options, userId) => {
 /**
  * Hook to run when a token is created
  */
-Hooks.on("createToken", async function (scene, tokenData, flags, id) {
+Hooks.on("createToken", async function (tokenData, options, id) {
 
-  console.log("Hooks:createToken", { scene, tokenData, flags, id });
+  console.log("Hooks:createToken", { tokenData, options, id });
 
-  let token = new Token(tokenData);
+
+  // let token = new Token(tokenData);
+  let actor = tokenData.actor;
+  let token = new TokenDocument(await tokenData.actor.getTokenData(), actor);
 
   // drop this here so we can back check token from actor.
   // token.actor.tokenId = token.id;
@@ -414,7 +417,7 @@ Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
   // Class item initiatites a level up to 1 process
   if (newItem.type === 'class') {
     if (actor.sheet) {
-      const sourceClassItem = actor.items.get(newItem._id);
+      const sourceClassItem = actor.items.get(newItem.id);
       actor.sheet._updateForLevelChange(sourceClassItem, true, true);
     }
   }

@@ -46,7 +46,7 @@ export class OSRICCombat extends Combat {
             // get npcs and roll their initiative
             const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
             console.log("combat.js", "nextRound", "npcs", npcs);
-            await this.rollInitiative(npcs.map(t => t._id), { messageOptions: { rollMode: 'selfroll' } });
+            await this.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
         }
         return this.update({ round: this.round + 1, turn: turn }, { advanceTime });
     }
