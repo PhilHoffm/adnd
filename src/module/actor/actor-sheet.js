@@ -17,6 +17,7 @@ export class OSRICActorSheet extends ActorSheet {
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "actor", "character"],
       template: "systems/osric/templates/actor/character-sheet.hbs",
+      actor: this.actor,
       width: 550,
       height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
@@ -235,7 +236,7 @@ export class OSRICActorSheet extends ActorSheet {
     if (!this.options.editable) return;
 
     // owner specific listeners
-    if (this.actor.Isowner) {
+    if (this.actor.isOwner) {
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
@@ -462,21 +463,26 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _onDropItem(event, data) {
 
-    console.log("actor-sheet.js", "_onDropItem", { event, data });
+    let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
 
-    if (!this.actor.Isowner) return false;
+    console.log("actor-sheet.js", "_onDropItem", { event, data, dragData });
+
+    if (!this.actor.isOwner) return false;
+
     const item = await Item.fromDropData(data);
     const itemData = duplicate(item.data);
 
     console.log("actor-sheet.js", "_onDropItem itemData", { item, itemData });
     console.log("actor-sheet.js", "_onDropItem this.actor", this.actor);
+
     if (itemData.type === 'race' && this.actor.data.race.length) {
       ui.notifications.error(`Actor already has a race.`);
       return null;
     }
 
 
-    if (item.data.data.itemList) {
+    if (item.data.data.itemList.length) {
+      console.log("actor-sheet.js", "_onDropItem itemList", item.data.data.itemList);
       let subItemsDataBundle = [];
       item.data.data.itemList.forEach(async (subItemId) => {
         const newSubItem = game.items.get(subItemId);
@@ -489,8 +495,11 @@ export class OSRICActorSheet extends ActorSheet {
           subItemsDataBundle.push(newItemData);
         }
       });
+
+      console.log("actor-sheet.js", "_onDropItem subItemsDataBundle", { subItemsDataBundle });
+
       // bulk create items attached to this item
-      const created = await this.actor.createEmbeddedEntity("OwnedItem", subItemsDataBundle);
+      const created = await this.actor.createEmbeddedDocuments("Item", [subItemsDataBundle]);
       const itemListBundle = [];
 
       // console.log("actor-sheet.js", "_onDropItem created", { created });
@@ -517,6 +526,7 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // Handle item sorting within the same Actor
+    //TODO data.actorId is not populated, fix!
     const actor = this.actor;
     let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
     if (sameActor) return this._onSortItem(event, itemData);

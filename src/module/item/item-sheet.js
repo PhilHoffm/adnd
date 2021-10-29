@@ -43,6 +43,7 @@ export class OSRICItemSheet extends ItemSheet {
       item: baseData.item,
       data: baseData.item.data.data,
       config: CONFIG.OSRIC,
+      // effects: baseData.item.getEmbeddedCollection("ActiveEffect").contents,
     };
 
     sheetData.config = CONFIG.OSRIC;
