@@ -24,14 +24,14 @@
                 </ul>
 
                 {{!-- {{log "../actor.memorizations.arcane" (lookup ../actor.memorizations.arcane level) }} --}}
-                {{#if (eq (lookup ../actor.memorizations.arcane level) 1) }}
+                {{#if (eq (lookup ../actor.data.memorizations.arcane level) 1) }}
                     <li data-level="{{level}}" data-index="0" data-type='arcane'>
                         <div class="memorization-slot-empty">
                             Drop spell HERE to memorize a level {{level}} spell.
                         </div>
                     </li>
                 {{/if}}
-                {{#if (eq (lookup ../actor.memorizations.arcane level) 2) }}
+                {{#if (eq (lookup ../actor.data.memorizations.arcane level) 2) }}
                     <li data-level="{{level}}" data-type='arcane'>
                         <div class="memorization-slot-toofull">
                             TO MANY LEVEL {{level}} SPELLS MEMORIZED
@@ -94,14 +94,14 @@
                 </ul>
 
                 {{!-- {{log "../actor.memorizations.divine" (lookup ../actor.memorizations.divine level) }} --}}
-                {{#if (eq (lookup ../actor.memorizations.divine level) 1) }}
+                {{#if (eq (lookup ../actor.data.memorizations.divine level) 1) }}
                     <li data-level="{{level}}" data-index="0" data-type='divine'>
                         <div class="memorization-slot-empty">
                             Drop spell HERE to memorize a level {{level}} spell.
                         </div>
                     </li>
                 {{/if}}
-                {{#if (eq (lookup ../actor.memorizations.divine level) 2) }}
+                {{#if (eq (lookup ../actor.data.memorizations.divine level) 2) }}
                     <li data-level="{{level}}" data-type='divine'>
                         <div class="memorization-slot-toofull">
                             TO MANY LEVEL {{level}} SPELLS MEMORIZED
