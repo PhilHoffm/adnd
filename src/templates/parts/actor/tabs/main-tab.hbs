@@ -1,4 +1,7 @@
 <table style="width:80%;float:left;">
+    {{log "main-tab, actor---->" actor}} 
+    {{log "main-tab, data---->" data}} 
+    {{log "main-tab, this---->" this}} 
     <tr>
         <th>
             <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
@@ -82,9 +85,9 @@
     <tr>
         <th>
             <label class="resource-label">{{ localize "OSRIC.armorclassabbr" }}</label>
-            <label class="resource-numberfield" title="Normal">{{actor.armorClass.normal}}/</label>
-            <label class="resource-numberfield" title="Shieldless">{{actor.armorClass.shieldless}}/</label>
-            <label class="resource-numberfield" title="Rear">{{actor.armorClass.rear}}</label>
+            <label class="resource-numberfield" title="Normal">{{actor.data.armorClass.normal}}/</label>
+            <label class="resource-numberfield" title="Shieldless">{{actor.data.armorClass.shieldless}}/</label>
+            <label class="resource-numberfield" title="Rear">{{actor.data.armorClass.rear}}</label>
             {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
         </th>
         <th>

@@ -122,7 +122,7 @@ export class OSRICActor extends Actor {
 
   }
 
-  _prepareArmorClass(actorData) {
+  async _prepareArmorClass(actorData) {
     console.log("actor.js", "_prepareArmorClass", actorData);
 
     actorData.armorClass = {};
@@ -135,28 +135,28 @@ export class OSRICActor extends Actor {
     let otherArmor = 0;
     actorData.armors.forEach((item) => {
       console.log("actor.js", "_prepareArmorClass", "item", item);
-      switch (item.data.protection.type) {
+      switch (item.data.data.protection.type) {
         case "armor":
-          if (item.data.protection.ac < bestArmor) {
-            bestArmor = item.data.protection.ac;
-            bestArmorMod = item.data.protection.modifier;
+          if (item.data.data.protection.ac < bestArmor) {
+            bestArmor = item.data.data.protection.ac;
+            bestArmorMod = item.data.data.protection.modifier;
           }
           break;
 
         case "shield":
-          shieldArmor += item.data.protection.modifier;
+          shieldArmor += item.data.data.protection.modifier;
           break;
 
         case "ring":
-          ringArmor += item.data.protection.modifier;
+          ringArmor += item.data.data.protection.modifier;
           break;
 
         case "cloak":
-          cloakArmor += item.data.protection.modifier;
+          cloakArmor += item.data.data.protection.modifier;
           break;
 
         default:
-          otherArmor += item.data.protection.modifier;
+          otherArmor += item.data.data.protection.modifier;
           break;
       }
 
@@ -165,26 +165,28 @@ export class OSRICActor extends Actor {
     const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
 
     const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
-    const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList));
+    const baseValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
 
     const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
-    const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList));
+    const acModValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
+
+    console.log("actor.js", "_prepareArmorClass baseValue and acModValue", baseValue, acModValue);
 
     //TODO implement armor for melee/range attacks
     const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
-    const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
+    const meleeValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
 
     const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
-    const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
+    const rangeValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
 
     const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
-    const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
+    const meleeArmorValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
 
     const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
-    const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
+    const rangeArmorValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
 
 
-    console.log("actor.js", "_prepareArmorClass", baseEffectList, baseValue);
+    console.log("actor.js", "_prepareArmorClass baseEffectList", baseEffectList, baseValue);
     if (baseEffectList.length && baseValue < bestArmor) {
       bestArmor = baseValue;
     }
