@@ -771,6 +771,8 @@ export class OSRICActorSheet extends ActorSheet {
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
     console.log("actor-sheet.js", "_updateForLevelChange", duplicate(sourceClass), levelup);
 
+    // console.log("actor-sheet.js", "_updateForLevelChange actor", this.actor);
+
     // the actors data
     let dataBundle = duplicate(this.actor.data.data);
     // the advancement records from all level ups
@@ -788,7 +790,8 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       // dataBundle, advancementBundle, advancement =
       //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
-      this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop);
+      await this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop);
+      // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
 
       // set level to the new level or previous level depending on levelup
       const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
@@ -805,8 +808,8 @@ export class OSRICActorSheet extends ActorSheet {
         advancementBundle.push(advancement);
       }
 
-      console.log("actor-sheet.js", "_updateForLevelChange advancementBundle", advancementBundle);
-      console.log("actor-sheet.js", "_updateForLevelChange advancement", advancement);
+      // console.log("actor-sheet.js", "_updateForLevelChange advancementBundle", advancementBundle);
+      // console.log("actor-sheet.js", "_updateForLevelChange advancement", advancement);
       await sourceClass.update({ "data.advancement": advancementBundle });
     }
   }
@@ -827,6 +830,8 @@ export class OSRICActorSheet extends ActorSheet {
     // dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
     // dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
     // dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
+    // dataBundle = this._reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement);
+    // dataBundle = this._reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement);
 
     this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
     this._reconfigureActions(sourceClass, dataBundle, levelIndex);
@@ -836,7 +841,7 @@ export class OSRICActorSheet extends ActorSheet {
     this._reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement);
     this._reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement);
 
-    console.log("actor-sheet.js", "_updateFromClasses dataBundle", dataBundle);
+    // console.log("actor-sheet.js", "_updateFromClasses dataBundle--->", duplicate(dataBundle));
     await this.actor.update({ "data": dataBundle });
   }
 
@@ -899,6 +904,8 @@ export class OSRICActorSheet extends ActorSheet {
         }
       }
     }
+
+    console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
     return dataBundle, advancementBundle, advancement;
   }
 
@@ -972,7 +979,7 @@ export class OSRICActorSheet extends ActorSheet {
       console.log("", "_reconfigureSaves classEntry", classEntry);
       for (let [key, saveType] of Object.entries(saves)) {
         console.log("", "_reconfigureSaves saveType", saveType, key);
-        const currentRanks = Object.values(classEntry.data.ranks);
+        const currentRanks = Object.values(classEntry.data.data.ranks);
         if (levelIndex <= currentRanks.length - 1) {
           const classSaveValue = currentRanks[levelIndex][key];
           console.log("", "_reconfigureSaves classSaveValue", classSaveValue);
@@ -1070,7 +1077,7 @@ export class OSRICActorSheet extends ActorSheet {
     let thaco = 20;
 
     actor.data.classes.forEach((classEntry) => {
-      const currentRanks = Object.values(classEntry.data.ranks);
+      const currentRanks = Object.values(classEntry.data.data.ranks);
       if (levelIndex <= currentRanks.length - 1) {
         if (currentRanks[levelIndex].baseAC < ac) ac = currentRanks[levelIndex].baseAC;
         if (currentRanks[levelIndex].thaco < thaco) thaco = currentRanks[levelIndex].thaco;
@@ -1108,7 +1115,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // go through each class and add in spell slots for levelIndex
     this.actor.data.classes.forEach((classEntry) => {
-      const currentRanks = Object.values(classEntry.data.ranks);
+      const currentRanks = Object.values(classEntry.data.data.ranks);
       if (levelIndex <= currentRanks.length - 1) {
 
         // set "effective cast level"
