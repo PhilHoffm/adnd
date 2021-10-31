@@ -21,6 +21,7 @@
         {{log "weaponList-block, actor---->" actor}}        
 
         {{#each actor.data.weapons as |item id|}}
+        {{log "weaponList-block, item---->" item}}   
         <li class="item-entry">
             <div class="item flexrow weapon-card reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
                 <div class="item-image rollable chatCard-roll" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
@@ -28,17 +29,17 @@
                 <div class="flexrow"><h4 class="rollable chatCard-roll" data-id="{{item.id}}">{{localize "OSRIC.chat.attack"}}</h4></div>
                 <div >
                     <label class="item-name rollable healthchange-roll"
-                        data-id="{{item.id}}">{{item.data.damage.normal}}</label>{{#if item.data.damage.large}}/<label
+                        data-id="{{item.id}}">{{item.data.data.damage.normal}}</label>{{#if item.data.data.damage.large}}/<label
                             class="item-name rollable healthchange-roll" data-id="{{item.id}}"
-                            data-damagesizetype="large">{{item.data.damage.large}}</label>{{/if}}
+                            data-damagesizetype="large">{{item.data.data.damage.large}}</label>{{/if}}
                 </div>
                 <div class="icon-row flexrow">
-                {{#if (getDmgIcon item.data.damage.type)}}
-                    <img class="icon" title="{{item.data.damage.type}}" src="{{getDmgIcon item.data.damage.type}}" width="15" height="15"/>
+                {{#if (getDmgIcon item.data.data.damage.type)}}
+                    <img class="icon" title="{{item.data.data.damage.type}}" src="{{getDmgIcon item.data.data.damage.type}}" width="15" height="15"/>
                     {{else}}
-                    <span title="{{item.data.damage.type}}">{{item.data.damage.type}}</span>
+                    <span title="{{item.data.data.damage.type}}">{{item.data.data.damage.type}}</span>
                 {{/if}}
-                {{#each item.data.damage.otherdmg as |dmg|}}
+                {{#each item.data.data.damage.otherdmg as |dmg|}}
                     {{#if (getDmgIcon dmg.type)}}
                     <div class="tooltip">
                     <img class="icon" title="{{dmg.type}}" src="{{getDmgIcon dmg.type}}" width="15" height="15"/>
@@ -51,7 +52,7 @@
                     {{/if}}
                 {{/each}}
                 </div>
-                <div class="short-field">{{item.data.weight}}</div>
+                <div class="short-field">{{item.data.data.weight}}</div>
                 <div class="item-controls">
                     <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
                     <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>

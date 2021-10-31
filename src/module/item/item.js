@@ -112,18 +112,41 @@ export class OSRICItem extends Item {
      * "world" npc and not the token on the map
      * 
      */
-    let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
-    const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
-    const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
+    // let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
+    // const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
+    // const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
 
-    // if no source actor but source token or the source actor is npc
-    if ((!sourceActor && sourceToken) ||
-      (sourceActor.data.type === 'npc' && sourceToken)) {
+    let sourceActor, sourceToken, targetToken, targetActor;
+
+    if (sourceTokenId) {
+      sourceToken = canvas.tokens.get(sourceTokenId) || null;
       sourceActor = sourceToken.actor;
+    } else if (sourceActorId) {
+      sourceActorId = game.actors.get(sourceActorId) || null;
     }
 
+    if (targetTokenId) {
+      targetToken = canvas.tokens.get(targetTokenId) || null;
+      targetActor = targetToken.actor;
+    }
+
+    console.log("item.js", "chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
+
+
+    if (!sourceActor) {
+      return;
+    }
+
+    // // if no source actor but source token or the source actor is npc
+    // if ((!sourceActor && sourceToken) ||
+    //   (sourceActor.data.type === 'npc' && sourceToken)) {
+    //   sourceActor = sourceToken.actor;
+    // }
+
+    // console.log("item.js", "chatAction sourceToken actor 2", duplicate(sourceToken.actor))
+
     // targets are always tokens!
-    const targetActor = targetToken ? targetToken.actor : undefined;
+    // const targetActor = targetToken ? targetToken.actor : undefined;
 
     const item = itemId ? sourceActor.items.get(itemId) : undefined;
 
@@ -135,7 +158,7 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    console.log("item.js", "chatAction", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
+    console.log("item.js", "chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
     console.log("item.js", "chatAction", "ACTION:", performAction);
 
     switch (performAction) {

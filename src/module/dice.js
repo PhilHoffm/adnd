@@ -491,9 +491,9 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
         // console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
         // Execute the roll
-        let roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
+        let roll;
         try {
-            roll.roll();
+            roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -552,9 +552,9 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     const targetActor = bHasTarget ? targetToken.actor : undefined;
 
     const _roll = async (localFormula) => {
-        let roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
+        let roll;
         try {
-            roll.roll();
+            roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
             // this generates chatCards, I just want dice rolls!
             // roll.toMessage({ speaker: speaker }, { create: true });
             if (game.dice3d) {
@@ -886,9 +886,9 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
 
     const _roll = async () => {
         // Execute the roll
-        let roll = await new Roll(sFormula, data).roll({ async: true });
+        let roll;
         try {
-            roll.roll();
+            roll = await new Roll(sFormula, data).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);

@@ -49,12 +49,12 @@ export class OSRICItemSheet extends ItemSheet {
     sheetData.config = CONFIG.OSRIC;
 
     // Prepare Active Effects
-    sheetData.effects = prepareActiveEffectCategories(this.entity.effects);
+    sheetData.effects = prepareActiveEffectCategories(this.document.effects);
 
     console.log("item-sheet.js", "prepareData", "this", this);
     console.log("item-sheet.js", "prepareData", "data", sheetData);
 
-    action.buildActionGroups(this.entity, sheetData.data.actionList = {});
+    action.buildActionGroups(this.document, sheetData.data.actionList = {});
 
     this._prepareSubItems(sheetData);
 

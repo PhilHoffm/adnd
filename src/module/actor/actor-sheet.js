@@ -17,7 +17,7 @@ export class OSRICActorSheet extends ActorSheet {
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "actor", "character"],
       template: "systems/osric/templates/actor/character-sheet.hbs",
-      actor: this.actor,
+      actor: this.actor, // for actor access in character-sheet.hbs
       width: 550,
       height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
@@ -35,6 +35,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   /** @override */
   getData() {
+
     // TODO Data returned has changed, it's now deeper, so sheetData.data.abilities 
     // is now sheetData.data.data.abilities 
     // this needs to be fixed before life can go on 
@@ -42,6 +43,7 @@ export class OSRICActorSheet extends ActorSheet {
     // and https://gitlab.com/foundrynet/foundryvtt/-/issues/4321
     // I've corrected this in the item-sheet so might be able to use that as an example?
     // This vid has some details: https://www.youtube.com/watch?v=h80c6OUcKtY
+
     const baseData = super.getData();
     console.log("actor-sheet.js", "getData", { baseData })
     // const sheetData = super.getData();
@@ -273,7 +275,7 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
 
       // Active Effect management
-      html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.entity));
+      html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.document));
 
       // memorization controls
       html.find('.memorization-controls').click(this.memorizationControl.bind(this));
