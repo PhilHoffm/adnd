@@ -7,6 +7,18 @@ import * as action from "../apps/action.js";
  */
 export class OSRICActor extends Actor {
 
+  async _preCreate(data, options, user) {
+    // do stuff to data, options, etc
+    console.log("actor.js", "_preCreate", { data, options, user })
+    await super._preCreate(data, options, user);
+  }
+
+  async _preUpdate(changed, options, user) {
+    // do stuff to changed, options, etc
+    console.log("actor.js", "_preUpdate", { changed, options, user })
+    await super._preUpdate(changed, options, user);
+  }
+
   chatTemplate = {
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs"
   }
@@ -21,11 +33,6 @@ export class OSRICActor extends Actor {
     const data = actorData.data;
     data.config = OSRIC;
     const flags = actorData.flags;
-
-
-    // Make separate methods for each Actor type (character, npc, etc.) to keep
-    // things organized.
-    // if (actorData.type === 'character') this._prepareCharacterData(actorData);
     this._prepareCharacterData(actorData);
   }
 
@@ -70,10 +77,8 @@ export class OSRICActor extends Actor {
       this._prepareCharacterItems(actorData);
     }
 
-
     // setup Armor values based on worn/etc
     this._prepareArmorClass(actorData);
-
   }
 
   /**
