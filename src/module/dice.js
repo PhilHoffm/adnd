@@ -577,11 +577,15 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         totals: [],
         totalValues: 0,
     };
-    damageFormulas.forEach(async (dmg) => {
+
+    // had to add the promise to make sure the forEach/map is completed before moving on.
+
+    await Promise.all(damageFormulas.map(async (dmg) => {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-        const roll = _roll(diceRoll);
+        const roll = await _roll(diceRoll);
+        console.log("dice.js", "adjustHPRoll", "Roll value = ", duplicate(roll));
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
         rolled.results.push(roll.result);
@@ -684,7 +688,10 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             damageTotalDone += rollTotal;
             console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone, rollTotal });
         }
-    });
+    }));
+
+    console.log("dice.js", "adjustHPRoll", "damageTotalDone----->", duplicate(damageTotalDone));
+
     if (damageTotalDone) {
         let damageTypesLocalized = []
         damageTypes.forEach((dmgType) => {
@@ -694,19 +701,22 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         const formulasString = rolled.formulas.join(" + ");
         const resultsString = rolled.results.join(" + ");
         const totalsString = rolled.totals.join(" + ");
-        console.log("dice.js", "adjustHPRoll", "damageTotalDone", { rolled, damageTotalDone, damageTypeString });
+        console.log("dice.js", "adjustHPRoll", "damageTotalDone bDamage", { rolled, damageTotalDone, damageTypeString, bDamage });
 
         //-----------------
         let sFlavor = undefined;
         console.log("dice.js", "adjustHPRoll", "damageTotalDone", { damageTotalDone });
         let nHPAdjustment = Math.max(damageTotalDone, 1);
         console.log("dice.js", "adjustHPRoll", "nHPAdjustment", { nHPAdjustment });
+        console.log("dice.js", "adjustHPRoll", "nHPAdjustment targetToken", { targetToken });
         if (bHasTarget) {
             const sNameTarget = targetToken.name;
             let hpPath = targetToken.actor.data.data.attributes.hp;
             const nTargetHPOriginalValue = hpPath.value;
             let nTargetHPResult = nTargetHPOriginalValue;
             //let nHPAdjustment = Math.max(roll.total, 1);
+
+            console.log("dice.js", "adjustHPRoll", "nHPAdjustment nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
 
             if (bDamage) {
                 nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),

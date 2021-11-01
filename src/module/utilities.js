@@ -99,6 +99,7 @@ export async function processGMCommand(data = {}) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
+    console.log("utilities.js", "setActorHealth", { targetActor, value });
     await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor.data);

@@ -230,42 +230,79 @@ Hooks.once('init', async function () {
   await preloadHandlebarsTemplates();
 });
 
+
+Hooks.on("createActor", async (actor, createData, options) => {
+
+  console.log("osric.js", "createActor", "createData", { actor, createData, options });
+
+  if (createData.type === "character") {
+    console.log("osric.js", "createActor", "createData:PC");
+    mergeObject(createData,
+      {
+        "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+        "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+        "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+        "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+        "token.name": createData.name                             // Set token name to actor name
+      })
+    // Default characters to HasVision = true and Link Data = true
+    createData.token.vision = true;
+    createData.token.actorLink = true;
+  } else {
+    // NPC settings
+    console.log("osric.js", "createActor", "createData:NPC");
+    mergeObject(createData,
+      {
+        "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+        "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+        "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+        "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+        "token.name": createData.name                                   // Set token name to actor name
+      }, { insertValues: true })                                        // sometimes npcs dont have token.bar1, this makes sure it is created
+
+  }
+  await actor.update(createData);
+});
+
+
 /**
  * Hook to set default values for new actors
  */
-Hooks.on("preCreateActor", (createData) => {
 
-  console.log("osric.js", "preCreateActor", "createData", createData);
+//  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
+// Hooks.on("preCreateActor", (document, createData, options, userId) => {
 
-  if (!createData.token) {
-    if (createData.type === "character") {
-      console.log("osric.js", "preCreateActor", "createData:PC");
-      mergeObject(createData,
-        {
-          "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-          "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-          "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-          "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-          "token.name": createData.name                             // Set token name to actor name
-        })
-      // Default characters to HasVision = true and Link Data = true
-      createData.token.vision = true;
-      createData.token.actorLink = true;
-    } else {
-      // NPC settings
-      console.log("osric.js", "preCreateActor", "createData:NPC");
-      mergeObject(createData,
-        {
-          "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-          "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
-          "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-          "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-          "token.name": createData.name                                   // Set token name to actor name
-        }, { insertValues: true })                                        // sometimes npcs dont have token.bar1, this makes sure it is created
+//   console.log("osric.js", "preCreateActor", "createData", { document, createData, options, userId });
 
-    }
-  }
-});
+//   if (!createData.token) {
+//     if (createData.type === "character") {
+//       console.log("osric.js", "preCreateActor", "createData:PC");
+//       mergeObject(createData,
+//         {
+//           "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+//           "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+//           "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+//           "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+//           "token.name": createData.name                             // Set token name to actor name
+//         })
+//       // Default characters to HasVision = true and Link Data = true
+//       createData.token.vision = true;
+//       createData.token.actorLink = true;
+//     } else {
+//       // NPC settings
+//       console.log("osric.js", "preCreateActor", "createData:NPC");
+//       mergeObject(createData,
+//         {
+//           "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+//           "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+//           "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+//           "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+//           "token.name": createData.name                                   // Set token name to actor name
+//         }, { insertValues: true })                                        // sometimes npcs dont have token.bar1, this makes sure it is created
+
+//     }
+//   }
+// });
 
 /**
  * Hook to set defaults for new items
@@ -307,7 +344,7 @@ Hooks.on("createToken", async function (tokenData, options, id) {
   if (token.actor.data.type === 'npc') {
     _postNPCTokenCreate(token);
   }
-})
+});
 
 /**
  * hooks to add listeners for chat
@@ -487,7 +524,7 @@ async function _postNPCTokenCreate(token) {
   console.log("_postNPCTokenCreate:token", { token });
 
   // wont run this if the npc token already has a .max value
-  if (token.actor.data.data.attributes.hp.max === 0) {
+  if (!token.actor.data.data.attributes.hp.max) {
     const hitdice = String(token.actor.data.data.hitdice);
     const hpCalc = String(token.actor.data.data.hpCalculation);
     const hpStatic = parseInt(token.actor.data.data.attributes.hp.value);
@@ -508,7 +545,8 @@ async function _postNPCTokenCreate(token) {
     }
 
     if (formula.length > 0) {
-      hp = await new Roll(formula).roll({ async: true }).total;
+      const roll = await new Roll(formula).roll({ async: true });
+      hp = roll.total;
     }
     // at least 1 hp
     hp = Math.max(hp, 1);
