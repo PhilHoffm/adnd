@@ -404,7 +404,7 @@ Hooks.on("preUpdateCombat", (combat, data) => {
   combat.combatants.forEach(entry => {
     const token = canvas.tokens.get(entry.tokenId);
     // console.log("osric.js", "Hook: preUpdateCombat", { token });
-    token?.unsetFlag("osric", "saveCache");
+    token?.document.unsetFlag("osric", "saveCache");
   });
 });
 

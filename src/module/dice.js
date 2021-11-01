@@ -89,7 +89,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
         aTargets.forEach(token => {
             // clear any previous save flags.
             if (game.user.isGM) {
-                token.unsetFlag("osric", "saveCache");
+                token.document.unsetFlag("osric", "saveCache");
             } else {
                 utilitiesManager.runAsGM({
                     operation: "unsetFlag",
@@ -120,7 +120,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             case "halve":
                                 if (game.user.isGM) {
-                                    token.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
+                                    token.document.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
                                 } else {
                                     utilitiesManager.runAsGM({
                                         operation: "setFlag",
@@ -585,7 +585,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         const damageType = dmg.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const roll = await _roll(diceRoll);
-        console.log("dice.js", "adjustHPRoll", "Roll value = ", duplicate(roll));
+        console.log("dice.js", "adjustHPRoll", "Roll value = ", roll);
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
         rolled.results.push(roll.result);
@@ -596,7 +596,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
-                const saveCache = targetToken.getFlag("osric", "saveCache");
+                console.log("dice.js", "adjustHPRoll", "targetToken--->", { targetToken });
+                const saveCache = targetToken.document.getFlag("osric", "saveCache");
                 console.log("dice.js", "adjustHPRoll", "saveCache", saveCache, sourceActor.id);
                 const halfDamage = saveCache ? (saveCache.save === 'halve' && saveCache.soureId === sourceActor.id) : false;
 
