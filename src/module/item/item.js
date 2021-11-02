@@ -122,7 +122,7 @@ export class OSRICItem extends Item {
       sourceToken = canvas.tokens.get(sourceTokenId) || null;
       sourceActor = sourceToken.actor;
     } else if (sourceActorId) {
-      sourceActorId = game.actors.get(sourceActorId) || null;
+      sourceActor = game.actors.get(sourceActorId) || null;
     }
 
     if (targetTokenId) {
