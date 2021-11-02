@@ -1,4 +1,10 @@
 <div class="category">
+
+{{log "skills-block.hbs this" this}}
+{{log "skills-block.hbs actor" actor}}
+{{log "skills-block.hbs data" data}}
+
+
     <div class="item-titles flexrow item-header">
         <div class="item-caret"><i class="fas fa-caret-down"></i></div>
         <span align="left" class="item-name">Skills</span>
@@ -13,15 +19,19 @@
             </div>
         </li>
         {{#each actor.data.skills as |item id|}}
+        
+        {{log "skills-block.hbs item" item}}
+        {{log "skills-block.hbs data2" data}}
+
         <li class="item-entry" data-id="{{item.id}}">
             <div class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
                 <div class="item-image rollable skill-check" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                 <div class="item-name flexrow"><h4>{{item.name}}</h4></div>
-                <div class="item-details">{{item.data.features.formula}}</div>
+                <div class="item-details">{{item.data.data.features.formula}}</div>
                 {{#if (eq data.features.ability 'none')}}
-                    <div class="item-details">Target {{item.data.features.value}}</div>
+                    <div class="item-details">Target {{item.data.data.features.value}}</div>
                 {{else}}
-                    <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.features.ability)}}</div>
+                    <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}</div>
                 {{/if}}
             </div>
         </li>

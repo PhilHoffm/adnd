@@ -944,7 +944,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @returns 
  */
 export async function rollSkillCheck(actor, skillItem) {
-    // console.log("dice.js", "rollSkillCheck", { actor, skillItem });
+    console.log("dice.js", "rollSkillCheck", { actor, skillItem });
     const data = actor.data.data;
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
@@ -968,7 +968,12 @@ export async function rollSkillCheck(actor, skillItem) {
         mod += skillItem.data.data.features.modifiers[modType];
     });
     // not sure what use the formula will be in future but here it is.
-    let modRollResult = await new Roll(String(skillItem.data.data.features.modifiers.formula), data).roll({ async: true }).total
+
+    let modRollResult = 0;
+    if (skillItem.data.data.features.modifiers.formula) {
+        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), data).roll({ async: true });
+        modRollResult = roll.total;
+    }
     const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (ascending) {
