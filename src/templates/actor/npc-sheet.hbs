@@ -14,7 +14,23 @@
   <section class="sheet-body">
     {{!-- Main --}}
     <div class="tab" data-group="primary" data-tab="main">
-      {{> "systems/osric/templates/parts/actor/npc-stat-block.hbs"}}
+      <table>
+        <tr>
+          <td>
+          <div>
+            {{> "systems/osric/templates/parts/actor/npc-stat-block.hbs"}}
+          </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <div>
+            {{> "systems/osric/templates/parts/active-effects.hbs"}}
+          </div>
+          </td>
+        </tr>
+      </table>
+      
     </div>
 
     {{!-- Attributes --}}

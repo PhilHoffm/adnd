@@ -10,15 +10,25 @@ export function onManageActiveEffect(event, owner) {
     const a = event.currentTarget;
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
+
+    console.log("effects.js", "onManageActiveEffect", { event, owner, a, li, effect });
+
     switch (a.dataset.action) {
         case "create":
-            return ActiveEffect.create({
+            return owner.createEmbeddedDocuments("ActiveEffect", [{
                 label: "New Effect",
                 icon: "icons/svg/aura.svg",
                 origin: owner.uuid,
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
                 disabled: li.dataset.effectType === "inactive"
-            }, owner).create();
+            }]);
+        // return ActiveEffect.create({
+        //     label: "New Effect",
+        //     icon: "icons/svg/aura.svg",
+        //     origin: owner.uuid,
+        //     "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
+        //     disabled: li.dataset.effectType === "inactive"
+        // }, owner).create();
         case "edit":
             return effect.sheet.render(true);
         case "delete":
@@ -35,7 +45,7 @@ export function onManageActiveEffect(event, owner) {
  */
 export function prepareActiveEffectCategories(effects) {
 
-    // console.error("effects.js", "prepareActiveEffectCategories effects:", effects);
+    // console.log("effects.js", "prepareActiveEffectCategories effects:", effects);
 
     // Define effect header categories
     const categories = {
@@ -58,9 +68,10 @@ export function prepareActiveEffectCategories(effects) {
 
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
-        e._getSourceName(); // Trigger a lookup for the source name
-        if (e.data.disabled) categories.inactive.effects.push(e);
-        else if (e.isTemporary) categories.temporary.effects.push(e);
+        // e._getSourceName(); // Trigger a lookup for the source name
+        console.log("effects.js", "prepareActiveEffectCategories e:", e);
+        if (e.disabled) categories.inactive.effects.push(e);
+        // else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
 

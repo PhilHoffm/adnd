@@ -49,6 +49,7 @@ export class OSRICItemSheet extends ItemSheet {
     sheetData.config = CONFIG.OSRIC;
 
     // Prepare Active Effects
+    //TODO move this to .effectsList?
     sheetData.effects = prepareActiveEffectCategories(this.document.effects);
 
     console.log("item-sheet.js", "prepareData", "this", this);
