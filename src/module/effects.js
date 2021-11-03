@@ -5,7 +5,7 @@ import * as utilitiesManager from "./utilities.js";
  * @param {MouseEvent} event      The left-click event on the effect control
  * @param {Actor|Item} owner      The owning entity which manages this effect
  */
-export function onManageActiveEffect(event, owner) {
+export async function onManageActiveEffect(event, owner) {
     event.preventDefault();
     const a = event.currentTarget;
     const li = a.closest("li");
@@ -15,12 +15,13 @@ export function onManageActiveEffect(event, owner) {
 
     switch (a.dataset.action) {
         case "create":
-            return owner.createEmbeddedDocuments("ActiveEffect", [{
+            return await owner.createEmbeddedDocuments("ActiveEffect", [{
                 label: "New Effect",
                 icon: "icons/svg/aura.svg",
                 origin: owner.uuid,
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
-                disabled: li.dataset.effectType === "inactive"
+                // disabled: li.dataset.effectType === "inactive"
+                disabled: true
             }]);
         // return ActiveEffect.create({
         //     label: "New Effect",
@@ -193,6 +194,20 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "changes": action.effect.changes,
     }, targetToken.actor);
     const appliedEffect = await effect.create();
+
+    // const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
+    //     label: action.name,
+    //     icon: action.img,
+    //     // id: randomID(16),
+    //     origin: `${targetToken.actor.uuid}`,
+    //     "duration.rounds": effectDuration,
+    //     "duration.startTime": game.time.worldTime,
+    //     "duration.startRound": game.combat?.round,
+    //     "duration.startTurn": game.combat?.turn,
+    //     transfer: false,
+    //     "changes": action.effect.changes,
+    // }]);
+
     console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
 
     // if (game.combat) {
