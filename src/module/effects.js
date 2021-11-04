@@ -72,7 +72,7 @@ export function prepareActiveEffectCategories(effects) {
         // e._getSourceName(); // Trigger a lookup for the source name
         console.log("effects.js", "prepareActiveEffectCategories e:", e);
         if (e.disabled) categories.inactive.effects.push(e);
-        // else if (e.isTemporary) categories.temporary.effects.push(e);
+        else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
 
@@ -181,7 +181,20 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true }).total;
     const effectDuration = action.effect.duration.formula ? durationRollResult : 0
-    const effect = ActiveEffect.create({
+    // const effect = ActiveEffect.create({
+    //     label: action.name,
+    //     icon: action.img,
+    //     // id: randomID(16),
+    //     origin: `${targetToken.actor.uuid}`,
+    //     "duration.rounds": effectDuration,
+    //     "duration.startTime": game.time.worldTime,
+    //     "duration.startRound": game.combat?.round,
+    //     "duration.startTurn": game.combat?.turn,
+    //     transfer: false,
+    //     "changes": action.effect.changes,
+    // }, targetToken.actor);
+    // const appliedEffect = await effect.create();
+    const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,
         // id: randomID(16),
@@ -192,9 +205,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "duration.startTurn": game.combat?.turn,
         transfer: false,
         "changes": action.effect.changes,
-    }, targetToken.actor);
-    const appliedEffect = await effect.create();
-
+    }]);
+    const appliedEffect = Object.values(effect)[0];
     // const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
     //     label: action.name,
     //     icon: action.img,
@@ -208,7 +220,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     //     "changes": action.effect.changes,
     // }]);
 
-    console.log("effects.js", "applyActionEffect", { effect, appliedEffect });
+    console.log("effects.js", "applyActionEffect", { appliedEffect });
 
     // if (game.combat) {
     //     effect.duration.startRound = game.combat.round;
@@ -288,7 +300,7 @@ export async function undoEffect(targetToken, effectId) {
 
     if (!game.user.isGM) return;
 
-    const deleted = await targetToken.deleteEmbeddedEntity("ActiveEffect", effectId);
+    const deleted = await targetToken.deleteEmbeddedDocuments("ActiveEffect", [effectId]);
     // console.log("effects.js", "undoEffect", { deleted });
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);

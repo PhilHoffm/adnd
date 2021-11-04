@@ -1,4 +1,10 @@
 <div class="abilityList-block">
+
+    {{log "abilityList-sheet, actor---->" actor}} 
+    {{log "abilityList-sheet, item---->" item}} 
+    {{log "abilityList-sheet, data---->" data}} 
+    {{log "abilityList-sheet, this---->" this}} 
+
     <section>
         <ol class="item-list">
             <li class="item flexrow item-header">
@@ -14,7 +20,7 @@
                 <div class="item-name">Name</div>
             </li>
             {{log "abilityList-block.hbs" item}}
-            {{#each item.data.abilityList as |item index|}}
+            {{#each data.abilityList as |item index|}}
                 <li class="item flexrow" data-type="ability" data-id="{{item.id}}" data-index="{{index}}">
                     <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
                     </div>
