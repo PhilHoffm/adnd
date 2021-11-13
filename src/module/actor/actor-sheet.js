@@ -163,7 +163,7 @@ export class OSRICActorSheet extends ActorSheet {
       });
     });
 
-    data.actor.memorizations = memorizations;
+    data.actor.data.memorizations = memorizations;
     data.actor.hasArcane = hasArcane;
     data.actor.hasDivine = hasDivine;
   }
@@ -323,7 +323,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
-      const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
+      const item = duplicate(this.actor.getEmbeddedDocument("Item", itemId))
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
         actorId: this.actor.id,
@@ -337,7 +337,7 @@ export class OSRICActorSheet extends ActorSheet {
         root: event.currentTarget.getAttribute("root")
       }));
     } else {
-      const item = duplicate(this.actor.getEmbeddedEntity("OwnedItem", itemId))
+      const item = duplicate(this.actor.getEmbeddedDocument("Item", itemId))
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Item",
         actorId: this.actor.id,
@@ -436,7 +436,7 @@ export class OSRICActorSheet extends ActorSheet {
       let memSlots = duplicate(actor.data.data.spellInfo.memorization);
       console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
-      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item.id }));
+      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item._id }));
       console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else if (item) {
@@ -445,6 +445,7 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
     }
+
   }
 
 
@@ -640,6 +641,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _itemChatRoll(event) {
     const itemID = event.currentTarget.closest(".item").dataset.id;
+    const itemIdPath = event.currentTarget.closest(".item");
     let slotIndex, slotType, slotLevel = undefined;
     if (event.currentTarget.closest(".memorization-slot")) {
       slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index || undefined;
@@ -647,9 +649,11 @@ export class OSRICActorSheet extends ActorSheet {
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
     let data = undefined;
-    // console.log("actor-sheet.js", "_itemChatRoll", "this", this);
-    // console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
-    // console.log("actor-sheet.js", "_itemChatRoll", "this.token", this.token);
+    console.log("actor-sheet.js", "_itemChatRoll", "event", event);
+    console.log("actor-sheet.js", "_itemChatRoll", "itemIdPath", itemIdPath);
+    console.log("actor-sheet.js", "_itemChatRoll", "this", this);
+    console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
+    console.log("actor-sheet.js", "_itemChatRoll", "itemID", itemID);
     // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     const item = this.actor.items.get(itemID);

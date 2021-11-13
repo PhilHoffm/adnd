@@ -417,7 +417,7 @@ export class OSRICActor extends Actor {
    * @return {undefined}
    */
   async _prepareCharacterItems(data) {
-    // console.log("actor.js", "_prepareCharacterItems", "data-->", data);
+    console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
     data.skills = data.items.filter(function (item) { return item.type === 'skill' });
@@ -427,8 +427,8 @@ export class OSRICActor extends Actor {
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
     data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
-    data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.active });
-    data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.active });
+    data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
+    data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
 
     // data.gear = data.items.filter(function (item) { return item.type === 'item' });
     // this is for test period, I want all items in gear to check various things

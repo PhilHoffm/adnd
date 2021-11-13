@@ -2,9 +2,8 @@
 {{log "THIS" this}}
 {{log "ACTOR" actor}} --}}
 
-{{!-- {{log "actor/memorization-block.hbs this" this}}
+{{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
-{{log "actor/memorization-block.hbs actor.data.spellInfo" actor.data.spellInfo}} --}}
 
 <ol class="spells-list">
     {{#if actor.hasArcane}}
@@ -14,7 +13,7 @@
             </li>
         </ul>
 
-        {{#each actor.data.spellInfo.arcane.value as | slotCount level|}}
+        {{#each actor.data.data.spellInfo.arcane.value as | slotCount level|}}
             {{!-- If the slot count is > 0 then we proceed --}}
             {{#if slotCount}}
                 <ul class="spells-header">
@@ -48,9 +47,11 @@
                 </li>
 
                 {{!-- {{log "DID actor.data.spellInfo.memorization.arcane" ../actor.data.spellInfo.memorization.arcane}} --}}
-                {{#if (lookup ../actor.data.spellInfo.memorization.arcane level)}}
-                    {{#each (lookup ../actor.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
-                        {{!-- {{log "===============DID IT====================" memslot}} --}}
+                {{#if (lookup ../actor.data.data.spellInfo.memorization.arcane level)}}
+                    {{#each (lookup ../actor.data.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
+                        
+                        {{log "actor/memorization-block.hbs  memslot" memslot}}
+
                         <li class="spell-memorization-slots memorization-slot item flexrow"
                             data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
                             data-index="{{slotindex}}" data-type='arcane'>
@@ -84,7 +85,7 @@
             </li>
         </ul>
 
-        {{#each actor.data.spellInfo.divine.value as | slotCount level|}}
+        {{#each actor.data.data.spellInfo.divine.value as | slotCount level|}}
             {{!-- If the slot count is > 0 then we proceed --}}
             {{#if slotCount}}
                 <ul class="spells-header">
@@ -118,8 +119,8 @@
                 </li>
 
                 {{!-- {{log "DID actor.data.spellInfo.memorization.divine" ../actor.data.spellInfo.memorization.divine}} --}}
-                {{#if (lookup ../actor.data.spellInfo.memorization.divine level)}}
-                    {{#each (lookup ../actor.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
+                {{#if (lookup ../actor.data.data.spellInfo.memorization.divine level)}}
+                    {{#each (lookup ../actor.data.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
                         {{!-- {{log "===============DID IT====================" memslot}} --}}
                         <li class="spell-memorization-slots memorization-slot item flexrow"
                             data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
@@ -150,7 +151,7 @@
             <h4 align="center">Spells in Books</h4>
         </li>
     </ul>
-    {{#each actor.spells as |item id|}}
+    {{#each actor.data.spells as |item id|}}
         <div class="item weapon-card reveal-hidden" data-id="{{item.id}}">
             <li class="item spell flexrow" data-type="Item" data-id="{{item.id}}">
                 <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
