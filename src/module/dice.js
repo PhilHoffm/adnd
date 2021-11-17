@@ -251,7 +251,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
         const largeFormulaDamage = largeWeaponFormulaDamage +
             ((weaponFormulaBonusDamage.length && sourceItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
-        console.log("dice.js", "rollAttack", { sourceActor, target, targetActor, sourceItem, bDamage })
+        console.log("dice.js", "rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage })
 
         let bonusFormula = [];
         switch (sourceItem.data.data.attack.type) {
@@ -271,13 +271,25 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
         }
 
         const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
+        // Need to see if the bonusFormula exists and append if so
+        let formulaCalcs, largeFormulaCalcs;
+        if (bonusFormula.length) {
+            formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
+        } else {
+            formulaCalcs = formulaDamage;
+        }
+        if (bonusFormula.length) {
+            largeFormulaCalcs = largeFormulaDamage + " + " + bonusFormula.join(" + ")
+        } else {
+            largeFormulaCalcs = largeFormulaDamage;
+        }
 
         damageFormulas = [{
-            formula: formulaDamage + " + " + bonusFormula.join(" + "),
+            formula: formulaCalcs,
             type: sourceItem.data.data.damage.type
         }];
         largeDamageFormulas = [{
-            formula: largeFormulaDamage + " + " + bonusFormula.join(" + "),
+            formula: largeFormulaCalcs,
             type: sourceItem.data.data.damage.type
         }];
 
@@ -314,9 +326,15 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
                 break
         }
         const otherdmg = Object.values(sourceAction.otherdmg);
-
+        // Need to see if the bonusFormula exists and append if so
+        let formulaCalcs;
+        if (bonusFormula.length) {
+            formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
+        } else {
+            formulaCalcs = formulaDamage;
+        }
         damageFormulas = [{
-            formula: formulaDamage + " + " + bonusFormula.join(" + "),
+            formula: formulaCalcs,
             type: sourceAction.damagetype
         }];
         damageFlavor = "";
