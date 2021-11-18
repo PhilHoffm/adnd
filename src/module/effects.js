@@ -137,7 +137,15 @@ export function getEffectsByChangesKey(keymatch, effects) {
 export function getEffectChangesValueTotal(keymatch, effectList) {
     let formula = "";
     effectList.forEach(element => {
-        element.changes.forEach(chg => { if (keymatch === chg.key) formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value });
+        element.changes.forEach(chg => {
+            if (keymatch === chg.key) {
+                console.log("effects.js", "getEffectChangesValueTotal", "formula 1", formula)
+                if (chg.value.length > 0) {
+                    formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value
+                }
+                console.log("effects.js", "getEffectChangesValueTotal", "formula 2", formula)
+            }
+        });
     });
 
     return formula;
@@ -147,11 +155,14 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
 /**
  * Evaluate a formula to it's total number value
  * 
+ * If this function is async it breaks derivedData from actor.js in
+ * 
  * @param {String} formula 
  */
-export async function evaluateFormulaValue(formula) {
+export function evaluateFormulaValue(formula) {
     if (formula) {
-        const fRoll = await new Roll(String(formula)).roll({ async: true });
+        // const fRoll = await new Roll(String(formula)).roll({ async: true });
+        const fRoll = new Roll(String(formula)).roll({ async: false });
         try {
             fRoll.evaluate();
         } catch (err) {

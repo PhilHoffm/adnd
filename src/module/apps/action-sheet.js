@@ -70,7 +70,7 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        // console.log('action-sheet.js', "_updateObject", "event", event);
+        // console.log('action-sheet.js', "_updateObject", {event, formData});
         // console.log('action-sheet.js', "_updateObject", "formData", formData);
         const actionId = this.options.actionId;
         const item = this.object;

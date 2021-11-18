@@ -14,8 +14,8 @@
             <div class="class-image"></div>
             <div class="class-active">Active</div>
             <div class="class-name">Name</div>
-            <div class="class-name">Level</div>
-            <div class="class-name">XP Next</div>
+            <div class="class-level">Level</div>
+            <div class="class-xp">XP Next</div>
             <div class="class-controls">
                 {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
                 a class created and then dropped onto the PC
@@ -32,7 +32,7 @@
                 {{!-- style="background-image: url('{{item.img}}')" --}}
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
 
-                <div class="class-active"><input type="checkbox" name="item.data.data.active"
+                <div class="class-active checkbox"><input type="checkbox" name="item.data.data.active"
                         title="Deactivate when ready to dual class into another class."
                         {{ checked item.data.data.active }} /></div>
                 <h4 class="class-name">{{item.name}}</h4>
@@ -62,22 +62,22 @@
             </li>
             <li class="class-header flexrow">
                 <div>
-                    <input type="text" name="data.details.xp" id="exp" value={{data.details.xp}}>
+                    <input type="number" name="data.details.xp" id="exp" value={{data.details.xp}}>
                 </div>
                 <div>
-                    <input class="resource" type="text" name="data.attributes.ac.value"
+                    <input class="resource" type="number" name="data.attributes.ac.value"
                         value="{{data.attributes.ac.value}}" data-dtype="Number" />
                 </div>
                 <div>
-                    <input class="resource" type="text" name="data.attributes.hp.value"
+                    <input class="resource" type="number" name="data.attributes.hp.value"
                         value="{{data.attributes.hp.value}}" data-dtype="Number" />
                 </div>
                 <div>
-                    <input class="resource" type="text" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
+                    <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
                         data-dtype="Number" />
                 </div>
                 <div>
-                    <input class="resource" type="text" name="data.attributes.thaco.value"
+                    <input class="resource" type="number" name="data.attributes.thaco.value"
                         value="{{data.attributes.thaco.value}}" data-dtype="Number" />
                 </div>
             </li>
@@ -96,11 +96,11 @@
             <label class="resource-label">{{ localize "OSRIC.saveTypes.spell" }}</label>
         </li>
         <li class="class-header flexrow">
-            <input name="data.saves.ppd.value" type="text" value="{{data.saves.ppd.value}}" data-dtype="Number" />
-            <input name="data.saves.rsw.value" type="text" value="{{data.saves.rsw.value}}" data-dtype="Number" />
-            <input name="data.saves.pp.value" type="text" value="{{data.saves.pp.value}}" data-dtype="Number" />
-            <input name="data.saves.breath.value" type="text" value="{{data.saves.breath.value}}" data-dtype="Number" />
-            <input name="data.saves.spell.value" type="text" value="{{data.saves.spell.value}}" data-dtype="Number" />
+            <input name="data.saves.ppd.value" type="number" value="{{data.saves.ppd.value}}" data-dtype="Number" />
+            <input name="data.saves.rsw.value" type="number" value="{{data.saves.rsw.value}}" data-dtype="Number" />
+            <input name="data.saves.pp.value" type="number" value="{{data.saves.pp.value}}" data-dtype="Number" />
+            <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
+            <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
         </li>
     </ul>
 

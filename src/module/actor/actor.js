@@ -108,6 +108,7 @@ export class OSRICActor extends Actor {
   */
   _prepareCasterLevels(actorData) {
 
+    console.log("actor.js", "_prepareCasterLevels======", "actorData", actorData)
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
@@ -127,8 +128,9 @@ export class OSRICActor extends Actor {
 
   }
 
-  async _prepareArmorClass(actorData) {
-    console.log("actor.js", "_prepareArmorClass", actorData);
+  _prepareArmorClass(actorData) {
+    console.log("actor.js", "_prepareArmorClass start", duplicate(actorData));
+
 
     actorData.armorClass = {};
 
@@ -170,25 +172,26 @@ export class OSRICActor extends Actor {
     const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
 
     const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
-    const baseValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
+    // need await? can't use it without breaking prepareDerivedData().
+    const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
 
     const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
-    const acModValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
+    const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
 
     console.log("actor.js", "_prepareArmorClass baseValue and acModValue", baseValue, acModValue);
 
-    //TODO implement armor for melee/range attacks
+    // TODO implement armor for melee/range attacks
     const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
-    const meleeValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
+    const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
 
     const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
-    const rangeValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
+    const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
 
     const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
-    const meleeArmorValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
+    const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
 
     const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
-    const rangeArmorValue = await effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
+    const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
 
 
     console.log("actor.js", "_prepareArmorClass baseEffectList", baseEffectList, baseValue);
@@ -251,6 +254,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other;
 
+    console.log("actor.js", "_prepareArmorClass end", duplicate(actorData));
   }
 
   /**
@@ -259,6 +263,7 @@ export class OSRICActor extends Actor {
    */
   _prepareMods(data) {
     // console.log("actor.js", "_prepareMods", "data", data)
+    console.log("actor.js", "_prepareMods======", "data", data)
 
     // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
@@ -333,6 +338,7 @@ export class OSRICActor extends Actor {
    * 
    */
   _prepareResists(data) {
+    console.log("actor.js", "_prepareResists======", "data", data)
     const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
     const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
     const resists = this._resistHelper(resistList);
@@ -416,7 +422,7 @@ export class OSRICActor extends Actor {
    *
    * @return {undefined}
    */
-  async _prepareCharacterItems(data) {
+  _prepareCharacterItems(data) {
     console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
@@ -483,6 +489,8 @@ export class OSRICActor extends Actor {
      */
   _buildAbilityFields(data) {
     // console.log('actor-sheet.js', "_buildAbilityFields", "data", data);
+    console.log("actor.js", "_buildAbilityFields======", "data", data)
+
     for (let [key, abl] of Object.entries(data.abilities)) {
       // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
       switch (key) {
@@ -754,7 +762,7 @@ export class OSRICActor extends Actor {
       })
     }
 
-    return this.deleteEmbeddedEntity("OwnedItem", itemId, options);
+    return this.deleteEmbeddedEntity("Item", [itemId], options);
   }
 
 }

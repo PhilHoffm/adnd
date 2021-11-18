@@ -1,3 +1,6 @@
+    {{log "description-tab, actor----------->" actor}}
+    {{log "description-tab, data----------->" data}}
+
 <table>
     <caption>{{ localize "OSRIC.characterdescription" }}</caption>
     <tr>
@@ -41,8 +44,8 @@
     </tr>
 </table>
 
-<br>
+{{!-- <br>
 <div class="resizable-editor" data-editor-size="320">
     <label>Notes</label>
     {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}
-</div>
+</div> --}}
