@@ -156,12 +156,15 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  * Evaluate a formula to it's total number value
  * 
  * If this function is async it breaks derivedData from actor.js in
+ * Possible solutions Roll.replaceFormulaData and Roll.safeEval
+ * https://foundryvtt.com/api/Roll.html#.replaceFormulaData
  * 
  * @param {String} formula 
  */
 export function evaluateFormulaValue(formula) {
     if (formula) {
         // const fRoll = await new Roll(String(formula)).roll({ async: true });
+        // this might break in 0.9 or higher when non-async rolls is removed?
         const fRoll = new Roll(String(formula)).roll({ async: false });
         try {
             fRoll.evaluate();

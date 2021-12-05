@@ -575,6 +575,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
             // this generates chatCards, I just want dice rolls!
             // roll.toMessage({ speaker: speaker }, { create: true });
+            // show roll with dice so nice DsN
             if (game.dice3d) {
                 game.dice3d.showForRoll(roll, game.user);
             }
