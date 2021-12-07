@@ -9,6 +9,14 @@
         {{> "systems/osric/templates/parts/item/item-header.hbs"}}
     </header>
 
+    <ul class="class-active">
+        <li class="class-active">
+            <div class="class-active checkbox">Active<input type="checkbox" name="data.active"
+                        title="Deactivate when ready to dual class into another class."
+                        {{ checked data.active }} /></div>
+        </li>
+    </ul>
+
     <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Proficiencies</h4>

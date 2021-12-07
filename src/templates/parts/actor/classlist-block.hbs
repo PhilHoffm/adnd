@@ -24,17 +24,14 @@
             </div>
         </li>
         {{#each actor.data.classes as |item id|}}
-            
             {{log "actor/classlist-block.hbs item----------->" item}}
-
             <li class="class item flexrow" data-id="{{item.id}}">
 
                 {{!-- style="background-image: url('{{item.img}}')" --}}
                 <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-
-                <div class="class-active checkbox"><input type="checkbox" name="item.data.data.active"
-                        title="Deactivate when ready to dual class into another class."
-                        {{ checked item.data.data.active }} /></div>
+                <div class="class-active">
+                    {{#if item.data.data.active}}ACTIVE{{else}}DEACTIVE{{/if}}
+                </div>
                 <h4 class="class-name">{{item.name}}</h4>
                 <div class="class-advancement-level">{{item.classDetails.level}}</div>
                 <div class="class-level-exp">{{item.classDetails.neededxp}}</div>
