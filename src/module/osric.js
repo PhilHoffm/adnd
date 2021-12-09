@@ -438,25 +438,40 @@ Hooks.on("updateActiveEffect", (actor, updatedData) => {
 Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
   console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
   // {type: "Item", id: "38zdyoSjh5XAGnzA"}
-});
 
-
-Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
-  console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, options, sourceItemId });
+  const sourceItemId = item.id;
 
   const sourceItem = game.items.get(sourceItemId);
 
-  console.log("osric.js", "Hook: createOwnedItem sourceItem", sourceItem);
+  console.log("osric.js", "Hook: dropActorSheetData sourceItem", sourceItem);
 
   // Class item initiatites a level up to 1 process
-  if (newItem.type === 'class') {
+  if (sourceItem.type === 'class') {
     if (actor.sheet) {
-      const sourceClassItem = actor.items.get(newItem.id);
-      actor.sheet._updateForLevelChange(sourceClassItem, true, true);
+      // const sourceClassItem = actor.items.get(newItem.id);
+      actor.sheet._updateForLevelChange(sourceItem, true, true);
     }
   }
-
 });
+
+
+// this is no longer a thing in Foundry itself.
+// Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
+//   console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, options, sourceItemId });
+
+//   const sourceItem = game.items.get(sourceItemId);
+
+//   console.log("osric.js", "Hook: createOwnedItem sourceItem", sourceItem);
+
+//   // Class item initiatites a level up to 1 process
+//   if (newItem.type === 'class') {
+//     if (actor.sheet) {
+//       const sourceClassItem = actor.items.get(newItem.id);
+//       actor.sheet._updateForLevelChange(sourceClassItem, true, true);
+//     }
+//   }
+
+// });
 
 // /* -------------------------------------------- */
 // /*  Hotbar Macros                               */
