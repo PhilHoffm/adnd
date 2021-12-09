@@ -96,6 +96,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**
    * Set dynamic data for level/xp/xpneeded for display
+   * Also calculate hp from class(s)
    * 
    * @param {*} data 
    */
@@ -103,23 +104,28 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
     let className = "";
     let levelName = "";
+    const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
+    sheetData.data.attributes.hp.max = sheetData.data.attributes.hp.base || 0;
     sheetData.actor.data.classes.forEach((classEntry) => {
       className += (className.length ? `/${classEntry.name}` : classEntry.name);
-      console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
+      // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
       const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
       levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
-      classEntry.data.data.advancement.forEach((entry, index) => {
+      Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
+        console.log("actor-sheet.js _prepareClassData entry", entry);
         classEntry.classDetails = {
           "level": entry.level,
           "xp": classEntry.xp || 0,
           "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
         }
+        const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+        sheetData.data.attributes.hp.max += addHP;
+        sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
       });
     });
 
     sheetData.data.classname = `${className} ${levelName}`;
   }
-
 
   /**
    * 
@@ -464,19 +470,24 @@ export class OSRICActorSheet extends ActorSheet {
    * @return {Promise<Object>}    A data object which describes the result of the drop
    * @private
    */
-  async _onDropItem(event, data) {
+  async _onDropItemCreate(event, data) {
 
-    let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
+    console.log("actor-sheet.js", "_onDropItemCreate", { event, data });
 
-    console.log("actor-sheet.js", "_onDropItem", { event, data, dragData });
+    // let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
 
     if (!this.actor.isOwner) return false;
 
-    const item = await Item.fromDropData(data);
-    const itemData = duplicate(item.data);
+    // const itemData = duplicate(event.data);
+    const itemData = {
+      data: duplicate(event.data),
+      type: event.type,
+      name: event.name,
+      img: event.img
+    }
 
-    console.log("actor-sheet.js", "_onDropItem itemData", { item, itemData });
-    console.log("actor-sheet.js", "_onDropItem this.actor", this.actor);
+    console.log("actor-sheet.js", "_onDropItemCreate itemData", { itemData });
+    console.log("actor-sheet.js", "_onDropItemCreate this.actor", this.actor);
 
     if (itemData.type === 'race' && this.actor.data.race.length) {
       ui.notifications.error(`Actor already has a race.`);
@@ -484,10 +495,10 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
 
-    if (item.data.data.itemList.length) {
-      console.log("actor-sheet.js", "_onDropItem itemList", item.data.data.itemList);
+    if (itemData.data.itemList.length) {
+      console.log("actor-sheet.js", "_onDropItemCreate itemList", itemData.data.itemList);
       let subItemsDataBundle = [];
-      item.data.data.itemList.forEach(async (subItemId) => {
+      itemData.data.itemList.forEach(async (subItemId) => {
         const newSubItem = game.items.get(subItemId);
         const newItemData = duplicate(newSubItem.data);
         if (newItemData) {
@@ -499,26 +510,26 @@ export class OSRICActorSheet extends ActorSheet {
         }
       });
 
-      console.log("actor-sheet.js", "_onDropItem subItemsDataBundle", { subItemsDataBundle });
+      console.log("actor-sheet.js", "_onDropItemCreate subItemsDataBundle", { subItemsDataBundle });
 
       // bulk create items attached to this item
       const created = await this.actor.createEmbeddedDocuments("Item", [subItemsDataBundle]);
       const itemListBundle = [];
 
-      // console.log("actor-sheet.js", "_onDropItem created", { created });
-      // console.log("actor-sheet.js", "_onDropItem created type", typeof created);
-      // console.log("actor-sheet.js", "_onDropItem created.length", created.length);
-      // console.log("actor-sheet.js", "_onDropItem created.size", created.size);
-      // console.log("actor-sheet.js", "_onDropItem created OBJ", Object.values(created));
+      // console.log("actor-sheet.js", "_onDropItemCreate created", { created });
+      // console.log("actor-sheet.js", "_onDropItemCreate created type", typeof created);
+      // console.log("actor-sheet.js", "_onDropItemCreate created.length", created.length);
+      // console.log("actor-sheet.js", "_onDropItemCreate created.size", created.size);
+      // console.log("actor-sheet.js", "_onDropItemCreate created OBJ", Object.values(created));
 
       if (created) {
         // if there is only a single item, it's the object...
         if (!created.length) {
-          // console.log("actor-sheet.js", "_onDropItem created created.id", created.id);
+          // console.log("actor-sheet.js", "_onDropItemCreate created created.id", created.id);
           itemListBundle.push(created.id);
         } else {
           created.forEach((subItem) => {
-            // console.log("actor-sheet.js", "_onDropItem created subItem", subItem);
+            // console.log("actor-sheet.js", "_onDropItemCreate created subItem", subItem);
             // itemList is list of items that are "subitems" of this item.
             itemListBundle.push(subItem.id);
           });
@@ -530,12 +541,12 @@ export class OSRICActorSheet extends ActorSheet {
 
     // Handle item sorting within the same Actor
     //TODO data.actorId is not populated, fix!
-    const actor = this.actor;
-    let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
-    if (sameActor) return this._onSortItem(event, itemData);
+    // const actor = this.actor;
+    // let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
+    // if (sameActor) return this._onSortItem(event, itemData);
 
     // Create the owned item
-    return this._onDropItemCreate(itemData);
+    return super._onDropItemCreate(itemData);
   }
 
 

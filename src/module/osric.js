@@ -439,19 +439,17 @@ Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
   console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
   // {type: "Item", id: "38zdyoSjh5XAGnzA"}
 
-  const sourceItemId = item.id;
+  // const sourceItemId = item.id;
+  // const sourceItem = game.items.get(sourceItemId);
+  // console.log("osric.js", "Hook: dropActorSheetData sourceItem", sourceItem);
+  // // Class item initiatites a level up to 1 process
+  // if (sourceItem.type === 'class') {
+  //   if (actor.sheet) {
+  //     // const sourceClassItem = actor.items.get(newItem.id);
+  //     actor.sheet._updateForLevelChange(sourceItem, true, true);
+  //   }
+  // }
 
-  const sourceItem = game.items.get(sourceItemId);
-
-  console.log("osric.js", "Hook: dropActorSheetData sourceItem", sourceItem);
-
-  // Class item initiatites a level up to 1 process
-  if (sourceItem.type === 'class') {
-    if (actor.sheet) {
-      // const sourceClassItem = actor.items.get(newItem.id);
-      actor.sheet._updateForLevelChange(sourceItem, true, true);
-    }
-  }
 });
 
 

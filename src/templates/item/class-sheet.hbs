@@ -9,13 +9,38 @@
         {{> "systems/osric/templates/parts/item/item-header.hbs"}}
     </header>
 
+    {{#if item.isOwned}}
     <ul class="class-active">
         <li class="class-active">
             <div class="class-active checkbox">Active<input type="checkbox" name="data.active"
-                        title="Deactivate when ready to dual class into another class."
+                        title="Deactivate for dual class."
                         {{ checked data.active }} /></div>
         </li>
     </ul>
+
+    <br>
+    <ul class="class-advancement-header">
+        <li class="class-advancement-header">
+            <h4 align="center">Advancement</h4>
+        </li>
+        <li class="class-advancement-header flexrow">
+            <div class="class-level">Level</div>
+            <div class="class-hprolled">HP</div>
+        </li>
+    </ul>
+    <ul class="class-advancement-header">
+        {{#each item.data.data.advancement as |advance index| }}
+            <li class="class-advancement-header flexrow" data-index={{index}}>
+                <div class="class-level">{{advance.level}}</div>
+                <div class="class-hprolled">
+                    <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" />
+                </div>
+            </li>
+        {{/each}}
+    </ul>
+
+
+    {{/if}}
 
     <ul class="class-ranks-header">
         <li class="class-rank-header">
