@@ -85,6 +85,15 @@ Hooks.once('init', async function () {
   // Items.unregisterSheet("core", ActiveEffectConfig);
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
+  /**
+   * Example use if handlebars #if
+   * 
+   * {{#if (or (eq data.type "potion") (eq data.type "decoction"))}} 
+   * 
+   */
+
+
+
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('or', (a, b) => {
     return a || b;
@@ -229,38 +238,6 @@ Hooks.once('init', async function () {
 
   await preloadHandlebarsTemplates();
 });
-
-
-// Hooks.on("createActor", async (actor, createData, options) => {
-// console.log("osric.js", "createActor", "createData", { actor, createData, options });
-// if (createData.type === "character") {
-//   console.log("osric.js", "createActor", "createData:PC");
-//   mergeObject(createData,
-//     {
-//       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-//       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-//       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-//       "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-//       "token.name": createData.name                             // Set token name to actor name
-//     })
-//   // Default characters to HasVision = true and Link Data = true
-//   createData.token.vision = true;
-//   createData.token.actorLink = true;
-// } else if (createData.type === "npc") {
-//   // NPC settings
-//   console.log("osric.js", "createActor", "createData:NPC");
-//   mergeObject(createData,
-//     {
-//       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-//       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
-//       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-//       "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-//       "token.name": createData.name                                   // Set token name to actor name
-//     }, { insertValues: true })                                        // sometimes npcs dont have token.bar1, this makes sure it is created
-
-// }
-// await actor.update(createData);
-// });
 
 
 /**
@@ -452,76 +429,6 @@ Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
 
 });
 
-
-// this is no longer a thing in Foundry itself.
-// Hooks.on("createOwnedItem", (actor, newItem, options, sourceItemId) => {
-//   console.log("osric.js", "Hook: createOwnedItem", { actor, newItem, options, sourceItemId });
-
-//   const sourceItem = game.items.get(sourceItemId);
-
-//   console.log("osric.js", "Hook: createOwnedItem sourceItem", sourceItem);
-
-//   // Class item initiatites a level up to 1 process
-//   if (newItem.type === 'class') {
-//     if (actor.sheet) {
-//       const sourceClassItem = actor.items.get(newItem.id);
-//       actor.sheet._updateForLevelChange(sourceClassItem, true, true);
-//     }
-//   }
-
-// });
-
-// /* -------------------------------------------- */
-// /*  Hotbar Macros                               */
-// /* -------------------------------------------- */
-
-// /**
-//  * Create a Macro from an Item drop.
-//  * Get an existing item macro if one exists, otherwise create a new one.
-//  * @param {Object} data     The dropped data
-//  * @param {number} slot     The hotbar slot to use
-//  * @returns {Promise}
-//  */
-// async function createOSRICMacro(data, slot) {
-//   if (data.type !== "Item") return;
-//   if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
-//   const item = data.data;
-
-//   // Create the macro command
-//   const command = `game.osric.rollItemMacro("${item.name}");`;
-//   let macro = game.macros.entities.find(m => (m.name === item.name) && (m.command === command));
-//   if (!macro) {
-//     macro = await Macro.create({
-//       name: item.name,
-//       type: "script",
-//       img: item.img,
-//       command: command,
-//       flags: { "osric.itemMacro": true }
-//     });
-//   }
-//   game.user.assignHotbarMacro(macro, slot);
-//   return false;
-// }
-
-// /**
-//  * Create a Macro from an Item drop.
-//  * Get an existing item macro if one exists, otherwise create a new one.
-//  * @param {string} itemName
-//  * @return {Promise}
-//  */
-// function rollItemMacro(itemName) {
-//   console.log("osric.js", "rollItemMacro", "itemName", itemName)
-//   const speaker = ChatMessage.getSpeaker();
-//   let actor;
-//   if (speaker.token) actor = game.actors.tokens[speaker.token];
-//   if (!actor) actor = game.actors.get(speaker.actor);
-//   const item = actor ? actor.items.find(i => i.name === itemName) : null;
-//   if (!item) return ui.notifications.warn(`Your controlled Actor does not have an item named ${itemName}`);
-
-//   // Trigger the item roll
-//   return item.roll();
-// }
-
 /**
  * Do somethings when NPC token first placed.
  *  
@@ -571,12 +478,10 @@ async function _postNPCTokenCreate(token) {
   };
 
   await token.actor.update(updates);
-  console.log("_postNPCTokenCreate:createToken:DONE");
-  console.log("_postNPCTokenCreate:createToken:END 1", duplicate(token));
-  console.log("_postNPCTokenCreate:createToken:END 2", token);
+  // console.log("_postNPCTokenCreate:createToken:DONE");
+  // console.log("_postNPCTokenCreate:createToken:END 1", duplicate(token));
+  // console.log("_postNPCTokenCreate:createToken:END 2", token);
   //TODO set name with #NUMBER that is unique
 
   // }
-
-
 }
