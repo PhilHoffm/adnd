@@ -4,6 +4,7 @@
     {{log "class-sheet, item---->" item}} 
     {{log "class-sheet, data---->" data}} 
     {{log "class-sheet, this---->" this}} 
+    {{log "class-sheet, isGM---->" isGM}}   
 
     <header class="sheet-header">
         {{> "systems/osric/templates/parts/item/item-header.hbs"}}
@@ -31,15 +32,15 @@
     <ul class="class-advancement-header">
         {{#each item.data.data.advancement as |advance index| }}
             <li class="class-advancement-header flexrow" data-index={{index}}>
-                <div class="class-level">{{advance.level}}</div>
+                <div class="class-level">
+                    <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>
+                </div>
                 <div class="class-hprolled">
-                    <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" />
+                    <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
                 </div>
             </li>
         {{/each}}
     </ul>
-
-
     {{/if}}
 
     <ul class="class-ranks-header">

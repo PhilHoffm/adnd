@@ -38,6 +38,7 @@ export class OSRICItemSheet extends ItemSheet {
     const baseData = super.getData();
 
     const sheetData = {
+      isGM: game.user.isGM,
       owner: this.item.isOwner,
       editable: this.isEditable,
       item: baseData.item,

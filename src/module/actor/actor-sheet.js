@@ -114,7 +114,7 @@ export class OSRICActorSheet extends ActorSheet {
       Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
         console.log("actor-sheet.js _prepareClassData entry", entry);
         classEntry.classDetails = {
-          "level": entry.level,
+          "level": index + 1,
           "xp": classEntry.xp || 0,
           "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
         }
