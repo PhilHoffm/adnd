@@ -5,6 +5,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/character-nav.hbs",
         "systems/osric/templates/parts/actor/character-nav-alt.hbs",
         "systems/osric/templates/parts/actor/character-nav-items.hbs",
+        "systems/osric/templates/parts/actor/character-general-block.hbs",
         "systems/osric/templates/parts/actor/tabs/main-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/actions-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/description-tab.hbs",

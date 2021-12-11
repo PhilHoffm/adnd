@@ -120,8 +120,11 @@ export class OSRICActorSheet extends ActorSheet {
         }
         const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
         sheetData.data.attributes.hp.max += addHP;
-        sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+        // sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
       });
+      // if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
+      //   sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+      // }
     });
 
     sheetData.data.classname = `${className} ${levelName}`;
@@ -893,22 +896,26 @@ export class OSRICActorSheet extends ActorSheet {
       } else {
         // if 1st level and more than 1 active class, and no deactive classes,
         // we must recalculate hit points for multiclassing
-        if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
-          this._reconfigureMulticlassHealth(sourceClass, dataBundle);
-        }
+        // if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
+        //   this._reconfigureMulticlassHealth(sourceClass, dataBundle);
+        // }
         const levelIndex = advancement.level - 1;
 
         const hpFormula = currentRanks[levelIndex].hdformula;
         const roll = await new Roll(String(hpFormula), this.actor.data.data).roll({ async: true });
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
-        const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
+        // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
+        // const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
+        const addHP = roll.total;
         console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
 
         const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
         roll.toMessage({ speaker: speaker, flavor: label }, {});
 
-        dataBundle.attributes.hp.max += addHP;
-        dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+        // calculate hp on character in _prepareClassData 
+        // dataBundle.attributes.hp.max += addHP;
+        // dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+
         // update item advancement records
         advancement.hp = addHP;
       }
@@ -926,42 +933,45 @@ export class OSRICActorSheet extends ActorSheet {
     return dataBundle, advancementBundle, advancement;
   }
 
-  /**
-   * 
-   * IF multi-class character and level 1 we have to re-roll 
-   * previous classes if adding another one.
-   * 
-   * @param {*} sourceClass 
-   * @param {*} dataBundle 
-   * @returns 
-   */
-  async _reconfigureMulticlassHealth(sourceClass, dataBundle) {
-    console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { sourceClass, dataBundle });
-    const currentRanks = Object.values(sourceClass.data.data.ranks);
-    const activeClassCount = Object.values(this.actor.data.classes).length + 1; // we're adding a class, so add 1
-    // reset health to zero, multi-classing (more than 1 class, and level 1)
-    dataBundle.attributes.hp.max = 0;
-    dataBundle.attributes.hp.value = 0;
 
-    // go through previous classes and reset health rolls since we're multiclass
-    this.actor.data.classes.forEach(async (classEntry) => {
-      if (classEntry.id !== sourceClass.id) {
-        const otherClassSource = this.actor.items.get(classEntry.id);
-        let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
-        // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
-        const previousHP = thisAdvancementBundle[0].hp || 1;
-        let addHP = Math.ceil(previousHP / activeClassCount);
-        console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP, " from ", previousHP);
-        dataBundle.attributes.hp.max += addHP;
-        dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
-        // set new hp
-        thisAdvancementBundle[0].hp = addHP;
-        console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { classEntry, thisAdvancementBundle });
-        await otherClassSource.update({ "data.advancement": thisAdvancementBundle });
-      }
-    });
-    return dataBundle;
-  }
+  // as we calculate hp now in _prepareClassData we dont need this.
+
+  // /**
+  //  * 
+  //  * IF multi-class character and level 1 we have to re-roll 
+  //  * previous classes if adding another one.
+  //  * 
+  //  * @param {*} sourceClass 
+  //  * @param {*} dataBundle 
+  //  * @returns 
+  //  */
+  // async _reconfigureMulticlassHealth(sourceClass, dataBundle) {
+  //   console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { sourceClass, dataBundle });
+  //   const currentRanks = Object.values(sourceClass.data.data.ranks);
+  //   const activeClassCount = Object.values(this.actor.data.classes).length + 1; // we're adding a class, so add 1
+  //   // reset health to zero, multi-classing (more than 1 class, and level 1)
+  //   dataBundle.attributes.hp.max = 0;
+  //   dataBundle.attributes.hp.value = 0;
+
+  //   // go through previous classes and reset health rolls since we're multiclass
+  //   this.actor.data.classes.forEach(async (classEntry) => {
+  //     if (classEntry.id !== sourceClass.id) {
+  //       const otherClassSource = this.actor.items.get(classEntry.id);
+  //       let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
+  //       // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
+  //       const previousHP = thisAdvancementBundle[0].hp || 1;
+  //       let addHP = Math.ceil(previousHP / activeClassCount);
+  //       console.log("actor-sheet.js", "_reconfigureMulticlassHealth reset health for class to", addHP, " from ", previousHP);
+  //       dataBundle.attributes.hp.max += addHP;
+  //       dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+  //       // set new hp
+  //       thisAdvancementBundle[0].hp = addHP;
+  //       console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { classEntry, thisAdvancementBundle });
+  //       await otherClassSource.update({ "data.advancement": thisAdvancementBundle });
+  //     }
+  //   });
+  //   return dataBundle;
+  // }
 
   /**
    * 

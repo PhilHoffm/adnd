@@ -32,6 +32,7 @@
     <ul class="class-advancement-header">
         {{#each item.data.data.advancement as |advance index| }}
             <li class="class-advancement-header flexrow" data-index={{index}}>
+                {{!-- without having a INPUT advancement.level is lost, so we readonly it --}}
                 <div class="class-level">
                     <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>
                 </div>

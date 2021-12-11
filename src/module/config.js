@@ -110,6 +110,8 @@ OSRIC.saveTypes = {
 OSRIC.ArmorClass = "OSRIC.ArmorClass";
 OSRIC.ArmorClassShort = "OSRIC.ArmorClassShort";
 OSRIC.HitPoints = "OSRIC.HitPoints";
+OSRIC.BaseHitPoints = "OSRIC.BaseHitPoints";
+OSRIC.hpbase = "OSRIC.hpbase";
 OSRIC.HitPointsShort = "OSRIC.HitPointsShort";
 
 OSRIC.weaponTypes = {
