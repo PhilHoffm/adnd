@@ -2,9 +2,9 @@
 {{log "THIS" this}}
 {{log "ACTOR" actor}} --}}
 
-{{log "actor/memorization-block.hbs this" this}}
+{{!-- {{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
-{{log "data/memorization-block.hbs data" data}}
+{{log "data/memorization-block.hbs data" data}} --}}
 
 <ol class="spells-list">
     {{#if actor.hasArcane}}
@@ -33,7 +33,7 @@
 
                 {{#each (lookup ../actor.data.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
                     
-                    {{log "actor/memorization-block.hbs  memslot" memslot}}
+                    {{!-- {{log "actor/memorization-block.hbs  memslot" memslot}} --}}
 
                     <li class="spell-memorization-slots memorization-slot item flexrow"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
@@ -54,8 +54,7 @@
                         {{else}}
                             <div class="memorization-slot-empty">
                                 DROP SPELL OR SELECT
-                                {{!-- <select name="data.spellInfo.memorization.arcane.{{level}}.{{slotindex}}"> --}}
-                                <select class="memspell-select" id="memspellSelected">
+                                <select class="memspell-select">
                                     {{#select newSpellID}}
                                         <option value="">Empty Level {{level}} Slot</option>
                                         {{#each (lookup @root.data.spellsByLevel.arcane level) as |name id|}}
@@ -100,7 +99,6 @@
                 </li>
 
                 {{#each (lookup ../actor.data.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
-                    {{!-- {{log "===============DID IT====================" memslot}} --}}
                     <li class="spell-memorization-slots memorization-slot item flexrow"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
                         data-index="{{slotindex}}" data-type='divine'>
@@ -120,7 +118,7 @@
                         {{else}}
                             <div class="memorization-slot-empty">
                                 DROP SPELL OR SELECT
-                                <select class="memspell-select" id="memspellSelected">
+                                <select class="memspell-select">
                                     {{#select newSpellID}}
                                         <option value="">Empty Level {{level}} Slot</option>
                                         {{#each (lookup @root.data.spellsByLevel.divine level) as |name id|}}

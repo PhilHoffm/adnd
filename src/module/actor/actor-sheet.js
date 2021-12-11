@@ -402,8 +402,6 @@ export class OSRICActorSheet extends ActorSheet {
     event.preventDefault()
     console.log("actor-sheet.js _onSelectedSpell", { event });
 
-    // const selectedSpellID = event.getElementById('memspellSelected').value;
-    // const selectedSpellID = event.target.attributes["memspellSelected"].value || 0;
     const element = event.currentTarget;
     const li = element.closest("li");
     const dataset = li.dataset;
@@ -482,6 +480,8 @@ export class OSRICActorSheet extends ActorSheet {
   /**
    * 
    * Catch a dropped spell ontop of a memorization window to allow memorization
+   * 
+   * //TODO remove this? We use select method not
    * 
    * @param {*} event 
    */
