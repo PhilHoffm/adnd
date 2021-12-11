@@ -39,31 +39,31 @@
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type='arcane'>
                         {{#if memslot.id}}
-                        <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
-                                height="24" />
-                        </div>
-                        <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
-                        <div class="spell-memorization-slot-level">{{memslot.level}}</div>
-                        <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                        <div class="memorization-controls">
-                            <a class="memorization-controls memslot-remove" data-action="remove"
-                                title="Clear slot"><i class="fas fa-eraser"></i></a>
-                            <a class="memorization-controls memslot-toggle" data-action="toggle"
-                                title="Toggle slot"><i class="fas fa-recycle"></i></a>
-                        </div>
+                            <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
+                                    height="24" />
+                            </div>
+                            <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
+                            <div class="spell-memorization-slot-level">{{memslot.level}}</div>
+                            <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
+                            <div class="memorization-controls">
+                                <a class="memorization-controls memslot-remove" data-action="remove"
+                                    title="Clear slot"><i class="fas fa-eraser"></i></a>
+                                <a class="memorization-controls memslot-toggle" data-action="toggle"
+                                    title="Toggle slot"><i class="fas fa-recycle"></i></a>
+                            </div>
                         {{else}}
-                        <div class="memorization-slot-empty">
-                            DROP LEVEL {{level}} SPELL HERE TO MEMORIZE.
-                            {{!-- <select name="data.spellInfo.memorization.arcane.{{level}}.{{slotindex}}"> --}}
-                            <select class="memspell-select" id="memspellSelected">
-                                {{#select newSpellID}}
-                                    <option value="">Empty Level {{level}} Slot</option>
-                                    {{#each (lookup @root.data.spellsByLevel.arcane level) as |name id|}}
-                                        <option value="{{id}}">{{name}}</option>
-                                    {{/each}}
-                                {{/select}}
-                            </select>
-                        </div>                            
+                            <div class="memorization-slot-empty">
+                                DROP SPELL OR SELECT
+                                {{!-- <select name="data.spellInfo.memorization.arcane.{{level}}.{{slotindex}}"> --}}
+                                <select class="memspell-select" id="memspellSelected">
+                                    {{#select newSpellID}}
+                                        <option value="">Empty Level {{level}} Slot</option>
+                                        {{#each (lookup @root.data.spellsByLevel.arcane level) as |name id|}}
+                                            <option value="{{id}}">{{name}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>
+                            </div>                            
                         {{/if}}
                     </li>
                 {{/each}}
@@ -91,22 +91,6 @@
                     </li>
                 </ul>
 
-                {{!-- {{log "../actor.memorizations.divine" (lookup ../actor.memorizations.divine level) }} --}}
-                {{#if (eq (lookup ../actor.data.memorizations.divine level) 1) }}
-                    <li data-level="{{level}}" data-index="0" data-type='divine'>
-                        <div class="memorization-slot-empty">
-                            Drop spell HERE to memorize a level {{level}} spell.
-                        </div>
-                    </li>
-                {{/if}}
-                {{#if (eq (lookup ../actor.data.memorizations.divine level) 2) }}
-                    <li data-level="{{level}}" data-type='divine'>
-                        <div class="memorization-slot-toofull">
-                            TO MANY LEVEL {{level}} SPELLS MEMORIZED
-                        </div>
-                    </li>
-                {{/if}}
-
                 <li class="spell-memorization-header flexrow">
                     <div></div>
                     <div>Name</div>
@@ -115,28 +99,40 @@
                     <div></div>
                 </li>
 
-                {{!-- {{log "DID actor.data.spellInfo.memorization.divine" ../actor.data.spellInfo.memorization.divine}} --}}
-                {{#if (lookup ../actor.data.data.spellInfo.memorization.divine level)}}
-                    {{#each (lookup ../actor.data.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
-                        {{!-- {{log "===============DID IT====================" memslot}} --}}
-                        <li class="spell-memorization-slots memorization-slot item flexrow"
-                            data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
-                            data-index="{{slotindex}}" data-type='divine'>
-                            <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
-                                    height="24" />
-                            </div>
-                            <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
-                            <div class="spell-memorization-slot-level">{{memslot.level}}</div>
-                            <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                            <div class="memorization-controls">
-                                <a class="memorization-controls memslot-remove" data-action="remove"
-                                    title="Clear slot"><i class="fas fa-eraser"></i></a>
-                                <a class="memorization-controls memslot-toggle" data-action="toggle"
-                                    title="Toggle slot"><i class="fas fa-recycle"></i></a>
-                            </div>
-                        </li>
-                    {{/each}}
-                {{/if}}
+                {{#each (lookup ../actor.data.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
+                    {{!-- {{log "===============DID IT====================" memslot}} --}}
+                    <li class="spell-memorization-slots memorization-slot item flexrow"
+                        data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
+                        data-index="{{slotindex}}" data-type='divine'>
+                        {{#if memslot.id}}
+                        <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
+                                height="24" />
+                        </div>
+                        <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
+                        <div class="spell-memorization-slot-level">{{memslot.level}}</div>
+                        <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
+                        <div class="memorization-controls">
+                            <a class="memorization-controls memslot-remove" data-action="remove"
+                                title="Clear slot"><i class="fas fa-eraser"></i></a>
+                            <a class="memorization-controls memslot-toggle" data-action="toggle"
+                                title="Toggle slot"><i class="fas fa-recycle"></i></a>
+                        </div>
+                        {{else}}
+                            <div class="memorization-slot-empty">
+                                DROP SPELL OR SELECT
+                                <select class="memspell-select" id="memspellSelected">
+                                    {{#select newSpellID}}
+                                        <option value="">Empty Level {{level}} Slot</option>
+                                        {{#each (lookup @root.data.spellsByLevel.divine level) as |name id|}}
+                                            <option value="{{id}}">{{name}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>
+                            </div>                            
+                        {{/if}}
+
+                    </li>
+                {{/each}}
 
             {{/if}}
         {{/each}}
