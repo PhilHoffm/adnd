@@ -49,6 +49,7 @@ export class OSRICActorSheet extends ActorSheet {
     // const sheetData = super.getData();
 
     const sheetData = {
+      isGM: game.user.isGM,
       actor: this.object,
       data: baseData.actor.data.data,
       items: baseData.items,
