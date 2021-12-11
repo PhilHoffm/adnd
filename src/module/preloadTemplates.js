@@ -9,7 +9,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/tabs/main-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/actions-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/description-tab.hbs",
-        "systems/osric/templates/parts/actor/ability-block.hbs",
+        "systems/osric/templates/parts/actor/abilityScore-block.hbs",
         "systems/osric/templates/parts/actor/save-block.hbs",
         "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block.hbs",

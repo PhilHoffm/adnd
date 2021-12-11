@@ -1,0 +1,45 @@
+<section>
+    <div class="row-stripe-soft">
+        <table>
+            <caption>{{ localize "OSRIC.abilities" }}</caption>
+            {{#each data.abilities as |ability key|}}
+            <tr>
+                <th>
+                    <div class="resource-label-ability">
+                        <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check"
+                            data-roll="d20" data-target="{{ability.value}}"
+                            data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                    </div>
+                </th>
+                <td>
+                    <div class="resource-numberfield">
+                        <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}"
+                            data-dtype="Number" />
+                    </div>
+                </td>
+                <td style="font-size:0.98em;padding: 0px;">
+                    <table>
+                        <tr>
+                            {{#each ability.fields as | field fkey|}}
+                            <th>
+                                <label data-value={{field.value}}>{{localize
+                                    field.label}}</label>
+                            </th>
+                            {{/each}}
+                        </tr>
+                        <tr>
+                            {{#each ability.fields as | field fkey|}}
+                            <td style="font-size:1.3em;text-align: center;">
+                                <label data-value="{{field.value}}"
+                                    data-label="{{localize field.label}}">{{field.value}}</label>
+                            </td>
+                            {{/each}}
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            {{/each}}
+        </table>
+    </div>
+
+</section>
