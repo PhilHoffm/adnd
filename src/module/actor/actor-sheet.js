@@ -92,28 +92,16 @@ export class OSRICActorSheet extends ActorSheet {
     // prep dynamic data for class details
     this._prepareClassData(sheetData);
 
-    // create drop down object for spell memorization for spells in inventory
-    sheetData.data.spellsByLevel = {};
-    sheetData.actor.data.spells.forEach(spell => {
-      console.log("actor-sheet.js getData() spell-->", spell);
-      const spellType = spell.data.data.type.toLowerCase();
-      if (spellType) {
-        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
-
-        if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
-
-        sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
-      }
-    });
-
-
+    // build object for dropdown list in mem-slot/actions
+    this._prepareSpellsByLevel(sheetData);
 
     return sheetData;
   }
 
   /**
-   * Set dynamic data for level/xp/xpneeded for display
-   * Also calculate hp from class(s)
+   * 1# Set dynamic data for level/xp/xpneeded for display
+   * 
+   * 2# Calculate max hp from class(s)
    * 
    * @param {*} data 
    */
@@ -210,6 +198,30 @@ export class OSRICActorSheet extends ActorSheet {
     data.actor.hasArcane = hasArcane;
     data.actor.hasDivine = hasDivine;
   }
+
+  /**
+   * create drop down object for spell memorization for spells in inventory
+   * 
+   * spellsByLevel[arcane|divine][level][spellId] = spellName
+   * 
+   * @param {*} sheetData 
+   */
+  _prepareSpellsByLevel(sheetData) {
+    sheetData.data.spellsByLevel = {};
+    sheetData.actor.data.spells.forEach(spell => {
+      console.log("actor-sheet.js _prepareSpellsToMem spell-->", spell);
+      const spellType = spell.data.data.type.toLowerCase();
+      //TODO check if the spell is "known" ?
+      if (spellType) {
+        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
+
+        if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
+
+        sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+      }
+    });
+  }
+
   // TODO implement this...
   /**
    * Used for added edit/delete context menu to items
@@ -422,7 +434,7 @@ export class OSRICActorSheet extends ActorSheet {
     let memSlots = duplicate(actor.data.data.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
-    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
+    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
 
     await this.actor.update({ "data.spellInfo.memorization": memSlots })
   }

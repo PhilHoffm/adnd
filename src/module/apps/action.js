@@ -97,7 +97,7 @@ export async function onManage_action(object, index, actionToPerform = 'create',
                 action.img = OSRIC.icons.general.combat.cast;
 
                 action.index = actionBundle.length;
-                action.name = actionGroup ? actionGroup : 'New';
+                action.name = actionGroup ? actionGroup : object.name;
                 actionBundle.push(action);
                 break;
 
