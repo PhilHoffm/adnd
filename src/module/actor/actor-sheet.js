@@ -159,19 +159,31 @@ export class OSRICActorSheet extends ActorSheet {
         if (type === 'arcane' && slotCount > 0) hasArcane = true;
         if (type === 'divine' && slotCount > 0) hasDivine = true;
 
-        const memCount = data.actor.data.data.spellInfo.memorization[type][index]?.length || 0;
-        memorizations[type][index] = {};
-        if (memCount < slotCount) {
-          memorizations[type][index] = 1 //.notEnough = true;
-        } else if (memCount > slotCount) {
-          memorizations[type][index] = 2 //.tooFull = true;
-        } else if (slotCount === 0 && memCount === 0) {
-          memorizations[type][index] = 0 // .empty = true;
-        } else if (memCount === slotCount) {
-          memorizations[type][index] = 3 //.full = true;
+        // console.log("actor-sheet.js _prepareMemorizationSlotData", { slotCount, index });
+        // console.log("actor-sheet.js _prepareMemorizationSlotData", data.data.spellInfo.memorization);
+
+        // populate preSlots that don't exist so we have blanks to fill in character sheet
+        let prepSlots = data.data.spellInfo.memorization[type][index]?.length || 0;
+        if (!data.data.spellInfo.memorization[type][index]) {
+          data.data.spellInfo.memorization[type][index] = {};
         }
+        if (prepSlots < slotCount) {
+          for (let i = prepSlots; i < slotCount; i++) {
+            data.data.spellInfo.memorization[type][index][i] = {
+              name: null,
+              level: index,
+            }
+          }
+        } else if (prepSlots > slotCount) {
+          for (let i = prepSlots; i > slotCount; i--) {
+            data.data.spellInfo.memorization[type][index].pop();
+          }
+        }
+
       });
     });
+
+    // data.actor.data.data.spellInfo.memorization;
 
     data.actor.data.memorizations = memorizations;
     data.actor.hasArcane = hasArcane;
@@ -391,7 +403,11 @@ export class OSRICActorSheet extends ActorSheet {
         //   break;
 
         case "remove":
-          memSlots[type][level].splice(index, 1);
+          memSlots[type][level][index] = {
+            name: null,
+            img: null,
+            level: level
+          };
           break;
 
         case "toggle":
@@ -446,7 +462,7 @@ export class OSRICActorSheet extends ActorSheet {
       let memSlots = duplicate(actor.data.data.spellInfo.memorization);
       console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
-      memSlots[type][level].push(({ name: item.name, level: level, img: item.img, cast: false, id: item._id }));
+      memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
       console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else if (item) {
