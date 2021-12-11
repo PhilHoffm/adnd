@@ -77,6 +77,8 @@ export class OSRICActor extends Actor {
       this._prepareCharacterItems(actorData);
     }
 
+    //-- build selection lists for 
+
     // setup Armor values based on worn/etc
     this._prepareArmorClass(actorData);
   }

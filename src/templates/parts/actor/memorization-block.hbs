@@ -36,7 +36,7 @@
                     {{log "actor/memorization-block.hbs  memslot" memslot}}
 
                     <li class="spell-memorization-slots memorization-slot item flexrow"
-                        data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
+                        data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type='arcane'>
                         {{#if memslot.id}}
                         <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
@@ -54,6 +54,15 @@
                         {{else}}
                         <div class="memorization-slot-empty">
                             DROP LEVEL {{level}} SPELL HERE TO MEMORIZE.
+                            {{!-- <select name="data.spellInfo.memorization.arcane.{{level}}.{{slotindex}}"> --}}
+                            <select class="memspell-select" id="memspellSelected">
+                                {{#select newSpellID}}
+                                    <option value="">Empty Level {{level}} Slot</option>
+                                    {{#each (lookup @root.data.spellsByLevel.arcane level) as |name id|}}
+                                        <option value="{{id}}">{{name}}</option>
+                                    {{/each}}
+                                {{/select}}
+                            </select>
                         </div>                            
                         {{/if}}
                     </li>

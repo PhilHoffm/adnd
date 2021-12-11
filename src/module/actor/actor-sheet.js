@@ -92,6 +92,22 @@ export class OSRICActorSheet extends ActorSheet {
     // prep dynamic data for class details
     this._prepareClassData(sheetData);
 
+    // create drop down object for spell memorization for spells in inventory
+    sheetData.data.spellsByLevel = {};
+    sheetData.actor.data.spells.forEach(spell => {
+      console.log("actor-sheet.js getData() spell-->", spell);
+      const spellType = spell.data.data.type.toLowerCase();
+      if (spellType) {
+        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
+
+        if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
+
+        sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+      }
+    });
+
+
+
     return sheetData;
   }
 
@@ -159,14 +175,18 @@ export class OSRICActorSheet extends ActorSheet {
         if (type === 'arcane' && slotCount > 0) hasArcane = true;
         if (type === 'divine' && slotCount > 0) hasDivine = true;
 
-        // console.log("actor-sheet.js _prepareMemorizationSlotData", { slotCount, index });
-        // console.log("actor-sheet.js _prepareMemorizationSlotData", data.data.spellInfo.memorization);
 
+        // memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
         // populate preSlots that don't exist so we have blanks to fill in character sheet
-        let prepSlots = data.data.spellInfo.memorization[type][index]?.length || 0;
-        if (!data.data.spellInfo.memorization[type][index]) {
+
+        console.log("actor-sheet.js _prepareMemorizationSlotData", { slotCount, index });
+        console.log("actor-sheet.js _prepareMemorizationSlotData", data.data.spellInfo.memorization);
+
+        if (slotCount < 1 || !data.data.spellInfo.memorization[type][index]) {
           data.data.spellInfo.memorization[type][index] = {};
         }
+        let prepSlots = Object.values(data.data.spellInfo.memorization[type][index]).length || 0;
+        console.log("actor-sheet.js _prepareMemorizationSlotData", { prepSlots });
         if (prepSlots < slotCount) {
           for (let i = prepSlots; i < slotCount; i++) {
             data.data.spellInfo.memorization[type][index][i] = {
@@ -175,8 +195,9 @@ export class OSRICActorSheet extends ActorSheet {
             }
           }
         } else if (prepSlots > slotCount) {
+          console.log("actor-sheet.js _prepareMemorizationSlotData REMOVING slots");
           for (let i = prepSlots; i > slotCount; i--) {
-            data.data.spellInfo.memorization[type][index].pop();
+            delete data.data.spellInfo.memorization[type][index][Object.keys(data.data.spellInfo.memorization[type][index])[Object.keys(data.data.spellInfo.memorization[type][index]).length - 1]]
           }
         }
 
@@ -302,6 +323,8 @@ export class OSRICActorSheet extends ActorSheet {
       // memorization controls
       html.find('.memorization-controls').click(this.memorizationControl.bind(this));
       html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
+      html.find('.memspell-select').change(this._onSelectedSpell.bind(this));
+
 
       // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
@@ -369,6 +392,42 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+
+  /**
+     * Event triggered when a memorization spell slot drop down is selected
+     * 
+     * @param {*} event 
+     */
+  async _onSelectedSpell(event) {
+    event.preventDefault()
+    console.log("actor-sheet.js _onSelectedSpell", { event });
+
+    // const selectedSpellID = event.getElementById('memspellSelected').value;
+    // const selectedSpellID = event.target.attributes["memspellSelected"].value || 0;
+    const element = event.currentTarget;
+    const li = element.closest("li");
+    const dataset = li.dataset;
+    const actor = this.actor;
+    const spellId = element.value;
+    // console.log("actor-sheet.js", "_onSelectedSpell", { event, element, dataset, spellId });
+
+    const type = dataset.type;
+    const level = dataset.level;
+    const index = dataset.index; // use this to replace existing spell
+    // console.log("actor-sheet.js", "_onSelectedSpell", { type, level, index });
+
+    // get item id (spell) as item
+    const item = this.actor.getEmbeddedDocument("Item", spellId);
+
+    // console.log("actor-sheet.js _onSelectedSpell", { item });
+
+    let memSlots = duplicate(actor.data.data.spellInfo.memorization);
+    if (!memSlots[type][level]) memSlots[type][level] = new Array();
+
+    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
+
+    await this.actor.update({ "data.spellInfo.memorization": memSlots })
+  }
   /**
    * 
    * Remove, reset events for memorization slots
@@ -406,6 +465,8 @@ export class OSRICActorSheet extends ActorSheet {
           memSlots[type][level][index] = {
             name: null,
             img: null,
+            id: null,
+            case: null,
             level: level
           };
           break;
@@ -723,7 +784,6 @@ export class OSRICActorSheet extends ActorSheet {
       $(value).toggleClass('hidden');
     });
   }
-
 
 
   /**
