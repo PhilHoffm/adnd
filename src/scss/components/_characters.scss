@@ -7,3 +7,16 @@
   min-width: 550px;
   min-height: 610px;
 }
+
+.memorization-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(253, 253, 253, 0.692);
+  border: 1px solid;
+  border-radius: 5px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-right: 2px;
+  margin-left: 2px;
+}
