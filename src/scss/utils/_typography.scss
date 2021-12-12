@@ -3,12 +3,12 @@
 // $font-secondary: 'Friz Quadrata', sans-serif;
 
 // @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Domine:wght@500&family=Libre+Franklin:wght@400;500&display=swap');
-Libre+Franklin
-$font-primary: 'Domine', serif;
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin&display=swap');
+
+$font-primary: 'Libre Franklin', sans-serif;
 $font-secondary: 'Libre Franklin', sans-serif;
 
 html *
 {
-   font-size: 1em;
+   // font-size: 0.99em;
 }
