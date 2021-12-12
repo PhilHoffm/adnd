@@ -2,9 +2,9 @@
 {{log "THIS" this}}
 {{log "ACTOR" actor}} --}}
 
-{{!-- {{log "actor/memorization-block.hbs this" this}}
+{{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
-{{log "data/memorization-block.hbs data" data}} --}}
+{{log "data/memorization-block.hbs data" data}}
 
 <ol class="spells-list">
     {{#if actor.hasArcane}}
@@ -17,11 +17,11 @@
         {{#each actor.data.data.spellInfo.arcane.value as | slotCount level|}}
             {{!-- If the slot count is > 0 then we proceed --}}
             {{#if slotCount}}
-                <ul class="spells-header">
+                {{!-- <ul class="spells-header">
                     <li class="spell-header">
                         <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
                     </li>
-                </ul>
+                </ul> --}}
 
                 <li class="spell-memorization-header flexrow">
                     <div></div>
@@ -84,11 +84,11 @@
         {{#each actor.data.data.spellInfo.divine.value as | slotCount level|}}
             {{!-- If the slot count is > 0 then we proceed --}}
             {{#if slotCount}}
-                <ul class="spells-header">
+                {{!-- <ul class="spells-header">
                     <li class="spell-header">
                         <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
                     </li>
-                </ul>
+                </ul> --}}
 
                 <li class="spell-memorization-header flexrow">
                     <div></div>
