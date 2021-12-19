@@ -5,6 +5,7 @@
 {{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
 {{log "data/memorization-block.hbs data" data}}
+{{log "data/memorization-block.hbs CONFIG" CONFIG}}
 
 <ol class="spells-list">
     {{#if actor.hasArcane}}
@@ -14,28 +15,20 @@
             </li>
         </ul>
 
+        <li class="spell-memorization-header flexrow">
+            <div></div>
+            <div>Name</div>
+            <div>Level</div>
+            <div>Status</div>
+            <div></div>
+        </li>
+
         {{#each actor.data.data.spellInfo.arcane.value as | slotCount level|}}
             {{!-- If the slot count is > 0 then we proceed --}}
             {{#if slotCount}}
-                {{!-- <ul class="spells-header">
-                    <li class="spell-header">
-                        <h4 align="center">Level {{level}} has {{slotCount}} memorization slots.</h4>
-                    </li>
-                </ul> --}}
-
-                <li class="spell-memorization-header flexrow">
-                    <div></div>
-                    <div>Name</div>
-                    <div>Level</div>
-                    <div>Status</div>
-                    <div></div>
-                </li>
-
                 {{#each (lookup ../actor.data.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
-                    
                     {{!-- {{log "actor/memorization-block.hbs  memslot" memslot}} --}}
-
-                    <li class="spell-memorization-slots memorization-slot item flexrow"
+                    <li class="spell-memorization-slots memorization-slot item flexrow {{#if memslot.cast}}memorization-used{{/if}}"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type='arcane'>
                         {{#if memslot.id}}
@@ -47,13 +40,13 @@
                             <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                             <div class="memorization-controls">
                                 <a class="memorization-controls memslot-remove" data-action="remove"
-                                    title="Clear slot"><i class="fas fa-eraser"></i></a>
+                                    title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
                                 <a class="memorization-controls memslot-toggle" data-action="toggle"
-                                    title="Toggle slot"><i class="fas fa-recycle"></i></a>
+                                    title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
                             </div>
                         {{else}}
                             <div class="memorization-slot-empty">
-                                DROP SPELL OR SELECT
+                                {{!-- DROP SPELL OR SELECT --}}
                                 <select class="memspell-select">
                                     {{#select newSpellID}}
                                         <option value="">Empty Level {{level}} Slot</option>
@@ -117,7 +110,7 @@
                         </div>
                         {{else}}
                             <div class="memorization-slot-empty">
-                                DROP SPELL OR SELECT
+                                {{!-- DROP SPELL OR SELECT --}}
                                 <select class="memspell-select">
                                     {{#select newSpellID}}
                                         <option value="">Empty Level {{level}} Slot</option>
@@ -136,7 +129,7 @@
         {{/each}}
     {{/if}}
 
-    <hr>
+    {{!-- <hr>
     <ul class="spells-header">
         <li class="spell-header">
             <h4 align="center">Spells in Books</h4>
@@ -154,5 +147,5 @@
                 </div>
             </li>
         </div>
-    {{/each}}
+    {{/each}} --}}
 </ol>

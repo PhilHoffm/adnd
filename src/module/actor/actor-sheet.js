@@ -478,7 +478,7 @@ export class OSRICActorSheet extends ActorSheet {
             name: null,
             img: null,
             id: null,
-            case: null,
+            cast: false,
             level: level
           };
           break;

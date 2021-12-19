@@ -188,6 +188,9 @@
         "origin": "Origin",
         "race": "Race",
         "thaco": "THACO",
+        "memorize": "Memorize",
+        "resetusage": "Toggle spell slot used/unused",
+        "clearslot": "Remove spell from memorization/prayer slot",
 
         "weapon":"Weapon",
         "weapons":"Weapons",
