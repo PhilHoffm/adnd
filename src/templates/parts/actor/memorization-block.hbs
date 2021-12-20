@@ -46,7 +46,7 @@
                                 {{!-- DROP SPELL OR SELECT --}}
                                 <select class="memspell-select">
                                     {{#select newSpellID}}
-                                        <option value="">Empty Level {{level}} Slot</option>
+                                        <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
                                         {{#each (lookup slotData.spellItemsByLevel level) as |name id|}}
                                             <option value="{{id}}">{{name}}</option>
                                         {{/each}}

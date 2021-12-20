@@ -19,6 +19,7 @@
         "select": "Select",
         "choose": "Choose",
         "noinventory": "No inventory found",
+        "empty": "Empty",
 
         "type":"Type",
 
