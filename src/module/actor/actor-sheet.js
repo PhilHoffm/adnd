@@ -87,13 +87,14 @@ export class OSRICActorSheet extends ActorSheet {
 
     // this.actor._prepareSpellSlots();
 
+    // build object for dropdown list in mem-slot/actions
+    this._prepareSpellsByLevel(sheetData);
+
     this._prepareMemorizationSlotData(sheetData);
 
     // prep dynamic data for class details
     this._prepareClassData(sheetData);
 
-    // build object for dropdown list in mem-slot/actions
-    this._prepareSpellsByLevel(sheetData);
 
     return sheetData;
   }
@@ -150,13 +151,7 @@ export class OSRICActorSheet extends ActorSheet {
   _prepareMemorizationSlotData(data) {
     console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
 
-    // data.actor.memorizations = {};
-
-    let memorizations = {};
-
-    memorizations.arcane = new Array();
-    memorizations.divine = new Array();
-
+    data.data.memorizations = {};
     let hasSpellSlots = false;
     for (const spellType in data.actor.data.data.spellInfo.slots) {
       // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
@@ -185,11 +180,17 @@ export class OSRICActorSheet extends ActorSheet {
         }
 
       });
+
+      data.data.memorizations[spellType] = {
+        'memslots': data.data.spellInfo.memorization[spellType],
+        'spellslots': data.actor.data.data.spellInfo.slots[spellType],
+        'spellItemsByLevel': data.data.spellsByLevel[spellType]
+      }
+
     }
 
     // data.actor.data.data.spellInfo.memorization;
 
-    data.actor.data.memorizations = memorizations;
     data.actor.hasSpellSlots = hasSpellSlots;
   }
 

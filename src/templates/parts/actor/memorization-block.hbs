@@ -6,32 +6,28 @@
 {{log "actor/memorization-block.hbs actor" actor}}
 {{log "data/memorization-block.hbs data" data}}
 {{log "data/memorization-block.hbs config" config}}
-{{log "data/memorization-block.hbs isPC" isPC}}
 
 <ol class="spells-list">
-    {{#if actor.hasSpellSlots}}
-        {{#each data.spellInfo.slots as |slotValue spellType| }}
-            <ul class="spells-header">
-                <li class="spell-header">
-                    <h4 align="center">{{localize (concat "OSRIC.spellTypes." spellType)}}</h4>
-                </li>
-            </ul>
-
-            <li class="spell-memorization-header flexrow">
-                <div></div>
-                <div>Name</div>
-                <div>Level</div>
-                <div>Status</div>
-                <div></div>
+    {{#each data.memorizations as |slotData spellType|}}
+        <ul class="spells-header">
+            <li class="spell-header">
+                <h4 align="center">{{localize (concat "OSRIC.spellTypes." spellType)}}</h4>
             </li>
+        </ul>
 
-            {{#each slotValue.value as |slotCount level| }}
-                {{!-- If the slot count is > 0 then we proceed --}}
-                {{#if slotCount}}
-                {{#each (lookup (lookup ../../data.spellInfo.memorization spellType) level) as | memslot slotindex|}}
+        <li class="spell-memorization-header flexrow">
+            <div></div>
+            <div>Name</div>
+            <div>Level</div>
+            <div>Status</div>
+            <div></div>
+        </li>    
+        {{#each slotData.spellslots.value as |slotCount level| }}
+            {{#if slotCount}}
+                {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                     <li class="spell-memorization-slots memorization-slot item flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
-                        data-index="{{slotindex}}" data-type='arcane'>
+                        data-index="{{slotindex}}" data-type="{{spellType}}">
                         {{#if memslot.id}}
                             <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
                                     height="24" />
@@ -51,19 +47,16 @@
                                 <select class="memspell-select">
                                     {{#select newSpellID}}
                                         <option value="">Empty Level {{level}} Slot</option>
-                                        {{#each (lookup @root.data.spellsByLevel.arcane level) as |name id|}}
+                                        {{#each (lookup slotData.spellItemsByLevel level) as |name id|}}
                                             <option value="{{id}}">{{name}}</option>
                                         {{/each}}
                                     {{/select}}
                                 </select>
                             </div>                            
                         {{/if}}
-                    </li>                    
+                    </li>             
                 {{/each}}
-                {{/if}}
-            {{/each}}
+            {{/if}}
         {{/each}}
-
-    {{/if}}
-
+    {{/each}}
 </ol>
