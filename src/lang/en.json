@@ -199,6 +199,12 @@
             "ranged":"Ranged",
             "thrown":"Thrown"
         },
+        
+        "spellTypes" : {
+            "arcane":"Arcane",
+            "divine":"Divine"
+        },
+        
         "save":"Save",
         "saves":"Saves",
         "saveTypes": {

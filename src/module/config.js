@@ -114,6 +114,11 @@ OSRIC.BaseHitPoints = "OSRIC.BaseHitPoints";
 OSRIC.hpbase = "OSRIC.hpbase";
 OSRIC.HitPointsShort = "OSRIC.HitPointsShort";
 
+OSRIC.spellTypes = {
+    "arcane": "OSRIC.spellTypes.arcane",
+    "divine": "OSRIC.spellTypes.divine"
+}
+
 OSRIC.weaponTypes = {
     "melee": "OSRIC.weaponTypes.melee",
     "ranged": "OSRIC.weaponTypes.ranged",

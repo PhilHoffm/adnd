@@ -91,7 +91,7 @@
         <li class="class-rank-header flexrow">
             <div class="class-casterlevel">Arcane Level</div>
             <div class="class-null"></div>
-            {{#each data.spellInfo.arcane.value as |lvl index| }}
+            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
                 <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </li>
@@ -103,9 +103,9 @@
                     value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
             </div>
             <div></div>
-            {{#each data.spellInfo.arcane.value as |lvl index| }}
+            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
                 <div class="class-spell-levelX">
-                    <input class="spell_slots" name="data.spellInfo.arcane.value.{{index}}" type="text" value="{{lvl}}"
+                    <input class="spell_slots" name="data.spellInfo.slots.arcane.value.{{index}}" type="text" value="{{lvl}}"
                         data-dtype="Number" />
                 </div>
             {{/each}}
@@ -123,7 +123,7 @@
         <li class="class-rank-header flexrow">
             <div class="class-casterlevel">Divine Level</div>
             <div class="class-null"></div>
-            {{#each data.spellInfo.divine.value as |lvl index| }}
+            {{#each data.spellInfo.slots.divine.value as |lvl index| }}
                 <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </li>
@@ -135,9 +135,9 @@
                     value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
             </div>
             <div></div>
-            {{#each data.spellInfo.divine.value as |lvl index| }}
+            {{#each data.spellInfo.slots.divine.value as |lvl index| }}
                 <div class="class-spell-levelX">
-                    <input class="spell_slots" name="data.spellInfo.divine.value.{{index}}" type="text" value="{{lvl}}"
+                    <input class="spell_slots" name="data.spellInfo.slots.divine.value.{{index}}" type="text" value="{{lvl}}"
                         data-dtype="Number" />
                 </div>
             {{/each}}

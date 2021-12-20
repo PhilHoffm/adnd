@@ -5,29 +5,30 @@
 {{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
 {{log "data/memorization-block.hbs data" data}}
-{{log "data/memorization-block.hbs CONFIG" CONFIG}}
+{{log "data/memorization-block.hbs config" config}}
+{{log "data/memorization-block.hbs isPC" isPC}}
 
 <ol class="spells-list">
-    {{#if actor.hasArcane}}
-        <ul class="spells-header">
-            <li class="spell-header">
-                <h4 align="center">Arcane Memorization</h4>
+    {{#if actor.hasSpellSlots}}
+        {{#each data.spellInfo.slots as |slotValue spellType| }}
+            <ul class="spells-header">
+                <li class="spell-header">
+                    <h4 align="center">{{localize (concat "OSRIC.spellTypes." spellType)}}</h4>
+                </li>
+            </ul>
+
+            <li class="spell-memorization-header flexrow">
+                <div></div>
+                <div>Name</div>
+                <div>Level</div>
+                <div>Status</div>
+                <div></div>
             </li>
-        </ul>
 
-        <li class="spell-memorization-header flexrow">
-            <div></div>
-            <div>Name</div>
-            <div>Level</div>
-            <div>Status</div>
-            <div></div>
-        </li>
-
-        {{#each actor.data.data.spellInfo.arcane.value as | slotCount level|}}
-            {{!-- If the slot count is > 0 then we proceed --}}
-            {{#if slotCount}}
-                {{#each (lookup ../actor.data.data.spellInfo.memorization.arcane level) as | memslot slotindex|}}
-                    {{!-- {{log "actor/memorization-block.hbs  memslot" memslot}} --}}
+            {{#each slotValue.value as |slotCount level| }}
+                {{!-- If the slot count is > 0 then we proceed --}}
+                {{#if slotCount}}
+                {{#each (lookup (lookup ../../data.spellInfo.memorization spellType) level) as | memslot slotindex|}}
                     <li class="spell-memorization-slots memorization-slot item flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type='arcane'>
@@ -57,89 +58,12 @@
                                 </select>
                             </div>                            
                         {{/if}}
-                    </li>
+                    </li>                    
                 {{/each}}
-
-            {{/if}}
+                {{/if}}
+            {{/each}}
         {{/each}}
+
     {{/if}}
 
-    {{#if actor.hasDivine}}
-
-        {{!-- Divine memorizations --}}
-        <br>
-        <ul class="spells-header">
-            <li class="spell-header">
-                <h4 align="center">Divine Memorization</h4>
-            </li>
-        </ul>
-
-        <li class="spell-memorization-header flexrow">
-            <div></div>
-            <div>Name</div>
-            <div>Level</div>
-            <div>Status</div>
-            <div></div>
-        </li>
-
-        {{#each actor.data.data.spellInfo.divine.value as | slotCount level|}}
-            {{!-- If the slot count is > 0 then we proceed --}}
-            {{#if slotCount}}
-                {{#each (lookup ../actor.data.data.spellInfo.memorization.divine level) as | memslot slotindex|}}
-                    <li class="spell-memorization-slots memorization-slot item flexrow{{#if memslot.cast}} memorization-used{{/if}}"
-                        data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{memslot.level}}"
-                        data-index="{{slotindex}}" data-type='divine'>
-                        {{#if memslot.id}}
-                        <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
-                                height="24" />
-                        </div>
-                        <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
-                        <div class="spell-memorization-slot-level">{{memslot.level}}</div>
-                        <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                        <div class="memorization-controls">
-                            <a class="memorization-controls memslot-remove" data-action="remove"
-                                title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                            <a class="memorization-controls memslot-toggle" data-action="toggle"
-                                title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
-                        </div>
-                        {{else}}
-                            <div class="memorization-slot-empty">
-                                {{!-- DROP SPELL OR SELECT --}}
-                                <select class="memspell-select">
-                                    {{#select newSpellID}}
-                                        <option value="">Empty Level {{level}} Slot</option>
-                                        {{#each (lookup @root.data.spellsByLevel.divine level) as |name id|}}
-                                            <option value="{{id}}">{{name}}</option>
-                                        {{/each}}
-                                    {{/select}}
-                                </select>
-                            </div>                            
-                        {{/if}}
-
-                    </li>
-                {{/each}}
-
-            {{/if}}
-        {{/each}}
-    {{/if}}
-
-    {{!-- <hr>
-    <ul class="spells-header">
-        <li class="spell-header">
-            <h4 align="center">Spells in Books</h4>
-        </li>
-    </ul>
-    {{#each actor.data.spells as |item id|}}
-        <div class="item item-spell reveal-hidden" data-id="{{item.id}}">
-            <li class="item spell flexrow" data-type="Item" data-id="{{item.id}}">
-                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-                </div>
-                <h4 class="item-name" data-id="{{item.id}}">{{item.name}}</h4>
-                <div class=" item-controls">
-                    <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                    <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
-                </div>
-            </li>
-        </div>
-    {{/each}} --}}
 </ol>

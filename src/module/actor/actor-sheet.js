@@ -157,48 +157,40 @@ export class OSRICActorSheet extends ActorSheet {
     memorizations.arcane = new Array();
     memorizations.divine = new Array();
 
-    let hasDivine = false;
-    let hasArcane = false;
-    const types = ["arcane", "divine"];
-    types.forEach((type) => {
-      Object.values(data.actor.data.data.spellInfo[type].value).forEach((slotCount, index) => {
-        if (type === 'arcane' && slotCount > 0) hasArcane = true;
-        if (type === 'divine' && slotCount > 0) hasDivine = true;
+    let hasSpellSlots = false;
+    for (const spellType in data.actor.data.data.spellInfo.slots) {
+      // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
+      Object.values(data.actor.data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
+        if (slotCount > 0) hasSpellSlots = true;
 
+        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
+        // populate prepSlots that don't exist so we have blanks to fill in character sheet
 
-        // memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
-        // populate preSlots that don't exist so we have blanks to fill in character sheet
-
-        console.log("actor-sheet.js _prepareMemorizationSlotData", { slotCount, index });
-        console.log("actor-sheet.js _prepareMemorizationSlotData", data.data.spellInfo.memorization);
-
-        if (slotCount < 1 || !data.data.spellInfo.memorization[type][index]) {
-          data.data.spellInfo.memorization[type][index] = {};
+        if (slotCount < 1 || !data.data.spellInfo.memorization[spellType][index]) {
+          data.data.spellInfo.memorization[spellType][index] = {};
         }
-        let prepSlots = Object.values(data.data.spellInfo.memorization[type][index]).length || 0;
-        console.log("actor-sheet.js _prepareMemorizationSlotData", { prepSlots });
-        if (prepSlots < slotCount) {
+
+        let prepSlots = Object.values(data.data.spellInfo.memorization[spellType][index]).length || 0;
+        if (prepSlots < slotCount) { // add blank slots that were added
           for (let i = prepSlots; i < slotCount; i++) {
-            data.data.spellInfo.memorization[type][index][i] = {
+            data.data.spellInfo.memorization[spellType][index][i] = {
               name: null,
               level: index,
             }
           }
-        } else if (prepSlots > slotCount) {
-          console.log("actor-sheet.js _prepareMemorizationSlotData REMOVING slots");
+        } else if (prepSlots > slotCount) { // remove slots that no longer exist
           for (let i = prepSlots; i > slotCount; i--) {
-            delete data.data.spellInfo.memorization[type][index][Object.keys(data.data.spellInfo.memorization[type][index])[Object.keys(data.data.spellInfo.memorization[type][index]).length - 1]]
+            delete data.data.spellInfo.memorization[spellType][index][Object.keys(data.data.spellInfo.memorization[spellType][index])[Object.keys(data.data.spellInfo.memorization[spellType][index]).length - 1]]
           }
         }
 
       });
-    });
+    }
 
     // data.actor.data.data.spellInfo.memorization;
 
     data.actor.data.memorizations = memorizations;
-    data.actor.hasArcane = hasArcane;
-    data.actor.hasDivine = hasDivine;
+    data.actor.hasSpellSlots = hasSpellSlots;
   }
 
   /**
@@ -1225,10 +1217,10 @@ export class OSRICActorSheet extends ActorSheet {
     dataBundle.spellInfo.level.divine.value = 0;
     // iterate over each level of spell reset to 0
     Object.values(dataBundle.spellInfo.divine.value).forEach((value, spellLevel) => {
-      dataBundle.spellInfo.divine.value[spellLevel] = 0;
+      dataBundle.spellInfo.slots.divine.value[spellLevel] = 0;
     });
-    Object.values(dataBundle.spellInfo.arcane.value).forEach((value, spellLevel) => {
-      dataBundle.spellInfo.arcane.value[spellLevel] = 0;
+    Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
+      dataBundle.spellInfo.slots.arcane.value[spellLevel] = 0;
     });
 
     // go through each class and add in spell slots for levelIndex
@@ -1246,11 +1238,11 @@ export class OSRICActorSheet extends ActorSheet {
         }
 
         // iterate over each level of spell and add slots in total
-        Object.values(dataBundle.spellInfo.divine.value).forEach((value, spellLevel) => {
-          dataBundle.spellInfo.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
+        Object.values(dataBundle.spellInfo.slots.divine.value).forEach((value, spellLevel) => {
+          dataBundle.spellInfo.slots.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
         });
-        Object.values(dataBundle.spellInfo.arcane.value).forEach((value, spellLevel) => {
-          dataBundle.spellInfo.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
+        Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
+          dataBundle.spellInfo.slots.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
         });
       }
     });
