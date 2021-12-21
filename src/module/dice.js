@@ -507,8 +507,6 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     const _roll = async () => {
         const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
-        // console.log("dice.js", "osricAttackRoll", "lastFormula", lastFormula)
-        // Execute the roll
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
@@ -523,9 +521,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         return roll;
     };
 
-    // Create the Roll instance
     let roll = await _roll();
-    //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
 
     // Create a Chat Message
     if (roll) {
@@ -535,16 +531,11 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const bCriticaled = naturalRoll == 20;
         const bSuccess = nACHit <= nTargetAC;
 
-        // console.log("ACHIT",nACHit);
-        // console.log("nTHACO",nTHACO);
-        // console.log("roll.total",roll.total);
-
         //TODO add in checks for mirror image/displacement/stoneskin here.
 
         const itemName = sLabel;
         if (bHasTarget) {
-            sLabel += " against " + sNameTarget;// + " target AC:" + nTargetAC + " " + (bSuccess ? "HIT" : "MISSED");
-            //sLabel += " by " + Math.abs((nTargetAC - nACHit));
+            sLabel += " against " + sNameTarget;
             roll.bSuccess = bSuccess;
         } else {
             //sLabel += ", hit AC:" + nACHit;
@@ -566,7 +557,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             // tooltip: resultsString,
             "roll": roll,
             "source": sourceActor,
-            // "target": targetToken.actor,
+            "target": targetToken,
             "targetname": sNameTarget,
             "weapon": weaponItem,
             "weaponname": itemName,

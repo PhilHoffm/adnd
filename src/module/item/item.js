@@ -81,6 +81,9 @@ export class OSRICItem extends Item {
   static async chatAction(event) {
     console.log("item.js chatAction - START");
     event.preventDefault();
+    // get this chatCard ID incase we want to delete (used for undo buttons)
+    const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
+
     const element = event.currentTarget;
     const dataset = element.dataset;
     // what command are we doing?
@@ -186,6 +189,7 @@ export class OSRICItem extends Item {
       case "undo-action-effect":
         if (targetActor) {
           effectManager.undoEffect(targetActor, effectId);
+          game.messages.get(cmId).delete();
         } else {
           ui.notifications.error(`Action requires a target.`);
         }
@@ -208,6 +212,8 @@ export class OSRICItem extends Item {
           await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
           if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
           ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);
+          // delete the chatCard since we used undo button
+          game.messages.get(cmId).delete();
         }
         break;
 
