@@ -1,27 +1,30 @@
 {
     "OSRIC": {
         
+        "ActorName" : "Character Name",
+        "areyousure":"Are you sure you want to delete this?",
+        "CharacterName" : "Character Name",
         "confirm": "Confirmation Required",
+        "failure": "Failure",
+        "failed": "Failed",
         "yes":"Yes",
         "no":"No",
         "cancel":"Cancel",
-        "none":"None",
-        "areyousure":"Are you sure you want to delete this?",
-
-        "name": "OSRIC",
-        "title": "OSRIC, Advanced Roleplaying System",
-    
-        "ActorName" : "Character Name",
-        "Name" : "Name",
-        "CharacterName" : "Character Name",
-        "NewItem": "New {itemType}",
-
-        "select": "Select",
         "choose": "Choose",
-        "noinventory": "No inventory found",
         "empty": "Empty",
 
+        "name": "OSRIC",
+        "Name" : "Name",
+        "none":"None",
+        "noinventory": "No inventory found",
+        "NewItem": "New {itemType}",
+    
+        "success": "Success",
+        "succeded": "Succeded",
+        "select": "Select",
         "type":"Type",
+        "title": "OSRIC, Advanced Roleplaying System",
+        "target": "Target",
 
         "ability":"Ability",
         "abilities":"Abilities",

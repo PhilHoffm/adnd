@@ -108,7 +108,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
             let promise = new Promise(function (resolve, reject) {
                 resolve(osricRoll(targetActor, targetActor.data.data,
-                    `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`) + `, target ${nTarget}`,
+                    `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
                     sFormula, nTarget, true));
             });
 
@@ -847,9 +847,9 @@ export function rollAbility(event) {
 
         let label = `Checking ${dataset.label}`;
 
-        if (nTarget) {
-            label += " target " + nTarget;
-        }
+        // if (nTarget) {
+        //     label += " target " + nTarget;
+        // }
 
         //TODO add @mods.check.*
 
@@ -880,9 +880,9 @@ export function rollSave(event) {
 
         let label = `Saving versus ${dataset.label}`;
 
-        if (nTarget) {
-            label += " target " + nTarget;
-        }
+        // if (nTarget) {
+        //     label += " target " + nTarget;
+        // }
 
         //TODO add @mods.save[saveType]?
 
@@ -912,13 +912,15 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
     // console.log("dice.js","osricRoll","data",JSON.stringify(data));
 
     //let roll = new Roll(dataset.roll, this.actor.data.data);
-    let speaker = ChatMessage.getSpeaker({ actor: source });
 
     const _roll = async () => {
         // Execute the roll
         let roll;
         try {
             roll = await new Roll(sFormula, data).roll({ async: true });
+            if (game.dice3d) {
+                await game.dice3d.showForRoll(roll, game.user);
+            }
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -931,8 +933,9 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
     const roll = await _roll();
     //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
 
-    // Create a Chat Message
+
     if (roll) {
+
         let bSuccess = false;
         const naturalRoll = roll.dice[0].total;
         const bFumbled = naturalRoll == 1;
@@ -942,15 +945,45 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         } else {
             bSuccess = roll.total <= nTarget;
         }
-        sLabel += ". " + (bSuccess ? "SUCCESS!" : "FAILED!");
-        if (!bAscendingCheck) {
-            sLabel += " by " + Math.abs((nTarget - roll.total));
-        } else {
-            sLabel += " by " + Math.abs((roll.total - nTarget));
-        }
+        // sLabel += ". " + (bSuccess ? "SUCCESS!" : "FAILED!");
+        // if (!bAscendingCheck) {
+        //     sLabel += " by " + Math.abs((nTarget - roll.total));
+        // } else {
+        //     sLabel += " by " + Math.abs((roll.total - nTarget));
+        // }
+
+
+        // Create a Chat Message
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: source });
+        let cardData = {
+            speaker: sourceSpeaker,
+            flavor: sLabel,
+            passedcheck: bSuccess,
+            targetnumber: nTarget,
+            rolledcheck: roll.total,
+            difference: bAscendingCheck ? Math.abs((roll.total - nTarget)) : Math.abs((nTarget - roll.total)),
+            fumble: bFumbled,
+            critical: bCriticaled,
+            // tooltip: resultsString,
+            "roll": roll,
+            "source": source,
+            "data": data
+        };
+
+        let chatData = {
+            user: game.user.id,
+            speaker: sourceSpeaker
+        };
+
+        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-check.hbs", cardData);
+        chatData.roll = true;
+        ChatMessage.create(chatData);
+
         roll.bSuccess = bSuccess;
-        await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+        // await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
     }
+
+
     return roll;
 }
 

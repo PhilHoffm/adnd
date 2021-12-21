@@ -11,11 +11,12 @@
 @import 'global/flex';
 
 /* Styles limited to osric sheets */
-.osric {
+// .osric {
   @import 'components/forms';
   @import 'components/resource';
   @import 'components/items';
   @import 'components/npcs';
   @import 'components/characters';
+  @import 'components/chatCard';
   @import 'components/tables';
-}
+// }
