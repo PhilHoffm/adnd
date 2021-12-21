@@ -67,7 +67,7 @@ function reIndexActions(actionBundle) {
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
 export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    console.log("action.js", "onManage_action", { object, index, actionToPerform, actionGroup });
+    console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
 
     if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
@@ -93,11 +93,10 @@ export async function onManage_action(object, index, actionToPerform = 'create',
                 }
                 delete action.templates;
 
-                // set the default image on action to "cast" as it's the default new action type.
-                action.img = OSRIC.icons.general.combat.cast;
-
                 action.index = actionBundle.length;
                 action.name = actionGroup ? actionGroup : object.name;
+                // set the default image on action if object unset, to "cast" as it's the default new action type.
+                action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
                 actionBundle.push(action);
                 break;
 
