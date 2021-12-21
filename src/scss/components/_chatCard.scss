@@ -6,3 +6,61 @@
 .succeedCheck {
     background-color: rgb(198, 218, 198);
 }
+
+
+.hitSuccess {
+    background-color: rgb(216, 209, 157);
+}
+
+.hitFailed {
+    background-color: rgb(198, 202, 218);
+}
+
+.hpdamage {
+    background-color: palevioletred;
+}
+
+.hpheal {
+    background-color: aquamarine;
+}
+
+.rolledText {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid;
+    border-radius: 5px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    margin-right: 2px;
+    margin-left: 2px;
+}
+
+.attackResult, .testResult, .hpadjustment {
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    border: 1px solid;
+    border-radius: 5px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    margin-right: 2px;
+    margin-left: 2px;
+}
+
+.undoButton {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid;
+    border-radius: 5px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+    margin-right: 2px;
+    margin-left: 2px;
+}
+
+.rolledTotal {
+    font-weight: bold;
+    font-size: larger;
+}

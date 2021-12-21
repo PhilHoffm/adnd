@@ -1,0 +1,32 @@
+
+{{ log "chat/chatCard-attack.hbs" roll }}
+{{ log "chat/chatCard-attack.hbs" passedcheck }}
+
+<div class="sheet-card">
+    <div class="attack-card">
+        <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
+            {{#if flavor}}
+            <div class="attack-flavor">
+                {{flavor}}
+            </div>
+            {{/if}}
+            <div class="attack-test">
+                {{#if succeded}}{{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}{{else}}{{localize "OSRIC.missed"}}{{/if}}
+            </div>
+            {{#if isGM}}
+            <div class="attack-hit-details">
+                {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} {{#if succeded}}{{localize "OSRIC.hit"}}{{else}}{{localize "OSRIC.missed"}}{{/if}} by {{difference}}
+            </div>
+            {{/if}}
+        </div>
+        <div class="attack-formula rolledText">
+            <input type="text" name="formula" value="{{roll.formula}}" disabled/>        
+        </div>
+        <div class="attack-result rolledText">
+            <input type="text" name="result" value="{{roll.result}}" disabled/>        
+        </div>
+        <div class="attack-total rolledText rolledTotal">
+            <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled/>        
+        </div>
+    </div>
+</div>

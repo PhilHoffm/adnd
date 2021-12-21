@@ -79,7 +79,7 @@ export class OSRICItem extends Item {
    * @param {*} event 
    */
   static async chatAction(event) {
-    console.log("item.js", "chatAction");
+    console.log("item.js chatAction - START");
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -91,7 +91,7 @@ export class OSRICItem extends Item {
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
 
-    console.log("item.js", "chatAction", { event, element, dataset, performAction, parentDataset });
+    console.log("item.js chatAction", { event, element, dataset, performAction, parentDataset });
     // an "action" record
     const actionId = parentDataset.actionId;
     // source Actor and Token Id if avaliable
@@ -196,11 +196,15 @@ export class OSRICItem extends Item {
           const bDamage = (parentDataset.isDamage === 'true');
           const adjustment = parseInt(parentDataset.hpAdjustment);
           let hpPath = targetActor.data.data.attributes.hp;
+
           console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
+
           // if it was damage, then we heal, if it was heal, we damage
           const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
           const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
+
           console.log("item.js", "", "undo-healthadjust", { newValue, nTargetHPResult });
+
           await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
           if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
           ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);

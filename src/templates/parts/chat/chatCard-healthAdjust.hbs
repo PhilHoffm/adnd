@@ -1,22 +1,37 @@
-<div class="card-buttons dice-roll">
+<div class="chatCard-hpadjustment">
+
     {{log "chatCard-healthadjust.hbs ROLL" roll}}
     {{log "chatCard-healthadjust.hbs targetId" targetId}}
     {{log "chatCard-healthadjust.hbs targetToken" targetToken}}
+    {{log "chatCard-healthadjust.hbs game.user.isGM" game.user.isGM}}
+
+    <div class="hpadjustment {{#if isDamage}}hpdamage{{else}}hpheal{{/if}}">
     {{#if flavor}}
-        <div class="dice-flavor">{{flavor}}</div>
+        <div class="dice-flavor">
+            {{flavor}}
+        </div>
     {{/if}}
+    </div>
+
     <div class="dice-result">
-        <div class="dice-formula">{{roll.formula}}</div>
-        {{roll.result}}
-        <h4 class="dice-total">{{roll.total}}</h4>
+        <div class="hpadjust-formula rolledText">
+            <input type="text" name="formula" value="{{roll.formula}}" disabled/>        
+        </div>
+        <div class="hpadjust-result rolledText">
+            <input type="text" name="result" value="{{roll.result}}" disabled/>        
+        </div>
+        <div class="hpadjust-total rolledText rolledTotal">
+            <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled/>        
+        </div>            
     </div>
     {{#if targetToken}}
-        <div class="card-buttons" data-source-actor-id="{{sourceActorId}}" data-target-token-id="{{targetToken.id}}"
-            data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
-            <button class="undo-healthadjust" data-action="undo-healthadjust">
-                {{localize "OSRIC.chat.undo"}}
-            </button>
-        </div>
+        {{#if game.user.isGM}}
+            <div class="card-buttons undoButton" data-source-actor-id="{{sourceActorId}}" data-target-token-id="{{targetToken.id}}"
+                data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
+                
+                <button class="undo-healthadjust" data-action="undo-healthadjust">{{localize "OSRIC.chat.undo"}}</button>
+            </div>
+        {{/if}}
     {{/if}}
 
 

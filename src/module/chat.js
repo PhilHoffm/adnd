@@ -37,12 +37,10 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
                 case "undo-action-effect":
                 case "undo-healthadjust":
                     if (!isGM) btn.style.display = "none";
-                    console.log("chat.js", "setVisibilityChatActionButtons", "!isGM");
                     break;
 
                 default:
                     if (!isGM && !isOwner) btn.style.display = "none";
-                    console.log("chat.js", "setVisibilityChatActionButtons", "!isGM !Owner");
                     break;
             }
 

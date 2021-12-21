@@ -512,6 +512,9 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
+            if (game.dice3d) {
+                await game.dice3d.showForRoll(roll, game.user);
+            }
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -538,15 +541,48 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
         //TODO add in checks for mirror image/displacement/stoneskin here.
 
+        const itemName = sLabel;
         if (bHasTarget) {
-            sLabel += " against " + sNameTarget + " target AC:" + nTargetAC + " " + (bSuccess ? "HIT" : "MISSED");
-            sLabel += " by " + Math.abs((nTargetAC - nACHit));
+            sLabel += " against " + sNameTarget;// + " target AC:" + nTargetAC + " " + (bSuccess ? "HIT" : "MISSED");
+            //sLabel += " by " + Math.abs((nTargetAC - nACHit));
             roll.bSuccess = bSuccess;
         } else {
-            sLabel += ", hit AC:" + nACHit;
+            //sLabel += ", hit AC:" + nACHit;
         }
 
-        roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+        // Create a Chat Message
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: sourceActor });
+        let cardData = {
+            isGM: game.user.isGM,
+            speaker: sourceSpeaker,
+            flavor: sLabel,
+            succeded: bSuccess,
+            targetnumber: nTargetAC,
+            hitnumber: nACHit,
+            rolledcheck: roll.total,
+            difference: Math.abs((nTargetAC - nACHit)),
+            fumble: bFumbled,
+            critical: bCriticaled,
+            // tooltip: resultsString,
+            "roll": roll,
+            "source": sourceActor,
+            // "target": targetToken.actor,
+            "targetname": sNameTarget,
+            "weapon": weaponItem,
+            "weaponname": itemName,
+            "action": sourceAction
+        };
+
+        let chatData = {
+            user: game.user.id,
+            speaker: sourceSpeaker
+        };
+
+        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);
+        chatData.roll = true;
+        ChatMessage.create(chatData);
+
+        // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
     }
     return roll;
 }
@@ -577,7 +613,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             // roll.toMessage({ speaker: speaker }, { create: true });
             // show roll with dice so nice DsN
             if (game.dice3d) {
-                game.dice3d.showForRoll(roll, game.user);
+                await game.dice3d.showForRoll(roll, game.user);
             }
         } catch (err) {
             console.error(err);
@@ -945,17 +981,11 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         } else {
             bSuccess = roll.total <= nTarget;
         }
-        // sLabel += ". " + (bSuccess ? "SUCCESS!" : "FAILED!");
-        // if (!bAscendingCheck) {
-        //     sLabel += " by " + Math.abs((nTarget - roll.total));
-        // } else {
-        //     sLabel += " by " + Math.abs((roll.total - nTarget));
-        // }
-
 
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: source });
         let cardData = {
+            isGM: game.user.isGM,
             speaker: sourceSpeaker,
             flavor: sLabel,
             passedcheck: bSuccess,

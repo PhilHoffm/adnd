@@ -2,8 +2,9 @@
 {{ log "chat/chatCard-check.hbs" roll }}
 {{ log "chat/chatCard-check.hbs" passedcheck }}
 
-<div class="sheet-card {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
+<div class="sheet-card">
     <div class="check-card">
+        <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
         {{#if flavor}}
         <div class="check-flavor">
             {{flavor}}
@@ -12,11 +13,15 @@
         <div class="check-test">
             {{#if passedcheck}}{{localize "OSRIC.succeded"}}{{else}}{{localize "OSRIC.failed"}}{{/if}} {{#if difference}}by {{difference}}{{/if}}, {{localize "OSRIC.target"}} {{targetnumber}}
         </div>
-        <div class="check-formula">
+        </div>
+        <div class="check-formula rolledText">
             <input type="text" name="formula" value="{{roll.formula}}" disabled/>        
         </div>
-        <div class="check-total">
-            <input type="text" name="total" value="{{roll.total}}" disabled/>        
+        <div class="check-result rolledText">
+            <input type="text" name="result" value="{{roll.result}}" disabled/>        
+        </div>
+        <div class="check-total rolledText">
+            <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled/>     
         </div>
     </div>
 </div>
