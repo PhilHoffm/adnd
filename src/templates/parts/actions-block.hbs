@@ -18,6 +18,7 @@
 
 
             {{#each actionList as |actionGroup actionGroupName|}}
+            <div class="actionGroup">
                 {{log "actionGroupName" actionGroupName}}
                 <br>
                 <ul class="action-header">
@@ -30,14 +31,15 @@
                         </div>
                     </li>
                 </ul>
+
                 {{#each actionGroup as |action gindex|}}
                     {{!-- {{log "action" action}}
-            {{log "ACTIONGROUP" actionGroup}}
-            {{log "SUM" sum action.index 1}}
-            {{log "INDEX" action.index}}
-            {{log "GINDEX" gindex}} --}}
+                    {{log "ACTIONGROUP" actionGroup}}
+                    {{log "SUM" sum action.index 1}}
+                    {{log "INDEX" action.index}}
+                    {{log "GINDEX" gindex}} --}}
                     <ul class="action-header">
-                        <li class="flexrow item-header reveal-hidden" data-id="{{action.index}}">
+                        <li class="flexrow item-header reveal-hidden actionEntry" data-id="{{action.index}}">
                             {{!-- General --}}
                             <div class="action-images">
                                 <img src="{{action.img}}" width="24" height="24" />
@@ -154,6 +156,7 @@
                     </ul>
                 {{/each}}
             {{/each}}
+            </div>
 
         </div>
     </div>
