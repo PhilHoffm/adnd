@@ -1,10 +1,15 @@
 
 {{ log "chat/chatCard-attack.hbs" roll }}
-{{ log "chat/chatCard-attack.hbs" passedcheck }}
+{{ log "chat/chatCard-attack.hbs" weapon }}
 
 <div class="sheet-card">
     <div class="attack-card">
         <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
+            {{!-- {{#if weapon}}
+            <div class="spell-image">
+                <img class="actionImage" src="{{weapon.img}}" title="{{weapon.name}}" width="60" height="60" />
+            </div>
+            {{/if}} --}}
             {{#if flavor}}
             <div class="attack-flavor">
                 {{flavor}}

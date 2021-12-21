@@ -5,12 +5,12 @@
 
     <div class="spell-card item">
         <div class="spell-image">
-            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+            <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
         </div>
-        <div class="spell-name">
+        <div class="spellCard-name">
             {{item.name}}
         </div>
-        <div class="spell-description">
+        <div class="spellCard-description">
             {{{item.data.description}}}
         </div>
         <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">

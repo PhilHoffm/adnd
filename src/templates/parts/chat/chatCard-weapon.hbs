@@ -4,11 +4,18 @@
     {{log "chatCard-weapon.hbs SOURCE-->" sourceToken}}
     {{log "chatCard-weapon.hbs actor-->" sourceActor}}
     <div class="weapon-card item">
-        <div class="weapon-name">
-            {{item.name}}
-        </div>
-        <div class="weapon-description">
-            {{{item.data.data.description}}}
+        <div class="weaponCard-name">
+            {{#if item.img}}
+            <div class="spell-image">
+                <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
+            </div>
+            {{/if}}
+            <div class="weapon-name">
+                {{item.name}}
+            </div>
+            <div class="weapon-description">
+                {{item.data.data.description}}
+            </div>
         </div>
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
             data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">

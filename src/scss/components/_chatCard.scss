@@ -7,7 +7,6 @@
     background-color: rgb(198, 218, 198);
 }
 
-
 .hitSuccess {
     background-color: rgb(216, 209, 157);
 }
@@ -24,19 +23,7 @@
     background-color: aquamarine;
 }
 
-.rolledText {
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid;
-    border-radius: 5px;
-    margin-top: 1px;
-    margin-bottom: 1px;
-    margin-right: 2px;
-    margin-left: 2px;
-}
-
-.attackResult, .testResult, .hpadjustment {
+.attackResult, .rolledText, .testResult, .hpadjustment, .undoButton, .spellCard-name, .weaponCard-name {
     justify-content: center;
     text-align: center;
     align-items: center;
@@ -48,16 +35,10 @@
     margin-left: 2px;
 }
 
-.undoButton {
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border: 1px solid;
-    border-radius: 5px;
-    margin-top: 1px;
-    margin-bottom: 1px;
-    margin-right: 2px;
-    margin-left: 2px;
+.actionImage {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .rolledTotal {
