@@ -18,9 +18,9 @@
       {{> "systems/osric/templates/parts/actor/tabs/main-tab.hbs"}}
     </div>
 
-    {{!-- description Tab --}}
-    <div class="tab" data-group="primary" data-tab="description">
-      {{> "systems/osric/templates/parts/actor/tabs/description-tab.hbs"}}
+    {{!-- details Tab --}}
+    <div class="tab" data-group="primary" data-tab="details">
+      {{> "systems/osric/templates/parts/actor/details.hbs"}}
       <hr>
       {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
       <hr>
@@ -46,16 +46,9 @@
       </div>
     </div>
 
-    {{!-- Effects Tab --}}
-    {{!-- <div class="tab" data-group="primary" data-tab="effects">
-      {{> "systems/osric/templates/parts/active-effects.hbs"}}
-    </div> --}}
-
-
-    {{!-- Class Tab --}}
-    {{!-- <div class="tab" data-group="primary" data-tab="classlist">
-      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-    </div> --}}
-
+    {{!-- Description Tab--}}
+    <div class="tab" data-group="primary" data-tab="description">
+      {{> "systems/osric/templates/parts/actor/description.hbs"}}
+    </div>
   </section>
 </form>

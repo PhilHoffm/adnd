@@ -15,6 +15,12 @@
                     <div class="resource-numberfield">
                         <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}"
                             data-dtype="Number" />
+                        {{#if (eq key 'str')}}
+                        {{#if (eq ability.value 18)}}
+                        <input class="resource-percent" type="text" name="data.abilities.{{key}}.percent" value="{{ability.percent}}"
+                            data-dtype="Number" />
+                        {{/if}}
+                        {{/if}}
                     </div>
                 </td>
                 <td style="font-size:0.98em;padding: 0px;">

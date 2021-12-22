@@ -37,11 +37,13 @@
 .sheet nav.sheet-tabs.side {
   position: absolute;
   transform: rotate(90deg);
-  width: 400px;
-  bottom: 200px;
+  // bottom: 220px;
+  top: 245px;
+  // right: -175px;
   right: -209px;
   border-top: none;
   height: 18px;
+  width: 400px;
   z-index: -1;
   .item {
     padding: 1px 10px 0;

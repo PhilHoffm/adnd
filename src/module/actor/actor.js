@@ -497,41 +497,55 @@ export class OSRICActor extends Actor {
       // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
       switch (key) {
         case "str":
+          let strValue = abl.value;
+          if (abl.value === 18 && abl.percent > 0) {
+            if (abl.percent >= 100) {
+              strValue = 100;
+            } else if (abl.percent >= 99) {
+              strValue = 99;
+            } else if (abl.percent >= 90) {
+              strValue = 90;
+            } else if (abl.percent >= 75) {
+              strValue = 75;
+            } else {
+              strValue = 50;
+            }
+          }
           abl.fields = {
             hit: {
-              value: OSRIC.strengthTable[abl.value][0],
+              value: OSRIC.strengthTable[strValue][0],
               label: OSRIC.strengthTable[0][0]
             },
             dmg: {
-              value: OSRIC.strengthTable[abl.value][1],
+              value: OSRIC.strengthTable[strValue][1],
               label: OSRIC.strengthTable[0][1]
             }
             ,
             allow: {
-              value: OSRIC.strengthTable[abl.value][2],
+              value: OSRIC.strengthTable[strValue][2],
               label: OSRIC.strengthTable[0][2]
             }
             ,
             press: {
-              value: OSRIC.strengthTable[abl.value][3],
+              value: OSRIC.strengthTable[strValue][3],
               label: OSRIC.strengthTable[0][3]
             }
             ,
             open: {
-              value: OSRIC.strengthTable[abl.value][4],
+              value: OSRIC.strengthTable[strValue][4],
               label: OSRIC.strengthTable[0][4]
             },
             bendbars: {
-              value: OSRIC.strengthTable[abl.value][5],
+              value: OSRIC.strengthTable[strValue][5],
               label: OSRIC.strengthTable[0][5]
             }
           };
-          abl.hit = OSRIC.strengthTable[abl.value][0];
-          abl.dmg = OSRIC.strengthTable[abl.value][1];
-          abl.allow = OSRIC.strengthTable[abl.value][2];
-          abl.press = OSRIC.strengthTable[abl.value][3];
-          abl.open = OSRIC.strengthTable[abl.value][4];
-          abl.bendbars = OSRIC.strengthTable[abl.value][5];
+          abl.hit = OSRIC.strengthTable[strValue][0];
+          abl.dmg = OSRIC.strengthTable[strValue][1];
+          abl.allow = OSRIC.strengthTable[strValue][2];
+          abl.press = OSRIC.strengthTable[strValue][3];
+          abl.open = OSRIC.strengthTable[strValue][4];
+          abl.bendbars = OSRIC.strengthTable[strValue][5];
           break;
 
         case "dex":

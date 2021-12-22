@@ -13,42 +13,28 @@
             },
             "abilities":{
                "str":{
-                  "value":10
+                  "value":10,
+                  "percent":0
                },
                "dex":{
-                  "value":10
+                  "value":10,
+                  "percent":0
                },
                "con":{
-                  "value":10
+                  "value":10,
+                  "percent":0
                },
                "int":{
-                  "value":10
+                  "value":10,
+                  "percent":0
                },
                "wis":{
-                  "value":10
+                  "value":10,
+                  "percent":0
                },
                "cha":{
-                  "value":10
-               }
-            },
-            "abilitiesPercent":{
-               "strPercent":{
-                  "value":0
-               },
-               "dexPercent":{
-                  "value":0
-               },
-               "conPercent":{
-                  "value":0
-               },
-               "intPercent":{
-                  "value":0
-               },
-               "wisPercent":{
-                  "value":0
-               },
-               "chaPercent":{
-                  "value":0
+                  "value":10,
+                  "percent":0
                }
             },
             "saves":{

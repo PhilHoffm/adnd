@@ -67,17 +67,6 @@ export class OSRICActorSheet extends ActorSheet {
     // sheetData.const = CONST;
     // sheetData.isPC = (this.actor.data.type === "character");
 
-    // ability labels
-    for (let [key, abil] of Object.entries(sheetData.data.abilities)) {
-      abil.label = game.i18n.localize(sheetData.config.abilitiesShort[key])
-      abil.labelExtended = game.i18n.localize(sheetData.config.abilities[key])
-    }
-
-    // save labels
-    for (let [key, sav] of Object.entries(sheetData.data.saves)) {
-      sav.label = game.i18n.localize(sheetData.config.saves[key])
-    }
-
     // Prepare active effects
     sheetData.effects = prepareActiveEffectCategories(sheetData.effects);
 
@@ -86,6 +75,8 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "getData baseData.actor", sheetData.actor);
 
     // this.actor._prepareSpellSlots();
+
+    this._prepareAbilityAndSaveLabels(sheetData);
 
     // build object for dropdown list in mem-slot/actions
     this._prepareSpellsByLevel(sheetData);
@@ -99,6 +90,24 @@ export class OSRICActorSheet extends ActorSheet {
     return sheetData;
   }
 
+  /**
+   * 
+   * Populate Ability score and Save labels
+   * 
+   * @param {*} sheetData 
+   */
+  _prepareAbilityAndSaveLabels(sheetData) {
+    // ability labels
+    for (let [key, abil] of Object.entries(sheetData.data.abilities)) {
+      abil.label = game.i18n.localize(sheetData.config.abilitiesShort[key])
+      abil.labelExtended = game.i18n.localize(sheetData.config.abilities[key])
+    }
+
+    // save labels
+    for (let [key, sav] of Object.entries(sheetData.data.saves)) {
+      sav.label = game.i18n.localize(sheetData.config.saves[key])
+    }
+  }
   /**
    * 1# Set dynamic data for level/xp/xpneeded for display
    * 
@@ -154,9 +163,13 @@ export class OSRICActorSheet extends ActorSheet {
     data.data.memorizations = {};
     let hasSpellSlots = false;
     for (const spellType in data.actor.data.data.spellInfo.slots) {
+      let bTypeHasSlots = false;
       // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
       Object.values(data.actor.data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
-        if (slotCount > 0) hasSpellSlots = true;
+        if (slotCount > 0) {
+          hasSpellSlots = true;
+          bTypeHasSlots = true;
+        }
 
         // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
         // populate prepSlots that don't exist so we have blanks to fill in character sheet
@@ -181,10 +194,12 @@ export class OSRICActorSheet extends ActorSheet {
 
       });
 
-      data.data.memorizations[spellType] = {
-        'memslots': data.data.spellInfo.memorization[spellType],
-        'spellslots': data.actor.data.data.spellInfo.slots[spellType],
-        'spellItemsByLevel': data.data.spellsByLevel[spellType]
+      if (bTypeHasSlots) {
+        data.data.memorizations[spellType] = {
+          'memslots': data.data.spellInfo.memorization[spellType],
+          'spellslots': data.actor.data.data.spellInfo.slots[spellType],
+          'spellItemsByLevel': data.data.spellsByLevel[spellType]
+        }
       }
 
     }

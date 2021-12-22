@@ -446,5 +446,3 @@ OSRIC.warriorSaveTable = {
     20: [3, 5, 4, 4, 6],
     21: [3, 5, 4, 4, 6]
 }
-
-OSRIC.alt_charsheet = false;

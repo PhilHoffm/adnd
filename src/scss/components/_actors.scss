@@ -15,6 +15,14 @@
     opacity: 0.5;
   }
 
+  .memorization-titles {
+    align-content: center;
+    margin: 1px 0;
+    padding: 0;
+    font-weight: bold;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
   .actionGroup {
     border: 1px solid;
     border-radius: 5px;
@@ -31,4 +39,12 @@
     margin-bottom: 1px;
     margin-right: 2px;
     margin-left: 2px;      
+  }
+
+  .biography {
+    border: 1px solid;
+    border-radius: 5px;
+    // max-width: calc(100% - 180px);
+    max-height: 95%;
+    max-width: 95%;
   }

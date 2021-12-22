@@ -4,11 +4,11 @@
     {{> "systems/osric/templates/parts/actor/character-header.hbs" }}
   </header>
   {{!-- Sheet Tab Navigation --}}
-  {{!-- {{#if this.config.alt_charsheet}} --}}
+  {{#if this.config.alt_charsheet}}
     {{> "systems/osric/templates/parts/actor/npc-nav-alt.hbs" }}
-  {{!-- {{else}} --}}
-    {{!-- {{> "systems/osric/templates/parts/actor/npc-nav.hbs" }} --}}
-  {{!-- {{/if}} --}}
+  {{else}}
+    {{> "systems/osric/templates/parts/actor/npc-nav.hbs" }}
+  {{/if}}
   
     {{!-- Sheet Body --}}
   <section class="sheet-body">
@@ -72,7 +72,7 @@
     </div>
 
     {{!-- Details tab --}}
-    <div class="tab" data-group="primary" data-tab="description">
+    <div class="tab" data-group="primary" data-tab="details">
       <table>
         <caption>{{ localize "OSRIC.npcdescription" }}</caption>
         <tr>
@@ -156,13 +156,13 @@
           </td>
         </tr>
       </table>
-      <div class="resizable-editor" data-editor-size="50">
-        {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}
-      </div>
 
       <hr>
       {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
-
     </div>
+    
+    <div class="tab" data-group="primary" data-tab="description">
+      {{> "systems/osric/templates/parts/actor/description.hbs"}}
+    </div>    
   </section>
 </form>
