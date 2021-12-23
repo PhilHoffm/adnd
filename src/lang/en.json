@@ -31,6 +31,7 @@
         "ability":"Ability",
         "abilities":"Abilities",
         "abilityTypes" : {
+            "none": "None",
             "cha": "Charisma",
             "con": "Constitution",
             "dex": "Dexterity",
@@ -136,6 +137,10 @@
         },
 
         "actions": {
+            "create": "Create new action",
+            "group": {
+                "create": "Create action in this group"
+            },
             "abilityTypes": {
                 "str": "Strength",
                 "dex": "Dexterity",

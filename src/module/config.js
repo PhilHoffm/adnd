@@ -39,7 +39,7 @@ OSRIC.abilities = {
     "cha": "OSRIC.abilityTypes.cha"
 };
 OSRIC.abilityTypes = {
-    "none": "OSRIC.actions.abilityTypes.none",
+    "none": "OSRIC.abilityTypes.none",
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",
     "con": "OSRIC.abilityTypes.con",
