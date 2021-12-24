@@ -80,6 +80,15 @@
             "undo":"Undo"
         },
         
+        "class" : {
+            "addlevel": "Add level",
+            "removelevel": "Remove level",
+            "edit": "Edit class",
+            "delete": "Delete class",
+            "toggleactive": "Toggle Active or Deactivate state for class",
+            "addrank": "Add rank to class for advancement",
+            "removerank": "Remove rank"
+        },
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",

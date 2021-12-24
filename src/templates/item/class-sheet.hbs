@@ -14,7 +14,7 @@
     <ul class="class-active">
         <li class="class-active">
             <div class="class-active checkbox">Active<input type="checkbox" name="data.active"
-                        title="Deactivate for dual class."
+                        title="{{ localize "OSRIC.class.toggleactive" }}"
                         {{ checked data.active }} /></div>
         </li>
     </ul>
@@ -110,7 +110,7 @@
     <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Advancement
-                <a class="rank-controls create-rank" data-action="create"><i class="fas fa-plus"></i></a>
+                <a class="rank-controls create-rank" title="{{ localize "OSRIC.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
             </h4>
         </li>
         <li class="class-rank-header flexrow">
@@ -141,7 +141,7 @@
                     <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                 </div>
                 <div class="class-rank-remove">
-                    <a class="rank-controls remove-rank" data-action="remove"><i class="fas fa-minus"></i></a>
+                    <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                 </div>
             </li>
         {{/each}}

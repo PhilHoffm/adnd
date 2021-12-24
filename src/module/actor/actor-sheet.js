@@ -120,6 +120,7 @@ export class OSRICActorSheet extends ActorSheet {
     // if (sheetData.isPC) {
     let className = "";
     let levelName = "";
+    const hpMaxOrig = sheetData.data.attributes.hp.max;
     const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
     sheetData.data.attributes.hp.max = sheetData.data.attributes.hp.base || 0;
     sheetData.actor.data.classes.forEach((classEntry) => {
@@ -136,12 +137,22 @@ export class OSRICActorSheet extends ActorSheet {
         }
         const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
         sheetData.data.attributes.hp.max += addHP;
-        // sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
       });
-      // if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
-      //   sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
-      // }
     });
+
+    // if hp.max changed adjust value for that change
+    if (sheetData.data.attributes.hp.max != hpMaxOrig) {
+      const diff = sheetData.data.attributes.hp.max - hpMaxOrig;
+      if (diff != 0) {
+        console.log("actor-sheet.js _prepareClassData diff", diff);
+        console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
+        sheetData.data.attributes.hp.value += diff;
+      }
+      if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
+        sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+      }
+
+    }
 
     sheetData.data.classname = `${className} ${levelName}`;
     // }
