@@ -1328,7 +1328,7 @@ export class OSRICActorSheetAlternate extends OSRICActorSheet {
   /** @override */
   getData() {
     const data = super.getData();
-    data.config.alt_charsheet = true;
+    data.config.alt_charsheet = false;
     return data;
   }
 }
