@@ -120,7 +120,7 @@ export function prepareActiveEffectCategories(effects) {
    * @param {List of Effects} effects 
    */
 export function getEffectsByChangesKey(keymatch, effects) {
-    console.log("effects.js", "getEffectsByChangesKey", { keymatch, effects });
+    // console.log("effects.js", "getEffectsByChangesKey", { keymatch, effects });
     return effects.filter((e) => e.changes?.find((ee) => ee.key === keymatch));
 }
 

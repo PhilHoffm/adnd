@@ -7,10 +7,54 @@ import * as action from "../apps/action.js";
  */
 export class OSRICActor extends Actor {
 
+  /**
+   * 
+   * called before actor created
+   * 
+   * @param {*} data 
+   * @param {*} options 
+   * @param {*} user 
+   */
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
-    console.log("actor.js", "_preCreate", { data, options, user })
+    console.log("actor.js _preCreate", { data, options, user })
     await super._preCreate(data, options, user);
+
+    let createData = {}
+
+    if (!data.token) {
+      if (data.type === "character") {
+        console.log("actor.js _preCreate createData:PC");
+        mergeObject(createData,
+          {
+            "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+            "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+            "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+            "token.name": data.name,                                  // Set token name to actor name
+          });
+        // Default characters to HasVision = true and Link Data = true
+        createData.token.vision = true;
+        createData.token.actorLink = true;
+      } else {
+        // NPC settings
+        console.log("actor.js _preCreate createData:NPC");
+        mergeObject(createData,
+          {
+            "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+            "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+            "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+            "token.name": data.name                                         // Set token name to actor name
+          }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+      }
+    } else {
+      createDate.token = data.token;
+    }
+
+    this.data.update(createData);
+
+    console.log("actor.js _preCreate END", this);
   }
 
   async _preUpdate(changed, options, user) {

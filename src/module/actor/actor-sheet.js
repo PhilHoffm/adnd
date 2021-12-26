@@ -117,45 +117,46 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _prepareClassData(sheetData) {
     console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
-    // if (sheetData.isPC) {
-    let className = "";
-    let levelName = "";
-    const hpMaxOrig = sheetData.data.attributes.hp.max;
     const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
-    sheetData.data.attributes.hp.max = sheetData.data.attributes.hp.base || 0;
-    sheetData.actor.data.classes.forEach((classEntry) => {
-      className += (className.length ? `/${classEntry.name}` : classEntry.name);
-      // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
-      const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
-      levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
-      Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
-        console.log("actor-sheet.js _prepareClassData entry", entry);
-        classEntry.classDetails = {
-          "level": index + 1,
-          "xp": classEntry.xp || 0,
-          "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
-        }
-        const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-        sheetData.data.attributes.hp.max += addHP;
+    if (activeClassCount) { // unless n/pc has a class we dont mess with this
+      let className = "";
+      let levelName = "";
+      const hpMaxOrig = sheetData.data.attributes.hp.max;
+
+      sheetData.data.attributes.hp.max = sheetData.data.attributes.hp.base || 0;
+      sheetData.actor.data.classes.forEach((classEntry) => {
+        className += (className.length ? `/${classEntry.name}` : classEntry.name);
+        // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
+        const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
+        levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
+        Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
+          console.log("actor-sheet.js _prepareClassData entry", entry);
+          classEntry.classDetails = {
+            "level": index + 1,
+            "xp": classEntry.xp || 0,
+            "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
+          }
+          const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+          sheetData.data.attributes.hp.max += addHP;
+        });
       });
-    });
 
-    // if hp.max changed adjust value for that change
-    if (sheetData.data.attributes.hp.max != hpMaxOrig) {
-      const diff = sheetData.data.attributes.hp.max - hpMaxOrig;
-      if (diff != 0) {
-        console.log("actor-sheet.js _prepareClassData diff", diff);
-        console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
-        sheetData.data.attributes.hp.value += diff;
-      }
-      if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
-        sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+      // if hp.max changed adjust value for that change
+      if (sheetData.data.attributes.hp.max > hpMaxOrig) {
+        const diff = sheetData.data.attributes.hp.max - hpMaxOrig;
+        if (diff != 0) {
+          console.log("actor-sheet.js _prepareClassData diff", diff);
+          console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
+          sheetData.data.attributes.hp.value += diff;
+        }
+        if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
+          sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+        }
+
       }
 
+      sheetData.data.classname = `${className} ${levelName}`;
     }
-
-    sheetData.data.classname = `${className} ${levelName}`;
-    // }
   }
 
   /**

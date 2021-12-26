@@ -51,18 +51,9 @@
     </div>
 
     {{!-- Actions --}}
-    {{!--
-    <div class="tab" data-group="primary" data-tab="items">
-      <div class="gear-block">
-        {{> "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs"}}
-      </div>
-    </div>
-    --}}
     <div class="tab" data-group="primary" data-tab="actions">
-      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=data.actionList
-      }}
-      <hr>
       {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
+      {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=data.actionList }}
     </div>
 
 
@@ -73,6 +64,8 @@
 
     {{!-- Details tab --}}
     <div class="tab" data-group="primary" data-tab="details">
+      {{log "TEST TEST details, data---->" data}}        
+      {{log "TEST TEST details, actor---->" actor}}   
       <table>
         <caption>{{ localize "OSRIC.npcdescription" }}</caption>
         <tr>

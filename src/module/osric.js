@@ -244,37 +244,37 @@ Hooks.once('init', async function () {
  * Hook to set default values for new actors
  */
 
-//  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
-Hooks.on("preCreateActor", (document, createData, options, userId) => {
-  console.log("osric.js", "preCreateActor", "createData", { document, createData, options, userId });
-  if (createData.type === "character") {
-    console.log("osric.js", "createActor", "createData:PC");
-    mergeObject(createData,
-      {
-        "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-        "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-        "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-        "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-        "token.name": createData.name                             // Set token name to actor name
-      });
-    // Default characters to HasVision = true and Link Data = true
-    createData.token.vision = true;
-    createData.token.actorLink = true;
-  } else if (createData.type === "npc") {
-    // NPC settings
-    console.log("osric.js", "createActor", "createData:NPC");
-    mergeObject(createData,
-      {
-        "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-        "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
-        "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-        "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-        "token.name": createData.name                                   // Set token name to actor name
-      }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
-  }
+// //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
+// Hooks.on("preCreateActor", (document, createData, options, userId) => {
+//   console.log("osric.js preCreateActor createData", { document, createData, options, userId });
+// if (createData.type === "character") {
+//   console.log("osric.js", "createActor", "createData:PC");
+//   mergeObject(createData,
+//     {
+//       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+//       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+//       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+//       "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+//       "token.name": createData.name                             // Set token name to actor name
+//     });
+//   // Default characters to HasVision = true and Link Data = true
+//   createData.token.vision = true;
+//   createData.token.actorLink = true;
+// } else if (createData.type === "npc") {
+//   // NPC settings
+//   console.log("osric.js", "createActor", "createData:NPC");
+//   mergeObject(createData,
+//     {
+//       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+//       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+//       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+//       "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+//       "token.name": createData.name                                   // Set token name to actor name
+//     }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+// }
 
-  document.data.update(createData);
-});
+//   document.data.update(createData);
+// });
 
 /**
  * Hook to set defaults for new items
@@ -298,26 +298,26 @@ Hooks.on("preCreateItem", (createData, options, userId) => {
 
 Hooks.on("preCreateToken", async function (token, tokenData, options) {
   console.log("Hooks:preCreateToken", { token, tokenData, options });
+
+  console.log("Hooks:preCreateToken END");
 });
 /**
  * Hook to run when a token is created
  */
-Hooks.on("createToken", async function (token, tokenData, options) {
+Hooks.on("createToken", async function (token, options, id) {
 
-  console.log("Hooks:createToken", { token, tokenData, options });
-
-  // let token = new Token(tokenData);
-  // let actor = tokenData.actor;
-  // let token = new TokenDocument(await tokenData.actor.getTokenData(), actor);
+  console.log("Hooks:createToken", { token, options, id });
 
   // drop this here so we can back check token from actor.
   // token.actor.tokenId = token.id;
   await token.actor.update({ "data.tokenId": token.id });
-  console.log("Hooks:createToken", { token });
 
-  if (token.actor.data.type === 'npc') {
+  if (token.actor.type === 'npc') {
     _postNPCTokenCreate(token);
   }
+
+
+  console.log("Hooks:createToken END", { token });
 });
 
 /**
@@ -449,6 +449,7 @@ async function _postNPCTokenCreate(token) {
 
   let hp = 0;
   if (hpStatic > 0) {
+    console.log("_postNPCTokenCreate:createToken:hpStatic", { hpStatic });
     hp = hpStatic;
   } else if (hpCalc.length > 0) {
     formula = hpCalc;
@@ -461,7 +462,9 @@ async function _postNPCTokenCreate(token) {
     console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
   }
 
-  if (formula.length > 0) {
+  console.log("_postNPCTokenCreate:createToken:formula", { formula });
+
+  if (!hpStatic) {
     const roll = await new Roll(formula).roll({ async: true });
     hp = roll.total;
   }
@@ -470,18 +473,37 @@ async function _postNPCTokenCreate(token) {
 
   console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
-  const updates = {
-    "data.attributes.hp.value": hp,
-    "data.attributes.hp.max": hp,
-    "data.attributes.hp.min": 0,
-    "data.tokenId": token.id
-  };
+  // set NPC name # with random value so they can be called out
+  const MaxRandom = 25;
+  const npcTokens = token.collection.filter(function (mapObject) { return mapObject.actor.type === 'npc' });
+  let newName = ""
+  let randomRange = MaxRandom + npcTokens.length;
+  let loops = 0;
 
-  await token.actor.update(updates);
-  // console.log("_postNPCTokenCreate:createToken:DONE");
-  // console.log("_postNPCTokenCreate:createToken:END 1", duplicate(token));
-  // console.log("_postNPCTokenCreate:createToken:END 2", token);
-  //TODO set name with #NUMBER that is unique
+  do {
+    loops += 1;
+    const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
+    const sName = `${token.name} #${nNumber}`;
+    const matchedNPCs = npcTokens.filter(function (npcToken) { return npcToken.name.toLowerCase() === sName.toLowerCase() });
+    if (matchedNPCs.length < 1) {
+      newName = sName;
+    }
+    if (loops > 100) {
+      newName = `${token.name} #XXX`;
+    }
+  } while (newName == "");
+
+  console.log("_postNPCTokenCreate:createToken:sName", { newName });
+
+  const updates = {
+    "actorData.data.attributes.hp.value": hp,
+    "actorData.data.attributes.hp.max": hp,
+    "actorData.data.attributes.hp.min": 0,
+    "name": newName
+  };
+  await token.update(updates);
+
+  console.log("_postNPCTokenCreate:createToken:END 1");
 
   // }
 }

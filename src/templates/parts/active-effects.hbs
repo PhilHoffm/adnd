@@ -3,8 +3,8 @@
 <ol class="item-list effects-list">
     {{#each effects as |section sid|}}
 
-    {{log "active-effects.hbs section" section}}
-    {{log "active-effects.hbs sid" sid}}
+    {{!-- {{log "active-effects.hbs section" section}}
+    {{log "active-effects.hbs sid" sid}} --}}
 
     <li class="items-header flexrow" data-effect-type="{{section.type}}">
         <h3 class="item-name effect-name flexrow">{{localize section.label}}</h3>
@@ -19,7 +19,7 @@
     <ol class="item-list">
         {{#each section.effects as |effect|}}
         
-        {{log "active-effects.hbs effect" effect}}
+        {{!-- {{log "active-effects.hbs effect" effect}} --}}
 
         <li class="item effect flexrow" data-effect-id="{{effect._id}}">
             <div class="item-name effect-name flexrow">
