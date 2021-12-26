@@ -4,6 +4,9 @@
 {{log "chatCard-actions-block.hbs sourceToken" sourceToken}}
 {{log "chatCard-actions-block.hbs sourceActor" sourceActor}}
 {{#each actions as |action index|}}
+    
+    {{log "chatCard-actions-block.hbs action" action}}
+
     <div class="actionChat-list" data-owner-id="{{../owner}}" data-source-actor-id="{{../sourceActor.id}}"
         data-source-token-id="{{../sourceToken.id}}" data-item-id="{{../item.id}}" data-action-id="{{action.index}}">
         {{#if (eq action.type 'cast')}}
@@ -27,7 +30,7 @@
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
-            <button data-action="action-damage-roll">{{localize "OSRIC.chat.damage"}}</button>
+            <button data-action="action-damage-roll">{{localize "OSRIC.chat.damage"}}({{ action.formula }})</button>
         {{/if}}
 
         {{#if (eq action.type 'heal')}}

@@ -55,4 +55,14 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
+  game.settings.register("osric", "npcNumberedNames", {
+    name: "SETTINGS.OsricNPCNumberedName",
+    hint: "SETTINGS.OsricNPCNumberedNameTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+
 }

@@ -20,6 +20,7 @@ import * as effectManager from "./effects.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
+import * as actionManager from "./apps/action.js";
 
 Hooks.once('init', async function () {
 
@@ -449,20 +450,20 @@ async function _postNPCTokenCreate(token) {
 
   let hp = 0;
   if (hpStatic > 0) {
-    console.log("_postNPCTokenCreate:createToken:hpStatic", { hpStatic });
+    // console.log("_postNPCTokenCreate:createToken:hpStatic", { hpStatic });
     hp = hpStatic;
   } else if (hpCalc.length > 0) {
     formula = hpCalc;
-    console.log("_postNPCTokenCreate:createToken:hpCalc", { formula });
+    // console.log("_postNPCTokenCreate:createToken:hpCalc", { formula });
   } else if (hitdice.length > 0) {
     const aHitDice = hitdice.match(/^(\d+)(.*)/);
     const sHitDice = aHitDice[1]
     const sRemaining = aHitDice[2];
     formula = sHitDice + "d8" + sRemaining;
-    console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
+    // console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
   }
 
-  console.log("_postNPCTokenCreate:createToken:formula", { formula });
+  // console.log("_postNPCTokenCreate:createToken:formula", { formula });
 
   if (!hpStatic) {
     const roll = await new Roll(formula).roll({ async: true });
@@ -471,29 +472,56 @@ async function _postNPCTokenCreate(token) {
   // at least 1 hp
   hp = Math.max(hp, 1);
 
-  console.log("_postNPCTokenCreate:createToken:hp", { hp });
+  // console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
-  // set NPC name # with random value so they can be called out
-  const MaxRandom = 25;
-  const npcTokens = token.collection.filter(function (mapObject) { return mapObject.actor.type === 'npc' });
+  const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
   let newName = ""
-  let randomRange = MaxRandom + npcTokens.length;
-  let loops = 0;
+  if (npcNumberedNames) {
+    // set NPC name # with random value so they can be called out
+    const MaxRandom = 25;
+    const npcTokens = token.collection.filter(function (mapObject) { return mapObject.actor.type === 'npc' });
+    let randomRange = MaxRandom + npcTokens.length;
+    let loops = 0;
 
-  do {
-    loops += 1;
-    const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
-    const sName = `${token.name} #${nNumber}`;
-    const matchedNPCs = npcTokens.filter(function (npcToken) { return npcToken.name.toLowerCase() === sName.toLowerCase() });
-    if (matchedNPCs.length < 1) {
-      newName = sName;
-    }
-    if (loops > 100) {
-      newName = `${token.name} #XXX`;
-    }
-  } while (newName == "");
+    do {
+      loops += 1;
+      const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
+      const sName = `${token.name} #${nNumber}`;
+      const matchedNPCs = npcTokens.filter(function (npcToken) { return npcToken.name.toLowerCase() === sName.toLowerCase() });
+      if (matchedNPCs.length < 1) {
+        newName = sName;
+      }
+      if (loops > 100) {
+        newName = `${token.name} #XXX`;
+      }
+    } while (newName == "");
+  } else {
+    newName = token.name;
+  }
 
-  console.log("_postNPCTokenCreate:createToken:sName", { newName });
+  if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && token.actor.data.data.damage) {
+    let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
+    let action = actionManager.createActionEntry(token.actor, actionBundle.length);
+    action.name = 'Attack';
+    action.type = 'melee';
+    action.ability = 'str';
+    action.abilityCheck.type = 'none';
+    action.saveCheck.type = 'none'
+    actionBundle.push(action);
+
+    action = actionManager.createActionEntry(token.actor, actionBundle.length);
+    console.log("_postNPCTokenCreate:createToken:action2", action);
+    action.name = 'Attack';
+    action.type = 'damage';
+    action.ability = 'str';
+    action.formula = token.actor.data.data.damage;
+    action.abilityCheck.type = 'none';
+    action.saveCheck.type = 'none'
+    actionBundle.push(action);
+    await token.update({ "actorData.data.actions": actionBundle });
+  }
+
+  // console.log("_postNPCTokenCreate:createToken:sName", { newName });
 
   const updates = {
     "actorData.data.attributes.hp.value": hp,

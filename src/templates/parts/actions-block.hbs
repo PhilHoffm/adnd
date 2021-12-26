@@ -38,6 +38,18 @@
                         <div class="action-type">
                             {{capfirst action.type}}
                         </div>
+
+                        {{#if (eq action.ability 'none') }}
+                        {{else}}
+                            <div class="action-formula">
+                                {{localize (concat "OSRIC.abilityTypes." action.ability) }}
+                            </div>
+                        {{/if}}
+                        {{#includes action.type 'melee||range'}}
+                            <div></div>
+                            <div></div>
+                        {{/includes}}
+
                         {{#if action.formula}}
                             <div class="action-formula">
                                 Formula:{{action.formula}}

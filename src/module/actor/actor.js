@@ -49,7 +49,7 @@ export class OSRICActor extends Actor {
           }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
       }
     } else {
-      createDate.token = data.token;
+      createData.token = data.token;
     }
 
     this.data.update(createData);

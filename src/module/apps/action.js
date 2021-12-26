@@ -78,25 +78,26 @@ export async function onManage_action(object, index, actionToPerform = 'create',
 
         switch (actionToPerform) {
             case "create":
-                let action = duplicate(game.system.template.Item['action']);
-                if (action.templates instanceof Array) {
-                    action.templates.forEach((t) => {
-                        action = mergeObject(action, game.system.template.Item.templates[t]);
-                    });
-                }
+                let action = createActionEntry(object, actionBundle.length, actionGroup);
+                // let action = duplicate(game.system.template.Item['action']);
+                // if (action.templates instanceof Array) {
+                //     action.templates.forEach((t) => {
+                //         action = mergeObject(action, game.system.template.Item.templates[t]);
+                //     });
+                // }
 
-                // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-                action = mergeObject(action, game.system.template.Item['saveCheck']);
-                action = mergeObject(action, game.system.template.Item['abilityCheck']);
-                if (!action.id) {
-                    action.id = randomID(16);
-                }
-                delete action.templates;
+                // // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
+                // action = mergeObject(action, game.system.template.Item['saveCheck']);
+                // action = mergeObject(action, game.system.template.Item['abilityCheck']);
+                // if (!action.id) {
+                //     action.id = randomID(16);
+                // }
+                // delete action.templates;
 
-                action.index = actionBundle.length;
-                action.name = actionGroup ? actionGroup : object.name;
-                // set the default image on action if object unset, to "cast" as it's the default new action type.
-                action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
+                // action.index = actionBundle.length;
+                // action.name = actionGroup ? actionGroup : object.name;
+                // // set the default image on action if object unset, to "cast" as it's the default new action type.
+                // action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
                 actionBundle.push(action);
                 break;
 
@@ -128,6 +129,29 @@ export async function onManage_action(object, index, actionToPerform = 'create',
     }
 }
 
+export function createActionEntry(object, index, actionGroup = "") {
+    let action = duplicate(game.system.template.Item['action']);
+    if (action.templates instanceof Array) {
+        action.templates.forEach((t) => {
+            action = mergeObject(action, game.system.template.Item.templates[t]);
+        });
+    }
+
+    // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
+    action = mergeObject(action, game.system.template.Item['saveCheck']);
+    action = mergeObject(action, game.system.template.Item['abilityCheck']);
+    if (!action.id) {
+        action.id = randomID(16);
+    }
+    delete action.templates;
+
+    action.index = index;
+    action.name = actionGroup ? actionGroup : object.name;
+    // set the default image on action if object unset, to "cast" as it's the default new action type.
+    action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
+
+    return action;
+}
 /**
  * 
  * 

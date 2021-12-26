@@ -335,7 +335,11 @@
         "OsricautoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
 
         "OsricrollInitEachRound": "Initiative each round",
-        "OsricrollInitEachRoundTT": "Auto-roll initiative each round for NPCs?"       
+        "OsricrollInitEachRoundTT": "Auto-roll initiative each round for NPCs?",
+
+        "OsricNPCNumberedName": "Number NPC Tokens",
+        "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name"
+
     },
 
 
