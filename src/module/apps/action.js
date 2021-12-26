@@ -164,7 +164,7 @@ export function createActionEntry(object, index, actionGroup = "") {
  * @param {*} data 
  */
 export function buildActionGroups(object, data) {
-    console.log("action.js", "buildActionGroups", { object, game });
+    console.log("action.js buildActionGroups", { object, game });
     if (object.data.data.actions?.length) {
         let groupList = new Array();
         object.data.data.actions.forEach((action) => {

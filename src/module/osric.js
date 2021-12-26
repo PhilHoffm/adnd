@@ -499,29 +499,11 @@ async function _postNPCTokenCreate(token) {
     newName = token.name;
   }
 
-  if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && token.actor.data.data.damage) {
-    let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
-    let action = actionManager.createActionEntry(token.actor, actionBundle.length);
-    action.name = 'Attack';
-    action.type = 'melee';
-    action.ability = 'str';
-    action.abilityCheck.type = 'none';
-    action.saveCheck.type = 'none'
-    actionBundle.push(action);
-
-    action = actionManager.createActionEntry(token.actor, actionBundle.length);
-    console.log("_postNPCTokenCreate:createToken:action2", action);
-    action.name = 'Attack';
-    action.type = 'damage';
-    action.ability = 'str';
-    action.formula = token.actor.data.data.damage;
-    action.abilityCheck.type = 'none';
-    action.saveCheck.type = 'none'
-    actionBundle.push(action);
-    await token.update({ "actorData.data.actions": actionBundle });
+  // if we have a list of damage entries and nothing in actions, create some
+  const damageList = token.actor.data.data.damage.match(/(\d+[dD]\d+([\-\+]\d+)?)/g);
+  if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && damageList.length) {
+    createActionForNPCToken(token, damageList);
   }
-
-  // console.log("_postNPCTokenCreate:createToken:sName", { newName });
 
   const updates = {
     "actorData.data.attributes.hp.value": hp,
@@ -530,8 +512,39 @@ async function _postNPCTokenCreate(token) {
     "name": newName
   };
   await token.update(updates);
-
   console.log("_postNPCTokenCreate:createToken:END 1");
+}
 
-  // }
+async function createActionForNPCToken(token, damageList) {
+  console.log("createActionForNPCToken:START");
+  let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
+
+  // create "attack" action first, default to melee/str based
+  let action = actionManager.createActionEntry(token.actor, actionBundle.length);
+  action.name = 'Attack';
+  action.type = 'melee';
+  action.ability = 'str';
+  action.abilityCheck.type = 'none';
+  action.saveCheck.type = 'none'
+  actionBundle.push(action);
+
+  const _actionDamage = (dmg) => {
+    let actionDamage = actionManager.createActionEntry(token.actor, actionBundle.length);
+    actionDamage.name = 'Attack';
+    actionDamage.type = 'damage';
+    actionDamage.ability = 'str';
+    actionDamage.formula = dmg;
+    actionDamage.abilityCheck.type = 'none';
+    actionDamage.saveCheck.type = 'none'
+    console.log("createActionForNPCToken:actionDamage2", actionDamage);
+    return actionDamage;
+  };
+
+  // create damage entries for each valid damage dice we find in string
+  damageList.forEach(dmg => {
+    actionBundle.push(_actionDamage(dmg));
+  })
+
+  token.update({ "actorData.data.actions": actionBundle });
+  console.log("createActionForNPCToken:END");
 }
