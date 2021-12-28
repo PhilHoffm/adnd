@@ -506,7 +506,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
 
     const _roll = async () => {
-        const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
+        // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
+        const lastFormula = sFormula + bonusFormula.join(" + ");
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
@@ -518,6 +519,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
+        roll.rawformula = lastFormula;
         return roll;
     };
 
