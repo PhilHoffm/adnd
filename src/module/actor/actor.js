@@ -343,36 +343,36 @@ export class OSRICActor extends Actor {
     const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
 
     // melee
-    data.data.mods.attack.melee = atkMod + meleeAttackMod;
-    data.data.mods.damage.melee = dmgMod + meleeDamageMod;
+    data.data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
+    data.data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
     // range
-    data.data.mods.attack.range = atkMod + rangeAttackMod;
-    data.data.mods.damage.range = dmgMod + rangeDamageMod;
+    data.data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
+    data.data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
     // thrown
-    data.data.mods.attack.thrown = dmgMod;
-    data.data.mods.damage.thrown = dmgMod;
+    data.data.mods.attack.thrown = (dmgMod) || 0;
+    data.data.mods.damage.thrown = (dmgMod) || 0;
 
     // level
     const levelList = effectManager.getEffectsByChangesKey('LEVEL', activeEffectsList);
     const levelMod = effectManager.getEffectChangesValueTotal('LEVEL', levelList);
 
-    data.data.mods.levels.level = levelMod;
+    data.data.mods.levels.level = levelMod || 0;
     // arcane level
     const arcaneLevelList = effectManager.getEffectsByChangesKey('LEVELARCANE', activeEffectsList);
     const arcaneLevelMod = effectManager.getEffectChangesValueTotal('LEVELARCANE', arcaneLevelList);
 
-    data.data.mods.levels.arcane = levelMod + arcaneLevelMod;
+    data.data.mods.levels.arcane = (levelMod + arcaneLevelMod) || 0;
     // divine level
     const divineLevelList = effectManager.getEffectsByChangesKey('LEVELDIVINE', activeEffectsList);
     const divineLevelMod = effectManager.getEffectChangesValueTotal('LEVELDIVINE', divineLevelList);
 
-    data.data.mods.levels.divine = levelMod + divineLevelMod;
+    data.data.mods.levels.divine = (levelMod + divineLevelMod) || 0;
 
     // turn, this boosts the effect TURN ability
     const turnList = effectManager.getEffectsByChangesKey('TURNRANK', activeEffectsList);
     const turnMod = effectManager.getEffectChangesValueTotal('TURNRANK', turnList);
 
-    data.data.mods.levels.turnrank = turnMod;
+    data.data.mods.levels.turnrank = turnMod || 0;
 
   }
 
@@ -535,10 +535,11 @@ export class OSRICActor extends Actor {
      */
   _buildAbilityFields(data) {
     // console.log('actor-sheet.js', "_buildAbilityFields", "data", data);
-    console.log("actor.js", "_buildAbilityFields======", "data", data)
+    console.log("actor.js _buildAbilityFields======", "data", data)
 
     for (let [key, abl] of Object.entries(data.abilities)) {
-      // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
+      console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
+      console.log("actor.js _buildAbilityFields key/abl", { key, abl })
       switch (key) {
         case "str":
           let strValue = abl.value;
@@ -826,3 +827,4 @@ export class OSRICActor extends Actor {
   }
 
 }
+

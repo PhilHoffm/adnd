@@ -618,6 +618,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     let damageTotalDone = 0;
     let damageTypes = [];
     const rolled = {
+        rawformulas: [],
         formulas: [],
         results: [],
         totals: [],
@@ -634,11 +635,12 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         console.log("dice.js", "adjustHPRoll", "Roll value = ", roll);
         console.log("dice.js", "adjustHPRoll", "Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
+        rolled.rawformulas.push(dmg.formula);
         rolled.results.push(roll.result);
         rolled.totals.push(roll.total);
         rolled.totalValues += parseInt(roll.total);
 
-        console.log("dice.js", "adjustHPRoll", "Roll", roll, roll.terms, roll.results, roll.total);
+        console.log("dice.js adjustHPRoll Roll", roll, roll.terms, roll.results, roll.total);
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
@@ -746,6 +748,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         });
         const damageTypeString = damageTypesLocalized.join();
         const formulasString = rolled.formulas.join(" + ");
+        const rawFormulasString = rolled.rawformulas.join(" + ");
         const resultsString = rolled.results.join(" + ");
         const totalsString = rolled.totals.join(" + ");
         console.log("dice.js", "adjustHPRoll", "damageTotalDone bDamage", { rolled, damageTotalDone, damageTypeString, bDamage });
@@ -801,6 +804,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
         const roll = {
             formula: formulasString,
+            rawformula: rawFormulasString,
             result: resultsString,
             total: rolled.totalValues,
         }

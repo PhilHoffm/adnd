@@ -14,8 +14,11 @@
     </div>
 
     <div class="dice-result">
+        {{!-- <div class="hpadjust-formula rolledText">
+            <input type="text" name="rawformula" value="{{roll.rawformula}}" disabled/>        
+        </div> --}}
         <div class="hpadjust-formula rolledText">
-            <input type="text" name="formula" value="{{roll.formula}}" disabled/>        
+            <input type="text" name="formula" value="{{roll.formula}}" title="{{ roll.rawformula }}" disabled/>        
         </div>
         <div class="hpadjust-result rolledText">
             <input type="text" name="result" value="{{roll.result}}" disabled/>        
