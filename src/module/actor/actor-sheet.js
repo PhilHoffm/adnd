@@ -68,7 +68,7 @@ export class OSRICActorSheet extends ActorSheet {
     // sheetData.isPC = (this.actor.data.type === "character");
 
     // Prepare active effects
-    sheetData.effects = prepareActiveEffectCategories(sheetData.effects);
+    sheetData.effects = prepareActiveEffectCategories(this.actor.effects);
 
     console.log("actor-sheet.js getData", "this", this)
     // console.log("actor-sheet.js", "getData this.entity", this.entity);

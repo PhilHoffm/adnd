@@ -24,7 +24,7 @@ export class OSRICCombat extends Combat {
  * 
  */
     async nextRound() {
-        console.log("combat.js", "nextRound", this);
+        console.log("combat.js nextRound", this);
         let turn = 0;
         if (this.settings.skipDefeated) {
             turn = this.turns.findIndex(t => {
@@ -45,7 +45,7 @@ export class OSRICCombat extends Combat {
             await this.resetAll();
             // get npcs and roll their initiative
             const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
-            console.log("combat.js", "nextRound", "npcs", npcs);
+            console.log("combat.js nextRound npcs", npcs);
             await this.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
         }
         return this.update({ round: this.round + 1, turn: turn }, { advanceTime });

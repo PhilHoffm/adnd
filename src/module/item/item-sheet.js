@@ -51,7 +51,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     // Prepare Active Effects
     //TODO move this to .effectsList?
-    sheetData.effects = prepareActiveEffectCategories(this.document.effects);
+    sheetData.effects = prepareActiveEffectCategories(this.item.effects);
 
     console.log("item-sheet.js", "prepareData", "this", this);
     console.log("item-sheet.js", "prepareData", "data", sheetData);
