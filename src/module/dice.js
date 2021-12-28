@@ -430,7 +430,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     let sFormula = "d20";
 
-    console.log("dice.js", "osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
+    console.log("dice.js osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
     // console.log("dice.js","osricAttackRoll","data",data);
     // console.log("dice.js","osricAttackRoll","tokenTarget",tokenTarget);
 
@@ -452,7 +452,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let bonusFormula = [];
     if (weaponItem) {
         // add in modifier to hit from identified magic items
-        if (weaponItem.data.data.attributes.identified) {
+        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.damage.magicBonus != 0) {
             bonusFormula.push(weaponItem.data.data.damage.magicBonus);
         }
         switch (weaponItem.data.data.attack.type) {
@@ -507,7 +507,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     const _roll = async () => {
         // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
-        const lastFormula = sFormula + bonusFormula.join(" + ");
+        console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
+        const lastFormula = sFormula + ' + ' + bonusFormula.join(" + ");
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
