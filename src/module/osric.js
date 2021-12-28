@@ -515,6 +515,14 @@ async function _postNPCTokenCreate(token) {
   console.log("_postNPCTokenCreate:createToken:END 1");
 }
 
+/**
+ * 
+ * Create actions for token from damageList
+ * 
+ * @param {*} token  token object
+ * @param {Array} damageList Array of damage strings ['1d6','1d4+2']
+ *
+ */
 async function createActionForNPCToken(token, damageList) {
   console.log("createActionForNPCToken:START");
   let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
