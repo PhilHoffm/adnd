@@ -11,7 +11,7 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    console.log("effects.js", "onManageActiveEffect", { event, owner, a, li, effect });
+    console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
 
     switch (a.dataset.action) {
         case "create":
@@ -23,13 +23,6 @@ export async function onManageActiveEffect(event, owner) {
                 // disabled: li.dataset.effectType === "inactive"
                 disabled: true
             }]);
-        // return ActiveEffect.create({
-        //     label: "New Effect",
-        //     icon: "icons/svg/aura.svg",
-        //     origin: owner.uuid,
-        //     "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
-        //     disabled: li.dataset.effectType === "inactive"
-        // }, owner).create();
         case "edit":
             return effect.sheet.render(true);
         case "delete":
@@ -79,38 +72,6 @@ export function prepareActiveEffectCategories(effects) {
 
     return categories;
 }
-
-// /**
-//  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
-//  * @param {MouseEvent} event      The left-click event on the effect control
-//  * @param {Actor|Item} owner      The owning entity which manages this effect
-//  */
-// export function onManageAction_ActiveEffect(actionType, effectType, owner, actionData, effect, actionId) {
-//     console.log("effects.js", "onManageAction_ActiveEffect", "actionType", actionType);
-//     console.log("effects.js", "onManageAction_ActiveEffect", "effectType", effectType);
-//     console.log("effects.js", "onManageAction_ActiveEffect", "owner", owner);
-//     console.log("effects.js", "onManageAction_ActiveEffect", "actionData", actionData);
-//     console.log("effects.js", "onManageAction_ActiveEffect", "effect", effect);
-//     console.log("effects.js", "onManageAction_ActiveEffect", "actionId", actionId);
-
-//     switch (actionType) {
-//         case "create":
-//             return ActiveEffect.create({
-//                 label: "New Effect",
-//                 icon: "icons/svg/aura.svg",
-//                 origin: owner.uuid,
-//                 "duration.rounds": effectType === "temporary" ? 1 : undefined,
-//                 disabled: effectType === "inactive"
-//             }, owner).create();
-//         case "edit":
-//             return effect.sheet.render(true);
-//         case "delete":
-//             return effect.delete();
-//         case "toggle":
-//             return effect.update({ disabled: !effect.data.disabled });
-//     }
-// }
-
 
 /**
    * get the changes.key that matches 'keymatch' string
@@ -191,24 +152,11 @@ export function evaluateFormulaValue(formula) {
  * 
  */
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
-    console.log("effects.js", "applyActionEffect", { sourceActor, targetToken, action });
+    console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
-    let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true }).total;
-    const effectDuration = action.effect.duration.formula ? durationRollResult : 0
-    // const effect = ActiveEffect.create({
-    //     label: action.name,
-    //     icon: action.img,
-    //     // id: randomID(16),
-    //     origin: `${targetToken.actor.uuid}`,
-    //     "duration.rounds": effectDuration,
-    //     "duration.startTime": game.time.worldTime,
-    //     "duration.startRound": game.combat?.round,
-    //     "duration.startTurn": game.combat?.turn,
-    //     transfer: false,
-    //     "changes": action.effect.changes,
-    // }, targetToken.actor);
-    // const appliedEffect = await effect.create();
+    let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true });
+    const effectDuration = action.effect.duration.formula ? durationRollResult.total : 0
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,
@@ -222,19 +170,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "changes": action.effect.changes,
     }]);
     const appliedEffect = Object.values(effect)[0];
-    // const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
-    //     label: action.name,
-    //     icon: action.img,
-    //     // id: randomID(16),
-    //     origin: `${targetToken.actor.uuid}`,
-    //     "duration.rounds": effectDuration,
-    //     "duration.startTime": game.time.worldTime,
-    //     "duration.startRound": game.combat?.round,
-    //     "duration.startTurn": game.combat?.turn,
-    //     transfer: false,
-    //     "changes": action.effect.changes,
-    // }]);
-
     console.log("effects.js", "applyActionEffect", { appliedEffect });
 
     // if (game.combat) {

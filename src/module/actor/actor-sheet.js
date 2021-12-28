@@ -184,7 +184,7 @@ export class OSRICActorSheet extends ActorSheet {
           bTypeHasSlots = true;
         }
 
-        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
+        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
         // populate prepSlots that don't exist so we have blanks to fill in character sheet
 
         if (slotCount < 1 || !data.data.spellInfo.memorization[spellType][index]) {
