@@ -12,7 +12,7 @@
  * @returns {Promise}
  */
 export async function createOSRICMacro(data, slot) {
-    console.log("macros.js", "createOSRICMacro", { data, slot })
+    console.log("macros.js createOSRICMacro", { data, slot })
     let macro;
     let newMacro = {
         // id: 0,
@@ -37,7 +37,7 @@ export async function createOSRICMacro(data, slot) {
             }
         }
 
-        macro = game.macros.entities.find(m => (m.command === newMacro.command));
+        macro = game.macros.find(m => (m.command === newMacro.command));
     } else if (data.type === 'Item') {
         if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
         const item = data.data;
@@ -49,7 +49,7 @@ export async function createOSRICMacro(data, slot) {
             newMacro.img = item.img;
             newMacro.command = `game.osric.rollItemMacro("${item.type};${item.id};${item.name}");`;
 
-            macro = game.macros.entities.find(m => (m.id === item.id) && (m.command === newMacro.command));
+            macro = game.macros.find(m => (m.id === item.id) && (m.command === newMacro.command));
         } else {
             ui.notifications.warn(`Cannot create macro for "${item.type}" items.`);
             return;
@@ -99,7 +99,7 @@ export function rollItemMacro(rollParameters) {
 
     if (type === 'memorization') {
         console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
-        const macro = game.macros.entities.find(m => (parseInt(getProperty(m, "data.flags.osric.memorization.level")) === slevel &&
+        const macro = game.macros.find(m => (parseInt(getProperty(m, "data.flags.osric.memorization.level")) === slevel &&
             parseInt(getProperty(m, "data.flags.osric.memorization.index")) === sindex &&
             getProperty(m, "data.flags.osric.memorization.type") === stype));
         // console.log("macros.js", "rollItemMacro", { macro })
