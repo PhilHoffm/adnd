@@ -357,8 +357,9 @@ export class OSRICActorSheet extends ActorSheet {
 
       // memorization controls
       html.find('.memorization-controls').click(this.memorizationControl.bind(this));
-      html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
       html.find('.memspell-select').change(this._onSelectedSpell.bind(this));
+      // this is no longer used in favor of combo box selection
+      // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
 
       // management links for action data
@@ -399,7 +400,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    console.log("actor-sheet.js", "_onDragItemStart", { element, li, itemId, type, controlType, index, level });
+    console.log("actor-sheet.js _onDragItemStart", { element, li, itemId, type, controlType, index, level });
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
@@ -516,7 +517,7 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * Catch a dropped spell ontop of a memorization window to allow memorization
    * 
-   * //TODO remove this? We use select method not
+   * //TODO remove this? We use select method not - no longer used with combo box spell selection
    * 
    * @param {*} event 
    */

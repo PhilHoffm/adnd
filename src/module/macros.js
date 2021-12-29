@@ -41,13 +41,13 @@ export async function createOSRICMacro(data, slot) {
     } else if (data.type === 'Item') {
         if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
         const item = data.data;
-        // console.log("macros.js", "createOSRICMacro", { item })
+        console.log("macros.js createOSRICMacro Item", { item })
         if (item.type === 'weapon' || item.type === 'skill') {
             // Create the macro command
             // newMacro.id = item.id;
             newMacro.name = item.name;
             newMacro.img = item.img;
-            newMacro.command = `game.osric.rollItemMacro("${item.type};${item.id};${item.name}");`;
+            newMacro.command = `game.osric.rollItemMacro("${item.type};${item._id};${item.name}");`;
 
             macro = game.macros.find(m => (m.id === item.id) && (m.command === newMacro.command));
         } else {
