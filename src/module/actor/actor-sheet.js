@@ -36,17 +36,8 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   getData() {
 
-    // TODO Data returned has changed, it's now deeper, so sheetData.data.abilities 
-    // is now sheetData.data.data.abilities 
-    // this needs to be fixed before life can go on 
-    // https://foundryvtt.wiki/en/migrations/foundry-core-0_8_x
-    // and https://gitlab.com/foundrynet/foundryvtt/-/issues/4321
-    // I've corrected this in the item-sheet so might be able to use that as an example?
-    // This vid has some details: https://www.youtube.com/watch?v=h80c6OUcKtY
-
     const baseData = super.getData();
     console.log("actor-sheet.js", "getData", { baseData })
-    // const sheetData = super.getData();
 
     const sheetData = {
       isGM: game.user.isGM,

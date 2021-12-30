@@ -500,7 +500,7 @@ async function _postNPCTokenCreate(token) {
   }
 
   // if we have a list of damage entries and nothing in actions, create some
-  const damageList = token.actor.data.data.damage.match(/(\d+[dD]\d+([\-\+]\d+)?)/g);
+  const damageList = token.actor.data.data.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
   if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && damageList.length) {
     createActionForNPCToken(token, damageList);
   }
@@ -537,14 +537,21 @@ async function createActionForNPCToken(token, damageList) {
   actionBundle.push(action);
 
   const _actionDamage = (dmg) => {
+    console.log("createActionForNPCToken:dmg", dmg);
     let actionDamage = actionManager.createActionEntry(token.actor, actionBundle.length);
+    let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
+    if (diceString) {
+      diceString = diceHelper(diceString[0]);
+    } else {
+      diceString = dmg;
+    }
+
     actionDamage.name = 'Attack';
     actionDamage.type = 'damage';
     actionDamage.ability = 'str';
-    actionDamage.formula = dmg;
+    actionDamage.formula = diceString;
     actionDamage.abilityCheck.type = 'none';
     actionDamage.saveCheck.type = 'none'
-    console.log("createActionForNPCToken:actionDamage2", actionDamage);
     return actionDamage;
   };
 
@@ -555,4 +562,20 @@ async function createActionForNPCToken(token, damageList) {
 
   token.update({ "actorData.data.actions": actionBundle });
   console.log("createActionForNPCToken:END");
+}
+
+function diceHelper(diceString) {
+  let fixedRoll = "";
+  const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+  let nCount = rollValues[1];
+  let nSize = rollValues[2];
+  if (nCount === 1) {
+    fixedRoll = `${nCount}d${nSize}`
+  } else {
+    const nSizeAdjusted = Math.ceil(nSize / nCount);
+    const nRemainder = nSize - (nSizeAdjusted * nCount);
+    fixedRoll = `${nCount}d${nSizeAdjusted}` + (nRemainder != 0 ? `+${nRemainder}` : '');
+  }
+
+  return fixedRoll;
 }

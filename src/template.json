@@ -180,6 +180,8 @@
             "damage":"1d6",
             "specialAttacks":"",
             "specialDefenses":"",
+            "sizeNote":"",
+            "acNote":"",
             "resistances":{
                "magicResist":{
                   "value":0
