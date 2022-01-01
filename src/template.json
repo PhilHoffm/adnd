@@ -171,6 +171,7 @@
             "diet":"",
             "activity":"",
             "intelligence":"",
+            "inlair":"",
             "treasureType":"",
             "numberAppearing":"",
             "movement":"",
@@ -182,6 +183,9 @@
             "specialDefenses":"",
             "sizeNote":"",
             "acNote":"",
+            "abilityNotes" :[
+               
+            ],
             "resistances":{
                "magicResist":{
                   "value":0

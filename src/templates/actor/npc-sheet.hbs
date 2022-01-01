@@ -22,13 +22,13 @@
           </div>
           </td>
         </tr>
-        <tr>
+        {{!-- <tr>
           <td>
           <div>
             {{> "systems/osric/templates/parts/active-effects.hbs"}}
           </div>
           </td>
-        </tr>
+        </tr> --}}
       </table>
       
     </div>
@@ -66,90 +66,12 @@
     <div class="tab" data-group="primary" data-tab="details">
       {{log "TEST TEST details, data---->" data}}        
       {{log "TEST TEST details, actor---->" actor}}   
-      <table>
-        <caption>{{ localize "OSRIC.npcdescription" }}</caption>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.numberAppearing" }}</label>
-          </th>
-          <td>
-            <input type="text" name="numberAppearing" value="{{data.numberAppearing}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.climate" }}</label>
-          </th>
-          <td>
-            <input type="text" name="climate" value="{{data.climate}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.frequency" }}</label>
-          </th>
-          <td>
-            <input type="text" name="frequency" value="{{data.frequency}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.organization" }}</label>
-          </th>
-          <td>
-            <input type="text" name="organization" value="{{data.organization}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.diet" }}</label>
-          </th>
-          <td>
-            <input type="text" name="diet" value="{{data.diet}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.activity" }}</label>
-          </th>
-          <td>
-            <input type="text" name="activity" value="{{data.activity}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.intelligence" }}</label>
-          </th>
-          <td>
-            <input type="text" name="intelligence" value="{{data.intelligence}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.treasureType" }}</label>
-          </th>
-          <td>
-            <input type="text" name="treasureType" value="{{data.treasureType}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.type" }}</label>
-          </th>
-          <td>
-            <input type="text" name="data.details.type" value="{{data.details.type}}" />
-          </td>
-        </tr>
-        <tr>
-          <th>
-            <label class="resource-label">{{ localize "OSRIC.source" }}</label>
-          </th>
-          <td>
-            <input type="text" name="data.details.source" value="{{data.details.source}}" />
-          </td>
-        </tr>
-      </table>
+      <caption>{{ localize "OSRIC.npcdescription" }}</caption>
 
+      <br>
+      <div>
+        {{> "systems/osric/templates/parts/active-effects.hbs"}}
+      </div>
 
       <hr>
       {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}

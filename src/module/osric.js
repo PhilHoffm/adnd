@@ -531,7 +531,7 @@ async function createActionForNPCToken(token, damageList) {
   let action = actionManager.createActionEntry(token.actor, actionBundle.length);
   action.name = 'Attack';
   action.type = 'melee';
-  action.ability = 'str';
+  action.ability = 'none';
   action.abilityCheck.type = 'none';
   action.saveCheck.type = 'none'
   actionBundle.push(action);
@@ -541,14 +541,14 @@ async function createActionForNPCToken(token, damageList) {
     let actionDamage = actionManager.createActionEntry(token.actor, actionBundle.length);
     let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
     if (diceString) {
-      diceString = diceHelper(diceString[0]);
+      diceString = diceFixer(diceString[0]);
     } else {
       diceString = dmg;
     }
 
     actionDamage.name = 'Attack';
     actionDamage.type = 'damage';
-    actionDamage.ability = 'str';
+    actionDamage.ability = 'none';
     actionDamage.formula = diceString;
     actionDamage.abilityCheck.type = 'none';
     actionDamage.saveCheck.type = 'none'
@@ -564,7 +564,15 @@ async function createActionForNPCToken(token, damageList) {
   console.log("createActionForNPCToken:END");
 }
 
-function diceHelper(diceString) {
+/**
+ * 
+ * This takes a dice string like 2-5 and figures out a way 
+ * to make it a dice roll (2d3-1, 1d4+1/etc)
+ * 
+ * @param {String} diceString 
+ * @returns 
+ */
+function diceFixer(diceString) {
   let fixedRoll = "";
   const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
   let nCount = rollValues[1];
@@ -574,7 +582,7 @@ function diceHelper(diceString) {
   } else {
     const nSizeAdjusted = Math.ceil(nSize / nCount);
     const nRemainder = nSize - (nSizeAdjusted * nCount);
-    fixedRoll = `${nCount}d${nSizeAdjusted}` + (nRemainder != 0 ? `+${nRemainder}` : '');
+    fixedRoll = `${nCount}d${nSizeAdjusted}` + (nRemainder > 0 ? "+" : "") + (nRemainder ?? `${nRemainder}`);
   }
 
   return fixedRoll;
