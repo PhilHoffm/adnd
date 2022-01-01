@@ -106,6 +106,7 @@
         "diet": "Diet",
         "activity": "Activity",
         "intelligence": "Intelligence",
+        "inlair": "Inlair",
         "treasureType": "Treasure Type",
         "hitdice":"Hit Dice",
         "hpCalculation":"HP Calculation",

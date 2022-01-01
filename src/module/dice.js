@@ -1066,3 +1066,32 @@ export async function rollSkillCheck(actor, skillItem) {
     const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
     return osricRoll(actor, data, label, formula, target, ascending);
 }
+
+/**
+ * 
+ * This takes a dice string like 2-5 and figures out a way 
+ * to make it a dice roll (2d3-1, 1d4+1/etc)
+ * 
+ * @param {String} diceString 
+ * @returns 
+ */
+export function diceFixer(diceString) {
+    let fixedRoll = "";
+    const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+    let nCount = rollValues[1];
+    let nSize = rollValues[2];
+    if (nCount === 1) {
+        fixedRoll = `${nCount}d${nSize}`
+    } else {
+        const nSizeAdjusted = Math.ceil(nSize / nCount);
+        const nRemainder = nSize - (nSizeAdjusted * nCount);
+        fixedRoll = `${nCount}d${nSizeAdjusted}`;
+        if (nRemainder > 0) {
+            fixedRoll += `+${nRemainder}`
+        } else if (nRemainder < 0) {
+            fixedRoll += `${nRemainder}`
+        }
+    }
+
+    return fixedRoll;
+}

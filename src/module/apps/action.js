@@ -1,4 +1,5 @@
 import { OSRIC } from '../config.js';
+import * as diceManager from "../dice.js";
 
 /**
  * 
@@ -10,6 +11,7 @@ import { OSRIC } from '../config.js';
  * 
  */
 import { ActionSheet } from "../apps/action-sheet.js";
+
 
 /**
  * Get the .actions objects on this object and return them
@@ -144,11 +146,20 @@ export function createActionEntry(object, index, actionGroup = "") {
         action.id = randomID(16);
     }
     delete action.templates;
-
+    let actionName = "unknown";
+    if (actionGroup) {
+        actionName = actionGroup;
+    } else if (object && object.name) {
+        actionName = object.name;
+    }
     action.index = index;
-    action.name = actionGroup ? actionGroup : object.name;
+    action.name = actionName;
     // set the default image on action if object unset, to "cast" as it's the default new action type.
-    action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
+    let actionImg = OSRIC.icons.general.combat.cast;
+    if (object && object.img) {
+        actionImg = object.img;
+    }
+    action.img = actionImg;
 
     return action;
 }
@@ -179,4 +190,111 @@ export function buildActionGroups(object, data) {
     }
 
     return data;
+}
+
+/**
+ * 
+ * Create actions for token from damageList
+ * 
+ * @param {*} token  token object
+ * @param {Array} damageList Array of damage strings ['1d6','1d4+2']
+ *
+ */
+export async function createActionForNPCToken(token, damageList, actionName = "Attack") {
+    console.log("createActionForNPCToken", { token, damageList, actionName });
+    if (damageList && damageList.length) {
+        console.log("createActionForNPCToken:START");
+        let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
+
+        createActionFromDamage(token.actor, damageList, actionBundle, actionName);
+
+        token.update({ "actorData.data.actions": actionBundle });
+        console.log("createActionForNPCToken:END");
+    }
+}
+/**
+ * 
+ * Create actions for actor from damageList
+ * 
+ * @param {*} actor 
+ * @param {*} damageList 
+ * @param {*} actionName 
+ */
+export async function createActionForActor(actor, damageList, actionName = "Attack") {
+    console.log("createActionForActor", { actor, damageList, actionName });
+    if (damageList && damageList.length) {
+        console.log("createActionForActor:START");
+        let actionBundle = Object.values(duplicate(getProperty(actor, "data.actions") || []));
+
+        createActionFromDamage(actor, damageList, actionBundle, actionName);
+
+        await actor.update({ "data.actions": actionBundle });
+        console.log("createActionForActor:END");
+        return true;
+    }
+}
+
+/**
+ * 
+ * Create a actions array for a imports npc only using a bundle.
+ * 
+ * @param {*} actionBundle 
+ * @param {*} damageList 
+ * @param {*} actionName 
+ * @returns 
+ */
+export async function createActionForActionBundle(actionBundle, damageList, actionName = "Attack") {
+    console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
+    if (damageList && damageList.length) {
+        console.log("createActionForActor:START");
+        createActionFromDamage(null, damageList, actionBundle, actionName);
+        return actionBundle;
+    }
+}
+/**
+ * 
+ * Helper to create actions for simple damagelist/name
+ * 
+ * @param {Actor|Token} object 
+ * @param {Array} damageList 
+ * @param {DataBundle} actionBundle 
+ * @param {String} actionName 
+ * @returns 
+ */
+function createActionFromDamage(object, damageList, actionBundle, actionName = "Attack") {
+    console.log("createActionFromDamage", { object, damageList, actionBundle, actionName });
+    // create "attack" action first, default to melee/str based
+    let action = createActionEntry(object, actionBundle.length);
+    action.name = 'Attack';
+    action.type = 'melee';
+    action.ability = 'none';
+    action.abilityCheck.type = 'none';
+    action.saveCheck.type = 'none'
+    actionBundle.push(action);
+
+    const _actionDamage = (dmg) => {
+        console.log("createActionFromDamage:dmg", dmg);
+        let actionDamage = createActionEntry(object, actionBundle.length);
+        let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
+        if (diceString) {
+            diceString = diceManager.diceFixer(diceString[0]);
+        } else {
+            diceString = dmg;
+        }
+
+        actionDamage.name = 'Attack';
+        actionDamage.type = 'damage';
+        actionDamage.ability = 'none';
+        actionDamage.formula = diceString;
+        actionDamage.abilityCheck.type = 'none';
+        actionDamage.saveCheck.type = 'none'
+        return actionDamage;
+    };
+
+    // create damage entries for each valid damage dice we find in string
+    damageList.forEach(dmg => {
+        actionBundle.push(_actionDamage(dmg));
+    })
+
+    return actionBundle;
 }

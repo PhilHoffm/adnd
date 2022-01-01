@@ -45,6 +45,8 @@ Hooks.once('init', async function () {
     macrosManager: macrosManager,
     chatManager: chatManager,
     effectManager: effectManager,
+    actionManager: actionManager,
+    utilitiesManager: utilitiesManager,
     //    chat: chat,
     rollItemMacro: macrosManager.rollItemMacro,
   };
@@ -502,7 +504,7 @@ async function _postNPCTokenCreate(token) {
   // if we have a list of damage entries and nothing in actions, create some
   const damageList = token.actor.data.data.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
   if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && damageList.length) {
-    createActionForNPCToken(token, damageList);
+    actionManager.createActionForNPCToken(token, damageList);
   }
 
   const updates = {
@@ -513,77 +515,4 @@ async function _postNPCTokenCreate(token) {
   };
   await token.update(updates);
   console.log("_postNPCTokenCreate:createToken:END 1");
-}
-
-/**
- * 
- * Create actions for token from damageList
- * 
- * @param {*} token  token object
- * @param {Array} damageList Array of damage strings ['1d6','1d4+2']
- *
- */
-async function createActionForNPCToken(token, damageList) {
-  console.log("createActionForNPCToken:START");
-  let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
-
-  // create "attack" action first, default to melee/str based
-  let action = actionManager.createActionEntry(token.actor, actionBundle.length);
-  action.name = 'Attack';
-  action.type = 'melee';
-  action.ability = 'none';
-  action.abilityCheck.type = 'none';
-  action.saveCheck.type = 'none'
-  actionBundle.push(action);
-
-  const _actionDamage = (dmg) => {
-    console.log("createActionForNPCToken:dmg", dmg);
-    let actionDamage = actionManager.createActionEntry(token.actor, actionBundle.length);
-    let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
-    if (diceString) {
-      diceString = diceFixer(diceString[0]);
-    } else {
-      diceString = dmg;
-    }
-
-    actionDamage.name = 'Attack';
-    actionDamage.type = 'damage';
-    actionDamage.ability = 'none';
-    actionDamage.formula = diceString;
-    actionDamage.abilityCheck.type = 'none';
-    actionDamage.saveCheck.type = 'none'
-    return actionDamage;
-  };
-
-  // create damage entries for each valid damage dice we find in string
-  damageList.forEach(dmg => {
-    actionBundle.push(_actionDamage(dmg));
-  })
-
-  token.update({ "actorData.data.actions": actionBundle });
-  console.log("createActionForNPCToken:END");
-}
-
-/**
- * 
- * This takes a dice string like 2-5 and figures out a way 
- * to make it a dice roll (2d3-1, 1d4+1/etc)
- * 
- * @param {String} diceString 
- * @returns 
- */
-function diceFixer(diceString) {
-  let fixedRoll = "";
-  const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
-  let nCount = rollValues[1];
-  let nSize = rollValues[2];
-  if (nCount === 1) {
-    fixedRoll = `${nCount}d${nSize}`
-  } else {
-    const nSizeAdjusted = Math.ceil(nSize / nCount);
-    const nRemainder = nSize - (nSizeAdjusted * nCount);
-    fixedRoll = `${nCount}d${nSizeAdjusted}` + (nRemainder > 0 ? "+" : "") + (nRemainder ?? `${nRemainder}`);
-  }
-
-  return fixedRoll;
 }

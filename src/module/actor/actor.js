@@ -1,6 +1,7 @@
 import { OSRIC } from '../config.js';
 import * as effectManager from "../effects.js";
 import * as action from "../apps/action.js";
+import * as diceManager from "../dice.js";
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
@@ -824,6 +825,53 @@ export class OSRICActor extends Actor {
     }
 
     return this.deleteEmbeddedEntity("Item", [itemId], options);
+  }
+
+  /**
+   * Create action using damagelist
+   * 
+   * @param {Array} damageList 
+   * @param {String} actionName 
+   */
+  async createActionFromDamage(damageList, actionName = 'Attack') {
+    console.log("createActionFromDamage:START");
+    let actionBundle = Object.values(duplicate(getProperty(this, "data.actions") || []));
+
+    // create "attack" action first, default to melee/str based
+    let action = actionManager.createActionEntry(token.actor, actionBundle.length);
+    action.name = actionName;
+    action.type = 'melee';
+    action.ability = 'none';
+    action.abilityCheck.type = 'none';
+    action.saveCheck.type = 'none'
+    actionBundle.push(action);
+
+    const _actionDamage = (dmg) => {
+      console.log("createActionFromDamage:dmg", dmg);
+      let actionDamage = actionManager.createActionEntry(this, actionBundle.length);
+      let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
+      if (diceString) {
+        diceString = diceManager.diceFixer(diceString[0]);
+      } else {
+        diceString = dmg;
+      }
+
+      actionDamage.name = actionName;
+      actionDamage.type = 'damage';
+      actionDamage.ability = 'none';
+      actionDamage.formula = diceString;
+      actionDamage.abilityCheck.type = 'none';
+      actionDamage.saveCheck.type = 'none'
+      return actionDamage;
+    };
+
+    // create damage entries for each valid damage dice we find in string
+    damageList.forEach(dmg => {
+      actionBundle.push(_actionDamage(dmg));
+    })
+
+    token.update({ "actorData.data.actions": actionBundle });
+    console.log("createActionForNPCToken:END");
   }
 
 }
