@@ -196,12 +196,12 @@ export function buildActionGroups(object, data) {
  * 
  * Create actions for token from damageList
  * 
- * @param {*} token  token object
+ * @param {Object} token  token object
  * @param {Array} damageList Array of damage strings ['1d6','1d4+2']
  *
  */
 export async function createActionForNPCToken(token, damageList, actionName = "Attack") {
-    console.log("createActionForNPCToken", { token, damageList, actionName });
+    // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         console.log("createActionForNPCToken:START");
         let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
@@ -209,28 +209,24 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
         token.update({ "actorData.data.actions": actionBundle });
-        console.log("createActionForNPCToken:END");
     }
 }
 /**
  * 
  * Create actions for actor from damageList
  * 
- * @param {*} actor 
- * @param {*} damageList 
- * @param {*} actionName 
+ * @param {Object} actor 
+ * @param {Array/object} damageList 
+ * @param {String} actionName 
  */
 export async function createActionForActor(actor, damageList, actionName = "Attack") {
-    console.log("createActionForActor", { actor, damageList, actionName });
+    // console.log("createActionForActor", { actor, damageList, actionName });
     if (damageList && damageList.length) {
-        console.log("createActionForActor:START");
         let actionBundle = Object.values(duplicate(getProperty(actor, "data.actions") || []));
 
         createActionFromDamage(actor, damageList, actionBundle, actionName);
 
         await actor.update({ "data.actions": actionBundle });
-        console.log("createActionForActor:END");
-        return true;
     }
 }
 
@@ -238,15 +234,14 @@ export async function createActionForActor(actor, damageList, actionName = "Atta
  * 
  * Create a actions array for a imports npc only using a bundle.
  * 
- * @param {*} actionBundle 
- * @param {*} damageList 
- * @param {*} actionName 
+ * @param {Array} actionBundle 
+ * @param {Array/Object} damageList 
+ * @param {String} actionName 
  * @returns 
  */
 export async function createActionForActionBundle(actionBundle, damageList, actionName = "Attack", actionSpeed = 0) {
     console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
     if (damageList && damageList.length) {
-        console.log("createActionForActor:START");
         createActionFromDamage(null, damageList, actionBundle, actionName, actionSpeed);
         return actionBundle;
     }
@@ -274,7 +269,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     actionBundle.push(action);
 
     const _actionDamage = (dmg, dmgType = 'slashing') => {
-        console.log("createActionFromDamage:dmg", dmg);
+        // console.log("createActionFromDamage:dmg", dmg);
         let actionDamage = createActionEntry(object, actionBundle.length);
         let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
         if (diceString) {
