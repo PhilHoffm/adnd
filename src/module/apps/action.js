@@ -253,7 +253,7 @@ export async function createActionForActionBundle(actionBundle, damageList, acti
 }
 /**
  * 
- * Helper to create actions for simple damagelist/name
+ * Helper to create actions for simple damagelist/name and dmgType
  * 
  * @param {Actor|Token} object 
  * @param {Array} damageList 
