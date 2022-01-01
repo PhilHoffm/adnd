@@ -83,13 +83,14 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     const saveType = action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
-    console.log("dice.js", "processSave", { sourceActor, sourceItem, action, sFormula });
+    console.log("dice.js processSave", { sourceActor, sourceItem, action, sFormula });
 
     if (aTargets.size > 0 && bSaveCheck) {
         aTargets.forEach(token => {
+            console.log("dice.js processSave token", { token });
             // clear any previous save flags.
             if (game.user.isGM) {
-                token.document.unsetFlag("osric", "saveCache");
+                token.actor.unsetFlag("osric", "saveCache");
             } else {
                 utilitiesManager.runAsGM({
                     operation: "unsetFlag",
@@ -120,7 +121,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             case "halve":
                                 if (game.user.isGM) {
-                                    token.document.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
+                                    token.actor.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
                                 } else {
                                     utilitiesManager.runAsGM({
                                         operation: "setFlag",
@@ -647,10 +648,10 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
         if (roll) {
             let rollTotal = roll.total;
             if (bHasTarget) {
-                console.log("dice.js", "adjustHPRoll", "targetToken--->", { targetToken });
-                const saveCache = targetToken.document.getFlag("osric", "saveCache");
-                console.log("dice.js", "adjustHPRoll", "saveCache", saveCache, sourceActor.id);
-                const halfDamage = saveCache ? (saveCache.save === 'halve' && saveCache.soureId === sourceActor.id) : false;
+                console.log("dice.js adjustHPRoll targetToken--->", { targetToken });
+                const saveCache = targetToken.actor.getFlag("osric", "saveCache");
+                const halfDamage = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
+                console.log("dice.js adjustHPRoll saveCache", saveCache, sourceActor.id, halfDamage);
 
                 // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
