@@ -243,11 +243,11 @@ export async function createActionForActor(actor, damageList, actionName = "Atta
  * @param {*} actionName 
  * @returns 
  */
-export async function createActionForActionBundle(actionBundle, damageList, actionName = "Attack") {
+export async function createActionForActionBundle(actionBundle, damageList, actionName = "Attack", actionSpeed = 0) {
     console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
     if (damageList && damageList.length) {
         console.log("createActionForActor:START");
-        createActionFromDamage(null, damageList, actionBundle, actionName);
+        createActionFromDamage(null, damageList, actionBundle, actionName, actionSpeed);
         return actionBundle;
     }
 }
@@ -261,18 +261,19 @@ export async function createActionForActionBundle(actionBundle, damageList, acti
  * @param {String} actionName 
  * @returns 
  */
-function createActionFromDamage(object, damageList, actionBundle, actionName = "Attack") {
+function createActionFromDamage(object, damageList, actionBundle, actionName = "Attack", actionSpeed = 0) {
     console.log("createActionFromDamage", { object, damageList, actionBundle, actionName });
     // create "attack" action first, default to melee/str based
     let action = createActionEntry(object, actionBundle.length);
-    action.name = 'Attack';
+    action.name = actionName;
+    action.speed = actionSpeed;
     action.type = 'melee';
     action.ability = 'none';
     action.abilityCheck.type = 'none';
     action.saveCheck.type = 'none'
     actionBundle.push(action);
 
-    const _actionDamage = (dmg) => {
+    const _actionDamage = (dmg, dmgType = 'slashing') => {
         console.log("createActionFromDamage:dmg", dmg);
         let actionDamage = createActionEntry(object, actionBundle.length);
         let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
@@ -282,7 +283,8 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
             diceString = dmg;
         }
 
-        actionDamage.name = 'Attack';
+        actionDamage.name = actionName;
+        actionDamage.damagetype = dmgType;
         actionDamage.type = 'damage';
         actionDamage.ability = 'none';
         actionDamage.formula = diceString;
@@ -292,8 +294,13 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     };
 
     // create damage entries for each valid damage dice we find in string
-    damageList.forEach(dmg => {
-        actionBundle.push(_actionDamage(dmg));
+    damageList.forEach(entry => {
+        if (entry.dmg) {
+            actionBundle.push(_actionDamage(entry.dmg, entry.dmgType));
+        } else {
+            actionBundle.push(_actionDamage(entry));
+        }
+
     })
 
     return actionBundle;
