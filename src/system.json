@@ -27,5 +27,5 @@
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/blob/main/src/system.json",
   "download": "https://gitlab.com/foundryprojects/systems/osric/-/blob/v1.0.10/package/osric-v1.0.10.zip",
-  "license": "LICENSE.txt"
+  "license": "LICENSE.md"
 }
