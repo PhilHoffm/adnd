@@ -131,6 +131,13 @@ export async function onManage_action(object, index, actionToPerform = 'create',
     }
 }
 
+/**
+ * 
+ * @param {Object} object Actor/Token
+ * @param {Number} index  Max size of the current actionBundle array for indexing
+ * @param {String} actionGroup ActionGroup name for display grouping
+ * @returns 
+ */
 export function createActionEntry(object, index, actionGroup = "") {
     let action = duplicate(game.system.template.Item['action']);
     if (action.templates instanceof Array) {
@@ -266,6 +273,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     action.ability = 'none';
     action.abilityCheck.type = 'none';
     action.saveCheck.type = 'none'
+    action.img = OSRIC.icons.general.combat[action.type];
     actionBundle.push(action);
 
     const _actionDamage = (dmg, dmgType = 'slashing') => {
@@ -285,6 +293,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
         actionDamage.formula = diceString;
         actionDamage.abilityCheck.type = 'none';
         actionDamage.saveCheck.type = 'none'
+        actionDamage.img = OSRIC.icons.general.combat[action.type];
         return actionDamage;
     };
 

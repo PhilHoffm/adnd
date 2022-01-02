@@ -44,7 +44,8 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
                         //TODO add sound for failure
                         console.log("dice.js", "processAbilityCheck", "FAILED Ability CHECK!");
                     }
-                });
+                }
+            );
         });
 
 

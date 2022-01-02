@@ -309,8 +309,7 @@ export class OSRICActor extends Actor {
    * @param {ActorData} data 
    */
   _prepareMods(data) {
-    // console.log("actor.js", "_prepareMods", "data", data)
-    console.log("actor.js", "_prepareMods======", "data", data)
+    // console.log("actor.js _prepareMods======", "data", data)
 
     // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
@@ -539,8 +538,8 @@ export class OSRICActor extends Actor {
     console.log("actor.js _buildAbilityFields======", "data", data)
 
     for (let [key, abl] of Object.entries(data.abilities)) {
-      console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
-      console.log("actor.js _buildAbilityFields key/abl", { key, abl })
+      // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
+      // console.log("actor.js _buildAbilityFields key/abl", { key, abl })
       switch (key) {
         case "str":
           let strValue = abl.value;

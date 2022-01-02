@@ -177,12 +177,12 @@
                                 {{#if (eq action.resource.type 'none')}}
                                 {{else}}
                                     <div class="action-resource-value">
-                                        <input size="4" name="resource.value" type="text"
-                                            value="{{action.resource.value}}" data-dtype="Number" />
+                                        <input size="4" name="resource.count.value" type="text"
+                                            value="{{action.resource.count.value}}" data-dtype="Number" />
                                     </div>
                                     <div class="action-resource-max">
-                                        <input size="4" name="resource.max" type="text"
-                                            value="{{action.resource.max}}" />
+                                        <input size="4" name="resource.count.max" type="text"
+                                            value="{{action.resource.count.max}}" />
                                     </div>
                                 {{/if}}
                         {{/includes}}
