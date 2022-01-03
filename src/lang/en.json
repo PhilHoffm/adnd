@@ -158,7 +158,7 @@
             },
             "type":{
                 "thrown":"Thrown",
-                "range":"Ranged",
+                "ranged":"Ranged",
                 "melee":"Melee",
                 "cast":"Cast",
                 "castmelee":"Cast-MeleeTouch",

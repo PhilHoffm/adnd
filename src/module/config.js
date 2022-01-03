@@ -23,7 +23,7 @@ OSRIC.icons = {
             "effect": "systems/osric/icons/general/EffectColor.png",
             "castmelee": "systems/osric/icons/general/MeleeColor.png",
             "castrange": "systems/osric/icons/general/RangedColor.png",
-            "range": "systems/osric/icons/general/RangedColor.png",
+            "ranged": "systems/osric/icons/general/RangedColor.png",
             "melee": "systems/osric/icons/general/MeleeColor.png",
             "thrown": "systems/osric/icons/general/RangedColor.png",
         }
@@ -192,7 +192,7 @@ OSRIC.actions.types = {
     "effect": "OSRIC.actions.type.effect",
     "castmelee": "OSRIC.actions.type.castmelee",
     "castrange": "OSRIC.actions.type.castrange",
-    "range": "OSRIC.actions.type.range",
+    "ranged": "OSRIC.actions.type.ranged",
     "melee": "OSRIC.actions.type.melee",
     "thrown": "OSRIC.actions.type.thrown",
 };

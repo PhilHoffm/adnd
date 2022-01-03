@@ -13,7 +13,7 @@
             <button data-action="cast-roll">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</button>
         {{/if}}
 
-        {{#includes action.type 'melee||range'}}
+        {{#includes action.type 'melee||ranged'}}
             <button data-action="action-attack-roll">
                 {{!-- <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="24"height="24" /> --}}
                 {{localize "OSRIC.chat.attack"}}
@@ -21,7 +21,7 @@
         {{/includes}}
 
         {{!-- {{#includes action.type 'cast||castmelee||castrange||melee||range'}} --}}
-        {{#includes action.type 'cast||melee||range'}}
+        {{#includes action.type 'cast||melee||ranged'}}
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
@@ -41,7 +41,7 @@
             <button data-action="action-effect-roll">{{localize "OSRIC.chat.effect"}}</button>
         {{/if}}
 
-        {{#includes action.type 'cast||melee||range'}}
+        {{#includes action.type 'cast||melee||ranged'}}
             {{#if (eq action.abilityCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}

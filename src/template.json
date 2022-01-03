@@ -527,7 +527,7 @@
       },
       "actionEffect":{
          "durationFormula":"",
-         "durationType":"rounds",
+         "durationType":"round",
          "changes":[
             
          ],
@@ -554,7 +554,7 @@
          "effect":{
             "duration":{
                "formula":"",
-               "type":"rounds"
+               "type":"round"
             },
             "changes":[
                

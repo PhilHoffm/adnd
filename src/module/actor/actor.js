@@ -314,8 +314,8 @@ export class OSRICActor extends Actor {
     // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
     // add data.level.{divine|arcane|highest}
-    // add data.mods.attack.{melee|range|thrown}
-    // add data.mods.damage.{melee|range|thrown}
+    // add data.mods.attack.{melee|ranged|thrown}
+    // add data.mods.damage.{melee|ranged|thrown}
     data.data.mods = {};
     data.data.mods.attack = {};
     data.data.mods.damage = {};
