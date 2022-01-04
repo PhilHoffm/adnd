@@ -22,6 +22,35 @@ import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
 
+/**
+ * 
+ * Extend this to override _applyUpgrade
+ * 
+ * //TODO: Reported as bug, remove when fixed
+ * 
+ */
+class OSRICActiveEffect extends ActiveEffect {
+  _applyUpgrade(actor, change) {
+    // console.log("osric.js _applyUpgrade", { actor, change });
+    let { key, value, mode } = change;
+    // console.log("osric.js _applyUpgrade key, value, mode", { key, value, mode });
+    const current = foundry.utils.getProperty(actor.data, key);
+    // console.log("osric.js _applyUpgrade current", { current });
+    // if ((typeof (current) !== "number") || !Number.isNumeric(value)) return null;
+    if (current && (typeof (current) !== "number")) return null;
+    if (!Number.isNumeric(value)) return null;
+    value = Number(value);
+    // console.log("osric.js _applyUpgrade value 1", { value });
+    if (current && (mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE) && (current >= value)) return null;
+    if (current && (mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE) && (current <= value)) return null;
+    foundry.utils.setProperty(actor.data, key, value);
+    // console.log("osric.js _applyUpgrade value 2", { value });
+    return value;
+  }
+
+}
+
+
 Hooks.once('init', async function () {
 
   console.log("osric | Initializing OSRIC System");
@@ -67,6 +96,7 @@ Hooks.once('init', async function () {
   CONFIG.Actor.documentClass = OSRICActor;
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
+  CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
 
   // Charsheet tweaks
   CONFIG.sidetab = false;
@@ -85,6 +115,7 @@ Hooks.once('init', async function () {
   Actors.registerSheet("osric", OSRICActorSheetAlternate, { makeDefault: false });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
+
 
   // Items.unregisterSheet("core", ActiveEffectConfig);
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
@@ -305,7 +336,7 @@ Hooks.on("preCreateItem", (createData, options, userId) => {
  */
 Hooks.on("applyActiveEffect", (one, two, three) => {
   console.log("osric.js applyActiveEffect", { one, two, three });
-}
+});
 
 Hooks.on("preCreateToken", async function (token, tokenData, options) {
   console.log("Hooks:preCreateToken", { token, tokenData, options });

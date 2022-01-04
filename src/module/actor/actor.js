@@ -489,31 +489,33 @@ export class OSRICActor extends Actor {
   _prepareResists(data) {
     console.log("actor.js _prepareResists====== data", data)
 
-    const _resistHelper = (list) => {
-      let res = [];
-      list.forEach(element => {
-        element.changes.forEach(chg => {
-          if (chg.value) {
-            const value = chg.value.trim();
-            res[value.toLowerCase()] = true;
-          }
-        });
-      });
-      return res;
-    };
+    // const _resistHelper = (list) => {
+    //   let res = [];
+    //   list.forEach(element => {
+    //     element.changes.forEach(chg => {
+    //       if (chg.value) {
+    //         const value = chg.value.trim();
+    //         res[value.toLowerCase()] = true;
+    //       }
+    //     });
+    //   });
+    //   return res;
+    // };
 
-    // populate simple resists by effects "RESIST: FIRE"
-    const activeEffectsList = this.data.effects.filter((effect) => { return !effect.disabled });
-    const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
-    data.simpleResists = _resistHelper(resistList);
+    // // populate simple resists by effects "RESIST: FIRE"
+    // const activeEffectsList = this.data.effects.filter((effect) => { return !effect.disabled });
+    // const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
+    // data.simpleResists = _resistHelper(resistList);
 
-    // populate simple resists by effects "IMMUNE: FIRE"
-    const immunitiesList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
-    data.simpleImmunities = _resistHelper(immunitiesList);
+    // // populate simple resists by effects "IMMUNE: FIRE"
+    // const immunitiesList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
+    // data.simpleImmunities = _resistHelper(immunitiesList);
 
-    // populate simple resists by effects "VULN: FIRE"
-    const vulnList = effectManager.getEffectsByChangesKey('VULN', activeEffectsList);
-    data.simpleVulnerabilities = _resistHelper(vulnList);
+    // // populate simple resists by effects "VULN: FIRE"
+    // const vulnList = effectManager.getEffectsByChangesKey('VULN', activeEffectsList);
+    // data.simpleVulnerabilities = _resistHelper(vulnList);
+
+
 
     // for perdice/amount resistance we use ActiveEffects
     // data.resistance.perdice.fire 2 (each die of fire damage -2)
