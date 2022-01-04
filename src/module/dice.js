@@ -675,66 +675,44 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                     if (halfDamage) {
                         rollTotal = Math.round(rollTotal * 0.5);
                     }
+
                     // calculate the total "perdiceValue"
-                    const resistsPerdice = helperResistFind('perDice', targetActor.data.resists);
-                    let perDiceFormula = "";
-                    for (let ef in resistsPerdice) {
-                        if (damageType === ef.toLowerCase()) {
-                            // console.log("dice.js", "adjustHPRoll", "perDiceFormula ef-->", ef);
-                            perDiceFormula += (perDiceFormula.length > 0 ? " + " + resistsPerdice[ef].amount : resistsPerdice[ef].amount);
-                        }
-                    }
+                    const resistsPerdice = parseInt(targetActor.data?.resists?.perdice[damageType] || 0);
                     // process perdice modifications first!
-                    if (perDiceFormula.length > 0) {
-                        const pRoll = await new Roll(perDiceFormula).roll({ async: true });
-                        pRoll.evaluate();
-                        const perdiceValue = pRoll.total;
+                    if (resistsPerdice) {
                         rollTotal = 0;
                         // best effort to not lose modifiers outside of die rolls
                         const otherTerms = roll.total - roll.results[0];
                         for (let dieRoll of roll.dice) {
                             for (let rolled of dieRoll.results) {
-                                rollTotal += Math.max((rolled.result + (perdiceValue)), 1);
+                                rollTotal += Math.max((rolled.result + (resistsPerdice)), 1);
                                 // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
                                 // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
                             }
                         }
                         rollTotal += otherTerms;
-                        console.log("dice.js", "adjustHPRoll", "perdice rollTotal", rollTotal);
+                        console.log("dice.js adjustHPRoll perdice rollTotal", rollTotal);
                     }
 
                     // resists 50% reduced damage
-                    const resistStandard = helperResistFind('simple', targetActor.data.resists);
-                    let bResisted = false;
-                    for (let ef in resistStandard) {
-                        if (damageType === ef.toLowerCase() && !bResisted) {
-                            bResisted = true;
-                            rollTotal = Math.round(rollTotal * 0.5);
-                            console.log("dice.js", "adjustHPRoll", "resistStandard", rollTotal);
-                        }
+                    const resistStandard = targetActor.data.simpleResists[damageType];
+                    if (resistStandard) {
+                        rollTotal = Math.round(rollTotal * 0.5);
+                        console.log("dice.js adjustHPRoll resistStandard", rollTotal);
                     }
 
                     // immunities, 
-                    const immunitiesStandard = helperResistFind('simple', targetActor.data.immunities);
-                    let bImmuned = false;
-                    for (let ef in immunitiesStandard) {
-                        if (damageType === ef.toLowerCase() && !bImmuned) {
-                            bImmuned = true;
-                            rollTotal = 0;
-                        }
+                    const immunitiesStandard = targetActor.data.simpleImmunities[damageType];
+                    if (immunitiesStandard) {
+                        rollTotal = 0;
                     }
 
                     // vulnerable, double damage
-                    const vulnerabilitiesStandard = helperResistFind('simple', targetActor.data.vulnerabilities);
-                    let bVulned = false;
-                    for (let ef in vulnerabilitiesStandard) {
-                        if (damageType === ef.toLowerCase() && !bVulned) {
-                            bVulned = true;
-                            rollTotal *= 2;
-                        }
+                    const vulnerabilitiesStandard = targetActor.data.simpleVulnerabilities[damageType];
+                    if (vulnerabilitiesStandard) {
+                        rollTotal *= 2;
                     }
                 }
-
 
                 console.log("Adjusted total = ", rollTotal);
             }

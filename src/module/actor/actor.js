@@ -165,18 +165,13 @@ export class OSRICActor extends Actor {
         divine: 0
       }
     }
-    actorData.data.caster.levels.arcane = parseInt(
-      actorData.data.spellInfo.level.arcane.value +
-      actorData.data.mods.levels.arcane);
-
-    actorData.data.caster.levels.divine = parseInt(
-      actorData.data.spellInfo.level.divine.value +
-      actorData.data.mods.levels.divine);
+    actorData.data.caster.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.data.mods?.levels?.arcane || 0));
+    actorData.data.caster.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.data.mods?.levels?.divine || 0));
 
   }
 
   _prepareArmorClass(actorData) {
-    console.log("actor.js", "_prepareArmorClass start", duplicate(actorData));
+    console.log("actor.js _prepareArmorClass start", duplicate(actorData));
 
 
     actorData.armorClass = {};
@@ -188,7 +183,7 @@ export class OSRICActor extends Actor {
     let cloakArmor = 0;
     let otherArmor = 0;
     actorData.armors.forEach((item) => {
-      console.log("actor.js", "_prepareArmorClass", "item", item);
+      console.log("actor.js _prepareArmorClass item", item);
       switch (item.data.data.protection.type) {
         case "armor":
           if (item.data.data.protection.ac < bestArmor) {
@@ -216,35 +211,35 @@ export class OSRICActor extends Actor {
 
     });
 
-    const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
+    // const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
 
-    const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
-    // need await? can't use it without breaking prepareDerivedData().
-    const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
+    // const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
+    // // need await? can't use it without breaking prepareDerivedData().
+    // const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
 
-    const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
-    const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
+    // const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
+    // const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
 
-    console.log("actor.js", "_prepareArmorClass baseValue and acModValue", baseValue, acModValue);
+    // console.log("actor.js", "_prepareArmorClass baseValue and acModValue", baseValue, acModValue);
 
     // TODO implement armor for melee/range attacks
-    const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
-    const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
+    // const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
+    // const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
 
-    const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
-    const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
+    // const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
+    // const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
 
-    const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
-    const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
+    // const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
+    // const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
 
-    const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
-    const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
+    // const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
+    // const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
 
 
-    console.log("actor.js", "_prepareArmorClass baseEffectList", baseEffectList, baseValue);
-    if (baseEffectList.length && baseValue < bestArmor) {
-      bestArmor = baseValue;
-    }
+    // console.log("actor.js", "_prepareArmorClass baseEffectList", baseEffectList, baseValue);
+    // if (baseEffectList.length && baseValue < bestArmor) {
+    //   bestArmor = baseValue;
+    // }
 
     actorData.armorClass.armor = bestArmor - bestArmorMod;
     actorData.armorClass.shield = -(shieldArmor);
@@ -252,7 +247,8 @@ export class OSRICActor extends Actor {
     actorData.armorClass.cloak = -(cloakArmor);
     actorData.armorClass.other = -(otherArmor);
     actorData.armorClass.dex = actorData.data.abilities.dex.defensive;
-    actorData.armorClass.modEffects = -(acModValue);
+    // actorData.armorClass.modEffects = -(acModValue);
+    actorData.armorClass.modEffects = -(parseInt(actorData.data.mods?.ac?.value || 0));
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
@@ -313,66 +309,105 @@ export class OSRICActor extends Actor {
 
     // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
+    // data.data.mods = {
+    //   ac: {
+    //     value: 0,
+    //     base: 10,
+    //     shield: 0,
+    //   },
+    //   attack: {
+    //     melee: 0,
+    //     ranged: 0,
+    //     thrown: 0,
+    //   },
+    //   damage: {
+    //     melee: 0,
+    //     ranged: 0,
+    //   },
+    //   saves: {
+    //     all: 0,
+    //     ppd: 0,
+    //     rsw: 0,
+    //     spell: 0,
+    //     breath: 0,
+    //   },
+    //   checks: {
+    //     all: 0,
+    //   },
+    //   levels: {
+    //     divine: 0,
+    //     arcane: 0,
+    //     turnrank: 0
+    //   },
+    //   turnrank: {
+    //   },
+    // };
+
+
     // add data.level.{divine|arcane|highest}
     // add data.mods.attack.{melee|ranged|thrown}
     // add data.mods.damage.{melee|ranged|thrown}
-    data.data.mods = {};
-    data.data.mods.attack = {};
-    data.data.mods.damage = {};
-    data.data.mods.levels = {};
+    // data.data.mods.attack = {};
+    // data.data.mods.damage = {};
+    // data.data.mods.levels = {};
 
-    const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
+    // data.data.mods.saves = {}; // need to add SAVE effect 
+    // data.data.mods.checks = {}; // need to add CHECK effect 
+
+
+
+    // const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
     // console.log("actor.js", "_prepareMods", "activeEffectsList", activeEffectsList)
 
-    const attacksList = effectManager.getEffectsByChangesKey('ATTACK', activeEffectsList);
-    const atkMod = effectManager.getEffectChangesValueTotal('ATTACK', attacksList);
+    // const attacksList = effectManager.getEffectsByChangesKey('ATTACK', activeEffectsList);
+    // const atkMod = effectManager.getEffectChangesValueTotal('ATTACK', attacksList);
 
-    const damageList = effectManager.getEffectsByChangesKey('DAMAGE', activeEffectsList);
-    const dmgMod = effectManager.getEffectChangesValueTotal('DAMAGE', damageList);
+    // const damageList = effectManager.getEffectsByChangesKey('DAMAGE', activeEffectsList);
+    // const dmgMod = effectManager.getEffectChangesValueTotal('DAMAGE', damageList);
 
-    const meleeAttacksList = effectManager.getEffectsByChangesKey('ATTACKMELEE', activeEffectsList);
-    const meleeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKMELEE', meleeAttacksList);
+    // const meleeAttacksList = effectManager.getEffectsByChangesKey('ATTACKMELEE', activeEffectsList);
+    // const meleeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKMELEE', meleeAttacksList);
 
-    const meleeDamageList = effectManager.getEffectsByChangesKey('DAMAGEMELEE', activeEffectsList);
-    const meleeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGEMELEE', meleeDamageList);
+    // const meleeDamageList = effectManager.getEffectsByChangesKey('DAMAGEMELEE', activeEffectsList);
+    // const meleeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGEMELEE', meleeDamageList);
 
-    const rangeAttacksList = effectManager.getEffectsByChangesKey('ATTACKRANGE', activeEffectsList);
-    const rangeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKRANGE', rangeAttacksList);
+    // const rangeAttacksList = effectManager.getEffectsByChangesKey('ATTACKRANGE', activeEffectsList);
+    // const rangeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKRANGE', rangeAttacksList);
 
-    const rangeDamageList = effectManager.getEffectsByChangesKey('DAMAGERANGE', activeEffectsList);
-    const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
+    // const rangeDamageList = effectManager.getEffectsByChangesKey('DAMAGERANGE', activeEffectsList);
+    // const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
 
-    // melee
-    data.data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
-    data.data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
-    // range
-    data.data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
-    data.data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
-    // thrown
-    data.data.mods.attack.thrown = (dmgMod) || 0;
-    data.data.mods.damage.thrown = (dmgMod) || 0;
+    // // melee
+    // data.data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
+    // data.data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
+    // // range
+    // data.data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
+    // data.data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
+    // // thrown
+    // data.data.mods.attack.thrown = (dmgMod) || 0;
+    // data.data.mods.damage.thrown = (dmgMod) || 0;
 
-    // level
-    const levelList = effectManager.getEffectsByChangesKey('LEVEL', activeEffectsList);
-    const levelMod = effectManager.getEffectChangesValueTotal('LEVEL', levelList);
+    // // level
+    // const levelList = effectManager.getEffectsByChangesKey('LEVEL', activeEffectsList);
+    // const levelMod = effectManager.getEffectChangesValueTotal('LEVEL', levelList);
 
-    data.data.mods.levels.level = levelMod || 0;
-    // arcane level
-    const arcaneLevelList = effectManager.getEffectsByChangesKey('LEVELARCANE', activeEffectsList);
-    const arcaneLevelMod = effectManager.getEffectChangesValueTotal('LEVELARCANE', arcaneLevelList);
+    // data.data.mods.levels.level = levelMod || 0;
+    // // arcane level
+    // const arcaneLevelList = effectManager.getEffectsByChangesKey('LEVELARCANE', activeEffectsList);
+    // const arcaneLevelMod = effectManager.getEffectChangesValueTotal('LEVELARCANE', arcaneLevelList);
 
-    data.data.mods.levels.arcane = (levelMod + arcaneLevelMod) || 0;
-    // divine level
-    const divineLevelList = effectManager.getEffectsByChangesKey('LEVELDIVINE', activeEffectsList);
-    const divineLevelMod = effectManager.getEffectChangesValueTotal('LEVELDIVINE', divineLevelList);
+    // data.data.mods.levels.arcane = (levelMod + arcaneLevelMod) || 0;
+    // // divine level
+    // const divineLevelList = effectManager.getEffectsByChangesKey('LEVELDIVINE', activeEffectsList);
+    // const divineLevelMod = effectManager.getEffectChangesValueTotal('LEVELDIVINE', divineLevelList);
 
-    data.data.mods.levels.divine = (levelMod + divineLevelMod) || 0;
+    // data.data.mods.levels.divine = (levelMod + divineLevelMod) || 0;
 
-    // turn, this boosts the effect TURN ability
-    const turnList = effectManager.getEffectsByChangesKey('TURNRANK', activeEffectsList);
-    const turnMod = effectManager.getEffectChangesValueTotal('TURNRANK', turnList);
+    // // turn, this boosts the effect TURN ability
+    // const turnList = effectManager.getEffectsByChangesKey('TURNRANK', activeEffectsList);
+    // const turnMod = effectManager.getEffectChangesValueTotal('TURNRANK', turnList);
 
-    data.data.mods.levels.turnrank = turnMod || 0;
+    // data.data.mods.levels.turnrank = turnMod || 0;
 
   }
 
@@ -384,81 +419,48 @@ export class OSRICActor extends Actor {
    * 
    */
   _prepareResists(data) {
-    console.log("actor.js", "_prepareResists======", "data", data)
-    const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
-    const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
-    const resists = this._resistHelper(resistList);
-    // console.log("actor.js", "_prepareResists", "resists-->", resists);
-    data.resists = resists;
+    console.log("actor.js _prepareResists====== data", data)
 
-    const immuneList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
-    const immunities = this._resistHelper(immuneList);
-    // console.log("actor.js", "_prepareResists", "immunities-->", immunities);
-    data.immunities = immunities;
-
-    const vulnerableList = effectManager.getEffectsByChangesKey('VULNERABLE', activeEffectsList);
-    const vulnerabilities = this._resistHelper(vulnerableList);
-    // console.log("actor.js", "_prepareResists", "vulnerabilities-->", vulnerabilities);
-    data.vulnerabilities = vulnerabilities;
-  }
-
-  /**
-   * Returns a structured resist, resist of amount or resist per dice
-   * 
-   * @param {List of effects} list 
-   * 
-   * @return the resists structure objects
-   * 
-   */
-  _resistHelper(list) {
-    let resists = {};
-
-    list.forEach(element => {
-      element.changes.forEach(chg => {
-        const params = chg.value.split(" ");
-        switch (params.length) {
-          case 1:
-            if (!resists[params[0]]) {
-              resists[params[0]] = {
-                'simple': true
-              }
-            }
-            break
-
-          case 2:
-            if (!resists[params[0]] && params[1]) {
-              resists[params[0]] = {
-                'hasAmount': true,
-                'value': chg.value,
-                'amount': params[1]
-              };
-            } else if (params[1]) {
-              const newAmount = params[1];
-              resists[params[0]].amount += " + " + newAmount;
-            }
-            break
-
-          case 3:
-            if (!resists[params[0]] && params[1].toUpperCase() === 'PERDICE' && params[2]) {
-              resists[params[0]] = {
-                'perDice': true,
-                'value': chg.value,
-                'amount': params[2]
-              };
-            } else if (params[1].toUpperCase() === 'PERDICE' && params[2]) {
-              const newPerDice = params[2];
-              resists[params[0]].amount += " + " + newPerDice;
-            }
-            break
-
-          default:
-            console.log("Invalid value parameters on resist for " + element.label);
-            break
-        }
+    const _resistHelper = (list) => {
+      let res = [];
+      list.forEach(element => {
+        element.changes.forEach(chg => {
+          if (chg.value) {
+            const value = chg.value.trim();
+            res[value.toLowerCase()] = true;
+          }
+        });
       });
-    });
+      return res;
+    };
 
-    return resists;
+    // populate simple resists by effects "RESIST: FIRE"
+    const activeEffectsList = this.data.effects.filter((effect) => { return !effect.disabled });
+    const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
+    data.simpleResists = _resistHelper(resistList);
+
+    // populate simple resists by effects "IMMUNE: FIRE"
+    const immunitiesList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
+    data.simpleImmunities = _resistHelper(immunitiesList);
+
+    // populate simple resists by effects "VULN: FIRE"
+    const vulnList = effectManager.getEffectsByChangesKey('VULN', activeEffectsList);
+    data.simpleVulnerabilities = _resistHelper(vulnList);
+
+    // for perdice/amount resistance we use ActiveEffects
+    // data.resistance.perdice.fire 2 (each die of fire damage -2)
+    // data.resistance.amount.cold 2 (reduce cold damage total -2)
+    // let resistance = {
+    //   perdice: {
+    //     fire: 0,
+    //     cold: 0,
+    //   },
+    //   amount: {
+    //     fire: 0,
+    //     cold: 0,
+    //   }
+    // }
+    // console.log("actor.js _prepareResists====== resistance", resistance)
   }
 
   /**
@@ -826,52 +828,6 @@ export class OSRICActor extends Actor {
     return this.deleteEmbeddedEntity("Item", [itemId], options);
   }
 
-  /**
-   * Create action using damagelist
-   * 
-   * @param {Array} damageList 
-   * @param {String} actionName 
-   */
-  async createActionFromDamage(damageList, actionName = 'Attack') {
-    console.log("createActionFromDamage:START");
-    let actionBundle = Object.values(duplicate(getProperty(this, "data.actions") || []));
-
-    // create "attack" action first, default to melee/str based
-    let action = actionManager.createActionEntry(token.actor, actionBundle.length);
-    action.name = actionName;
-    action.type = 'melee';
-    action.ability = 'none';
-    action.abilityCheck.type = 'none';
-    action.saveCheck.type = 'none'
-    actionBundle.push(action);
-
-    const _actionDamage = (dmg) => {
-      console.log("createActionFromDamage:dmg", dmg);
-      let actionDamage = actionManager.createActionEntry(this, actionBundle.length);
-      let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
-      if (diceString) {
-        diceString = diceManager.diceFixer(diceString[0]);
-      } else {
-        diceString = dmg;
-      }
-
-      actionDamage.name = actionName;
-      actionDamage.type = 'damage';
-      actionDamage.ability = 'none';
-      actionDamage.formula = diceString;
-      actionDamage.abilityCheck.type = 'none';
-      actionDamage.saveCheck.type = 'none'
-      return actionDamage;
-    };
-
-    // create damage entries for each valid damage dice we find in string
-    damageList.forEach(dmg => {
-      actionBundle.push(_actionDamage(dmg));
-    })
-
-    token.update({ "actorData.data.actions": actionBundle });
-    console.log("createActionForNPCToken:END");
-  }
 
 }
 

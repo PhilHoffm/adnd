@@ -41,6 +41,7 @@ Hooks.once('init', async function () {
     OSRICItem,
     // OSRICCombat,
     config: OSRIC,
+    const: CONST,
     diceManager: diceManager,
     macrosManager: macrosManager,
     chatManager: chatManager,
