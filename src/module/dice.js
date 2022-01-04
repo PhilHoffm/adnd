@@ -694,23 +694,18 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         console.log("dice.js adjustHPRoll perdice rollTotal", rollTotal);
                     }
 
-                    // resists 50% reduced damage
-                    const resistStandard = targetActor.data.simpleResists[damageType];
-                    if (resistStandard) {
-                        rollTotal = Math.round(rollTotal * 0.5);
-                        console.log("dice.js adjustHPRoll resistStandard", rollTotal);
-                    }
-
-                    // immunities, 
-                    const immunitiesStandard = targetActor.data.simpleImmunities[damageType];
-                    if (immunitiesStandard) {
-                        rollTotal = 0;
-                    }
-
-                    // vulnerable, double damage
-                    const vulnerabilitiesStandard = targetActor.data.simpleVulnerabilities[damageType];
-                    if (vulnerabilitiesStandard) {
-                        rollTotal *= 2;
+                    // resists by amount 50%/100%/-100% reduced damage
+                    const resist = targetActor.data?.resists[damageType];
+                    console.log("dice.js adjustHPRoll resist", resist);
+                    if (resist) {
+                        let { group, amount } = resist.match(/^(\d+)[$%]/);
+                        console.log("dice.js adjustHPRoll resist", group, amount);
+                        amount = parseInt(amount || 0);
+                        if (amount && amount != 0) {
+                            const resistAmount = Math.round(amount * 0.01); // get percent multiplier
+                            rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
+                            console.log("dice.js adjustHPRoll resist", { amount, resistAmount, rollTotal });
+                        }
                     }
                 }
 
