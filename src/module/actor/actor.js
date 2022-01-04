@@ -241,14 +241,59 @@ export class OSRICActor extends Actor {
     //   bestArmor = baseValue;
     // }
 
+
+    /**
+     * ActiveEffect
+     * 
+     * data.mods.ac.value 
+     * data.mods.ac.base (use lowest)
+     */
+    if (actorData.data.mods?.ac?.base) {
+      const modBase = parseInt(actorData.data.mods.ac?.base);
+      if (modBase < bestArmor) bestArmor = modBase;
+    }
+
     actorData.armorClass.armor = bestArmor - bestArmorMod;
     actorData.armorClass.shield = -(shieldArmor);
     actorData.armorClass.ring = -(ringArmor);
     actorData.armorClass.cloak = -(cloakArmor);
     actorData.armorClass.other = -(otherArmor);
     actorData.armorClass.dex = actorData.data.abilities.dex.defensive;
-    // actorData.armorClass.modEffects = -(acModValue);
+    // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
+    // so things like shield +1 with AC: 1 make sense to people
     actorData.armorClass.modEffects = -(parseInt(actorData.data.mods?.ac?.value || 0));
+
+
+    /**
+     * ActiveEffect
+     * 
+     * data.mods.ac.melee.value
+     * data.mods.ac.ranged.value
+     * data.mods.ac.melee.base (use lowest)
+     * data.mods.ac.ranged.base (use lowest)
+     */
+    // melee/ranged specific AC fields
+    let armorMeleeBase = bestArmor;
+    let armorRangedBase = bestArmor;
+    let armorMeleeMod = 0;
+    let armorRangedMod = 0;
+    if (actorData.data.mods?.acbaseranged) {
+      const modBaseValue = parseInt(actorData.data.mods.ac.ranged.base || bestArmor);
+      if (modValue < armorRangedBase) armorRangedBase = modBaseValue;
+    }
+    if (actorData.data.mods?.acbasemelee) {
+      const modBaseValue = parseInt(actorData.data.mods.ac.melee.base || bestArmor);
+      if (modValue < armorMeleeBase) armorMeleeBase = modBaseValue;
+    }
+
+    if (actorData.data.mods?.acranged) {
+      const modValue = parseInt(actorData.data.mods.ac.ranged.value || 0);
+      armorRangedMod = -(modValue);
+    }
+    if (actorData.data.mods?.acmelee) {
+      const modValue = parseInt(actorData.data.mods.ac.melee.value || 0);
+      armorMeleeMod = -(modValue);
+    }
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
@@ -289,6 +334,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.other +
       actorData.armorClass.dex - bestArmorMod;
 
+    // ignore dex
     actorData.armorClass.nodex =
       actorData.armorClass.armor +
       actorData.armorClass.shield +
@@ -297,7 +343,29 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other;
 
-    console.log("actor.js", "_prepareArmorClass end", duplicate(actorData));
+    // ranged specific AC
+    actorData.armorClass.acranged =
+      armorRangedBase +
+      armorRangedMod +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      actorData.armorClass.dex;
+
+    // melee specific AC
+    actorData.armorClass.armormelee =
+      armorMeleeBase +
+      armorMeleeMod +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      actorData.armorClass.dex;
+
+    console.log("actor.js _prepareArmorClass end", duplicate(actorData));
   }
 
   /**
@@ -449,16 +517,11 @@ export class OSRICActor extends Actor {
 
     // for perdice/amount resistance we use ActiveEffects
     // data.resistance.perdice.fire 2 (each die of fire damage -2)
-    // data.resistance.amount.cold 2 (reduce cold damage total -2)
     // let resistance = {
     //   perdice: {
     //     fire: 0,
     //     cold: 0,
     //   },
-    //   amount: {
-    //     fire: 0,
-    //     cold: 0,
-    //   }
     // }
     // console.log("actor.js _prepareResists====== resistance", resistance)
   }
