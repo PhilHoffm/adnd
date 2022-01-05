@@ -260,13 +260,16 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
             case "melee":
                 bonusFormula.push("@abilities.str.dmg");
                 bonusFormula.push("@mods.damage.melee");
+                bonusFormula.push("@mods.damage.value");
                 break
             case "thrown":
                 bonusFormula.push("@abilities.str.dmg");
                 bonusFormula.push("@mods.damage.thrown");
+                bonusFormula.push("@mods.damage.value");
                 break
             case "ranged":
                 bonusFormula.push("@mods.damage.range");
+                bonusFormula.push("@mods.damage.value");
                 break
             default:
                 break
@@ -312,20 +315,26 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
         bDamage = (sourceAction.type === 'damage');
         let formulaDamage = sourceAction.formula;
         let bonusFormula = [];
-        switch (sourceAction.ability) {
-            case "str":
-                bonusFormula.push("@abilities.str.dmg");
-                bonusFormula.push("@mods.damage.melee");
-                break;
-            case "dex":
-                bonusFormula.push("@mods.damage.range");
-                break;
+        if (!bDamage) {
+            bonusFormula.push("@mods.heal.value");
+        } else {
+            switch (sourceAction.ability) {
+                case "str":
+                    bonusFormula.push("@abilities.str.dmg");
+                    bonusFormula.push("@mods.damage.melee");
+                    bonusFormula.push("@mods.damage.value");
+                    break;
+                case "dex":
+                    bonusFormula.push("@mods.damage.range");
+                    bonusFormula.push("@mods.damage.value");
+                    break;
 
-            case "none":
-                break;
+                case "none":
+                    break;
 
-            default:
-                break
+                default:
+                    break
+            }
         }
         const otherdmg = Object.values(sourceAction.otherdmg);
         // Need to see if the bonusFormula exists and append if so
@@ -461,15 +470,18 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             case "melee":
                 bonusFormula.push("@abilities.str.hit");
                 bonusFormula.push("@mods.attack.melee");
+                bonusFormula.push("@mods.attack.value");
                 break
             case "thrown":
                 bonusFormula.push("@abilities.str.hit");
                 bonusFormula.push("@abilities.dex.missile");
                 bonusFormula.push("@mods.attack.thrown");
+                bonusFormula.push("@mods.attack.value");
                 break
             case "ranged":
                 bonusFormula.push("@abilities.dex.missile");
                 bonusFormula.push("@mods.attack.range");
+                bonusFormula.push("@mods.attack.value");
                 break
             default:
                 break
@@ -482,6 +494,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                     bonusFormula.push("@abilities.str.hit");
                 }
                 bonusFormula.push("@mods.attack.melee");
+                bonusFormula.push("@mods.attack.value");
                 break;
             case "thrown":
                 if (sourceAction.ability === 'str') {
@@ -491,12 +504,14 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                     bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.thrown");
+                bonusFormula.push("@mods.attack.value");
                 break;
             case "ranged":
                 if (sourceAction.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.range");
+                bonusFormula.push("@mods.attack.value");
                 break;
 
             default:
