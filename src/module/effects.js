@@ -21,7 +21,7 @@ export async function onManageActiveEffect(event, owner) {
                 origin: owner.uuid,
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
                 // disabled: li.dataset.effectType === "inactive"
-                disabled: true
+                disabled: false
             }]);
         case "edit":
             return effect.sheet.render(true);

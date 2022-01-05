@@ -355,8 +355,8 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
         aTargets.forEach(target => {
             const sTargetSize = target.actor.data.data.attributes.size;
             const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
-            if (sourceItem) damageFlavor = bLargeDMG ? "[LARGE]" : "";
-            if (sourceItem && bLargeDMG) {
+            if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
+            if (bDamage && sourceItem && bLargeDMG) {
                 adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, largeDamageFormulas, bDamage);
             } else {
                 adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, damageFormulas, bDamage);
@@ -676,39 +676,42 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         rollTotal = Math.round(rollTotal * 0.5);
                     }
 
-                    // calculate the total "perdiceValue"
-                    let resistsPerdice;
-                    try {
-                        resistsPerdice = parseInt(targetActor.data.data.mods.resists.perdice[damageType] || 0);
-                    } catch { }
-                    // process perdice modifications first!
-                    if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
-                        rollTotal = 0;
-                        // best effort to not lose modifiers outside of die rolls
-                        const otherTerms = roll.total - roll.results[0];
-                        for (let dieRoll of roll.dice) {
-                            for (let rolled of dieRoll.results) {
-                                rollTotal += Math.max((rolled.result + (parseInt(resistsPerdice))), 1);
-                                // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
-                                // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                    // if this is damage, calculate resists
+                    if (bDamage) {
+                        // calculate the total "perdiceValue"
+                        let resistsPerdice;
+                        try {
+                            resistsPerdice = parseInt(targetActor.data.data.mods.resists.perdice[damageType] || 0);
+                        } catch { }
+                        // process perdice modifications first!
+                        if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
+                            rollTotal = 0;
+                            // best effort to not lose modifiers outside of die rolls
+                            const otherTerms = roll.total - roll.results[0];
+                            for (let dieRoll of roll.dice) {
+                                for (let rolled of dieRoll.results) {
+                                    rollTotal += Math.max((rolled.result + (parseInt(resistsPerdice))), 1);
+                                    // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
+                                    // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                                }
                             }
+                            rollTotal += otherTerms;
+                            console.log("dice.js adjustHPRoll perdice rollTotal", rollTotal);
                         }
-                        rollTotal += otherTerms;
-                        console.log("dice.js adjustHPRoll perdice rollTotal", rollTotal);
-                    }
 
-                    // resists by amount 50%/100%/-100% reduced damage
-                    let resist;
-                    try {
-                        resist = targetActor.data.data.mods.resists[damageType];
-                    } catch { }
-                    console.log("dice.js adjustHPRoll resist", { resist, damageType });
-                    if (resist && Number.isNumeric(resist)) {
-                        const amount = parseInt(resist);
-                        if (amount && amount != 0) {
-                            const resistAmount = (amount * 0.01); // get percent multiplier
-                            rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
-                            console.log("dice.js adjustHPRoll resist", { amount, resistAmount, rollTotal });
+                        // resists by amount 50%/100%/-100% reduced damage
+                        let resist;
+                        try {
+                            resist = targetActor.data.data.mods.resists[damageType];
+                        } catch { }
+                        console.log("dice.js adjustHPRoll resist", { resist, damageType });
+                        if (resist && Number.isNumeric(resist)) {
+                            const amount = parseInt(resist);
+                            if (amount && amount != 0) {
+                                const resistAmount = (amount * 0.01); // get percent multiplier
+                                rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
+                                console.log("dice.js adjustHPRoll resist", { amount, resistAmount, rollTotal });
+                            }
                         }
                     }
                 }
