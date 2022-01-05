@@ -137,7 +137,10 @@
                   "min":0,
                   "max":0,
                   "temp":0,
-                  "tempmax":0
+                  "tempmax":0,
+                  "absorb" : [
+                     
+                  ]
                },
                "init":{
                   "value":0,

@@ -120,15 +120,13 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  */
 export function evaluateFormulaValue(formula, data = null) {
     if (formula) {
-        const fRoll = new Roll(String(formula), data).roll({ async: false });
-        // try {
-        //     fRoll.evaluate();
-        // } catch (err) {
-        //     ui.notifications.error(`effects.js, evaludateFormulaValue error: ${err}`);
-        //     console.error("effects.js evaluateFormulaValue", { formula, err });
-        //     return 0;
-        // }
-        return fRoll.total;
+        let fRoll;
+        try {
+            fRoll = new Roll(String(formula), data).roll({ async: false });
+        } catch {
+            return 0
+        }
+        return Math.round(fRoll.total); // round it off
     } else {
         return 0;
     }
@@ -166,7 +164,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
-    let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true });
+    let durationRollResult;
+    if (action.effect.duration.formula) durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true });
     const effectDuration = action.effect.duration.formula ? durationRollResult.total : 0
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@abilities.str.value/2] sorta things.
@@ -263,7 +262,10 @@ export async function undoEffect(targetToken, effectId) {
 
     if (!game.user.isGM) return;
 
-    const deleted = await targetToken.deleteEmbeddedDocuments("ActiveEffect", [effectId]);
+    let deleted = false;
+    try {
+        deleted = await targetToken.deleteEmbeddedDocuments("ActiveEffect", [effectId]);
+    } catch { }
     // console.log("effects.js", "undoEffect", { deleted });
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
