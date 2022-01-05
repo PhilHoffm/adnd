@@ -824,24 +824,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
     // console.log("finalRoll = ", finalRoll);
 }
 
-/**
- * Iterate through data looking for 
- * tag boolean and see if it's "true"
- * 
- * @param {Key to Evaluate} tag 
- * @param {Object} data 
- * 
- * @return {ArrayObject}
- */
-function helperResistFind(tag = 'simple', data = {}) {
-    let filteredList = {};
-    for (let key in data) {
-        if (data[key][tag]) {
-            filteredList[key] = data[key];
-        }
-    }
-    return filteredList;
-}
+
 /**
  * 
  * @param {*} event 

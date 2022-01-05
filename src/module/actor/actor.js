@@ -211,43 +211,12 @@ export class OSRICActor extends Actor {
 
     });
 
-    // const activeEffectsList = actorData.effects.filter((effect) => { return !effect.disabled });
-
-    // const baseEffectList = effectManager.getEffectsByChangesKey(`ARMORBASE`, activeEffectsList);
-    // // need await? can't use it without breaking prepareDerivedData().
-    // const baseValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASE`, baseEffectList)) || 10;
-
-    // const acModEffectList = effectManager.getEffectsByChangesKey(`AC`, activeEffectsList);
-    // const acModValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`AC`, acModEffectList)) || 0;
-
-    // console.log("actor.js", "_prepareArmorClass baseValue and acModValue", baseValue, acModValue);
-
-    // TODO implement armor for melee/range attacks
-    // const meleeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASEMELEE`, activeEffectsList);
-    // const meleeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASEMELEE`, meleeEffectList));
-
-    // const rangeEffectList = effectManager.getEffectsByChangesKey(`ARMORBASERANGE`, activeEffectsList);
-    // const rangeValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORBASERANGE`, rangeEffectList));
-
-    // const meleeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORMELEE`, activeEffectsList);
-    // const meleeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORMELEE`, meleeArmorEffectList));
-
-    // const rangeArmorEffectList = effectManager.getEffectsByChangesKey(`ARMORRANGE`, activeEffectsList);
-    // const rangeArmorValue = effectManager.evaluateFormulaValue(effectManager.getEffectChangesValueTotal(`ARMORRANGE`, rangeArmorEffectList));
-
-
-    // console.log("actor.js", "_prepareArmorClass baseEffectList", baseEffectList, baseValue);
-    // if (baseEffectList.length && baseValue < bestArmor) {
-    //   bestArmor = baseValue;
-    // }
-
-
     /**
-     * ActiveEffect
-     * 
-     * data.mods.ac.value 
-     * data.mods.ac.base (use lowest)
-     */
+      * ActiveEffect
+      * 
+      * data.mods.ac.value 
+      * data.mods.ac.base (use lowest)
+      */
     if (actorData.data.mods?.ac?.base) {
       const modBase = parseInt(actorData.data.mods.ac?.base);
       if (modBase < bestArmor) bestArmor = modBase;

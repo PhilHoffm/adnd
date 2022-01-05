@@ -116,25 +116,18 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
 
 /**
  * Evaluate a formula to it's total number value
- * 
- * If this function is async it breaks derivedData from actor.js in
- * Possible solutions Roll.replaceFormulaData and Roll.safeEval
- * https://foundryvtt.com/api/Roll.html#.replaceFormulaData
- * 
  * @param {String} formula 
  */
-export function evaluateFormulaValue(formula) {
+export function evaluateFormulaValue(formula, data = null) {
     if (formula) {
-        // const fRoll = await new Roll(String(formula)).roll({ async: true });
-        // this might break in 0.9 or higher when non-async rolls is removed?
-        const fRoll = new Roll(String(formula)).roll({ async: false });
-        try {
-            fRoll.evaluate();
-        } catch (err) {
-            ui.notifications.error(`effects.js, evaludateFormulaValue error: ${err}`);
-            console.error("effects.js", "evaluateFormulaValue", { formula, err });
-            return 0;
-        }
+        const fRoll = new Roll(String(formula), data).roll({ async: false });
+        // try {
+        //     fRoll.evaluate();
+        // } catch (err) {
+        //     ui.notifications.error(`effects.js, evaludateFormulaValue error: ${err}`);
+        //     console.error("effects.js evaluateFormulaValue", { formula, err });
+        //     return 0;
+        // }
         return fRoll.total;
     } else {
         return 0;
@@ -152,13 +145,31 @@ export function evaluateFormulaValue(formula) {
  * 
  */
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
+    const _evaluateFormulaValue = (match, p1, offset, string) => {
+        // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
+        let formula = p1.replace(/[\[\]]/g, '');
+        return evaluateFormulaValue(formula, targetToken.actor.data.data);
+    }
+    const _evalKeys = (changes) => {
+        changes.forEach((value, index) => {
+            const regEx = new RegExp("(\\[.*\\])", "ig");
+            if (changes[index].key.match(regEx)) {
+                changes[index].key = changes[index].key.replace(regEx, _evaluateFormulaValue)
+            }
+            if (changes[index].value.match(regEx)) {
+                changes[index].value = changes[index].value.replace(regEx, _evaluateFormulaValue)
+            }
+        })
+        return changes;
+    };
+
     console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true });
     const effectDuration = action.effect.duration.formula ? durationRollResult.total : 0
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
-    let newChanges = changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@abilities.str.value/2] sorta things.
+    // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,
@@ -169,8 +180,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "duration.startRound": game.combat?.round,
         "duration.startTurn": game.combat?.turn,
         transfer: false,
-        "changes": action.effect.changes,
-    }]);
+        "changes": _evalKeys(duplicate(action.effect.changes)),
+    }], { parent: targetToken.actor });
     const appliedEffect = Object.values(effect)[0];
     console.log("effects.js", "applyActionEffect", { appliedEffect });
 
