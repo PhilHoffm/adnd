@@ -1,4 +1,5 @@
 import * as utilitiesManager from "./utilities.js";
+import * as effectManager from "./effects.js";
 
 /**
  * 
@@ -549,13 +550,47 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const naturalRoll = roll.dice[0].total;
         const bFumbled = naturalRoll == 1;
         const bCriticaled = naturalRoll == 20;
-        const bSuccess = nACHit <= nTargetAC;
+        let bSuccess = nACHit <= nTargetAC;
 
-        //TODO add in checks for mirror image/displacement/stoneskin here.
 
         const itemName = sLabel;
         if (bHasTarget) {
             sLabel += " against " + sNameTarget;
+            if (bSuccess) {
+                //TODO add in checks for mirror image/displacement/stoneskin here.
+                const mirrorFilter = targetToken.actor.data.effects.filter((effect) => {
+                    if (!effect.disabled) {
+                        for (let step = 0; step < effect.data.changes.length; step++) {
+                            const mirrorCount = parseInt(effect.data.changes[step].value || 0)
+                            return (mirrorCount && effect.data.changes[step].key === 'MIRRORIMAGE');
+                        }
+                    }
+                });
+                console.log("dice.js attack mirror image mirrorFilter", mirrorFilter);
+                if (mirrorFilter) {
+                    mirrorFilter[0].data.changes.forEach(change => {
+                        if (change.key === 'MIRRORIMAGE') {
+                            const mirrorCount = parseInt(change.value);
+                            if (mirrorCount > 0) {
+                                // check to see if hit mirror or target
+                                const checkRoll = Math.floor(Math.random() * mirrorCount) + 1;
+                                console.log("dice.js attack mirror image checkRoll!", checkRoll);
+                                if (checkRoll == 1) {
+                                    //PC HIT
+                                } else {
+                                    //MIRROR HIT
+                                    console.log("dice.js attack mirror image hit", mirrorCount);
+                                    // remove a mirror
+                                    change.value -= 1;
+                                    bSuccess = false;
+                                    sLabel += ' STRUCK MIRROR ';
+                                    return;
+                                }
+                            }
+                        }
+                    });
+                }
+            }
             roll.bSuccess = bSuccess;
         } else {
             //sLabel += ", hit AC:" + nACHit;
