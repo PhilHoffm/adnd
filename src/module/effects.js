@@ -87,6 +87,26 @@ export function getEffectsByChangesKey(keymatch, effects) {
 }
 
 /**
+ * 
+ * Returns effects with remaining uses of keymatch
+ * 
+ * @param {String} keymatch  MIRRORIMAGE or STONESKIN 
+ * @param {Array of Object} effects array
+ * @returns array of effects
+ */
+export function getEffectKeyWithUses(keymatch, effects) {
+    const filtered = effects.filter((effect) => {
+        if (!effect.disabled) {
+            for (let step = 0; step < effect.data.changes.length; step++) {
+                const nCount = parseInt(effect.data.changes[step].value || 0)
+                return (nCount && effect.data.changes[step].key === keymatch);
+            }
+        }
+    });
+    return filtered;
+}
+
+/**
  * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
  * First, collect a list of effects that contain the values you want.
  * hand off to this function and get a total from all values appened together
