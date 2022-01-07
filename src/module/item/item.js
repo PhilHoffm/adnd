@@ -15,6 +15,7 @@ export class OSRICItem extends Item {
     "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
     "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
+    "potion": "systems/osric/templates/parts/chat/chatCard-action.hbs",
     // "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
   }
 
@@ -54,7 +55,8 @@ export class OSRICItem extends Item {
       ...data
     };
 
-    chatData.content = await renderTemplate(this.chatTemplate[this.type], cardData);
+    const templateType = data.type ? data.type : this.type;
+    chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
 
     //TODO check this for correctness later
     chatData.roll = true;

@@ -137,10 +137,7 @@
                   "min":0,
                   "max":0,
                   "temp":0,
-                  "tempmax":0,
-                  "absorb" : [
-                     
-                  ]
+                  "tempmax":0
                },
                "init":{
                   "value":0,
@@ -250,15 +247,16 @@
    "Item":{
       "types":[
          "item",
+         "ability",
          "armor",
-         "weapon",
          "container",
          "class",
-         "race",
          "kit",
-         "ability",
+         "potion",
+         "race",
          "spell",
-         "skill"
+         "skill",
+         "weapon"
       ],
       "templates":{
          "itemDescription":{
@@ -459,6 +457,12 @@
             "weapon":0,
             "skill":0
          }
+      },
+      "potion":{
+         "templates":[
+            "itemDescription",
+            "itemDetails"
+         ]
       },
       "skill":{
          "templates":[

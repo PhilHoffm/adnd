@@ -738,7 +738,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    // console.log("actor-sheet.js", "_actionChatRoll", { event, actionGroup });
+    console.log("actor-sheet.js", "_actionChatRoll", { event, actionGroup });
     // console.log("actor-sheet.js", "_actionChatRoll", "this", this);
     // console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
 

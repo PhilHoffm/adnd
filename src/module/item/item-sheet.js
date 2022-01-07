@@ -141,6 +141,9 @@ export class OSRICItemSheet extends ItemSheet {
     // Add Inventory Item
     html.find('.item-create').click(this._onItemCreate.bind(this));
 
+    // direct action roll
+    html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
+
     this.form.ondrop = event => this._onDrop(event);
   }
 
@@ -531,6 +534,36 @@ export class OSRICItemSheet extends ItemSheet {
     // li.slideUp(200, () => this.render(false));
   }
 
+
+  /**
+   * 
+   * When a action group button is clicked on a item
+   * 
+   * @param {*} event 
+   */
+  async _actionChatRoll(event) {
+    const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
+    console.log("item-sheet.js", "_actionChatRoll", { event, actionGroup });
+    console.log("item-sheet.js", "_actionChatRoll", this);
+
+    if (this.item.isOwned) { // items need to be owned to trigger an action on them
+      let data = undefined;
+      if (actionGroup) {
+        data = {
+          item: this.item,
+          sourceActor: this.actor,
+          sourceToken: this.actor.data.token,
+          actions: this.item.data.data.actions,
+          owner: this.actor.id,
+          actionGroup: actionGroup,
+          type: 'action'
+        }
+      }
+      this.item._chatRoll(data);
+    } else {
+      ui.notifications.error(`Items can only be used when it has an owner.`);
+    }
+  }
 
 }
 

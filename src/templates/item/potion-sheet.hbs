@@ -1,0 +1,44 @@
+<form class="{{cssClass}}" autocomplete="off">
+    {{log "item-sheet.hbs, data----------->" data}}
+    {{log "item-sheet.hbs, item----------->" item}}
+
+    <header class="sheet-header">
+        {{> "systems/osric/templates/parts/item/item-header.hbs"}}
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    {{> "systems/osric/templates/parts/item/item-nav.hbs"}}
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        </div>
+
+        {{!-- ACtions Tab --}}
+        <div class="tab actions" data-group="primary" data-tab="actions">
+            <li class="item flexrow item-header">
+                <span align="center" class="item-name">Actions</span>
+                <div class="item-controls">
+                    <a class="item-control action-controls action-create" data-action="create"><i
+                            class="fas fa-plus"></i></a>
+                </div>
+            </li>
+            {{> "systems/osric/templates/parts/actions-block.hbs" actions=data.actions actionList=item.data.data.actionList}}
+        </div>
+        
+        {{!-- Attributes Tab --}}
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+            {{!-- As you add new fields, add them in here! --}}
+            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
+        </div>
+
+        {{!-- Effects Tab --}}
+        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+            {{> "systems/osric/templates/parts/active-effects.hbs"}}
+        </div>
+
+    </section>
+</form>
