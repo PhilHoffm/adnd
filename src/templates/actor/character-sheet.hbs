@@ -20,18 +20,22 @@
 
     {{!-- details Tab --}}
     <div class="tab" data-group="primary" data-tab="details">
-      {{> "systems/osric/templates/parts/actor/details.hbs"}}
-      <hr>
-      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-      <hr>
-      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
-      <hr>
          <ul class="effectList-header">
           <li class="effect-header">
             <h4 align="center">Effects</h4>
           </li>
         </ul>
       {{> "systems/osric/templates/parts/active-effects.hbs"}}
+
+      <hr>
+      {{> "systems/osric/templates/parts/actor/details.hbs"}}
+
+      <hr>
+      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+
+      <hr>
+      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+      
     </div>
 
     {{!-- Weapons & Spells Tab--}}
