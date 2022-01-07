@@ -334,8 +334,8 @@ Hooks.on("preCreateItem", (createData, options, userId) => {
 /**
  * This is for ActiveEffect mode CUSTOM, not used yet
  */
-Hooks.on("applyActiveEffect", (one, two, three) => {
-  console.log("osric.js applyActiveEffect", { one, two, three });
+Hooks.on("applyActiveEffect", (actor, effectData) => {
+  console.log("osric.js applyActiveEffect", { actor, effectData });
 });
 
 Hooks.on("preCreateToken", async function (token, tokenData, options) {

@@ -561,52 +561,47 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                 //TODO add in checks for displacement here.
 
                 // Mirror image tests
-                let mirrorFilter = effectManager.getEffectKeyWithUses('MIRRORIMAGE', targetToken.actor.data.effects);
+                let effectsBundle = duplicate(targetToken.actor.data.effects);
                 // console.log("dice.js attack mirror image mirrorFilter", mirrorFilter);
-                if (mirrorFilter[0]) {
-                    mirrorFilter[0].data.changes.forEach(change => {
-                        if (change.key === 'MIRRORIMAGE') {
-                            const mirrorCount = parseInt(change.value);
-                            if (mirrorCount > 0) {
-                                // check to see if hit mirror or target
-                                const checkRoll = Math.floor(Math.random() * mirrorCount) + 1;
-                                // console.log("dice.js attack mirror image checkRoll!", checkRoll);
-                                if (checkRoll == 1) {
-                                    //PC HIT
-                                } else {
-                                    //MIRROR HIT
-                                    // console.log("dice.js attack mirror image hit", mirrorCount);
+                let depletedEffect = [];
+                effectsBundle.forEach((effect, efindex) => {
+                    if (!effect.disabled && bSuccess) { // we check success incase we mirrored this already in the loop
+                        effect.changes.forEach(change => {
+                            if (change.key === 'MIRRORIMAGE' && bSuccess) {
+                                const mirrorCount = parseInt(change.value);
+                                if (mirrorCount > 0) {
+                                    // check to see if hit mirror or target
+                                    const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
+                                    // console.log("dice.js attack mirror image checkRoll!", checkRoll);
+                                    if (checkRoll == 1) {
+                                        //PC HIT
+                                    } else {
+                                        //MIRROR HIT
+                                        // console.log("dice.js attack mirror image hit", mirrorCount);
+                                        // remove a mirror
+                                        change.value -= 1;
+                                        bSuccess = false;
+                                        sLabel += ' STRUCK MIRROR ';
+                                        if (change.value <= 0) depletedEffect.push(effect._id);
+                                    }
+                                }
+                            } else if (change.key === 'STONESKIN' && bSuccess) {
+                                const stoneCount = parseInt(change.value);
+                                if (stoneCount > 0) {
+                                    //STONESKIN HIT
+                                    // console.log("dice.js attack STONESKIN hit", stoneCount);
                                     // remove a mirror
                                     change.value -= 1;
                                     bSuccess = false;
-                                    sLabel += ' STRUCK MIRROR ';
-                                    return;
+                                    sLabel += ' STRUCK STONESKIN ';
+                                    if (change.value <= 0) depletedEffect.push(effect._id);
                                 }
                             }
-                        }
-                    });
-                } // end mirror
-
-                // Check for stoneskin
-                let stoneFilter = effectManager.getEffectKeyWithUses('STONESKIN', targetToken.actor.data.effects);
-                // console.log("dice.js attack mirror image stoneFilter", stoneFilter);
-                // we check success here because it could be blocked by a mirror also, we only use or the other
-                if (bSuccess && stoneFilter[0]) {
-                    stoneFilter[0].data.changes.forEach(change => {
-                        if (change.key === 'STONESKIN') {
-                            const stoneCount = parseInt(change.value);
-                            if (stoneCount > 0) {
-                                //STONESKIN HIT
-                                // console.log("dice.js attack STONESKIN hit", stoneCount);
-                                // remove a mirror
-                                change.value -= 1;
-                                bSuccess = false;
-                                sLabel += ' STRUCK STONESKIN ';
-                                return;
-                            }
-                        }
-                    });
-                }// end stone
+                        });
+                    }
+                }); // end mirror/stone check
+                await targetToken.actor.update({ 'effects': effectsBundle });
+                if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
 
 
             }
@@ -783,42 +778,57 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                             }
                         }
 
-                        //TODO absorb damage
+                        // Abbsorb damage
                         // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
                         let effectsBundle = duplicate(targetToken.actor.data.effects);
                         let absorbed = 0;
                         console.log("dice.js adjustHPRoll absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
+                        let depletedAbsorbs = []
                         effectsBundle.forEach((effect, efindex) => {
                             if (!effect.disabled) {
                                 effect.changes.forEach((change, index) => {
                                     if (rollTotal > 0 && change.key === 'ABSORB') {
+                                        const rollTotalOrig = rollTotal;
                                         let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
-                                        amount = parseInt(amount);
-                                        if (dmgtype === damageType) {
-                                            let amountleft = amount;
-                                            const absorbDiff = rollTotal - amount;
-                                            // console.log("dice.js adjustHPRoll absorbEffects", { absorbDiff, amount, dmgtype });
-                                            if (absorbDiff < 0) { // absorbed it all, save the rest
-                                                amountleft = Math.abs(absorbDiff);
-                                                // console.log("dice.js adjustHPRoll absorbed", rollTotal);
-                                                absorbed += rollTotal;
-                                                rollTotal = 0;
-                                            } else {
-                                                rollTotal = absorbDiff;
-                                                amountleft = 0;
-                                                // console.log("dice.js adjustHPRoll absorbed", amount);
-                                                absorbed += amount;
+                                        if (amount && dmgtype) {
+                                            amount = parseInt(amount);
+                                            if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
+                                                let amountleft = amount;
+                                                const absorbDiff = rollTotal - amount;
+                                                // console.log("dice.js adjustHPRoll absorbEffects", { absorbDiff, amount, dmgtype });
+                                                if (absorbDiff < 0) { // absorbed it all, save the rest
+                                                    amountleft = Math.abs(absorbDiff);
+                                                    // console.log("dice.js adjustHPRoll absorbed", rollTotal);
+                                                    absorbed += rollTotal;
+                                                    rollTotal = 0;
+                                                } else {
+                                                    rollTotal = absorbDiff;
+                                                    amountleft = 0;
+                                                    effect.disabled = true;
+                                                    console.log("dice.js adjustHPRoll effect", effect);
+                                                    depletedAbsorbs.push(effect._id);
+                                                    // console.log("dice.js adjustHPRoll absorbed", amount);
+                                                    absorbed += amount;
+                                                }
+                                                change.value = `${amountleft} ${dmgtype}`;
+                                                // console.log("dice.js adjustHPRoll absorb", { change, rollTotal, amountleft });
+                                                if (dmgtype === 'none') {
+                                                    // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
+                                                    rollTotal = rollTotalOrig;
+                                                    absorbed = 0;
+                                                }
                                             }
-                                            change.value = `${amountleft} ${dmgtype}`;
-                                            // console.log("dice.js adjustHPRoll absorb", { change, rollTotal, amountleft });
                                         }
                                     }
                                 });
                             }
-                        });// end absorb section
-                        targetToken.actor.update({ 'effects': effectsBundle });
+                        });
+                        await targetToken.actor.update({ 'effects': effectsBundle });
+                        // remove empty absorb effects
+                        if (depletedAbsorbs.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedAbsorbs);
                         absorbedTotal += absorbed;
                         console.log("dice.js absorbed total =", absorbed);
+                        // end absorb section
                     }
                 }
 
