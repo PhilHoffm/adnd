@@ -560,7 +560,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
                 //TODO add in checks for displacement here.
 
-                // Mirror image tests
+                // Mirror image/Stoneskin tests
                 let effectsBundle = duplicate(targetToken.actor.data.effects);
                 // console.log("dice.js attack mirror image mirrorFilter", mirrorFilter);
                 let depletedEffect = [];
@@ -600,10 +600,28 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                         });
                     }
                 }); // end mirror/stone check
-                await targetToken.actor.update({ 'effects': effectsBundle });
-                if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
-
-
+                if (game.user.isGM) {
+                    await targetToken.actor.update({ 'effects': effectsBundle });
+                    if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
+                } else {
+                    utilitiesManager.runAsGM({
+                        operation: 'tokenActorUpdate',
+                        user: game.user.id,
+                        targetActorId: targetToken.actor.id,
+                        targetTokenId: targetToken.id,
+                        sourceActorId: sourceActor.id,
+                        update: { 'effects': effectsBundle },
+                    });
+                    if (depletedEffect.length)
+                        utilitiesManager.runAsGM({
+                            operation: 'deleteActiveEffect',
+                            user: game.user.id,
+                            targetActorId: targetToken.actor.id,
+                            targetTokenId: targetToken.id,
+                            sourceActorId: sourceActor.id,
+                            effectIds: depletedEffect,
+                        });
+                }
             }
             roll.bSuccess = bSuccess;
         } else {
@@ -782,20 +800,23 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                         // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
                         let effectsBundle = duplicate(targetToken.actor.data.effects);
                         let absorbed = 0;
-                        console.log("dice.js adjustHPRoll absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
-                        let depletedAbsorbs = []
+                        // console.log("dice.js adjustHPRoll absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
+                        let depletedEffect = []
                         effectsBundle.forEach((effect, efindex) => {
+                            // console.log("dice.js absorb absorbEffects effect", { effect });
                             if (!effect.disabled) {
                                 effect.changes.forEach((change, index) => {
+                                    // console.log("dice.js absorb absorbEffects change", { change });
                                     if (rollTotal > 0 && change.key === 'ABSORB') {
                                         const rollTotalOrig = rollTotal;
                                         let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
+                                        // console.log("dice.js absorb absorbEffects amount", { amount, dmgtype });
                                         if (amount && dmgtype) {
                                             amount = parseInt(amount);
                                             if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
                                                 let amountleft = amount;
                                                 const absorbDiff = rollTotal - amount;
-                                                // console.log("dice.js adjustHPRoll absorbEffects", { absorbDiff, amount, dmgtype });
+                                                // console.log("dice.js absorb absorbEffects", { absorbDiff, amount, dmgtype });
                                                 if (absorbDiff < 0) { // absorbed it all, save the rest
                                                     amountleft = Math.abs(absorbDiff);
                                                     // console.log("dice.js adjustHPRoll absorbed", rollTotal);
@@ -804,14 +825,13 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                                                 } else {
                                                     rollTotal = absorbDiff;
                                                     amountleft = 0;
-                                                    effect.disabled = true;
-                                                    console.log("dice.js adjustHPRoll effect", effect);
-                                                    depletedAbsorbs.push(effect._id);
+                                                    console.log("dice.js absorb effect", effect);
+                                                    depletedEffect.push(effect._id);
                                                     // console.log("dice.js adjustHPRoll absorbed", amount);
                                                     absorbed += amount;
                                                 }
                                                 change.value = `${amountleft} ${dmgtype}`;
-                                                // console.log("dice.js adjustHPRoll absorb", { change, rollTotal, amountleft });
+                                                // console.log("dice.js absorb absorb", { change, rollTotal, amountleft });
                                                 if (dmgtype === 'none') {
                                                     // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
                                                     rollTotal = rollTotalOrig;
@@ -823,9 +843,29 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                                 });
                             }
                         });
-                        await targetToken.actor.update({ 'effects': effectsBundle });
-                        // remove empty absorb effects
-                        if (depletedAbsorbs.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedAbsorbs);
+                        if (game.user.isGM) {
+                            await targetToken.actor.update({ 'effects': effectsBundle });
+                            if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
+                        } else {
+                            utilitiesManager.runAsGM({
+                                operation: 'tokenActorUpdate',
+                                user: game.user.id,
+                                targetActorId: targetToken.actor.id,
+                                targetTokenId: targetToken.id,
+                                sourceActorId: sourceActor.id,
+                                update: { 'effects': effectsBundle },
+                            });
+                            if (depletedEffect.length)
+                                utilitiesManager.runAsGM({
+                                    operation: 'deleteActiveEffect',
+                                    user: game.user.id,
+                                    targetActorId: targetToken.actor.id,
+                                    targetTokenId: targetToken.id,
+                                    sourceActorId: sourceActor.id,
+                                    effectIds: depletedEffect,
+                                });
+                        }
+
                         absorbedTotal += absorbed;
                         console.log("dice.js absorbed total =", absorbed);
                         // end absorb section

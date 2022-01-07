@@ -32,13 +32,13 @@ export function runAsGM(data = {}) {
  */
 export async function processGMCommand(data = {}) {
 
-    const findGM = game.users.entities.find(user => user.isGM && user.active);
+    const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
     } else {
         if (!game.osric.runAsGMRequestIds[data.requestId]) {
 
-            console.log("utilities.js", "processGMCommand", { data });
+            console.log("utilities.js processGMCommand", { data });
 
             // We do this to make sure the command is only run once if more than 
             // one GM is on the server
@@ -57,9 +57,17 @@ export async function processGMCommand(data = {}) {
             const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
             const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
-            console.log("utilities.js", "processGMCommand", { data, sourceActor, targetActor });
+            console.log("utilities.js processGMCommand", { data, sourceActor, targetActor });
 
             switch (data.operation) {
+
+                case "tokenActorUpdate":
+                    await targetToken.actor.update(data.update);
+                    break;
+
+                case "deleteActiveEffect":
+                    targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
+                    break;
 
                 case "applyActionEffect":
                     await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);

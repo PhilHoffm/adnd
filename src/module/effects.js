@@ -245,13 +245,13 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
  * @param {*} sourceAction 
  */
 export async function applyEffect(sourceActor, sourceAction) {
-    console.log("effects.js", "applyEffect", { sourceActor, sourceAction });
+    console.log("effects.js applyEffect", { sourceActor, sourceAction });
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
     if (targets.size) {
         targets.forEach(target => {
-            console.log("effects.js", "applyEffect", { target });
+            console.log("effects.js applyEffect", { target });
             if (game.user.isGM) {
                 applyActionEffect(sourceActor, target, sourceAction);
             } else {
