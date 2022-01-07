@@ -1,6 +1,10 @@
+{{log "item-nav.hbs this" this}}
+{{log "item-nav.hbs data" data}}
+{{log "item-nav.hbs item" item}}
+
 <nav class="sheet-tabs tabs" data-group="primary">
     <a class="item" data-tab="description">Description</a>
-    {{#includes this.item.type 'weapon||ability'}}
+    {{#includes item.data.type 'weapon||ability'}}
     <a class="item" data-tab="actions">Actions</a>
     {{/includes}}
     <a class="item" data-tab="attributes">Attributes</a>

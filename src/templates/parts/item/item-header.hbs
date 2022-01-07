@@ -3,24 +3,24 @@
     <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
     
     <div class="grid grid-3col">
-        {{#includes this.item.type 'item||container||armor||weapon'}}
+        {{#includes item.data.type 'item||container||armor||weapon'}}
         <div class="resource">
             <label class="resource-label">Quantity</label>
-            <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
+            <input type="text" name="item.data.quantity" value="{{item.data.quantity}}" data-dtype="Number" />
         </div>
         <div class="resource">
             <label class="resource-label">Weight</label>
-            <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
+            <input type="text" name="item.data.weight" value="{{item.data.weight}}" data-dtype="Number" />
         </div>
         <div class="resource">
             <label class="resource-label">Cost</label>
-            <input type="text" name="data.cost" value="{{data.cost}}" />
+            <input type="text" name="item.data.cost" value="{{item.data.cost}}" />
         </div>
         {{/includes}}
-        {{#includes this.item.type 'spell||skill'}}
+        {{#includes item.data.type 'spell||skill'}}
         <div class="resource">
             <label class="resource-label skill-start">Cost</label>
-            <input name="data.features.cost" type="text" value="{{data.features.cost}}" data-dtype="Number" />
+            <input name="item.data.features.cost" type="text" value="{{item.data.features.cost}}" data-dtype="Number" />
         </div>
         {{/includes}}
     </div>

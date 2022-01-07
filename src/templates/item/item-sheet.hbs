@@ -1,5 +1,6 @@
 <form class="{{cssClass}}" autocomplete="off">
     {{log "item-sheet.hbs, data----------->" data}}
+    {{log "item-sheet.hbs, item----------->" item}}
 
     <header class="sheet-header">
         {{> "systems/osric/templates/parts/item/item-header.hbs"}}
@@ -20,7 +21,7 @@
         <div class="tab attributes" data-group="primary" data-tab="attributes">
             {{!-- As you add new fields, add them in here! --}}
             {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
-        </div>>
+        </div>
 
         {{!-- Effects Tab --}}
         <div class="tab effects flexcol" data-group="primary" data-tab="effects">
