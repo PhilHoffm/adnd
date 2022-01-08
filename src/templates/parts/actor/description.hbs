@@ -1,10 +1,4 @@
-<section>
-    {{log "description-tab, actor----------->" actor}}
-    {{log "description-tab, data----------->" data}}
+{{log "description-tab, actor----------->" actor}}
+{{log "description-tab, data----------->" data}}
 
-    <div class="tab" data-group="primary" data-tab="description">
-        <div class="editor biography">
-            {{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}
-        </div>
-    </div>    
-</section>
+{{editor content=data.details.biography.value target="data.details.biography.value" button=true owner=owner editable=editable}}

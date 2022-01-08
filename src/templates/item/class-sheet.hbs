@@ -118,6 +118,9 @@
             <div class="class-thaco">THACO</div>
             <div class="class-xp">XP Needed</div>
             <div class="class-hdformula">HD</div>
+            <div class="class-move">Move</div>
+            <div class="class-ac">AC</div>
+            <div class="class-turn">Turn Rank</div>
             <div class="class-title">Title</div>
             <div class="class-title"></div>
         </li>
@@ -137,6 +140,15 @@
                 <div class="class-hdformula">
                     <input name="data.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
                 </div>
+                <div class="class-move">
+                    <input name="data.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+                </div>
+                <div class="class-ac">
+                    <input name="data.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+                </div>
+                <div class="class-turn">
+                    <input name="data.ranks.{{index}}.turn" type="text" value="{{rank.turn}}" data-dtype="Number" />
+                </div>
                 <div class="class-title">
                     <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                 </div>
@@ -147,7 +159,7 @@
         {{/each}}
     </ul>
 
-    <br>
+    {{!-- <br>
     <ul class="class-ranks-header">
         <li class="class-rank-header">
             <h4 align="center">Misc Advancement</h4>
@@ -176,7 +188,7 @@
                 </div>
             </li>
         {{/each}}
-    </ul>
+    </ul> --}}
 
     <br>
 
