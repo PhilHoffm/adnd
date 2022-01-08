@@ -1,16 +1,31 @@
 <form class="{{cssClass}}" autocomplete="off">
     {{log "action-sheet.hbs DATA===" data}}
     {{log "action-sheet.hbs ACTION===" action}}
-    <header class="actions-header-title resource-title">
+    <header class="actions-header-title resource-title flexrow">
         <div class="action-title">
             <h4>Action</h4>
         </div>
     </header>
+    <ol class="action-sheet action-header">
+        <div class="action-sheet flexrow">
+            <div class="action-sheet action-name">
+                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
+            </div>
+            <div class="action-sheet action-image">
+                <img src="{{action.img}}" data-edit="img" height="25" width="25" />
+            </div>
+            
+        </div>
+    </ol>
+
     <ol class="actions-header">
         <li class="actions-header flexrow">
-            <div class="action-icon">Icon</div>
-            <div class="action-name">Name</div>
+            {{!-- <div class="action-icon">Icon</div> --}}
+            {{!-- <div class="action-name">Name</div> --}}
             <div class="action-type">Type</div>
+            {{#includes action.type 'melee||ranged||castmelee||castrange||damage'}}
+            <div class="action-ability">Ability</div>
+            {{/includes}}
             {{#includes action.type 'cast||melee||ranged||castmelee||castrange'}}
                 <div class="action-success">Success Action</div>
                 <div class="action-speed">Speed</div>
@@ -23,14 +38,12 @@
 
     <ol class="actions-list">
         <li class="actions-list-data flexrow">
-            <div class="action-images">
+            {{!-- <div class="action-images">
                 <img class="action-image" src="{{action.img}}" data-edit="img" height="24" width="24" />
-            </div>
-
-
-            <div class="action-name">
+            </div> --}}
+            {{!-- <div class="action-name">
                 <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
-            </div>
+            </div> --}}
 
             <div class="action-type">
                 <select name="type">
@@ -42,6 +55,17 @@
                 </select>
 
             </div>
+            {{#includes action.type 'melee||ranged||castmelee||castrange||damage'}}
+            <div class="action-ability">
+                <select name="ability">
+                    {{#select action.ability}}
+                        {{#each config.actions.abilityTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+            {{/includes}}
             {{#includes action.type 'cast||melee||ranged||castmelee||castrange'}}
                 <div class="action-targeting-success">
                     <select name="successAction">
@@ -73,37 +97,20 @@
     <section>
         {{#includes action.type 'melee||ranged||damage||heal'}}
             <div class="action-items">
-                <ol class="action-ability-header flexrow resource-title">
-                    <li class="action-ability-header">
-                        <div class="action-ability-title">
-                            <h4>Ability Modifiers</h4>
-                        </div>
-                    </li>
-                </ol>
-
                 <ol class="actions-list">
                     <li class="actions-header flexrow">
-                        <div class="action-ability">Ability</div>
-                        <div class="action-properties">Properties</div>
+                        {{!-- <div class="action-ability">Ability</div> --}}
                         <div class="action-formula">Formula</div>
+                        <div class="action-properties">Properties</div>
                     </li>
 
                     <ol class="actions-list">
                         <li class="actions-list-data flexrow">
-                            <div class="action-ability">
-                                <select name="ability">
-                                    {{#select action.ability}}
-                                        {{#each config.actions.abilityTypes as |name type|}}
-                                            <option value="{{type}}">{{localize name}}</option>
-                                        {{/each}}
-                                    {{/select}}
-                                </select>
+                            <div class="action-formula">
+                                <input size="4" name="formula" type="text" value="{{action.formula}}" />
                             </div>
                             <div class="action-properties">
                                 <input size="4" name="properties" type="text" value="{{action.properties}}" />
-                            </div>
-                            <div class="action-formula">
-                                <input size="4" name="formula" type="text" value="{{action.formula}}" />
                             </div>
 
                         </li>
@@ -112,18 +119,10 @@
         {{/includes}}
 
         {{#includes action.type "cast||castmelee||castrange||melee||ranged"}}
-
-            <ol class="action-resource-header flexrow resource-title">
-                <li class="action-resource-header">
-                    <div class="action-resource-title">
-                        <h4>Resource Consumed</h4>
-                    </div>
-                </li>
-            </ol>
             <ol class="actions-list">
                 <li class="actions-header flexrow">
+                    <div class="resource-title-name"></div>
                     <div class="action-resource-type">Type</div>
-
                     {{#includes action.resource.type 'item||charged'}}
                         <div class="action-resource-item">Item</div>
                         {{else}}
@@ -147,6 +146,7 @@
                 </li>
                 <ol class="actions-list">
                     <li class="actions-list-data flexrow">
+                        <div class="action-resource-title"><h4>Resource</h4></div>
                         <div class="action-resource-type">
                             <select name="resource.type">
                                 {{#select action.resource.type}}
@@ -230,22 +230,24 @@
                 </ol>
             </ol> --}}
 
-            <ol class="action-save-header resource-title">
+            {{!-- <ol class="action-save-header resource-title">
                 <li class="action-save-header">
                     <div class="action-save-title">
                         <h4>Save</h4>
                     </div>
                 </li>
-            </ol>
+            </ol> --}}
 
             <ol class="actions-list action-save">
                 <li class="actions-save flexrow">
+                    <div class="actions-save-title-name"></div>
                     <div class="action-save-type">Type</div>
                     <div class="action-save-formula">Formula</div>
                 </li>
 
                 <ol class="actions-save">
                     <li class="action-save flexrow">
+                        <div class="actions-save-title-name">Save</div>
                         <div class="action-save-type">
                             <select name="saveCheck.type">
                                 {{#select action.saveCheck.type}}
@@ -262,21 +264,23 @@
                 </ol>
             </ol>
 
-            <ol class="action-check-header resource-title">
+            {{!-- <ol class="action-check-header resource-title">
                 <li class="action-check-header">
                     <div class="action-check-title">
                         <h4>Check</h4>
                     </div>
                 </li>
-            </ol>
+            </ol> --}}
             <ol class="actions-list action-check">
                 <li class="actions-check flexrow">
+                    <div class="actions-check-title-name"></div>
                     <div class="action-check-type">Type</div>
                     <div class="action-check-formula">Formula</div>
                 </li>
 
                 <ol class="actions-check">
                     <li class="action-check flexrow">
+                        <div class="actions-check-title-name">Check</div>
                         <div class="action-check-type">
                             <select name="abilityCheck.type">
                                 {{#select action.abilityCheck.type}}
@@ -414,20 +418,21 @@
             {{!-- ------------------- --}}
             {{!-- <section class="tab" data-tab="effects"> --}}
             <br>
-            <ol class="action-effects-header resource-title">
+            {{!-- <ol class="action-effects-header resource-title">
                 <li class="action-effects-header">
                     <div class="action-effects-title">
                         <h4>Duration</h4>
                     </div>
                 </li>
-            </ol>
+            </ol> --}}
             <header class="action-effect effects-header flexrow">
-                <div class="action-effect-durationformula">Formula
-                </div>
+                <div class="action-effect-title-duration"></div>
+                <div class="action-effect-durationformula">Formula</div>
                 <div class="action-effect-durationtype">Type</div>
             </header>
             <ol>
                 <li class="action-effect-duration flexrow">
+                    <div class="action-effect-title-duration">Duration</div>
                     <div class="action-effect-durationformula">
                         <input type="text" name="effect.duration.formula" value="{{action.effect.duration.formula}}" />
                     </div>
