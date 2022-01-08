@@ -107,9 +107,6 @@ export class OSRICActor extends Actor {
     // @caster.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(actorData);
 
-    // @resists, @immunities, @vulnerabilities
-    this._prepareResists(actorData);
-
     action.buildActionGroups(this, this.data.data.actionList = {});
 
     // Prepare items.
@@ -448,54 +445,6 @@ export class OSRICActor extends Actor {
 
   }
 
-
-  /**
-   * Populate resists for actor from effects on actor
-   * 
-   * @param {Object} ActorData 
-   * 
-   */
-  _prepareResists(data) {
-    console.log("actor.js _prepareResists====== data", data)
-
-    // const _resistHelper = (list) => {
-    //   let res = [];
-    //   list.forEach(element => {
-    //     element.changes.forEach(chg => {
-    //       if (chg.value) {
-    //         const value = chg.value.trim();
-    //         res[value.toLowerCase()] = true;
-    //       }
-    //     });
-    //   });
-    //   return res;
-    // };
-
-    // // populate simple resists by effects "RESIST: FIRE"
-    // const activeEffectsList = this.data.effects.filter((effect) => { return !effect.disabled });
-    // const resistList = effectManager.getEffectsByChangesKey('RESIST', activeEffectsList);
-    // data.simpleResists = _resistHelper(resistList);
-
-    // // populate simple resists by effects "IMMUNE: FIRE"
-    // const immunitiesList = effectManager.getEffectsByChangesKey('IMMUNE', activeEffectsList);
-    // data.simpleImmunities = _resistHelper(immunitiesList);
-
-    // // populate simple resists by effects "VULN: FIRE"
-    // const vulnList = effectManager.getEffectsByChangesKey('VULN', activeEffectsList);
-    // data.simpleVulnerabilities = _resistHelper(vulnList);
-
-
-
-    // for perdice/amount resistance we use ActiveEffects
-    // data.resistance.perdice.fire 2 (each die of fire damage -2)
-    // let resistance = {
-    //   perdice: {
-    //     fire: 0,
-    //     cold: 0,
-    //   },
-    // }
-    // console.log("actor.js _prepareResists====== resistance", resistance)
-  }
 
   /**
    * Organize and classify Items for Character sheets.

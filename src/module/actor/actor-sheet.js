@@ -46,17 +46,13 @@ export class OSRICActorSheet extends ActorSheet {
       items: baseData.items,
       effects: baseData.effects,
       config: CONFIG.OSRIC,
-      dtypes: ["String", "Number", "Boolean"],
       const: CONST,
       isPC: (baseData.actor.data.type === "character"),
+      owner: baseData.owner,
+      editable: baseData.editable,
     };
 
     console.log("actor-sheet.js", "getData", { sheetData })
-
-    // sheetData.dtypes = ["String", "Number", "Boolean"];
-    // sheetData.config = CONFIG.OSRIC;
-    // sheetData.const = CONST;
-    // sheetData.isPC = (this.actor.data.type === "character");
 
     // Prepare active effects
     sheetData.effects = prepareActiveEffectCategories(this.actor.effects);
