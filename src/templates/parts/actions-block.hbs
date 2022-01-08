@@ -20,7 +20,7 @@
         <div class="actionGroup">
             {{log "actionGroupName" actionGroupName}}
             <ul class="action-header">
-                <li class="action-header grid-2col" data-action-group="{{actionGroupName}}">
+                <li class="action-header flexrow" data-action-group="{{actionGroupName}}">
                     <div class="action-groupname rollable actionCard-roll">{{actionGroupName}}</div>
                     <div class="action-control-buttons">
                         <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
@@ -35,9 +35,7 @@
                         <div class="action-images">
                             <img src="{{action.img}}" width="24" height="24" />
                         </div>
-                        <div class="action-type">
-                            {{capfirst action.type}}
-                        </div>
+                        <div class="action-type">{{capfirst action.type}}</div>
 
                         {{#if (eq action.ability 'none') }}
                         {{else}}
@@ -51,80 +49,62 @@
                         {{/includes}}
 
                         {{#if action.formula}}
-                            <div class="action-formula">
-                                {{action.formula}}
-                            </div>
+                            <div class="action-formula">{{action.formula}}</div>
                         {{/if}}
 
                         {{#if action.speed}}
-                            <div class="action-speed">
-                                Speed:{{action.speed}}
-                            </div>
+                            <div class="action-speed"> Speed:{{action.speed}}</div>
                         {{/if}}
 
 
                         {{#if (eq action.type 'cast')}}
                             {{#if action.targeting}}
-                                <div class="action-targeting">
-                                    Targeting:{{action.targeting}}
-                                </div>
+                                <div class="action-targeting">Targeting:{{action.targeting}}</div>
                             {{/if}}
 
                             {{#if action.successAction}}
-                                <div class="action-successAction">
-                                    Success:{{action.successAction}}
-                                </div>
+                                <div class="action-successAction">Success:{{action.successAction}}</div>
+                            {{else}}
+                                {{!-- <div class="empty-space"></div> --}}
+                                <div class="empty-space"></div>
                             {{/if}}
                         {{/if}}
 
                         {{#if (eq action.type 'damage')}}
-                            <div class="action-damagetype">
-                                Type:{{action.damagetype}}
+                            <div class="action-damagetype">Type:{{action.damagetype}}
+                            {{#each action.otherdmg as |otherdmg dmgindex|}}+[{{otherdmg.formula}}/{{otherdmg.type}}]{{/each}}
                             </div>
-
-                            {{#each action.otherdmg as |otherdmg dmgindex|}}
-
-                                <div class="action-otherdmg-dmg">
-                                    +[{{otherdmg.formula}}/{{otherdmg.type}}]
-                                </div>
-
-                            {{/each}}
-
+                        {{/if}}
+                        {{#if (eq action.type 'heal')}}
+                        <div class="empty-space"></div>
                         {{/if}}
 
                         {{!-- Action saveCheck --}}
                         {{#includes action.type 'cast||castmelee||castrange'}}
-                            <div class="action-saveCheck-type">
-                                Save:{{action.saveCheck.type}}
-                            </div>
+                            <div class="action-saveCheck-type">Save:{{action.saveCheck.type}}</div>
                             {{#if action.saveCheck.formula}}
-                                <div class="action-saveCheck-formula">
-                                    Formula:{{action.saveCheck.formula}}
-                                </div>
+                                <div class="action-saveCheck-formula">Formula:{{action.saveCheck.formula}}</div>
                             {{/if}}
                         {{/includes}}
 
                         {{!-- Action abilityCheck --}}
                         {{#if (eq action.abilityCheck.type 'none')}}
                         {{else}}
-                            <div class="action-abilityCheck-type">
-                                Ability:{{action.abilityCheck.type}}
-                            </div>
+                            <div class="action-abilityCheck-type">Ability:{{action.abilityCheck.type}}</div>
                         {{/if}}
 
                         {{#if action.abilityCheck.formula}}
-                            <div class="action-abilityCheck-formula">
-                                Formula:{{action.abilityCheck.formula}}
-                            </div>
+                            <div class="action-abilityCheck-formula">Formula:{{action.abilityCheck.formula}}</div>
                         {{/if}}
 
                         {{!-- Action Effects --}}
                         {{#if (eq action.type 'effect')}}
+                            <div class="action-actionEffect-mode">
                             {{#each action.effect.changes as |change i|}}
-                                <div class="action-actionEffect-mode">
-                                    [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]
-                                </div>
+                                [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]
                             {{/each}}
+                            </div>
+                            <div class="empty-space"></div>
                         {{/if}}
 
                         {{!-- Controls (delete/edit) --}}

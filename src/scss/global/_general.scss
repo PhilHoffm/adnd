@@ -8,8 +8,10 @@
   display: none;
 }
 
-ol,ul {
+ol, ul, li, nav, select {
   list-style-type: none;
-  margin: 0;
+  margin: 1;
   padding: 0;
+  justify-content: space-around;
+  width:100%;
 }
