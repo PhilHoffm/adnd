@@ -38,7 +38,7 @@
         {{/if}}
 
         {{#if (eq action.type 'effect')}}
-            <button data-action="action-effect-roll">{{localize "OSRIC.chat.effect"}} {{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}</button>
+            <button data-action="action-effect-roll" title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}" >{{localize "OSRIC.chat.effect"}} ({{action.effect.changes.0.key}})</button>
         {{/if}}
 
         {{#includes action.type 'cast||melee||ranged'}}

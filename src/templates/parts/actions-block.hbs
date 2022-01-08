@@ -44,8 +44,8 @@
                             </div>
                         {{/if}}
                         {{#includes action.type 'melee||ranged'}}
-                            <div></div>
-                            <div></div>
+                            {{!-- <div class="empty-space-melee_ranged"></div> --}}
+                            {{!-- <div class="empty-space-melee_ranged"></div> --}}
                         {{/includes}}
 
                         {{#if action.formula}}
@@ -66,7 +66,7 @@
                                 <div class="action-successAction">Success:{{action.successAction}}</div>
                             {{else}}
                                 {{!-- <div class="empty-space"></div> --}}
-                                <div class="empty-space"></div>
+                                {{!-- <div class="empty-space-cast"></div> --}}
                             {{/if}}
                         {{/if}}
 
@@ -76,7 +76,7 @@
                             </div>
                         {{/if}}
                         {{#if (eq action.type 'heal')}}
-                        <div class="empty-space"></div>
+                        {{!-- <div class="empty-space-heal"></div> --}}
                         {{/if}}
 
                         {{!-- Action saveCheck --}}
@@ -100,11 +100,12 @@
                         {{!-- Action Effects --}}
                         {{#if (eq action.type 'effect')}}
                             <div class="action-actionEffect-mode">
-                            {{#each action.effect.changes as |change i|}}
+                                <label title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}">{{action.effect.changes.0.key}}</label>
+                            {{!-- {{#each action.effect.changes as |change i|}}
                                 [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]
-                            {{/each}}
+                            {{/each}} --}}
                             </div>
-                            <div class="empty-space"></div>
+                            {{!-- <div class="empty-space-effect"></div> --}}
                         {{/if}}
 
                         {{!-- Controls (delete/edit) --}}
