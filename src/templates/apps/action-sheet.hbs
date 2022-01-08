@@ -1,22 +1,12 @@
 <form class="{{cssClass}}" autocomplete="off">
     {{log "action-sheet.hbs DATA===" data}}
     {{log "action-sheet.hbs ACTION===" action}}
-    <header class="actions-header-title resource-title flexrow">
-        <div class="action-title">
-            <h4>Action</h4>
+    <header class="sheet-header">
+        <img style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24" width="24" />
+        <div class="header-fields">
+            <h4><input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" /></h4>
         </div>
     </header>
-    <ol class="action-sheet action-header">
-        <div class="action-sheet flexrow">
-            <div class="action-sheet action-name">
-                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
-            </div>
-            <div class="action-sheet action-image">
-                <img src="{{action.img}}" data-edit="img" height="25" width="25" />
-            </div>
-            
-        </div>
-    </ol>
 
     <ol class="actions-header">
         <li class="actions-header flexrow">
