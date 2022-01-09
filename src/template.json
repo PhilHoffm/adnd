@@ -275,12 +275,8 @@
                ],
                "identified":true
             },
-            "quantity":{
-               "value":0
-            },
-            "weight":{
-               "value":0
-            },
+            "quantity":0,
+            "weight":0,
             "charges":{
                "value":0,
                "min":0,

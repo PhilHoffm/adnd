@@ -11,20 +11,26 @@
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
             <div class="resource">
                 <label class="resource-label">Quantity</label>
-                <input type="text" name="item.data.quantity" value="{{item.data.quantity}}" data-dtype="Number" />
+                <input type="text" name="item.data.data.quantity" value="{{item.data.data.quantity}}" data-dtype="Number" />
             </div>
             <div class="resource">
                 <label class="resource-label">Weight</label>
-                <input type="text" name="item.data.weight" value="{{item.data.weight}}" data-dtype="Number" />
+                <input type="text" name="item.data.data.weight" value="{{item.data.data.weight}}" data-dtype="Number" />
             </div>
             <div class="resource">
                 <label class="resource-label">Cost</label>
-                <input type="text" name="item.data.cost" value="{{item.data.cost}}" />
+                <input type="text" name="item.data.data.cost" value="{{item.data.data.cost}}" />
             </div>
+            {{#if item.data.data.attributes.magic}}
+            <div class="resource">
+                <label class="resource-label">XP</label>
+                <input type="text" name="item.data.data.xp" value="{{item.data.data.xp}}" />
+            </div>
+            {{/if}}
             {{/includes}}
             {{#includes item.data.type 'spell||skill'}}
             <div class="resource">
-                <label class="resource-label skill-start">Cost</label>
+                <label class="resource-label skill-start">???</label>
                 <input name="item.data.features.cost" type="text" value="{{item.data.features.cost}}" data-dtype="Number" />
             </div>
             {{/includes}}
