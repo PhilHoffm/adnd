@@ -1,27 +1,33 @@
-<img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-<div class="header-fields">
-    <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
-    
-    <div class="grid grid-3col">
-        {{#includes item.data.type 'item||container||armor||weapon||potion'}}
-        <div class="resource">
-            <label class="resource-label">Quantity</label>
-            <input type="text" name="item.data.quantity" value="{{item.data.quantity}}" data-dtype="Number" />
-        </div>
-        <div class="resource">
-            <label class="resource-label">Weight</label>
-            <input type="text" name="item.data.weight" value="{{item.data.weight}}" data-dtype="Number" />
-        </div>
-        <div class="resource">
-            <label class="resource-label">Cost</label>
-            <input type="text" name="item.data.cost" value="{{item.data.cost}}" />
-        </div>
-        {{/includes}}
-        {{#includes item.data.type 'spell||skill'}}
-        <div class="resource">
-            <label class="resource-label skill-start">Cost</label>
-            <input name="item.data.features.cost" type="text" value="{{item.data.features.cost}}" data-dtype="Number" />
-        </div>
-        {{/includes}}
+<header class="sheet-header item">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <div class="header-fields">
+        <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
     </div>
-</div>
+</header>
+
+
+    <ol>
+        <li class="item flex flexrow">
+            {{#includes item.data.type 'item||container||armor||weapon||potion'}}
+            <div class="resource">
+                <label class="resource-label">Quantity</label>
+                <input type="text" name="item.data.quantity" value="{{item.data.quantity}}" data-dtype="Number" />
+            </div>
+            <div class="resource">
+                <label class="resource-label">Weight</label>
+                <input type="text" name="item.data.weight" value="{{item.data.weight}}" data-dtype="Number" />
+            </div>
+            <div class="resource">
+                <label class="resource-label">Cost</label>
+                <input type="text" name="item.data.cost" value="{{item.data.cost}}" />
+            </div>
+            {{/includes}}
+            {{#includes item.data.type 'spell||skill'}}
+            <div class="resource">
+                <label class="resource-label skill-start">Cost</label>
+                <input name="item.data.features.cost" type="text" value="{{item.data.features.cost}}" data-dtype="Number" />
+            </div>
+            {{/includes}}
+        </li>
+    </ol>    
+

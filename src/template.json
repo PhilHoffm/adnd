@@ -261,10 +261,12 @@
       "templates":{
          "itemDescription":{
             "description":"",
+            "dmonlytext":"",
             "itemList": []
          },
          "itemDetails":{
             "attributes":{
+               "rarity": "",
                "type":"",
                "subtype":"",
                "magic":false,
@@ -285,6 +287,7 @@
                "max":0
             },
             "cost":"",
+            "xp": 0,
             "actions":[
                
             ]

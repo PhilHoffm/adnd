@@ -40,6 +40,8 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "getData", { baseData })
 
     const sheetData = {
+      owner: baseData.owner,
+      editable: baseData.editable,
       isGM: game.user.isGM,
       actor: this.object,
       data: baseData.actor.data.data,
@@ -48,8 +50,6 @@ export class OSRICActorSheet extends ActorSheet {
       config: CONFIG.OSRIC,
       const: CONST,
       isPC: (baseData.actor.data.type === "character"),
-      owner: baseData.owner,
-      editable: baseData.editable,
     };
 
     console.log("actor-sheet.js", "getData", { sheetData })

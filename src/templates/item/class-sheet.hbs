@@ -6,9 +6,7 @@
     {{log "class-sheet, this---->" this}} 
     {{log "class-sheet, isGM---->" isGM}}   
 
-    <header class="sheet-header">
-        {{> "systems/osric/templates/parts/item/item-header.hbs"}}
-    </header>
+    {{> "systems/osric/templates/parts/item/item-header.hbs"}}
 
     {{#if item.isOwned}}
     <ul class="class-active">
