@@ -14,3 +14,39 @@
   // color:#4169e1;
   font-weight:bold; 
 }
+
+.npc-data-label {
+  border: 0.5px groove;
+  font-weight: bold;     
+
+  margin-top: 0.5px;
+  margin-bottom: 0px;
+  margin-right: 1px;
+  margin-left: 1px;
+  padding-left: 2px;  
+}
+
+// div.npc-data-label:nth-child(odd) td{
+//   background:#ccc;
+// }
+// div.npc-data-label:nth-child(even) td{
+//    background:#fff;
+// }
+
+  .npc-sheet-header {
+    // flex: 0 0 37px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 2px;
+  
+    .npc-profile-img {
+      flex: 0 0 64px;
+      height: 64px;
+      margin-right: 10px;
+    }
+  
+  }
+ 

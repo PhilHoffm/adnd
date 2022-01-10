@@ -1,8 +1,7 @@
 <form class="{{cssClass}} flexcol" autocomplete="off">
   {{!-- Sheet Header --}}
-  <header class="sheet-header flexrow">
-    {{> "systems/osric/templates/parts/actor/character-header.hbs" }}
-  </header>
+  {{> "systems/osric/templates/parts/actor/npc-header.hbs" }}
+  
   {{!-- Sheet Tab Navigation --}}
   {{#if this.config.alt_charsheet}}
     {{> "systems/osric/templates/parts/actor/npc-nav-alt.hbs" }}
@@ -22,13 +21,6 @@
           </div>
           </td>
         </tr>
-        {{!-- <tr>
-          <td>
-          <div>
-            {{> "systems/osric/templates/parts/active-effects.hbs"}}
-          </div>
-          </td>
-        </tr> --}}
       </table>
       
     </div>
@@ -64,8 +56,6 @@
 
     {{!-- Details tab --}}
     <div class="tab" data-group="primary" data-tab="details">
-      <caption>{{ localize "OSRIC.npcdescription" }}</caption>
-
       <br>
       <div>
         {{> "systems/osric/templates/parts/active-effects.hbs"}}
@@ -78,6 +68,7 @@
     </div>
     
     <div class="tab" data-group="primary" data-tab="description">
+      <label>{{ localize "OSRIC.npcdescription" }}</label>
       {{> "systems/osric/templates/parts/actor/description.hbs"}}
     </div>    
   </section>

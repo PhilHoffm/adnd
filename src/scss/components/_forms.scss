@@ -2,6 +2,7 @@
   font-family: $font-primary;
 }
 
+
 .sheet-header {
   flex: 0 0 37px;
   overflow: hidden;
@@ -24,6 +25,7 @@
   h1.itemname {
     padding: 1px;
   }
+
   h1.charname {
     height: 30px;
     padding: 0px;
@@ -89,3 +91,4 @@
 .selector {
   width:98%;
 }
+

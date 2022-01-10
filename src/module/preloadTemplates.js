@@ -2,6 +2,7 @@ export const preloadHandlebarsTemplates = async function () {
     const templatePaths = [
         //Character Sheets
         "systems/osric/templates/parts/actor/character-header.hbs",
+        "systems/osric/templates/parts/actor/npc-header.hbs",
         "systems/osric/templates/parts/actor/character-nav.hbs",
         "systems/osric/templates/parts/actor/character-nav-alt.hbs",
         "systems/osric/templates/parts/actor/character-nav-items.hbs",
