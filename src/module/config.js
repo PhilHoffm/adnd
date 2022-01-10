@@ -195,6 +195,7 @@ OSRIC.actions.types = {
     "ranged": "OSRIC.actions.type.ranged",
     "melee": "OSRIC.actions.type.melee",
     "thrown": "OSRIC.actions.type.thrown",
+    "use": "OSRIC.actions.type.use",
 };
 OSRIC.actions.durationTypes = {
     "round": "OSRIC.duration.type.round",

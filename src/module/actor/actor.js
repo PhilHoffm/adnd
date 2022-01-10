@@ -170,7 +170,6 @@ export class OSRICActor extends Actor {
   _prepareArmorClass(actorData) {
     console.log("actor.js _prepareArmorClass start", duplicate(actorData));
 
-
     actorData.armorClass = {};
 
     let bestArmor = actorData.data.attributes.ac.value;
@@ -237,29 +236,55 @@ export class OSRICActor extends Actor {
      * data.mods.ac.ranged.value
      * data.mods.ac.melee.base (use lowest)
      * data.mods.ac.ranged.base (use lowest)
+     * 
+     * data.mods.ac.rear.value
+     * data.mods.ac.rear.ranged
+     * data.mods.ac.rear.melee
+     * data.mods.ac.front.value
+     * data.mods.ac.front.ranged
+     * data.mods.ac.front.melee
+     * 
+     * let armorFront = parseInt(actorData.data.mods.ac.front.value || 0);
+     * let armorRear  = parseInt(actorData.data.mods.ac.rear.value || 0);
+     * 
+     * let armorMeleeFront = parseInt(actorData.data.mods.ac.front.melee || 0);
+     * let armorMeleeRear  = parseInt(actorData.data.mods.ac.rear.ranged || 0);
+     * 
+     * let armorRangedFront = parseInt(actorData.data.mods.ac.front.melee || 0);
+     * let armorRangedRear  = parseInt(actorData.data.mods.ac.rear.ranged || 0);
+     * 
      */
     // melee/ranged specific AC fields
     let armorMeleeBase = bestArmor;
     let armorRangedBase = bestArmor;
     let armorMeleeMod = 0;
     let armorRangedMod = 0;
-    if (actorData.data.mods?.acbaseranged) {
+    if (actorData.data.mods?.ac?.ranged?.base) {
       const modBaseValue = parseInt(actorData.data.mods.ac.ranged.base || bestArmor);
       if (modValue < armorRangedBase) armorRangedBase = modBaseValue;
     }
-    if (actorData.data.mods?.acbasemelee) {
+    if (actorData.data.mods?.ac.melee.base) {
       const modBaseValue = parseInt(actorData.data.mods.ac.melee.base || bestArmor);
       if (modValue < armorMeleeBase) armorMeleeBase = modBaseValue;
     }
 
-    if (actorData.data.mods?.acranged) {
+    if (actorData.data.mods?.ac?.ranged?.value) {
       const modValue = parseInt(actorData.data.mods.ac.ranged.value || 0);
       armorRangedMod = -(modValue);
     }
-    if (actorData.data.mods?.acmelee) {
+    if (actorData.data.mods?.ac?.melee?.value) {
       const modValue = parseInt(actorData.data.mods.ac.melee.value || 0);
       armorMeleeMod = -(modValue);
     }
+
+    let armorFront = parseInt(actorData.data.mods?.ac?.front?.value || 0);
+    let armorRear = parseInt(actorData.data.mods?.ac?.rear?.value || 0);
+
+    let armorMeleeFront = parseInt(actorData.data.mods?.ac?.front?.melee || 0);
+    let armorMeleeRear = parseInt(actorData.data.mods?.ac?.rear?.ranged || 0);
+
+    let armorRangedFront = parseInt(actorData.data.mods?.ac?.front?.melee || 0);
+    let armorRangedRear = parseInt(actorData.data.mods?.ac?.rear?.ranged || 0);
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
@@ -271,6 +296,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
+      armorFront + armorRear +
       actorData.armorClass.dex;
 
     // remove shield
@@ -280,6 +306,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
+      armorRear +
       actorData.armorClass.dex;
 
     // remove dex/shield
@@ -288,6 +315,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.ring +
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
+      armorRear +
       actorData.armorClass.other;
 
     // ignore armor base AC but keep mods
@@ -307,6 +335,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.ring +
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
+      armorFront + armorRear +
       actorData.armorClass.other;
 
     // ranged specific AC
@@ -318,7 +347,28 @@ export class OSRICActor extends Actor {
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
+      armorRangedFront + armorRangedRear +
       actorData.armorClass.dex;
+
+    actorData.armorClass.acrangedfront =
+      armorRangedBase +
+      armorRangedMod +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      armorRangedFront + armorRangedRear +
+      actorData.armorClass.dex;
+
+    actorData.armorClass.acrangedrear =
+      armorRangedBase +
+      armorRangedMod +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      armorRangedRear;
 
     // melee specific AC
     actorData.armorClass.armormelee =
@@ -329,7 +379,30 @@ export class OSRICActor extends Actor {
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
+      armorMeleeFront + armorMeleeRear +
       actorData.armorClass.dex;
+
+    actorData.armorClass.armormeleefront =
+      armorMeleeBase +
+      armorMeleeMod +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      armorMeleeFront +
+      actorData.armorClass.dex;
+
+    actorData.armorClass.armormeleerear =
+      armorMeleeBase +
+      armorMeleeMod +
+      actorData.armorClass.shield +
+      actorData.armorClass.ring +
+      actorData.armorClass.cloak +
+      actorData.armorClass.modEffects +
+      actorData.armorClass.other +
+      armorMeleeRear;
+    // actorData.armorClass.dex;
 
     console.log("actor.js _prepareArmorClass end", duplicate(actorData));
   }

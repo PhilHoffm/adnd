@@ -165,7 +165,8 @@
                 "castrange":"Cast-RangeTouch",
                 "damage":"Damage",
                 "heal":"Heal",
-                "effect":"Effect"
+                "effect":"Effect",
+                "use": "Use"
             },
             "effect_modes": {
                 "custom": "Custom",
@@ -183,10 +184,10 @@
             },
             "duration": {
                 "type": {
-                    "round":"Rounds",
-                    "turn": "Turns",
-                    "hour": "Hours",
-                    "day": "Days"
+                    "round":"Round",
+                    "turn": "Turn",
+                    "hour": "Hour",
+                    "day": "Day"
                 }
             }
         },
