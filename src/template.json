@@ -376,13 +376,16 @@
             "itemDescription",
             "itemDetails"
          ],
-         "damagePoints":0,
          "protection":{
             "type":"",
             "ac":10,
             "modifier":0,
             "bulk":"",
-            "magic":false
+            "points" : {
+               "min":0,
+               "max": 0,
+               "value": 0
+            }
          }
       },
       "weapon":{

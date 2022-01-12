@@ -1,3 +1,12 @@
+.item-magic-checks {
+  flex: 0 0 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
 .sheet.item {
   min-width: 500px;
   min-height: 470px;

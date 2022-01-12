@@ -8,23 +8,17 @@
     <section class="sheet-body">
 
         {{!-- Description Tab --}}
-        <div class="tab" data-group="primary" data-tab="description">
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
-        </div>
 
-        {{!-- Attributes Tab --}}
-        <div class="tab attributes" data-group="primary" data-tab="attributes">
-            
-            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
+        <div class="tab" data-group="primary" data-tab="description">
 
             <ol class="armor-header">
                 <li class="armors-header flexrow">
                     <div class="type-type">Type</div>
                     <div class="armor-ac">AC</div>
-                    <div class="armor-mod">Adj</div>
+                    <div class="armor-mod">Modifier</div>
                     <div class="armor-bulk">Bulk</div>
-                    <div class="armor-bulk">Damage Points</div>
-                    <div class="armor-magic">Magic</div>
+                    <div class="armor-bulk">DP Max</div>
+                    <div class="armor-bulk">DP Current</div>
                 </li>
             </ol>
             {{!-- {{log "armor-sheet.hbs THIS" this}}
@@ -53,14 +47,21 @@
                     <div class="type-bulk">
                         <input name="data.protection.bulk" type="text" value="{{data.protection.bulk}}" />
                     </div>
-                    <div class="type-dmgpoints">
-                        <input name="data.damagePoints" type="text" value="{{data.damagePoints}}" data-dtype="Number" />
+                    <div class="type-dmgpoints-max">
+                        <input name="data.protection.points.max" type="text" value="{{data.protection.points.max}}" data-dtype="Number" />
                     </div>
-                    <div class="type-magic">
-                        <input type="checkbox" name="data.protection.magic" {{ checked data.protection.magic }} />
+                    <div class="type-dmgpoints-value">
+                        <input name="data.protection.points.value" type="text" value="{{data.protection.points.value}}" data-dtype="Number" />
                     </div>
                 </li>
             </ol>
+
+            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
         </div>
 
         {{!-- Effects Tab --}}
