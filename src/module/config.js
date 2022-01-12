@@ -59,6 +59,7 @@ OSRIC.abilitiesShort = {
 OSRIC.armorTypes = {
     "armor": "OSRIC.armorTypes.armor",
     "shield": "OSRIC.armorTypes.shield",
+    "warding": "OSRIC.armorTypes.warding",
     "ring": "OSRIC.armorTypes.ring",
     "cloak": "OSRIC.armorTypes.cloak",
     "other": "OSRIC.armorTypes.other"

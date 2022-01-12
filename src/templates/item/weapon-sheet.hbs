@@ -14,12 +14,6 @@
 
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
-        </div>
-
-        {{!-- Attributes Tab --}}
-        <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
 
             <div style="text-align: center;">
                 <h2>ATTACK</h2>
@@ -132,6 +126,13 @@
                     data-dtype="Number" />
                 <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}" data-dtype="Number" />
             </div>
+
+            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+            {{> "systems/osric/templates/parts/item-charges-block.hbs"}}
         </div>
 
         {{!-- ACtions Tab --}}

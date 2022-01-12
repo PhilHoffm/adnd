@@ -576,6 +576,7 @@
             "type":"",
             "itemId":"",
             "count":{
+               "cost":1,
                "min":0,
                "max":1,
                "value":1

@@ -18,10 +18,10 @@
 
         {{#each actionList as |actionGroup actionGroupName|}}
         <div class="actionGroup">
-            {{log "actionGroupName" actionGroupName}}
+            {{log "actions-block.hbs actionGroupName" actionGroupName}}
             <ul class="action-header">
                 <li class="action-header flexrow" data-action-group="{{actionGroupName}}">
-                    <div class="action-groupname rollable actionCard-roll">{{actionGroupName}}</div>
+                    <div class="action-groupname rollable actionCard-roll" >{{actionGroupName}}</div>
                     <div class="action-control-buttons">
                         <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
                     </div>
@@ -29,13 +29,18 @@
             </ul>
 
             {{#each actionGroup as |action gindex|}}
+            {{log "actions-block.hbs action===>" action}}
                 <ul class="action-header">
                     <li class="flexrow item-header reveal-hidden actionEntry" data-id="{{action.index}}">
                         {{!-- General --}}
                         <div class="action-block-images">
                             <img src="{{action.img}}" width="24" height="24" />
                         </div>
-                        <div class="action-type">{{capfirst action.type}}</div>
+                        <div class="action-type">{{ capfirst action.type }}</div>
+
+                        {{#if (eq action.type 'use') }}
+                        <div class="action-type">Uses {{ action.resource.count.value }}</div>
+                        {{/if}}
 
                         {{#if (eq action.ability 'none') }}
                         {{else}}

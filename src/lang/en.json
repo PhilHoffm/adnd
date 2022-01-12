@@ -61,6 +61,7 @@
         "armorTypes": {
             "armor": "Armor",
             "shield": "Shield",
+            "warding": "Warding",
             "ring":"Ring",
             "cloak": "Cloak",
             "other":"Other"

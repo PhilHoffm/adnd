@@ -19,7 +19,7 @@ export class OSRICActorSheet extends ActorSheet {
       template: "systems/osric/templates/actor/character-sheet.hbs",
       actor: this.actor, // for actor access in character-sheet.hbs
       width: 550,
-      height: 600,
+      height: 900,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
   }
@@ -40,9 +40,9 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "getData", { baseData })
 
     const sheetData = {
+      isGM: game.user.isGM,
       owner: baseData.owner,
       editable: baseData.editable,
-      isGM: game.user.isGM,
       actor: this.object,
       data: baseData.actor.data.data,
       items: baseData.items,

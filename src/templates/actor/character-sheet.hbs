@@ -29,9 +29,6 @@
       {{> "systems/osric/templates/parts/active-effects.hbs"}}
 
       <hr>
-      {{> "systems/osric/templates/parts/actor/details.hbs"}}
-
-      <hr>
       {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
 
       <hr>
@@ -51,8 +48,10 @@
       </div>
     </div>
 
-    {{!-- Description Tab--}}
+    {{!-- Description/Notes Tab--}}
     <div class="tab" data-group="primary" data-tab="description">
+      {{> "systems/osric/templates/parts/actor/character-notes.hbs"}}
+      <hr>
       {{> "systems/osric/templates/parts/actor/description.hbs"}}
     </div>
     

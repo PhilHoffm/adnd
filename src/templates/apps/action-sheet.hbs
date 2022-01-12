@@ -108,21 +108,21 @@
                 </ol>
         {{/includes}}
 
-        {{#includes action.type "cast||castmelee||castrange||melee||ranged"}}
+        {{#includes action.type "cast||castmelee||castrange||melee||ranged||use"}}
             <ol class="actions-list">
                 <li class="actions-header flexrow">
                     <div class="resource-title-name"></div>
                     <div class="action-resource-type">Type</div>
-                    {{#includes action.resource.type 'item||charged'}}
+                    {{#if (eq action.resource.type 'item')}}
                         <div class="action-resource-item">Item</div>
+                    {{else}}
+                        {{#if (eq action.resource.type 'none')}}
                         {{else}}
-                            {{log "action-sheet.hbs resource.type3" action.resource.type}}
-                            {{#if (eq action.resource.type 'none')}}
-                            {{else}}
-                                <div class="action-resource-value">Count</div>
-                                <div class="action-resource-max">Max</div>
-                            {{/if}}
-                    {{/includes}}
+                            <div class="action-resource-cost">Cost</div>
+                            <div class="action-resource-value">Count</div>
+                            <div class="action-resource-max">Max</div>
+                        {{/if}}
+                    {{/if}}
 
                     {{!-- {{#if (eq action.resource.type 'item')}}
                         <div class="action-resource-item">Item</div>
@@ -146,8 +146,14 @@
                                 {{/select}}
                             </select>
                         </div>
-                        {{!-- {{#if (eq action.resource.type 'item')}} --}}
-                        {{#includes action.resource.type 'item||charged'}}
+
+                        {{#if (eq action.resource.type 'none')}}
+                        {{else}}
+                            <div class="action-resource-cost">
+                                <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
+                            </div>
+                        {{/if}}
+                        {{#if (eq action.resource.type 'item')}}
                             <div class="action-resource-item">
                                 {{#if data.inventory}}
                                     <select name="resource.itemId">
@@ -163,70 +169,20 @@
                                 {{/if}}
 
                             </div>
-                            {{else}}
-                                {{#if (eq action.resource.type 'none')}}
-                                {{else}}
-                                    <div class="action-resource-value">
-                                        <input size="4" name="resource.count.value" type="text"
-                                            value="{{action.resource.count.value}}" data-dtype="Number" />
-                                    </div>
-                                    <div class="action-resource-max">
-                                        <input size="4" name="resource.count.max" type="text"
-                                            value="{{action.resource.count.max}}" />
-                                    </div>
-                                {{/if}}
-                        {{/includes}}
-                        {{!-- {{/if}} --}}
-
+                        {{/if}}
+                        {{#if (eq action.resource.type 'item')}}
+                        {{else}}
+                            <div class="action-resource-value">
+                                <input size="4" name="resource.count.value" type="text" value="{{action.resource.count.value}}" data-dtype="Number" />
+                            </div>
+                            <div class="action-resource-max">
+                                <input size="4" name="resource.count.max" type="text" value="{{action.resource.count.max}}" />
+                            </div>
+                        {{/if}}
                     </li>
                 </ol>
 
             </ol>
-
-
-            {{!-- <ol class="action-save-header resource-title">
-                <li class="action-targeting-header">
-                    <div class="action-targeting-title">
-                        <h4>Targeting</h4>
-                    </div>
-                </li>
-            </ol>
-            <ol class="actions-list action-save">
-                <li class="actions-save flexrow">
-                    <div class="action-targeting-type">Target</div>
-                    <div class="action-targeting-success">Success Action</div>
-                </li>
-                <ol class="actions-save">
-                    <li class="action-save flexrow">
-                        <div class="action-targeting-type">
-                            <select name="targeting">
-                                {{#select action.targeting}}
-                                {{#each config.targeting as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                                {{/each}}
-                                {{/select}}
-                            </select>
-                        </div>
-                        <div class="action-targeting-success">
-                            <select name="successAction">
-                                {{#select action.successAction}}
-                                {{#each config.successAction as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                                {{/each}}
-                                {{/select}}
-                            </select>
-                        </div>
-                    </li>
-                </ol>
-            </ol> --}}
-
-            {{!-- <ol class="action-save-header resource-title">
-                <li class="action-save-header">
-                    <div class="action-save-title">
-                        <h4>Save</h4>
-                    </div>
-                </li>
-            </ol> --}}
 
             <ol class="actions-list action-save">
                 <li class="actions-save flexrow">
@@ -254,13 +210,6 @@
                 </ol>
             </ol>
 
-            {{!-- <ol class="action-check-header resource-title">
-                <li class="action-check-header">
-                    <div class="action-check-title">
-                        <h4>Check</h4>
-                    </div>
-                </li>
-            </ol> --}}
             <ol class="actions-list action-check">
                 <li class="actions-check flexrow">
                     <div class="actions-check-title-name"></div>
@@ -292,9 +241,7 @@
             <ol class="action-damageother-header resource-title">
                 <li class="action-damageother-header">
                     <div class="action-damageother-title">
-                        <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i
-                                    align="right" class="fas fa-plus"></i></a></h4>
-
+                        <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i align="right" class="fas fa-plus"></i></a></h4>
                     </div>
                 </li>
             </ol>
@@ -336,85 +283,13 @@
         {{#if (eq action.type 'heal')}}
         {{/if}}
 
+        {{!-- {{Use specific section}} --}}
+        {{#if (eq action.type 'use')}}
+        {{/if}}
+
 
         {{!-- {{Effect specific section}} --}}
         {{#if (eq action.type 'effect')}}
-            {{!-- <ol class="action-effects-header resource-title">
-                <li class="action-effects-header">
-                    <div class="action-effects-title">
-                        <h4>Effects<a class="action-effect-control" data-action="create" title='Create'><i
-                                    class="fas fa-plus"></i></a></h4>
-                    </div>
-                </li>
-            </ol>
-            <ol class="actions-effects">
-                <li class="action-effect resource flexrow">
-                    <div class="action-effect-key">
-                        Attribute Key
-                    </div>
-                    <div class="action-effect-mode">
-                        Mode
-                    </div>
-                    <div class="action-effect-value">
-                        Value
-                    </div>
-                    <div class="action-effect-duration">
-                        Duration
-                    </div>
-                    <div class="action-effect-formula">
-                        Duration Formula
-                    </div>
-                    <div class="action-effect-delete">
-
-                    </div>
-                </li>
-            </ol>
-            <ol class="actions-effects">
-                {{#each action.effectList as |effect effectIndex|}}
-                    <li class="action-effect flexrow" data-effect-id="{{effectIndex}}">
-                        <div class="action-effect-type">
-                            <input type="text" name="effectList.{{effectIndex}}.key" value="{{effect.key}}" />
-                        </div>
-
-                        <div class="action-effect-mode">
-                            <select name="effectList.{{effectIndex}}.mode">
-                                {{#select effect.mode}}
-                                    {{#each ../config.actions.effect_modes as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                    {{/each}}
-                                {{/select}}
-                            </select>
-                        </div>
-                        <div class="action-effect-value effect-value flexrow">
-                            <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
-                        </div>
-                        <div class="action-effect-durationtype">
-                            <input type="text" name="effectList.{{effectIndex}}.durationType"
-                                value="{{effect.durationType}}" />
-                        </div>
-                        <div class="action-effect-durationformula">
-                            <input type="text" name="effectList.{{effectIndex}}.durationFormula"
-                                value="{{effect.durationFormula}}" />
-                        </div>
-                        <div class="action-effect-controls effect-controls flexrow">
-                            <a class="action-effect-control" data-action="delete" title='Delete'>
-                                <i class="fas fa-trash"></i>
-                            </a>
-                        </div>
-                    </li>
-                {{/each}}
-            </ol> --}}
-
-            {{!-- ------------------- --}}
-            {{!-- <section class="tab" data-tab="effects"> --}}
-            <br>
-            {{!-- <ol class="action-effects-header resource-title">
-                <li class="action-effects-header">
-                    <div class="action-effects-title">
-                        <h4>Duration</h4>
-                    </div>
-                </li>
-            </ol> --}}
             <header class="action-effect effects-header flexrow">
                 <div class="action-effect-title-duration"></div>
                 <div class="action-effect-durationformula">Formula</div>
@@ -466,238 +341,10 @@
                     {{/each}}
                 </ol>
             </div>
-            {{!-- </section> --}}
-            {{!-- ---------------- --}}
-
         {{/if}}
-
-
-        {{!-- <h4>Action</h4>
-            <div class="grid grid-2col">
-                <label>Name</label>
-                <label>Type</label>
-                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
-                <select name="type">
-                    {{#select action.type}}
-                    {{#each config.actions.types as |name type|}}
-                    <option value="{{type}}">{{localize name}}</option>
-                    {{/each}}
-                    {{/select}}
-                </select>
-
-                {{#if (eq action.type 'damage')}}
-                <select name="damagetype">
-                    {{#select action.damagetype}}
-                    {{#each config.weaponDamageTypes as |name type|}}
-                    <option value="{{type}}">{{localize name}}</option>
-                    {{/each}}
-                    {{/select}}
-                </select>
-                {{/if}}
-
-            </div> --}}
-
-        {{!-- {{log "action-sheet.hbs THIS" this}}
-            {{log "action-sheet.hbs DATA" data}}
-            {{log "action-sheet.hbs CONFIG" config}}
-            {{log "action-sheet.hbs ACTION" action}}
-            {{log "action-sheet.hbs Action ID" actionId}} --}}
-        {{!-- <table>
-                <caption>Action</caption>
-                <tr>
-                    <th>Ability</th>
-                    <th>Modifier</th>
-                    <th>Properties</th>
-                    <th>Formula</th>
-                </tr>
-                <tr>
-                    <td>
-                        <select name="ability">
-                            {{#select action.ability}}
-                            {{#each config.actions.abilityTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                    <td>
-                        <input size="4" name="modifier" type="text" value="{{action.modifier}}" data-dtype="Number" />
-                    </td>
-                    <td>
-                        <input size="30" name="properties" type="text" value="{{action.properties}}" />
-                    </td>
-                    <td>
-                        <input size="30" name="formula" type="text" value="{{action.formula}}" />
-                    </td>
-                </tr>
-            </table> --}}
-
-
-        {{!-- {{#if (eq action.type 'cast')}}
-            <table>
-                <caption>Save</caption>
-                <tr>
-                    <th>Type</th>
-                    <th>Modifier</th>
-                    <th>Formula</th>
-                </tr>
-                <tr>
-                    <td>
-                        <select name="saveCheck.type">
-                            {{#select action.saveCheck.type}}
-                            {{#each config.saveTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                    <td>
-                        <input name="saveCheck.modifier" type="text" value="{{action.saveCheck.modifier}}"
-                            data-dtype="Number" />
-                    </td>
-                    <td>
-                        <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
-                    </td>
-                </tr>
-                </tr>
-            </table>
-            {{/if}} --}}
-
-        {{!-- {{Damage specific section}} --}}
-        {{!-- {{#if (eq action.type 'damage')}}
-            <table>
-                <caption>Damage</caption>
-                <tr>
-                    <td>Type</td>
-                </tr>
-                <tr>
-                    <td>
-                        <select name="damagetype">
-                            {{#select action.damagetype}}
-                            {{#each config.weaponDamageTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                    <td>
-                        <table>
-                            <tr>
-                                <th>
-                                    <span>Additional Damage Formula</span>
-                                </th>
-                                <th></th>
-                                <th>
-                                    <a align="right" class="item-control action-control add-damage"><i align="right"
-                                            class="fas fa-plus"></i></a>
-                                </th>
-
-                            </tr>
-                            {{#checklength action.otherdmg 0}}
-                            <tr>
-                                <th>Type</th>
-                                <th>Formula</th>
-                                <th>Remove</th>
-                            </tr>
-                            {{#each action.otherdmg as |dmg index| }}
-                            <tr>
-                                <td>
-                                    <select name="otherdmg.{{index}}.type">
-                                        {{#select dmg.type}}
-                                        {{#each ../config.weaponDamageTypes as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                        {{/each}}
-                                        {{/select}}
-                                    </select>
-                                </td>
-                                <td>
-                                    <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
-                                </td>
-                                <td>
-                                    <div class="item-controls">
-                                        <a class="item-control action-control delete-damage" data-index={{index}}><i
-                                                class="fas fa-minus"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            {{/each}}
-                            {{/checklength}}
-                        </table>
-                    </td>
-                </tr>
-            </table>
-            {{/if}} --}}
-
-        {{!-- {{Effect specific section}} --}}
-        {{!-- {{#if (eq action.type 'effect')}}
-            <ol class="actioneffect-list">
-                <li class="actioneffect-header flexrow">
-                    <div class="actioneffect-controls flexrow">
-                        <a class="actioneffect-control" data-action="create" title='Create'>
-                            <i class="fas fa-plus"></i>Add</a>
-                    </div>
-                </li>
-
-                {{#each action.effectList as |effect effectIndex|}}
-                {{log "EFFECT=" effect}}
-                <li class="actioneffect flexrow" data-effect-id="{{effectIndex}}">
-                    <div class="effect-type">
-                        <input type="text" name="effectList.{{effectIndex}}.type" value="{{effect.type}}" />
-                    </div>
-
-                    <div class="effect-subtype">
-                        <input type="text" name="effectList.{{effectIndex}}.subtype" value="{{effect.subtype}}" />
-                    </div>
-                    <div class="effect-value effect-value flexrow">{{effect.value}}
-                        <input type="text" name="effectList.{{effectIndex}}.value" value="{{effect.value}}" />
-                    </div>
-                    <div class="effect-durationtype">
-                        <input type="text" name="effectList.{{effectIndex}}.durationType"
-                            value="{{effect.durationType}}" />
-                    </div>
-                    <div class="effect-durationformula">
-                        <input type="text" name="effectList.{{effectIndex}}.durationFormula"
-                            value="{{effect.durationFormula}}" />
-                    </div>
-                    <div class="item-controls effect-controls flexrow">
-                        <a class="actioneffect-control" data-action="delete" title='Delete'>
-                            <i class="fas fa-trash"></i>
-                        </a>
-                    </div>
-                </li>
-                {{/each}}
-            </ol>
-            {{/if}} --}}
-
-        {{!-- {{#if (eq action.type 'cast')}}
-            <table>
-                <caption>Ability</caption>
-                <tr>
-                    <th>Type</th>
-                    <th>Modifier</th>
-                    <th>Formula</th>
-                </tr>
-                <tr>
-                    <td>
-                        <select name="abilityCheck.type">
-                            {{#select action.abilityCheck.type}}
-                            {{#each config.abilityTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </td>
-                    <td>
-                        <input name="abilityCheck.modifier" type="text" value="{{action.abilityCheck.modifier}}"
-                            data-dtype="Number" />
-                    </td>
-                    <td>
-                        <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
-                    </td>
-                </tr>
-            </table>
-            {{/if}} --}}
-
         </div>
+
+        {{editor content=action.description target="description" button=true owner=owner editable=editable}}
+
     </section>
 </form>
