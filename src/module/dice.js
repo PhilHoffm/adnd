@@ -91,19 +91,19 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
         aTargets.forEach(token => {
             console.log("dice.js processSave token", { token });
             // clear any previous save flags.
-            if (game.user.isGM) {
-                token.actor.unsetFlag("osric", "saveCache");
-            } else {
-                utilitiesManager.runAsGM({
-                    operation: "unsetFlag",
-                    user: game.user.id,
-                    targetId: token.id,
-                    sourceId: sourceActor.getTokenId(),
-                    flag: {
-                        tag: 'saveCache',
-                    }
-                });
-            }
+            // if (game.user.isGM) {
+            //     token.actor.unsetFlag("osric", "saveCache");
+            // } else {
+            utilitiesManager.runAsGM({
+                operation: "unsetFlag",
+                user: game.user.id,
+                targetId: token.id,
+                sourceId: sourceActor.getTokenId(),
+                flag: {
+                    tag: 'saveCache',
+                }
+            });
+            // }
 
 
             const targetActor = token.actor;
@@ -122,20 +122,20 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                         switch (action.successAction) {
 
                             case "halve":
-                                if (game.user.isGM) {
-                                    token.actor.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
-                                } else {
-                                    utilitiesManager.runAsGM({
-                                        operation: "setFlag",
-                                        user: game.user.id,
-                                        targetId: token.id,
-                                        sourceId: sourceActor.getTokenId(),
-                                        flag: {
-                                            tag: 'saveCache',
-                                            data: { save: 'halve', sourceId: sourceActor.id }
-                                        }
-                                    });
-                                }
+                                // if (game.user.isGM) {
+                                //     token.actor.setFlag("osric", "saveCache", { save: 'halve', sourceId: sourceActor.id })
+                                // } else {
+                                utilitiesManager.runAsGM({
+                                    operation: "setFlag",
+                                    user: game.user.id,
+                                    targetId: token.id,
+                                    sourceId: sourceActor.getTokenId(),
+                                    flag: {
+                                        tag: 'saveCache',
+                                        data: { save: 'halve', sourceId: sourceActor.id }
+                                    }
+                                });
+                                // }
                                 break;
 
                             case "remove":
@@ -600,28 +600,28 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                         });
                     }
                 }); // end mirror/stone check
-                if (game.user.isGM) {
-                    await targetToken.actor.update({ 'effects': effectsBundle });
-                    if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
-                } else {
+                // if (game.user.isGM) {
+                //     await targetToken.actor.update({ 'effects': effectsBundle });
+                //     if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
+                // } else {
+                utilitiesManager.runAsGM({
+                    operation: 'tokenActorUpdate',
+                    user: game.user.id,
+                    targetActorId: targetToken.actor.id,
+                    targetTokenId: targetToken.id,
+                    sourceActorId: sourceActor.id,
+                    update: { 'effects': effectsBundle },
+                });
+                if (depletedEffect.length)
                     utilitiesManager.runAsGM({
-                        operation: 'tokenActorUpdate',
+                        operation: 'deleteActiveEffect',
                         user: game.user.id,
                         targetActorId: targetToken.actor.id,
                         targetTokenId: targetToken.id,
                         sourceActorId: sourceActor.id,
-                        update: { 'effects': effectsBundle },
+                        effectIds: depletedEffect,
                     });
-                    if (depletedEffect.length)
-                        utilitiesManager.runAsGM({
-                            operation: 'deleteActiveEffect',
-                            user: game.user.id,
-                            targetActorId: targetToken.actor.id,
-                            targetTokenId: targetToken.id,
-                            sourceActorId: sourceActor.id,
-                            effectIds: depletedEffect,
-                        });
-                }
+                // }
             }
             roll.bSuccess = bSuccess;
         } else {
@@ -715,7 +715,8 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
     // had to add the promise to make sure the forEach/map is completed before moving on.
 
-    await Promise.all(damageFormulas.map(async (dmg) => {
+    // console.log("dice.js adjustHPRoll damageFormulas", { damageFormulas });
+    for (let dmg of damageFormulas) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
@@ -757,8 +758,9 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
 
                     // if this is damage, calculate resists
                     if (bDamage) {
-                        //TODO resistAmount
-                        // const resistAmount = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
+
+                        //TODO resist static amount of damage type like resist.fire 2 and resist 2 fire damage
+                        // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
                         // calculate the total "perdiceValue"
                         let resistsPerdice;
@@ -781,7 +783,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                             console.log("dice.js adjustHPRoll perdice rollTotal", rollTotal);
                         }
 
-                        // resists by amount 50%/100%/-100% reduced damage
+                        // resists by amount 50%/100%/-100%/whatever entered reduced damage
                         let resist;
                         try {
                             resist = targetActor.data.data.mods.resists[damageType];
@@ -795,6 +797,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                                 console.log("dice.js adjustHPRoll resist", { amount, resistAmount, rollTotal });
                             }
                         }
+
 
                         // Abbsorb damage
                         // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
@@ -843,28 +846,28 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
                                 });
                             }
                         });
-                        if (game.user.isGM) {
-                            await targetToken.actor.update({ 'effects': effectsBundle });
-                            if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
-                        } else {
+                        // if (game.user.isGM) {
+                        //     await targetToken.actor.update({ 'effects': effectsBundle });
+                        //     if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
+                        // } else {
+                        utilitiesManager.runAsGM({
+                            operation: 'tokenActorUpdate',
+                            user: game.user.id,
+                            targetActorId: targetToken.actor.id,
+                            targetTokenId: targetToken.id,
+                            sourceActorId: sourceActor.id,
+                            update: { 'effects': effectsBundle },
+                        });
+                        if (depletedEffect.length)
                             utilitiesManager.runAsGM({
-                                operation: 'tokenActorUpdate',
+                                operation: 'deleteActiveEffect',
                                 user: game.user.id,
                                 targetActorId: targetToken.actor.id,
                                 targetTokenId: targetToken.id,
                                 sourceActorId: sourceActor.id,
-                                update: { 'effects': effectsBundle },
+                                effectIds: depletedEffect,
                             });
-                            if (depletedEffect.length)
-                                utilitiesManager.runAsGM({
-                                    operation: 'deleteActiveEffect',
-                                    user: game.user.id,
-                                    targetActorId: targetToken.actor.id,
-                                    targetTokenId: targetToken.id,
-                                    sourceActorId: sourceActor.id,
-                                    effectIds: depletedEffect,
-                                });
-                        }
+                        // }
 
                         absorbedTotal += absorbed;
                         console.log("dice.js absorbed total =", absorbed);
@@ -878,7 +881,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             damageTotalDone += rollTotal;
             console.log("dice.js adjustHPRoll damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal });
         }
-    }));
+    } // end for damageFormulas
 
     console.log("dice.js", "adjustHPRoll", "damageTotalDone----->", duplicate(damageTotalDone));
 
@@ -922,20 +925,20 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "", tar
             console.log("dice.js", "adjustHPRoll", "nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult });
             //BUG when there are multiple damage types there is some "await" problem where it is not waiting before looping to next 
             //BUG so calculations are wrong.
-            if (game.user.isGM) {
-                // const updates = { "data.attributes.hp.value": nTargetHPResult };
-                // targetToken.actor.update(updates);
-                await utilitiesManager.setActorHealth(targetToken.actor, nTargetHPResult);
-                if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
-            } else {
-                utilitiesManager.runAsGM({
-                    operation: 'adjustTargetHealth',
-                    user: game.user.id,
-                    targetTokenId: targetToken.id,
-                    targetActorId: targetToken.actor.id,
-                    targetHPresult: nTargetHPResult
-                });
-            }
+            // if (game.user.isGM) {
+            //     // const updates = { "data.attributes.hp.value": nTargetHPResult };
+            //     // targetToken.actor.update(updates);
+            //     await utilitiesManager.setActorHealth(targetToken.actor, nTargetHPResult);
+            //     if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
+            // } else {
+            utilitiesManager.runAsGM({
+                operation: 'adjustTargetHealth',
+                user: game.user.id,
+                targetTokenId: targetToken.id,
+                targetActorId: targetToken.actor.id,
+                targetHPresult: nTargetHPResult
+            });
+            // }
 
             sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
 

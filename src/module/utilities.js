@@ -16,12 +16,16 @@ import * as effectManager from "./effects.js";
  * @param {Object} data Requested command data
  */
 export function runAsGM(data = {}) {
-    const dataPacket = {
-        requestId: randomID(16),
-        ...data
+    if (game.user.isGM) {
+        runGMCommand(data);
+    } else {
+        const dataPacket = {
+            requestId: randomID(16),
+            ...data
+        }
+        // Emit a socket event
+        game.socket.emit('system.osric', dataPacket);
     }
-    // Emit a socket event
-    game.socket.emit('system.osric', dataPacket);
 }
 
 /**
@@ -30,8 +34,7 @@ export function runAsGM(data = {}) {
  * 
  * @param {*} data Requested command data
  */
-export async function processGMCommand(data = {}) {
-
+export function processGMCommand(data = {}) {
     const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
@@ -53,43 +56,13 @@ export async function processGMCommand(data = {}) {
             // let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
             // let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
 
-            const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
-            const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
-            const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
+            // const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+            // const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+            // const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
-            console.log("utilities.js processGMCommand", { data, sourceActor, targetActor });
+            console.log("utilities.js processGMCommand", { data });
 
-            switch (data.operation) {
-
-                case "tokenActorUpdate":
-                    await targetToken.actor.update(data.update);
-                    break;
-
-                case "deleteActiveEffect":
-                    targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
-                    break;
-
-                case "applyActionEffect":
-                    await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);
-                    break;
-
-                case "adjustTargetHealth":
-                    setActorHealth(targetToken.actor, data.targetHPresult);
-                    if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
-                    break;
-
-                case "unsetFlag":
-                    targetActor.unsetFlag("osric", data.flag.tag);
-                    break;
-
-                case "setFlag":
-                    targetActor.setFlag("osric", data.flag.tag, data.flag.data);
-                    break;
-
-                default:
-                    console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
-                    break;
-            };
+            runGMCommand(data);
         } else {
             // requestId already processed
             console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
@@ -97,6 +70,45 @@ export async function processGMCommand(data = {}) {
         }
     }
 
+}
+
+async function runGMCommand(data) {
+
+    const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+    const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
+
+    switch (data.operation) {
+
+        case "tokenActorUpdate":
+            await targetToken.actor.update(data.update);
+            break;
+
+        case "deleteActiveEffect":
+            targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
+            break;
+
+        case "applyActionEffect":
+            await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);
+            break;
+
+        case "adjustTargetHealth":
+            setActorHealth(targetToken.actor, data.targetHPresult);
+            if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
+            break;
+
+        case "unsetFlag":
+            targetActor.unsetFlag("osric", data.flag.tag);
+            break;
+
+        case "setFlag":
+            targetActor.setFlag("osric", data.flag.tag, data.flag.data);
+            break;
+
+        default:
+            console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
+            break;
+    };
 }
 
 /**

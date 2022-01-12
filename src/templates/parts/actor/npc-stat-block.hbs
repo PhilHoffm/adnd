@@ -2,116 +2,152 @@
         {{!-- stat block --}}
         <div class="npc-data-block">
             <ol>
-                <li class="npc-data-block" style="display: grid;grid-template-columns: 1fr 2fr;" >
-
-                    <div class="npc-data-label">
-                        <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-                    </div>
-                    <div class="npc-data-input">
-                        <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}" data-dtype="Number" />
-                    </div>
-
-                    <div class="npc-data-label">
+                <table class="npc-data-block" style="padding: 0px;margin: 0px;" >
+                    <tr>
+                        <td class="npc-data-label">
+                            <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+                        </td>
+                        <td class="npc-data-input">
+                            <input type="text" name="data.attributes.ac.value" value="{{data.attributes.ac.value}}" data-dtype="Number" />
+                        </td>
+                    </tr>
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.movement" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.movement" type="text" value="{{data.movement}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.hitdice" class="resource-label">{{ localize "OSRIC.hitdice" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.hitdice" type="text" value="{{data.hitdice}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.hpCalculation" class="resource-label">{{ localize "OSRIC.hpCalculation" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.hpCalculation" type="text" value="{{data.hpCalculation}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.attributes.hp.value" value="{{data.attributes.hp.value}}" data-dtype="Number" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.attributes.thaco.value" class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.attributes.thaco.value" type="text" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.numberAttacks" class="resource-label">{{ localize "OSRIC.numberAttacks" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="numberAttacks" type="text" value="{{data.numberAttacks}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.damage" class="resource-label">{{ localize "OSRIC.damage" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.damage" type="text" value="{{data.damage}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.specialAttacks" class="resource-label">{{ localize "OSRIC.specialAttacks" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.specialAttacks" type="text" value="{{data.specialAttacks}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.specialDefenses" class="resource-label">{{ localize "OSRIC.specialDefenses" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.specialDefenses" type="text" value="{{data.specialDefenses}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.resistances.magicResist.value" class="resource-label">{{ localize "OSRIC.magicResist"}}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.resistances.magicResist.value" type="text" value="{{data.resistances.magicResist.value}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
-                        <label for="data.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
-                    </div>
-                    <div class="npc-data-input">
-                        <select class="selector" name="data.attributes.size">
-                            {{#select data.attributes.size}}
-                            {{#each config.sizeTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                            {{/select}}
-                        </select>
-                    </div>
+                    <tr >
+                        <td class="npc-data-label">
+                            <label for="data.attributes.size" class="resource-label">{{ localize "OSRIC.size" }}</label>
+                        </td>
+                        <td style="border: none;padding: 0px;margin: 0px;">
+                            <table style="border: none;padding: 0px;margin: 0px;">
+                                <tr >
+                                <td  class="npc-data-input">
+                                    <input name="data.sizenote" type="text" value="{{data.sizenote}}" />
+                                </td>
+                                <td class="npc-data-input">
+                                    <select class="selector" name="data.attributes.size">
+                                        {{#select data.attributes.size}}
+                                        {{#each config.sizeTypes as |name type|}}
+                                            <option value="{{type}}">{{localize name}}</option>
+                                        {{/each}}
+                                        {{/select}}
+                                    </select>
+                                </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.morale" class="resource-label">{{ localize "OSRIC.morale" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.morale" type="text" value="{{data.morale}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label for="data.xp.value" class="resource-label">{{ localize "OSRIC.xp" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input name="data.xp.value" type="text" value="{{data.xp.value}}" data-dtype="Number" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <select class="selector" name="data.details.alignment">
                             {{#select data.details.alignment}}
                             {{#each config.alignmentTypes as |name type|}}
@@ -119,86 +155,109 @@
                             {{/each}}
                             {{/select}}
                         </select>
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.numberAppearing" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.numberAppearing" value="{{data.numberAppearing}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.inlair" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.inlair" value="{{data.inlair}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.climate" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.climate" value="{{data.climate}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.frequency" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.frequency" value="{{data.frequency}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.organization" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.organization" value="{{data.organization}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.diet" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.diet" value="{{data.diet}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.activity" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.activity" value="{{data.activity}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.intelligence" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.intelligence" value="{{data.intelligence}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.treasureType" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.treasureType" value="{{data.treasureType}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.type" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.details.type" value="{{data.details.type}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                    <div class="npc-data-label">
+                    <tr>
+                    <td class="npc-data-label">
                         <label class="resource-label">{{ localize "OSRIC.source" }}</label>
-                    </div>
-                    <div class="npc-data-input">
+                    </td>
+                    <td class="npc-data-input">
                         <input type="text" name="data.details.source" value="{{data.details.source}}" />
-                    </div>
+                    </td>
+                    </tr>
 
-                </li>
+                </table>
 
             </ol>
 

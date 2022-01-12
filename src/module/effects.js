@@ -252,18 +252,18 @@ export async function applyEffect(sourceActor, sourceAction) {
     if (targets.size) {
         targets.forEach(target => {
             console.log("effects.js applyEffect", { target });
-            if (game.user.isGM) {
-                applyActionEffect(sourceActor, target, sourceAction);
-            } else {
-                utilitiesManager.runAsGM({
-                    operation: 'applyActionEffect',
-                    user: game.user.id,
-                    targetActorId: target.actor.id,
-                    targetTokenId: target.id,
-                    sourceActorId: sourceActor.id,
-                    sourceAction: sourceAction
-                });
-            }
+            // if (game.user.isGM) {
+            //     applyActionEffect(sourceActor, target, sourceAction);
+            // } else {
+            utilitiesManager.runAsGM({
+                operation: 'applyActionEffect',
+                user: game.user.id,
+                targetActorId: target.actor.id,
+                targetTokenId: target.id,
+                sourceActorId: sourceActor.id,
+                sourceAction: sourceAction
+            });
+            // }
         });
     } else {
         ui.notifications.error(`Need target to apply effect.`);
