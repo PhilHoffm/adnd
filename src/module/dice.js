@@ -97,8 +97,11 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             utilitiesManager.runAsGM({
                 operation: "unsetFlag",
                 user: game.user.id,
-                targetId: token.id,
-                sourceId: sourceActor.getTokenId(),
+                targetTokenId: token.id,
+                targetActorId: token.actor.id,
+                sourceActorId: sourceActor.id,
+                // sourceActorId: sourceActor.getTokenId(),
+
                 flag: {
                     tag: 'saveCache',
                 }
@@ -128,8 +131,9 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                                 utilitiesManager.runAsGM({
                                     operation: "setFlag",
                                     user: game.user.id,
-                                    targetId: token.id,
-                                    sourceId: sourceActor.getTokenId(),
+                                    targetTokenId: token.id,
+                                    targetActorId: token.actor.id,
+                                    sourceActorId: sourceActor.id,
                                     flag: {
                                         tag: 'saveCache',
                                         data: { save: 'halve', sourceId: sourceActor.id }
@@ -190,7 +194,7 @@ export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
 export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
     slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
 
-    console.log("dice.js", "rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
+    console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
     const bSaveCheck = sourceAction.saveCheck.type !== 'none';
     const bAbilityCheck = sourceAction.abilityCheck.type !== 'none';
 
@@ -199,9 +203,18 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
     let sFormula = "d20";
     // const spellUsed = sourceActor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
     if (bCastSpell && utilitiesManager.isMemslotUsed(sourceActor, slotType, slotLevel, slotIndex)) {
-        console.log("dice.js", "rollCast", "spell slot used already!");
+        console.log("dice.js rollCast spell slot used already!");
         ui.notifications.error(`${sourceItem.name} has no more uses left.`);
-        return;
+        if (!game.user.isGM) return;
+    }
+
+    // if this is an action with a "charged" use track it
+    if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
+        if (!await utilitiesManager.useActionCharge(sourceActor, sourceAction)) {
+            console.log(`dice.js rollCast ${sourceAction.name} has no more uses left.`);
+            ui.notifications.error(`${sourceAction.name} has no more uses left.`);
+            if (!game.user.isGM) return;
+        }
     }
 
     if (bSaveCheck) {
@@ -216,6 +229,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
     if (bCastSpell) {
         utilitiesManager.memslotSetUse(sourceActor, slotType, slotLevel, slotIndex, true);
     }
+
 
     //TODO add sound triggered using spell sound if configured
 }

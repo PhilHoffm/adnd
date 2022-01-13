@@ -575,6 +575,7 @@
          "resource":{
             "type":"",
             "itemId":"",
+            "reusetime":"",
             "count":{
                "cost":1,
                "min":0,

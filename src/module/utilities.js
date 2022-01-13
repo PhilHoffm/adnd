@@ -16,9 +16,11 @@ import * as effectManager from "./effects.js";
  * @param {Object} data Requested command data
  */
 export function runAsGM(data = {}) {
+    // if GM we skip to the command
     if (game.user.isGM) {
         runGMCommand(data);
     } else {
+        // send data to socket and look for GM to run the command for user
         const dataPacket = {
             requestId: randomID(16),
             ...data
@@ -72,12 +74,21 @@ export function processGMCommand(data = {}) {
 
 }
 
+/**
+ * 
+ * Run command as GM, final leg (after sending it to socket or directly executed by GM)
+ * 
+ * @param {Object} data 
+ */
 async function runGMCommand(data) {
+
+    console.log("utilitis.js runGMCommand", { data })
 
     const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
+    console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
     switch (data.operation) {
 
         case "tokenActorUpdate":
@@ -106,7 +117,7 @@ async function runGMCommand(data) {
             break;
 
         default:
-            console.log("utilities.js", "processGMCommand", "Unknown asGM request ", data.operation, { data });
+            console.log("utilities.js processGMCommand Unknown asGM/runGMCommand request ", data.operation, { data });
             break;
     };
 }
@@ -119,7 +130,7 @@ async function runGMCommand(data) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
-    console.log("utilities.js", "setActorHealth", { targetActor, value });
+    console.log("utilities.js setActorHealth", { targetActor, value });
     await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor.data);
@@ -131,7 +142,7 @@ export async function setActorHealth(targetActor, value) {
  * @param {*} actorData 
  */
 async function setHealthStatusMarkers(actorData) {
-    console.log("utilities.js", "setDefeatedStatus", { actorData });
+    console.log("utilities.js setDefeatedStatus", { actorData });
     // this is something we create on the actor when dropped on map
     const myTokenId = actorData.data.tokenId;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
@@ -141,7 +152,7 @@ async function setHealthStatusMarkers(actorData) {
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
-        console.log("utilities.js", "setDefeatedStatus", { defeated, status, effect });
+        console.log("utilities.js setDefeatedStatus", { defeated, status, effect });
         // check to see if they need defeated mark or remove defeated mark
         if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
             await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
@@ -169,7 +180,45 @@ export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValu
  * 
  */
 export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
-    console.log("utilitis.js", "isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
+    console.log("utilitis.js  isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
     const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
     return spellUsed;
+}
+
+
+/**
+ * 
+ * Use a charge for an action
+ * 
+ * @param {*} actor 
+ * @param {*} action 
+ * @returns 
+ */
+export async function useActionCharge(actor, action) {
+    console.log("utilities.js useActionCharge", { actor, action })
+    let actionBundle = duplicate(actor.data.data.actions);
+
+    const type = action.resource.type;
+    const cost = action.resource.count.cost;
+    const max = action.resource.count.max;
+    let used = action.resource.count.value;
+    const itemId = action.resource.itemId;
+
+    switch (type) {
+        case 'charged':
+            if ((used + cost) <= max) {
+                actionBundle[action.index].resource.count.value = (used + cost);
+                await actor.update({ "data.actions": actionBundle })
+                // console.log("utilities.js useActionCharge TRUE")
+                return true;
+            } else {
+                // no charges left
+            }
+            break;
+
+        case 'item':
+            break;
+    }
+    // console.log("utilities.js useActionCharge FALSE")
+    return false;
 }

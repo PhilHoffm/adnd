@@ -30,6 +30,15 @@ OSRIC.icons = {
     }
 }
 
+OSRIC.chargedActions = [
+    'cast',
+    'castmelee',
+    'castrange',
+    'ranged',
+    'melee',
+    'thrown'
+]
+
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",
@@ -93,10 +102,13 @@ OSRIC.successAction = {
 OSRIC.resources = {
     "none": "OSRIC.resources.none",
     "charged": "OSRIC.resources.charged",
-    "daily": "OSRIC.resources.daily",
-    "weekly": "OSRIC.resources.weekly",
-    "monthly": "OSRIC.resources.monthly",
     "item": "OSRIC.resources.item"
+};
+OSRIC.reusetime = {
+    "none": "OSRIC.reusetime.none",
+    "daily": "OSRIC.reusetime.daily",
+    "weekly": "OSRIC.reusetime.weekly",
+    "monthly": "OSRIC.reusetime.monthly",
 };
 
 OSRIC.saveTypes = {

@@ -316,10 +316,13 @@
         "resources": {
             "none":"No Resource",
             "charged":"Charged",
+            "item":"Item in Inventory"
+        },
+        "reusetime" : {
+            "none":"None",
             "daily":"Daily",
             "weekly":"Weekly",
-            "monthly":"Monthly",
-            "item":"Item in Inventory"
+            "monthly":"Monthly"
         }
     },
     

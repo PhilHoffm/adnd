@@ -113,26 +113,20 @@
                 <li class="actions-header flexrow">
                     <div class="resource-title-name"></div>
                     <div class="action-resource-type">Type</div>
-                    {{#if (eq action.resource.type 'item')}}
-                        <div class="action-resource-item">Item</div>
+                    {{#if (eq action.resource.type 'none') }}
                     {{else}}
-                        {{#if (eq action.resource.type 'none')}}
-                        {{else}}
-                            <div class="action-resource-cost">Cost</div>
+                        {{#if (eq action.resource.type 'charged') }}
+                            <div class="action-resource-reuse">Reuse</div>
+                        {{/if}}
+                        <div class="action-resource-cost">Cost</div>
+                        {{#if (eq action.resource.type 'item') }}
+                            <div class="action-resource-item">Item</div>
+                        {{/if}}
+                        {{#if (eq action.resource.type 'charged') }}
                             <div class="action-resource-value">Count</div>
                             <div class="action-resource-max">Max</div>
                         {{/if}}
                     {{/if}}
-
-                    {{!-- {{#if (eq action.resource.type 'item')}}
-                        <div class="action-resource-item">Item</div>
-                    {{else}}
-                        {{#if (eq action.resource.type 'none')}}
-                        {{else}}
-                            <div class="action-resource-value">Count</div>
-                            <div class="action-resource-max">Max</div>
-                        {{/if}}
-                    {{/if}} --}}
                 </li>
                 <ol class="actions-list">
                     <li class="actions-list-data flexrow">
@@ -146,38 +140,47 @@
                                 {{/select}}
                             </select>
                         </div>
-
                         {{#if (eq action.resource.type 'none')}}
                         {{else}}
-                            <div class="action-resource-cost">
-                                <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
-                            </div>
-                        {{/if}}
-                        {{#if (eq action.resource.type 'item')}}
-                            <div class="action-resource-item">
-                                {{#if data.inventory}}
-                                    <select name="resource.itemId">
-                                        {{#select action.resource.itemId}}
-                                            <option value="">{{localize "OSRIC.none"}}</option>
-                                            {{#each data.inventory as |item idx|}}
-                                                <option value="{{item.id}}">{{item.name}}</option>
+                            {{#if (eq action.resource.type 'charged')}}
+                                <div class="action-resource-reusetime">
+                                    <select name="resource.reusetime">
+                                        {{#select action.resource.reusetime}}
+                                            {{#each config.reusetime as |name type|}}
+                                                <option value="{{type}}">{{localize name}}</option>
                                             {{/each}}
                                         {{/select}}
                                     </select>
-                                {{else}}
-                                    <label>{{localize "OSRIC.noinventory"}}</label>
-                                {{/if}}
+                                </div>
+                            {{/if}}
+                            <div class="action-resource-cost">
+                                <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
+                            </div>
+                            {{#if (eq action.resource.type 'item')}}
+                                <div class="action-resource-item">
+                                    {{#if data.inventory}}
+                                        <select name="resource.itemId">
+                                            {{#select action.resource.itemId}}
+                                                <option value="">{{localize "OSRIC.none"}}</option>
+                                                {{#each data.inventory as |item idx|}}
+                                                    <option value="{{item.id}}">{{item.name}}</option>
+                                                {{/each}}
+                                            {{/select}}
+                                        </select>
+                                    {{else}}
+                                        <label>{{localize "OSRIC.noinventory"}}</label>
+                                    {{/if}}
 
-                            </div>
-                        {{/if}}
-                        {{#if (eq action.resource.type 'item')}}
-                        {{else}}
-                            <div class="action-resource-value">
-                                <input size="4" name="resource.count.value" type="text" value="{{action.resource.count.value}}" data-dtype="Number" />
-                            </div>
-                            <div class="action-resource-max">
-                                <input size="4" name="resource.count.max" type="text" value="{{action.resource.count.max}}" />
-                            </div>
+                                </div>
+                            {{/if}}
+                            {{#if (eq action.resource.type 'charged')}}
+                                <div class="action-resource-value">
+                                    <input size="4" name="resource.count.value" type="text" value="{{action.resource.count.value}}" data-dtype="Number" />
+                                </div>
+                                <div class="action-resource-max">
+                                    <input size="4" name="resource.count.max" type="text" value="{{action.resource.count.max}}" />
+                                </div>
+                            {{/if}}
                         {{/if}}
                     </li>
                 </ol>
