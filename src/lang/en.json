@@ -167,7 +167,7 @@
                 "melee":"Melee",
                 "cast":"Cast",
                 "castmelee":"Cast-MeleeTouch",
-                "castrange":"Cast-RangeTouch",
+                "castranged":"Cast-RangeTouch",
                 "damage":"Damage",
                 "heal":"Heal",
                 "effect":"Effect",
@@ -194,7 +194,9 @@
                     "hour": "Hour",
                     "day": "Day"
                 }
-            }
+            },
+            "properties": "Properties",
+            "propertieshelp": "Comma delimited list of custom properties"
         },
         "skillTypes": {
             "ascending":"High",

@@ -270,9 +270,7 @@
                "type":"",
                "subtype":"",
                "magic":false,
-               "properties":[
-                  
-               ],
+               "properties":"",
                "identified":true
             },
             "quantity":0,
@@ -583,9 +581,7 @@
                "value":1
             }
          },
-         "properties":[
-            
-         ]
+         "properties":""
       }
    }
 }

@@ -85,7 +85,7 @@
                         {{/if}}
 
                         {{!-- Action saveCheck --}}
-                        {{#includes action.type 'cast||castmelee||castrange'}}
+                        {{#includes action.type 'cast||castmelee||castranged'}}
                             <div class="action-saveCheck-type">Save:{{action.saveCheck.type}}</div>
                             {{#if action.saveCheck.formula}}
                                 <div class="action-saveCheck-formula">Formula:{{action.saveCheck.formula}}</div>

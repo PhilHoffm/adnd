@@ -13,11 +13,13 @@
             {{!-- <div class="action-icon">Icon</div> --}}
             {{!-- <div class="action-name">Name</div> --}}
             <div class="action-type">Type</div>
-            {{#includes action.type 'melee||ranged||castmelee||castrange||damage'}}
+            {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
             <div class="action-ability">Ability</div>
             {{/includes}}
-            {{#includes action.type 'cast||melee||ranged||castmelee||castrange'}}
+            {{#includes action.type 'cast||castmelee||castranged'}}                
                 <div class="action-success">Success Action</div>
+            {{/includes}}
+            {{#includes action.type 'cast||melee||thrown||ranged||castmelee||castranged'}}
                 <div class="action-speed">Speed</div>
             {{/includes}}
             {{#if (eq action.type 'damage')}}
@@ -45,7 +47,7 @@
                 </select>
 
             </div>
-            {{#includes action.type 'melee||ranged||castmelee||castrange||damage'}}
+            {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
             <div class="action-ability">
                 <select name="ability">
                     {{#select action.ability}}
@@ -56,7 +58,7 @@
                 </select>
             </div>
             {{/includes}}
-            {{#includes action.type 'cast||melee||ranged||castmelee||castrange'}}
+            {{#includes action.type 'cast||castmelee||castranged'}}
                 <div class="action-targeting-success">
                     <select name="successAction">
                         {{#select action.successAction}}
@@ -66,6 +68,8 @@
                         {{/select}}
                     </select>
                 </div>
+            {{/includes}}                
+            {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
                 <div class="action-speed">
                     <input name="modifier" type="text" value="{{action.speed}}" data-dtype="Number" />
                 </div>
@@ -85,13 +89,12 @@
     </ol>
 
     <section>
-        {{#includes action.type 'melee||ranged||damage||heal'}}
+        {{#includes action.type 'melee||ranged||thrown||damage||heal'}}
             <div class="action-items">
                 <ol class="actions-list">
                     <li class="actions-header flexrow">
                         {{!-- <div class="action-ability">Ability</div> --}}
                         <div class="action-formula">Formula</div>
-                        <div class="action-properties">Properties</div>
                     </li>
 
                     <ol class="actions-list">
@@ -99,16 +102,12 @@
                             <div class="action-formula">
                                 <input size="4" name="formula" type="text" value="{{action.formula}}" />
                             </div>
-                            <div class="action-properties">
-                                <input size="4" name="properties" type="text" value="{{action.properties}}" />
-                            </div>
-
                         </li>
                     </ol>
                 </ol>
         {{/includes}}
 
-        {{#includes action.type "cast||castmelee||castrange||melee||ranged||use"}}
+        {{#includes action.type "cast||castmelee||castranged||melee||ranged||thrown||use"}}
             <ol class="actions-list">
                 <li class="actions-header flexrow">
                     <div class="resource-title-name"></div>
@@ -207,7 +206,7 @@
                             </select>
                         </div>
                         <div class="action-save-formula">
-                            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" />
+                            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" placeholder="1d20" />
                         </div>
                     </li>
                 </ol>
@@ -233,7 +232,7 @@
                             </select>
                         </div>
                         <div class="action-check-formula">
-                            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" />
+                            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" placeholder="1d20"/>
                         </div>
                     </li>
                 </ol>
@@ -346,6 +345,20 @@
             </div>
         {{/if}}
         </div>
+
+        {{#includes action.type 'cast||castmelee||castranged'}}
+        <ol>
+            <li class="action-properties-section flexrow">
+                <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}</div>
+            </li>
+            <li>
+                <div class="action-properties" title="{{ localize "OSRIC.actions.propertieshelp" }}">
+                    <input size="4" name="properties" type="text" value="{{action.properties}}" />
+                </div>
+            </li>
+        </ol>
+        {{/includes}}
+
 
         {{editor content=action.description target="description" button=true owner=owner editable=editable}}
 

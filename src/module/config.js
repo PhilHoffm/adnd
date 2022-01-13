@@ -24,7 +24,7 @@ OSRIC.icons = {
             "heal": "systems/osric/icons/general/HealColor.png",
             "effect": "systems/osric/icons/general/EffectColor.png",
             "castmelee": "systems/osric/icons/general/MeleeColor.png",
-            "castrange": "systems/osric/icons/general/RangedColor.png",
+            "castranged": "systems/osric/icons/general/RangedColor.png",
             "ranged": "systems/osric/icons/general/RangedColor.png",
             "melee": "systems/osric/icons/general/MeleeColor.png",
             "thrown": "systems/osric/icons/general/RangedColor.png",
@@ -35,7 +35,7 @@ OSRIC.icons = {
 OSRIC.chargedActions = [
     'cast',
     'castmelee',
-    'castrange',
+    'castranged',
     'ranged',
     'melee',
     'thrown'
@@ -105,6 +105,22 @@ OSRIC.saves = {
     "pp": "OSRIC.saveTypes.pp"
 };
 
+// when individually referencing a save type that has a group 
+OSRIC.saveMapping = {
+    "paralyzation": "ppd",
+    "poison": "ppd",
+    "death": "ppd",
+    "rod": "rsw",
+    "staff": "rsw",
+    "wand": "rsw",
+    "petrification": "pp",
+    "polmorph": "pp",
+    "breath": "breath",
+    "spell": "spell",
+    "ppd": "ppd",
+    "rsw": "rsw",
+    "pp": "pp"
+}
 OSRIC.targeting = {
     "target": "OSRIC.targeting.target",
     "self": "OSRIC.targeting.self"
@@ -219,7 +235,7 @@ OSRIC.actions.types = {
     "heal": "OSRIC.actions.type.heal",
     "effect": "OSRIC.actions.type.effect",
     "castmelee": "OSRIC.actions.type.castmelee",
-    "castrange": "OSRIC.actions.type.castrange",
+    "castranged": "OSRIC.actions.type.castranged",
     "ranged": "OSRIC.actions.type.ranged",
     "melee": "OSRIC.actions.type.melee",
     "thrown": "OSRIC.actions.type.thrown",

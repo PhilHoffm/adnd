@@ -65,51 +65,25 @@
         </li>
     </ul>
     <ul class="spell-header">
-        <li class="spell-header flexrow">
-            <div class="spell-class">
-                V<input name="data.components.verbal" type="checkbox" {{checked data.components.verbal}} />
-                S<input name="data.components.somatic" type="checkbox" {{checked data.components.somatic}} />
-                M<input name="data.components.material" type="checkbox" {{checked data.components.material}} />
-            </div>
-
-        </li>
+        <table class="spell-header flexrow" style="border: none;padding: 0px;margin: 0px;width:10%">
+            <tr style="border: none: 0px;margin: 0px">
+                <th class="spell-components-verbal">V</th>
+                <th class="spell-components-somatic">S</th>
+                <th class="spell-components-material">M</th>
+            </tr>
+            <tr >
+                <td class="spell-components-verbal">
+                    <input name="data.components.verbal" type="checkbox" {{checked data.components.verbal}} />
+                </td>
+                <td class="spell-components-verbal">
+                    <input name="data.components.somatic" type="checkbox" {{checked data.components.somatic}} />
+                </td>
+                <td class="spell-components-verbal">
+                    <input name="data.components.material" type="checkbox" {{checked data.components.material}} />
+                </td>
+            </tr>
+        </table>
     </ul>
-
-    {{!-- //TODO make this look better. --}}
-
-    <ul class="spell-header">
-        <li class="spell-header flexrow">
-            <div class="spell-properties">Properties</div>
-        </li>
-    </ul>
-    <ul class="spell-header">
-        <li class="spell-header">
-            <div class="spell-properties">
-                <input name="data.property" type="text" value="{{data.property}}" />
-                <a class="item-properties-controls add-property" data-action="add">
-                    <i class="fas fa-plus"></i></a>
-            </div>
-
-            {{!-- <input list="properties" name="data.attributes.properties" type="text"
-                value="{{data.attributes.properties}}" />
-
-            <datalist id="properties">
-                <option value=""></option>
-                {{#each data.attributes.properties as |name type|}}
-                <option value="{{type}}">{{name}}</option>
-                {{/each}}
-            </datalist> --}}
-
-            {{#each data.attributes.properties as |prop index| }}
-                <div class="spell-groups">
-                    <a class="item-properties-controls remove-property" data-index={{index}} data-action="remove"
-                        title="Click to remove property">{{prop}}<i class="fas fa-minus"></i></a>
-                </div>
-            {{/each}}
-        </li>
-    </ul>
-
-
 
     {{!-- Actions Tab --}}
     <br>

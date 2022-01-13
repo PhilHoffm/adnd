@@ -124,8 +124,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
+
     // spell-sheet
-    html.find(".item-properties-controls").click(this.onManage_ItemProperties.bind(this));
+    // html.find(".item-properties-controls").click(this.onManage_ItemProperties.bind(this));
 
     // "other" damage for weapons/items
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
@@ -304,44 +305,44 @@ export class OSRICItemSheet extends ItemSheet {
    * 
    * @param {*} event 
    */
-  async onManage_ItemProperties(event) {
-    const element = event.currentTarget;
-    const item = this.object;
-    const dataset = element.dataset;
-    const actionToPerform = dataset.action;
-    const index = dataset.index;
+  // async onManage_ItemProperties(event) {
+  //   const element = event.currentTarget;
+  //   const item = this.object;
+  //   const dataset = element.dataset;
+  //   const actionToPerform = dataset.action;
+  //   const index = dataset.index;
 
-    console.log("item-sheet.js", "onManage_ItemProperties", "item", item);
+  //   console.log("item-sheet.js", "onManage_ItemProperties", "item", item);
 
-    switch (actionToPerform) {
-      case "add":
-        if (item.data.data.property) {
-          let property = getProperty(item, "data.data.property");
-          let attributesBundle = getProperty(item, "data.data.attributes");
-          if (!attributesBundle.properties.includes(property)) {
-            attributesBundle.properties.push(property);
-            property = ""
-            await item.update({ "data.property": property });
-            await item.update({ "data.attributes": attributesBundle });
-          } else {
-            property = ""
-            await item.update({ "data.property": property });
-          }
-        }
-        break
+  //   switch (actionToPerform) {
+  //     case "add":
+  //       if (item.data.data.property) {
+  //         let property = getProperty(item, "data.data.property");
+  //         let attributesBundle = getProperty(item, "data.data.attributes");
+  //         if (!attributesBundle.properties.includes(property)) {
+  //           attributesBundle.properties.push(property);
+  //           property = ""
+  //           await item.update({ "data.property": property });
+  //           await item.update({ "data.attributes": attributesBundle });
+  //         } else {
+  //           property = ""
+  //           await item.update({ "data.property": property });
+  //         }
+  //       }
+  //       break
 
-      case "remove":
-        let deleteBundle = getProperty(item, "data.data.attributes.properties");
-        deleteBundle.splice(index, 1);
-        await item.update({ "data.attributes.properties": deleteBundle });
-        break
+  //     case "remove":
+  //       let deleteBundle = getProperty(item, "data.data.attributes.properties");
+  //       deleteBundle.splice(index, 1);
+  //       await item.update({ "data.attributes.properties": deleteBundle });
+  //       break
 
-      default:
-        console.log("action-sheet.js", "onManage_ItemProperties", "UNKNOWN actionToPerform", actionToPerform);
-        break
+  //     default:
+  //       console.log("action-sheet.js", "onManage_ItemProperties", "UNKNOWN actionToPerform", actionToPerform);
+  //       break
 
-    }
-  }
+  //   }
+  // }
 
   /**
    * Manage skill groups array
