@@ -127,7 +127,7 @@
                 <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}" data-dtype="Number" />
             </div>
 
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+            {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </div>
 
         {{!-- Attributes Tab --}}
