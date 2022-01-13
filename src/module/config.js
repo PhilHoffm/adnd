@@ -38,6 +38,19 @@ OSRIC.chargedActions = [
     'melee',
     'thrown'
 ]
+OSRIC.itemProtectionTypes = [
+    'armor',
+    'shield',
+    'ring',
+    'cloak',
+    'warding',
+    'other'
+]
+
+OSRIC.itemGearTypes = [
+    "item",
+    "container",
+]
 
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",

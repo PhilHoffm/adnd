@@ -169,6 +169,7 @@ export class OSRICActor extends Actor {
 
   _prepareArmorClass(actorData) {
     console.log("actor.js _prepareArmorClass start", duplicate(actorData));
+    console.log("actor.js _prepareArmorClass armors==============", actorData.armors);
 
     actorData.armorClass = {};
 
@@ -189,7 +190,7 @@ export class OSRICActor extends Actor {
           break;
 
         case "shield":
-          shieldArmor += item.data.data.protection.modifier;
+          shieldArmor += item.data.data.protection.ac + item.data.data.protection.modifier;
           break;
 
         case "ring":
@@ -277,14 +278,14 @@ export class OSRICActor extends Actor {
       armorMeleeMod = -(modValue);
     }
 
-    let armorFront = parseInt(actorData.data.mods?.ac?.front?.value || 0);
-    let armorRear = parseInt(actorData.data.mods?.ac?.rear?.value || 0);
+    let armorFront = actorData.data.mods?.ac?.front?.value ? parseInt(actorData.data.mods.ac.front.value || 0) : 0;
+    let armorRear = actorData.data.mods?.ac?.rear?.value ? parseInt(actorData.data.mods.ac.rear.value) : 0;
 
-    let armorMeleeFront = parseInt(actorData.data.mods?.ac?.front?.melee || 0);
-    let armorMeleeRear = parseInt(actorData.data.mods?.ac?.rear?.ranged || 0);
+    let armorMeleeFront = actorData.data.mods?.ac?.front?.melee ? parseInt(actorData.data.mods.ac.front.melee) : 0;
+    let armorMeleeRear = actorData.data.mods?.ac?.rear?.ranged ? parseInt(actorData.data.mods.ac.rear.ranged) : 0;
 
-    let armorRangedFront = parseInt(actorData.data.mods?.ac?.front?.melee || 0);
-    let armorRangedRear = parseInt(actorData.data.mods?.ac?.rear?.ranged || 0);
+    let armorRangedFront = actorData.data.mods?.ac?.front?.melee ? parseInt(actorData.data.mods.ac.front.melee) : 0;
+    let armorRangedRear = actorData.data.mods?.ac?.rear?.ranged ? parseInt(actorData.data.mods.ac.rear.ranged) : 0;
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
@@ -404,6 +405,7 @@ export class OSRICActor extends Actor {
       armorMeleeRear;
     // actorData.armorClass.dex;
 
+    console.log("actor.js _prepareArmorClass", actorData);
     console.log("actor.js _prepareArmorClass end", duplicate(actorData));
   }
 
@@ -532,7 +534,7 @@ export class OSRICActor extends Actor {
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
     data.skills = data.items.filter(function (item) { return item.type === 'skill' });
     data.spells = data.items.filter(function (item) { return item.type === 'spell' });
-    data.armors = data.items.filter(function (item) { return item.type === 'armor' });
+    data.armors = data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
@@ -541,8 +543,7 @@ export class OSRICActor extends Actor {
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
 
     // data.gear = data.items.filter(function (item) { return item.type === 'item' });
-    // this is for test period, I want all items in gear to check various things
-    data.gear = data.items.filter(function (item) { return item });
+    data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
     data.race = data.items.filter(function (item) { return item.type === 'race' });

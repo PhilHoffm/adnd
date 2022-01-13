@@ -31,7 +31,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/npc-stat-block.hbs",
         "systems/osric/templates/parts/actor/npc-general-block.hbs",
         // Items sheets
-        "systems/osric/templates/parts/item-charges-block.hbs",
+        "systems/osric/templates/parts/item-attributes-block.hbs",
         "systems/osric/templates/parts/active-effects.hbs",
         "systems/osric/templates/parts/actions-block.hbs",
         "systems/osric/templates/parts/item/item-header.hbs",
