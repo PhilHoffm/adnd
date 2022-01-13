@@ -1,6 +1,5 @@
 {
     "OSRIC": {
-        
         "ActorName" : "Character Name",
         "areyousure":"Are you sure you want to delete this?",
         "CharacterName" : "Character Name",
@@ -18,6 +17,7 @@
         "cancel":"Cancel",
         "choose": "Choose",
         "empty": "Empty",
+        "uses": "uses",
 
         "name": "OSRIC",
         "Name" : "Name",
@@ -324,14 +324,17 @@
             "charged":"Charged",
             "item":"Item in Inventory"
         },
+        "consumed": {
+            "charged": "charges",
+            "item":"ammunition"
+        },
         "reusetime" : {
             "none":"None",
             "daily":"Daily",
             "weekly":"Weekly",
             "monthly":"Monthly"
         }
-    },
-    
+    },    
 
     "SETTINGS" :{
         "OsricinitiativeFormula": "Initiative dice formula",
@@ -355,8 +358,5 @@
         "OsricNPCNumberedName": "Number NPC Tokens",
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name"
         
-    },
-
-
-    "LASTENTRYFOREVER":"LEAVEMEALONE"
+    }
 }

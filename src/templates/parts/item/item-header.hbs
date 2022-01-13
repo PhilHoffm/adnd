@@ -11,28 +11,28 @@
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
                 <div class="resource">
                     <label class="resource-label">Quantity</label>
-                    <input type="text" name="item.data.data.quantity" value="{{item.data.data.quantity}}" data-dtype="Number" />
+                    <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
                 </div>
                 <div class="resource">
                     <label class="resource-label">Weight</label>
-                    <input type="text" name="item.data.data.weight" value="{{item.data.data.weight}}" data-dtype="Number" />
+                    <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
                 </div>
                 <div class="resource">
                     <label class="resource-label">Cost</label>
-                    <input type="text" name="item.data.data.cost" value="{{item.data.data.cost}}" />
+                    <input type="text" name="data.cost" value="{{data.cost}}" />
                 </div>
                 {{#if item.data.data.attributes.magic}}
                     <div class="resource">
                         <label class="resource-label">XP</label>
-                        <input type="text" name="item.data.data.xp" value="{{item.data.data.xp}}" />
+                        <input type="text" name="data.xp" value="{{data.xp}}" />
                     </div>
                 {{/if}}
             {{/includes}}
         </li>
         {{#if isGM}}
             <li class="item-magic-checks">
-                <div class="item-check-label"><input type="checkbox" name="item.data.data.attributes.magic" {{ checked item.data.data.attributes.magic }} />Magic</div>
-                <div class="item-check-label"><input type="checkbox" name="item.data.data.attributes.identified" {{ checked item.data.data.attributes.identified }} />Identified</div>
+                <div class="item-check-label"><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} />Magic</div>
+                <div class="item-check-label"><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>
             </li>
         {{/if}}
 

@@ -135,6 +135,10 @@ OSRIC.resources = {
     "charged": "OSRIC.resources.charged",
     "item": "OSRIC.resources.item"
 };
+OSRIC.consumed = {
+    "item": "OSRIC.consumed.item",
+    "charged": "OSRIC.consumed.charged"
+};
 OSRIC.reusetime = {
     "none": "OSRIC.reusetime.none",
     "daily": "OSRIC.reusetime.daily",
