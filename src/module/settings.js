@@ -65,4 +65,15 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
+  game.settings.register("osric", "useAutoHitFailDice", {
+    name: "SETTINGS.OsricAutoHitFailDice",
+    hint: "SETTINGS.OsricAutoHitFailDiceTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
+  });
+
 }

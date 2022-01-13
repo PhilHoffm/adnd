@@ -1,5 +1,7 @@
 export const OSRIC = {};
 
+OSRIC.settings = {};
+
 // OSRIC.icons.general = {
 //     combat = {
 //         "cast": "systems/osric/icons/general/RangedColor.png",

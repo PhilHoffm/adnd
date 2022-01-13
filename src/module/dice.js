@@ -14,14 +14,14 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
     const bAbilityCheck = action.abilityCheck.type !== 'none';
 
 
-    console.log("dice.js", "processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
+    console.log("dice.js processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
 
     if (aTargets.size > 0 && bAbilityCheck) {
         aTargets.forEach(token => {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.abilities[abilityType].value;
 
-            console.log("dice.js", "processAbilityCheck", { token, targetActor, nTarget });
+            console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
 
             let promise = new Promise(function (resolve, reject) {
                 resolve(osricRoll(targetActor, targetActor.data.data,
@@ -43,7 +43,7 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
 
                     } else {
                         //TODO add sound for failure
-                        console.log("dice.js", "processAbilityCheck", "FAILED Ability CHECK!");
+                        console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
                     }
                 }
             );
@@ -400,10 +400,10 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage,
  */
 export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined) {
 
-    console.log("dice.js", "rollAttack", { sourceActor, sourceItem, sourceAction });
+    console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
 
     const aTargets = game.user.targets || undefined; // these are "targeted"
-    console.log("dice.js", "rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
+    console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // let sFormula = dataset.roll || "d20";
     // let data = sourceActor.data.data;
@@ -471,9 +471,6 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         nTargetAC = targetToken.actor.data.armorClass.normal;
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
-
-    //let roll = new Roll(dataset.roll, this.actor.data.data);
-    let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
 
     let bonusFormula = [];
     if (weaponItem) {
@@ -562,6 +559,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     if (roll) {
         const nACHit = (nTHACO - roll.total);
         const naturalRoll = roll.dice[0].total;
+        console.log("dice.js attack roll natural roll = ", naturalRoll);
         const bFumbled = naturalRoll == 1;
         const bCriticaled = naturalRoll == 20;
         let bSuccess = nACHit <= nTargetAC;
@@ -637,6 +635,15 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                     });
                 // }
             }
+
+            console.log("config", game.osric.config)
+            // check auto-hit/miss for dice
+            if (game.osric.config.settings.autohitfail && bFumbled) {
+                bSuccess = false;
+            } else if (game.osric.config.settings.autohitfail && bCriticaled) {
+                bSuccess = true;
+            }
+
             roll.bSuccess = bSuccess;
         } else {
             //sLabel += ", hit AC:" + nACHit;
@@ -646,6 +653,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: sourceActor });
         let cardData = {
             isGM: game.user.isGM,
+            config: game.osric.config,
             speaker: sourceSpeaker,
             flavor: sLabel,
             succeded: bSuccess,
@@ -1111,6 +1119,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
 
         let bSuccess = false;
         const naturalRoll = roll.dice[0].total;
+        // if (game.osric.config.settings.autohitfail)
         const bFumbled = naturalRoll == 1;
         const bCriticaled = naturalRoll == 20;
         if (bAscendingCheck) {

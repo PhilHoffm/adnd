@@ -1,6 +1,9 @@
 
 {{ log "chat/chatCard-attack.hbs" roll }}
 {{ log "chat/chatCard-attack.hbs" weapon }}
+{{ log "chat/chatCard-attack.hbs" fumble }}
+{{ log "chat/chatCard-attack.hbs" critical }}
+{{ log "chat/chatCard-attack.hbs" config.settings.autohitfail }}
 
 <div class="sheet-card">
     <div class="attack-card">
@@ -16,11 +19,36 @@
             </div>
             {{/if}}
             <div class="attack-test">
-                {{#if succeded}}{{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}{{else}}{{localize "OSRIC.missed"}}{{/if}}
+                {{#if config.settings.autohitfail}}
+                    {{#if succeded}}
+                        {{#if critical}}
+                            <b>{{ localize "OSRIC.critical" }}</b> {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
+                        {{else}}
+                            {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
+                        {{/if}}
+                    {{else}}
+                        {{#if fumble}}
+                            <b>{{localize "OSRIC.fumbled"}}</b>
+                        {{else}}
+                            {{localize "OSRIC.missed"}}
+                        {{/if}}
+                    {{/if}}
+                {{else}}
+                    {{#if succeded}}
+                        {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
+                    {{else}}
+                        {{localize "OSRIC.missed"}}
+                    {{/if}}
+                {{/if}}
             </div>
             {{#if isGM}}
             <div class="attack-hit-details">
-                {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} {{#if succeded}}{{localize "OSRIC.hit"}}{{else}}{{localize "OSRIC.missed"}}{{/if}} by {{difference}}
+                {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} 
+                {{#if succeded}}
+                    {{localize "OSRIC.hit"}}
+                {{else}}
+                    {{localize "OSRIC.missed"}}
+                {{/if}} by {{difference}}
             </div>
             {{/if}}
         </div>

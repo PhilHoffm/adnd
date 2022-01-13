@@ -5,8 +5,12 @@
         "areyousure":"Are you sure you want to delete this?",
         "CharacterName" : "Character Name",
         "confirm": "Confirmation Required",
+        "criticaled": "Criticaled",
+        "critical": "Critical",
         "failure": "Failure",
         "failed": "Failed",
+        "fumbled": "Fumbled",
+        "fumble": "Fumble",
         "hit":"Hit",
         "missed":"Missed",
         "yes":"Yes",
@@ -343,9 +347,12 @@
         "OsricrollInitEachRound": "Initiative each round",
         "OsricrollInitEachRoundTT": "Auto-roll initiative each round for NPCs?",
 
+        "OsricAutoHitFailDice": "Dice: Auto Miss/Hit",
+        "OsricAutoHitFailDiceTT": "On a natural dice roll of 1 fail/fumble, on 20 hit/crit",
+
         "OsricNPCNumberedName": "Number NPC Tokens",
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name"
-
+        
     },
 
 

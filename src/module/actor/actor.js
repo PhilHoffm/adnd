@@ -264,7 +264,7 @@ export class OSRICActor extends Actor {
       const modBaseValue = parseInt(actorData.data.mods.ac.ranged.base || bestArmor);
       if (modValue < armorRangedBase) armorRangedBase = modBaseValue;
     }
-    if (actorData.data.mods?.ac.melee.base) {
+    if (actorData.data.mods?.ac?.melee?.base) {
       const modBaseValue = parseInt(actorData.data.mods.ac.melee.base || bestArmor);
       if (modValue < armorMeleeBase) armorMeleeBase = modBaseValue;
     }
