@@ -284,7 +284,10 @@
             "xp": 0,
             "actions":[
                
-            ]
+            ],
+            "resource": {
+               "itemId":""
+            }
          },
          "itemSound":{
             "audio":{

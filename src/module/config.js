@@ -40,6 +40,11 @@ OSRIC.chargedActions = [
     'melee',
     'thrown'
 ]
+OSRIC.ammoAttacks = [
+    'ranged',
+    'thrown'
+]
+
 OSRIC.itemProtectionTypes = [
     'armor',
     'shield',

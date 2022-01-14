@@ -71,29 +71,40 @@
       }
     }
 
-    .short-field {
-      flex-basis: 25px;
-      flex-grow: 0;
-      text-align: center;
-      &.quantity {
-        display: flex;
-        input {
-          margin: 3px 0;
-          border-bottom: none;
-        }
-      }
-    }
-  }
 
-  .item-name {
-    margin: 0;
-  }
-
-  .item-controls {
-    flex: 0 0 86px;
-    text-align: right;
   }
 }
+
+.item-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  align-items: center;
+}    
+
+.short-field {
+  flex-basis: 25px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 10px;
+  &.quantity {
+    display: flex;
+    input {
+      margin: 3px 0;
+      border-bottom: none;
+    }
+  }
+}
+
+
+.item-controls {
+  flex: 0 0 86px;
+  text-align: right;
+}
+
+
 
 //--------------
 

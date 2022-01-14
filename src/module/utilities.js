@@ -188,6 +188,30 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
 
 /**
  * 
+ * Use ammo for weapon (range/thrown)
+ * 
+ * @param {*} actor 
+ * @param {*} weapon 
+ * @returns 
+ */
+export async function useWeaponAmmo(actor, weapon) {
+    console.log("utilities.js useWeaponAmmo", { actor, weapon })
+    const itemId = weapon.data.data.resource.itemId;
+    if (itemId) {
+        let item = actor.items.get(itemId);
+        if (item) {
+            let itemCount = item.data.data.quantity;
+            if (itemCount - 1 >= 0) {
+                await item.update({ 'data.quantity': (itemCount - 1) });
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/**
+ * 
  * Use a charge for an action
  * 
  * @param {*} actor 

@@ -17,7 +17,9 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
-    
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;    
   > * {
     flex: 1;
   }

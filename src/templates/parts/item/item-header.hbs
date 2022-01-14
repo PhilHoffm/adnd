@@ -7,26 +7,40 @@
 
 
     <ol>
-        <li class="item flex flexrow">
+        <li class="item">
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
-                <div class="resource">
-                    <label class="resource-label">Quantity</label>
-                    <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
+                <div class="item-header-titles flexrow">
+                    <div class="item-quantity">
+                        <label class="resource-label">Quantity</label>
+                    </div>
+                    <div class="item-weight">
+                        <label class="resource-label">Weight</label>
+                    </div>
+                    <div class="itemn-cost">
+                        <label class="resource-label">Cost</label>
+                    </div>
+                    {{#if item.data.data.attributes.magic}}
+                        <div class="item-xp">
+                            <label class="resource-label">XP</label>
+                        </div>
+                    {{/if}}
                 </div>
-                <div class="resource">
-                    <label class="resource-label">Weight</label>
-                    <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
-                </div>
-                <div class="resource">
-                    <label class="resource-label">Cost</label>
-                    <input type="text" name="data.cost" value="{{data.cost}}" />
-                </div>
-                {{#if item.data.data.attributes.magic}}
-                    <div class="resource">
-                        <label class="resource-label">XP</label>
+                <div class="item-header-input flexrow">
+                    <div class="item-quantity">
+                        <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
+                    </div>
+                    <div class="item-weight">
+                        <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
+                    </div>
+                    <div class="item-cost">
+                        <input type="text" name="data.cost" value="{{data.cost}}" />
+                    </div>
+                    {{#if item.data.data.attributes.magic}}
+                    <div class="item-xp">
                         <input type="text" name="data.xp" value="{{data.xp}}" />
                     </div>
-                {{/if}}
+                    {{/if}}
+                </div>
             {{/includes}}
         </li>
         {{#if isGM}}

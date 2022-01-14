@@ -1,6 +1,7 @@
 <form class="{{cssClass}}" autocomplete="off">
     
     {{log "weapon-sheet.hbs this" this}}
+    {{log "weapon-sheet.hbs actor" actor}}
     {{log "weapon-sheet.hbs data" data}}
     {{log "weapon-sheet.hbs item" item}}
 
@@ -52,6 +53,23 @@
                     </div>
                 {{/if}}
             </div>
+            {{#includes data.attack.type 'ranged||thrown'}}
+            <div class="action-resource-item">
+                {{#if item.actor.data.inventory}}
+                    <select name="data.resource.itemId">
+                        {{#select data.resource.itemId}}
+                            <option value="">{{localize "OSRIC.none"}}</option>
+                            {{#each item.actor.data.inventory as |item idx|}}
+                                <option value="{{item.id}}">{{item.name}}</option>
+                            {{/each}}
+                        {{/select}}
+                    </select>
+                {{else}}
+                    <label>{{localize "OSRIC.noinventory"}}</label>
+                {{/if}}
+
+            </div>
+            {{/includes}}
 
             <div style="text-align: center;">
                 <h2>DAMAGE</h2>

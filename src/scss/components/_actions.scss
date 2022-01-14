@@ -1,6 +1,6 @@
 .rollable.actionCard-roll {
     background-color: rgb(194, 192, 192);
-    flex: 4;
+    // flex: 4;
 }
 // .action-title {
 //     flex: 1;
@@ -50,8 +50,14 @@
   .action-groupname {
     border: 1px solid;
     text-align: center;
-    font-size: 1.5em;
+    font-size: 1em;
     font-weight: bold;
+    &:hover,
+    &:focus {
+      background-color: whitesmoke;
+      cursor: pointer;
+    }
+
   }
 
 //   .action-control-buttons {

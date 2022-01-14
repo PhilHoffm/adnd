@@ -207,10 +207,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
         ui.notifications.error(`${sourceItem.name} has no more uses left.`);
         if (!game.user.isGM) return;
     }
-
-    // if this is an action with a "charged" use track it
-    console.log("dice.js rollCast ", sourceAction.type);
-    if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
+    else if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
         if (!await utilitiesManager.useActionCharge(sourceActor, sourceAction)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[sourceAction.resource.type] ?? 'uses');
             console.log(`dice.js rollAttack ${sourceAction.name} has no more ${resourceUsed} left.`);
@@ -411,9 +408,16 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
     // let data = sourceActor.data.data;
 
     const label = sourceItem ? `${sourceItem.name} attack` : `(Action) ${sourceAction.name}`;
-
+    if (sourceItem && game.osric.config.ammoAttacks.includes(sourceItem.data.data.attack.type)) {
+        if (!await utilitiesManager.useWeaponAmmo(sourceActor, sourceItem)) {
+            const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
+            console.log(`dice.js rollAttack ${sourceItem.name} has no more ${resourceUsed} left.`);
+            ui.notifications.error(`${sourceItem.name} has no more ${resourceUsed} left.`);
+            if (!game.user.isGM) return;
+        }
+    }
     // if this is an action with a "charged" use track it
-    if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
+    else if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
         if (!await utilitiesManager.useActionCharge(sourceActor, sourceAction)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[sourceAction.resource.type] ?? 'uses');
             console.log(`dice.js rollAttack ${sourceAction.name} has no more ${resourceUsed} left.`);

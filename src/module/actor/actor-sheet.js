@@ -313,7 +313,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       // Update Inventory Item
       html.find('.item-edit').click(ev => {
-        // console.log("actor-sheet.js item-edit", "ev", ev);
+        console.log("actor-sheet.js item-edit", "ev", ev);
         const li = $(ev.currentTarget).parents(".item");
         const item = this.actor.items.get(li.data("id"));
         item.sheet.render(true);
