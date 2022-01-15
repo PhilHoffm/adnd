@@ -90,18 +90,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     if (aTargets.size > 0 && bSaveCheck) {
         for (let token of aTargets) {
             console.log("dice.js processSave token", { token });
-            utilitiesManager.runAsGM({
-                operation: "unsetFlag",
-                user: game.user.id,
-                targetTokenId: token.id,
-                targetActorId: token.actor.id,
-                sourceActorId: sourceActor.id,
-                // sourceActorId: sourceActor.getTokenId(),
-
-                flag: {
-                    tag: 'saveCache',
-                }
-            });
+            deleteSaveCache(sourceActor, token);
 
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
@@ -122,17 +111,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             case "halve":
                                 console.log("dice.js processSave SAVED", token);
-                                utilitiesManager.runAsGM({
-                                    operation: "setFlag",
-                                    user: game.user.id,
-                                    targetTokenId: token.id,
-                                    targetActorId: token.actor.id,
-                                    sourceActorId: sourceActor.id,
-                                    flag: {
-                                        tag: 'saveCache',
-                                        data: { save: 'halve', sourceId: sourceActor.id }
-                                    }
-                                });
+                                setSaveCache(sourceActor, token);
                                 break;
 
                             case "remove":
@@ -758,294 +737,333 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "",
         });
         console.log("dice.js adjustHPRoll Roll", roll, roll.terms, roll.results, roll.total);
     } // end for damageFormulas
-    await applyDamageAndChat(sourceActor, sourceItem, sourceName, damageFlavor, rolled, dmgDone, bDamage, weaponTarget)
-    // console.log("damageTotal = ", damageTotal);
-    // console.log("finalRoll = ", finalRoll);
-}
 
-/**
- * 
- * Apply damage to target(s) and show chat card
- * 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- * @param {*} rolled 
- * @param {*} dmgDone 
- * @param {*} bDamage 
- */
-async function applyDamageAndChat(sourceActor, sourceItem, sourceName, damageFlavor, rolled, dmgDone, bDamage, weaponTarget) {
 
-    async function makeHealthAdjustChatCard(targetToken, damageTotalDone, bDamage, damageTypes) {
-        let damageTypesLocalized = []
-        damageTypes.forEach((dmgType) => {
-            damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
-        });
+    /**
+     * 
+     * Apply damage to target(s) and show chat card
+     * 
+     * @param {*} sourceActor 
+     * @param {*} sourceItem 
+     * @param {*} rolled 
+     * @param {*} dmgDone 
+     * @param {*} bDamage 
+     */
+    async function applyDamageAndChat(sourceActor, sourceItem, sourceName) {
 
-        const damageTypeString = damageTypesLocalized.join();
-        const formulasString = rolled.formulas.join(" + ");
-        const rawFormulasString = rolled.rawformulas.join(" + ");
-        const resultsString = rolled.results.join(" + ");
-        const totalsString = rolled.totals.join(" + ");
+        /**
+         * 
+         * Return resisted total, only match a single damage type
+         * 
+         * @param {String} resistanceType (immune,resist,vuln) (-100%/-50%/+200%)
+         * @param {Actor} targetActor 
+         * @param {Integer} rollTotal 
+         * @returns 
+         */
+        const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
+            let newTotal = rollTotal;
+            findOneMatch:
+            for (const effect of targetActor.data.effects) {
+                if (!effect.data.disabled) {
+                    for (const change of effect.data.changes) {
+                        if (change.key === `data.mods.${resistanceType}`) {
+                            const resists = change.value.split(",").map(function (entry) {
+                                return entry.trim().toLowerCase();
+                            });
+                            if (resists.includes(dmgType.toLowerCase())) {
+                                switch (resistanceType) {
+                                    case 'immune':
+                                        newTotal = 0;
+                                        break;
 
-        let sFlavor = undefined;
-        let nHPAdjustment = Math.max(damageTotalDone, 1);
-        if (targetToken) {
-            const sNameTarget = targetToken.name;
-            let hpPath = targetToken.actor.data.data.attributes.hp;
-            const nTargetHPOriginalValue = hpPath.value;
-            let nTargetHPResult = nTargetHPOriginalValue;
-            //let nHPAdjustment = Math.max(roll.total, 1);
+                                    case 'vuln':
+                                        newTotal = (Math.round(rollTotal * 2));
+                                        break;
 
-            console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
-
-            if (bDamage) {
-                nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
-                    hpPath.min, hpPath.max);
-            } else {
-                nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
-                    hpPath.min, hpPath.max);
+                                    default:
+                                        newTotal = (Math.round(rollTotal * 0.5));
+                                        break;
+                                }
+                                // we only match one
+                                break findOneMatch;
+                            }
+                        }
+                    }
+                }
             }
-            const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult) : (nTargetHPOriginalValue + nTargetHPResult);
+            return newTotal;
+        };
 
-            console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult });
-            utilitiesManager.runAsGM({
-                operation: 'adjustTargetHealth',
-                user: game.user.id,
-                targetTokenId: targetToken.id,
-                targetActorId: targetToken.actor.id,
-                targetHPresult: nTargetHPResult
+
+        async function makeHealthAdjustChatCard(targetToken, damageTotalDone, bDamage, damageTypes) {
+            let damageTypesLocalized = []
+            damageTypes.forEach((dmgType) => {
+                damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
             });
 
-            sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
+            const damageTypeString = damageTypesLocalized.join();
+            const formulasString = rolled.formulas.join(" + ");
+            const rawFormulasString = rolled.rawformulas.join(" + ");
+            const resultsString = rolled.results.join(" + ");
+            const totalsString = rolled.totals.join(" + ");
 
-        } else {
-            sFlavor = sourceName + (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
-        }
+            let sFlavor = undefined;
+            let nHPAdjustment = Math.max(damageTotalDone, 1);
+            if (targetToken) {
+                const sNameTarget = targetToken.name;
+                let hpPath = targetToken.actor.data.data.attributes.hp;
+                const nTargetHPOriginalValue = hpPath.value;
+                let nTargetHPResult = nTargetHPOriginalValue;
+                //let nHPAdjustment = Math.max(roll.total, 1);
 
-        let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
-        const roll = {
-            formula: formulasString,
-            rawformula: rawFormulasString,
-            result: resultsString,
-            total: rolled.totalValues,
-        }
-        let cardData = {
-            speaker: speaker,
-            flavor: sFlavor,
-            tooltip: resultsString,
-            isDamage: bDamage,
-            adjustment: nHPAdjustment,
-            "roll": roll,
-            "sourceActorId": sourceActor.id,
-            "targetActorId": targetToken?.actor.id,
-            "targetToken": targetToken,
-            "owner": sourceActor.id,
-            "game": game,
-        };
+                console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
 
-        let chatData = {
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker()
-        };
-
-        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
-
-        //TODO check this for correctness later
-        chatData.roll = true;
-        ChatMessage.create(chatData);
-    } // end makeHealthAdjustChatCard
-
-
-    let aTargets = game.user.targets;
-    // if someone is using a weapon, flush and set to only that one target
-    // since they roll damage for each target individually
-    if (weaponTarget) aTargets = new Set().add(weaponTarget);
-
-    if (!aTargets.size > 0) {
-        let damageTypes = [];
-        let damageTotalDone = 0;
-        for (let entry of dmgDone) {
-            damageTotalDone += entry.dmg;
-            if (!damageTypes.includes(entry.type)) damageTypes.push(entry.type);
-        }
-        makeHealthAdjustChatCard(null, damageTotalDone, bDamage, damageTypes);
-    } else
-        for (let targetToken of aTargets) {
-
-            console.log("dice.js applyDamageAndChat targetToken--->", targetToken);
-            let targetActor = targetToken.actor;
-            let damageTotalDone = 0;
-            let absorbedTotal = 0;
-            let damageTypes = [];
-            let clearSaveCache = false;
-
-            // loop through each damage formula rolled
-            for (let entry of dmgDone) {
-                let rollTotal = entry.dmg;
-                console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
-                const damageType = entry.type;
-                if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-                console.log("dice.js applyDamageAndChat targetToken--->", { targetToken });
-                const saveCache = await targetToken.document.getFlag("osric", "saveCache");
-                const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-                console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
-
-                // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
-                const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
-
-                //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
-                // magic tohit bonus, longsword +1, +2, +3 /etc ...
-                const magicPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
-                if (sourceItem && sourceItem.type === 'weapon' &&
-                    magicPotency < targetMagicPotency) {
-                    rollTotal = 0;
+                if (bDamage) {
+                    nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
+                        hpPath.min, hpPath.max);
                 } else {
-                    // did they previously save and now damage is being sent
-                    // half damage if so.
-                    if (halfDamageFromSave) {
-                        rollTotal = Math.round(rollTotal * 0.5);
-                    }
+                    nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
+                        hpPath.min, hpPath.max);
+                }
+                const nDiffHP = bDamage ? -(nTargetHPOriginalValue - nTargetHPResult) : (nTargetHPOriginalValue + nTargetHPResult);
 
-                    // if this is damage, calculate resists
-                    if (bDamage) {
-                        // TODO add flavor for resists and absorb
+                console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult });
+                utilitiesManager.runAsGM({
+                    operation: 'adjustTargetHealth',
+                    user: game.user.id,
+                    targetTokenId: targetToken.id,
+                    targetActorId: targetToken.actor.id,
+                    targetHPresult: nTargetHPResult
+                });
 
-                        //TODO resist static amount of damage type like resist.fire 2 and resist 2 fire damage
-                        // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
+                sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";// + ", change of " + nDiffHP + " health.";
 
-                        // calculate the total "perdiceValue"
-                        let resistsPerdice;
-                        try {
-                            resistsPerdice = parseInt(targetActor.data.data.mods.resists.perdice[damageType] || 0);
-                        } catch { }
-                        // process perdice modifications first!
-                        if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
-                            rollTotal = 0;
-                            // best effort to not lose modifiers outside of die rolls
-                            const otherTerms = roll.total - roll.results[0];
-                            for (let dieRoll of roll.dice) {
-                                for (let rolled of dieRoll.results) {
-                                    rollTotal += Math.max((rolled.result + (parseInt(resistsPerdice))), 1);
-                                    // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
-                                    // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+            } else {
+                sFlavor = sourceName + (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
+            }
+
+            let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
+            const roll = {
+                formula: formulasString,
+                rawformula: rawFormulasString,
+                result: resultsString,
+                total: rolled.totalValues,
+            }
+            let cardData = {
+                speaker: speaker,
+                flavor: sFlavor,
+                tooltip: resultsString,
+                isDamage: bDamage,
+                adjustment: nHPAdjustment,
+                "roll": roll,
+                "sourceActorId": sourceActor.id,
+                "targetActorId": targetToken?.actor.id,
+                "targetToken": targetToken,
+                "owner": sourceActor.id,
+                "game": game,
+            };
+
+            let chatData = {
+                user: game.user.id,
+                speaker: ChatMessage.getSpeaker()
+            };
+
+            chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+
+            //TODO check this for correctness later
+            chatData.roll = true;
+            ChatMessage.create(chatData);
+        } // end makeHealthAdjustChatCard
+
+
+        let aTargets = game.user.targets;
+        // if someone is using a weapon, flush and set to only that one target
+        // since they roll damage for each target individually
+        if (weaponTarget) aTargets = new Set().add(weaponTarget);
+
+        if (!aTargets.size > 0) {
+            let damageTypes = [];
+            let damageTotalDone = 0;
+            for (let entry of dmgDone) {
+                damageTotalDone += entry.dmg;
+                if (!damageTypes.includes(entry.type)) damageTypes.push(entry.type);
+            }
+            makeHealthAdjustChatCard(null, damageTotalDone, bDamage, damageTypes);
+        } else
+            for (let targetToken of aTargets) {
+
+                console.log("dice.js applyDamageAndChat targetToken--->", targetToken);
+                let targetActor = targetToken.actor;
+                let damageTotalDone = 0;
+                let absorbedTotal = 0;
+                let damageTypes = [];
+                let clearSaveCache = false;
+
+                // loop through each damage formula rolled
+                for (let entry of dmgDone) {
+                    let rollTotal = entry.dmg;
+                    console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
+                    const damageType = entry.type;
+                    if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
+                    console.log("dice.js applyDamageAndChat targetToken--->", { targetToken });
+                    const saveCache = await targetToken.document.getFlag("osric", "saveCache");
+                    const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
+                    console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
+
+                    // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
+                    const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magicToHit : 0) : 0;
+
+                    //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
+                    // magic tohit bonus, longsword +1, +2, +3 /etc ...
+                    const magicPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
+                    if (sourceItem && sourceItem.type === 'weapon' &&
+                        magicPotency < targetMagicPotency) {
+                        rollTotal = 0;
+                    } else {
+                        // if this is damage, calculate resists
+                        if (bDamage) {
+                            // did they previously save and now damage is being sent
+                            // half damage if so.
+                            if (halfDamageFromSave) rollTotal = Math.round(rollTotal * 0.5);
+
+                            // TODO add flavor for resists and absorb
+
+                            //TODO resist static amount of damage type like resist.fire 2 and resist 2 fire damage
+                            // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
+
+                            // calculate the total "perdiceValue"
+                            let resistsPerdice;
+                            try {
+                                resistsPerdice = parseInt(targetActor.data.data.mods.resists.perdice[damageType] || 0);
+                            } catch { }
+                            // process perdice modifications first!
+                            if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
+                                rollTotal = 0;
+                                // best effort to not lose modifiers outside of die rolls
+                                const otherTerms = roll.total - roll.results[0];
+                                for (let dieRoll of roll.dice) {
+                                    for (let rolled of dieRoll.results) {
+                                        rollTotal += Math.max((rolled.result + (parseInt(resistsPerdice))), 1);
+                                        // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
+                                        // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+                                    }
+                                }
+                                rollTotal += otherTerms;
+                                console.log("dice.js applyDamageAndChat perdice rollTotal", rollTotal);
+                            }
+
+                            // resists by amount 50%/100%/-100%/whatever entered reduced damage
+                            let resist;
+                            try {
+                                resist = targetActor.data.data.mods.resists[damageType];
+                            } catch { }
+                            console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
+                            if (resist && Number.isNumeric(resist)) {
+                                const amount = parseInt(resist);
+                                if (amount && amount != 0) {
+                                    const resistAmount = (amount * 0.01); // get percent multiplier
+                                    rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
+                                    console.log("dice.js applyDamageAndChat resist", { amount, resistAmount, rollTotal });
                                 }
                             }
-                            rollTotal += otherTerms;
-                            console.log("dice.js applyDamageAndChat perdice rollTotal", rollTotal);
-                        }
 
-                        // resists by amount 50%/100%/-100%/whatever entered reduced damage
-                        let resist;
-                        try {
-                            resist = targetActor.data.data.mods.resists[damageType];
-                        } catch { }
-                        console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
-                        if (resist && Number.isNumeric(resist)) {
-                            const amount = parseInt(resist);
-                            if (amount && amount != 0) {
-                                const resistAmount = (amount * 0.01); // get percent multiplier
-                                rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
-                                console.log("dice.js applyDamageAndChat resist", { amount, resistAmount, rollTotal });
-                            }
-                        }
+                            //// data.mods.{resist|immune|vuln} value = type like fire,cold,slashing
+                            rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
+                            rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
+                            rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
+                            ////
 
-
-                        // Abbsorb damage
-                        // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
-                        let effectsBundle = duplicate(targetToken.actor.data.effects);
-                        let absorbed = 0;
-                        // console.log("dice.js applyDamageAndChat absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
-                        let depletedEffect = []
-                        effectsBundle.forEach((effect, efindex) => {
-                            // console.log("dice.js absorb absorbEffects effect", { effect });
-                            if (!effect.disabled) {
-                                effect.changes.forEach((change, index) => {
-                                    // console.log("dice.js absorb absorbEffects change", { change });
-                                    if (rollTotal > 0 && change.key === 'ABSORB') {
-                                        const rollTotalOrig = rollTotal;
-                                        let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
-                                        // console.log("dice.js absorb absorbEffects amount", { amount, dmgtype });
-                                        if (amount && dmgtype) {
-                                            amount = parseInt(amount);
-                                            if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
-                                                let amountleft = amount;
-                                                const absorbDiff = rollTotal - amount;
-                                                // console.log("dice.js absorb absorbEffects", { absorbDiff, amount, dmgtype });
-                                                if (absorbDiff < 0) { // absorbed it all, save the rest
-                                                    amountleft = Math.abs(absorbDiff);
-                                                    // console.log("dice.js applyDamageAndChat absorbed", rollTotal);
-                                                    absorbed += rollTotal;
-                                                    rollTotal = 0;
-                                                } else {
-                                                    rollTotal = absorbDiff;
-                                                    amountleft = 0;
-                                                    console.log("dice.js absorb effect", effect);
-                                                    depletedEffect.push(effect._id);
-                                                    // console.log("dice.js applyDamageAndChat absorbed", amount);
-                                                    absorbed += amount;
-                                                }
-                                                change.value = `${amountleft} ${dmgtype}`;
-                                                // console.log("dice.js absorb absorb", { change, rollTotal, amountleft });
-                                                if (dmgtype === 'none') {
-                                                    // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
-                                                    rollTotal = rollTotalOrig;
-                                                    absorbed = 0;
+                            // Abbsorb damage
+                            // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
+                            let effectsBundle = duplicate(targetToken.actor.data.effects);
+                            let absorbed = 0;
+                            // console.log("dice.js applyDamageAndChat absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
+                            let depletedEffect = []
+                            effectsBundle.forEach((effect, efindex) => {
+                                // console.log("dice.js absorb absorbEffects effect", { effect });
+                                if (!effect.disabled) {
+                                    effect.changes.forEach((change, index) => {
+                                        // console.log("dice.js absorb absorbEffects change", { change });
+                                        if (rollTotal > 0 && change.key === 'ABSORB') {
+                                            const rollTotalOrig = rollTotal;
+                                            let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
+                                            // console.log("dice.js absorb absorbEffects amount", { amount, dmgtype });
+                                            if (amount && dmgtype) {
+                                                amount = parseInt(amount);
+                                                if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
+                                                    let amountleft = amount;
+                                                    const absorbDiff = rollTotal - amount;
+                                                    // console.log("dice.js absorb absorbEffects", { absorbDiff, amount, dmgtype });
+                                                    if (absorbDiff < 0) { // absorbed it all, save the rest
+                                                        amountleft = Math.abs(absorbDiff);
+                                                        // console.log("dice.js applyDamageAndChat absorbed", rollTotal);
+                                                        absorbed += rollTotal;
+                                                        rollTotal = 0;
+                                                    } else {
+                                                        rollTotal = absorbDiff;
+                                                        amountleft = 0;
+                                                        console.log("dice.js absorb effect", effect);
+                                                        depletedEffect.push(effect._id);
+                                                        // console.log("dice.js applyDamageAndChat absorbed", amount);
+                                                        absorbed += amount;
+                                                    }
+                                                    change.value = `${amountleft} ${dmgtype}`;
+                                                    // console.log("dice.js absorb absorb", { change, rollTotal, amountleft });
+                                                    if (dmgtype === 'none') {
+                                                        // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
+                                                        rollTotal = rollTotalOrig;
+                                                        absorbed = 0;
+                                                    }
                                                 }
                                             }
                                         }
-                                    }
-                                });
-                            }
-                        });
-                        utilitiesManager.runAsGM({
-                            operation: 'tokenActorUpdate',
-                            user: game.user.id,
-                            targetActorId: targetToken.actor.id,
-                            targetTokenId: targetToken.id,
-                            sourceActorId: sourceActor.id,
-                            update: { 'effects': effectsBundle },
-                        });
-                        if (depletedEffect.length)
+                                    });
+                                }
+                            });
                             utilitiesManager.runAsGM({
-                                operation: 'deleteActiveEffect',
+                                operation: 'tokenActorUpdate',
                                 user: game.user.id,
                                 targetActorId: targetToken.actor.id,
                                 targetTokenId: targetToken.id,
                                 sourceActorId: sourceActor.id,
-                                effectIds: depletedEffect,
+                                update: { 'effects': effectsBundle },
                             });
-                        // }
+                            if (depletedEffect.length)
+                                utilitiesManager.runAsGM({
+                                    operation: 'deleteActiveEffect',
+                                    user: game.user.id,
+                                    targetActorId: targetToken.actor.id,
+                                    targetTokenId: targetToken.id,
+                                    sourceActorId: sourceActor.id,
+                                    effectIds: depletedEffect,
+                                });
+                            // }
 
-                        absorbedTotal += absorbed;
-                        console.log("dice.js absorbed total =", absorbed);
-                        // end absorb section
-                    }
-                } // end resist/absorb checks
-                console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);
-                damageTotalDone += rollTotal;
-                console.log("dice.js applyDamageAndChat damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal, clearSaveCache, halfDamageFromSave });
-                if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
-            } // end for dmg
+                            absorbedTotal += absorbed;
+                            console.log("dice.js absorbed total =", absorbed);
+                            // end absorb section
+                        }
+                    } // end resist/absorb checks
+                    console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);
+                    damageTotalDone += rollTotal;
+                    console.log("dice.js applyDamageAndChat damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal, clearSaveCache, halfDamageFromSave });
+                    if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
+                } // end for dmg
 
-            if (clearSaveCache) { // we used up the save for 1/2, clear flag
-                console.log("dice.js applyDamageAndChat clearSaveCache", clearSaveCache);
-                await utilitiesManager.runAsGM({
-                    operation: "unsetFlag",
-                    user: game.user.id,
-                    targetTokenId: targetToken.id,
-                    targetActorId: targetToken.actor.id,
-                    sourceActorId: sourceActor.id,
-                    flag: {
-                        tag: 'saveCache',
-                    }
-                });
-                clearSaveCache = false;
-            }
+                if (clearSaveCache) { // we used up the save for 1/2, clear flag
+                    console.log("dice.js applyDamageAndChat clearSaveCache", clearSaveCache);
+                    deleteSaveCache(sourceActor, targetToken);
+                    clearSaveCache = false;
+                }
 
-            console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
-            await makeHealthAdjustChatCard(targetToken, damageTotalDone, bDamage, damageTypes);
-        } // end for targetToken
+                console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
+                await makeHealthAdjustChatCard(targetToken, damageTotalDone, bDamage, damageTypes);
+            } // end for targetToken
+    } // end applyDamageAndChat
+
+    await applyDamageAndChat(sourceActor, sourceItem, sourceName);
 }
+
 
 /**
  * 
@@ -1261,6 +1279,8 @@ export async function rollSkillCheck(actor, skillItem) {
  * This takes a dice string like 2-5 and figures out a way 
  * to make it a dice roll (2d3-1, 1d4+1/etc)
  * 
+ * Old NPC entries have this ;(
+ * 
  * @param {String} diceString 
  * @returns 
  */
@@ -1283,4 +1303,45 @@ export function diceFixer(diceString) {
     }
 
     return fixedRoll;
+}
+
+/**
+ * 
+ *  Clear save Cache
+ * 
+ * @param {Actor} sourceActor 
+ * @param {Token} targetToken 
+ */
+async function deleteSaveCache(sourceActor, targetToken) {
+    await utilitiesManager.runAsGM({
+        operation: "unsetFlag",
+        user: game.user.id,
+        targetTokenId: targetToken.id,
+        targetActorId: targetToken.actor.id,
+        sourceActorId: sourceActor.id,
+        flag: {
+            tag: 'saveCache',
+        }
+    });
+}
+
+/**
+ * 
+ * Set the saveCache for follow up spell damage reductions
+ * 
+ * @param {Actor} sourceActor 
+ * @param {Token} targetToken 
+ */
+async function setSaveCache(sourceActor, targetToken) {
+    await utilitiesManager.runAsGM({
+        operation: "setFlag",
+        user: game.user.id,
+        targetTokenId: targetToken.id,
+        targetActorId: targetToken.actor.id,
+        sourceActorId: sourceActor.id,
+        flag: {
+            tag: 'saveCache',
+            data: { save: 'halve', sourceId: sourceActor.id }
+        }
+    });
 }
