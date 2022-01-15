@@ -96,7 +96,7 @@ export class OSRICItem extends Item {
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
 
-    console.log("item.js chatAction", { event, element, dataset, performAction, parentDataset });
+    console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
     const actionId = parentDataset.actionId;
     // source Actor and Token Id if avaliable
@@ -135,7 +135,7 @@ export class OSRICItem extends Item {
       targetActor = targetToken.actor;
     }
 
-    console.log("item.js", "chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
+    console.log("item.js chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
 
 
     if (!sourceActor) {
@@ -163,8 +163,8 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    console.log("item.js", "chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
-    console.log("item.js", "chatAction", "ACTION:", performAction);
+    console.log("item.js chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
+    console.log("item.js chatAction", "ACTION:", performAction);
 
     switch (performAction) {
 
@@ -173,11 +173,11 @@ export class OSRICItem extends Item {
         break;
 
       case "action-damage-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, true);
         break;
 
       case "action-heal-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, false);
         break;
 
       case "action-effect-roll":
@@ -224,7 +224,7 @@ export class OSRICItem extends Item {
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(sourceActor, item);
+        diceManager.rollDamage(sourceActor, item, bCastSpell);
         break;
 
       case "cast-roll":

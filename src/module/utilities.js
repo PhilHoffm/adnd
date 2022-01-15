@@ -15,10 +15,10 @@ import * as effectManager from "./effects.js";
  * 
  * @param {Object} data Requested command data
  */
-export function runAsGM(data = {}) {
+export async function runAsGM(data = {}) {
     // if GM we skip to the command
     if (game.user.isGM) {
-        runGMCommand(data);
+        await runGMCommand(data);
     } else {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
@@ -26,7 +26,7 @@ export function runAsGM(data = {}) {
             ...data
         }
         // Emit a socket event
-        game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.osric', dataPacket);
     }
 }
 
@@ -36,7 +36,7 @@ export function runAsGM(data = {}) {
  * 
  * @param {*} data Requested command data
  */
-export function processGMCommand(data = {}) {
+export async function processGMCommand(data = {}) {
     const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
@@ -64,7 +64,7 @@ export function processGMCommand(data = {}) {
 
             console.log("utilities.js processGMCommand", { data });
 
-            runGMCommand(data);
+            await runGMCommand(data);
         } else {
             // requestId already processed
             console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
@@ -104,16 +104,16 @@ async function runGMCommand(data) {
             break;
 
         case "adjustTargetHealth":
-            setActorHealth(targetToken.actor, data.targetHPresult);
+            await setActorHealth(targetToken.actor, data.targetHPresult);
             if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
             break;
 
         case "unsetFlag":
-            targetActor.unsetFlag("osric", data.flag.tag);
+            await targetToken.document.unsetFlag("osric", data.flag.tag);
             break;
 
         case "setFlag":
-            targetActor.setFlag("osric", data.flag.tag, data.flag.data);
+            await targetToken.document.setFlag("osric", data.flag.tag, data.flag.data);
             break;
 
         default:

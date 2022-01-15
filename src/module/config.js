@@ -59,6 +59,12 @@ OSRIC.itemGearTypes = [
     "container",
 ]
 
+OSRIC.notLargeCreature = [
+    'tiny',
+    'small',
+    'medium'
+];
+
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",
@@ -150,7 +156,6 @@ OSRIC.reusetime = {
     "weekly": "OSRIC.reusetime.weekly",
     "monthly": "OSRIC.reusetime.monthly",
 };
-
 OSRIC.saveTypes = {
     "spell": "OSRIC.saveTypes.spell",
     "ppd": "OSRIC.saveTypes.ppd",
