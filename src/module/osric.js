@@ -161,13 +161,16 @@ Hooks.once('init', async function () {
   // this would be useful if it didnt resolve the entire thing
   // instead of 5d6 we get ... 21, 19/etc.
   Handlebars.registerHelper('resolveFormula', function (v1, v2, options) {
-    let rolled;
-    try {
-      rolled = new Roll(String(v1), v2.data.data).roll({ async: false });
-    } catch (err) {
-      return `handlebar helper, resolveFormula: formula error ${err}`
+    if (v1 && v2) {
+      let rolled;
+      try {
+        rolled = new Roll(String(v1), v2.data.data).roll({ async: false });
+      } catch (err) {
+        return `handlebar helper, resolveFormula: formula error ${err}`
+      }
+      return rolled.formula;
     }
-    return rolled.formula;
+    return v1;
   });
 
   Handlebars.registerHelper('checklength', function (v1, v2, options) {

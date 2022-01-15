@@ -54,7 +54,7 @@
                         {{/includes}}
 
                         {{#if action.formula}}
-                            <div class="action-formula">{{action.formula}}</div>
+                            <div class="action-formula">{{ resolveFormula action.formula ../../actor }}</div>
                         {{/if}}
 
                         {{#if action.speed}}
