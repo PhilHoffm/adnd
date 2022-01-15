@@ -352,9 +352,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
 
     if (aTargets.size > 0 && !bCastSpell) {
         for (let target of aTargets) {
-            const sTargetSize = target.actor.data.data.attributes.size;
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
-            // const bLargeDMG = (sTargetSize !== 'tiny' && sTargetSize !== 'small' && sTargetSize !== 'medium');
             if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
             if (bDamage && sourceItem && bLargeDMG) {
                 adjustHPRoll(sourceActor, damageFlavor, sourceName, target, sourceItem, largeDamageFormulas, bDamage);
@@ -363,6 +361,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
             }
         }
     } else {
+        // Cast spell or no targets.
         return adjustHPRoll(sourceActor, damageFlavor, sourceName, null, sourceItem, damageFormulas, bDamage);
     }
 

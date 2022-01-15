@@ -25,7 +25,7 @@
         {{#each slotData.spellslots.value as |slotCount level| }}
             {{#if slotCount}}
                 {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
-                    <li class="spell-memorization-slots memorization-slot item flexrow{{#if memslot.cast}} memorization-used{{/if}}"
+                    <li class="spell-memorization-slots memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type="{{spellType}}">
                         {{#if memslot.id}}
@@ -36,10 +36,9 @@
                             <div class="spell-memorization-slot-level">{{memslot.level}}</div>
                             <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                             <div class="memorization-controls">
-                                <a class="memorization-controls memslot-remove" data-action="remove"
-                                    title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                                <a class="memorization-controls memslot-toggle" data-action="toggle"
-                                    title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
+                                <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
                             </div>
                         {{else}}
                             <div class="memorization-slot-empty">

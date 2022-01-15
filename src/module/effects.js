@@ -135,24 +135,6 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
 
 
 /**
- * Evaluate a formula to it's total number value
- * @param {String} formula 
- */
-export function evaluateFormulaValue(formula, data = null) {
-    if (formula) {
-        let fRoll;
-        try {
-            fRoll = new Roll(String(formula), data).roll({ async: false });
-        } catch {
-            return 0
-        }
-        return Math.round(fRoll.total); // round it off
-    } else {
-        return 0;
-    }
-}
-
-/**
  * 
  * Create ActiveEffect from sourceActor on targetActor using action properties
  * 
@@ -166,7 +148,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const _evaluateFormulaValue = (match, p1, offset, string) => {
         // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         let formula = p1.replace(/[\[\]]/g, '');
-        return evaluateFormulaValue(formula, targetToken.actor.data.data);
+        return utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.data.data);
     }
     const _evalKeys = (changes) => {
         changes.forEach((value, index) => {

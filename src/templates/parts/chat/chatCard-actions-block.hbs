@@ -30,7 +30,7 @@
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
-            <button data-action="action-damage-roll">{{localize "OSRIC.chat.damage"}} ({{ action.formula }}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})</button>
+            <button data-action="action-damage-roll">{{localize "OSRIC.chat.damage"}} ({{ resolveFormula action.formula ../sourceActor }}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})</button>
         {{/if}}
 
         {{#if (eq action.type 'heal')}}

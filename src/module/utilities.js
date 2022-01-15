@@ -261,3 +261,21 @@ export async function useActionCharge(actor, action) {
     // console.log("utilities.js useActionCharge FALSE")
     return false;
 }
+
+/**
+ * Evaluate a formula to it's total number value
+ * @param {String} formula 
+ */
+export function evaluateFormulaValue(formula, data = null) {
+    if (formula) {
+        let fRoll;
+        try {
+            fRoll = new Roll(String(formula), data).roll({ async: false });
+        } catch {
+            return 0
+        }
+        return Math.round(fRoll.total); // round it off
+    } else {
+        return 0;
+    }
+}
