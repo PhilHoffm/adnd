@@ -429,7 +429,7 @@ function updateManifest(cb) {
 
     /* Update URLs */
 
-    const result = `${rawURL}/v${manifest.file.version}/package/${manifest.file.name}-v${manifest.file.version}.zip`;
+    const result = `${rawURL}/main/v${manifest.file.version}/package/${manifest.file.name}-v${manifest.file.version}.zip`;
 
     manifest.file.url = repoURL;
     manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
