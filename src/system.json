@@ -2,19 +2,19 @@
   "name": "osric",
   "title": "OSRIC Advanced Roleplaying System",
   "description": "OSRIC OGL Advanced Roleplaying system for FoundryVTT!",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "minimumCoreVersion": "0.8.9",
   "compatibleCoreVersion": "9",
   "manifestPlusVersion": "1.0.0",
   "templateVersion": 3,
   "socket": true,
-  "authors" : [
+  "authors": [
     {
       "name": "Celestian",
       "email": "adnd.mike@gmail.com",
       "discord": "Celestian #0854"
     }
-  ],  
+  ],
   "esmodules": ["module/osric.js"],
   "styles": ["osric.css"],
   "scripts": [],
@@ -32,7 +32,7 @@
   "secondaryTokenAttribute": "attributes.ac",
   "initiative": "1d10",
   "url": "https://gitlab.com/foundryprojects/systems/osric",
-  "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v1.0.18.zip",
+  "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/blob/main/src/system.json",
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/blob/v1.0.19/package/osric-v1.0.19.zip",
   "license": "LICENSE.md"
 }
