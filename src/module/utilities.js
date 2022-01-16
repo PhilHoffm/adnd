@@ -1,5 +1,6 @@
 
 import * as effectManager from "./effects.js";
+import * as debug from "./debug.js"
 
 /**
  * 

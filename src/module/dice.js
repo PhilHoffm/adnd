@@ -1,5 +1,6 @@
 import * as utilitiesManager from "./utilities.js";
 import * as effectManager from "./effects.js";
+import * as debug from "./debug.js"
 
 /**
  * 
@@ -1220,7 +1221,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
 
         let bSuccess = false;
         const naturalRoll = roll.dice[0].total;
-        // if (game.osric.config.settings.autohitfail)
+        // if (game.osric.config.settings.useAutoHitFailDice)
         const bFumbled = naturalRoll == 1;
         const bCriticaled = naturalRoll == 20;
         if (bAscendingCheck) {

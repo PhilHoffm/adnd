@@ -1,4 +1,5 @@
 import * as utilitiesManager from "./utilities.js";
+import * as debug from "./debug.js"
 
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.

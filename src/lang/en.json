@@ -353,6 +353,9 @@
         "OsricAutoHitFailDice": "Dice: Auto Miss/Hit",
         "OsricAutoHitFailDiceTT": "On a natural dice roll of 1 fail/fumble, on 20 hit/crit",
 
+        "OsricdebugMode": "Log: Debug Mode",
+        "OsricdebugModeTT": "Enable/disable console log output",
+
         "OsricNPCNumberedName": "Number NPC Tokens",
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name"
         

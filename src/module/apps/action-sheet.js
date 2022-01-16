@@ -1,5 +1,6 @@
 // import { onManageAction_ActiveEffect } from "../effects.js";
 import * as actionManager from "../apps/action.js";
+import * as debug from "./debug.js"
 
 /**
  * A specialized form used to select from a checklist of attributes, traits, or properties

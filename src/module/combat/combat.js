@@ -1,3 +1,4 @@
+import * as debug from "./debug.js"
 export class OSRICCombat extends Combat {
 
     /**

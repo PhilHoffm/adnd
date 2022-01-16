@@ -1,3 +1,4 @@
+import * as debug from "./debug.js"
 export const registerSystemSettings = function () {
 
   /**
@@ -74,6 +75,17 @@ export const registerSystemSettings = function () {
     default: true,
     type: Boolean,
     onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
+  });
+
+  //const debugMode = game.settings.get("osric", "debugMode");
+  game.settings.register("osric", "debugMode", {
+    name: "SETTINGS.OsricdebugMode",
+    hint: "SETTINGS.OsricdebugModeTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
   });
 
 }

@@ -3,6 +3,7 @@
  * Handlebars helpers
  * 
  */
+import * as debug from "./debug.js"
 export default function () {
     /**
      * Example use if handlebars #if
@@ -39,8 +40,7 @@ export default function () {
         return str.toLowerCase();
     });
 
-    // this would be useful if it didnt resolve the entire thing
-    // instead of 5d6 we get ... 21, 19/etc.
+    // used for displaying player friendly formula, such as 5d6 instead of the complete
     Handlebars.registerHelper('resolveFormula', function (v1, v2, options) {
         if (v1 && v2) {
             let rolled;

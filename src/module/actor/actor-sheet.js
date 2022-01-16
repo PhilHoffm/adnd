@@ -3,6 +3,7 @@ import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 import * as actionManager from "../apps/action.js";
+import * as debug from "./debug.js"
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}

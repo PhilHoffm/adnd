@@ -23,6 +23,7 @@ import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
 import * as initHooks from "./hooks.js"
 import * as initHandlebars from "./handlebars.js"
+import * as debug from "./debug.js"
 
 /**
  * 
@@ -112,7 +113,8 @@ Hooks.once('init', async function () {
 
   CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
   CONFIG.OSRIC.settings = {
-    autohitfail: game.settings.get("osric", "useAutoHitFailDice")
+    autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
+    debugMode: game.settings.get("osric", "debugMode"),
   }
 
   // Register sheet application classes

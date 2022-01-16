@@ -1,4 +1,4 @@
-
+import * as debug from "./debug.js"
 
 /**
  * 
