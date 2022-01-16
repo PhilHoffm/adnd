@@ -246,12 +246,10 @@
             "petrification":"Petrification",
             "polymorph":"Polymorph",
             "breath":"Breath",
-            "spell":"Spell",
-            "ppd":"Paralyzation, Poison, Death",
-            "rsw":"Rod, Staff, Wand",
-            "pp":"Petrification, Polymorph"
+            "spell":"Spell"
         },
 
+       
         "size":"Size",
         
         "sizeTypes": {

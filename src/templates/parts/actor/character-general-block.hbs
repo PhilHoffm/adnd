@@ -65,16 +65,33 @@
         {{!-- {{log "ACTOR----------->" actor}}
         {{log "data.saves----------->" data.saves}} --}}
         <li class="class-header flexrow">
-            <label class="resource-label">{{ localize "OSRIC.saveTypes.ppd" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.saveTypes.rsw" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.saveTypes.pp" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.saveTypes.breath" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.saveTypes.spell" }}</label>
+            <div class="resource-paralyzation">{{localize "OSRIC.saveTypes.paralyzation"}}</div>
+            <div class="resource-poison">{{localize "OSRIC.saveTypes.poison"}}</div>
+            <div class="resource-death">{{localize "OSRIC.saveTypes.death"}}</div>
+            <div class="resource-rod">{{localize "OSRIC.saveTypes.rod"}}</div>
+            <div class="resource-staff">{{localize "OSRIC.saveTypes.staff"}}</div>
+
+
         </li>
         <li class="class-header flexrow">
-            <input name="data.saves.ppd.value" type="number" value="{{data.saves.ppd.value}}" data-dtype="Number" />
-            <input name="data.saves.rsw.value" type="number" value="{{data.saves.rsw.value}}" data-dtype="Number" />
-            <input name="data.saves.pp.value" type="number" value="{{data.saves.pp.value}}" data-dtype="Number" />
+            <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
+            <input name="data.saves.poison.value" type="number" value="{{data.saves.poison.value}}" data-dtype="Number" />
+            <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
+            <input name="data.saves.rod.value" type="number" value="{{data.saves.rod.value}}" data-dtype="Number" />
+            <input name="data.saves.staff.value" type="number" value="{{data.saves.staff.value}}" data-dtype="Number" />
+        </li>
+        <li class="class-header flexrow">
+            <div class="resource-wand">{{localize "OSRIC.saveTypes.wand"}}</div>
+            <div class="resource-petrification">{{localize "OSRIC.saveTypes.petrification"}}</div>
+            <div class="resource-polymorph">{{localize "OSRIC.saveTypes.polymorph"}}</div>
+            <div class="resource-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
+            <div class="resource-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
+
+        </li>
+        <li class="class-header flexrow">
+            <input name="data.saves.wand.value" type="number" value="{{data.saves.wand.value}}" data-dtype="Number" />
+            <input name="data.saves.petrification.value" type="number" value="{{data.saves.petrification.value}}" data-dtype="Number" />
+            <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
             <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
             <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
         </li>
@@ -126,13 +143,13 @@
             {{#each data.spellInfo.slots.divine.value as |lvl index| }}
                 <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
+            <div class="class-spell-levelX-empty"></div>
         </li>
     </ul>
     <ul class="class-rank-header">
         <li class="class-rank-header flexrow">
             <div class="class-spell-divinelevel">
-                <input name="data.spellInfo.level.divine.value" type="text"
-                    value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
+                <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
             </div>
             <div></div>
             {{#each data.spellInfo.slots.divine.value as |lvl index| }}
@@ -141,6 +158,7 @@
                         data-dtype="Number" />
                 </div>
             {{/each}}
+            <div class="class-spell-levelX-empty"></div>
         </li>
     </ul>
 </section>

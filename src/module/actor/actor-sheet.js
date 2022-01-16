@@ -93,6 +93,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     // save labels
     for (let [key, sav] of Object.entries(sheetData.data.saves)) {
+      console.log("_prepareAbilityAndSaveLabels key", key)
+      console.log("_prepareAbilityAndSaveLabels sheetData.config.saves[key]", sheetData.config.saves[key])
       sav.label = game.i18n.localize(sheetData.config.saves[key])
     }
   }
@@ -1084,13 +1086,28 @@ export class OSRICActorSheet extends ActorSheet {
   _reconfigureSaves(dataBundle, levelIndex) {
     const actor = this.actor;
     let saves = {
-      "ppd": {
+      "paralyzation": {
         "value": 20
       },
-      "rsw": {
+      "poison": {
         "value": 20
       },
-      "pp": {
+      "death": {
+        "value": 20
+      },
+      "rod": {
+        "value": 20
+      },
+      "staff": {
+        "value": 20
+      },
+      "wand": {
+        "value": 20
+      },
+      "petrification": {
+        "value": 20
+      },
+      "polymorph": {
         "value": 20
       },
       "breath": {

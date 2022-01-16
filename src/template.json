@@ -38,13 +38,28 @@
                }
             },
             "saves":{
-               "ppd":{
+               "paralyzation":{
                   "value":20
                },
-               "rsw":{
+               "poison": {
                   "value":20
                },
-               "pp":{
+               "death": {
+                  "value":20
+               },
+               "rod": {
+                  "value":20
+               },
+               "staff": {
+                  "value":20
+               },
+               "wand":{
+                  "value":20
+               },
+               "petrification": {
+                  "value":20
+               },
+               "polymorph": {
                   "value":20
                },
                "breath":{
@@ -312,9 +327,15 @@
          "baseMove":null,
          "baseAC":null,
          "title":"",
-         "ppd":20,
-         "rsw":20,
-         "pp":20,
+
+         "paralyzation":20,
+         "poison": 20,
+         "death":20,
+         "rod":20,
+         "staff":20,
+         "wand":20,
+         "petrification": 20,
+         "polymorph":20,
          "breath":20,
          "spell":20,
          "divine":[

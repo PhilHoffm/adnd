@@ -120,7 +120,7 @@
             <div class="class-ac">AC</div>
             <div class="class-turn">Turn Rank</div>
             <div class="class-title">Title</div>
-            <div class="class-title"></div>
+            <div class="class-remove-rank-control short-field"></div>
         </li>
     </ul>
     <ul class="class-rank-header">
@@ -150,45 +150,12 @@
                 <div class="class-title">
                     <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                 </div>
-                <div class="class-rank-remove">
+                <div class="class-rank-remove short-field">
                     <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                 </div>
             </li>
         {{/each}}
     </ul>
-
-    {{!-- <br>
-    <ul class="class-ranks-header">
-        <li class="class-rank-header">
-            <h4 align="center">Misc Advancement</h4>
-        </li>
-        <li class="class-rank-header flexrow">
-            <div class="class-level">Level</div>
-            <div class="class-turn">Turn Rank</div>
-            <div class="class-move">Move</div>
-            <div class="class-ac">AC</div>
-        </li>
-    </ul>
-    <ul class="class-rank-header">
-        {{#each item.data.data.ranks as |rank index| }}
-            <li class="class-rank-header flexrow" data-index={{index}}>
-                <div class="class-level">
-                    <label>{{rank.level}}</label>
-                </div>
-                <div class="class-turn">
-                    <input name="data.ranks.{{index}}.turn" type="text" value="{{rank.turn}}" data-dtype="Number" />
-                </div>
-                <div class="class-move">
-                    <input name="data.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
-                </div>
-                <div class="class-ac">
-                    <input name="data.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
-                </div>
-            </li>
-        {{/each}}
-    </ul> --}}
-
-    <br>
 
     <br>
     <ul class="class-ranks-header">
@@ -197,9 +164,14 @@
         </li>
         <li class="class-rank-header flexrow">
             <div class="class-level">Level</div>
-            <div class="class-ppd">{{localize "OSRIC.saveTypes.ppd"}}</div>
-            <div class="class-rsw">{{localize "OSRIC.saveTypes.rsw"}}</div>
-            <div class="class-pp">{{localize "OSRIC.saveTypes.pp"}}</div>
+            <div class="class-paralyzation">{{localize "OSRIC.saveTypes.paralyzation"}}</div>
+            <div class="class-poison">{{localize "OSRIC.saveTypes.poison"}}</div>
+            <div class="class-death">{{localize "OSRIC.saveTypes.death"}}</div>
+            <div class="class-rod">{{localize "OSRIC.saveTypes.rod"}}</div>
+            <div class="class-staff">{{localize "OSRIC.saveTypes.staff"}}</div>
+            <div class="class-wand">{{localize "OSRIC.saveTypes.wand"}}</div>
+            <div class="class-petrification">{{localize "OSRIC.saveTypes.petrification"}}</div>
+            <div class="class-polymorph">{{localize "OSRIC.saveTypes.polymorph"}}</div>
             <div class="class-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
             <div class="class-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
         </li>
@@ -210,14 +182,29 @@
                 <div class="class-level">
                     <label>{{rank.level}}</label>
                 </div>
-                <div class="class-ppd">
-                    <input name="data.ranks.{{index}}.ppd" type="text" value="{{rank.ppd}}" data-dtype="Number" />
+                <div class="class-paralyzation">
+                    <input name="data.ranks.{{index}}.paralyzation" type="text" value="{{rank.paralyzation}}" data-dtype="Number" />
                 </div>
-                <div class="class-rsw">
-                    <input name="data.ranks.{{index}}.rsw" type="text" value="{{rank.rsw}}" data-dtype="Number" />
+                <div class="class-poison">
+                    <input name="data.ranks.{{index}}.poison" type="text" value="{{rank.poison}}" data-dtype="Number" />
                 </div>
-                <div class="class-pp">
-                    <input name="data.ranks.{{index}}.pp" type="text" value="{{rank.pp}}" data-dtype="Number" />
+                <div class="class-death">
+                    <input name="data.ranks.{{index}}.death" type="text" value="{{rank.death}}" data-dtype="Number" />
+                </div>
+                <div class="class-rod">
+                    <input name="data.ranks.{{index}}.rod" type="text" value="{{rank.rod}}" data-dtype="Number" />
+                </div>
+                <div class="class-staff">
+                    <input name="data.ranks.{{index}}.staff" type="text" value="{{rank.staff}}" data-dtype="Number" />
+                </div>
+                <div class="class-wand">
+                    <input name="data.ranks.{{index}}.wand" type="text" value="{{rank.wand}}" data-dtype="Number" />
+                </div>
+                <div class="class-petrification">
+                    <input name="data.ranks.{{index}}.petrification" type="text" value="{{rank.petrification}}" data-dtype="Number" />
+                </div>
+                <div class="class-polymorph">
+                    <input name="data.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}" data-dtype="Number" />
                 </div>
                 <div class="class-breath">
                     <input name="data.ranks.{{index}}.breath" type="text" value="{{rank.breath}}" data-dtype="Number" />

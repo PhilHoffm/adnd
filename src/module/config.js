@@ -108,30 +108,11 @@ OSRIC.saves = {
     "staff": "OSRIC.saveTypes.staff",
     "wand": "OSRIC.saveTypes.wand",
     "petrification": "OSRIC.saveTypes.petrification",
-    "polmorph": "OSRIC.saveTypes.polymorph",
+    "polymorph": "OSRIC.saveTypes.polymorph",
     "breath": "OSRIC.saveTypes.breath",
-    "spell": "OSRIC.saveTypes.spell",
-    "ppd": "OSRIC.saveTypes.ppd",
-    "rsw": "OSRIC.saveTypes.rsw",
-    "pp": "OSRIC.saveTypes.pp"
+    "spell": "OSRIC.saveTypes.spell"
 };
 
-// when individually referencing a save type that has a group 
-OSRIC.saveMapping = {
-    "paralyzation": "ppd",
-    "poison": "ppd",
-    "death": "ppd",
-    "rod": "rsw",
-    "staff": "rsw",
-    "wand": "rsw",
-    "petrification": "pp",
-    "polmorph": "pp",
-    "breath": "breath",
-    "spell": "spell",
-    "ppd": "ppd",
-    "rsw": "rsw",
-    "pp": "pp"
-}
 OSRIC.targeting = {
     "target": "OSRIC.targeting.target",
     "self": "OSRIC.targeting.self"
@@ -157,10 +138,15 @@ OSRIC.reusetime = {
     "monthly": "OSRIC.reusetime.monthly",
 };
 OSRIC.saveTypes = {
+    "paralyzation": "OSRIC.saveTypes.paralyzation",
+    "poison": "OSRIC.saveTypes.poison",
+    "death": "OSRIC.saveTypes.death",
+    "rod": "OSRIC.saveTypes.rod",
+    "staff": "OSRIC.saveTypes.staff",
+    "wand": "OSRIC.saveTypes.wand",
+    "petrification": "OSRIC.saveTypes.petrification",
+    "polymorph": "OSRIC.saveTypes.polymorph",
     "spell": "OSRIC.saveTypes.spell",
-    "ppd": "OSRIC.saveTypes.ppd",
-    "rsw": "OSRIC.saveTypes.rsw",
-    "pp": "OSRIC.saveTypes.pp",
     "breath": "OSRIC.saveTypes.breath",
     "none": "OSRIC.actions.abilityTypes.none",
 };

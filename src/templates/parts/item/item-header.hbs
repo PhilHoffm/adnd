@@ -19,10 +19,12 @@
                     <div class="itemn-cost">
                         <label class="resource-label">Cost</label>
                     </div>
+                    {{#if isGM}}
                     {{#if item.data.data.attributes.magic}}
                         <div class="item-xp">
                             <label class="resource-label">XP</label>
                         </div>
+                    {{/if}}
                     {{/if}}
                 </div>
                 <div class="item-header-input flexrow">
@@ -35,19 +37,24 @@
                     <div class="item-cost">
                         <input type="text" name="data.cost" value="{{data.cost}}" />
                     </div>
+                    {{#if isGM}}
                     {{#if item.data.data.attributes.magic}}
                     <div class="item-xp">
                         <input type="text" name="data.xp" value="{{data.xp}}" />
                     </div>
                     {{/if}}
+                    {{/if}}
                 </div>
             {{/includes}}
         </li>
         {{#if isGM}}
+        {{#includes item.data.type 'class||ability||skill'}}
+        {{else}}
             <li class="item-magic-checks">
                 <div class="item-check-label"><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} />Magic</div>
                 <div class="item-check-label"><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>
             </li>
+        {{/includes}}
         {{/if}}
 
     </ol>    
