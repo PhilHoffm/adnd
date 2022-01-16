@@ -333,8 +333,7 @@ async function packageBuild() {
 
     // Initialize the zip file
     const zipName = `${manifest.file.name}-v${manifest.file.version}.zip`;
-    // const zipFile = fs.createWriteStream(path.join("package", zipName));
-    const zipFile = fs.createWriteStream(zipName);
+    const zipFile = fs.createWriteStream(path.join("package", zipName));
     const zip = archiver("zip", { zlib: { level: 9 } });
 
     zipFile.on("close", () => {
@@ -350,7 +349,8 @@ async function packageBuild() {
     zip.pipe(zipFile);
 
     // Add the directory with the final code
-    zip.directory("dist/", manifest.file.name);
+    // zip.directory("dist/", manifest.file.name);
+    zip.directory("dist/", '');
 
     zip.finalize();
   } catch (err) {
