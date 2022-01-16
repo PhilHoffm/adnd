@@ -368,14 +368,9 @@ Hooks.on("createToken", async function (token, options, id) {
 
   console.log("Hooks:createToken", { token, options, id });
 
-  // drop this here so we can back check token from actor.
-  // token.actor.tokenId = token.id;
-  await token.actor.update({ "data.tokenId": token.id });
-
   if (token.actor.type === 'npc') {
     _postNPCTokenCreate(token);
   }
-
 
   console.log("Hooks:createToken END", { token });
 });
@@ -456,7 +451,7 @@ Hooks.on("preUpdateActor", (actor, updatedData) => {
   //   updatedData.data.spellInfo = slotBundle;
   // }
 
-  // console.log("osric.js", "Hook: preUpdateActor __END");
+  console.log("osric.js", "Hook: preUpdateActor __END");
 });
 
 Hooks.on("updateActiveEffect", (actor, updatedData) => {
@@ -525,7 +520,7 @@ async function _postNPCTokenCreate(token) {
   // console.log("_postNPCTokenCreate:createToken:formula", { formula });
 
   if (!hpStatic) {
-    const roll = await new Roll(formula).roll({ async: true });
+    const roll = new Roll(formula).roll({ async: false });
     hp = roll.total;
   }
   // at least 1 hp
@@ -565,11 +560,13 @@ async function _postNPCTokenCreate(token) {
   }
 
   const updates = {
-    "actorData.data.attributes.hp.value": hp,
-    "actorData.data.attributes.hp.max": hp,
-    "actorData.data.attributes.hp.min": 0,
+    "data.attributes.hp.value": hp,
+    "data.attributes.hp.max": hp,
+    "data.attributes.hp.min": 0,
     "name": newName
   };
-  await token.update(updates);
+  token.actor.update(updates);
+  token.update({ "name": newName });
+
   console.log("_postNPCTokenCreate:createToken:END 1");
 }

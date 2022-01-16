@@ -133,7 +133,7 @@ export async function setActorHealth(targetActor, value) {
     console.log("utilities.js setActorHealth", { targetActor, value });
     await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
-    setHealthStatusMarkers(targetActor.data);
+    setHealthStatusMarkers(targetActor);
 }
 /**
  * 
@@ -141,14 +141,13 @@ export async function setActorHealth(targetActor, value) {
  * 
  * @param {*} actorData 
  */
-async function setHealthStatusMarkers(actorData) {
+async function setHealthStatusMarkers(targetActor) {
     console.log("utilities.js setDefeatedStatus", { actorData });
-    // this is something we create on the actor when dropped on map
-    const myTokenId = actorData.data.tokenId;
+    const myTokenId = targetActor.token.id;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
 
     if (thisActorsToken) {
-        const defeated = actorData.data.attributes.hp.value <= actorData.data.attributes.hp.min;
+        const defeated = targetActor.data.data.attributes.hp.value <= targetActor.data.data.attributes.hp.min;
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
