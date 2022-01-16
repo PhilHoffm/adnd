@@ -278,3 +278,91 @@ export function evaluateFormulaValue(formula, data = null) {
         return 0;
     }
 }
+
+
+/**
+ * Do somethings when NPC token first placed.
+ *  
+ * Roll hp using static hp, hp calculation or hitdice
+ * 
+ * @param {Object} token NPC Token instance
+ */
+export async function postNPCTokenCreate(token) {
+
+    console.log("_postNPCTokenCreate:token", { token });
+
+    // wont run this if the npc token already has a .max value
+    // if (!token.actor.data.data.attributes.hp.max) {
+    const hitdice = String(token.actor.data.data.hitdice);
+    const hpCalc = String(token.actor.data.data.hpCalculation);
+    const hpStatic = parseInt(token.actor.data.data.attributes.hp.value);
+    let formula = "";
+
+    let hp = 0;
+    if (hpStatic > 0) {
+        // console.log("_postNPCTokenCreate:createToken:hpStatic", { hpStatic });
+        hp = hpStatic;
+    } else if (hpCalc.length > 0) {
+        formula = hpCalc;
+        // console.log("_postNPCTokenCreate:createToken:hpCalc", { formula });
+    } else if (hitdice.length > 0) {
+        const aHitDice = hitdice.match(/^(\d+)(.*)/);
+        const sHitDice = aHitDice[1]
+        const sRemaining = aHitDice[2];
+        formula = sHitDice + "d8" + sRemaining;
+        // console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
+    }
+
+    // console.log("_postNPCTokenCreate:createToken:formula", { formula });
+
+    if (!hpStatic) {
+        const roll = new Roll(formula).roll({ async: false });
+        hp = roll.total;
+    }
+    // at least 1 hp
+    hp = Math.max(hp, 1);
+
+    // console.log("_postNPCTokenCreate:createToken:hp", { hp });
+
+    const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
+    let newName = ""
+    if (npcNumberedNames) {
+        // set NPC name # with random value so they can be called out
+        const MaxRandom = 25;
+        const npcTokens = token.collection.filter(function (mapObject) { return mapObject.actor.type === 'npc' });
+        let randomRange = MaxRandom + npcTokens.length;
+        let loops = 0;
+
+        do {
+            loops += 1;
+            const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
+            const sName = `${token.name} #${nNumber}`;
+            const matchedNPCs = npcTokens.filter(function (npcToken) { return npcToken.name.toLowerCase() === sName.toLowerCase() });
+            if (matchedNPCs.length < 1) {
+                newName = sName;
+            }
+            if (loops > 100) {
+                newName = `${token.name} #XXX`;
+            }
+        } while (newName == "");
+    } else {
+        newName = token.name;
+    }
+
+    // if we have a list of damage entries and nothing in actions, create some
+    const damageList = token.actor.data.data.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
+    if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && damageList.length) {
+        actionManager.createActionForNPCToken(token, damageList);
+    }
+
+    const updates = {
+        "data.attributes.hp.value": hp,
+        "data.attributes.hp.max": hp,
+        "data.attributes.hp.min": 0,
+        "name": newName
+    };
+    token.actor.update(updates);
+    token.update({ "name": newName });
+
+    console.log("_postNPCTokenCreate:createToken:END 1");
+}

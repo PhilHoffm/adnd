@@ -1,0 +1,172 @@
+/**
+ * 
+ * Handlebars helpers
+ * 
+ */
+export default function () {
+    /**
+     * Example use if handlebars #if
+     * 
+     * {{#if (or (eq data.type "potion") (eq data.type "decoction"))}} 
+     * 
+     */
+
+
+
+    // If you need to add Handlebars helpers, here are a few useful examples:
+    Handlebars.registerHelper('or', (a, b) => {
+        return a || b;
+    }
+    );
+
+    Handlebars.registerHelper('getDmgIcon', (dmgType) => {
+        let idx = Object.keys(CONFIG.OSRIC.dmgTypeIcons).find(k => (k === dmgType));
+        return CONFIG.OSRIC.dmgTypeIcons[idx];
+    }
+    );
+
+    Handlebars.registerHelper('concat', function () {
+        var outStr = '';
+        for (var arg in arguments) {
+            if (typeof arguments[arg] != 'object') {
+                outStr += arguments[arg];
+            }
+        }
+        return outStr;
+    });
+
+    Handlebars.registerHelper('toLowerCase', function (str) {
+        return str.toLowerCase();
+    });
+
+    // this would be useful if it didnt resolve the entire thing
+    // instead of 5d6 we get ... 21, 19/etc.
+    Handlebars.registerHelper('resolveFormula', function (v1, v2, options) {
+        if (v1 && v2) {
+            let rolled;
+            try {
+                rolled = new Roll(String(v1), v2.data.data).roll({ async: false });
+            } catch (err) {
+                return `handlebar helper, resolveFormula: formula error ${err}`
+            }
+            return rolled.formula;
+        }
+        return v1;
+    });
+
+    Handlebars.registerHelper('checklength', function (v1, v2, options) {
+        'use strict';
+
+        if (typeof v1 === 'object') {
+            const vTest = Object.values(v1);
+            if (vTest.length > v2) {
+                return options.fn(this);
+            }
+        } else {
+            if (v1.length > v2) {
+                return options.fn(this);
+            }
+
+        }
+
+        return options.inverse(this);
+    });
+
+    /**
+     * Does the object contain any of these items.
+     */
+    Handlebars.registerHelper('includes', function (data, content, options) {
+        let contents = undefined
+
+        if (content.match("(\|\|)")) {
+            contents = content.split("\|\|");
+        } else {
+            contents = [content];
+        }
+        for (let word of contents) {
+            if (data === word) {
+                // console.log("includes", "FOUND IN CONTENTS", contents);
+                return options.fn(this);
+            }
+        }
+        // console.log("includes", "NOT FOUND IN CONTENTS", contents);
+        return options.inverse(this);
+    });
+
+    Handlebars.registerHelper('sum', function () {
+        return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
+    });
+
+    Handlebars.registerHelper('localizekey', function (data, content, options) {
+        console.log("localizekey", { data, content, options });
+        const result = data[content] || "";
+        return (game.i18n.localize(result));
+    });
+
+    Handlebars.registerHelper('for', function (from, to, incr, block) {
+        var accum = '';
+        for (var i = from; i < to; i += incr) {
+            block.data.forindex = i;
+            accum += block.fn(i);
+        }
+        return accum;
+    });
+
+    // Handlebars.registerHelper('length', function (aList) {
+    //     return (aList.length || 0);
+    // });
+
+    /**
+     * Does the object contains ALL of these list of objects
+     * 
+     */
+    Handlebars.registerHelper('contains', function (data, content, options) {
+        let bFound = false;
+        let contents = undefined
+
+        if (content.match("(\&\&)")) {
+            contents = content.split("\&\&");
+        } else {
+            contents = [content];
+        }
+        for (let word of contents) {
+            if (data === word) {
+                bFound = true;
+            } else {
+                // missing a word, end and false
+                bFound = false;
+                break;
+            }
+        }
+
+        if (bFound) {
+            // console.log("includes", "FOUND ALL CONTENTS", contents);
+            return options.fn(this);
+        } else {
+            // console.log("includes", "NOT FOUND IN CONTENTS", contents);
+            return options.inverse(this);
+        }
+    });
+
+    /**
+     * Capitalize the first letter handlebars helper
+     */
+    Handlebars.registerHelper('capfirst', function (str) {
+        if (typeof str !== "string") return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    });
+
+    /**
+     * Concat handlebars helper
+     * 
+     * {{#each data.abilities as |ability key|}}
+     * <label>{{localize (concat "systemName.abilities." key)}}</label>
+     * {{/each}}
+     * 
+     */
+    Handlebars.registerHelper('concat', function () {
+        var arg = Array.prototype.slice.call(arguments, 0);
+        arg.pop();
+        return arg.join('');
+    });
+}

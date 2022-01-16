@@ -1,0 +1,203 @@
+/**
+ * 
+ * Hooks
+ * 
+ */
+
+import { OSRICItem } from "./item/item.js";
+import * as chatManager from "./chat.js";
+import * as utilitiesManager from "./utilities.js";
+import * as macrosManager from "./macros.js";
+
+export default function () {
+    /**
+     * Hook to set default values for new actors
+     */
+
+    // //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
+    // Hooks.on("preCreateActor", (document, createData, options, userId) => {
+    //   console.log("osric.js preCreateActor createData", { document, createData, options, userId });
+    // if (createData.type === "character") {
+    //   console.log("osric.js", "createActor", "createData:PC");
+    //   mergeObject(createData,
+    //     {
+    //       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+    //       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+    //       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+    //       "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+    //       "token.name": createData.name                             // Set token name to actor name
+    //     });
+    //   // Default characters to HasVision = true and Link Data = true
+    //   createData.token.vision = true;
+    //   createData.token.actorLink = true;
+    // } else if (createData.type === "npc") {
+    //   // NPC settings
+    //   console.log("osric.js", "createActor", "createData:NPC");
+    //   mergeObject(createData,
+    //     {
+    //       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+    //       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+    //       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+    //       "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+    //       "token.name": createData.name                                   // Set token name to actor name
+    //     }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+    // }
+
+    //   document.data.update(createData);
+    // });
+
+    /**
+     * Hook to set defaults for new items
+     * 
+     */
+    Hooks.on("preCreateItem", (createData, options, userId) => {
+        console.log("osric.js", "preCreateItem", { createData, options, userId });
+        // switch (createData.type) {
+        //   case 'weapon':
+        //     createData.img = OSRIC.icons.general.combat.melee;
+        //     break;
+        //   case 'spell':
+        //     createData.img = OSRIC.icons.general.combat.cast;
+        //     break;
+
+        //   default:
+        //     break;
+        // }
+
+    });
+
+    /**
+     * This is for ActiveEffect mode CUSTOM, not used yet
+     */
+    Hooks.on("applyActiveEffect", (actor, effectData) => {
+        console.log("osric.js applyActiveEffect", { actor, effectData });
+    });
+
+    Hooks.on("preCreateToken", async function (token, tokenData, options) {
+        console.log("Hooks:preCreateToken", { token, tokenData, options });
+
+        console.log("Hooks:preCreateToken END");
+    });
+    /**
+     * Hook to run when a token is created
+     */
+    Hooks.on("createToken", async function (token, options, id) {
+
+        console.log("Hooks:createToken", { token, options, id });
+
+        if (token.actor.type === 'npc') {
+            utilitiesManager.postNPCTokenCreate(token);
+        }
+
+        console.log("Hooks:createToken END", { token });
+    });
+
+    /**
+     * hooks to add listeners for chat
+     */
+    Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
+    Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
+
+    // intercept messages and show/hide buttons based on owner/isGM
+    Hooks.on("renderChatMessage", (app, html, data) => {
+
+        chatManager.setVisibilityChatActionButtons(app, html, data);
+
+    });
+
+    /**
+     * 
+     * Hook to capture socket requests to run action as GM
+     * 
+     */
+    Hooks.on("ready", async () => {
+
+        game.socket.on('system.osric', (data) => {
+            console.log("osric.js", "game.socket.on", { data });
+            utilitiesManager.processGMCommand(data);
+        });
+
+        // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
+        Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
+
+    });
+
+    /**
+     *  Hover over token hook
+     */
+    // Hooks.on("hoverToken", async function(tokenData,onControl) {
+    //   // console.log("Hooks:hoverToken",{tokenData, onControl});
+    //   // token.actor.data.data.attributes.hp.value = 15;
+    //   // token.actor.data.data.attributes.hp.max = 15;
+
+    //   console.log("hoverToken:token",{tokenData});
+    // })
+
+    // /**
+    //  * Hook for macros on items
+    //  */
+    // Hooks.once("ready", async function () {
+    //   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
+    //   Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
+    // });
+
+    /**
+     * Hook to reset any saveCache flags on new turn (clear them)
+     * 
+     */
+    Hooks.on("preUpdateCombat", (combat, data) => {
+        // console.log("osric.js", "Hook: preUpdateCombat", { combat, data });
+        combat.combatants.forEach(entry => {
+            const token = canvas.tokens.get(entry.tokenId);
+            // console.log("osric.js", "Hook: preUpdateCombat", { token });
+            token?.document.unsetFlag("osric", "saveCache");
+        });
+    });
+
+    /**
+     * 
+     * If needed you can manipulate data in updatedData before it's
+     * sent to .update() and not trigger an additional derivedData() event
+     * 
+     */
+    Hooks.on("preUpdateActor", (actor, updatedData) => {
+        console.log("osric.js", "Hook: preUpdateActor", { actor, updatedData });
+        // if (updatedData.data.spellInfo) {
+        //   console.log("osric.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+        //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
+        //   updatedData.data.spellInfo = slotBundle;
+        // }
+
+        console.log("osric.js", "Hook: preUpdateActor __END");
+    });
+
+    Hooks.on("updateActiveEffect", (actor, updatedData) => {
+        // console.log("osric.js", "Hook: updateActiveEffect", { actor, updatedData });
+
+        // const slotBundle = actor.buildSpellInfoBundle(actor.data);
+        // actor.update({ "data.spellInfo": slotBundle });
+
+        // console.log("osric.js", "Hook: updateActiveEffect __END");
+    });
+
+    /**
+     * Hook to capture the drop item on actor sheet
+     * 
+     */
+    Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
+        console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
+        // {type: "Item", id: "38zdyoSjh5XAGnzA"}
+
+        // const sourceItemId = item.id;
+        // const sourceItem = game.items.get(sourceItemId);
+        // console.log("osric.js", "Hook: dropActorSheetData sourceItem", sourceItem);
+        // // Class item initiatites a level up to 1 process
+        // if (sourceItem.type === 'class') {
+        //   if (actor.sheet) {
+        //     // const sourceClassItem = actor.items.get(newItem.id);
+        //     actor.sheet._updateForLevelChange(sourceItem, true, true);
+        //   }
+        // }
+
+    });
+}

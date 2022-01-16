@@ -121,7 +121,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                                     const effectProperties = remaining.split(",").map(function (entry) {
                                         return entry.trim().toLowerCase();
                                     });
-                                    console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
+                                    // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
                                     for (const actionProperty of actionProperties) {
                                         if (effectProperties.includes(actionProperty.toLowerCase())) {
                                             nModifier += parseInt(amount);
