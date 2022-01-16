@@ -333,7 +333,8 @@ async function packageBuild() {
 
     // Initialize the zip file
     const zipName = `${manifest.file.name}-v${manifest.file.version}.zip`;
-    const zipFile = fs.createWriteStream(path.join("package", zipName));
+    // const zipFile = fs.createWriteStream(path.join("package", zipName));
+    const zipFile = fs.createWriteStream(zipName);
     const zip = archiver("zip", { zlib: { level: 9 } });
 
     zipFile.on("close", () => {
