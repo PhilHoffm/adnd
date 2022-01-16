@@ -8,6 +8,7 @@ import { OSRICItem } from "./item/item.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
+import * as combatManager from "./combat.js";
 
 export default function () {
     /**
@@ -83,13 +84,13 @@ export default function () {
      */
     Hooks.on("createToken", async function (token, options, id) {
 
-        console.log("Hooks:createToken", { token, options, id });
+        // console.log("Hooks:createToken", { token, options, id });
 
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
         }
 
-        console.log("Hooks:createToken END", { token });
+        // console.log("Hooks:createToken END", { token });
     });
 
     /**
@@ -142,18 +143,39 @@ export default function () {
     // });
 
     /**
-     * Hook to reset any saveCache flags on new turn (clear them)
+     * Hook to manage start of new combat turn
      * 
      */
     Hooks.on("preUpdateCombat", (combat, data) => {
-        // console.log("osric.js", "Hook: preUpdateCombat", { combat, data });
-        combat.combatants.forEach(entry => {
-            const token = canvas.tokens.get(entry.tokenId);
-            // console.log("osric.js", "Hook: preUpdateCombat", { token });
-            token?.document.unsetFlag("osric", "saveCache");
-        });
+        // console.log("osric.js Hook: preUpdateCombat 1 ", { combat, data });
+        // combat.combatants.forEach(entry => {
+        //     // clear saveCache
+        //     console.log("osric.js Hook: preUpdateCombat 2 entry.actor.token", entry.actor.token);
+        //     entry.actor.token.unsetFlag("osric", "saveCache");
+        //     //
+        //     combatManager.processRegen(entry.actor.token);
+        // });
+        console.log("osric.js Hook: preUpdateCombat 3 END");
     });
 
+    Hooks.on("updateCombat", (combat, data, options) => {
+        console.log("osric.js Hook: updateCombat START ", { combat, data, options });
+
+        if (data.round > 0) {
+            console.log("osric.js Hook: updateCombat ROUND");
+            combat.combatants.forEach(entry => {
+                // clear saveCache
+                console.log("osric.js Hook: updateCombat 2 entry", entry);
+                combatManager.processStartRound(entry);
+            });
+        } else if (data.turn > 0) {
+            // track turn stuff
+            console.log("osric.js Hook: updateCombat TURN");
+        } else {
+            console.log("osric.js Hook: updateCombat ?????");
+        }
+        console.log("osric.js Hook: updateCombat 4 END");
+    });
     /**
      * 
      * If needed you can manipulate data in updatedData before it's
@@ -161,7 +183,7 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateActor", (actor, updatedData) => {
-        console.log("osric.js", "Hook: preUpdateActor", { actor, updatedData });
+        console.log("osric.js Hook: preUpdateActor", { actor, updatedData });
         // if (updatedData.data.spellInfo) {
         //   console.log("osric.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
         //   const slotBundle = actor.buildSpellInfoBundle(updatedData);

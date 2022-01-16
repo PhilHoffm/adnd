@@ -124,6 +124,28 @@ async function runGMCommand(data) {
 
 /**
  * 
+ * Adjust actor heath accounting for min/max
+ * 
+ * @param {*} actor 
+ * @param {*} adjustment  12 or -12
+ */
+export function adjustActorHealth(actor, adjustment) {
+    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
+
+    const nCurrent = parseInt(actor.data.data.attributes.hp.value);
+    const nMax = parseInt(actor.data.data.attributes.hp.max);
+    const nMin = parseInt(actor.data.data.attributes.hp.min);
+
+    let nNew = nCurrent + parseInt(adjustment);
+    // console.log("utilitis.js adjustActorHealth ", { nNew });
+    if (nNew > nMax) nNew = nMax;
+    if (nNew < nMin) nNew = nMin;
+    // console.log("utilitis.js adjustActorHealth ", { nCurrent, nMax, nMin, nNew });
+    // console.log("utilitis.js adjustActorHealth diff:", nNew - nCurrent);
+    setActorHealth(actor, nNew);
+}
+/**
+ * 
  * Set new health value on token.
  * 
  * @param {*} targetActor  targetActor's health to adjust
@@ -142,7 +164,7 @@ export async function setActorHealth(targetActor, value) {
  * @param {*} actorData 
  */
 async function setHealthStatusMarkers(targetActor) {
-    console.log("utilities.js setDefeatedStatus", { actorData });
+    console.log("utilities.js setDefeatedStatus", { targetActor });
     const myTokenId = targetActor.token.id;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
 
