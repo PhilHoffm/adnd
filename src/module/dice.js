@@ -95,10 +95,53 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
 
+            /**
+             * 
+             * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
+             * 
+             */
+            let sEffectMods = "";
+            const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+            for (const effect of targetActor.data.effects) {
+                // console.log("dice.js processSave save effect mods ", effect)
+                if (!effect.data.disabled) {
+                    let nModifier = 0;
+                    for (const change of effect.data.changes) {
+                        // console.log("dice.js processSave save effect mods ", change)
+                        if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+                            const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
+                            // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
+                            if (!remaining) { // this is a simple single value, no properties
+                                nModifier += parseInt(amount);
+                            } else if (amount && remaining) { // has amount and property(s)
+                                if (action.properties.length) {
+                                    const actionProperties = action.properties.split(",").map(function (entry) {
+                                        return entry.trim().toLowerCase();
+                                    });
+                                    const effectProperties = remaining.split(",").map(function (entry) {
+                                        return entry.trim().toLowerCase();
+                                    });
+                                    console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
+                                    for (const actionProperty of actionProperties) {
+                                        if (effectProperties.includes(actionProperty.toLowerCase())) {
+                                            nModifier += parseInt(amount);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (nModifier) {
+                        sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
+                    }
+                }
+            }
+            if (sEffectMods.length) sFormula += `+${sEffectMods}`;
+            // ------- end effect save modifers 
+
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data.data,
-                    `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
-                    sFormula, nTarget, true));
+                resolve(osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
             });
 
             // let roll = await osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true);
@@ -147,7 +190,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
  */
 export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
     console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
-    let sFormula = `d20 + ${sourceAction.saveCheck.formula}`;
+    let sFormula = `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``);
 
     processSave(sourceActor, sourceItem, sourceAction, sFormula);
 }
@@ -416,7 +459,7 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
                 rollDamage(sourceActor, sourceItem, sourceAction, false, (sourceAction.type === 'damage'), target)
             }
             else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.saveCheck.type !== 'none') {
-                processSave(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.saveCheck.formula}`);
+                processSave(sourceActor, sourceItem, sourceAction, `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``));
             } else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.abilityCheck.type !== 'none') {
                 processAbilityCheck(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.abilityCheck.formula}`);
             }
