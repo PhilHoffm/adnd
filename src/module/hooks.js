@@ -9,7 +9,6 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as combatManager from "./combat.js";
-import * as debug from "./debug.js"
 
 export default function () {
     /**

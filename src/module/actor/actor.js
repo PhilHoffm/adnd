@@ -1,8 +1,6 @@
 import { OSRIC } from '../config.js';
-import * as effectManager from "../effects.js";
 import * as action from "../apps/action.js";
-import * as diceManager from "../dice.js";
-import * as debug from "./debug.js"
+
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}

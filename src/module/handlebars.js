@@ -3,7 +3,6 @@
  * Handlebars helpers
  * 
  */
-import * as debug from "./debug.js"
 export default function () {
     /**
      * Example use if handlebars #if

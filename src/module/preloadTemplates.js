@@ -1,4 +1,3 @@
-import * as debug from "./debug.js"
 export const preloadHandlebarsTemplates = async function () {
     const templatePaths = [
         //Character Sheets
@@ -10,7 +9,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/character-general-block.hbs",
         "systems/osric/templates/parts/actor/tabs/main-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/actions-tab.hbs",
-        "systems/osric/templates/parts/actor/tabs/skills-tab.hbs",
         "systems/osric/templates/parts/actor/character-notes.hbs",
         "systems/osric/templates/parts/actor/description.hbs",
         "systems/osric/templates/parts/actor/abilityScore-block.hbs",
@@ -30,7 +28,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/npc-nav-alt.hbs",
         "systems/osric/templates/parts/actor/npc-nav-items.hbs",
         "systems/osric/templates/parts/actor/npc-stat-block.hbs",
-        "systems/osric/templates/parts/actor/npc-general-block.hbs",
         // Items sheets
         "systems/osric/templates/parts/item-attributes-block.hbs",
         "systems/osric/templates/parts/active-effects.hbs",

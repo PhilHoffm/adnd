@@ -1,5 +1,4 @@
 
-import * as debug from "./debug.js"
 /**
  * A form designed for creating and editing an Active Effect on an Actor or Item entity.
  * @implements {FormApplication}
