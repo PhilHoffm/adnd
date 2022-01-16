@@ -5,9 +5,15 @@
   "version": "1.0.18",
   "minimumCoreVersion": "0.8.9",
   "compatibleCoreVersion": "9",
-  "templateVersion": 2,
+  "templateVersion": 3,
   "socket": true,
-  "author": "Mike Wilson aka Celestian",
+  "authors" : [
+    {
+      "name": "Celestian",
+      "email": "adnd.mike@gmail.com",
+      "discord": "Celestian #0854",
+    }
+  ],  
   "esmodules": ["module/osric.js"],
   "styles": ["osric.css"],
   "scripts": [],
