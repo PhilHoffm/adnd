@@ -537,7 +537,7 @@ export class OSRICActor extends Actor {
     console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
-    data.skills = data.items.filter(function (item) { return item.type === 'skill' });
+    data.skills = data.items.filter(function (item) { return (item.type === 'skill' || item.type === 'ability') });
     data.spells = data.items.filter(function (item) { return item.type === 'spell' });
     data.armors = data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
@@ -547,8 +547,10 @@ export class OSRICActor extends Actor {
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
 
-    // data.gear = data.items.filter(function (item) { return item.type === 'item' });
-    data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
+    data.gear = data.items.filter(function (item) { return item.type === 'item' });
+    console.log("actor gear", data.gear)
+    console.log("actor items", data.items)
+    // data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
     data.race = data.items.filter(function (item) { return item.type === 'race' });

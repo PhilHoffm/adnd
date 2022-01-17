@@ -1,10 +1,14 @@
-.character-label {
-  font-weight: bold;
-  text-transform: uppercase;
-}
+.character {
 
-.sheet.actor.character {
-  min-width: 550px;
-  min-height: 610px;
+  .character-label {
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  .sheet.actor.character {
+    min-width: 550px;
+    min-height: 610px;
+  }
+  
+  
 }
-

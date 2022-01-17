@@ -4,7 +4,7 @@
             <caption>{{ localize "OSRIC.abilities" }}</caption>
             {{#each data.abilities as |ability key|}}
             <tr>
-                <td style="border: inset 0.5px black;padding: 0px;margin: 0px;">
+                <td style="border: inset 0.5px black;padding: 0px;margin: 0px;font-size:0.85em">
                     <div class="resource-label-ability">
                         <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
                             data-label="{{ability.labelExtended}}">{{ability.label}}</label>
@@ -20,18 +20,18 @@
                     </div>
                 </td>
                 
-                <td style="font-size:0.98em;padding: 0px;">
+                <td style="font-size:0.95em;padding: 0px;">
                     <table style="border-bottom: 1px solid black;padding: 0px;margin: 0px;">
-                        <tr>
+                        <tr >
                             {{#each ability.fields as | field fkey|}}
-                                <th>
+                                <th style="padding: 4px; border-width: 1px; ">
                                     <label data-value={{field.value}}>{{localize field.label}}</label>
                                 </th>
                             {{/each}}
                         </tr>
                         <tr>
                             {{#each ability.fields as | field fkey|}}
-                                <td style="font-size:1.3em;text-align: center;">
+                                <td style="font-size:1.2em;text-align: center;padding: 4px; ">
                                     <label data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
                                 </td>
                             {{/each}}

@@ -592,8 +592,8 @@ export class OSRICActorSheet extends ActorSheet {
       img: event.img
     }
 
-    console.log("actor-sheet.js", "_onDropItemCreate itemData", { itemData });
-    console.log("actor-sheet.js", "_onDropItemCreate this.actor", this.actor);
+    console.log("actor-sheet.js _onDropItemCreate itemData", { itemData });
+    console.log("actor-sheet.js _onDropItemCreate this.actor", this.actor);
 
     if (itemData.type === 'race' && this.actor.data.race.length) {
       ui.notifications.error(`Actor already has a race.`);
@@ -602,12 +602,16 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     if (itemData.data.itemList.length) {
-      console.log("actor-sheet.js", "_onDropItemCreate itemList", itemData.data.itemList);
+      console.log("actor-sheet.js _onDropItemCreate itemList", itemData.data.itemList);
       let subItemsDataBundle = [];
       itemData.data.itemList.forEach(async (subItemId) => {
         const newSubItem = game.items.get(subItemId);
+        console.log("actor-sheet.js _onDropItemCreate newSubItem", newSubItem);
+        const newItem = await newSubItem.clone({}, true, { parent: this.actor });
+        console.log("actor-sheet.js _onDropItemCreate newItem", newItem);
         const newItemData = duplicate(newSubItem.data);
         if (newItemData) {
+          console.log("actor-sheet.js _onDropItemCreate newItemData", newItemData);
           // create dataBundle to create all at once
           delete newItemData["_id"];
           delete newItemData["permission"];
@@ -616,7 +620,7 @@ export class OSRICActorSheet extends ActorSheet {
         }
       });
 
-      console.log("actor-sheet.js", "_onDropItemCreate subItemsDataBundle", { subItemsDataBundle });
+      console.log("actor-sheet.js _onDropItemCreate subItemsDataBundle", { subItemsDataBundle });
 
       // bulk create items attached to this item
       const created = await this.actor.createEmbeddedDocuments("Item", [subItemsDataBundle]);
