@@ -639,10 +639,6 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                         });
                     }
                 }); // end mirror/stone check
-                // if (game.user.isGM) {
-                //     await targetToken.actor.update({ 'effects': effectsBundle });
-                //     if (depletedEffect.length) targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", depletedEffect);
-                // } else {
                 utilitiesManager.runAsGM({
                     operation: 'tokenActorUpdate',
                     user: game.user.id,

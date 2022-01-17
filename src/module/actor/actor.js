@@ -547,10 +547,8 @@ export class OSRICActor extends Actor {
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
 
-    data.gear = data.items.filter(function (item) { return item.type === 'item' });
-    console.log("actor gear", data.gear)
-    console.log("actor items", data.items)
-    // data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
+    // data.gear = data.items.filter(function (item) { return item.type === 'item' });
+    data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
     data.race = data.items.filter(function (item) { return item.type === 'race' });
@@ -840,58 +838,54 @@ export class OSRICActor extends Actor {
 
 
   /**
-   * Toggle the defeated status of a token
-   * 
-   * @param {*} c 
-   */
-  // async setDefeatedStatus(bStatus = true) {
-  //   console.log("", "setDefeatedStatus", "game", game)
-  //   try {
-  //     await game.combat.updateCombatant({ _id: this.id, defeated: bStatus });
-  //     const token = canvas.tokens.get(this.tokenId);
-  //     console.log("", "setDefeatedStatus", "TRY1", token)
-  //     console.log("", "setDefeatedStatus", "TRY2", this)
-  //     if (!token) return;
-
-  //     // Push the defeated status to the token
-  //     let status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
-  //     let effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
-  //     await token.toggleEffect(effect, { overlay: true, active: bStatus });
-  //   } catch (error) {
-  //     // do nothing..
-  //     console.log("", "setDefeatedStatus", "failed game", game)
-  //   }
-
-  // }
-
-  // _addEffect() {
-
-  // }
-
-  /**
-   * @override We override to remove sub-items also
-   * 
-   * Delete an owned item by its id. This redirects its arguments to the deleteEmbeddedEntity method.
-   * @see {Entity#deleteEmbeddedEntity}
-   *
-   * @param {string} itemId       The ID of the item to delete
-   * @param {Object} options      Item deletion options
-   * @return {Promise.<Object>}   A Promise resolving to the deleted Owned Item data
-   */
-  async deleteOwnedItem(itemId, options = {}) {
-    // we check to see if the item has sub-items and if so delete them
-    const source = this.items.get(itemId);
-    // console.log("actor.js", "deleteOwnedItem source", { source });
-    if (source && source.data.data.itemList && source.data.data.itemList.length) {
-      console.log("actor.js", "deleteOwnedItem", { source });
-      source.data.data.itemList.forEach((subItemId) => {
-        this.deleteEmbeddedDocuments("Item", [subItemId]);
-      })
+  * 
+  * @override We override to remove sub-items also
+  * 
+  * @param {String} embeddedName The name of the embedded Document type
+  * @param {Array.<string>} ids An array of string ids for each Document to be deleted
+  * @param {{}} contextopt  Additional context which customizes the deletion workflow
+  * @returns 
+  */
+  async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
+    // console.log("actor.js deleteEmbeddedDocuments 1", { embeddedName, ids, contextopt });
+    for (const itemId of ids) {
+      const source = this.items.get(itemId);
+      if (source && source.data.data?.itemList && source.data.data.itemList.length) {
+        this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
+      }
     }
-
-    return this.deleteEmbeddedEntity("Item", [itemId], options);
+    return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
   }
 
-
+  /**
+   * 
+   * Override to create itemList sub-items
+   * 
+   * @param {String} embeddedName The name of the embedded Document type
+   * @param {Array.<object>} data An array of data objects used to create multiple documents
+   * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
+   */
+  async createEmbeddedDocuments(embeddedName, data, contextopt) {
+    // console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
+    for (const source of data) {
+      if (source && source.data?.itemList && source.data.itemList.length) {
+        const itemList = [];
+        for (const subItemId of source.data.itemList) {
+          const newSubItem = game.items.get(subItemId);
+          if (newSubItem) {
+            const newItemData = duplicate(newSubItem.toObject());
+            if (newItemData) {
+              itemList.push(newItemData);
+            }
+          }
+        }
+        if (itemList.length) {
+          const newList = await this.createEmbeddedDocuments("Item", itemList, { keepId: true });
+          // console.log("actor.js createEmbeddedDocuments newList", { newList });
+        }
+      }
+    }
+    super.createEmbeddedDocuments(embeddedName, data, contextopt);
+  }
 }
 

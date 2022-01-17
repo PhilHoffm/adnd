@@ -252,6 +252,7 @@ export class OSRICActorSheet extends ActorSheet {
       name: "Delete",
       icon: '<i class="fas fa-trash"></i>',
       callback: element => {
+        console.log("actor-sheet.js itemContextMenu", element)
         this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
       }
     }
@@ -320,13 +321,6 @@ export class OSRICActorSheet extends ActorSheet {
         const item = this.actor.items.get(li.data("id"));
         item.sheet.render(true);
       });
-
-      // Delete Inventory Item
-      // html.find('.item-delete').click(ev => {
-      //   const li = $(ev.currentTarget).parents(".item");
-      //   this.actor.deleteEmbeddedDocuments("Item",[li.data("itemId")]);
-      //   li.slideUp(200, () => this.render(false));
-      // });
 
       html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
@@ -561,103 +555,98 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  /**
-   * @override
-   * 
-   * We override this so we can look for .itemList records and if they exist then
-   * create those on the actor and then update the new item dropped onto actor's
-   * .itemList with the sub-items.
-   * 
-   * derived data for the item-sheet creates a .items list simiar to actors then
-   * 
-   * Handle dropping of an item reference or item data onto an Actor Sheet
-   * @param {DragEvent} event     The concluding DragEvent which contains drop data
-   * @param {Object} data         The data transfer extracted from the event
-   * @return {Promise<Object>}    A data object which describes the result of the drop
-   * @private
-   */
-  async _onDropItemCreate(event, data) {
+  // /**
+  //  * @override
+  //  * 
+  //  * We override this so we can look for .itemList records and if they exist then
+  //  * create those on the actor and then update the new item dropped onto actor's
+  //  * .itemList with the sub-items.
+  //  * 
+  //  * derived data for the item-sheet creates a .items list simiar to actors then
+  //  * 
+  //  * Handle dropping of an item reference or item data onto an Actor Sheet
+  //  * @param {DragEvent} event     The concluding DragEvent which contains drop data
+  //  * @param {Object} data         The data transfer extracted from the event
+  //  * @return {Promise<Object>}    A data object which describes the result of the drop
+  //  * @private
+  //  */
+  // async _onDropItemCreate(event, data) {
 
-    console.log("actor-sheet.js", "_onDropItemCreate", { event, data });
+  //   console.log("actor-sheet.js", "_onDropItemCreate", { event, data });
 
-    // let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
+  //   // let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
 
-    if (!this.actor.isOwner) return false;
+  //   if (!this.actor.isOwner) return false;
 
-    // const itemData = duplicate(event.data);
-    const itemData = {
-      data: duplicate(event.data),
-      type: event.type,
-      name: event.name,
-      img: event.img
-    }
+  //   // const itemData = duplicate(event.data);
+  //   const itemData = {
+  //     data: duplicate(event.data),
+  //     type: event.type,
+  //     name: event.name,
+  //     img: event.img
+  //   }
 
-    console.log("actor-sheet.js _onDropItemCreate itemData", { itemData });
-    console.log("actor-sheet.js _onDropItemCreate this.actor", this.actor);
+  //   console.log("actor-sheet.js _onDropItemCreate itemData", { itemData });
+  //   console.log("actor-sheet.js _onDropItemCreate this.actor", this.actor);
 
-    if (itemData.type === 'race' && this.actor.data.race.length) {
-      ui.notifications.error(`Actor already has a race.`);
-      return null;
-    }
+  //   if (itemData.type === 'race' && this.actor.data.race.length) {
+  //     ui.notifications.error(`Actor already has a race.`);
+  //     return null;
+  //   }
 
 
-    if (itemData.data.itemList.length) {
-      console.log("actor-sheet.js _onDropItemCreate itemList", itemData.data.itemList);
-      let subItemsDataBundle = [];
-      itemData.data.itemList.forEach(async (subItemId) => {
-        const newSubItem = game.items.get(subItemId);
-        console.log("actor-sheet.js _onDropItemCreate newSubItem", newSubItem);
-        const newItem = await newSubItem.clone({}, true, { parent: this.actor });
-        console.log("actor-sheet.js _onDropItemCreate newItem", newItem);
-        const newItemData = duplicate(newSubItem.data);
-        if (newItemData) {
-          console.log("actor-sheet.js _onDropItemCreate newItemData", newItemData);
-          // create dataBundle to create all at once
-          delete newItemData["_id"];
-          delete newItemData["permission"];
-          delete newItemData["folder"];
-          subItemsDataBundle.push(newItemData);
-        }
-      });
+  //   if (itemData.data.itemList.length) {
+  //     console.log("actor-sheet.js _onDropItemCreate itemList", itemData.data.itemList);
+  //     let subItemsDataBundle = [];
+  //     for (const subItemId of itemData.data.itemList) {
+  //       const newSubItem = game.items.get(subItemId);
+  //       console.log("actor-sheet.js _onDropItemCreate newSubItem", newSubItem);
+  //       const newItemData = duplicate(newSubItem.toObject());
+  //       if (newItemData) {
+  //         // create dataBundle to create all at once
+  //         delete newItemData["_id"];
+  //         delete newItemData["permission"];
+  //         delete newItemData["folder"];
+  //         subItemsDataBundle.push(newItemData);
+  //       }
+  //     }
 
-      console.log("actor-sheet.js _onDropItemCreate subItemsDataBundle", { subItemsDataBundle });
+  //     // bulk create items attached to this item
+  //     const created = await this.actor.createEmbeddedDocuments("Item", subItemsDataBundle);
+  //     const itemListBundle = [];
 
-      // bulk create items attached to this item
-      const created = await this.actor.createEmbeddedDocuments("Item", [subItemsDataBundle]);
-      const itemListBundle = [];
+  //     // console.log("actor-sheet.js", "_onDropItemCreate created", { created });
+  //     // console.log("actor-sheet.js", "_onDropItemCreate created type", typeof created);
+  //     // console.log("actor-sheet.js", "_onDropItemCreate created.length", created.length);
+  //     // console.log("actor-sheet.js", "_onDropItemCreate created.size", created.size);
+  //     // console.log("actor-sheet.js", "_onDropItemCreate created OBJ", Object.values(created));
 
-      // console.log("actor-sheet.js", "_onDropItemCreate created", { created });
-      // console.log("actor-sheet.js", "_onDropItemCreate created type", typeof created);
-      // console.log("actor-sheet.js", "_onDropItemCreate created.length", created.length);
-      // console.log("actor-sheet.js", "_onDropItemCreate created.size", created.size);
-      // console.log("actor-sheet.js", "_onDropItemCreate created OBJ", Object.values(created));
+  //     if (created) {
+  //       // if there is only a single item, it's the object...
+  //       if (!created.length) {
+  //         // console.log("actor-sheet.js", "_onDropItemCreate created created.id", created.id);
+  //         itemListBundle.push(created.id);
+  //       } else {
+  //         created.forEach((subItem) => {
+  //           // console.log("actor-sheet.js", "_onDropItemCreate created subItem", subItem);
+  //           // itemList is list of items that are "subitems" of this item.
+  //           itemListBundle.push(subItem.id);
+  //         });
+  //       }
+  //     }
+  //     itemData.data.itemList = itemListBundle;
+  //     // itemData.data.itemList = created.filter(subItem => { return subItem.id });
+  //   }
 
-      if (created) {
-        // if there is only a single item, it's the object...
-        if (!created.length) {
-          // console.log("actor-sheet.js", "_onDropItemCreate created created.id", created.id);
-          itemListBundle.push(created.id);
-        } else {
-          created.forEach((subItem) => {
-            // console.log("actor-sheet.js", "_onDropItemCreate created subItem", subItem);
-            // itemList is list of items that are "subitems" of this item.
-            itemListBundle.push(subItem.id);
-          });
-        }
-      }
-      itemData.data.itemList = itemListBundle;
-      // itemData.data.itemList = created.filter(subItem => { return subItem.id });
-    }
+  //   // Handle item sorting within the same Actor
+  //   //TODO data.actorId is not populated, fix!
+  //   // const actor = this.actor;
+  //   // let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
+  //   // if (sameActor) return this._onSortItem(event, itemData);
 
-    // Handle item sorting within the same Actor
-    //TODO data.actorId is not populated, fix!
-    // const actor = this.actor;
-    // let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
-    // if (sameActor) return this._onSortItem(event, itemData);
-
-    // Create the owned item
-    return super._onDropItemCreate(itemData);
-  }
+  //   // Create the owned item
+  //   return super._onDropItemCreate(itemData);
+  // }
 
 
   /**
@@ -732,7 +721,8 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
-    // console.log("actor-sheet.js", "_onItemDelete", { li });
+    console.log("actor-sheet.js _onItemDelete", { li });
+    console.log("actor-sheet.js _onItemDelete li.data(id)", li.data("id"));
     this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     li.slideUp(200, () => this.render(false));
   }
