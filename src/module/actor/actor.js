@@ -183,25 +183,25 @@ export class OSRICActor extends Actor {
       switch (item.data.data.protection.type) {
         case "armor":
           if (item.data.data.protection.ac < bestArmor) {
-            bestArmor = item.data.data.protection.ac;
-            bestArmorMod = item.data.data.protection.modifier;
+            bestArmor = parseInt(item.data.data.protection.ac);
+            bestArmorMod = parseInt(item.data.data.protection.modifier);
           }
           break;
 
         case "shield":
-          shieldArmor += item.data.data.protection.ac + item.data.data.protection.modifier;
+          shieldArmor += parseInt(item.data.data.protection.ac) + parseInt(item.data.data.protection.modifier);
           break;
 
         case "ring":
-          ringArmor += item.data.data.protection.modifier;
+          ringArmor += parseInt(item.data.data.protection.modifier);
           break;
 
         case "cloak":
-          cloakArmor += item.data.data.protection.modifier;
+          cloakArmor += parseInt(item.data.data.protection.modifier);
           break;
 
         default:
-          otherArmor += item.data.data.protection.modifier;
+          otherArmor += parseInt(item.data.data.protection.modifier);
           break;
       }
 
@@ -223,7 +223,7 @@ export class OSRICActor extends Actor {
     actorData.armorClass.ring = -(ringArmor);
     actorData.armorClass.cloak = -(cloakArmor);
     actorData.armorClass.other = -(otherArmor);
-    actorData.armorClass.dex = actorData.data.abilities.dex.defensive;
+    actorData.armorClass.dex = parseInt(actorData.data.abilities.dex.defensive);
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
     // so things like shield +1 with AC: 1 make sense to people
     actorData.armorClass.modEffects = -(parseInt(actorData.data.mods?.ac?.value || 0));
@@ -537,6 +537,8 @@ export class OSRICActor extends Actor {
     console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
     data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
+
+    data.potions = data.items.filter(function (item) { return item.type === 'potion' });
 
     data.skills = data.items.filter(function (item) { return (item.type === 'skill' || item.type === 'ability') });
 
@@ -876,8 +878,11 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    // console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
+    console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
     for (const source of data) {
+      // set quantity to 1 if it's set to 0
+      if (!source.data.quantity) source.data.quantity = 1;
+      // check for sub-items and add them
       if (source && source.data?.itemList && source.data.itemList.length) {
         const itemList = [];
         for (const subItemId of source.data.itemList) {

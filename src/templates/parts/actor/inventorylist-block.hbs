@@ -52,6 +52,33 @@
                             <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                             <div class="item-name flexrow"><h4>{{item.name}}</h4></div>
                         {{/if}}
+                        {{#if (eq category 'armor') }}
+                            {{#includes item.data.data.protection.type 'armor||warding'}}
+                                <div class="item-ac">
+                                    {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
+                                    {{#if item.data.data.protection.modifier}}
+                                        +{{~item.data.data.protection.modifier~}}
+                                    {{/if}}
+                                </div>
+                            {{/includes}}
+                            {{#if (eq item.data.data.protection.type 'shield')}}
+                                {{#if item.data.data.protection.ac}}
+                                    <div class="item-shield">
+                                        {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
+                                        {{#if item.data.data.protection.modifier}}
+                                            +{{~item.data.data.protection.modifier~}}
+                                        {{/if}}
+                                    </div>
+                                {{/if}}
+                            {{/if}}
+                            {{#includes item.data.data.protection.type 'ring||cloak||other'}}
+                                {{#if item.data.data.protection.modifier}}
+                                    <div class="item-ac">
+                                        {{~localize "OSRIC.mod"}} +{{item.data.data.protection.modifier~}}
+                                    </div>
+                                {{/if}}
+                            {{/includes}}
+                        {{/if}}
                         <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
                         <div class="short-field">{{#if item.data.data.weight}}{{item.data.data.weight}}{{/if}}</div>
                         <div class="item-controls">

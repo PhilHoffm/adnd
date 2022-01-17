@@ -555,100 +555,6 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  // /**
-  //  * @override
-  //  * 
-  //  * We override this so we can look for .itemList records and if they exist then
-  //  * create those on the actor and then update the new item dropped onto actor's
-  //  * .itemList with the sub-items.
-  //  * 
-  //  * derived data for the item-sheet creates a .items list simiar to actors then
-  //  * 
-  //  * Handle dropping of an item reference or item data onto an Actor Sheet
-  //  * @param {DragEvent} event     The concluding DragEvent which contains drop data
-  //  * @param {Object} data         The data transfer extracted from the event
-  //  * @return {Promise<Object>}    A data object which describes the result of the drop
-  //  * @private
-  //  */
-  // async _onDropItemCreate(event, data) {
-
-  //   console.log("actor-sheet.js", "_onDropItemCreate", { event, data });
-
-  //   // let dragData = JSON.parse(event.dataTransfer.getData("text/plain"));
-
-  //   if (!this.actor.isOwner) return false;
-
-  //   // const itemData = duplicate(event.data);
-  //   const itemData = {
-  //     data: duplicate(event.data),
-  //     type: event.type,
-  //     name: event.name,
-  //     img: event.img
-  //   }
-
-  //   console.log("actor-sheet.js _onDropItemCreate itemData", { itemData });
-  //   console.log("actor-sheet.js _onDropItemCreate this.actor", this.actor);
-
-  //   if (itemData.type === 'race' && this.actor.data.race.length) {
-  //     ui.notifications.error(`Actor already has a race.`);
-  //     return null;
-  //   }
-
-
-  //   if (itemData.data.itemList.length) {
-  //     console.log("actor-sheet.js _onDropItemCreate itemList", itemData.data.itemList);
-  //     let subItemsDataBundle = [];
-  //     for (const subItemId of itemData.data.itemList) {
-  //       const newSubItem = game.items.get(subItemId);
-  //       console.log("actor-sheet.js _onDropItemCreate newSubItem", newSubItem);
-  //       const newItemData = duplicate(newSubItem.toObject());
-  //       if (newItemData) {
-  //         // create dataBundle to create all at once
-  //         delete newItemData["_id"];
-  //         delete newItemData["permission"];
-  //         delete newItemData["folder"];
-  //         subItemsDataBundle.push(newItemData);
-  //       }
-  //     }
-
-  //     // bulk create items attached to this item
-  //     const created = await this.actor.createEmbeddedDocuments("Item", subItemsDataBundle);
-  //     const itemListBundle = [];
-
-  //     // console.log("actor-sheet.js", "_onDropItemCreate created", { created });
-  //     // console.log("actor-sheet.js", "_onDropItemCreate created type", typeof created);
-  //     // console.log("actor-sheet.js", "_onDropItemCreate created.length", created.length);
-  //     // console.log("actor-sheet.js", "_onDropItemCreate created.size", created.size);
-  //     // console.log("actor-sheet.js", "_onDropItemCreate created OBJ", Object.values(created));
-
-  //     if (created) {
-  //       // if there is only a single item, it's the object...
-  //       if (!created.length) {
-  //         // console.log("actor-sheet.js", "_onDropItemCreate created created.id", created.id);
-  //         itemListBundle.push(created.id);
-  //       } else {
-  //         created.forEach((subItem) => {
-  //           // console.log("actor-sheet.js", "_onDropItemCreate created subItem", subItem);
-  //           // itemList is list of items that are "subitems" of this item.
-  //           itemListBundle.push(subItem.id);
-  //         });
-  //       }
-  //     }
-  //     itemData.data.itemList = itemListBundle;
-  //     // itemData.data.itemList = created.filter(subItem => { return subItem.id });
-  //   }
-
-  //   // Handle item sorting within the same Actor
-  //   //TODO data.actorId is not populated, fix!
-  //   // const actor = this.actor;
-  //   // let sameActor = (data.actorId === actor.id) || (actor.isToken && (data.tokenId === actor.token.id));
-  //   // if (sameActor) return this._onSortItem(event, itemData);
-
-  //   // Create the owned item
-  //   return super._onDropItemCreate(itemData);
-  // }
-
-
   /**
    * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
    * @param {Event} event   The originating click event
@@ -656,6 +562,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemCreate(event) {
     event.preventDefault();
+    console.log("actor-sheet.js _onItemCreate event", event);
     const header = event.currentTarget;
     // Get the type of item to create.
     const type = header.dataset.type;
@@ -675,7 +582,9 @@ export class OSRICActorSheet extends ActorSheet {
     };
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
+    if (!itemData.data.quantity) itemData.data.quantity = 1;
 
+    console.log("actor-sheet.js _onItemCreate itemData", itemData);
     // Finally, create the item!
     // if (bNPC) {
     //   return this.actor.createOwnedItem(itemData, {});
