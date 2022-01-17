@@ -30,6 +30,13 @@
   .flex4 { flex: 4; }
   .flex5 { flex: 5; }
   .flex6 { flex: 6; }
+
+  .flex-text-trunc {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
 }
 
 .flexcol {
@@ -48,3 +55,5 @@
   .flex5 { flex: 5; }
   .flex6 { flex: 6; }
 }
+
+

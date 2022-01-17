@@ -14,6 +14,10 @@ export class OSRICItemSheet extends ItemSheet {
   static get defaultOptions() {
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "item"],
+      closeOnSubmit: false,
+      submitOnClose: true,
+      submitOnChange: false,
+      resizable: true,
       width: 500,
       height: 450,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
@@ -407,6 +411,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     switch (actionToPerform) {
       case "create":
+        await this._onSubmit(event);
         let rankBundle = duplicate(getProperty(item, "data.data.ranks") || []);
         rankBundle = Object.values(rankBundle);
 

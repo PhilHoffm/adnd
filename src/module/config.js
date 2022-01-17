@@ -65,6 +65,20 @@ OSRIC.notLargeCreature = [
     'medium'
 ];
 
+OSRIC.inventoryTypes = [
+    "weapon",
+    "armor",
+    "potion",
+    "spell",
+    "item",
+    "container",
+    "class",
+    "race",
+    "kit",
+    "ability",
+    "skill",
+];
+
 OSRIC.abilities = {
     "str": "OSRIC.abilityTypes.str",
     "dex": "OSRIC.abilityTypes.dex",

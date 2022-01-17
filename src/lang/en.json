@@ -94,6 +94,20 @@
             "addrank": "Add rank to class for advancement",
             "removerank": "Remove rank"
         },
+
+        "inventoryTypes" : {
+            "item": "Items",
+            "ability": "Abilities",
+            "armor": "Armor",
+            "container": "Containers",
+            "class": "Class",
+            "kit": "Background",
+            "potion":"Potions",
+            "race": "Race",
+            "spell": "Spells",
+            "skill":"Skills",
+            "weapon": "Weapons"
+        },
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",

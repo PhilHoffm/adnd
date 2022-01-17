@@ -44,7 +44,7 @@
 
                         {{#if (eq action.ability 'none') }}
                         {{else}}
-                            <div class="action-formula">
+                            <div class="action-formula flex-text-trunc">
                                 {{localize (concat "OSRIC.abilityTypes." action.ability) }}
                             </div>
                         {{/if}}
@@ -54,29 +54,29 @@
                         {{/includes}}
 
                         {{#if action.formula}}
-                            <div class="action-formula">{{ resolveFormula action.formula ../../actor }}</div>
+                            <div class="action-formula flex-text-trunc">{{ resolveFormula action.formula ../../actor }}</div>
                         {{/if}}
 
                         {{#if action.speed}}
-                            <div class="action-speed"> Speed:{{action.speed}}</div>
+                            <div class="action-speed flex-text-trunc"> Speed:{{action.speed}}</div>
                         {{/if}}
 
 
                         {{#if (eq action.type 'cast')}}
                             {{#if action.targeting}}
-                                <div class="action-targeting">Targeting:{{action.targeting}}</div>
+                                <div class="action-targeting flex-text-trunc">Targeting:{{action.targeting}}</div>
                             {{/if}}
 
-                            {{#if action.successAction}}
-                                <div class="action-successAction">Success:{{action.successAction}}</div>
+                            {{#if (eq action.successAction 'none')}}
                             {{else}}
+                                <div class="action-successAction flex-text-trunc">Success:{{action.successAction}}</div>
                                 {{!-- <div class="empty-space"></div> --}}
                                 {{!-- <div class="empty-space-cast"></div> --}}
                             {{/if}}
                         {{/if}}
 
                         {{#if (eq action.type 'damage')}}
-                            <div class="action-damagetype">Type:{{action.damagetype}}
+                            <div class="action-damagetype flex-text-trunc">Type:{{action.damagetype}}
                             {{#each action.otherdmg as |otherdmg dmgindex|}}+[{{otherdmg.formula}}/{{otherdmg.type}}]{{/each}}
                             </div>
                         {{/if}}
@@ -86,25 +86,28 @@
 
                         {{!-- Action saveCheck --}}
                         {{#includes action.type 'cast||castmelee||castranged'}}
-                            <div class="action-saveCheck-type">Save:{{action.saveCheck.type}}</div>
-                            {{#if action.saveCheck.formula}}
-                                <div class="action-saveCheck-formula">Formula:{{action.saveCheck.formula}}</div>
+                            {{#if (eq action.saveCheck.type 'none')}}
+                            {{else}}
+                                <div class="action-saveCheck-type flex-text-trunc">Save:{{ localize (concat "OSRIC.saveTypes." action.saveCheck.type) }}</div>
+                                {{#if action.saveCheck.formula}}
+                                    <div class="action-saveCheck-formula flex-text-trunc">Formula:{{action.saveCheck.formula}}</div>
+                                {{/if}}
                             {{/if}}
                         {{/includes}}
 
                         {{!-- Action abilityCheck --}}
                         {{#if (eq action.abilityCheck.type 'none')}}
                         {{else}}
-                            <div class="action-abilityCheck-type">Ability:{{action.abilityCheck.type}}</div>
+                            <div class="action-abilityCheck-type flex-text-trunc">Ability:{{action.abilityCheck.type}}</div>
                         {{/if}}
 
                         {{#if action.abilityCheck.formula}}
-                            <div class="action-abilityCheck-formula">Formula:{{action.abilityCheck.formula}}</div>
+                            <div class="action-abilityCheck-formula flex-text-trunc">Formula:{{action.abilityCheck.formula}}</div>
                         {{/if}}
 
                         {{!-- Action Effects --}}
                         {{#if (eq action.type 'effect')}}
-                            <div class="action-actionEffect-mode">
+                            <div class="action-actionEffect-mode flex-text-trunc">
                                 <label title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}">{{action.effect.changes.0.key}}</label>
                             {{!-- {{#each action.effect.changes as |change i|}}
                                 [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]

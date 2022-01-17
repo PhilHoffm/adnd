@@ -1,5 +1,6 @@
 <form class="{{cssClass}}" autocomplete="off">
-    
+    <div class="item item-sheet">
+
     {{log "class-sheet, actor---->" actor}} 
     {{log "class-sheet, item---->" item}} 
     {{log "class-sheet, data---->" data}} 
@@ -164,16 +165,16 @@
         </li>
         <li class="class-rank-header flexrow">
             <div class="class-level">Level</div>
-            <div class="class-paralyzation">{{localize "OSRIC.saveTypes.paralyzation"}}</div>
-            <div class="class-poison">{{localize "OSRIC.saveTypes.poison"}}</div>
-            <div class="class-death">{{localize "OSRIC.saveTypes.death"}}</div>
-            <div class="class-rod">{{localize "OSRIC.saveTypes.rod"}}</div>
-            <div class="class-staff">{{localize "OSRIC.saveTypes.staff"}}</div>
-            <div class="class-wand">{{localize "OSRIC.saveTypes.wand"}}</div>
-            <div class="class-petrification">{{localize "OSRIC.saveTypes.petrification"}}</div>
-            <div class="class-polymorph">{{localize "OSRIC.saveTypes.polymorph"}}</div>
-            <div class="class-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
-            <div class="class-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
+            <div class="class-paralyzation flex-text-trunc"  >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
+            <div class="class-poison flex-text-trunc" >{{localize "OSRIC.saveTypes.poison"}}</div>
+            <div class="class-death flex-text-trunc" >{{localize "OSRIC.saveTypes.death"}}</div>
+            <div class="class-rod flex-text-trunc" >{{localize "OSRIC.saveTypes.rod"}}</div>
+            <div class="class-staff flex-text-trunc">{{localize "OSRIC.saveTypes.staff"}}</div>
+            <div class="class-wand flex-text-trunc" >{{localize "OSRIC.saveTypes.wand"}}</div>
+            <div class="class-petrification flex-text-trunc" >{{localize "OSRIC.saveTypes.petrification"}}</div>
+            <div class="class-polymorph flex-text-trunc" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
+            <div class="class-breath flex-text-trunc" >{{localize "OSRIC.saveTypes.breath"}}</div>
+            <div class="class-spell flex-text-trunc" >{{localize "OSRIC.saveTypes.spell"}}</div>
         </li>
     </ul>
     <ul class="class-rank-header">
@@ -307,4 +308,5 @@
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </li>
     </ul>
+    </div>
 </form>

@@ -165,7 +165,7 @@ export async function setActorHealth(targetActor, value) {
  */
 async function setHealthStatusMarkers(targetActor) {
     console.log("utilities.js setDefeatedStatus", { targetActor });
-    const myTokenId = targetActor.token.id;
+    const myTokenId = targetActor.token?.id;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
 
     if (thisActorsToken) {
@@ -248,6 +248,8 @@ export async function useActionCharge(actor, action) {
     const max = action.resource.count.max;
     let used = action.resource.count.value;
     const itemId = action.resource.itemId;
+
+    console.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
 
     switch (type) {
         case 'charged':

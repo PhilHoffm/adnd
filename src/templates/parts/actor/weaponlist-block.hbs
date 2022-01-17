@@ -13,12 +13,8 @@
             <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="weapon"><i class="fas fa-plus"></i></a></div>
         </li>
         
-        {{log "weaponList-block, data---->" data}}        
-        {{log "weaponList-block, actor---->" actor}}        
-
         <ol class="item item-list">
         {{#each actor.data.weapons as |item id|}}
-        {{log "weaponList-block, item---->" item}}   
             <li class="item flexrow weapon-card reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                 <div class="item-name flexrow rollable chatCard-roll" data-id="{{item.id}}">
                     <div class="item-image" role="button" title="{{item.name}}" style="width:24px;height:24px;background-size:100%;background-image: url('{{item.img}}')"></div>
