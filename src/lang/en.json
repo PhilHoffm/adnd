@@ -108,6 +108,19 @@
             "skill":"Skills",
             "weapon": "Weapons"
         },
+        "inventoryTypeMaps" : {
+            "weapon": "weapons",
+            "armor": "armors",
+            "potion": "potions",
+            "spell": "spells",
+            "item": "gear",
+            "container": "containers",
+            "class": "classes",
+            "race": "races",
+            "kit": "kits",
+            "ability": "abilities",
+            "skill": "skills"
+        },   
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",

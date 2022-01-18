@@ -48,7 +48,7 @@
             {{/includes}}
         </li>
         {{#if isGM}}
-        {{#includes item.data.type 'class||ability||skill'}}
+        {{#includes item.data.type 'class||ability||skill||spell'}}
         {{else}}
             <li class="item-magic-checks">
                 <div class="item-check-label"><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} />Magic</div>

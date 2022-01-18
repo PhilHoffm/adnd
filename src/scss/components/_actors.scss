@@ -33,4 +33,11 @@
     max-width: 100%;
   }
 
+  .details-header {
+    .resource-save {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;    
+    }
+  }  
  

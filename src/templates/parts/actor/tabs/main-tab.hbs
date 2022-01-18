@@ -1,35 +1,34 @@
-<table style="width:80%;float:left;">
-    {{log "main-tab, actor---->" actor}} 
-    {{log "main-tab, data---->" data}} 
-    {{log "main-tab, this---->" this}} 
-    {{log "main-tab, actor.data.armorClass.normal---->" actor.data.armorClass.normal}} 
-    {{log "main-tab, actor.data.armorClass.shieldless---->" actor.data.armorClass.shieldless}} 
-    {{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
+{{log "main-tab, actor---->" actor}} 
+{{log "main-tab, data---->" data}} 
+{{log "main-tab, this---->" this}} 
+{{log "main-tab, actor.data.armorClass.normal---->" actor.data.armorClass.normal}} 
+{{log "main-tab, actor.data.armorClass.shieldless---->" actor.data.armorClass.shieldless}} 
+{{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
 
-    
-    <tr>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.classname" }}</label>
-        </th>
-        <td colspan="3">
-            <label class="resource-label">{{data.classname}}</label>
-        </td>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.kit" }}</label>
-        </th>
-        <td>
+<ol>
+    <li class="flexrow">
+        <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
+        <div class="resource-label">{{ localize "OSRIC.kit" }}</div>
+    </li>
+    <li class="flexrow">
+        <div class="resource-label">
+            {{#if data.classname}}
+                {{~data.classname~}}
+            {{else}}
+                <h3 class="class-name">No Class Selected</h3>
+            {{/if}}
+        </div>
+        <div>
             <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
-        </td>
-    </tr>
+        </div>
+    </li>
+    <li class="flexrow">
+        <div class="resource-label">{{ localize "OSRIC.race" }}</div>
+        <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
+    </li>
 
-    <tr>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.race" }}</label>
-        </th>
-        <td colspan="3">
-
-            {{!-- {{log "main-tab.hbs data" data}} --}}
-
+    <li class="flexrow">
+        <div class="character-race">
             {{#if data.details.race.id}}
                 <li class="race item grid grid-2col" data-type="race" data-id={{data.details.race.id}}>
                     <h4 class="race-name">{{data.details.race.name}}</h4>
@@ -40,15 +39,12 @@
                     </div>
                 </li>
             {{else}}
-                <h4 class="race-name">No Race Selected</h4>
+                <h3 class="race-name">No Race Selected</h3>
             {{/if}}
+        </div>
 
-            {{!-- <label class="actor-race">{{data.details.race.name}}</label> --}}
-        </td>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.alignment" }}</label>
-        </th>
-        <td>
+        {{!-- <label class="actor-race">{{data.details.race.name}}</label> --}}
+        <div class="character-alignment">
             <select class="selector" name="data.details.alignment">
                 {{#select data.details.alignment}}
                     {{#each config.alignmentTypes as |name type|}}
@@ -56,59 +52,54 @@
                     {{/each}}
                 {{/select}}
             </select>
-        </td>
-    </tr>
+        </div>
+    </li>
 
-    <tr>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.deity" }}</label>
-        </th>
-        <td colspan="5">
-            <input name="data.details.deity" type="text" value="{{data.details.deity}}" />
-        </td>
-    </tr>
-    <tr>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.origin" }}</label>
-        </th>
-        <td colspan="5">
-            <input name="data.details.origin" type="text" value="{{data.details.origin}}" />
-        </td>
-    </tr>
-</table>
-
-<table style="float:right;align-content:right;width:20%">
-    <td>
-        <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
-
-    </td>
-</table>
-
-
-<table>
-    <caption>{{ localize "OSRIC.combatname" }}</caption>
-    <tr>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.armorclassabbr" }}</label>
-            <label class="resource-numberfield" title="Normal">{{actor.data.armorClass.normal}}/</label>
-            <label class="resource-numberfield" title="Shieldless">{{actor.data.armorClass.shieldless}}/</label>
-            <label class="resource-numberfield" title="Rear">{{actor.data.armorClass.rear}}</label>
+    <li class="flexrow">
+        <div class="character-armorclass">
+            <label class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.armorclassabbr" }}</label>
+            <div class="flexrow">
+                <div class="armorclass-normal">{{actor.data.armorClass.normal}}</div>
+                <div class="armorclass-normal flex-text-trunc">Normal</div>
+            </div>
+            <div class="flexrow">
+                <div class="armorclass-shieldless">{{actor.data.armorClass.shieldless}}</div>
+                <div class="armorclass-normal flex-text-trunc">Shieldless</div>
+            </div>
+            <div class="flexrow">
+                <div class="armorclass-rear">{{actor.data.armorClass.rear}}</div>
+                <div class="armorclass-normal flex-text-trunc">Rear</div>
+            </div>
             {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
-        </th>
-        <th>
-            <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
-            <label class="resource-numberfield">{{actor.data.data.attributes.hp.value}}</label>
-        </th>
-        <th>
+        </div>
+
+        <div class="character-hitpoints">
+            <label class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.hitpoints" }}</label>
+            <div class="flexrow">
+                <div class="resource-label">{{actor.data.data.attributes.hp.value}}</div>
+                <div class="resource-label flex-text-trunc">{{ localize "OSRIC.hp" }}</div>
+            </div>
+            <div class="flexrow">
+                <div class="resource-label">{{actor.data.data.attributes.hp.max}}</div>
+                <div class="resource-label flex-text-trunc">{{ localize "OSRIC.hpmax" }}</div>
+            </div>
+        </div>
+
+        <div class="character-thaco">
             <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-            <label class="resource-numberfield">{{actor.data.data.attributes.thaco.value}}</label>
-        </th>
-        <th>
+            <div class="character-thaco">
+                <div class="resource-numberfield">{{actor.data.data.attributes.thaco.value}}</div>
+            </div>
+        </div>
+
+        <div class="character-move">
             <label class="resource-label">{{ localize "OSRIC.move" }}</label>
-            <label class="resource-numberfield">{{actor.data.data.attributes.movement.value}}</label>
-        </th>
-    </tr>
-</table>
+            <div class="character-move">
+                <div class="resource-numberfield">{{actor.data.data.attributes.movement.value}}</div>
+            </div>
+        </div>
+    </li>
+</ol>
 
 <table>
     <td style="width:79%;align-content:left;vertical-align: top;">

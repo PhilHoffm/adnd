@@ -551,10 +551,8 @@ export class OSRICActor extends Actor {
     data.kits = data.items.filter(function (item) { return item.type === 'kit' });
 
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
-    data.classs = data.items.filter(function (item) { return item.type === 'class' });
 
-    data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
-    data.abilitys = data.items.filter(function (item) { return item.type === 'ability' });
+    data.abilities = data.items.filter(function (item) { return item.type === 'ability' });
 
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });

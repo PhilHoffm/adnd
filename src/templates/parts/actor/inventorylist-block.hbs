@@ -1,11 +1,10 @@
-    {{log "inventorylist-block.hbs, data----------->" data}}
+    {{!-- {{log "inventorylist-block.hbs, data----------->" data}}
     {{log "inventorylist-block.hbs, this----------->" this}}
     {{log "inventorylist-block.hbs, actor----------->" actor}}
-    {{log "inventorylist-block.hbs, config----------->" config}}
+    {{log "inventorylist-block.hbs, config----------->" config}} --}}
 
 {{#each config.inventoryTypes as |category id|}}
-{{#if (lookup ../actor.data (concat category 's'))}}
-{{log "inventorylist-block.hbs, category----------->" category}}
+{{#if (lookup ../actor.data (lookup ../config.inventoryTypeMaps category))}}
         <div class="category">
             <div class="item-titles flexrow item-header">
                 <div class="item-caret"><i class="fas fa-caret-down"></i></div>
@@ -22,7 +21,7 @@
                         <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div>
                     </div>
                 </li>
-                {{#each (lookup ../actor.data (concat category 's')) as |item id|}}
+                {{#each (lookup ../actor.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                     <li 
                         {{#if (eq category 'weapon') }}
                             class="item flexrow reveal-hidden weapon-card"
@@ -34,15 +33,15 @@
                         {{#if (eq category 'weapon') }}
                             <div class="item-name flexrow rollable chatCard-roll" data-id="{{item.id}}">
                                 <div class="item-image" role="button" title="{{item.name}}" style="width:24px;height:24px;background-size:100%;background-image: url('{{item.img}}')"></div>
-                                <div>{{item.name}}</div>
+                                <div class="flex-text-trunc" >{{item.name}}</div>
                             </div>
-                            <div class="item-damage">
+                            <div class="item-name item-damage flex-text-trunc">
                                 {{item.data.data.damage.normal~}}
                                 {{~#if item.data.data.damage.large~}}
                                     /{{item.data.data.damage.large~}}
                                 {{~/if~}}
                             </div>
-                            <div class="item-type">
+                            <div class="item-name item-damage flex-text-trunc">
                                 {{item.data.data.damage.type~}}
                                 {{~#each item.data.data.damage.otherdmg as |dmg|}}
                                     /{{dmg.type~}}
@@ -50,11 +49,11 @@
                             </div>
                         {{else}}
                             <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-                            <div class="item-name flexrow"><h4>{{item.name}}</h4></div>
+                            <div class="item-name flexrow flex-text-trunc"><h4>{{item.name}}</h4></div>
                         {{/if}}
                         {{#if (eq category 'armor') }}
                             {{#includes item.data.data.protection.type 'armor||warding'}}
-                                <div class="item-ac">
+                                <div class="item-name item-ac">
                                     {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
                                     {{#if item.data.data.protection.modifier}}
                                         +{{~item.data.data.protection.modifier~}}
@@ -63,7 +62,7 @@
                             {{/includes}}
                             {{#if (eq item.data.data.protection.type 'shield')}}
                                 {{#if item.data.data.protection.ac}}
-                                    <div class="item-shield">
+                                    <div class="item-name item-shield">
                                         {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
                                         {{#if item.data.data.protection.modifier}}
                                             +{{~item.data.data.protection.modifier~}}
@@ -73,7 +72,7 @@
                             {{/if}}
                             {{#includes item.data.data.protection.type 'ring||cloak||other'}}
                                 {{#if item.data.data.protection.modifier}}
-                                    <div class="item-ac">
+                                    <div class="item-name item-mod">
                                         {{~localize "OSRIC.mod"}} +{{item.data.data.protection.modifier~}}
                                     </div>
                                 {{/if}}

@@ -20,7 +20,7 @@
                 <div class="item-name">Name</div>
             </li>
             {{log "abilityList-block.hbs" item}}
-            {{#each data.abilityList as |item index|}}
+            {{#each data.abilities as |item index|}}
                 <li class="item flexrow" data-type="ability" data-id="{{item.id}}" data-index="{{index}}">
                     <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
                     </div>

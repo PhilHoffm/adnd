@@ -64,14 +64,17 @@
     <ul>
         {{!-- {{log "ACTOR----------->" actor}}
         {{log "data.saves----------->" data.saves}} --}}
-        <li class="class-header flexrow">
-            <div class="resource-paralyzation">{{localize "OSRIC.saveTypes.paralyzation"}}</div>
-            <div class="resource-poison">{{localize "OSRIC.saveTypes.poison"}}</div>
-            <div class="resource-death">{{localize "OSRIC.saveTypes.death"}}</div>
-            <div class="resource-rod">{{localize "OSRIC.saveTypes.rod"}}</div>
-            <div class="resource-staff">{{localize "OSRIC.saveTypes.staff"}}</div>
-
-
+        <li class="details-header flexrow ">
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.death"}}" >{{localize "OSRIC.saveTypes.death"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.rod"}}" >{{localize "OSRIC.saveTypes.rod"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.staff"}}" >{{localize "OSRIC.saveTypes.staff"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.wand"}}" >{{localize "OSRIC.saveTypes.wand"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.petrification"}}" >{{localize "OSRIC.saveTypes.petrification"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.polymorph"}}" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.breath"}}" >{{localize "OSRIC.saveTypes.breath"}}</div>
+            <div class="resource-save" title="{{localize "OSRIC.saveTypes.spell"}}" >{{localize "OSRIC.saveTypes.spell"}}</div>
         </li>
         <li class="class-header flexrow">
             <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
@@ -79,16 +82,6 @@
             <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
             <input name="data.saves.rod.value" type="number" value="{{data.saves.rod.value}}" data-dtype="Number" />
             <input name="data.saves.staff.value" type="number" value="{{data.saves.staff.value}}" data-dtype="Number" />
-        </li>
-        <li class="class-header flexrow">
-            <div class="resource-wand">{{localize "OSRIC.saveTypes.wand"}}</div>
-            <div class="resource-petrification">{{localize "OSRIC.saveTypes.petrification"}}</div>
-            <div class="resource-polymorph">{{localize "OSRIC.saveTypes.polymorph"}}</div>
-            <div class="resource-breath">{{localize "OSRIC.saveTypes.breath"}}</div>
-            <div class="resource-spell">{{localize "OSRIC.saveTypes.spell"}}</div>
-
-        </li>
-        <li class="class-header flexrow">
             <input name="data.saves.wand.value" type="number" value="{{data.saves.wand.value}}" data-dtype="Number" />
             <input name="data.saves.petrification.value" type="number" value="{{data.saves.petrification.value}}" data-dtype="Number" />
             <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
