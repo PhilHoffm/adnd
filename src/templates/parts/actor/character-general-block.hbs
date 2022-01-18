@@ -50,11 +50,14 @@
     <ul class="general-header">
         <li class="general-header general-config flexrow">
             <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
+            <label class="resource-label">Magic Potency To Hit</label>
         </li>
         <li class="general-config flexrow">
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
-                    data-dtype="Number"  />
+                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number"  />
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.resistances.magictohit" value="{{data.resistances.magictohit}}" data-dtype="Number"/>
             </div>
         </li>
     </ul>    

@@ -202,10 +202,10 @@
                
             ],
             "resistances":{
-               "magicResist":{
+               "magicresist":{
                   "value":0
                },
-               "magicToHit":0
+               "magictohit":0
             },
             "morale":"",
             "xp":{
