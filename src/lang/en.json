@@ -178,6 +178,11 @@
             "perdice":"Per-Dice Modification"
         },
 
+        "defensestyle": {
+            "normal": "Normal",
+            "shieldless": "Shieldless",
+            "rear": "Rear"
+        },
         "actions": {
             "create": "Create new action",
             "group": {
@@ -244,6 +249,7 @@
         "level": "Level",
         "modifier": "Modifier",
         "mod": "Mod",
+        "max": "Max",
         "origin": "Origin",
         "race": "Race",
         "thaco": "THACO",
