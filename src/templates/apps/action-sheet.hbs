@@ -1,4 +1,5 @@
 <form class="{{cssClass}}" autocomplete="off">
+    {{log "action-sheet.hbs THIS===" this}}
     {{log "action-sheet.hbs DATA===" data}}
     {{log "action-sheet.hbs ACTION===" action}}
     <header class="sheet-header">
@@ -346,36 +347,20 @@
         {{/if}}
         </div>
 
-        {{#includes action.type 'cast||castmelee||castranged||damage'}}
-        {{!-- <ol>
-            <div class="action-potency-section flexrow">
-                <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>
-                <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
-            </div>
-        </ol> --}}
-        <ol>
-            <div class="action-properties-section">
-                <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}
-                    <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
-                </div>
-                
-            </div>
-            <ol class="general-properties flexrow">
-                {{#each action.properties as |property|}}
-                    <li class="general-properties flexrow" data-index={{@index}}>
-                        <div class="flexrow">
-                            <div>
-                                <input type="text" name="properties.{{@index}}" value="{{property}}" />
-                            </div>
-                            <div class="general-property short-field">
-                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
-                            </div>
-                        </div>
-                    </li>
-                {{/each}}
-            </ol>        
-        </ol>            
+        {{#includes action.type 'cast||castmelee||castranged'}}
+            {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}
         {{/includes}}
+        {{#if (eq action.type 'damage')}}
+            {{#if (eq this.item.data.type 'weapon')}}
+                <ol>
+                    <div class="action-potency-section flexrow">
+                        <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>
+                        <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
+                    </div>
+                </ol>
+                {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}                
+            {{/if}}
+        {{/if}}
 
 
         {{editor content=action.description target="description" button=true owner=owner editable=editable}}

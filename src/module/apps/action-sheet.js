@@ -64,6 +64,7 @@ export class ActionSheet extends FormApplication {
             data: data,
             owner: item.isOwner,
             editable: this.isEditable,
+            item: this.object,
             config: data.config,
             action: actionData,
             actionId: actionId

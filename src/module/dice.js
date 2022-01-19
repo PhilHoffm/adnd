@@ -279,12 +279,12 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
 
         // addin bonus magic damage if the weapon is identified
         const formulaDamage = weaponFormulaDamage +
-            ((weaponFormulaBonusDamage.length && sourceItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
         const largeFormulaDamage = largeWeaponFormulaDamage +
-            ((weaponFormulaBonusDamage.length && sourceItem.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
-        console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage })
+        console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
         let bonusFormula = [];
         switch (sourceItem.data.data.attack.type) {
@@ -501,8 +501,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let bonusFormula = [];
     if (weaponItem) {
         // add in modifier to hit from identified magic items
-        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.damage.magicBonus != 0) {
-            bonusFormula.push(weaponItem.data.data.damage.magicBonus);
+        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.attack.magicBonus != 0) {
+            bonusFormula.push(weaponItem.data.data.attack.magicBonus);
         }
         switch (weaponItem.data.data.attack.type) {
             case "melee":
@@ -959,16 +959,15 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                             let specialMetal = false; // Need to know if we found special metal in item
                             const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
                             const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
-
-
-                            // const actionPotency = sourceAction && game.osric.config.weaponAttackTypes.includes(sourceAction.type) ? sourceAction.magicpotency : 0;
-                            // const actionProperties = sourceAction && game.osric.config.weaponAttackTypes.includes(sourceAction.type) ? Object.values(sourceAction.properties) : [];
+                            // we also include the action entry from the weapon, incase special settings are used for this attack
+                            const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
+                            const actionProperties = sourceAction ? Object.values(sourceAction.properties) : [];
                             const itemProperties = sourceItem ? Object.values(sourceItem.data.data.attributes.properties) : [];
+                            const magicPotency = actionPotency >= itemPotency ? actionPotency : itemPotency;
+                            // const magicPotency = itemPotency;
+                            const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
+                            // const propertiesList = itemProperties.map(entry => { return entry.trim().toLowerCase() });
 
-                            // const magicPotency = actionPotency >= itemPotency ? actionPotency : itemPotency;
-                            const magicPotency = itemPotency;
-                            // const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
-                            const propertiesList = itemProperties.map(entry => { return entry.trim().toLowerCase() });
                             const metals = Object.values(targetActor.data.data.resistances.weapon.metals);
                             console.log("dice.js metals section magicPotency", magicPotency)
                             console.log("dice.js metals section targetMagicPotency", targetMagicPotency)
