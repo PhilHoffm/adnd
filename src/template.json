@@ -198,14 +198,17 @@
             "specialDefenses":"",
             "sizenote":"",
             "acNote":"",
+            "magicresist":"",
             "abilityNotes" :[
                
             ],
             "resistances":{
-               "magicresist":{
-                  "value":0
-               },
-               "magictohit":0
+               "weapon" : {
+                  "magicpotency":0,
+                  "metals" : [
+
+                  ]
+               }
             },
             "morale":"",
             "xp":{
@@ -285,7 +288,7 @@
                "type":"",
                "subtype":"",
                "magic":false,
-               "properties":"",
+               "properties": [],
                "identified":true
             },
             "quantity":0,
@@ -605,7 +608,7 @@
                "value":1
             }
          },
-         "properties":""
+         "properties":[]
       }
    }
 }

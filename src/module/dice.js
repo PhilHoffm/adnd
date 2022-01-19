@@ -949,7 +949,7 @@ async function adjustHPRoll(sourceActor, damageFlavor = "", sourceName = "",
                     console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
 
                     // TODO if the target is a PC they do not have data.data.resistances... maybe they should? 
-                    const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.magictohit : 0) : 0;
+                    const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
 
                     //TODO add lookup for magic required to hit effect? Potion of Heroism/etc.
                     // magic tohit bonus, longsword +1, +2, +3 /etc ...

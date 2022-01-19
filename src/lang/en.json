@@ -1,22 +1,24 @@
 {
     "OSRIC": {
         "ActorName" : "Character Name",
+        "add" : "Add",
         "areyousure":"Are you sure you want to delete this?",
         "CharacterName" : "Character Name",
         "confirm": "Confirmation Required",
         "criticaled": "Criticaled",
         "critical": "Critical",
+        "cancel":"Cancel",
+        "choose": "Choose",
+        "empty": "Empty",
         "failure": "Failure",
         "failed": "Failed",
         "fumbled": "Fumbled",
         "fumble": "Fumble",
         "hit":"Hit",
         "missed":"Missed",
+        "remove": "Remove",
         "yes":"Yes",
         "no":"No",
-        "cancel":"Cancel",
-        "choose": "Choose",
-        "empty": "Empty",
         "uses": "uses",
 
         "name": "OSRIC",
@@ -177,7 +179,10 @@
             "magicpotency":"Magic Pontency",
             "perdice":"Per-Dice Modification"
         },
-
+        "metalprotections" : {
+            "halve": "Halve",
+            "full": "Full"
+        },
         "defensestyle": {
             "normal": "Normal",
             "shieldless": "Shieldless",

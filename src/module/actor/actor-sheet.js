@@ -351,6 +351,7 @@ export class OSRICActorSheet extends ActorSheet {
       // management of class options
       html.find('.class-controls').click(this._classControl.bind(this));
 
+      html.find(".weapon-metal-controls").click(this._manageWeaponMetals.bind(this));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
@@ -636,6 +637,37 @@ export class OSRICActorSheet extends ActorSheet {
     li.slideUp(200, () => this.render(false));
   }
 
+  /**
+   * 
+   * Add/remove weapon-metals entries on npcs (silver/iron/cold-iron)
+   * 
+   * @param {*} event 
+   */
+  async _manageWeaponMetals(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const index = li.dataset.index;
+    const action = dataset.action;
+
+    const metalBundle = duplicate(Object.values(this.actor.data.data.resistances.weapon.metals) || []);
+    switch (action) {
+      case 'create':
+        metalBundle.push({
+          type: 'Silver',
+          protection: 'full',
+        });
+        await this.actor.update({ 'data.resistances.weapon.metals': metalBundle });
+        break;
+
+      case 'remove':
+        metalBundle.splice(index, 1);
+        await this.actor.update({ 'data.resistances.weapon.metals': metalBundle });
+        break;
+    }
+
+  }
 
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
@@ -768,7 +800,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // const itemId = element.closest("li")?.dataset.id || undefined;
     const sourceClass = this.actor.items.get(itemId);
-    console.log("actor-sheet.js", "_classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
+    console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
     switch (actionToPerform) {
 
@@ -1242,3 +1274,4 @@ export class OSRICActorSheetAlternate extends OSRICActorSheet {
     return data;
   }
 }
+

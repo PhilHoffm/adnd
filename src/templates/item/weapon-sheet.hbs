@@ -145,6 +145,30 @@
                 <input name="data.attack.magicRank" type="text" value="{{data.attack.magicRank}}" data-dtype="Number" />
             </div>
 
+            <div style="text-align: center;">
+                <h2>OTHER</h2>
+            </div>
+            <div class="weapon-other">
+                <label>Properties</label>
+                <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+            </div>
+            <ol class="general-properties flexrow">
+                {{#each data.attributes.properties as |property index|}}
+                    <li class="general-properties flexrow" data-index={{index}}>
+                        <div class="flexrow">
+                        <div>
+                            <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
+                        </div>
+                        <div class="general-property short-field">
+                            <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        </div>
+                        </div>
+                    </li>
+                {{/each}}
+            </ol>
+
+
+
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </div>
 

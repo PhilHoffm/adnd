@@ -348,15 +348,25 @@
 
         {{#includes action.type 'cast||castmelee||castranged'}}
         <ol>
-            <li class="action-properties-section flexrow">
+            <div class="action-properties-section">
                 <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}</div>
-            </li>
-            <li>
-                <div class="action-properties" title="{{ localize "OSRIC.actions.propertieshelp" }}">
-                    <input size="4" name="properties" type="text" value="{{action.properties}}" />
-                </div>
-            </li>
-        </ol>
+                <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+            </div>
+            <ol class="general-properties flexrow">
+                {{#each action.properties as |property|}}
+                    <li class="general-properties flexrow" data-index={{@index}}>
+                        <div class="flexrow">
+                            <div>
+                                <input type="text" name="action.properties.{{@index}}" value="{{property}}" />
+                            </div>
+                            <div class="general-property short-field">
+                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            </div>
+                        </div>
+                    </li>
+                {{/each}}
+            </ol>        
+        </ol>            
         {{/includes}}
 
 

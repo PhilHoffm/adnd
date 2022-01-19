@@ -40,6 +40,8 @@ export class ActionSheet extends FormApplication {
         html.find(".action-image").click(ev => { this.onEditImage(ev) });
 
         html.find(".effect-control").click(this._onEffectControl.bind(this));
+
+        html.find('.general-properties-controls').click(this._manageProperties.bind(this));
     }
 
     /** @override */
@@ -251,7 +253,7 @@ export class ActionSheet extends FormApplication {
      */
     async _onEffectControl(event) {
         event.preventDefault();
-        console.log("action-sheet.js", "_addEffectChange event", event);
+        console.log("action-sheet.js _addEffectChange event", event);
         const element = event.currentTarget;
         const actionId = this.options.actionId;
         switch (element.dataset.action) {
@@ -270,6 +272,44 @@ export class ActionSheet extends FormApplication {
         }
         this.render();
     }
+
+
+    /**
+     * 
+     * Add/remove properties
+     * 
+     * @param {*} event 
+     */
+    async _manageProperties(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const dataset = element.dataset;
+        const li = element.closest("li");
+        const index = li?.dataset?.index || undefined;
+        const actionCommand = dataset.action;
+        const actionId = this.options.actionId;
+
+        console.log("action-sheet.js _manageProperties", this.object);
+
+        const actions = duplicate(this.object.data.data.actions);
+        switch (actionCommand) {
+            case 'create':
+                await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+                actions[actionId].properties.push('');
+                await this.object.update({ "data.actions": actions });
+                break;
+
+            case 'remove':
+                if (index) {
+                    await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+                    actions[actionId].properties.splice(index, 1);
+                    await this.object.update({ "data.actions": actions });
+                }
+                break;
+        }
+        this.render();
+    }
+
 
     /* ----------------------------------------- */
 }

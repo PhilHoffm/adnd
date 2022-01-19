@@ -129,9 +129,6 @@ export class OSRICItemSheet extends ItemSheet {
     // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
 
-    // spell-sheet
-    // html.find(".item-properties-controls").click(this.onManage_ItemProperties.bind(this));
-
     // "other" damage for weapons/items
     html.find(".damage-other-control").click(this._onDamageOtherControl.bind(this));
 
@@ -148,6 +145,8 @@ export class OSRICItemSheet extends ItemSheet {
 
     // direct action roll
     html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
+
+    html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
   }
@@ -304,49 +303,37 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
+
   /**
-   * Manage properties on Item
+   * 
+   * Add/remove properties fields
    * 
    * @param {*} event 
    */
-  // async onManage_ItemProperties(event) {
-  //   const element = event.currentTarget;
-  //   const item = this.object;
-  //   const dataset = element.dataset;
-  //   const actionToPerform = dataset.action;
-  //   const index = dataset.index;
+  async _manageProperties(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const index = li?.dataset?.index || undefined;
+    const action = dataset.action;
 
-  //   console.log("item-sheet.js", "onManage_ItemProperties", "item", item);
+    const propertiesBundle = duplicate(Object.values(this.object.data.data.attributes.properties) || []);
+    switch (action) {
+      case 'create':
+        await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+        propertiesBundle.push('');
+        await this.object.update({ 'data.attributes.properties': propertiesBundle });
+        break;
 
-  //   switch (actionToPerform) {
-  //     case "add":
-  //       if (item.data.data.property) {
-  //         let property = getProperty(item, "data.data.property");
-  //         let attributesBundle = getProperty(item, "data.data.attributes");
-  //         if (!attributesBundle.properties.includes(property)) {
-  //           attributesBundle.properties.push(property);
-  //           property = ""
-  //           await item.update({ "data.property": property });
-  //           await item.update({ "data.attributes": attributesBundle });
-  //         } else {
-  //           property = ""
-  //           await item.update({ "data.property": property });
-  //         }
-  //       }
-  //       break
-
-  //     case "remove":
-  //       let deleteBundle = getProperty(item, "data.data.attributes.properties");
-  //       deleteBundle.splice(index, 1);
-  //       await item.update({ "data.attributes.properties": deleteBundle });
-  //       break
-
-  //     default:
-  //       console.log("action-sheet.js", "onManage_ItemProperties", "UNKNOWN actionToPerform", actionToPerform);
-  //       break
-
-  //   }
-  // }
+      case 'remove':
+        if (index) {
+          propertiesBundle.splice(index, 1);
+          await this.object.update({ 'data.attributes.properties': propertiesBundle });
+        }
+        break;
+    }
+  }
 
   /**
    * Manage skill groups array
@@ -385,7 +372,6 @@ export class OSRICItemSheet extends ItemSheet {
 
     }
   }
-
 
   /**
    * manage create/remove of class ranks

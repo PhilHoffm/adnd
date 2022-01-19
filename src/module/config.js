@@ -225,6 +225,10 @@ OSRIC.resistTypes = {
     "perdice": "OSRIC.resistTypes.perdice"
 };
 
+OSRIC.metalprotections = {
+    "halve": "OSRIC.metalprotections.halve",
+    "full": "OSRIC.metalprotections.full",
+};
 
 OSRIC.alignmentTypes = {
     "n": "OSRIC.alignmentTypes.n",
