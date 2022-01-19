@@ -501,8 +501,8 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let bonusFormula = [];
     if (weaponItem) {
         // add in modifier to hit from identified magic items
-        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.attack.magicBonus != 0) {
-            bonusFormula.push(weaponItem.data.data.attack.magicBonus);
+        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.attack.magicBonus) {
+            bonusFormula.push(`${weaponItem.data.data.attack.magicBonus}`);
         }
         switch (weaponItem.data.data.attack.type) {
             case "melee":

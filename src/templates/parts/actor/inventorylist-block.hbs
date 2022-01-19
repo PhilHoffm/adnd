@@ -24,9 +24,9 @@
                 {{#each (lookup ../actor.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                     <li 
                         {{#if (eq category 'weapon') }}
-                            class="item flexrow reveal-hidden weapon-card"
+                            class="item item-entry flexrow reveal-hidden weapon-card"
                         {{else}}
-                            class="item flexrow reveal-hidden"
+                            class="item item-entry flexrow reveal-hidden"
                         {{/if}}
                         data-id="{{item.id}}" data-type="{{item.type}}"
                     >
