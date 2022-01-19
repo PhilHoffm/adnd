@@ -224,7 +224,7 @@ export class OSRICItem extends Item {
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(sourceActor, item, bCastSpell);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell);
         break;
 
       case "cast-roll":

@@ -45,6 +45,12 @@ OSRIC.ammoAttacks = [
     'thrown'
 ]
 
+OSRIC.weaponAttackTypes = [
+    "melee",
+    "ranged",
+    "thrown",
+]
+
 OSRIC.itemProtectionTypes = [
     'armor',
     'shield',

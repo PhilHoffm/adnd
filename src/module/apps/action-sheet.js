@@ -292,6 +292,7 @@ export class ActionSheet extends FormApplication {
         console.log("action-sheet.js _manageProperties", this.object);
 
         const actions = duplicate(this.object.data.data.actions);
+        actions[actionId].properties = Object.values(actions[actionId].properties);
         switch (actionCommand) {
             case 'create':
                 await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
@@ -301,7 +302,7 @@ export class ActionSheet extends FormApplication {
 
             case 'remove':
                 if (index) {
-                    await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+                    await this._onSubmit(event);
                     actions[actionId].properties.splice(index, 1);
                     await this.object.update({ "data.actions": actions });
                 }

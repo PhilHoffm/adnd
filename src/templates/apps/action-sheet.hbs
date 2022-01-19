@@ -346,11 +346,19 @@
         {{/if}}
         </div>
 
-        {{#includes action.type 'cast||castmelee||castranged'}}
+        {{#includes action.type 'cast||castmelee||castranged||damage'}}
+        {{!-- <ol>
+            <div class="action-potency-section flexrow">
+                <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>
+                <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
+            </div>
+        </ol> --}}
         <ol>
             <div class="action-properties-section">
-                <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}</div>
-                <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}
+                    <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                </div>
+                
             </div>
             <ol class="general-properties flexrow">
                 {{#each action.properties as |property|}}
