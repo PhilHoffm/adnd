@@ -182,7 +182,7 @@ export class OSRICItemSheet extends ItemSheet {
     //Create item and add it to a list of "owned" item ids on this item.
     const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
     console.log("item-sheet.js", "_onItemCreate", { created });
-    const bundle = duplicate(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
 
     bundle.push(created.id);
 
@@ -217,7 +217,7 @@ export class OSRICItemSheet extends ItemSheet {
       return false;
     }
 
-    const bundle = duplicate(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle.push(data.id);
     this.object.update({ 'data.itemList': bundle });
 
@@ -269,7 +269,7 @@ export class OSRICItemSheet extends ItemSheet {
 
 
     if (element.classList.contains("add-damage")) {
-      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      let otherdmg = foundry.utils.deepClone(this.item.data.data.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
 
       // console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
@@ -289,7 +289,7 @@ export class OSRICItemSheet extends ItemSheet {
       let index = Number(dataset.index);
       console.log("_onDamageOtherControl", "index", index);
 
-      let otherdmg = duplicate(this.item.data.data.damage.otherdmg);
+      let otherdmg = foundry.utils.deepClone(this.item.data.data.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
 
       // console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
@@ -318,7 +318,7 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    const propertiesBundle = duplicate(Object.values(this.object.data.data.attributes.properties) || []);
+    const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.data.data.attributes.properties) || []);
     switch (action) {
       case 'create':
         await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
@@ -398,21 +398,21 @@ export class OSRICItemSheet extends ItemSheet {
     switch (actionToPerform) {
       case "create":
         await this._onSubmit(event);
-        let rankBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        let rankBundle = foundry.utils.deepClone(getProperty(item, "data.data.ranks") || []);
         rankBundle = Object.values(rankBundle);
 
         let newRank = undefined;
         if (rankBundle.length) {
           // use previous level rank as a copy for next rank
           const previousRank = rankBundle.length - 1;
-          newRank = duplicate(rankBundle[previousRank]);
+          newRank = foundry.utils.deepClone(rankBundle[previousRank]);
           newRank.level = rankBundle[previousRank].level + 1;
           newRank.xp = 0;
           newRank.arcaneLevel = rankBundle[previousRank].arcaneLevel > 0 ? rankBundle[previousRank].arcaneLevel + 1 : 0;
           newRank.divineLevel = rankBundle[previousRank].divineLevel > 0 ? rankBundle[previousRank].divineLevel + 1 : 0;
           newRank.title = "";
         } else {
-          newRank = duplicate(game.system.template.Item['rank']);
+          newRank = foundry.utils.deepClone(game.system.template.Item['rank']);
           if (newRank.templates instanceof Array) {
             newRank.templates.forEach((t) => {
               newRank = mergeObject(newRank, game.system.template.Item.templates[t]);
@@ -431,7 +431,7 @@ export class OSRICItemSheet extends ItemSheet {
         break
 
       case "remove":
-        let deleteBundle = duplicate(getProperty(item, "data.data.ranks") || []);
+        let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.ranks") || []);
         deleteBundle = Object.values(deleteBundle);
         deleteBundle.splice(index, 1);
         await item.update({ "data.ranks": deleteBundle });
@@ -520,7 +520,7 @@ export class OSRICItemSheet extends ItemSheet {
     const li = $(event.currentTarget).parents(".item");
     console.log("item-sheet.js", "_onItemDelete", { li });
     const index = li.data("index")
-    const bundle = duplicate(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle.splice(index, 1);
     this.object.update({ 'data.itemList': bundle });
     // li.slideUp(200, () => this.render(false));

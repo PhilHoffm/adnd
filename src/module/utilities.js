@@ -189,7 +189,7 @@ async function setHealthStatusMarkers(targetActor) {
  * @param {Boolean} bValue  Set true or false
  */
 export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
-    let memSlots = duplicate(actor.data.data.spellInfo.memorization);
+    let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
     memSlots[slotType][slotLevel][slotIndex].cast = bValue;
     await actor.update({ "data.spellInfo.memorization": memSlots })
 }
@@ -241,7 +241,7 @@ export async function useWeaponAmmo(actor, weapon) {
  */
 export async function useActionCharge(actor, action) {
     console.log("utilities.js useActionCharge", { actor, action })
-    let actionBundle = duplicate(actor.data.data.actions);
+    let actionBundle = foundry.utils.deepClone(actor.data.data.actions);
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;

@@ -182,7 +182,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "duration.startRound": game.combat?.round,
         "duration.startTurn": game.combat?.turn,
         transfer: false,
-        "changes": _evalKeys(duplicate(action.effect.changes)),
+        "changes": _evalKeys(foundry.utils.deepClone(action.effect.changes)),
     }], { parent: targetToken.actor });
     const appliedEffect = Object.values(effect)[0];
     console.log("effects.js", "applyActionEffect", { appliedEffect });

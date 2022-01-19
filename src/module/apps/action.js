@@ -20,7 +20,7 @@ import { ActionSheet } from "../apps/action-sheet.js";
  */
 export function getActions(object) {
     console.log("action.js getActions", { object });
-    let actionBundle = duplicate(getProperty(object, "data.data.actions") || []);
+    let actionBundle = foundry.utils.deepClone(getProperty(object, "data.data.actions") || []);
     return Object.values(actionBundle);
 }
 
@@ -211,7 +211,7 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         console.log("createActionForNPCToken:START");
-        let actionBundle = Object.values(duplicate(getProperty(token.actor, "data.data.actions") || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, "data.data.actions") || []));
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
@@ -229,7 +229,7 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
 export async function createActionForActor(actor, damageList, actionName = "Attack") {
     // console.log("createActionForActor", { actor, damageList, actionName });
     if (damageList && damageList.length) {
-        let actionBundle = Object.values(duplicate(getProperty(actor, "data.actions") || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(actor, "data.actions") || []));
 
         createActionFromDamage(actor, damageList, actionBundle, actionName);
 

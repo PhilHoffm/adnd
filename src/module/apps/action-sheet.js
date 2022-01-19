@@ -53,7 +53,7 @@ export class ActionSheet extends FormApplication {
         data.config = CONFIG.OSRIC;
         data.const = CONST;
         const actionId = this.options.actionId;
-        const actionData = duplicate(item.data.data.actions[actionId]);
+        const actionData = foundry.utils.deepClone(item.data.data.actions[actionId]);
 
         // Prepare Active Effects
         // for (let action of item.data.actions) {
@@ -79,10 +79,10 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const item = this.object;
 
-        let dataUpdate = duplicate(item.data.data.actions);
+        let dataUpdate = foundry.utils.deepClone(item.data.data.actions);
 
         for (const [key, value] of Object.entries(formData)) {
-            await setProperty(dataUpdate[actionId], key, value);
+            setProperty(dataUpdate[actionId], key, value);
         }
 
         // now set all the changes just made on the item.
@@ -107,7 +107,7 @@ export class ActionSheet extends FormApplication {
         const index = Number(dataset.index);
 
 
-        let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
+        let actionBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
         actionBundle = Object.values(actionBundle);
 
 
@@ -169,7 +169,7 @@ export class ActionSheet extends FormApplication {
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
                 // let actionBundle = duplicate(getProperty(item, "data.data.actionEffects") || []);
-                let actionBundle = duplicate(getProperty(item, "data.data.actions") || []);
+                let actionBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);
 
@@ -183,7 +183,7 @@ export class ActionSheet extends FormApplication {
                 break
 
             case 'delete':
-                let deleteBundle = duplicate(getProperty(item, "data.data.actions") || []);
+                let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
                 deleteBundle[actionId].effectList.splice(effectId, 1);
                 await item.update({ "data.actions": deleteBundle });
                 this.render();
@@ -258,7 +258,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         switch (element.dataset.action) {
             case "add":
-                const actions = duplicate(this.object.data.data.actions);
+                const actions = foundry.utils.deepClone(this.object.data.data.actions);
                 actions[actionId].effect.changes.push({ mode: 0, key: "", value: "", })
                 await this.object.update({ "data.actions": actions });
                 // console.log("action-sheet.js", "_addEffectChange this.object", this.object);
@@ -291,7 +291,7 @@ export class ActionSheet extends FormApplication {
 
         console.log("action-sheet.js _manageProperties", this.object);
 
-        const actions = duplicate(this.object.data.data.actions);
+        const actions = foundry.utils.deepClone(this.object.data.data.actions);
         actions[actionId].properties = Object.values(actions[actionId].properties);
         switch (actionCommand) {
             case 'create':

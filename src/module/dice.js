@@ -599,7 +599,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
                 // Mirror image/Stoneskin tests
                 let effectsBundle = duplicate(targetToken.actor.data.effects);
-                // console.log("dice.js attack mirror image mirrorFilter", mirrorFilter);
+                console.log("dice.js attack mirror image effectsBundle", effectsBundle);
                 let depletedEffect = [];
                 effectsBundle.forEach((effect, efindex) => {
                     if (!effect.disabled && bSuccess) { // we check success incase we mirrored this already in the loop
@@ -956,7 +956,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         if ((sourceItem && sourceItem.type === 'weapon')) {
                             console.log("dice.js metals section sourceItem", sourceItem)
                             console.log("dice.js metals section sourceAction", sourceAction)
-                            // let specialMetal = false; // Need to know if we found special metal in item
+                            let specialMetal = false; // Need to know if we found special metal in item
                             const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
                             const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
 
@@ -1053,7 +1053,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
                         let effectsBundle = duplicate(targetToken.actor.data.effects);
                         let absorbed = 0;
-                        // console.log("dice.js applyDamageAndChat absorb absorbEffects", { targetActor, effectsBundle, rollTotal });
+                        // console.log("dice.js applyDamageAndChat absorb absorbEffects", { effectsBundle });
                         let depletedEffect = []
                         effectsBundle.forEach((effect, efindex) => {
                             // console.log("dice.js absorb absorbEffects effect", { effect });

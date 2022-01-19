@@ -439,7 +439,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // console.log("actor-sheet.js _onSelectedSpell", { item });
 
-    let memSlots = duplicate(actor.data.data.spellInfo.memorization);
+    let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
     memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
@@ -469,7 +469,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     if (actionToPerform) {
-      let memSlots = duplicate(this.actor.data.data.spellInfo.memorization);
+      let memSlots = foundry.utils.deepClone(this.actor.data.data.spellInfo.memorization);
       switch (actionToPerform) {
         // case "create":
         //   memSlots[type][level].push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
@@ -540,7 +540,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     const spellType = item.data.type.toLowerCase();
     if (item && parseInt(level) === item.data.level && spellType === type) {
-      let memSlots = duplicate(actor.data.data.spellInfo.memorization);
+      let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
       console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
       memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
@@ -651,7 +651,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const action = dataset.action;
 
-    const metalBundle = duplicate(Object.values(this.actor.data.data.resistances.weapon.metals) || []);
+    const metalBundle = foundry.utils.deepClone(Object.values(this.actor.data.data.resistances.weapon.metals) || []);
     switch (action) {
       case 'create':
         metalBundle.push({
@@ -711,14 +711,19 @@ export class OSRICActorSheet extends ActorSheet {
     const item = this.actor.items.get(itemID);
 
     if (slotType) {
-      data = {
-        slotIndex: slotIndex,
-        slotType: slotType,
-        slotLevel: slotLevel,
-        item: item,
-        sourceActor: this.actor,
-        sourceToken: this.token,
-        actions: item.data.data.actions
+      if (!item) {
+        ui.notifications.error(`Spell item is no longer present in this slot.`);
+        return;
+      } else {
+        data = {
+          slotIndex: slotIndex,
+          slotType: slotType,
+          slotLevel: slotLevel,
+          item: item,
+          sourceActor: this.actor,
+          sourceToken: this.token,
+          actions: item.data.data.actions
+        }
       }
     } else {
       data = {
@@ -831,9 +836,9 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_updateForLevelChange actor", this.actor);
 
     // the actors data
-    let dataBundle = duplicate(this.actor.data.data);
+    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
     // the advancement records from all level ups
-    let advancementBundle = Object.values(duplicate(sourceClass.data.data.advancement));
+    let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.data.data.advancement));
     // the record we store on the class item to track what happened in this level
     let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
 
@@ -966,7 +971,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
+    // console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
     return dataBundle, advancementBundle, advancement;
   }
 

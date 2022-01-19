@@ -167,7 +167,7 @@ export class OSRICActor extends Actor {
   }
 
   _prepareArmorClass(actorData) {
-    console.log("actor.js _prepareArmorClass start", duplicate(actorData));
+    // console.log("actor.js _prepareArmorClass start", duplicate(actorData));
     console.log("actor.js _prepareArmorClass armors==============", actorData.armors);
 
     actorData.armorClass = {};
@@ -405,7 +405,7 @@ export class OSRICActor extends Actor {
     // actorData.armorClass.dex;
 
     console.log("actor.js _prepareArmorClass", actorData);
-    console.log("actor.js _prepareArmorClass end", duplicate(actorData));
+    // console.log("actor.js _prepareArmorClass end", duplicate(actorData));
   }
 
   /**
@@ -886,7 +886,7 @@ export class OSRICActor extends Actor {
         for (const subItemId of source.data.itemList) {
           const newSubItem = game.items.get(subItemId);
           if (newSubItem) {
-            const newItemData = duplicate(newSubItem.toObject());
+            const newItemData = foundry.utils.deepClone(newSubItem.toObject());
             if (newItemData) {
               itemList.push(newItemData);
             }
