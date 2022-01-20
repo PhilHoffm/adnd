@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 
 // Applications
-import { OSRICActorSheet, OSRICActorSheetAlternate } from "./actor/actor-sheet.js";
+import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
@@ -118,7 +118,7 @@ Hooks.once('init', async function () {
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
-  Actors.registerSheet("osric", OSRICActorSheetAlternate, { makeDefault: false });
+  // Actors.registerSheet("osric", OSRICActorSheetAlternate, { makeDefault: false });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
   // Items.unregisterSheet("core", ActiveEffectConfig);

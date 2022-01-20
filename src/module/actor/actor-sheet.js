@@ -1277,12 +1277,12 @@ export class OSRICActorSheet extends ActorSheet {
 
 }
 
-export class OSRICActorSheetAlternate extends OSRICActorSheet {
-  /** @override */
-  getData() {
-    const data = super.getData();
-    data.config.alt_charsheet = false;
-    return data;
-  }
-}
+// export class OSRICActorSheetAlternate extends OSRICActorSheet {
+//   /** @override */
+//   getData() {
+//     const data = super.getData();
+//     data.config.alt_charsheet = false;
+//     return data;
+//   }
+// }
 
