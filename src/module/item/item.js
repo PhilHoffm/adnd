@@ -213,7 +213,7 @@ export class OSRICItem extends Item {
 
           await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
           if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
-          ui.notifications.error((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`);
+          ui.notifications.notify((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`, 'info');
           // delete the chatCard since we used undo button
           game.messages.get(cmId).delete();
         }

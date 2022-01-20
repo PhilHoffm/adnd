@@ -718,7 +718,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (slotType) {
       if (!item) {
-        ui.notifications.error(`Spell item is no longer present in this slot.`);
+        ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
         return;
       } else {
         data = {
@@ -852,9 +852,9 @@ export class OSRICActorSheet extends ActorSheet {
     const currentLevel = advancementBundle.length;
 
     if (levelup && (currentLevel >= maxLevel)) {
-      ui.notifications.warn(`Already highest level in "${sourceClass.name}".`);
+      ui.notifications.error(`Already highest level in "${sourceClass.name}".`);
     } else if (!levelup && currentLevel <= 1) {
-      ui.notifications.warn(`Already lowest level in "${sourceClass.name}".`);
+      ui.notifications.error(`Already lowest level in "${sourceClass.name}".`);
     } else {
       // dataBundle, advancementBundle, advancement =
       //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);

@@ -148,7 +148,8 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
     const _evaluateFormulaValue = (match, p1, offset, string) => {
         // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
-        let formula = p1.replace(/[\[\]]/g, '');
+        /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
+        let formula = p1.replace(/[\[\[\]\]]/g, '');
         return utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.data.data);
     }
     const _evalKeys = (changes) => {

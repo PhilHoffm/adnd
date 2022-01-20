@@ -68,7 +68,7 @@ export async function processGMCommand(data = {}) {
         } else {
             // requestId already processed
             console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
-            ui.notifications.error(`Duplicate asGM request command.`);
+            ui.notifications.error(`Duplicate asGM request command.`, { permanent: true });
         }
     }
 
