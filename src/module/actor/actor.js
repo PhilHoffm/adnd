@@ -880,6 +880,7 @@ export class OSRICActor extends Actor {
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
     console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
+      console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
         // set quantity to 1 if it's set to 0
         if (!source.data.quantity) source.data.quantity = 1;
@@ -902,7 +903,8 @@ export class OSRICActor extends Actor {
         }
       }
     }
-    super.createEmbeddedDocuments(embeddedName, data, contextopt);
+    console.log("actor.js createEmbeddedDocuments processing super");
+    return super.createEmbeddedDocuments(embeddedName, data, contextopt);
   }
 
 

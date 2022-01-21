@@ -263,7 +263,7 @@ export async function applyEffect(sourceActor, sourceAction) {
  */
 // export async function undoEffect(token, effectId) {
 export async function undoEffect(targetToken, effectId) {
-    console.log("effects.js", "undoEffect", { targetToken, effectId });
+    console.log("effects.js undoEffect", { targetToken, effectId });
 
     if (!game.user.isGM) return;
 
@@ -271,10 +271,10 @@ export async function undoEffect(targetToken, effectId) {
     try {
         deleted = await targetToken.deleteEmbeddedDocuments("ActiveEffect", [effectId]);
     } catch { }
-    // console.log("effects.js", "undoEffect", { deleted });
+    console.log("effects.js undoEffect", { deleted });
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {
-        ui.notifications.error(`Removed effect ${deleted.label} on ${targetToken.name}.`);
+        ui.notifications.error(`Removed effect ${deleted[0].data.label} on ${targetToken.name}.`);
     }
 }

@@ -761,8 +761,8 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         const damageType = dmg.type;
         // if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const roll = await _roll(diceRoll);
-        console.log("dice.js adjustHPRoll Roll value = ", roll);
-        console.log("dice.js adjustHPRoll Roll total before resists = ", roll.total);
+        // console.log("dice.js adjustHPRoll Roll value = ", roll);
+        // console.log("dice.js adjustHPRoll Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
         rolled.rawformulas.push(dmg.formula);
         rolled.results.push(roll.result);
@@ -770,9 +770,10 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         rolled.totalValues += parseInt(roll.total);
         dmgDone.push({
             dmg: roll.total,
-            type: damageType
+            type: damageType,
+            roll: roll,
         });
-        console.log("dice.js adjustHPRoll Roll", roll, roll.terms, roll.results, roll.total);
+        // console.log("dice.js adjustHPRoll Roll", roll, roll.terms, roll.results, roll.total);
     } // end for damageFormulas
 
 
@@ -853,7 +854,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                 const nTargetHPOriginalValue = hpPath.value;
                 let nTargetHPResult = nTargetHPOriginalValue;
 
-                console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
+                // console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
 
                 if (bDamage) {
                     nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
@@ -865,7 +866,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
 
                 nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
 
-                console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
+                // console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
                 utilitiesManager.runAsGM({
                     operation: 'adjustTargetHealth',
                     user: game.user.id,
@@ -930,7 +931,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         } else
             for (let targetToken of aTargets) {
 
-                console.log("dice.js applyDamageAndChat targetToken--->", targetToken);
+                // console.log("dice.js applyDamageAndChat targetToken--->", targetToken);
                 let targetActor = targetToken.actor;
                 let damageTotalDone = 0;
                 let absorbedTotal = 0;
@@ -940,13 +941,13 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                 // loop through each damage formula rolled
                 for (let entry of dmgDone) {
                     let rollTotal = entry.dmg;
-                    console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
+                    // console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
                     const damageType = entry.type;
                     if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-                    console.log("dice.js applyDamageAndChat targetToken--->", { targetToken });
+                    // console.log("dice.js applyDamageAndChat targetToken--->", { targetToken });
                     const saveCache = await targetToken.document.getFlag("osric", "saveCache");
                     const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-                    console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
+                    // console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
 
                     // if this is damage, calculate resists
                     if (bDamage) {
@@ -956,8 +957,8 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
 
                         // check weapon for magic to hit potency and metal type that works
                         if ((sourceItem && sourceItem.type === 'weapon')) {
-                            console.log("dice.js metals section sourceItem", sourceItem)
-                            console.log("dice.js metals section sourceAction", sourceAction)
+                            // console.log("dice.js metals section sourceItem", sourceItem)
+                            // console.log("dice.js metals section sourceAction", sourceAction)
                             let specialMetal = false; // Need to know if we found special metal in item
                             const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
                             const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
@@ -970,20 +971,20 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                             const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
                             // const propertiesList = itemProperties.map(entry => { return entry.trim().toLowerCase() });
 
-                            const metals = Object.values(targetActor.data.data.resistances.weapon.metals);
-                            console.log("dice.js metals section magicPotency", magicPotency)
-                            console.log("dice.js metals section targetMagicPotency", targetMagicPotency)
-                            console.log("dice.js metals section metals", metals)
-                            console.log("dice.js metals section properties", propertiesList);
+                            const metals = sourceActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
+                            // console.log("dice.js metals section magicPotency", magicPotency)
+                            // console.log("dice.js metals section targetMagicPotency", targetMagicPotency)
+                            // console.log("dice.js metals section metals", metals)
+                            // console.log("dice.js metals section properties", propertiesList);
 
-                            if (metals.length && propertiesList.length) {
+                            if (metals && metals.length && propertiesList && propertiesList.length) {
                                 // && Object.values(sourceItem.data.data.attributes.properties).length) {
-                                console.log("dice.js metals section itemProperties", itemProperties)
+                                // console.log("dice.js metals section itemProperties", itemProperties)
                                 // targetActor.data.data.resistances.weapon.metals.forEach((metal) => {
                                 for (const metal of metals) {
-                                    console.log("dice.js metals section metal", metal)
+                                    // console.log("dice.js metals section metal", metal)
                                     if (propertiesList.includes(metal.type.toLowerCase().trim())) {
-                                        console.log("dice.js metals section metal.protection", metal.protection)
+                                        // console.log("dice.js metals section metal.protection", metal.protection)
                                         switch (metal.protection) {
                                             case 'halve':
                                                 rollTotal = Math.round(rollTotal * 0.5);
@@ -1000,7 +1001,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                             if (!specialMetal && (magicPotency < targetMagicPotency)) { // check this last
                                 rollTotal = 0;
                             }
-                            console.log("dice.js metals section rollTotal", rollTotal, specialMetal)
+                            // console.log("dice.js metals section rollTotal", rollTotal, specialMetal)
                         } // end of weapon magic/metal resists
 
                         // TODO add flavor for resists and absorb
@@ -1017,16 +1018,18 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
                             rollTotal = 0;
                             // best effort to not lose modifiers outside of die rolls
-                            const otherTerms = roll.total - roll.results[0];
-                            for (let dieRoll of roll.dice) {
-                                for (let rolled of dieRoll.results) {
-                                    rollTotal += Math.max((rolled.result + (parseInt(resistsPerdice))), 1);
+                            const perRollTotal = entry.roll.total;
+                            const diceRollResults = entry.roll.dice[0].total ? entry.roll.dice[0].total : 0;
+                            const otherTerms = diceRollResults ? (perRollTotal - diceRollResults) : 0;
+                            for (let dieRoll of entry.roll.dice) {
+                                for (let perRolled of dieRoll.results) {
+                                    rollTotal += Math.max((perRolled.result + (parseInt(resistsPerdice))), 1);
                                     // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
                                     // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
                                 }
                             }
                             rollTotal += otherTerms;
-                            console.log("dice.js applyDamageAndChat perdice rollTotal", rollTotal);
+                            // console.log("dice.js applyDamageAndChat perdice rollTotal", rollTotal);
                         }
 
                         // resists by amount 50%/100%/-100%/whatever entered reduced damage
@@ -1034,13 +1037,13 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         try {
                             resist = targetActor.data.data.mods.resists[damageType];
                         } catch { }
-                        console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
+                        // console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
                         if (resist && Number.isNumeric(resist)) {
                             const amount = parseInt(resist);
                             if (amount && amount != 0) {
                                 const resistAmount = (amount * 0.01); // get percent multiplier
                                 rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
-                                console.log("dice.js applyDamageAndChat resist", { amount, resistAmount, rollTotal });
+                                // console.log("dice.js applyDamageAndChat resist", { amount, resistAmount, rollTotal });
                             }
                         }
 
@@ -1079,7 +1082,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                                                 } else {
                                                     rollTotal = absorbDiff;
                                                     amountleft = 0;
-                                                    console.log("dice.js absorb effect", effect);
+                                                    // console.log("dice.js absorb effect", effect);
                                                     depletedEffect.push(effect._id);
                                                     // console.log("dice.js applyDamageAndChat absorbed", amount);
                                                     absorbed += amount;
@@ -1122,12 +1125,12 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                     // } // end resist/absorb checks
                     console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);
                     damageTotalDone += rollTotal;
-                    console.log("dice.js applyDamageAndChat damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal, clearSaveCache, halfDamageFromSave });
+                    // console.log("dice.js applyDamageAndChat damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal, clearSaveCache, halfDamageFromSave });
                     if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
                 } // end for dmg
 
                 if (clearSaveCache) { // we used up the save for 1/2, clear flag
-                    console.log("dice.js applyDamageAndChat clearSaveCache", clearSaveCache);
+                    // console.log("dice.js applyDamageAndChat clearSaveCache", clearSaveCache);
                     deleteSaveCache(sourceActor, targetToken);
                     clearSaveCache = false;
                 }
@@ -1147,7 +1150,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
  */
 export function rollAbility(event) {
 
-    console.log("dice.js", "rollAbility");
+    console.log("dice.js rollAbility");
 
     event.preventDefault();
     const element = event.currentTarget;
