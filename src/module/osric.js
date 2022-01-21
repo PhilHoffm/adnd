@@ -79,6 +79,7 @@ Hooks.once('init', async function () {
     effectManager: effectManager,
     actionManager: actionManager,
     utilitiesManager: utilitiesManager,
+    library: {},
     //    chat: chat,
     rollItemMacro: macrosManager.rollItemMacro,
   };
@@ -99,10 +100,6 @@ Hooks.once('init', async function () {
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
-
-  // Charsheet tweaks
-  CONFIG.sidetab = false;
-
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
@@ -130,3 +127,4 @@ Hooks.once('init', async function () {
 });
 
 initHooks.default();
+

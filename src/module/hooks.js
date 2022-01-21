@@ -9,6 +9,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as combatManager from "./combat.js";
+import * as initLibrary from "./library.js"
 
 export default function () {
     /**
@@ -17,9 +18,9 @@ export default function () {
 
     // //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
     // Hooks.on("preCreateActor", (document, createData, options, userId) => {
-    //   console.log("osric.js preCreateActor createData", { document, createData, options, userId });
+    //   console.log("hooks.js preCreateActor createData", { document, createData, options, userId });
     // if (createData.type === "character") {
-    //   console.log("osric.js", "createActor", "createData:PC");
+    //   console.log("hooks.js", "createActor", "createData:PC");
     //   mergeObject(createData,
     //     {
     //       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
@@ -33,7 +34,7 @@ export default function () {
     //   createData.token.actorLink = true;
     // } else if (createData.type === "npc") {
     //   // NPC settings
-    //   console.log("osric.js", "createActor", "createData:NPC");
+    //   console.log("hooks.js", "createActor", "createData:NPC");
     //   mergeObject(createData,
     //     {
     //       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
@@ -52,7 +53,7 @@ export default function () {
      * 
      */
     Hooks.on("preCreateItem", (createData, options, userId) => {
-        console.log("osric.js", "preCreateItem", { createData, options, userId });
+        console.log("hooks.js", "preCreateItem", { createData, options, userId });
         // switch (createData.type) {
         //   case 'weapon':
         //     createData.img = OSRIC.icons.general.combat.melee;
@@ -71,7 +72,7 @@ export default function () {
      * This is for ActiveEffect mode CUSTOM, not used yet
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
-        console.log("osric.js applyActiveEffect", { actor, effectData });
+        console.log("hooks.js applyActiveEffect", { actor, effectData });
     });
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
@@ -112,15 +113,27 @@ export default function () {
      * 
      */
     Hooks.on("ready", async () => {
-
+        console.log("hooks.js Hook:ready");
         game.socket.on('system.osric', (data) => {
-            console.log("osric.js", "game.socket.on", { data });
+            console.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
         });
 
         // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
         Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
 
+        await initLibrary.default();
+    });
+
+    /**
+     * 
+     * A hook event that fires whenever the contents of a Compendium pack were modified.
+     * This hook fires for all connected clients after the update has been processed.
+     * 
+     */
+    Hooks.on("updateCompendium", async (object, documents, options, userId) => {
+        console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
+        await initLibrary.default();
     });
 
     /**
@@ -147,34 +160,34 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateCombat", (combat, data) => {
-        // console.log("osric.js Hook: preUpdateCombat 1 ", { combat, data });
+        // console.log("hooks.js Hook: preUpdateCombat 1 ", { combat, data });
         // combat.combatants.forEach(entry => {
         //     // clear saveCache
-        //     console.log("osric.js Hook: preUpdateCombat 2 entry.actor.token", entry.actor.token);
+        //     console.log("hooks.js Hook: preUpdateCombat 2 entry.actor.token", entry.actor.token);
         //     entry.actor.token.unsetFlag("osric", "saveCache");
         //     //
         //     combatManager.processRegen(entry.actor.token);
         // });
-        console.log("osric.js Hook: preUpdateCombat 3 END");
+        console.log("hooks.js Hook: preUpdateCombat 3 END");
     });
 
     Hooks.on("updateCombat", (combat, data, options) => {
-        console.log("osric.js Hook: updateCombat START ", { combat, data, options });
+        console.log("hooks.js Hook: updateCombat START ", { combat, data, options });
 
         if (data.round > 0) {
-            console.log("osric.js Hook: updateCombat ROUND");
+            console.log("hooks.js Hook: updateCombat ROUND");
             combat.combatants.forEach(entry => {
                 // clear saveCache
-                console.log("osric.js Hook: updateCombat 2 entry", entry);
+                console.log("hooks.js Hook: updateCombat 2 entry", entry);
                 combatManager.processStartRound(entry);
             });
         } else if (data.turn > 0) {
             // track turn stuff
-            console.log("osric.js Hook: updateCombat TURN");
+            console.log("hooks.js Hook: updateCombat TURN");
         } else {
-            console.log("osric.js Hook: updateCombat ?????");
+            console.log("hooks.js Hook: updateCombat ?????");
         }
-        console.log("osric.js Hook: updateCombat 4 END");
+        console.log("hooks.js Hook: updateCombat 4 END");
     });
     /**
      * 
@@ -183,23 +196,23 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateActor", (actor, updatedData) => {
-        console.log("osric.js Hook: preUpdateActor", { actor, updatedData });
+        console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
         // if (updatedData.data.spellInfo) {
-        //   console.log("osric.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+        //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
         //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
         //   updatedData.data.spellInfo = slotBundle;
         // }
 
-        console.log("osric.js", "Hook: preUpdateActor __END");
+        console.log("hooks.js", "Hook: preUpdateActor __END");
     });
 
     Hooks.on("updateActiveEffect", (actor, updatedData) => {
-        // console.log("osric.js", "Hook: updateActiveEffect", { actor, updatedData });
+        // console.log("hooks.js", "Hook: updateActiveEffect", { actor, updatedData });
 
         // const slotBundle = actor.buildSpellInfoBundle(actor.data);
         // actor.update({ "data.spellInfo": slotBundle });
 
-        // console.log("osric.js", "Hook: updateActiveEffect __END");
+        // console.log("hooks.js", "Hook: updateActiveEffect __END");
     });
 
     /**
@@ -212,7 +225,7 @@ export default function () {
 
         // const sourceItemId = item.id;
         // const sourceItem = game.items.get(sourceItemId);
-        // console.log("osric.js", "Hook: dropActorSheetData sourceItem", sourceItem);
+        // console.log("hooks.js", "Hook: dropActorSheetData sourceItem", sourceItem);
         // // Class item initiatites a level up to 1 process
         // if (sourceItem.type === 'class') {
         //   if (actor.sheet) {

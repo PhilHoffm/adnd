@@ -104,10 +104,27 @@
   text-align: right;
 }
 
-.spell-component {
-  font-size: 10px;
+.item-spell {
+  font-size: 13px;
 
+  // .spell-details-label {
+
+  // }
+
+  .spell-details-input {
+    flex-grow: 2;
+  }
+  
+  .spell-details-block {
+    padding: 3px;
+  }
+
+  .spell-component {
+    // font-size: 10px;
+    text-align: center;
+  }
 }
+
 
 //--------------
 

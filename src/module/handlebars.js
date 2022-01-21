@@ -168,4 +168,21 @@ export default function () {
         arg.pop();
         return arg.join('');
     });
+
+    // if equals (ignore case if string)
+    Handlebars.registerHelper('ifeq', function (a, b, options) {
+        if (typeof a === 'string' && typeof b === 'string') {
+            if (a.toLowerCase() == b.toLowerCase()) { return options.fn(this); }
+        } else
+            if (a == b) { return options.fn(this); }
+        return options.inverse(this);
+    });
+
+    // if not equals (ignore case if string)
+    Handlebars.registerHelper('ifnoteq', function (a, b, options) {
+        if (typeof a === 'string' && typeof b === 'string') {
+            if (a.toLowerCase() != b.toLowerCase()) { return options.fn(this); }
+        } else if (a != b) { return options.fn(this); }
+        return options.inverse(this);
+    });
 }
