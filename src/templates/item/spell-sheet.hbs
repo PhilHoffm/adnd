@@ -94,26 +94,16 @@
                         
                         <div class="flexrow">
                             <div class="spell-details-label">Components</div>
-                            <ol class="flexrow" style="flex-shrink: 1;" >
-                                <li>
+                            <div class="spell-details-input">
+                                <div class="spell-component-grid" style="width: 40px;">
                                     <div class="spell-component">V</div>
-                                    <div class="spell-component">
-                                        <input name="data.components.verbal" style="background-size: 10px 10px;" type="checkbox" {{checked data.components.verbal}}/>
-                                    </div>
-                                </li>
-                                <li>
                                     <div class="spell-component">S</div>
-                                    <div class="spell-component">
-                                        <input name="data.components.somatic" style="background-size: 10px 10px;" type="checkbox" {{checked data.components.somatic}}/>
-                                    </div>
-                                </li>
-                                <li>
                                     <div class="spell-component">M</div>
-                                    <div class="spell-component">
-                                        <input name="data.components.material" style="background-size: 10px 10px;" type="checkbox" {{checked data.components.material}}/>
-                                    </div>
-                                </li>
-                            </ol>
+                                    <input class="spell-component" name="data.components.verbal" type="checkbox" {{checked data.components.verbal}}/>
+                                    <input class="spell-component" name="data.components.somatic"  type="checkbox" {{checked data.components.somatic}}/>
+                                    <input class="spell-component" name="data.components.material" type="checkbox" {{checked data.components.material}}/>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

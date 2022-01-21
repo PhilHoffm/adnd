@@ -11,61 +11,63 @@ import * as combatManager from "./combat.js";
  * 
  */
 export default async function () {
-    const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
-    const worldSpells = await game.items.filter(it => { return it.type === 'spell' });
+    if (!game.osric.library.isImporting) {
+        const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
+        const worldSpells = await game.items.filter(it => { return it.type === 'spell' });
 
-    const _sortByName = (a, b) => {
-        const nameA = a.name.toUpperCase();
-        const nameB = b.name.toUpperCase();
-        if (nameA < nameB) {
-            return -1;
-        }
-        if (nameA > nameB) {
-            return 1;
-        }
-
-        // names must be equal
-        return 0;
-    }
-
-    const _spellCombine = (type) => {
-        let spellList = [];
-        compendiumSpells.forEach(element => {
-            if (type && element.data.data.type.toLowerCase() === type) {
-                spellList.push(element);
-            } else if (!type) {
-                spellList.push(element);
+        const _sortByName = (a, b) => {
+            const nameA = a.name.toUpperCase();
+            const nameB = b.name.toUpperCase();
+            if (nameA < nameB) {
+                return -1;
             }
-        });
-        worldSpells.forEach(element => {
-            if (type && element.data.data.type.toLowerCase() === type) {
-                spellList.push(element);
-            } else if (!type) {
-                spellList.push(element);
+            if (nameA > nameB) {
+                return 1;
             }
-        });
 
-        spellList.sort(_sortByName)
-        return spellList;
+            // names must be equal
+            return 0;
+        }
+
+        const _spellCombine = (type) => {
+            let spellList = [];
+            compendiumSpells.forEach(element => {
+                if (type && element.data.data.type.toLowerCase() === type) {
+                    spellList.push(element);
+                } else if (!type) {
+                    spellList.push(element);
+                }
+            });
+            worldSpells.forEach(element => {
+                if (type && element.data.data.type.toLowerCase() === type) {
+                    spellList.push(element);
+                } else if (!type) {
+                    spellList.push(element);
+                }
+            });
+
+            spellList.sort(_sortByName)
+            return spellList;
+        }
+
+        // const _spellByLevel = (list, lvl) => {
+        //     return list.filter(s => { return parseInt(s.data.data.level) == lvl });
+        // }
+
+        const arcaneList = _spellCombine('arcane');
+        const divineList = _spellCombine('divine');
+
+        game.osric.library.spells = {
+            all: _spellCombine(),
+            arcane: {
+                all: arcaneList,
+            },
+            divine: {
+                all: divineList,
+            },
+        }
+
+        console.log("library.js completed game.osric.library.spells build.",)
     }
-
-    // const _spellByLevel = (list, lvl) => {
-    //     return list.filter(s => { return parseInt(s.data.data.level) == lvl });
-    // }
-
-    const arcaneList = _spellCombine('arcane');
-    const divineList = _spellCombine('divine');
-
-    game.osric.library.spells = {
-        all: _spellCombine(),
-        arcane: {
-            all: arcaneList,
-        },
-        divine: {
-            all: divineList,
-        },
-    }
-
-    console.log("library.js completed game.osric.library.spells build.",)
 }
 

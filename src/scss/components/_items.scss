@@ -119,9 +119,20 @@
     padding: 3px;
   }
 
+  .spell-component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    grid-auto-rows: minmax(10px, auto);
+    width: 50px;
+  }
+
   .spell-component {
-    // font-size: 10px;
+    font-size: 10px;
+    margin: auto;
+    width: 15px;height: 15px;
     text-align: center;
+    align-content: center;
   }
 }
 
