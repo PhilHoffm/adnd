@@ -38,7 +38,9 @@
                             <div class="memorization-controls">
                                 <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
                                 <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                {{#ifnoteq spellType 'divine'}}
                                 <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+                                {{/ifnoteq}}
                             </div>
                         {{else}}
                             <div class="memorization-slot-empty">

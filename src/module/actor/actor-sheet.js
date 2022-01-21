@@ -200,7 +200,7 @@ export class OSRICActorSheet extends ActorSheet {
         data.data.memorizations[spellType] = {
           'memslots': data.data.spellInfo.memorization[spellType],
           'spellslots': data.actor.data.data.spellInfo.slots[spellType],
-          'spellItemsByLevel': data.data.spellsByLevel[spellType]
+          'spellItemsByLevel': data.data.spellsByLevel[spellType],
         }
       }
 
@@ -232,6 +232,20 @@ export class OSRICActorSheet extends ActorSheet {
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
       }
     });
+
+    // Divine spells we get everything in the "world" and compendiums, they dont use books
+    const spellType = 'divine'
+    for (const spell of game.osric.library.spells.divine.all) {
+      // if caster can mem this slot we store it.
+      //TODO add way to filter only minor/major spheres the priest can mem
+      if (sheetData.actor.data.data.spellInfo.slots.divine.value[spell.data.data.level]) {
+        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
+
+        if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
+
+        sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+      }
+    }
   }
 
   // TODO implement this...
@@ -325,6 +339,10 @@ export class OSRICActorSheet extends ActorSheet {
         console.log("actor-sheet.js item-edit", "ev", ev);
         const li = $(ev.currentTarget).parents(".item");
         const item = this.actor.items.get(li.data("id"));
+        if (!item) {
+          ui.notifications.error(`Item cannot be found in inventory.`)
+          return;
+        }
         item.sheet.render(true);
       });
 
@@ -441,8 +459,17 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_onSelectedSpell", { type, level, index });
 
     // get item id (spell) as item
-    const item = this.actor.getEmbeddedDocument("Item", spellId);
+    let item;
+    if (type === 'divine') {
+      item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, spellId);
+    } else {
+      item = this.actor.getEmbeddedDocument("Item", spellId);
+    }
 
+    if (!item) {
+      ui.notifications.error(`Unable to find spell item.`);
+      return;
+    }
     // console.log("actor-sheet.js _onSelectedSpell", { item });
 
     let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
@@ -714,9 +741,12 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js", "_itemChatRoll", "itemID", itemID);
     // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
-    const item = this.actor.items.get(itemID);
+    let item = this.actor.items.get(itemID);
 
     if (slotType) {
+      // divine spells are not in inventory
+      if (slotType === 'divine') item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, itemID);
+
       if (!item) {
         ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
         return;

@@ -153,12 +153,17 @@ export class OSRICItem extends Item {
     // targets are always tokens!
     // const targetActor = targetToken ? targetToken.actor : undefined;
 
-    const item = itemId ? sourceActor.items.get(itemId) : undefined;
-
     // these are values used for spells that are memorized
     const slotIndex = bCastSpell ? closest.dataset.index : undefined;
     const slotType = bCastSpell ? closest.dataset.type : undefined;
     const slotLevel = bCastSpell ? closest.dataset.level : undefined;
+
+    let item = itemId ? sourceActor.items.get(itemId) : undefined;
+    if (bCastSpell) {
+      if (slotType === 'divine') {
+        item = sourceActor._getServerSpellById(game.osric.library.spells.divine.all, itemId);
+      }
+    }
 
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));

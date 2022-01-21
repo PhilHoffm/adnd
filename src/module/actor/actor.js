@@ -858,10 +858,12 @@ export class OSRICActor extends Actor {
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
     // console.log("actor.js deleteEmbeddedDocuments 1", { embeddedName, ids, contextopt });
-    for (const itemId of ids) {
-      const source = this.items.get(itemId);
-      if (source && source.data.data?.itemList && source.data.data.itemList.length) {
-        this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
+    if (embeddedName === 'Item') {
+      for (const itemId of ids) {
+        const source = this.items.get(itemId);
+        if (source && source.data.data?.itemList && source.data.data.itemList.length) {
+          this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
+        }
       }
     }
     return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
@@ -877,28 +879,45 @@ export class OSRICActor extends Actor {
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
     console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
-    for (const source of data) {
-      // set quantity to 1 if it's set to 0
-      if (!source.data.quantity) source.data.quantity = 1;
-      // check for sub-items and add them
-      if (source && source.data?.itemList && source.data.itemList.length) {
-        const itemList = [];
-        for (const subItemId of source.data.itemList) {
-          const newSubItem = game.items.get(subItemId);
-          if (newSubItem) {
-            const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-            if (newItemData) {
-              itemList.push(newItemData);
+    if (embeddedName === 'Item') {
+      for (const source of data) {
+        // set quantity to 1 if it's set to 0
+        if (!source.data.quantity) source.data.quantity = 1;
+        // check for sub-items and add them
+        if (source && source.data?.itemList && source.data.itemList.length) {
+          const itemList = [];
+          for (const subItemId of source.data.itemList) {
+            const newSubItem = game.items.get(subItemId);
+            if (newSubItem) {
+              const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+              if (newItemData) {
+                itemList.push(newItemData);
+              }
             }
           }
-        }
-        if (itemList.length) {
-          const newList = await this.createEmbeddedDocuments("Item", itemList, { keepId: true });
-          // console.log("actor.js createEmbeddedDocuments newList", { newList });
+          if (itemList.length) {
+            const newList = await this.createEmbeddedDocuments("Item", itemList, { keepId: true });
+            // console.log("actor.js createEmbeddedDocuments newList", { newList });
+          }
         }
       }
     }
     super.createEmbeddedDocuments(embeddedName, data, contextopt);
   }
+
+
+  _getServerSpellById(list, id) {
+    let spellItem;
+
+    for (const spell of list) {
+      if (spell.id === id) {
+        spellItem = spell;
+        break;
+      }
+    }
+
+    return spellItem;
+  }
+
 }
 

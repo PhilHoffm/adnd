@@ -4,11 +4,29 @@ import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as combatManager from "./combat.js";
 
+/**
+ * 
+ * This scans compendiums and world spells and places them into game.osric.library.spells.*
+ * for use in various spell lists
+ * 
+ */
 export default async function () {
-
-
     const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
     const worldSpells = await game.items.filter(it => { return it.type === 'spell' });
+
+    const _sortByName = (a, b) => {
+        const nameA = a.name.toUpperCase();
+        const nameB = b.name.toUpperCase();
+        if (nameA < nameB) {
+            return -1;
+        }
+        if (nameA > nameB) {
+            return 1;
+        }
+
+        // names must be equal
+        return 0;
+    }
 
     const _spellCombine = (type) => {
         let spellList = [];
@@ -26,12 +44,26 @@ export default async function () {
                 spellList.push(element);
             }
         });
+
+        spellList.sort(_sortByName)
         return spellList;
     }
 
+    // const _spellByLevel = (list, lvl) => {
+    //     return list.filter(s => { return parseInt(s.data.data.level) == lvl });
+    // }
+
+    const arcaneList = _spellCombine('arcane');
+    const divineList = _spellCombine('divine');
+
     game.osric.library.spells = {
         all: _spellCombine(),
-        arcane: _spellCombine('arcane'),
-        divine: _spellCombine('divine'),
+        arcane: {
+            all: arcaneList,
+        },
+        divine: {
+            all: divineList,
+        },
     }
 }
+

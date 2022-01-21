@@ -231,6 +231,8 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
 
     if (bSaveCheck) {
         processSave(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.saveCheck.formula}`);
+    } else {
+        //TODO we have a cast and no save check, we should at least show a chatCard spell was cast.
     }
     if (bAbilityCheck) {
         processAbilityCheck(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.abilityCheck.formula}`);

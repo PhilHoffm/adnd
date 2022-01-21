@@ -185,8 +185,9 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         transfer: false,
         "changes": _evalKeys(foundry.utils.deepClone(action.effect.changes)),
     }], { parent: targetToken.actor });
+    console.log("effects.js effect", { effect });
     const appliedEffect = Object.values(effect)[0];
-    console.log("effects.js", "applyActionEffect", { appliedEffect });
+    console.log("effects.js applyActionEffect", { appliedEffect });
 
     // if (game.combat) {
     //     effect.duration.startRound = game.combat.round;
