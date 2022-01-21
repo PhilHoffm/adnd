@@ -41,6 +41,7 @@ export default function () {
 
     // used for displaying player friendly formula, such as 5d6 instead of the complete
     Handlebars.registerHelper('resolveFormula', function (v1, v2, options) {
+        // console.log("resolveFormula vars=========>", { v1, v2 })
         if (v1 && v2) {
             let rolled;
             try {
@@ -49,8 +50,9 @@ export default function () {
                 return `handlebar helper, resolveFormula: formula error ${err}`
             }
             return rolled.formula;
+        } else {
+            return v1;
         }
-        return v1;
     });
 
     Handlebars.registerHelper('checklength', function (v1, v2, options) {

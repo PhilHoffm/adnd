@@ -131,14 +131,17 @@ export default function () {
      * This hook fires for all connected clients after the update has been processed.
      * 
      */
-    Hooks.on("updateCompendium", async (object, documents, options, userId) => {
+    Hooks.on("updateCompendium", (object, documents, options, userId) => {
         console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
-        await initLibrary.default();
-        for (const actor of game.actors) {
-            if (actor.hasSpellSlots && actor.sheet) {
-                actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
-            }
-        }
+        
+        //TODO this bit causes edits in actions for compendium items to reset after first change.. need to figure out why.
+        
+        // initLibrary.default();
+        // for (const actor of game.actors) {
+        //     if (actor.hasSpellSlots && actor.sheet) {
+        //         actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
+        //     }
+        // }
     });
 
     /**

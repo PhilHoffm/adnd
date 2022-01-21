@@ -20,14 +20,13 @@
          --}}
 
          <ul class="flexrow">
-            <ol  class="spell-details-block">
+            <ol class="spell-details-block">
                 <div class="spell-left-side flexrow">
                     <div class="">
-
                         <div class="flexrow">
                             {{#ifeq data.type 'arcane'}}
                                 <div class="spell-details-label">School</div>
-                                <div class="spell-school" >
+                                <div class="spell-school spell-details-input" >
                                     <input name="data.school" type="text" value="{{data.school}}" />
                                 </div>
                             {{/ifeq}}
