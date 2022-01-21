@@ -37,7 +37,7 @@ export class OSRICActorSheet extends ActorSheet {
   getData() {
 
     const baseData = super.getData();
-    console.log("actor-sheet.js", "getData", { baseData })
+    console.log("actor-sheet.js getData", { baseData })
 
     const sheetData = {
       isGM: game.user.isGM,
@@ -52,14 +52,14 @@ export class OSRICActorSheet extends ActorSheet {
       isPC: (baseData.actor.data.type === "character"),
     };
 
-    console.log("actor-sheet.js", "getData", { sheetData })
+    console.log("actor-sheet.js getData", { sheetData })
 
     // Prepare active effects
     sheetData.effects = prepareActiveEffectCategories(this.actor.effects);
 
-    console.log("actor-sheet.js getData", "this", this)
+    console.log("actor-sheet.js getData this", this)
     // console.log("actor-sheet.js", "getData this.entity", this.entity);
-    console.log("actor-sheet.js", "getData baseData.actor", sheetData.actor);
+    console.log("actor-sheet.js getData baseData.actor", sheetData.actor);
 
     // this.actor._prepareSpellSlots();
 
@@ -223,10 +223,9 @@ export class OSRICActorSheet extends ActorSheet {
     sheetData.actor.data.spells.forEach(spell => {
       console.log("actor-sheet.js _prepareSpellsToMem spell-->", spell);
       const spellType = spell.data.data.type.toLowerCase();
+      sheetData.data.spellsByLevel[spellType] = {};
       //TODO check if the spell is "known" ?
       if (spellType) {
-        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
-
         if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
 
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
@@ -235,12 +234,11 @@ export class OSRICActorSheet extends ActorSheet {
 
     // Divine spells we get everything in the "world" and compendiums, they dont use books
     const spellType = 'divine'
+    sheetData.data.spellsByLevel[spellType] = {}
     for (const spell of game.osric.library.spells.divine.all) {
       // if caster can mem this slot we store it.
       //TODO add way to filter only minor/major spheres the priest can mem
       if (sheetData.actor.data.data.spellInfo.slots.divine.value[spell.data.data.level]) {
-        if (!sheetData.data.spellsByLevel[spellType]) sheetData.data.spellsByLevel[spellType] = {};
-
         if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
 
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
@@ -459,12 +457,13 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_onSelectedSpell", { type, level, index });
 
     // get item id (spell) as item
-    let item;
-    if (type === 'divine') {
+    let campaignItem = false;
+    let item = this.actor.getEmbeddedDocument("Item", spellId);
+    if (!item && type === 'divine') {
       item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, spellId);
-    } else {
-      item = this.actor.getEmbeddedDocument("Item", spellId);
+      campaignItem = true;
     }
+
 
     if (!item) {
       ui.notifications.error(`Unable to find spell item.`);
@@ -475,7 +474,7 @@ export class OSRICActorSheet extends ActorSheet {
     let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
-    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
+    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: !campaignItem };
 
     await this.actor.update({ "data.spellInfo.memorization": memSlots })
   }
@@ -553,12 +552,12 @@ export class OSRICActorSheet extends ActorSheet {
     const type = dataset.type;
     const level = dataset.level;
     const index = dataset.index; // use this to replace existing spell
-    console.log("actor-sheet.js", "_onDropSpell", { type, level, index });
+    console.log("actor-sheet.js _onDropSpell", { type, level, index });
 
     let data;
     try {
       data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-      console.log("actor-sheet.js", "_onDropSpell", { data });
+      console.log("actor-sheet.js _onDropSpell", { data });
       if (data.type !== "Item") return;
     }
     catch (err) {
@@ -566,24 +565,24 @@ export class OSRICActorSheet extends ActorSheet {
       console.log(err);
       return false;
     }
-    console.log("actor-sheet.js", "_onDropSpell", { data });
+    console.log("actor-sheet.js _onDropSpell", { data });
 
     const item = data.data;
-    console.log("actor-sheet.js", "_onDropSpell", { item });
+    console.log("actor-sheet.js _onDropSpell", { item });
 
     const spellType = item.data.type.toLowerCase();
     if (item && parseInt(level) === item.data.level && spellType === type) {
       let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
-      console.log("actor-sheet.js", "_onDropSpell1", { memSlots });
+      console.log("actor-sheet.js _onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
       memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
-      console.log("actor-sheet.js", "_onDropSpell2", { memSlots });
+      console.log("actor-sheet.js _onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else if (item) {
       if (parseInt(level) != item.data.level) ui.notifications.error(`Level ${item.data.level} is not a valid spell level for this slot.`);
       if (spellType !== type) ui.notifications.error(`${spellType} is not a valid type for this slot.`);
     } else {
-      console.log("actor-sheet.js", "_onDropSpell", "ERROR", { item, level, type });
+      console.log("actor-sheet.js _onDropSpell ERROR", { item, level, type });
     }
 
   }
@@ -745,7 +744,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (slotType) {
       // divine spells are not in inventory
-      if (slotType === 'divine') item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, itemID);
+      if (!item && slotType === 'divine') item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, itemID);
 
       if (!item) {
         ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });

@@ -65,5 +65,7 @@ export default async function () {
             all: divineList,
         },
     }
+
+    console.log("library.js completed game.osric.library.spells build.",)
 }
 

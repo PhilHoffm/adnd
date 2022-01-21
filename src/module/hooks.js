@@ -134,6 +134,11 @@ export default function () {
     Hooks.on("updateCompendium", async (object, documents, options, userId) => {
         console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
         await initLibrary.default();
+        for (const actor of game.actors) {
+            if (actor.hasSpellSlots && actor.sheet) {
+                actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
+            }
+        }
     });
 
     /**
