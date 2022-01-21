@@ -10,11 +10,14 @@ import * as combatManager from "./combat.js";
  * for use in various spell lists
  * 
  */
-export default function () {
+export default async function () {
     if (!game.osric.library.isImporting) {
-        let compendiumSpells;
-        let worldSpells;
 
+        //await game.packs.get("world.spell.compendium").getIndex({fields: ['data']}) // value.data.*
+        console.log("library.js default() - START")
+        const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
+        const worldSpells = await game.items.filter(it => { return it.type === 'spell' });
+        console.log("library.js default() - COLLECTED")
         const _sortByName = (a, b) => {
             const nameA = a.name.toUpperCase();
             const nameB = b.name.toUpperCase();
@@ -50,36 +53,20 @@ export default function () {
             return spellList;
         }
 
-        let promiseCompendiumSpells = new Promise(function (resolve, reject) {
-            resolve(game.packs.get("world.spell.compendium").getDocuments());
-        });
-        promiseCompendiumSpells.then(
-            cSpells => {
-                compendiumSpells = cSpells;
-                let promiseWorldSpells = new Promise(function (resolve, reject) {
-                    resolve(game.items.filter(it => { return it.type === 'spell' }));
-                });
-                promiseWorldSpells.then(
-                    wSpells => {
-                        worldSpells = wSpells;
+        const arcaneList = _spellCombine('arcane');
+        const divineList = _spellCombine('divine');
 
-                        const arcaneList = _spellCombine('arcane');
-                        const divineList = _spellCombine('divine');
+        game.osric.library.spells = {
+            all: _spellCombine(),
+            arcane: {
+                all: arcaneList,
+            },
+            divine: {
+                all: divineList,
+            },
+        }
 
-                        game.osric.library.spells = {
-                            all: _spellCombine(),
-                            arcane: {
-                                all: arcaneList,
-                            },
-                            divine: {
-                                all: divineList,
-                            },
-                        }
-
-                        console.log("library.js completed game.osric.library.spells build.",)
-                    });
-
-            });
+        console.log("library.js completed game.osric.library.spells build.",)
     }
 }
 

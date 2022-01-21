@@ -133,10 +133,10 @@ export default function () {
      */
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
         console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
-        
+
         //TODO this bit causes edits in actions for compendium items to reset after first change.. need to figure out why.
-        
-        // initLibrary.default();
+
+        initLibrary.default();
         // for (const actor of game.actors) {
         //     if (actor.hasSpellSlots && actor.sheet) {
         //         actor.sheet.render(true); //refresh sheet since compendiums were updated and a spell might be gone/added
