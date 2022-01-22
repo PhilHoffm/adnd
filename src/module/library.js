@@ -11,6 +11,23 @@ import * as combatManager from "./combat.js";
  * 
  */
 export default async function () {
+
+    // set some global consts to be used
+
+    game.osric.library.const = {
+        location: {
+            CARRIED: 'carried',
+            EQUIPPED: 'equipped',
+            NOCARRIED: 'nocarried',
+        }
+    }
+
+    /**
+     * This scans compendiums and world spells and places them into game.osric.library.spells.*
+     * 
+     *  build list of spells from all packs and world files
+     *  used for priest spell selection in memorization block
+     */
     if (!game.osric.library.isImporting) {
 
         //await game.packs.get("world.spell.compendium").getIndex({fields: ['data']}) // value.data.*
@@ -28,17 +45,6 @@ export default async function () {
         // console.log("library.js default() - compendiumSpells", compendiumSpells)
         // const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
         const worldSpells = game.items.filter(it => { return it.type === 'spell' });
-        const _sortByName = (a, b) => {
-            const nameA = a.name.toUpperCase();
-            const nameB = b.name.toUpperCase();
-            if (nameA < nameB) {
-                return -1;
-            }
-            if (nameA > nameB) {
-                return 1;
-            }
-            return 0;
-        }
 
         const _spellCombine = (type) => {
             let spellList = [];
@@ -58,7 +64,7 @@ export default async function () {
                 }
             });
 
-            spellList.sort(_sortByName)
+            spellList.sort(utilitiesManager.sortByRecordName)
             return spellList;
         }
 

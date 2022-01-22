@@ -128,6 +128,7 @@
             "nocarried": "Not Carried",
             "equipped": "Equipped"
         },
+        "inventoryItemCarryState":"Item carried, not-carried or equipped",
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",

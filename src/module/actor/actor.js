@@ -86,12 +86,12 @@ export class OSRICActor extends Actor {
    */
   _prepareCharacterData(actorData) {
     const data = actorData.data;
-    // Make modifications to data here. For example:
-
   }
 
   /** @override */
   prepareDerivedData() {
+    super.prepareDerivedData();
+
     const actorData = this.data;
     const data = actorData.data;
     const isPC = (actorData.type === "character");
@@ -179,34 +179,36 @@ export class OSRICActor extends Actor {
     let ringArmor = 0;
     let cloakArmor = 0;
     let otherArmor = 0;
-    actorData.armors.forEach((item) => {
-      console.log("actor.js _prepareArmorClass item", item);
-      switch (item.data.data.protection.type) {
-        case "armor":
-          if (item.data.data.protection.ac < bestArmor) {
-            bestArmor = parseInt(item.data.data.protection.ac);
-            bestArmorMod = parseInt(item.data.data.protection.modifier);
-          }
-          break;
+    // actorData.armors.forEach((item) => {
+    for (const item of actorData.armors) {
+      if (item.data.data.location.state === 'equipped') {
+        console.log("actor.js _prepareArmorClass item", item);
+        switch (item.data.data.protection.type) {
+          case "armor":
+            if (item.data.data.protection.ac < bestArmor) {
+              bestArmor = parseInt(item.data.data.protection.ac);
+              bestArmorMod = parseInt(item.data.data.protection.modifier);
+            }
+            break;
 
-        case "shield":
-          shieldArmor += parseInt(item.data.data.protection.ac) + parseInt(item.data.data.protection.modifier);
-          break;
+          case "shield":
+            shieldArmor += parseInt(item.data.data.protection.ac) + parseInt(item.data.data.protection.modifier);
+            break;
 
-        case "ring":
-          ringArmor += parseInt(item.data.data.protection.modifier);
-          break;
+          case "ring":
+            ringArmor += parseInt(item.data.data.protection.modifier);
+            break;
 
-        case "cloak":
-          cloakArmor += parseInt(item.data.data.protection.modifier);
-          break;
+          case "cloak":
+            cloakArmor += parseInt(item.data.data.protection.modifier);
+            break;
 
-        default:
-          otherArmor += parseInt(item.data.data.protection.modifier);
-          break;
-      }
-
-    });
+          default:
+            otherArmor += parseInt(item.data.data.protection.modifier);
+            break;
+        }
+      } // is equipped?
+    }
 
     /**
       * ActiveEffect
@@ -579,6 +581,7 @@ export class OSRICActor extends Actor {
 
     data.inventory.sort(utilitiesManager.sortByRecordName);
 
+
   }
 
   //TODO Explore derived data for class/level management?
@@ -882,10 +885,24 @@ export class OSRICActor extends Actor {
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
     console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
-      console.log("actor.js createEmbeddedDocuments checking for sub-items");
+      // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
+        // console.log("actor.js createEmbeddedDocuments source", source);
+
         // set quantity to 1 if it's set to 0
         if (!source.data.quantity) source.data.quantity = 1;
+        // set default equip state
+
+        switch (source.type) {
+          case 'armor':
+          case 'weapon':
+            source.data.location.state = game.osric.library.const.location.EQUIPPED;
+            break;
+          default:
+            source.data.location.state = game.osric.library.const.location.CARRIED;
+            break;
+        }
+
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
           const itemList = [];

@@ -626,15 +626,7 @@ export class OSRICActorSheet extends ActorSheet {
     };
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
-    if (!itemData.data.quantity) itemData.data.quantity = 1;
-
     console.log("actor-sheet.js _onItemCreate itemData", itemData);
-    // Finally, create the item!
-    // if (bNPC) {
-    //   return this.actor.createOwnedItem(itemData, {});
-    // } else {
-    //   return this.actor.createOwnedItem(itemData);
-    // }
     return this.actor.createEmbeddedDocuments("Item", [itemData]);
   }
 
@@ -688,11 +680,12 @@ export class OSRICActorSheet extends ActorSheet {
     const item = this.actor.getEmbeddedDocument("Item", itemId)
 
     const carriedState = item.data.data.location.state;
-    let newState = 'nocarried';
-    if (carriedState === 'nocarried') {
-      newState = 'carried';
-    } else if (carriedState === 'carried') {
-      newState = 'equipped';
+    const locationState = game.osric.library.const.location;
+    let newState = locationState.NOCARRIED;
+    if (carriedState === locationState.NOCARRIED) {
+      newState = locationState.CARRIED;
+    } else if (carriedState === locationState.CARRIED) {
+      newState = locationState.EQUIPPED;
     }
 
     item.update({ 'data.location.state': newState });

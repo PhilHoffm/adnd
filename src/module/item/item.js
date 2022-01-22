@@ -28,6 +28,19 @@ export class OSRICItem extends Item {
     const data = this.data;
   }
 
+  /** @override */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+    console.log("item.js prepareDerivedData this", this);
+    const itemData = this.data;
+
+    if (this.isOwned && itemData.data.quantity > 0 &&
+      (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
+
+      itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
+    }
+  }
+
   /**
    * Send data from chat click roll to a chatCard template
    * 

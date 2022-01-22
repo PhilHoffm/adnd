@@ -67,8 +67,8 @@ export class OSRICItemSheet extends ItemSheet {
     //TODO move this to .effectsList?
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);
 
-    console.log("item-sheet.js", "prepareData", "this", this);
-    console.log("item-sheet.js", "prepareData", "data", sheetData);
+    console.log("item-sheet.js prepareData this", this);
+    console.log("item-sheet.js prepareData data", sheetData);
 
     action.buildActionGroups(this.document, sheetData.data.actionList = {});
 
@@ -81,7 +81,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   _prepareSubItems(data) {
 
-    // console.log("item.js", "_prepareSubItems", { data });
+    // console.log("item.js _prepareSubItems", { data });
 
     data.data.items = {};
     data.data.abilities = {};
@@ -89,7 +89,7 @@ export class OSRICItemSheet extends ItemSheet {
     if (data.data.itemList) {
       data.data.itemList.forEach((itemId) => {
         let item = game.items.get(itemId);
-        // console.log("item.js", "_prepareSubItems item", item);
+        // console.log("item.js _prepareSubItems item", item);
         if (item && item.type === 'ability') {
           data.data.abilities[itemId] = item;
         }
