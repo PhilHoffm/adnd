@@ -303,6 +303,10 @@
             "actions":[
                
             ],
+            "location": {
+               "state": "carried",
+               "parent": ""
+            },
             "resource": {
                "itemId":""
             }

@@ -220,7 +220,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _prepareSpellsByLevel(sheetData) {
     sheetData.data.spellsByLevel = {};
-    sheetData.actor.data.spells.forEach(spell => {
+    this.actor.data.spells.forEach(spell => {
       console.log("actor-sheet.js _prepareSpellsToMem spell-->", spell);
       const spellType = spell.data.data.type.toLowerCase();
       sheetData.data.spellsByLevel[spellType] = {};
@@ -238,7 +238,7 @@ export class OSRICActorSheet extends ActorSheet {
     for (const spell of game.osric.library.spells.divine.all) {
       // if caster can mem this slot we store it.
       //TODO add way to filter only minor/major spheres the priest can mem
-      if (sheetData.actor.data.data.spellInfo.slots.divine.value[spell.data.data.level]) {
+      if (this.actor.data.data.spellInfo.slots.divine.value[spell.data.data.level]) {
         if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
 
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
@@ -269,6 +269,13 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
   ]
+
+
+  // _onMemorizationSelect(event) {
+  //   console.log("actor-sheet.js _onMemorizationSelect this", this)
+  //   console.log("actor-sheet.js _onMemorizationSelect", this.actor)
+  //   this._prepareSpellsByLevel(this.actor.data);
+  // }
 
   _onItemSummary(event) {
     // this is not implemented yet.
@@ -319,6 +326,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     html.find(".item .item-name").click((event) => this._onItemSummary(event));
     html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
+
+    // html.find(".spell-block .memspell-select").click((event) => this._onMemorizationSelect(event));
 
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
@@ -374,6 +383,8 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.class-controls').click(this._classControl.bind(this));
 
       html.find(".weapon-metal-controls").click(this._manageWeaponMetals.bind(this));
+
+      html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
@@ -667,6 +678,24 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _onItemDelete li.data(id)", li.data("id"));
     this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     li.slideUp(200, () => this.render(false));
+  }
+
+  _itemLocationControls(event) {
+    // console.log("actor-sheet.js _itemLocationControls", { event });
+    const li = $(event.currentTarget).parents(".item");
+    const itemId = li.data("id");
+
+    const item = this.actor.getEmbeddedDocument("Item", itemId)
+
+    const carriedState = item.data.data.location.state;
+    let newState = 'nocarried';
+    if (carriedState === 'nocarried') {
+      newState = 'carried';
+    } else if (carriedState === 'carried') {
+      newState = 'equipped';
+    }
+
+    item.update({ 'data.location.state': newState });
   }
 
   /**

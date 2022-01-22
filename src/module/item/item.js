@@ -24,7 +24,7 @@ export class OSRICItem extends Item {
    */
   prepareData() {
     super.prepareData();
-    // console.log("item.js", "prepareData this", this);
+    // console.log("item.js prepareData this", this);
     const data = this.data;
   }
 
@@ -34,13 +34,13 @@ export class OSRICItem extends Item {
    * @param {*} data 
    */
   async _chatRoll(data = {}) {
-    console.log("item.js", "_chatRoll");
+    console.log("item.js _chatRoll");
     let chatData = {
       user: game.user.id,
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("items.js", "_chatRoll", { data });
+    console.log("items.js _chatRoll", { data });
 
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)
@@ -169,7 +169,7 @@ export class OSRICItem extends Item {
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
     console.log("item.js chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
-    console.log("item.js chatAction", "ACTION:", performAction);
+    console.log("item.js chatAction ACTION:", performAction);
 
     switch (performAction) {
 

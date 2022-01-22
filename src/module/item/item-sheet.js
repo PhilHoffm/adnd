@@ -469,7 +469,7 @@ export class OSRICItemSheet extends ItemSheet {
   // }
 
   async _onManage_action(event) {
-    console.log("item-sheet.js", "_onManage_action", { event });
+    console.log("item-sheet.js _onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;

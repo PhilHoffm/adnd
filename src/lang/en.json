@@ -123,6 +123,11 @@
             "ability": "abilities",
             "skill": "skills"
         },   
+        "locationStates" : {
+            "carried": "Carried",
+            "nocarried": "Not Carried",
+            "equipped": "Equipped"
+        },
         "characterdescription": "Character Description",
 
         "NPCName" : "NPC Name",

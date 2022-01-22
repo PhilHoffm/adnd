@@ -14,10 +14,20 @@ export default async function () {
     if (!game.osric.library.isImporting) {
 
         //await game.packs.get("world.spell.compendium").getIndex({fields: ['data']}) // value.data.*
-        console.log("library.js default() - START")
-        const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
-        const worldSpells = await game.items.filter(it => { return it.type === 'spell' });
-        console.log("library.js default() - COLLECTED")
+        const allItemPacks = game.packs.filter(p => { return p.metadata.type === 'Item' });
+        let allSpellItems = [];
+        for (const pack of allItemPacks) {
+            const items = await pack.getDocuments();
+            const spells = items.filter(s => { return s.type === 'spell' });
+            // console.log("library.js default() - spells", spells, pack.metadata.label)
+            if (spells) {
+                allSpellItems = allSpellItems.concat(spells);
+            }
+        }
+        const compendiumSpells = allSpellItems;
+        // console.log("library.js default() - compendiumSpells", compendiumSpells)
+        // const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
+        const worldSpells = game.items.filter(it => { return it.type === 'spell' });
         const _sortByName = (a, b) => {
             const nameA = a.name.toUpperCase();
             const nameB = b.name.toUpperCase();
@@ -27,14 +37,13 @@ export default async function () {
             if (nameA > nameB) {
                 return 1;
             }
-
-            // names must be equal
             return 0;
         }
 
         const _spellCombine = (type) => {
             let spellList = [];
             compendiumSpells.forEach(element => {
+                // console.log("library.js default() - element", element)
                 if (type && element.data.data.type.toLowerCase() === type) {
                     spellList.push(element);
                 } else if (!type) {

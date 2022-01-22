@@ -90,7 +90,8 @@ OSRIC.inventoryTypeMaps = {
     "armor": "armors",
     "potion": "potions",
     "spell": "spells",
-    "item": "gear",
+    // "item": "gear",
+    "item": "inventory",
     "container": "containers",
     "class": "classes",
     "race": "races",
@@ -293,6 +294,24 @@ OSRIC.actions.effect_modes = {
     4: "OSRIC.actions.effect_modes.upgrade",
     5: "OSRIC.actions.effect_modes.override",
 };
+
+OSRIC.locationStates = {
+    "carried": "OSRIC.locationStates.carried",
+    "nocarried": "OSRIC.locationStates.nocarried",
+    "equipped": "OSRIC.locationStates.equipped"
+};
+OSRIC.locationStates.images = {
+    "carried": "icons/svg/chest.svg",
+    "nocarried": "icons/svg/cancel.svg",
+    "equipped": "icons/svg/combat.svg"
+};
+
+OSRIC.locationStates.fasicons = {
+    "carried": "box",
+    "nocarried": "exclamation-circle",
+    "equipped": "fist-raised"
+};
+
 
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 OSRIC.strengthTableMax = 6; // do this for now

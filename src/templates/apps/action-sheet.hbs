@@ -40,33 +40,21 @@
 
             <div class="action-type">
                 <select name="type">
-                    {{#select action.type}}
-                        {{#each config.actions.types as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                        {{/each}}
-                    {{/select}}
+                    {{selectOptions config.actions.types selected=action.type localize=true}}
                 </select>
 
             </div>
             {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
             <div class="action-ability">
                 <select name="ability">
-                    {{#select action.ability}}
-                        {{#each config.actions.abilityTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                        {{/each}}
-                    {{/select}}
+                    {{selectOptions config.actions.abilityTypes selected=action.ability localize=true}}
                 </select>
             </div>
             {{/includes}}
             {{#includes action.type 'cast||castmelee||castranged'}}
                 <div class="action-targeting-success">
                     <select name="successAction">
-                        {{#select action.successAction}}
-                            {{#each config.successAction as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                        {{/select}}
+                        {{selectOptions config.successAction selected=action.successAction localize=true}}
                     </select>
                 </div>
             {{/includes}}                
@@ -78,11 +66,7 @@
             {{#if (eq action.type 'damage')}}
                 <div class="action-damagetype">
                     <select name="damagetype">
-                        {{#select action.damagetype}}
-                            {{#each config.weaponDamageTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                        {{/select}}
+                        {{selectOptions config.weaponDamageTypes selected=action.damagetype localize=true}}
                     </select>
                 </div>
             {{/if}}
@@ -133,11 +117,7 @@
                         <div class="action-resource-title"><h4>Resource</h4></div>
                         <div class="action-resource-type">
                             <select name="resource.type">
-                                {{#select action.resource.type}}
-                                    {{#each config.resources as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                    {{/each}}
-                                {{/select}}
+                                {{selectOptions config.resources selected=action.resource.type localize=true}}
                             </select>
                         </div>
                         {{#if (eq action.resource.type 'none')}}
@@ -145,11 +125,7 @@
                             {{#if (eq action.resource.type 'charged')}}
                                 <div class="action-resource-reusetime">
                                     <select name="resource.reusetime">
-                                        {{#select action.resource.reusetime}}
-                                            {{#each config.reusetime as |name type|}}
-                                                <option value="{{type}}">{{localize name}}</option>
-                                            {{/each}}
-                                        {{/select}}
+                                        {{selectOptions config.reusetime selected=action.resource.reusetime localize=true}}
                                     </select>
                                 </div>
                             {{/if}}
@@ -160,12 +136,7 @@
                                 <div class="action-resource-item">
                                     {{#if data.inventory}}
                                         <select name="resource.itemId">
-                                            {{#select action.resource.itemId}}
-                                                <option value="">{{localize "OSRIC.none"}}</option>
-                                                {{#each data.inventory as |item idx|}}
-                                                    <option value="{{item.id}}">{{item.name}}</option>
-                                                {{/each}}
-                                            {{/select}}
+                                            {{selectOptions data.inventory selected=action.resource.itemId localize=true}}
                                         </select>
                                     {{else}}
                                         <label>{{localize "OSRIC.noinventory"}}</label>
@@ -199,11 +170,7 @@
                         <div class="actions-save-title-name">Save</div>
                         <div class="action-save-type">
                             <select name="saveCheck.type">
-                                {{#select action.saveCheck.type}}
-                                    {{#each config.saveTypes as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                    {{/each}}
-                                {{/select}}
+                                {{selectOptions config.saveTypes selected=action.saveCheck.type localize=true}}
                             </select>
                         </div>
                         <div class="action-save-formula">
@@ -225,11 +192,7 @@
                         <div class="actions-check-title-name">Check</div>
                         <div class="action-check-type">
                             <select name="abilityCheck.type">
-                                {{#select action.abilityCheck.type}}
-                                    {{#each config.abilityTypes as |name type|}}
-                                        <option value="{{type}}">{{localize name}}</option>
-                                    {{/each}}
-                                {{/select}}
+                                {{selectOptions config.abilityTypes selected=action.abilityCheck.type localize=true}}
                             </select>
                         </div>
                         <div class="action-check-formula">

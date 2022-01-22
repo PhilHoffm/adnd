@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as action from "../apps/action.js";
+import * as utilitiesManager from "../utilities.js";
 
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
@@ -573,9 +574,10 @@ export class OSRICActor extends Actor {
       return item.type !== 'kit' &&
         item.type !== 'skill' &&
         item.type !== 'ability' &&
-        item.type !== 'class' &&
-        item.type !== 'spell'
+        item.type !== 'class'
     });
+
+    data.inventory.sort(utilitiesManager.sortByRecordName);
 
   }
 

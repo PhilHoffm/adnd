@@ -1,11 +1,11 @@
-    {{!-- {{log "inventorylist-block.hbs, data----------->" data}}
+    {{log "inventorylist-block.hbs, data----------->" data}}
     {{log "inventorylist-block.hbs, this----------->" this}}
     {{log "inventorylist-block.hbs, actor----------->" actor}}
-    {{log "inventorylist-block.hbs, config----------->" config}} --}}
+    {{log "inventorylist-block.hbs, config----------->" config}}
 
 {{#each config.inventoryTypes as |category id|}}
 {{#if (lookup ../actor.data (lookup ../config.inventoryTypeMaps category))}}
-        <div class="category">
+        <div class="category inventory">
             <div class="item-titles flexrow item-header">
                 <div class="item-caret"><i class="fas fa-caret-down"></i></div>
                 <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
@@ -15,7 +15,16 @@
                 <li class="item-header">
                     <div class="item flexrow">
                         <div class="item-image"></div>
-                        <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
+                        <div class="item-name-details flexrow">
+                            <div>
+                                <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
+                            </div>
+                            {{#ifeq category 'item'}}
+                                <div>
+                                    <div class="item-location"><i class="fas fa-shopping-bag"></i></div>
+                                </div>
+                            {{/ifeq}}
+                        </div>
                         <div class="short-field"><i class="fas fa-hashtag"></i></div>
                         <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
                         <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div>
@@ -49,7 +58,17 @@
                             </div>
                         {{else}}
                             <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-                            <div class="item-name flexrow flex-text-trunc"><h4>{{item.name}}</h4></div>
+                            <div class="item-name-details flexrow">
+                                <div class="item-name flexrow flex-text-trunc"><h4>{{item.name}}</h4></div>
+                                {{#ifeq category 'item'}}
+                                    <div>
+                                        <div class="item-location item-location-controls">
+                                            <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
+                                        </div>
+                                    </div>
+                                {{/ifeq}}
+                            </div>
+                            
                         {{/if}}
                         {{#if (eq category 'armor') }}
                             {{#includes item.data.data.protection.type 'armor||warding'}}

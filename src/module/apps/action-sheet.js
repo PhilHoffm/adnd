@@ -46,37 +46,40 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     getData() {
-        // console.log('action-sheet.js', "getData", "this", this);
+        console.log('action-sheet.js getData', this);
         // console.log('action-sheet.js', "getData", "this.object", this.object);
         const item = this.object;
         const data = item.data;
         data.config = CONFIG.OSRIC;
         data.const = CONST;
         const actionId = this.options.actionId;
-        const actionData = foundry.utils.deepClone(item.data.data.actions[actionId]);
+        const action = foundry.utils.deepClone(item.data.data.actions[actionId]);
 
         // Prepare Active Effects
         // for (let action of item.data.actions) {
         //     action.effects = prepareActiveEffectCategories(action.effects);
         // }
 
-        return {
+        const actionData = {
             data: data,
             owner: item.isOwner,
             editable: this.isEditable,
             item: this.object,
             config: data.config,
-            action: actionData,
+            action: action,
             actionId: actionId
-        }
+        };
+
+        console.log('action-sheet.js getData ', { actionData });
+
+        return actionData;
     }
 
     /* -------------------------------------------- */
 
     /** @override */
     async _updateObject(event, formData) {
-        // console.log('action-sheet.js', "_updateObject", {event, formData});
-        // console.log('action-sheet.js', "_updateObject", "formData", formData);
+        console.log('action-sheet.js _updateObject', { event, formData });
         const actionId = this.options.actionId;
         const item = this.object;
 
@@ -86,10 +89,16 @@ export class ActionSheet extends FormApplication {
             setProperty(dataUpdate[actionId], key, value);
         }
 
+        console.log('action-sheet.js _updateObject', { dataUpdate });
+
         // now set all the changes just made on the item.
+        // const applied = await item.update({ "data.actions": dataUpdate });
         await item.update({ "data.actions": dataUpdate });
 
+        // console.log('action-sheet.js _updateObject', { applied });
+        console.log('action-sheet.js _updateObject item', foundry.utils.deepClone(item));
         // render after the changes for possible dynamic options using handlebars 
+        console.log('action-sheet.js _updateObject DONE');
         this.render();
     }
 
@@ -99,7 +108,7 @@ export class ActionSheet extends FormApplication {
      * @param {*} event 
      */
     async _onActionDamageOtherControl(event) {
-        // console.log("_onActionDamageOtherControl", "event", event);
+        // console.log("action-sheet.js _onActionDamageOtherControl event", event);
         event.preventDefault();
         const element = event.currentTarget;
         const dataset = element.dataset;

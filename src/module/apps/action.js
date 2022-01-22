@@ -133,6 +133,8 @@ export async function onManage_action(object, index, actionToPerform = 'create',
 
 /**
  * 
+ * Create action at index
+ * 
  * @param {Object} object Actor/Token
  * @param {Number} index  Max size of the current actionBundle array for indexing
  * @param {String} actionGroup ActionGroup name for display grouping

@@ -390,3 +390,23 @@ export async function postNPCTokenCreate(token) {
 
     console.log("_postNPCTokenCreate:createToken:END 1");
 }
+
+/**
+ * 
+ * Sort callback function to sort by record.name
+ * 
+ * @param {*} a 
+ * @param {*} b 
+ * @returns 
+ */
+export function sortByRecordName(a, b) {
+    const nameA = a.name.toLowerCase();
+    const nameB = b.name.toLowerCase();
+    if (nameA < nameB) {
+        return -1;
+    }
+    if (nameA > nameB) {
+        return 1;
+    }
+    return 0;
+}

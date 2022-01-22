@@ -75,6 +75,27 @@
   }
 }
 
+.inventory {
+
+  .item-location {
+    flex: 2;
+    margin: 0;
+    overflow: hidden;
+    font-size: 13px;
+    text-align: right;
+    align-items: center;
+  }    
+
+  .item-name {
+    flex: 2;
+    margin: 0;
+    overflow: hidden;
+    font-size: 13px;
+    text-align: left;
+    align-items: center;
+  }    
+}
+
 .item-name {
   flex: 2;
   margin: 0;
