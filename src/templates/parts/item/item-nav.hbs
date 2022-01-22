@@ -2,11 +2,13 @@
 {{log "item-nav.hbs data" data}}
 {{log "item-nav.hbs item" item}}
 
-<nav class="sheet-tabs tabs" data-group="primary">
-    <a class="item" data-tab="description">Description</a>
-    {{#includes item.data.type 'item||weapon||armor||skill||ability||potion'}}
-    <a class="item" data-tab="actions">Actions</a>
-    {{/includes}}
-    {{!-- <a class="item" data-tab="attributes">Attributes</a> --}}
-    <a class="item" data-tab="effects">Effects</a>
+<nav class="sheet-tabs" data-group="primary">
+    <div class="tab-items flexrow">
+        <a class="item" data-tab="description">Description</a>
+        {{#includes item.data.type 'item||weapon||armor||skill||ability||potion'}}
+        <a class="item" data-tab="actions">Actions</a>
+        {{/includes}}
+        {{!-- <a class="item" data-tab="attributes">Attributes</a> --}}
+        <a class="item" data-tab="effects">Effects</a>
+    </div>
 </nav>

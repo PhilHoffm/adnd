@@ -17,156 +17,157 @@
         <div class="tab" data-group="primary" data-tab="description">
 
             <div style="text-align: center;">
-                <h2>ATTACK</h2>
+                <div class="item-titles">Attack</div>
             </div>
-            <div class="weapon-attack grid grid-5col">
-                <label>Type</label>
-                <label>Speed</label>
-                <label>Atk/Rnd</label>
-                <label>Mod</label>
-                {{#if (eq data.attack.type 'melee')}}
-                    <label></label>
-                {{else}}
-                    <label>Range</label>
-                {{/if}}
-                {{!-- <td colspan="1" style="width:100;text-align:center;"> --}}
-                <select class="selector" name="data.attack.type">
-                    {{#select data.attack.type}}
-                        {{#each config.weaponTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                        {{/each}}
-                    {{/select}}
-                </select>
-                <input name="data.attack.speed" type="text" value="{{data.attack.speed}}" data-dtype="Number" />
-                <input name="data.attack.perRound" type="text" value="{{data.attack.perRound}}" />
-                <input name="data.attack.modifier" type="text" value="{{data.attack.modifier}}" data-dtype="Number" />
-                {{#if (eq data.attack.type 'melee')}}
-                {{else}}
-                    <div class="flex flexrow">
-                        <input name="data.attack.range.short" type="text" value="{{data.attack.range.short}}"
-                            data-dtype="Number" />/
-                        <input name="data.attack.range.medium" type="text" value="{{data.attack.range.medium}}"
-                            data-dtype="Number" />/
-                        <input name="data.attack.range.long" type="text" value="{{data.attack.range.long}}"
-                            data-dtype="Number" />
+            <div class="weapon-attack">
+                <div class="item-header-weapon flexrow">
+                    <label>Type</label>
+                    <label>Speed</label>
+                    <label>Atk/Rnd</label>
+                    <label>Mod</label>
+                    {{#ifnoteq data.attack.type 'melee'}}
+                        <label>Range</label>
+                        {{#if item.actor.data.inventory}}
+                            <label>Ammo</label>
+                        {{else}}
+                            {{#if item.actor}}
+                                <label>{{localize "OSRIC.noinventory"}}</label>
+                            {{/if}}
+                        {{/if}}
+                    {{/ifnoteq}}
 
-                    </div>
-                {{/if}}
-            </div>
-            {{#includes data.attack.type 'ranged||thrown'}}
-            <div class="action-resource-item">
-                {{#if item.actor.data.inventory}}
-                    <select name="data.resource.itemId">
-                        {{#select data.resource.itemId}}
-                            <option value="">{{localize "OSRIC.none"}}</option>
-                            {{#each item.actor.data.inventory as |item idx|}}
-                                <option value="{{item.id}}">{{item.name}}</option>
+                </div>
+
+                <div class="item-input flexrow">
+                    {{!-- <td colspan="1" style="width:100;text-align:center;"> --}}
+                    <select class="selector" name="data.attack.type">
+                        {{#select data.attack.type}}
+                            {{#each config.weaponTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
                             {{/each}}
                         {{/select}}
                     </select>
-                {{else}}
-                    <label>{{localize "OSRIC.noinventory"}}</label>
-                {{/if}}
-
-            </div>
-            {{/includes}}
-
-            <div style="text-align: center;">
-                <h2>DAMAGE</h2>
-            </div>
-            <div class="weapon-damage grid grid-4col">
-                <label>Normal</label>
-                <label>Large</label>
-                <label>Mod</label>
-                <label>Type</label>
-
-                <input name="data.damage.normal" type="text" value="{{data.damage.normal}}" />
-                <input name="data.damage.large" type="text" value="{{data.damage.large}}" />
-                <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}" data-dtype="Number" />
-                <select class="selector" name="data.damage.type">
-                    {{#select data.damage.type}}
-                        {{#each config.weaponDamageTypes as |name type|}}
-                            <option value="{{type}}">{{localize name}}</option>
-                        {{/each}}
-                    {{/select}}
-                </select>
-            </div>
-
-
-            <ol>
-
-                <li class="item flexrow item-header">
-                    <span align="center" class="item-name">Additional Damage Formula</span>
-                    <div class="item-controls">
-                        <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
-                    </div>
-                </li>
-
-                <li class="item flexrow">
-                    {{#checklength data.damage.otherdmg 0}}
-                        <div class="weapon-damageother grid grid-3col">
-                            <label>Formula</label>
-                            <label>Type</label>
-                            <label>Remove</label>
-                            {{#each data.damage.otherdmg as |dmg index| }}
-                                <input type="text" name="data.damage.otherdmg.{{index}}.formula"
-                                    value="{{dmg.formula}}" />
-                                {{!-- <input type="text" name="data.damage.otherdmg.{{index}}.type" value="{{dmg.type}}" /> --}}
-
-                                <select name="data.damage.otherdmg.{{index}}.type">
-                                    {{#select dmg.type}}
-                                        {{#each ../config.weaponDamageTypes as |name type|}}
-                                            <option value="{{type}}">{{localize name}}</option>
+                    <input name="data.attack.speed" type="text" value="{{data.attack.speed}}" data-dtype="Number" />
+                    <input name="data.attack.perRound" type="text" value="{{data.attack.perRound}}" />
+                    <input name="data.attack.modifier" type="text" value="{{data.attack.modifier}}" data-dtype="Number" />
+                    {{#ifnoteq data.attack.type 'melee'}}
+                        <div>
+                            <div class="flex flexrow">
+                                <input name="data.attack.range.short" type="text" value="{{data.attack.range.short}}" data-dtype="Number" />/
+                                <input name="data.attack.range.medium" type="text" value="{{data.attack.range.medium}}" data-dtype="Number" />/
+                                <input name="data.attack.range.long" type="text" value="{{data.attack.range.long}}" data-dtype="Number" />
+                            </div>
+                        </div>
+                        {{#includes data.attack.type 'ranged||thrown'}}
+                            {{#if item.actor.data.inventory}}
+                                <select name="data.resource.itemId">
+                                    {{#select data.resource.itemId}}
+                                        <option value="">{{localize "OSRIC.none"}}</option>
+                                        {{#each item.actor.data.inventory as |item idx|}}
+                                            <option value="{{item.id}}">{{item.name}}</option>
                                         {{/each}}
                                     {{/select}}
                                 </select>
-                                <div class="item-controls">
-                                    <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i
-                                            class="fas fa-minus"></i></a>
-                                </div>
+                            {{else}}
+                                {{#if item.actor}}
+                                    <label>{{localize "OSRIC.noinventory"}}</label>
+                                {{/if}}
+                            {{/if}}
+                        {{/includes}}
+                    {{/ifnoteq}}
+                </div>
+
+                <div style="text-align: center;">
+                    <div class="item-titles">Damage</div>
+                </div>
+                <div class="item-header-weapon flexrow">
+                    <label>Normal</label>
+                    <label>Large</label>
+                    <label>Mod</label>
+                    <label>Type</label>
+                </div>
+
+                <div class="item-input flexrow">
+                    <input name="data.damage.normal" type="text" value="{{data.damage.normal}}" />
+                    <input name="data.damage.large" type="text" value="{{data.damage.large}}" />
+                    <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}" data-dtype="Number" />
+                    <select class="selector" name="data.damage.type">
+                        {{#select data.damage.type}}
+                            {{#each config.weaponDamageTypes as |name type|}}
+                                <option value="{{type}}">{{localize name}}</option>
                             {{/each}}
-                        </div>
-                    {{/checklength}}
+                        {{/select}}
+                    </select>
+                </div>
 
-                </li>
-            </ol>
 
-            <div style="text-align: center;">
-                <h2>MAGIC</h2>
-            </div>
-            <div class="weapon-magic grid grid-3col">
-                <label>Attack Mod</label>
-                <label>Damage Mod</label>
-                <label>Potency</label>
-                <input name="data.attack.magicBonus" type="number" value="{{data.attack.magicBonus}}" data-dtype="Number" />
-                <input name="data.damage.magicBonus" type="number" value="{{data.damage.magicBonus}}" data-dtype="Number" />
-                <input name="data.attack.magicPotency" type="number" value="{{data.attack.magicPotency}}" data-dtype="Number" />
-            </div>
-
-            <div style="text-align: center;">
-                <h2>OTHER</h2>
-            </div>
-            <div class="weapon-other">
-                <label>Properties</label>
-                <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
-            </div>
-            <ol class="general-properties flexrow">
-                {{#each data.attributes.properties as |property index|}}
-                    <li class="general-properties flexrow" data-index={{index}}>
-                        <div class="flexrow">
-                        <div>
-                            <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
-                        </div>
-                        <div class="general-property short-field">
-                            <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
-                        </div>
+                <ol>
+                    <li class="item flexrow item-header">
+                        <span align="center" class="item-name">Additional Damage Formula</span>
+                        <div class="item-controls">
+                            <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
                         </div>
                     </li>
-                {{/each}}
-            </ol>
+                    <li class="item flexrow">
+                        {{#checklength data.damage.otherdmg 0}}
+                            <div class="weapon-damageother grid grid-3col item-header-weapon">
+                                <label>Formula</label>
+                                <label>Type</label>
+                                <label>Remove</label>
+                                {{#each data.damage.otherdmg as |dmg index| }}
+                                    <input type="text" name="data.damage.otherdmg.{{index}}.formula"
+                                        value="{{dmg.formula}}" />
+                                    {{!-- <input type="text" name="data.damage.otherdmg.{{index}}.type" value="{{dmg.type}}" /> --}}
 
+                                    <select name="data.damage.otherdmg.{{index}}.type">
+                                        {{#select dmg.type}}
+                                            {{#each ../config.weaponDamageTypes as |name type|}}
+                                                <option value="{{type}}">{{localize name}}</option>
+                                            {{/each}}
+                                        {{/select}}
+                                    </select>
+                                    <div class="item-controls">
+                                        <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i
+                                                class="fas fa-minus"></i></a>
+                                    </div>
+                                {{/each}}
+                            </div>
+                        {{/checklength}}
+                    </li>
+                </ol>
 
+                <div style="text-align: center;">
+                    <div class="item-titles">Magic</div>
+                </div>
+                <div class="item-header-weapon flexrow">
+                    <label>Attack Mod</label>
+                    <label>Damage Mod</label>
+                    <label>Potency</label>
+                </div>
+                <div class="item-input flexrow">
+                    <input name="data.attack.magicBonus" type="number" value="{{data.attack.magicBonus}}" data-dtype="Number" />
+                    <input name="data.damage.magicBonus" type="number" value="{{data.damage.magicBonus}}" data-dtype="Number" />
+                    <input name="data.attack.magicPotency" type="number" value="{{data.attack.magicPotency}}" data-dtype="Number" />
+                </div>
 
+                <div style="text-align: center;">
+                    <div class="item-titles">Other</div>
+                </div>
+                <div class="weapon-other item-header-weapon">
+                    <label>Properties</label>
+                    <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                </div>
+                <ol class="general-properties flexrow">
+                    {{#each data.attributes.properties as |property index|}}
+                        <li class="general-properties flexrow" data-index={{index}}>
+                            <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
+                            <div class="general-property short-field">
+                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
+                </ol>
+            </div>
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </div>
 

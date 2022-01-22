@@ -16,7 +16,7 @@ export class OSRICItemSheet extends ItemSheet {
       classes: ["osric", "sheet", "item"],
       closeOnSubmit: false,
       submitOnClose: true,
-      submitOnChange: false,
+      submitOnChange: true,
       resizable: true,
       width: 500,
       height: 450,
@@ -32,7 +32,16 @@ export class OSRICItemSheet extends ItemSheet {
     // Alternatively, you could use the following return statement to do a
     // unique item sheet by type, like `weapon-sheet.html`.
 
-    console.log("item-sheet.hs this", this);
+    switch (this.item.data.type) {
+
+      case 'class':
+        // we do this because tabbing between all the table
+        // entries gets to be a pain otherwise.
+        this.options.submitOnChange = false;
+        break;
+    }
+
+    // console.log("item-sheet.hs this", this);
     return `${path}/${this.item.data.type}-sheet.hbs`;
   }
 
@@ -321,7 +330,7 @@ export class OSRICItemSheet extends ItemSheet {
     const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.data.data.attributes.properties) || []);
     switch (action) {
       case 'create':
-        await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+        // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
         propertiesBundle.push('');
         await this.object.update({ 'data.attributes.properties': propertiesBundle });
         break;
