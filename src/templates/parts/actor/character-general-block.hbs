@@ -4,15 +4,15 @@
     {{log "character-general-block, actor----------->" actor}}
     
     <ul class="character-header">
-        <li class="char-general-header">
-            <h4 align="center">General</h4>
+        <li class="header">
+            <h4 class="title" align="center">General</h4>
         </li>
     </ul>
     {{#if isPC}}
     {{!-- PC stuff --}}
     <ul class="general-header">
         <li class="general-header general-config flexrow">
-            <label class="resource-label">EXP Earned</label>
+            <label class="resource-label">EXP</label>
             <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
             <label class="resource-label">{{ localize "OSRIC.hpbase" }}</label>
             <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
@@ -48,7 +48,7 @@
     {{else}}
     {{!-- NPC stuff --}}
     <ul class="general-header">
-        <li class="general-header general-config flexrow">
+        <li class="header general-config flexrow">
             <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
             <label class="resource-label">Magic Potency To Hit</label>
         </li>
@@ -60,8 +60,8 @@
                 <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </li>
-        <li class="general-config flexrow">
-            <div class="weapon-metal-label">Damage from Weapon Substance Vulnerability  <a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+        <li class="general-config header flexrow">
+            <div class="title weapon-metal-label">Damage from Weapon Substance Vulnerability  <a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
             
             {{#each data.resistances.weapon.metals as |metal index|}}
                 <li class="weapon-metal-protection" data-index={{index}}>
@@ -87,10 +87,15 @@
     </ul>    
     {{/if}}
 
-    <br>
     <ul>
         {{!-- {{log "ACTOR----------->" actor}}
         {{log "data.saves----------->" data.saves}} --}}
+        <ul class="character-header">
+            <li class="header">
+                <h4 class="title" align="center">Saves</h4>
+            </li>
+        </ul>
+
         <li class="details-header flexrow ">
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
@@ -117,19 +122,15 @@
         </li>
     </ul>
 
-    <br>
     <ul class="class-ranks-header">
-        <li class="class-rank-header">
-            <h4 align="center">Arcane Spell Slots</h4>
-        </li>
-        <li class="class-rank-header">
-            <h4 align="center">Spell Levels</h4>
+        <li class="header">
+            <h4 class="title" align="center">Arcane Spell Slots Per-Level</h4>
         </li>
         <li class="class-rank-header flexrow">
-            <div class="class-casterlevel">Arcane Level</div>
+            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                <div class="class-spell-levelX">{{index}}</div>
+                <div class="flex-text-center class-spell-levelX">{{index}}</div>
             {{/each}}
         </li>
     </ul>
@@ -149,20 +150,17 @@
         </li>
     </ul>
 
-    <br>
     <ul class="class-ranks-header">
-        <li class="class-rank-header">
-            <h4 align="center">Divine Spell Slots</h4>
-        </li>
-        <li class="class-rank-header">
-            <h4 align="center">Spell Levels</h4>
+        <li class="header">
+            <h4 class="title" align="center">Divine Spell Slots Per-Level</h4>
         </li>
         <li class="class-rank-header flexrow">
-            <div class="class-casterlevel">Divine Level</div>
+            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.slots.divine.value as |lvl index| }}
-                <div class="class-spell-levelX">{{index}}</div>
+                <div class="flex-text-center class-spell-levelX">{{index}}</div>
             {{/each}}
+            <div class="class-spell-levelX-empty"></div>
             <div class="class-spell-levelX-empty"></div>
         </li>
     </ul>
@@ -178,6 +176,7 @@
                         data-dtype="Number" />
                 </div>
             {{/each}}
+            <div class="class-spell-levelX-empty"></div>
             <div class="class-spell-levelX-empty"></div>
         </li>
     </ul>

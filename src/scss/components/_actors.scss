@@ -40,4 +40,16 @@
       text-overflow: ellipsis;    
     }
   }  
+
+  .character {
+    .header {
+      .title {
+        align-content: center;
+        margin: 1px 0;
+        padding: 0;
+        font-weight: bold;
+        background-color: $c-mid;
+      }
+    }
+  }
  

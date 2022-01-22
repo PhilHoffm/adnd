@@ -1371,9 +1371,15 @@ export function diceFixer(diceString) {
     if (nCount === 1) {
         fixedRoll = `${nCount}d${nSize}`
     } else {
-        const nSizeAdjusted = Math.ceil(nSize / nCount);
-        const nRemainder = nSize - (nSizeAdjusted * nCount);
-        fixedRoll = `${nCount}d${nSizeAdjusted}`;
+        const nSizeAdjusted = Math.floor(nSize / nCount);
+        const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
+
+        if (nCount > nSizeAdjusted) {
+            fixedRoll = `${nSizeAdjusted}d${nCount}`;
+        } else {
+            fixedRoll = `${nCount}d${nSizeAdjusted}`;
+        }
+
         if (nRemainder > 0) {
             fixedRoll += `+${nRemainder}`
         } else if (nRemainder < 0) {
