@@ -1,5 +1,19 @@
 .window-app {
   font-family: $font-primary;
+  // background-image: url(ui/light-rod.png) !important;
+  background-image: linear-gradient(to bottom right, grey, lightgrey) !important;
+  background-size: cover;
+}
+
+.character {
+  // background-image: url(ui/light-rod.png) !important;
+  background-image: linear-gradient(to bottom right, grey, lightgrey) !important;
+  background-size: cover;
+}
+.window-content {
+  // background-image: url(ui/light-rod.png) !important;
+  background-image: linear-gradient(to bottom right, grey, lightgrey) !important;
+  background-size: cover;
 }
 
 .item {
@@ -27,4 +41,31 @@
   }
 }
 
+.sheet-tabs {
+  background-color: rgb(189, 189, 189) !important;
+  
+  .tab-items {
+    text-align: center;
+    align-content: center;
+  }
 
+  .item {
+    &:hover,
+    &:focus {
+      color: black;
+      text-shadow: none;
+      background-color: lightgray;
+      cursor: pointer;
+    }
+  }
+
+  .item.active {
+      // text-shadow: 0 0 20px rgb(255, 254, 254);
+      // text-shadow: 0 0 15px rgb(0, 255, 13);
+      // background-color: black;
+      text-shadow: none;
+      color: black;
+      background-color: white;
+  }
+
+}

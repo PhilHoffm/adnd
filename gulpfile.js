@@ -174,6 +174,7 @@ async function copyFiles() {
     "templates",
     "module",
     "packs",
+    "ui",
     "module.json",
     "system.json",
     "template.json"
