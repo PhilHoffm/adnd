@@ -29,14 +29,23 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/npc-nav-alt.hbs",
         "systems/osric/templates/parts/actor/npc-nav-items.hbs",
         "systems/osric/templates/parts/actor/npc-stat-block.hbs",
+        // general Actor
+        "systems/osric/templates/parts/actor/actions-block-list.hbs",
+        "systems/osric/templates/parts/actor/actions-block-inventory.hbs",
         // Items sheets
-        "systems/osric/templates/parts/item-attributes-block.hbs",
-        "systems/osric/templates/parts/active-effects.hbs",
-        "systems/osric/templates/parts/actions-block.hbs",
-        "systems/osric/templates/parts/apps/action-properties-block.hbs",
         "systems/osric/templates/parts/item/item-header.hbs",
         "systems/osric/templates/parts/item/item-description-block.hbs",
         "systems/osric/templates/parts/item/item-nav.hbs",
+        "systems/osric/templates/parts/item/actions-block-list.hbs",
+        "systems/osric/templates/parts/item-attributes-block.hbs",
+
+        // Actions
+        "systems/osric/templates/parts/apps/action-properties-block.hbs",
+
+        // Effects
+        "systems/osric/templates/parts/active-effects.hbs",
+        "systems/osric/templates/parts/actions-block.hbs",
+
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs"
     ];

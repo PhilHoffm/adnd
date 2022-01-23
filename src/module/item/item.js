@@ -2,6 +2,7 @@ import * as actionManager from "../apps/action.js";
 import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
 import * as utilitiesManager from "../utilities.js";
+import * as action from "../apps/action.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -31,8 +32,11 @@ export class OSRICItem extends Item {
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
-    // console.log("item.js prepareDerivedData this", this);
+    console.log("item.js prepareDerivedData this", duplicate(this));
     const itemData = this.data;
+
+    console.log("item.js prepareDerivedData itemData", itemData);
+    action.buildActionGroups(this, this.data.data.actionList = {});
 
     if (this.isOwned && itemData.data.quantity > 0 &&
       (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {

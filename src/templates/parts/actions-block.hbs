@@ -1,12 +1,13 @@
-{{!-- {{log "actions-block.hbs actor" actor}}
+{{log "actions-block.hbs actor" actor}}
 {{log "actions-block.hbs item" item}}
 {{log "actions-block.hbs data" data}} 
 {{log "actions-block.hbs actions" actions}} 
 {{log "actions-block.hbs actionList" actionList}}
-{{log "actions-block.hbs config" config}}  --}}
+{{log "actions-block.hbs config" config}} 
 
-<div class="action-block">
+{{!-- <div class="action-block">
     <div class="actions item-titles">
+        {{#if showActionHeader}}
         <li class="item flexrow item-header">
             <div class="item-header flex-text-center">Actions</div>
             <div class="item-controls" style="flex-basis: 25px;flex-grow: 0;text-align: center;font-size: 10px;">
@@ -14,8 +15,9 @@
                     data-action="create"><i class="fas fa-plus"></i></a>
             </div>
         </li>
+        {{/if}}
 
-
+ --}}
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
             <div class="actionGroup">
@@ -151,5 +153,6 @@
             </div>
             {{/each}}
         {{/if}}
-    </div>
-</div>
+
+    {{!-- </div>
+</div> --}}
