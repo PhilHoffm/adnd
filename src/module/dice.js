@@ -261,7 +261,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  * @returns 
  */
 export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, target = undefined) {
-
+    let bByWeapon = false;
     console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
 
     const aTargets = target ? { target } : game.user.targets;         // these are "targeted"
@@ -270,6 +270,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
     let damageFlavor, damageFormulas, largeDamageFormulas;
 
     if (sourceItem && sourceItem.type === 'weapon') {
+        bByWeapon = true;
         const bHasTarget = (target !== undefined);
         const targetActor = bHasTarget ? target.actor : undefined;
 
@@ -394,7 +395,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         }
     }
 
-    if (aTargets.size > 0 && !bCastSpell) {
+    if (aTargets.size > 0 && bByWeapon) {
         for (let target of aTargets) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
             if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
