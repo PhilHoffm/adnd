@@ -1,7 +1,7 @@
 .window-app {
   font-family: $font-primary;
   // background-image: url(ui/Paperbrown.PNG) !important;
-  background-color: $background-color;
+  // background-color: $default-background-color;
   // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
   // background-size: cover;
 }
@@ -46,7 +46,7 @@
 }
 
 .sheet-tabs {
-  background-color: $background-color !important;
+  background-color: $default-background-color !important;
   color: $tab-text-color;
 
   .tab-items {

@@ -166,7 +166,8 @@ export async function setActorHealth(targetActor, value) {
  */
 async function setHealthStatusMarkers(targetActor) {
     console.log("utilities.js setDefeatedStatus", { targetActor });
-    const myTokenId = targetActor.token?.id;
+    let myTokenId = targetActor.token?.id;
+    if (!myTokenId) myTokenId = targetActor.getActiveTokens(true)[0]?.id || undefined;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
 
     if (thisActorsToken) {
