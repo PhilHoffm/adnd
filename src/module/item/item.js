@@ -31,7 +31,7 @@ export class OSRICItem extends Item {
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
-    console.log("item.js prepareDerivedData this", this);
+    // console.log("item.js prepareDerivedData this", this);
     const itemData = this.data;
 
     if (this.isOwned && itemData.data.quantity > 0 &&

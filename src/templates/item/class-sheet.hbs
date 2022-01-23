@@ -18,12 +18,11 @@
         </li>
     </ul>
 
-    <br>
-    <ul class="class-advancement-header">
+    <ul class="class-advancement-header item-titles">
         <li class="class-advancement-header">
-            <h4 align="center">Advancement</h4>
+            <h4 class="item-header" align="center">Advancement</h4>
         </li>
-        <li class="class-advancement-header flexrow">
+        <li class="class-advancement-header flexrow flex-text-trunc flex-text-center">
             <div class="class-level">Level</div>
             <div class="class-hprolled">HP</div>
         </li>
@@ -43,17 +42,15 @@
     </ul>
     {{/if}}
 
-    <ul class="class-ranks-header">
+    <ul class="class-ranks-header item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Proficiencies</h4>
+            <h4 class="item-header" align="center">Proficiencies</h4>
         </li>
-    </ul>
-    <ul class="class-rank-header">
-        <li class="class-rank-header flexrow">
-            <div class="class-weaponprofs-start">Starting Weapon slots</div>
-            <div class="class-weaponprofs-start">Gained at Level Weapon slot</div>
-            <div class="class-weaponprofs-start">Starting Non-Weapon slots</div>
-            <div class="class-weaponprofs-start">Gained at Level Non-Weapon slot</div>
+        <li class="class-rank-header flexrow flex-text-center">
+            <div class="class-weaponprofs-start flex-text-trunc">Initial Weapon</div>
+            <div class="class-weaponprofs-start flex-text-trunc">Gained Weapon</div>
+            <div class="class-weaponprofs-start flex-text-trunc">Starting Non-Weapon</div>
+            <div class="class-weaponprofs-start flex-text-trunc">Gained Non-Weapon</div>
         </li>
     </ul>
     <ul class="class-rank-header">
@@ -77,21 +74,18 @@
         </li>
     </ul>
 
-    <br>
-    <ul class="class-ranks-header">
+    <ul class="item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Calculations</h4>
+            <h4 class="item-header" align="center">Calculations</h4>
+        </li>
+        <li class="class-rank-header flexrow flex-text-center">
+            <div class="class-weaponprofs-start flex-text-trunc">AC</div>
+            <div class="class-weaponprofs-start flex-text-trunc">HP</div>
+            <div class="class-weaponprofs-start flex-text-trunc">Last CON Level</div>
         </li>
     </ul>
     <ul class="class-rank-header">
-        <li class="class-rank-header flexrow">
-            <div class="class-weaponprofs-start">AC</div>
-            <div class="class-weaponprofs-start">HP</div>
-            <div class="class-weaponprofs-start">Last CON Level</div>
-        </li>
-    </ul>
-    <ul class="class-rank-header">
-        <li class="class-rank-header flexrow">
+        <li class="class-rank-header flexrow ">
             <div class="class-features-dex">
                 <input name="data.features.acDexFormula" type="text" value="{{data.features.acDexFormula}}" />
             </div>
@@ -105,22 +99,21 @@
         </li>
     </ul>
 
-    <br>
-    <ul class="class-ranks-header">
+    <ul class="item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Advancement
+            <h4 class="item-header" align="center">Advancement
                 <a class="rank-controls create-rank" title="{{ localize "OSRIC.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
             </h4>
         </li>
-        <li class="class-rank-header flexrow">
-            <div class="class-level">Level</div>
-            <div class="class-thaco">THACO</div>
-            <div class="class-xp">XP Needed</div>
-            <div class="class-hdformula">HD</div>
-            <div class="class-move">Move</div>
-            <div class="class-ac">AC</div>
-            <div class="class-turn">Turn Rank</div>
-            <div class="class-title">Title</div>
+        <li class="class-advancement flexrow flex-text-trunc flex-text-center">
+            <div class="class-level flex-text-trunc">Level</div>
+            <div class="class-thaco flex-text-trunc">THACO</div>
+            <div class="class-xp flex-text-trunc">XP Needed</div>
+            <div class="class-hdformula flex-text-trunc">HD</div>
+            <div class="class-move  flex-text-trunc">Move</div>
+            <div class="class-ac flex-text-trunc">AC</div>
+            <div class="class-turn flex-text-trunc">Turn Rank</div>
+            <div class="class-title flex-text-trunc">Title</div>
             <div class="class-remove-rank-control short-field"></div>
         </li>
     </ul>
@@ -158,12 +151,11 @@
         {{/each}}
     </ul>
 
-    <br>
-    <ul class="class-ranks-header">
+    <ul class="class-ranks-header item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Saves</h4>
+            <h4 class="item-header " align="center">Saves</h4>
         </li>
-        <li class="class-rank-header flexrow">
+        <li class="class-rank-header flexrow flex-text-trunc flex-text-center">
             <div class="class-level">Level</div>
             <div class="class-paralyzation flex-text-trunc"  >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
             <div class="class-poison flex-text-trunc" >{{localize "OSRIC.saveTypes.poison"}}</div>
@@ -217,14 +209,13 @@
         {{/each}}
     </ul>
 
-    <br>
-    <ul class="class-ranks-header">
+    <ul class="class-ranks-header item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Arcane Spell Slots</h4>
+            <h4 class="item-header" align="center">Arcane Spell Slots</h4>
         </li>
-        <li class="class-rank-header flexrow">
+        <li class="class-rank-header flexrow flex-text-trunc flex-text-center">
             <div class="class-level">Level</div>
-            <div class="class-casterlevel">Caster Level</div>
+            <div class="class-casterlevel  flex-text-trunc">Caster Level</div>
             <div class="class-spell-level0">0</div>
             <div class="class-spell-level1">1</div>
             <div class="class-spell-level2">2</div>
@@ -258,14 +249,13 @@
         {{/each}}
     </ul>
 
-    <br>
-    <ul class="class-ranks-header">
+    <ul class="class-ranks-header item-titles">
         <li class="class-rank-header">
-            <h4 align="center">Divine Spell Slots</h4>
+            <h4 class="item-header" align="center">Divine Spell Slots</h4>
         </li>
-        <li class="class-rank-header flexrow">
+        <li class="class-rank-header flexrow flex-text-trunc flex-text-center">
             <div class="class-level">Level</div>
-            <div class="class-casterlevel">Caster Level</div>
+            <div class="class-casterlevel  flex-text-trunc">Caster Level</div>
             <div class="class-spell-level0">0</div>
             <div class="class-spell-level1">1</div>
             <div class="class-spell-level2">2</div>
@@ -297,10 +287,9 @@
         {{/each}}
     </ul>
 
-    <br>
-    <ul class="skill-ranks-header">
+    <ul class="skill-ranks-header item-titles">
         <li class="skill-rank-header">
-            <h4 align="center">Description</h4>
+            <h4 class="item-header" align="center">Description</h4>
         </li>
     </ul>
     <ul>

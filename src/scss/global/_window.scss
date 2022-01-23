@@ -1,19 +1,23 @@
 .window-app {
   font-family: $font-primary;
-  // background-image: url(ui/light-rod.png) !important;
-  background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  background-size: cover;
+  // background-image: url(ui/Paperbrown.PNG) !important;
+  background-color: $background-color;
+  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+  // background-size: cover;
+}
+
+.window-content {
+  // background-image: url(ui/parchment02_light.png) !important;
+  // background-image: url(ui/parchment.jpg) !important;
+  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+  // background-size: cover;
 }
 
 .character {
-  // background-image: url(ui/light-rod.png) !important;
-  background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  background-size: cover;
-}
-.window-content {
-  // background-image: url(ui/light-rod.png) !important;
-  background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  background-size: cover;
+  // background-image: url(ui/Paperbrown.PNG) !important;
+  // background-image: url(ui/parchment.jpg) !important;
+  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+  // background-size: cover;
 }
 
 .item {
@@ -42,7 +46,8 @@
 }
 
 .sheet-tabs {
-  background-color: $tab-background-color !important;
+  background-color: $background-color !important;
+  color: $tab-text-color;
 
   .tab-items {
     text-align: center;

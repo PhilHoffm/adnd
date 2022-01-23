@@ -1,3 +1,29 @@
+.flex-text-trunc {
+  white-space: nowrap ;
+  overflow: hidden ;
+  text-overflow: ellipsis ;
+}
+
+.flex-text-center {
+  text-align: center;
+  padding: 0;
+  font-weight: normal;    
+}
+
+.flexrowtrunc {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+
+  white-space: nowrap ;
+  overflow: hidden ;
+  text-overflow: ellipsis ;
+  > * {
+    flex: 1;
+  }
+}
+
 .flex-center {
   align-items: center;
   justify-content: center;
@@ -30,19 +56,6 @@
   .flex4 { flex: 4; }
   .flex5 { flex: 5; }
   .flex6 { flex: 6; }
-
-  .flex-text-trunc {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .flex-text-center {
-    text-align: center;
-    padding: 0;
-    font-weight: normal;    
-  }
-  
 }
 
 .flexcol {
