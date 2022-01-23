@@ -29,18 +29,15 @@
           </li>
         </ul>
       {{> "systems/osric/templates/parts/active-effects.hbs"}}
-
-      <hr>
       {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-
-      <hr>
       {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
-      
+     
     </div>
 
     {{!-- Weapons & Spells Tab--}}
     <div class="tab" data-group="primary" data-tab="actions">
       {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
+      {{> "systems/osric/templates/parts/actions-block.hbs" actor=actor actions=data.actions actionList=data.actionList }}
     </div>
 
     {{!-- Owned Items Tab --}}

@@ -927,7 +927,15 @@ export class OSRICActor extends Actor {
   }
 
 
-  _getServerSpellById(list, id) {
+  /**
+   * 
+   * Used for spells stored on server as world or in pack.
+   * 
+   * @param {*} list 
+   * @param {*} id 
+   * @returns 
+   */
+  _getSpellById(list, id) {
     let spellItem;
 
     for (const spell of list) {

@@ -200,7 +200,7 @@ export class OSRICActorSheet extends ActorSheet {
         data.data.memorizations[spellType] = {
           'memslots': data.data.spellInfo.memorization[spellType],
           'spellslots': data.actor.data.data.spellInfo.slots[spellType],
-          'spellItemsByLevel': data.data.spellsByLevel[spellType],
+          'spellsByLevel': data.data.spellsByLevel[spellType],
         }
       }
 
@@ -220,31 +220,49 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _prepareSpellsByLevel(sheetData) {
     sheetData.data.spellsByLevel = {};
+
+    // arcane
+    sheetData.data.spellsByLevel['arcane'] = {};
     this.actor.data.spells.forEach(spell => {
       console.log("actor-sheet.js _prepareSpellsToMem spell-->", spell);
       const spellType = spell.data.data.type.toLowerCase();
-      sheetData.data.spellsByLevel[spellType] = {};
+      console.log("actor-sheet.js _prepareSpellsToMem spell spellType-->", spellType);
       //TODO check if the spell is "known" ?
       if (spellType) {
-        if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
+        const spellLevel = spell.data.data.level;
+        const spellId = spell.id;
 
-        sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+        console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", { spellType, spellLevel, spellId });
+        if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+          if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
+
+          console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", spell);
+          sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+        }
       }
     });
 
+    console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]1-->", sheetData.data.spellsByLevel['arcane']);
+
     // Divine spells we get everything in the "world" and compendiums, they dont use books
     const spellType = 'divine'
-    sheetData.data.spellsByLevel[spellType] = {}
+    sheetData.data.spellsByLevel[spellType] = {};
     for (const spell of game.osric.library.spells.divine.all) {
       // if caster can mem this slot we store it.
       //TODO add way to filter only minor/major spheres the priest can mem
-      if (this.actor.data.data.spellInfo.slots.divine.value[spell.data.data.level]) {
+      if (this.actor.data.data.spellInfo.slots[spellType].value[spell.data.data.level]) {
         if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
+
+        console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", spell);
 
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
       }
     }
+
+    console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]2-->", sheetData.data.spellsByLevel['arcane']);
+    console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[divine]-->", sheetData.data.spellsByLevel['divine']);
   }
+
 
   // TODO implement this...
   /**
@@ -471,7 +489,7 @@ export class OSRICActorSheet extends ActorSheet {
     let campaignItem = false;
     let item = this.actor.getEmbeddedDocument("Item", spellId);
     if (!item && type === 'divine') {
-      item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, spellId);
+      item = this.actor._getSpellById(game.osric.library.spells.divine.all, spellId);
       campaignItem = true;
     }
 
@@ -766,7 +784,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (slotType) {
       // divine spells are not in inventory
-      if (!item && slotType === 'divine') item = this.actor._getServerSpellById(game.osric.library.spells.divine.all, itemID);
+      if (!item && slotType === 'divine') item = this.actor._getSpellById(game.osric.library.spells.divine.all, itemID);
 
       if (!item) {
         ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
