@@ -743,19 +743,31 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    console.log("actor-sheet.js", "_actionChatRoll", { event, actionGroup });
-    // console.log("actor-sheet.js", "_actionChatRoll", "this", this);
-    // console.log("actor-sheet.js", "_actionChatRoll", "this.actor", this.actor);
+    console.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
+    console.log("actor-sheet.js _actionChatRoll event.currentTarget.dataset", event.currentTarget.dataset);
+    const itemId = event.currentTarget.dataset.sourceitemId;
+    let item;
+    if (itemId) {
+      item = this.actor.getEmbeddedDocument("Item", itemId);
+    }
+    console.log("actor-sheet.js _actionChatRoll itemId", itemId);
+    // console.log("actor-sheet.js _actionChatRoll this", this);
+    // console.log("actor-sheet.js _actionChatRoll this.actor", this.actor);
 
     let data = undefined;
     if (actionGroup) {
       data = {
         actionGroup: actionGroup,
-        type: 'action'
+        type: 'action',
+        item: item,
       }
     }
 
-    this.actor._chatRoll(data);
+    const actionSource = item ? item : this.actor;
+
+    console.log("actor-sheet.js _actionChatRoll item", item);
+    console.log("actor-sheet.js _actionChatRoll actionSource", actionSource);
+    this.actor._chatRoll(data, actionSource);
   }
 
   /**
@@ -764,6 +776,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
+    console.log("actor-sheet.js _itemChatRoll event", event);
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
     let slotIndex, slotType, slotLevel = undefined;
@@ -773,11 +786,10 @@ export class OSRICActorSheet extends ActorSheet {
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
     let data = undefined;
-    console.log("actor-sheet.js", "_itemChatRoll", "event", event);
-    console.log("actor-sheet.js", "_itemChatRoll", "itemIdPath", itemIdPath);
-    console.log("actor-sheet.js", "_itemChatRoll", "this", this);
-    console.log("actor-sheet.js", "_itemChatRoll", "this.actor", this.actor);
-    console.log("actor-sheet.js", "_itemChatRoll", "itemID", itemID);
+    console.log("actor-sheet.js _itemChatRoll itemIdPath", itemIdPath);
+    console.log("actor-sheet.js _itemChatRoll this", this);
+    console.log("actor-sheet.js _itemChatRoll this.actor", this.actor);
+    console.log("actor-sheet.js _itemChatRoll itemID", itemID);
     // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     let item = this.actor.items.get(itemID);

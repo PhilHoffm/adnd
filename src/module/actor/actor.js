@@ -824,23 +824,25 @@ export class OSRICActor extends Actor {
    * 
    * @param {*} data 
    */
-  async _chatRoll(data = {}) {
+  async _chatRoll(data = {}, actionSource = this) {
     let chatData = {
       user: game.user.id,
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("actor.js", "_chatRoll", " this ", this);
-    console.log("actor.js", "_chatRoll", { data });
+    console.log("actor.js _chatRoll this ", this);
+    console.log("actor.js _chatRoll actionSource ", actionSource);
+    console.log("actor.js _chatRoll", { data });
 
     const token = this.getToken();
 
     let cardData = {
       ...this.data,
+      item: data.item,
       sourceActor: this,
       sourceToken: token,
       owner: this.id,
-      actions: this.data.data.actionList[data.actionGroup],
+      actions: actionSource.data.data.actionList[data.actionGroup],
       ...data
     };
 
