@@ -52,6 +52,31 @@ class OSRICActiveEffect extends ActiveEffect {
 
 }
 
+// // class OSRICChatMessage extends ChatMessage {
+// class OSRICChatLog extends ChatLog {
+//   /**
+//      * Handle clicking of dice tooltip buttons
+//      * @param {Event} event
+//      * @private
+//      */
+
+//   _onDiceRollClick(event) {
+//     event.preventDefault();
+//     console.log("_onDiceRollClick", { event })
+//     // Toggle the message flag
+//     let roll = event.currentTarget;
+//     const message = game.messages.get(roll.closest(".message").dataset.messageId);
+//     message._rollExpanded = !message._rollExpanded;
+
+//     // Expand or collapse tooltips
+//     const tooltips = roll.querySelectorAll(".dice-tooltip");
+//     for (let tip of tooltips) {
+//       if (message._rollExpanded) $(tip).slideDown(200);
+//       else $(tip).slideUp(200);
+//       tip.classList.toggle("expanded", message._rollExpanded);
+//     }
+//   }
+// }
 
 Hooks.once('init', async function () {
 
@@ -100,6 +125,7 @@ Hooks.once('init', async function () {
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
+  // CONFIG.ChatLog.documentClass = OSRICChatLog;
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;

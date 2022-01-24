@@ -88,6 +88,7 @@ export class OSRICItem extends Item {
   static chatListeners(html) {
     html.on('click', '.card-buttons button', this.chatAction.bind(this));
     //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
+
   }
 
   /**
@@ -126,18 +127,6 @@ export class OSRICItem extends Item {
     // item (weapon or spell) record id
     const itemId = parentDataset.itemId;
 
-    /**
-     * We have to do some checking through here to make sure we use token.actor for npcs
-     * and the actor for pcs. This is because of unlinked (npc) and linked (pc) tokens.
-     * 
-     * If you do not do this the actor (for npcs) it will be the 
-     * "world" npc and not the token on the map
-     * 
-     */
-    // let sourceActor = sourceActorId ? game.actors.get(sourceActorId) : undefined;
-    // const sourceToken = sourceTokenId ? canvas.tokens.get(sourceTokenId) : undefined;
-    // const targetToken = targetTokenId ? canvas.tokens.get(targetTokenId) : undefined;
-
     let sourceActor, sourceToken, targetToken, targetActor;
 
     if (sourceTokenId) {
@@ -158,17 +147,6 @@ export class OSRICItem extends Item {
     if (!sourceActor) {
       return;
     }
-
-    // // if no source actor but source token or the source actor is npc
-    // if ((!sourceActor && sourceToken) ||
-    //   (sourceActor.data.type === 'npc' && sourceToken)) {
-    //   sourceActor = sourceToken.actor;
-    // }
-
-    // console.log("item.js", "chatAction sourceToken actor 2", duplicate(sourceToken.actor))
-
-    // targets are always tokens!
-    // const targetActor = targetToken ? targetToken.actor : undefined;
 
     // these are values used for spells that are memorized
     const slotIndex = bCastSpell ? closest.dataset.index : undefined;
