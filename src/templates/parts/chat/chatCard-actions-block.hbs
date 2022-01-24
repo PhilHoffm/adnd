@@ -17,7 +17,7 @@
         </div> --}}
 
         {{#if (eq action.type 'cast')}}
-            <button data-action="cast-roll">
+            <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                 <div class="flexrow">
                     <div class="short-field"><img class="" style="width: 100%" src="{{action.img}}" title="{{action.name}}" /></div>
                     <div class="center-text">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</div>
@@ -26,7 +26,7 @@
         {{/if}}
 
         {{#includes action.type 'melee||ranged'}}
-            <button data-action="action-attack-roll">
+            <button class="chatCard-button" data-action="action-attack-roll">
                 <div class="flexrow">
                     {{!-- <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="24"height="24" /> --}}
                     <div class="short-field" >
@@ -47,7 +47,7 @@
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
-            <button data-action="action-damage-roll">
+            <button class="chatCard-button" data-action="action-damage-roll">
                 <div class="flexrow">
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
@@ -61,7 +61,7 @@
         {{/if}}
 
         {{#if (eq action.type 'heal')}}
-            <button data-action="action-heal-roll">
+            <button class="chatCard-button" data-action="action-heal-roll">
                 <div class="flexrow">
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
@@ -73,7 +73,7 @@
         {{/if}}
 
         {{#if (eq action.type 'effect')}}
-            <button data-action="action-effect-roll" title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}" >
+            <button class="chatCard-button" data-action="action-effect-roll" title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}" >
                 <div class="flexrow">
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
@@ -89,7 +89,7 @@
             {{#if (eq action.abilityCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
-                <button data-action="ability-roll">
+                <button class="chatCard-button" data-action="ability-roll">
                 <div class="flexrow">
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />

@@ -18,6 +18,8 @@
         {{/if}}
 
  --}}
+    <div class="action-sheet-block">
+
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
             <div class="actionGroup">
@@ -33,7 +35,7 @@
 
                 {{#each actionGroup as |action gindex|}}
                 {{log "actions-block.hbs action===>" action}}
-                    <ul class="action-header">
+                    <div class="action-header">
                         <li class="flexrow reveal-hidden actionEntry" data-id="{{action.index}}">
                             {{!-- General --}}
                             <div class="action-block-images">
@@ -53,7 +55,7 @@
                             {{/if}}
                             {{#includes action.type 'melee||ranged'}}
                                 {{!-- <div class="empty-space-melee_ranged"></div> --}}
-                                <div class="empty-space-melee_ranged"></div>
+                                {{!-- <div class="empty-space-melee_ranged"></div> --}}
                             {{/includes}}
 
                             {{#if action.formula}}
@@ -148,11 +150,13 @@
 
                             </div>
                         </li>
-                    </ul>
+                    </div>
                 {{/each}}
             </div>
             {{/each}}
         {{/if}}
+
+    </div>
 
     {{!-- </div>
 </div> --}}

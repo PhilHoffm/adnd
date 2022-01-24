@@ -1,5 +1,5 @@
 {{#if actor.data.inventory}}
-  {{#each actor.data.inventory as |item id|}}
+  {{#each actor.data.actionInventory as |item id|}}
     {{log "character-sheet.hbs item" item}} 
     {{log "character-sheet.hbs id" id}} 
     {{#if item.data.data.actions}}

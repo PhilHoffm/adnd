@@ -16,26 +16,27 @@
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
 
-            <div style="text-align: center;">
-                <div class="item-titles">Attack</div>
-            </div>
-            <div class="weapon-attack">
-                <div class="item-header-weapon flexrow">
-                    <label>Type</label>
-                    <label>Speed</label>
-                    <label>Atk/Rnd</label>
-                    <label>Mod</label>
-                    {{#ifnoteq data.attack.type 'melee'}}
-                        <label>Range</label>
-                        {{#if item.actor.data.inventory}}
-                            <label>Ammo</label>
-                        {{else}}
-                            {{#if item.actor}}
-                                <label>{{localize "OSRIC.noinventory"}}</label>
-                            {{/if}}
-                        {{/if}}
-                    {{/ifnoteq}}
+            <div class="item item-titles" style="text-align: center;">
+                <div class="item-header">Attack</div>
+                    <div class="item-subheader weapon-attack">
+                        <div class="flexrow">
+                            <label>Type</label>
+                            <label>Speed</label>
+                            <label>Atk/Rnd</label>
+                            <label>Mod</label>
+                            {{#ifnoteq data.attack.type 'melee'}}
+                                <label>Range</label>
+                                {{#if item.actor.data.inventory}}
+                                    <label>Ammo</label>
+                                {{else}}
+                                    {{#if item.actor}}
+                                        <label>{{localize "OSRIC.noinventory"}}</label>
+                                    {{/if}}
+                                {{/if}}
+                            {{/ifnoteq}}
 
+                        </div>
+                    </div>
                 </div>
 
                 <div class="item-input flexrow">
@@ -77,8 +78,9 @@
                     {{/ifnoteq}}
                 </div>
 
+            <div class="item item-titles" style="text-align: center;">
                 <div style="text-align: center;">
-                    <div class="item-titles">Damage</div>
+                    <div class="item-header">Damage</div>
                 </div>
                 <div class="item-header-weapon flexrow">
                     <label>Normal</label>
@@ -86,7 +88,7 @@
                     <label>Mod</label>
                     <label>Type</label>
                 </div>
-
+            </div>
                 <div class="item-input flexrow">
                     <input name="data.damage.normal" type="text" value="{{data.damage.normal}}" />
                     <input name="data.damage.large" type="text" value="{{data.damage.large}}" />
@@ -101,14 +103,12 @@
                 </div>
 
 
-                <ol>
-                    <li class="item flexrow item-header">
-                        <span align="center" class="item-name">Additional Damage Formula</span>
-                        <div class="item-controls">
-                            <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
-                        </div>
-                    </li>
-                    <li class="item flexrow">
+                <div>
+                    <div class="weapon-other item-header-weapon">
+                        <label>Additional Damage Formula</label>
+                        <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
+                    </div>
+                    <div class="item flexrow">
                         {{#checklength data.damage.otherdmg 0}}
                             <div class="weapon-damageother grid grid-3col item-header-weapon">
                                 <label>Formula</label>
@@ -133,41 +133,45 @@
                                 {{/each}}
                             </div>
                         {{/checklength}}
-                    </li>
-                </ol>
+                    </div>
+                </div>
 
+            <div class="item item-titles" style="text-align: center;">
                 <div style="text-align: center;">
-                    <div class="item-titles">Magic</div>
+                    <div class="item-header">Magic</div>
                 </div>
                 <div class="item-header-weapon flexrow">
                     <label>Attack Mod</label>
                     <label>Damage Mod</label>
                     <label>Potency</label>
                 </div>
-                <div class="item-input flexrow">
-                    <input name="data.attack.magicBonus" type="number" value="{{data.attack.magicBonus}}" data-dtype="Number" />
-                    <input name="data.damage.magicBonus" type="number" value="{{data.damage.magicBonus}}" data-dtype="Number" />
-                    <input name="data.attack.magicPotency" type="number" value="{{data.attack.magicPotency}}" data-dtype="Number" />
-                </div>
+            </div>
+            <div class="item-input flexrow">
+                <input name="data.attack.magicBonus" type="number" value="{{data.attack.magicBonus}}" data-dtype="Number" />
+                <input name="data.damage.magicBonus" type="number" value="{{data.damage.magicBonus}}" data-dtype="Number" />
+                <input name="data.attack.magicPotency" type="number" value="{{data.attack.magicPotency}}" data-dtype="Number" />
+            </div>
 
+            <div class="item item-titles" style="text-align: center;">
                 <div style="text-align: center;">
-                    <div class="item-titles">Other</div>
+                    <div class="item-header">Other</div>
                 </div>
                 <div class="weapon-other item-header-weapon">
                     <label>Properties</label>
                     <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
                 </div>
-                <ol class="general-properties flexrow">
-                    {{#each data.attributes.properties as |property index|}}
-                        <li class="general-properties flexrow" data-index={{index}}>
-                            <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
-                            <div class="general-property short-field">
-                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
-                            </div>
-                        </li>
-                    {{/each}}
-                </ol>
             </div>
+            <div class="general-properties flexrow">
+                {{#each data.attributes.properties as |property index|}}
+                    <li class="general-properties flexrow" data-index={{index}}>
+                        <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
+                        <div class="general-property short-field">
+                            <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        </div>
+                    </li>
+                {{/each}}
+            </div>
+
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </div>
 
