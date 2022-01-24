@@ -528,7 +528,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                 break
         }
     } else if (sourceAction) {
-        bonusFormula.push(sourceAction.formula);
+        if (sourceAction.formula) bonusFormula.push(sourceAction.formula);
         switch (sourceAction.type) {
             case "melee":
                 if (sourceAction.ability === 'str') {
@@ -566,7 +566,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     const _roll = async () => {
         // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
         console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
-        const lastFormula = sFormula + ' + ' + bonusFormula.join(" + ");
+        const lastFormula = sFormula + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
