@@ -9,7 +9,6 @@
 //     text-align: left;    
 // }
 
-
 .action-sheet.action-name {
     flex: auto 1;
 }
@@ -40,16 +39,12 @@
   }
 
   .actionEntry {
-    border-width: 0.5px; 
+    border-width: 0.5px;
     border-style: solid hidden hidden hidden;
-    // margin-top: 1px;
-    // margin-bottom: 1px;
-    // margin-right: 2px;
-    // margin-left: 2px;      
-    font-size: 13px;
-    align-items: center;
+    font-size: 13px; 
     justify-content: center;
     text-align: center;
+    align-items: center;
     height: 24px;
   }
 

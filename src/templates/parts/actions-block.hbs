@@ -36,7 +36,7 @@
                 {{#each actionGroup as |action gindex|}}
                 {{log "actions-block.hbs action===>" action}}
                     <div class="action-header">
-                        <li class="flexrow reveal-hidden actionEntry" data-id="{{action.index}}">
+                        <li class="flexrow reveal-hidden actionEntry" data-id="{{action.index}}" data-sourceitem-id="{{../../item.id}}">
                             {{!-- General --}}
                             <div class="action-block-images">
                                 <img src="{{action.img}}" width="24" height="24" />
@@ -127,9 +127,7 @@
                                 {{else}}
                                     {{#if (eq gindex 0)}}
                                     {{else}}
-                                        <a class="item-control action-controls action-moveup hidden"
-                                            title="Move up in order" data-action="moveup"><i
-                                                class="fas fa-arrow-up"></i></a>
+                                        <a class="item-control action-controls action-moveup hidden" title="Move up in order" data-action="moveup"><i class="fas fa-arrow-up"></i></a>
                                     {{/if}}
                                 {{/if}}
 
@@ -137,16 +135,12 @@
                                 {{else}}
                                     {{#if (eq ../../actions.length (sum action.index 1) )}}
                                     {{else}}
-                                        <a class="item-control action-controls action-movedown hidden"
-                                            title="Move down in order" data-action="movedown"><i
-                                                class="fas fa-arrow-down"></i></a>
+                                        <a class="item-control action-controls action-movedown hidden" title="Move down in order" data-action="movedown"><i class="fas fa-arrow-down"></i></a>
                                     {{/if}}
                                 {{/if}}
 
-                                <a class="item-control action-controls action-edit hidden" title="Edit Item"
-                                    data-action="edit"><i class="fas fa-edit"></i></a>
-                                <a class="item-control action-controls action-delete hidden" data-action="delete"
-                                    title="Delete Item"><i class="fas fa-trash"></i></a>
+                                <a class="item-control action-controls action-edit hidden" title="Edit Item" data-action="edit"><i class="fas fa-edit"></i></a>
+                                <a class="item-control action-controls action-delete hidden" data-action="delete" title="Delete Item"><i class="fas fa-trash"></i></a>
 
                             </div>
                         </li>

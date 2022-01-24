@@ -291,15 +291,11 @@
                "properties": [],
                "identified":true
             },
-            "quantity":0,
-            "weight":0,
             "charges":{
                "value":0,
                "min":0,
                "max":0
             },
-            "cost":"",
-            "xp": 0,
             "actions":[
                
             ],
@@ -309,7 +305,12 @@
             },
             "resource": {
                "itemId":""
-            }
+            },
+            "quantity":0,
+            "weight":0,
+            "cost":"",
+            "source": "",
+            "xp": 0
          },
          "itemSound":{
             "audio":{
@@ -473,8 +474,7 @@
          "durationText":"",
          "castingTime":"",
          "areaOfEffect":"",
-         "save":"",
-         "source":""
+         "save":""
       },
       "memorization":{
          "spellId":"",

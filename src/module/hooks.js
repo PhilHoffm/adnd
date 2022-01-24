@@ -53,7 +53,7 @@ export default function () {
      * 
      */
     Hooks.on("preCreateItem", (createData, options, userId) => {
-        console.log("hooks.js", "preCreateItem", { createData, options, userId });
+        console.log("hooks.js preCreateItem", { createData, options, userId });
         // switch (createData.type) {
         //   case 'weapon':
         //     createData.img = OSRIC.icons.general.combat.melee;

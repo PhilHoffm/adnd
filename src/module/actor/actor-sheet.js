@@ -57,9 +57,9 @@ export class OSRICActorSheet extends ActorSheet {
     // Prepare active effects
     sheetData.effects = prepareActiveEffectCategories(this.actor.effects);
 
-    console.log("actor-sheet.js getData this", this)
+    // console.log("actor-sheet.js getData this", this)
     // console.log("actor-sheet.js", "getData this.entity", this.entity);
-    console.log("actor-sheet.js getData baseData.actor", sheetData.actor);
+    // console.log("actor-sheet.js getData baseData.actor", sheetData.actor);
 
     // this.actor._prepareSpellSlots();
 
@@ -897,7 +897,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _onManage_action(event) {
-    console.log("actor-sheet.js", "_onManage_action", { event });
+    console.log("actor-sheet.js _onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -906,9 +906,15 @@ export class OSRICActorSheet extends ActorSheet {
     const actionToPerform = dataset.action;
     const li = element.closest("li");
     const index = li.dataset.id;
+    const itemId = li.dataset.sourceitemId;
     const actionGroup = li.dataset.actionGroup || "";
 
-    return actionManager.onManage_action(this.actor, index, actionToPerform, actionGroup);
+    let item = this.actor.getEmbeddedDocument("Item", itemId);
+
+    // console.log("actor-sheet.js _onManage_action", { itemId });
+    let sourceObject = item ? item : this.actor;
+
+    return actionManager.onManage_action(sourceObject, index, actionToPerform, actionGroup);
   }
 
   /**

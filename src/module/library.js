@@ -34,30 +34,21 @@ export default async function () {
         const allItemPacks = game.packs.filter(p => { return p.metadata.type === 'Item' });
         let allSpellItems = [];
         for (const pack of allItemPacks) {
-            console.log("library.js default() - spells", { pack })
-            // const items = await pack.getDocuments();
-            // const spells = items.filter(s => { return s.type === 'spell' });
-            // console.log("library.js default() - spells", spells, pack.metadata.label)
-            // if (spells) {
-            //     allSpellItems = allSpellItems.concat(spells);
-            // }
             const items = await pack.getIndex({ fields: ['data'] });
+            // insert the pack it's from
             for (const entry of items) {
                 entry.pack = pack;
             }
-            console.log("library.js default() - spells", { items })
             const spells = items.filter(s => { return s.type === 'spell' });
             if (spells) {
                 allSpellItems = allSpellItems.concat(spells);
             }
         }
         const compendiumSpells = allSpellItems;
-        // console.log("library.js default() - compendiumSpells", compendiumSpells)
-        // const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
-        // const worldSpells2 = await game.items.getIndex({ fields: ['data'] });
-        // console.log("library.js default() - spells", { worldSpells2 })
+
         const worldSpells = game.items.filter(it => { return it.type === 'spell' });
 
+        // create a list of spells
         const _spellCombine = (spellType) => {
             const _createElement = (element) => { return { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase(), pack: element.pack } };
             let spellList = [];
@@ -75,14 +66,13 @@ export default async function () {
                     spellList.push(_createElement(element));
                 }
             });
-
             spellList.sort(utilitiesManager.sortByRecordName)
             return spellList;
         }
 
+        // create library.spells.arcane/divine/all
         const arcaneList = _spellCombine('arcane');
         const divineList = _spellCombine('divine');
-
         game.osric.library.spells = {
             all: _spellCombine(),
             arcane: {
