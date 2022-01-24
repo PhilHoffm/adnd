@@ -34,9 +34,19 @@ export default async function () {
         const allItemPacks = game.packs.filter(p => { return p.metadata.type === 'Item' });
         let allSpellItems = [];
         for (const pack of allItemPacks) {
-            const items = await pack.getDocuments();
-            const spells = items.filter(s => { return s.type === 'spell' });
+            console.log("library.js default() - spells", { pack })
+            // const items = await pack.getDocuments();
+            // const spells = items.filter(s => { return s.type === 'spell' });
             // console.log("library.js default() - spells", spells, pack.metadata.label)
+            // if (spells) {
+            //     allSpellItems = allSpellItems.concat(spells);
+            // }
+            const items = await pack.getIndex({ fields: ['data'] });
+            for (const entry of items) {
+                entry.pack = pack;
+            }
+            console.log("library.js default() - spells", { items })
+            const spells = items.filter(s => { return s.type === 'spell' });
             if (spells) {
                 allSpellItems = allSpellItems.concat(spells);
             }
@@ -44,23 +54,25 @@ export default async function () {
         const compendiumSpells = allSpellItems;
         // console.log("library.js default() - compendiumSpells", compendiumSpells)
         // const compendiumSpells = await game.packs.get("world.spell.compendium").getDocuments();
+        // const worldSpells2 = await game.items.getIndex({ fields: ['data'] });
+        // console.log("library.js default() - spells", { worldSpells2 })
         const worldSpells = game.items.filter(it => { return it.type === 'spell' });
 
-        const _spellCombine = (type) => {
+        const _spellCombine = (spellType) => {
+            const _createElement = (element) => { return { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase(), pack: element.pack } };
             let spellList = [];
             compendiumSpells.forEach(element => {
-                // console.log("library.js default() - element", element)
-                if (type && element.data.data.type.toLowerCase() === type) {
-                    spellList.push(element);
-                } else if (!type) {
-                    spellList.push(element);
+                if (spellType && element.data.type.toLowerCase() === spellType) { // get divine or arcane
+                    spellList.push(_createElement(element));
+                } else if (!spellType) { /// grab all spells
+                    spellList.push(_createElement(element));
                 }
             });
             worldSpells.forEach(element => {
-                if (type && element.data.data.type.toLowerCase() === type) {
-                    spellList.push(element);
-                } else if (!type) {
-                    spellList.push(element);
+                if (spellType && element.data.data.type.toLowerCase() === spellType) { // get divine or arcane
+                    spellList.push(_createElement(element));
+                } else if (!spellType) { /// grab all spells
+                    spellList.push(_createElement(element));
                 }
             });
 

@@ -853,16 +853,18 @@ export class OSRICActor extends Actor {
    * @param {*} id 
    * @returns 
    */
-  _getSpellById(list, id) {
-    let spellItem;
-
+  async _getSpellById(list, id) {
+    console.log("actor.js _getSpellById", { list, id })
+    let spellMatch;
     for (const spell of list) {
       if (spell.id === id) {
-        spellItem = spell;
+        spellMatch = spell;
         break;
       }
     }
 
+    const spellItem = await spellMatch.pack.getDocument(spellMatch.id);
+    console.log("actor.js _getSpellById", { spellMatch, spellItem })
     return spellItem;
   }
 

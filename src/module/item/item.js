@@ -25,7 +25,7 @@ export class OSRICItem extends Item {
    */
   prepareData() {
     super.prepareData();
-    // console.log("item.js prepareData this", this);
+    console.log("item.js prepareData ITEM ====> this", this);
     const data = this.data;
   }
 
@@ -157,7 +157,7 @@ export class OSRICItem extends Item {
     if (bCastSpell) {
       // if spell not in inventory check global list
       if (!item) {
-        item = sourceActor._getSpellById(game.osric.library.spells[[slotType]].all, itemId);
+        item = await sourceActor._getSpellById(game.osric.library.spells[[slotType]].all, itemId);
       }
     }
 
