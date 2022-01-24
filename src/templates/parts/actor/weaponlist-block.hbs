@@ -1,10 +1,10 @@
 <div class="category">
     <div class="item-titles flexrow item-header">
         <div class="item-caret"><i class="fas fa-caret-down"></i></div>
-        <span align="left" class="item-name">Weapons</span>
+        <span align="center" style = "text-align: center;" class="item-name">Weapons</span>
         <div class="item-controls"></div>
     </div>
-    <ol class="items-list">
+    <div class="items-list">
         <li class="item-titles item flexrow">
             <div class="item item-name">Name</div>
             <div class="item-damage">Damage</div>
@@ -13,12 +13,12 @@
             <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="weapon"><i class="fas fa-plus"></i></a></div>
         </li>
         
-        <ol class="item item-list">
+        <div class="item item-list">
         {{#each actor.data.weapons as |item id|}}
             <li class="item flexrow weapon-card reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
-                <div class="item-name flexrow rollable chatCard-roll" data-id="{{item.id}}">
-                    <div class="item-image" role="button" title="{{item.name}}" style="width:24px;height:24px;background-size:100%;background-image: url('{{item.img}}')"></div>
-                    <div>{{item.name}}</div>
+                <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
+                    <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
+                    <div class="item-name" >{{item.name}}</div>
                 </div>
                 <div class="item-damage">
                     {{item.data.data.damage.normal~}}
@@ -39,6 +39,6 @@
                 </div>
             </li>
         {{/each}}
-        </ol>
-    </ol>
+        </div>
+    </div>
 </div>

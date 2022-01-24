@@ -126,27 +126,6 @@ export class OSRICActor extends Actor {
   }
 
   /**
-   * 
-   * If the actor hp is at min or lower, mark them defeated
-   * 
-   * @param {*} actorData 
-   */
-  // async setDefeatedStatus(actorData) {
-  //   console.log("actor.js", "_prepareStatusMarkers", { actorData })
-  //   console.log("actor.js", "_prepareStatusMarkers", canvas);
-  //   const myTokenId = actorData.data.tokenId;
-  //   const actorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
-
-  //   if (actorsToken) {
-  //     const defeated = actorData.data.attributes.hp.value <= actorData.data.attributes.hp.min;
-  //     if (defeated) {
-  //       const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
-  //       const effect = actorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
-  //       await actorsToken.toggleEffect(effect, { overlay: true, active: defeated });
-  //     }
-  //   }
-  // }
-  /**
   * 
   * @param {*} actorData 
   */
@@ -471,29 +450,6 @@ export class OSRICActor extends Actor {
     // data.data.mods.saves = {}; // need to add SAVE effect 
     // data.data.mods.checks = {}; // need to add CHECK effect 
 
-
-
-    // const activeEffectsList = data.effects.filter((effect) => { return !effect.disabled });
-    // console.log("actor.js", "_prepareMods", "activeEffectsList", activeEffectsList)
-
-    // const attacksList = effectManager.getEffectsByChangesKey('ATTACK', activeEffectsList);
-    // const atkMod = effectManager.getEffectChangesValueTotal('ATTACK', attacksList);
-
-    // const damageList = effectManager.getEffectsByChangesKey('DAMAGE', activeEffectsList);
-    // const dmgMod = effectManager.getEffectChangesValueTotal('DAMAGE', damageList);
-
-    // const meleeAttacksList = effectManager.getEffectsByChangesKey('ATTACKMELEE', activeEffectsList);
-    // const meleeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKMELEE', meleeAttacksList);
-
-    // const meleeDamageList = effectManager.getEffectsByChangesKey('DAMAGEMELEE', activeEffectsList);
-    // const meleeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGEMELEE', meleeDamageList);
-
-    // const rangeAttacksList = effectManager.getEffectsByChangesKey('ATTACKRANGE', activeEffectsList);
-    // const rangeAttackMod = effectManager.getEffectChangesValueTotal('ATTACKRANGE', rangeAttacksList);
-
-    // const rangeDamageList = effectManager.getEffectsByChangesKey('DAMAGERANGE', activeEffectsList);
-    // const rangeDamageMod = effectManager.getEffectChangesValueTotal('DAMAGERANGE', rangeDamageList);
-
     // // melee
     // data.data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
     // data.data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
@@ -503,27 +459,6 @@ export class OSRICActor extends Actor {
     // // thrown
     // data.data.mods.attack.thrown = (dmgMod) || 0;
     // data.data.mods.damage.thrown = (dmgMod) || 0;
-
-    // // level
-    // const levelList = effectManager.getEffectsByChangesKey('LEVEL', activeEffectsList);
-    // const levelMod = effectManager.getEffectChangesValueTotal('LEVEL', levelList);
-
-    // data.data.mods.levels.level = levelMod || 0;
-    // // arcane level
-    // const arcaneLevelList = effectManager.getEffectsByChangesKey('LEVELARCANE', activeEffectsList);
-    // const arcaneLevelMod = effectManager.getEffectChangesValueTotal('LEVELARCANE', arcaneLevelList);
-
-    // data.data.mods.levels.arcane = (levelMod + arcaneLevelMod) || 0;
-    // // divine level
-    // const divineLevelList = effectManager.getEffectsByChangesKey('LEVELDIVINE', activeEffectsList);
-    // const divineLevelMod = effectManager.getEffectChangesValueTotal('LEVELDIVINE', divineLevelList);
-
-    // data.data.mods.levels.divine = (levelMod + divineLevelMod) || 0;
-
-    // // turn, this boosts the effect TURN ability
-    // const turnList = effectManager.getEffectsByChangesKey('TURNRANK', activeEffectsList);
-    // const turnMod = effectManager.getEffectChangesValueTotal('TURNRANK', turnList);
-
     // data.data.mods.levels.turnrank = turnMod || 0;
 
   }
@@ -585,27 +520,6 @@ export class OSRICActor extends Actor {
     data.actionInventory = data.items.filter(function (item) { return item.type !== 'spell' });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
   }
-
-  //TODO Explore derived data for class/level management?
-  /**
-   * 
-   * Derived data for class/levels
-   * 
-   * This doesn't appear to be doable. Various values need to be updated that 
-   * cause derived data updates to run which causes infinite loops.
-   * 
-   * @param {*} actorData 
-   */
-  // _prepareClassLevels(actorData) {
-  //   console.log("actor.js", "_prepareClassLevels", "actorData", actorData);
-
-  //   actorData.classes.forEach((classEntry) => {
-  //     console.log("actor.js", "_prepareClassLevels", "classEntry", classEntry);
-  //     classEntry.data.advancement.forEach((advancementEntry) => {
-  //       console.log("actor.js", "_prepareClassLevels", "advancementEntry", advancementEntry);
-  //     });
-  //   });
-  // }
 
   /**
      * This populates the ability fields for the sheet display and

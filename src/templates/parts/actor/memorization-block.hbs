@@ -12,7 +12,7 @@
     {{#each data.memorizations as |slotData spellType|}}
         <div class="spell-header memorization-titles" style="font-weight: normal;text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
         <div class="spell-memorization-header flexrow">
-            <div></div>
+            <div style="flex-basis: 25px;flex-grow: 0;"></div>
             <div>Name</div>
             <div>Level</div>
             <div>Status</div>
@@ -25,8 +25,8 @@
                         data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                         data-index="{{slotindex}}" data-type="{{spellType}}">
                         {{#if memslot.id}}
-                            <div class="spell-image"><img src="{{memslot.img}}" title="{{memslot.name}}" width="24"
-                                    height="24" />
+                            <div class="spell-image" style="flex-basis: 25px;flex-grow: 0;">
+                                <img src="{{memslot.img}}" title="{{memslot.name}}" width="24" height="24" />
                             </div>
                             <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
                             <div class="spell-memorization-slot-level">{{memslot.level}}</div>

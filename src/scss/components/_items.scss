@@ -37,8 +37,8 @@
 
 .item-titles, .item-list {
   list-style: none;
-  margin: 1px 0;
-  padding: 0;
+  margin: 0px;
+  padding: 0px;
 
   .item-header {
     font-weight: bold;
@@ -49,17 +49,40 @@
     font-weight: normal;
     background-color: $c-mid;
   }
-
+   
   
   .item {
     height: 25px;
     line-height: 24px;
     padding: 1px 0;
     border-bottom: 1px solid #bbb;
+    
+    .item-name {
+      flex: 2;
+      margin: 0;
+      overflow: hidden;
+      font-size: 13px;
+      text-align: left;
+      align-items: center;  
+    }  
+    
+    .item-name {
+      cursor: pointer;
+      &.rollable:hover .item-image {
+        background-image: url("../../icons/svg/d20-grey.svg") !important;
+      }
+      &.rollable .item-image:hover {
+        background-image: url("../../icons/svg/d20-black.svg") !important;
+      }
+    }
 
     .item-image {
       flex: 0 0 24px;
-      margin-right: 1px;
+      height: 24px;
+      background-size: 24px;
+      border: none;
+      margin-right: 5px;
+      flex-shrink: 1;
     }
 
     .icon-row {
@@ -84,9 +107,8 @@
         visibility: visible;
       }
     }
-
-
   }
+
 }
 
 .inventory {
@@ -420,4 +442,3 @@
   margin-right: 2px;
   margin-left: 2px;  
 }
-

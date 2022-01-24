@@ -223,20 +223,16 @@ export class OSRICActorSheet extends ActorSheet {
 
     // arcane
     sheetData.data.spellsByLevel['arcane'] = {};
-    this.actor.data.spells.forEach(spell => {
-      console.log("actor-sheet.js _prepareSpellsToMem spell-->", spell);
+    const arcaneSpellList = this.actor.type === 'character' ? this.actor.data.spells : game.osric.library.spells.arcane.all;
+    arcaneSpellList.forEach(spell => {
       const spellType = spell.data.data.type.toLowerCase();
-      console.log("actor-sheet.js _prepareSpellsToMem spell spellType-->", spellType);
       //TODO check if the spell is "known" ?
       if (spellType) {
         const spellLevel = spell.data.data.level;
         const spellId = spell.id;
 
-        console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", { spellType, spellLevel, spellId });
         if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
           if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
-
-          console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", spell);
           sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
         }
       }
@@ -252,9 +248,6 @@ export class OSRICActorSheet extends ActorSheet {
       //TODO add way to filter only minor/major spheres the priest can mem
       if (this.actor.data.data.spellInfo.slots[spellType].value[spell.data.data.level]) {
         if (!sheetData.data.spellsByLevel[spellType][spell.data.data.level]) sheetData.data.spellsByLevel[spellType][spell.data.data.level] = {};
-
-        console.log("actor-sheet.js _prepareSpellsToMem adding spell-->", spell);
-
         sheetData.data.spellsByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
       }
     }
@@ -488,8 +481,9 @@ export class OSRICActorSheet extends ActorSheet {
     // get item id (spell) as item
     let campaignItem = false;
     let item = this.actor.getEmbeddedDocument("Item", spellId);
-    if (!item && type === 'divine') {
-      item = this.actor._getSpellById(game.osric.library.spells.divine.all, spellId);
+    // spell isnt local so we check the global list
+    if (!item) {
+      item = this.actor._getSpellById(game.osric.library.spells[type].all, spellId);
       campaignItem = true;
     }
 
@@ -743,14 +737,14 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    console.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
-    console.log("actor-sheet.js _actionChatRoll event.currentTarget.dataset", event.currentTarget.dataset);
+    // console.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
+    // console.log("actor-sheet.js _actionChatRoll event.currentTarget.dataset", event.currentTarget.dataset);
     const itemId = event.currentTarget.dataset.sourceitemId;
     let item;
     if (itemId) {
       item = this.actor.getEmbeddedDocument("Item", itemId);
     }
-    console.log("actor-sheet.js _actionChatRoll itemId", itemId);
+    // console.log("actor-sheet.js _actionChatRoll itemId", itemId);
     // console.log("actor-sheet.js _actionChatRoll this", this);
     // console.log("actor-sheet.js _actionChatRoll this.actor", this.actor);
 
@@ -765,8 +759,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     const actionSource = item ? item : this.actor;
 
-    console.log("actor-sheet.js _actionChatRoll item", item);
-    console.log("actor-sheet.js _actionChatRoll actionSource", actionSource);
+    // console.log("actor-sheet.js _actionChatRoll item", item);
+    // console.log("actor-sheet.js _actionChatRoll actionSource", actionSource);
     this.actor._chatRoll(data, actionSource);
   }
 
@@ -786,17 +780,19 @@ export class OSRICActorSheet extends ActorSheet {
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
     let data = undefined;
-    console.log("actor-sheet.js _itemChatRoll itemIdPath", itemIdPath);
-    console.log("actor-sheet.js _itemChatRoll this", this);
-    console.log("actor-sheet.js _itemChatRoll this.actor", this.actor);
-    console.log("actor-sheet.js _itemChatRoll itemID", itemID);
+    // console.log("actor-sheet.js _itemChatRoll itemIdPath", itemIdPath);
+    // console.log("actor-sheet.js _itemChatRoll this", this);
+    // console.log("actor-sheet.js _itemChatRoll this.actor", this.actor);
+    // console.log("actor-sheet.js _itemChatRoll itemID", itemID);
     // console.log("actor-sheet.js", "_itemChatRoll", "memorizationslots", { event, slotIndex, slotType, slotLevel });
 
     let item = this.actor.items.get(itemID);
 
     if (slotType) {
-      // divine spells are not in inventory
-      if (!item && slotType === 'divine') item = this.actor._getSpellById(game.osric.library.spells.divine.all, itemID);
+      // if spell not in inventory, check global
+      if (!item) {
+        item = this.actor._getSpellById(game.osric.library.spells[slotType].all, itemID);
+      }
 
       if (!item) {
         ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
@@ -908,17 +904,17 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   async _addLevel(sourceClass) {
-    console.log("actor-sheet.js", "_addLevel", sourceClass);
+    console.log("actor-sheet.js _addLevel", sourceClass);
     this._updateForLevelChange(sourceClass, true);
   }
 
   async _removeLevel(sourceClass) {
-    console.log("actor-sheet.js", "_removeLevel", sourceClass);
+    console.log("actor-sheet.js _removeLevel", sourceClass);
     this._updateForLevelChange(sourceClass, false);
   }
 
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
-    console.log("actor-sheet.js", "_updateForLevelChange", duplicate(sourceClass), levelup);
+    console.log("actor-sheet.js _updateForLevelChange", duplicate(sourceClass), levelup);
 
     // console.log("actor-sheet.js", "_updateForLevelChange actor", this.actor);
 
