@@ -22,11 +22,11 @@
 
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
-            <div class="actionGroup">
+            <div class="actionGroup" >
                 {{log "actions-block.hbs actionGroupName" actionGroupName}}
                 <ul class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
-                        <div class="action-groupname rollable actionCard-roll" data-sourceitem-id="{{../item.id}}">{{actionGroupName}}</div>
+                        <div class="action-groupname rollable actionCard-roll">{{actionGroupName}}</div>
                         <div class="action-control-buttons short-field">
                             <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
                         </div>

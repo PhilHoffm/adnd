@@ -795,15 +795,12 @@ export class OSRICActorSheet extends ActorSheet {
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
     // console.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
-    // console.log("actor-sheet.js _actionChatRoll event.currentTarget.dataset", event.currentTarget.dataset);
-    const itemId = event.currentTarget.dataset.sourceitemId;
+    const li = event.currentTarget.closest("li");
+    const itemId = li.dataset.sourceitemId;
     let item;
     if (itemId) {
       item = this.actor.getEmbeddedDocument("Item", itemId);
     }
-    // console.log("actor-sheet.js _actionChatRoll itemId", itemId);
-    // console.log("actor-sheet.js _actionChatRoll this", this);
-    // console.log("actor-sheet.js _actionChatRoll this.actor", this.actor);
 
     let data = undefined;
     if (actionGroup) {
@@ -908,18 +905,9 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.id;
     const itemId = li.dataset.sourceitemId;
 
-    // couldn't figure out how to just get the damn one from nearest so just added the thing on li.
-    // const sdfsdf = event.offsetParent.querySelector("li.actionCard-roll");
-    // const a123 = event.currentTarget.closest("li.actionCard-roll").dataset.sourceitemId;
-    // const abc123 = element.closest("div[data-sourceitem-id]");
-
     const actionGroup = li.dataset.actionGroup || "";
-
     let item = this.actor.getEmbeddedDocument("Item", itemId);
-
-    // console.log("actor-sheet.js _onManage_action", { itemId });
     let sourceObject = item ? item : this.actor;
-
     return actionManager.onManage_action(sourceObject, index, actionToPerform, actionGroup);
   }
 
