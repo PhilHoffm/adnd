@@ -281,10 +281,10 @@ OSRIC.actions.types = {
     "use": "OSRIC.actions.type.use",
 };
 OSRIC.actions.durationTypes = {
-    "round": "OSRIC.duration.type.round",
-    "turn": "OSRIC.duration.type.turn",
-    "hour": "OSRIC.duration.type.hour",
-    "day": "OSRIC.duration.type.day"
+    "round": "OSRIC.actions.duration.type.round",
+    "turn": "OSRIC.actions.duration.type.turn",
+    "hour": "OSRIC.actions.duration.type.hour",
+    "day": "OSRIC.actions.duration.type.day"
 };
 OSRIC.actions.effect_modes = {
     0: "OSRIC.actions.effect_modes.custom",

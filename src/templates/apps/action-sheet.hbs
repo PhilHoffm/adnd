@@ -2,6 +2,8 @@
     {{log "action-sheet.hbs THIS===" this}}
     {{log "action-sheet.hbs DATA===" data}}
     {{log "action-sheet.hbs ACTION===" action}}
+    {{log "action-sheet.hbs config===" config}}
+<section>
     <header class="sheet-header">
         <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24" width="24" />
         <div class="header-fields">
@@ -9,8 +11,8 @@
         </div>
     </header>
 
-    <ol class="actions-header">
-        <li class="actions-header flexrow">
+    <div class="action-titles">
+        <li class="action-header flexrow">
             {{!-- <div class="action-icon">Icon</div> --}}
             {{!-- <div class="action-name">Name</div> --}}
             <div class="action-type">Type</div>
@@ -27,9 +29,9 @@
                 <div class="action-damagetype">Damage Type</div>
             {{/if}}
         </li>
-    </ol>
+    </div>
 
-    <ol class="actions-list">
+    <div class="action-list">
         <li class="actions-list-data flexrow">
             {{!-- <div class="action-images">
                 <img class="action-image" src="{{action.img}}" data-edit="img" height="24" width="24" />
@@ -71,31 +73,30 @@
                 </div>
             {{/if}}
         </li>
-    </ol>
+    </div>
 
-    <section>
         {{#includes action.type 'melee||ranged||thrown||damage||heal'}}
             <div class="action-items">
-                <ol class="actions-list">
-                    <li class="actions-header flexrow">
+                <div class="action-list">
+                    <li class="action-header flexrow">
                         {{!-- <div class="action-ability">Ability</div> --}}
                         <div class="action-formula">Formula</div>
                     </li>
 
-                    <ol class="actions-list">
+                    <div class="actions-list">
                         <li class="actions-list-data flexrow">
                             <div class="action-formula">
                                 <input size="4" name="formula" type="text" value="{{action.formula}}" />
                             </div>
                         </li>
-                    </ol>
-                </ol>
+                    </div>
+                </div>
         {{/includes}}
 
         {{#includes action.type "cast||castmelee||castranged||melee||ranged||thrown||use"}}
-            <ol class="actions-list">
-                <li class="actions-header flexrow">
-                    <div class="resource-title-name"></div>
+            <div class="action-list">
+                <li class="action-header flexrow">
+                    <div class="resource-title-name">Resource</div>
                     <div class="action-resource-type">Type</div>
                     {{#if (eq action.resource.type 'none') }}
                     {{else}}
@@ -112,9 +113,9 @@
                         {{/if}}
                     {{/if}}
                 </li>
-                <ol class="actions-list">
+                <div class="actions-list">
                     <li class="actions-list-data flexrow">
-                        <div class="action-resource-title"><h4>Resource</h4></div>
+                        <div class="action-resource-title-resource"></div>
                         <div class="action-resource-type">
                             <select name="resource.type">
                                 {{selectOptions config.resources selected=action.resource.type localize=true}}
@@ -154,20 +155,20 @@
                             {{/if}}
                         {{/if}}
                     </li>
-                </ol>
+                </div>
 
-            </ol>
+            </div>
 
-            <ol class="actions-list action-save">
-                <li class="actions-save flexrow">
-                    <div class="actions-save-title-name"></div>
+            <div class="action-list action-save">
+                <li class="action-header flexrow">
+                    <div class="actions-save-title-name">Save</div>
                     <div class="action-save-type">Type</div>
                     <div class="action-save-formula">Formula</div>
                 </li>
 
-                <ol class="actions-save">
+                <div class="actions-save">
                     <li class="action-save flexrow">
-                        <div class="actions-save-title-name">Save</div>
+                        <div class="actions-save-title-name"></div>
                         <div class="action-save-type">
                             <select name="saveCheck.type">
                                 {{selectOptions config.saveTypes selected=action.saveCheck.type localize=true}}
@@ -177,19 +178,19 @@
                             <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" placeholder="1d20" />
                         </div>
                     </li>
-                </ol>
-            </ol>
+                </div>
+            </div>
 
-            <ol class="actions-list action-check">
-                <li class="actions-check flexrow">
-                    <div class="actions-check-title-name"></div>
+            <div class="action-list action-check">
+                <li class="action-header flexrow">
+                    <div class="actions-check-title-name">Check</div>
                     <div class="action-check-type">Type</div>
                     <div class="action-check-formula">Formula</div>
                 </li>
 
-                <ol class="actions-check">
+                <div class="actions-check">
                     <li class="action-check flexrow">
-                        <div class="actions-check-title-name">Check</div>
+                        <div class="actions-check-title-name"></div>
                         <div class="action-check-type">
                             <select name="abilityCheck.type">
                                 {{selectOptions config.abilityTypes selected=action.abilityCheck.type localize=true}}
@@ -199,28 +200,29 @@
                             <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" placeholder="1d20"/>
                         </div>
                     </li>
-                </ol>
-            </ol>
+                </div>
+            </div>
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}
-            <ol class="action-damageother-header resource-title">
+            <div class="action-damageother-header resource-title">
                 <li class="action-damageother-header">
                     <div class="action-damageother-title">
                         <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i align="right" class="fas fa-plus"></i></a></h4>
                     </div>
                 </li>
-            </ol>
-            <ol class="actions-list action-damageother">
+            </div>
+            <div class="action-damageother">
                 {{#checklength action.otherdmg 0}}
-                    <li class="actions-damageother flexrow">
+                <div class="action-titles">
+                    <li class="action-header flexrow">
                         <div class="action-damageother-type">Type</div>
                         <div class="action-damageother-formula">Formula</div>
                         <div class="action-damageother-remove"></div>
                     </li>
-
+                </div>
                     {{#each action.otherdmg as |dmg index| }}
-                        <ol class="actions-damageother">
+                        <div class="actions-damageother">
                             <li class="action-damageother flexrow">
                                 <div class="action-damageother-type">
                                     <select name="otherdmg.{{index}}.type">
@@ -239,10 +241,10 @@
                                             class="fas fa-minus">  </i></a>
                                 </div>
                             </li>
-                        </ol>
+                        </div>
                     {{/each}}
                 {{/checklength}}
-            </ol>
+            </div>
         {{/if}}
 
         {{!-- {{Heal specific section}} --}}
@@ -256,32 +258,38 @@
 
         {{!-- {{Effect specific section}} --}}
         {{#if (eq action.type 'effect')}}
-            <header class="action-effect effects-header flexrow">
-                <div class="action-effect-title-duration"></div>
+        <div class="action-titles">
+            <div class="action-header flexrow">
+                <div class="action-effect-title-duration">Duration</div>
                 <div class="action-effect-durationformula">Formula</div>
                 <div class="action-effect-durationtype">Type</div>
-            </header>
-            <ol>
+            </div>
+        </div>            
+            <div>
                 <li class="action-effect-duration flexrow">
-                    <div class="action-effect-title-duration">Duration</div>
+                    <div class="action-effect-title-duration"></div>
                     <div class="action-effect-durationformula">
                         <input type="text" name="effect.duration.formula" value="{{action.effect.duration.formula}}" />
                     </div>
                     <div class="action-effect-durationtype">
-                        <input type="text" name="effect.duration.type" value="{{action.effect.duration.type}}" />
+                        {{!-- <input type="text" name="effect.duration.type" value="{{action.effect.duration.type}}" /> --}}
+                        {{log "config.actions.durationTypes" config.actions.durationTypes }}
+                        <select name="effect.duration.type">
+                            {{selectOptions config.actions.durationTypes selected=action.effect.duration.type localize=true}}
+                        </select>                        
                     </div>
                 </li>
-            </ol>
-            <div class="action-changes-list">
-                <header class="effect-change effects-header flexrow">
+            </div>
+            <div class="action-titles action-changes-list">
+                <div class="action-header flexrow">
                     <div class="key">{{ localize "EFFECT.ChangeKey" }}</div>
                     <div class="mode">{{ localize "EFFECT.ChangeMode" }}</div>
                     <div class="value">{{ localize "EFFECT.ChangeValue" }}</div>
                     <div class="effect-controls">
                         <a class="effect-control" data-action="add"><i class="far fa-plus-square"></i></a>
                     </div>
-                </header>
-                <ol class="changes-list">
+                </div>
+                <div class="changes-list">
                     {{log "action.effect.changes " action.effect.changes }}
                     {{#each action.effect.changes as |change i|}}
                         <li class="effect-change flexrow" data-index="{{i}}">
@@ -305,7 +313,7 @@
                             </div>
                         </li>
                     {{/each}}
-                </ol>
+                </div>
             </div>
         {{/if}}
         </div>
@@ -315,12 +323,12 @@
         {{/includes}}
         {{#if (eq action.type 'damage')}}
             {{#if (eq this.item.data.type 'weapon')}}
-                <ol>
+                <div>
                     <div class="action-potency-section flexrow">
                         <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>
                         <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
                     </div>
-                </ol>
+                </div>
                 {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}                
             {{/if}}
         {{/if}}
