@@ -45,6 +45,12 @@ export class OSRICItem extends Item {
     }
   }
 
+  async _preCreate(data, options, user) {
+    // do stuff to data, options, etc
+    console.log("item.js _preCreate", { data, options, user })
+    await super._preCreate(data, options, user);
+  }
+
   /**
    * Send data from chat click roll to a chatCard template
    * 

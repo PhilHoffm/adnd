@@ -807,22 +807,6 @@ export class OSRICActor extends Actor {
       for (const source of data) {
         // console.log("actor.js createEmbeddedDocuments source", source);
 
-        // set quantity to 1 if it's set to 0
-        if (!source.data.quantity) source.data.quantity = 1;
-        // set default equip state
-
-        if (!game.osric.config.nonInventoryTypes.includes(source.type)) {
-          switch (source.type) {
-            case 'armor':
-            case 'weapon':
-              source.data.location.state = game.osric.library.const.location.EQUIPPED;
-              break;
-            default:
-              source.data.location.state = game.osric.library.const.location.CARRIED;
-              break;
-          }
-        }
-
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
           const itemList = [];

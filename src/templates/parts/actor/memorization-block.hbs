@@ -7,11 +7,15 @@
 {{log "data/memorization-block.hbs data" data}}
 {{log "data/memorization-block.hbs config" config}}
 
-<ol class="spells-list">
-        <div class="spell-header memorization-titles" style="font-weight: bold;text-align:center;">Spells</div>
+<div class="spells-list">
+    <div class="item-titles">
+        <div class="item-header" style="text-align:center;">Spells</div>
+    </div>           
     {{#each data.memorizations as |slotData spellType|}}
-        <div class="spell-header memorization-titles" style="font-weight: normal;text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
-        <div class="spell-memorization-header flexrow">
+        <div class="item-titles">
+            <div class="item-header memorization-titles" style="text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
+        </div>
+        <div class="item-titles flexrow" style="font-weight: 400;">
             <div style="flex-basis: 25px;flex-grow: 0;"></div>
             <div>Name</div>
             <div>Level</div>
@@ -56,4 +60,4 @@
             {{/if}}
         {{/each}}
     {{/each}}
-</ol>
+</div>

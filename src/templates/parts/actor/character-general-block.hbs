@@ -2,22 +2,18 @@
     {{!-- {{log "character-general-block, data----------->" data}}
     {{log "character-general-block, this----------->" this}}
     {{log "character-general-block, actor----------->" actor}} --}}
-    
     <div class="actor-titles">
         <div class="actor-header" style="text-align: center;">General</div>
-    </div>
+    </div>    
     {{#if isPC}}
     {{!-- PC stuff --}}
-    <div class="general-details">
-        <div class="actor-titles">
-            <div class="flexrow">
-                <label class="resource-label">EXP</label>
-                <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-                <label class="resource-label">{{ localize "OSRIC.hpbase" }}</label>
-                <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
-                <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
-                <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-            </div>
+        <div class="actor-titles flexrow">
+            <label class="general-xp">EXP</label>
+            <label class="general-label">{{ localize "OSRIC.armorclass" }}</label>
+            <label class="general-label">{{ localize "OSRIC.hpbase" }}</label>
+            <label class="general-label">{{ localize "OSRIC.hp" }}</label>
+            <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
+            <label class="general-label">{{ localize "OSRIC.thaco" }}</label>
         </div>
         <div class="general-config flexrow">
             <div>
@@ -43,15 +39,11 @@
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
             </div>
         </div>
-    </div>
     {{else}}
     {{!-- NPC stuff --}}
-    <div class="general-header">
-        <div class="actor-titles">
-            <div class="actor-header flexrow">
-                <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
-                <label class="resource-label">Magic Potency To Hit</label>
-            </div>
+        <div class="actor-titles flexrow">
+            <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
+            <label class="general-label">Magic Potency To Hit</label>
         </div>
         <div class="general-config flexrow">
             <div>
@@ -61,7 +53,7 @@
                 <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </div>
-        <div class="general-config header flexrow">
+        <div class="general-config flexrow">
             <div class="title weapon-metal-label">Weapon Substance Vulnerability  <a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
             
             {{#each data.resistances.weapon.metals as |metal index|}}
@@ -84,8 +76,6 @@
                 </li>
             {{/each}}
         </div>
-
-    </div>    
     {{/if}}
 
     <div>

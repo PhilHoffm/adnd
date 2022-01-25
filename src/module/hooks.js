@@ -49,23 +49,43 @@ export default function () {
     // });
 
     /**
+     * 
+     * Hook run on items created. 
+     * 
+     * We do some work here so we can see if the item is owned
+     * 
+     */
+    Hooks.on("createItem", async (createData, options, userId) => {
+        console.log("hooks.js createItem", { createData, options, userId });
+
+        if (createData.isOwned) {
+            // set quantity to 1 if it's set to 0
+            console.log("hooks.js createItem createData.actor", createData.actor);
+            if (!createData.data.data.quantity) {
+                createData.data.data.quantity = 1;
+            }
+            // look for inventory items, set default equip state
+            if (!game.osric.config.nonInventoryTypes.includes(createData.data.type)) {
+                switch (createData.data.type) {
+                    case 'armor':
+                    case 'weapon':
+                        createData.data.data.location.state = game.osric.library.const.location.EQUIPPED;
+                        break;
+                    default:
+                        createData.data.data.location.state = game.osric.library.const.location.CARRIED;
+                        break;
+                }
+            }
+        }
+
+
+    });
+    /**
      * Hook to set defaults for new items
      * 
      */
-    Hooks.on("preCreateItem", (createData, options, userId) => {
+    Hooks.on("preCreateItem", async (createData, options, userId) => {
         console.log("hooks.js preCreateItem", { createData, options, userId });
-        // switch (createData.type) {
-        //   case 'weapon':
-        //     createData.img = OSRIC.icons.general.combat.melee;
-        //     break;
-        //   case 'spell':
-        //     createData.img = OSRIC.icons.general.combat.cast;
-        //     break;
-
-        //   default:
-        //     break;
-        // }
-
     });
 
     /**
