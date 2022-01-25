@@ -156,8 +156,8 @@ export class OSRICItem extends Item {
     let item = itemId ? sourceActor.items.get(itemId) : undefined;
     if (bCastSpell) {
       // if spell not in inventory check global list
-      if (!item) {
-        item = await sourceActor._getSpellById(game.osric.library.spells[[slotType]].all, itemId);
+      if (!item && slotType) {
+        item = await sourceActor._getSpellById(game.osric.library.spells[slotType].all, itemId);
       }
     }
 
