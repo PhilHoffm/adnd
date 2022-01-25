@@ -907,6 +907,12 @@ export class OSRICActorSheet extends ActorSheet {
     const li = element.closest("li");
     const index = li.dataset.id;
     const itemId = li.dataset.sourceitemId;
+
+    // couldn't figure out how to just get the damn one from nearest so just added the thing on li.
+    // const sdfsdf = event.offsetParent.querySelector("li.actionCard-roll");
+    // const a123 = event.currentTarget.closest("li.actionCard-roll").dataset.sourceitemId;
+    // const abc123 = element.closest("div[data-sourceitem-id]");
+
     const actionGroup = li.dataset.actionGroup || "";
 
     let item = this.actor.getEmbeddedDocument("Item", itemId);
