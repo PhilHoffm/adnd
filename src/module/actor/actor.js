@@ -811,14 +811,16 @@ export class OSRICActor extends Actor {
         if (!source.data.quantity) source.data.quantity = 1;
         // set default equip state
 
-        switch (source.type) {
-          case 'armor':
-          case 'weapon':
-            source.data.location.state = game.osric.library.const.location.EQUIPPED;
-            break;
-          default:
-            source.data.location.state = game.osric.library.const.location.CARRIED;
-            break;
+        if (!game.osric.config.nonInventoryTypes.includes(source.type)) {
+          switch (source.type) {
+            case 'armor':
+            case 'weapon':
+              source.data.location.state = game.osric.library.const.location.EQUIPPED;
+              break;
+            default:
+              source.data.location.state = game.osric.library.const.location.CARRIED;
+              break;
+          }
         }
 
         // check for sub-items and add them

@@ -368,8 +368,10 @@
             0,
             0
          ],
-         "arcaneLevel":0,
-         "divineLevel":0
+         "casterlevel":  {
+            "arcane": 0,
+            "divine": 0
+         }
       },
       "class":{
          "templates":[

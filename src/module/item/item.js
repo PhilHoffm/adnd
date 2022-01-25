@@ -38,7 +38,7 @@ export class OSRICItem extends Item {
     // console.log("item.js prepareDerivedData itemData", itemData);
     action.buildActionGroups(this, this.data.data.actionList = {});
 
-    if (this.isOwned && itemData.data.quantity > 0 &&
+    if (this.isOwned && itemData.data.quantity > 0 && !game.osric.config.nonInventoryTypes.includes(this.type) &&
       (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
 
       itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));

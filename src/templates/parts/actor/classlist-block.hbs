@@ -4,26 +4,26 @@
     {{log "classList-block, actor----------->" actor}}
     
     {{#if actor.data.classes}}
-        <ul class="classlist-header">
-            <li class="class-header">
-                <h4 align="center">Class</h4>
-            </li>
-        </ul>
+        <div class="item-titles classlist-header">
+            <div class="item-header"><div align="center">Class</div></div>
+        </div>
 
-        <ol class="class-list">
-            <li class="item flexrow class-header">
-                <div class="class-image"></div>
-                <div class="class-active">Active</div>
-                <div class="class-name">Name</div>
-                <div class="class-level">Level</div>
-                <div class="class-xp">XP Next</div>
-                <div class="class-controls">
-                    {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
-                    a class created and then dropped onto the PC
-                    <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
-                        Add</a> --}}
+        <div class="class-list">
+            <div class="item-titles">
+                <div class="flexrow">
+                    <div class="class-image"></div>
+                    <div class="class-active">Active</div>
+                    <div class="class-name">Name</div>
+                    <div class="class-level">Level</div>
+                    <div class="class-xp">XP Next</div>
+                    <div class="class-controls">
+                        {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
+                        a class created and then dropped onto the PC
+                        <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
+                            Add</a> --}}
+                    </div>
                 </div>
-            </li>
+            </div>
             {{#each actor.data.classes as |item id|}}
                 {{log "actor/classlist-block.hbs item----------->" item}}
                 <li class="class item flexrow" data-id="{{item.id}}">
@@ -46,7 +46,7 @@
                     </div>
                 </li>
             {{/each}}
-        </ol>
+        </div>
     {{/if}}
 
 </section>

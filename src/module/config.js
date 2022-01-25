@@ -85,6 +85,14 @@ OSRIC.inventoryTypes = [
     "skill",
 ];
 
+OSRIC.nonInventoryTypes = [
+    "spell",
+    "class",
+    "race",
+    "kit",
+    "ability",
+    "skill",
+]
 OSRIC.inventoryTypeMaps = {
     "weapon": "weapons",
     "armor": "armors",

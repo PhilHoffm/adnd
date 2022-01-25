@@ -1,25 +1,25 @@
 <section>
-    {{log "character-general-block, data----------->" data}}
+    {{!-- {{log "character-general-block, data----------->" data}}
     {{log "character-general-block, this----------->" this}}
-    {{log "character-general-block, actor----------->" actor}}
+    {{log "character-general-block, actor----------->" actor}} --}}
     
-    <ul class="character-header">
-        <li class="header">
-            <h4 class="title" align="center">General</h4>
-        </li>
-    </ul>
+    <div class="actor-titles">
+        <div class="actor-header" style="text-align: center;">General</div>
+    </div>
     {{#if isPC}}
     {{!-- PC stuff --}}
-    <ul class="general-header">
-        <li class="general-header general-config flexrow">
-            <label class="resource-label">EXP</label>
-            <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.hpbase" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
-            <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
-        </li>
-        <li class="general-config flexrow">
+    <div class="general-details">
+        <div class="actor-titles">
+            <div class="flexrow">
+                <label class="resource-label">EXP</label>
+                <label class="resource-label">{{ localize "OSRIC.armorclass" }}</label>
+                <label class="resource-label">{{ localize "OSRIC.hpbase" }}</label>
+                <label class="resource-label">{{ localize "OSRIC.hp" }}</label>
+                <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
+                <label class="resource-label">{{ localize "OSRIC.thaco" }}</label>
+            </div>
+        </div>
+        <div class="general-config flexrow">
             <div>
                 <input type="number" name="data.details.xp" value={{data.details.xp}} {{#unless isGM}}readonly{{/unless}}/>
             </div>
@@ -40,27 +40,28 @@
                     data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.thaco.value"
-                    value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+                <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
             </div>
-        </li>
-    </ul>
+        </div>
+    </div>
     {{else}}
     {{!-- NPC stuff --}}
-    <ul class="general-header">
-        <li class="header general-config flexrow">
-            <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
-            <label class="resource-label">Magic Potency To Hit</label>
-        </li>
-        <li class="general-config flexrow">
+    <div class="general-header">
+        <div class="actor-titles">
+            <div class="actor-header flexrow">
+                <label class="resource-label">{{ localize "OSRIC.hpmax" }}</label>
+                <label class="resource-label">Magic Potency To Hit</label>
+            </div>
+        </div>
+        <div class="general-config flexrow">
             <div>
                 <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number"  />
             </div>
             <div>
                 <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
-        </li>
-        <li class="general-config header flexrow">
+        </div>
+        <div class="general-config header flexrow">
             <div class="title weapon-metal-label">Weapon Substance Vulnerability  <a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
             
             {{#each data.resistances.weapon.metals as |metal index|}}
@@ -82,21 +83,20 @@
                     </div>
                 </li>
             {{/each}}
-        </li>
+        </div>
 
-    </ul>    
+    </div>    
     {{/if}}
 
-    <ul>
+    <div>
         {{!-- {{log "ACTOR----------->" actor}}
         {{log "data.saves----------->" data.saves}} --}}
-        <ul class="character-header">
-            <li class="header">
-                <h4 class="title" align="center">Saves</h4>
-            </li>
-        </ul>
+        <div class="actor-titles">
+            <div class="actor-header" style="text-align: center;">Saves</div>
+        </div>
 
-        <li class="details-header flexrow ">
+    <div class="actor-titles">
+        <div class="flexrow">
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.death"}}" >{{localize "OSRIC.saveTypes.death"}}</div>
@@ -107,8 +107,9 @@
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.polymorph"}}" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.breath"}}" >{{localize "OSRIC.saveTypes.breath"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.spell"}}" >{{localize "OSRIC.saveTypes.spell"}}</div>
-        </li>
-        <li class="class-header flexrow">
+        </div>
+    </div>
+        <div class="class-header flexrow">
             <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
             <input name="data.saves.poison.value" type="number" value="{{data.saves.poison.value}}" data-dtype="Number" />
             <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
@@ -119,24 +120,24 @@
             <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
             <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
             <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
-        </li>
-    </ul>
+        </div>
+    </div>
 
-    <ul class="class-ranks-header">
-        <li class="header">
-            <h4 class="title" align="center">Arcane Spell Slots Per-Level</h4>
-        </li>
-        <li class="class-rank-header flexrow">
-            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
-            <div class="class-null"></div>
-            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                <div class="flex-text-center class-spell-levelX">{{index}}</div>
-            {{/each}}
-        </li>
-    </ul>
-    <ul class="class-rank-header">
-        <li class="class-rank-header flexrow">
-            <div class="class-spell-arcanelevel">
+    <div class="class-ranks-header">
+        <div class="actor-titles">
+            <div class="actor-header" style="text-align: center;">Arcane Spell Slots Per-Level</div>
+            <div class="flexrow">
+                <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
+                <div class="class-null"></div>
+                {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
+                    <div class="flex-text-center class-spell-levelX">{{index}}</div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+    <div class="class-rank-header">
+        <div class="actor-titles flexrow">
+            <div class="class-spell-level-arcane">
                 <input name="data.spellInfo.level.arcane.value" type="text"
                     value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
             </div>
@@ -147,14 +148,12 @@
                         data-dtype="Number" />
                 </div>
             {{/each}}
-        </li>
-    </ul>
+        </div>
+    </div>
 
-    <ul class="class-ranks-header">
-        <li class="header">
-            <h4 class="title" align="center">Divine Spell Slots Per-Level</h4>
-        </li>
-        <li class="class-rank-header flexrow">
+    <div class="actor-titles">
+        <div class="actor-header" style="text-align: center;">Divine Spell Slots Per-Level</div>
+        <div class="flexrow">
             <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.slots.divine.value as |lvl index| }}
@@ -162,10 +161,10 @@
             {{/each}}
             <div class="class-spell-levelX-empty"></div>
             <div class="class-spell-levelX-empty"></div>
-        </li>
-    </ul>
-    <ul class="class-rank-header">
-        <li class="class-rank-header flexrow">
+        </div>
+    </div>
+    <div class="class-rank-header">
+        <div class="class-rank-header flexrow">
             <div class="class-spell-divinelevel">
                 <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
             </div>
@@ -178,6 +177,6 @@
             {{/each}}
             <div class="class-spell-levelX-empty"></div>
             <div class="class-spell-levelX-empty"></div>
-        </li>
-    </ul>
+        </div>
+    </div>
 </section>

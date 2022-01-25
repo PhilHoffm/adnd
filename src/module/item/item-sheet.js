@@ -417,8 +417,8 @@ export class OSRICItemSheet extends ItemSheet {
           newRank = foundry.utils.deepClone(rankBundle[previousRank]);
           newRank.level = rankBundle[previousRank].level + 1;
           newRank.xp = 0;
-          newRank.arcaneLevel = rankBundle[previousRank].arcaneLevel > 0 ? rankBundle[previousRank].arcaneLevel + 1 : 0;
-          newRank.divineLevel = rankBundle[previousRank].divineLevel > 0 ? rankBundle[previousRank].divineLevel + 1 : 0;
+          newRank.casterlevel['arcane'] = rankBundle[previousRank].casterlevel['arcane'] > 0 ? rankBundle[previousRank].casterlevel['arcane'] + 1 : 0;
+          newRank.casterlevel['divine'] = rankBundle[previousRank].casterlevel['divine'] > 0 ? rankBundle[previousRank].casterlevel['divine'] + 1 : 0;
           newRank.title = "";
         } else {
           newRank = foundry.utils.deepClone(game.system.template.Item['rank']);

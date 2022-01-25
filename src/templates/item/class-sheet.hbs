@@ -235,8 +235,8 @@
                     <label>{{rank.level}}</label>
                 </div>
 
-                <div class="class-spell-arcanelevel">
-                    <input name="data.ranks.{{index}}.arcaneLevel" type="text" value="{{rank.arcaneLevel}}"
+                <div class="class-spell-casterlevel-arcane">
+                    <input name="data.ranks.{{index}}.casterlevel.arcane" type="text" value="{{rank.casterlevel.arcane}}"
                         data-dtype="Number" />
                 </div>
                 {{#each rank.arcane as |arcaneRank aindex|}}
@@ -272,8 +272,8 @@
                 <div class="class-level">
                     <label>{{rank.level}}</label>
                 </div>
-                <div class="class-spell-arcanelevel">
-                    <input name="data.ranks.{{index}}.divineLevel" type="text" value="{{rank.divineLevel}}"
+                <div class="class-spell-casterlevel-divine">
+                    <input name="data.ranks.{{index}}.casterlevel.divine" type="text" value="{{rank.casterlevel.divine}}"
                         data-dtype="Number" />
                 </div>
                 {{#each rank.divine as |divineRank aindex|}}

@@ -124,7 +124,7 @@ export class OSRICActorSheet extends ActorSheet {
           classEntry.classDetails = {
             "level": index + 1,
             "xp": classEntry.xp || 0,
-            "neededxp": classEntry.data.data.ranks[index + 1]?.xp || 0
+            "neededxp": classEntry.data.data.ranks[index]?.xp || 0
           }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
           sheetData.data.attributes.hp.max += addHP;
@@ -1336,40 +1336,51 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   _reconfigureSpellInfo(dataBundle, levelIndex) {
-    console.log("", "_reconfigureSpellInfo", dataBundle, levelIndex);
+    console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
 
-    // set spell cast level to 0
-    dataBundle.spellInfo.level.arcane.value = 0;
-    dataBundle.spellInfo.level.divine.value = 0;
-    // iterate over each level of spell reset to 0
-    Object.values(dataBundle.spellInfo.divine.value).forEach((value, spellLevel) => {
-      dataBundle.spellInfo.slots.divine.value[spellLevel] = 0;
-    });
-    Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
-      dataBundle.spellInfo.slots.arcane.value[spellLevel] = 0;
-    });
+    for (const spellType of ['arcane', 'divine']) {
+      // set spell cast level to 0
+      dataBundle.spellInfo.level[spellType].value = 0;
+      // iterate over each level of spell reset to 0
+      Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
+        dataBundle.spellInfo.slots[spellType].value[spellLevel] = 0;
+      });
+    }
 
     // go through each class and add in spell slots for levelIndex
     this.actor.data.classes.forEach((classEntry) => {
       const currentRanks = Object.values(classEntry.data.data.ranks);
       if (levelIndex <= currentRanks.length - 1) {
 
-        // set "effective cast level"
-        if (dataBundle.spellInfo.level.arcane.value < currentRanks[levelIndex].arcaneLevel) {
-          dataBundle.spellInfo.level.arcane.value = currentRanks[levelIndex].arcaneLevel;
+        for (const spellType of ['arcane', 'divine']) {
+          // set "effective cast level"
+          if (dataBundle.spellInfo.level[spellType].value < currentRanks[levelIndex].casterlevel[spellType]) {
+            dataBundle.spellInfo.level[spellType].value = currentRanks[levelIndex].casterlevel[spellType];
+          }
+
+          // iterate over each level of spell and add slots in total
+          Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
+            dataBundle.spellInfo.slots[spellType].value[spellLevel] += currentRanks[levelIndex][spellType][spellLevel];
+          });
         }
 
-        if (dataBundle.spellInfo.level.divine.value < currentRanks[levelIndex].divineLevel) {
-          dataBundle.spellInfo.level.divine.value = currentRanks[levelIndex].divineLevel;
-        }
+        // // set "effective cast level"
+        // if (dataBundle.spellInfo.level.arcane.value < currentRanks[levelIndex].arcaneLevel) {
+        //   dataBundle.spellInfo.level.arcane.value = currentRanks[levelIndex].arcaneLevel;
+        // }
 
-        // iterate over each level of spell and add slots in total
-        Object.values(dataBundle.spellInfo.slots.divine.value).forEach((value, spellLevel) => {
-          dataBundle.spellInfo.slots.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
-        });
-        Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
-          dataBundle.spellInfo.slots.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
-        });
+        // if (dataBundle.spellInfo.level.divine.value < currentRanks[levelIndex].divineLevel) {
+        //   dataBundle.spellInfo.level.divine.value = currentRanks[levelIndex].divineLevel;
+        // }
+
+        // // iterate over each level of spell and add slots in total
+        // Object.values(dataBundle.spellInfo.slots.divine.value).forEach((value, spellLevel) => {
+        //   dataBundle.spellInfo.slots.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
+        // });
+        // Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
+        //   dataBundle.spellInfo.slots.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
+        // });
+
       }
     });
 

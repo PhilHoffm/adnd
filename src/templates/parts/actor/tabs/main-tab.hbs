@@ -6,12 +6,12 @@
 {{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
 
 <ol class="character-sheet-main-tab">
-    <li class="flexrow">
+    <div class="flexrow">
         <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
         <div class="resource-label">{{ localize "OSRIC.kit" }}</div>
-    </li>
-    <li class="flexrow">
-        <div class="resource-label">
+    </div>
+    <div class="flexrow">
+        <div class="lable-class">
             {{#if data.classname}}
                 {{~data.classname~}}
             {{else}}
@@ -21,25 +21,27 @@
         <div>
             <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
         </div>
-    </li>
-    <li class="flexrow">
+    </div>
+    <div class="flexrow">
         <div class="resource-label">{{ localize "OSRIC.race" }}</div>
         <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
-    </li>
+    </div>
 
-    <li class="flexrow">
-        <div class="character-race">
+    <div class="flexrow character-race">
+        <div class="flexrow">
             {{#if data.details.race.id}}
-                <li class="race item grid grid-2col" data-type="race" data-id={{data.details.race.id}}>
-                    <h4 class="race-name">{{data.details.race.name}}</h4>
-                    <div class="race-controls">
-                        <a class="item-control item-edit" data-type="race" title="Edit race"><i
-                                class="fas fa-edit"></i></a>
+                <li class="flexrow" data-type="race" data-id={{data.details.race.id}}>
+                    <div class="label-race">{{data.details.race.name}}</div>
+                    <div style="flex-basis: 25px;flex-grow: 0;text-align: center;font-size: 10px;">
+                        <a class="item-control item-edit" data-type="race" title="Edit race"><i class="fas fa-edit"></i></a>
                         <a class="item-control item-delete" title="Delete race"><i class="fas fa-trash"></i></a>
                     </div>
                 </li>
             {{else}}
-                <h3 class="race-name">No Race Selected</h3>
+                <div class="no-race flexrow" data-type="race" data-id={{data.details.race.id}}>
+                    <h3 class="race-name">No Race Selected</h3>
+                    <div></div>
+                </div>
             {{/if}}
         </div>
 
@@ -53,7 +55,7 @@
                 {{/select}}
             </select>
         </div>
-    </li>
+    </div>
 
     <li class="character-combat flexrow">
         <div class="character-armorclass combat-section">
