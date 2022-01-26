@@ -269,7 +269,7 @@ export class OSRICItemSheet extends ItemSheet {
     }
 
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
-    bundle.push({ id: data.id });
+    bundle.push({ id: data.id, sourceuuid: this.object.uuid });
     console.log("item-sheet.js _onDrop bundle", bundle);
     this.object.update({ 'data.itemList': bundle });
 

@@ -1003,7 +1003,7 @@ export class OSRICActorSheet extends ActorSheet {
       const levelIndex = level - 1;
 
       // update for classes data
-      await this._updateFromClasses(levelIndex, sourceClass, dataBundle, advancement);
+      await this._updateFromClasses(level, levelIndex, sourceClass, dataBundle, advancement);
 
       // pop last entry in advancement records if removing level
       if (!levelup) {
@@ -1027,23 +1027,17 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} dataBundle 
    * @param {*} advancement 
    */
-  async _updateFromClasses(levelIndex, sourceClass, dataBundle, advancement) {
+  async _updateFromClasses(level, levelIndex, sourceClass, dataBundle, advancement) {
 
     // dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
-    // dataBundle = this._reconfigureActions(sourceClass, dataBundle, levelIndex);
     // dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
     // dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
     // dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
-    // dataBundle = this._reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement);
-    // dataBundle = this._reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement);
 
-    this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
-    this._reconfigureActions(sourceClass, dataBundle, levelIndex);
+    this._reconfigureAbilities(sourceClass, dataBundle, level, levelIndex);
     this._reconfigureAttributes(dataBundle, levelIndex);
     this._reconfigureSaves(dataBundle, levelIndex);
     this._reconfigureSpellInfo(dataBundle, levelIndex);
-    this._reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement);
-    this._reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement);
 
     // console.log("actor-sheet.js", "_updateFromClasses dataBundle--->", duplicate(dataBundle));
     await this.actor.update({ "data": dataBundle });
@@ -1227,66 +1221,43 @@ export class OSRICActorSheet extends ActorSheet {
     return dataBundle;
   }
 
-  //TODO _reconfigureActions, this has been moved to the ability (or feature?) item type
   /**
    * 
+   * Add/remove abilities/skills (class.data.data.itemList items) on this class for this level
    * 
+   * Supports adding and removing if the levels change.
    * 
    * @param {*} sourceClass 
    * @param {*} dataBundle 
    * @param {*} levelIndex 
    * @returns 
    */
-  _reconfigureActions(sourceClass, dataBundle, levelIndex) {
+  _reconfigureAbilities(sourceClass, dataBundle, level, levelIndex) {
     const actor = this.actor;
+    console.log("actor-shee.js _reconfigureAbilities", { sourceClass, dataBundle, level, levelIndex })
+    const addAbilities = [];
+    const removeAbilityIds = [];
+    // check itemList on the class object to see if we have a skill/ability to add/remove at this level
+    for (const subItem of sourceClass.data.data.itemList) {
+      const abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
+      // we have ability and yet we're to low for it now
+      if (abilityItem && subItem.level > level) {
+        removeAbilityIds.push(subItem.id);
+        // dont have ability but we can use it
+      } else if (!abilityItem && subItem.level <= level) {
+        const newAbility = game.items.get(subItem.id);
+        if (newAbility) {
+          const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
+          addAbilities.push(newAbilityData);
+        }
+      }
+    }
+    // add any abilities missing
+    if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
+    // remove any abilities we dont have
+    if (removeAbilityIds.length) this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
     return dataBundle;
   }
-
-  //TODO _reconfigureAbilities
-  /**
-   * 
-   * Manage ability score changes??
-   * 
-   * @param {*} sourceClass 
-   * @param {*} dataBundle 
-   * @param {*} levelIndex 
-   * @returns 
-   */
-  _reconfigureAbilities(sourceClass, dataBundle, levelIndex) {
-    const actor = this.actor;
-    return dataBundle;
-  }
-
-  //TODO deal with skills added for this level.
-  /**
-   * 
-   * Manage skil items added for this level
-   * 
-   * @param {*} sourceClass 
-   * @param {*} dataBundle 
-   * @param {*} levelIndex 
-   * @param {*} advancement 
-   */
-  _reconfigureSkills(sourceClass, dataBundle, levelIndex, advancement) {
-    // each skill added will be in the advancement for the level as
-    // advancement.skill[] = skillId
-  }
-
-  //TODO deal with power/spells/actions added for this level
-  /**
-   * 
-   * Manage power/spells/actions through "ability" item
-   * 
-   * @param {*} sourceClass 
-   * @param {*} dataBundle 
-   * @param {*} levelIndex 
-   * @param {*} advancement 
-   */
-  _reconfigurePowers(sourceClass, dataBundle, levelIndex, advancement) {
-    // each power added will be in the advancement for the level as
-    // advancement.ability[] = abilityId
-  }
-
 
   /**
    * 

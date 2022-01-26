@@ -791,6 +791,23 @@ export class OSRICActor extends Actor {
 
 
   /**
+ * 
+ * If this item is a class object return max level for it.
+ * 
+ * @returns 
+ */
+  getLevel(classId) {
+    let maxLevel = 0;
+    let classItem = this.getEmbeddedDocument("Item", classId);
+    if (classItem && classItem.data.type === 'class') {
+      console.log("actor.js getLevel", { classId, classItem });
+      const advBundle = Object.values(classItem.data.data.advancement);
+      maxLevel = advBundle.length;
+    }
+    return maxLevel;
+  }
+
+  /**
   * 
   * @override We override to remove sub-items also
   * 
@@ -836,11 +853,14 @@ export class OSRICActor extends Actor {
         if (source && source.data?.itemList && source.data.itemList.length) {
           const createSubItems = [];
           for (const subItem of source.data.itemList) {
-            const newSubItem = game.items.get(subItem.id);
-            if (newSubItem) {
-              const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-              if (newItemData) {
-                createSubItems.push(newItemData);
+            if (source.type !== 'class') { // we manage 'class' subitems as characters level up
+              const newSubItem = game.items.get(subItem.id);
+              if (newSubItem) {
+                const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                if (newItemData) {
+                  createSubItems.push(newItemData);
+                  // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
+                }
               }
             }
           }
