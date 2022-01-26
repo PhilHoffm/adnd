@@ -427,7 +427,7 @@ export class OSRICActorSheet extends ActorSheet {
       // Rollable abilities.
       html.find('.ability-check').click(diceManager.rollAbility.bind(this));
       html.find('.save-check').click(diceManager.rollSave.bind(this));
-      html.find('.skill-check').click(this._rollSkillCheck.bind(this));
+      // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
       // Roll handlers, click handlers, etc. would go here.
       html.find('.spellCard-roll').click(this._itemChatRoll.bind(this));
@@ -913,24 +913,24 @@ export class OSRICActorSheet extends ActorSheet {
     return actionManager.onManage_action(sourceObject, index, actionToPerform, actionGroup);
   }
 
-  /**
-   * 
-   * Process a click on a skill to make a skill check
-   * 
-   * @param {*} event 
-   * @returns 
-   */
-  _rollSkillCheck(event) {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const itemId = element.closest("li")?.dataset.id || undefined;
-    console.log("actor-sheet.js", "_rollSkillCheck", { event, element, itemId });
-    if (itemId) {
-      const actor = this.actor;
-      const sourceItem = this.actor.items.get(itemId);
-      return diceManager.rollSkillCheck(actor, sourceItem);
-    }
-  }
+  // /**
+  //  * 
+  //  * Process a click on a skill to make a skill check
+  //  * 
+  //  * @param {*} event 
+  //  * @returns 
+  //  */
+  // _rollSkillCheck(event) {
+  //   event.preventDefault();
+  //   const element = event.currentTarget;
+  //   const itemId = element.closest("li")?.dataset.id || undefined;
+  //   console.log("actor-sheet.js _rollSkillCheck", { event, element, itemId });
+  //   if (itemId) {
+  //     const actor = this.actor;
+  //     const sourceItem = this.actor.items.get(itemId);
+  //     return diceManager.rollSkillCheck(actor, sourceItem);
+  //   }
+  // }
 
   /**
    * 
@@ -1034,7 +1034,7 @@ export class OSRICActorSheet extends ActorSheet {
     // dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
     // dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
 
-    this._reconfigureAbilities(sourceClass, dataBundle, level, levelIndex);
+    this._reconfigureAbilities(sourceClass, level);
     this._reconfigureAttributes(dataBundle, levelIndex);
     this._reconfigureSaves(dataBundle, levelIndex);
     this._reconfigureSpellInfo(dataBundle, levelIndex);
@@ -1232,9 +1232,9 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @returns 
    */
-  _reconfigureAbilities(sourceClass, dataBundle, level, levelIndex) {
+  _reconfigureAbilities(sourceClass, level) {
     const actor = this.actor;
-    console.log("actor-shee.js _reconfigureAbilities", { sourceClass, dataBundle, level, levelIndex })
+    console.log("actor-shee.js _reconfigureAbilities", { sourceClass, level })
     const addAbilities = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level

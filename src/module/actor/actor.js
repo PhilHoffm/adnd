@@ -498,7 +498,7 @@ export class OSRICActor extends Actor {
 
     data.potions = data.items.filter(function (item) { return item.type === 'potion' });
 
-    data.skills = data.items.filter(function (item) { return (item.type === 'skill' || item.type === 'ability') });
+    data.skills = data.items.filter(function (item) { return (item.type === 'skill') });
 
     data.spells = data.items.filter(function (item) { return item.type === 'spell' });
 

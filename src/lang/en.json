@@ -84,7 +84,9 @@
             "check": "Ability Check",
             "fumble":"Fumble",
             "situational":"Situation Adjustment",
-            "undo":"Undo"
+            "undo":"Undo",
+            "skill": "Skill",
+            "ability": "Ability"
         },
         
         "class" : {

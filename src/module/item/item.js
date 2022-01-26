@@ -246,6 +246,10 @@ export class OSRICItem extends Item {
         diceManager.rollCastAbility(sourceActor, item, sourceAction);
         break;
 
+      case "skill-roll":
+        diceManager.rollSkillCheck(sourceActor, item);
+        break;
+
       default:
         break;
     }

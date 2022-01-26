@@ -1,0 +1,25 @@
+<div class="sheet-card" style="background: rgb(240, 239, 209);">
+    {{!-- {{log "chatCard-skill.hbs THIS-->" this}}
+    {{log "chatCard-skill.hbs actions-->" actions}}
+    {{log "chatCard-skill.hbs item-->" item}} --}}
+
+    <div class="skill-card item">
+        <div class="item-image">
+            <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
+        </div>
+        <div class="skillCard-name">
+            {{item.name}}
+        </div>
+        <div class="skillCard-description">
+            {{{ item.data.data.description }}}
+        </div>
+
+        <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
+            data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
+            <button data-action="skill-roll">
+                {{localize "OSRIC.chat.skill"}}
+            </button>
+        </div>
+
+    </div>
+</div>

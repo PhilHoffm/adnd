@@ -22,11 +22,15 @@
         
         {{log "skills-block.hbs item" item}}
         {{log "skills-block.hbs data2" data}}
-            <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
-                <div class="item-image rollable skill-check" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-                <div class="item-name flexrow"><h4>{{item.name}}</h4></div>
+            <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
+                <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
+                    <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
+                    <div class="item-name" style="height: 25px;"><h4>{{item.name}}</h4></div>
+                </div>                
+
+
                 <div class="item-details">{{item.data.data.features.formula}}</div>
-                {{#if (eq data.features.ability 'none')}}
+                {{#if (eq data.data.features.ability 'none')}}
                     <div class="item-details">Target {{item.data.data.features.value}}</div>
                 {{else}}
                     <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}</div>
