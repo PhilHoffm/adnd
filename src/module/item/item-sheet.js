@@ -108,13 +108,32 @@ export class OSRICItemSheet extends ItemSheet {
     data.data.abilities = {};
 
     if (data.data.itemList) {
-      data.data.itemList.forEach((itemId) => {
-        let item = game.items.get(itemId);
-        // console.log("item.js _prepareSubItems item", item);
-        if (item && item.type === 'ability') {
-          data.data.abilities[itemId] = item;
+      data.data.itemList.forEach((entry) => {
+        const item = game.items.get(entry.id);
+        if (!entry.level) {
+          entry.level = 0;
         }
-        data.data.items[itemId] = item;
+        console.log("item.js _prepareSubItems item", item);
+        if (item) {
+          if (!entry.type || entry.type !== item.type) {
+            entry.type = item.type;
+          }
+          if (!entry.name || entry.name !== item.name) {
+            entry.name = item.name;
+          }
+          if (!entry.img || entry.img !== item.img) {
+            entry.img = item.img;
+          }
+          switch (item.type) {
+            case 'ability':
+              data.data.abilities[item.id] = item;
+              break;
+            case 'skill':
+              data.data.skills[item.id] = item;
+              break;
+          }
+          data.data.items[item.id] = item;
+        }
       });
     }
 
@@ -178,6 +197,8 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
+    html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
+
     this.form.ondrop = event => this._onDrop(event);
   }
 
@@ -214,7 +235,7 @@ export class OSRICItemSheet extends ItemSheet {
     console.log("item-sheet.js", "_onItemCreate", { created });
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
 
-    bundle.push(created.id);
+    bundle.push({ id: created.id });
 
     this.object.update({ 'data.itemList': bundle });
   }
@@ -232,9 +253,9 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    console.log("item-sheet.js", "_onDrop", "event", event);
+    console.log("item-sheet.js _onDrop", "event", event);
 
-    console.log("item-sheet.js", "_onDrop", "this", this);
+    console.log("item-sheet.js _onDrop", "this", this);
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
@@ -248,7 +269,8 @@ export class OSRICItemSheet extends ItemSheet {
     }
 
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
-    bundle.push(data.id);
+    bundle.push({ id: data.id });
+    console.log("item-sheet.js _onDrop bundle", bundle);
     this.object.update({ 'data.itemList': bundle });
 
     // let item = game.items.get(data.id);
@@ -333,6 +355,21 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
+
+  /**
+   * 
+   * Adjust the level this ability/skill is gained for a class item when edited 
+   * from within a class
+   * 
+   * @param {*} event 
+   */
+  _classSubItemLevel(event) {
+    const index = $(event.currentTarget).closest('li').data("index");
+    const value = event.target.value;
+    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    bundle[index].level = value;
+    this.object.update({ 'data.itemList': bundle });
+  }
 
   /**
    * 
@@ -548,7 +585,7 @@ export class OSRICItemSheet extends ItemSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
-    console.log("item-sheet.js", "_onItemDelete", { li });
+    console.log("item-sheet.js _onItemDelete", { li });
     const index = li.data("index")
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle.splice(index, 1);
@@ -565,8 +602,8 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    console.log("item-sheet.js", "_actionChatRoll", { event, actionGroup });
-    console.log("item-sheet.js", "_actionChatRoll", this);
+    console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
+    console.log("item-sheet.js _actionChatRoll", this);
 
     if (this.item.isOwned) { // items need to be owned to trigger an action on them
       let data = undefined;

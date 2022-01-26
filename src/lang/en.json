@@ -94,9 +94,12 @@
             "delete": "Delete class",
             "toggleactive": "Toggle Active or Deactivate state for class",
             "addrank": "Add rank to class for advancement",
-            "removerank": "Remove rank"
+            "removerank": "Remove rank",
+            "subitemtypes" : {
+                "ability": "Abilities",
+                "skill": "Skills"
+            }
         },
-
         "inventoryTypes" : {
             "item": "Items",
             "ability": "Abilities",

@@ -741,6 +741,7 @@ export class OSRICActorSheet extends ActorSheet {
     li.slideUp(200, () => this.render(false));
   }
 
+
   _itemLocationControls(event) {
     // console.log("actor-sheet.js _itemLocationControls", { event });
     const li = $(event.currentTarget).parents(".item");

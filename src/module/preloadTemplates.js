@@ -23,7 +23,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/memorization-block.hbs",
         "systems/osric/templates/parts/actor/skills-block.hbs",
         "systems/osric/templates/parts/actor/classlist-block.hbs",
-        "systems/osric/templates/parts/actor/abilityList-block.hbs",
         // NPC
         "systems/osric/templates/parts/actor/npc-nav.hbs",
         "systems/osric/templates/parts/actor/npc-nav-alt.hbs",
@@ -38,6 +37,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/item/item-nav.hbs",
         "systems/osric/templates/parts/item/actions-block-list.hbs",
         "systems/osric/templates/parts/item-attributes-block.hbs",
+        "systems/osric/templates/parts/item/class-subitem-block.hbs",
 
         // Actions
         "systems/osric/templates/parts/apps/action-properties-block.hbs",

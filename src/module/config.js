@@ -93,6 +93,11 @@ OSRIC.nonInventoryTypes = [
     "ability",
     "skill",
 ]
+
+OSRIC.classSubItemTypes = [
+    'ability',
+    'skill'
+]
 OSRIC.inventoryTypeMaps = {
     "weapon": "weapons",
     "armor": "armors",

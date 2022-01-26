@@ -780,12 +780,17 @@ export class OSRICActor extends Actor {
   * @returns 
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
-    // console.log("actor.js deleteEmbeddedDocuments 1", { embeddedName, ids, contextopt });
+    console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
         const source = this.items.get(itemId);
         if (source && source.data.data?.itemList && source.data.data.itemList.length) {
-          this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
+          let itemIdList = [];
+          for (const entry of source.data.data.itemList) {
+            itemIdList.push(entry.id);
+          }
+          // this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
+          this.deleteEmbeddedDocuments("Item", itemIdList);
         }
       }
     }
@@ -801,7 +806,7 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    console.log("actor.js createEmbeddedDocuments 1", { embeddedName, data, contextopt });
+    console.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
@@ -809,24 +814,23 @@ export class OSRICActor extends Actor {
 
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
-          const itemList = [];
-          for (const subItemId of source.data.itemList) {
-            const newSubItem = game.items.get(subItemId);
+          const createSubItems = [];
+          for (const subItem of source.data.itemList) {
+            const newSubItem = game.items.get(subItem.id);
             if (newSubItem) {
               const newItemData = foundry.utils.deepClone(newSubItem.toObject());
               if (newItemData) {
-                itemList.push(newItemData);
+                createSubItems.push(newItemData);
               }
             }
           }
-          if (itemList.length) {
-            const newList = await this.createEmbeddedDocuments("Item", itemList, { keepId: true });
+          if (createSubItems.length) {
+            const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
             // console.log("actor.js createEmbeddedDocuments newList", { newList });
           }
         }
       }
     }
-    console.log("actor.js createEmbeddedDocuments processing super");
     return super.createEmbeddedDocuments(embeddedName, data, contextopt);
   }
 
