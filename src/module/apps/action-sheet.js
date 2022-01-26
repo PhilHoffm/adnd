@@ -20,7 +20,7 @@ export class ActionSheet extends FormApplication {
             template: "systems/osric/templates/apps/action-sheet.hbs",
             width: 500,
             height: 400,
-            actionId: undefined
+            actionId: undefined,
         });
     }
 
@@ -64,6 +64,7 @@ export class ActionSheet extends FormApplication {
             data: data,
             owner: item.isOwner,
             editable: this.isEditable,
+            isEditable: this.isEditable,
             item: this.object,
             config: data.config,
             action: action,

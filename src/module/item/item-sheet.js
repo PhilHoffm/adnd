@@ -9,9 +9,25 @@ import { OSRICItem } from "./item.js";
  * @extends {ItemSheet}
  */
 export class OSRICItemSheet extends ItemSheet {
+  constructor(...args) {
+    super(...args);
+    if (this.object.type === "class") {
+      // set default tab to "main"
+      this._tabs[0].active = "main";
+      // dont save on change, do it on close only
+      this.options.submitOnChange = false;
+      // Expand the default size of the class sheet
+      // this.options.width = this.position.width = 600;
+      // this.options.height = this.position.height = 680;
+    }
+  }
 
   /** @override */
   static get defaultOptions() {
+    // const superOoptions = super.defaultOptions;
+    // console.log("item-sheet.js defaultOptions superOoptions", superOoptions);
+    // console.log("item-sheet.js defaultOptions this", this);
+    // console.log("item-sheet.js defaultOptions this.object", this.object);
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "item"],
       closeOnSubmit: false,
@@ -32,14 +48,19 @@ export class OSRICItemSheet extends ItemSheet {
     // Alternatively, you could use the following return statement to do a
     // unique item sheet by type, like `weapon-sheet.html`.
 
-    switch (this.item.data.type) {
+    // console.log("item-sheet.js template this", this);
 
-      case 'class':
-        // we do this because tabbing between all the table
-        // entries gets to be a pain otherwise.
-        this.options.submitOnChange = false;
-        break;
-    }
+    // switch (this.item.data.type) {
+
+    //   case 'class':
+    //     // we do this because tabbing between all the table
+    //     // entries gets to be a pain otherwise.
+    //     this.options.submitOnChange = false;
+    //     break;
+
+    //   default:
+    //     break;
+    // }
 
     // console.log("item-sheet.hs this", this);
     return `${path}/${this.item.data.type}-sheet.hbs`;

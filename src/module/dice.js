@@ -231,8 +231,6 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
 
     if (bSaveCheck) {
         processSave(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.saveCheck.formula}`);
-    } else {
-        //TODO we have a cast and no save check, we should at least show a chatCard spell was cast.
     }
     if (bAbilityCheck) {
         processAbilityCheck(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.abilityCheck.formula}`);
@@ -244,6 +242,18 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
         utilitiesManager.memslotSetUse(sourceActor, slotType, slotLevel, slotIndex, true);
     }
 
+    // no save or ability, at least throw up a "this was cast"
+    if (!bSaveCheck && !bAbilityCheck) {
+        ChatMessage.create({
+            speaker: { actor: sourceActor, },
+            //speaker: { actor: {}, alias: 'Turn Marker' },
+            content:
+                `<div class="flexrow" style="text-align: center;">
+                  <div><h3>Cast <b>${sourceAction.name}</b></h3></div>
+                 </div>`
+
+        });
+    }
 
     //TODO add sound triggered using spell sound if configured
 }
