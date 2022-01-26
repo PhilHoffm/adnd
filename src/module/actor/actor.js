@@ -104,9 +104,6 @@ export class OSRICActor extends Actor {
     // @mods.* values
     this._prepareMods(actorData);
 
-    // @caster.levels.{arcane|divine} TOTAL (base+mods)
-    this._prepareCasterLevels(actorData);
-
     action.buildActionGroups(this, this.data.data.actionList = {});
 
     // Prepare items.
@@ -118,6 +115,11 @@ export class OSRICActor extends Actor {
       // TODO NPC specific prepare...
       this._prepareCharacterItems(actorData);
     }
+
+    // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
+    // @caster.levels.{arcane|divine} TOTAL (base+mods)
+    this._prepareCasterLevels(actorData);
+
 
     //-- build selection lists for 
 
@@ -131,7 +133,8 @@ export class OSRICActor extends Actor {
   */
   _prepareCasterLevels(actorData) {
 
-    console.log("actor.js", "_prepareCasterLevels======", "actorData", actorData)
+    console.log("actor.js _prepareCasterLevels====== actorData 1", actorData)
+    console.log("actor.js _prepareCasterLevels====== this 1", this)
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
@@ -144,6 +147,23 @@ export class OSRICActor extends Actor {
     actorData.data.caster.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.data.mods?.levels?.arcane || 0));
     actorData.data.caster.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.data.mods?.levels?.divine || 0));
 
+    // Go through classes on character and get levels so we can reference as @caster.levels.fighter @caster.levels.paladin etc...
+    this.data.classes.forEach(classEntry => {
+      const match = classEntry.name.match(/^(\w+)/);
+      const className = match ? match[1].toLowerCase() : '';
+      if (className) {
+        // get advancement records for this class to find level
+        const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
+        if (advancement && advancement.length) {
+          const level = advancement[advancement.length - 1].level;
+          if (level) {
+            actorData.data.caster.levels[className] = level + parseInt(actorData.data.mods?.levels[className] || 0);
+          }
+        }
+      }
+    });
+
+    // console.log("actor.js _prepareCasterLevels====== actorData 2", actorData)
   }
 
   _prepareArmorClass(actorData) {

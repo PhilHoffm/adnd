@@ -219,6 +219,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} sheetData 
    */
   _prepareSpellsByLevel(sheetData) {
+    console.log("actor-sheet.js", { sheetData })
     sheetData.data.spellsByLevel = {};
 
     for (const typeOfSpell of ['arcane', 'divine']) {
