@@ -50,6 +50,37 @@ class OSRICActiveEffect extends ActiveEffect {
     return value;
   }
 
+
+  /**
+   * 
+   * Overriding this until patched (current 0.9). If the current entry is null it will
+   * set the update to String even if the value is number.
+   * 
+   */
+  _applyAdd(actor, change) {
+    const { key, value } = change;
+    const current = foundry.utils.getProperty(actor.data, key) ?? null;
+    const ct = foundry.utils.getType(current);
+    let update = null;
+
+    // Handle different types of the current data
+    switch (ct) {
+      case "null":
+        update = Number.isNumeric(value) ? Number(value) : value;
+        break;
+      case "string":
+        update = current + String(value);
+        break;
+      case "number":
+        if (Number.isNumeric(value)) update = current + Number(value);
+        break;
+      case "Array":
+        const at = foundry.utils.getType(current[0]);
+        if (!current.length || (foundry.utils.getType(value) === at)) update = current.concat([value]);
+    }
+    if (update !== null) foundry.utils.setProperty(actor.data, key, update);
+    return update;
+  }
 }
 
 Hooks.once('init', async function () {

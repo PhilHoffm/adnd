@@ -382,8 +382,8 @@
             
          ],
          "features":{
-            "acDexFormula":"@abilities.dex.defensive",
-            "hpConFormula":"@abilities.con.hp",
+            "acDexFormula":"@data.abilities.dex.defensive",
+            "hpConFormula":"@data.abilities.con.hp",
             "lastHitDice":9
          },
          "proficiencies":{

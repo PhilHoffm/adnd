@@ -126,7 +126,7 @@ export class OSRICItemSheet extends ItemSheet {
           }
           switch (item.type) {
             case 'ability':
-              data.data.abilities[item.id] = item;
+              data.data.abilityList[item.id] = item;
               break;
             case 'skill':
               data.data.skills[item.id] = item;

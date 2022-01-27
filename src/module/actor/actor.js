@@ -98,7 +98,7 @@ export class OSRICActor extends Actor {
 
     console.log("actor.js", "prepareDerivedData======", "this", this)
 
-    // @abilities.*, ability fields like opendoors, spell failure
+    // @data.abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
     // @mods.* values
@@ -137,9 +137,6 @@ export class OSRICActor extends Actor {
     console.log("actor.js _prepareCasterLevels====== this 1", this)
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
-    if (!actorData.data.mods) actorData.data.mods = {}
-    if (!actorData.data.mods.levels) actorData.data.mods.levels = {}
-
     // build casting structure
     actorData.data.caster = {
       levels: {
@@ -161,7 +158,7 @@ export class OSRICActor extends Actor {
           const level = advancement[advancement.length - 1].level;
           if (level) {
             actorData.data.caster.levels[className] =
-              level + parseInt(actorData.data.mods?.levels[className] ? actorData.data.mods?.levels[className] : 0);
+              level + parseInt(actorData.data.mods?.levels?.[className] ? actorData.data.mods.levels[className] : 0);
           }
         }
       }
@@ -514,7 +511,7 @@ export class OSRICActor extends Actor {
 
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
 
-    data.abilities = data.items.filter(function (item) { return item.type === 'ability' });
+    data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
 
     data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
     data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
@@ -548,7 +545,7 @@ export class OSRICActor extends Actor {
   /**
      * This populates the ability fields for the sheet display and
      * it also populates values that can be used for modifiers such as 
-     * @abilities.str.dmg 
+     * @data.abilities.str.dmg 
      * 
      * @param {*} data 
      */

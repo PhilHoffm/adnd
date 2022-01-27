@@ -5,8 +5,8 @@
             {{#each data.saves as |save key|}}
             <tr aria-colspan="0">
                 <th>
-                    <label for="data.saves.{{key}}.value" class="resource-label save-check rollable" data-roll="d20"
-                        data-target="{{save.value}}" data-label="{{save.label}}">{{save.label}}</label>
+                    <label for="data.saves.{{key}}.value" class="resource-label save-check rollable"
+                        data-save-type="{{key}}"" data-target="{{save.value}}" data-label="{{save.label}}">{{save.label}}</label>
                 </th>
                 <td>
                     <div class="">

@@ -24,7 +24,7 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
             console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data.data,
+                resolve(osricRoll(targetActor, targetActor.data,
                     game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
                     sFormula, nTarget, false));
             });
@@ -81,7 +81,7 @@ export async function rollCastAbility(sourceActor, sourceItem, sourceAction) {
  * @param {*} sFormula 
  */
 async function processSave(sourceActor, sourceItem, action, sFormula) {
-    const aTargets = game.user.targets;         // these are "targeted"
+    let aTargets = game.user.targets;         // these are "targeted"
     const saveType = action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
@@ -108,13 +108,13 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                     let nModifier = 0;
                     for (const change of effect.data.changes) {
                         // console.log("dice.js processSave save effect mods ", change)
-                        if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+                        if (change.mode == modes.CUSTOM && (change.key === `mods.saves.${saveType}` || change.key === `mods.saves.all`)) {
                             const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
                             // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
                             if (!remaining) { // this is a simple single value, no properties
                                 nModifier += parseInt(amount);
                             } else if (amount && remaining) { // has amount and property(s)
-                                if (action.properties.length) {
+                                if (action && action.properties.length) {
                                     const actionProperties = action.properties.split(",").map(function (entry) {
                                         return entry.trim().toLowerCase();
                                     });
@@ -141,10 +141,8 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             // ------- end effect save modifers 
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
+                resolve(osricRoll(targetActor, targetActor.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
             });
-
-            // let roll = await osricRoll(targetActor, targetActor.data.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true);
 
             promise.then(
                 roll => {
@@ -302,12 +300,12 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         let bonusFormula = [];
         switch (sourceItem.data.data.attack.type) {
             case "melee":
-                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@data.abilities.str.dmg");
                 bonusFormula.push("@mods.damage.melee");
                 bonusFormula.push("@mods.damage.value");
                 break
             case "thrown":
-                bonusFormula.push("@abilities.str.dmg");
+                bonusFormula.push("@data.abilities.str.dmg");
                 bonusFormula.push("@mods.damage.thrown");
                 bonusFormula.push("@mods.damage.value");
                 break
@@ -365,7 +363,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         } else {
             switch (sourceAction.ability) {
                 case "str":
-                    bonusFormula.push("@abilities.str.dmg");
+                    bonusFormula.push("@data.abilities.str.dmg");
                     bonusFormula.push("@mods.damage.melee");
                     bonusFormula.push("@mods.damage.value");
                     break;
@@ -519,18 +517,18 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         }
         switch (weaponItem.data.data.attack.type) {
             case "melee":
-                bonusFormula.push("@abilities.str.hit");
+                bonusFormula.push("@data.abilities.str.hit");
                 bonusFormula.push("@mods.attack.melee");
                 bonusFormula.push("@mods.attack.value");
                 break
             case "thrown":
-                bonusFormula.push("@abilities.str.hit");
-                bonusFormula.push("@abilities.dex.missile");
+                bonusFormula.push("@data.abilities.str.hit");
+                bonusFormula.push("@data.abilities.dex.missile");
                 bonusFormula.push("@mods.attack.thrown");
                 bonusFormula.push("@mods.attack.value");
                 break
             case "ranged":
-                bonusFormula.push("@abilities.dex.missile");
+                bonusFormula.push("@data.abilities.dex.missile");
                 bonusFormula.push("@mods.attack.range");
                 bonusFormula.push("@mods.attack.value");
                 break
@@ -542,24 +540,24 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         switch (sourceAction.type) {
             case "melee":
                 if (sourceAction.ability === 'str') {
-                    bonusFormula.push("@abilities.str.hit");
+                    bonusFormula.push("@data.abilities.str.hit");
                 }
                 bonusFormula.push("@mods.attack.melee");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "thrown":
                 if (sourceAction.ability === 'str') {
-                    bonusFormula.push("@abilities.str.hit");
+                    bonusFormula.push("@data.abilities.str.hit");
                 }
                 if (sourceAction.ability === 'dex') {
-                    bonusFormula.push("@abilities.dex.missile");
+                    bonusFormula.push("@data.abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.thrown");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "ranged":
                 if (sourceAction.ability === 'dex') {
-                    bonusFormula.push("@abilities.dex.missile");
+                    bonusFormula.push("@data.abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.range");
                 bonusFormula.push("@mods.attack.value");
@@ -579,7 +577,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const lastFormula = sFormula + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
-            roll = await new Roll(lastFormula, sourceActor.data.data).roll({ async: true });
+            roll = await new Roll(lastFormula, sourceActor.data).roll({ async: true });
             if (game.dice3d) {
                 await game.dice3d.showForRoll(roll, game.user);
             }
@@ -739,7 +737,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
     const _roll = async (localFormula) => {
         let roll;
         try {
-            roll = await new Roll(localFormula, sourceActor.data.data).roll({ async: true });
+            roll = await new Roll(localFormula, sourceActor.data).roll({ async: true });
             // this generates chatCards, I just want dice rolls!
             // roll.toMessage({ speaker: speaker }, { create: true });
             // show roll with dice so nice DsN
@@ -1023,7 +1021,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         // calculate the total "perdiceValue"
                         let resistsPerdice;
                         try {
-                            resistsPerdice = parseInt(targetActor.data.data.mods.resists.perdice[damageType] || 0);
+                            resistsPerdice = parseInt(targetActor.data.mods.resists.perdice[damageType] || 0);
                         } catch { }
                         // process perdice modifications first!
                         if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
@@ -1046,7 +1044,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         // resists by amount 50%/100%/-100%/whatever entered reduced damage
                         let resist;
                         try {
-                            resist = targetActor.data.data.mods.resists[damageType];
+                            resist = targetActor.data.mods.resists[damageType];
                         } catch { }
                         // console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
                         if (resist && Number.isNumeric(resist)) {
@@ -1172,7 +1170,6 @@ export function rollAbility(event) {
     if (dataset.roll) {
         let source = this.actor;
         let sFormula = dataset.roll;
-        let data = this.actor.data.data;
         const nTarget = dataset.target;
 
         let label = `Checking ${dataset.label}`;
@@ -1183,7 +1180,7 @@ export function rollAbility(event) {
 
         //TODO add @mods.check.*
 
-        return osricRoll(source, data, label, sFormula, nTarget, false);
+        return osricRoll(source, source.data, label, sFormula, nTarget, false);
     }
     return null;
 }
@@ -1194,29 +1191,25 @@ export function rollAbility(event) {
  */
 export function rollSave(event) {
 
-    console.log("dice.js", "rollSave");
+    console.log("dice.js rollSave", event);
 
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    if (dataset.roll) {
-        let source = this.actor;
-        let sFormula = dataset.roll;
-        let data = this.actor.data.data;
+    console.log("dice.js rollSave", { element, dataset });
+
+    if (dataset.saveType) {
+        const saveType = dataset.saveType;
+        let sourceActor = this.actor;
         const nTarget = dataset.target;
-        //TODO set saveType
-        //const saveType = dataset.saveTarget;
 
+        const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
         let label = `Saving versus ${dataset.label}`;
-
-        // if (nTarget) {
-        //     label += " target " + nTarget;
-        // }
-
         //TODO add @mods.save[saveType]?
+        console.log("dice.js rollSave", { sFormula });
 
-        return osricRoll(source, data, label, sFormula, nTarget, true);
+        return osricRoll(sourceActor, sourceActor.data, label, sFormula, nTarget, true);
     }
 
     return null;
@@ -1236,12 +1229,7 @@ export function rollSave(event) {
  */
 export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
 
-    console.log("dice.js", "osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
-
-    // console.log("dice.js","osricRoll","source",JSON.stringify(source));
-    // console.log("dice.js","osricRoll","data",JSON.stringify(data));
-
-    //let roll = new Roll(dataset.roll, this.actor.data.data);
+    console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     const _roll = async () => {
         // Execute the roll
@@ -1265,7 +1253,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
 
 
     if (roll) {
-
+        roll.rawformula = sFormula;
         let bSuccess = false;
         const naturalRoll = roll.dice[0].total;
         // if (game.osric.config.settings.useAutoHitFailDice)
@@ -1348,7 +1336,7 @@ export async function rollSkillCheck(actor, skillItem) {
 
     let modRollResult = 0;
     if (skillItem.data.data.features.modifiers.formula) {
-        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), data).roll({ async: true });
+        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), actor.data).roll({ async: true });
         modRollResult = roll.total;
     }
     const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
