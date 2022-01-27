@@ -29,7 +29,7 @@
                     {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                         <li class="spell-memorization-slots memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                             data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
-                            data-index="{{slotindex}}" data-type="{{spellType}}">
+                            data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
                             {{#if memslot.id}}
                                 <div class="spell-image" style="flex-basis: 25px;flex-grow: 0;">
                                     <img src="{{memslot.img}}" title="{{memslot.name}}" width="24" height="24" />

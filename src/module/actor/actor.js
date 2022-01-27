@@ -888,7 +888,7 @@ export class OSRICActor extends Actor {
    * @returns 
    */
   async _getSpellById(list, id) {
-    // console.log("actor.js _getSpellById", { list, id })
+    console.log("actor.js _getSpellById", { list, id })
     let spellMatch;
     for (const spell of list) {
       if (spell.id === id) {

@@ -1019,10 +1019,13 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
                         // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
 
                         // calculate the total "perdiceValue"
-                        let resistsPerdice;
-                        try {
-                            resistsPerdice = parseInt(targetActor.data.mods.resists.perdice[damageType] || 0);
-                        } catch { }
+                        let resistPerdiceValue;
+                        if (targetActor.data?.mods?.resists?.perdice?.[damageType]) {
+                            resistPerdiceValue = targetActor.data?.mods?.resists?.perdice?.[damageType]
+                        } else if (targetActor.data?.mods?.resists?.perdice?.all) {
+                            resistPerdiceValue = targetActor.data.mods.resists.perdice.all
+                        }
+                        let resistsPerdice = parseInt(resistPerdiceValue || 0);
                         // process perdice modifications first!
                         if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
                             rollTotal = 0;

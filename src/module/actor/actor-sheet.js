@@ -474,23 +474,30 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * @param {*} event 
    */
-  _onDragItemStart(event) {
+  async _onDragItemStart(event) {
     // let itemId = event.currentTarget.getAttribute("data-item-id");
+
+    console.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
+
+    const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;
     const li = element.closest("li");
     const itemId = li.dataset.id;
     const type = li.dataset.type;
+    const owned = ((li.dataset?.owned === 'true') || false);
 
     // specific to memslots
     const controlType = li.dataset.controlType;
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    console.log("actor-sheet.js _onDragItemStart", { element, li, itemId, type, controlType, index, level });
+    console.log("actor-sheet.js _onDragItemStart", { event, rootAttr, element, li, itemId, type, controlType, index, level, owned });
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
-      const item = duplicate(this.actor.getEmbeddedDocument("Item", itemId))
+      const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
+      const item = itemSource.toObject();
+      console.log("actor-sheet.js _onDragItemStart", { itemSource, item });
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
         actorId: this.actor.id,
@@ -501,15 +508,16 @@ export class OSRICActorSheet extends ActorSheet {
           img: item.img,
           name: item.name,
         },
-        root: event.currentTarget.getAttribute("root")
+        root: rootAttr
       }));
     } else {
-      const item = duplicate(this.actor.getEmbeddedDocument("Item", itemId))
+      const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
+      const item = itemSource.toObject();
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Item",
         actorId: this.actor.id,
         data: item,
-        root: event.currentTarget.getAttribute("root")
+        root: rootAttr
       }));
     }
   }

@@ -76,7 +76,7 @@ export async function createOSRICMacro(data, slot) {
  * @param {string} rollParameters Comma dilemited valued: type,id,name of item
  * @return {Promise}
  */
-export function rollItemMacro(rollParameters) {
+export async function rollItemMacro(rollParameters) {
     const params = rollParameters.split(';');
     const type = params[0].trim();
     let id, name, sindex, slevel, stype;
@@ -104,12 +104,11 @@ export function rollItemMacro(rollParameters) {
             getProperty(m, "data.flags.osric.memorization.type") === stype));
         // console.log("macros.js", "rollItemMacro", { macro })
         if (macro) {
-            // console.log("macros.js", "rollItemMacro", { actor })
             const memSlots = getProperty(actor, "data.data.spellInfo.memorization");
-            // console.log("macros.js", "rollItemMacro", { memSlots })
             const memSlot = memSlots[stype][slevel][sindex];
-            // console.log("macros.js", "rollItemMacro", { memSlots, memSlot })
-            item = actor ? actor.items.find(i => i.id === memSlot.id) : null;
+            // console.log("macros.js rollItemMacro", { memSlots, memSlot })
+            item = await actor.getEmbeddedDocument("Item", memSlot.id);
+            if (!item) item = await actor._getSpellById(game.osric.library.spells[stype].all, memSlot.id);
             macroData = {
                 index: sindex,
                 level: slevel,
@@ -117,18 +116,14 @@ export function rollItemMacro(rollParameters) {
             }
         }
     } else {
-        item = actor ? actor.items.find(i => i.id === id) : null;
+        // item = actor ? actor.items.find(i => i.id === id) : null;
+        item = await actor.getEmbeddedDocument("Item", id);
     }
     if (item) {
-        // console.log("macros.js", "rollItemMacro", { item })
-
-        if (!item) return ui.notifications.warn(`Your controlled Actor does not have an item named ${name}`);
-
+        // console.log("macros.js rollItemMacro", { item })
         // Trigger the item roll
         return item.runMacro(actor, type, macroData);
+    } else {
+        return ui.notifications.warn(`Your controlled Actor does not have an item named ${name}`);
     }
 }
-
-// export function executeMacro(data = {}) {
-
-// }
