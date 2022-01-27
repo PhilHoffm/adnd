@@ -1,42 +1,43 @@
+
 <div class="grouping-border">
-<div class="category">
-{{log "skills-block.hbs this" this}}
-{{log "skills-block.hbs actor" actor}}
-{{log "skills-block.hbs data" data}}
+    <div class="category">
+    {{log "skills-block.hbs this" this}}
+    {{log "skills-block.hbs actor" actor}}
+    {{log "skills-block.hbs data" data}}
 
 
-    <div class="item-titles flexrow item-header">
-        <div class="item-caret"><i class="fas fa-caret-down"></i></div>
-        <span align="left" class="item-name">Skills</span>
-        <div class="item-controls"></div>
-    </div>
-    <ol class="item-list">
-        <li class="item-header">
-            <div class="item flexrow">
-                <div class="item-image flexrow"></div>
-                <div class="item-name flexrow"><h4>Name</h4></div>
-                <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div>
-            </div>
-        </li>
-        {{#each actor.data.skills as |item id|}}
-        
-        {{log "skills-block.hbs item" item}}
-        {{log "skills-block.hbs data2" data}}
-            <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
-                <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
-                    <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
-                    <div class="item-name" style="height: 25px;"><h4>{{item.name}}</h4></div>
-                </div>                
-
-
-                <div class="item-details">{{item.data.data.features.formula}}</div>
-                {{#if (eq data.data.features.ability 'none')}}
-                    <div class="item-details">Target {{item.data.data.features.value}}</div>
-                {{else}}
-                    <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}</div>
-                {{/if}}
+        <div class="item-titles flexrow item-header">
+            <div class="item-caret"><i class="fas fa-caret-down"></i></div>
+            <span align="left" class="item-name">Skills</span>
+            <div class="item-controls"></div>
+        </div>
+        <ol class="item-list">
+            <li class="item-header">
+                <div class="item flexrow">
+                    <div class="item-image flexrow"></div>
+                    <div class="item-name flexrow"><h4>Name</h4></div>
+                    <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div>
+                </div>
             </li>
-        {{/each}}
-    </ol>
-</div>
+            {{#each actor.data.skills as |item id|}}
+            
+            {{log "skills-block.hbs item" item}}
+            {{log "skills-block.hbs data2" data}}
+                <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
+                    <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
+                        <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
+                        <div class="item-name" style="height: 25px;"><h4>{{item.name}}</h4></div>
+                    </div>                
+
+
+                    <div class="item-details">{{item.data.data.features.formula}}</div>
+                    {{#if (eq data.data.features.ability 'none')}}
+                        <div class="item-details">Target {{item.data.data.features.value}}</div>
+                    {{else}}
+                        <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}</div>
+                    {{/if}}
+                </li>
+            {{/each}}
+        </ol>
+    </div>
 </div>
