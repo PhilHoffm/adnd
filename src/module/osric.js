@@ -30,6 +30,8 @@ import * as initHandlebars from "./handlebars.js"
  * 
  * //TODO: Reported as bug, remove when fixed
  * 
+ * Still not working in 9.245
+ * 
  */
 class OSRICActiveEffect extends ActiveEffect {
   _applyUpgrade(actor, change) {
@@ -54,6 +56,8 @@ class OSRICActiveEffect extends ActiveEffect {
   /**
    * 
    * Overriding this until patched (current 0.9). 
+   * 
+   * Still not working in 9.245
    * 
    * If "current" is null it will set the update to String even if the value is number.
    * This fixed it:

@@ -72,8 +72,8 @@ export class OSRICActor extends Actor {
    * Augment the basic actor data with additional dynamic data.
    */
   prepareData() {
+    this.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
-
     const actorData = this.data;
     const data = actorData.data;
     data.config = OSRIC;
@@ -845,6 +845,9 @@ export class OSRICActor extends Actor {
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
     console.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
+
+    // this.data.mods = {};
+
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {

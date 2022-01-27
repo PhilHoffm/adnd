@@ -1310,7 +1310,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  */
 export async function rollSkillCheck(actor, skillItem) {
     console.log("dice.js", "rollSkillCheck", { actor, skillItem });
-    const data = actor.data.data;
+    const data = actor.data;
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
     const formula = skillItem.data.data.features.formula;

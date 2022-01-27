@@ -234,18 +234,20 @@ export default function () {
         console.log("hooks.js", "Hook: preUpdateActor __END");
     });
 
-    Hooks.on("updateActiveEffect", (actor, updatedData) => {
-        // console.log("hooks.js", "Hook: updateActiveEffect", { actor, updatedData });
+    //     * Seems to be gone now in 0.9+
+    // Hooks.on("updateActiveEffect", (actor, updatedData) => {
+    //     console.log("hooks.js Hook: updateActiveEffect", { actor, updatedData });
 
-        // const slotBundle = actor.buildSpellInfoBundle(actor.data);
-        // actor.update({ "data.spellInfo": slotBundle });
+    //     // const slotBundle = actor.buildSpellInfoBundle(actor.data);
+    //     // actor.update({ "data.spellInfo": slotBundle });
 
-        // console.log("hooks.js", "Hook: updateActiveEffect __END");
-    });
+    //     // console.log("hooks.js", "Hook: updateActiveEffect __END");
+    // });
 
     /**
      * Hook to capture the drop item on actor sheet
      * 
+
      */
     Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
         console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
