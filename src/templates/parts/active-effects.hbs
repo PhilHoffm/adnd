@@ -7,8 +7,9 @@
     {{!-- {{log "active-effects.hbs section" section}}
     {{log "active-effects.hbs sid" sid}} --}}
 
-    <li class="items-header flexrow" data-effect-type="{{section.type}}">
-        <h3 class="item-name effect-name flexrow">{{localize section.label}}</h3>
+<div class="item-titles">
+    <li class="flexrow" data-effect-type="{{section.type}}">
+        <div class="effect-name flexrow">{{localize section.label}}</div>
         <div class="effect-source">Source</div>
         <div class="effect-source">Duration</div>
         <div class="item-controls effect-controls flexrow">
@@ -16,6 +17,7 @@
                 <i class="fas fa-plus"></i>Add</a>
         </div>
     </li>
+</div>
 
     <ol class="item-list">
         {{#each section.effects as |effect|}}

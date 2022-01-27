@@ -40,7 +40,7 @@ export async function onManageActiveEffect(event, owner) {
  */
 export function prepareActiveEffectCategories(effects) {
 
-    // console.log("effects.js", "prepareActiveEffectCategories effects:", effects);
+    // console.log("effects.js prepareActiveEffectCategories effects:", effects);
 
     // Define effect header categories
     const categories = {
@@ -66,7 +66,7 @@ export function prepareActiveEffectCategories(effects) {
         // e._getSourceName(); // Trigger a lookup for the source name
         console.log("effects.js prepareActiveEffectCategories e:", e);
         console.log("effects.js prepareActiveEffectCategories e.isTemporary:", e.isTemporary);
-        if (e.disabled) categories.inactive.effects.push(e);
+        if (e.data.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
