@@ -12,7 +12,7 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
+    // console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
 
     switch (a.dataset.action) {
         case "create":
@@ -21,8 +21,7 @@ export async function onManageActiveEffect(event, owner) {
                 icon: "icons/svg/aura.svg",
                 origin: owner.uuid,
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
-                // disabled: li.dataset.effectType === "inactive"
-                disabled: false
+                disabled: li.dataset.effectType === "inactive"
             }]);
         case "edit":
             return effect.sheet.render(true);

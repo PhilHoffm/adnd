@@ -3,6 +3,7 @@
     {{log "inventorylist-block.hbs, actor----------->" actor}}
     {{log "inventorylist-block.hbs, config----------->" config}}
 
+<div class="grouping-border">
 {{#each config.inventoryTypes as |category id|}}
 {{#if (lookup ../actor.data (lookup ../config.inventoryTypeMaps category))}}
         <div class="category inventory">
@@ -112,3 +113,4 @@
         </div>
     {{/if}}
 {{/each}}
+</div>

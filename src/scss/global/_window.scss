@@ -21,19 +21,27 @@
 }
 
 
-.sheet-tabs {
+.sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs{
   background-color: $default-background-color !important;
   color: $tab-text-color;
+  padding: 2px;
+  margin: 2px;
+  height: 28px;
+  // border: none;
+  // border-top: none;
+  // border-bottom: none;
 
-  .tab-items {
+  .tab-items, .tabs {
     text-align: center;
-    align-content: center;
+    // align-content: center;
+    width: 100%;
+    height: 100%;
   }
 
   .item {
-
-    border: 1px inset $tab-border-color;
-    border-radius: 5px;
+    border: 1px groove $tab-border-color;
+    // border-radius: 5px;
+    align-content: center;
 
     &:hover,
     &:focus {
@@ -45,14 +53,9 @@
   }
 
   .item.active {
-      // text-shadow: 0 0 20px rgb(255, 254, 254);
-      // text-shadow: 0 0 15px rgb(0, 255, 13);
-      // background-color: black;
-      border: 1px outset $tab-active-shadow-color;
+      border: 1px groove $tab-active-shadow-color;
       text-shadow: 2px 2px $tab-active-shadow-color;
-      // text-shadow: none;
       color: $tab-active-color;
-      // background-color: white;
       background-image: radial-gradient($tab-active-radial1, $tab-active-radial2, $tab-active-radial3);
   }
 

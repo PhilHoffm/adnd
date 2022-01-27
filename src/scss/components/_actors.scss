@@ -3,7 +3,7 @@
     justify-content: center;
     align-items: center;
     background-color: rgba(253, 253, 253, 0.692);
-    border: 1px solid;
+    border: 1px groove;
     border-radius: 5px;
     margin-top: 1px;
     margin-bottom: 1px;
@@ -24,7 +24,7 @@
   }
 
   .biography {
-    border: 1px solid;
+    border: 1px groove;
     border-radius: 5px;
     // max-width: calc(100% - 180px);
     height: 100%;
