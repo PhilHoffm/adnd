@@ -45,7 +45,7 @@ export default function () {
         if (v1 && v2) {
             let rolled;
             try {
-                rolled = new Roll(String(v1), v2.data.data).roll({ async: false });
+                rolled = new Roll(String(v1), v2.data).roll({ async: false });
             } catch (err) {
                 return `handlebar helper, resolveFormula: formula error ${err}`
             }

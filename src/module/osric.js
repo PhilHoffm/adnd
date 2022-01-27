@@ -53,8 +53,12 @@ class OSRICActiveEffect extends ActiveEffect {
 
   /**
    * 
-   * Overriding this until patched (current 0.9). If the current entry is null it will
-   * set the update to String even if the value is number.
+   * Overriding this until patched (current 0.9). 
+   * 
+   * If "current" is null it will set the update to String even if the value is number.
+   * This fixed it:
+   * 
+   * update = Number.isNumeric(value) ? Number(value) : value;
    * 
    */
   _applyAdd(actor, change) {

@@ -1080,7 +1080,7 @@ export class OSRICActorSheet extends ActorSheet {
         const levelIndex = advancement.level - 1;
 
         const hpFormula = currentRanks[levelIndex].hdformula;
-        const roll = await new Roll(String(hpFormula), this.actor.data.data).roll({ async: true });
+        const roll = await new Roll(String(hpFormula), this.actor.data).roll({ async: true });
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
         // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
         // const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;

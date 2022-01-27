@@ -150,7 +150,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(/[\[\[\]\]]/g, '');
-        return utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.data.data);
+        return utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.data);
     }
     const _evalKeys = (changes) => {
         changes.forEach((value, index) => {
@@ -169,7 +169,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
-    if (action.effect.duration.formula) durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data.data).roll({ async: true });
+    if (action.effect.duration.formula) durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data).roll({ async: true });
     const effectDuration = action.effect.duration.formula ? durationRollResult.total : 0
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
