@@ -1,7 +1,7 @@
 <section>
-    {{!-- {{log "character-general-block, data----------->" data}}
+    {{log "character-general-block, data----------->" data}}
     {{log "character-general-block, this----------->" this}}
-    {{log "character-general-block, actor----------->" actor}} --}}
+    {{log "character-general-block, actor----------->" actor}}
     <div class="actor-titles">
         <div class="actor-header" style="text-align: center;">General</div>
     </div>    
@@ -33,7 +33,7 @@
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
-                    data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+                    data-dtype="Number" {{#unless isGM}}readonly{{else}}{{#if actor.data.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
@@ -47,7 +47,7 @@
         </div>
         <div class="general-config flexrow">
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number"  />
+                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" {{#if data.classes}}readonly{{/if}} />
             </div>
             <div>
                 <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
@@ -85,7 +85,7 @@
             <div class="actor-header" style="text-align: center;">Saves</div>
         </div>
 
-    <div class="actor-titles">
+    <div class="actor-titles details-header">
         <div class="flexrow">
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
             <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>

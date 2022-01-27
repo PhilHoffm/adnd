@@ -137,6 +137,9 @@ export class OSRICActor extends Actor {
     console.log("actor.js _prepareCasterLevels====== this 1", this)
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
+    if (!actorData.data.mods) actorData.data.mods = {}
+    if (!actorData.data.mods.levels) actorData.data.mods.levels = {}
+
     // build casting structure
     actorData.data.caster = {
       levels: {
@@ -157,7 +160,8 @@ export class OSRICActor extends Actor {
         if (advancement && advancement.length) {
           const level = advancement[advancement.length - 1].level;
           if (level) {
-            actorData.data.caster.levels[className] = level + parseInt(actorData.data.mods?.levels[className] || 0);
+            actorData.data.caster.levels[className] =
+              level + parseInt(actorData.data.mods?.levels[className] ? actorData.data.mods?.levels[className] : 0);
           }
         }
       }
@@ -824,9 +828,9 @@ export class OSRICActor extends Actor {
         if (source && source.data.data?.itemList && source.data.data.itemList.length) {
           let itemIdList = [];
           for (const entry of source.data.data.itemList) {
-            itemIdList.push(entry.id);
+            const deleteItem = this.getEmbeddedDocument("Item", entry.id);
+            if (deleteItem) itemIdList.push(entry.id);
           }
-          // this.deleteEmbeddedDocuments("Item", source.data.data.itemList);
           this.deleteEmbeddedDocuments("Item", itemIdList);
         }
       }

@@ -1244,7 +1244,7 @@ export class OSRICActorSheet extends ActorSheet {
       if (abilityItem && subItem.level > level) {
         removeAbilityIds.push(subItem.id);
         // dont have ability but we can use it
-      } else if (!abilityItem && subItem.level <= level) {
+      } else if (!abilityItem && (!subItem.level || subItem.level <= level)) {
         const newAbility = game.items.get(subItem.id);
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
@@ -1256,7 +1256,6 @@ export class OSRICActorSheet extends ActorSheet {
     if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
     // remove any abilities we dont have
     if (removeAbilityIds.length) this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
-    return dataBundle;
   }
 
   /**

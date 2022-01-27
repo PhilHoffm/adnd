@@ -253,9 +253,9 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    console.log("item-sheet.js _onDrop", "event", event);
+    console.log("item-sheet.js _onDrop event", event);
 
-    console.log("item-sheet.js _onDrop", "this", this);
+    console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
