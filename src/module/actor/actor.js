@@ -138,14 +138,14 @@ export class OSRICActor extends Actor {
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
-    actorData.data.caster = {
+    actorData.caster = {
       levels: {
         arcane: 0,
         divine: 0
       }
     }
-    actorData.data.caster.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.data.mods?.levels?.arcane || 0));
-    actorData.data.caster.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.data.mods?.levels?.divine || 0));
+    actorData.caster.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.mods?.levels?.arcane || 0));
+    actorData.caster.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.mods?.levels?.divine || 0));
 
     // Go through classes on character and get levels so we can reference as @caster.levels.fighter @caster.levels.paladin etc...
     this.data.classes.forEach(classEntry => {
@@ -157,8 +157,8 @@ export class OSRICActor extends Actor {
         if (advancement && advancement.length) {
           const level = advancement[advancement.length - 1].level;
           if (level) {
-            actorData.data.caster.levels[className] =
-              level + parseInt(actorData.data.mods?.levels?.[className] ? actorData.data.mods.levels[className] : 0);
+            actorData.caster.levels[className] =
+              level + parseInt(actorData.mods?.levels?.[className] ? actorData.mods.levels[className] : 0);
           }
         }
       }
@@ -216,8 +216,8 @@ export class OSRICActor extends Actor {
       * data.mods.ac.value 
       * data.mods.ac.base (use lowest)
       */
-    if (actorData.data.mods?.ac?.base) {
-      const modBase = parseInt(actorData.data.mods.ac?.base);
+    if (actorData.mods?.ac?.base) {
+      const modBase = parseInt(actorData.mods.ac?.base);
       if (modBase < bestArmor) bestArmor = modBase;
     }
 
@@ -229,7 +229,7 @@ export class OSRICActor extends Actor {
     actorData.armorClass.dex = parseInt(actorData.data.abilities.dex.defensive);
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
     // so things like shield +1 with AC: 1 make sense to people
-    actorData.armorClass.modEffects = -(parseInt(actorData.data.mods?.ac?.value || 0));
+    actorData.armorClass.modEffects = -(parseInt(actorData.mods?.ac?.value || 0));
 
 
     /**
@@ -262,32 +262,32 @@ export class OSRICActor extends Actor {
     let armorRangedBase = bestArmor;
     let armorMeleeMod = 0;
     let armorRangedMod = 0;
-    if (actorData.data.mods?.ac?.ranged?.base) {
-      const modValue = parseInt(actorData.data.mods.ac.ranged.base || bestArmor);
+    if (actorData.mods?.ac?.ranged?.base) {
+      const modValue = parseInt(actorData.mods.ac.ranged.base || bestArmor);
       if (modValue < armorRangedBase) armorRangedBase = modValue;
     }
-    if (actorData.data.mods?.ac?.melee?.base) {
-      const modValue = parseInt(actorData.data.mods.ac.melee.base || bestArmor);
+    if (actorData.mods?.ac?.melee?.base) {
+      const modValue = parseInt(actorData.mods.ac.melee.base || bestArmor);
       if (modValue < armorMeleeBase) armorMeleeBase = modValue;
     }
 
-    if (actorData.data.mods?.ac?.ranged?.value) {
-      const modValue = parseInt(actorData.data.mods.ac.ranged.value || 0);
+    if (actorData.mods?.ac?.ranged?.value) {
+      const modValue = parseInt(actorData.data.ac.ranged.value || 0);
       armorRangedMod = -(modValue);
     }
-    if (actorData.data.mods?.ac?.melee?.value) {
-      const modValue = parseInt(actorData.data.mods.ac.melee.value || 0);
+    if (actorData.mods?.ac?.melee?.value) {
+      const modValue = parseInt(actorData.mods.ac.melee.value || 0);
       armorMeleeMod = -(modValue);
     }
 
-    let armorFront = actorData.data.mods?.ac?.front?.value ? parseInt(actorData.data.mods.ac.front.value || 0) : 0;
-    let armorRear = actorData.data.mods?.ac?.rear?.value ? parseInt(actorData.data.mods.ac.rear.value) : 0;
+    let armorFront = actorData.mods?.ac?.front?.value ? parseInt(actorData.mods.ac.front.value || 0) : 0;
+    let armorRear = actorData.mods?.ac?.rear?.value ? parseInt(actorData.mods.ac.rear.value) : 0;
 
-    let armorMeleeFront = actorData.data.mods?.ac?.front?.melee ? parseInt(actorData.data.mods.ac.front.melee) : 0;
-    let armorMeleeRear = actorData.data.mods?.ac?.rear?.ranged ? parseInt(actorData.data.mods.ac.rear.ranged) : 0;
+    let armorMeleeFront = actorData.mods?.ac?.front?.melee ? parseInt(actorData.mods.ac.front.melee) : 0;
+    let armorMeleeRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
 
-    let armorRangedFront = actorData.data.mods?.ac?.front?.melee ? parseInt(actorData.data.mods.ac.front.melee) : 0;
-    let armorRangedRear = actorData.data.mods?.ac?.rear?.ranged ? parseInt(actorData.data.mods.ac.rear.ranged) : 0;
+    let armorRangedFront = actorData.mods?.ac?.front?.melee ? parseInt(actorData.mods.ac.front.melee) : 0;
+    let armorRangedRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
 
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
@@ -420,7 +420,7 @@ export class OSRICActor extends Actor {
 
     // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
     // these will need to take into account str/dex, situational, effects/etc..
-    // data.data.mods = {
+    // data.mods = {
     //   ac: {
     //     value: 0,
     //     base: 10,
@@ -464,23 +464,23 @@ export class OSRICActor extends Actor {
     // add data.level.{divine|arcane|highest}
     // add data.mods.attack.{melee|ranged|thrown}
     // add data.mods.damage.{melee|ranged|thrown}
-    // data.data.mods.attack = {};
-    // data.data.mods.damage = {};
-    // data.data.mods.levels = {};
+    // data.mods.attack = {};
+    // data.mods.damage = {};
+    // data.mods.levels = {};
 
-    // data.data.mods.saves = {}; // need to add SAVE effect 
-    // data.data.mods.checks = {}; // need to add CHECK effect 
+    // data.mods.saves = {}; // need to add SAVE effect 
+    // data.mods.checks = {}; // need to add CHECK effect 
 
     // // melee
-    // data.data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
-    // data.data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
+    // data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
+    // data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
     // // range
-    // data.data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
-    // data.data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
+    // data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
+    // data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
     // // thrown
-    // data.data.mods.attack.thrown = (dmgMod) || 0;
-    // data.data.mods.damage.thrown = (dmgMod) || 0;
-    // data.data.mods.levels.turnrank = turnMod || 0;
+    // data.mods.attack.thrown = (dmgMod) || 0;
+    // data.mods.damage.thrown = (dmgMod) || 0;
+    // data.mods.levels.turnrank = turnMod || 0;
 
   }
 

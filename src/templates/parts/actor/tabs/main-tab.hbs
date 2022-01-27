@@ -5,113 +5,117 @@
 {{log "main-tab, actor.data.armorClass.shieldless---->" actor.data.armorClass.shieldless}} 
 {{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
 
-<ol class="character-sheet-main-tab">
-    <div class="flexrow">
-        <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
-        <div class="resource-label">{{ localize "OSRIC.kit" }}</div>
-    </div>
-    <div class="flexrow">
-        <div class="lable-class">
-            {{#if data.classname}}
-                {{~data.classname~}}
-            {{else}}
-                <h3 class="class-name">No Class Selected</h3>
-            {{/if}}
-        </div>
-        <div>
-            <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
-        </div>
-    </div>
-    <div class="flexrow">
-        <div class="resource-label">{{ localize "OSRIC.race" }}</div>
-        <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
-    </div>
-
-    <div class="flexrow character-race">
+<div class="grouping-border">
+    <ol class="character-sheet-main-tab">
         <div class="flexrow">
-            {{#if data.details.race.id}}
-                <li class="flexrow" data-type="race" data-id={{data.details.race.id}}>
-                    <div class="label-race">{{data.details.race.name}}</div>
-                    <div style="flex-basis: 25px;flex-grow: 0;text-align: center;font-size: 10px;">
-                        <a class="item-control item-edit" data-type="race" title="Edit race"><i class="fas fa-edit"></i></a>
-                        <a class="item-control item-delete" title="Delete race"><i class="fas fa-trash"></i></a>
+            <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
+            <div class="resource-label">{{ localize "OSRIC.kit" }}</div>
+        </div>
+        <div class="flexrow">
+            <div class="lable-class">
+                {{#if data.classname}}
+                    {{~data.classname~}}
+                {{else}}
+                    <h3 class="class-name">No Class Selected</h3>
+                {{/if}}
+            </div>
+            <div>
+                <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
+            </div>
+        </div>
+        <div class="flexrow">
+            <div class="resource-label">{{ localize "OSRIC.race" }}</div>
+            <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
+        </div>
+
+        <div class="flexrow character-race">
+            <div class="flexrow">
+                {{#if data.details.race.id}}
+                    <li class="flexrow" data-type="race" data-id={{data.details.race.id}}>
+                        <div class="label-race">{{data.details.race.name}}</div>
+                        <div style="flex-basis: 25px;flex-grow: 0;text-align: center;font-size: 10px;">
+                            <a class="item-control item-edit" data-type="race" title="Edit race"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete" title="Delete race"><i class="fas fa-trash"></i></a>
+                        </div>
+                    </li>
+                {{else}}
+                    <div class="no-race flexrow" data-type="race" data-id={{data.details.race.id}}>
+                        <h3 class="race-name">No Race Selected</h3>
+                        <div></div>
                     </div>
-                </li>
-            {{else}}
-                <div class="no-race flexrow" data-type="race" data-id={{data.details.race.id}}>
-                    <h3 class="race-name">No Race Selected</h3>
-                    <div></div>
+                {{/if}}
+            </div>
+
+            {{!-- <label class="actor-race">{{data.details.race.name}}</label> --}}
+            <div class="character-alignment">
+                <select class="selector" name="data.details.alignment">
+                    {{#select data.details.alignment}}
+                        {{#each config.alignmentTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+        </div>
+
+        <li class="character-combat flexrow">
+            <div class="character-armorclass combat-section">
+                <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.armorclassabbr" }}</div>
+                <div class="flexrow">
+                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.normal}}</div>
+                    <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.normal"}}</div>
                 </div>
-            {{/if}}
-        </div>
+                <div class="flexrow">
+                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.shieldless}}</div>
+                    <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.shieldless"}}</div>
+                </div>
+                <div class="flexrow">
+                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.rear}}</div>
+                    <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.rear"}}</div>
+                </div>
+                {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
+            </div>
 
-        {{!-- <label class="actor-race">{{data.details.race.name}}</label> --}}
-        <div class="character-alignment">
-            <select class="selector" name="data.details.alignment">
-                {{#select data.details.alignment}}
-                    {{#each config.alignmentTypes as |name type|}}
-                        <option value="{{type}}">{{localize name}}</option>
-                    {{/each}}
-                {{/select}}
-            </select>
-        </div>
-    </div>
+            <div class="character-hitpoints combat-section">
+                <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.hitpoints" }}</div>
+                <div class="flexrow">
+                    <div class="combat-value short-field resource-label">{{actor.data.data.attributes.hp.value}}</div>
+                    <div class="flex-text-trunc">{{ localize "OSRIC.hp" }}</div>
+                </div>
+                <div class="flexrow">
+                    <div class="combat-value short-field resource-label">{{actor.data.data.attributes.hp.max}}</div>
+                    <div class="flex-text-trunc">{{ localize "OSRIC.max" }}</div>
+                </div>
+            </div>
 
-    <li class="character-combat flexrow">
-        <div class="character-armorclass combat-section">
-            <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.armorclassabbr" }}</div>
-            <div class="flexrow">
-                <div class="combat-value resource-label short-field">{{actor.data.armorClass.normal}}</div>
-                <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.normal"}}</div>
+            <div class="character-thaco combat-section" style="text-align: center;">
+                <div class="resource-label">{{ localize "OSRIC.thaco" }}</div>
+                <div class="character-thaco" >
+                    <div class="">{{actor.data.data.attributes.thaco.value}}</div>
+                </div>
             </div>
-            <div class="flexrow">
-                <div class="combat-value resource-label short-field">{{actor.data.armorClass.shieldless}}</div>
-                <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.shieldless"}}</div>
-            </div>
-            <div class="flexrow">
-                <div class="combat-value resource-label short-field">{{actor.data.armorClass.rear}}</div>
-                <div class="armorclass-normal flex-text-trunc">{{localize "OSRIC.defensestyle.rear"}}</div>
-            </div>
-            {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}
-        </div>
 
-        <div class="character-hitpoints combat-section">
-            <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.hitpoints" }}</div>
-            <div class="flexrow">
-                <div class="combat-value short-field resource-label">{{actor.data.data.attributes.hp.value}}</div>
-                <div class="flex-text-trunc">{{ localize "OSRIC.hp" }}</div>
+            <div class="character-move combat-section-end" style="text-align: center;">
+                <div class="resource-label">{{ localize "OSRIC.move" }}</div>
+                <div class="character-move">
+                    <div class="">{{actor.data.data.attributes.movement.value}}</div>
+                </div>
             </div>
-            <div class="flexrow">
-                <div class="combat-value short-field resource-label">{{actor.data.data.attributes.hp.max}}</div>
-                <div class="flex-text-trunc">{{ localize "OSRIC.max" }}</div>
-            </div>
-        </div>
+        </li>
+    </ol>
+</div>
 
-        <div class="character-thaco combat-section" style="text-align: center;">
-            <div class="resource-label">{{ localize "OSRIC.thaco" }}</div>
-            <div class="character-thaco" >
-                <div class="">{{actor.data.data.attributes.thaco.value}}</div>
+<div class="grouping-border">
+    <table>
+        <td style="width:79%;align-content:left;vertical-align: top;">
+            <div class="ability-block">
+                {{> "systems/osric/templates/parts/actor/abilityScore-block.hbs"}}
             </div>
-        </div>
-
-        <div class="character-move combat-section-end" style="text-align: center;">
-            <div class="resource-label">{{ localize "OSRIC.move" }}</div>
-            <div class="character-move">
-                <div class="">{{actor.data.data.attributes.movement.value}}</div>
+        </td>
+        <td style="vertical-align: top;width:20%;align-content:left">
+            <div class="save-block">
+                {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
             </div>
-        </div>
-    </li>
-</ol>
-
-<table>
-    <td style="width:79%;align-content:left;vertical-align: top;">
-        <div class="ability-block">
-            {{> "systems/osric/templates/parts/actor/abilityScore-block.hbs"}}
-        </div>
-    </td>
-    <td style="vertical-align: top;width:20%;align-content:left">
-        <div class="save-block">
-            {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
-        </div>
-    </td>
-</table>
+        </td>
+    </table>
+</div>
