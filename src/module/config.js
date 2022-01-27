@@ -109,7 +109,7 @@ OSRIC.inventoryTypeMaps = {
     "class": "classes",
     "race": "races",
     "kit": "kits",
-    "ability": "abilities",
+    "ability": "abilityList",
     "skill": "skills",
 };
 

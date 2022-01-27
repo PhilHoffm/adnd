@@ -1252,6 +1252,8 @@ export class OSRICActorSheet extends ActorSheet {
         }
       }
     }
+
+    console.log("actor-shee.js _reconfigureAbilities", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
     // remove any abilities we dont have

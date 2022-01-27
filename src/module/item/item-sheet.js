@@ -101,7 +101,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   _prepareSubItems(data) {
 
-    // console.log("item.js _prepareSubItems", { data });
+    console.log("item.js _prepareSubItems", { data });
 
     data.data.items = {};
     data.data.abilities = {};

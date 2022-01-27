@@ -396,11 +396,11 @@
                "earnLevel":3
             }
          },
-         "powers":[
-            
-         ],
          "skills":[
             
+         ],
+         "abilityList": [
+
          ]
       },
       "armor":{
