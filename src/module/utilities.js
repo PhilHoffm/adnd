@@ -432,3 +432,28 @@ export function sortByLevel(a, b) {
     return 0;
 }
 
+/**
+ * 
+ * Wrapper function to get item from world or from packs
+ * 
+ * @param {*} itemId 
+ * @returns 
+ */
+export async function getItem(itemId) {
+    const _getPackItem = async (itemId) => {
+        let matchedItem;
+        for (const foundItem of game.osric.library.allItems) {
+            if (foundItem.id === itemId) {
+                matchedItem = await foundItem.pack.getDocument(itemId);
+                break;
+            }
+        }
+        return matchedItem;
+    }
+    let item = game.items.get(itemId);
+    if (!item) item = await _getPackItem(itemId);
+
+    // console.log("utilitiesManager.js getItem DONE!", { itemId, item });
+    return item;
+}
+

@@ -3,6 +3,7 @@ import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 import * as actionManager from "../apps/action.js";
+import * as utilitiesManager from "../utilities.js";
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -1233,7 +1234,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @returns 
    */
-  _reconfigureAbilities(sourceClass, level) {
+  async _reconfigureAbilities(sourceClass, level) {
     const actor = this.actor;
     console.log("actor-shee.js _reconfigureAbilities", { sourceClass, level })
     const addAbilities = [];
@@ -1246,7 +1247,8 @@ export class OSRICActorSheet extends ActorSheet {
         removeAbilityIds.push(subItem.id);
         // dont have ability but we can use it
       } else if (!abilityItem && (!subItem.level || subItem.level <= level)) {
-        const newAbility = game.items.get(subItem.id);
+        // const newAbility = game.items.get(subItem.id);
+        const newAbility = await utilitiesManager.getItem(subItem.id);
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
           addAbilities.push(newAbilityData);

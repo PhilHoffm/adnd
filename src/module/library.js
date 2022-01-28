@@ -33,12 +33,17 @@ export default async function () {
         //await game.packs.get("world.spell.compendium").getIndex({fields: ['data']}) // value.data.*
         const allItemPacks = game.packs.filter(p => { return p.metadata.type === 'Item' });
         let allSpellItems = [];
+        game.osric.library.allItems = [];
         for (const pack of allItemPacks) {
             const items = await pack.getIndex({ fields: ['data'] });
             // insert the pack it's from
             for (const entry of items) {
                 entry.pack = pack;
+                game.osric.library.allItems.push({ id: entry._id, pack: pack });
             }
+
+            game.osric.library.allItems = game.osric.library.allItems.concat(items);
+
             const spells = items.filter(s => { return s.type === 'spell' });
             if (spells) {
                 allSpellItems = allSpellItems.concat(spells);
@@ -83,7 +88,7 @@ export default async function () {
             },
         }
 
-        console.log("library.js completed game.osric.library.spells build.",)
+        console.log("library.js completed game.osric.library.* entries built.",)
     }
 }
 

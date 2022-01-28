@@ -100,13 +100,15 @@ export class OSRICItemSheet extends ItemSheet {
 
   /* -------------------------------------------- */
 
-  _prepareSubItems(data) {
+  async _prepareSubItems(data) {
 
     // console.log("item.js _prepareSubItems", { data });
 
     if (data.data.itemList) {
-      data.data.itemList.forEach((entry) => {
-        const item = game.items.get(entry.id);
+      // data.data.itemList.forEach((entry) => {
+      for (let entry of data.data.itemList) {
+        // const item = game.items.get(entry.id);
+        const item = await utilitiesManager.getItem(entry.id);
         if (!entry.level) {
           entry.level = 0;
         }
@@ -121,7 +123,7 @@ export class OSRICItemSheet extends ItemSheet {
             entry.img = item.img;
           }
         }
-      });
+      };
     }
 
     data.data.itemList.sort(utilitiesManager.sortByLevel);
@@ -151,10 +153,11 @@ export class OSRICItemSheet extends ItemSheet {
     // Update sub-items on items
     html.find('.item-delete').click(event => this._confirmItemDelete(event));
     // Update sub-items on items
-    html.find('.item-edit').click(ev => {
+    html.find('.item-edit').click(async (ev) => {
       // console.log("item-sheet.js item-edit", "ev", ev);
       const li = $(ev.currentTarget).parents(".item");
-      const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
+      // const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
+      const item = await utilitiesManager.getItem(li.data("id"));
       item.sheet.render(true);
     });
 

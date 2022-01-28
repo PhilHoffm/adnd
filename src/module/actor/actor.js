@@ -858,7 +858,8 @@ export class OSRICActor extends Actor {
           const createSubItems = [];
           for (const subItem of source.data.itemList) {
             if (source.type !== 'class') { // we manage 'class' subitems as characters level up
-              const newSubItem = game.items.get(subItem.id);
+              // const newSubItem = game.items.get(subItem.id);
+              const newSubItem = await utilitiesManager.getItem(subItem.id);
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                 if (newItemData) {
