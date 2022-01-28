@@ -1,23 +1,24 @@
 <form class="{{cssClass}}" autocomplete="off">
     {{> "systems/osric/templates/parts/item/item-header.hbs"}}
 
-    <ul class="skills-header">
-        <li class="skill-header">
-            <h4 align="center">Skill</h4>
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header flexrow">
+    <div class="general-skill-parts">
+            <div class="skill-cost flexrow">
+                <label>Cost</label>
+                <input name="data.features.cost" type="number" value="{{data.features.cost}}" data-dtype="Number" />
+            </div>
+    </div>
+    <div class="item-titles skill-header">
+        <div class="skill-header flexrow">
             <div class="skill-start">Target Type</div>
             <div class="skill-ability">Ability</div>
             <div class="skill-formula">Formula</div>
             {{#if (eq data.features.ability 'none')}}
                 <div class="skill-value">Target Value</div>
             {{/if}}
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header flexrow">
+        </div>
+    </div>
+    <div class="skill-header">
+        <div class="skill-header flexrow">
             <div class="skill-type">
                 <select class="selector" name="data.features.type">
                     {{#select data.features.type}}
@@ -44,22 +45,24 @@
                     <input name="data.features.value" type="text" value="{{data.features.value}}" data-dtype="Number" />
                 </div>
             {{/if}}
-        </li>
-    </ul>
+        </div>
+    </div>
 
-    <ul class="skills-header">
-        <li class="skill-header">
-            <h4 align="center">Modifiers</h4>
-        </li>
-        <li class="skill-header flexrow">
+    <div class="skills-header">
+        <div class="item-titles">
+            <div class="skill-header">
+                <h4 align="center">Modifiers</h4>
+            </div>
+        </div>
+        <div class="skill-header flexrow">
             <div class="skill-start">Formula</div>
             <div class="skill-type">
                 <input name="data.features.modifiers.formula" type="text" value="{{data.features.modifiers.formula}}" />
             </div>
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header flexrow">
+        </div>
+    </div>
+    <div class="item-titles skill-header">
+        <div class="skill-header flexrow">
             <div class="skill-start">Class</div>
             <div class="skill-start">Ability</div>
             <div class="skill-start">Armor</div>
@@ -67,55 +70,55 @@
             <div class="skill-start">Item</div>
             <div class="skill-start">Kit</div>
             <div class="skill-start">Other</div>
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header flexrow">
+        </div>
+    </div>
+    <div class="skill-header">
+        <div class="skill-header flexrow">
             <div class="skill-class">
-                <input name="data.features.modifiers.class" type="text" value="{{data.features.modifiers.class}}"
+                <input name="data.features.modifiers.class" type="number" value="{{data.features.modifiers.class}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-ability">
-                <input name="data.features.modifiers.ability" type="text" value="{{data.features.modifiers.ability}}"
+                <input name="data.features.modifiers.ability" type="number" value="{{data.features.modifiers.ability}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-armor">
-                <input name="data.features.modifiers.armor" type="text" value="{{data.features.modifiers.armor}}"
+                <input name="data.features.modifiers.armor" type="number" value="{{data.features.modifiers.armor}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-race">
-                <input name="data.features.modifiers.race" type="text" value="{{data.features.modifiers.race}}"
+                <input name="data.features.modifiers.race" type="number" value="{{data.features.modifiers.race}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-item">
-                <input name="data.features.modifiers.item" type="text" value="{{data.features.modifiers.item}}"
+                <input name="data.features.modifiers.item" type="number" value="{{data.features.modifiers.item}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-kit">
-                <input name="data.features.modifiers.kit" type="text" value="{{data.features.modifiers.kit}}"
+                <input name="data.features.modifiers.kit" type="number" value="{{data.features.modifiers.kit}}"
                     data-dtype="Number" />
             </div>
             <div class="skill-other">
-                <input name="data.features.modifiers.other" type="text" value="{{data.features.modifiers.other}}"
+                <input name="data.features.modifiers.other" type="number" value="{{data.features.modifiers.other}}"
                     data-dtype="Number" />
             </div>
-        </li>
-    </ul>
+        </div>
+    </div>
 
     {{!-- TODO Set this to allow adding group and custom properties.
     These are arrays of strings --}}
-    <ul class="skills-header">
-        <li class="skill-header">
+    <div class="skills-header">
+        <div class="skill-header">
             <h4 align="center">Misc (TODO)</h4>
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header flexrow">
+        </div>
+    </div>
+    <div class="skill-header">
+        <div class="skill-header flexrow">
             <div class="skill-groups">Groups</div>
-        </li>
-    </ul>
-    <ul class="skill-header">
-        <li class="skill-header">
+        </div>
+    </div>
+    <div class="skill-header">
+        <div class="skill-header">
             <div class="skill-groups">
                 <a class="skill-groups-controls add-group" data-action="add"><i class="fas fa-plus"></i><input
                         name="data.features.group" type="text" value="{{data.features.group}}" />
@@ -127,18 +130,18 @@
                             class="fas fa-minus"></i></a>
                 </div>
             {{/each}}
-        </li>
-    </ul>
+        </ldivi>
+    </div>
 
-    <ul class="skills-header">
-        <li class="skill-header">
+    <div class="skills-header">
+        <div class="skill-header">
             <h4 align="center">Description</h4>
-        </li>
-    </ul>
-    <ul>
-        <li>
+        </div>
+    </div>
+    <div>
+        <div>
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
-        </li>
-    </ul>
+        </div>
+    </div>
 
 </form>

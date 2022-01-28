@@ -1312,8 +1312,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @returns 
  */
 export async function rollSkillCheck(actor, skillItem) {
-    console.log("dice.js", "rollSkillCheck", { actor, skillItem });
-    const data = actor.data;
+    console.log("dice.js rollSkillCheck", { actor, skillItem });
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
     const formula = skillItem.data.data.features.formula;
@@ -1322,7 +1321,7 @@ export async function rollSkillCheck(actor, skillItem) {
 
     // this is an ability check type.
     if (skillItem.data.data.features.ability !== 'none') {
-        target = data.abilities[skillItem.data.data.features.ability].value;
+        target = actor.data.data.abilities[skillItem.data.data.features.ability].value;
         checkName = game.i18n.localize(`OSRIC.abilityTypes.${skillItem.data.data.features.ability}`);
     } else {
         // this is a skill check, general type
@@ -1333,7 +1332,11 @@ export async function rollSkillCheck(actor, skillItem) {
     let mod = 0;
     // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
     ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
-        mod += skillItem.data.data.features.modifiers[modType];
+
+        console.log("dice.js rollSkillCheck", { modType });
+        console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);
+
+        mod += parseInt(skillItem.data.data.features.modifiers[modType]);
     });
     // not sure what use the formula will be in future but here it is.
 
@@ -1352,7 +1355,7 @@ export async function rollSkillCheck(actor, skillItem) {
     // console.log("dice.js", "rollSkillCheck", { target, mod, ascending, modForumula, targetType });
 
     const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
-    return osricRoll(actor, data, label, formula, target, ascending);
+    return osricRoll(actor, actor.data, label, formula, target, ascending);
 }
 
 /**
