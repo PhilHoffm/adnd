@@ -2,6 +2,7 @@
 import * as effectManager from "./effects.js";
 import * as actionManager from "./apps/action.js";
 
+
 /**
  * 
  * Request a action to be performed by the connected GM
@@ -413,4 +414,21 @@ export function sortByRecordName(a, b) {
     return 0;
 }
 
+/**
+ * 
+ * Sort callback function to sort by record.level
+ * 
+ * @param {*} a 
+ * @param {*} b 
+ * @returns 
+ */
+export function sortByLevel(a, b) {
+    if (a.level < b.level) {
+        return -1;
+    }
+    if (a.level > b.level) {
+        return 1;
+    }
+    return 0;
+}
 

@@ -9,8 +9,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricinitiativeFormula",
     hint: "SETTINGS.OsricinitiativeFormulaTT",
     scope: "world",
-    config: true,
+    config: false,
     default: "1d10",
+    restricted: true,
     type: String,
     onChange: initiativeFormula => CONFIG.Combat.initiative.formula = initiativeFormula
   });
@@ -20,8 +21,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricInitiativeAscending",
     hint: "SETTINGS.OsricInitiativeAscendingTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
+    restricted: true,
     type: Boolean,
   });
 
@@ -30,8 +32,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricrollInitEachRound",
     hint: "SETTINGS.OsricrollInitEachRoundTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
+    restricted: true,
     type: Boolean,
   });
 
@@ -40,8 +43,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricautoDamage",
     hint: "SETTINGS.OsricautoDamageTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
+    restricted: true,
     type: Boolean,
   });
 
@@ -50,8 +54,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricautoCheck",
     hint: "SETTINGS.OsricautoCheckTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
+    restricted: true,
     type: Boolean,
   });
 
@@ -60,8 +65,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricNPCNumberedName",
     hint: "SETTINGS.OsricNPCNumberedNameTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
+    restricted: true,
     type: Boolean,
   });
 
@@ -70,8 +76,9 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.OsricAutoHitFailDice",
     hint: "SETTINGS.OsricAutoHitFailDiceTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
+    restricted: true,
     type: Boolean,
     onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
   });

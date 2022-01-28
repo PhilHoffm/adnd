@@ -296,9 +296,6 @@
                "min":0,
                "max":0
             },
-            "actions":[
-               
-            ],
             "location": {
                "state": "carried",
                "parent": ""
@@ -306,6 +303,9 @@
             "resource": {
                "itemId":""
             },
+            "actions":[
+               
+            ],
             "quantity":0,
             "weight":0,
             "cost":"",

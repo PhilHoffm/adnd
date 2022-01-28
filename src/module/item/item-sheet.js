@@ -2,6 +2,7 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 // import * as utils from "../utils.js";
 import * as action from "../apps/action.js";
+import * as utilitiesManager from "../utilities.js";
 import { OSRICItem } from "./item.js";
 
 /**
@@ -101,10 +102,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   _prepareSubItems(data) {
 
-    console.log("item.js _prepareSubItems", { data });
-
-    data.data.items = {};
-    data.data.abilities = {};
+    // console.log("item.js _prepareSubItems", { data });
 
     if (data.data.itemList) {
       data.data.itemList.forEach((entry) => {
@@ -112,7 +110,6 @@ export class OSRICItemSheet extends ItemSheet {
         if (!entry.level) {
           entry.level = 0;
         }
-        console.log("item.js _prepareSubItems item", item);
         if (item) {
           if (!entry.type || entry.type !== item.type) {
             entry.type = item.type;
@@ -123,19 +120,11 @@ export class OSRICItemSheet extends ItemSheet {
           if (!entry.img || entry.img !== item.img) {
             entry.img = item.img;
           }
-          switch (item.type) {
-            case 'ability':
-              data.data.abilityList[item.id] = item;
-              break;
-            case 'skill':
-              data.data.skills[item.id] = item;
-              break;
-          }
-          data.data.items[item.id] = item;
         }
       });
     }
 
+    data.data.itemList.sort(utilitiesManager.sortByLevel);
   }
 
   /* -------------------------------------------- */
