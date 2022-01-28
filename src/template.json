@@ -387,6 +387,7 @@
             "lastHitDice":9
          },
          "proficiencies":{
+            "penalty": -4,
             "weapon":{
                "starting":0,
                "earnLevel":3
