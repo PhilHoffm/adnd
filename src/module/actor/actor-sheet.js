@@ -1010,19 +1010,17 @@ export class OSRICActorSheet extends ActorSheet {
 
       const levelIndex = level - 1;
 
-      // update for classes data
-      await this._updateFromClasses(level, levelIndex, sourceClass, dataBundle, advancement);
-
       // pop last entry in advancement records if removing level
       if (!levelup) {
         advancementBundle.pop();
       } else {
         advancementBundle.push(advancement);
       }
-
-      // console.log("actor-sheet.js", "_updateForLevelChange advancementBundle", advancementBundle);
-      // console.log("actor-sheet.js", "_updateForLevelChange advancement", advancement);
+      //this needs to be updated before updateFromClasses is run
       await sourceClass.update({ "data.advancement": advancementBundle });
+
+      // update for classes data
+      await this._updateFromClasses(level, levelIndex, sourceClass, dataBundle);
     }
   }
 
@@ -1035,20 +1033,15 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} dataBundle 
    * @param {*} advancement 
    */
-  async _updateFromClasses(level, levelIndex, sourceClass, dataBundle, advancement) {
-
-    // dataBundle = this._reconfigureAbilities(sourceClass, dataBundle, levelIndex);
-    // dataBundle = this._reconfigureAttributes(dataBundle, levelIndex);
-    // dataBundle = this._reconfigureSaves(dataBundle, levelIndex);
-    // dataBundle = this._reconfigureSpellInfo(dataBundle, levelIndex);
+  async _updateFromClasses(level, levelIndex, sourceClass, dataBundle) {
 
     this._reconfigureAbilities(sourceClass, level);
-    this._reconfigureAttributes(dataBundle, levelIndex);
     this._reconfigureSaves(dataBundle, levelIndex);
-    this._reconfigureSpellInfo(dataBundle, levelIndex);
-
-    // console.log("actor-sheet.js", "_updateFromClasses dataBundle--->", duplicate(dataBundle));
+    // this needs to be updated before spells are reconfigured.
     await this.actor.update({ "data": dataBundle });
+
+    this._reconfigureAttributes();
+    this._reconfigureSpellInfo();
   }
 
   /**
@@ -1276,18 +1269,19 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @returns 
    */
-  _reconfigureAttributes(dataBundle, levelIndex) {
-    const actor = this.actor;
+  async _reconfigureAttributes() {
+    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
     let ac = 10;
     let move = 12;
     let thaco = 20;
 
-    actor.data.classes.forEach((classEntry) => {
+    this.actor.data.classes.forEach((classEntry) => {
       const currentRanks = Object.values(classEntry.data.data.ranks);
-      if (levelIndex <= currentRanks.length - 1) {
-        if (currentRanks[levelIndex].baseAC < ac) ac = currentRanks[levelIndex].baseAC;
-        if (currentRanks[levelIndex].thaco < thaco) thaco = currentRanks[levelIndex].thaco;
-        if (currentRanks[levelIndex].baseMove > move) move = currentRanks[levelIndex].baseMove;
+      const maxLevelIndex = classEntry.data.data.advancement.length - 1;
+      if (maxLevelIndex >= 0) {
+        if (currentRanks[maxLevelIndex].baseAC < ac) ac = currentRanks[maxLevelIndex].baseAC;
+        if (currentRanks[maxLevelIndex].thaco < thaco) thaco = currentRanks[maxLevelIndex].thaco;
+        if (currentRanks[maxLevelIndex].baseMove > move) move = currentRanks[maxLevelIndex].baseMove;
       }
     });
 
@@ -1295,66 +1289,52 @@ export class OSRICActorSheet extends ActorSheet {
     dataBundle.attributes.thaco.value = thaco;
     dataBundle.attributes.movement.value = move;
 
-    return dataBundle;
+    await this.actor.update({ "data": dataBundle });
   }
 
   /**
    * Recalculate all spell slots and cast level
    * 
-   * @param {*} dataBundle actor.data.data
-   * @param {*} levelIndex the index of the level to configure for (level-1)
-   * @returns 
    */
-  _reconfigureSpellInfo(dataBundle, levelIndex) {
-    console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
-
+  async _reconfigureSpellInfo() {
+    // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
+    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
     for (const spellType of ['arcane', 'divine']) {
       // set spell cast level to 0
       dataBundle.spellInfo.level[spellType].value = 0;
       // iterate over each level of spell reset to 0
+
       Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
         dataBundle.spellInfo.slots[spellType].value[spellLevel] = 0;
       });
     }
 
     // go through each class and add in spell slots for levelIndex
-    this.actor.data.classes.forEach((classEntry) => {
+    // this.actor.data.classes.forEach((classEntry) => {
+    for (const classEntry of this.actor.data.classes) {
       const currentRanks = Object.values(classEntry.data.data.ranks);
-      if (levelIndex <= currentRanks.length - 1) {
-
+      const maxLevelIndex = classEntry.data.data.advancement.length - 1;
+      // if (levelIndex <= currentRanks.length - 1) {
+      if (maxLevelIndex >= 0) {
         for (const spellType of ['arcane', 'divine']) {
           // set "effective cast level"
-          if (dataBundle.spellInfo.level[spellType].value < currentRanks[levelIndex].casterlevel[spellType]) {
-            dataBundle.spellInfo.level[spellType].value = currentRanks[levelIndex].casterlevel[spellType];
+          if (dataBundle.spellInfo.level[spellType].value < currentRanks[maxLevelIndex].casterlevel[spellType]) {
+            dataBundle.spellInfo.level[spellType].value = currentRanks[maxLevelIndex].casterlevel[spellType];
           }
 
           // iterate over each level of spell and add slots in total
-          Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
-            dataBundle.spellInfo.slots[spellType].value[spellLevel] += currentRanks[levelIndex][spellType][spellLevel];
-          });
+          // Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
+          // for (const fuckoff of Object.values(dataBundle.spellInfo.slots[spellType].value)((value, spellLevel) => {
+          for (let spellLevel = 0; spellLevel < Object.values(dataBundle.spellInfo.slots[spellType].value).length; spellLevel++) {
+            dataBundle.spellInfo.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
+          }
+
         }
-
-        // // set "effective cast level"
-        // if (dataBundle.spellInfo.level.arcane.value < currentRanks[levelIndex].arcaneLevel) {
-        //   dataBundle.spellInfo.level.arcane.value = currentRanks[levelIndex].arcaneLevel;
-        // }
-
-        // if (dataBundle.spellInfo.level.divine.value < currentRanks[levelIndex].divineLevel) {
-        //   dataBundle.spellInfo.level.divine.value = currentRanks[levelIndex].divineLevel;
-        // }
-
-        // // iterate over each level of spell and add slots in total
-        // Object.values(dataBundle.spellInfo.slots.divine.value).forEach((value, spellLevel) => {
-        //   dataBundle.spellInfo.slots.divine.value[spellLevel] += currentRanks[levelIndex].divine[spellLevel];
-        // });
-        // Object.values(dataBundle.spellInfo.slots.arcane.value).forEach((value, spellLevel) => {
-        //   dataBundle.spellInfo.slots.arcane.value[spellLevel] += currentRanks[levelIndex].arcane[spellLevel];
-        // });
-
       }
-    });
 
-    return dataBundle;
+    }
+
+    await this.actor.update({ "data": dataBundle });
   }
 
   /**
