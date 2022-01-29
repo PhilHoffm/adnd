@@ -267,6 +267,7 @@
          "item",
          "ability",
          "armor",
+         "bundle",
          "container",
          "class",
          "kit",
@@ -421,6 +422,12 @@
             }
          }
       },
+      "bundle":{
+         "templates":[
+            "itemDescription",
+            "itemDetails"
+         ]
+      },      
       "weapon":{
          "templates":[
             "itemDescription",

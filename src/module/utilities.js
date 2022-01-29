@@ -440,6 +440,34 @@ export function sortByLevel(a, b) {
  * @returns 
  */
 export async function getItem(itemId) {
+    let item = getWorldItem(itemId);
+    if (!item) item = await getPackItem(itemId);
+    // console.log("utilitiesManager.js getItem DONE!", { itemId, item });
+    return item;
+}
+
+/**
+ * 
+ * Get item by name in world or pack file, first match
+ * 
+ * @param {*} name 
+ * @returns 
+ */
+export async function getItemByName(name) {
+    let item = getWorldItemByName(name);
+    if (!item) item = await getPackItemByName(name);
+    return item;
+}
+
+
+/**
+ * 
+ * Get an item from any pack file
+ * 
+ * @param {*} itemId 
+ * @returns 
+ */
+export async function getPackItem(itemId) {
     const _getPackItem = async (itemId) => {
         let matchedItem;
         for (const foundItem of game.osric.library.allItems) {
@@ -450,10 +478,53 @@ export async function getItem(itemId) {
         }
         return matchedItem;
     }
-    let item = game.items.get(itemId);
-    if (!item) item = await _getPackItem(itemId);
-
-    // console.log("utilitiesManager.js getItem DONE!", { itemId, item });
+    const item = await _getPackItem(itemId);
     return item;
 }
 
+/**
+ * 
+ * Get an item in the Campaign local
+ * 
+ * @param {*} itemId 
+ * @returns 
+ */
+export async function getWorldItem(itemId) {
+    const item = game.items.get(itemId);
+    return item;
+}
+
+/**
+ * 
+ * Get a item by name from pack files
+ * 
+ * @param {*} name 
+ * @returns 
+ */
+export async function getPackItemByName(name) {
+    const _getPackItemEntry = async (name) => {
+        let matchedItem;
+        for (const foundItem of game.osric.library.allItems) {
+            if (foundItem.name === name) {
+                matchedItem = await foundItem.pack.getDocument(foundItem.id);
+                break;
+            }
+        }
+        return matchedItem;
+    }
+    const item = await _getPackItemEntry(name);
+    return item;
+}
+
+/**
+ * 
+ * Get a item from world files by name
+ * 
+ * @param {*} name 
+ * @returns 
+ */
+export async function getWorldItemByName(name) {
+    const items = game.items.filter(a => { return a.name === name });
+    const item = items[0] ? item[0] : undefined
+    return item;
+}

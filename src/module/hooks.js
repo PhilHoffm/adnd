@@ -56,11 +56,11 @@ export default function () {
      * 
      */
     Hooks.on("createItem", async (createData, options, userId) => {
-        console.log("hooks.js createItem", { createData, options, userId });
+        // console.log("hooks.js createItem", { createData, options, userId });
 
         if (createData.isOwned) {
             // set quantity to 1 if it's set to 0
-            console.log("hooks.js createItem createData.actor", createData.actor);
+            // console.log("hooks.js createItem createData.actor", createData.actor);
             if (!createData.data.data.quantity) {
                 createData.data.data.quantity = 1;
             }
@@ -85,20 +85,20 @@ export default function () {
      * 
      */
     Hooks.on("preCreateItem", async (createData, options, userId) => {
-        console.log("hooks.js preCreateItem", { createData, options, userId });
+        // console.log("hooks.js preCreateItem", { createData, options, userId });
     });
 
     /**
      * This is for ActiveEffect mode CUSTOM, not used yet
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
-        console.log("hooks.js applyActiveEffect", { actor, effectData });
+        // console.log("hooks.js applyActiveEffect", { actor, effectData });
     });
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        console.log("Hooks:preCreateToken", { token, tokenData, options });
+        // console.log("Hooks:preCreateToken", { token, tokenData, options });
 
-        console.log("Hooks:preCreateToken END");
+        // console.log("Hooks:preCreateToken END");
     });
     /**
      * Hook to run when a token is created
@@ -224,14 +224,15 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateActor", (actor, updatedData) => {
-        console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
+        // console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
+
         // if (updatedData.data.spellInfo) {
         //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
         //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
         //   updatedData.data.spellInfo = slotBundle;
         // }
 
-        console.log("hooks.js", "Hook: preUpdateActor __END");
+        // console.log("hooks.js", "Hook: preUpdateActor __END");
     });
 
     //     * Seems to be gone now in 0.9+

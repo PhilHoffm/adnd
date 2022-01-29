@@ -16,6 +16,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs",
         "systems/osric/templates/parts/actor/inventorylist-block.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block.hbs",
+        "systems/osric/templates/parts/actor/currency-block.hbs",
         // "systems/osric/templates/parts/actor/inventory-armorlist-block.hbs",
         // "systems/osric/templates/parts/actor/inventory-containerlist-block.hbs",
         // "systems/osric/templates/parts/actor/inventory-spellslist-block.hbs",
