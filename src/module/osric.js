@@ -23,6 +23,7 @@ import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
 import * as initHooks from "./hooks.js"
 import * as initHandlebars from "./handlebars.js"
+import * as initLibrary from "./library.js"
 
 /**
  * 

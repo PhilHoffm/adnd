@@ -152,7 +152,7 @@ export default function () {
      * 
      */
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
-        console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
+        // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
 
         initLibrary.default();
 

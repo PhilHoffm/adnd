@@ -1315,18 +1315,18 @@ export async function rollSkillCheck(actor, skillItem) {
     console.log("dice.js rollSkillCheck", { actor, skillItem });
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
-    const formula = skillItem.data.data.features.formula;
+    let formula = skillItem.data.data.features.formula;
 
     let target, checkName;
 
     // this is an ability check type.
     if (skillItem.data.data.features.ability !== 'none') {
-        target = actor.data.data.abilities[skillItem.data.data.features.ability].value;
+        target = parseInt(actor.data.data.abilities[skillItem.data.data.features.ability].value);
         checkName = game.i18n.localize(`OSRIC.abilityTypes.${skillItem.data.data.features.ability}`);
     } else {
         // this is a skill check, general type
         checkName = skillItem.name;
-        target = skillItem.data.data.features.value;
+        target = parseInt(skillItem.data.data.features.value);
     }
     /// apply modifiers, set label, run roll
     let mod = 0;
@@ -1348,11 +1348,12 @@ export async function rollSkillCheck(actor, skillItem) {
     const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (ascending) {
-        target -= mod + modForumula;
+        target -= mod;
     } else {
-        target += mod + modForumula;
+        target += mod;
     }
     // console.log("dice.js", "rollSkillCheck", { target, mod, ascending, modForumula, targetType });
+    if (modForumula) formula = `${formula}+${modForumula}`;
 
     const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
     return osricRoll(actor, actor.data, label, formula, target, ascending);
