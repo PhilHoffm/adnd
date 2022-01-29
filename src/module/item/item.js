@@ -165,7 +165,8 @@ export class OSRICItem extends Item {
     if (bCastSpell) {
       // if spell not in inventory check global list
       if (!item && slotType) {
-        item = await sourceActor._getSpellById(game.osric.library.spells[slotType].all, itemId);
+        // item = await sourceActor._getSpellById(game.osric.library.spells[slotType].all, itemId);
+        item = await utilitiesManager.getItem(itemId);
       }
     }
 

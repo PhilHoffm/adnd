@@ -220,7 +220,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} sheetData 
    */
   _prepareSpellsByLevel(sheetData) {
-    console.log("actor-sheet.js", { sheetData })
+    console.log("actor-sheet.js", { sheetData }, this.actor)
     sheetData.data.spellsByLevel = {};
 
     for (const typeOfSpell of ['arcane', 'divine']) {
@@ -252,6 +252,8 @@ export class OSRICActorSheet extends ActorSheet {
             const spellLevel = spell.level;
             const spellId = spell.id;
 
+            console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
+
             if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
               if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
               sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
@@ -261,55 +263,6 @@ export class OSRICActorSheet extends ActorSheet {
       }
 
     } // end for
-
-    // // arcane
-    // sheetData.data.spellsByLevel['arcane'] = {};
-    // this.actor.data.spells.forEach(spell => {
-    //   const spellType = spell.data.data.type.toLowerCase();
-    //   //TODO check if the spell is "known" ?
-    //   if (spellType) {
-    //     const spellLevel = spell.data.data.level;
-    //     const spellId = spell.id;
-    //     if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-    //       if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
-    //       sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-    //     }
-    //   }
-    // });
-
-    // // npcs get to see all spells on the system.
-    // if (this.actor.type === 'npc') {
-    //   // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
-    //   game.osric.library.spells.arcane.all.forEach(spell => {
-    //     const spellType = spell.spellType;
-    //     //TODO check if the spell is "known" ?
-    //     if (spellType) {
-    //       const spellLevel = spell.level;
-    //       const spellId = spell.id;
-
-    //       if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-    //         if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
-    //         sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-    //       }
-    //     }
-    //   });
-    // }
-
-    // console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]1-->", sheetData.data.spellsByLevel['arcane']);
-
-    // // Divine spells we get everything in the "world" and compendiums, they dont use books
-    // sheetData.data.spellsByLevel['divine'] = {};
-    // for (const spell of game.osric.library.spells.divine.all) {
-    //   const spellType = spell.spellType;
-    //   const spellLevel = spell.level;
-    //   const spellId = spell.id;
-    //   // if caster can mem this slot we store it.
-    //   //TODO add way to filter only minor/major spheres the priest can mem
-    //   if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-    //     if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
-    //     sheetData.data.spellsByLevel[spellType][spellLevel][spell.id] = spell.name;
-    //   }
-    // }
 
     console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]2-->", sheetData.data.spellsByLevel['arcane']);
     console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[divine]-->", sheetData.data.spellsByLevel['divine']);
@@ -496,7 +449,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
-      const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
+      const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);//await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
       const item = itemSource.toObject();
       console.log("actor-sheet.js _onDragItemStart", { itemSource, item });
       event.dataTransfer.setData("text/plain", JSON.stringify({
@@ -550,7 +503,7 @@ export class OSRICActorSheet extends ActorSheet {
     let item = this.actor.getEmbeddedDocument("Item", spellId);
     // spell isnt local so we check the global list
     if (!item) {
-      item = await this.actor._getSpellById(game.osric.library.spells[type].all, spellId);
+      item = await utilitiesManager.getItem(spellId);// this.actor._getSpellById(game.osric.library.spells[type].all, spellId);
       campaignItem = true;
     }
 
@@ -856,7 +809,8 @@ export class OSRICActorSheet extends ActorSheet {
     if (slotType) {
       // if spell not in inventory, check global
       if (!item) {
-        item = await this.actor._getSpellById(game.osric.library.spells[slotType].all, itemID);
+        // item = await this.actor._getSpellById(game.osric.library.spells[slotType].all, itemID);
+        item = await utilitiesManager.getItem(itemID);
       }
 
       if (!item) {

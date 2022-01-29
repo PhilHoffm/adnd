@@ -52,8 +52,6 @@ class OSRICActiveEffect extends ActiveEffect {
     // console.log("osric.js _applyUpgrade value 2", { value });
     return value;
   }
-
-
   /**
    * 
    * Overriding this until patched (current 0.9). 

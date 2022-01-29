@@ -880,28 +880,28 @@ export class OSRICActor extends Actor {
   }
 
 
-  /**
-   * 
-   * Used for spells stored on server as world or in pack.
-   * 
-   * @param {*} list 
-   * @param {*} id 
-   * @returns 
-   */
-  async _getSpellById(list, id) {
-    console.log("actor.js _getSpellById", { list, id })
-    let spellMatch;
-    for (const spell of list) {
-      if (spell.id === id) {
-        spellMatch = spell;
-        break;
-      }
-    }
+  // /**
+  //  * 
+  //  * Used for spells stored on server as world or in pack.
+  //  * 
+  //  * @param {*} list 
+  //  * @param {*} id 
+  //  * @returns 
+  //  */
+  // async _getSpellById(list, id) {
+  //   console.log("actor.js _getSpellById", { list, id })
+  //   let spellMatch;
+  //   for (const spell of list) {
+  //     if (spell.id === id) {
+  //       spellMatch = spell;
+  //       break;
+  //     }
+  //   }
 
-    const spellItem = await spellMatch.pack.getDocument(spellMatch.id);
-    // console.log("actor.js _getSpellById", { spellMatch, spellItem })
-    return spellItem;
-  }
+  //   const spellItem = await spellMatch.pack.getDocument(spellMatch.id);
+  //   // console.log("actor.js _getSpellById", { spellMatch, spellItem })
+  //   return spellItem;
+  // }
 
 }
 

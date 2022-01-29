@@ -32,43 +32,52 @@ export default async function () {
 
         //await game.packs.get("world.spell.compendium").getIndex({fields: ['data']}) // value.data.*
         const allItemPacks = game.packs.filter(p => { return p.metadata.type === 'Item' });
-        let allSpellItems = [];
+        // console.log("library.js allItemPacks=>", { allItemPacks })
         game.osric.library.allItems = [];
         for (const pack of allItemPacks) {
             const items = await pack.getIndex({ fields: ['data'] });
+            // console.log("library.js items=>", { items })
             // insert the pack it's from
-            for (const entry of items) {
-                entry.pack = pack;
-                game.osric.library.allItems.push({ id: entry._id, pack: pack });
+            for (const item of items) {
+                // console.log("library.js entry=>", { item })
+                const libEntry = {
+                    name: item.name,
+                    img: item.img,
+                    type: item.type,
+                    id: item._id,
+                    _id: item._id,
+                    pack: pack,
+                    data: {
+                        level: parseInt(item.data?.level || 0),
+                        type: item.data?.type || '',
+                    }
+                }
+                game.osric.library.allItems.push(libEntry);
             }
-
-            game.osric.library.allItems = game.osric.library.allItems.concat(items);
-
-            const spells = items.filter(s => { return s.type === 'spell' });
-            if (spells) {
-                allSpellItems = allSpellItems.concat(spells);
-            }
+            await pack.getIndex();  // reindex and remove fields from above otherwise it messes up compendium display (images vanish)
         }
-        const compendiumSpells = allSpellItems;
-
+        const compendiumSpells = game.osric.library.allItems.filter(s => { return s.type === 'spell' });
         const worldSpells = game.items.filter(it => { return it.type === 'spell' });
 
         // create a list of spells
         const _spellCombine = (spellType) => {
-            const _createElement = (element) => { return { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase(), pack: element.pack } };
+            const _createPackElement = (element) => { return { img: element.img, id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase(), pack: element.pack } };
+            const _createWorldElement = (element) => { return { img: element.img, id: element.id, level: element.data.data.level, name: element.name, spellType: element.data.data.type.toLowerCase() } };
             let spellList = [];
+
             compendiumSpells.forEach(element => {
-                if (spellType && element.data.type.toLowerCase() === spellType) { // get divine or arcane
-                    spellList.push(_createElement(element));
+                if (spellType && element.data.type && element.data.type.toLowerCase() === spellType) { // get divine or arcane
+                    spellList.push(_createPackElement(element));
                 } else if (!spellType) { /// grab all spells
-                    spellList.push(_createElement(element));
+                    spellList.push(_createPackElement(element));
                 }
             });
+
             worldSpells.forEach(element => {
                 if (spellType && element.data.data.type.toLowerCase() === spellType) { // get divine or arcane
-                    spellList.push(_createElement(element));
+                    spellList.push(_createWorldElement(element));
                 } else if (!spellType) { /// grab all spells
-                    spellList.push(_createElement(element));
+                    spellList.push(_createWorldElement(element));
                 }
             });
             spellList.sort(utilitiesManager.sortByRecordName)

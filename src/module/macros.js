@@ -1,3 +1,4 @@
+import * as utilitiesManager from "./utilities.js";
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */
@@ -108,7 +109,7 @@ export async function rollItemMacro(rollParameters) {
             const memSlot = memSlots[stype][slevel][sindex];
             // console.log("macros.js rollItemMacro", { memSlots, memSlot })
             item = await actor.getEmbeddedDocument("Item", memSlot.id);
-            if (!item) item = await actor._getSpellById(game.osric.library.spells[stype].all, memSlot.id);
+            if (!item) item = await utilitiesManager.getItem(memSlot.id);// actor._getSpellById(game.osric.library.spells[stype].all, memSlot.id);
             macroData = {
                 index: sindex,
                 level: slevel,
