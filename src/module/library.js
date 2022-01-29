@@ -36,6 +36,7 @@ export default async function () {
         game.osric.library.allItems = [];
         for (const pack of allItemPacks) {
             const items = await pack.getIndex({ fields: ['data'] });
+            // const items = [];
             // console.log("library.js items=>", { items })
             // insert the pack it's from
             for (const item of items) {

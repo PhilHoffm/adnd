@@ -65,3 +65,7 @@ rungulp.bat
 # FoundryVTT Dev
 dist
 foundryconfig.json
+.vscode/
+
+.VSCodeCounter/
+.gitignore

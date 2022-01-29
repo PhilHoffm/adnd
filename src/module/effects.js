@@ -274,6 +274,6 @@ export async function undoEffect(targetToken, effectId) {
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {
-        ui.notifications.error(`Removed effect ${deleted[0].data.label} on ${targetToken.name}.`);
+        ui.notifications.info(`Removed effect ${deleted[0].data.label} on ${targetToken.name}.`);
     }
 }
