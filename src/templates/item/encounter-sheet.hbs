@@ -1,50 +1,89 @@
 <form class="{{cssClass}}" autocomplete="off">
-    
-    <div class="item-encounter">
 
-        <section>
-            {{log "encounter-sheet.hbs data" data}}
-            <div class="item-list">
+<header class="sheet-header item">
+    <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <div class="header-fields">
+        <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
+    </div>
+</header>
 
-                <div class="grouping-border">
-                    <ol>
-                        <div class="item-titles">
-                            <div class="flexrow item-header">
-                                <div class="npc-image"></div>
-                                <span>Contents</span>
-                                <div class="npc-controls">
-                                </div>
-                            </div>
-                        </div>
-                        {{#if data.npcList}}
-                            <div class="item flexrow item-header">
-                                <div class="short-field" style="font-size: 13px;">#</div>
-                                <div class="item-image"></div>
-                                <div class="item-name">Name</div>
-                            </div>
-                            {{#each data.npcList as |npc index|}}
-                                <li class="item flexrow" data-type="count" data-id="{{npc.id}}" data-index="{{index}}">
-                                    <div class="short-field"><input class="encounter-npc-count" type="number" value="{{npc.count}}" data-dtype="Number" /></div>
-                                    <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" />
-                                    </div>
-                                    <h4 class="flex-text-trunc">{{npc.name}}</h4>
-                                    <div class="item-controls">
-                                        <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
-                                        <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
-                                    </div>
-                                </li>
-                            {{/each}}
-                        {{else}}
-                            <div class="item flexrow item-header">
-                                <div class="item-name">EMPTY</div>
-                            </div>
-                        {{/if}}
-                    </ol>
-                </div>
+    <div class="item-header-titles flexrow">
+            <div class="item-xp">
+                <label class="resource-label">XP</label>
             </div>
-            {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
-        </section>
-
+    </div>
+    <div class="item-header-input flexrow">
+        <div class="item-xp">
+            <input type="text" name="data.xp" value="{{data.xp}}" />
+        </div>
     </div>
 
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tab-items flexrow">
+            <a class="item" data-tab="main">Main</a>
+            <a class="item" data-tab="description">Description</a>
+        </div>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+        {{!-- Main Tab --}}
+        <div class="tab main" data-group="primary" data-tab="main">
+            <div class="item-encounter">
+                <section>
+                    {{log "encounter-sheet.hbs data" data}}
+                    <div class="item-list">
+
+                        <div class="grouping-border">
+                            <ol>
+                                <div class="item-titles">
+                                    <div class="flexrow item-header">
+                                        <div class="npc-image"></div>
+                                        <span>Creatures</span>
+                                        <div class="npc-controls">
+                                        </div>
+                                    </div>
+                                </div>
+                                {{#if data.npcList}}
+                                    <div class="item flexrow item-header">
+                                        <div class="short-field" style="font-size: 13px;">#</div>
+                                        <div class="item-image"></div>
+                                        <div class="item-name">Name</div>
+                                        <div class="npc-xp">XP</div>
+                                        <div class="npc-controls"></div>
+                                    </div>
+                                    {{#each data.npcList as |npc index|}}
+                                        <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"{{/if}} data-id="{{npc.id}}" data-index="{{index}}">
+                                            <div class="short-field"><input class="encounter-npc-count" type="number" value="{{npc.count}}" data-dtype="Number" /></div>
+                                            <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" />
+                                            </div>
+                                            <h4 class="flex-text-trunc">{{npc.name}}</h4>
+                                            <div class="">{{npc.xp}}</div>
+                                            <div class="item-controls">
+                                                <a class="npc-control npc-refresh" title="Refresh NPC"><i class="fas fa-sync"></i></a>
+                                                <a class="npc-control npc-edit" title="Edit NPC"><i class="fas fa-edit"></i></a>
+                                                <a class="npc-control npc-delete" title="Delete NPC"><i class="fas fa-trash"></i></a>
+                                            </div>
+                                        </li>
+                                    {{/each}}
+                                {{else}}
+                                    <div class="item flexrow item-header">
+                                        <div class="item-name">EMPTY</div>
+                                    </div>
+                                {{/if}}
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            <div class="grouping-border">
+                {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
+            </div>
+        </div>
+
+    </section>
 </form>

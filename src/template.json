@@ -270,6 +270,7 @@
          "bundle",
          "container",
          "class",
+         "encounter",
          "kit",
          "potion",
          "race",
@@ -442,7 +443,8 @@
          ],
          "npcList" : [
             
-         ]
+         ],
+         "xp": 0
       },      
       "weapon":{
          "templates":[
@@ -643,8 +645,11 @@
       },
       "npclist": {
          "id": "",
+         "name": "",
          "img":"",
-         "count": ""
+         "count": "",
+         "pack": "",
+         "xp": 0
       }
    }
 }

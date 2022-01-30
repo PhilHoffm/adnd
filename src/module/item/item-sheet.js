@@ -12,14 +12,17 @@ import { OSRICItem } from "./item.js";
 export class OSRICItemSheet extends ItemSheet {
   constructor(...args) {
     super(...args);
-    if (this.object.type === "class") {
-      // set default tab to "main"
-      this._tabs[0].active = "main";
-      // dont save on change, do it on close only
-      this.options.submitOnChange = false;
-      // Expand the default size of the class sheet
-      // this.options.width = this.position.width = 600;
-      // this.options.height = this.position.height = 680;
+    switch (this.object.type) {
+      case "class":
+        this._tabs[0].active = "main";
+        // dont save on change, do it on close only
+        this.options.submitOnChange = false;
+        break;
+
+      case "encounter":
+      case "bundle":
+        this._tabs[0].active = "main";
+        break;
     }
   }
 
@@ -169,6 +172,46 @@ export class OSRICItemSheet extends ItemSheet {
       if (item) item.sheet.render(true);
     });
 
+    html.find('.npc-delete').click(event => {
+      const li = $(event.currentTarget).parents(".npc");
+      const index = li.data("index")
+      const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+      bundle.splice(index, 1);
+      this.object.update({ 'data.npcList': bundle });
+    });
+    // Update sub-items on items
+    html.find('.npc-edit').click(async (ev) => {
+      // console.log("item-sheet.js item-edit", "ev", ev);
+      const li = $(ev.currentTarget).parents(".npc");
+      const npcId = li.data("id");
+      const packName = li.data("pack");
+      let npc;
+      if (packName) {
+        const pack = await game.packs.get(packName);
+        npc = await pack.getDocument(npcId);
+      } else {
+        npc = game.actors.get(npcId);
+      }
+      if (npc) npc.sheet.render(true);
+    });
+    html.find('.npc-refresh').click(async (ev) => {
+      const li = $(ev.currentTarget).parents(".npc");
+      const npcId = li.data("id");
+      const index = li.data("index")
+      const packName = li.data("pack");
+      let npc;
+      if (packName) {
+        const pack = await game.packs.get(packName);
+        npc = await pack.getDocument(npcId);
+      } else {
+        npc = game.actors.get(npcId);
+      }
+      const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+      bundle[index].xp = (parseInt(npc.data.data.xp.value) * bundle[index].count);
+      bundle[index].name = npc.name;
+      bundle[index].img = npc.img;
+      this.object.update({ 'data.npcList': bundle });
+    });
     html.find('.action-controls').click(this._onManage_action.bind(this));
 
     // class-sheet
@@ -199,6 +242,7 @@ export class OSRICItemSheet extends ItemSheet {
     // html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
     html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
     html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
+    html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
   }
@@ -228,12 +272,12 @@ export class OSRICItemSheet extends ItemSheet {
     // Remove the type from the dataset since it's in the itemData.type prop.
     // delete itemData.data["type"];
 
-    console.log("item-sheet.js", "_onItemCreate", { event, type, data, name, itemData });
-    console.log("item-sheet.js", "_onItemCreate", "this", this, this.object);
+    console.log("item-sheet.js _onItemCreate", { event, type, data, name, itemData });
+    console.log("item-sheet.js _onItemCreate", "this", this, this.object);
 
     //Create item and add it to a list of "owned" item ids on this item.
     const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
-    console.log("item-sheet.js", "_onItemCreate", { created });
+    console.log("item-sheet.js _onItemCreate", { created });
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
 
     bundle.push({ id: created.id });
@@ -255,7 +299,6 @@ export class OSRICItemSheet extends ItemSheet {
     event.stopPropagation();
 
     console.log("item-sheet.js _onDrop event", event);
-
     console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
@@ -269,10 +312,45 @@ export class OSRICItemSheet extends ItemSheet {
       return false;
     }
 
-    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
-    bundle.push({ id: data.id, sourceuuid: this.object.uuid });
-    console.log("item-sheet.js _onDrop bundle", bundle);
-    this.object.update({ 'data.itemList': bundle });
+    console.log("item-sheet.js _onDrop", { data })
+
+    if (data.type === 'Item') {
+      const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+      bundle.push({ id: data.id, sourceuuid: this.object.uuid });
+      // console.log("item-sheet.js _onDrop bundle", bundle);
+      this.object.update({ 'data.itemList': bundle });
+
+    } else if (data.type === 'Actor' && this.object.type === 'encounter') {
+      console.log("item-sheet.js _onDrop Actor", { data })
+      const npcBundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+
+      let npc = duplicate(game.system.template.Item['npclist']);
+      if (npc.templates instanceof Array) {
+        npc.templates.forEach((t) => {
+          npc = mergeObject(npc, game.system.template.Item.templates[t]);
+        });
+      }
+      let npcRecord;
+      if (data.pack) {
+        npcRecord = await game.packs.get(data.pack).getDocument(data.id);
+      } else {
+        npcRecord = game.actors.get(data.id);
+      }
+
+      console.log("item-sheet.js _onDrop Actor", { npcRecord })
+      npc.name = npcRecord.name;
+      npc.id = data.id;
+      npc.img = npcRecord.img;
+      npc.count = 1;
+      npc.xp = npcRecord.data.data.xp.value;
+      npc.pack = data.pack;
+      npcBundle.push(npc);
+
+      this.object.update({ 'data.npcList': npcBundle });
+
+    } else {
+      console.log("item-sheet.js _onDrop", data.type)
+    }
 
     // let item = game.items.get(data.id);
     // // await this.object.addAction(item.data);
@@ -384,6 +462,15 @@ export class OSRICItemSheet extends ItemSheet {
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle[index][type] = value;
     this.object.update({ 'data.itemList': bundle });
+  }
+
+  _npcListAdjustment(event) {
+    const index = $(event.currentTarget).closest('li').data("index");
+    const type = $(event.currentTarget).closest('li').data("type")
+    const value = event.target.value;
+    const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+    bundle[index][type] = value;
+    this.object.update({ 'data.npcList': bundle });
   }
 
   /**
@@ -524,31 +611,6 @@ export class OSRICItemSheet extends ItemSheet {
 
     }
   }
-
-  // async dialogActionSheet(event) {
-  //   event.preventDefault();
-  //   const actionId = event.currentTarget.dataset.id;
-  //   // console.log("item-sheet.js", "dialogActionSheet", "actionId", actionId);
-
-  //   let dataUpdate = duplicate(this.item.data.data.actions);
-  //   console.log("item-sheet.js", "dialogActionSheet", "dataUpdate", dataUpdate);
-
-  //   // const action = getActionIn(this.item, actionId);
-  //   // console.log("item-sheet.js", "dialogActionSheet", "action", action);
-
-  //   // let configuration = await ActionSheet.create(this.item, action, actionId);
-  //   let configuration = await ActionSheet.create(this.item, dataUpdate[actionId], actionId);
-  //   console.log("item-sheet.js", "dialogActionSheet", "configuration", configuration);
-  //   if (configuration) {
-  //     // let updateList = []
-  //     for (const [key, value] of Object.entries(configuration)) {
-  //       setProperty(dataUpdate[actionId], key, value);
-  //       // this.item.update({ [`data.actions[${actionId}].${key}`]: value });
-  //     }
-  //     // now set all the changes just made on the item.
-  //     this.item.update({ "data.actions": dataUpdate });
-  //   }
-  // }
 
   async _onManage_action(event) {
     console.log("item-sheet.js _onManage_action", { event });
