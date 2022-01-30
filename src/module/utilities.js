@@ -441,8 +441,9 @@ export function sortByLevel(a, b) {
  */
 export async function getItem(itemId) {
     let item = getWorldItem(itemId);
+    // console.log("utilitiesManager.js getItem 1", { itemId, item });
     if (!item) item = await getPackItem(itemId);
-    // console.log("utilitiesManager.js getItem DONE!", { itemId, item });
+    // console.log("utilitiesManager.js getItem 2", { itemId, item });
     return item;
 }
 
@@ -454,7 +455,7 @@ export async function getItem(itemId) {
  * @returns 
  */
 export async function getItemByName(name) {
-    let item = getWorldItemByName(name);
+    let item = await getWorldItemByName(name);
     if (!item) item = await getPackItemByName(name);
     return item;
 }
@@ -479,6 +480,8 @@ export async function getPackItem(itemId) {
         return matchedItem;
     }
     const item = await _getPackItem(itemId);
+
+    // console.log("utilitiesManager.js getPackItem 1", { itemId, item });
     return item;
 }
 
@@ -489,8 +492,9 @@ export async function getPackItem(itemId) {
  * @param {*} itemId 
  * @returns 
  */
-export async function getWorldItem(itemId) {
+export function getWorldItem(itemId) {
     const item = game.items.get(itemId);
+    // console.log("utilitiesManager.js getWorldItem 1", { itemId, item });
     return item;
 }
 
@@ -524,7 +528,7 @@ export async function getPackItemByName(name) {
  * @returns 
  */
 export async function getWorldItemByName(name) {
-    const items = game.items.filter(a => { return a.name === name });
+    const items = await game.items.filter(a => { return a.name === name });
     const item = items[0] ? item[0] : undefined
     return item;
 }

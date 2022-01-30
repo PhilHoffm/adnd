@@ -70,7 +70,7 @@ export class OSRICItemSheet extends ItemSheet {
   /* -------------------------------------------- */
 
   /** @override */
-  getData() {
+  async getData() {
     const baseData = super.getData();
 
     const sheetData = {
@@ -93,7 +93,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     // action.buildActionGroups(this.document, sheetData.data.actionList = {});
 
-    this._prepareSubItems(sheetData);
+    await this._prepareSubItems(sheetData);
 
     return sheetData;
   }
@@ -109,9 +109,7 @@ export class OSRICItemSheet extends ItemSheet {
       for (let entry of data.data.itemList) {
         // const item = game.items.get(entry.id);
         const item = await utilitiesManager.getItem(entry.id);
-        if (!entry.level) {
-          entry.level = 0;
-        }
+        // console.log("item.js _prepareSubItems===> 1", { item });
         if (item) {
           if (!entry.type || entry.type !== item.type) {
             entry.type = item.type;
@@ -122,9 +120,17 @@ export class OSRICItemSheet extends ItemSheet {
           if (!entry.img || entry.img !== item.img) {
             entry.img = item.img;
           }
+          if (entry.type === 'class' && !entry.level) {
+            entry.level = 0;
+          }
+          if (entry.type === 'bundle' && entry.count == undefined) {
+            entry.count = 1;
+          }
         }
       };
     }
+
+    // console.log("item.js _prepareSubItems===> 2", { data });
 
     data.data.itemList.sort(utilitiesManager.sortByLevel);
   }
@@ -188,7 +194,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
-    html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
+    // html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
+    html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
+    html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
   }
@@ -359,6 +367,20 @@ export class OSRICItemSheet extends ItemSheet {
     const value = event.target.value;
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle[index].level = value;
+    this.object.update({ 'data.itemList': bundle });
+  }
+  /**
+   * 
+   * Change the count # for a bundle subitem
+   * 
+   * @param {*} event 
+   */
+  _subItemAdjustment(event) {
+    const index = $(event.currentTarget).closest('li').data("index");
+    const type = $(event.currentTarget).closest('li').data("type")
+    const value = event.target.value;
+    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    bundle[index][type] = value;
     this.object.update({ 'data.itemList': bundle });
   }
 
