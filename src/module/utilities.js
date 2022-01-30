@@ -1,6 +1,7 @@
 
 import * as effectManager from "./effects.js";
 import * as actionManager from "./apps/action.js";
+import * as initLibrary from "./library.js"
 
 
 /**
@@ -531,4 +532,11 @@ export async function getWorldItemByName(name) {
     const items = await game.items.filter(a => { return a.name === name });
     const item = items[0] ? item[0] : undefined
     return item;
+}
+
+/**
+ * Function to allow refresh of library data, used by modules
+ */
+export async function initializeLibrary() {
+    await initLibrary.default();
 }
