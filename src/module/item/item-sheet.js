@@ -162,9 +162,11 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.item-edit').click(async (ev) => {
       // console.log("item-sheet.js item-edit", "ev", ev);
       const li = $(ev.currentTarget).parents(".item");
+      const itemId = li.data("id");
+      // console.log("item-sheet.js item-edit ", { itemId });
       // const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
-      const item = await utilitiesManager.getItem(li.data("id"));
-      item.sheet.render(true);
+      const item = await utilitiesManager.getItem(itemId);
+      if (item) item.sheet.render(true);
     });
 
     html.find('.action-controls').click(this._onManage_action.bind(this));

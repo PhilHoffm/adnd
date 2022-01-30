@@ -435,6 +435,15 @@
             "cp":0
          }
       },      
+      "encounter":{
+         "templates":[
+            "itemDescription",
+            "itemDetails"
+         ],
+         "npcList" : [
+            
+         ]
+      },      
       "weapon":{
          "templates":[
             "itemDescription",
@@ -631,6 +640,11 @@
          },
          "magicpotency": 0,
          "properties":[]
+      },
+      "npclist": {
+         "id": "",
+         "img":"",
+         "count": ""
       }
    }
 }
