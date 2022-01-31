@@ -33,45 +33,43 @@
                 <section>
                     {{log "encounter-sheet.hbs data" data}}
                     <div class="item-list">
-
                         <div class="grouping-border">
-                            <ol>
-                                <div class="item-titles">
-                                    <div class="flexrow item-header">
-                                        <div class="npc-image"></div>
-                                        <span>Creatures</span>
-                                        <div class="npc-controls">
-                                        </div>
+                            <div class="item-titles">
+                                <div class="flexrow item-header">
+                                    <div class="npc-image"></div>
+                                    <span>Creatures</span>
+                                    <div class="npc-controls">
                                     </div>
                                 </div>
-                                {{#if data.npcList}}
-                                    <div class="item flexrow item-header">
+                            </div>
+                            {{#if data.npcList}}
+                                <div class="item-titles">
+                                    <div class="item npc flexrow">
                                         <div class="short-field" style="font-size: 13px;">#</div>
                                         <div class="item-image"></div>
-                                        <div class="item-name">Name</div>
+                                        <div class="item-name ">Name</div>
                                         <div class="npc-xp">XP</div>
-                                        <div class="npc-controls"></div>
+                                        <div class="item-controls"></div>
                                     </div>
-                                    {{#each data.npcList as |npc index|}}
-                                        <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"{{/if}} data-id="{{npc.id}}" data-index="{{index}}">
-                                            <div class="short-field"><input class="encounter-npc-count" type="number" value="{{npc.count}}" data-dtype="Number" /></div>
-                                            <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" />
-                                            </div>
-                                            <h4 class="flex-text-trunc">{{npc.name}}</h4>
-                                            <div class="">{{npc.xp}}</div>
-                                            <div class="item-controls">
-                                                <a class="npc-control npc-refresh" title="Refresh NPC"><i class="fas fa-sync"></i></a>
-                                                <a class="npc-control npc-edit" title="Edit NPC"><i class="fas fa-edit"></i></a>
-                                                <a class="npc-control npc-delete" title="Delete NPC"><i class="fas fa-trash"></i></a>
-                                            </div>
-                                        </li>
-                                    {{/each}}
-                                {{else}}
-                                    <div class="item flexrow item-header">
-                                        <div class="item-name">EMPTY</div>
-                                    </div>
-                                {{/if}}
-                            </ol>
+                                </div>
+                                {{#each data.npcList as |npc index|}}
+                                    <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"{{/if}} data-id="{{npc.id}}" data-index="{{index}}">
+                                        <div class="short-field"><input class="encounter-npc-count" type="number" value="{{npc.count}}" data-dtype="Number" /></div>
+                                        <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" /></div>
+                                        <div class="item-name flex-text-trunc">{{npc.name}}</div>
+                                        <div class="npc-xp">{{#if npc.xp}}{{npc.xp}}{{else}}0{{/if}}</div>
+                                        <div class="item-controls">
+                                            <a class="npc-control npc-refresh" title="Refresh NPC"><i class="fas fa-sync"></i></a>
+                                            <a class="npc-control npc-edit" title="Edit NPC"><i class="fas fa-edit"></i></a>
+                                            <a class="npc-control npc-delete" title="Delete NPC"><i class="fas fa-trash"></i></a>
+                                        </div>
+                                    </li>
+                                {{/each}}
+                            {{else}}
+                                <div class="item flexrow item-header">
+                                    <div class="item-name">EMPTY</div>
+                                </div>
+                            {{/if}}
                         </div>
                     </div>
                 </section>

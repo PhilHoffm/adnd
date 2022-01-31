@@ -301,7 +301,7 @@ export class OSRICActorSheet extends ActorSheet {
   // }
 
   _onItemSummary(event) {
-    // this is not implemented yet.
+    // TODO this is not implemented yet.
 
     // event.preventDefault();
     // let li = $(event.currentTarget).parents(".item");
