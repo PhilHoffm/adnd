@@ -392,16 +392,16 @@ export async function postNPCTokenCreate(token) {
 
     console.log("_postNPCTokenCreate:createToken:token.actor.update");
     try {
-        token.actor.update(updates)
-            .then(function () {
-                try {
-                    token.update({ "name": newName });
-                } catch (err) {
-                    console.log("Error in _postNPCTokenCreate: token.update:", err)
-                }
-            })
+        await token.actor.update(updates)
     } catch (err) {
         console.log("Error in _postNPCTokenCreate: token.actor.update:", err)
+    }
+    if (npcNumberedNames) {
+        try {
+            await token.update({ "name": newName });
+        } catch (err) {
+            console.log("Error in _postNPCTokenCreate: token.update:", err)
+        }
     }
     console.log("_postNPCTokenCreate:createToken:END 1");
 }
@@ -550,4 +550,38 @@ export async function getWorldItemByName(name) {
  */
 export async function initializeLibrary() {
     await initLibrary.default();
+}
+
+/**
+ * 
+ * Get folder record or create one to match name/type.
+ * 
+ * @param {String} folderName "Dropped NPCs"
+ * @param {String} type "Actor" or "Item" .etc
+ * @param {String} sort "a" for auto, "m" for manual
+ * @param {Number} sortNumber "0"
+ * @returns Folder
+ */
+export async function getFolder(folderName, type, sort = 'a', sortNumber = 0) {
+    let folder;
+    // const folderList = game.folders.filter(a => { a.name === folderName && a.type == type });
+    const foundFolder = game.folders.getName(folderName);
+    // console.log("utilitiesManager.js getFolder 1", { foundFolder })
+    if (foundFolder) {
+        // console.log("utilitiesManager.js getFolder 2", { foundFolder })
+        folder = foundFolder;
+    } else {
+        let folderData = {
+            name: folderName,
+            type: type,
+            sorting: "a",
+            sort: 0,
+        };
+        const rootFolder = await Folder.implementation.create(folderData);
+        // console.log("utilitiesManager.js getFolder 3", { rootFolder })
+        folder = rootFolder;
+    }
+
+    // console.log("utilitiesManager.js getFolder", { folder })
+    return folder;
 }

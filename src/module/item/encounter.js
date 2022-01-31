@@ -1,4 +1,9 @@
-
+import * as effectManager from "../effects.js";
+import * as chatManager from "../chat.js";
+import * as utilitiesManager from "../utilities.js";
+import * as macrosManager from "../macros.js";
+import * as actionManager from "../apps/action.js";
+import * as initLibrary from "../library.js"
 
 /**
  * 
@@ -23,10 +28,17 @@ export async function encounterDrop(item, dropData) {
                 actor = await game.actors.get(npcr.id);
             }
             if (actor) {
+
                 if (actor.compendium) {
                     const actorData = game.actors.fromCompendium(actor);
                     actor = await Actor.implementation.create(actorData);
+
+                    // place this actor into a dump folder
+                    const dumpfolder = await utilitiesManager.getFolder("Encounter Drops", "Actor");
+                    await actor.update({ 'folder': dumpfolder.id })
+                    console.log("encounter.js encounterDrop actor", actor, duplicate(actor));
                 }
+
                 console.log("encounter.js encounterDrop resolve", { actor, npcr });
 
                 await new Promise(async (resolve, reject) => {
