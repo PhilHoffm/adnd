@@ -389,21 +389,20 @@ export async function postNPCTokenCreate(token) {
         "data.attributes.hp.min": 0,
         "name": newName
     };
+
     console.log("_postNPCTokenCreate:createToken:token.actor.update");
     try {
-        await token.actor.update(updates);
+        token.actor.update(updates)
+            .then(function () {
+                try {
+                    token.update({ "name": newName });
+                } catch (err) {
+                    console.log("Error in _postNPCTokenCreate: token.update:", err)
+                }
+            })
     } catch (err) {
         console.log("Error in _postNPCTokenCreate: token.actor.update:", err)
     }
-    console.log("_postNPCTokenCreate:createToken:token.update");
-    try {
-        await token.update({ "name": newName });
-    } catch (err) {
-        console.log("Error in _postNPCTokenCreate: token.update:", err)
-    }
-
-
-
     console.log("_postNPCTokenCreate:createToken:END 1");
 }
 

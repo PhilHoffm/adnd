@@ -97,9 +97,10 @@ export default function () {
     });
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        // console.log("Hooks:preCreateToken", { token, tokenData, options });
+        console.log("Hooks:preCreateToken", { token, tokenData, options });
 
-        // console.log("Hooks:preCreateToken END");
+
+        console.log("Hooks:preCreateToken END");
     });
     /**
      * Hook to run when a token is created
