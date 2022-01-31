@@ -391,11 +391,15 @@ export async function postNPCTokenCreate(token) {
     };
 
     console.log("_postNPCTokenCreate:createToken:token.actor.update");
+    // if (token.hud.bars) {
     try {
-        await token.actor.update(updates)
+        await token.actor.update(updates);
     } catch (err) {
         console.log("Error in _postNPCTokenCreate: token.actor.update:", err)
     }
+    // } else {
+    //     console.log("Error in _postNPCTokenCreate: NO hud.bars");
+    // }
     if (npcNumberedNames) {
         try {
             await token.update({ "name": newName });

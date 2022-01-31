@@ -3,10 +3,11 @@ import { OSRIC } from './config.js';
 import { registerSystemSettings } from "./settings.js";
 import { preloadHandlebarsTemplates } from "./preloadTemplates.js";
 
-// Actor entries
+// Overrides
 import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
+import { OSRICToken } from "./token/token.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -137,6 +138,7 @@ Hooks.once('init', async function () {
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
+  CONFIG.Token.objectClass = OSRICToken;
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;

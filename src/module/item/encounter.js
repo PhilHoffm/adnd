@@ -21,22 +21,22 @@ export async function encounterDrop(item, dropData) {
         let toggle = false;
         for await (const npcr of item.data.data.npcList) {
             console.log("encounter.js encounterDrop", { npcr });
-            let actor;
-            if (npcr.pack) {
+            let actor = await game.actors.get(npcr.id)
+            console.log("encounter.js encounterDrop actor world", { actor });
+            if (!actor && npcr.pack) {
                 actor = await game.packs.get(npcr.pack).getDocument(npcr.id);
-            } else {
-                actor = await game.actors.get(npcr.id);
             }
             if (actor) {
 
                 if (actor.compendium) {
                     const actorData = game.actors.fromCompendium(actor);
-                    actor = await Actor.implementation.create(actorData);
+                    // console.log("encounter.js encounterDrop actorData", { actorData });
+                    // create local actor, use same id so we can use it instead if we drop this again
+                    actor = await Actor.implementation.create({ ...actorData, id: npcr.id, _id: npcr.id }, { keepId: true });
 
                     // place this actor into a dump folder
                     const dumpfolder = await utilitiesManager.getFolder("Encounter Drops", "Actor");
-                    await actor.update({ 'folder': dumpfolder.id })
-                    console.log("encounter.js encounterDrop actor", actor, duplicate(actor));
+                    actor.update({ 'folder': dumpfolder.id })
                 }
 
                 console.log("encounter.js encounterDrop resolve", { actor, npcr });
