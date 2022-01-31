@@ -91,6 +91,14 @@ class OSRICActiveEffect extends ActiveEffect {
   }
 }
 
+class OSRICTokenLayer extends TokenLayer {
+
+  async _onDropActorData(event, data) {
+    console.log("osric.js _onDropActorData", { event, data });
+    super._onDropActorData(event, data);
+  }
+
+}
 Hooks.once('init', async function () {
 
   console.log("osric | Initializing OSRIC System");
@@ -139,6 +147,7 @@ Hooks.once('init', async function () {
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.objectClass = OSRICToken;
+  // CONFIG.TokenLayer. = OSRICTokenLayer;
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
@@ -163,6 +172,13 @@ Hooks.once('init', async function () {
   initHandlebars.default();
 
   await preloadHandlebarsTemplates();
+
+  // individually override a function
+  // TokenLayer.prototype._onDropActorData = (event, data) => {
+  //   console.log("osric.js _onDropActorData", { event, data });
+  //   // super._onDropActorData(event, data);
+  // }
+
 });
 
 initHooks.default();

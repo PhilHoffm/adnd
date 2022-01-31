@@ -12,12 +12,17 @@ export class OSRICToken extends Token {
     _onCreate(tokenData, options) {
         console.log("token.js _onCreate this", this)
         console.log("token.js _onCreate", { tokenData, options })
-        super._onCreate(tokenData, options);
+        new Promise((resolve, reject) => {
+            super._onCreate(tokenData, options)
+            console.log("token.js _onCreate bars", this.hud.bars)
+            resolve();
+        }).then(() => {
+            if (this.actor.type === 'npc') {
+                utilitiesManager.postNPCTokenCreate(this);
+            }
+        });
 
 
-        if (this.actor.type === 'npc') {
-            utilitiesManager.postNPCTokenCreate(this);
-        }
 
         //     // Initialize Tokens on the Sight Layer if the Token could be a vision source or emits light
         //     const refreshVision = this.data.vision && this.observer;
