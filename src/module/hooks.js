@@ -10,6 +10,7 @@ import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as combatManager from "./combat.js";
 import * as initLibrary from "./library.js"
+import * as encounterManager from "./item/encounter.js";
 
 export default function () {
     /**
@@ -253,4 +254,30 @@ export default function () {
     Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
         console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
     });
+
+    /**
+     * When something dropped on canvas
+     */
+    Hooks.on("dropCanvasData", async function (canvas, object) {
+        console.log("Hooks:dropCanvasData", { canvas, object });
+
+        switch (object.type) {
+
+            case 'Item':
+                const item = game.items.get(object.id);
+                console.log("Hooks:dropCanvasData", { item });
+                if (item) {
+                    switch (item.type) {
+                        case 'encounter':
+                            encounterManager.encounterDrop(item, object);
+                            break;
+                    }
+                }
+                break;
+
+        }
+
+    });
+
+
 }

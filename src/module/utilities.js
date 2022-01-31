@@ -357,7 +357,7 @@ export async function postNPCTokenCreate(token) {
     if (npcNumberedNames) {
         // set NPC name # with random value so they can be called out
         const MaxRandom = 25;
-        const npcTokens = token.collection.filter(function (mapObject) { return mapObject.actor.type === 'npc' });
+        const npcTokens = token.collection.filter(function (mapObject) { return mapObject?.actor?.type === 'npc' });
         let randomRange = MaxRandom + npcTokens.length;
         let loops = 0;
 
@@ -389,8 +389,20 @@ export async function postNPCTokenCreate(token) {
         "data.attributes.hp.min": 0,
         "name": newName
     };
-    token.actor.update(updates);
-    token.update({ "name": newName });
+    console.log("_postNPCTokenCreate:createToken:token.actor.update");
+    try {
+        await token.actor.update(updates);
+    } catch (err) {
+        console.log("Error in _postNPCTokenCreate: token.actor.update:", err)
+    }
+    console.log("_postNPCTokenCreate:createToken:token.update");
+    try {
+        await token.update({ "name": newName });
+    } catch (err) {
+        console.log("Error in _postNPCTokenCreate: token.update:", err)
+    }
+
+
 
     console.log("_postNPCTokenCreate:createToken:END 1");
 }
