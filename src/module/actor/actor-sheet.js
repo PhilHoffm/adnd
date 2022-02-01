@@ -168,6 +168,8 @@ export class OSRICActorSheet extends ActorSheet {
   _prepareMemorizationSlotData(data) {
     console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
 
+    //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
+
     data.data.memorizations = {};
     let hasSpellSlots = false;
     for (const spellType in data.actor.data.data.spellInfo.slots) {
@@ -1235,7 +1237,7 @@ export class OSRICActorSheet extends ActorSheet {
       this._reconfigureAbilities(background, level);
     }
 
-    for (const race of this.actor.data.race) {
+    for (const race of this.actor.data.races) {
       this._reconfigureAbilities(race, level);
     }
   }

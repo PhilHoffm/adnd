@@ -370,7 +370,7 @@ export async function postNPCTokenCreate(token) {
                 newName = sName;
             }
             if (loops > 100) {
-                newName = `${token.name} #XXX`;
+                newName = `${token.name} #xXxXxX`;
             }
         } while (newName == "");
     } else {

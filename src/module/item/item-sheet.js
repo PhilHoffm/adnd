@@ -292,9 +292,6 @@ export class OSRICItemSheet extends ItemSheet {
   }
 
 
-
-  //TODO drop item on item to manage containers/spells/memorization/powers/actions in items?
-
   /**
    * Capture ondrop event
    * 

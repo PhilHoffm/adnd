@@ -112,7 +112,6 @@ export class OSRICActor extends Actor {
 
       // this._prepareClassLevels(actorData);
     } else {
-      // TODO NPC specific prepare...
       this._prepareCharacterItems(actorData);
     }
 
