@@ -12,17 +12,31 @@
         </div>
     </header>
 
+
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tab-items flexrow">
+            <a class="item" data-tab="main">Main</a>
+            <a class="item" data-tab="abilities">Abilities</a>
+        </div>
+    </nav>
+
     {{!-- Sheet Body --}}
     <section class="sheet-body">
 
-        {{!-- Description --}}
-        <div class="race-description">
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        <div class="tab" data-group="primary" data-tab="main">
+            {{!-- Description --}}
+            <div class="race-description">
+                {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+            </div>
         </div>
 
-        {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="abilityList"> --}}
-        {{> "systems/osric/templates/parts/item/class-subitem-block.hbs"}}
-        {{!-- </div> --}}
+
+        {{!-- abilities tab --}}
+        <div class="tab" data-group="primary" data-tab="abilities">
+            <div class="abilities-block">
+                {{> "systems/osric/templates/parts/item/subitem-ability-block.hbs"}}
+            </div>        
+        </div>        
 
     </section>
 </form>

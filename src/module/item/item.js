@@ -41,6 +41,11 @@ export class OSRICItem extends Item {
     await super._preCreate(data, options, user);
   }
 
+  // _onCreate(data, options, userId) {
+  //   console.log("item.js _onCreate", { data, options, userId });
+  //   const item = super._onCreate(data, options, userId);
+  //   console.log("item.js _onCreate", { item });
+  // }
 
   chatTemplate = {
     // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
@@ -286,6 +291,44 @@ export class OSRICItem extends Item {
 
     }
   }
+
+  /**
+   * 
+   * Some after create things to adjust for specific items.
+   * 
+   */
+  postCreateItem() {
+    if (this.isOwned) {
+      let updates = {};
+      // set quantity to 1 if it's set to 0
+      // console.log("item.js postCreateItem", this);
+      if (!this.data.data.quantity) {
+        updates['data.quantity'] = 1;
+      }
+      // look for inventory items, set default equip state
+      if (!game.osric.config.nonInventoryTypes.includes(this.data.type)) {
+        switch (this.data.type) {
+          case 'armor':
+          case 'weapon':
+            updates['data.location.state'] = game.osric.library.const.location.EQUIPPED;
+            break;
+          default:
+            updates['data.location.state'] = game.osric.library.const.location.CARRIED;
+            break;
+        }
+      }
+
+      if (['background', 'race'].includes(this.data.type)) {
+        this.actor.sheet._reconfigureAbilities(this, this.actor.sheet.getMaxLevel());
+      }
+
+
+      console.log(`${this.actor.name} added ${this.name} to inventory.`);
+      console.log("item.js postCreateItem ", { updates });
+      this.update(updates);
+    }
+  }
+
 }
 
 

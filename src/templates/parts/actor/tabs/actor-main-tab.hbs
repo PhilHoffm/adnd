@@ -9,7 +9,7 @@
     <ol class="character-sheet-main-tab">
         <div class="flexrow">
             <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
-            <div class="resource-label">{{ localize "OSRIC.kit" }}</div>
+            <div class="resource-label">{{ localize "OSRIC.background" }}</div>
         </div>
         <div class="flexrow">
             <div class="lable-class">
@@ -20,7 +20,11 @@
                 {{/if}}
             </div>
             <div>
-                <input name="data.details.kit" type="text" value="{{data.details.kit}}" />
+                {{#if data.backgroundname}}
+                    {{~data.backgroundname~}}
+                {{else}}
+                    <h3 class="background-name">No Background Selected</h3>
+                {{/if}}
             </div>
         </div>
         <div class="flexrow">

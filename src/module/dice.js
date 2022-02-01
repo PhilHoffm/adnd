@@ -1331,7 +1331,7 @@ export async function rollSkillCheck(actor, skillItem) {
     /// apply modifiers, set label, run roll
     let mod = 0;
     // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
-    ['class', 'kit', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
+    ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
 
         console.log("dice.js rollSkillCheck", { modType });
         console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);

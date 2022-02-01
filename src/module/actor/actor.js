@@ -507,7 +507,7 @@ export class OSRICActor extends Actor {
 
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
 
-    data.kits = data.items.filter(function (item) { return item.type === 'kit' });
+    data.backgrounds = data.items.filter(function (item) { return item.type === 'background' });
 
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
 
@@ -520,16 +520,12 @@ export class OSRICActor extends Actor {
     data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
-    data.race = data.items.filter(function (item) { return item.type === 'race' });
-    // console.log("actor.js", "_prepareCharacterItems", "data.race -->", data.race);
-    // console.log("actor.js", "_prepareCharacterItems", "data -->", data);
-    // console.log("actor.js", "_prepareCharacterItems", "data.race.length -->", data.race.length);
-    if (data.race.length) {
-      data.data.details.race = data.race[0];
-    }
+    data.races = data.items.filter(function (item) { return item.type === 'race' });
+    data.data.details.race = data.races[0];
 
     data.inventory = data.items.filter(function (item) {
-      return item.type !== 'kit' &&
+      return item.type !== 'background' &&
+        item.type !== 'race' &&
         item.type !== 'skill' &&
         item.type !== 'ability' &&
         item.type !== 'class'

@@ -145,8 +145,13 @@ export class OSRICActorSheet extends ActorSheet {
         }
 
       }
+      let backgroundname;
+      for (const background of sheetData.actor.data.backgrounds) {
+        backgroundname = backgroundname ? `${backgroundname}/${background.name}` : `${background.name}`
+      }
 
       sheetData.data.classname = `${className} ${levelName}`;
+      sheetData.data.backgroundname = `${backgroundname}`;
     }
   }
 
@@ -991,6 +996,7 @@ export class OSRICActorSheet extends ActorSheet {
   async _updateFromClasses(level, levelIndex, sourceClass, dataBundle) {
 
     this._reconfigureAbilities(sourceClass, level);
+    this._reconfigureRacialsAndBackground(sourceClass, level);
     this._reconfigureSaves(dataBundle, levelIndex);
     // this needs to be updated before spells are reconfigured.
     await this.actor.update({ "data": dataBundle });
@@ -1188,13 +1194,13 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @returns 
    */
-  async _reconfigureAbilities(sourceClass, level) {
+  async _reconfigureAbilities(source, level) {
     const actor = this.actor;
-    console.log("actor-shee.js _reconfigureAbilities", { sourceClass, level })
+    console.log("actor-sheet.js _reconfigureAbilities", { source, level })
     const addAbilities = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
-    for (const subItem of sourceClass.data.data.itemList) {
+    for (const subItem of source.data.data.itemList) {
       const abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
       // we have ability and yet we're to low for it now
       if (abilityItem && subItem.level > level) {
@@ -1210,11 +1216,28 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-shee.js _reconfigureAbilities", { addAbilities, removeAbilityIds })
+    console.log("actor-sheet.js _reconfigureAbilities", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
     // remove any abilities we dont have
     if (removeAbilityIds.length) this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
+  }
+
+  /**
+   * 
+   * Update abilities/skills for race and background items
+   * 
+   * @param {*} level 
+   */
+  _reconfigureRacialsAndBackground(level) {
+
+    for (const background of this.actor.data.backgrounds) {
+      this._reconfigureAbilities(background, level);
+    }
+
+    for (const race of this.actor.data.race) {
+      this._reconfigureAbilities(race, level);
+    }
   }
 
   /**

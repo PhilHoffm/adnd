@@ -7,7 +7,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/character-nav-alt.hbs",
         "systems/osric/templates/parts/actor/character-nav-items.hbs",
         "systems/osric/templates/parts/actor/character-general-block.hbs",
-        "systems/osric/templates/parts/actor/tabs/main-tab.hbs",
+        "systems/osric/templates/parts/actor/tabs/actor-main-tab.hbs",
         "systems/osric/templates/parts/actor/tabs/actions-tab.hbs",
         "systems/osric/templates/parts/actor/character-notes.hbs",
         "systems/osric/templates/parts/actor/description.hbs",
@@ -38,7 +38,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/item/item-nav.hbs",
         "systems/osric/templates/parts/item/actions-block-list.hbs",
         "systems/osric/templates/parts/item-attributes-block.hbs",
-        "systems/osric/templates/parts/item/class-subitem-block.hbs",
+        "systems/osric/templates/parts/item/subitem-ability-block.hbs",
 
         // Actions
         "systems/osric/templates/parts/apps/action-properties-block.hbs",

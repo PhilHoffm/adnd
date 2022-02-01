@@ -279,23 +279,29 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     actionBundle.push(action);
 
     const _actionDamage = (dmg, dmgType = 'slashing') => {
+        let actionDamage;
+        console.log("createActionFromDamage", { object, dmg, actionBundle });
         // console.log("createActionFromDamage:dmg", dmg);
-        let actionDamage = createActionEntry(object, actionBundle.length);
-        let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
-        if (diceString) {
-            diceString = diceManager.diceFixer(diceString[0]);
-        } else {
-            diceString = dmg;
-        }
+        if (dmg) {
+            actionDamage = createActionEntry(object, actionBundle.length);
+            let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
+            if (diceString) {
+                diceString = diceManager.diceFixer(diceString[0]);
+            } else {
+                diceString = dmg;
+            }
 
-        actionDamage.name = actionName;
-        actionDamage.damagetype = dmgType;
-        actionDamage.type = 'damage';
-        actionDamage.ability = 'none';
-        actionDamage.formula = diceString;
-        actionDamage.abilityCheck.type = 'none';
-        actionDamage.saveCheck.type = 'none'
-        actionDamage.img = OSRIC.icons.general.combat[action.type];
+            actionDamage.name = actionName;
+            actionDamage.damagetype = dmgType;
+            actionDamage.type = 'damage';
+            actionDamage.ability = 'none';
+            actionDamage.formula = diceString;
+            actionDamage.abilityCheck.type = 'none';
+            actionDamage.saveCheck.type = 'none'
+            actionDamage.img = OSRIC.icons.general.combat[action.type];
+        } else {
+            // console.log("createActionFromDamage", { object, dmg, actionBundle });
+        }
         return actionDamage;
     };
 

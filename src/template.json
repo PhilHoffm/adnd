@@ -267,11 +267,11 @@
          "item",
          "ability",
          "armor",
+         "background",
          "bundle",
          "container",
          "class",
          "encounter",
-         "kit",
          "potion",
          "race",
          "spell",
@@ -508,14 +508,17 @@
          "spellId":"",
          "cast":false
       },
-      "kit":{
+      "background":{
          "templates":[
             "itemDescription"
          ],
          "proficiencies":{
             "weapon":0,
             "skill":0
-         }
+         },
+         "abilityList": [
+
+         ]
       },
       "potion":{
          "templates":[
@@ -543,7 +546,7 @@
             "modifiers":{
                "formula":"",
                "class":0,
-               "kit":0,
+               "background":0,
                "ability":0,
                "armor":0,
                "item":0,
@@ -572,6 +575,9 @@
       "race":{
          "templates":[
             "itemDescription"
+         ],
+         "abilityList": [
+
          ]
       },
       "saveCheck":{
