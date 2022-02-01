@@ -51,7 +51,7 @@
         {{log "proficiency-sheet, value" value}} 
         {{log "proficiency-sheet, index" index}} 
 
-                    <li class="flexrow data-index={{index}}">
+                    <li class="flexrow" data-index="{{index}}">
                         <select name="data.appliedto.{{index}}.id">
                             {{#select value.id}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
@@ -64,7 +64,7 @@
                             {{/select}}
                         </select>
                         <div class="class-rank-remove short-field">
-                            <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            <a class="proficiency-controls remove-appliedto" title="{{ localize "OSRIC.class.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                         </div>
                     </li>
                     {{/each}}           

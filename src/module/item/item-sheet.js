@@ -554,6 +554,8 @@ export class OSRICItemSheet extends ItemSheet {
     const actionToPerform = dataset.action;
     const index = li?.dataset?.index;
 
+    console.log("action-sheet.js onManage_SkillGroups item", { event, index, actionToPerform, li, element });
+
     switch (actionToPerform) {
       case "create":
         let appliedBundle = foundry.utils.deepClone(getProperty(item, "data.data.appliedto") || []);
