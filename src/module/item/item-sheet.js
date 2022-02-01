@@ -21,6 +21,7 @@ export class OSRICItemSheet extends ItemSheet {
 
       case "encounter":
       case "bundle":
+      case "proficiency":
         this._tabs[0].active = "main";
         break;
     }
@@ -84,6 +85,7 @@ export class OSRICItemSheet extends ItemSheet {
       data: baseData.item.data.data,
       config: CONFIG.OSRIC,
       const: CONST,
+      actor: this.item.actor,
     };
 
     sheetData.config = CONFIG.OSRIC;
@@ -135,7 +137,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     // console.log("item.js _prepareSubItems===> 2", { data });
 
-    data.data.itemList.sort(utilitiesManager.sortByLevel);
+    data.data.itemList?.sort(utilitiesManager.sortByLevel);
   }
 
   /* -------------------------------------------- */
@@ -217,6 +219,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     // class-sheet
     html.find(".rank-controls").click(this.onManage_ClassRanks.bind(this));
+
+    //proficiency sheet
+    html.find(".proficiency-controls").click(this.onManage_Proficiency.bind(this));
 
     // skill-sheet
     html.find(".skill-groups-controls").click(this.onManage_SkillGroups.bind(this));
@@ -543,6 +548,34 @@ export class OSRICItemSheet extends ItemSheet {
     }
   }
 
+  async onManage_Proficiency(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const item = this.object;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const actionToPerform = dataset.action;
+    const index = li?.dataset?.index;
+
+    switch (actionToPerform) {
+      case "create":
+        let appliedBundle = foundry.utils.deepClone(getProperty(item, "data.data.appliedto") || []);
+        appliedBundle = Object.values(appliedBundle);
+        appliedBundle.push({ id: '' })
+        await item.update({ "data.appliedto": appliedBundle });
+        break;
+
+      case "remove":
+        if (index) {
+          let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.appliedto") || []);
+          deleteBundle = Object.values(deleteBundle);
+          deleteBundle.splice(index, 1);
+          await item.update({ "data.appliedto": deleteBundle });
+        }
+        break
+
+    }
+  }
   /**
    * manage create/remove of class ranks
    * 

@@ -1,0 +1,85 @@
+<form class="{{cssClass}}" autocomplete="off">
+
+    {{log "proficiency-sheet, actor---->" actor}} 
+    {{log "proficiency-sheet, item---->" item}} 
+    {{log "proficiency-sheet, data---->" data}} 
+    {{log "proficiency-sheet, this---->" this}} 
+
+    <header class="sheet-header">
+        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+        <div class="header-fields">
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
+        </div>
+    </header>
+
+
+    <nav class="sheet-tabs" data-group="primary">
+        <div class="tab-items flexrow">
+            <a class="item" data-tab="main">Main</a>
+            <a class="item" data-tab="description">Description</a>
+        </div>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+        <div class="tab" data-group="primary" data-tab="main">
+            <div class="grouping-border">
+                <div class="item-titles">
+                    <div class="item-header">
+                        <div class="flexrow">
+                            <div class="">Hit</div>
+                            <div class="">Damage</div>
+                            <div class="">Speed</div>
+                            <div class="">Attacks</div>
+                        </div>
+                    </div>
+                    <div class="flexrow">
+                        <div class=""> <input type="text" name="data.hit" value="{{data.hit}}"/> </div>
+                        <div class=""> <input type="text" name="data.damage" value="{{data.damage}}" /> </div>
+                        <div class=""> <input type="number" name="data.speed" value="{{data.speed}}" data-dtype="Number" /> </div>
+                        <div class=""> <input type="text" name="data.attacks" value="{{data.attacks}}"/> </div>
+                    </div>
+                </div>
+                <div class="item-titles">
+                    <div class="item-header">
+                        <div class="flexrow">
+                            <div class="">Applied To
+                                <a class="proficiency-controls create-proficiency" title="{{ localize "OSRIC.class.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+                        </div>
+                    </div>
+                    {{#each data.appliedto as |value index|}}
+        {{log "proficiency-sheet, value" value}} 
+        {{log "proficiency-sheet, index" index}} 
+
+                    <li class="flexrow data-index={{index}}">
+                        <select name="data.appliedto.{{index}}.id">
+                            {{#select value.id}}
+                                <option value="">{{localize "OSRIC.none"}}</option>
+                                {{log "proficiency-sheet, ../actor.data.weapons" ../actor.data.weapons}} 
+                                {{#each ../actor.data.weapons as |item idx|}}
+                                {{log "proficiency-sheet, item" item}} 
+                                {{log "proficiency-sheet, idx" idx}} 
+                                    <option value="{{item.id}}">{{item.name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+                        <div class="class-rank-remove short-field">
+                            <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        </div>
+                    </li>
+                    {{/each}}           
+                </div>
+            </div>
+        </div>
+
+
+        {{!-- Description tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{!-- Description --}}
+            <div class="proficiency-description">
+                {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+            </div>
+        </div>        
+
+    </section>
+</form>

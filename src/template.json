@@ -273,6 +273,7 @@
          "class",
          "encounter",
          "potion",
+         "proficiency",
          "race",
          "spell",
          "skill",
@@ -558,8 +559,7 @@
       "container":{
          "templates":[
             "itemDescription",
-            "itemDetails",
-            "itemSound"
+            "itemDetails"
          ],
          "capacity":{
             "value":0,
@@ -568,9 +568,18 @@
       },
       "ability":{
          "templates":[
-            "itemDescription",
-            "itemSound"
+            "itemDescription"
          ]
+      },
+      "proficiency": {
+         "templates":[
+            "itemDescription"
+         ],
+         "appliedto" :[],
+         "hit": "", 
+         "damage": "",
+         "speed": 0,
+         "attacks": ""
       },
       "race":{
          "templates":[

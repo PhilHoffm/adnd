@@ -276,7 +276,6 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
     let damageFlavor, damageFormulas, largeDamageFormulas;
-
     if (sourceItem && sourceItem.type === 'weapon') {
         bByWeapon = true;
         const bHasTarget = (target !== undefined);
@@ -298,6 +297,17 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
         let bonusFormula = [];
+        let profDamage = 0;
+        // get the modifiers for hit from proficiencies
+        for (const profItem of sourceActor.data.proficiencies) {
+            for (const weapon of Object.values(profItem.data.data.appliedto)) {
+                if (weapon.id === sourceItem.id) {
+                    const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
+                    profDamage += weaponDamageMod;
+                }
+            }
+        } // end profs check
+
         switch (sourceItem.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@data.abilities.str.dmg");
@@ -319,17 +329,18 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
 
         const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
         // Need to see if the bonusFormula exists and append if so
-        let formulaCalcs, largeFormulaCalcs;
-        if (bonusFormula.length) {
-            formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
-        } else {
-            formulaCalcs = formulaDamage;
-        }
-        if (bonusFormula.length) {
-            largeFormulaCalcs = largeFormulaDamage + " + " + bonusFormula.join(" + ")
-        } else {
-            largeFormulaCalcs = largeFormulaDamage;
-        }
+        // let formulaCalcs, largeFormulaCalcs;
+        // if (bonusFormula.length) {
+        const formulaTail = (profDamage ? `+${profDamage}` : '') + (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
+        let formulaCalcs = formulaDamage + formulaTail;
+        // } else {
+        //     formulaCalcs = formulaDamage + (profDamage ? `+${profDamage}` : '');
+        // }
+        //if (bonusFormula.length) {
+        let largeFormulaCalcs = largeFormulaDamage + formulaTail;
+        // } else {
+        //     largeFormulaCalcs = largeFormulaDamage + (profDamage ? `+${profDamage}` : '');
+        // }
 
         damageFormulas = [{
             formula: formulaCalcs,
@@ -510,11 +521,23 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     }
 
     let bonusFormula = [];
+    let profHit = 0;
     if (weaponItem) {
         // add in modifier to hit from identified magic items
         if (weaponItem.data.data.attributes.identified && weaponItem.data.data.attack.magicBonus) {
             bonusFormula.push(`${weaponItem.data.data.attack.magicBonus}`);
         }
+
+        // get the modifiers for hit from proficiencies
+        for (const profItem of sourceActor.data.proficiencies) {
+            for (const weapon of Object.values(profItem.data.data.appliedto)) {
+                if (weapon.id === weaponItem.id) {
+                    const weaponHitMod = utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
+                    profHit += weaponHitMod;
+                }
+            }
+        } // end profs check
+
         switch (weaponItem.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@data.abilities.str.hit");
@@ -574,7 +597,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     const _roll = async () => {
         // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
         console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
-        const lastFormula = sFormula + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
+        const lastFormula = sFormula + (profHit ? `+ ${profHit}` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data).roll({ async: true });
@@ -586,7 +609,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
-        roll.rawformula = lastFormula;
+        roll.rawformula = sFormula + (profHit ? `+ @proficiency` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         return roll;
     };
 
@@ -729,10 +752,9 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
  * @param {*} bDamage   Is the hp adjustment damage or healing
  */
 async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", weaponTarget = undefined, damageFormulas = {}, bDamage = true) {
+
     const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
-
     console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, weaponTarget, damageFormulas, bDamage });
-
 
     const _roll = async (localFormula) => {
         let roll;

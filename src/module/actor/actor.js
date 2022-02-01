@@ -499,6 +499,8 @@ export class OSRICActor extends Actor {
 
     data.potions = data.items.filter(function (item) { return item.type === 'potion' });
 
+    data.proficiencies = data.items.filter(function (item) { return item.type === 'proficiency' });
+
     data.skills = data.items.filter(function (item) { return (item.type === 'skill') });
 
     data.spells = data.items.filter(function (item) { return item.type === 'spell' });
@@ -508,6 +510,7 @@ export class OSRICActor extends Actor {
     data.containers = data.items.filter(function (item) { return item.type === 'container' });
 
     data.backgrounds = data.items.filter(function (item) { return item.type === 'background' });
+
 
     data.classes = data.items.filter(function (item) { return item.type === 'class' });
 
@@ -524,11 +527,7 @@ export class OSRICActor extends Actor {
     data.data.details.race = data.races[0];
 
     data.inventory = data.items.filter(function (item) {
-      return item.type !== 'background' &&
-        item.type !== 'race' &&
-        item.type !== 'skill' &&
-        item.type !== 'ability' &&
-        item.type !== 'class'
+      return !game.osric.config.nonInventoryTypes.includes(item.type)
     });
 
     data.inventory.sort(utilitiesManager.sortByRecordName);

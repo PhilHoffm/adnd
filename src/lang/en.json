@@ -109,6 +109,7 @@
             "container": "Containers",
             "class": "Class",
             "background": "Background",
+            "proficiency":"Proficiency",
             "potion":"Potions",
             "race": "Race",
             "spell": "Spells",
@@ -125,6 +126,7 @@
             "class": "classes",
             "race": "race",
             "background": "backgrounds",
+            "proficiency":"proficiencies",
             "ability": "abilityList",
             "skill": "skills"
         },   
@@ -263,6 +265,7 @@
         "hp": "HP",
         "kit":"Kit",
         "background": "Background",
+        "proficiency":"Proficiency",
         "level": "Level",
         "modifier": "Modifier",
         "mod": "Mod",
