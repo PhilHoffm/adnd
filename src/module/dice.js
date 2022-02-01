@@ -327,38 +327,33 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
                 break
         }
 
-        const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
-        // Need to see if the bonusFormula exists and append if so
-        // let formulaCalcs, largeFormulaCalcs;
-        // if (bonusFormula.length) {
         const formulaTail = (profDamage ? `+${profDamage}` : '') + (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
+        const rawFormulaTail = (profDamage ? `+@proficiency` : '') + (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
         let formulaCalcs = formulaDamage + formulaTail;
-        // } else {
-        //     formulaCalcs = formulaDamage + (profDamage ? `+${profDamage}` : '');
-        // }
-        //if (bonusFormula.length) {
         let largeFormulaCalcs = largeFormulaDamage + formulaTail;
-        // } else {
-        //     largeFormulaCalcs = largeFormulaDamage + (profDamage ? `+${profDamage}` : '');
-        // }
 
         damageFormulas = [{
             formula: formulaCalcs,
+            rawformula: `${formulaDamage}${rawFormulaTail}`,
             type: sourceItem.data.data.damage.type
         }];
         largeDamageFormulas = [{
             formula: largeFormulaCalcs,
+            rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
             type: sourceItem.data.data.damage.type
         }];
 
+        const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
         if (otherdmg.length) {
             otherdmg.forEach(partFormula => {
                 damageFormulas.push({
                     formula: partFormula.formula,
+                    rawformula: partFormula.formula,
                     type: partFormula.type
                 });
                 largeDamageFormulas.push({
                     formula: partFormula.formula,
+                    rawformula: partFormula.formula,
                     type: partFormula.type
                 });
             });
@@ -400,6 +395,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         }
         damageFormulas = [{
             formula: formulaCalcs,
+            rawformula: formulaCalcs,
             type: sourceAction.damagetype
         }];
         damageFlavor = "";
@@ -408,6 +404,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
             otherdmg.forEach(partFormula => {
                 damageFormulas.push({
                     formula: partFormula.formula,
+                    rawformula: partFormula.formula,
                     type: partFormula.type
                 });
             });
@@ -795,7 +792,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         // console.log("dice.js adjustHPRoll Roll value = ", roll);
         // console.log("dice.js adjustHPRoll Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
-        rolled.rawformulas.push(dmg.formula);
+        rolled.rawformulas.push(dmg.rawformula);
         rolled.results.push(roll.result);
         rolled.totals.push(roll.total);
         rolled.totalValues += parseInt(roll.total);
