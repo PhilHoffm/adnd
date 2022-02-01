@@ -78,6 +78,8 @@ export class OSRICTokenLayer extends TokenLayer {
      * and to prevent it from making multiple copies there of the same creature (use local if id exists)
      * -cel
      * 
+     * The bulk of this is copy/paste from foundry.js otherwise
+     * 
      * @param {*} event 
      * @param {*} data 
      * @returns 
@@ -90,7 +92,7 @@ export class OSRICTokenLayer extends TokenLayer {
             return ui.notifications.warn(`You do not have permission to create new Tokens!`);
         }
 
-        //** */ new code -cel
+        //** new code -cel
         let actor = await game.actors.get(data.id);
         //** end new code -cel
 

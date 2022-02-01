@@ -45,7 +45,7 @@
                             {{#if data.npcList}}
                                 <div class="item-titles">
                                     <div class="item npc flexrow">
-                                        <div class="short-field" style="font-size: 13px;">#</div>
+                                        <div class="resource-number-field" style="font-size: 13px;" title="Number or dice formula">#</div>
                                         <div class="item-image"></div>
                                         <div class="item-name ">Name</div>
                                         <div class="npc-xp">XP</div>
@@ -54,7 +54,7 @@
                                 </div>
                                 {{#each data.npcList as |npc index|}}
                                     <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"{{/if}} data-id="{{npc.id}}" data-index="{{index}}">
-                                        <div class="short-field"><input class="encounter-npc-count" type="number" value="{{npc.count}}" data-dtype="Number" /></div>
+                                        <div class="resource-number-field"><input class="encounter-npc-count" type="text" value="{{npc.count}}" data-dtype="text" /></div>
                                         <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" /></div>
                                         <div class="item-name flex-text-trunc">{{npc.name}}</div>
                                         <div class="npc-xp">{{#if npc.xp}}{{npc.xp}}{{else}}0{{/if}}</div>

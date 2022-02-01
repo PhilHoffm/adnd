@@ -42,10 +42,11 @@ export async function encounterDrop(item, dropData) {
                 }
 
                 // console.log("encounter.js encounterDrop resolve", { actor, npcr });
-
+                const countFor = utilitiesManager.evaluateFormulaValue(npcr.count) || 1;
+                console.log(`EncounterDrop spawning ${countFor} ${actor.name}`);
                 await new Promise(async (resolve, reject) => {
                     // console.log("encounter.js encounterDrop td x/y", dropData.x, dropData.y);
-                    for (let i = 0; i < npcr.count; i++) {
+                    for (let i = 0; i < countFor; i++) {
                         toggle = !toggle
                         // const posChange = (Math.round(i * newPos));
                         // lastX = toggle ? lastX + posChange : dropData.x - posChange;

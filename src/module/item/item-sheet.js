@@ -207,7 +207,8 @@ export class OSRICItemSheet extends ItemSheet {
         npc = game.actors.get(npcId);
       }
       const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
-      bundle[index].xp = (parseInt(npc.data.data.xp.value) * bundle[index].count);
+      // bundle[index].xp = (parseInt(npc.data.data.xp.value) * utilitiesManager.evaluateFormulaValue(bundle[index].count));
+      bundle[index].xp = parseInt(npc.data.data.xp.value);
       bundle[index].name = npc.name;
       bundle[index].img = npc.img;
       this.object.update({ 'data.npcList': bundle });

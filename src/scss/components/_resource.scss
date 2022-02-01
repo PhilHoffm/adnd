@@ -35,4 +35,15 @@ input.resource-percent {
   text-align: center;
 }
 
+.resource-number-field {
+  flex-basis: 50px;
+  flex-grow: 0;
+  text-align: center;
+  font-size: 11px;
+    input {
+      margin: 0px 0;
+      border-bottom: none;
+    }
+}
+
 // 
