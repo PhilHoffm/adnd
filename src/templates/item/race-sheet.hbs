@@ -17,6 +17,7 @@
         <div class="tab-items flexrow">
             <a class="item" data-tab="main">Main</a>
             <a class="item" data-tab="abilities">Abilities</a>
+            <a class="item" data-tab="effects">Effects</a>
         </div>
     </nav>
 
@@ -30,6 +31,12 @@
             </div>
         </div>
 
+        {{!-- Effects Tab --}}
+        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+            <div class="grouping-border">
+                {{> "systems/osric/templates/parts/active-effects.hbs"}}
+            </div>            
+        </div>
 
         {{!-- abilities tab --}}
         <div class="tab" data-group="primary" data-tab="abilities">

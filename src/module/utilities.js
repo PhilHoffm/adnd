@@ -293,7 +293,7 @@ export async function useActionCharge(actor, action) {
  * Evaluate a formula to it's total number value
  * @param {String} formula 
  */
-export function evaluateFormulaValue(formula, data = null) {
+export function evaluateFormulaValue(formula, data = {}) {
     if (formula) {
         let fRoll;
         try {

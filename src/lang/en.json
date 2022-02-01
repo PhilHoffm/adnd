@@ -99,7 +99,8 @@
             "removerank": "Remove rank",
             "subitemtypes" : {
                 "ability": "Abilities",
-                "skill": "Skills"
+                "skill": "Skills",
+                "proficiency": "Proficiency"
             }
         },
         "inventoryTypes" : {
