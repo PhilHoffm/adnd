@@ -230,7 +230,6 @@
             "height":"5'10",
             "weight":"150",
             "deity":"",
-            "origin":"",
             "background":"",
             "notes":"",
             "race": {},
@@ -576,6 +575,7 @@
             "itemDescription"
          ],
          "appliedto" :[],
+         "cost": 1,
          "hit": "", 
          "damage": "",
          "speed": 0,

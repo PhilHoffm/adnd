@@ -140,7 +140,7 @@ export function adjustActorHealth(actor, adjustment) {
     const nMin = parseInt(actor.data.data.attributes.hp.min);
 
     let nNew = nCurrent + parseInt(adjustment);
-    // console.log("utilitis.js adjustActorHealth ", { nNew });
+    console.log("utilitis.js adjustActorHealth ", { nNew });
     if (nNew > nMax) nNew = nMax;
     if (nNew < nMin) nNew = nMin;
     // console.log("utilitis.js adjustActorHealth ", { nCurrent, nMax, nMin, nNew });
@@ -155,8 +155,8 @@ export function adjustActorHealth(actor, adjustment) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
-    console.log("utilities.js setActorHealth", { targetActor, value });
-    await targetActor.update({ "data.attributes.hp.value": value });
+    // console.log("utilities.js setActorHealth", { targetActor, value });
+    // await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
 }
@@ -458,9 +458,9 @@ export function sortByLevel(a, b) {
  */
 export async function getItem(itemId) {
     let item = getWorldItem(itemId);
-    // console.log("utilitiesManager.js getItem 1", { itemId, item });
+    console.log("utilitiesManager.js getItem 1", { itemId, item });
     if (!item) item = await getPackItem(itemId);
-    // console.log("utilitiesManager.js getItem 2", { itemId, item });
+    console.log("utilitiesManager.js getItem 2", { itemId, item });
     return item;
 }
 

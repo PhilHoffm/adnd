@@ -545,7 +545,7 @@ export class OSRICActor extends Actor {
      */
   _buildAbilityFields(data) {
     // console.log('actor-sheet.js', "_buildAbilityFields", "data", data);
-    console.log("actor.js _buildAbilityFields======", "data", data)
+    // console.log("actor.js _buildAbilityFields======", "data", data)
 
     for (let [key, abl] of Object.entries(data.abilities)) {
       // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
@@ -870,7 +870,15 @@ export class OSRICActor extends Actor {
         }
       }
     }
-    return super.createEmbeddedDocuments(embeddedName, data, contextopt);
+    let item;
+    try {
+      item = super.createEmbeddedDocuments(embeddedName, data, contextopt);
+    } catch (error) {
+      ui.notifications.warn(`Error: ${error}.`);
+      console.log("actor.js createEmbeddedDocuments", error);
+    }
+
+    return item;
   }
 
 

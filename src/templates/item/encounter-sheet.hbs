@@ -56,7 +56,7 @@
                                     <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"{{/if}} data-id="{{npc.id}}" data-index="{{index}}">
                                         <div class="resource-number-field"><input class="encounter-npc-count" type="text" value="{{npc.count}}" data-dtype="text" /></div>
                                         <div class="item-image"><img src="{{npc.img}}" title="{{npc.name}}" width="24" height="24" /></div>
-                                        <div class="item-name flex-text-trunc">{{npc.name}}</div>
+                                        <div class="item-name text-trunc">{{npc.name}}</div>
                                         <div class="npc-xp">{{#if npc.xp}}{{npc.xp}}{{else}}0{{/if}}</div>
                                         <div class="item-controls">
                                             <a class="npc-control npc-refresh" title="Refresh NPC"><i class="fas fa-sync"></i></a>

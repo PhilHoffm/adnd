@@ -15,7 +15,7 @@ export class OSRICItem extends Item {
      */
   prepareData() {
     super.prepareData();
-    console.log("item.js prepareData ITEM ====> this", this);
+    // console.log("item.js prepareData ITEM ====> this", this);
     const data = this.data;
   }
 

@@ -78,14 +78,16 @@ OSRIC.inventoryTypes = [
     "spell",
     "item",
     "container",
+];
+
+OSRIC.academicTypes = [
     "class",
     "race",
     "background",
     "proficiency",
     "ability",
     "skill",
-];
-
+]
 OSRIC.nonInventoryTypes = [
     "spell",
     "class",
@@ -110,7 +112,7 @@ OSRIC.inventoryTypeMaps = {
     "item": "inventory",
     "container": "containers",
     "class": "classes",
-    "race": "race",
+    "race": "races",
     "proficiency": "proficiencies",
     "background": "backgrounds",
     "ability": "abilityList",

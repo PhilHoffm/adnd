@@ -4,8 +4,8 @@
     </div>
     <div class="currency flexrow">
         {{#each data.currency as |value index|}}
-            <div class="coin-value"><input name="data.currency.{{index}}" type="number" value="{{value}}" data-dtype="Number" /></div>
-            <div class="coin-type">{{allcaps index}}</div>
+            <div class="coin-value" style="flex-grow: 3;"><input name="data.currency.{{index}}" type="number" value="{{value}}" data-dtype="Number" /></div>
+            <div class="coin-type" style="font-weight: bold;text-align:center;">{{allcaps index}}</div>
         {{/each}}
     </div>
 </div>

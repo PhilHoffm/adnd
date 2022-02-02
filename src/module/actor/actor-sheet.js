@@ -38,7 +38,7 @@ export class OSRICActorSheet extends ActorSheet {
   getData() {
 
     const baseData = super.getData();
-    console.log("actor-sheet.js getData", { baseData })
+    // console.log("actor-sheet.js getData", { baseData })
 
     const sheetData = {
       isGM: game.user.isGM,
@@ -53,7 +53,7 @@ export class OSRICActorSheet extends ActorSheet {
       isPC: (baseData.actor.data.type === "character"),
     };
 
-    console.log("actor-sheet.js getData", { sheetData })
+    // console.log("actor-sheet.js getData", { sheetData })
 
     // Prepare active effects
     sheetData.effects = prepareActiveEffectCategories(this.actor.effects);
@@ -85,7 +85,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} sheetData 
    */
   _prepareAbilityAndSaveLabels(sheetData) {
-    console.log("actor-sheet.js _prepareAbilityAndSaveLabels", "sheetData", sheetData)
+    // console.log("actor-sheet.js _prepareAbilityAndSaveLabels", "sheetData", sheetData)
     // ability labels
     for (let [key, abil] of Object.entries(sheetData.data.abilities)) {
       abil.label = game.i18n.localize(sheetData.config.abilitiesShort[key])
@@ -94,8 +94,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     // save labels
     for (let [key, sav] of Object.entries(sheetData.data.saves)) {
-      console.log("_prepareAbilityAndSaveLabels key", key)
-      console.log("_prepareAbilityAndSaveLabels sheetData.config.saves[key]", sheetData.config.saves[key])
+      // console.log("_prepareAbilityAndSaveLabels key", key)
+      // console.log("_prepareAbilityAndSaveLabels sheetData.config.saves[key]", sheetData.config.saves[key])
       sav.label = game.i18n.localize(sheetData.config.saves[key])
     }
   }
@@ -107,7 +107,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareClassData(sheetData) {
-    console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
+    // console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
     const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       let className = "";
@@ -121,7 +121,7 @@ export class OSRICActorSheet extends ActorSheet {
         const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
         levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
         Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
-          console.log("actor-sheet.js _prepareClassData entry", entry);
+          // console.log("actor-sheet.js _prepareClassData entry", entry);
           classEntry.classDetails = {
             "level": index + 1,
             "xp": classEntry.xp || 0,
@@ -136,8 +136,8 @@ export class OSRICActorSheet extends ActorSheet {
       if (sheetData.data.attributes.hp.max > hpMaxOrig) {
         const diff = sheetData.data.attributes.hp.max - hpMaxOrig;
         if (diff != 0) {
-          console.log("actor-sheet.js _prepareClassData diff", diff);
-          console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
+          // console.log("actor-sheet.js _prepareClassData diff", diff);
+          // console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
           sheetData.data.attributes.hp.value += diff;
         }
         if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
@@ -145,14 +145,22 @@ export class OSRICActorSheet extends ActorSheet {
         }
 
       }
-      let backgroundname;
-      for (const background of sheetData.actor.data.backgrounds) {
-        backgroundname = backgroundname ? `${backgroundname}/${background.name}` : `${background.name}`
-      }
-
       sheetData.data.classname = `${className} ${levelName}`;
-      sheetData.data.backgroundname = `${backgroundname}`;
     }
+
+
+    let backgroundname;
+    for (const background of sheetData.actor.data.backgrounds) {
+      backgroundname = backgroundname ? `${backgroundname}/${background.name}` : `${background.name}`
+    }
+    let racename;
+    for (const race of sheetData.actor.data.races) {
+      racename = racename ? `${racename}/${race.name}` : `${race.name}`
+    }
+    sheetData.data.backgroundname = backgroundname ? `${backgroundname}` : '';
+    sheetData.data.racename = racename ? `${racename}` : '';
+
+    // console.log("actor-sheet.js _prepareClassData diff", { sheetData, racename });
   }
 
   /**
@@ -166,7 +174,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareMemorizationSlotData(data) {
-    console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
+    // console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
 
@@ -227,7 +235,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} sheetData 
    */
   _prepareSpellsByLevel(sheetData) {
-    console.log("actor-sheet.js", { sheetData }, this.actor)
+    // console.log("actor-sheet.js", { sheetData }, this.actor)
     sheetData.data.spellsByLevel = {};
 
     for (const typeOfSpell of ['arcane', 'divine']) {
@@ -259,7 +267,7 @@ export class OSRICActorSheet extends ActorSheet {
             const spellLevel = spell.level;
             const spellId = spell.id;
 
-            console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
+            // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
 
             if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
               if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
@@ -271,8 +279,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     } // end for
 
-    console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]2-->", sheetData.data.spellsByLevel['arcane']);
-    console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[divine]-->", sheetData.data.spellsByLevel['divine']);
+    // console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[arcane]2-->", sheetData.data.spellsByLevel['arcane']);
+    // console.log("actor-sheet.js _prepareSpellsToMem sheetData.data.spellsByLevel[divine]-->", sheetData.data.spellsByLevel['divine']);
   }
 
 
@@ -294,7 +302,7 @@ export class OSRICActorSheet extends ActorSheet {
       name: "Delete",
       icon: '<i class="fas fa-trash"></i>',
       callback: element => {
-        console.log("actor-sheet.js itemContextMenu", element)
+        // console.log("actor-sheet.js itemContextMenu", element)
         this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
       }
     }
@@ -373,7 +381,6 @@ export class OSRICActorSheet extends ActorSheet {
 
       // Update Inventory Item
       html.find('.item-edit').click(ev => {
-        console.log("actor-sheet.js item-edit", "ev", ev);
         const li = $(ev.currentTarget).parents(".item");
         const item = this.actor.items.get(li.data("id"));
         if (!item) {
@@ -438,7 +445,7 @@ export class OSRICActorSheet extends ActorSheet {
   async _onDragItemStart(event) {
     // let itemId = event.currentTarget.getAttribute("data-item-id");
 
-    console.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
+    // console.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
 
     const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;
@@ -452,13 +459,13 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    console.log("actor-sheet.js _onDragItemStart", { event, rootAttr, element, li, itemId, type, controlType, index, level, owned });
+    // console.log("actor-sheet.js _onDragItemStart", { event, rootAttr, element, li, itemId, type, controlType, index, level, owned });
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
       const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);//await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
       const item = itemSource.toObject();
-      console.log("actor-sheet.js _onDragItemStart", { itemSource, item });
+      // console.log("actor-sheet.js _onDragItemStart", { itemSource, item });
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
         actorId: this.actor.id,
@@ -491,7 +498,7 @@ export class OSRICActorSheet extends ActorSheet {
      */
   async _onSelectedSpell(event) {
     event.preventDefault()
-    console.log("actor-sheet.js _onSelectedSpell", { event });
+    // console.log("actor-sheet.js _onSelectedSpell", { event });
 
     const element = event.currentTarget;
     const li = element.closest("li");
@@ -547,7 +554,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level || 0;
 
-    console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
+    // console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
 
 
     if (actionToPerform) {
@@ -597,17 +604,15 @@ export class OSRICActorSheet extends ActorSheet {
     const actor = this.actor;
 
 
-    console.log("actor-sheet.js", "_onDropSpell", { event, element, dataset });
 
     const type = dataset.type;
     const level = dataset.level;
     const index = dataset.index; // use this to replace existing spell
-    console.log("actor-sheet.js _onDropSpell", { type, level, index });
+    // console.log("actor-sheet.js _onDropSpell", { type, level, index });
 
     let data;
     try {
       data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-      console.log("actor-sheet.js _onDropSpell", { data });
       if (data.type !== "Item") return;
     }
     catch (err) {
@@ -615,18 +620,14 @@ export class OSRICActorSheet extends ActorSheet {
       console.log(err);
       return false;
     }
-    console.log("actor-sheet.js _onDropSpell", { data });
 
     const item = data.data;
-    console.log("actor-sheet.js _onDropSpell", { item });
 
     const spellType = item.data.type.toLowerCase();
     if (item && parseInt(level) === item.data.level && spellType === type) {
       let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
-      console.log("actor-sheet.js _onDropSpell1", { memSlots });
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
       memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
-      console.log("actor-sheet.js _onDropSpell2", { memSlots });
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
     } else if (item) {
       if (parseInt(level) != item.data.level) ui.notifications.error(`Level ${item.data.level} is not a valid spell level for this slot.`);
@@ -645,7 +646,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemCreate(event) {
     event.preventDefault();
-    console.log("actor-sheet.js _onItemCreate event", event);
+    // console.log("actor-sheet.js _onItemCreate event", event);
     const header = event.currentTarget;
     // Get the type of item to create.
     const type = header.dataset.type;
@@ -665,7 +666,7 @@ export class OSRICActorSheet extends ActorSheet {
     };
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
-    console.log("actor-sheet.js _onItemCreate itemData", itemData);
+    // console.log("actor-sheet.js _onItemCreate itemData", itemData);
     return this.actor.createEmbeddedDocuments("Item", [itemData]);
   }
 
@@ -676,7 +677,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _confirmItemDelete(event) {
 
-    console.log("actor-sheet.js", "_confirmItemDelete");
+    // console.log("actor-sheet.js", "_confirmItemDelete");
 
     let d = new Dialog({
       title: game.i18n.localize('OSRIC.confirm'),
@@ -705,8 +706,8 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
-    console.log("actor-sheet.js _onItemDelete", { li });
-    console.log("actor-sheet.js _onItemDelete li.data(id)", li.data("id"));
+    // console.log("actor-sheet.js _onItemDelete", { li });
+    // console.log("actor-sheet.js _onItemDelete li.data(id)", li.data("id"));
     this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     li.slideUp(200, () => this.render(false));
   }
@@ -741,8 +742,6 @@ export class OSRICActorSheet extends ActorSheet {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
-    const li = element.closest("li");
-    const index = li.dataset.index;
     const action = dataset.action;
 
     const metalBundle = foundry.utils.deepClone(Object.values(this.actor.data.data.resistances.weapon.metals) || []);
@@ -756,6 +755,8 @@ export class OSRICActorSheet extends ActorSheet {
         break;
 
       case 'remove':
+        const li = element.closest("li");
+        const index = li.dataset.index;
         metalBundle.splice(index, 1);
         await this.actor.update({ 'data.resistances.weapon.metals': metalBundle });
         break;
@@ -795,7 +796,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
-    console.log("actor-sheet.js _itemChatRoll event", event);
+    // console.log("actor-sheet.js _itemChatRoll event", event);
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
     let slotIndex, slotType, slotLevel = undefined;
@@ -866,7 +867,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _onManage_action(event) {
-    console.log("actor-sheet.js _onManage_action", { event });
+    // console.log("actor-sheet.js _onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -917,7 +918,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // const itemId = element.closest("li")?.dataset.id || undefined;
     const sourceClass = this.actor.items.get(itemId);
-    console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
+    // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
     switch (actionToPerform) {
 

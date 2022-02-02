@@ -1,9 +1,9 @@
 
 <div class="grouping-border">
     <div class="category">
-    {{log "skills-block.hbs this" this}}
+    {{!-- {{log "skills-block.hbs this" this}}
     {{log "skills-block.hbs actor" actor}}
-    {{log "skills-block.hbs data" data}}
+    {{log "skills-block.hbs data" data}} --}}
 
 
         <div class="item-titles flexrow item-header">
@@ -21,8 +21,8 @@
             </li>
             {{#each actor.data.skills as |item id|}}
             
-            {{log "skills-block.hbs item" item}}
-            {{log "skills-block.hbs data2" data}}
+            {{!-- {{log "skills-block.hbs item" item}}
+            {{log "skills-block.hbs data2" data}} --}}
                 <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
                     <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
                         <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>

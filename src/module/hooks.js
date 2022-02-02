@@ -8,7 +8,7 @@ import { OSRICItem } from "./item/item.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
-import * as combatManager from "./combat.js";
+import * as combatManager from "./combat/combat.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
 
@@ -184,12 +184,7 @@ export default function () {
         console.log("hooks.js Hook: updateCombat START ", { combat, data, options });
 
         if (data.round > 0) {
-            console.log("hooks.js Hook: updateCombat ROUND");
-            combat.combatants.forEach(entry => {
-                // clear saveCache
-                console.log("hooks.js Hook: updateCombat 2 entry", entry);
-                combatManager.processStartRound(entry);
-            });
+            combatManager.newRound(combat);
         } else if (data.turn > 0) {
             // track turn stuff
             console.log("hooks.js Hook: updateCombat TURN");
