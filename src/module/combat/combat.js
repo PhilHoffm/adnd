@@ -116,38 +116,40 @@ export function newRound(combat) {
         for (const effect of combat.combatant.actor.data.effects) {
             if (!effect.data.disabled) {
                 for (const change of effect.data.changes) {
-                    if (change.mode == modes.CUSTOM && change.key === `mods.dmg.ongoing`) {
+                    if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
                         //TODO have formula space damage type
-                        const dmgFormula = change.value.trim();
-                        console.log("combat.js newRound", { dmgFormula });
-                        const roll = new Roll(dmgFormula, combat.combatant.actor.data).roll({ async: true })
-                            .then(async (roll) => {
-                                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-                                // calculate damage and result damage resists
-                                const rolled = {
-                                    rawformulas: [roll.formula],
-                                    formulas: [roll.formula],
-                                    results: [roll.result],
-                                    totals: [roll.total],
-                                    totalValues: roll.total,
-                                };
-                                let dmgDone = [];
-                                dmgDone.push({
-                                    dmg: roll.total,
-                                    type: '',
-                                    roll: roll,
+                        let match = change.key.match(/[\w\.]+\s(.*)$/i);
+                        if (match && match[1]) {
+                            const dmgFormula = match[1].trim();
+                            const dmgType = change.value.trim();
+                            console.log("combat.js newRound", { dmgFormula, dmgType });
+                            const roll = new Roll(dmgFormula, combat.combatant.actor.data).roll({ async: true })
+                                .then(async (roll) => {
+                                    if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+                                    // calculate damage and result damage resists
+                                    const rolled = {
+                                        rawformulas: [roll.formula],
+                                        formulas: [roll.formula],
+                                        results: [roll.result],
+                                        totals: [roll.total],
+                                        totalValues: roll.total,
+                                    };
+                                    let dmgDone = [];
+                                    dmgDone.push({
+                                        dmg: roll.total,
+                                        type: dmgType,
+                                        roll: roll,
+                                    });
+                                    //TODO apply resists to damage.
+                                    const targetToken = await canvas.tokens.get(combat.combatant.token.id);
+
+                                    const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                    //TODO add chat Card for this
+                                    console.log("combat.js newRound", { targetToken, rolled, roll, dmgDone, rdmg });
+                                    const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '');
+                                    utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                                 });
-                                //TODO apply resists to damage.
-                                const targetToken = await canvas.tokens.get(combat.combatant.token.id);
-
-                                const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                //TODO add chat Card for this
-                                console.log("combat.js newRound", { targetToken, rolled, roll, dmgDone, rdmg });
-                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, rdmg.total, true, rdmg.types, rolled);
-
-                                utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
-                            });
-
+                        }
                     }
                 }
             }
@@ -166,7 +168,7 @@ export function newRound(combat) {
  * @param {*} sourceAction 
  * @param {*} bDamage 
  * @param {*} dmgDone 
- * @returns 
+ * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
  */
 export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
 
@@ -189,34 +191,28 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
      * @returns 
      */
     const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
-        console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+        // console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
         let newTotal = rollTotal;
         findOneMatch:
         for (const effect of targetActor.data.effects) {
             if (!effect.data.disabled) {
-                console.log("combat.js processDamageModifications _resistHelper", { effect });
                 for (const change of effect.data.changes) {
-                    console.log("combat.js processDamageModifications _resistHelper", { change });
                     if (change.key === `data.mods.${resistanceType}`) {
                         const resists = change.value.split(",").map(function (entry) {
                             return entry.trim().toLowerCase();
                         });
-                        console.log("combat.js processDamageModifications _resistHelper", { change });
                         if (resists.includes(dmgType.toLowerCase())) {
                             switch (resistanceType) {
                                 case 'immune':
                                     newTotal = 0;
-                                    console.log("combat.js processDamageModifications _resistHelper immune");
                                     break;
 
                                 case 'vuln':
                                     newTotal = (Math.round(rollTotal * 2));
-                                    console.log("combat.js processDamageModifications _resistHelper vuln");
                                     break;
 
                                 default:
                                     newTotal = (Math.round(rollTotal * 0.5));
-                                    console.log("combat.js processDamageModifications _resistHelper resist/all others");
                                     break;
                             }
                             // we only match one
@@ -344,13 +340,9 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             }
 
             //// data.mods.{resist|immune|vuln} value = type like fire,cold,slashing
-            console.log("combat.js processDamageModifications 1", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
-            console.log("combat.js processDamageModifications 2", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
-            console.log("combat.js processDamageModifications 3", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
-            console.log("combat.js processDamageModifications 4", { rollTotal });
             ////
 
             // Abbsorb damage
@@ -438,19 +430,20 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
 
     return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal })
 }
-
 /**
  * 
  * Make a chat card for incoming damage and send it.
  * 
+ * @param {*} sourceActor 
  * @param {*} targetToken 
- * @param {*} damageTotalDone 
  * @param {*} bDamage 
- * @param {*} damageTypes 
  * @param {*} rolled 
+ * @param {*} damageTotalDone 
+ * @param {*} damageTypes 
  * @param {*} damageFlavor 
  */
-export async function sendHealthAdjustChatCard(sourceActor, targetToken, damageTotalDone, bDamage, damageTypes, rolled, damageFlavor) {
+export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '') {
+    console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
         damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));

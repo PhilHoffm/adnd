@@ -829,21 +829,14 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         }
 
         const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-        // console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
-        console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { rdmg });
-        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, rdmg.total, bDamage, rdmg.types, rolled, damageFlavor);
+        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor);
     } else {
         for (let targetToken of aTargets) {
 
             const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-
-            // console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
-            console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { rdmg });
-            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, rdmg.total, bDamage, rdmg.types, rolled, damageFlavor);
+            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor);
         } // end for targetToken
     }
-
-    // await _applyDamageAndChat(sourceActor, sourceItem, sourceName);
 }
 
 

@@ -6,7 +6,7 @@
 {{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
 
 <div class="grouping-border">
-    <ol class="character-sheet-main-tab">
+    <div class="character-sheet-main-tab">
         <div class="flexrow">
             <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
             <div class="resource-label">{{ localize "OSRIC.background" }}</div>
@@ -52,7 +52,7 @@
             </div>
         </div>
 
-        <li class="character-combat flexrow">
+        <div class="character-combat flexrow">
             <div class="character-armorclass combat-section">
                 <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.armorclassabbr" }}</div>
                 <div class="flexrow">
@@ -82,21 +82,26 @@
                 </div>
             </div>
 
-            <div class="character-thaco combat-section" style="text-align: center;">
+            {{!-- <div class="character-thaco combat-section" style="text-align: center;">
                 <div class="resource-label">{{ localize "OSRIC.thaco" }}</div>
                 <div class="character-thaco" >
                     <div class="">{{actor.data.data.attributes.thaco.value}}</div>
                 </div>
-            </div>
+            </div> --}}
 
             <div class="character-move combat-section-end" style="text-align: center;">
+                <div class="resource-label">{{ localize "OSRIC.thaco" }}</div>
+                <div class="character-thaco" >
+                    <div class="">{{actor.data.data.attributes.thaco.value}}</div>
+                </div>
+                <hr />
                 <div class="resource-label">{{ localize "OSRIC.move" }}</div>
                 <div class="character-move">
                     <div class="">{{actor.data.data.attributes.movement.value}}</div>
                 </div>
             </div>
-        </li>
-    </ol>
+        </div>
+    </div>
 </div>
 
 <div class="grouping-border">
