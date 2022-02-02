@@ -8,14 +8,14 @@
  * @param {*} data 
  */
 export const setVisibilityChatActionButtons = function (message, html, data) {
-    console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
+    // console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
-    console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", { chatCard });
-    console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", chatCard.length);
+    // console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", { chatCard });
+    // console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", chatCard.length);
 
     if (chatCard.length > 0) {
-        console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
+        // console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
         let actor = game.actors.get(data.message.speaker.actor);
 
         const isOwner = (actor && actor.isOwner);
@@ -24,13 +24,13 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
 
         // Otherwise conceal action buttons except for saving throw
         const buttons = chatCard.find("button[data-action]");
-        console.log("chat.js", "setVisibilityChatActionButtons", { chatCard, buttons, isOwner, isGM });
+        // console.log("chat.js", "setVisibilityChatActionButtons", { chatCard, buttons, isOwner, isGM });
         buttons.each((i, btn) => {
             // console.log("chat.js", "setVisibilityChatActionButtons", "btn", btn);
             // console.log("chat.js", "setVisibilityChatActionButtons", "btn.dataset", btn.dataset.action);
             const buttonAction = btn.dataset.action || "";
 
-            console.log("chat.js", "setVisibilityChatActionButtons", "buttonAction:", buttonAction);
+            // console.log("chat.js", "setVisibilityChatActionButtons", "buttonAction:", buttonAction);
             switch (buttonAction) {
 
                 case "undo-action-effect":

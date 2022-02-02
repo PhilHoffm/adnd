@@ -117,6 +117,7 @@ export function newRound(combat) {
             if (!effect.data.disabled) {
                 for (const change of effect.data.changes) {
                     if (change.mode == modes.CUSTOM && change.key === `mods.dmg.ongoing`) {
+                        //TODO have formula space damage type
                         const dmgFormula = change.value.trim();
                         console.log("combat.js newRound", { dmgFormula });
                         const roll = new Roll(dmgFormula, combat.combatant.actor.data).roll({ async: true })
@@ -130,13 +131,21 @@ export function newRound(combat) {
                                     totals: [roll.total],
                                     totalValues: roll.total,
                                 };
-
+                                let dmgDone = [];
+                                dmgDone.push({
+                                    dmg: roll.total,
+                                    type: '',
+                                    roll: roll,
+                                });
                                 //TODO apply resists to damage.
-                                const rdmg = await processDamageModifications(null, combat.combatant.actor, null, true);
-                                //TODO add chat Card for this
-                                const card = await sendHealthAdjustChatCard(combat.combatant.token, rdmg.total, true, rdmg.types, rolled);
+                                const targetToken = await canvas.tokens.get(combat.combatant.token.id);
 
-                                utilitiesManager.adjustActorHealth(combat.combatant.actor, -roll.total);
+                                const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                //TODO add chat Card for this
+                                console.log("combat.js newRound", { targetToken, rolled, roll, dmgDone, rdmg });
+                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, rdmg.total, true, rdmg.types, rolled);
+
+                                utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                             });
 
                     }
@@ -156,6 +165,7 @@ export function newRound(combat) {
  * @param {*} sourceItem 
  * @param {*} sourceAction 
  * @param {*} bDamage 
+ * @param {*} dmgDone 
  * @returns 
  */
 export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
@@ -217,7 +227,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
         // console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
         const damageType = entry.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-        // console.log("dice.js applyDamageAndChat targetToken--->", { targetToken });
+        console.log("combat.js applyDamageAndChat targetToken--->", { targetToken }, typeof targetToken);
         const saveCache = await targetToken.document.getFlag("osric", "saveCache");
         const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
         // console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
@@ -424,9 +434,9 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
  * @param {*} bDamage 
  * @param {*} damageTypes 
  * @param {*} rolled 
+ * @param {*} damageFlavor 
  */
-
-export async function sendHealthAdjustChatCard(targetToken, damageTotalDone, bDamage, damageTypes, rolled) {
+export async function sendHealthAdjustChatCard(sourceActor, targetToken, damageTotalDone, bDamage, damageTypes, rolled, damageFlavor) {
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
         damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));

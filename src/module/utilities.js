@@ -133,7 +133,7 @@ async function runGMCommand(data) {
  * @param {*} adjustment  12 or -12
  */
 export function adjustActorHealth(actor, adjustment) {
-    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
+    console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
 
     const nCurrent = parseInt(actor.data.data.attributes.hp.value);
     const nMax = parseInt(actor.data.data.attributes.hp.max);
@@ -143,8 +143,8 @@ export function adjustActorHealth(actor, adjustment) {
     console.log("utilitis.js adjustActorHealth ", { nNew });
     if (nNew > nMax) nNew = nMax;
     if (nNew < nMin) nNew = nMin;
-    // console.log("utilitis.js adjustActorHealth ", { nCurrent, nMax, nMin, nNew });
-    // console.log("utilitis.js adjustActorHealth diff:", nNew - nCurrent);
+    console.log("utilitis.js adjustActorHealth ", { nCurrent, nMax, nMin, nNew });
+    console.log("utilitis.js adjustActorHealth diff:", nNew - nCurrent);
     setActorHealth(actor, nNew);
 }
 /**
@@ -155,8 +155,8 @@ export function adjustActorHealth(actor, adjustment) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
-    // console.log("utilities.js setActorHealth", { targetActor, value });
-    // await targetActor.update({ "data.attributes.hp.value": value });
+    console.log("utilities.js setActorHealth", { targetActor, value });
+    await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
 }

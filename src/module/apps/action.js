@@ -19,7 +19,7 @@ import { ActionSheet } from "../apps/action-sheet.js";
  * @param {Object} object 
  */
 export function getActions(object) {
-    console.log("action.js getActions", { object });
+    // console.log("action.js getActions", { object });
     let actionBundle = foundry.utils.deepClone(getProperty(object, "data.data.actions") || []);
     return Object.values(actionBundle);
 }
@@ -32,7 +32,7 @@ export function getActions(object) {
  * @param {Number} actionId Index of action to retreive 
  */
 export function getAction(object, actionId) {
-    console.log("action.js getAction", { object, actionId });
+    // console.log("action.js getAction", { object, actionId });
     return (getActions(object)[actionId]);
 }
 /**

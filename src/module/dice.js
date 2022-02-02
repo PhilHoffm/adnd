@@ -831,7 +831,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
         // console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
         console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { rdmg });
-        await utilitiesManager.sendHealthAdjustChatCard(targetToken, rdmg.total, bDamage, rdmg.types, rolled);
+        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, rdmg.total, bDamage, rdmg.types, rolled, damageFlavor);
     } else {
         for (let targetToken of aTargets) {
 
@@ -839,7 +839,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
 
             // console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { targetToken, damageTotalDone, bDamage });
             console.log("dice.js applyDamageAndChat damageTotalDone bDamage", { rdmg });
-            await utilitiesManager.sendHealthAdjustChatCard(targetToken, rdmg.total, bDamage, rdmg.types, rolled);
+            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, rdmg.total, bDamage, rdmg.types, rolled, damageFlavor);
         } // end for targetToken
     }
 
