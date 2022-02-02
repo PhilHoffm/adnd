@@ -3,6 +3,20 @@ import * as utilitiesManager from "../utilities.js";
 let lastTurn;
 
 /**
+ * We have to use this toggle to manage the wierdness of
+ * the combat update methods. We reroll initiative at the 
+ * start of a new round which triggers a new updateCombat 
+ * which triggers a combatant turn update.
+ * 
+ * The way we counter this is by looking for a new round, 
+ * setting this flag, then we look for turn 0 before we 
+ * turn it off.
+ * 
+ */
+let newRoundStarted = false;
+//
+
+/**
  * Extend Combat to tweak initiative order/etc
  */
 export class OSRICCombat extends Combat {
@@ -26,49 +40,53 @@ export class OSRICCombat extends Combat {
         return a.tokenId - b.tokenId;
     }
 
-    /**
- * @override to force rolling initiative each round in combat.*
- * 
- */
-    async nextRound() {
-        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
-        if (rollInitEachRound) {
-            // allows all to roll initiative
-            await this.resetAll();
-            // get npcs and roll their initiative
-            const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
-            console.log("combat.js nextRound npcs", npcs);
-            await this.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
-        }
-
-        let turn = this.data.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
-        if (this.settings.skipDefeated && (turn !== null)) {
-            turn = this.turns.findIndex(t => !t.isDefeated);
-            if (turn === -1) {
-                ui.notifications.warn("COMBAT.NoneRemaining", { localize: true });
-                turn = 0;
-            }
-        }
-        let advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.turnTime;
-        advanceTime += CONFIG.time.roundTime;
-        return this.update({ round: this.round + 1, turn }, { advanceTime });
-    }
-
 }
+
 /**
  * 
- * Run "new round" processes.
+ * function run from hook for preUpdateCombat
  * 
  * @param {*} combat 
+ * @param {*} updateData 
+ * @param {*} options 
+ * @param {*} userId 
  */
-export function newRound(combat) {
-    console.log("combat.js newRound", { combat });
+export async function _preUpdateCombat(combat, updateData, options, userId) {
+    if (!game.user.isGM) return;
+    const roundUpdate = hasProperty(updateData, "round");
+    const turnUpdate = hasProperty(updateData, "turn");
+    console.log("combat.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+}
 
-    combat.combatants.forEach(entry => {
-        // clear saveCache
-        processStartRound(entry);
-    });
-
+/**
+ * 
+ * function run from hook for updateCombat
+ * 
+ * @param {*} combat 
+ * @param {*} updateData 
+ * @param {*} options 
+ * @param {*} userId 
+ */
+export async function _updateCombat(combat, updateData, options, userId) {
+    if (!game.user.isGM) return;
+    const roundUpdate = hasProperty(updateData, "round");
+    const turnUpdate = hasProperty(updateData, "turn");
+    console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate, newRoundStarted });
+    if (roundUpdate) {
+        // start of the new round
+        await reRollInitiative(combat);
+        newRound(combat);
+    } else
+        if (turnUpdate) {
+            const turnCount = getProperty(updateData, "turn");
+            // next players turn
+            if (!newRoundStarted || (newRoundStarted && turnCount == 0)) {
+                newRoundStarted = false;
+                nextCombatantsTurn(combat);
+            }
+        } else {
+            // console.log("combat.js _updateCombat");
+        }
 }
 
 /**
@@ -79,17 +97,47 @@ export function newRound(combat) {
  */
 export function nextCombatantsTurn(combat) {
     console.log("combat.js nextCombatantsTurn", { combat });
-    if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
-        console.log("combat.js nextCombatantsTurn NAME=========>", combat.combatant.name);
-        // process Regeneration
-        processRegen(combat.combatant);
+    // if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
+    processOngoingHealthAdjustments(combat.combatant);
+    lastTurn = combat.combatant;
+    // }
+}
 
-        // process ongoing damage
-        processOngoingDamage(combat.combatant);
+/**
+ * 
+ * Run "new round" processes.
+ * 
+ * @param {*} combat 
+ */
+export function newRound(combat) {
+    console.log("combat.js newRound", { combat });
+    combat.combatants.forEach(entry => {
+        // clear saveCache
+        processSaveCache(entry);
+        newRoundStarted = true;
+    });
 
-        lastTurn = combat.combatant;
+}
+
+/**
+ * 
+ * ReRoll initative at the start of a round.
+ * 
+ * @param {*} combat 
+ */
+export async function reRollInitiative(combat) {
+    console.log("combat.js newRound", { combat });
+    const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+    if (rollInitEachRound) {
+        // get npcs and roll their initiative
+        // await combat.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
+        for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
+        const reRollIds = combat.combatants.filter(c => c.actor.type === 'npc').map(c => c.id);
+        await combat.rollInitiative(reRollIds);
+        await combat.update({ turn: 0 });
     }
 }
+
 /**
  * 
  * Function usually related to combat
@@ -102,9 +150,8 @@ export function nextCombatantsTurn(combat) {
  * 
  * @param {*} tokenDocument 
  */
-export function processStartRound(tokenDocument) {
+export function processSaveCache(tokenDocument) {
     // console.log("processStartRound tokenDocument", tokenDocument);
-
     // flush saveCache
     tokenDocument.unsetFlag("osric", "saveCache");
 }
@@ -115,21 +162,21 @@ export function processStartRound(tokenDocument) {
  * 
  * @param {*} token 
  */
-function processRegen(combatant) {
+function processOngoingHealthAdjustments(tokenDocument) {
     // console.log("processRegen token", token);
-    const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
+    const regenValue = tokenDocument.actor.data.data?.mods?.heal?.regen ?? 0;
     // console.log("processRegen regenValue", regenValue);
     if (regenValue) {
-        utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
+        utilitiesManager.adjustActorHealth(tokenDocument.actor, regenValue);
     }
+    processOngoingDamage(tokenDocument);
 }
 
-function processOngoingDamage(combatant) {
+function processOngoingDamage(tokenDocument) {
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    console.log("combat.js processOngoingDamage", combatant);
+    console.log("combat.js processOngoingDamage", tokenDocument);
     // combat.combatant.id;
-
-    for (const effect of combatant.actor.data.effects) {
+    for (const effect of tokenDocument.actor.data.effects) {
         if (!effect.data.disabled) {
             for (const change of effect.data.changes) {
                 if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
@@ -138,7 +185,7 @@ function processOngoingDamage(combatant) {
                         const dmgFormula = match[1].trim();
                         const dmgType = change.value.trim();
                         console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
-                        const roll = new Roll(dmgFormula, combatant.actor.data).roll({ async: true })
+                        const roll = new Roll(dmgFormula, tokenDocument.actor.data).roll({ async: true })
                             .then(async (roll) => {
                                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
                                 // calculate damage and result damage resists
@@ -155,7 +202,7 @@ function processOngoingDamage(combatant) {
                                     type: dmgType,
                                     roll: roll,
                                 });
-                                const targetToken = await canvas.tokens.get(combatant.token.id);
+                                const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
                                 const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
                                 console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
@@ -219,13 +266,14 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                                     newTotal = 0;
                                     break;
 
+                                case 'resist':
+                                    newTotal = (Math.round(rollTotal * 0.5));
+                                    break;
+
                                 case 'vuln':
                                     newTotal = (Math.round(rollTotal * 2));
                                     break;
 
-                                default:
-                                    newTotal = (Math.round(rollTotal * 0.5));
-                                    break;
                             }
                             // we only match one
                             break findOneMatch;
@@ -258,8 +306,6 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             // check weapon for magic to hit potency and metal type that works
             if ((sourceItem && sourceItem.type === 'weapon')) {
                 console.log("combat.js processDamageModifications ", { sourceItem });
-                // console.log("dice.js metals section sourceItem", sourceItem)
-                // console.log("dice.js metals section sourceAction", sourceAction)
                 let specialMetal = false; // Need to know if we found special metal in item
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
                 const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
@@ -268,24 +314,12 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                 const actionProperties = sourceAction ? Object.values(sourceAction.properties) : [];
                 const itemProperties = sourceItem ? Object.values(sourceItem.data.data.attributes.properties) : [];
                 const magicPotency = actionPotency >= itemPotency ? actionPotency : itemPotency;
-                // const magicPotency = itemPotency;
                 const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
-                // const propertiesList = itemProperties.map(entry => { return entry.trim().toLowerCase() });
 
                 const metals = sourceActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
-                // console.log("dice.js metals section magicPotency", magicPotency)
-                // console.log("dice.js metals section targetMagicPotency", targetMagicPotency)
-                // console.log("dice.js metals section metals", metals)
-                // console.log("dice.js metals section properties", propertiesList);
-
                 if (metals && metals.length && propertiesList && propertiesList.length) {
-                    // && Object.values(sourceItem.data.data.attributes.properties).length) {
-                    // console.log("dice.js metals section itemProperties", itemProperties)
-                    // targetActor.data.data.resistances.weapon.metals.forEach((metal) => {
                     for (const metal of metals) {
-                        // console.log("dice.js metals section metal", metal)
                         if (propertiesList.includes(metal.type.toLowerCase().trim())) {
-                            // console.log("dice.js metals section metal.protection", metal.protection)
                             switch (metal.protection) {
                                 case 'halve':
                                     rollTotal = Math.round(rollTotal * 0.5);
@@ -302,7 +336,6 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                 if (!specialMetal && (magicPotency < targetMagicPotency)) { // check this last
                     rollTotal = 0;
                 }
-                // console.log("dice.js metals section rollTotal", rollTotal, specialMetal)
             } // end of weapon magic/metal resists
 
             // TODO add flavor for resists and absorb
@@ -333,7 +366,6 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                     }
                 }
                 rollTotal += otherTerms;
-                // console.log("dice.js applyDamageAndChat perdice rollTotal", rollTotal);
             }
 
             // resists by amount 50%/100%/-100%/whatever entered reduced damage
@@ -341,13 +373,11 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             try {
                 resist = targetActor.data.mods.resists[damageType];
             } catch { }
-            // console.log("dice.js adjustHapplyDamageAndChatPRoll resist", { resist, damageType });
             if (resist && Number.isNumeric(resist)) {
                 const amount = parseInt(resist);
                 if (amount && amount != 0) {
                     const resistAmount = (amount * 0.01); // get percent multiplier
                     rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
-                    // console.log("dice.js applyDamageAndChat resist", { amount, resistAmount, rollTotal });
                 }
             }
 
@@ -361,38 +391,29 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
             let effectsBundle = duplicate(targetToken.actor.data.effects);
             let absorbed = 0;
-            // console.log("dice.js applyDamageAndChat absorb absorbEffects", { effectsBundle });
             let depletedEffect = []
             effectsBundle.forEach((effect, efindex) => {
-                // console.log("dice.js absorb absorbEffects effect", { effect });
                 if (!effect.disabled) {
                     effect.changes.forEach((change, index) => {
-                        // console.log("dice.js absorb absorbEffects change", { change });
                         if (rollTotal > 0 && change.key === 'ABSORB') {
                             const rollTotalOrig = rollTotal;
                             let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
-                            // console.log("dice.js absorb absorbEffects amount", { amount, dmgtype });
                             if (amount && dmgtype) {
                                 amount = parseInt(amount);
                                 if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
                                     let amountleft = amount;
                                     const absorbDiff = rollTotal - amount;
-                                    // console.log("dice.js absorb absorbEffects", { absorbDiff, amount, dmgtype });
                                     if (absorbDiff < 0) { // absorbed it all, save the rest
                                         amountleft = Math.abs(absorbDiff);
-                                        // console.log("dice.js applyDamageAndChat absorbed", rollTotal);
                                         absorbed += rollTotal;
                                         rollTotal = 0;
                                     } else {
                                         rollTotal = absorbDiff;
                                         amountleft = 0;
-                                        // console.log("dice.js absorb effect", effect);
                                         depletedEffect.push(effect._id);
-                                        // console.log("dice.js applyDamageAndChat absorbed", amount);
                                         absorbed += amount;
                                     }
                                     change.value = `${amountleft} ${dmgtype}`;
-                                    // console.log("dice.js absorb absorb", { change, rollTotal, amountleft });
                                     if (dmgtype === 'none') {
                                         // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
                                         rollTotal = rollTotalOrig;
@@ -428,16 +449,13 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
         }
 
         if (clearSaveCache) { // we used up the save for 1/2, clear flag
-            // console.log("dice.js applyDamageAndChat clearSaveCache", clearSaveCache);
             deleteSaveCache(sourceActor, targetToken);
             clearSaveCache = false;
         }
         console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);
         damageTotalDone += rollTotal;
-        // console.log("dice.js applyDamageAndChat damageTotalDone", { damageTotalDone, absorbedTotal, rollTotal, clearSaveCache, halfDamageFromSave });
         if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
     } // end for dmg
-
     // targetToken, damageTotalDone, bDamage, damageTypes
 
     return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal })

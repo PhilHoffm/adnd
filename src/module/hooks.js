@@ -168,32 +168,13 @@ export default function () {
      * Hook to manage start of new combat turn
      * 
      */
-    Hooks.on("preUpdateCombat", (combat, data) => {
-        // console.log("hooks.js Hook: preUpdateCombat 1 ", { combat, data });
-        // combat.combatants.forEach(entry => {
-        //     // clear saveCache
-        //     console.log("hooks.js Hook: preUpdateCombat 2 entry.actor.token", entry.actor.token);
-        //     entry.actor.token.unsetFlag("osric", "saveCache");
-        //     //
-        //     combatManager.processRegen(entry.actor.token);
-        // });
-        console.log("hooks.js Hook: preUpdateCombat 3 END");
+    Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
+        // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+        combatManager._preUpdateCombat(combat, updateData, options, userId);
     });
-
-    Hooks.on("updateCombat", (combat, data, options) => {
-        console.log("hooks.js Hook: updateCombat START ", { combat, data, options });
-
-        if (data.round > 0) {
-            // start of the new round
-            combatManager.newRound(combat);
-        } else if (data.turn > 0) {
-            // next players turn
-            console.log("hooks.js Hook: updateCombat TURN");
-            combatManager.nextCombatantsTurn(combat);
-        } else {
-            console.log("hooks.js Hook: updateCombat ?????");
-        }
-        console.log("hooks.js Hook: updateCombat: DONE");
+    Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
+        // console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        await combatManager._updateCombat(combat, updateData, options, userId);
     });
     /**
      * 
