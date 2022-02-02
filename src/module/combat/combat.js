@@ -1,5 +1,7 @@
 import * as utilitiesManager from "../utilities.js";
 
+let lastTurn;
+
 /**
  * Extend Combat to tweak initiative order/etc
  */
@@ -29,6 +31,16 @@ export class OSRICCombat extends Combat {
  * 
  */
     async nextRound() {
+        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+        if (rollInitEachRound) {
+            // allows all to roll initiative
+            await this.resetAll();
+            // get npcs and roll their initiative
+            const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
+            console.log("combat.js nextRound npcs", npcs);
+            await this.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
+        }
+
         let turn = this.data.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
         if (this.settings.skipDefeated && (turn !== null)) {
             turn = this.turns.findIndex(t => !t.isDefeated);
@@ -39,21 +51,45 @@ export class OSRICCombat extends Combat {
         }
         let advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.turnTime;
         advanceTime += CONFIG.time.roundTime;
-
-        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
-        if (rollInitEachRound) {
-            // allows all to roll initiative
-            await this.resetAll();
-            // get npcs and roll their initiative
-            const npcs = this.turns.filter(t => (!t.actor || !t.players.length));
-            console.log("combat.js nextRound npcs", npcs);
-            await this.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
-        }
         return this.update({ round: this.round + 1, turn }, { advanceTime });
     }
 
 }
+/**
+ * 
+ * Run "new round" processes.
+ * 
+ * @param {*} combat 
+ */
+export function newRound(combat) {
+    console.log("combat.js newRound", { combat });
 
+    combat.combatants.forEach(entry => {
+        // clear saveCache
+        processStartRound(entry);
+    });
+
+}
+
+/**
+ * 
+ * Next turn in the round of combat
+ * 
+ * @param {*} combat 
+ */
+export function nextCombatantsTurn(combat) {
+    console.log("combat.js nextCombatantsTurn", { combat });
+    if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
+        console.log("combat.js nextCombatantsTurn NAME=========>", combat.combatant.name);
+        // process Regeneration
+        processRegen(combat.combatant);
+
+        // process ongoing damage
+        processOngoingDamage(combat.combatant);
+
+        lastTurn = combat.combatant;
+    }
+}
 /**
  * 
  * Function usually related to combat
@@ -71,11 +107,6 @@ export function processStartRound(tokenDocument) {
 
     // flush saveCache
     tokenDocument.unsetFlag("osric", "saveCache");
-    // process Regeneration
-    processRegen(tokenDocument.token);
-
-    // process ongoing damage
-
 }
 
 /**
@@ -84,78 +115,59 @@ export function processStartRound(tokenDocument) {
  * 
  * @param {*} token 
  */
-function processRegen(token) {
+function processRegen(combatant) {
     // console.log("processRegen token", token);
-    if (token) {
-        const regenValue = token.actor.data.data?.mods?.heal?.regen ?? 0;
-        // console.log("processRegen regenValue", regenValue);
-        if (regenValue) {
-            utilitiesManager.adjustActorHealth(token.actor, regenValue);
-        }
+    const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
+    // console.log("processRegen regenValue", regenValue);
+    if (regenValue) {
+        utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
     }
 }
 
-/**
- * 
- * Run "new round" processes.
- * 
- * @param {*} combat 
- */
-export function newRound(combat) {
-    console.log("combat.js newRound", { combat });
+function processOngoingDamage(combatant) {
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    combat.combatants.forEach(entry => {
-        // clear saveCache
-        processStartRound(entry);
-    });
+    console.log("combat.js processOngoingDamage", combatant);
+    // combat.combatant.id;
 
-    //TODO damage overtime here?
-    if (combat && combat.combatant && combat.started) {
-        console.log("combat.js newRound", combat.combatant);
-        // combat.combatant.id;
-        for (const effect of combat.combatant.actor.data.effects) {
-            if (!effect.data.disabled) {
-                for (const change of effect.data.changes) {
-                    if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
-                        //TODO have formula space damage type
-                        let match = change.key.match(/[\w\.]+\s(.*)$/i);
-                        if (match && match[1]) {
-                            const dmgFormula = match[1].trim();
-                            const dmgType = change.value.trim();
-                            console.log("combat.js newRound", { dmgFormula, dmgType });
-                            const roll = new Roll(dmgFormula, combat.combatant.actor.data).roll({ async: true })
-                                .then(async (roll) => {
-                                    if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-                                    // calculate damage and result damage resists
-                                    const rolled = {
-                                        rawformulas: [roll.formula],
-                                        formulas: [roll.formula],
-                                        results: [roll.result],
-                                        totals: [roll.total],
-                                        totalValues: roll.total,
-                                    };
-                                    let dmgDone = [];
-                                    dmgDone.push({
-                                        dmg: roll.total,
-                                        type: dmgType,
-                                        roll: roll,
-                                    });
-                                    //TODO apply resists to damage.
-                                    const targetToken = await canvas.tokens.get(combat.combatant.token.id);
-
-                                    const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                    //TODO add chat Card for this
-                                    console.log("combat.js newRound", { targetToken, rolled, roll, dmgDone, rdmg });
-                                    const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '');
-                                    utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+    for (const effect of combatant.actor.data.effects) {
+        if (!effect.data.disabled) {
+            for (const change of effect.data.changes) {
+                if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
+                    let match = change.key.match(/[\w\.]+\s(.*)$/i);
+                    if (match && match[1]) {
+                        const dmgFormula = match[1].trim();
+                        const dmgType = change.value.trim();
+                        console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
+                        const roll = new Roll(dmgFormula, combatant.actor.data).roll({ async: true })
+                            .then(async (roll) => {
+                                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+                                // calculate damage and result damage resists
+                                const rolled = {
+                                    rawformulas: [roll.formula],
+                                    formulas: [roll.formula],
+                                    results: [roll.result],
+                                    totals: [roll.total],
+                                    totalValues: roll.total,
+                                };
+                                let dmgDone = [];
+                                dmgDone.push({
+                                    dmg: roll.total,
+                                    type: dmgType,
+                                    roll: roll,
                                 });
-                        }
+                                const targetToken = await canvas.tokens.get(combatant.token.id);
+
+                                const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
+                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '');
+                                utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+                            });
                     }
                 }
             }
         }
-
     }
+
 }
 
 /**

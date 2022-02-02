@@ -184,14 +184,16 @@ export default function () {
         console.log("hooks.js Hook: updateCombat START ", { combat, data, options });
 
         if (data.round > 0) {
+            // start of the new round
             combatManager.newRound(combat);
         } else if (data.turn > 0) {
-            // track turn stuff
+            // next players turn
             console.log("hooks.js Hook: updateCombat TURN");
+            combatManager.nextCombatantsTurn(combat);
         } else {
             console.log("hooks.js Hook: updateCombat ?????");
         }
-        console.log("hooks.js Hook: updateCombat 4 END");
+        console.log("hooks.js Hook: updateCombat: DONE");
     });
     /**
      * 
