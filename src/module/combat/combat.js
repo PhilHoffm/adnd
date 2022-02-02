@@ -169,7 +169,9 @@ export function newRound(combat) {
  * @returns 
  */
 export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
-    // console.log("dice.js applyDamageAndChat targetToken--->", targetToken);
+
+    console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+
     let targetActor = targetToken.actor;
     let damageTotalDone = 0;
     let absorbedTotal = 0;
@@ -187,27 +189,34 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
      * @returns 
      */
     const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
+        console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
         let newTotal = rollTotal;
         findOneMatch:
         for (const effect of targetActor.data.effects) {
             if (!effect.data.disabled) {
+                console.log("combat.js processDamageModifications _resistHelper", { effect });
                 for (const change of effect.data.changes) {
+                    console.log("combat.js processDamageModifications _resistHelper", { change });
                     if (change.key === `data.mods.${resistanceType}`) {
                         const resists = change.value.split(",").map(function (entry) {
                             return entry.trim().toLowerCase();
                         });
+                        console.log("combat.js processDamageModifications _resistHelper", { change });
                         if (resists.includes(dmgType.toLowerCase())) {
                             switch (resistanceType) {
                                 case 'immune':
                                     newTotal = 0;
+                                    console.log("combat.js processDamageModifications _resistHelper immune");
                                     break;
 
                                 case 'vuln':
                                     newTotal = (Math.round(rollTotal * 2));
+                                    console.log("combat.js processDamageModifications _resistHelper vuln");
                                     break;
 
                                 default:
                                     newTotal = (Math.round(rollTotal * 0.5));
+                                    console.log("combat.js processDamageModifications _resistHelper resist/all others");
                                     break;
                             }
                             // we only match one
@@ -224,13 +233,13 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
     // loop through each damage formula rolled
     for (let entry of dmgDone) {
         let rollTotal = entry.dmg;
-        // console.log("dice.js applyDamageAndChat rollTotal =", rollTotal);
+        console.log("combat.js processDamageModifications ", { entry, rollTotal });
         const damageType = entry.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-        console.log("combat.js applyDamageAndChat targetToken--->", { targetToken }, typeof targetToken);
         const saveCache = await targetToken.document.getFlag("osric", "saveCache");
         const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-        // console.log("dice.js applyDamageAndChat saveCache", saveCache, sourceActor.id, halfDamageFromSave);
+
+        console.log("combat.js processDamageModifications ", { saveCache, halfDamageFromSave });
 
         // if this is damage, calculate resists
         if (bDamage) {
@@ -240,6 +249,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
 
             // check weapon for magic to hit potency and metal type that works
             if ((sourceItem && sourceItem.type === 'weapon')) {
+                console.log("combat.js processDamageModifications ", { sourceItem });
                 // console.log("dice.js metals section sourceItem", sourceItem)
                 // console.log("dice.js metals section sourceAction", sourceAction)
                 let specialMetal = false; // Need to know if we found special metal in item
@@ -334,9 +344,13 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             }
 
             //// data.mods.{resist|immune|vuln} value = type like fire,cold,slashing
+            console.log("combat.js processDamageModifications 1", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
+            console.log("combat.js processDamageModifications 2", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
+            console.log("combat.js processDamageModifications 3", { rollTotal });
             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
+            console.log("combat.js processDamageModifications 4", { rollTotal });
             ////
 
             // Abbsorb damage
