@@ -317,3 +317,21 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
 
     return actionBundle;
 }
+
+export async function populateFormulaEvals(actor, actions) {
+    console.log("populateFormulaEvals EVAL", { actor, actions })
+    for (const action of actions) {
+        if (action.formula) {
+            console.log("populateFormulaEvals EVAL", { action })
+            try {
+                let roll = new Roll(action.formula, actor.data);
+                await roll.evaluate();
+                action.formulaEvaluated = roll.formula;
+                console.log("populateFormulaEvals EVAL", { roll })
+            } catch (err) {
+                console.log("populateFormulaEvals EVAL", { err })
+                action.formulaEvaluated = action.formula;
+            }
+        }
+    }
+}

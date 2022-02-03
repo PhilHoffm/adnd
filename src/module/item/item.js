@@ -75,6 +75,8 @@ export class OSRICItem extends Item {
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)
 
+    await action.populateFormulaEvals(data.sourceActor, data.actions);
+
     let cardData = {
       ...this.data,
       item: data.item,

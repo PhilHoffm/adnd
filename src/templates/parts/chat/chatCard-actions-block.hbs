@@ -52,8 +52,8 @@
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text">
-                        {{localize "OSRIC.chat.damage"}} ({{resolveFormula action.formula ../sourceActor}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
+                    <div class="center-text" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                        {{localize "OSRIC.chat.damage"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{#else}}action.formula{{/if}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
                     </div>
                 </div>
             </button>
@@ -66,7 +66,7 @@
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text">{{localize "OSRIC.chat.heal"}} ({{ resolveFormula action.formula ../sourceActor }})</div>
+                    <div class="center-text" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{#else}}action.formula{{/if}})</div>
                 </div>
                 
             </button>

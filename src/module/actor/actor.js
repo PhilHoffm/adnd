@@ -767,6 +767,8 @@ export class OSRICActor extends Actor {
 
     const token = this.getToken();
 
+    await action.populateFormulaEvals(this, actionSource.data.data.actionList[data.actionGroup]);
+
     let cardData = {
       ...this.data,
       item: data.item,
