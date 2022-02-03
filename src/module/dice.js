@@ -303,7 +303,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         for (const profItem of sourceActor.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === sourceItem.id) {
-                    const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
+                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
                     profDamage += weaponDamageMod;
                 }
             }
@@ -530,7 +530,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         for (const profItem of sourceActor.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === weaponItem.id) {
-                    const weaponHitMod = utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
+                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
                     profHit += weaponHitMod;
                 }
             }

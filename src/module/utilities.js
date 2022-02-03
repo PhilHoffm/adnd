@@ -293,11 +293,12 @@ export async function useActionCharge(actor, action) {
  * Evaluate a formula to it's total number value
  * @param {String} formula 
  */
-export function evaluateFormulaValue(formula, data = {}) {
+export async function evaluateFormulaValue(formula, data = {}) {
     if (formula) {
         let fRoll;
         try {
-            fRoll = new Roll(String(formula), data).roll({ async: false });
+            // fRoll = new Roll(String(formula), data).roll({ async: false });
+            fRoll = await new Roll(String(formula), data).roll();
         } catch {
             return 0
         }

@@ -40,12 +40,13 @@ export default function () {
     });
 
     // used for displaying player friendly formula, such as 5d6 instead of the complete
-    Handlebars.registerHelper('resolveFormula', function (v1, v2, options) {
+    Handlebars.registerHelper('resolveFormula', async function (v1, v2, options) {
         // console.log("resolveFormula vars=========>", { v1, v2 })
         if (v1 && v2) {
             let rolled;
             try {
-                rolled = new Roll(String(v1), v2.data).roll({ async: false });
+                // rolled = new Roll(String(v1), v2.data).roll({ async: false });
+                rolled = await new Roll(String(v1), v2.data).roll();
             } catch (err) {
                 return `handlebar helper, resolveFormula: formula error ${err}`
             }
