@@ -1,5 +1,8 @@
 {
     "OSRIC": {
+        "COMBAT": {
+            "delay": "Delay actor turn to end of round"
+        },
         "ActorName" : "Character Name",
         "add" : "Add",
         "areyousure":"Are you sure you want to delete this?",

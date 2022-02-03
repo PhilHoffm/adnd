@@ -49,7 +49,8 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actions-block.hbs",
 
         // Chat Cards
-        "systems/osric/templates/parts/chat/chatCard-actions-block.hbs"
+        "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
+
     ];
     return loadTemplates(templatePaths);
 };

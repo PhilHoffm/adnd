@@ -7,6 +7,7 @@ import { preloadHandlebarsTemplates } from "./preloadTemplates.js";
 import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
+import { OSRICCombatTracker } from "./combat/combatTracker.js";
 import { OSRICToken } from "./token/token.js";
 import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
 
@@ -75,6 +76,7 @@ Hooks.once('init', async function () {
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
+  CONFIG.ui.combat = OSRICCombatTracker;
 
 
   console.log("osric.js CONFIG", CONFIG);

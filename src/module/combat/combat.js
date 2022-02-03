@@ -26,6 +26,15 @@ export class OSRICCombat extends Combat {
         return a.tokenId - b.tokenId;
     }
 
+    _getLastInInitiative() {
+        let lastInit = 0;
+        this.combatants.forEach(element => {
+            if (element.initiative > lastInit) lastInit = element.initiative;
+        });
+        return lastInit;
+    }
+
+
 }
 
 /**
@@ -116,7 +125,7 @@ export function newRound(combat) {
  * @param {*} combat 
  */
 export async function reRollInitiative(combat) {
-    console.log("combat.js newRound", { combat });
+    console.log("combat.js reRollInitiative", { combat });
     const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
     if (rollInitEachRound) {
         // get npcs and roll their initiative
@@ -152,14 +161,12 @@ export function processSaveCache(tokenDocument) {
  * 
  * @param {*} token 
  */
-function processOngoingHealthAdjustments(tokenDocument) {
-    // console.log("processRegen token", token);
-    const regenValue = tokenDocument.actor.data.data?.mods?.heal?.regen ?? 0;
+function processOngoingHealthAdjustments(combatant) {
+    console.log("processOngoingHealthAdjustments token", combatant);
+    const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
     // console.log("processRegen regenValue", regenValue);
-    if (regenValue) {
-        utilitiesManager.adjustActorHealth(tokenDocument.actor, regenValue);
-    }
-    processOngoingDamage(tokenDocument);
+    if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
+    if (!combatant.isDefeated) processOngoingDamage(combatant);
 }
 
 function processOngoingDamage(tokenDocument) {
