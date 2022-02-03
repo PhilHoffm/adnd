@@ -8,8 +8,8 @@
 <ol></ol>
 {{#if (lookup ../actor.data (lookup ../config.inventoryTypeMaps category))}}
         <div class="category inventory">
-            <div class="item-titles" >
-                <div class="flexrow item-header">
+            <div class="actor-titles item-titles" >
+                <div class="flexrow actor-header item-header">
                     {{!-- <div class="item-caret"><i class="fas fa-caret-down"></i></div> --}}
                     <span align="left">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
                     <div class="item-controls"></div>

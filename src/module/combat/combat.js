@@ -3,20 +3,6 @@ import * as utilitiesManager from "../utilities.js";
 let lastTurn;
 
 /**
- * We have to use this toggle to manage the wierdness of
- * the combat update methods. We reroll initiative at the 
- * start of a new round which triggers a new updateCombat 
- * which triggers a combatant turn update.
- * 
- * The way we counter this is by looking for a new round, 
- * setting this flag, then we look for turn 0 before we 
- * turn it off.
- * 
- */
-let newRoundStarted = false;
-//
-
-/**
  * Extend Combat to tweak initiative order/etc
  */
 export class OSRICCombat extends Combat {
@@ -71,7 +57,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate, newRoundStarted });
+    console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         // start of the new round
         await reRollInitiative(combat);
@@ -80,10 +66,10 @@ export async function _updateCombat(combat, updateData, options, userId) {
         if (turnUpdate) {
             const turnCount = getProperty(updateData, "turn");
             // next players turn
-            if (!newRoundStarted || (newRoundStarted && turnCount == 0)) {
-                newRoundStarted = false;
-                nextCombatantsTurn(combat);
-            }
+            // if (!newRoundStarted || (newRoundStarted && turnCount == 0)) {
+            //     newRoundStarted = false;
+            nextCombatantsTurn(combat);
+            // }
         } else {
             // console.log("combat.js _updateCombat");
         }
@@ -98,7 +84,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
 export function nextCombatantsTurn(combat) {
     console.log("combat.js nextCombatantsTurn", { combat });
     // if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
-    processOngoingHealthAdjustments(combat.combatant);
+    // processOngoingHealthAdjustments(combat.combatant);
     lastTurn = combat.combatant;
     // }
 }
@@ -114,7 +100,11 @@ export function newRound(combat) {
     combat.combatants.forEach(entry => {
         // clear saveCache
         processSaveCache(entry);
-        newRoundStarted = true;
+
+        //TODO this would be better on the turn start but the way
+        // updateCombat/preUpdateCombat work with initiative rerolling
+        // each round it's a mess and I couldn't get it working right.
+        processOngoingHealthAdjustments(entry);
     });
 
 }

@@ -174,16 +174,16 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareMemorizationSlotData(data) {
-    // console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
+    console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
 
     data.data.memorizations = {};
     let hasSpellSlots = false;
-    for (const spellType in data.actor.data.data.spellInfo.slots) {
+    for (const spellType in data.data.spellInfo.slots) {
       let bTypeHasSlots = false;
       // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
-      Object.values(data.actor.data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
+      Object.values(data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
         if (slotCount > 0) {
           hasSpellSlots = true;
           bTypeHasSlots = true;
@@ -215,7 +215,7 @@ export class OSRICActorSheet extends ActorSheet {
       if (bTypeHasSlots) {
         data.data.memorizations[spellType] = {
           'memslots': data.data.spellInfo.memorization[spellType],
-          'spellslots': data.actor.data.data.spellInfo.slots[spellType],
+          'spellslots': data.data.spellInfo.slots[spellType],
           'spellsByLevel': data.data.spellsByLevel[spellType],
         }
       }
@@ -224,7 +224,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // data.actor.data.data.spellInfo.memorization;
 
-    data.actor.hasSpellSlots = hasSpellSlots;
+    this.actor.hasSpellSlots = hasSpellSlots;
   }
 
   /**
@@ -269,7 +269,7 @@ export class OSRICActorSheet extends ActorSheet {
 
             // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
 
-            if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+            if (sheetData.data.spellInfo.slots[spellType].value[spellLevel]) {
               if (!sheetData.data.spellsByLevel[spellType][spellLevel]) sheetData.data.spellsByLevel[spellType][spellLevel] = {};
               sheetData.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
             }
@@ -425,6 +425,14 @@ export class OSRICActorSheet extends ActorSheet {
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
     }
+
+
+    // html.find('.memorization-spelllist-refresh').click(async (ev) => {
+    //   if (game.user.isGM || this.actor.isOwner) {
+    //     this._prepareSpellsByLevel(this.actor.data);
+    //     this._prepareMemorizationSlotData(sheetData);
+    //   }
+    // });
 
     // Item Dragging
     let handler = ev => this._onDragItemStart(ev);

@@ -6,8 +6,8 @@
 {{log "main-tab, actor.data.armorClass.rear---->" actor.data.armorClass.rear}} 
 
 <div class="grouping-border">
-    <div class="character-sheet-main-tab">
-        <div class="flexrow">
+    <div class="actor-titles character-sheet-main-tab">
+        <div class="actor-header flexrow">
             <div class="resource-label">{{ localize "OSRIC.classname" }}</div>
             <div class="resource-label">{{ localize "OSRIC.background" }}</div>
         </div>
@@ -27,9 +27,11 @@
                 {{/if}}
             </div>
         </div>
-        <div class="flexrow">
-            <div class="resource-label">{{ localize "OSRIC.race" }}</div>
-            <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
+        <div class="actor-titles">
+            <div class="actor-header flexrow">
+                <div class="resource-label">{{ localize "OSRIC.race" }}</div>
+                <div class="resource-label">{{ localize "OSRIC.alignment" }}</div>
+            </div>
         </div>
 
         <div class="flexrow character-race">

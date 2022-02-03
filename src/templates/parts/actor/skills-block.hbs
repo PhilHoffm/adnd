@@ -6,19 +6,21 @@
     {{log "skills-block.hbs data" data}} --}}
 
 
-        <div class="item-titles flexrow item-header">
-            <div class="item-caret"><i class="fas fa-caret-down"></i></div>
-            <span align="left" class="item-name">Skills</span>
-            <div class="item-controls"></div>
+        <div class="actor-titles">
+            <div class="actor-header flexrow">
+                <div class="item-caret"><i class="fas fa-caret-down"></i></div>
+                <span align="left" class="item-name">Skills</span>
+                <div class="item-controls"></div>
+            </div>
         </div>
         <ol class="item-list">
-            <li class="item-header">
+            <div class="actor-titles">
                 <div class="item flexrow">
                     <div class="item-image flexrow"></div>
                     <div class="item-name flexrow"><h4>Name</h4></div>
                     <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div>
                 </div>
-            </li>
+            </div>
             {{#each actor.data.skills as |item id|}}
             
             {{!-- {{log "skills-block.hbs item" item}}

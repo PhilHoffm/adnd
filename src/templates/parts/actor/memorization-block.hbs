@@ -9,15 +9,20 @@
 {{#if actor.hasSpellSlots}}
 <div class="grouping-border">
 
+
     <div class="spells-list">
-        <div class="item-titles">
-            <div class="item-header" style="text-align:center;">Spells</div>
+        <div class="actor-titles">
+            <div class="actor-header flexrow">
+                <div style="text-align:center;flex-grow: 6">Spells</div>            
+                {{!-- <a class="memorization-spelllist-refresh" style="text-align: right;justify-content: right; flex-shrink: 6" data-action="refresh" title="Refresh"><i class="fas fa-sync"></i></a> --}}
+            </div>
+            
         </div>           
         {{#each data.memorizations as |slotData spellType|}}
-            <div class="item-titles">
+            <div class="actor-titles">
                 <div class="item-header memorization-titles" style="text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
             </div>
-            <div class="item-titles flexrow" style="font-weight: 400;">
+            <div class="actor-titles flexrow" style="font-weight: 400;">
                 <div style="flex-basis: 25px;flex-grow: 0;"></div>
                 <div>Name</div>
                 <div>Level</div>
