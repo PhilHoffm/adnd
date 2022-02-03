@@ -39,19 +39,6 @@ export default function () {
         return str.toLowerCase();
     });
 
-    // This is useless now that they broke async: false. //BUG
-    // used for displaying player friendly formula, such as 5d6 instead of the complete
-    Handlebars.registerHelper('resolveFormula', async function (v1, v2, options) {
-        // console.log("resolveFormula vars=========>", { v1, v2 })
-        if (v1 && v2) {
-            let rolled;
-            rolled = new Roll(String(v1), v2.data).evaluate({ async: false });
-            return rolled.formula
-        } else {
-            return v1;
-        }
-    });
-
     Handlebars.registerHelper('checklength', function (v1, v2, options) {
         'use strict';
 

@@ -59,8 +59,7 @@
                             {{/includes}}
 
                             {{#if action.formula}}
-                                {{!-- <div class="action-formula text-trunc">{{ resolveFormula action.formula ../../actor }}</div> --}}
-                                <div class="action-formula text-trunc" >{{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{#else}}action.formula{{/if}}</div>
+                                <div class="action-formula text-trunc" >{{#if action.formulaEvaluated}} {{action.formulaEvaluated}}{{else}}{{action.formula}}{{/if}}</div>
                             {{/if}}
 
                             {{#if action.speed}}

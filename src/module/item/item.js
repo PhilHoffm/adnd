@@ -10,6 +10,17 @@ import * as action from "../apps/action.js";
  */
 export class OSRICItem extends Item {
 
+  chatTemplate = {
+    // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
+    "skill": "systems/osric/templates/parts/chat/chatCard-skill.hbs",
+    "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
+    "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
+    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
+    "potion": "systems/osric/templates/parts/chat/chatCard-action.hbs",
+    // "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
+  }
+
+
   /**
      * Augment the basic Item data model with additional dynamic data.
      */
@@ -46,17 +57,6 @@ export class OSRICItem extends Item {
   //   const item = super._onCreate(data, options, userId);
   //   console.log("item.js _onCreate", { item });
   // }
-
-  chatTemplate = {
-    // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
-    "skill": "systems/osric/templates/parts/chat/chatCard-skill.hbs",
-    "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
-    "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
-    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
-    "potion": "systems/osric/templates/parts/chat/chatCard-action.hbs",
-    // "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
-  }
-
 
   /**
    * Send data from chat click roll to a chatCard template

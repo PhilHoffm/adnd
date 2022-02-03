@@ -8,6 +8,10 @@ import * as utilitiesManager from "../utilities.js";
  */
 export class OSRICActor extends Actor {
 
+  chatTemplate = {
+    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs"
+  }
+
   /**
    * 
    * called before actor created
@@ -62,10 +66,6 @@ export class OSRICActor extends Actor {
     // do stuff to changed, options, etc
     console.log("actor.js", "_preUpdate", { changed, options, user })
     await super._preUpdate(changed, options, user);
-  }
-
-  chatTemplate = {
-    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs"
   }
 
   /**
