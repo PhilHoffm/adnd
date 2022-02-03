@@ -94,7 +94,8 @@
             <li class="class-rank-header flexrow flex-text-center">
                 <div class="class-weaponprofs-start text-trunc">AC</div>
                 <div class="class-weaponprofs-start text-trunc">HP</div>
-                <div class="class-weaponprofs-start text-trunc">Last CON Level</div>
+                <div class="class-weaponprofs-start text-trunc" title="Last level to apply consitution bonuses in hitpoint calculations" >Last HD</div>
+                <div class="class-weaponprofs-start text-trunc" title="Use warrior consitution bonus">Bonus HP</div>
             </li>
         </ul>
         <ul class="class-rank-header">
@@ -106,8 +107,11 @@
                     <input name="data.features.hpConFormula" type="text" value="{{data.features.hpConFormula}}" />
                 </div>
                 <div class="class-features-lasthd">
-                    <input name="data.features.lastHitDice" type="text" value="{{data.features.lastHitDice}}"
+                    <input name="data.features.lasthitdice" type="text" value="{{data.features.lasthitdice}}"
                         data-dtype="Number" />
+                </div>
+                <div class="class-features-bonuscon" style="text-align: center;">
+                    <input type="checkbox" name="data.features.bonuscon" {{ checked data.features.bonuscon }} />
                 </div>
             </li>
         </ul>

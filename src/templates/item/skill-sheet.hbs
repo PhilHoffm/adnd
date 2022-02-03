@@ -13,7 +13,7 @@
             <div class="skill-ability">Ability</div>
             <div class="skill-formula">Formula</div>
             {{#if (eq data.features.ability 'none')}}
-                <div class="skill-value">Target Value</div>
+                <div class="skill-value">Target Formula</div>
             {{/if}}
         </div>
     </div>
@@ -41,8 +41,8 @@
                 <input name="data.features.formula" type="text" value="{{data.features.formula}}" />
             </div>
             {{#if (eq data.features.ability 'none')}}
-                <div class="skill-value">
-                    <input name="data.features.value" type="text" value="{{data.features.value}}" data-dtype="Number" />
+                <div class="skill-target">
+                    <input name="data.features.target" type="text" value="{{data.features.target}}" />
                 </div>
             {{/if}}
         </div>

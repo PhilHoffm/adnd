@@ -1005,13 +1005,16 @@ export async function rollSkillCheck(actor, skillItem) {
 
     // this is an ability check type.
     if (skillItem.data.data.features.ability !== 'none') {
-        target = parseInt(actor.data.data.abilities[skillItem.data.data.features.ability].value);
+        target = actor.data.data.abilities[skillItem.data.data.features.ability].target;
         checkName = game.i18n.localize(`OSRIC.abilityTypes.${skillItem.data.data.features.ability}`);
     } else {
         // this is a skill check, general type
         checkName = skillItem.name;
-        target = parseInt(skillItem.data.data.features.value);
+        target = skillItem.data.data.features.target;
     }
+    target = await utilitiesManager.evaluateFormulaValue(target, actor.data);
+    target = parseInt(target);
+
     /// apply modifiers, set label, run roll
     let mod = 0;
     // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization

@@ -386,7 +386,8 @@
          "features":{
             "acDexFormula":"@data.abilities.dex.defensive",
             "hpConFormula":"@data.abilities.con.hp",
-            "lastHitDice":9
+            "lasthitdice":9,
+            "bonuscon": false
          },
          "proficiencies":{
             "penalty": -4,
@@ -540,7 +541,7 @@
             "property":"",
             "type":"decending",
             "ability":"none",
-            "value":20,
+            "target":20,
             "formula":"1d20",
             "cost":1,
             "modifiers":{

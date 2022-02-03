@@ -107,7 +107,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareClassData(sheetData) {
-    // console.log("actor-sheet.js _prepareClassData", "sheetData", sheetData)
+    console.log("actor-sheet.js _prepareClassData sheetData", sheetData)
     const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       let className = "";
@@ -128,7 +128,16 @@ export class OSRICActorSheet extends ActorSheet {
             "neededxp": classEntry.data.data.ranks[index]?.xp || 0
           }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-          sheetData.data.attributes.hp.max += addHP;
+
+          // calculate con bonus
+          const conScore = sheetData.data.abilities.con.value;
+          const lastHDLevel = classEntry.data.data.features.lasthitdice;
+          const conBonus = game.osric.config.constitutionTable[conScore][0][0];
+          let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
+          if (!conBonusWarrior) conBonusWarrior = conBonus;
+          const hpBonus = classEntry.data.data.features.bonuscon ? conBonusWarrior : conBonus
+          console.log("actor-sheet.js _prepareClassData entry", { conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus });
+          sheetData.data.attributes.hp.max += (addHP + (Math.ceil(hpBonus / activeClassCount)));
         });
       });
 
@@ -136,15 +145,14 @@ export class OSRICActorSheet extends ActorSheet {
       if (sheetData.data.attributes.hp.max > hpMaxOrig) {
         const diff = sheetData.data.attributes.hp.max - hpMaxOrig;
         if (diff != 0) {
-          // console.log("actor-sheet.js _prepareClassData diff", diff);
-          // console.log("actor-sheet.js _prepareClassData sheetData.data.attributes.hp.value", sheetData.data.attributes.hp.value);
           sheetData.data.attributes.hp.value += diff;
         }
-        if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
-          sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
-        }
-
       }
+      // if current hp is greater than max now, adjust to current max.
+      if (sheetData.data.attributes.hp.value > sheetData.data.attributes.hp.max) {
+        sheetData.data.attributes.hp.value = sheetData.data.attributes.hp.max;
+      }
+
       sheetData.data.classname = `${className} ${levelName}`;
     }
 
@@ -174,7 +182,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareMemorizationSlotData(data) {
-    console.log("actor-sheet.js _prepareMemorizationSlotData", "data", data)
+    console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
 
@@ -187,6 +195,14 @@ export class OSRICActorSheet extends ActorSheet {
         if (slotCount > 0) {
           hasSpellSlots = true;
           bTypeHasSlots = true;
+
+          if (spellType === 'divine') {
+            const wis = data.data.abilities.wis.value;
+            if (wis > 25) wis = 25;
+            if (wis < 1) wis = 1;
+            const wisBonusSlots = game.osric.config.wisdomBonusSlots[wis][index];
+            slotCount += wisBonusSlots;
+          }
         }
 
         // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
@@ -1034,7 +1050,7 @@ export class OSRICActorSheet extends ActorSheet {
       let activeClassCount = Object.values(this.actor.data.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.data.deactiveClasses).length;
 
-      console.log("actor-sheet.js", "_configureHealth", activeClassCount, deactiveClassCount);
+      console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
 
       // if we're processing a class add from a new drag/dropped, we add 1 to the list.
       activeClassCount += processingDrop ? 1 : 0;

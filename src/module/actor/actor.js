@@ -116,7 +116,7 @@ export class OSRICActor extends Actor {
     }
 
     // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
-    // @caster.levels.{arcane|divine} TOTAL (base+mods)
+    // @rank.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(actorData);
 
 
@@ -128,6 +128,8 @@ export class OSRICActor extends Actor {
 
   /**
   * 
+  * FLip through classes and calculate levels for @ranks.levels.{}
+  * 
   * @param {*} actorData 
   */
   _prepareCasterLevels(actorData) {
@@ -137,16 +139,16 @@ export class OSRICActor extends Actor {
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
-    actorData.caster = {
+    actorData.rank = {
       levels: {
         arcane: 0,
         divine: 0
       }
     }
-    actorData.caster.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.mods?.levels?.arcane || 0));
-    actorData.caster.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.mods?.levels?.divine || 0));
+    actorData.rank.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.mods?.levels?.arcane || 0));
+    actorData.rank.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.mods?.levels?.divine || 0));
 
-    // Go through classes on character and get levels so we can reference as @caster.levels.fighter @caster.levels.paladin etc...
+    // Go through classes on character and get levels so we can reference as @rank.levels.fighter @rank.levels.paladin etc...
     this.data.classes.forEach(classEntry => {
       const match = classEntry.name.match(/^(\w+)/);
       const className = match ? match[1].toLowerCase() : '';
@@ -156,7 +158,7 @@ export class OSRICActor extends Actor {
         if (advancement && advancement.length) {
           const level = advancement[advancement.length - 1].level;
           if (level) {
-            actorData.caster.levels[className] =
+            actorData.rank.levels[className] =
               level + parseInt(actorData.mods?.levels?.[className] ? actorData.mods.levels[className] : 0);
           }
         }
@@ -166,6 +168,12 @@ export class OSRICActor extends Actor {
     // console.log("actor.js _prepareCasterLevels====== actorData 2", actorData)
   }
 
+  /**
+   * 
+   * Go through inventory, find equipped gear, set armor values
+   * 
+   * @param {*} actorData 
+   */
   _prepareArmorClass(actorData) {
     // console.log("actor.js _prepareArmorClass start", duplicate(actorData));
     console.log("actor.js _prepareArmorClass armors==============", actorData.armors);
@@ -544,12 +552,11 @@ export class OSRICActor extends Actor {
      * @param {*} data 
      */
   _buildAbilityFields(data) {
-    // console.log('actor-sheet.js', "_buildAbilityFields", "data", data);
-    // console.log("actor.js _buildAbilityFields======", "data", data)
-
     for (let [key, abl] of Object.entries(data.abilities)) {
-      // console.log("OSRIC.strengthTable[abl.value]", OSRIC.strengthTable[abl.value])
-      // console.log("actor.js _buildAbilityFields key/abl", { key, abl })
+      // sanity checks.
+      if (abl.value > 25) abl.value = 25;
+      if (abl.value < 1) abl.value = 1;
+
       switch (key) {
         case "str":
           let strValue = abl.value;
@@ -626,7 +633,7 @@ export class OSRICActor extends Actor {
         case "con":
           abl.fields = {
             hp: {
-              value: OSRIC.constitutionTable[abl.value][0],
+              value: OSRIC.constitutionTable[abl.value][0].join('/'),
               label: OSRIC.constitutionTable[0][0]
             },
             shock: {
@@ -882,30 +889,6 @@ export class OSRICActor extends Actor {
 
     return item;
   }
-
-
-  // /**
-  //  * 
-  //  * Used for spells stored on server as world or in pack.
-  //  * 
-  //  * @param {*} list 
-  //  * @param {*} id 
-  //  * @returns 
-  //  */
-  // async _getSpellById(list, id) {
-  //   console.log("actor.js _getSpellById", { list, id })
-  //   let spellMatch;
-  //   for (const spell of list) {
-  //     if (spell.id === id) {
-  //       spellMatch = spell;
-  //       break;
-  //     }
-  //   }
-
-  //   const spellItem = await spellMatch.pack.getDocument(spellMatch.id);
-  //   // console.log("actor.js _getSpellById", { spellMatch, spellItem })
-  //   return spellItem;
-  // }
 
 }
 
