@@ -975,7 +975,7 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_updateForLevelChange actor", this.actor);
 
     // the actors data
-    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
+    // let dataBundle = foundry.utils.deepClone(this.actor.data.data);
     // the advancement records from all level ups
     let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.data.data.advancement));
     // the record we store on the class item to track what happened in this level
@@ -991,7 +991,7 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       // dataBundle, advancementBundle, advancement =
       //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
-      await this._configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop);
+      await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
       // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
 
       // set level to the new level or previous level depending on levelup
@@ -1009,7 +1009,7 @@ export class OSRICActorSheet extends ActorSheet {
       await sourceClass.update({ "data.advancement": advancementBundle });
 
       // update for classes data
-      await this._updateFromClasses(level, levelIndex, sourceClass, dataBundle);
+      await this._updateFromClasses(level, levelIndex, sourceClass);
     }
   }
 
@@ -1024,11 +1024,11 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _updateFromClasses(level, levelIndex, sourceClass, dataBundle) {
 
-    this._reconfigureAbilities(sourceClass, level);
+    this._reconfigureAcademics(sourceClass, level);
     this._reconfigureRacialsAndBackground(sourceClass, level);
-    this._reconfigureSaves(dataBundle, levelIndex);
+    this._reconfigureSaves(levelIndex);
     // this needs to be updated before spells are reconfigured.
-    await this.actor.update({ "data": dataBundle });
+    // await this.actor.update({ "data": dataBundle });
 
     this._reconfigureAttributes();
     this._reconfigureSpellInfo();
@@ -1039,13 +1039,12 @@ export class OSRICActorSheet extends ActorSheet {
    * Configure health for level change
    * 
    * @param {*} sourceClass 
-   * @param {*} dataBundle 
    * @param {*} advancementBundle 
    * @param {*} advancement 
    * @param {*} levelup 
    * @returns 
    */
-  async _configureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup, processingDrop) {
+  async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
     const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
       advancement.level = advancementBundle.length + 1;
@@ -1091,15 +1090,21 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       if (advancementBundle.length) {
         const previousHP = advancementBundle[advancementBundle.length - 1].hp;
-        dataBundle.attributes.hp.max -= previousHP;
-        if (dataBundle.attributes.hp.value > dataBundle.attributes.hp.max) {
-          dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
+        let newMaxHP = this.actor.data.data.attributes.hp.max -= previousHP;
+        let newValueHP = this.actor.data.data.attributes.hp.value;
+        // dataBundle.attributes.hp.max -= previousHP;
+        if (this.actor.data.data.attributes.hp.value > newMaxHP) {
+          newValueHP = newMaxHP;
         }
+        const updates = {
+          'data.attributes.hp.max': newMaxHP,
+          'data.attributes.hp.value': newValueHP,
+        }
+        this.actor.update(updates);
       }
     }
 
     // console.log("actor-sheet.js", "_configureHealth dataBundle=--", duplicate(dataBundle));
-    return dataBundle, advancementBundle, advancement;
   }
 
 
@@ -1146,12 +1151,10 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * Reconfigure saves for class add/level changes
    * 
-   * @param {*} dataBundle actor.data.data
    * @param {*} levelIndex the index of the level to configure for (level-1)
    * @returns 
    */
-  _reconfigureSaves(dataBundle, levelIndex) {
-    const actor = this.actor;
+  _reconfigureSaves(levelIndex) {
     let saves = {
       "paralyzation": {
         "value": 20
@@ -1186,7 +1189,7 @@ export class OSRICActorSheet extends ActorSheet {
     };
 
     // check all active classes for save values for this level
-    actor.data.classes.forEach((classEntry) => {
+    this.actor.data.classes.forEach((classEntry) => {
       console.log("", "_reconfigureSaves classEntry", classEntry);
       for (let [key, saveType] of Object.entries(saves)) {
         console.log("", "_reconfigureSaves saveType", saveType, key);
@@ -1204,12 +1207,13 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("", "_reconfigureSaves saves", saves);
 
     // set new save values on character
-    for (let [key, cSaveType] of Object.entries(dataBundle.saves)) {
+    const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
+    for (let [key, cSaveType] of Object.entries(saveBundle)) {
       console.log("", "_reconfigureSaves cSaveType", cSaveType, key);
-      dataBundle.saves[key].value = saves[key].value;
+      saveBundle[key].value = saves[key].value;
     };
 
-    return dataBundle;
+    this.actor.update({ 'data.saves': saveBundle });
   }
 
   /**
@@ -1223,9 +1227,9 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex 
    * @returns 
    */
-  async _reconfigureAbilities(source, level) {
+  async _reconfigureAcademics(source, level) {
     const actor = this.actor;
-    console.log("actor-sheet.js _reconfigureAbilities", { source, level })
+    console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
@@ -1245,7 +1249,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-sheet.js _reconfigureAbilities", { addAbilities, removeAbilityIds })
+    console.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
     // remove any abilities we dont have
@@ -1261,11 +1265,11 @@ export class OSRICActorSheet extends ActorSheet {
   _reconfigureRacialsAndBackground(level) {
 
     for (const background of this.actor.data.backgrounds) {
-      this._reconfigureAbilities(background, level);
+      this._reconfigureAcademics(background, level);
     }
 
     for (const race of this.actor.data.races) {
-      this._reconfigureAbilities(race, level);
+      this._reconfigureAcademics(race, level);
     }
   }
 
@@ -1278,7 +1282,6 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   async _reconfigureAttributes() {
-    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
     let ac = 10;
     let move = 12;
     let thaco = 20;
@@ -1293,11 +1296,17 @@ export class OSRICActorSheet extends ActorSheet {
       }
     });
 
-    dataBundle.attributes.ac.value = ac;
-    dataBundle.attributes.thaco.value = thaco;
-    dataBundle.attributes.movement.value = move;
+    // dataBundle.attributes.ac.value = ac;
+    // dataBundle.attributes.thaco.value = thaco;
+    // dataBundle.attributes.movement.value = move;
 
-    await this.actor.update({ "data": dataBundle });
+    const updates = {
+      'data.attributes.ac.value': ac,
+      'data.attributes.thaco.value': thaco,
+      'data.attributes.movement.value': move,
+    }
+
+    await this.actor.update(updates);
   }
 
   /**
@@ -1306,14 +1315,14 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureSpellInfo() {
     // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
-    let dataBundle = foundry.utils.deepClone(this.actor.data.data);
+    let dataBundle = foundry.utils.deepClone(this.actor.data.data.spellInfo);
     for (const spellType of ['arcane', 'divine']) {
       // set spell cast level to 0
-      dataBundle.spellInfo.level[spellType].value = 0;
+      dataBundle.level[spellType].value = 0;
       // iterate over each level of spell reset to 0
 
-      Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
-        dataBundle.spellInfo.slots[spellType].value[spellLevel] = 0;
+      Object.values(dataBundle.slots[spellType].value).forEach((value, spellLevel) => {
+        dataBundle.slots[spellType].value[spellLevel] = 0;
       });
     }
 
@@ -1326,15 +1335,15 @@ export class OSRICActorSheet extends ActorSheet {
       if (maxLevelIndex >= 0) {
         for (const spellType of ['arcane', 'divine']) {
           // set "effective cast level"
-          if (dataBundle.spellInfo.level[spellType].value < currentRanks[maxLevelIndex].casterlevel[spellType]) {
-            dataBundle.spellInfo.level[spellType].value = currentRanks[maxLevelIndex].casterlevel[spellType];
+          if (dataBundle.level[spellType].value < currentRanks[maxLevelIndex].casterlevel[spellType]) {
+            dataBundle.level[spellType].value = currentRanks[maxLevelIndex].casterlevel[spellType];
           }
 
           // iterate over each level of spell and add slots in total
-          // Object.values(dataBundle.spellInfo.slots[spellType].value).forEach((value, spellLevel) => {
-          // for (const fuckoff of Object.values(dataBundle.spellInfo.slots[spellType].value)((value, spellLevel) => {
-          for (let spellLevel = 0; spellLevel < Object.values(dataBundle.spellInfo.slots[spellType].value).length; spellLevel++) {
-            dataBundle.spellInfo.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
+          // Object.values(dataBundle.slots[spellType].value).forEach((value, spellLevel) => {
+          // for (const fuckoff of Object.values(dataBundle.slots[spellType].value)((value, spellLevel) => {
+          for (let spellLevel = 0; spellLevel < Object.values(dataBundle.slots[spellType].value).length; spellLevel++) {
+            dataBundle.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
           }
 
         }
@@ -1342,7 +1351,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     }
 
-    await this.actor.update({ "data": dataBundle });
+    await this.actor.update({ "data.spellInfo": dataBundle });
   }
 
   /**
@@ -1391,13 +1400,3 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 }
-
-// export class OSRICActorSheetAlternate extends OSRICActorSheet {
-//   /** @override */
-//   getData() {
-//     const data = super.getData();
-//     data.config.alt_charsheet = false;
-//     return data;
-//   }
-// }
-

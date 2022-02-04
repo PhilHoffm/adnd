@@ -321,7 +321,7 @@ export class OSRICItem extends Item {
       }
 
       if (['background', 'race'].includes(this.data.type)) {
-        this.actor.sheet._reconfigureAbilities(this, this.actor.sheet.getMaxLevel());
+        this.actor.sheet._reconfigureAcademics(this, this.actor.sheet.getMaxLevel());
       }
 
 
