@@ -11,7 +11,7 @@
 
         <div class="tab" data-group="primary" data-tab="description">
 
-            <ol class="armor-header">
+            <div class="armor-header">
                 <li class="armors-header flexrow">
                     <div class="type-type">Type</div>
                     <div class="armor-ac">AC</div>
@@ -20,11 +20,11 @@
                     <div class="armor-bulk">DP Max</div>
                     <div class="armor-bulk">DP Current</div>
                 </li>
-            </ol>
+            </div>
             {{!-- {{log "armor-sheet.hbs THIS" this}}
             {{log "armor-sheet.hbs ITEM" item}}
             {{log "armor-sheet.hbs DATA" data}} --}}
-            <ol class="armors-list">
+            <div class="armors-list">
                 <li class="armors-list-data flexrow">
                     <div class="type-type">
                         <select class="selector" name="data.protection.type">
@@ -54,7 +54,7 @@
                         <input name="data.protection.points.value" type="text" value="{{data.protection.points.value}}" data-dtype="Number" />
                     </div>
                 </li>
-            </ol>
+            </div>
 
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
         </div>

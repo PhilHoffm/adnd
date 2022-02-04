@@ -13,7 +13,7 @@ import * as utilitiesManager from "./utilities.js";
  * @returns {Promise}
  */
 export async function createOSRICMacro(data, slot) {
-    console.log("macros.js createOSRICMacro", { data, slot })
+    // console.log("macros.js createOSRICMacro", { data, slot })
     let macro;
     let newMacro = {
         // id: 0,
@@ -42,7 +42,7 @@ export async function createOSRICMacro(data, slot) {
     } else if (data.type === 'Item') {
         if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
         const item = data.data;
-        console.log("macros.js createOSRICMacro Item", { item })
+        // console.log("macros.js createOSRICMacro Item", { item })
         if (item.type === 'weapon' || item.type === 'skill') {
             // Create the macro command
             // newMacro.id = item.id;
@@ -99,7 +99,7 @@ export async function rollItemMacro(rollParameters) {
     if (!actor) return ui.notifications.warn(`You have no controlled actor`);
 
     if (type === 'memorization') {
-        console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
+        // console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
         const macro = game.macros.find(m => (parseInt(getProperty(m, "data.flags.osric.memorization.level")) === slevel &&
             parseInt(getProperty(m, "data.flags.osric.memorization.index")) === sindex &&
             getProperty(m, "data.flags.osric.memorization.type") === stype));

@@ -50,7 +50,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    console.log("combat.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combat.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 }
 
 /**
@@ -66,7 +66,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         // start of the new round
         await reRollInitiative(combat);
@@ -91,7 +91,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
  * @param {*} combat 
  */
 export function nextCombatantsTurn(combat) {
-    console.log("combat.js nextCombatantsTurn", { combat });
+    // console.log("combat.js nextCombatantsTurn", { combat });
     // if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
     // processOngoingHealthAdjustments(combat.combatant);
     lastTurn = combat.combatant;
@@ -105,7 +105,7 @@ export function nextCombatantsTurn(combat) {
  * @param {*} combat 
  */
 export function newRound(combat) {
-    console.log("combat.js newRound", { combat });
+    // console.log("combat.js newRound", { combat });
     combat.combatants.forEach(entry => {
         // clear saveCache
         processSaveCache(entry);
@@ -125,7 +125,7 @@ export function newRound(combat) {
  * @param {*} combat 
  */
 export async function reRollInitiative(combat) {
-    console.log("combat.js reRollInitiative", { combat });
+    // console.log("combat.js reRollInitiative", { combat });
     const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
     if (rollInitEachRound) {
         // get npcs and roll their initiative
@@ -162,7 +162,7 @@ export function processSaveCache(tokenDocument) {
  * @param {*} token 
  */
 function processOngoingHealthAdjustments(combatant) {
-    console.log("processOngoingHealthAdjustments token", combatant);
+    // console.log("processOngoingHealthAdjustments token", combatant);
     const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
     // console.log("processRegen regenValue", regenValue);
     if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
@@ -171,7 +171,7 @@ function processOngoingHealthAdjustments(combatant) {
 
 function processOngoingDamage(tokenDocument) {
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    console.log("combat.js processOngoingDamage", tokenDocument);
+    // console.log("combat.js processOngoingDamage", tokenDocument);
     // combat.combatant.id;
     for (const effect of tokenDocument.actor.data.effects) {
         if (!effect.data.disabled) {
@@ -181,7 +181,7 @@ function processOngoingDamage(tokenDocument) {
                     if (match && match[1]) {
                         const dmgFormula = match[1].trim();
                         const dmgType = change.value.trim();
-                        console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
+                        // console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
                         const roll = new Roll(dmgFormula, tokenDocument.actor.data).roll({ async: true })
                             .then(async (roll) => {
                                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -202,7 +202,7 @@ function processOngoingDamage(tokenDocument) {
                                 const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
                                 const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
+                                // console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
                                 const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '');
                                 utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                             });
@@ -228,7 +228,7 @@ function processOngoingDamage(tokenDocument) {
  */
 export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
 
-    console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+    // console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
     let targetActor = targetToken.actor;
     let damageTotalDone = 0;
@@ -286,13 +286,13 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
     // loop through each damage formula rolled
     for (let entry of dmgDone) {
         let rollTotal = entry.dmg;
-        console.log("combat.js processDamageModifications ", { entry, rollTotal });
+        // console.log("combat.js processDamageModifications ", { entry, rollTotal });
         const damageType = entry.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const saveCache = await targetToken.document.getFlag("osric", "saveCache");
         const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
 
-        console.log("combat.js processDamageModifications ", { saveCache, halfDamageFromSave });
+        // console.log("combat.js processDamageModifications ", { saveCache, halfDamageFromSave });
 
         // if this is damage, calculate resists
         if (bDamage) {
@@ -302,7 +302,6 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
 
             // check weapon for magic to hit potency and metal type that works
             if ((sourceItem && sourceItem.type === 'weapon')) {
-                console.log("combat.js processDamageModifications ", { sourceItem });
                 let specialMetal = false; // Need to know if we found special metal in item
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
                 const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
@@ -470,7 +469,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
  * @param {*} damageFlavor 
  */
 export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '') {
-    console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
+    // console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
         damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));

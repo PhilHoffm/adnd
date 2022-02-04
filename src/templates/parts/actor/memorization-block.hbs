@@ -1,11 +1,9 @@
 {{!--
-{{log "THIS" this}}
-{{log "ACTOR" actor}} --}}
 
-{{log "actor/memorization-block.hbs this" this}}
+{{!-- {{log "actor/memorization-block.hbs this" this}}
 {{log "actor/memorization-block.hbs actor" actor}}
 {{log "data/memorization-block.hbs data" data}}
-{{log "data/memorization-block.hbs config" config}}
+{{log "data/memorization-block.hbs config" config}} --}}
 {{#if actor.hasSpellSlots}}
 <div class="grouping-border">
 
@@ -31,23 +29,32 @@
             </div>    
             {{#each slotData.spellslots.value as |slotCount level| }}
                 {{#if slotCount}}
+                <div class="item item-list">
                     {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                         <li class="spell-memorization-slots memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                             data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
                             data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
                             {{#if memslot.id}}
-                                <div class="spell-image" style="flex-basis: 25px;flex-grow: 0;">
+                                <div class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
+                                    <div class="item-image" tabindex="0" role="button" aria-label="{{memslot.name}}" style="background-image: url('{{memslot.img}}')"></div>
+                                    <div class="item-name" >{{memslot.name}}</div>
+                                </div>
+                                
+                                
+                                {{!-- <div class="spell-image" style="flex-basis: 25px;flex-grow: 0;">
                                     <img src="{{memslot.img}}" title="{{memslot.name}}" width="24" height="24" />
                                 </div>
-                                <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div>
+                                <div class="spell-name rollable spellCard-roll">{{memslot.name}}</div> --}}
+
+
                                 <div class="spell-memorization-slot-level">{{memslot.level}}</div>
                                 <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                                 <div class="memorization-controls">
-                                    <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                                    <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
                                     {{#if memslot.owned}}
                                         <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
                                     {{/if}}
+                                    <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
+                                    <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
                                 </div>
                             {{else}}
                                 <div class="memorization-slot-empty">
@@ -64,6 +71,7 @@
                             {{/if}}
                         </li>             
                     {{/each}}
+                </div>
                 {{/if}}
             {{/each}}
         {{/each}}

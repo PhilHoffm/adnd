@@ -46,7 +46,7 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     getData() {
-        console.log('action-sheet.js getData', this);
+        // console.log('action-sheet.js getData', this);
         // console.log('action-sheet.js', "getData", "this.object", this.object);
         const item = this.object;
         const data = item.data;
@@ -71,7 +71,7 @@ export class ActionSheet extends FormApplication {
             actionId: actionId
         };
 
-        console.log('action-sheet.js getData ', { actionData });
+        // console.log('action-sheet.js getData ', { actionData });
 
         return actionData;
     }
@@ -80,7 +80,7 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        console.log('action-sheet.js _updateObject', { event, formData });
+        // console.log('action-sheet.js _updateObject', { event, formData });
         const actionId = this.options.actionId;
         const item = this.object;
 
@@ -90,16 +90,14 @@ export class ActionSheet extends FormApplication {
             setProperty(dataUpdate[actionId], key, value);
         }
 
-        console.log('action-sheet.js _updateObject', { dataUpdate });
-
         // now set all the changes just made on the item.
         // const applied = await item.update({ "data.actions": dataUpdate });
         await item.update({ "data.actions": dataUpdate });
 
         // console.log('action-sheet.js _updateObject', { applied });
-        console.log('action-sheet.js _updateObject item', foundry.utils.deepClone(item));
+        // console.log('action-sheet.js _updateObject item', foundry.utils.deepClone(item));
         // render after the changes for possible dynamic options using handlebars 
-        console.log('action-sheet.js _updateObject DONE');
+        // console.log('action-sheet.js _updateObject DONE');
         this.render();
     }
 
@@ -184,7 +182,7 @@ export class ActionSheet extends FormApplication {
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);
 
-                console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[newActionEffect.id]", actionBundle[newActionEffect.id]);
+                // console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[newActionEffect.id]", actionBundle[newActionEffect.id]);
 
 
                 await item.update({ "data.actions": actionBundle });
@@ -264,7 +262,7 @@ export class ActionSheet extends FormApplication {
      */
     async _onEffectControl(event) {
         event.preventDefault();
-        console.log("action-sheet.js _addEffectChange event", event);
+        // console.log("action-sheet.js _addEffectChange event", event);
         const element = event.currentTarget;
         const actionId = this.options.actionId;
         switch (element.dataset.action) {
@@ -300,7 +298,7 @@ export class ActionSheet extends FormApplication {
         const actionCommand = dataset.action;
         const actionId = this.options.actionId;
 
-        console.log("action-sheet.js _manageProperties", this.object);
+        // console.log("action-sheet.js _manageProperties", this.object);
 
         const actions = foundry.utils.deepClone(this.object.data.data.actions);
         actions[actionId].properties = Object.values(actions[actionId].properties);

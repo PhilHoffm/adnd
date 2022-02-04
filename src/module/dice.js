@@ -15,14 +15,14 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
     const bAbilityCheck = action.abilityCheck.type !== 'none';
 
 
-    console.log("dice.js processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
+    // console.log("dice.js processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
 
     if (aTargets.size > 0 && bAbilityCheck) {
         aTargets.forEach(token => {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.abilities[abilityType].value;
 
-            console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
+            // console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
 
             let promise = new Promise(function (resolve, reject) {
                 resolve(osricRoll(targetActor, targetActor.data,
@@ -44,7 +44,7 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
 
                     } else {
                         //TODO add sound for failure
-                        console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
+                        // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
                     }
                 }
             );
@@ -65,7 +65,7 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
  * @param {Object} sourceItem   The item triggering the ability check (NA)
  */
 export async function rollCastAbility(sourceActor, sourceItem, sourceAction) {
-    console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
+    // console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
     let sFormula = "d20" + (sourceAction.abilityCheck.formula ? `+ ${sourceAction.abilityCheck.formula}` : '');
 
     processAbilityCheck(sourceActor, sourceItem, action, sFormula);
@@ -86,11 +86,11 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     const saveType = action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
-    console.log("dice.js processSave", { sourceActor, sourceItem, action, sFormula });
+    // console.log("dice.js processSave", { sourceActor, sourceItem, action, sFormula });
 
     if (aTargets.size > 0 && bSaveCheck) {
         for (let token of aTargets) {
-            console.log("dice.js processSave token", { token });
+            // console.log("dice.js processSave token", { token });
             deleteSaveCache(sourceActor, token);
 
             const targetActor = token.actor;
@@ -152,12 +152,12 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                         switch (action.successAction) {
 
                             case "halve":
-                                console.log("dice.js processSave SAVED", token);
+                                // console.log("dice.js processSave SAVED", token);
                                 setSaveCache(sourceActor, token);
                                 break;
 
                             case "remove":
-                                console.log("dice.js processSave removing target:", { token });
+                                // console.log("dice.js processSave removing target:", { token });
                                 game.user.targets.forEach((saved) => {
                                     if (saved.id === token.id) {
                                         saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
@@ -168,7 +168,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                     } else {
                         //TODO add sound for failure
-                        console.log("dice.js processSave FAILED SAVE!", token);
+                        // console.log("dice.js processSave FAILED SAVE!", token);
                     }
                 });
         }// end for token
@@ -188,7 +188,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
  * @param {*} sourceItem 
  */
 export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
-    console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
+    // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
     let sFormula = `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``);
 
     processSave(sourceActor, sourceItem, sourceAction, sFormula);
@@ -206,7 +206,7 @@ export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
 export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
     slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
 
-    console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
+    // console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
     const bSaveCheck = sourceAction.saveCheck.type !== 'none';
     const bAbilityCheck = sourceAction.abilityCheck.type !== 'none';
 
@@ -271,7 +271,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  */
 export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, target = undefined) {
     let bByWeapon = false;
-    console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
+    // console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
 
     const aTargets = target ? { target } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
@@ -295,7 +295,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         const largeFormulaDamage = largeWeaponFormulaDamage +
             ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
-        console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
+        // console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
         let bonusFormula = [];
         let profDamage = 0;
@@ -437,10 +437,10 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
  */
 export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined) {
 
-    console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
+    // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
 
     const aTargets = game.user.targets || undefined; // these are "targeted"
-    console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
+    // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // let sFormula = dataset.roll || "d20";
     // let data = sourceActor.data.data;
@@ -502,7 +502,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     let sFormula = "d20";
 
-    console.log("dice.js osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
+    // console.log("dice.js osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
     // console.log("dice.js","osricAttackRoll","data",data);
     // console.log("dice.js","osricAttackRoll","tokenTarget",tokenTarget);
 
@@ -594,7 +594,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     const _roll = async () => {
         // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
-        console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
+        // console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
         const lastFormula = sFormula + (profHit ? `+ ${profHit}` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
@@ -617,7 +617,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     if (roll) {
         const nACHit = (nTHACO - roll.total);
         const naturalRoll = roll.dice[0].total;
-        console.log("dice.js attack roll natural roll = ", naturalRoll);
+        // console.log("dice.js attack roll natural roll = ", naturalRoll);
         const bFumbled = naturalRoll == 1;
         const bCriticaled = naturalRoll == 20;
         let bSuccess = nACHit <= nTargetAC;
@@ -631,7 +631,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
                 // Mirror image/Stoneskin tests
                 let effectsBundle = duplicate(targetToken.actor.data.effects);
-                console.log("dice.js attack mirror image effectsBundle", effectsBundle);
+                // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
                 let depletedEffect = [];
                 effectsBundle.forEach((effect, efindex) => {
                     if (!effect.disabled && bSuccess) { // we check success incase we mirrored this already in the loop
@@ -689,7 +689,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                 // }
             }
 
-            console.log("config", game.osric.config)
+            // console.log("config", game.osric.config)
             // check auto-hit/miss for dice
             if (game.osric.config.settings.autohitfail && bFumbled) {
                 bSuccess = false;
@@ -752,7 +752,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", weaponTarget = undefined, damageFormulas = {}, bDamage = true) {
 
     const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
-    console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, weaponTarget, damageFormulas, bDamage });
+    // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, weaponTarget, damageFormulas, bDamage });
 
     const _roll = async (localFormula) => {
         let roll;
@@ -846,7 +846,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
  */
 export function rollAbility(event) {
 
-    console.log("dice.js rollAbility");
+    // console.log("dice.js rollAbility");
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -878,13 +878,13 @@ export function rollAbility(event) {
  */
 export function rollSave(event) {
 
-    console.log("dice.js rollSave", event);
+    // console.log("dice.js rollSave", event);
 
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    console.log("dice.js rollSave", { element, dataset });
+    // console.log("dice.js rollSave", { element, dataset });
 
     if (dataset.saveType) {
         const saveType = dataset.saveType;
@@ -894,7 +894,7 @@ export function rollSave(event) {
         const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
         let label = `Saving versus ${dataset.label}`;
         //TODO add @mods.save[saveType]?
-        console.log("dice.js rollSave", { sFormula });
+        // console.log("dice.js rollSave", { sFormula });
 
         return osricRoll(sourceActor, sourceActor.data, label, sFormula, nTarget, true);
     }
@@ -916,7 +916,7 @@ export function rollSave(event) {
  */
 export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
 
-    console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
+    // console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     const _roll = async () => {
         // Execute the roll
@@ -996,7 +996,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @returns 
  */
 export async function rollSkillCheck(actor, skillItem) {
-    console.log("dice.js rollSkillCheck", { actor, skillItem });
+    // console.log("dice.js rollSkillCheck", { actor, skillItem });
     const ascending = (skillItem.data.data.features.type === 'ascending');
     const targetType = ascending ? "above" : "below";
     let formula = skillItem.data.data.features.formula;
@@ -1020,8 +1020,8 @@ export async function rollSkillCheck(actor, skillItem) {
     // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
     ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
 
-        console.log("dice.js rollSkillCheck", { modType });
-        console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);
+        // console.log("dice.js rollSkillCheck", { modType });
+        // console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);
 
         mod += parseInt(skillItem.data.data.features.modifiers[modType]);
     });

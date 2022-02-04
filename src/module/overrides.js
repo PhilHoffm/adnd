@@ -85,7 +85,7 @@ export class OSRICTokenLayer extends TokenLayer {
      * @returns 
      */
     async _onDropActorData(event, data) {
-        console.log("overrides.js _onDropActorData", { event, data });
+        // console.log("overrides.js _onDropActorData", { event, data });
 
         // Ensure the user has permission to drop the actor and create a Token
         if (!game.user.can("TOKEN_CREATE")) {
@@ -107,7 +107,7 @@ export class OSRICTokenLayer extends TokenLayer {
             //** new piece -cel
             actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
             const dumpfolder = await utilitiesManager.getFolder("Map Drops", "Actor");
-            console.log("overrides.js _onDropActorData", { dumpfolder });
+            // console.log("overrides.js _onDropActorData", { dumpfolder });
             actor.update({ 'folder': dumpfolder.id });
             //** end new piece -cel
         }

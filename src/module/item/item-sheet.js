@@ -93,8 +93,8 @@ export class OSRICItemSheet extends ItemSheet {
     // Prepare Active Effects
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);
 
-    console.log("item-sheet.js prepareData this", this);
-    console.log("item-sheet.js prepareData data", sheetData);
+    // console.log("item-sheet.js prepareData this", this);
+    // console.log("item-sheet.js prepareData data", sheetData);
 
     // action.buildActionGroups(this.document, sheetData.data.actionList = {});
 
@@ -277,12 +277,12 @@ export class OSRICItemSheet extends ItemSheet {
     // Remove the type from the dataset since it's in the itemData.type prop.
     // delete itemData.data["type"];
 
-    console.log("item-sheet.js _onItemCreate", { event, type, data, name, itemData });
-    console.log("item-sheet.js _onItemCreate", "this", this, this.object);
+    // console.log("item-sheet.js _onItemCreate", { event, type, data, name, itemData });
+    // console.log("item-sheet.js _onItemCreate", "this", this, this.object);
 
     //Create item and add it to a list of "owned" item ids on this item.
     const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
-    console.log("item-sheet.js _onItemCreate", { created });
+    // console.log("item-sheet.js _onItemCreate", { created });
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
 
     bundle.push({ id: created.id });
@@ -300,21 +300,20 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    console.log("item-sheet.js _onDrop event", event);
-    console.log("item-sheet.js _onDrop this", this);
+    // console.log("item-sheet.js _onDrop event", event);
+    // console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
       // if (data.type !== "Item" && data.type !== "Actor") return;
     }
     catch (err) {
-      console.log("Drop error");
+      console.log(`item-sheet.js _onDrop error:${err}`);
       console.log(event.dataTransfer.getData('text/plain'));
       console.log(err);
       return false;
     }
 
-    console.log("item-sheet.js _onDrop", { data })
 
     if (data.type === 'Item') {
       const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
@@ -323,7 +322,6 @@ export class OSRICItemSheet extends ItemSheet {
       this.object.update({ 'data.itemList': bundle });
 
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {
-      console.log("item-sheet.js _onDrop Actor", { data })
       const npcBundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
 
       let npc = duplicate(game.system.template.Item['npclist']);
@@ -339,7 +337,6 @@ export class OSRICItemSheet extends ItemSheet {
         npcRecord = game.actors.get(data.id);
       }
 
-      console.log("item-sheet.js _onDrop Actor", { npcRecord })
       npc.name = npcRecord.name;
       npc.id = data.id;
       npc.img = npcRecord.img;
@@ -351,7 +348,7 @@ export class OSRICItemSheet extends ItemSheet {
       this.object.update({ 'data.npcList': npcBundle });
 
     } else {
-      console.log("item-sheet.js _onDrop", data.type)
+      // console.log("item-sheet.js _onDrop", data.type)
     }
 
     // let item = game.items.get(data.id);
@@ -420,7 +417,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     if (element.classList.contains("delete-damage")) {
       let index = Number(dataset.index);
-      console.log("_onDamageOtherControl", "index", index);
+      // console.log("_onDamageOtherControl", "index", index);
 
       let otherdmg = foundry.utils.deepClone(this.item.data.data.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
@@ -519,7 +516,7 @@ export class OSRICItemSheet extends ItemSheet {
     const actionToPerform = dataset.action;
     const index = dataset.index;
 
-    console.log("action-sheet.js", "onManage_SkillGroups", "item", item);
+    // console.log("action-sheet.js", "onManage_SkillGroups", "item", item);
 
     switch (actionToPerform) {
       case "add":
@@ -553,7 +550,7 @@ export class OSRICItemSheet extends ItemSheet {
     const actionToPerform = dataset.action;
     const index = li?.dataset?.index;
 
-    console.log("action-sheet.js onManage_SkillGroups item", { event, index, actionToPerform, li, element });
+    // console.log("action-sheet.js onManage_SkillGroups item", { event, index, actionToPerform, li, element });
 
     switch (actionToPerform) {
       case "create":
@@ -645,7 +642,7 @@ export class OSRICItemSheet extends ItemSheet {
   }
 
   async _onManage_action(event) {
-    console.log("item-sheet.js _onManage_action", { event });
+    // console.log("item-sheet.js _onManage_action", { event });
 
     event.preventDefault();
     const element = event.currentTarget;
@@ -665,7 +662,7 @@ export class OSRICItemSheet extends ItemSheet {
      */
   _confirmItemDelete(event) {
 
-    console.log("item-sheet.js", "_confirmItemDelete");
+    // console.log("item-sheet.js", "_confirmItemDelete");
 
     let d = new Dialog({
       title: game.i18n.localize('OSRIC.confirm'),
@@ -694,7 +691,6 @@ export class OSRICItemSheet extends ItemSheet {
    */
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
-    console.log("item-sheet.js _onItemDelete", { li });
     const index = li.data("index")
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
     bundle.splice(index, 1);
@@ -711,8 +707,8 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
-    console.log("item-sheet.js _actionChatRoll", this);
+    // console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
+    // console.log("item-sheet.js _actionChatRoll", this);
 
     if (this.item.isOwned) { // items need to be owned to trigger an action on them
       let data = undefined;

@@ -46,7 +46,7 @@ export async function processGMCommand(data = {}) {
     } else {
         if (!game.osric.runAsGMRequestIds[data.requestId]) {
 
-            console.log("utilities.js processGMCommand", { data });
+            // console.log("utilities.js processGMCommand", { data });
 
             // We do this to make sure the command is only run once if more than 
             // one GM is on the server
@@ -65,7 +65,7 @@ export async function processGMCommand(data = {}) {
             // const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
             // const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
-            console.log("utilities.js processGMCommand", { data });
+            // console.log("utilities.js processGMCommand", { data });
 
             await runGMCommand(data);
         } else {
@@ -91,7 +91,7 @@ async function runGMCommand(data) {
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
-    console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
+    // console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
     switch (data.operation) {
 
         case "tokenActorUpdate":
@@ -133,18 +133,15 @@ async function runGMCommand(data) {
  * @param {*} adjustment  12 or -12
  */
 export function adjustActorHealth(actor, adjustment) {
-    console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
+    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
 
     const nCurrent = parseInt(actor.data.data.attributes.hp.value);
     const nMax = parseInt(actor.data.data.attributes.hp.max);
     const nMin = parseInt(actor.data.data.attributes.hp.min);
 
     let nNew = nCurrent + parseInt(adjustment);
-    console.log("utilitis.js adjustActorHealth ", { nNew });
     if (nNew > nMax) nNew = nMax;
     if (nNew < nMin) nNew = nMin;
-    console.log("utilitis.js adjustActorHealth ", { nCurrent, nMax, nMin, nNew });
-    console.log("utilitis.js adjustActorHealth diff:", nNew - nCurrent);
     setActorHealth(actor, nNew);
 }
 /**
@@ -155,7 +152,7 @@ export function adjustActorHealth(actor, adjustment) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
-    console.log("utilities.js setActorHealth", { targetActor, value });
+    // console.log("utilities.js setActorHealth", { targetActor, value });
     await targetActor.update({ "data.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
@@ -167,7 +164,7 @@ export async function setActorHealth(targetActor, value) {
  * @param {*} actorData 
  */
 async function setHealthStatusMarkers(targetActor) {
-    console.log("utilities.js setDefeatedStatus", { targetActor });
+    // console.log("utilities.js setDefeatedStatus", { targetActor });
     let myTokenId = targetActor.token?.id;
     if (!myTokenId) myTokenId = targetActor.getActiveTokens(true)[0]?.id || undefined;
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
@@ -177,7 +174,6 @@ async function setHealthStatusMarkers(targetActor) {
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
-        console.log("utilities.js setDefeatedStatus", { defeated, status, effect });
         // check to see if they need defeated mark or remove defeated mark
         if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
             await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
@@ -205,7 +201,7 @@ export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValu
  * 
  */
 export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
-    console.log("utilitis.js  isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
+    // console.log("utilitis.js  isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
     const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
     return spellUsed;
 }
@@ -220,7 +216,7 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
  * @returns 
  */
 export async function useWeaponAmmo(actor, weapon) {
-    console.log("utilities.js useWeaponAmmo", { actor, weapon })
+    // console.log("utilities.js useWeaponAmmo", { actor, weapon })
     const itemId = weapon.data.data.resource.itemId;
     if (itemId) {
         let item = actor.items.get(itemId);
@@ -244,7 +240,7 @@ export async function useWeaponAmmo(actor, weapon) {
  * @returns 
  */
 export async function useActionCharge(actor, action) {
-    console.log("utilities.js useActionCharge", { actor, action })
+    // console.log("utilities.js useActionCharge", { actor, action })
     let actionBundle = foundry.utils.deepClone(actor.data.data.actions);
 
     const type = action.resource.type;
@@ -253,7 +249,7 @@ export async function useActionCharge(actor, action) {
     let used = action.resource.count.value;
     const itemId = action.resource.itemId;
 
-    console.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
+    // console.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
 
     switch (type) {
         case 'charged':
@@ -391,7 +387,6 @@ export async function postNPCTokenCreate(token) {
         "name": newName
     };
 
-    console.log("_postNPCTokenCreate:createToken:token.actor.update");
     try {
         await token.actor.update(updates);
     } catch (err) {

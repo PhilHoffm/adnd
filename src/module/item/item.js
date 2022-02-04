@@ -48,7 +48,7 @@ export class OSRICItem extends Item {
 
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
-    console.log("item.js _preCreate", { data, options, user })
+    // console.log("item.js _preCreate", { data, options, user })
     await super._preCreate(data, options, user);
   }
 
@@ -64,13 +64,13 @@ export class OSRICItem extends Item {
    * @param {*} data 
    */
   async _chatRoll(data = {}) {
-    console.log("item.js _chatRoll");
+    // console.log("item.js _chatRoll");
     let chatData = {
       user: game.user.id,
       speaker: ChatMessage.getSpeaker()
     };
 
-    console.log("items.js _chatRoll", { data });
+    // console.log("items.js _chatRoll", { data });
 
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)
@@ -114,7 +114,7 @@ export class OSRICItem extends Item {
    * @param {*} event 
    */
   static async chatAction(event) {
-    console.log("item.js chatAction - START");
+    // console.log("item.js chatAction - START");
     event.preventDefault();
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
@@ -129,7 +129,7 @@ export class OSRICItem extends Item {
     const closest = event.currentTarget.closest(".card-buttons");
     const bCastSpell = !closest.classList.contains("chatCard-action");
 
-    console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
+    // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
     const actionId = parentDataset.actionId;
     // source Actor and Token Id if avaliable
@@ -156,7 +156,7 @@ export class OSRICItem extends Item {
       targetActor = targetToken.actor;
     }
 
-    console.log("item.js chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
+    // console.log("item.js chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
 
 
     if (!sourceActor) {
@@ -180,8 +180,8 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    console.log("item.js chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
-    console.log("item.js chatAction ACTION:", performAction);
+    // console.log("item.js chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
+    // console.log("item.js chatAction ACTION:", performAction);
 
     switch (performAction) {
 
@@ -220,13 +220,13 @@ export class OSRICItem extends Item {
           const adjustment = parseInt(parentDataset.hpAdjustment);
           let hpPath = targetActor.data.data.attributes.hp;
 
-          console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
+          // console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
 
           // if it was damage, then we heal, if it was heal, we damage
           const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
           const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
 
-          console.log("item.js", "", "undo-healthadjust", { newValue, nTargetHPResult });
+          // console.log("item.js", "", "undo-healthadjust", { newValue, nTargetHPResult });
 
           await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
           if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
@@ -326,7 +326,7 @@ export class OSRICItem extends Item {
 
 
       console.log(`${this.actor.name} added ${this.name} to inventory.`);
-      console.log("item.js postCreateItem ", { updates });
+      // console.log("item.js postCreateItem ", { updates });
       this.update(updates);
     }
   }

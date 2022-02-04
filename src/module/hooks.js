@@ -57,7 +57,7 @@ export default function () {
      * 
      */
     Hooks.on("createItem", async (item, options, userId) => {
-        console.log("hooks.js createItem", { item, options, userId });
+        // console.log("hooks.js createItem", { item, options, userId });
 
         item.postCreateItem();
     });
@@ -77,16 +77,14 @@ export default function () {
     });
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        console.log("Hooks:preCreateToken", { token, tokenData, options });
-
-
-        console.log("Hooks:preCreateToken END");
+        // console.log("Hooks:preCreateToken", { token, tokenData, options });
+        // console.log("Hooks:preCreateToken END");
     });
     /**
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        console.log("Hooks:createToken", { token, options, id });
+        // console.log("Hooks:createToken", { token, options, id });
 
         // if (token.actor.type === 'npc') {
         //     utilitiesManager.postNPCTokenCreate(token);
@@ -114,9 +112,9 @@ export default function () {
      * 
      */
     Hooks.on("ready", async () => {
-        console.log("hooks.js Hook:ready");
+        // console.log("hooks.js Hook:ready");
         game.socket.on('system.osric', (data) => {
-            console.log("hooks.js game.socket.on", { data });
+            // console.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
         });
 
@@ -210,20 +208,20 @@ export default function () {
 
      */
     Hooks.on("dropActorSheetData", async function (actor, actorSheet, item) {
-        console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
+        // console.log("Hooks:dropActorSheetData", { actor, actorSheet, item });
     });
 
     /**
      * When something dropped on canvas
      */
     Hooks.on("dropCanvasData", async function (canvas, object) {
-        console.log("Hooks:dropCanvasData", { canvas, object });
+        // console.log("Hooks:dropCanvasData", { canvas, object });
 
         switch (object.type) {
 
             case 'Item':
                 const item = game.items.get(object.id);
-                console.log("Hooks:dropCanvasData", { item });
+                // console.log("Hooks:dropCanvasData", { item });
                 if (item) {
                     switch (item.type) {
                         case 'encounter':

@@ -63,8 +63,8 @@ export function prepareActiveEffectCategories(effects) {
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
         // e._getSourceName(); // Trigger a lookup for the source name
-        console.log("effects.js prepareActiveEffectCategories e:", e);
-        console.log("effects.js prepareActiveEffectCategories e.isTemporary:", e.isTemporary);
+        // console.log("effects.js prepareActiveEffectCategories e:", e);
+        // console.log("effects.js prepareActiveEffectCategories e.isTemporary:", e.isTemporary);
         if (e.data.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
@@ -121,11 +121,9 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
     effectList.forEach(element => {
         element.changes.forEach(chg => {
             if (keymatch === chg.key) {
-                console.log("effects.js", "getEffectChangesValueTotal", "formula 1", formula)
                 if (chg.value.length > 0) {
                     formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value
                 }
-                console.log("effects.js", "getEffectChangesValueTotal", "formula 2", formula)
             }
         });
     });
@@ -164,7 +162,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         return changes;
     };
 
-    console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
+    // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
@@ -184,9 +182,9 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         transfer: false,
         "changes": _evalKeys(foundry.utils.deepClone(action.effect.changes)),
     }], { parent: targetToken.actor });
-    console.log("effects.js effect", { effect });
+    // console.log("effects.js effect", { effect });
     const appliedEffect = Object.values(effect)[0];
-    console.log("effects.js applyActionEffect", { appliedEffect });
+    // console.log("effects.js applyActionEffect", { appliedEffect });
 
     // if (game.combat) {
     //     effect.duration.startRound = game.combat.round;
@@ -229,13 +227,13 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
  * @param {*} sourceAction 
  */
 export async function applyEffect(sourceActor, sourceAction) {
-    console.log("effects.js applyEffect", { sourceActor, sourceAction });
+    // console.log("effects.js applyEffect", { sourceActor, sourceAction });
     const targets = game.user.targets || undefined; // these are "targeted"
     //const aTargets =canvas.tokens.controlled;      // these are "selected"
     // game.actors.tokens[]
     if (targets.size) {
         targets.forEach(target => {
-            console.log("effects.js applyEffect", { target });
+            // console.log("effects.js applyEffect", { target });
             // if (game.user.isGM) {
             //     applyActionEffect(sourceActor, target, sourceAction);
             // } else {
@@ -262,7 +260,7 @@ export async function applyEffect(sourceActor, sourceAction) {
  */
 // export async function undoEffect(token, effectId) {
 export async function undoEffect(targetToken, effectId) {
-    console.log("effects.js undoEffect", { targetToken, effectId });
+    // console.log("effects.js undoEffect", { targetToken, effectId });
 
     if (!game.user.isGM) return;
 
@@ -270,7 +268,7 @@ export async function undoEffect(targetToken, effectId) {
     try {
         deleted = await targetToken.deleteEmbeddedDocuments("ActiveEffect", [effectId]);
     } catch { }
-    console.log("effects.js undoEffect", { deleted });
+    // console.log("effects.js undoEffect", { deleted });
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {

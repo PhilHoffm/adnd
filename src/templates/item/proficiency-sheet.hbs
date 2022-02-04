@@ -1,9 +1,9 @@
 <form class="{{cssClass}}" autocomplete="off">
 
-    {{log "proficiency-sheet, actor---->" actor}} 
+    {{!-- {{log "proficiency-sheet, actor---->" actor}} 
     {{log "proficiency-sheet, item---->" item}} 
     {{log "proficiency-sheet, data---->" data}} 
-    {{log "proficiency-sheet, this---->" this}} 
+    {{log "proficiency-sheet, this---->" this}}  --}}
 
     <header class="sheet-header">
         <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
@@ -52,17 +52,11 @@
                         </div>
                     </div>
                     {{#each data.appliedto as |value index|}}
-        {{log "proficiency-sheet, value" value}} 
-        {{log "proficiency-sheet, index" index}} 
-
                     <li class="flexrow" data-index="{{index}}">
                         <select name="data.appliedto.{{index}}.id">
                             {{#select value.id}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
-                                {{log "proficiency-sheet, ../actor.data.weapons" ../actor.data.weapons}} 
                                 {{#each ../actor.data.weapons as |item idx|}}
-                                {{log "proficiency-sheet, item" item}} 
-                                {{log "proficiency-sheet, idx" idx}} 
                                     <option value="{{item.id}}">{{item.name}}</option>
                                 {{/each}}
                             {{/select}}

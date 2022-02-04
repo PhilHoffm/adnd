@@ -98,7 +98,7 @@ export default async function () {
             },
         }
 
-        console.log("library.js completed game.osric.library.* entries built.",)
+        // console.log("library.js completed game.osric.library.* entries built.",)
     }
 }
 

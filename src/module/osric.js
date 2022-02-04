@@ -31,7 +31,7 @@ Hooks.once('init', async function () {
 
   console.log("osric | Initializing OSRIC System");
 
-  console.log("OSRIC: game.system.template", game.system.template);
+  // console.log("OSRIC: game.system.template", game.system.template);
 
   // DEBUG hooks
   // CONFIG.debug.hooks = true;
@@ -79,7 +79,7 @@ Hooks.once('init', async function () {
   CONFIG.ui.combat = OSRICCombatTracker;
 
 
-  console.log("osric.js CONFIG", CONFIG);
+  // console.log("osric.js CONFIG", CONFIG);
 
   // use my custom edit config
   // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;

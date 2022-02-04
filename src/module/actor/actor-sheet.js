@@ -107,7 +107,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareClassData(sheetData) {
-    console.log("actor-sheet.js _prepareClassData sheetData", sheetData)
+    // console.log("actor-sheet.js _prepareClassData sheetData", sheetData)
     const activeClassCount = Object.values(sheetData.actor.data.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       let className = "";
@@ -136,7 +136,7 @@ export class OSRICActorSheet extends ActorSheet {
           let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
           if (!conBonusWarrior) conBonusWarrior = conBonus;
           const hpBonus = classEntry.data.data.features.bonuscon ? conBonusWarrior : conBonus
-          console.log("actor-sheet.js _prepareClassData entry", { conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus });
+          // console.log("actor-sheet.js _prepareClassData entry", { conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus });
           sheetData.data.attributes.hp.max += (addHP + (Math.ceil(hpBonus / activeClassCount)));
         });
       });
@@ -182,7 +182,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   _prepareMemorizationSlotData(data) {
-    console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
+    // console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
 
@@ -642,8 +642,7 @@ export class OSRICActorSheet extends ActorSheet {
       if (data.type !== "Item") return;
     }
     catch (err) {
-      console.log("Drop error");
-      console.log(err);
+      console.log(`onDropSpell error ${err}`);
       return false;
     }
 
@@ -960,17 +959,17 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   async _addLevel(sourceClass) {
-    console.log("actor-sheet.js _addLevel", sourceClass);
+    // console.log("actor-sheet.js _addLevel", sourceClass);
     this._updateForLevelChange(sourceClass, true);
   }
 
   async _removeLevel(sourceClass) {
-    console.log("actor-sheet.js _removeLevel", sourceClass);
+    // console.log("actor-sheet.js _removeLevel", sourceClass);
     this._updateForLevelChange(sourceClass, false);
   }
 
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
-    console.log("actor-sheet.js _updateForLevelChange", duplicate(sourceClass), levelup);
+    // console.log("actor-sheet.js _updateForLevelChange", duplicate(sourceClass), levelup);
 
     // console.log("actor-sheet.js", "_updateForLevelChange actor", this.actor);
 
@@ -1051,7 +1050,7 @@ export class OSRICActorSheet extends ActorSheet {
       let activeClassCount = Object.values(this.actor.data.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.data.deactiveClasses).length;
 
-      console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
+      // console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
 
       // if we're processing a class add from a new drag/dropped, we add 1 to the list.
       activeClassCount += processingDrop ? 1 : 0;
@@ -1075,7 +1074,7 @@ export class OSRICActorSheet extends ActorSheet {
         // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
         // const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
         const addHP = roll.total;
-        console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
+        // console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
 
         const label = `Rolled ${addHP} hitpoints for ${sourceClass.name}`;
         roll.toMessage({ speaker: speaker, flavor: label }, {});
@@ -1190,13 +1189,10 @@ export class OSRICActorSheet extends ActorSheet {
 
     // check all active classes for save values for this level
     this.actor.data.classes.forEach((classEntry) => {
-      console.log("", "_reconfigureSaves classEntry", classEntry);
       for (let [key, saveType] of Object.entries(saves)) {
-        console.log("", "_reconfigureSaves saveType", saveType, key);
         const currentRanks = Object.values(classEntry.data.data.ranks);
         if (levelIndex <= currentRanks.length - 1) {
           const classSaveValue = currentRanks[levelIndex][key];
-          console.log("", "_reconfigureSaves classSaveValue", classSaveValue);
           if (saveType.value > classSaveValue) {
             saves[key].value = classSaveValue;
           }
@@ -1204,15 +1200,11 @@ export class OSRICActorSheet extends ActorSheet {
       };
     });
 
-    console.log("", "_reconfigureSaves saves", saves);
-
     // set new save values on character
     const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
     for (let [key, cSaveType] of Object.entries(saveBundle)) {
-      console.log("", "_reconfigureSaves cSaveType", cSaveType, key);
       saveBundle[key].value = saves[key].value;
     };
-
     this.actor.update({ 'data.saves': saveBundle });
   }
 

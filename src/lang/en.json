@@ -279,7 +279,7 @@
         "thaco": "THACO",
         "memorize": "Memorize",
         "resetusage": "Toggle spell slot used/unused",
-        "clearslot": "Remove spell from memorization/prayer slot",
+        "clearslot": "Remove spell from slot",
 
         "weapon":"Weapon",
         "weapons":"Weapons",

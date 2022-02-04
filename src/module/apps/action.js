@@ -43,7 +43,7 @@ export function getAction(object, actionId) {
  * @param {Object} actionBundle 
  */
 export async function setActions(object, actionBundle) {
-    console.log("action.js setActions", { object, actionBundle });
+    // console.log("action.js setActions", { object, actionBundle });
     return await object.update({ "data.actions": actionBundle });
 }
 
@@ -69,7 +69,7 @@ function reIndexActions(actionBundle) {
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
 export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
+    // console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
 
     if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
@@ -212,7 +212,7 @@ export function buildActionGroups(object, data) {
 export async function createActionForNPCToken(token, damageList, actionName = "Attack") {
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
-        console.log("createActionForNPCToken:START");
+        // console.log("createActionForNPCToken:START");
         let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, "data.data.actions") || []));
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
@@ -249,7 +249,7 @@ export async function createActionForActor(actor, damageList, actionName = "Atta
  * @returns 
  */
 export async function createActionForActionBundle(actionBundle, damageList, actionName = "Attack", actionSpeed = 0) {
-    console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
+    // console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
     if (damageList && damageList.length) {
         createActionFromDamage(null, damageList, actionBundle, actionName, actionSpeed);
         return actionBundle;
@@ -266,7 +266,7 @@ export async function createActionForActionBundle(actionBundle, damageList, acti
  * @returns 
  */
 function createActionFromDamage(object, damageList, actionBundle, actionName = "Attack", actionSpeed = 0) {
-    console.log("createActionFromDamage", { object, damageList, actionBundle, actionName });
+    // console.log("createActionFromDamage", { object, damageList, actionBundle, actionName });
     // create "attack" action first, default to melee/str based
     let action = createActionEntry(object, actionBundle.length);
     action.name = actionName;
@@ -280,7 +280,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
 
     const _actionDamage = (dmg, dmgType = 'slashing') => {
         let actionDamage;
-        console.log("createActionFromDamage", { object, dmg, actionBundle });
+        // console.log("createActionFromDamage", { object, dmg, actionBundle });
         // console.log("createActionFromDamage:dmg", dmg);
         if (dmg) {
             actionDamage = createActionEntry(object, actionBundle.length);
@@ -325,17 +325,13 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
 
 export async function populateFormulaEvals(actor, actions) {
     if (actions) {
-        console.log("populateFormulaEvals EVAL", { actor, actions })
         for (const action of actions) {
             if (action.formula) {
-                console.log("populateFormulaEvals EVAL", { action })
                 try {
                     let roll = new Roll(action.formula, actor.data);
                     await roll.evaluate();
                     action.formulaEvaluated = roll.formula;
-                    console.log("populateFormulaEvals EVAL", { roll })
                 } catch (err) {
-                    console.log("populateFormulaEvals EVAL", { err })
                     action.formulaEvaluated = action.formula;
                 }
             }

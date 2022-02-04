@@ -13,8 +13,11 @@ ol, ul, li {
   list-style-type: none;
   margin: 0;
   padding: 0px;
+}
+ol, ul {
   padding-bottom: 2px;
 }
+
 
 select {
   width:100%;
