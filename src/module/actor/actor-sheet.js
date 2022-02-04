@@ -203,6 +203,8 @@ export class OSRICActorSheet extends ActorSheet {
             const wisBonusSlots = game.osric.config.wisdomBonusSlots[wis][index];
             slotCount += wisBonusSlots;
           }
+          //TODO add optional bonus for high int here?
+          //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
         }
 
         // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };

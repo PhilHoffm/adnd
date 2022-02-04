@@ -454,9 +454,9 @@ export function sortByLevel(a, b) {
  */
 export async function getItem(itemId) {
     let item = getWorldItem(itemId);
-    console.log("utilitiesManager.js getItem 1", { itemId, item });
+    // console.log("utilitiesManager.js getItem 1", { itemId, item });
     if (!item) item = await getPackItem(itemId);
-    console.log("utilitiesManager.js getItem 2", { itemId, item });
+    // console.log("utilitiesManager.js getItem 2", { itemId, item });
     return item;
 }
 

@@ -47,7 +47,7 @@ export class OSRICActor extends Actor {
         mergeObject(createData,
           {
             "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-            "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
+            "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
             "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
             "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
             "token.name": data.name                                         // Set token name to actor name

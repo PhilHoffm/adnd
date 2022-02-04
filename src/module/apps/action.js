@@ -284,7 +284,12 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
         // console.log("createActionFromDamage:dmg", dmg);
         if (dmg) {
             actionDamage = createActionEntry(object, actionBundle.length);
-            let diceString = dmg.match(/^(\d+[\-]\d+$)/) || null;
+            let diceString = '';
+            try {
+                const match = dmg.match(/^(\d+[\-]\d+$)/) || null;
+                if (match && match[1]) diceString = match[1];
+            } catch (err) { }
+
             if (diceString) {
                 diceString = diceManager.diceFixer(diceString[0]);
             } else {
