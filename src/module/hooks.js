@@ -234,5 +234,6 @@ export default function () {
 
     });
 
-    Hooks.on("getChatLogEntryContext", chat.addChatMessageContextOptions);
+    // dont use this but I tested it out.
+    // Hooks.on("getChatLogEntryContext", chat.addChatMessageContextOptions);
 }

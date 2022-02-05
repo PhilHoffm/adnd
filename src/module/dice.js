@@ -270,7 +270,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  * @param {*} target 
  * @returns 
  */
-export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined) {
+export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
     let bByWeapon = false;
     // console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
 
@@ -418,14 +418,14 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
             if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
             if (bDamage && sourceItem && bLargeDMG) {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, largeDamageFormulas, bDamage);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, largeDamageFormulas, bDamage, dmgAdjustment);
             } else {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, damageFormulas, bDamage);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, damageFormulas, bDamage, dmgAdjustment);
             }
         }
     } else {
         // Cast spell or no targets.
-        return adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, null, damageFormulas, bDamage);
+        return adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, null, damageFormulas, bDamage, dmgAdjustment);
     }
 
 }
@@ -436,7 +436,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal') {
+export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal', dmgAdjustment = 'normal') {
 
     // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
 
@@ -474,9 +474,9 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
             const autoDamage = game.settings.get("osric", "autoDamage");
             const autoCheck = game.settings.get("osric", "autoCheck");
             if (roll.bSuccess && sourceItem && autoDamage) {
-                rollDamage(sourceActor, sourceItem, sourceAction, false, true)
+                rollDamage(sourceActor, sourceItem, sourceAction, false, true, null, dmgAdjustment)
             } else if (roll.bSuccess && autoDamage && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
-                rollDamage(sourceActor, sourceItem, sourceAction, false, (sourceAction.type === 'damage'), target)
+                rollDamage(sourceActor, sourceItem, sourceAction, false, (sourceAction.type === 'damage'), target, dmgAdjustment)
             }
             else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.saveCheck.type !== 'none') {
                 processSave(sourceActor, sourceItem, sourceAction, `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``));
@@ -594,15 +594,10 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
 
     const _roll = async () => {
-        // const lastFormula = sFormula + " + " + bonusFormula.join(" + ");
-        // console.log("dice.js osricAttackRoll formulas", { sFormula, bonusFormula });
         const lastFormula = sFormula + (profHit ? `+ ${profHit}` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.data).roll({ async: true });
-            if (game.dice3d) {
-                await game.dice3d.showForRoll(roll, game.user);
-            }
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -744,33 +739,36 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
 /**
  * 
- * @param {*} sourceActor  Actor source of the damage
- * @param {*} damageFlavor Text appended to damage details [LARGE] /etc...
- * @param {*} weaponTarget  Token that is targeted (if any) by a WEAPON
- * @param {*} sourceItem  Item that is the source of the damage (if any)
- * @param {*} damageFormulas Array of objects dmg.formular and dmg.type
- * @param {*} bDamage   Is the hp adjustment damage or healing
+ * Roll formulas and adjust health
+ * 
+ * @param {*} sourceActor 
+ * @param {*} sourceItem 
+ * @param {*} sourceAction 
+ * @param {*} damageFlavor 
+ * @param {*} targetToken 
+ * @param {*} damageFormulas 
+ * @param {*} bDamage 
+ * @param {*} dmgAdjustment 
  */
-async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", targetToken = undefined, damageFormulas = {}, bDamage = true) {
+async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", targetToken = undefined, damageFormulas = {}, bDamage = true, dmgAdjustment = 'normal') {
 
     const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
     const _roll = async (localFormula) => {
         let roll;
+        let rollOptions = { maximize: dmgAdjustment === 'max', async: true };
         try {
-            roll = await new Roll(localFormula, sourceActor.data).roll({ async: true });
-            // this generates chatCards, I just want dice rolls!
-            // roll.toMessage({ speaker: speaker }, { create: true });
-            // show roll with dice so nice DsN
-            if (game.dice3d) {
-                await game.dice3d.showForRoll(roll, game.user);
-            }
+            roll = new Roll(localFormula, sourceActor.data);
+            if (dmgAdjustment === 'double') roll.alter(2, 0);
+            await roll.roll(rollOptions);
+            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
+
         return roll;
     };
 
@@ -784,20 +782,33 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
     };
 
     let dmgDone = [];
+    if (dmgAdjustment !== 'normal') {
+        damageFlavor = damageFlavor ? `${damageFlavor} <b>${dmgAdjustment}</b>` : `<b>${dmgAdjustment}</b>`;
+    }
     for (let dmg of damageFormulas) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
-        // if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
         const roll = await _roll(diceRoll);
-        // console.log("dice.js adjustHPRoll Roll value = ", roll);
-        // console.log("dice.js adjustHPRoll Roll total before resists = ", roll.total);
         rolled.formulas.push(roll.formula);
         rolled.rawformulas.push(dmg.rawformula);
         rolled.results.push(roll.result);
         rolled.totals.push(roll.total);
         rolled.totalValues += parseInt(roll.total);
+
+        let rolledTotal = roll.total;
+        switch (dmgAdjustment) {
+            case 'half':
+                rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
+
+                break;
+            // case 'double':
+            //     rolledTotal = Math.round(rolledTotal * 2);
+            //     break;
+        }
+        //TODO check for mods.dmg.multiplier ?
+
         dmgDone.push({
-            dmg: roll.total,
+            dmg: rolledTotal,
             type: damageType,
             roll: roll,
         });
@@ -925,9 +936,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         let roll;
         try {
             roll = await new Roll(sFormula, data).roll({ async: true });
-            if (game.dice3d) {
-                await game.dice3d.showForRoll(roll, game.user);
-            }
+            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);

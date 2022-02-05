@@ -196,7 +196,12 @@
             "radiant":"Radiant",
             "none":"None"
         },
-
+        "damageAdjustments": {
+            "normal": "Normal",
+            "half": "Half",
+            "max": "Maximum",
+            "double": "Dice x2"
+        },
         "resistTypes": {
             "resist":"Resist",
             "immune":"Immunity",

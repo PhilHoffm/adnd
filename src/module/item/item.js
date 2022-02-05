@@ -137,6 +137,7 @@ export class OSRICItem extends Item {
     event.preventDefault();
 
     const acLocation = document.querySelector('input[name="ac-location"]:checked').value;
+    const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked').value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
@@ -212,11 +213,11 @@ export class OSRICItem extends Item {
         break;
 
       case "action-damage-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, true);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, true, null, dmgAdjustment);
         break;
 
       case "action-heal-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, false);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, false, null, dmgAdjustment);
         break;
 
       case "action-effect-roll":
@@ -263,7 +264,7 @@ export class OSRICItem extends Item {
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell);
+        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, undefined, undefined, dmgAdjustment);
         break;
 
       case "cast-roll":

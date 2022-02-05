@@ -541,19 +541,15 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 
     const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
 
-    debug.log("combat.js sendHealthAdjustChatCard", game.osric.config)
-
     let chatData = {
         content: content,
         user: game.user.id,
         speaker: ChatMessage.getSpeaker(),
         roll: roll,
-        type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
     };
 
 
     //TODO check this for correctness later
-    chatData.roll = true;
     ChatMessage.create(chatData);
 } // end makeHealthAdjustChatCard
 
