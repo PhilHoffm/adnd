@@ -435,7 +435,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined) {
+export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal') {
 
     // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
 
@@ -468,7 +468,7 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
     if (aTargets.size > 0) {
         for (let target of aTargets) {
 
-            let roll = await osricAttackRoll(sourceActor, target, sourceItem, label, sourceActor);
+            let roll = await osricAttackRoll(sourceActor, target, sourceItem, label, sourceActor, acLocation);
 
             const autoDamage = game.settings.get("osric", "autoDamage");
             const autoCheck = game.settings.get("osric", "autoCheck");
@@ -485,7 +485,7 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
             //TODO add processCheck entry here
         }
     } else {
-        return osricAttackRoll(sourceActor, undefined, sourceItem, label, sourceAction);
+        return osricAttackRoll(sourceActor, undefined, sourceItem, label, sourceAction, acLocation);
     }
 }
 
@@ -498,7 +498,7 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
  * @param {Object} tokenTarget  Token Object
  */
 //async function osricAttackRoll(source = null, data = null, sLabel = "Attacking ", sFormula = "d20", tokenTarget = undefined) {
-async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined) {
+async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined, acLocation = 'normal') {
 
     let sFormula = "d20";
 
@@ -514,7 +514,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         bHasTarget = true;
         // nTargetAC = targetToken.actor.data.data.attributes.ac.value;
         //TODO implement .shieldless/.nodex/.rear ac application
-        nTargetAC = targetToken.actor.data.armorClass.normal;
+        nTargetAC = targetToken.actor.data.armorClass[acLocation];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
 

@@ -100,5 +100,9 @@
             {{/if}}
         {{/includes}}
 
+        {{#includes action.type 'melee||ranged||castmelee||castranged||thrown'}}
+            {{> "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs"}}
+        {{/includes}}
+
 {{/each}}
 </div>

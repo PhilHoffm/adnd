@@ -769,84 +769,6 @@ export class OSRICActor extends Actor {
     return maxLevel;
   }
 
-  /**
-  * 
-  * @override We override to remove sub-items also
-  * 
-  * @param {String} embeddedName The name of the embedded Document type
-  * @param {Array.<string>} ids An array of string ids for each Document to be deleted
-  * @param {{}} contextopt  Additional context which customizes the deletion workflow
-  * @returns 
-  */
-  async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
-    // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
-    if (embeddedName === 'Item') {
-      for (const itemId of ids) {
-        const source = this.items.get(itemId);
-        if (source && source.data.data?.itemList && source.data.data.itemList.length) {
-          let itemIdList = [];
-          for (const entry of source.data.data.itemList) {
-            const deleteItem = this.getEmbeddedDocument("Item", entry.id);
-            if (deleteItem) itemIdList.push(entry.id);
-          }
-          this.deleteEmbeddedDocuments("Item", itemIdList);
-        }
-      }
-    }
-    return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
-  }
-
-  /**
-   * 
-   * Override to create itemList sub-items
-   * 
-   * @param {String} embeddedName The name of the embedded Document type
-   * @param {Array.<object>} data An array of data objects used to create multiple documents
-   * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
-   */
-  async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    console.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
-
-    // this.data.mods = {};
-
-    if (embeddedName === 'Item') {
-      // console.log("actor.js createEmbeddedDocuments checking for sub-items");
-      for (const source of data) {
-        // console.log("actor.js createEmbeddedDocuments source", source);
-
-        // check for sub-items and add them
-        if (source && source.data?.itemList && source.data.itemList.length) {
-          const createSubItems = [];
-          for (const subItem of source.data.itemList) {
-            if (source.type !== 'class') { // we manage 'class' subitems as characters level up
-              // const newSubItem = game.items.get(subItem.id);
-              const newSubItem = await utilitiesManager.getItem(subItem.id);
-              if (newSubItem) {
-                const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                if (newItemData) {
-                  createSubItems.push(newItemData);
-                  // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
-                }
-              }
-            }
-          }
-          if (createSubItems.length) {
-            const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
-            // console.log("actor.js createEmbeddedDocuments newList", { newList });
-          }
-        }
-      }
-    }
-    let item;
-    try {
-      item = super.createEmbeddedDocuments(embeddedName, data, contextopt);
-    } catch (error) {
-      ui.notifications.warn(`Error: ${error}.`);
-      // console.log("actor.js createEmbeddedDocuments", error);
-    }
-
-    return item;
-  }
 
 
   /**
@@ -919,6 +841,91 @@ export class OSRICActor extends Actor {
       }
       await this.data.update(createData);
     }
+  }
+
+
+
+  /**
+  * 
+  * @override We override to remove sub-items also
+  * 
+  * @param {String} embeddedName The name of the embedded Document type
+  * @param {Array.<string>} ids An array of string ids for each Document to be deleted
+  * @param {{}} contextopt  Additional context which customizes the deletion workflow
+  * @returns 
+  */
+  async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
+    // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
+    if (embeddedName === 'Item') {
+      for (const itemId of ids) {
+        const source = this.items.get(itemId);
+        if (source && source.data.data?.itemList && source.data.data.itemList.length) {
+          let itemIdList = [];
+          for (const entry of source.data.data.itemList) {
+            const deleteItem = this.getEmbeddedDocument("Item", entry.id);
+            if (deleteItem) itemIdList.push(entry.id);
+          }
+          this.deleteEmbeddedDocuments("Item", itemIdList);
+        }
+      }
+    }
+    return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
+  }
+
+  /**
+   * 
+   * Override to create itemList sub-items
+   * 
+   * @param {String} embeddedName The name of the embedded Document type
+   * @param {Array.<object>} data An array of data objects used to create multiple documents
+   * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
+   */
+  async createEmbeddedDocuments(embeddedName, data, contextopt) {
+    console.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
+
+    // this.data.mods = {};
+
+    if (embeddedName === 'Item') {
+      // console.log("actor.js createEmbeddedDocuments checking for sub-items");
+      for (const source of data) {
+        // console.log("actor.js createEmbeddedDocuments source", source);
+
+        // check for sub-items and add them
+        if (source && source.data?.itemList && source.data.itemList.length) {
+          const createSubItems = [];
+          for (const subItem of source.data.itemList) {
+            if (source.type !== 'class') { // we manage 'class' subitems as characters level up
+              // const newSubItem = game.items.get(subItem.id);
+              const newSubItem = await utilitiesManager.getItem(subItem.id);
+              if (newSubItem) {
+                const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                if (newItemData) {
+                  createSubItems.push(newItemData);
+                  // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
+                }
+              }
+            }
+          }
+          if (createSubItems.length) {
+            const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
+            // console.log("actor.js createEmbeddedDocuments newList", { newList });
+          }
+        }
+      }
+    }
+    let item;
+    try {
+      item = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
+      if (this.sheet && item.type === 'background' || item.type === 'race') {
+        this.sheet._reconfigureAcademics(item, this.getMaxLevel());
+      }
+      // item = super.createEmbeddedDocuments(embeddedName, data, contextopt);
+    } catch (error) {
+      ui.notifications.warn(`Error: ${error}.`);
+      // console.log("actor.js createEmbeddedDocuments", error);
+    }
+
+    return item;
   }
 
 

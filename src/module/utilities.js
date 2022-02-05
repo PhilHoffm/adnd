@@ -395,15 +395,15 @@ export async function postNPCTokenCreate(token) {
     //     "name": newName
     // };
     const updates = {
-        "actorData.data.attributes.hp.value": hp,
-        "actorData.data.attributes.hp.max": hp,
-        "actorData.data.attributes.hp.min": 0,
-        "actorData.name": newName,
-        "name": newName
+        "data.attributes.hp.value": hp,
+        "data.attributes.hp.max": hp,
+        "data.attributes.hp.min": 0,
+        "name": newName,
     };
 
+    const _timeout1 = setTimeout(async () => await token.update({ "name": newName }), 300);
     // without this I sometimes will see (50%) errors with hud.*
-    const _timeout = setTimeout(() => token.update(updates), 300);
+    const _timeout2 = setTimeout(async () => await token.actor.update(updates), 300);
     // try {
     // await token.actor.update(updates);
     // } catch (err) {

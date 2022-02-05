@@ -1,3 +1,4 @@
+import { OSRIC } from '../config.js';
 import * as actionManager from "../apps/action.js";
 import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
@@ -48,7 +49,7 @@ export class OSRICItem extends Item {
         itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
       }
 
-      console.log("item.js prepareDerivedData this.actor", this, this.actor);
+      // console.log("item.js prepareDerivedData this.actor", this, this.actor);
       if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
     })
   }
@@ -85,6 +86,7 @@ export class OSRICItem extends Item {
     // await action.populateFormulaEvals(data.sourceActor, data.actions);
 
     let cardData = {
+      config: OSRIC,
       ...this.data,
       item: data.item,
       sourceActor: data.sourceActor,
@@ -109,8 +111,18 @@ export class OSRICItem extends Item {
  */
   static chatListeners(html) {
     html.on('click', '.card-buttons button', this.chatAction.bind(this));
+
+    // html.find('.ac-locations').change(this.chatCardSelections.bind(this));
+    html.on('change', '.ac-locations', this._chatCardSelections.bind(this));
+
     //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
 
+  }
+
+  static _chatCardSelections(event) {
+    console.log("item.js _chatCardSelections", { event })
+    const value = document.querySelector('input[name="ac-location"]:checked').value;
+    console.log("item.js _chatCardSelections", { value })
   }
 
   /**
@@ -123,6 +135,9 @@ export class OSRICItem extends Item {
   static async chatAction(event) {
     // console.log("item.js chatAction - START");
     event.preventDefault();
+
+    const acLocation = document.querySelector('input[name="ac-location"]:checked').value;
+
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
@@ -193,7 +208,7 @@ export class OSRICItem extends Item {
     switch (performAction) {
 
       case "action-attack-roll":
-        diceManager.rollAttack(sourceActor, item, sourceAction);
+        diceManager.rollAttack(sourceActor, item, sourceAction, acLocation);
         break;
 
       case "action-damage-roll":
@@ -244,7 +259,7 @@ export class OSRICItem extends Item {
         break;
 
       case "attack-roll":
-        diceManager.rollAttack(sourceActor, item);
+        diceManager.rollAttack(sourceActor, item, null, acLocation);
         break;
 
       case "healthchange-roll":

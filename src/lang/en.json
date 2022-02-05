@@ -29,7 +29,9 @@
         "none":"None",
         "noinventory": "No inventory found",
         "NewItem": "New {itemType}",
-    
+        "normal": "Normal",
+        "shieldless": "Shieldless",
+        "rear": "Rear",
         "success": "Success",
         "succeded": "Succeded",
         "select": "Select",

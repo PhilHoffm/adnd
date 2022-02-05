@@ -50,6 +50,7 @@ export const preloadHandlebarsTemplates = async function () {
 
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
+        "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs",
 
     ];
     return loadTemplates(templatePaths);

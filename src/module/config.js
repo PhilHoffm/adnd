@@ -112,6 +112,12 @@ OSRIC.skillGroupNames = [
     "other",
     "none"
 ]
+
+OSRIC.acLocationTypes = [
+    "normal",
+    "rear",
+    "shieldless"
+]
 OSRIC.inventoryTypeMaps = {
     "weapon": "weapons",
     "armor": "armors",
