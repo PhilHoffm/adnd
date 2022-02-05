@@ -314,7 +314,10 @@ export async function evaluateFormulaValue(formula, data = {}) {
  */
 export async function postNPCTokenCreate(token) {
 
-    console.log("_postNPCTokenCreate:token", { token });
+    // console.log("_postNPCTokenCreate:token", { token });
+    // console.log("_postNPCTokenCreate:token", foundry.utils.deepClone(token));
+    console.log("_postNPCTokenCreate", { token })
+    // console.log("token.hud.bars.bar1", token.hud?.bars?.bar1)
 
     // wont run this if the npc token already has a .max value
     // if (!token.actor.data.data.attributes.hp.max) {

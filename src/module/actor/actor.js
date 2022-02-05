@@ -9,7 +9,7 @@ import * as utilitiesManager from "../utilities.js";
 export class OSRICActor extends Actor {
 
   chatTemplate = {
-    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs"
+    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
   }
 
   /**
@@ -860,7 +860,7 @@ export class OSRICActor extends Actor {
         // console.log("actor.js _preCreate createData:PC");
         mergeObject(createData,
           {
-            "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+            // "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
             "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
             "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
             "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
@@ -907,7 +907,7 @@ export class OSRICActor extends Actor {
             "token.dimSight": visionRange,
             "token.width": sizeSetting,
             "token.height": sizeSetting,
-            "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+            // "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
             "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
             "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
             "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
