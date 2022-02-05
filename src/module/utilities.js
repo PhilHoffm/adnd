@@ -316,7 +316,7 @@ export async function postNPCTokenCreate(token) {
 
     // console.log("_postNPCTokenCreate:token", { token });
     // console.log("_postNPCTokenCreate:token", foundry.utils.deepClone(token));
-    console.log("_postNPCTokenCreate", { token })
+    // console.log("_postNPCTokenCreate", { token })
     // console.log("token.hud.bars.bar1", token.hud?.bars?.bar1)
 
     // wont run this if the npc token already has a .max value
@@ -402,12 +402,13 @@ export async function postNPCTokenCreate(token) {
         "name": newName
     };
 
-    try {
-        // await token.actor.update(updates);
-        token.update(updates);
-    } catch (err) {
-        console.log("Error in _postNPCTokenCreate: token.update:", err)
-    }
+    // without this I sometimes will see (50%) errors with hud.*
+    const _timeout = setTimeout(() => token.update(updates), 300);
+    // try {
+    // await token.actor.update(updates);
+    // } catch (err) {
+    // console.log("Error in _postNPCTokenCreate: token.update:", err)
+    // }
     // if (npcNumberedNames) {
     //     try {
     //         await token.update({ "name": newName });
@@ -415,7 +416,7 @@ export async function postNPCTokenCreate(token) {
     //         console.log("Error in _postNPCTokenCreate: token.update:", err)
     //     }
     // }
-    console.log("_postNPCTokenCreate:createToken:END 1");
+    // console.log("_postNPCTokenCreate:createToken:END 1");
 }
 
 /**

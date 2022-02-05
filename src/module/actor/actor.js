@@ -87,6 +87,8 @@ export class OSRICActor extends Actor {
 
     // setup Armor values based on worn/etc
     this._prepareArmorClass(actorData);
+
+    action.populateFormulaEvals(this, this.data.data.actions);
   }
 
   /**
@@ -730,7 +732,8 @@ export class OSRICActor extends Actor {
 
     const token = this.getToken();
 
-    await action.populateFormulaEvals(this, actionSource.data.data.actionList[data.actionGroup]);
+    const actions = actionSource.data.data.actionList[data.actionGroup];
+    // await action.populateFormulaEvals(this, actions);
 
     let cardData = {
       ...this.data,
@@ -738,7 +741,7 @@ export class OSRICActor extends Actor {
       sourceActor: this,
       sourceToken: token,
       owner: this.id,
-      actions: actionSource.data.data.actionList[data.actionGroup],
+      actions: actions,
       ...data
     };
 

@@ -108,7 +108,9 @@ export class OSRICTokenLayer extends TokenLayer {
             actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
             const dumpfolder = await utilitiesManager.getFolder("Map Drops", "Actor");
             // console.log("overrides.js _onDropActorData", { dumpfolder });
-            actor.update({ 'folder': dumpfolder.id });
+            // actor.update({ 'folder': dumpfolder.id });
+            // without the delay see .hud errors
+            const _timeout = setTimeout(() => actor.update({ 'folder': dumpfolder.id }), 300);
             //** end new piece -cel
         }
 

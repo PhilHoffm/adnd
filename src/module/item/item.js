@@ -32,18 +32,25 @@ export class OSRICItem extends Item {
 
   /** @override */
   prepareDerivedData() {
-    super.prepareDerivedData();
-    // console.log("item.js prepareDerivedData this", duplicate(this));
-    const itemData = this.data;
+    new Promise((resolve, reject) => {
+      super.prepareDerivedData();
+      resolve();
+    }).then(() => {
+      // console.log("item.js prepareDerivedData this", duplicate(this));
+      const itemData = this.data;
 
-    // console.log("item.js prepareDerivedData itemData", itemData);
-    action.buildActionGroups(this, this.data.data.actionList = {});
+      // console.log("item.js prepareDerivedData itemData", itemData);
+      action.buildActionGroups(this, this.data.data.actionList = {});
 
-    if (this.isOwned && itemData.data.quantity > 0 && !game.osric.config.nonInventoryTypes.includes(this.type) &&
-      (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
+      if (this.isOwned && itemData.data.quantity > 0 && !game.osric.config.nonInventoryTypes.includes(this.type) &&
+        (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
 
-      itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
-    }
+        itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
+      }
+
+      console.log("item.js prepareDerivedData this.actor", this, this.actor);
+      if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
+    })
   }
 
   async _preCreate(data, options, user) {
@@ -75,7 +82,7 @@ export class OSRICItem extends Item {
     // console.log("items.js", "_chatRoll", " ...this.data", this.data)
     // console.log("items.js", "_chatRoll", " this.actor", this.actor)
 
-    await action.populateFormulaEvals(data.sourceActor, data.actions);
+    // await action.populateFormulaEvals(data.sourceActor, data.actions);
 
     let cardData = {
       ...this.data,

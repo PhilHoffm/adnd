@@ -1221,7 +1221,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureAcademics(source, level) {
     const actor = this.actor;
-    console.log("actor-sheet.js _reconfigureAcademics", { source, level })
+    // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level

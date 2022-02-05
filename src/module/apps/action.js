@@ -324,6 +324,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
 }
 
 export async function populateFormulaEvals(actor, actions) {
+    // console.log("action.js populateFormulaEvals", { actor, actions });
     if (actions) {
         for (const action of actions) {
             if (action.formula) {
