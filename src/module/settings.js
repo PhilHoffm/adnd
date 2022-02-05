@@ -83,15 +83,15 @@ export const registerSystemSettings = function () {
     onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
   });
 
-  // //const debugMode = game.settings.get("osric", "debugMode");
-  // game.settings.register("osric", "debugMode", {
-  //   name: "SETTINGS.OsricdebugMode",
-  //   hint: "SETTINGS.OsricdebugModeTT",
-  //   scope: "world",
-  //   config: true,
-  //   default: false,
-  //   type: Boolean,
-  //   onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
-  // });
+  //const debugMode = game.settings.get("osric", "debugMode");
+  game.settings.register("osric", "debugMode", {
+    name: "SETTINGS.OsricdebugMode",
+    hint: "SETTINGS.OsricdebugModeTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
+  });
 
 }

@@ -8,6 +8,7 @@ import { OSRICItem } from "./item/item.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
+import * as chat from "./chat.js";
 import * as combatManager from "./combat/combat.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
@@ -233,5 +234,5 @@ export default function () {
 
     });
 
-
+    Hooks.on("getChatLogEntryContext", chat.addChatMessageContextOptions);
 }

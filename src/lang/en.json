@@ -93,6 +93,12 @@
             "skill": "Skill",
             "ability": "Ability"
         },
+        "chatCard": {
+            "ChatContextDamage": "Apply Damage",
+            "ChatContextHealing": "Apply Healing",
+            "ChatContextDoubleDamage": "Apply Double Damage",
+            "ChatContextHalfDamage": "Apply Half Damage"
+        },
         
         "class" : {
             "addlevel": "Add level",

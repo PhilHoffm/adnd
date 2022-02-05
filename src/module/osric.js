@@ -18,6 +18,7 @@ import { OSRICItemSheet } from "./item/item-sheet.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
+import * as debug from "./debug.js"
 import * as diceManager from "./dice.js";
 import * as effectManager from "./effects.js";
 import * as chatManager from "./chat.js";

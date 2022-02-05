@@ -1,6 +1,7 @@
 import * as utilitiesManager from "./utilities.js";
 import * as effectManager from "./effects.js";
 import * as combatManager from "./combat/combat.js";
+import * as debug from "./debug.js";
 
 /**
  * 
@@ -269,18 +270,18 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  * @param {*} target 
  * @returns 
  */
-export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, target = undefined) {
+export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined) {
     let bByWeapon = false;
     // console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
 
-    const aTargets = target ? { target } : game.user.targets;         // these are "targeted"
+    const aTargets = targetToken ? { targetToken } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
     let damageFlavor, damageFormulas, largeDamageFormulas;
     if (sourceItem && sourceItem.type === 'weapon') {
         bByWeapon = true;
-        const bHasTarget = (target !== undefined);
-        const targetActor = bHasTarget ? target.actor : undefined;
+        const bHasTarget = (targetToken !== undefined);
+        const targetActor = bHasTarget ? targetToken.actor : undefined;
 
         // add in magic bonus damage
         const weaponFormulaDamage = sourceItem.data.data.damage.normal;
@@ -295,7 +296,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         const largeFormulaDamage = largeWeaponFormulaDamage +
             ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
-        // console.log("dice.js rollDamage", { sourceActor, target, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
+        // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
         let bonusFormula = [];
         let profDamage = 0;
@@ -417,9 +418,9 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
             if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
             if (bDamage && sourceItem && bLargeDMG) {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, largeDamageFormulas, bDamage);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, largeDamageFormulas, bDamage);
             } else {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, damageFormulas, bDamage);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, damageFormulas, bDamage);
             }
         }
     } else {
@@ -726,13 +727,14 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             "action": sourceAction
         };
 
+        const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);
         let chatData = {
+            content: content,
             user: game.user.id,
-            speaker: sourceSpeaker
+            speaker: sourceSpeaker,
+            roll: roll,
+            type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
         };
-
-        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);
-        chatData.roll = true;
         ChatMessage.create(chatData);
 
         // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
@@ -749,10 +751,10 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
  * @param {*} damageFormulas Array of objects dmg.formular and dmg.type
  * @param {*} bDamage   Is the hp adjustment damage or healing
  */
-async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", weaponTarget = undefined, damageFormulas = {}, bDamage = true) {
+async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", targetToken = undefined, damageFormulas = {}, bDamage = true) {
 
     const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
-    // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, weaponTarget, damageFormulas, bDamage });
+    // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
     const _roll = async (localFormula) => {
         let roll;
@@ -818,7 +820,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
     let aTargets = game.user.targets;
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
-    if (weaponTarget) aTargets = new Set().add(weaponTarget);
+    if (targetToken) aTargets = new Set().add(targetToken);
 
     if (!aTargets.size > 0) {
         let damageTypes = [];
@@ -829,12 +831,12 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         }
 
         const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor);
+        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
     } else {
         for (let targetToken of aTargets) {
 
             const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor);
+            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor), sourceName;
         } // end for targetToken
     }
 }
@@ -970,13 +972,14 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             "data": data
         };
 
+        const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-check.hbs", cardData);
         let chatData = {
+            content: content,
             user: game.user.id,
-            speaker: sourceSpeaker
+            speaker: sourceSpeaker,
+            roll: roll,
+            type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
         };
-
-        chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-check.hbs", cardData);
-        chatData.roll = true;
         ChatMessage.create(chatData);
 
         roll.bSuccess = bSuccess;

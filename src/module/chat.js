@@ -1,3 +1,8 @@
+import * as debug from "./debug.js"
+import * as utilitiesManager from "./utilities.js";
+import * as effectManager from "./effects.js";
+import * as combatManager from "./combat/combat.js";
+
 
 /**
  * 
@@ -46,4 +51,61 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
         });
 
     }
+}
+
+/**
+ * This function is used to hook into the Chat Log context menu to add additional options to each message
+ * These options make it easy to conveniently apply damage to controlled tokens based on the value of a Roll
+ *
+ * @param {HTMLElement} html    The Chat Message being rendered
+ * @param {object[]} options    The Array of Context Menu options
+ *
+ * @returns {object[]}          The extended options Array including new context choices
+ */
+export const addChatMessageContextOptions = function (html, options) {
+    let canApply = li => {
+        const message = game.messages.get(li.data("messageId"));
+        // debug.log("chat.js addChatMessageContextOptions", { message })
+        return message?.isRoll && message?.isContentVisible && game.user.targets.size;
+    };
+    options.push(
+        {
+            name: game.i18n.localize("OSRIC.chatCard.ChatContextDamage"),
+            icon: '<i class="fas fa-user-minus"></i>',
+            condition: canApply,
+            callback: li => applyChatCardDamage(li, 1)
+        },
+        {
+            name: game.i18n.localize("OSRIC.chatCard.ChatContextHealing"),
+            icon: '<i class="fas fa-user-plus"></i>',
+            condition: canApply,
+            callback: li => applyChatCardDamage(li, -1)
+        },
+        {
+            name: game.i18n.localize("OSRIC.chatCard.ChatContextDoubleDamage"),
+            icon: '<i class="fas fa-user-injured"></i>',
+            condition: canApply,
+            callback: li => applyChatCardDamage(li, 2)
+        },
+        {
+            name: game.i18n.localize("OSRIC.chatCard.ChatContextHalfDamage"),
+            icon: '<i class="fas fa-user-shield"></i>',
+            condition: canApply,
+            callback: li => applyChatCardDamage(li, 0.5)
+        }
+    );
+    return options;
+};
+
+function applyChatCardDamage(li, multiplier) {
+    const message = game.messages.get(li.data("messageId"));
+    const roll = message.roll;
+    return Promise.all(canvas.tokens.controlled.map(t => {
+        const a = t.actor;
+
+        const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
+        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
+
+        return a.applyDamage(roll.total, multiplier);
+    }));
 }

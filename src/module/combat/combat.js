@@ -1,4 +1,5 @@
 import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js";
 
 let lastTurn;
 
@@ -177,6 +178,7 @@ function processOngoingDamage(tokenDocument) {
         if (!effect.data.disabled) {
             for (const change of effect.data.changes) {
                 if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
+                    // console.log("combat.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
                     let match = change.key.match(/[\w\.]+\s(.*)$/i);
                     if (match && match[1]) {
                         const dmgFormula = match[1].trim();
@@ -203,7 +205,7 @@ function processOngoingDamage(tokenDocument) {
 
                                 const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
                                 // console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '');
+                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
                                 utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                             });
                     }
@@ -227,10 +229,9 @@ function processOngoingDamage(tokenDocument) {
  * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
  */
 export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
-
     // console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
-    let targetActor = targetToken.actor;
+    let targetActor = targetToken ? targetToken.actor : undefined;
     let damageTotalDone = 0;
     let absorbedTotal = 0;
     let damageTypes = [];
@@ -282,6 +283,8 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
         return newTotal;
     };
 
+    const saveCache = targetToken ? await targetToken.document.getFlag("osric", "saveCache") : undefined;
+    const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
 
     // loop through each damage formula rolled
     for (let entry of dmgDone) {
@@ -289,13 +292,11 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
         // console.log("combat.js processDamageModifications ", { entry, rollTotal });
         const damageType = entry.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
-        const saveCache = await targetToken.document.getFlag("osric", "saveCache");
-        const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
 
         // console.log("combat.js processDamageModifications ", { saveCache, halfDamageFromSave });
 
         // if this is damage, calculate resists
-        if (bDamage) {
+        if (bDamage && targetActor) {
             // did they previously save and now damage is being sent
             // half damage if so.
             if (halfDamageFromSave) rollTotal = Math.round(rollTotal * 0.5);
@@ -468,7 +469,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
  * @param {*} damageTypes 
  * @param {*} damageFlavor 
  */
-export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '') {
+export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '') {
     // console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
@@ -538,12 +539,18 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         "game": game,
     };
 
+    const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+
+    debug.log("combat.js sendHealthAdjustChatCard", game.osric.config)
+
     let chatData = {
+        content: content,
         user: game.user.id,
-        speaker: ChatMessage.getSpeaker()
+        speaker: ChatMessage.getSpeaker(),
+        roll: roll,
+        type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
     };
 
-    chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
 
     //TODO check this for correctness later
     chatData.roll = true;
