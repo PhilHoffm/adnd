@@ -379,29 +379,42 @@ export async function postNPCTokenCreate(token) {
 
     // if we have a list of damage entries and nothing in actions, create some
     const damageList = token.actor.data.data.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
-    if ((!token.actor.data.data.actions || token.actor.data.data.actions.length < 1) && damageList.length) {
-        actionManager.createActionForNPCToken(token, damageList);
+
+    console.log("Error in _postNPCTokenCreate: ", { damageList, token })
+
+    if (damageList && damageList.length) {
+        if (!token.actor.data.data.actions || token.actor.data.data.actions?.length < 1) {
+            actionManager.createActionForNPCToken(token, damageList);
+        }
     }
 
+    // const updates = {
+    //     "data.attributes.hp.value": hp,
+    //     "data.attributes.hp.max": hp,
+    //     "data.attributes.hp.min": 0,
+    //     "name": newName
+    // };
     const updates = {
-        "data.attributes.hp.value": hp,
-        "data.attributes.hp.max": hp,
-        "data.attributes.hp.min": 0,
+        "actorData.data.attributes.hp.value": hp,
+        "actorData.data.attributes.hp.max": hp,
+        "actorData.data.attributes.hp.min": 0,
+        "actorData.name": newName,
         "name": newName
     };
 
     try {
-        await token.actor.update(updates);
+        // await token.actor.update(updates);
+        token.update(updates);
     } catch (err) {
-        console.log("Error in _postNPCTokenCreate: token.actor.update:", err)
+        console.log("Error in _postNPCTokenCreate: token.update:", err)
     }
-    if (npcNumberedNames) {
-        try {
-            await token.document.update({ "name": newName });
-        } catch (err) {
-            console.log("Error in _postNPCTokenCreate: token.update:", err)
-        }
-    }
+    // if (npcNumberedNames) {
+    //     try {
+    //         await token.update({ "name": newName });
+    //     } catch (err) {
+    //         console.log("Error in _postNPCTokenCreate: token.update:", err)
+    //     }
+    // }
     console.log("_postNPCTokenCreate:createToken:END 1");
 }
 

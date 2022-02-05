@@ -8,7 +8,7 @@ import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
-import { OSRICToken } from "./token/token.js";
+// import { OSRICToken } from "./token/token.js";
 import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
 
 // Applications
@@ -74,7 +74,7 @@ Hooks.once('init', async function () {
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
-  CONFIG.Token.objectClass = OSRICToken;
+  // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
 

@@ -84,12 +84,10 @@ export default function () {
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        // console.log("Hooks:createToken", { token, options, id });
-
-        // if (token.actor.type === 'npc') {
-        //     utilitiesManager.postNPCTokenCreate(token);
-        // }
-
+        console.log("Hooks:createToken", { token, options, id });
+        if (token.actor.type === 'npc') {
+            utilitiesManager.postNPCTokenCreate(token);
+        }
         // console.log("Hooks:createToken END", { token });
     });
 
