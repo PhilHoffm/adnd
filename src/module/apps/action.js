@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as diceManager from "../dice.js";
+import * as debug from "../debug.js"
 
 /**
  * 
@@ -11,6 +12,63 @@ import * as diceManager from "../dice.js";
  * 
  */
 import { ActionSheet } from "../apps/action-sheet.js";
+
+/**
+ * 
+ * This really isnt a prepareDerivedData but the idea works
+ * 
+ * @param {*} object 
+ */
+export function prepareDerivedData(object) {
+    buildActionGroups(object, object.data.data.actionList = {})
+
+    // populateFormulaEvals(object, object.data.data.actions);
+    // debug.log("action.js prepareDerivedData", { object })
+    // debug.log("action.js prepareDerivedData", object.data.data.actionList)
+}
+
+/**
+ * 
+ * 
+ * This allows us to have have the actions in groups that are by name. 
+ * So I can then reference them by the group when pulling them into dice/chatCards.
+ * 
+ * Right now this requires a lot of "index" reorganizing. test out using object/key instead at somepoint?
+ * 
+ * @param {*} object 
+ * @param {*} data 
+ */
+export function buildActionGroups(object, data) {
+    // console.log("action.js buildActionGroups", { object, game });
+    if (object.data.data.actions?.length) {
+        let groupList = new Array();
+        object.data.data.actions.forEach((action) => {
+            if (!groupList[action.name]) {
+                groupList[action.name] = {
+                    name: action.name,
+                    hasMelee: false,
+                    hasCast: false,
+                    hasDamage: false,
+                }
+            }
+
+            if (groupList[action.name]) {
+                if (action.type === 'cast' && !groupList[action.name].hasCast) groupList[action.name].hasCast = true;
+                if (action.type === 'melee' && !groupList[action.name].hasMelee) groupList[action.name].hasMelee = true;
+                if (['damage', 'heal'].includes(action.type) && !groupList[action.name].hasDamage) groupList[action.name].hasDamage = true;
+            }
+        });
+
+        Object.values(groupList).forEach((entry) => {
+            data[entry.name] = {
+                actions: object.data.data.actions.filter((action) => { return action.name === entry.name }),
+                data: entry,
+            }
+        });
+    }
+
+    return data;
+}
 
 
 /**
@@ -172,34 +230,7 @@ export function createActionEntry(object, index, actionGroup = "") {
 
     return action;
 }
-/**
- * 
- * 
- * This allows us to have have the actions in groups that are by name. 
- * So I can then reference them by the group when pulling them into dice/chatCards.
- * 
- * Right now this requires a lot of "index" reorganizing. test out using object/key instead at somepoint?
- * 
- * @param {*} object 
- * @param {*} data 
- */
-export function buildActionGroups(object, data) {
-    // console.log("action.js buildActionGroups", { object, game });
-    if (object.data.data.actions?.length) {
-        let groupList = new Array();
-        object.data.data.actions.forEach((action) => {
-            if (!groupList.includes(action.name)) {
-                groupList.push(action.name)
-            }
-        });
 
-        groupList.forEach((actionName) => {
-            data[actionName] = object.data.data.actions.filter((action) => { return action.name === actionName })
-        });
-    }
-
-    return data;
-}
 
 /**
  * 
@@ -330,7 +361,7 @@ export async function populateFormulaEvals(actor, actions) {
             if (action.formula) {
                 try {
                     let roll = new Roll(action.formula, actor.data);
-                    await roll.evaluate();
+                    await roll.evaluate({ async: true });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     action.formulaEvaluated = action.formula;

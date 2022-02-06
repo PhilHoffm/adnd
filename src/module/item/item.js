@@ -4,6 +4,7 @@ import * as diceManager from "../dice.js";
 import * as effectManager from "../effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as action from "../apps/action.js";
+import * as debug from "../debug.js"
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -41,7 +42,7 @@ export class OSRICItem extends Item {
       const itemData = this.data;
 
       // console.log("item.js prepareDerivedData itemData", itemData);
-      action.buildActionGroups(this, this.data.data.actionList = {});
+      action.prepareDerivedData(this);
 
       if (this.isOwned && itemData.data.quantity > 0 && !game.osric.config.nonInventoryTypes.includes(this.type) &&
         (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
@@ -78,13 +79,9 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // console.log("items.js _chatRoll", { data });
+    await action.populateFormulaEvals(data.sourceActor, data.actions);
 
-    // console.log("items.js", "_chatRoll", " ...this.data", this.data)
-    // console.log("items.js", "_chatRoll", " this.actor", this.actor)
-
-    // await action.populateFormulaEvals(data.sourceActor, data.actions);
-
+    const rAG = this.data.data.actionList[this.data.data.actions[0].name];
     let cardData = {
       config: OSRIC,
       ...this.data,
@@ -93,6 +90,7 @@ export class OSRICItem extends Item {
       sourceToken: data.sourceToken,
       owner: data.sourceActor.id,
       actions: data.actions,
+      actionGroupData: rAG,
       ...data
     };
 

@@ -1,6 +1,7 @@
 import { OSRIC } from '../config.js';
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js"
 
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
@@ -67,7 +68,7 @@ export class OSRICActor extends Actor {
     // @mods.* values
     this._prepareMods(actorData);
 
-    action.buildActionGroups(this, this.data.data.actionList = {});
+    action.prepareDerivedData(this);
 
     // Prepare items.
     if (isPC) {
@@ -726,14 +727,14 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // console.log("actor.js _chatRoll this ", this);
-    // console.log("actor.js _chatRoll actionSource ", actionSource);
-    // console.log("actor.js _chatRoll", { data });
+    // debug.log("actor.js _chatRoll this ", this);
+    // debug.log("actor.js _chatRoll", { data, actionSource });
 
     const token = this.getToken();
 
-    const actions = actionSource.data.data.actionList[data.actionGroup];
     // await action.populateFormulaEvals(this, actions);
+    const actions = actionSource.data.data.actionList[data.actionGroup].actions;
+    const rAG = actionSource.data.data.actionList[data.actionGroup];
 
     let cardData = {
       ...this.data,
@@ -742,6 +743,7 @@ export class OSRICActor extends Actor {
       sourceToken: token,
       owner: this.id,
       actions: actions,
+      actionGroupData: rAG,
       ...data
     };
 

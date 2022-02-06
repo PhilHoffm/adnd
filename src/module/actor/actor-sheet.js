@@ -4,6 +4,8 @@ import * as diceManager from "../dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js"
+
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -791,7 +793,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    // console.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
+    // debug.log("actor-sheet.js _actionChatRoll", { event, actionGroup });
     const li = event.currentTarget.closest("li");
     const itemId = li.dataset.sourceitemId;
     let item;
@@ -821,7 +823,6 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
-    // console.log("actor-sheet.js _itemChatRoll event", event);
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
     let slotIndex, slotType, slotLevel = undefined;

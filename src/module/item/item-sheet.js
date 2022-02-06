@@ -3,6 +3,7 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.
 // import * as utils from "../utils.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js"
 import { OSRICItem } from "./item.js";
 
 /**
@@ -95,8 +96,6 @@ export class OSRICItemSheet extends ItemSheet {
 
     // console.log("item-sheet.js prepareData this", this);
     // console.log("item-sheet.js prepareData data", sheetData);
-
-    // action.buildActionGroups(this.document, sheetData.data.actionList = {});
 
     await this._prepareSubItems(sheetData);
 
@@ -707,7 +706,7 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    // console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
+    // debug.log("item-sheet.js _actionChatRoll", { event, actionGroup });
     // console.log("item-sheet.js _actionChatRoll", this);
 
     if (this.item.isOwned) { // items need to be owned to trigger an action on them
