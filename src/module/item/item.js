@@ -81,7 +81,7 @@ export class OSRICItem extends Item {
 
     await action.populateFormulaEvals(data.sourceActor, data.actions);
 
-    const rAG = this.data.data.actionList[this.data.data.actions[0].name];
+    const rAG = this.data.data.actionList[this.data.data.actions[0]?.name];
     let cardData = {
       config: OSRIC,
       ...this.data,
@@ -118,9 +118,9 @@ export class OSRICItem extends Item {
   }
 
   static _chatCardSelections(event) {
-    console.log("item.js _chatCardSelections", { event })
+    // console.log("item.js _chatCardSelections", { event })
     const value = document.querySelector('input[name="ac-location"]:checked').value;
-    console.log("item.js _chatCardSelections", { value })
+    // console.log("item.js _chatCardSelections", { value })
   }
 
   /**
