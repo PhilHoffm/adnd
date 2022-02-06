@@ -6,6 +6,18 @@ import * as initLibrary from "./library.js"
 
 /**
  * 
+ * Capitalize string
+ * 
+ * @param {*} s 
+ * @returns 
+ */
+export function capitalize(s) {
+    if (typeof s !== 'string') return ''
+    return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+/**
+ * 
  * Request a action to be performed by the connected GM
  * 
  *           utilitiesManager.runAsGM({

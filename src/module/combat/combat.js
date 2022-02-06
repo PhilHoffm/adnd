@@ -132,7 +132,8 @@ export async function reRollInitiative(combat) {
     if (rollInitEachRound) {
         // get npcs and roll their initiative
         // await combat.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
-        for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
+        // for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
+        combat.resetAll();
         const reRollIds = combat.combatants.filter(c => c.actor.type === 'npc').map(c => c.id);
         await combat.rollInitiative(reRollIds);
         await combat.update({ turn: 0 });

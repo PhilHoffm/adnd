@@ -26,6 +26,7 @@ export class OSRICItemSheet extends ItemSheet {
         this._tabs[0].active = "main";
         break;
     }
+    debug.log("item-sheet.js OSRICItemSheet", this)
   }
 
   /** @override */
@@ -42,36 +43,20 @@ export class OSRICItemSheet extends ItemSheet {
       resizable: true,
       width: 500,
       height: 450,
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
+      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
     });
   }
 
   /** @override */
   get template() {
     const path = "systems/osric/templates/item";
-    // Return a single sheet for all item types.
-    //return `${path}/item-sheet.html`;
-    // Alternatively, you could use the following return statement to do a
-    // unique item sheet by type, like `weapon-sheet.html`.
-
-    // console.log("item-sheet.js template this", this);
-
-    // switch (this.item.data.type) {
-
-    //   case 'class':
-    //     // we do this because tabbing between all the table
-    //     // entries gets to be a pain otherwise.
-    //     this.options.submitOnChange = false;
-    //     break;
-
-    //   default:
-    //     break;
-    // }
-
-    // console.log("item-sheet.hs this", this);
     return `${path}/${this.item.data.type}-sheet.hbs`;
   }
 
+  /** @inheritdoc */
+  get title() {
+    return `${utilitiesManager.capitalize(this.item.data.type)}: ${this.document.name}`;
+  }
   /* -------------------------------------------- */
 
   /** @override */
