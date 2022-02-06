@@ -2,7 +2,7 @@
     <div class="row-stripe-soft">
         <table>
             <caption>{{ localize "OSRIC.saves" }}</caption>
-            {{#each data.saves as |save key|}}
+            {{#each data.data.saves as |save key|}}
             <tr aria-colspan="0">
                 <th>
                     <label for="data.saves.{{key}}.value" class="resource-label save-check rollable"

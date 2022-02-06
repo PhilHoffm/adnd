@@ -1,4 +1,4 @@
-{{#if actor.data.weapons}}
+{{#if actor.data.data.weapons}}
     <div class="weapon-block">
         {{> "systems/osric/templates/parts/actor/weaponlist-block.hbs"}}
     </div>
@@ -8,7 +8,7 @@
         {{> "systems/osric/templates/parts/actor/memorization-block.hbs"}}
     </div>
 {{/if}}
-{{#if actor.data.skills}}
+{{#if actor.data.data.skills}}
     <div class="skill-block">
         {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
     </div>

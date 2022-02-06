@@ -19,7 +19,6 @@
                 <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="armor"><i class="fas fa-plus"></i></a></div>
             </div>
         </li>
-        {{!-- {{#each actor.data.gear as |item id|}} DUMPING ALL FOR TESTING PURPOSES --}}
         {{#each actor.data.items as |item id|}}
         <li class="item-entry">
             <div class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">

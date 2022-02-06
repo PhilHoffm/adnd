@@ -186,7 +186,7 @@ function processOngoingDamage(tokenDocument) {
                         const dmgFormula = match[1].trim();
                         const dmgType = change.value.trim();
                         // console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
-                        const roll = new Roll(dmgFormula, tokenDocument.actor.data).roll({ async: true })
+                        const roll = new Roll(dmgFormula, tokenDocument.actor.getRollData()).roll({ async: true })
                             .then(async (roll) => {
                                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
                                 // calculate damage and result damage resists

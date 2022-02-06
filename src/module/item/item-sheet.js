@@ -42,7 +42,8 @@ export class OSRICItemSheet extends ItemSheet {
       submitOnChange: true,
       resizable: true,
       width: 500,
-      height: 450,
+      // height: 450,
+      height: "auto",
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
     });
   }

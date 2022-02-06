@@ -177,7 +177,8 @@
                "ep":0,
                "sp":0,
                "cp":0
-            }
+            },
+            "mods" : {}
          },
          "creature":{
             "climate":"",
@@ -384,8 +385,8 @@
             
          ],
          "features":{
-            "acDexFormula":"@data.abilities.dex.defensive",
-            "hpConFormula":"@data.abilities.con.hp",
+            "acDexFormula":"@abilities.dex.defensive",
+            "hpConFormula":"@abilities.con.hp",
             "lasthitdice":9,
             "bonuscon": false
          },

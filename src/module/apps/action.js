@@ -360,7 +360,7 @@ export async function populateFormulaEvals(actor, actions) {
         for (const action of actions) {
             if (action.formula) {
                 try {
-                    let roll = new Roll(action.formula, actor.data);
+                    let roll = new Roll(action.formula, actor.getRollData());
                     await roll.evaluate({ async: true });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {

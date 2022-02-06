@@ -3,7 +3,7 @@
     {{log "classList-block, this----------->" this}}
     {{log "classList-block, actor----------->" actor}} --}}
     
-    {{#if actor.data.classes}}
+    {{#if actor.data.data.classes}}
 <div class="grouping-border">
         <div class="actor-titles classlist-header">
             <div class="actor-header"><div align="center">Class</div></div>
@@ -25,7 +25,7 @@
                     </div>
                 </div>
             </div>
-            {{#each actor.data.classes as |item id|}}
+            {{#each actor.data.data.classes as |item id|}}
                 {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
                 <li class="class item flexrow" data-id="{{item.id}}">
 

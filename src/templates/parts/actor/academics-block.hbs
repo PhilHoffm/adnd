@@ -6,7 +6,7 @@
 <div class="grouping-border">
 {{#each config.academicTypes as |category id|}}
 <ol></ol>
-{{#if (lookup ../actor.data (lookup ../config.inventoryTypeMaps category))}}
+{{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
         <div class="category inventory">
             <div class="actor-titles item-titles" >
                 <div class="flexrow actor-header item-header">
@@ -26,7 +26,7 @@
                         </div>
                     </div>
                 </li>
-                {{#each (lookup ../actor.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                     <li class="item item-entry flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                         <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>

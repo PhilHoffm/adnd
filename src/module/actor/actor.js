@@ -38,21 +38,22 @@ export class OSRICActor extends Actor {
    * Augment the basic actor data with additional dynamic data.
    */
   prepareData() {
-    this.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
+    this.data.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
-    const actorData = this.data;
-    const data = actorData.data;
-    data.config = OSRIC;
-    const flags = actorData.flags;
-    this._prepareCharacterData(actorData);
 
+    const actorData = this.data;
+    const data = this.data.data;
+    const flags = this.data.flags;
+
+    data.config = OSRIC;
+
+    this._prepareCharacterData(data);
   }
 
   /**
    * Prepare Character type specific data
    */
-  _prepareCharacterData(actorData) {
-    const data = actorData.data;
+  _prepareCharacterData(data) {
   }
 
   /** @override */
@@ -60,35 +61,35 @@ export class OSRICActor extends Actor {
     super.prepareDerivedData();
 
     const actorData = this.data;
-    const data = actorData.data;
-    const isPC = (actorData.type === "character");
+    const data = this.data.data;
+    const isPC = (this.type === "character");
 
     // @data.abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
     // @mods.* values
-    this._prepareMods(actorData);
+    this._prepareMods(data);
 
     action.prepareDerivedData(this);
 
     // Prepare items.
     if (isPC) {
-      this._prepareCharacterItems(actorData);
+      this._prepareCharacterItems(data);
 
-      // this._prepareClassLevels(actorData);
+      // this._prepareClassLevels(data);
     } else {
-      this._prepareCharacterItems(actorData);
+      this._prepareCharacterItems(data);
     }
 
     // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
     // @rank.levels.{arcane|divine} TOTAL (base+mods)
-    this._prepareCasterLevels(actorData);
+    this._prepareCasterLevels(data);
 
 
     //-- build selection lists for 
 
     // setup Armor values based on worn/etc
-    this._prepareArmorClass(actorData);
+    this._prepareArmorClass(data);
 
     action.populateFormulaEvals(this, this.data.data.actions);
 
@@ -102,21 +103,21 @@ export class OSRICActor extends Actor {
   * 
   * @param {*} actorData 
   */
-  _prepareCasterLevels(actorData) {
+  _prepareCasterLevels(data) {
     // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
 
     // build casting structure
-    actorData.rank = {
+    data.rank = {
       levels: {
         arcane: 0,
         divine: 0
       }
     }
-    actorData.rank.levels.arcane = parseInt(actorData.data.spellInfo.level.arcane.value + parseInt(actorData.mods?.levels?.arcane || 0));
-    actorData.rank.levels.divine = parseInt(actorData.data.spellInfo.level.divine.value + parseInt(actorData.mods?.levels?.divine || 0));
+    data.rank.levels.arcane = parseInt(data.spellInfo.level.arcane.value + parseInt(data.mods?.levels?.arcane || 0));
+    data.rank.levels.divine = parseInt(data.spellInfo.level.divine.value + parseInt(data.mods?.levels?.divine || 0));
 
     // Go through classes on character and get levels so we can reference as @rank.levels.fighter @rank.levels.paladin etc...
-    this.data.classes.forEach(classEntry => {
+    this.data.data.classes.forEach(classEntry => {
       const match = classEntry.name.match(/^(\w+)/);
       const className = match ? match[1].toLowerCase() : '';
       if (className) {
@@ -125,28 +126,28 @@ export class OSRICActor extends Actor {
         if (advancement && advancement.length) {
           const level = advancement[advancement.length - 1].level;
           if (level) {
-            actorData.rank.levels[className] =
-              level + parseInt(actorData.mods?.levels?.[className] ? actorData.mods.levels[className] : 0);
+            data.rank.levels[className] =
+              level + parseInt(data.mods?.levels?.[className] ? data.mods.levels[className] : 0);
           }
         }
       }
     });
 
-    // console.log("actor.js _prepareCasterLevels====== actorData 2", actorData)
+    // console.log("actor.js _prepareCasterLevels====== data 2", data)
   }
 
   /**
    * 
    * Go through inventory, find equipped gear, set armor values
    * 
-   * @param {*} actorData 
+   * @param {*} data 
    */
-  _prepareArmorClass(actorData) {
+  _prepareArmorClass(data) {
     // console.log("actor.js _prepareArmorClass start", duplicate(actorData));
 
-    actorData.armorClass = {};
+    data.armorClass = {};
 
-    let bestArmor = actorData.data.attributes.ac.value;
+    let bestArmor = data.attributes.ac.value;
     let bestArmorMod = 0;
     let shieldArmor = 0;
     let ringArmor = 0;
@@ -167,7 +168,7 @@ export class OSRICActor extends Actor {
     let wornCloak = false;
     let bestWornCloak = 0;
 
-    for (const item of actorData.armors) {
+    for (const item of data.armors) {
       // debug.log("actor.js _prepareArmorClass", item)
       if (item.data.data.location.state === 'equipped') {
         switch (item.data.data.protection.type) {
@@ -221,22 +222,22 @@ export class OSRICActor extends Actor {
       * data.mods.ac.value 
       * data.mods.ac.base (use lowest)
       */
-    if (actorData.mods?.ac?.base) {
-      const modBase = parseInt(actorData.mods.ac?.base);
+    if (data.mods?.ac?.base) {
+      const modBase = parseInt(data.mods.ac?.base);
       if (modBase < bestArmor) bestArmor = modBase;
     }
 
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
     // so things like shield +1 with AC: 1 make sense to people
-    actorData.armorClass.armor = bestArmor - bestArmorMod;
-    actorData.armorClass.shield = -(shieldArmor);
+    data.armorClass.armor = bestArmor - bestArmorMod;
+    data.armorClass.shield = -(shieldArmor);
     // can't wear magic armor with rings, use only best ring
-    actorData.armorClass.ring = -(wornMagicArmor ? 0 : bestWornRing);
+    data.armorClass.ring = -(wornMagicArmor ? 0 : bestWornRing);
     // can't wear non-leather armor, or magic armor of anytype or any shield
-    actorData.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
-    actorData.armorClass.other = -(otherArmor);
-    actorData.armorClass.dex = parseInt(actorData.data.abilities.dex.defensive);
-    actorData.armorClass.modEffects = -(parseInt(actorData.mods?.ac?.value || 0));
+    data.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
+    data.armorClass.other = -(otherArmor);
+    data.armorClass.dex = parseInt(data.abilities.dex.defensive);
+    data.armorClass.modEffects = -(parseInt(data.mods?.ac?.value || 0));
     ///
 
     /**
@@ -254,14 +255,14 @@ export class OSRICActor extends Actor {
      * data.mods.ac.front.ranged
      * data.mods.ac.front.melee
      * 
-     * let armorFront = parseInt(actorData.data.mods.ac.front.value || 0);
-     * let armorRear  = parseInt(actorData.data.mods.ac.rear.value || 0);
+     * let armorFront = parseInt(data.data.mods.ac.front.value || 0);
+     * let armorRear  = parseInt(data.mods.ac.rear.value || 0);
      * 
-     * let armorMeleeFront = parseInt(actorData.data.mods.ac.front.melee || 0);
-     * let armorMeleeRear  = parseInt(actorData.data.mods.ac.rear.ranged || 0);
+     * let armorMeleeFront = parseInt(data.mods.ac.front.melee || 0);
+     * let armorMeleeRear  = parseInt(data.mods.ac.rear.ranged || 0);
      * 
-     * let armorRangedFront = parseInt(actorData.data.mods.ac.front.melee || 0);
-     * let armorRangedRear  = parseInt(actorData.data.mods.ac.rear.ranged || 0);
+     * let armorRangedFront = parseInt(data.mods.ac.front.melee || 0);
+     * let armorRangedRear  = parseInt(data.mods.ac.rear.ranged || 0);
      * 
      */
     // melee/ranged specific AC fields
@@ -269,155 +270,150 @@ export class OSRICActor extends Actor {
     let armorRangedBase = bestArmor;
     let armorMeleeMod = 0;
     let armorRangedMod = 0;
-    if (actorData.mods?.ac?.ranged?.base) {
-      const modValue = parseInt(actorData.mods.ac.ranged.base || bestArmor);
+    if (data.mods?.ac?.ranged?.base) {
+      const modValue = parseInt(data.mods.ac.ranged.base || bestArmor);
       if (modValue < armorRangedBase) armorRangedBase = modValue;
     }
-    if (actorData.mods?.ac?.melee?.base) {
-      const modValue = parseInt(actorData.mods.ac.melee.base || bestArmor);
+    if (data.mods?.ac?.melee?.base) {
+      const modValue = parseInt(data.mods.ac.melee.base || bestArmor);
       if (modValue < armorMeleeBase) armorMeleeBase = modValue;
     }
 
-    if (actorData.mods?.ac?.ranged?.value) {
-      const modValue = parseInt(actorData.data.ac.ranged.value || 0);
+    if (data.mods?.ac?.ranged?.value) {
+      const modValue = parseInt(data.ac.ranged.value || 0);
       armorRangedMod = -(modValue);
     }
-    if (actorData.mods?.ac?.melee?.value) {
-      const modValue = parseInt(actorData.mods.ac.melee.value || 0);
+    if (data.mods?.ac?.melee?.value) {
+      const modValue = parseInt(data.mods.ac.melee.value || 0);
       armorMeleeMod = -(modValue);
     }
 
-    let armorFront = actorData.mods?.ac?.front?.value ? parseInt(actorData.mods.ac.front.value || 0) : 0;
-    let armorRear = actorData.mods?.ac?.rear?.value ? parseInt(actorData.mods.ac.rear.value) : 0;
+    let armorFront = data.mods?.ac?.front?.value ? parseInt(data.mods.ac.front.value || 0) : 0;
+    let armorRear = data.mods?.ac?.rear?.value ? parseInt(data.mods.ac.rear.value) : 0;
 
-    let armorMeleeFront = actorData.mods?.ac?.front?.melee ? parseInt(actorData.mods.ac.front.melee) : 0;
-    let armorMeleeRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
+    let armorMeleeFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
+    let armorMeleeRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
-    let armorRangedFront = actorData.mods?.ac?.front?.melee ? parseInt(actorData.mods.ac.front.melee) : 0;
-    let armorRangedRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
+    let armorRangedFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
+    let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
-    // debug.log("actor.js _prepareArmorClass actorData.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
+    // debug.log("actor.js _prepareArmorClass data.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
 
     // complete AC with everything
-    actorData.armorClass.normal =
-      actorData.armorClass.armor +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+    data.armorClass.normal =
+      data.armorClass.armor +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorFront + armorRear +
-      actorData.armorClass.dex;
+      data.armorClass.dex;
 
     // remove shield
-    actorData.armorClass.shieldless =
-      actorData.armorClass.armor +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+    data.armorClass.shieldless =
+      data.armorClass.armor +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorRear +
-      actorData.armorClass.dex;
+      data.armorClass.dex;
 
     // remove dex/shield
-    actorData.armorClass.rear =
-      actorData.armorClass.armor +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
+    data.armorClass.rear =
+      data.armorClass.armor +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
       armorRear +
-      actorData.armorClass.other;
+      data.armorClass.other;
 
     // ignore armor base AC but keep mods
-    actorData.armorClass.touch =
-      actorData.data.attributes.ac.value +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
-      actorData.armorClass.dex - bestArmorMod;
+    data.armorClass.touch =
+      data.attributes.ac.value +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
+      data.armorClass.dex - bestArmorMod;
 
     // ignore dex
-    actorData.armorClass.nodex =
-      actorData.armorClass.armor +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
+    data.armorClass.nodex =
+      data.armorClass.armor +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
       armorFront + armorRear +
-      actorData.armorClass.other;
+      data.armorClass.other;
 
     // ranged specific AC
-    actorData.armorClass.acranged = parseInt(
+    data.armorClass.acranged = parseInt(
       armorRangedBase +
       armorRangedMod +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorRangedFront + armorRangedRear +
-      actorData.armorClass.dex);
+      data.armorClass.dex);
 
-    actorData.armorClass.acrangedfront = parseInt(
+    data.armorClass.acrangedfront = parseInt(
       armorRangedBase +
       armorRangedMod +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorRangedFront + armorRangedRear +
-      actorData.armorClass.dex);
+      data.armorClass.dex);
 
-    actorData.armorClass.acrangedrear = parseInt(
+    data.armorClass.acrangedrear = parseInt(
       armorRangedBase +
       armorRangedMod +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorRangedRear);
 
     // melee specific AC
-    actorData.armorClass.armormelee = parseInt(
+    data.armorClass.armormelee = parseInt(
       armorMeleeBase +
       armorMeleeMod +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorMeleeFront + armorMeleeRear +
-      actorData.armorClass.dex);
+      data.armorClass.dex);
 
-    actorData.armorClass.armormeleefront = parseInt(
+    data.armorClass.armormeleefront = parseInt(
       armorMeleeBase +
       armorMeleeMod +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorMeleeFront +
-      actorData.armorClass.dex);
+      data.armorClass.dex);
 
-    actorData.armorClass.armormeleerear = parseInt(
+    data.armorClass.armormeleerear = parseInt(
       armorMeleeBase +
       armorMeleeMod +
-      actorData.armorClass.shield +
-      actorData.armorClass.ring +
-      actorData.armorClass.cloak +
-      actorData.armorClass.modEffects +
-      actorData.armorClass.other +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other +
       armorMeleeRear);
     // actorData.armorClass.dex;
-
-    // console.log("actor.js _prepareArmorClass end", duplicate(actorData));
-    // debug.log("actor.js _prepareArmorClass actorData.armorClass", actorData.armorClass)
-
-    // debug.log("actor.js _prepareArmorClass actorData.armorClass", { armorMeleeBase, armorMeleeMod, armorMeleeRear })
   }
 
   /**
@@ -497,51 +493,51 @@ export class OSRICActor extends Actor {
   /**
    * Organize and classify Items for Character sheets.
    *
-   * @param {Object} actorData The actor to prepare.
+   * @param {Object} data The actor to prepare.
    *
    * @return {undefined}
    */
   _prepareCharacterItems(data) {
     // console.log("actor.js", "_prepareCharacterItems", "data-->", data);
 
-    data.weapons = data.items.filter(function (item) { return item.type === 'weapon' });
+    data.weapons = this.data.items.filter(function (item) { return item.type === 'weapon' });
 
-    data.potions = data.items.filter(function (item) { return item.type === 'potion' });
+    data.potions = this.data.items.filter(function (item) { return item.type === 'potion' });
 
-    data.proficiencies = data.items.filter(function (item) { return item.type === 'proficiency' });
+    data.proficiencies = this.data.items.filter(function (item) { return item.type === 'proficiency' });
 
-    data.skills = data.items.filter(function (item) { return (item.type === 'skill') });
+    data.skills = this.data.items.filter(function (item) { return (item.type === 'skill') });
 
-    data.spells = data.items.filter(function (item) { return item.type === 'spell' });
+    data.spells = this.data.items.filter(function (item) { return item.type === 'spell' });
 
-    data.armors = data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
+    data.armors = this.data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
 
-    data.containers = data.items.filter(function (item) { return item.type === 'container' });
+    data.containers = this.data.items.filter(function (item) { return item.type === 'container' });
 
-    data.backgrounds = data.items.filter(function (item) { return item.type === 'background' });
+    data.backgrounds = this.data.items.filter(function (item) { return item.type === 'background' });
 
-    data.classes = data.items.filter(function (item) { return item.type === 'class' });
+    data.classes = this.data.items.filter(function (item) { return item.type === 'class' });
 
-    data.abilityList = data.items.filter(function (item) { return item.type === 'ability' });
+    data.abilityList = this.data.items.filter(function (item) { return item.type === 'ability' });
 
-    data.activeClasses = data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
-    data.deactiveClasses = data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
+    data.activeClasses = this.data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
+    data.deactiveClasses = this.data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
 
-    // data.gear = data.items.filter(function (item) { return item.type === 'item' });
-    data.gear = data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
+    // data.gear = this.data.items.filter(function (item) { return item.type === 'item' });
+    data.gear = this.data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
-    data.races = data.items.filter(function (item) { return item.type === 'race' });
-    data.data.details.race = data.races[0];
+    data.races = this.data.items.filter(function (item) { return item.type === 'race' });
+    data.details.race = data.races[0];
 
-    data.inventory = data.items.filter(function (item) {
+    data.inventory = this.data.items.filter(function (item) {
       return !game.osric.config.nonInventoryTypes.includes(item.type)
     });
 
     data.inventory.sort(utilitiesManager.sortByRecordName);
 
     // for now we're excluding spells, we'll need to sort out how to do scrolls if we want to use them like that
-    data.actionInventory = data.items.filter(function (item) { return item.type !== 'spell' });
+    data.actionInventory = this.data.items.filter(function (item) { return item.type !== 'spell' });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
   }
 

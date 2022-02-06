@@ -55,15 +55,15 @@
             <div class="character-armorclass combat-section">
                 <div class="resource-label" style="text-align: center;flex: 2;">{{ localize "OSRIC.armorclassabbr" }}</div>
                 <div class="flexrow">
-                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.normal}}</div>
+                    <div class="combat-value resource-label short-field">{{actor.data.data.armorClass.normal}}</div>
                     <div class="armorclass-normal text-trunc">{{localize "OSRIC.defensestyle.normal"}}</div>
                 </div>
                 <div class="flexrow">
-                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.shieldless}}</div>
+                    <div class="combat-value resource-label short-field">{{actor.data.data.armorClass.shieldless}}</div>
                     <div class="armorclass-normal text-trunc">{{localize "OSRIC.defensestyle.shieldless"}}</div>
                 </div>
                 <div class="flexrow">
-                    <div class="combat-value resource-label short-field">{{actor.data.armorClass.rear}}</div>
+                    <div class="combat-value resource-label short-field">{{actor.data.data.armorClass.rear}}</div>
                     <div class="armorclass-normal text-trunc">{{localize "OSRIC.defensestyle.rear"}}</div>
                 </div>
                 {{!-- <label class="resource-numberfield">{{data.attributes.ac.value}}</label> --}}

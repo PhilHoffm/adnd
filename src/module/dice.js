@@ -143,7 +143,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             // ------- end effect save modifers 
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data, `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
+                resolve(osricRoll(targetActor, targetActor.getRollData(), `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
             });
 
             promise.then(
@@ -301,7 +301,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         let bonusFormula = [];
         let profDamage = 0;
         // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.data.proficiencies) {
+        for (const profItem of sourceActor.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === sourceItem.id) {
                     const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
@@ -312,12 +312,12 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
 
         switch (sourceItem.data.data.attack.type) {
             case "melee":
-                bonusFormula.push("@data.abilities.str.dmg");
+                bonusFormula.push("@abilities.str.dmg");
                 bonusFormula.push("@mods.damage.melee");
                 bonusFormula.push("@mods.damage.value");
                 break
             case "thrown":
-                bonusFormula.push("@data.abilities.str.dmg");
+                bonusFormula.push("@abilities.str.dmg");
                 bonusFormula.push("@mods.damage.thrown");
                 bonusFormula.push("@mods.damage.value");
                 break
@@ -371,7 +371,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
         } else {
             switch (sourceAction.ability) {
                 case "str":
-                    bonusFormula.push("@data.abilities.str.dmg");
+                    bonusFormula.push("@abilities.str.dmg");
                     bonusFormula.push("@mods.damage.melee");
                     bonusFormula.push("@mods.damage.value");
                     break;
@@ -513,7 +513,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let sNameTarget = "Unknown";
     if (targetToken !== undefined) {
         bHasTarget = true;
-        nTargetAC = targetToken.actor.data.armorClass[acLocation];
+        nTargetAC = targetToken.actor.data.data.armorClass[acLocation];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
 
@@ -526,7 +526,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         }
 
         // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.data.proficiencies) {
+        for (const profItem of sourceActor.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === weaponItem.id) {
                     const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
@@ -537,18 +537,18 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
         switch (weaponItem.data.data.attack.type) {
             case "melee":
-                bonusFormula.push("@data.abilities.str.hit");
+                bonusFormula.push("@abilities.str.hit");
                 bonusFormula.push("@mods.attack.melee");
                 bonusFormula.push("@mods.attack.value");
                 break
             case "thrown":
-                bonusFormula.push("@data.abilities.str.hit");
-                bonusFormula.push("@data.abilities.dex.missile");
+                bonusFormula.push("@abilities.str.hit");
+                bonusFormula.push("@abilities.dex.missile");
                 bonusFormula.push("@mods.attack.thrown");
                 bonusFormula.push("@mods.attack.value");
                 break
             case "ranged":
-                bonusFormula.push("@data.abilities.dex.missile");
+                bonusFormula.push("@abilities.dex.missile");
                 bonusFormula.push("@mods.attack.range");
                 bonusFormula.push("@mods.attack.value");
                 break
@@ -560,24 +560,24 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         switch (sourceAction.type) {
             case "melee":
                 if (sourceAction.ability === 'str') {
-                    bonusFormula.push("@data.abilities.str.hit");
+                    bonusFormula.push("@abilities.str.hit");
                 }
                 bonusFormula.push("@mods.attack.melee");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "thrown":
                 if (sourceAction.ability === 'str') {
-                    bonusFormula.push("@data.abilities.str.hit");
+                    bonusFormula.push("@abilities.str.hit");
                 }
                 if (sourceAction.ability === 'dex') {
-                    bonusFormula.push("@data.abilities.dex.missile");
+                    bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.thrown");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "ranged":
                 if (sourceAction.ability === 'dex') {
-                    bonusFormula.push("@data.abilities.dex.missile");
+                    bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.range");
                 bonusFormula.push("@mods.attack.value");
@@ -595,7 +595,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const lastFormula = sFormula + (profHit ? `+ ${profHit}` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
         let roll;
         try {
-            roll = await new Roll(lastFormula, sourceActor.data).roll({ async: true });
+            roll = await new Roll(lastFormula, sourceActor.getRollData()).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -757,7 +757,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         let roll;
         let rollOptions = { maximize: dmgAdjustment === 'max', async: true };
         try {
-            roll = new Roll(localFormula, sourceActor.data);
+            roll = new Roll(localFormula, sourceActor.getRollData());
             if (dmgAdjustment === 'double') roll.alter(2, 0);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -878,7 +878,7 @@ export function rollAbility(event) {
 
         //TODO add @mods.check.*
 
-        return osricRoll(source, source.data, label, sFormula, nTarget, false);
+        return osricRoll(source, source.getRollData(), label, sFormula, nTarget, false);
     }
     return null;
 }
@@ -906,7 +906,7 @@ export function rollSave(event) {
         let label = `Saving versus ${dataset.label}`;
         // console.log("dice.js rollSave", { sFormula });
 
-        return osricRoll(sourceActor, sourceActor.data, label, sFormula, nTarget, true);
+        return osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, true);
     }
 
     return null;
@@ -1021,7 +1021,7 @@ export async function rollSkillCheck(actor, skillItem) {
         checkName = skillItem.name;
         target = skillItem.data.data.features.target;
     }
-    target = await utilitiesManager.evaluateFormulaValue(target, actor.data);
+    target = await utilitiesManager.evaluateFormulaValue(target, actor.getRollData());
     target = parseInt(target);
 
     /// apply modifiers, set label, run roll
@@ -1038,7 +1038,7 @@ export async function rollSkillCheck(actor, skillItem) {
 
     let modRollResult = 0;
     if (skillItem.data.data.features.modifiers.formula) {
-        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), actor.data).roll({ async: true });
+        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), actor.getRollData()).roll({ async: true });
         modRollResult = roll.total;
     }
     const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
@@ -1052,7 +1052,7 @@ export async function rollSkillCheck(actor, skillItem) {
     if (modForumula) formula = `${formula}+${modForumula}`;
 
     const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
-    return osricRoll(actor, actor.data, label, formula, target, ascending);
+    return osricRoll(actor, actor.getRollData(), label, formula, target, ascending);
 }
 
 /**
