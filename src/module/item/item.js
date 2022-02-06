@@ -97,8 +97,6 @@ export class OSRICItem extends Item {
     const templateType = data.type ? data.type : this.type;
     chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
 
-    //TODO check this for correctness later
-    chatData.roll = true;
     return ChatMessage.create(chatData);
   }
 

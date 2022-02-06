@@ -23,18 +23,18 @@
         {{#if (eq action.type 'cast')}}
             <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                 <div class="flexrow">
-                    <div class="short-field"><img class="" style="width: 100%" src="{{action.img}}" title="{{action.name}}" /></div>
+                    <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
                     <div class="center-text">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</div>
                 </div>
-                </button>
+            </button>
         {{/if}}
 
         {{#includes action.type 'melee||ranged'}}
             <button class="chatCard-button" data-action="action-attack-roll">
                 <div class="flexrow">
                     {{!-- <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="24"height="24" /> --}}
-                    <div class="short-field" >
-                        <img class="" src="{{action.img}}" title="{{action.name}}" />
+                    <div class="action-icon" >
+                        <img src="{{action.img}}" title="{{action.name}}" />
                     </div>
                     <div class="center-text">{{localize "OSRIC.chat.attack"}}</div>
                 </div>
@@ -67,7 +67,7 @@
         {{#if (eq action.type 'heal')}}
             <button class="chatCard-button" data-action="action-heal-roll">
                 <div class="flexrow">
-                    <div class="short-field" >
+                    <div class="action-icon" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
                     <div class="center-text" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
@@ -95,8 +95,8 @@
             {{else}}
                 <button class="chatCard-button" data-action="ability-roll">
                 <div class="flexrow">
-                    <div class="short-field" >
-                        <img class="" src="{{action.img}}" title="{{action.name}}" />
+                    <div class="action-icon" >
+                        <img src="{{action.img}}" title="{{action.name}}" />
                     </div>
                     <div class="center-text">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
                 </div>

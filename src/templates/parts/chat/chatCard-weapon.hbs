@@ -22,12 +22,26 @@
 
             {{> "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs"}}
 
-            <button data-action="attack-roll">
+            {{!-- <button data-action="attack-roll">
                 {{localize "OSRIC.chat.attack"}}
+            </button> --}}
+            <button>
+                <div class="flexrow" >
+                    <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>
+                    <div class="center-text">{{localize "OSRIC.chat.attack"}}</div>
+                </div>
             </button>
+
+
             <button data-action="healthchange-roll">
-                {{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
-                item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})
+                <div class="flexrow">
+                    <div class="action-icon"><img src="{{localize config.icons.general.combat.damage}}" /></div>
+                    <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
+                item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})</div>
+                </div>
+
+                {{!-- {{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
+                item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}}) --}}
             </button>
             
             {{> "systems/osric/templates/parts/chat/chatCard-dmgAdj-block.hbs"}}

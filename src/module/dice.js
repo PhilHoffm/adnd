@@ -272,7 +272,7 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  */
 export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
     let bByWeapon = false;
-    // console.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, target });
+    // debug.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, targetToken, dmgAdjustment });
 
     const aTargets = targetToken ? { targetToken } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
@@ -280,7 +280,7 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
     let damageFlavor, damageFormulas, largeDamageFormulas;
     if (sourceItem && sourceItem.type === 'weapon') {
         bByWeapon = true;
-        const bHasTarget = (targetToken !== undefined);
+        const bHasTarget = (targetToken);
         const targetActor = bHasTarget ? targetToken.actor : undefined;
 
         // add in magic bonus damage
@@ -904,7 +904,6 @@ export function rollSave(event) {
 
         const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
         let label = `Saving versus ${dataset.label}`;
-        //TODO add @mods.save[saveType]?
         // console.log("dice.js rollSave", { sFormula });
 
         return osricRoll(sourceActor, sourceActor.data, label, sFormula, nTarget, true);

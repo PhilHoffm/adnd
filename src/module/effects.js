@@ -214,8 +214,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 
     chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
 
-    //TODO check this for correctness later
-    chatData.roll = true;
     ChatMessage.create(chatData);
     // });
 }

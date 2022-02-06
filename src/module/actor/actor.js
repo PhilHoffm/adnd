@@ -164,7 +164,7 @@ export class OSRICActor extends Actor {
     let bestWornCloak = 0;
 
     for (const item of actorData.armors) {
-      debug.log("actor.js _prepareArmorClass", item)
+      // debug.log("actor.js _prepareArmorClass", item)
       if (item.data.data.location.state === 'equipped') {
         switch (item.data.data.protection.type) {
           case "armor":
@@ -293,8 +293,6 @@ export class OSRICActor extends Actor {
     let armorRangedRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
 
     // debug.log("actor.js _prepareArmorClass actorData.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
-
-    //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
     // complete AC with everything
     actorData.armorClass.normal =
@@ -767,7 +765,7 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // debug.log("actor.js _chatRoll this ", this);
+    debug.log("actor.js _chatRoll this ", this);
     // debug.log("actor.js _chatRoll", { data, actionSource });
 
     const token = this.getToken();
@@ -789,8 +787,6 @@ export class OSRICActor extends Actor {
 
     chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
 
-    //TODO check this for correctness later
-    chatData.roll = true;
     return ChatMessage.create(chatData);
   }
 

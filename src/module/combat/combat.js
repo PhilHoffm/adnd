@@ -548,8 +548,6 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         roll: roll,
     };
 
-
-    //TODO check this for correctness later
     ChatMessage.create(chatData);
 } // end makeHealthAdjustChatCard
 
