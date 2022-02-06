@@ -5,16 +5,18 @@
 
 <div class="grouping-border">
     {{#each config.inventoryTypes as |category id|}}
-        {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+        {{!-- {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}} --}}
         <ul>
             <div class="category inventory">
                 <div class="actor-titles item-titles" >
                     <div class="flexrow actor-header item-header">
                         {{!-- <div class="item-caret"><i class="fas fa-caret-down"></i></div> --}}
                         <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
-                        <div class="item-controls"></div>
+                        {{!-- <div class="item-controls"></div> --}}
+                            <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div>                        
                     </div>
                 </div>
+                {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
                 <div class="item item-list">
                     <div class="actor-titles">
                         <div class="item flexrow">
@@ -31,7 +33,7 @@
                             </div>
                             <div class="short-field"><i class="fas fa-hashtag"></i></div>
                             <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
-                            <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div>
+                            {{!-- <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div> --}}
                         </div>
                     </div>
                     {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
@@ -110,9 +112,10 @@
                         </li>
                     {{/each}}
                 </div>
+                {{/if}}
             </div>
         </ul>
-        {{/if}}
+        {{!-- {{/if}} --}}
     {{/each}}
 </div>
 

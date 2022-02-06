@@ -110,7 +110,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                     let nModifier = 0;
                     for (const change of effect.data.changes) {
                         // console.log("dice.js processSave save effect mods ", change)
-                        if (change.mode == modes.CUSTOM && (change.key === `mods.saves.${saveType}` || change.key === `mods.saves.all`)) {
+                        if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
                             const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
                             // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
                             if (!remaining) { // this is a simple single value, no properties
@@ -758,7 +758,7 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
         let rollOptions = { maximize: dmgAdjustment === 'max', async: true };
         try {
             roll = new Roll(localFormula, sourceActor.getRollData());
-            if (dmgAdjustment === 'double') roll.alter(2, 0);
+            if (dmgAdjustment === 'double') roll.alter(1, 2);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
@@ -933,7 +933,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         let roll;
         try {
             roll = await new Roll(sFormula, data).roll({ async: true });
-            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+            // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);

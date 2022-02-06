@@ -41,7 +41,7 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   getData() {
 
-    const baseData = super.getData();
+    const sheetData = super.getData();
     // console.log("actor-sheet.js getData", { baseData })
 
     const data = {
@@ -49,8 +49,8 @@ export class OSRICActorSheet extends ActorSheet {
       isNPC: this.actor.type === "npc",
       isPC: this.actor.type === "character",
       cssClass: this.actor.owner ? "editable" : "locked",
-      owner: this.actor.owner,
-      editable: this.actor.editable,
+      owner: this.actor.isOwner,
+      editable: this.isEditable,
       config: CONFIG.OSRIC,
       const: CONST,
 
@@ -113,16 +113,16 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _prepareClassData data", data)
     const activeClassCount = Object.values(data.actor.data.data.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
-      let className = "";
-      let levelName = "";
+      // let className = "";
+      // let levelName = "";
       const hpMaxOrig = data.data.attributes.hp.max;
 
       data.data.attributes.hp.max = data.data.attributes.hp.base || 0;
       data.actor.data.data.classes.forEach((classEntry) => {
-        className += (className.length ? `/${classEntry.name}` : classEntry.name);
+        // className += (className.length ? `/${classEntry.name}` : classEntry.name);
         // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
-        const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
-        levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
+        // const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
+        // levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
         Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
           // console.log("actor-sheet.js _prepareClassData entry", entry);
           classEntry.classDetails = {
@@ -156,22 +156,16 @@ export class OSRICActorSheet extends ActorSheet {
         data.data.attributes.hp.value = data.data.attributes.hp.max;
       }
 
-      data.data.classname = `${className} ${levelName}`;
+      // data.data.classname = `${className} ${levelName}`;
     }
 
 
-    let backgroundname;
-    for (const background of data.actor.data.data.backgrounds) {
-      backgroundname = backgroundname ? `${backgroundname}/${background.name}` : `${background.name}`
-    }
-    let racename;
-    for (const race of data.actor.data.data.races) {
-      racename = racename ? `${racename}/${race.name}` : `${race.name}`
-    }
-    data.data.backgroundname = backgroundname ? `${backgroundname}` : '';
-    data.data.racename = racename ? `${racename}` : '';
-
-    // console.log("actor-sheet.js _prepareClassData diff", { data, racename });
+    data.data.backgroundname = this.actor.data.data.backgrounds.map(c => c.name).join("/");
+    data.data.racename = this.actor.data.data.races.map(c => c.name).join("/");
+    // set "class #level" name
+    data.data.classname = this.actor.data.data.classes.map(c => {
+      return [c.name, c.data.data.advancement.length].filterJoin(" ");
+    }).join("/");
   }
 
   /**
@@ -188,7 +182,7 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
-
+    // data.spellInfo.slots.arcane.1 ADD #
     data.data.memorizations = {};
     let hasSpellSlots = false;
     for (const spellType in data.data.spellInfo.slots) {

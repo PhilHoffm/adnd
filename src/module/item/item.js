@@ -132,8 +132,8 @@ export class OSRICItem extends Item {
     // console.log("item.js chatAction - START");
     event.preventDefault();
 
-    const acLocation = document.querySelector('input[name="ac-location"]:checked').value;
-    const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked').value;
+    const acLocation = document.querySelector('input[name="ac-location"]:checked')?.value;
+    const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;

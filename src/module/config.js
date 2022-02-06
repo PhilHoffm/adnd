@@ -28,6 +28,7 @@ OSRIC.icons = {
             "ranged": "systems/osric/icons/general/RangedColor.png",
             "melee": "systems/osric/icons/general/MeleeColor.png",
             "thrown": "systems/osric/icons/general/RangedColor.png",
+            "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
         }
     }
 }
@@ -77,7 +78,7 @@ OSRIC.inventoryTypes = [
     "potion",
     "spell",
     "item",
-    "container",
+    // "container",
 ];
 
 OSRIC.academicTypes = [

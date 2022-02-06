@@ -41,10 +41,7 @@ export class OSRICActor extends Actor {
     this.data.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
 
-    const actorData = this.data;
     const data = this.data.data;
-    const flags = this.data.flags;
-
     data.config = OSRIC;
 
     this._prepareCharacterData(data);
@@ -60,7 +57,6 @@ export class OSRICActor extends Actor {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    const actorData = this.data;
     const data = this.data.data;
     const isPC = (this.type === "character");
 
@@ -94,17 +90,16 @@ export class OSRICActor extends Actor {
     action.populateFormulaEvals(this, this.data.data.actions);
 
     debug.log("actor.js prepareDerivedData", this);
-
   }
 
   /**
   * 
-  * FLip through classes and calculate levels for @ranks.levels.{}
+  * Flip through classes and calculate levels for @ranks.levels.{}
   * 
-  * @param {*} actorData 
+  * @param {*} data 
   */
   _prepareCasterLevels(data) {
-    // console.log("actor.js", "_prepareCasterLevels", "actorData", actorData);
+    // console.log("actor.js", "_prepareCasterLevels", "data", data);
 
     // build casting structure
     data.rank = {
@@ -143,7 +138,7 @@ export class OSRICActor extends Actor {
    * @param {*} data 
    */
   _prepareArmorClass(data) {
-    // console.log("actor.js _prepareArmorClass start", duplicate(actorData));
+    // console.log("actor.js _prepareArmorClass start", duplicate(data));
 
     data.armorClass = {};
 
@@ -206,7 +201,7 @@ export class OSRICActor extends Actor {
           case "cloak":
             cloakArmor = parseInt(item.data.data.protection.modifier);
             if (!wornCloak) wornRing = true;
-            if (bestWornCloak > bestWornCloak) bestWornRing = ringArmor;
+            if (cloakArmor > bestWornCloak) bestWornRing = cloakArmor;
             break;
 
           default:
@@ -413,12 +408,12 @@ export class OSRICActor extends Actor {
       data.armorClass.modEffects +
       data.armorClass.other +
       armorMeleeRear);
-    // actorData.armorClass.dex;
+    // data.armorClass.dex;
   }
 
   /**
    * 
-   * @param {ActorData} data 
+   * @param {data} data 
    */
   _prepareMods(data) {
     // console.log("actor.js _prepareMods======", "data", data)
@@ -919,10 +914,7 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    console.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
-
-    // this.data.mods = {};
-
+    debug.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {

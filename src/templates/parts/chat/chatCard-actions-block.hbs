@@ -46,7 +46,13 @@
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
-                <button data-action="save-roll">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}</button>
+                <button data-action="save-roll">
+                    <div class="flexrow">
+                        <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
+                        <div class="center-text">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}</div>
+                    </div>
+
+                </button>
             {{/if}}
         {{/includes}}
 

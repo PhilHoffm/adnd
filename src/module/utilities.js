@@ -306,7 +306,7 @@ export async function evaluateFormulaValue(formula, data = {}) {
         let fRoll;
         try {
             // fRoll = new Roll(String(formula), data).roll({ async: false });
-            fRoll = await new Roll(String(formula), data).roll();
+            fRoll = await new Roll(String(formula), data).roll({ async: true });
         } catch {
             return 0
         }

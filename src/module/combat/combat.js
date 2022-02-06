@@ -344,10 +344,10 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
 
             // calculate the total "perdiceValue"
             let resistPerdiceValue;
-            if (targetActor.data?.mods?.resists?.perdice?.[damageType]) {
-                resistPerdiceValue = targetActor.data?.mods?.resists?.perdice?.[damageType]
-            } else if (targetActor.data?.mods?.resists?.perdice?.all) {
-                resistPerdiceValue = targetActor.data.mods.resists.perdice.all
+            if (targetActor.data.data.mods.resists?.perdice?.[damageType]) {
+                resistPerdiceValue = targetActor.data.data.mods.resists?.perdice?.[damageType]
+            } else if (targetActor.data.data.mods.resists?.perdice?.all) {
+                resistPerdiceValue = targetActor.data.data.mods.resists.perdice.all
             }
             let resistsPerdice = parseInt(resistPerdiceValue || 0);
             // process perdice modifications first!
@@ -370,7 +370,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             // resists by amount 50%/100%/-100%/whatever entered reduced damage
             let resist;
             try {
-                resist = targetActor.data.mods.resists[damageType];
+                resist = targetActor.data.data.mods.resists[damageType];
             } catch { }
             if (resist && Number.isNumeric(resist)) {
                 const amount = parseInt(resist);
