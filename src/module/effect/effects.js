@@ -1,5 +1,5 @@
-import * as utilitiesManager from "./utilities.js";
-
+import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js"
 
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
@@ -166,10 +166,12 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
 
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
-    if (action.effect.duration.formula) durationRollResult = await new Roll(String(action.effect.duration.formula), sourceActor.data).roll({ async: true });
-    const effectDuration = action.effect.duration.formula ? durationRollResult.total : 0
+    const formula = action.effect.duration.formula || '';
+    durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
+    const effectDuration = formula ? durationRollResult.total : 0
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
+    // debug.log("effects.js applyActionEffect", { effectDuration })
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,

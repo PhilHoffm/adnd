@@ -1,4 +1,4 @@
-import * as effectManager from "../effects.js";
+import * as effectManager from "../effect/effects.js";
 import * as chatManager from "../chat.js";
 import * as utilitiesManager from "../utilities.js";
 import * as macrosManager from "../macros.js";

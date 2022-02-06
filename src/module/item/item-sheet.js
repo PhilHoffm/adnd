@@ -1,5 +1,5 @@
 // import { OSRIC } from '../config.js';
-import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 // import * as utils from "../utils.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";

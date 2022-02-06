@@ -1,7 +1,7 @@
 // import { OSRIC } from '../config.js';
 import * as diceManager from "../dice.js";
 // import * as utils from "../utils.js";
-import { onManageActiveEffect, prepareActiveEffectCategories } from "../effects.js";
+import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as debug from "../debug.js"

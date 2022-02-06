@@ -45,6 +45,7 @@ export class OSRICActor extends Actor {
     data.config = OSRIC;
     const flags = actorData.flags;
     this._prepareCharacterData(actorData);
+
   }
 
   /**
@@ -90,6 +91,9 @@ export class OSRICActor extends Actor {
     this._prepareArmorClass(actorData);
 
     action.populateFormulaEvals(this, this.data.data.actions);
+
+    debug.log("actor.js prepareDerivedData", this);
+
   }
 
   /**

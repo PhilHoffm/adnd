@@ -65,6 +65,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  */
 export async function _updateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
+    debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
@@ -106,7 +107,7 @@ export function nextCombatantsTurn(combat) {
  * @param {*} combat 
  */
 export function newRound(combat) {
-    // console.log("combat.js newRound", { combat });
+    // debug.log("combat.js newRound", { combat });
     combat.combatants.forEach(entry => {
         // clear saveCache
         processSaveCache(entry);
@@ -512,6 +513,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
             targetHPresult: nTargetHPResult
         });
 
+        //TODO this needs to be made more understandable !!
         sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";
 
     } else {

@@ -1,5 +1,5 @@
 import * as utilitiesManager from "./utilities.js";
-import * as effectManager from "./effects.js";
+import * as effectManager from "./effect/effects.js";
 import * as combatManager from "./combat/combat.js";
 import * as debug from "./debug.js";
 
