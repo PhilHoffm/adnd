@@ -148,12 +148,38 @@ export class OSRICActor extends Actor {
     let ringArmor = 0;
     let cloakArmor = 0;
     let otherArmor = 0;
-    // actorData.armors.forEach((item) => {
+
+    let wornMagicArmor = false;
+    let wornArmor = false;
+    let wornLeatherArmor = false;
+
+    let wornMagicShield = false;
+    let wornShield = false;
+
+    let wornWarding = false;
+
+    let wornRing = false;
+    let bestWornRing = 0;
+    let wornCloak = false;
+    let bestWornCloak = 0;
+
     for (const item of actorData.armors) {
+      debug.log("actor.js _prepareArmorClass", item)
       if (item.data.data.location.state === 'equipped') {
         switch (item.data.data.protection.type) {
           case "armor":
+          case 'warding':
             if (item.data.data.protection.ac < bestArmor) {
+
+              // warding isn't "armor"
+              if (item.data.data.protection.type === 'armor') {
+                if (item.data.data.attributes.magic && !wornMagicArmor) wornMagicArmor = true;
+                if (!wornArmor) wornArmor = true;
+                if (!wornLeatherArmor && item.name.toLowerCase().includes('leather')) wornLeatherArmor = true;
+              } else {
+                if (!wornWarding) wornWarding = true;
+              }
+
               bestArmor = parseInt(item.data.data.protection.ac);
               bestArmorMod = parseInt(item.data.data.protection.modifier);
             }
@@ -161,14 +187,21 @@ export class OSRICActor extends Actor {
 
           case "shield":
             shieldArmor += parseInt(item.data.data.protection.ac) + parseInt(item.data.data.protection.modifier);
+            if (item.data.data.attributes.magic && !wornMagicShield) wornMagicShield = true;
+            if (!wornShield) wornShield = true;
+
             break;
 
           case "ring":
-            ringArmor += parseInt(item.data.data.protection.modifier);
+            ringArmor = parseInt(item.data.data.protection.modifier);
+            if (!wornRing) wornRing = true;
+            if (ringArmor > bestWornRing) bestWornRing = ringArmor;
             break;
 
           case "cloak":
-            cloakArmor += parseInt(item.data.data.protection.modifier);
+            cloakArmor = parseInt(item.data.data.protection.modifier);
+            if (!wornCloak) wornRing = true;
+            if (bestWornCloak > bestWornCloak) bestWornRing = ringArmor;
             break;
 
           default:
@@ -176,7 +209,7 @@ export class OSRICActor extends Actor {
             break;
         }
       } // is equipped?
-    }
+    } // for all items
 
     /**
       * ActiveEffect
@@ -189,16 +222,18 @@ export class OSRICActor extends Actor {
       if (modBase < bestArmor) bestArmor = modBase;
     }
 
-    actorData.armorClass.armor = bestArmor - bestArmorMod;
-    actorData.armorClass.shield = -(shieldArmor);
-    actorData.armorClass.ring = -(ringArmor);
-    actorData.armorClass.cloak = -(cloakArmor);
-    actorData.armorClass.other = -(otherArmor);
-    actorData.armorClass.dex = parseInt(actorData.data.abilities.dex.defensive);
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
     // so things like shield +1 with AC: 1 make sense to people
+    actorData.armorClass.armor = bestArmor - bestArmorMod;
+    actorData.armorClass.shield = -(shieldArmor);
+    // can't wear magic armor with rings, use only best ring
+    actorData.armorClass.ring = -(wornMagicArmor ? 0 : bestWornRing);
+    // can't wear non-leather armor, or magic armor of anytype or any shield
+    actorData.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
+    actorData.armorClass.other = -(otherArmor);
+    actorData.armorClass.dex = parseInt(actorData.data.abilities.dex.defensive);
     actorData.armorClass.modEffects = -(parseInt(actorData.mods?.ac?.value || 0));
-
+    ///
 
     /**
      * ActiveEffect
@@ -257,6 +292,8 @@ export class OSRICActor extends Actor {
     let armorRangedFront = actorData.mods?.ac?.front?.melee ? parseInt(actorData.mods.ac.front.melee) : 0;
     let armorRangedRear = actorData.mods?.ac?.rear?.ranged ? parseInt(actorData.mods.ac.rear.ranged) : 0;
 
+    // debug.log("actor.js _prepareArmorClass actorData.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
+
     //TODO adjust for magic rings/cloaks and magic armor/etc (some items dont work with others)
 
     // complete AC with everything
@@ -310,7 +347,7 @@ export class OSRICActor extends Actor {
       actorData.armorClass.other;
 
     // ranged specific AC
-    actorData.armorClass.acranged =
+    actorData.armorClass.acranged = parseInt(
       armorRangedBase +
       armorRangedMod +
       actorData.armorClass.shield +
@@ -319,9 +356,9 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
       armorRangedFront + armorRangedRear +
-      actorData.armorClass.dex;
+      actorData.armorClass.dex);
 
-    actorData.armorClass.acrangedfront =
+    actorData.armorClass.acrangedfront = parseInt(
       armorRangedBase +
       armorRangedMod +
       actorData.armorClass.shield +
@@ -330,19 +367,19 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
       armorRangedFront + armorRangedRear +
-      actorData.armorClass.dex;
+      actorData.armorClass.dex);
 
-    actorData.armorClass.acrangedrear =
+    actorData.armorClass.acrangedrear = parseInt(
       armorRangedBase +
       armorRangedMod +
       actorData.armorClass.ring +
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
-      armorRangedRear;
+      armorRangedRear);
 
     // melee specific AC
-    actorData.armorClass.armormelee =
+    actorData.armorClass.armormelee = parseInt(
       armorMeleeBase +
       armorMeleeMod +
       actorData.armorClass.shield +
@@ -351,9 +388,9 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
       armorMeleeFront + armorMeleeRear +
-      actorData.armorClass.dex;
+      actorData.armorClass.dex);
 
-    actorData.armorClass.armormeleefront =
+    actorData.armorClass.armormeleefront = parseInt(
       armorMeleeBase +
       armorMeleeMod +
       actorData.armorClass.shield +
@@ -362,9 +399,9 @@ export class OSRICActor extends Actor {
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
       armorMeleeFront +
-      actorData.armorClass.dex;
+      actorData.armorClass.dex);
 
-    actorData.armorClass.armormeleerear =
+    actorData.armorClass.armormeleerear = parseInt(
       armorMeleeBase +
       armorMeleeMod +
       actorData.armorClass.shield +
@@ -372,10 +409,13 @@ export class OSRICActor extends Actor {
       actorData.armorClass.cloak +
       actorData.armorClass.modEffects +
       actorData.armorClass.other +
-      armorMeleeRear;
+      armorMeleeRear);
     // actorData.armorClass.dex;
 
     // console.log("actor.js _prepareArmorClass end", duplicate(actorData));
+    // debug.log("actor.js _prepareArmorClass actorData.armorClass", actorData.armorClass)
+
+    // debug.log("actor.js _prepareArmorClass actorData.armorClass", { armorMeleeBase, armorMeleeMod, armorMeleeRear })
   }
 
   /**

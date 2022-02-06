@@ -513,8 +513,6 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     let sNameTarget = "Unknown";
     if (targetToken !== undefined) {
         bHasTarget = true;
-        // nTargetAC = targetToken.actor.data.data.attributes.ac.value;
-        //TODO implement .shieldless/.nodex/.rear ac application
         nTargetAC = targetToken.actor.data.armorClass[acLocation];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }

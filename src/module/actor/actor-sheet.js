@@ -282,7 +282,6 @@ export class OSRICActorSheet extends ActorSheet {
         // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
         game.osric.library.spells[typeOfSpell].all.forEach(spell => {
           const spellType = spell.spellType;
-          //TODO check if the spell is "known" ?
           if (spellType) {
             const spellLevel = spell.level;
             const spellId = spell.id;
