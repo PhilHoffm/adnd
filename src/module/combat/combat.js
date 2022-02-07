@@ -287,18 +287,28 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
 
     const saveCache = targetToken ? await targetToken.document.getFlag("osric", "saveCache") : undefined;
     const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-
+    let checkedTargeted = false;
     // loop through each damage formula rolled
     for (let entry of dmgDone) {
         let rollTotal = entry.dmg;
+
         // console.log("combat.js processDamageModifications ", { entry, rollTotal });
         const damageType = entry.type;
         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
 
-        // console.log("combat.js processDamageModifications ", { saveCache, halfDamageFromSave });
 
         // if this is damage, calculate resists
         if (bDamage && targetActor) {
+
+            // Targeted damage is applied to the first damage done using it's damage type/etc
+            //TODO figure out a way to add flavor that includes targeted damage applications
+            if (!checkedTargeted) {
+                checkedTargeted = true;
+                const targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
+                const targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
+                if (targeted) rollTotal += targeted;
+            }
+
             // did they previously save and now damage is being sent
             // half damage if so.
             if (halfDamageFromSave) rollTotal = Math.round(rollTotal * 0.5);
@@ -315,7 +325,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                 const magicPotency = actionPotency >= itemPotency ? actionPotency : itemPotency;
                 const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
 
-                const metals = sourceActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
+                const metals = targetActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
                 if (metals && metals.length && propertiesList && propertiesList.length) {
                     for (const metal of metals) {
                         if (propertiesList.includes(metal.type.toLowerCase().trim())) {
@@ -331,7 +341,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
                         }
                     }
                 }
-                // if no special metals, check maticpotency last
+                // if no special metals, check magicpotency last
                 if (!specialMetal && (magicPotency < targetMagicPotency)) { // check this last
                     rollTotal = 0;
                 }

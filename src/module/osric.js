@@ -19,7 +19,7 @@ import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as debug from "./debug.js"
-import * as diceManager from "./dice.js";
+import * as diceManager from "./dice/dice.js";
 import * as effectManager from "./effect/effects.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
@@ -78,7 +78,7 @@ Hooks.once('init', async function () {
   // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
-
+  // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;
 
   // console.log("osric.js CONFIG", CONFIG);
 
@@ -92,6 +92,8 @@ Hooks.once('init', async function () {
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
   }
+
+  // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);

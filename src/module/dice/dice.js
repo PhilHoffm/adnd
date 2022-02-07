@@ -1,7 +1,52 @@
-import * as utilitiesManager from "./utilities.js";
-import * as effectManager from "./effect/effects.js";
-import * as combatManager from "./combat/combat.js";
-import * as debug from "./debug.js";
+import * as utilitiesManager from "../utilities.js";
+import * as effectManager from "../effect/effects.js";
+import * as combatManager from "../combat/combat.js";
+import * as debug from "../debug.js";
+
+// export { default as DamageRoll } from "./damage.js";
+
+export class Dicer {
+    constructor(sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null, isDamage = true, isCastSpell = false) {
+        // super(...args);
+
+        this.data = {
+            isDamage: isDamage,
+            isCastSpell: isCastSpell,
+
+            sourceActor: sourceActor,
+            targetToken: targetToken,
+            sourceItem: sourceItem,
+            sourceAction: sourceAction,
+
+            targets: null,
+
+            acLoation: 'normal',
+            dmgAdjustmentL: 'normal',
+
+            flavor: '',
+            flavorDamage: '',
+
+            label: '',
+            formula: '',
+
+            dmgFormulas: [],
+            rolled: [],
+        }
+    } // constructor
+
+    get isDamage() {
+        return this.data.isDamage;
+    }
+    get isCastSpell() {
+        return this.data.isCastSpell;
+    }
+    get targetActor() {
+        return this.data.targetToken ? this.data.targetToken.actor : null;
+    }
+    get isWeapon() {
+        return this.data.sourceItem ? this.data.sourceItem.type === 'weapon' : false;
+    }
+}
 
 /**
  * 
@@ -89,7 +134,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     if (aTargets.size > 0 && bSaveCheck) {
         for (let token of aTargets) {
             // console.log("dice.js processSave token", { token });
-            deleteSaveCache(sourceActor, token);
+            utilitiesManager.deleteSaveCache(sourceActor, token);
 
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
@@ -151,7 +196,7 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
 
                             case "halve":
                                 // console.log("dice.js processSave SAVED", token);
-                                setSaveCache(sourceActor, token);
+                                utilitiesManager.setSaveCache(sourceActor, token);
                                 break;
 
                             case "remove":
@@ -460,10 +505,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
     }
 
     let targetedFormulas = [];
-    if (bHasTarget) {
-        targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
-        debug.log("dice.js osricAttackRoll", { targetedFormulas })
-    } // hasTarget
+    if (bHasTarget) targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     const _roll = async () => {
@@ -895,45 +937,4 @@ export function diceFixer(diceString) {
     }
 
     return fixedRoll;
-}
-
-/**
- * 
- *  Clear save Cache
- * 
- * @param {Actor} sourceActor 
- * @param {Token} targetToken 
- */
-async function deleteSaveCache(sourceActor, targetToken) {
-    await utilitiesManager.runAsGM({
-        operation: "unsetFlag",
-        user: game.user.id,
-        targetTokenId: targetToken.id,
-        targetActorId: targetToken.actor.id,
-        sourceActorId: sourceActor.id,
-        flag: {
-            tag: 'saveCache',
-        }
-    });
-}
-
-/**
- * 
- * Set the saveCache for follow up spell damage reductions
- * 
- * @param {Actor} sourceActor 
- * @param {Token} targetToken 
- */
-async function setSaveCache(sourceActor, targetToken) {
-    await utilitiesManager.runAsGM({
-        operation: "setFlag",
-        user: game.user.id,
-        targetTokenId: targetToken.id,
-        targetActorId: targetToken.actor.id,
-        sourceActorId: sourceActor.id,
-        flag: {
-            tag: 'saveCache',
-            data: { save: 'halve', sourceId: sourceActor.id }
-        }
-    });
 }

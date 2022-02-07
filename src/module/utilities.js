@@ -610,3 +610,43 @@ export async function getFolder(folderName, type, sort = 'a', sortNumber = 0) {
     // console.log("utilitiesManager.js getFolder", { folder })
     return folder;
 }
+/**
+ * 
+ *  Clear save Cache
+ * 
+ * @param {Actor} sourceActor 
+ * @param {Token} targetToken 
+ */
+export async function deleteSaveCache(sourceActor, targetToken) {
+    await utilitiesManager.runAsGM({
+        operation: "unsetFlag",
+        user: game.user.id,
+        targetTokenId: targetToken.id,
+        targetActorId: targetToken.actor.id,
+        sourceActorId: sourceActor.id,
+        flag: {
+            tag: 'saveCache',
+        }
+    });
+}
+
+/**
+ * 
+ * Set the saveCache for follow up spell damage reductions
+ * 
+ * @param {Actor} sourceActor 
+ * @param {Token} targetToken 
+ */
+export async function setSaveCache(sourceActor, targetToken) {
+    await utilitiesManager.runAsGM({
+        operation: "setFlag",
+        user: game.user.id,
+        targetTokenId: targetToken.id,
+        targetActorId: targetToken.actor.id,
+        sourceActorId: sourceActor.id,
+        flag: {
+            tag: 'saveCache',
+            data: { save: 'halve', sourceId: sourceActor.id }
+        }
+    });
+}
