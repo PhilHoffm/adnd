@@ -268,160 +268,34 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  * @returns 
  */
 export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
-    let bByWeapon = false;
-    // debug.log("dice.js rollDamage", { sourceActor, sourceItem, sourceAction, bDamage, targetToken, dmgAdjustment });
 
     const aTargets = targetToken ? { targetToken } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
-    let damageFlavor, damageFormulas, largeDamageFormulas;
-    if (sourceItem && sourceItem.type === 'weapon') {
-        bByWeapon = true;
-        const bHasTarget = (targetToken);
-        const targetActor = bHasTarget ? targetToken.actor : undefined;
-
-        // add in magic bonus damage
-        const weaponFormulaDamage = sourceItem.data.data.damage.normal;
-        const weaponFormulaBonusDamage = sourceItem.data.data.damage.magicBonus;
-
-        const largeWeaponFormulaDamage = sourceItem.data.data.damage.large;
-
-        // addin bonus magic damage if the weapon is identified
-        const formulaDamage = weaponFormulaDamage +
-            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
-
-        const largeFormulaDamage = largeWeaponFormulaDamage +
-            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
-
-        // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
-
-        let bonusFormula = [];
-        let profDamage = 0;
-        // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.data.data.proficiencies) {
-            for (const weapon of Object.values(profItem.data.data.appliedto)) {
-                if (weapon.id === sourceItem.id) {
-                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
-                    profDamage += weaponDamageMod;
-                }
-            }
-        } // end profs check
-
-        switch (sourceItem.data.data.attack.type) {
-            case "melee":
-                bonusFormula.push("@abilities.str.dmg");
-                bonusFormula.push("@mods.damage.melee");
-                bonusFormula.push("@mods.damage.value");
-                break
-            case "thrown":
-                bonusFormula.push("@abilities.str.dmg");
-                bonusFormula.push("@mods.damage.thrown");
-                bonusFormula.push("@mods.damage.value");
-                break
-            case "ranged":
-                bonusFormula.push("@mods.damage.range");
-                bonusFormula.push("@mods.damage.value");
-                break
-            default:
-                break
-        }
-
-        const formulaTail = (profDamage ? `+${profDamage}` : '') + (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
-        const rawFormulaTail = (profDamage ? `+@proficiency` : '') + (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
-        let formulaCalcs = formulaDamage + formulaTail;
-        let largeFormulaCalcs = largeFormulaDamage + formulaTail;
-
-        damageFormulas = [{
-            formula: formulaCalcs,
-            rawformula: `${formulaDamage}${rawFormulaTail}`,
-            type: sourceItem.data.data.damage.type
-        }];
-        largeDamageFormulas = [{
-            formula: largeFormulaCalcs,
-            rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
-            type: sourceItem.data.data.damage.type
-        }];
-
-        const otherdmg = Object.values(sourceItem.data.data.damage.otherdmg);
-        if (otherdmg.length) {
-            otherdmg.forEach(partFormula => {
-                damageFormulas.push({
-                    formula: partFormula.formula,
-                    rawformula: partFormula.formula,
-                    type: partFormula.type
-                });
-                largeDamageFormulas.push({
-                    formula: partFormula.formula,
-                    rawformula: partFormula.formula,
-                    type: partFormula.type
-                });
-            });
-        }
-
-    }
-    else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
-        bDamage = (sourceAction.type === 'damage');
-        let formulaDamage = sourceAction.formula;
-        let bonusFormula = [];
-        if (!bDamage) {
-            bonusFormula.push("@mods.heal.value");
-        } else {
-            switch (sourceAction.ability) {
-                case "str":
-                    bonusFormula.push("@abilities.str.dmg");
-                    bonusFormula.push("@mods.damage.melee");
-                    bonusFormula.push("@mods.damage.value");
-                    break;
-                case "dex":
-                    bonusFormula.push("@mods.damage.range");
-                    bonusFormula.push("@mods.damage.value");
-                    break;
-
-                case "none":
-                    break;
-
-                default:
-                    break
-            }
-        }
-        const otherdmg = Object.values(sourceAction.otherdmg);
-        // Need to see if the bonusFormula exists and append if so
-        let formulaCalcs;
-        if (bonusFormula.length) {
-            formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
-        } else {
-            formulaCalcs = formulaDamage;
-        }
-        damageFormulas = [{
-            formula: formulaCalcs,
-            rawformula: formulaCalcs,
-            type: sourceAction.damagetype
-        }];
-        damageFlavor = "";
-
-        if (otherdmg.length) {
-            otherdmg.forEach(partFormula => {
-                damageFormulas.push({
-                    formula: partFormula.formula,
-                    rawformula: partFormula.formula,
-                    type: partFormula.type
-                });
-            });
-        }
-    }
-
-    if (aTargets.size > 0 && bByWeapon) {
+    if (aTargets.size > 0 && (sourceItem && sourceItem.type === 'weapon')) {
         for (let target of aTargets) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
+
+            const meleeDmg = await combatManager.getDamageFormulas(sourceActor, target, sourceItem, sourceAction);
+            let damageFlavor = meleeDmg.damageFlavor;
+            const damageFormulas = meleeDmg.damageFormulas;
+            const largeDamageFormulas = meleeDmg.largeDamageFormulas;
+
             if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
+
+
             if (bDamage && sourceItem && bLargeDMG) {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, largeDamageFormulas, bDamage, dmgAdjustment);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, largeDamageFormulas, bDamage, dmgAdjustment);
             } else {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, targetToken, damageFormulas, bDamage, dmgAdjustment);
+                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, damageFormulas, bDamage, dmgAdjustment);
             }
         }
     } else {
         // Cast spell or no targets.
+        const meleeDmg = await combatManager.getDamageFormulas(sourceActor, null, sourceItem, sourceAction);
+        const damageFlavor = meleeDmg.damageFlavor;
+        const damageFormulas = meleeDmg.damageFormulas;
+
         return adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, null, damageFormulas, bDamage, dmgAdjustment);
     }
 
@@ -590,7 +464,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
         debug.log("dice.js osricAttackRoll", { targetedFormulas })
     } // hasTarget
-    const targeted = targetedFormulas.filter(c => c.applyToField === 'melee').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
+    const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     const _roll = async () => {
         const lastFormula = sFormula +
@@ -760,97 +634,21 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
     const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
-    const _roll = async (localFormula) => {
-        let roll;
-        let rollOptions = { maximize: dmgAdjustment === 'max', async: true };
-        try {
-            roll = new Roll(localFormula, sourceActor.getRollData());
-            if (dmgAdjustment === 'double') roll.alter(1, 2);
-            await roll.roll(rollOptions);
-            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-        } catch (err) {
-            console.error(err);
-            ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
-            return null;
-        }
-
-        return roll;
-    };
-
-    // calculate damage and result damage resists
-    const rolled = {
-        rawformulas: [],
-        formulas: [],
-        results: [],
-        totals: [],
-        totalValues: 0,
-    };
-
-    let dmgDone = [];
-    if (dmgAdjustment !== 'normal') {
-        damageFlavor = damageFlavor ? `${damageFlavor} <b>${dmgAdjustment}</b>` : `<b>${dmgAdjustment}</b>`;
-    }
-    for (let dmg of damageFormulas) {
-        const diceRoll = dmg.formula;
-        const damageType = dmg.type;
-        const roll = await _roll(diceRoll);
-        rolled.formulas.push(roll.formula);
-        rolled.rawformulas.push(dmg.rawformula);
-        rolled.results.push(roll.result);
-        rolled.totals.push(roll.total);
-        rolled.totalValues += parseInt(roll.total);
-
-        let rolledTotal = roll.total;
-        switch (dmgAdjustment) {
-            case 'half':
-                rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
-
-                break;
-            // case 'double':
-            //     rolledTotal = Math.round(rolledTotal * 2);
-            //     break;
-        }
-        //TODO check for mods.dmg.multiplier ?
-
-        dmgDone.push({
-            dmg: rolledTotal,
-            type: damageType,
-            roll: roll,
-        });
-    } // end for damageFormulas
-
-
-    // /**
-    //  * 
-    //  * Apply damage to target(s) and show chat card
-    //  * 
-    //  * @param {*} sourceActor 
-    //  * @param {*} sourceItem 
-    //  * @param {*} rolled 
-    //  * @param {*} dmgDone 
-    //  * @param {*} bDamage 
-    //  */
-    // async function _applyDamageAndChat(sourceActor, sourceItem, sourceName) {
-    // } // end applyDamageAndChat
+    let dmgDone, rolled;
+    const damageData = await combatManager.getRolledDamage(sourceActor, targetToken, damageFormulas, dmgAdjustment = 'normal');
+    dmgDone = damageData.dmgDone;
+    rolled = damageData.rolled;
 
     let aTargets = game.user.targets;
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
     if (targetToken) aTargets = new Set().add(targetToken);
-
     if (!aTargets.size > 0) {
-        let damageTypes = [];
-        let damageTotalDone = 0;
-        for (let entry of dmgDone) {
-            damageTotalDone += entry.dmg;
-            if (!damageTypes.includes(entry.type)) damageTypes.push(entry.type);
-        }
 
         const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
         await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
     } else {
         for (let targetToken of aTargets) {
-
             const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
             await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor), sourceName;
         } // end for targetToken
