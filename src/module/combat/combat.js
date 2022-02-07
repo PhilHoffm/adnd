@@ -304,7 +304,7 @@ export async function processDamageModifications(sourceActor, targetToken, sourc
             //TODO figure out a way to add flavor that includes targeted damage applications
             if (!checkedTargeted) {
                 checkedTargeted = true;
-                const targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
+                const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetActor, sourceItem);
                 const targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
                 if (targeted) rollTotal += targeted;
             }
