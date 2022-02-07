@@ -15,9 +15,6 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
     const abilityType = action.abilityCheck.type;
     const bAbilityCheck = action.abilityCheck.type !== 'none';
 
-
-    // console.log("dice.js processAbilityCheck", { sourceActor, sourceItem, action, sFormula });
-
     if (aTargets.size > 0 && bAbilityCheck) {
         aTargets.forEach(token => {
             const targetActor = token.actor;
@@ -438,15 +435,9 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
  */
 export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal', dmgAdjustment = 'normal') {
 
-    // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction });
-
     const aTargets = game.user.targets || undefined; // these are "targeted"
-    // console.log("dice.js rollAttack", { sourceActor, sourceItem, sourceAction, aTargets });
-    //const aTargets =canvas.tokens.controlled;      // these are "selected"
-    // let sFormula = dataset.roll || "d20";
-    // let data = sourceActor.data.data;
-
     const label = sourceItem ? `${sourceItem.name} attack` : `(Action) ${sourceAction.name}`;
+
     // if this is a weapon with ammo, use it
     if (sourceItem && game.osric.config.ammoAttacks.includes(sourceItem.data.data.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(sourceActor, sourceItem)) {
@@ -491,14 +482,16 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
 }
 
 /**
+ * Roll an attack
  * 
- * @param {Actor} source  Actor attacking
- * @param {Object} data   Abilities/modifiers data path
- * @param {String} sLabel     String displaced when attack made
- * @param {String} sFormula   "d20"
- * @param {Object} tokenTarget  Token Object
+ * @param {*} sourceActor Actor attacking
+ * @param {*} targetToken Token Object
+ * @param {*} weaponItem  
+ * @param {*} sLabel Name of object used
+ * @param {*} sourceAction Source action 
+ * @param {*} acLocation  AC location to use (rear,shieldless,normal)
+ * @returns 
  */
-//async function osricAttackRoll(source = null, data = null, sLabel = "Attacking ", sFormula = "d20", tokenTarget = undefined) {
 async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined, acLocation = 'normal') {
 
     let sFormula = "d20";
@@ -509,13 +502,16 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     const nTHACO = sourceActor.data.data.attributes.thaco.value;
     let bHasTarget = false;
+    let targetActor;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
-    if (targetToken !== undefined) {
+    if (targetToken) {
         bHasTarget = true;
+        targetActor = targetToken.actor;
         nTargetAC = targetToken.actor.data.data.armorClass[acLocation];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
+
 
     let bonusFormula = [];
     let profHit = 0;
@@ -589,10 +585,18 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     }
 
-    // console.log("dice.js", "osricAttackRoll", "bonusFormula", bonusFormula);
+    let targetedFormulas = [];
+    if (bHasTarget) {
+        targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
+        debug.log("dice.js osricAttackRoll", { targetedFormulas })
+    } // hasTarget
+    const targeted = targetedFormulas.filter(c => c.applyToField === 'melee').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     const _roll = async () => {
-        const lastFormula = sFormula + (profHit ? `+ ${profHit}` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
+        const lastFormula = sFormula +
+            (profHit ? `+ ${profHit}` : '') +
+            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
+            (targeted ? `+ ${targeted}` : '');
         let roll;
         try {
             roll = await new Roll(lastFormula, sourceActor.getRollData()).roll({ async: true });
@@ -601,7 +605,10 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
-        roll.rawformula = sFormula + (profHit ? `+ @proficiency` : '') + (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
+        roll.rawformula = sFormula +
+            (profHit ? `+ @proficiency` : '') +
+            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
+            (targeted ? `+ @targeted` : '');
         return roll;
     };
 

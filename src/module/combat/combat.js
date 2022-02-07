@@ -554,3 +554,76 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     ChatMessage.create(chatData);
 } // end makeHealthAdjustChatCard
 
+/**
+ * 
+ * Return targeted effects formula that are triggered with this action
+ * 
+ * Trigger on alignement
+ * target.alignment.{alignment}.{melee|damage} value is formula
+ * 
+ * Trigger on creature type
+ * target.type.{creatureType}.{melee|damage} value is formula
+ * 
+ * @param {*} sourceActor Source actor
+ * @param {*} targetActor Target actor
+ * @param {*} sourceItem  Item used while making this attack (optional)
+ * @returns [{
+                formula: formula,
+                modifier: addMod,
+                applyToField: field,
+                appliedFor: `target alignement ${field}`,
+            }]
+*/
+export async function getTargedEffectModifiers(sourceActor, targetActor, sourceItem = undefined) {
+    let targeted = [];
+    const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+    for (const effect of sourceActor.data.effects) {
+        // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
+        if (!effect.data.disabled && ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === sourceActor.uuid)) {
+            for (const change of effect.data.changes) {
+                // find alignments
+                if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
+                    const targetSplit = change.key.split('.');
+                    if (targetSplit.length == 4) {
+                        const targetAlignment = targetActor.data.data.details.alignment;
+                        const alignment = targetSplit[2];
+                        if (targetAlignment === alignment) {
+                            const field = targetSplit[3];
+                            const formula = change.value.trim();
+                            const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
+                            targeted.push({
+                                formula: formula,
+                                modifier: addMod,
+                                applyToField: field,
+                                appliedFor: `target alignement ${field}`,
+                            })
+                        }
+                    }
+                } // end alignment
+                // find creature types
+                if (change.mode == modes.CUSTOM && (change.key.startsWith('target.type.'))) {
+                    const targetSplit = change.key.split('.');
+                    if (typeSplit.length == 4) {
+                        const targetType = targetActor.data.data.details.type;
+                        const findTypes = targetSplit[2].trim().toLowerCase();
+                        if (findTypes.includes(targetType)) {
+                            if (targetType === findType.trim().toLowerCase()) {
+                                const field = targetSplit[3];
+                                const formula = change.value.trim();
+                                const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
+                                targeted.push({
+                                    formula: formula,
+                                    modifier: addMod,
+                                    applyToField: field,
+                                    appliedFor: `target type ${field}`,
+                                });
+                            }
+                        }
+                    }
+                }// end target type
+
+            }
+        }
+    }
+    return targeted;
+}
