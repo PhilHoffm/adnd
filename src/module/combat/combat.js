@@ -205,7 +205,7 @@ function processOngoingDamage(tokenDocument) {
                                 });
                                 const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
-                                const rdmg = await processDamageModifications(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                const rdmg = await applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
                                 // console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
                                 const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
                                 utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
@@ -230,7 +230,7 @@ function processOngoingDamage(tokenDocument) {
  * @param {*} dmgDone 
  * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
  */
-export async function processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
+export async function applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
     // console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
     let targetActor = targetToken ? targetToken.actor : undefined;
@@ -599,9 +599,10 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
                     const targetSplit = change.key.split('.');
                     if (targetSplit.length == 4) {
-                        const targetAlignment = targetActor.data.data.details.alignment;
-                        const alignment = targetSplit[2];
-                        if (targetAlignment === alignment) {
+                        const sourceAlignment = targetActor.data.data.details.alignment;
+                        const targetAlignment = targetSplit[2];
+                        // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
+                        if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
                             const field = targetSplit[3];
                             const formula = change.value.trim();
                             const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());

@@ -504,6 +504,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     }
 
+    // get targeted modifiers if exist
     let targetedFormulas = [];
     if (bHasTarget) targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
@@ -687,11 +688,11 @@ async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = 
     if (targetToken) aTargets = new Set().add(targetToken);
     if (!aTargets.size > 0) {
 
-        const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
+        const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
         await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
     } else {
         for (let targetToken of aTargets) {
-            const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
+            const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
             await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor), sourceName;
         } // end for targetToken
     }

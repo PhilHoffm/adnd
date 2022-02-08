@@ -284,6 +284,18 @@ OSRIC.alignmentTypes = {
     "le": "OSRIC.alignmentTypes.le"
 };
 
+OSRIC.alignmentLongNameMap = {
+    "n": "neutral",
+    "ng": "neutralgood",
+    "ne": "neutralevil",
+    "cn": "chaoticevil",
+    "cg": "chaoticgood",
+    "ce": "chaotieneutral",
+    "ln": "lawfulneutral",
+    "lg": "lawfulgood",
+    "le": "lawfulevil"
+};
+
 OSRIC.sizeTypes = {
     "tiny": "OSRIC.sizeTypes.tiny",
     "small": "OSRIC.sizeTypes.small",

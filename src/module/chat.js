@@ -106,7 +106,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
 //     return Promise.all(canvas.tokens.controlled.map(t => {
 //         const a = t.actor;
 
-//         const rdmg = await combatManager.processDamageModifications(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
+//         const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
 //         await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
 
 //         return a.applyDamage(roll.total, multiplier);
