@@ -200,7 +200,7 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    const dd = new OSRICDicer(sourceActor, targetToken, item, sourceAction,
+    const dd = new OSRICDicer({ event: event, sourceActor: sourceActor, targetToken: targetToken, sourceItem: item, sourceAction: sourceAction, },
       { isCastSpell: bCastSpell, acLocation: acLocation, dmgAdjustment: dmgAdjustment });
 
     debug.log("item.js OSRICDicer", { dd, performAction })

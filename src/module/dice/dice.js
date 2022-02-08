@@ -5,8 +5,14 @@ import * as debug from "../debug.js";
 
 // export { default as DamageRoll } from "./damage.js";
 
+
+/**
+ * 
+ * Dicer object to simplify data in attack/damage functions
+ * 
+ */
 export class OSRICDicer {
-    constructor(sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null, { isDamage = true, isCastSpell = false }) {
+    constructor({ event = null, sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null }, { isDamage = true, isCastSpell = false }) {
         // super(...args);
 
         this.options = {
@@ -24,8 +30,9 @@ export class OSRICDicer {
         };
 
         this.data = {
-            sourceActor: sourceActor,
+            event: event,
 
+            sourceActor: sourceActor,
             // used for damage functions, not atk
             targetToken: targetToken,
 
@@ -34,23 +41,18 @@ export class OSRICDicer {
 
             targets: game.user.targets || undefined,
 
-
             dmgFormulas: [],
             rolled: [],
         };
 
     } // constructor
 
-    get hasTarget() {
-        if (this.data.targetToken) {
-            return true;
-        } else {
-            return false;
-        }
+    // options
+    get label() {
+        return this.options.label;
     }
-
-    get hasTargets() {
-        return (this.data.targets.size > 0);
+    get formula() {
+        return this.options.formula;
     }
     get ac() {
         return this.options.acLoation;
@@ -65,6 +67,11 @@ export class OSRICDicer {
         return this.options.isCastSpell;
     }
 
+
+    //data
+    get event() {
+        return this.data.event;
+    }
     get source() {
         return this.data.sourceActor;
     }
@@ -79,10 +86,6 @@ export class OSRICDicer {
             return null;
         }
     }
-
-    get isWeapon() {
-        return this.data.sourceItem ? this.data.sourceItem.type === 'weapon' : false;
-    }
     get item() {
         return this.data.sourceItem;
     }
@@ -92,7 +95,24 @@ export class OSRICDicer {
     get targets() {
         return this.data.targets;
     }
+
+    //other
+    get hasTarget() {
+        if (this.data.targetToken) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    get hasTargets() {
+        return (this.data.targets.size > 0);
+    }
+    get isWeapon() {
+        return this.data.sourceItem ? this.data.sourceItem.type === 'weapon' : false;
+    }
 }
+//----------------------------------------------------------------------------
+
 
 /**
  * 
@@ -401,14 +421,13 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage 
 export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
-    debug.log("dice.js rollAttack", dd)
     dd.options.label = dd.item ? `${dd.item.name} attack` : `(Action) ${dd.action.name}`;
 
     // if this is a weapon with ammo, use it
     if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
-            console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
+            debug.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
@@ -417,7 +436,7 @@ export async function rollAttack(dd) {
     else if (dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
         if (!await utilitiesManager.useActionCharge(dd.source, dd.action)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+            debug.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
@@ -448,23 +467,14 @@ export async function rollAttack(dd) {
 }
 
 /**
+ * 
  * Roll an attack
  * 
- * @param {*} sourceActor Actor attacking
- * @param {*} targetToken Token Object
- * @param {*} weaponItem  
- * @param {*} sLabel Name of object used
- * @param {*} sourceAction Source action 
- * @param {*} acLocation  AC location to use (rear,shieldless,normal)
+ * @param {*} dd DicerData
+ * @param {*} targetToken Token of this target
  * @returns 
  */
-// async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined, acLocation = 'normal') {
 async function osricAttackRoll(dd, targetToken) {
-
-    let sFormula = "d20";
-
-    debug.log("dice.js osricAttackRoll 1", dd.source)
-    debug.log("dice.js osricAttackRoll 2", { dd })
     const nTHACO = dd.source.data.data.attributes.thaco.value;
     // let bHasTarget = false;
     let targetActor;
@@ -552,8 +562,9 @@ async function osricAttackRoll(dd, targetToken) {
     if (targetToken) targetedFormulas = await combatManager.getTargedEffectModifiers(dd.source, targetToken.actor, dd.item);
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
+    let formula = 'd20';
     const _roll = async () => {
-        const lastFormula = sFormula +
+        const lastFormula = formula +
             (profHit ? `+ ${profHit}` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ ${targeted}` : '');
@@ -565,7 +576,7 @@ async function osricAttackRoll(dd, targetToken) {
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
-        roll.rawformula = sFormula +
+        roll.rawformula = formula +
             (profHit ? `+ @proficiency` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ @targeted` : '');
