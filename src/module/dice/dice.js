@@ -5,46 +5,92 @@ import * as debug from "../debug.js";
 
 // export { default as DamageRoll } from "./damage.js";
 
-export class Dicer {
-    constructor(sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null, isDamage = true, isCastSpell = false) {
+export class OSRICDicer {
+    constructor(sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null, { isDamage = true, isCastSpell = false }) {
         // super(...args);
 
-        this.data = {
+        this.options = {
             isDamage: isDamage,
             isCastSpell: isCastSpell,
 
-            sourceActor: sourceActor,
-            targetToken: targetToken,
-            sourceItem: sourceItem,
-            sourceAction: sourceAction,
-
-            targets: null,
-
             acLoation: 'normal',
-            dmgAdjustmentL: 'normal',
+            dmgAdjustment: 'normal',
 
             flavor: '',
             flavorDamage: '',
 
             label: '',
             formula: '',
+        };
+
+        this.data = {
+            sourceActor: sourceActor,
+
+            // used for damage functions, not atk
+            targetToken: targetToken,
+
+            sourceItem: sourceItem,
+            sourceAction: sourceAction,
+
+            targets: game.user.targets || undefined,
+
 
             dmgFormulas: [],
             rolled: [],
-        }
+        };
+
     } // constructor
 
+    get hasTarget() {
+        if (this.data.targetToken) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    get hasTargets() {
+        return (this.data.targets.size > 0);
+    }
+    get ac() {
+        return this.options.acLoation;
+    }
+    get dmgAdj() {
+        return this.options.dmgAdjustment;
+    }
     get isDamage() {
-        return this.data.isDamage;
+        return this.options.isDamage;
     }
     get isCastSpell() {
-        return this.data.isCastSpell;
+        return this.options.isCastSpell;
+    }
+
+    get source() {
+        return this.data.sourceActor;
+    }
+
+    get target() {
+        return this.data.targetToken;
     }
     get targetActor() {
-        return this.data.targetToken ? this.data.targetToken.actor : null;
+        if (this.data.targetToken) {
+            return this.data.targetToken.actor;
+        } else {
+            return null;
+        }
     }
+
     get isWeapon() {
         return this.data.sourceItem ? this.data.sourceItem.type === 'weapon' : false;
+    }
+    get item() {
+        return this.data.sourceItem;
+    }
+    get action() {
+        return this.data.sourceAction;
+    }
+    get targets() {
+        return this.data.targets;
     }
 }
 
@@ -68,7 +114,7 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
             // console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.data,
+                resolve(osricRoll(targetActor, targetActor.getRollData(),
                     game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
                     sFormula, nTarget, false));
             });
@@ -307,12 +353,11 @@ export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  * @param {*} sourceAction 
- * @param {*} bCastSpell 
  * @param {*} bDamage 
  * @param {*} target 
  * @returns 
  */
-export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpell = false, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
+export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
 
     const aTargets = targetToken ? { targetToken } : game.user.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
@@ -352,51 +397,53 @@ export async function rollDamage(sourceActor, sourceItem, sourceAction, bCastSpe
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal', dmgAdjustment = 'normal') {
+// export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal', dmgAdjustment = 'normal') {
+export async function rollAttack(dd) {
+    // const aTargets = game.user.targets || undefined; // these are "targeted"
 
-    const aTargets = game.user.targets || undefined; // these are "targeted"
-    const label = sourceItem ? `${sourceItem.name} attack` : `(Action) ${sourceAction.name}`;
+    debug.log("dice.js rollAttack", dd)
+    dd.options.label = dd.item ? `${dd.item.name} attack` : `(Action) ${dd.action.name}`;
 
     // if this is a weapon with ammo, use it
-    if (sourceItem && game.osric.config.ammoAttacks.includes(sourceItem.data.data.attack.type)) {
-        if (!await utilitiesManager.useWeaponAmmo(sourceActor, sourceItem)) {
+    if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
+        if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
-            console.log(`dice.js rollAttack ${sourceItem.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${sourceItem.name} has no more ${resourceUsed} left.`);
+            console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
+            ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
     }
     // if this is an action with a "charged" use track it
-    else if (sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(sourceActor, sourceAction)) {
-            const resourceUsed = game.i18n.localize(game.osric.config.consumed[sourceAction.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${sourceAction.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${sourceAction.name} has no more ${resourceUsed} left.`);
+    else if (dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
+        if (!await utilitiesManager.useActionCharge(dd.source, dd.action)) {
+            const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
+            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+            ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
     }
 
-    if (aTargets.size > 0) {
-        for (let target of aTargets) {
+    if (dd.targets.size > 0) {
+        for (let target of dd.targets) {
 
-            let roll = await osricAttackRoll(sourceActor, target, sourceItem, label, sourceActor, acLocation);
+            let roll = await osricAttackRoll(dd, target);
 
             const autoDamage = game.settings.get("osric", "autoDamage");
             const autoCheck = game.settings.get("osric", "autoCheck");
-            if (roll.bSuccess && sourceItem && autoDamage) {
-                rollDamage(sourceActor, sourceItem, sourceAction, false, true, null, dmgAdjustment)
-            } else if (roll.bSuccess && autoDamage && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
-                rollDamage(sourceActor, sourceItem, sourceAction, false, (sourceAction.type === 'damage'), target, dmgAdjustment)
+            if (roll.bSuccess && dd.item && autoDamage) {
+                rollDamage(dd.source, dd.item, dd.action, true, null, dd.dmgAdj)
+            } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
+                rollDamage(dd.source, dd.item, dd.action, (dd.action.type === 'damage'), target, dd.dmgAdj)
             }
-            else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.saveCheck.type !== 'none') {
-                processSave(sourceActor, sourceItem, sourceAction, `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``));
-            } else if (roll.bSuccess && sourceAction && autoCheck && sourceAction.abilityCheck.type !== 'none') {
-                processAbilityCheck(sourceActor, sourceItem, sourceAction, `d20 + ${sourceAction.abilityCheck.formula}`);
+            else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
+                processSave(dd.source, dd.item, dd.action, `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``));
+            } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+                processAbilityCheck(dd.source, dd.item, dd.action, `d20 + ${dd.action.abilityCheck.formula}`);
             }
             //TODO add processCheck entry here
         }
     } else {
-        return osricAttackRoll(sourceActor, undefined, sourceItem, label, sourceAction, acLocation);
+        return osricAttackRoll(dd, null);
     }
 }
 
@@ -411,46 +458,42 @@ export async function rollAttack(sourceActor, sourceItem = undefined, sourceActi
  * @param {*} acLocation  AC location to use (rear,shieldless,normal)
  * @returns 
  */
-async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined, acLocation = 'normal') {
+// async function osricAttackRoll(sourceActor = undefined, targetToken = undefined, weaponItem = undefined, sLabel = "Attacking ", sourceAction = undefined, acLocation = 'normal') {
+async function osricAttackRoll(dd, targetToken) {
 
     let sFormula = "d20";
 
-    // console.log("dice.js osricAttackRoll", { sourceActor, targetToken, weaponItem, sLabel });
-    // console.log("dice.js","osricAttackRoll","data",data);
-    // console.log("dice.js","osricAttackRoll","tokenTarget",tokenTarget);
-
-    const nTHACO = sourceActor.data.data.attributes.thaco.value;
-    let bHasTarget = false;
+    debug.log("dice.js osricAttackRoll 1", dd.source)
+    debug.log("dice.js osricAttackRoll 2", { dd })
+    const nTHACO = dd.source.data.data.attributes.thaco.value;
+    // let bHasTarget = false;
     let targetActor;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
     if (targetToken) {
-        bHasTarget = true;
-        targetActor = targetToken.actor;
-        nTargetAC = targetToken.actor.data.data.armorClass[acLocation];
+        nTargetAC = targetToken.actor.data.data.armorClass[dd.ac];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
 
-
     let bonusFormula = [];
     let profHit = 0;
-    if (weaponItem) {
+    if (dd.item) {
         // add in modifier to hit from identified magic items
-        if (weaponItem.data.data.attributes.identified && weaponItem.data.data.attack.magicBonus) {
-            bonusFormula.push(`${weaponItem.data.data.attack.magicBonus}`);
+        if (dd.item.data.data.attributes.identified && dd.item.data.data.attack.magicBonus) {
+            bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
         }
 
         // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.data.data.proficiencies) {
+        for (const profItem of dd.source.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
-                if (weapon.id === weaponItem.id) {
+                if (weapon.id === dd.item.id) {
                     const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
                     profHit += weaponHitMod;
                 }
             }
         } // end profs check
 
-        switch (weaponItem.data.data.attack.type) {
+        switch (dd.item.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@abilities.str.hit");
                 bonusFormula.push("@mods.attack.melee");
@@ -470,28 +513,28 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             default:
                 break
         }
-    } else if (sourceAction) {
-        if (sourceAction.formula) bonusFormula.push(sourceAction.formula);
-        switch (sourceAction.type) {
+    } else if (dd.action) {
+        if (dd.action.formula) bonusFormula.push(dd.action.formula);
+        switch (dd.action.type) {
             case "melee":
-                if (sourceAction.ability === 'str') {
+                if (dd.action.ability === 'str') {
                     bonusFormula.push("@abilities.str.hit");
                 }
                 bonusFormula.push("@mods.attack.melee");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "thrown":
-                if (sourceAction.ability === 'str') {
+                if (dd.action.ability === 'str') {
                     bonusFormula.push("@abilities.str.hit");
                 }
-                if (sourceAction.ability === 'dex') {
+                if (dd.action.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.thrown");
                 bonusFormula.push("@mods.attack.value");
                 break;
             case "ranged":
-                if (sourceAction.ability === 'dex') {
+                if (dd.action.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
                 bonusFormula.push("@mods.attack.range");
@@ -506,7 +549,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
 
     // get targeted modifiers if exist
     let targetedFormulas = [];
-    if (bHasTarget) targetedFormulas = await combatManager.getTargedEffectModifiers(sourceActor, targetActor, weaponItem);
+    if (targetToken) targetedFormulas = await combatManager.getTargedEffectModifiers(dd.source, targetToken.actor, dd.item);
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     const _roll = async () => {
@@ -516,7 +559,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             (targeted ? `+ ${targeted}` : '');
         let roll;
         try {
-            roll = await new Roll(lastFormula, sourceActor.getRollData()).roll({ async: true });
+            roll = await new Roll(lastFormula, dd.source.getRollData()).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -540,9 +583,9 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         const bCriticaled = naturalRoll == 20;
         let bSuccess = nACHit <= nTargetAC;
 
-        const itemName = sLabel;
-        if (bHasTarget) {
-            sLabel += " against " + sNameTarget;
+        const itemName = dd.options.label;
+        if (targetToken) {
+            dd.options.label += " against " + sNameTarget;
             if (bSuccess) {
 
                 //TODO add in checks for displacement here.
@@ -568,7 +611,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                                         // remove a mirror
                                         change.value -= 1;
                                         bSuccess = false;
-                                        sLabel += ' STRUCK MIRROR ';
+                                        dd.options.label += ' STRUCK MIRROR ';
                                         if (change.value <= 0) depletedEffect.push(effect._id);
                                     }
                                 }
@@ -580,7 +623,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                                     // remove a mirror
                                     change.value -= 1;
                                     bSuccess = false;
-                                    sLabel += ' STRUCK STONESKIN ';
+                                    dd.options.label += ' STRUCK STONESKIN ';
                                     if (change.value <= 0) depletedEffect.push(effect._id);
                                 }
                             }
@@ -592,7 +635,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                     user: game.user.id,
                     targetActorId: targetToken.actor.id,
                     targetTokenId: targetToken.id,
-                    sourceActorId: sourceActor.id,
+                    sourceActorId: dd.source.id,
                     update: { 'effects': effectsBundle },
                 });
                 if (depletedEffect.length)
@@ -601,7 +644,7 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
                         user: game.user.id,
                         targetActorId: targetToken.actor.id,
                         targetTokenId: targetToken.id,
-                        sourceActorId: sourceActor.id,
+                        sourceActorId: dd.source.id,
                         effectIds: depletedEffect,
                     });
                 // }
@@ -621,12 +664,12 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
         }
 
         // Create a Chat Message
-        const sourceSpeaker = ChatMessage.getSpeaker({ actor: sourceActor });
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
         let cardData = {
             isGM: game.user.isGM,
             config: game.osric.config,
             speaker: sourceSpeaker,
-            flavor: sLabel,
+            flavor: dd.options.label,
             succeded: bSuccess,
             targetnumber: nTargetAC,
             hitnumber: nACHit,
@@ -636,12 +679,12 @@ async function osricAttackRoll(sourceActor = undefined, targetToken = undefined,
             critical: bCriticaled,
             tooltip: await roll.getTooltip(),
             "roll": roll,
-            "source": sourceActor,
+            "source": dd.source,
             "target": targetToken,
             "targetname": sNameTarget,
-            "weapon": weaponItem ? weaponItem : sourceAction,
+            "weapon": dd.item ? dd.item : dd.action,
             "weaponname": itemName,
-            "action": sourceAction
+            "action": dd.action
         };
 
         const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);

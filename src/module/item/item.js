@@ -5,6 +5,7 @@ import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as action from "../apps/action.js";
 import * as debug from "../debug.js"
+import { OSRICDicer } from "../dice/dice.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -199,21 +200,23 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    // console.log("item.js chatAction data listings", { item, sourceActor, targetActor, sourceToken, actionId, effectId })
-    // console.log("item.js chatAction ACTION:", performAction);
+    const dd = new OSRICDicer(sourceActor, targetToken, item, sourceAction,
+      { isCastSpell: bCastSpell, acLocation: acLocation, dmgAdjustment: dmgAdjustment });
 
+    debug.log("item.js OSRICDicer", { dd, performAction })
     switch (performAction) {
 
       case "action-attack-roll":
-        diceManager.rollAttack(sourceActor, item, sourceAction, acLocation);
+        // diceManager.rollAttack(sourceActor, item, sourceAction, acLocation);
+        diceManager.rollAttack(dd);
         break;
 
       case "action-damage-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, true, null, dmgAdjustment);
+        diceManager.rollDamage(sourceActor, item, sourceAction, true, null, dmgAdjustment);
         break;
 
       case "action-heal-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, false, null, dmgAdjustment);
+        diceManager.rollDamage(sourceActor, item, sourceAction, false, null, dmgAdjustment);
         break;
 
       case "action-effect-roll":
@@ -256,11 +259,12 @@ export class OSRICItem extends Item {
         break;
 
       case "attack-roll":
-        diceManager.rollAttack(sourceActor, item, null, acLocation);
+        // diceManager.rollAttack(sourceActor, item, null, acLocation);
+        diceManager.rollAttack(dd);
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, bCastSpell, undefined, undefined, dmgAdjustment);
+        diceManager.rollDamage(sourceActor, item, sourceAction, undefined, undefined, dmgAdjustment);
         break;
 
       case "cast-roll":
