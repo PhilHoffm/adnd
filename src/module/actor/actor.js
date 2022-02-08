@@ -113,8 +113,9 @@ export class OSRICActor extends Actor {
 
     // Go through classes on character and get levels so we can reference as @rank.levels.fighter @rank.levels.paladin etc...
     this.data.data.classes.forEach(classEntry => {
-      const match = classEntry.name.match(/^(\w+)/);
-      const className = match ? match[1].toLowerCase() : '';
+      // const match = classEntry.name.match(/^(\w+)/);
+      // const className = match ? match[1].toLowerCase() : '';
+      const className = classEntry.name.slugify({ strict: true });
       if (className) {
         // get advancement records for this class to find level
         const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
