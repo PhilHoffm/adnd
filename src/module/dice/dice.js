@@ -32,7 +32,6 @@ export class OSRICDicer {
             dmgAdjustment = 'normal',
 
             flavor = '',
-            flavorDamage = '',
 
             slotIndex = -1,
             slotType = null,
@@ -56,7 +55,6 @@ export class OSRICDicer {
             dmgAdjustment: dmgAdjustment,
 
             flavor: flavor,
-            flavorDamage: flavorDamage,
 
             slotIndex: slotIndex,
             slotType: slotType,
@@ -417,45 +415,44 @@ export async function rollCast(dd) {
 
 /**
  * 
- * Roll damage
+ * Build up formulas/etc to roll damage
  * 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- * @param {*} sourceAction 
- * @param {*} bDamage 
- * @param {*} target 
+ * @param {*} dd 
+ * @param {*} targetToken This is only used if we're using auto roll damage from an attack 
  * @returns 
  */
-export async function rollDamage(sourceActor, sourceItem, sourceAction, bDamage = true, targetToken = undefined, dmgAdjustment = 'normal') {
+export async function rollDamage(dd, targetToken = null) {
 
-    const aTargets = targetToken ? { targetToken } : game.user.targets;         // these are "targeted"
+    // we do this because weapons only hit one.
+    dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
-    if (aTargets.size > 0 && (sourceItem && sourceItem.type === 'weapon')) {
-        for (let target of aTargets) {
+    if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
+        for (let target of dd.targets) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
 
-            const meleeDmg = await combatManager.getDamageFormulas(sourceActor, target, sourceItem, sourceAction);
-            let damageFlavor = meleeDmg.damageFlavor;
+            const meleeDmg = await combatManager.getDamageFormulas(dd.source, target, dd.item, dd.action);
+            dd.options.flavor = meleeDmg.damageFlavor;
             const damageFormulas = meleeDmg.damageFormulas;
             const largeDamageFormulas = meleeDmg.largeDamageFormulas;
 
-            if (sourceItem && bDamage) damageFlavor = bLargeDMG ? "[LARGE]" : "";
+            if (dd.item && dd.isDamage) dd.options.flavor = bLargeDMG ? "[LARGE]" : "";
 
-
-            if (bDamage && sourceItem && bLargeDMG) {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, largeDamageFormulas, bDamage, dmgAdjustment);
+            if (dd.isDamage && dd.item && bLargeDMG) {
+                dd.data.damageFormulas = largeDamageFormulas;
+                adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, target, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
             } else {
-                adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, target, damageFormulas, bDamage, dmgAdjustment);
+                dd.data.damageFormulas = damageFormulas;
+                adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, target, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
             }
         }
     } else {
         // Cast spell or no targets.
-        const meleeDmg = await combatManager.getDamageFormulas(sourceActor, null, sourceItem, sourceAction);
-        const damageFlavor = meleeDmg.damageFlavor;
-        const damageFormulas = meleeDmg.damageFormulas;
+        const meleeDmg = await combatManager.getDamageFormulas(dd.source, null, dd.item, dd.action);
+        dd.options.flavor = meleeDmg.damageFlavor;
+        dd.data.damageFormulas = meleeDmg.damageFormulas;
 
-        return adjustHPRoll(sourceActor, sourceItem, sourceAction, damageFlavor, null, damageFormulas, bDamage, dmgAdjustment);
+        return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
     }
 
 }
@@ -471,6 +468,7 @@ export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
     dd.options.label = dd.item ? `${dd.item.name} attack` : `(Action) ${dd.action.name}`;
+    dd.options.isDamage = true;
 
     // if this is a weapon with ammo, use it
     if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
@@ -493,15 +491,16 @@ export async function rollAttack(dd) {
 
     if (dd.targets.size > 0) {
         for (let target of dd.targets) {
+            dd.data.target = target;
 
             let roll = await osricAttackRoll(dd, target);
 
             const autoDamage = game.settings.get("osric", "autoDamage");
             const autoCheck = game.settings.get("osric", "autoCheck");
             if (roll.bSuccess && dd.item && autoDamage) {
-                rollDamage(dd.source, dd.item, dd.action, true, null, dd.dmgAdj)
+                rollDamage(dd, target)
             } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
-                rollDamage(dd.source, dd.item, dd.action, (dd.action.type === 'damage'), target, dd.dmgAdj)
+                rollDamage(dd, target)
             }
             else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
                 dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);

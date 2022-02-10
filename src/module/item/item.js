@@ -218,24 +218,6 @@ export class OSRICItem extends Item {
         slotLevel: slotLevel
       });
 
-    // const dd = new OSRICDicer(
-    //   {
-    //     event: event,
-    //     sourceActor: sourceActor,
-    //     targetToken: targetToken,
-    //     sourceItem: item,
-    //     sourceAction: sourceAction,
-    //   },
-    //   {
-    //     isCastSpell: bCastSpell,
-    //     acLocation: acLocation,
-    //     dmgAdjustment: dmgAdjustment,
-
-    //     slotIndex: slotIndex,
-    //     slotType: slotType,
-    //     slotLevel: slotLevel
-    //   });
-
     debug.log("item.js OSRICDicer", { dd, performAction })
     switch (performAction) {
 
@@ -245,11 +227,13 @@ export class OSRICItem extends Item {
         break;
 
       case "action-damage-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, true, null, dmgAdjustment);
+        // diceManager.rollDamage(sourceActor, item, sourceAction, true, null, dmgAdjustment);
+        diceManager.rollDamage(dd);
         break;
 
       case "action-heal-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, false, null, dmgAdjustment);
+        // diceManager.rollDamage(sourceActor, item, sourceAction, false, null, dmgAdjustment);
+        diceManager.rollDamage(dd);
         break;
 
       case "action-effect-roll":
@@ -297,7 +281,8 @@ export class OSRICItem extends Item {
         break;
 
       case "healthchange-roll":
-        diceManager.rollDamage(sourceActor, item, sourceAction, undefined, undefined, dmgAdjustment);
+        // diceManager.rollDamage(sourceActor, item, sourceAction, undefined, undefined, dmgAdjustment);
+        diceManager.rollDamage(dd);
         break;
 
       case "cast-roll":

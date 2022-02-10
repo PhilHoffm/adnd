@@ -638,7 +638,7 @@ export async function deleteSaveCache(targetToken) {
  * @param {Token} targetToken 
  */
 export async function setSaveCache(sourceActor, targetToken) {
-    await utilitiesManager.runAsGM({
+    await runAsGM({
         operation: "setFlag",
         user: game.user.id,
         targetTokenId: targetToken.id,
