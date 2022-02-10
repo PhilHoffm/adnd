@@ -12,24 +12,65 @@ import * as debug from "../debug.js";
  * 
  */
 export class OSRICDicer {
-    constructor({ event = null, sourceActor = null, targetToken = null, sourceItem = null, sourceAction = null }, { isDamage = true, isCastSpell = false }) {
+    constructor() {
         // super(...args);
+    } // constructor
 
-        this.options = {
+    static create(
+        {
+            event = null,
+            sourceActor = null,
+            targetToken = null,
+            sourceItem = null,
+            sourceAction = null,
+        },
+        {
+            isDamage = true,
+            isCastSpell = false,
+
+            acLoation = 'normal',
+            dmgAdjustment = 'normal',
+
+            flavor = '',
+            flavorDamage = '',
+
+            slotIndex = -1,
+            slotType = null,
+            slotLevel = -1,
+
+            label = '',
+            formula = '',
+
+            targetNumber = '',
+            rollAscending = true,
+            rollDecending = false,
+        }
+    ) {
+        const dd = new OSRICDicer();
+
+        dd.options = {
             isDamage: isDamage,
             isCastSpell: isCastSpell,
 
-            acLoation: 'normal',
-            dmgAdjustment: 'normal',
+            acLoation: acLoation,
+            dmgAdjustment: dmgAdjustment,
 
-            flavor: '',
-            flavorDamage: '',
+            flavor: flavor,
+            flavorDamage: flavorDamage,
 
-            label: '',
-            formula: '',
+            slotIndex: slotIndex,
+            slotType: slotType,
+            slotLevel: slotLevel,
+
+            label: label,
+            formula: formula,
+
+            targetNumber: targetNumber,
+            rollAscending: rollAscending,
+            rollDecending: rollDecending,
         };
 
-        this.data = {
+        dd.data = {
             event: event,
 
             sourceActor: sourceActor,
@@ -43,11 +84,22 @@ export class OSRICDicer {
 
             dmgFormulas: [],
             rolled: [],
+            roll: null,
         };
 
-    } // constructor
+        return dd;
+    } // create
 
     // options
+    get slotIndex() {
+        return this.options.slotIndex;
+    }
+    get slotType() {
+        return this.options.slotType;
+    }
+    get slotLevel() {
+        return this.options.slotLevel
+    }
     get label() {
         return this.options.label;
     }
@@ -114,24 +166,22 @@ export class OSRICDicer {
 //----------------------------------------------------------------------------
 
 
+
 /**
  * 
- * @param {Object} sourceActor  Actor triggering the ability check
- * @param {Object} sourceItem   Item triggering the ability check (NA)
- * @param {Object} action   Source action for this check
- * @param {String} sFormula  Formula used for this check
+ * Process the ability check
+ * 
+ * @param {*} dd 
  */
-async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
-    const aTargets = game.user.targets;         // these are "targeted"
-    const abilityType = action.abilityCheck.type;
-    const bAbilityCheck = action.abilityCheck.type !== 'none';
+async function processAbilityCheck(dd) {
+    // const aTargets = game.user.targets;         // these are "targeted"
+    const abilityType = dd.action.abilityCheck.type;
+    const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
-    if (aTargets.size > 0 && bAbilityCheck) {
-        aTargets.forEach(token => {
+    if (dd.targets > 0 && bAbilityCheck) {
+        dd.targets.forEach(token => {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.abilities[abilityType].value;
-
-            // console.log("dice.js processAbilityCheck", { token, targetActor, nTarget });
 
             let promise = new Promise(function (resolve, reject) {
                 resolve(osricRoll(targetActor, targetActor.getRollData(),
@@ -141,9 +191,10 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
 
             promise.then(
                 roll => {
+                    dd.data.roll = roll;
                     if (roll.bSuccess) {
                         //TODO add sound for success
-                        switch (action.successAction) {
+                        switch (dd.action.successAction) {
 
                             case "remove":
                                 game.user.targets.delete(token);
@@ -168,16 +219,15 @@ async function processAbilityCheck(sourceActor, sourceItem, action, sFormula) {
 
 /**
  * 
+ * Cast and get a ability check
  * 
- * @param {*} event 
- * @param {Object} sourceActor  The actor triggering the ability check
- * @param {Object} sourceItem   The item triggering the ability check (NA)
+ * @param {*} sdd 
  */
-export async function rollCastAbility(sourceActor, sourceItem, sourceAction) {
+export async function rollCastAbility(sdd) {
     // console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
-    let sFormula = "d20" + (sourceAction.abilityCheck.formula ? `+ ${sourceAction.abilityCheck.formula}` : '');
+    dd.options.formula = "d20" + (dd.action.abilityCheck.formula ? `+ ${dd.source.abilityCheck.formula}` : '');
 
-    processAbilityCheck(sourceActor, sourceItem, action, sFormula);
+    processAbilityCheck(dd);
 }
 
 
@@ -190,17 +240,18 @@ export async function rollCastAbility(sourceActor, sourceItem, sourceAction) {
  * @param {*} action 
  * @param {*} sFormula 
  */
-async function processSave(sourceActor, sourceItem, action, sFormula) {
-    let aTargets = game.user.targets;         // these are "targeted"
-    const saveType = action.saveCheck.type;
+// async function processSave(sourceActor, sourceItem, action, sFormula) {
+async function processSave(dd) {
+    // let aTargets = game.user.targets;         // these are "targeted"
+    const saveType = dd.action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
     // console.log("dice.js processSave", { sourceActor, sourceItem, action, sFormula });
 
-    if (aTargets.size > 0 && bSaveCheck) {
-        for (let token of aTargets) {
+    if (dd.targets.size > 0 && bSaveCheck) {
+        for (let token of dd.targets) {
             // console.log("dice.js processSave token", { token });
-            utilitiesManager.deleteSaveCache(sourceActor, token);
+            utilitiesManager.deleteSaveCache(token);
 
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.saves[saveType].value;
@@ -224,8 +275,8 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
                             if (!remaining) { // this is a simple single value, no properties
                                 nModifier += parseInt(amount);
                             } else if (amount && remaining) { // has amount and property(s)
-                                if (action && action.properties.length) {
-                                    const actionProperties = action.properties.split(",").map(function (entry) {
+                                if (dd.action && dd.action.properties.length) {
+                                    const actionProperties = dd.action.properties.split(",").map(function (entry) {
                                         return entry.trim().toLowerCase();
                                     });
                                     const effectProperties = remaining.split(",").map(function (entry) {
@@ -251,18 +302,19 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
             // ------- end effect save modifers 
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.getRollData(), `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), sFormula, nTarget, true));
+                resolve(osricRoll(targetActor, targetActor.getRollData(), `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.formula, nTarget, true));
             });
 
             promise.then(
                 roll => {
+                    dd.data.roll = roll;
                     if (roll.bSuccess) {
                         //TODO add sound for success
-                        switch (action.successAction) {
+                        switch (dd.action.successAction) {
 
                             case "halve":
                                 // console.log("dice.js processSave SAVED", token);
-                                utilitiesManager.setSaveCache(sourceActor, token);
+                                utilitiesManager.setSaveCache(dd.source, token);
                                 break;
 
                             case "remove":
@@ -289,18 +341,18 @@ async function processSave(sourceActor, sourceItem, action, sFormula) {
     }
 }
 
-/**
- * This is triggered when someone clicks the "SAVE" button in a chat card.
- * 
- * @param {*} event 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- */
-export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
-    // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
-    let sFormula = `d20` + (sourceAction.saveCheck.formula ? `+ ${sourceAction.saveCheck.formula}` : ``);
 
-    processSave(sourceActor, sourceItem, sourceAction, sFormula);
+/**
+ * 
+ * Roll a save for a cast from chatCard
+ * 
+ * @param {*} dd 
+ */
+export async function rollCastSave(dd) {
+    // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
+    dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+
+    processSave(dd);
 }
 
 
@@ -308,56 +360,53 @@ export async function rollCastSave(sourceActor, sourceItem, sourceAction) {
  * 
  * This is run when the "cast" option in a chat card is pressed
  * 
- * @param {*} event 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
  */
-export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
-    slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
+// export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
+// slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
+export async function rollCast(dd) {
 
     // console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
-    const bSaveCheck = sourceAction.saveCheck.type !== 'none';
-    const bAbilityCheck = sourceAction.abilityCheck.type !== 'none';
+    const bSaveCheck = dd.action.saveCheck.type !== 'none';
+    const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
-    // console.log("dice.js", "rollCast", "dataset", { slotType });
-
-    let sFormula = "d20";
-    // const spellUsed = sourceActor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex].cast || false;
-    if (bCastSpell && utilitiesManager.isMemslotUsed(sourceActor, slotType, slotLevel, slotIndex)) {
+    dd.options.formula = "d20";
+    if (dd.isCastSpell && utilitiesManager.isMemslotUsed(dd.source, dd.slotType, dd.slotLevel, dd.slotIndex)) {
         console.log("dice.js rollCast spell slot used already!");
-        ui.notifications.error(`${sourceItem.name} has no more uses left.`);
+        ui.notifications.error(`${dd.item.name} has no more uses left.`);
         if (!game.user.isGM) return;
     }
-    else if (!bCastSpell && sourceAction && game.osric.config.chargedActions.includes(sourceAction.type) && sourceAction.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(sourceActor, sourceAction)) {
-            const resourceUsed = game.i18n.localize(game.osric.config.consumed[sourceAction.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${sourceAction.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${sourceAction.name} has no more ${resourceUsed} left.`);
+    else if (!dd.isCastSpell && dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
+        if (!await utilitiesManager.useActionCharge(dd.source, dd.action)) {
+            const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
+            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+            ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
     }
 
     if (bSaveCheck) {
-        processSave(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.saveCheck.formula}`);
+        dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula}`;
+        processSave(dd);
     }
     if (bAbilityCheck) {
-        processAbilityCheck(sourceActor, sourceItem, sourceAction, `${sFormula} + ${sourceAction.abilityCheck.formula}`);
+        dd.options.formula = `${dd.formula} + ${dd.action.abilityCheck.formula}`;
+        processAbilityCheck(dd);
     }
 
     //TODO processCheck here?
 
-    if (bCastSpell) {
-        utilitiesManager.memslotSetUse(sourceActor, slotType, slotLevel, slotIndex, true);
+    if (dd.isCastSpell) {
+        utilitiesManager.memslotSetUse(dd.data.sourceActor, dd.slotType, dd.slotLevel, dd.slotIndex, true);
     }
 
     // no save or ability, at least throw up a "this was cast"
     if (!bSaveCheck && !bAbilityCheck) {
         ChatMessage.create({
-            speaker: { actor: sourceActor, },
+            speaker: { actor: dd.source, },
             //speaker: { actor: {}, alias: 'Turn Marker' },
             content:
                 `<div class="flexrow" style="text-align: center;">
-                  <div><h3>Cast <b>${sourceAction.name}</b></h3></div>
+                  <div><h3>Cast <b>${dd.action.name}</b></h3></div>
                  </div>`
 
         });
@@ -455,9 +504,11 @@ export async function rollAttack(dd) {
                 rollDamage(dd.source, dd.item, dd.action, (dd.action.type === 'damage'), target, dd.dmgAdj)
             }
             else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
-                processSave(dd.source, dd.item, dd.action, `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``));
+                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+                processSave(dd);
             } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-                processAbilityCheck(dd.source, dd.item, dd.action, `d20 + ${dd.action.abilityCheck.formula}`);
+                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+                processAbilityCheck(dd);
             }
             //TODO add processCheck entry here
         }
@@ -906,25 +957,25 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @param {*} skillItem  The skill item object
  * @returns 
  */
-export async function rollSkillCheck(actor, skillItem) {
-    // console.log("dice.js rollSkillCheck", { actor, skillItem });
-    const ascending = (skillItem.data.data.features.type === 'ascending');
-    const targetType = ascending ? "above" : "below";
-    let formula = skillItem.data.data.features.formula;
+// export async function rollSkillCheck(actor, skillItem) {
+export async function rollSkillCheck(dd) {
+    dd.options.rollAscending = (dd.item.data.data.features.type === 'ascending');
+    const targetType = dd.options.rollAscending ? "above" : "below";
+    dd.options.formula = dd.item.data.data.features.formula;
 
-    let target, checkName;
+    let nTarget, checkName;
 
     // this is an ability check type.
-    if (skillItem.data.data.features.ability !== 'none') {
-        target = actor.data.data.abilities[skillItem.data.data.features.ability].target;
-        checkName = game.i18n.localize(`OSRIC.abilityTypes.${skillItem.data.data.features.ability}`);
+    if (dd.item.data.data.features.ability !== 'none') {
+        nTarget = dd.source.data.data.abilities[dd.item.data.data.features.ability].target;
+        checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.data.data.features.ability}`);
     } else {
         // this is a skill check, general type
-        checkName = skillItem.name;
-        target = skillItem.data.data.features.target;
+        checkName = dd.item.name;
+        target = dd.item.data.data.features.target;
     }
-    target = await utilitiesManager.evaluateFormulaValue(target, actor.getRollData());
-    target = parseInt(target);
+    nTarget = await utilitiesManager.evaluateFormulaValue(nTarget, dd.source.getRollData());
+    nTarget = parseInt(nTarget);
 
     /// apply modifiers, set label, run roll
     let mod = 0;
@@ -934,27 +985,30 @@ export async function rollSkillCheck(actor, skillItem) {
         // console.log("dice.js rollSkillCheck", { modType });
         // console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);
 
-        mod += parseInt(skillItem.data.data.features.modifiers[modType]);
+        mod += parseInt(dd.item.data.data.features.modifiers[modType]);
     });
     // not sure what use the formula will be in future but here it is.
 
     let modRollResult = 0;
-    if (skillItem.data.data.features.modifiers.formula) {
-        const roll = await new Roll(String(skillItem.data.data.features.modifiers.formula), actor.getRollData()).roll({ async: true });
+    if (dd.item.data.data.features.modifiers.formula) {
+        const roll = await new Roll(String(dd.item.data.data.features.modifiers.formula), dd.source.getRollData()).roll({ async: true });
         modRollResult = roll.total;
+        dd.options.roll = roll;
     }
-    const modForumula = skillItem.data.data.features.modifiers.formula ? modRollResult : 0;
+    const modForumula = dd.item.data.data.features.modifiers.formula ? modRollResult : 0;
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
-    if (ascending) {
-        target -= mod;
+    if (dd.options.rollAscending) {
+        nTarget -= mod;
     } else {
-        target += mod;
+        nTarget += mod;
     }
-    // console.log("dice.js", "rollSkillCheck", { target, mod, ascending, modForumula, targetType });
-    if (modForumula) formula = `${formula}+${modForumula}`;
+    // console.log("dice.js", "rollSkillCheck", { target, mod, dd.options.rollAscending, modForumula, targetType });
+    if (modForumula) dd.options.formula = `${dd.options.formula}+${modForumula}`;
 
-    const label = `Checking ${checkName}, target at or ${targetType} ${target}`;
-    return osricRoll(actor, actor.getRollData(), label, formula, target, ascending);
+    dd.options.targetNumber = nTarget;
+    dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+
+    return osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
 }
 
 /**

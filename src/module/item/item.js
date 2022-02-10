@@ -200,8 +200,41 @@ export class OSRICItem extends Item {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    const dd = new OSRICDicer({ event: event, sourceActor: sourceActor, targetToken: targetToken, sourceItem: item, sourceAction: sourceAction, },
-      { isCastSpell: bCastSpell, acLocation: acLocation, dmgAdjustment: dmgAdjustment });
+    const dd = OSRICDicer.create(
+      {
+        event: event,
+        sourceActor: sourceActor,
+        targetToken: targetToken,
+        sourceItem: item,
+        sourceAction: sourceAction,
+      },
+      {
+        isCastSpell: bCastSpell,
+        acLocation: acLocation,
+        dmgAdjustment: dmgAdjustment,
+
+        slotIndex: slotIndex,
+        slotType: slotType,
+        slotLevel: slotLevel
+      });
+
+    // const dd = new OSRICDicer(
+    //   {
+    //     event: event,
+    //     sourceActor: sourceActor,
+    //     targetToken: targetToken,
+    //     sourceItem: item,
+    //     sourceAction: sourceAction,
+    //   },
+    //   {
+    //     isCastSpell: bCastSpell,
+    //     acLocation: acLocation,
+    //     dmgAdjustment: dmgAdjustment,
+
+    //     slotIndex: slotIndex,
+    //     slotType: slotType,
+    //     slotLevel: slotLevel
+    //   });
 
     debug.log("item.js OSRICDicer", { dd, performAction })
     switch (performAction) {
@@ -268,19 +301,20 @@ export class OSRICItem extends Item {
         break;
 
       case "cast-roll":
-        diceManager.rollCast(sourceActor, item, bCastSpell, slotIndex, slotType, slotLevel, sourceAction);
+        // diceManager.rollCast(sourceActor, item, bCastSpell, slotIndex, slotType, slotLevel, sourceAction);
+        diceManager.rollCast(dd);
         break;
 
       case "save-roll":
-        diceManager.rollCastSave(sourceActor, item, sourceAction);
+        diceManager.rollCastSave(dd);
         break;
 
       case "ability-roll":
-        diceManager.rollCastAbility(sourceActor, item, sourceAction);
+        diceManager.rollCastAbility(dd);
         break;
 
       case "skill-roll":
-        diceManager.rollSkillCheck(sourceActor, item);
+        diceManager.rollSkillCheck(dd);
         break;
 
       default:
@@ -296,7 +330,8 @@ export class OSRICItem extends Item {
    */
   runMacro(actor, type, macroData) {
     if (type === 'skill') {
-      diceManager.rollSkillCheck(actor, this);
+      //TODO migrate to OSRICDicer style
+      // diceManager.rollSkillCheck(actor, this);
     } else {
       // weapon
       let data = {

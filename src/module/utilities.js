@@ -617,13 +617,13 @@ export async function getFolder(folderName, type, sort = 'a', sortNumber = 0) {
  * @param {Actor} sourceActor 
  * @param {Token} targetToken 
  */
-export async function deleteSaveCache(sourceActor, targetToken) {
-    await utilitiesManager.runAsGM({
+export async function deleteSaveCache(targetToken) {
+    await runAsGM({
         operation: "unsetFlag",
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
-        sourceActorId: sourceActor.id,
+        // sourceActorId: sourceActor.id,
         flag: {
             tag: 'saveCache',
         }
