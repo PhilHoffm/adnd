@@ -482,7 +482,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
  * @param {*} damageFlavor 
  */
 export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '') {
-    // console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
+    console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
         damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
@@ -646,25 +646,18 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
 
 /**
  * 
- * get the results from a damage formulas
+ * Gets the damaged rolled
  * 
- * @param {*} sourceActor 
- * @param {*} targetToken 
- * @param {*} damageFormulas [{ formula: formula, rawformula: formula, type: damageType }]
- * @param {*} dmgAdjustment normal/shieldless/rear/etc
- * @returns {
-                rolled: rolled,
-                dmgDone: dmgDone,
-            }
+ * @param {*} dd 
  */
-export async function getRolledDamage(sourceActor, targetToken, damageFormulas, dmgAdjustment = 'normal') {
+export async function getRolledDamage(dd) {
 
     const _roll = async (localFormula) => {
         let roll;
-        let rollOptions = { maximize: dmgAdjustment === 'max', async: true };
+        let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         try {
-            roll = new Roll(localFormula, sourceActor.getRollData());
-            if (dmgAdjustment === 'double') roll.alter(1, 2);
+            roll = new Roll(localFormula, dd.source.getRollData());
+            if (dd.dmgAdj === 'double') roll.alter(1, 2);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
@@ -686,10 +679,12 @@ export async function getRolledDamage(sourceActor, targetToken, damageFormulas, 
     };
 
     let dmgDone = [];
-    if (dmgAdjustment !== 'normal') {
-        damageFlavor = damageFlavor ? `${damageFlavor} <b>${dmgAdjustment}</b>` : `<b>${dmgAdjustment}</b>`;
+    if (dd.dmgAdj !== 'normal') {
+        damageFlavor = damageFlavor ? `${damageFlavor} <b>${dd.dmgAdj}</b>` : `<b>${dd.dmgAdj}</b>`;
     }
-    for (let dmg of damageFormulas) {
+
+
+    for (let dmg of dd.dmgFormulas) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         const roll = await _roll(diceRoll);
@@ -701,10 +696,9 @@ export async function getRolledDamage(sourceActor, targetToken, damageFormulas, 
         rolled.totalValues += parseInt(roll.total);
 
         let rolledTotal = roll.total;
-        switch (dmgAdjustment) {
+        switch (dd.dmgAdj) {
             case 'half':
                 rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
-
                 break;
             // case 'double':
             //     rolledTotal = Math.round(rolledTotal * 2);
@@ -724,7 +718,9 @@ export async function getRolledDamage(sourceActor, targetToken, damageFormulas, 
         dmgDone: dmgDone,
     }
 
-    return returnData;
+    dd.data.dmgDone = dmgDone;
+    dd.data.rolled = rolled;
+    // return returnData;
 }
 
 export async function getDamageFormulas(sourceActor, targetToken, sourceItem, sourceAction) {
@@ -823,6 +819,7 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
 
     }
     else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
+        // debug.log("getDamageFormulas", { sourceAction })
         let formulaDamage = sourceAction.formula;
         let bonusFormula = [];
         if (sourceAction.type !== 'damage') {
@@ -873,6 +870,6 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
     }
 
     const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
-
+    // debug.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
     return returnData;
 }

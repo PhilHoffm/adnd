@@ -23,6 +23,11 @@ export class OSRICDicer {
             targetToken = null,
             sourceItem = null,
             sourceAction = null,
+
+            dmgFormulas = [],
+            rolled = [],
+            dmgDone = [],
+            roll = null,
         },
         {
             isDamage = true,
@@ -80,9 +85,10 @@ export class OSRICDicer {
 
             targets: game.user.targets || undefined,
 
-            dmgFormulas: [],
-            rolled: [],
-            roll: null,
+            dmgFormulas: dmgFormulas,
+            rolled: rolled,
+            dmgDone: dmgDone,
+            roll: roll,
         };
 
         return dd;
@@ -146,6 +152,9 @@ export class OSRICDicer {
         return this.data.targets;
     }
 
+    get dmgFormulas() {
+        return this.data.dmgFormulas;
+    }
     //other
     get hasTarget() {
         if (this.data.targetToken) {
@@ -439,20 +448,21 @@ export async function rollDamage(dd, targetToken = null) {
             if (dd.item && dd.isDamage) dd.options.flavor = bLargeDMG ? "[LARGE]" : "";
 
             if (dd.isDamage && dd.item && bLargeDMG) {
-                dd.data.damageFormulas = largeDamageFormulas;
-                adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, target, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+                dd.data.dmgFormulas = largeDamageFormulas;
+                await adjustHPRoll(dd, target);
             } else {
-                dd.data.damageFormulas = damageFormulas;
-                adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, target, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+                dd.data.dmgFormulas = damageFormulas;
+                await adjustHPRoll(dd, target);
             }
         }
     } else {
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(dd.source, null, dd.item, dd.action);
         dd.options.flavor = meleeDmg.damageFlavor;
-        dd.data.damageFormulas = meleeDmg.damageFormulas;
+        dd.data.dmgFormulas = meleeDmg.damageFormulas;
 
-        return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+        // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+        return await adjustHPRoll(dd);
     }
 
 }
@@ -491,7 +501,7 @@ export async function rollAttack(dd) {
 
     if (dd.targets.size > 0) {
         for (let target of dd.targets) {
-            dd.data.target = target;
+            dd.data.targetToken = target;
 
             let roll = await osricAttackRoll(dd, target);
 
@@ -767,37 +777,25 @@ async function osricAttackRoll(dd, targetToken) {
  * 
  * Roll formulas and adjust health
  * 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- * @param {*} sourceAction 
- * @param {*} damageFlavor 
- * @param {*} targetToken 
- * @param {*} damageFormulas 
- * @param {*} bDamage 
- * @param {*} dmgAdjustment 
  */
-async function adjustHPRoll(sourceActor, sourceItem = undefined, sourceAction = undefined, damageFlavor = "", targetToken = undefined, damageFormulas = {}, bDamage = true, dmgAdjustment = 'normal') {
+async function adjustHPRoll(dd, targetToken = null) {
 
-    const sourceName = sourceAction ? sourceAction.name : sourceItem.name;
+    const sourceName = dd.action ? dd.action.name : dd.item.name;
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
-    let dmgDone, rolled;
-    const damageData = await combatManager.getRolledDamage(sourceActor, targetToken, damageFormulas, dmgAdjustment = 'normal');
-    dmgDone = damageData.dmgDone;
-    rolled = damageData.rolled;
-
-    let aTargets = game.user.targets;
+    // this does all the rolls.
+    await combatManager.getRolledDamage(dd);
+    // let aTargets = game.user.targets;
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
-    if (targetToken) aTargets = new Set().add(targetToken);
-    if (!aTargets.size > 0) {
-
-        const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-        await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor, sourceName);
+    if (targetToken) dd.data.targets = new Set().add(targetToken);
+    if (!dd.targets.size > 0) {
+        const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone);
+        await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName);
     } else {
-        for (let targetToken of aTargets) {
-            const rdmg = await combatManager.applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone);
-            await combatManager.sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, rdmg.total, rdmg.types, damageFlavor), sourceName;
+        for (let target of dd.targets) {
+            const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone);
+            await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName);
         } // end for targetToken
     }
 }
