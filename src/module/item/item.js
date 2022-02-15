@@ -5,7 +5,7 @@ import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as action from "../apps/action.js";
 import * as debug from "../debug.js"
-import { OSRICDicer } from "../dice/dice.js";
+import { OSRICDicer } from "../dice/dicer.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
