@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
-                <div class="item item-list">
+                <div class="item item-list inventory">
                     <div class="actor-titles">
                         <div class="item flexrow">
                             <div class="item-image"></div>
@@ -26,14 +26,14 @@
                                     <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
                                 </div>
                                 {{#ifeq category 'item'}}
-                                    <div>
-                                        <div class="item-location" title="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
+                                    <div class="item-location">
+                                        <div title="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
                                     </div>
                                 {{/ifeq}}
                             </div>
                             <div class="short-field"><i class="fas fa-hashtag"></i></div>
                             <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
-                            {{!-- <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div> --}}
+                            <div class="item-controls" ></div>
                         </div>
                     </div>
                     {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
@@ -64,10 +64,10 @@
                             {{else}}
                                 <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                                 <div class="item-name-details flexrow">
-                                    <div class="item-name flexrow text-trunc"><h4>{{item.name}}</h4></div>
+                                    <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
                                     {{#ifeq category 'item'}}
-                                        <div>
-                                            <div class="item-location item-location-controls">
+                                        <div class="item-location">
+                                            <div class="item-location-controls">
                                                 <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
                                             </div>
                                         </div>

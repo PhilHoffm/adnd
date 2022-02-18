@@ -106,11 +106,15 @@
 .inventory {
 
   .item-location {
-    flex: 2;
-    margin: 0;
-    overflow: hidden;
-    font-size: 13px;
-    text-align: right;
+    flex-basis: 25px;
+    flex-grow: 0;
+    // text-align: center;
+    // font-size: 10px;
+    // flex-grow: 2;
+    // margin: 0;
+    // overflow: hidden;
+    // font-size: 13px;
+    // text-align: right;
     align-items: center;
   }    
 
