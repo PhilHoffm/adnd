@@ -3,7 +3,7 @@
   "title": "OSRIC Advanced Roleplaying System",
   "description": "OSRIC OGL Advanced Roleplaying system for FoundryVTT!",
   "version": "1.0.54",
-  "minimumCoreVersion": "0.8.9",
+  "minimumCoreVersion": "9", 
   "compatibleCoreVersion": "9",
   "manifestPlusVersion": "1.0.0",
   "templateVersion": 3,
