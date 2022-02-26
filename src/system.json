@@ -2,8 +2,8 @@
   "name": "osric",
   "title": "OSRIC Advanced Roleplaying System",
   "description": "OSRIC OGL Advanced Roleplaying system for FoundryVTT!",
-  "version": "1.0.54",
-  "minimumCoreVersion": "9", 
+  "version": "1.0.55",
+  "minimumCoreVersion": "9",
   "compatibleCoreVersion": "9",
   "manifestPlusVersion": "1.0.0",
   "templateVersion": 3,
@@ -18,7 +18,6 @@
   "esmodules": ["module/osric.js"],
   "styles": ["osric.css"],
   "scripts": [],
-  "packs": [],
   "languages": [
     {
       "lang": "en",
@@ -33,6 +32,96 @@
   "initiative": "1d10",
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v1.0.54.zip",
-  "license": "LICENSE.md"
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v1.0.55.zip",
+  "license": "LICENSE.md",
+  "packs": [
+    {
+      "name": "NPCs",
+      "label": "Creatures",
+      "system": "osric",
+      "path": "./packs/npc-compendium.db",
+      "entity": "Actor",
+      "type": "Actor"
+    },
+    {
+      "name": "Abilties",
+      "label": "Abilties",
+      "system": "osric",
+      "path": "./packs/ability-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Armor",
+      "label": "Armor",
+      "system": "osric",
+      "path": "./packs/armor-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Classes",
+      "label": "Class",
+      "system": "osric",
+      "path": "./packs/class-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Items",
+      "label": "Items",
+      "system": "osric",
+      "path": "./packs/item-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Proficiencies",
+      "label": "Proficiencies",
+      "system": "osric",
+      "path": "./packs/proficiency-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Racs",
+      "label": "Races",
+      "system": "osric",
+      "path": "./packs/race-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Skills",
+      "label": "Skills",
+      "system": "osric",
+      "path": "./packs/skill-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Spells",
+      "label": "Spells",
+      "system": "osric",
+      "path": "./packs/spell-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    },
+    {
+      "name": "Tables",
+      "label": "Tables",
+      "system": "osric",
+      "path": "./packs/table-compendium.db",
+      "entity": "RollTable",
+      "type": "RollTable"
+    },
+    {
+      "name": "Weapons",
+      "label": "Weapons",
+      "system": "osric",
+      "path": "./packs/weapon-compendium.db",
+      "entity": "Item",
+      "type": "Item"
+    }
+  ]
 }
