@@ -50,10 +50,8 @@ export const preloadHandlebarsTemplates = async function () {
 
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
-        "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs",
-        "systems/osric/templates/parts/chat/chatCard-dmgAdj-block.hbs",
-
-
+        "systems/osric/templates/parts/chat/chatCard-combatSelection-block.hbs",
+        "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs",
     ];
     return loadTemplates(templatePaths);
 };

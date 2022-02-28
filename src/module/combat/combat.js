@@ -679,11 +679,6 @@ export async function getRolledDamage(dd) {
     };
 
     let dmgDone = [];
-    if (dd.dmgAdj !== 'normal') {
-        damageFlavor = damageFlavor ? `${damageFlavor} <b>${dd.dmgAdj}</b>` : `<b>${dd.dmgAdj}</b>`;
-    }
-
-
     for (let dmg of dd.dmgFormulas) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
@@ -723,9 +718,15 @@ export async function getRolledDamage(dd) {
     // return returnData;
 }
 
-export async function getDamageFormulas(sourceActor, targetToken, sourceItem, sourceAction) {
+export async function getDamageFormulas(sourceActor, targetToken, sourceItem, sourceAction, damageStyle) {
 
-    let damageFlavor, damageFormulas, largeDamageFormulas;
+    let damageFormulas, largeDamageFormulas;
+
+    let damageFlavor = "";
+    if (damageStyle !== 'normal') {
+        damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
+    }
+
     if (sourceItem && sourceItem.type === 'weapon') {
         // add in magic bonus damage
         const weaponFormulaDamage = sourceItem.data.data.damage.normal;
@@ -856,7 +857,6 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
             rawformula: formulaCalcs,
             type: sourceAction.damagetype
         }];
-        damageFlavor = "";
 
         if (otherdmg.length) {
             otherdmg.forEach(partFormula => {

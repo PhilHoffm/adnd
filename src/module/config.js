@@ -114,11 +114,29 @@ OSRIC.skillGroupNames = [
     "none"
 ]
 
-OSRIC.acLocationTypes = [
-    "normal",
-    "rear",
-    "shieldless"
-]
+// OSRIC.attackLocations = [
+//     "normal",
+//     "rear",
+//     "shieldless"
+// ]
+OSRIC.attackLocations = {
+    "normal": "OSRIC.normal",
+    "rear": "OSRIC.rear",
+    "shieldless": "OSRIC.shieldless",
+};
+
+OSRIC.damageStyles = {
+    "normal": "OSRIC.damageAdjustments.normal",
+    "half": "OSRIC.damageAdjustments.half",
+    "max": "OSRIC.damageAdjustments.max",
+    "x2": "OSRIC.damageAdjustments.x2",
+    "x3": "OSRIC.damageAdjustments.x3",
+    "x4": "OSRIC.damageAdjustments.x4",
+    "x5": "OSRIC.damageAdjustments.x5",
+    "x6": "OSRIC.damageAdjustments.x6",
+    "double": "OSRIC.damageAdjustments.double",
+};
+
 OSRIC.inventoryTypeMaps = {
     "weapon": "weapons",
     "armor": "armors",

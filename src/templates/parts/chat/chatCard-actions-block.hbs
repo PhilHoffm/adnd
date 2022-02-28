@@ -6,9 +6,6 @@
 {{log "chatCard-actions-block.hbs message-->" message}}
 {{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}} --}}
 
-{{#if actionGroupData.data.hasMelee}}
-    {{> "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs"}}
-{{/if}}
 {{#each actions as |action index|}}
     
     {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
@@ -111,7 +108,6 @@
         {{/includes}}
     </div>
 {{/each}}
-{{#if actionGroupData.data.hasDamage}}
-    {{> "systems/osric/templates/parts/chat/chatCard-dmgAdj-block.hbs"}}
-{{/if}}
+
+{{> "systems/osric/templates/parts/chat/chatCard-combatSelection-block.hbs"}}
 

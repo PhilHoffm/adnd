@@ -118,7 +118,7 @@ export class OSRICItem extends Item {
 
   static _chatCardSelections(event) {
     // console.log("item.js _chatCardSelections", { event })
-    const value = document.querySelector('input[name="ac-location"]:checked').value;
+    const value = document.querySelector('select[name="ac-location"]').value;
     // console.log("item.js _chatCardSelections", { value })
   }
 
@@ -130,11 +130,14 @@ export class OSRICItem extends Item {
    * @param {*} event 
    */
   static async chatAction(event) {
-    // console.log("item.js chatAction - START");
+    console.log("item.js chatAction - START");
     event.preventDefault();
 
-    const acLocation = document.querySelector('input[name="ac-location"]:checked')?.value;
-    const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked')?.value;
+    // const acLocation = document.querySelector('input[name="ac-location"]:checked')?.value;
+    const acLocation = document.querySelector('select[name="ac-location"]')?.value;
+    console.log("item.js chatAction - acLocation", acLocation);
+    // const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked')?.value;
+    const dmgAdjustment = document.querySelector('select[name="damage-adjustment"]')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;

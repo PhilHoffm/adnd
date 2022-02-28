@@ -20,11 +20,6 @@
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
             data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
 
-            {{> "systems/osric/templates/parts/chat/chatCard-acLocation-block.hbs"}}
-
-            {{!-- <button data-action="attack-roll">
-                {{localize "OSRIC.chat.attack"}}
-            </button> --}}
             <button data-action="attack-roll">
                 <div class="flexrow" >
                     <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>
@@ -44,7 +39,7 @@
                 item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}}) --}}
             </button>
             
-            {{> "systems/osric/templates/parts/chat/chatCard-dmgAdj-block.hbs"}}
+            {{> "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs"}}
 
         </div>
 

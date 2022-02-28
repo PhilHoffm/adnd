@@ -33,7 +33,7 @@ export class OSRICDicer {
             isDamage = true,
             isCastSpell = false,
 
-            acLoation = 'normal',
+            acLocation = 'normal',
             dmgAdjustment = 'normal',
 
             flavor = '',
@@ -56,7 +56,7 @@ export class OSRICDicer {
             isDamage: isDamage,
             isCastSpell: isCastSpell,
 
-            acLoation: acLoation,
+            acLocation: acLocation,
             dmgAdjustment: dmgAdjustment,
 
             flavor: flavor,
@@ -111,7 +111,7 @@ export class OSRICDicer {
         return this.options.formula;
     }
     get ac() {
-        return this.options.acLoation;
+        return this.options.acLocation;
     }
     get dmgAdj() {
         return this.options.dmgAdjustment;
@@ -121,6 +121,9 @@ export class OSRICDicer {
     }
     get isCastSpell() {
         return this.options.isCastSpell;
+    }
+    get flavor() {
+        return this.options.flavor;
     }
 
 

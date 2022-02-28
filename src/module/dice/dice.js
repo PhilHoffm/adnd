@@ -271,12 +271,13 @@ export async function rollDamage(dd, targetToken = null) {
         for (let target of dd.targets) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
 
-            const meleeDmg = await combatManager.getDamageFormulas(dd.source, target, dd.item, dd.action);
+            const meleeDmg = await combatManager.getDamageFormulas(dd.source, target, dd.item, dd.action, dd.dmgAdj);
             dd.options.flavor = meleeDmg.damageFlavor;
             const damageFormulas = meleeDmg.damageFormulas;
             const largeDamageFormulas = meleeDmg.largeDamageFormulas;
+            debug.log("rollDamage:dd", duplicate(dd))
 
-            if (dd.item && dd.isDamage) dd.options.flavor = bLargeDMG ? "[LARGE]" : "";
+            if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
 
             if (dd.isDamage && dd.item && bLargeDMG) {
                 dd.data.dmgFormulas = largeDamageFormulas;
@@ -288,7 +289,7 @@ export async function rollDamage(dd, targetToken = null) {
         }
     } else {
         // Cast spell or no targets.
-        const meleeDmg = await combatManager.getDamageFormulas(dd.source, null, dd.item, dd.action);
+        const meleeDmg = await combatManager.getDamageFormulas(dd.source, null, dd.item, dd.action, dd.dmgAdj);
         dd.options.flavor = meleeDmg.damageFlavor;
         dd.data.dmgFormulas = meleeDmg.damageFormulas;
 
@@ -375,7 +376,6 @@ async function osricAttackRoll(dd, targetToken) {
         nTargetAC = targetToken.actor.data.data.armorClass[dd.ac];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
-
     let bonusFormula = [];
     let profHit = 0;
     if (dd.item) {
@@ -611,6 +611,7 @@ async function osricAttackRoll(dd, targetToken) {
  */
 async function adjustHPRoll(dd, targetToken = null) {
 
+    debug.log("adjustHPRoll:dd", duplicate(dd))
     const sourceName = dd.action ? dd.action.name : dd.item.name;
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
