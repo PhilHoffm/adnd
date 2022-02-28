@@ -700,7 +700,12 @@ export async function getRolledDamage(dd) {
                 rolledTotal *= multiplier;
             }
         }
-        //TODO check for mods.dmg.multiplier ?
+        // damage multipliers from mods.*'
+        //TODO add flavor for this
+        if (dd.source.data.data.mods.damage.multiplier) {
+            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier);
+            rolledTotal *= multiplier;
+        }
 
         dmgDone.push({
             dmg: rolledTotal,
