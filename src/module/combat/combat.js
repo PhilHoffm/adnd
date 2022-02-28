@@ -569,10 +569,10 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
  * Return targeted effects formula that are triggered with this action
  * 
  * Trigger on alignement
- * target.alignment.{alignment}.{attack|damage} value is formula
+ * target.alignment.{attack|damage}.{alignment} value is formula
  * 
  * Trigger on creature type
- * target.type.{creatureType}.{attack|damage} value is formula
+ * target.type.{attack|damage}.{creatureType} value is formula
  * 
  * @param {*} sourceActor Source actor
  * @param {*} targetActor Target actor
@@ -600,10 +600,10 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
                     const targetSplit = change.key.split('.');
                     if (targetSplit.length == 4) {
                         const sourceAlignment = targetActor.data.data.details.alignment;
-                        const targetAlignment = targetSplit[2];
+                        const targetAlignment = targetSplit[3];
                         // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
                         if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
-                            const field = targetSplit[3];
+                            const field = targetSplit[2];
                             const formula = change.value.trim();
                             const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
                             targeted.push({
@@ -621,10 +621,10 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
                     const targetSplit = change.key.split('.');
                     if (typeSplit.length == 4) {
                         const targetType = targetActor.data.data.details.type;
-                        const findTypes = targetSplit[2].trim().toLowerCase();
+                        const findTypes = targetSplit[3].trim().toLowerCase();
                         if (findTypes.includes(targetType)) {
                             if (targetType === findType.trim().toLowerCase()) {
-                                const field = targetSplit[3];
+                                const field = targetSplit[2];
                                 const formula = change.value.trim();
                                 const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
                                 targeted.push({
@@ -702,7 +702,7 @@ export async function getRolledDamage(dd) {
         }
         // damage multipliers from mods.*'
         //TODO add flavor for this
-        if (dd.source.data.data.mods.damage.multiplier) {
+        if (dd.source.data.data.mods?.damage?.multiplier) {
             const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier);
             rolledTotal *= multiplier;
         }
