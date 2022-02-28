@@ -30,7 +30,6 @@
         "noinventory": "No inventory found",
         "NewItem": "New {itemType}",
         "normal": "Normal",
-        "shieldless": "Shieldless",
         "rear": "Rear",
         "success": "Success",
         "succeded": "Succeded",
@@ -222,6 +221,10 @@
             "normal": "Normal",
             "shieldless": "Shieldless",
             "rear": "Rear"
+        },
+        "combatSelections" : {
+            "acLocation": "Attack location",
+            "damageStyle": "Damage style"
         },
         "actions": {
             "create": "Create new action",

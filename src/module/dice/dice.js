@@ -275,7 +275,6 @@ export async function rollDamage(dd, targetToken = null) {
             dd.options.flavor = meleeDmg.damageFlavor;
             const damageFormulas = meleeDmg.damageFormulas;
             const largeDamageFormulas = meleeDmg.largeDamageFormulas;
-            debug.log("rollDamage:dd", duplicate(dd))
 
             if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
 
@@ -610,8 +609,6 @@ async function osricAttackRoll(dd, targetToken) {
  * 
  */
 async function adjustHPRoll(dd, targetToken = null) {
-
-    debug.log("adjustHPRoll:dd", duplicate(dd))
     const sourceName = dd.action ? dd.action.name : dd.item.name;
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 

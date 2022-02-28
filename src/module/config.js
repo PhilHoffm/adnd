@@ -120,9 +120,9 @@ OSRIC.skillGroupNames = [
 //     "shieldless"
 // ]
 OSRIC.attackLocations = {
-    "normal": "OSRIC.normal",
-    "rear": "OSRIC.rear",
-    "shieldless": "OSRIC.shieldless",
+    "normal": "OSRIC.defensestyle.normal",
+    "rear": "OSRIC.defensestyle.rear",
+    "shieldless": "OSRIC.defensestyle.shieldless",
 };
 
 OSRIC.damageStyles = {

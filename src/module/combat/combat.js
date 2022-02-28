@@ -65,7 +65,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  */
 export async function _updateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
-    debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
+    // debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
@@ -657,7 +657,7 @@ export async function getRolledDamage(dd) {
         let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         try {
             roll = new Roll(localFormula, dd.source.getRollData());
-            if (dd.dmgAdj === 'double') roll.alter(1, 2);
+            if (dd.dmgAdj === 'double') roll.alter(2, 0);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
@@ -691,13 +691,14 @@ export async function getRolledDamage(dd) {
         rolled.totalValues += parseInt(roll.total);
 
         let rolledTotal = roll.total;
-        switch (dd.dmgAdj) {
-            case 'half':
-                rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
-                break;
-            // case 'double':
-            //     rolledTotal = Math.round(rolledTotal * 2);
-            //     break;
+        if (dd.dmgAdj === 'half') {
+            rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
+        } else if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
+            let match = dd.dmgAdj.match(/^x(\d+)/i);
+            if (match && match[1]) {
+                const multiplier = parseInt(match[1]);
+                rolledTotal *= multiplier;
+            }
         }
         //TODO check for mods.dmg.multiplier ?
 
@@ -778,7 +779,7 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
         if (targetToken) {
             const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetToken.actor, sourceItem);
             targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
-            debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
+            // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         const formulaTail = (profDamage ? `+${profDamage}` : '') +
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
