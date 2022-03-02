@@ -1031,7 +1031,7 @@ export class OSRICActorSheet extends ActorSheet {
       activeClassCount += processingDrop ? 1 : 0;
 
       if (advancement.level > 1 &&
-        deactiveClassCount > 0 && this.getMaxDeactiveLevel() > advancement.level) {
+        deactiveClassCount > 0 && this.actor.getMaxDeactiveLevel() > advancement.level) {
         // this is a dual class character that has not made it past previous class
         // so they do not get HD rolled
         advancement.hp = 0;
@@ -1321,49 +1321,5 @@ export class OSRICActorSheet extends ActorSheet {
     await this.actor.update({ "data.spellInfo": dataBundle });
   }
 
-  /**
-   * 
-   * @returns max level of and classes
-   */
-  getMaxLevel() {
-    let maxLevel = 1;
-    this.actor.data.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
-      if (advBundle.length > maxLevel) maxLevel = advBundle.length;
-    });
-
-    return maxLevel;
-  }
-
-  /**
-   * 
-   * @returns max level for active class
-   */
-  getMaxActiveLevel() {
-    let maxLevel = 1;
-    this.actor.data.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
-      if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
-    });
-
-    return maxLevel;
-  }
-
-  /**
-   * 
-   * @returns max level for deactive class
-   */
-  getMaxDeactiveLevel() {
-    let maxLevel = 1;
-    this.actor.data.data.classes.forEach((classEntry) => {
-      const classSource = this.actor.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
-      if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
-    });
-
-    return maxLevel;
-  }
 
 }

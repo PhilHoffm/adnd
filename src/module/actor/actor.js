@@ -72,6 +72,8 @@ export class OSRICActor extends Actor {
     if (isPC) {
       this._prepareCharacterItems(data);
 
+      this._prepareClassProficiencySlots(data);
+
       // this._prepareClassLevels(data);
     } else {
       this._prepareCharacterItems(data);
@@ -119,18 +121,62 @@ export class OSRICActor extends Actor {
       if (className) {
         // get advancement records for this class to find level
         const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
-        if (advancement && advancement.length) {
-          const level = advancement[advancement.length - 1].level;
-          if (level) {
-            data.rank.levels[className] =
-              level + parseInt(data.mods?.levels?.[className] ? data.mods.levels[className] : 0);
-          }
+        const level = this.getClassLevel(classEntry);
+        if (level) {
+          data.rank.levels[className] =
+            level + parseInt(data.mods?.levels?.[className] ? data.mods.levels[className] : 0);
         }
       }
     });
 
     // console.log("actor.js _prepareCasterLevels====== data 2", data)
   }
+
+  /**
+   * 
+   * Calculate avaliable weapon/non-weapon slots based on class/levels
+   * 
+   * @param {*} data 
+   */
+  _prepareClassProficiencySlots(data) {
+    let nonProfPenalty = -5;
+    let weaponProfs = 0;
+    let weaponEarn = 999;
+    let weaponStart = 0;
+    let skillProfs = 0;
+    let skillEarn = 999;
+    let skillStart = 0;
+
+    // find the best weapon/non-weapon prof slot count starting and earned per level
+    this.data.data.classes.forEach(classEntry => {
+      if (classEntry.data.data.proficiencies.weapon.earnLevel < weaponEarn) weaponEarn = classEntry.data.data.proficiencies.weapon.earnLevel;
+      if (classEntry.data.data.proficiencies.skill.earnLevel < skillEarn) skillEarn = classEntry.data.data.proficiencies.skill.earnLevel;
+
+      if (classEntry.data.data.proficiencies.weapon.starting > weaponStart) weaponStart = classEntry.data.data.proficiencies.weapon.starting;
+      if (classEntry.data.data.proficiencies.skill.starting > skillStart) skillStart = classEntry.data.data.proficiencies.skill.starting;
+
+      if (classEntry.data.data.proficiencies.penalty > nonProfPenalty) nonProfPenalty = classEntry.data.data.proficiencies.penalty;
+    });
+
+    weaponProfs += weaponStart;
+    skillProfs += skillStart;
+
+    // now apply best prof values at specific levels
+    const maxLevel = this.getMaxLevel();
+    for (let level = 1; level < maxLevel; level++) {
+      if (level % weaponEarn === 0) {
+        weaponProfs++;
+      }
+      if (level % skillEarn === 0) {
+        skillProfs++;
+      }
+    }
+
+    data.attributes.proficiencies.weapon.value = weaponProfs;
+    data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
+    data.attributes.proficiencies.skill.value = skillProfs;
+  }
+
 
   /**
    * 
@@ -788,21 +834,65 @@ export class OSRICActor extends Actor {
 
 
   /**
- * 
- * If this item is a class object return max level for it.
- * 
- * @returns 
- */
-  getLevel(classId) {
-    let maxLevel = 0;
-    let classItem = this.getEmbeddedDocument("Item", classId);
-    if (classItem && classItem.data.type === 'class') {
-      const advBundle = Object.values(classItem.data.data.advancement);
-      maxLevel = advBundle.length;
+   * 
+   * Return the level of this class record
+   * 
+   * @param {*} classEntry 
+   * @returns 
+   */
+  getClassLevel(classEntry) {
+    let level = 0;
+    const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
+    if (advancement && advancement.length) {
+      level = advancement[advancement.length - 1].level;
     }
+    return level;
+  }
+
+  /**
+   * Get max level of this actor
+   * 
+   * @returns maxLevel
+   */
+  getMaxLevel() {
+    let maxLevel = 1;
+    this.data.data.classes.forEach((classEntry) => {
+      const classSource = this.items.get(classEntry.id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
+    return maxLevel;
+  }
+  /**
+    * 
+    * @returns max level for active class
+    */
+  getMaxActiveLevel() {
+    let maxLevel = 1;
+    this.data.data.classes.forEach((classEntry) => {
+      const classSource = this.items.get(classEntry.id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
     return maxLevel;
   }
 
+  /**
+   * 
+   * @returns max level for deactive class
+   */
+  getMaxDeactiveLevel() {
+    let maxLevel = 1;
+    this.data.data.classes.forEach((classEntry) => {
+      const classSource = this.items.get(classEntry.id);
+      const advBundle = Object.values(classSource.data.data.advancement);
+      if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
+    });
+
+    return maxLevel;
+  }
 
 
   /**
@@ -958,7 +1048,6 @@ export class OSRICActor extends Actor {
 
     return item;
   }
-
 
 }
 

@@ -246,7 +246,8 @@
             "proficiencies":{
                "weapon":{
                   "value":0,
-                  "used":0
+                  "used":0,
+                  "penalty": 0
                },
                "skill":{
                   "value":0,

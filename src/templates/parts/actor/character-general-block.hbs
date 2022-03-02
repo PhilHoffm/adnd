@@ -43,6 +43,31 @@
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
             </div>
         </div>
+
+        <div class="actor-titles">
+            <div class="actor-header" style="text-align: center;">Proficiency Slots</div>
+        </div>    
+        <div class="actor-titles flexrow">
+            <label class="general-profs">Weapon</label>
+            <label class="general-label">Penalty</label>
+            <label class="general-label">Non-Weapon</label>
+        </div>
+        <div class="general-config flexrow">
+            <div>
+                <input class="resource" type="number" name="data.attributes.proficiencies.weapon.value"
+                    value="{{data.attributes.proficiencies.weapon.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.attributes.proficiencies.weapon.penalty"
+                    value="{{data.attributes.proficiencies.weapon.penalty}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.attributes.proficiencies.skill.value"
+                    value="{{data.attributes.proficiencies.skill.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+            </div>
+        </div>
+
+
     {{else}}
     {{!-- NPC stuff --}}
         <div class="actor-titles flexrow">

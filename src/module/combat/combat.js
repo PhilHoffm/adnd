@@ -592,9 +592,7 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
         if (!effect.data.disabled &&
             ((sourceItem && effect.data.origin === sourceItem.uuid) ||
                 effect.data.origin === sourceActor.uuid)) {
-
             for (const change of effect.data.changes) {
-
                 // find alignments
                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
                     const targetSplit = change.key.split('.');
