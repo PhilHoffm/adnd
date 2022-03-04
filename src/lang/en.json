@@ -38,6 +38,17 @@
         "title": "OSRIC, Advanced Roleplaying System",
         "target": "Target",
 
+        "actorsheet": {
+            "general": {
+                "proficiency": "Proficiency",
+                "profslots": "Proficiency Slots",
+                "weapon": "Weapon",
+                "weaponused": "Used",
+                "nonweapon": "Non-Weapon",
+                "nonweaponused": "Used",
+                "penalty": "Penalty"
+            }
+        },
         "ability":"Ability",
         "abilities":"Abilities",
         "abilityTypes" : {

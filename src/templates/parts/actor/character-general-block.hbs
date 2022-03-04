@@ -45,22 +45,30 @@
         </div>
 
         <div class="actor-titles">
-            <div class="actor-header" style="text-align: center;">Proficiency Slots</div>
+            <div class="actor-header" style="text-align: center;">{{localize "OSRIC.actorsheet.general.proficiency"}}</div>
         </div>    
         <div class="actor-titles flexrow">
-            <label class="general-profs">Weapon</label>
-            <label class="general-label">Penalty</label>
-            <label class="general-label">Non-Weapon</label>
+            <label class="general-label">{{localize "OSRIC.actorsheet.general.penalty"}}</label>
+            <label class="general-profs">{{localize "OSRIC.actorsheet.general.weapon"}}</label>
+            <label class="general-profs">{{localize "OSRIC.actorsheet.general.weaponused"}}</label>
+            <label class="general-label">{{localize "OSRIC.actorsheet.general.nonweapon"}}</label>
+            <label class="general-label">{{localize "OSRIC.actorsheet.general.nonweaponused"}}</label>
         </div>
         <div class="general-config flexrow">
-            <div>
-                <label>{{data.attributes.proficiencies.weapon.value}}</label>
-            </div>
             <div>
                 <label>{{data.attributes.proficiencies.weapon.penalty}}</label>
             </div>
             <div>
+                <label>{{data.attributes.proficiencies.weapon.value}}</label>
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.attributes.proficiencies.weapon.used" value="{{data.attributes.proficiencies.weapon.used}}" data-dtype="Number" />
+            </div>
+            <div>
                 <label>{{data.attributes.proficiencies.skill.value}}</label>
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.attributes.proficiencies.skill.used" value="{{data.attributes.proficiencies.skill.used}}" data-dtype="Number" />
             </div>
         </div>
 
