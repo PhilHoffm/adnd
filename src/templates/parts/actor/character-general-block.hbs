@@ -10,6 +10,7 @@
         <div class="actor-header" style="text-align: center;">General</div>
     </div>    
     {{#if isPC}}
+    <ol>
     {{!-- PC stuff --}}
         <div class="actor-titles flexrow">
             <label class="general-xp">EXP</label>
@@ -43,7 +44,8 @@
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
             </div>
         </div>
-
+    </ol>
+    <ol>
         <div class="actor-titles">
             <div class="actor-header" style="text-align: center;">{{localize "OSRIC.actorsheet.general.proficiency"}}</div>
         </div>    
@@ -71,10 +73,12 @@
                 <input class="resource" type="number" name="data.attributes.proficiencies.skill.used" value="{{data.attributes.proficiencies.skill.used}}" data-dtype="Number" />
             </div>
         </div>
+    </ol>
 
 
     {{else}}
     {{!-- NPC stuff --}}
+    <ol>
         <div class="actor-titles flexrow">
             <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
             <label class="general-label">Magic Potency To Hit</label>
@@ -109,99 +113,103 @@
                 </div>
             </li>
         {{/each}}
+    </ol>
     {{/if}}
 
-    <div>
-        {{!-- {{log "ACTOR----------->" actor}}
-        {{log "data.saves----------->" data.saves}} --}}
-        <div class="actor-titles">
-            <div class="actor-header" style="text-align: center;">Saves</div>
-        </div>
+    <ol>
+        <div>
+            {{!-- {{log "ACTOR----------->" actor}}
+            {{log "data.saves----------->" data.saves}} --}}
+            <div class="actor-titles">
+                <div class="actor-header" style="text-align: center;">Saves</div>
+            </div>
 
-    <div class="actor-titles details-header">
-        <div class="flexrow">
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.death"}}" >{{localize "OSRIC.saveTypes.death"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.rod"}}" >{{localize "OSRIC.saveTypes.rod"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.staff"}}" >{{localize "OSRIC.saveTypes.staff"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.wand"}}" >{{localize "OSRIC.saveTypes.wand"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.petrification"}}" >{{localize "OSRIC.saveTypes.petrification"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.polymorph"}}" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.breath"}}" >{{localize "OSRIC.saveTypes.breath"}}</div>
-            <div class="resource-save" title="{{localize "OSRIC.saveTypes.spell"}}" >{{localize "OSRIC.saveTypes.spell"}}</div>
-        </div>
-    </div>
-        <div class="class-header flexrow">
-            <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
-            <input name="data.saves.poison.value" type="number" value="{{data.saves.poison.value}}" data-dtype="Number" />
-            <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
-            <input name="data.saves.rod.value" type="number" value="{{data.saves.rod.value}}" data-dtype="Number" />
-            <input name="data.saves.staff.value" type="number" value="{{data.saves.staff.value}}" data-dtype="Number" />
-            <input name="data.saves.wand.value" type="number" value="{{data.saves.wand.value}}" data-dtype="Number" />
-            <input name="data.saves.petrification.value" type="number" value="{{data.saves.petrification.value}}" data-dtype="Number" />
-            <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
-            <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
-            <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
-        </div>
-    </div>
-
-    <div class="class-ranks-header">
-        <div class="actor-titles">
-            <div class="actor-header" style="text-align: center;">Arcane Spell Slots Per-Level</div>
+        <div class="actor-titles details-header">
             <div class="flexrow">
-                <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
-                <div class="class-null"></div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.death"}}" >{{localize "OSRIC.saveTypes.death"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.rod"}}" >{{localize "OSRIC.saveTypes.rod"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.staff"}}" >{{localize "OSRIC.saveTypes.staff"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.wand"}}" >{{localize "OSRIC.saveTypes.wand"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.petrification"}}" >{{localize "OSRIC.saveTypes.petrification"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.polymorph"}}" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.breath"}}" >{{localize "OSRIC.saveTypes.breath"}}</div>
+                <div class="resource-save" title="{{localize "OSRIC.saveTypes.spell"}}" >{{localize "OSRIC.saveTypes.spell"}}</div>
+            </div>
+        </div>
+            <div class="class-header flexrow">
+                <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
+                <input name="data.saves.poison.value" type="number" value="{{data.saves.poison.value}}" data-dtype="Number" />
+                <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
+                <input name="data.saves.rod.value" type="number" value="{{data.saves.rod.value}}" data-dtype="Number" />
+                <input name="data.saves.staff.value" type="number" value="{{data.saves.staff.value}}" data-dtype="Number" />
+                <input name="data.saves.wand.value" type="number" value="{{data.saves.wand.value}}" data-dtype="Number" />
+                <input name="data.saves.petrification.value" type="number" value="{{data.saves.petrification.value}}" data-dtype="Number" />
+                <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
+                <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
+                <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
+            </div>
+        </div>
+    </ol>
+    <ol>
+        <div class="class-ranks-header">
+            <div class="actor-titles">
+                <div class="actor-header" style="text-align: center;">Arcane Spell Slots Per-Level</div>
+                <div class="flexrow">
+                    <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
+                    <div class="class-null"></div>
+                    {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
+                        <div class="flex-text-center class-spell-levelX">{{index}}</div>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+        <div class="class-rank-header">
+            <div class="actor-titles flexrow">
+                <div class="class-spell-level-arcane">
+                    <input name="data.spellInfo.level.arcane.value" type="text"
+                        value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
+                </div>
+                <div></div>
                 {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                    <div class="flex-text-center class-spell-levelX">{{index}}</div>
+                    <div class="class-spell-levelX">
+                        <input class="spell_slots" name="data.spellInfo.slots.arcane.value.{{index}}" type="text" value="{{lvl}}"
+                            data-dtype="Number" />
+                    </div>
                 {{/each}}
             </div>
         </div>
-    </div>
-    <div class="class-rank-header">
-        <div class="actor-titles flexrow">
-            <div class="class-spell-level-arcane">
-                <input name="data.spellInfo.level.arcane.value" type="text"
-                    value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
-            </div>
-            <div></div>
-            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                <div class="class-spell-levelX">
-                    <input class="spell_slots" name="data.spellInfo.slots.arcane.value.{{index}}" type="text" value="{{lvl}}"
-                        data-dtype="Number" />
-                </div>
-            {{/each}}
-        </div>
-    </div>
 
-    <div class="actor-titles">
-        <div class="actor-header" style="text-align: center;">Divine Spell Slots Per-Level</div>
-        <div class="flexrow">
-            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
-            <div class="class-null"></div>
-            {{#each data.spellInfo.slots.divine.value as |lvl index| }}
-                <div class="flex-text-center class-spell-levelX">{{index}}</div>
-            {{/each}}
-            <div class="class-spell-levelX-empty"></div>
-            <div class="class-spell-levelX-empty"></div>
-        </div>
-    </div>
-    <div class="class-rank-header">
-        <div class="class-rank-header flexrow">
-            <div class="class-spell-divinelevel">
-                <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
+        <div class="actor-titles">
+            <div class="actor-header" style="text-align: center;">Divine Spell Slots Per-Level</div>
+            <div class="flexrow">
+                <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
+                <div class="class-null"></div>
+                {{#each data.spellInfo.slots.divine.value as |lvl index| }}
+                    <div class="flex-text-center class-spell-levelX">{{index}}</div>
+                {{/each}}
+                <div class="class-spell-levelX-empty"></div>
+                <div class="class-spell-levelX-empty"></div>
             </div>
-            <div></div>
-            {{#each data.spellInfo.slots.divine.value as |lvl index| }}
-                <div class="class-spell-levelX">
-                    <input class="spell_slots" name="data.spellInfo.slots.divine.value.{{index}}" type="text" value="{{lvl}}"
-                        data-dtype="Number" />
-                </div>
-            {{/each}}
-            <div class="class-spell-levelX-empty"></div>
-            <div class="class-spell-levelX-empty"></div>
         </div>
-    </div>
+        <div class="class-rank-header">
+            <div class="class-rank-header flexrow">
+                <div class="class-spell-divinelevel">
+                    <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
+                </div>
+                <div></div>
+                {{#each data.spellInfo.slots.divine.value as |lvl index| }}
+                    <div class="class-spell-levelX">
+                        <input class="spell_slots" name="data.spellInfo.slots.divine.value.{{index}}" type="text" value="{{lvl}}"
+                            data-dtype="Number" />
+                    </div>
+                {{/each}}
+                <div class="class-spell-levelX-empty"></div>
+                <div class="class-spell-levelX-empty"></div>
+            </div>
+        </div>
+    </ol>        
 
 </div>
 </section>
