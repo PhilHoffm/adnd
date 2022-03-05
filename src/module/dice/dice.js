@@ -798,7 +798,7 @@ export async function rollSkillCheck(dd) {
     } else {
         // this is a skill check, general type
         checkName = dd.item.name;
-        target = dd.item.data.data.features.target;
+        nTarget = dd.item.data.data.features.target;
     }
     nTarget = await utilitiesManager.evaluateFormulaValue(nTarget, dd.source.getRollData());
     nTarget = parseInt(nTarget);

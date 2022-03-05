@@ -167,7 +167,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
     const formula = action.effect.duration.formula || '';
-    durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
+    if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
     const effectDuration = formula ? durationRollResult.total : 0
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
