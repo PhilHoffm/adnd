@@ -12,6 +12,7 @@ import * as chat from "./chat.js";
 import * as combatManager from "./combat/combat.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
+import * as debug from "./debug.js";
 
 export default function () {
     /**
@@ -236,4 +237,16 @@ export default function () {
 
     // dont use this but I tested it out.
     // Hooks.on("getChatLogEntryContext", chat.addChatMessageContextOptions);
+
+    /**
+     * Hook for when a token hud is rendered
+     */
+    Hooks.on('renderTokenHUD', async (hud, html, token) => {
+        const actor = game.actors.get(token.actorId);
+        debug.log("hooks.js renderTokenHUD", { hud, html, token, actor })
+
+        // Example of how to manipulate the hud for additional options, in our case we want to popup a menu of actions
+        // https://github.com/javieros105/FVTT-TokenHUDWildcard/blob/master/main.js#L94
+
+    });
 }
