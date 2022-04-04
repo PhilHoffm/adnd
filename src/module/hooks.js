@@ -19,6 +19,8 @@ export default function () {
      * Hook to set default values for new actors
      */
 
+    debug.log("hooks.js DEFAULT()");
+
     // //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
     // Hooks.on("preCreateActor", (document, createData, options, userId) => {
     //   console.log("hooks.js preCreateActor createData", { document, createData, options, userId });
@@ -59,7 +61,7 @@ export default function () {
      * 
      */
     Hooks.on("createItem", async (item, options, userId) => {
-        // console.log("hooks.js createItem", { item, options, userId });
+        // debug.log("hooks.js createItem", { item, options, userId });
 
         item.postCreateItem();
     });

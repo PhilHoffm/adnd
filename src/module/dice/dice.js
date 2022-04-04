@@ -783,8 +783,9 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @param {*} skillItem  The skill item object
  * @returns 
  */
-// export async function rollSkillCheck(actor, skillItem) {
 export async function rollSkillCheck(dd) {
+    // debug.log("dice.js rollSkillCheck ", [dd]);
+
     dd.options.rollAscending = (dd.item.data.data.features.type === 'ascending');
     const targetType = dd.options.rollAscending ? "above" : "below";
     dd.options.formula = dd.item.data.data.features.formula;
@@ -793,7 +794,7 @@ export async function rollSkillCheck(dd) {
 
     // this is an ability check type.
     if (dd.item.data.data.features.ability !== 'none') {
-        nTarget = dd.source.data.data.abilities[dd.item.data.data.features.ability].target;
+        nTarget = dd.source.data.data.abilities[dd.item.data.data.features.ability].value;
         checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.data.data.features.ability}`);
     } else {
         // this is a skill check, general type
