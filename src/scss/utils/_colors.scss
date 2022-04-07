@@ -3,10 +3,10 @@ $c-black: #000;
 $c-dark: rgba(0, 0, 0, 0.7);
 $c-mid: rgba(0, 0, 0, 0.1);
 
-.fa-minus {
+.fa-minus, .fa-asterisk, .fa-exclamation-triangle {
     color:red;
 }
-.fa-plus {
+.fa-plus, .fa-check-circle, .fa-scroll, .fa-thumbs-up {
     color:green;
 }
 

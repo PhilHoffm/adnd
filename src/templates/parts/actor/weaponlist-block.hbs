@@ -11,9 +11,10 @@
         <div class="actor-titles">
             <li class="item flexrow" style="font-weight: 400;">
                 <div class="item-name ">Name</div>
+                {{!-- <div class="item-proficient short-field">Prof</div>
                 <div class="item-damage">Damage</div>
                 <div class="item-type">Types</div>
-                <div class="item-weight short-field"><i class="fas fa-weight-hanging"></i></div>
+                <div class="item-weight short-field"><i class="fas fa-weight-hanging"></i></div> --}}
                 <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="weapon"><i class="fas fa-plus"></i></a></div>
             </li>
         </div>
@@ -25,6 +26,7 @@
                     <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                     <div class="item-name" >{{item.name}}</div>
                 </div>
+                <div class="item-proficient short-field">{{#if item.data.data.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency"></i>{{/if}}</i></div>
                 <div class="item-damage">
                     {{item.data.data.damage.normal~}}
                     {{~#if item.data.data.damage.large~}}
@@ -37,7 +39,7 @@
                         /{{dmg.type~}}
                     {{~/each~}}
                 </div>
-                <div class="item-weight short-field"> {{item.data.data.quantity}} x{{item.data.data.weight}}</div>
+                {{!-- <div class="item-weight short-field"> {{item.data.data.quantity}} x{{item.data.data.weight}}</div> --}}
                 <div class="item-controls ">
                     <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
                     <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>

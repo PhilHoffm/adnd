@@ -77,6 +77,8 @@ export class OSRICActorSheet extends ActorSheet {
     // prep dynamic data for class details
     this._prepareClassData(data);
 
+    this._prepareWeaponProficiencyIndicator(data);
+
     debug.log("actor-sheet.js getData", this)
     return data;
   }
@@ -297,6 +299,24 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[divine]-->", data.data.spellsByLevel['divine']);
   }
 
+  _prepareWeaponProficiencyIndicator(data) {
+
+    let profWeapons = {};
+    for (const profItem of data.data.proficiencies) {
+      for (const weapon of Object.values(profItem.data.data.appliedto)) {
+        profWeapons[weapon.id] = weapon.id;
+      }
+    } // end profs check
+    for (const weap of data.data.weapons) {
+      let prof = false;
+      if (profWeapons[weap.id]) {
+        weap.data.data.proficient = true;
+      }
+      weap.update({ 'data.proficient': prof });
+    }
+
+    debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
+  }
 
   // TODO implement this...
   /**
@@ -370,6 +390,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       // Add Inventory Item
       html.find('.item-create').click(this._onItemCreate.bind(this));
+      // click add for missing weapon prof in action tab
+      html.find('.click-prof-missing').click(this._onMissingProficiency.bind(this));
 
       // Update Inventory Item
       html.find('.item-edit').click(ev => {
@@ -674,6 +696,8 @@ export class OSRICActorSheet extends ActorSheet {
       }`;
     //const bNPC = (this.actor.data.type === 'npc');
 
+    // debug.log("actor-sheet.js _onItemCreate event", [header, type, data]);
+
     //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
     const itemData = {
@@ -685,6 +709,34 @@ export class OSRICActorSheet extends ActorSheet {
     delete itemData.data["type"];
     // console.log("actor-sheet.js _onItemCreate itemData", itemData);
     return this.actor.createEmbeddedDocuments("Item", [itemData]);
+  }
+
+  /**
+   * 
+   * one click add prof for weapon in actions tab w/o proficiency
+   * 
+   * @param {*} event 
+   */
+  async _onMissingProficiency(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const li = element.closest("li");
+    const itemId = li.dataset.id;
+    const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
+    if (itemSource) {
+      let itemData = {
+        name: itemSource.name,
+        type: 'proficiency',
+        data: {
+          appliedto: [{ id: itemSource.id }],
+          description: `Auto-created for ${itemSource.name}`,
+        }
+      };
+      const itemProf = await this.actor.createEmbeddedDocuments("Item", [itemData]);
+      debug.log("actor-sheet.js _onMissingProficiency itemProf", [itemProf]);
+      itemProf[0].sheet.render(true);
+
+    }
   }
 
 
