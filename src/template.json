@@ -382,6 +382,7 @@
             "itemDescription"
          ],
          "active":true,
+         "xp": 0,
          "advancement":[
             
          ],

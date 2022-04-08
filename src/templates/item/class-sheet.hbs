@@ -23,13 +23,14 @@
     {{!-- Main Tab --}}
     <div class="tab" data-group="primary" data-tab="main">
         {{#if item.isOwned}}
-        <ul class="class-active">
-            <li class="class-active">
-                <div class="class-active checkbox">Active<input type="checkbox" name="data.active"
-                            title="{{ localize "OSRIC.class.toggleactive" }}"
-                            {{ checked data.active }} /></div>
-            </li>
-        </ul>
+        <div class="flexrow flex-text-center">
+            <div style="flex-grow: 1;" class="class-active checkbox">Active</div>
+            <div class="class-earned-xp">XP Earned</div>
+        </div>
+        <div class="flexrow">
+            <input style="flex-grow: 1;"type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
+            <input name="data.xp" type="number" value="{{data.xp}}" {{#unless ../isGM}}readonly{{/unless}}/>
+        </div>
 
         <ul class="class-advancement-header item-titles">
             <li class="class-advancement-header">
