@@ -74,6 +74,15 @@
       background-color: $c-mid;
     }
   
+    .actor-image {
+      flex: 0 0 24px;
+      height: 24px;
+      background-size: 24px;
+      border: none;
+      margin-right: 5px;
+      flex-shrink: 1;
+    }
+
     .actor {
       height: 25px;
       line-height: 24px;
