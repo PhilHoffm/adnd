@@ -237,7 +237,8 @@
             "classList":[
                
             ],
-            "xp":0
+            "xp":0,
+            "applyxp": 0
          },
          "attributes":{
             "level":{

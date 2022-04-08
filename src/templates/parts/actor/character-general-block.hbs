@@ -11,9 +11,9 @@
     </div>    
     {{#if isPC}}
     <ol>
-    {{!-- PC stuff --}}
+        {{!-- PC stuff --}}
         <div class="actor-titles flexrow">
-            <label class="general-xp">EXP</label>
+            {{!-- <label class="general-xp">EXP</label> --}}
             <label class="general-label">{{ localize "OSRIC.armorclass" }}</label>
             <label class="general-label">{{ localize "OSRIC.hpbase" }}</label>
             <label class="general-label">{{ localize "OSRIC.hp" }}</label>
@@ -21,9 +21,9 @@
             <label class="general-label">{{ localize "OSRIC.thaco" }}</label>
         </div>
         <div class="general-config flexrow">
-            <div>
+            {{!-- <div>
                 <input type="number" name="data.details.xp" value={{data.details.xp}} {{#unless isGM}}readonly{{/unless}}/>
-            </div>
+            </div> --}}
             <div>
                 <input class="resource" type="number" name="data.attributes.ac.value"
                     value="{{data.attributes.ac.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
@@ -42,6 +42,23 @@
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+            </div>
+        </div>
+    </ol>
+    <div class="actor-titles">
+        <div class="actor-header" style="text-align: center;">Experience</div>
+    </div>    
+    <ol>
+        <div class="actor-titles flexrow">
+            <label class="general-xp">Total Earned</label>
+            <label class="general-xpearned">Remaining to Apply</label>
+        </div>
+        <div class="general-config flexrow">
+            <div>
+                <input type="number" name="data.details.xp" value={{data.details.xp}} {{#unless isGM}}readonly{{/unless}}/>
+            </div>
+            <div>
+                <input type="number" name="data.details.applyxp" value={{data.details.applyxp}} {{#unless isGM}}readonly{{/unless}}/>
             </div>
         </div>
     </ol>
