@@ -346,8 +346,8 @@ export class OSRICItem extends Item {
    * 
    */
   postCreateItem() {
+    let updates = {};
     if (this.isOwned) {
-      let updates = {};
       // set quantity to 1 if it's set to 0
       // console.log("item.js postCreateItem", this);
       if (!this.data.data.quantity) {
@@ -369,13 +369,13 @@ export class OSRICItem extends Item {
       if (['background', 'race'].includes(this.data.type)) {
         this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel());
       }
-
-      updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
-
       console.log(`${this.actor.name} added ${this.name} to inventory.`);
-      // console.log("item.js postCreateItem ", { updates });
-      this.update(updates);
     }
+
+    // set a defailt icon when first made
+    updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
+    // console.log("item.js postCreateItem ", { updates });
+    this.update(updates);
   }
 
 }
