@@ -370,6 +370,7 @@ export class OSRICItem extends Item {
         this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel());
       }
 
+      updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
 
       console.log(`${this.actor.name} added ${this.name} to inventory.`);
       // console.log("item.js postCreateItem ", { updates });

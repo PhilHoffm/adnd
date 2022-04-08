@@ -18,6 +18,22 @@ OSRIC.settings = {};
 
 OSRIC.icons = {
     "general": {
+        "items": {
+            "item": "icons/commodities/leather/leather-bolt-brown.webp",
+            "ability": "icons/skills/social/wave-halt-stop.webp",
+            "armor": "icons/equipment/chest/breastplate-banded-steel.webp",
+            "background": "icons/environment/settlement/house-farmland-small.webp",
+            "bundle": "icons/containers/chest/chest-worn-oak-tan.webp",
+            "container": "icons/containers/bags/case-simple-brown.webp",
+            "class": "icons/skills/trades/academics-merchant-scribe.webp",
+            "encounter": "icons/creatures/eyes/lizard-single-slit-green.webp",
+            "potion": "icons/consumables/potions/bottle-round-corked-pink.webp",
+            "proficiency": "icons/weapons/swords/sword-guard-bronze.webp",
+            "race": "icons/environment/people/group.webp",
+            "spell": "icons/sundries/scrolls/scroll-bound-sealed-red.webp",
+            "skill": "icons/tools/hand/hammer-and-nail.webp",
+            "weapon": "icons/weapons/hammers/hammer-war-rounding.webp",
+        },
         "combat": {
             "cast": "systems/osric/icons/general/RangedColor.png",
             "damage": "systems/osric/icons/general/DamageColor.png",

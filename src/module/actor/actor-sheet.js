@@ -727,14 +727,15 @@ export class OSRICActorSheet extends ActorSheet {
       let itemData = {
         name: itemSource.name,
         type: 'proficiency',
+        // img: CONFIG.OSRIC.icons.general.proficiency.weapon,
         data: {
           appliedto: [{ id: itemSource.id }],
           description: `Auto-created for ${itemSource.name}`,
         }
       };
-      const itemProf = await this.actor.createEmbeddedDocuments("Item", [itemData]);
-      debug.log("actor-sheet.js _onMissingProficiency itemProf", [itemProf]);
-      itemProf[0].sheet.render(true);
+      this.actor.createEmbeddedDocuments("Item", [itemData], { renderSheet: true });
+      // debug.log("actor-sheet.js _onMissingProficiency itemProf", [itemProf]);
+      // itemProf[0].sheet.render(true);
 
     }
   }
