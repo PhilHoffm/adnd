@@ -98,12 +98,13 @@ OSRIC.inventoryTypes = [
 ];
 
 OSRIC.academicTypes = [
-    "class",
-    "race",
-    "background",
     "proficiency",
     "ability",
     "skill",
+]
+OSRIC.detailsItemTypes = [
+    "race",
+    "background",
 ]
 OSRIC.nonInventoryTypes = [
     "spell",

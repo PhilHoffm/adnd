@@ -32,7 +32,8 @@ export const preloadHandlebarsTemplates = async function () {
         // general Actor
         "systems/osric/templates/parts/actor/actions-block-list.hbs",
         "systems/osric/templates/parts/actor/actions-block-inventory.hbs",
-        "systems/osric/templates/parts/actor/academics-block.hbs",
+        // "systems/osric/templates/parts/actor/academics-block.hbs",
+        "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs",
         // Items sheets
         "systems/osric/templates/parts/item/item-header.hbs",
         "systems/osric/templates/parts/item/item-description-block.hbs",
