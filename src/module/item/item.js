@@ -110,17 +110,17 @@ export class OSRICItem extends Item {
     html.on('click', '.card-buttons button', this.chatAction.bind(this));
 
     // html.find('.ac-locations').change(this.chatCardSelections.bind(this));
-    html.on('change', '.ac-locations', this._chatCardSelections.bind(this));
+    // html.on('change', '.ac-locations', this._chatCardSelections.bind(this));
 
     //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
 
   }
 
-  static _chatCardSelections(event) {
-    // console.log("item.js _chatCardSelections", { event })
-    const value = document.querySelector('select[name="ac-location"]').value;
-    // console.log("item.js _chatCardSelections", { value })
-  }
+  // static _chatCardSelections(event) {
+  // console.log("item.js _chatCardSelections", { event })
+  // const value = document.querySelector('select[name="ac-location"]').value;
+  // console.log("item.js _chatCardSelections", { value })
+  // }
 
   /**
    * 
@@ -130,20 +130,19 @@ export class OSRICItem extends Item {
    * @param {*} event 
    */
   static async chatAction(event) {
-    console.log("item.js chatAction - START");
+    console.log("item.js chatAction - START", [event]);
     event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
 
     // const acLocation = document.querySelector('input[name="ac-location"]:checked')?.value;
-    const acLocation = document.querySelector('select[name="ac-location"]')?.value;
-    console.log("item.js chatAction - acLocation", acLocation);
-    // const dmgAdjustment = document.querySelector('input[name="damage-adjustment"]:checked')?.value;
-    const dmgAdjustment = document.querySelector('select[name="damage-adjustment"]')?.value;
+    const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
+    // console.log("item.js chatAction - acLocation", acLocation);
+    const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
-    const element = event.currentTarget;
-    const dataset = element.dataset;
     // what command are we doing?
     const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
