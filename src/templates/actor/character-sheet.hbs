@@ -24,18 +24,24 @@
 
     {{!-- details Tab --}}
     <div class="tab" data-group="primary" data-tab="details">
-      {{> "systems/osric/templates/parts/actor/character-notes.hbs"}}
+      {{> "systems/osric/templates/parts/actor/character-details.hbs"}}
+
+      <div class="race-background-block">
+        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+      </div>      
+
+      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+
+      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+
       <div class="grouping-border">
          <div class="actor-titles effectList-header">
           <div class="actor-header" style="text-align:center;">Effects</div>
         </div>
         {{> "systems/osric/templates/parts/active-effects.hbs"}}
       </div>
-      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-      <div class="race-background-block">
-        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
-      </div>      
-      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+
+
      
     </div>
 
@@ -47,7 +53,7 @@
 
     {{!-- Academics Tab --}}
     <div class="tab" data-group="primary" data-tab="academics">
-      <div class="gear-block">
+      <div class="academics-block">
         {{!-- {{> "systems/osric/templates/parts/actor/academics-block.hbs"}} --}}
         {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
       </div>

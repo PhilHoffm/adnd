@@ -63,6 +63,17 @@
 
 .character, .npc {
 
+  .race-background-block {
+    .itemsbytype-align-title {
+      text-align: center;
+    }
+  }
+  .academics-block {
+    .itemsbytype-align-title {
+      text-align: left;
+    }
+  }
+
   .actor-titles {
     list-style: none;
     margin: 0px;
