@@ -270,21 +270,35 @@ export default function () {
             actor.sheet._actionChatRoll.bind(actor.sheet)(event);
         });
 
-        // add weapon section
-        if (actor.data.data.weapons.length) {
-            const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
-                {
-                    actor: actor,
-                    data: actor.data.data,
-                })
-            html.find('div.right').append(weaponsDisplay);
-            html.find('.chatCard-roll').click((event) => {
-                actor.sheet._itemChatRoll.bind(actor.sheet)(event);
-            });
-        }
+        // add weapon & skill section
+        const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
+            {
+                actor: actor,
+                data: actor.data.data,
+            })
+        const skillsDisplay = await renderTemplate('systems/osric/templates/parts/actor/skills-block-mini.hbs',
+            {
+                actor: actor,
+                data: actor.data.data,
+            })
+        html.find('div.right').append(weaponsDisplay);
+        html.find('div.left').append(skillsDisplay);
+
+        html.find('.chatCard-roll').click((event) => {
+            actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        });
 
         // add spell memorization section
-        // add skill section
+        const spellsDisplay = await renderTemplate('systems/osric/templates/parts/actor/memorization-block-mini.hbs',
+            {
+                actor: actor,
+                data: actor.data.data,
+            })
+        html.find('div.left').prepend(spellsDisplay);
+        html.find('.spellCard-roll').click((event) => {
+            actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        });
+
 
 
     });

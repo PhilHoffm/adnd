@@ -1,0 +1,31 @@
+{{#if actor.hasSpellSlots}}
+<div class="grouping-border">
+    <div class="spells-list">
+        {{#each data.memorizations as |slotData spellType|}}
+            <div class="actor-titles">
+                <div class="item-header memorization-titles" style="background-color:white; text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
+            </div>
+            <div class="hud-actions">
+            {{#each slotData.spellslots.value as |slotCount level| }}
+                {{#if slotCount}}
+                    {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
+                        {{#if memslot.cast}}
+                        {{else}}
+                            {{#if memslot.id}}
+                                <li class="item spell-memorization-slots memorization-slot flexrow"
+                                    data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
+                                    data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
+                                        <div class="action-name item-name rollable spellCard-roll" data-id="{{memslot.id}}">
+                                            <div class="item-name" >{{memslot.name}}</div>
+                                        </div>
+                                </li>
+                            {{/if}}
+                        {{/if}}
+                    {{/each}}
+                {{/if}}
+            {{/each}}
+            </div>
+        {{/each}}
+    </div>    
+</div>
+{{/if}}
