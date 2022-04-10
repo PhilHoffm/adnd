@@ -32,6 +32,8 @@ export const preloadHandlebarsTemplates = async function () {
         // general Actor
         "systems/osric/templates/parts/actor/actions-block-list.hbs",
         "systems/osric/templates/parts/actor/actions-block-inventory.hbs",
+        // hud actions
+        "systems/osric/templates/parts/actor/actions-block-list-mini.hbs",
         // "systems/osric/templates/parts/actor/academics-block.hbs",
         "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs",
         // Items sheets
@@ -48,6 +50,8 @@ export const preloadHandlebarsTemplates = async function () {
         // Effects
         "systems/osric/templates/parts/active-effects.hbs",
         "systems/osric/templates/parts/actions-block.hbs",
+        //mini
+        "systems/osric/templates/parts/actions-block-mini.hbs",
 
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",

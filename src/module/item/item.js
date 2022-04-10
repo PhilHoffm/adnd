@@ -108,19 +108,7 @@ export class OSRICItem extends Item {
  */
   static chatListeners(html) {
     html.on('click', '.card-buttons button', this.chatAction.bind(this));
-
-    // html.find('.ac-locations').change(this.chatCardSelections.bind(this));
-    // html.on('change', '.ac-locations', this._chatCardSelections.bind(this));
-
-    //html.on('click', '.card-buttons button', diceManager.rollAttack.bind(this));
-
   }
-
-  // static _chatCardSelections(event) {
-  // console.log("item.js _chatCardSelections", { event })
-  // const value = document.querySelector('select[name="ac-location"]').value;
-  // console.log("item.js _chatCardSelections", { value })
-  // }
 
   /**
    * 
@@ -135,7 +123,6 @@ export class OSRICItem extends Item {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    // const acLocation = document.querySelector('input[name="ac-location"]:checked')?.value;
     const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
     // console.log("item.js chatAction - acLocation", acLocation);
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;

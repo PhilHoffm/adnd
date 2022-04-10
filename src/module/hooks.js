@@ -247,8 +247,14 @@ export default function () {
         const actor = game.actors.get(token.actorId);
         debug.log("hooks.js renderTokenHUD", { hud, html, token, actor })
 
-        // Example of how to manipulate the hud for additional options, in our case we want to popup a menu of actions
-        // https://github.com/javieros105/FVTT-TokenHUDWildcard/blob/master/main.js#L94
+        // add a action based selection to TokenHUD when right clicked for quick access
+        const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs', { actor: actor, data: actor.data.data, actions: actor.data.data.actions, actionList: actor.data.data.actionList })
 
+        html.find('div.right').prepend(actionsDisplay);
+        html.find('.actionCard-roll').click((event) => {
+            actor.sheet._actionChatRoll.bind(actor.sheet)(event);
+        });
     });
+
+
 }

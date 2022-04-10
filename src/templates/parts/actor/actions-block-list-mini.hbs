@@ -1,0 +1,14 @@
+{{log "actions-block-list-mini.hbs actor" actor}}
+{{log "actions-block-list-mini.hbs data" data}}
+{{log "actions-block-list-mini.hbs actionList" actionList}}
+<div style="pointer-events: all;" class="mini-actions-list card-buttons">
+<div class="grouping-border">
+    <div class="action-block">
+        <div class="actions actions-mini item-titles">
+            {{> "systems/osric/templates/parts/actions-block-mini.hbs" actor=actor actions=data.actions actionList=data.actionList showActionHeader=true }}
+            {{> "systems/osric/templates/parts/actor/actions-block-inventory.hbs" minilist=true}}
+
+        </div>
+    </div>
+</div>
+</div>
