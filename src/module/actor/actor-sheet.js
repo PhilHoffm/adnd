@@ -373,6 +373,8 @@ export class OSRICActorSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
+    //TODO switch to a non-jquery for all the event listeners at some point
+    // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
     html.find(".item .item-name").click((event) => this._onItemSummary(event));
 
     // implement this for collapsable lists?
@@ -418,6 +420,8 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.actionCard-roll').click(this._actionChatRoll.bind(this));
 
       // Active Effect management
+      //TODO switch to a non-jquery for all the event listeners at some point
+      // html[0].querySelector(".effect-control").addEventListener("click", ev => onManageActiveEffect(ev, this.document));
       html.find(".effect-control").click(ev => onManageActiveEffect(ev, this.document));
 
       // memorization controls

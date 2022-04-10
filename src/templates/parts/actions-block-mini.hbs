@@ -1,19 +1,11 @@
-{{!-- {{log "actions-block-mini.hbs actor" actor}}
-{{log "actions-block-mini.hbs item" item}}
-{{log "actions-block-mini.hbs data" data}} 
-{{log "actions-block-mini.hbs actions" actions}} 
-{{log "actions-block-mini.hbs actionList" actionList}}
-{{log "actions-block-mini.hbs config" config}}  --}}
-<div class="action-sheet-block">
+
+<div class="hud-actions">
     {{#if actions.length}}
         {{#each actionList as |actionGroup actionGroupName|}}
-        <div class="actionGroup" >
-            <ul class="action-header">
-                <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
-                    <div class="action-groupname rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
-                </li>
-            </ul>
-        </div>
+            <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
+                <div class="action-name rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
+            </li>
         {{/each}}
     {{/if}}
 </div>
+

@@ -248,12 +248,45 @@ export default function () {
         debug.log("hooks.js renderTokenHUD", { hud, html, token, actor })
 
         // add a action based selection to TokenHUD when right clicked for quick access
-        const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs', { actor: actor, data: actor.data.data, actions: actor.data.data.actions, actionList: actor.data.data.actionList })
+        const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
+            {
+                actor: actor,
+                data: actor.data.data,
+                actions: actor.data.data.actions,
+                actionList: actor.data.data.actionList
+            })
 
         html.find('div.right').prepend(actionsDisplay);
+        // html.find('.actionCard-roll').click((event) => {
+        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
+        // });
+        // non-jQuery style? couldn't get to work right
+        // html[0].querySelector("div.right").prepend(actionsDisplay);
+        // html[0].querySelector(".actionCard-roll").addEventListener("click", event => {
+        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event)
+        // });
+        // now we watch for actions on the added displays
         html.find('.actionCard-roll').click((event) => {
             actor.sheet._actionChatRoll.bind(actor.sheet)(event);
         });
+
+        // add weapon section
+        if (actor.data.data.weapons.length) {
+            const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
+                {
+                    actor: actor,
+                    data: actor.data.data,
+                })
+            html.find('div.right').append(weaponsDisplay);
+            html.find('.chatCard-roll').click((event) => {
+                actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+            });
+        }
+
+        // add spell memorization section
+        // add skill section
+
+
     });
 
 

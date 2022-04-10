@@ -9,6 +9,27 @@
 //     text-align: left;    
 // }
 
+.hud-actions {
+  pointer-events: all;
+
+  .rollable  {
+    background-color: rgb(194, 192, 192);
+  }
+
+  .action-name {
+    border: 1px groove;
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+    &:hover,
+    &:focus {
+      background-color: whitesmoke;
+      cursor: pointer;
+    }
+  }
+
+}
+ 
 .action-sheet.action-name {
     flex: auto 1;
 }
