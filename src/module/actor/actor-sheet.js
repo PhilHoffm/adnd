@@ -70,9 +70,8 @@ export class OSRICActorSheet extends ActorSheet {
     this._prepareAbilityAndSaveLabels(data);
 
     // build object for dropdown list in mem-slot/actions
-    this._prepareSpellsByLevel(data);
-
-    this._prepareMemorizationSlotData(data);
+    // this._prepareSpellsByLevel(data);
+    // this._prepareMemorizationSlotData(data);
 
     // prep dynamic data for class details
     this._prepareClassData(data);
@@ -170,134 +169,134 @@ export class OSRICActorSheet extends ActorSheet {
     }).join("/");
   }
 
-  /**
-   * 
-   * We use this to add values that can easily be accessed from
-   * handlebars to generate specific output in the spell/memorization
-   * section
-   * 
-   * Currently we only care if the value is 1 (not enough) or 2 (to full)
-   * 
-   * @param {*} data 
-   */
-  _prepareMemorizationSlotData(data) {
-    // console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
+  // /**
+  //  * 
+  //  * We use this to add values that can easily be accessed from
+  //  * handlebars to generate specific output in the spell/memorization
+  //  * section
+  //  * 
+  //  * Currently we only care if the value is 1 (not enough) or 2 (to full)
+  //  * 
+  //  * @param {*} data 
+  //  */
+  // _prepareMemorizationSlotData(data) {
+  //   // console.log("actor-sheet.js _prepareMemorizationSlotData data", data)
 
-    //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
-    // data.spellInfo.slots.arcane.1 ADD #
-    data.data.memorizations = {};
-    let hasSpellSlots = false;
-    for (const spellType in data.data.spellInfo.slots) {
-      let bTypeHasSlots = false;
-      // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
-      Object.values(data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
-        if (slotCount > 0) {
-          hasSpellSlots = true;
-          bTypeHasSlots = true;
+  //   //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
+  //   // data.spellInfo.slots.arcane.1 ADD #
+  //   data.data.memorizations = {};
+  //   let hasSpellSlots = false;
+  //   for (const spellType in data.data.spellInfo.slots) {
+  //     let bTypeHasSlots = false;
+  //     // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
+  //     Object.values(data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
+  //       if (slotCount > 0) {
+  //         hasSpellSlots = true;
+  //         bTypeHasSlots = true;
 
-          if (spellType === 'divine') {
-            const wis = data.data.abilities.wis.value;
-            if (wis > 25) wis = 25;
-            if (wis < 1) wis = 1;
-            const wisBonusSlots = game.osric.config.wisdomBonusSlots[wis][index];
-            slotCount += wisBonusSlots;
-          }
-          //TODO add optional bonus for high int here?
-          //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
-        }
+  //         if (spellType === 'divine') {
+  //           const wis = data.data.abilities.wis.value;
+  //           if (wis > 25) wis = 25;
+  //           if (wis < 1) wis = 1;
+  //           const wisBonusSlots = game.osric.config.wisdomBonusSlots[wis][index];
+  //           slotCount += wisBonusSlots;
+  //         }
+  //         //TODO add optional bonus for high int here?
+  //         //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
+  //       }
 
-        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
-        // populate prepSlots that don't exist so we have blanks to fill in character sheet
+  //       // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
+  //       // populate prepSlots that don't exist so we have blanks to fill in character sheet
 
-        if (slotCount < 1 || !data.data.spellInfo.memorization[spellType][index]) {
-          data.data.spellInfo.memorization[spellType][index] = {};
-        }
+  //       if (slotCount < 1 || !data.data.spellInfo.memorization[spellType][index]) {
+  //         data.data.spellInfo.memorization[spellType][index] = {};
+  //       }
 
-        let prepSlots = Object.values(data.data.spellInfo.memorization[spellType][index]).length || 0;
-        if (prepSlots < slotCount) { // add blank slots that were added
-          for (let i = prepSlots; i < slotCount; i++) {
-            data.data.spellInfo.memorization[spellType][index][i] = {
-              name: null,
-              level: index,
-            }
-          }
-        } else if (prepSlots > slotCount) { // remove slots that no longer exist
-          for (let i = prepSlots; i > slotCount; i--) {
-            delete data.data.spellInfo.memorization[spellType][index][Object.keys(data.data.spellInfo.memorization[spellType][index])[Object.keys(data.data.spellInfo.memorization[spellType][index]).length - 1]]
-          }
-        }
+  //       let prepSlots = Object.values(data.data.spellInfo.memorization[spellType][index]).length || 0;
+  //       if (prepSlots < slotCount) { // add blank slots that were added
+  //         for (let i = prepSlots; i < slotCount; i++) {
+  //           data.data.spellInfo.memorization[spellType][index][i] = {
+  //             name: null,
+  //             level: index,
+  //           }
+  //         }
+  //       } else if (prepSlots > slotCount) { // remove slots that no longer exist
+  //         for (let i = prepSlots; i > slotCount; i--) {
+  //           delete data.data.spellInfo.memorization[spellType][index][Object.keys(data.data.spellInfo.memorization[spellType][index])[Object.keys(data.data.spellInfo.memorization[spellType][index]).length - 1]]
+  //         }
+  //       }
 
-      });
+  //     });
 
-      if (bTypeHasSlots) {
-        data.data.memorizations[spellType] = {
-          'memslots': data.data.spellInfo.memorization[spellType],
-          'spellslots': data.data.spellInfo.slots[spellType],
-          'spellsByLevel': data.data.spellsByLevel[spellType],
-        }
-      }
+  //     if (bTypeHasSlots) {
+  //       data.data.memorizations[spellType] = {
+  //         'memslots': data.data.spellInfo.memorization[spellType],
+  //         'spellslots': data.data.spellInfo.slots[spellType],
+  //         'spellsByLevel': data.data.spellsByLevel[spellType],
+  //       }
+  //     }
 
-    }
+  //   }
 
-    // data.actor.data.data.spellInfo.memorization;
+  //   // data.actor.data.data.spellInfo.memorization;
 
-    this.actor.hasSpellSlots = hasSpellSlots;
-  }
+  //   this.actor.hasSpellSlots = hasSpellSlots;
+  // }
 
-  /**
-   * create drop down object for spell memorization for spells in inventory
-   * 
-   * spellsByLevel[arcane|divine][level][spellId] = spellName
-   * 
-   * @param {*} data 
-   */
-  _prepareSpellsByLevel(data) {
-    // console.log("actor-sheet.js", { data }, this.actor)
-    data.data.spellsByLevel = {};
+  // /**
+  //  * create drop down object for spell memorization for spells in inventory
+  //  * 
+  //  * spellsByLevel[arcane|divine][level][spellId] = spellName
+  //  * 
+  //  * @param {*} data 
+  //  */
+  // _prepareSpellsByLevel(data) {
+  //   // console.log("actor-sheet.js", { data }, this.actor)
+  //   data.data.spellsByLevel = {};
 
-    for (const typeOfSpell of ['arcane', 'divine']) {
+  //   for (const typeOfSpell of ['arcane', 'divine']) {
 
-      data.data.spellsByLevel[typeOfSpell] = {};
-      // check inventory for arcane spells for everyone
-      if (typeOfSpell === 'arcane') {
-        this.actor.data.data.spells.forEach(spell => {
-          const spellType = spell.data.data.type.toLowerCase();
-          //TODO check if the spell is "known" ?
-          if (spellType) {
-            const spellLevel = spell.data.data.level;
-            const spellId = spell.id;
-            if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-              if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
-              data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-            }
-          }
-        });
-      } // end was arcane
+  //     data.data.spellsByLevel[typeOfSpell] = {};
+  //     // check inventory for arcane spells for everyone
+  //     if (typeOfSpell === 'arcane') {
+  //       this.actor.data.data.spells.forEach(spell => {
+  //         const spellType = spell.data.data.type.toLowerCase();
+  //         //TODO check if the spell is "known" ?
+  //         if (spellType) {
+  //           const spellLevel = spell.data.data.level;
+  //           const spellId = spell.id;
+  //           if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+  //             if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
+  //             data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+  //           }
+  //         }
+  //       });
+  //     } // end was arcane
 
-      // npcs get to see all spells (arcane and divine) on the system
-      if (this.actor.type === 'npc' || typeOfSpell === 'divine') {
-        // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
-        game.osric.library.spells[typeOfSpell].all.forEach(spell => {
-          const spellType = spell.spellType;
-          if (spellType) {
-            const spellLevel = spell.level;
-            const spellId = spell.id;
+  //     // npcs get to see all spells (arcane and divine) on the system
+  //     if (this.actor.type === 'npc' || typeOfSpell === 'divine') {
+  //       // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
+  //       game.osric.library.spells[typeOfSpell].all.forEach(spell => {
+  //         const spellType = spell.spellType;
+  //         if (spellType) {
+  //           const spellLevel = spell.level;
+  //           const spellId = spell.id;
 
-            // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
+  //           // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
 
-            if (data.data.spellInfo.slots[spellType].value[spellLevel]) {
-              if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
-              data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-            }
-          }
-        });
-      }
+  //           if (data.data.spellInfo.slots[spellType].value[spellLevel]) {
+  //             if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
+  //             data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+  //           }
+  //         }
+  //       });
+  //     }
 
-    } // end for
+  //   } // end for
 
-    // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[arcane]2-->", data.data.spellsByLevel['arcane']);
-    // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[divine]-->", data.data.spellsByLevel['divine']);
-  }
+  //   // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[arcane]2-->", data.data.spellsByLevel['arcane']);
+  //   // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[divine]-->", data.data.spellsByLevel['divine']);
+  // }
 
   _prepareWeaponProficiencyIndicator(data) {
 
