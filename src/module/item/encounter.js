@@ -3,7 +3,7 @@ import * as chatManager from "../chat.js";
 import * as utilitiesManager from "../utilities.js";
 import * as macrosManager from "../macros.js";
 import * as actionManager from "../apps/action.js";
-import * as initLibrary from "../library.js"
+
 
 /**
  * 

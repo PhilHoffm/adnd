@@ -416,19 +416,6 @@ export async function postNPCTokenCreate(token) {
     const _timeout1 = setTimeout(async () => await token.update({ "name": newName }), 300);
     // without this I sometimes will see (50%) errors with hud.*
     const _timeout2 = setTimeout(async () => await token.actor.update(updates), 300);
-    // try {
-    // await token.actor.update(updates);
-    // } catch (err) {
-    // console.log("Error in _postNPCTokenCreate: token.update:", err)
-    // }
-    // if (npcNumberedNames) {
-    //     try {
-    //         await token.update({ "name": newName });
-    //     } catch (err) {
-    //         console.log("Error in _postNPCTokenCreate: token.update:", err)
-    //     }
-    // }
-    // console.log("_postNPCTokenCreate:createToken:END 1");
 }
 
 /**

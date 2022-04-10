@@ -244,7 +244,8 @@ export default function () {
      * Hook for when a token hud is rendered
      */
     Hooks.on('renderTokenHUD', async (hud, html, token) => {
-        const actor = game.actors.get(token.actorId);
+        // const actor = game.actors.get(token.actorId);
+        const actor = hud.object.actor;
         debug.log("hooks.js renderTokenHUD", { hud, html, token, actor })
 
         // add a action based selection to TokenHUD when right clicked for quick access
@@ -288,11 +289,16 @@ export default function () {
             actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         });
 
+        // if (!actor.sheet.rendered) {
+        //     const sheet = actor.sheet.render(true);
+        //     sheet.close();
+        // }
         // add spell memorization section
         const spellsDisplay = await renderTemplate('systems/osric/templates/parts/actor/memorization-block-mini.hbs',
             {
                 actor: actor,
                 data: actor.data.data,
+                hasSpellSlots: actor.canCastSpells()
             })
         html.find('div.left').prepend(spellsDisplay);
         html.find('.spellCard-roll').click((event) => {
