@@ -1,22 +1,22 @@
-{{log "memorization-block-mini.hbs actor" actor}}
+{{!-- {{log "memorization-block-mini.hbs actor" actor}}
 {{log "memorization-block-mini.hbs data" data}}
-{{log "memorization-block-mini.hbs hasSpellSlots" hasSpellSlots}}
+{{log "memorization-block-mini.hbs hasSpellSlots" hasSpellSlots}} --}}
 
-{{#if hasSpellSlots}}
+{{#if actor.hasSpellSlots}}
 <div class="grouping-border">
     <div class="spells-list">
         {{#each data.memorizations as |slotData spellType|}}
-        {{log "memorization-block-mini.hbs slotData" slotData}}
-        {{log "memorization-block-mini.hbs spellType" spellType}}
+        {{!-- {{log "memorization-block-mini.hbs slotData" slotData}}
+        {{log "memorization-block-mini.hbs spellType" spellType}} --}}
             <div class="actor-titles">
                 <div class="item-header memorization-titles" style="background-color:white; text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
             </div>
             <div class="hud-actions">
             {{#each slotData.spellslots.value as |slotCount level| }}
                 {{#if slotCount}}
-                    {{log "memorization-block-mini.hbs slotCount" slotCount}}
+                    {{!-- {{log "memorization-block-mini.hbs slotCount" slotCount}} --}}
                     {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
-                    {{log "memorization-block-mini.hbs memslot" memslot}}
+                    {{!-- {{log "memorization-block-mini.hbs memslot" memslot}} --}}
                         {{#if memslot.cast}}
                         {{else}}
                             {{#if memslot.id}}

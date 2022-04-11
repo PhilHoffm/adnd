@@ -298,7 +298,6 @@ export default function () {
             {
                 actor: actor,
                 data: actor.data.data,
-                hasSpellSlots: actor.canCastSpells()
             })
         html.find('div.left').prepend(spellsDisplay);
         html.find('.spellCard-roll').click((event) => {
