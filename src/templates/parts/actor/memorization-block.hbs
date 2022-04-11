@@ -4,6 +4,8 @@
 {{log "actor/memorization-block.hbs actor" actor}}
 {{log "data/memorization-block.hbs data" data}}
 {{log "data/memorization-block.hbs config" config}} --}}
+{{log "data/memorization-block.hbs config" config}}
+{{log "data/memorization-block.hbs game.osric.library.spellListByLevel" game.osric.library.spellListByLevel}}
 {{#if actor.hasSpellSlots}}
 <div class="grouping-border">
 
@@ -55,10 +57,30 @@
                                     {{!-- DROP SPELL OR SELECT --}}
                                     <select class="memspell-select">
                                         {{#select newSpellID}}
+                                        {{!-- {{log "memorization-block.hbs ../../actor.type" ../../../actor.type}}
+                                        {{log "memorization-block.hbs ../../spellType" spellType}} --}}
                                             <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
-                                            {{#each (lookup slotData.spellsByLevel level) as |name id|}}
-                                                <option value="{{id}}">{{name}}</option>
-                                            {{/each}}
+
+
+                                            {{#ifeq ../../../actor.type 'npc'}}
+{{log "memorization-block.hbs spellType" spellType}}
+{{log "memorization-block.hbs level" level}}
+{{log "memorization-block.hbs (lookup)" (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) }}
+{{log "memorization-block.hbs (slotData lookup)" (lookup slotData.spellsByLevel level) }}
+                                                {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
+                                                    <option value="{{id}}">{{name}}</option>
+                                                {{/each}}
+                                            {{else}}
+                                                {{#ifeq spellType 'arcane'}}
+                                                    {{#each (lookup slotData.spellsByLevel level) as |name id|}}
+                                                        <option value="{{id}}">{{name}}</option>
+                                                    {{/each}}
+                                                {{else}}
+                                                    {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
+                                                        <option value="{{id}}">{{name}}</option>
+                                                    {{/each}}
+                                                {{/ifeq}}
+                                            {{/ifeq}}
                                         {{/select}}
                                     </select>
                                 </div>                            

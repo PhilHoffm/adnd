@@ -466,7 +466,7 @@ export function sortByLevel(a, b) {
 export async function getItem(itemId) {
     let item = getWorldItem(itemId);
     // console.log("utilitiesManager.js getItem 1", { itemId, item });
-    if (!item) item = await getPackItem(itemId);
+    // if (!item) item = await getPackItem(itemId);
     // console.log("utilitiesManager.js getItem 2", { itemId, item });
     return item;
 }
@@ -480,7 +480,7 @@ export async function getItem(itemId) {
  */
 export async function getItemByName(name) {
     let item = await getWorldItemByName(name);
-    if (!item) item = await getPackItemByName(name);
+    // if (!item) item = await getPackItemByName(name);
     return item;
 }
 

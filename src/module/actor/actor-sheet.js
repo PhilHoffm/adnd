@@ -53,6 +53,7 @@ export class OSRICActorSheet extends ActorSheet {
       editable: this.isEditable,
       config: CONFIG.OSRIC,
       const: CONST,
+      game: game,
 
       actor: this.object,
       effects: this.actor.effects,
@@ -70,8 +71,8 @@ export class OSRICActorSheet extends ActorSheet {
     this._prepareAbilityAndSaveLabels(data);
 
     // build object for dropdown list in mem-slot/actions
-    this._prepareSpellsByLevel(data);
-    this._prepareMemorizationSlotData(data);
+    // this._prepareSpellsByLevel(data);
+    // this._prepareMemorizationSlotData(data);
 
     // prep dynamic data for class details
     this._prepareClassData(data);
@@ -257,7 +258,6 @@ export class OSRICActorSheet extends ActorSheet {
     data.data.spellsByLevel = {};
 
     for (const typeOfSpell of ['arcane', 'divine']) {
-
       data.data.spellsByLevel[typeOfSpell] = {};
       // check inventory for arcane spells for everyone
       if (typeOfSpell === 'arcane') {
@@ -276,23 +276,24 @@ export class OSRICActorSheet extends ActorSheet {
       } // end was arcane
 
       // npcs get to see all spells (arcane and divine) on the system
-      if (this.actor.type === 'npc' || typeOfSpell === 'divine') {
-        // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
-        game.osric.library.spells[typeOfSpell].all.forEach(spell => {
-          const spellType = spell.spellType;
-          if (spellType) {
-            const spellLevel = spell.level;
-            const spellId = spell.id;
+      // if (this.actor.type === 'npc' || typeOfSpell === 'divine') {
+      //   // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
+      //   game.osric.library.spells[typeOfSpell].all.forEach(spell => {
+      //     const spellType = spell.spellType;
+      //     if (spellType) {
+      //       const spellLevel = spell.level;
+      //       const spellId = spell.id;
 
-            // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
+      //       // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
 
-            if (data.data.spellInfo.slots[spellType].value[spellLevel]) {
-              if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
-              data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-            }
-          }
-        });
-      }
+      //       if (data.data.spellInfo.slots[spellType].value[spellLevel]) {
+      //         if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
+      //         data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+      //       }
+      //     }
+      //   });
+      // }
+
 
     } // end for
 
@@ -549,7 +550,7 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = li.dataset;
     const actor = this.actor;
     const spellId = element.value;
-    // console.log("actor-sheet.js", "_onSelectedSpell", { event, element, dataset, spellId });
+    debug.log("actor-sheet.js _onSelectedSpell", { event, element, dataset, spellId });
 
     const type = dataset.type;
     const level = dataset.level;
