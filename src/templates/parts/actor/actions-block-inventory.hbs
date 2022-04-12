@@ -1,13 +1,8 @@
 {{log "actions-block-inventory.hbs actor" actor}}
-{{log "actions-block-inventory.hbs minilist" minilist}}
 {{#if actor.data.data.actionInventory}}
   {{#each actor.data.data.actionInventory as |item id|}}
     {{#if item.data.data.actions}}
-      {{#if ../minilist}}
-        {{> "systems/osric/templates/parts/actions-block-mini.hbs" actor=../actor actions=item.data.data.actions actionList=item.data.data.actionList item=item actionCount=10}}
-      {{else}}
-        {{> "systems/osric/templates/parts/actions-block.hbs" actor=../actor actions=item.data.data.actions actionList=item.data.data.actionList item=item}}
-      {{/if}}
+      {{> "systems/osric/templates/parts/actions-block.hbs" actor=../actor actions=item.data.data.actions actionList=item.data.data.actionList item=item}}
     {{/if}}
   {{/each}}
 {{/if}}

@@ -40,8 +40,8 @@ export function prepareDerivedData(object) {
  */
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
+    const groupList = new Array();
     if (object.data.data.actions?.length) {
-        let groupList = new Array();
         object.data.data.actions.forEach((action) => {
             if (!groupList[action.name]) {
                 groupList[action.name] = {
@@ -67,6 +67,8 @@ export function buildActionGroups(object, data) {
         });
     }
 
+    // debug.log("action.js buildActionGroups", groupList, Object.values(groupList).length)
+    object.data.data.actionCount = Object.values(groupList).length;
     return data;
 }
 
@@ -354,6 +356,13 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     return actionBundle;
 }
 
+/**
+ * 
+ * pre-calculate formulas for tooltips/visual information
+ * 
+ * @param {*} actor 
+ * @param {*} actions 
+ */
 export async function populateFormulaEvals(actor, actions) {
     // console.log("action.js populateFormulaEvals", { actor, actions });
     if (actions) {

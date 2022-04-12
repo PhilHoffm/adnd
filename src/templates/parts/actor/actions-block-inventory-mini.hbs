@@ -1,0 +1,8 @@
+{{log "actions-block-inventory-mini.hbs actor" actor}}
+{{#if actor.data.data.actionInventory}}
+  {{#each actor.data.data.actionInventory as |item id|}}
+    {{#if item.data.data.actions}}
+        {{> "systems/osric/templates/parts/actions-block-mini.hbs" actor=../actor actions=item.data.data.actions actionList=item.data.data.actionList item=item actionCount=item.data.data.actionCount}}
+    {{/if}}
+  {{/each}}
+{{/if}}
