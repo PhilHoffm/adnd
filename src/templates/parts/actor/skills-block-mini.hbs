@@ -1,14 +1,16 @@
 
-{{#if actor.data.data.skills.length}}
-    <div class="grouping-border">
-        <div class="hud-actions">
-            {{#each actor.data.data.skills as |item id|}}
-                <li class="item" data-id="{{item.id}}" data-type="{{item.type}}">
-                    <div class="action-name rollable chatCard-roll" style="height: 25px;">
-                        <div class="item-name" >{{item.name}}</div>
-                    </div>                
-                </li>
-            {{/each}}
+<div class="mini-skills-list">
+    {{#if actor.data.data.skills.length}}
+        <div class="grouping-border">
+            <div class="hud-actions">
+                {{#each actor.data.data.skills as |item id|}}
+                    <li class="item" data-id="{{item.id}}" data-type="{{item.type}}">
+                        <div class="action-name rollable chatCard-roll" style="height: 25px;">
+                            <div class="item-name" >{{item.name}}</div>
+                        </div>                
+                    </li>
+                {{/each}}
+            </div>
         </div>
-    </div>
-{{/if}}
+    {{/if}}
+</div>

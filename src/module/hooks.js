@@ -135,7 +135,8 @@ export default function () {
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
         // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
 
-        initLibrary.default();
+        // we've disabled the compendium cache method
+        // initLibrary.default();
 
         //
         // for (const actor of game.actors) {
@@ -246,7 +247,14 @@ export default function () {
     Hooks.on('renderTokenHUD', async (hud, html, token) => {
         // const actor = game.actors.get(token.actorId);
         const actor = hud.object.actor;
-        debug.log("hooks.js renderTokenHUD", { hud, html, token, actor })
+        debug.log("hooks.js renderTokenHUD START", { hud, html, token, actor })
+        // debug.log("hooks.js renderTokenHUD html parent 1", html.parent().parent())
+        // debug.log("hooks.js renderTokenHUD html ownerDoc", html[0].ownerDocument)
+        // debug.log("hooks.js renderTokenHUD html parentNode", html[0].ownerDocument.querySelector('#ui-bottom'))
+        // const topParent = html.parent().parent();
+        const doc = html[0].ownerDocument;
+        const footer = html[0].ownerDocument.querySelector('#ui-bottom');
+        // debug.log("hooks.js renderTokenHUD html footer", footer)
 
         // add a action based selection to TokenHUD when right clicked for quick access
         const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
@@ -257,18 +265,17 @@ export default function () {
                 actionList: actor.data.data.actionList
             })
 
-        html.find('div.right').prepend(actionsDisplay);
+        // html.find('div.right').prepend(actionsDisplay);
         // html.find('.actionCard-roll').click((event) => {
         //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
         // });
-        // non-jQuery style? couldn't get to work right
-        // html[0].querySelector("div.right").prepend(actionsDisplay);
-        // html[0].querySelector(".actionCard-roll").addEventListener("click", event => {
-        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event)
-        // });
-        // now we watch for actions on the added displays
-        html.find('.actionCard-roll').click((event) => {
-            actor.sheet._actionChatRoll.bind(actor.sheet)(event);
+
+        const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
+        const actionCardRoll = footer.querySelectorAll(".actionCard-roll");
+        actionCardRoll.forEach(actionCard => {
+            actionCard.addEventListener("click", event => {
+                actor.sheet._actionChatRoll.bind(actor.sheet)(event)
+            });
         });
 
         // add weapon & skill section
@@ -282,11 +289,20 @@ export default function () {
                 actor: actor,
                 data: actor.data.data,
             })
-        html.find('div.right').append(weaponsDisplay);
-        html.find('div.left').append(skillsDisplay);
+        // html.find('div.right').append(weaponsDisplay);
+        // html.find('div.left').append(skillsDisplay);
 
-        html.find('.chatCard-roll').click((event) => {
-            actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        // html.find('.chatCard-roll').click((event) => {
+        //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        // });
+
+        const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
+        const skillsHTML = footer.insertAdjacentHTML('afterbegin', skillsDisplay)
+        const charCardRoll = footer.querySelectorAll(".chatCard-roll");
+        charCardRoll.forEach(chatCard => {
+            chatCard.addEventListener("click", event => {
+                actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+            });
         });
 
         // if (!actor.sheet.rendered) {
@@ -299,13 +315,50 @@ export default function () {
                 actor: actor,
                 data: actor.data.data,
             })
-        html.find('div.left').prepend(spellsDisplay);
-        html.find('.spellCard-roll').click((event) => {
-            actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        // html.find('div.left').prepend(spellsDisplay);
+        // html.find('.spellCard-roll').click((event) => {
+        //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+        // });
+
+        const spellsHTML = footer.insertAdjacentHTML('afterbegin', spellsDisplay)
+        const spellCardRoll = footer.querySelectorAll(".spellCard-roll");
+        spellCardRoll.forEach(spellCard => {
+            spellCard.addEventListener("click", event => {
+                actor.sheet._itemChatRoll.bind(actor.sheet)(event)
+            });
         });
+        // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
+        const tokenHudElement = doc.getElementById('token-hud')
+        // add a actorID tag so we can compare. If they click from one token to another display doesnt change
+        const actorDataHTML = footer.insertAdjacentHTML('afterbegin', `<div class="mini-hud-actor-id" data-id="${actor.id}"></div>`);
+        const actorEl = footer.querySelector('.mini-hud-actor-id');
+        const actorId = actorEl.dataset.id;
 
+        // store blocks we made so we can remove
+        const mal = footer.querySelector('.mini-actions-list');
+        const mwl = footer.querySelector('.mini-weapon-list');
+        const msl = footer.querySelector('.mini-spells-list');
+        const mskl = footer.querySelector('.mini-skills-list');
 
-
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutationRecord) {
+                const ele = footer.querySelector('.mini-hud-actor-id');
+                const id = ele.dataset.id;
+                // if the new id doesnt match the old, nuke
+                const switchedActors = (id != actorId);
+                if ((switchedActors) ||
+                    (mutationRecord.target?.[mutationRecord.attributeName]?.display &&
+                        mutationRecord.target[mutationRecord.attributeName].display === 'none')) {
+                    // debug.log('hooks.js renderTokenHUD style', mutationRecord.target?.[mutationRecord.attributeName]?.display);
+                    mal.remove();
+                    mwl.remove();
+                    msl.remove();
+                    mskl.remove();
+                    observer.disconnect();
+                }
+            });
+        });
+        observer.observe(tokenHudElement, { attributes: true, attributeFilter: ['style'], childList: true, subtree: true });
     });
 
 

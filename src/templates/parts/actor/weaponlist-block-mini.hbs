@@ -1,13 +1,15 @@
-{{#if actor.data.data.weapons.length}}
-    <div class="grouping-border">
-            <div class="hud-actions">
-            {{#each actor.data.data.weapons as |item id|}}
-                    <li class="item flexrow weapon-card" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
-                        <div style="" class="action-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
-                            <div class="item-name" >{{item.name}}</div>
-                        </div>
-                    </li>
-            {{/each}}
-            </div>
-    </div>
-{{/if}}
+<div class="mini-weapon-list">
+    {{#if actor.data.data.weapons.length}}
+        <div class="grouping-border">
+                <div class="hud-actions">
+                {{#each actor.data.data.weapons as |item id|}}
+                        <li class="item flexrow weapon-card" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
+                            <div style="" class="action-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
+                                <div class="item-name" >{{item.name}}</div>
+                            </div>
+                        </li>
+                {{/each}}
+                </div>
+        </div>
+    {{/if}}
+</div>
