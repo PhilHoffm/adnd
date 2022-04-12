@@ -256,28 +256,6 @@ export default function () {
         const footer = html[0].ownerDocument.querySelector('#ui-bottom');
         // debug.log("hooks.js renderTokenHUD html footer", footer)
 
-        // add a action based selection to TokenHUD when right clicked for quick access
-        const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
-            {
-                actor: actor,
-                data: actor.data.data,
-                actions: actor.data.data.actions,
-                actionList: actor.data.data.actionList
-            })
-
-        // html.find('div.right').prepend(actionsDisplay);
-        // html.find('.actionCard-roll').click((event) => {
-        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
-        // });
-
-        const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
-        const actionCardRoll = footer.querySelectorAll(".actionCard-roll");
-        actionCardRoll.forEach(actionCard => {
-            actionCard.addEventListener("click", event => {
-                actor.sheet._actionChatRoll.bind(actor.sheet)(event)
-            });
-        });
-
         // add weapon & skill section
         const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
             {
@@ -296,8 +274,8 @@ export default function () {
         //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         // });
 
-        const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
         const skillsHTML = footer.insertAdjacentHTML('afterbegin', skillsDisplay)
+        const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
         const charCardRoll = footer.querySelectorAll(".chatCard-roll");
         charCardRoll.forEach(chatCard => {
             chatCard.addEventListener("click", event => {
@@ -327,6 +305,30 @@ export default function () {
                 actor.sheet._itemChatRoll.bind(actor.sheet)(event)
             });
         });
+
+        // add a action based selection to TokenHUD when right clicked for quick access
+        const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
+            {
+                actor: actor,
+                data: actor.data.data,
+                actions: actor.data.data.actions,
+                actionList: actor.data.data.actionList,
+                actionCount: Object.keys(actor.data.data.actionList).length
+            })
+
+        // html.find('div.right').prepend(actionsDisplay);
+        // html.find('.actionCard-roll').click((event) => {
+        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
+        // });
+
+        const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
+        const actionCardRoll = footer.querySelectorAll(".actionCard-roll");
+        actionCardRoll.forEach(actionCard => {
+            actionCard.addEventListener("click", event => {
+                actor.sheet._actionChatRoll.bind(actor.sheet)(event)
+            });
+        });
+
         // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
         const tokenHudElement = doc.getElementById('token-hud')
         // add a actorID tag so we can compare. If they click from one token to another display doesnt change

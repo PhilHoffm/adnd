@@ -9,6 +9,27 @@
 //     text-align: left;    
 // }
 
+.mini-actions-buttons {
+  flex-wrap: nowrap;
+  height: 50px;
+  list-style: none;
+  margin: 0 2px;
+  padding: 0;
+  border: 1px solid grey;
+  border-radius: 3px;
+  display: grid;
+  gap: 2px;
+  padding: 1px;
+  margin: 1px;
+  grid-template-columns: repeat(var(--action-button-size), 50px);
+}
+.mini-action-button {
+  height:100%;
+  width:100%;
+  word-wrap: break-word;
+}
+
+
 .hud-actions {
   pointer-events: all;
 
@@ -19,8 +40,8 @@
   .action-name {
     border: 1px groove;
     text-align: center;
-    font-size: 1em;
-    font-weight: bold;
+    font-size: 0.9em;
+    // font-weight: bold;
     &:hover,
     &:focus {
       background-color: whitesmoke;

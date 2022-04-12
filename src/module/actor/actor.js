@@ -168,7 +168,9 @@ export class OSRICActor extends Actor {
     // data.spellInfo.slots.arcane.1 ADD #
     data.memorizations = {};
     let hasSpellSlots = false;
+    let slotsCount = {};
     for (const spellType in data.spellInfo.slots) {
+      slotsCount[spellType] = 0;
       let bTypeHasSlots = false;
       // console.log("actor.js _prepareMemorizationSlotData type", { spellType });
       Object.values(data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
@@ -185,6 +187,7 @@ export class OSRICActor extends Actor {
           }
           //TODO add optional bonus for high int here?
           //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
+          slotsCount[spellType] += parseInt(slotCount);
         }
 
         // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
@@ -213,6 +216,7 @@ export class OSRICActor extends Actor {
       if (bTypeHasSlots) {
         data.memorizations[spellType] = {
           'memslots': data.spellInfo.memorization[spellType],
+          'totalSlots': slotsCount[spellType],
           'spellslots': data.spellInfo.slots[spellType],
           'spellsByLevel': data.spellsByLevel[spellType],
         }
