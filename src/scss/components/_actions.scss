@@ -37,8 +37,18 @@ li.mini-action {
 .hud-actions {
   pointer-events: all;
 
-  .rollable  {
-    background-color: rgb(194, 192, 192);
+  .mini-actions-buttons {
+    color : white;
+
+    .with-background-image {
+      background-size:100%;
+    }
+
+    .no-image {
+      color : black;
+      background-color: rgb(194, 192, 192);
+    }
+
   }
 
   .action-name {
