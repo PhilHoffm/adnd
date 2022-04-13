@@ -62,6 +62,9 @@ export default function () {
      */
     Hooks.on("createItem", async (item, options, userId) => {
         // debug.log("hooks.js createItem", { item, options, userId });
+        if (!game.user.isGM) return;
+
+        if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
 
         item.postCreateItem();
     });

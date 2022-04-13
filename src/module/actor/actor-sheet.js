@@ -490,7 +490,7 @@ export class OSRICActorSheet extends ActorSheet {
   async _onDragItemStart(event) {
     // let itemId = event.currentTarget.getAttribute("data-item-id");
 
-    // console.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
+    // debug.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
 
     const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;

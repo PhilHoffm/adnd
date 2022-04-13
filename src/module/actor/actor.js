@@ -1148,7 +1148,9 @@ export class OSRICActor extends Actor {
         if (source && source.data?.itemList && source.data.itemList.length) {
           const createSubItems = [];
           for (const subItem of source.data.itemList) {
-            if (source.type !== 'class') { // we manage 'class' subitems as characters level up
+            // we manage 'class' subitems as characters level up
+            // so if it's a class item we skip it
+            if (source.type !== 'class') {
               // const newSubItem = game.items.get(subItem.id);
               const newSubItem = await utilitiesManager.getItem(subItem.id);
               if (newSubItem) {

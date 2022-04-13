@@ -110,12 +110,16 @@ export class OSRICItemSheet extends ItemSheet {
           if (!entry.img || entry.img !== item.img) {
             entry.img = item.img;
           }
+          if (!entry.uuid) {
+            entry.uuid = item.uuid;
+          }
           if (entry.type === 'class' && !entry.level) {
             entry.level = 0;
           }
           if (entry.type === 'bundle' && entry.count == undefined) {
             entry.count = 1;
           }
+
         }
       };
     }
@@ -270,7 +274,7 @@ export class OSRICItemSheet extends ItemSheet {
     // console.log("item-sheet.js _onItemCreate", { created });
     const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
 
-    bundle.push({ id: created.id });
+    bundle.push({ id: created.id, uuid: created.uuid });
 
     this.object.update({ 'data.itemList': bundle });
   }
@@ -285,7 +289,7 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    // console.log("item-sheet.js _onDrop event", event);
+    // debug.log("item-sheet.js _onDrop event", event);
     // console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
@@ -303,7 +307,7 @@ export class OSRICItemSheet extends ItemSheet {
     if (data.type === 'Item') {
       const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
       bundle.push({ id: data.id, sourceuuid: this.object.uuid });
-      // console.log("item-sheet.js _onDrop bundle", bundle);
+      // debug.log("item-sheet.js _onDrop bundle", bundle, data);
       this.object.update({ 'data.itemList': bundle });
 
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {
@@ -671,7 +675,7 @@ export class OSRICItemSheet extends ItemSheet {
   }
 
   /**
-   * Handle deleting of items
+   * Handle deleting of item of items
    * @param {Event} event 
    */
   _onItemDelete(event) {
