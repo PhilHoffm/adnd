@@ -325,7 +325,6 @@ export async function evaluateFormulaValue(formula, data = {}) {
  * @param {Object} token NPC Token instance
  */
 export async function postNPCTokenCreate(token) {
-
     // console.log("_postNPCTokenCreate:token", { token });
     // console.log("_postNPCTokenCreate:token", foundry.utils.deepClone(token));
     // console.log("_postNPCTokenCreate", { token })

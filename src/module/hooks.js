@@ -88,7 +88,10 @@ export default function () {
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        console.log("Hooks:createToken", { token, options, id });
+        debug.log("Hooks:createToken", { token, options, id });
+
+        if (!game.user.isGM) return;
+
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
         }
