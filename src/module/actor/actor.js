@@ -1234,7 +1234,6 @@ export class OSRICActor extends Actor {
    */
   testUserPermission(user, permission, options) {
     // debug.log("actor.js testUserPermission", [user, permission, options])
-    // Temporary measure until a lootable view of the legacy sheet is ready
     if (game.user.isGM || !this.isLootable) {
       return super.testUserPermission(user, permission, options);
     }

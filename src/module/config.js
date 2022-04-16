@@ -97,6 +97,12 @@ OSRIC.inventoryTypes = [
     // "container",
 ];
 
+OSRIC.lootableItemTypes = [
+    "spell",
+    "item",
+    // "container",
+];
+
 OSRIC.academicTypes = [
     "proficiency",
     "ability",

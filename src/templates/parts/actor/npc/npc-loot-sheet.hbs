@@ -11,7 +11,7 @@
 {{!-- start --}}
 
     <div class="grouping-border">
-        {{#each config.inventoryTypes as |category id|}}
+        {{#each config.lootableItemTypes as |category id|}}
             {{!-- {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}} --}}
             <ul>
                 <div class="category inventory">
@@ -35,7 +35,6 @@
                             </div>
                         </div>
                         {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
-                        {{log "item====" item}}
                             <li 
                                 class="item item-entry flexrow"
                                 data-id="{{item.id}}" data-loot="true" data-type="{{item.type}}" data-uuid="{{item.uuid}}">
