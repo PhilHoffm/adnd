@@ -33,9 +33,39 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   get template() {
     const path = "systems/osric/templates/actor";
+
+    // //TODO Add lootable sheet for npcs
+    if (this.actor.data.type === 'npc' && (!this.actor.isOwner || !game.user.isGM)) {
+      if (this.canLoot) {
+        debug.log("actor-sheet.js template using npc-loot-sheet")
+        return `systems/osric/templates/parts/actor/npc/npc-loot-sheet.hbs`;
+      } else {
+        debug.log("actor-sheet.js template using npc-limited-sheet")
+        return `systems/osric/templates/parts/actor/npc/npc-limited-sheet.hbs`;
+      }
+
+    }
+
     return `${path}/${this.actor.data.type}-sheet.hbs`;
   }
 
+  //TODO lootable sheet 
+  get canLoot() {
+    // add check to see if game.user has permissions?
+    return this.actor.isLootable && !this.actor.isOwner;
+  }
+
+  get title() {
+    if (this.canLoot) {
+      const actorName = this.token?.name ?? this.actor.name;
+      if (this.actor.isDead) {
+        return `${actorName} [DEAD]`; // `;
+      } else {
+        return actorName;
+      }
+    }
+    return super.title;
+  }
   /* -------------------------------------------- */
 
   /** @override */

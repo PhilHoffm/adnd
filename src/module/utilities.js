@@ -190,6 +190,8 @@ async function setHealthStatusMarkers(targetActor) {
         if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
             await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
         }
+        // //TODO loot permissions when dead
+        // targetActor.sheet.options.viewPermission = game.osric.const.DOCUMENT_PERMISSION_LEVELS.OBSERVER;
     }
 }
 

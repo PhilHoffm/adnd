@@ -1201,5 +1201,18 @@ export class OSRICActor extends Actor {
     return hasSlots;
   }
 
+  // is this npc dead?
+  get isDead() {
+    if (this.type === 'character') return false;
+    // debug.log("actor.js isDead", this.data.data.attributes.hp.value, this.data.data.attributes.hp.max)
+    return (this.data.data.attributes.hp.value === 0);
+  }
+
+  get isLootable() {
+    // const npcsAreLootable = game.settings.get("osric", "automation.lootableNPCs");
+    const npcsAreLootable = true;
+    return this.isDead && (npcsAreLootable);
+  }
+
 } // end export
 
