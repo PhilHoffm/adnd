@@ -219,6 +219,7 @@ export default function () {
      */
     Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
         debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
+
         // if loot item we need to manage
         if (itemData.loot) {
             itemData.data.data.quantity = 1;
@@ -296,6 +297,10 @@ export default function () {
         const footer = html[0].ownerDocument.querySelector('#ui-bottom');
         // debug.log("hooks.js renderTokenHUD html footer", footer)
 
+        // see if previous actions exist and if so remove them
+        const previousActions = footer.querySelector('.action-buttons-menu');
+        if (previousActions) previousActions.remove();
+
         // add weapon & skill section
         const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
             {
@@ -314,14 +319,6 @@ export default function () {
         //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         // });
 
-        const skillsHTML = footer.insertAdjacentHTML('afterbegin', skillsDisplay)
-        const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
-        const charCardRoll = footer.querySelectorAll(".chatCard-roll");
-        charCardRoll.forEach(chatCard => {
-            chatCard.addEventListener("click", event => {
-                actor.sheet._itemChatRoll.bind(actor.sheet)(event);
-            });
-        });
 
         // if (!actor.sheet.rendered) {
         //     const sheet = actor.sheet.render(true);
@@ -338,13 +335,6 @@ export default function () {
         //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         // });
 
-        const spellsHTML = footer.insertAdjacentHTML('afterbegin', spellsDisplay)
-        const spellCardRoll = footer.querySelectorAll(".spellCard-roll");
-        spellCardRoll.forEach(spellCard => {
-            spellCard.addEventListener("click", event => {
-                actor.sheet._itemChatRoll.bind(actor.sheet)(event)
-            });
-        });
 
         // add a action based selection to TokenHUD when right clicked for quick access
         const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
@@ -361,7 +351,39 @@ export default function () {
         //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
         // });
 
-        const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
+        // add a actorID tag so we can compare. If they click from one token to another display doesnt change
+        let actionButtonText = `<ol class="action-buttons-menu" data-id="${actor.id}">`;
+        const actionHTMLText = actionButtonText.concat(
+            `<li>`, skillsDisplay, `</li>`,
+            `<li>`, weaponsDisplay, `</li>`,
+            `<li>`, spellsDisplay, `</li>`,
+            `<li>`, actionsDisplay, `</li>`,
+            `</ol>`)
+        const allActionsHTML = footer.insertAdjacentHTML('afterbegin', actionHTMLText);
+        // const allActionsHTMLstart = footer.insertAdjacentHTML('afterbegin', `<ol class="action-buttons-menu" data-id="${actor.id}">`);
+        // const skillsHTML = footer.insertAdjacentHTML('afterbegin', skillsDisplay)
+        // const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
+        // const spellsHTML = footer.insertAdjacentHTML('afterbegin', spellsDisplay)
+        // const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
+        // const allActionsHTMLend = footer.insertAdjacentHTML('afterbegin', `</ol>`);
+
+        // weapon/skills
+        const charCardRoll = footer.querySelectorAll(".chatCard-roll");
+        charCardRoll.forEach(chatCard => {
+            chatCard.addEventListener("click", event => {
+                actor.sheet._itemChatRoll.bind(actor.sheet)(event);
+            });
+        });
+
+        // memslots
+        const spellCardRoll = footer.querySelectorAll(".spellCard-roll");
+        spellCardRoll.forEach(spellCard => {
+            spellCard.addEventListener("click", event => {
+                actor.sheet._itemChatRoll.bind(actor.sheet)(event)
+            });
+        });
+
+        // actions
         const actionCardRoll = footer.querySelectorAll(".actionCard-roll");
         actionCardRoll.forEach(actionCard => {
             actionCard.addEventListener("click", event => {
@@ -369,37 +391,40 @@ export default function () {
             });
         });
 
-        // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
-        const tokenHudElement = doc.getElementById('token-hud')
-        // add a actorID tag so we can compare. If they click from one token to another display doesnt change
-        const actorDataHTML = footer.insertAdjacentHTML('afterbegin', `<div class="mini-hud-actor-id" data-id="${actor.id}"></div>`);
-        const actorEl = footer.querySelector('.mini-hud-actor-id');
-        const actorId = actorEl.dataset.id;
-
         // store blocks we made so we can remove
-        const mal = footer.querySelector('.mini-actions-list');
-        const mwl = footer.querySelector('.mini-weapon-list');
-        const msl = footer.querySelector('.mini-spells-list');
-        const mskl = footer.querySelector('.mini-skills-list');
+        const allActions = footer.querySelector('.action-buttons-menu');
+        // const actorDataHTML = footer.insertAdjacentHTML('afterbegin', `<div class="mini-hud-actor-id" data-id="${actor.id}"></div>`);
+        // const actorEl = footer.querySelector('.mini-hud-actor-id');
+        const actorId = allActions.dataset.id;
+
+        // const mal = footer.querySelector('.mini-actions-list');
+        // const mwl = footer.querySelector('.mini-weapon-list');
+        // const msl = footer.querySelector('.mini-spells-list');
+        // const mskl = footer.querySelector('.mini-skills-list');
 
         const observer = new MutationObserver(function (mutations) {
             mutations.forEach(function (mutationRecord) {
-                const ele = footer.querySelector('.mini-hud-actor-id');
+                const ele = footer.querySelector('.action-buttons-menu');
+                const menuList = footer.querySelectorAll(".action-buttons-menu");
                 const id = ele.dataset.id;
                 // if the new id doesnt match the old, nuke
                 const switchedActors = (id != actorId);
-                if ((switchedActors) ||
+                // (switchedActors || (!menuList || menuList.length > 1)) ||
+                if (
                     (mutationRecord.target?.[mutationRecord.attributeName]?.display &&
                         mutationRecord.target[mutationRecord.attributeName].display === 'none')) {
                     // debug.log('hooks.js renderTokenHUD style', mutationRecord.target?.[mutationRecord.attributeName]?.display);
-                    mal.remove();
-                    mwl.remove();
-                    msl.remove();
-                    mskl.remove();
+                    allActions.remove();
+                    // mal.remove();
+                    // mwl.remove();
+                    // msl.remove();
+                    // mskl.remove();
                     observer.disconnect();
                 }
             });
         });
+        // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
+        const tokenHudElement = doc.getElementById('token-hud')
         observer.observe(tokenHudElement, { attributes: true, attributeFilter: ['style'], childList: true, subtree: true });
     });
 
