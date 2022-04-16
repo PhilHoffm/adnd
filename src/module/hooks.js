@@ -217,28 +217,36 @@ export default function () {
      * 
 
      */
-    Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, data) {
-        debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, data });
+    Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
+        debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
         // if loot item we need to manage
-        if (data.loot) {
-            const token = await fromUuid(data.actorUuid);
+        if (itemData.loot) {
+            itemData.data.data.quantity = 1;
+            const token = await fromUuid(itemData.actorUuid);
             const actor = token.actor;
             // item coming from actor
             if (actor) {
                 // check quantity?
-                const item = await actor.getEmbeddedDocument("Item", data.itemId);
+                const item = await actor.getEmbeddedDocument("Item", itemData.itemId);
                 const itemCount = (parseInt(item.data.data.quantity) || 0) - 1;
                 if (itemCount <= 0) {
-                    // actor.deleteEmbeddedDocuments("Item", [data.itemId]);
+                    // actor.deleteEmbeddedDocuments("Item", [itemData.itemId]);
                     utilitiesManager.runAsGM({
                         operation: 'deleteEmbeddedDocuments',
                         user: game.user.id,
                         targetTokenId: token.id,
-                        targetItemId: data.itemId,
+                        targetItemId: itemData.itemId,
                     });
                 } else {
                     // update the removed quantity
-                    item.update({ 'data.quantity': itemCount });
+                    utilitiesManager.runAsGM({
+                        operation: 'itemUpdate',
+                        user: game.user.id,
+                        targetTokenId: token.id,
+                        targetItemId: itemData.itemId,
+                        update: { 'data.quantity': itemCount },
+                    });
+                    // item.update({ 'data.quantity': itemCount });
                 }
             }
         }

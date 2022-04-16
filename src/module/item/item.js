@@ -359,7 +359,8 @@ export class OSRICItem extends Item {
     }
 
     // set a defailt icon when first made
-    updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
+    if (!this.img || this.image === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
+
     // console.log("item.js postCreateItem ", { updates });
     this.update(updates);
   }
