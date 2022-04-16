@@ -104,6 +104,8 @@ Hooks.once('init', async function () {
   // Items.unregisterSheet("core", ActiveEffectConfig);
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
+  // set some global consts to be used
+
   initHandlebars.default();
 
   await preloadHandlebarsTemplates();

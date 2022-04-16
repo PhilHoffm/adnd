@@ -2,7 +2,7 @@
 import * as effectManager from "./effect/effects.js";
 import * as actionManager from "./apps/action.js";
 import * as initLibrary from "./library.js"
-
+import * as debug from "./debug.js";
 
 /**
  * 
@@ -25,6 +25,8 @@ export function capitalize(s) {
  *               user: game.user.id,
  *               sourceId: source.id,
  *               targetId: target.id,
+ *               targetTokenId: token.id,
+ *               targetItemId: item.id,
  *               sourceAction: sourceAction
  *           });
  * 
@@ -97,17 +99,26 @@ export async function processGMCommand(data = {}) {
  */
 async function runGMCommand(data) {
 
-    console.log("utilitis.js runGMCommand", { data })
+    debug.log("utilitis.js runGMCommand", { data })
 
     const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
+    const targetItemId = data.targetItemId ? data.targetItemId : undefined;
 
     // console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
     switch (data.operation) {
 
         case "tokenActorUpdate":
             await targetToken.actor.update(data.update);
+            break;
+
+        case 'deleteEmbeddedDocuments':
+            if (targetActor && targetItemId) {
+                targetActor.deleteEmbeddedDocuments("Item", [targetItemId]);
+            } else if (targetToken && targetItemId) {
+                targetToken.actor.deleteEmbeddedDocuments("Item", [targetItemId]);
+            }
             break;
 
         case "deleteActiveEffect":

@@ -38,6 +38,8 @@ export class OSRICActorSheet extends ActorSheet {
     if (this.actor.data.type === 'npc' && (!this.actor.isOwner || !game.user.isGM)) {
       if (this.canLoot) {
         debug.log("actor-sheet.js template using npc-loot-sheet")
+        this.position.width = 500;
+        this.position.height = 500;
         return `systems/osric/templates/parts/actor/npc/npc-loot-sheet.hbs`;
       } else {
         debug.log("actor-sheet.js template using npc-limited-sheet")
@@ -406,20 +408,30 @@ export class OSRICActorSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
-    //TODO switch to a non-jquery for all the event listeners at some point
-    // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
-    html.find(".item .item-name").click((event) => this._onItemSummary(event));
+    // Everything below here is only needed if the sheet is editable
+    if (!this.options.editable && !this.actor.isLootable) return;
+
+    // Item Dragging
+    let _dragHandler = ev => this._onDragItemStart(ev);
+    html.find('li.item').each((i, li) => {
+      // debug.log("actor-sheet.js _dragHandler", [li])
+      li.setAttribute("draggable", true);
+      li.addEventListener("dragstart", _dragHandler, false);
+    });
 
     // implement this for collapsable lists?
     // html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
 
     // html.find(".spell-block .memspell-select").click((event) => this._onMemorizationSelect(event));
 
-    // Everything below here is only needed if the sheet is editable
-    if (!this.options.editable) return;
-
     // owner specific listeners
     if (this.actor.isOwner) {
+
+      //TODO switch to a non-jquery for all the event listeners at some point
+      // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
+      html.find(".item .item-name").click((event) => this._onItemSummary(event));
+
+
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
@@ -485,12 +497,6 @@ export class OSRICActorSheet extends ActorSheet {
     //   }
     // });
 
-    // Item Dragging
-    let handler = ev => this._onDragItemStart(ev);
-    html.find('li.item').each((i, li) => {
-      li.setAttribute("draggable", true);
-      li.addEventListener("dragstart", handler, false);
-    });
 
   }
 
@@ -521,19 +527,23 @@ export class OSRICActorSheet extends ActorSheet {
   async _onDragItemStart(event) {
     // let itemId = event.currentTarget.getAttribute("data-item-id");
 
-    // debug.log("actor-sheet.js _onDragItemStart event.currentTarget.getAttribute", event.currentTarget.getAttribute("root"));
+    debug.log("actor-sheet.js _onDragItemStart", [event]);
 
     const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;
     const li = element.closest("li");
     const itemId = li.dataset.id;
+    const itemUuid = li.dataset.uuid;
     const type = li.dataset.type;
     const owned = ((li.dataset?.owned === 'true') || false);
+    const loot = ((li.dataset?.loot === 'true') || false);
 
     // specific to memslots
     const controlType = li.dataset.controlType;
     const index = li.dataset.index;
     const level = li.dataset.level;
+
+    debug.log("actor-sheet.js _onDragItemStart", [itemId, itemUuid, type, owned]);
 
     // console.log("actor-sheet.js _onDragItemStart", { event, rootAttr, element, li, itemId, type, controlType, index, level, owned });
 
@@ -557,10 +567,15 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
       const item = itemSource.toObject();
+      debug.log("actor-sheet.js _onDragItemStart COPYING ITEM");
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Item",
+        loot: loot,
         actorId: this.actor.id,
+        actorUuid: this.actor.uuid,
         data: item,
+        itemUuid: itemSource.uuid,
+        itemId: itemSource.id,
         root: rootAttr
       }));
     }

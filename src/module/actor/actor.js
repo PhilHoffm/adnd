@@ -1216,7 +1216,7 @@ export class OSRICActor extends Actor {
 
   // give pcs limited view if the npc is lootable
   get permission() {
-    debug.log("actor.js permission", super.permission, Math.max(super.permission, 1))
+    // debug.log("actor.js permission", super.permission, Math.max(super.permission, 1))
     if (game.user.isGM || !this.isLootable) {
       return super.permission;
     }
@@ -1233,8 +1233,7 @@ export class OSRICActor extends Actor {
    * @returns 
    */
   testUserPermission(user, permission, options) {
-
-    debug.log("actor.js testUserPermission", [user, permission, options])
+    // debug.log("actor.js testUserPermission", [user, permission, options])
     // Temporary measure until a lootable view of the legacy sheet is ready
     if (game.user.isGM || !this.isLootable) {
       return super.testUserPermission(user, permission, options);

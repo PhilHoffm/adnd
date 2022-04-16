@@ -20,9 +20,8 @@ export function refreshWorldSpellsList() {
             }
         });
     });
-    game.osric.library = {
-        spellListByLevel: spellListByLevel,
-    }
+    game.osric.library['spellListByLevel'] = spellListByLevel;
+
 }
 /**
  * 
