@@ -1214,5 +1214,36 @@ export class OSRICActor extends Actor {
     return this.isDead && (npcsAreLootable);
   }
 
+  // give pcs limited view if the npc is lootable
+  get permission() {
+    debug.log("actor.js permission", super.permission, Math.max(super.permission, 1))
+    if (game.user.isGM || !this.isLootable) {
+      return super.permission;
+    }
+    if (this.type === 'npc') return Math.max(super.permission, 1);
+  }
+
+  /**
+   * 
+   * give pcs limited permissions if npc is lootable (dead)
+   * 
+   * @param {*} user 
+   * @param {*} permission 
+   * @param {*} options 
+   * @returns 
+   */
+  testUserPermission(user, permission, options) {
+
+    debug.log("actor.js testUserPermission", [user, permission, options])
+    // Temporary measure until a lootable view of the legacy sheet is ready
+    if (game.user.isGM || !this.isLootable) {
+      return super.testUserPermission(user, permission, options);
+    }
+    if ([1, "LIMITED"].includes(permission) && !options) {
+      return this.permission >= CONST.DOCUMENT_PERMISSION_LEVELS.LIMITED;
+    }
+    return super.testUserPermission(user, permission, options);
+  }
+
 } // end export
 

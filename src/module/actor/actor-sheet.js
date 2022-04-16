@@ -66,6 +66,7 @@ export class OSRICActorSheet extends ActorSheet {
     }
     return super.title;
   }
+
   /* -------------------------------------------- */
 
   /** @override */
