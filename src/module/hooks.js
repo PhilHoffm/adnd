@@ -312,29 +312,13 @@ export default function () {
                 actor: actor,
                 data: actor.data.data,
             })
-        // html.find('div.right').append(weaponsDisplay);
-        // html.find('div.left').append(skillsDisplay);
 
-        // html.find('.chatCard-roll').click((event) => {
-        //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
-        // });
-
-
-        // if (!actor.sheet.rendered) {
-        //     const sheet = actor.sheet.render(true);
-        //     sheet.close();
-        // }
         // add spell memorization section
         const spellsDisplay = await renderTemplate('systems/osric/templates/parts/actor/memorization-block-mini.hbs',
             {
                 actor: actor,
                 data: actor.data.data,
             })
-        // html.find('div.left').prepend(spellsDisplay);
-        // html.find('.spellCard-roll').click((event) => {
-        //     actor.sheet._itemChatRoll.bind(actor.sheet)(event);
-        // });
-
 
         // add a action based selection to TokenHUD when right clicked for quick access
         const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
@@ -346,11 +330,6 @@ export default function () {
                 actionCount: Object.keys(actor.data.data.actionList).length
             })
 
-        // html.find('div.right').prepend(actionsDisplay);
-        // html.find('.actionCard-roll').click((event) => {
-        //     actor.sheet._actionChatRoll.bind(actor.sheet)(event);
-        // });
-
         // add a actorID tag so we can compare. If they click from one token to another display doesnt change
         let actionButtonText = `<ol class="action-buttons-menu" data-id="${actor.id}">`;
         const actionHTMLText = actionButtonText.concat(
@@ -360,12 +339,6 @@ export default function () {
             `<li>`, actionsDisplay, `</li>`,
             `</ol>`)
         const allActionsHTML = footer.insertAdjacentHTML('afterbegin', actionHTMLText);
-        // const allActionsHTMLstart = footer.insertAdjacentHTML('afterbegin', `<ol class="action-buttons-menu" data-id="${actor.id}">`);
-        // const skillsHTML = footer.insertAdjacentHTML('afterbegin', skillsDisplay)
-        // const weaponsHTML = footer.insertAdjacentHTML('afterbegin', weaponsDisplay)
-        // const spellsHTML = footer.insertAdjacentHTML('afterbegin', spellsDisplay)
-        // const actionCardHTML = footer.insertAdjacentHTML('afterbegin', actionsDisplay)
-        // const allActionsHTMLend = footer.insertAdjacentHTML('afterbegin', `</ol>`);
 
         // weapon/skills
         const charCardRoll = footer.querySelectorAll(".chatCard-roll");
@@ -393,15 +366,9 @@ export default function () {
 
         // store blocks we made so we can remove
         const allActions = footer.querySelector('.action-buttons-menu');
-        // const actorDataHTML = footer.insertAdjacentHTML('afterbegin', `<div class="mini-hud-actor-id" data-id="${actor.id}"></div>`);
-        // const actorEl = footer.querySelector('.mini-hud-actor-id');
         const actorId = allActions.dataset.id;
 
-        // const mal = footer.querySelector('.mini-actions-list');
-        // const mwl = footer.querySelector('.mini-weapon-list');
-        // const msl = footer.querySelector('.mini-spells-list');
-        // const mskl = footer.querySelector('.mini-skills-list');
-
+        // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
         const observer = new MutationObserver(function (mutations) {
             mutations.forEach(function (mutationRecord) {
                 const ele = footer.querySelector('.action-buttons-menu');
@@ -409,21 +376,15 @@ export default function () {
                 const id = ele.dataset.id;
                 // if the new id doesnt match the old, nuke
                 const switchedActors = (id != actorId);
-                // (switchedActors || (!menuList || menuList.length > 1)) ||
                 if (
                     (mutationRecord.target?.[mutationRecord.attributeName]?.display &&
                         mutationRecord.target[mutationRecord.attributeName].display === 'none')) {
                     // debug.log('hooks.js renderTokenHUD style', mutationRecord.target?.[mutationRecord.attributeName]?.display);
                     allActions.remove();
-                    // mal.remove();
-                    // mwl.remove();
-                    // msl.remove();
-                    // mskl.remove();
                     observer.disconnect();
                 }
             });
         });
-        // now we monitor the style for token-hud "display" and if it's set to none we clean up as the token-hud is hidden
         const tokenHudElement = doc.getElementById('token-hud')
         observer.observe(tokenHudElement, { attributes: true, attributeFilter: ['style'], childList: true, subtree: true });
     });

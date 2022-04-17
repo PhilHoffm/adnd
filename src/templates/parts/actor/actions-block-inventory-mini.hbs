@@ -1,8 +1,15 @@
-{{log "actions-block-inventory-mini.hbs actor" actor}}
-{{#if actor.data.data.actionInventory}}
-  {{#each actor.data.data.actionInventory as |item id|}}
-    {{#if item.data.data.actions}}
-        {{> "systems/osric/templates/parts/actions-block-mini.hbs" actor=../actor actions=item.data.data.actions actionList=item.data.data.actionList item=item actionCount=item.data.data.actionCount}}
-    {{/if}}
-  {{/each}}
+{{#if actor.data.data.itemActionCount}}
+  <div class="hud-actions">
+    <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.itemActionCount}};">
+      {{#each actor.data.data.actionInventory as |item id|}}
+        {{#if item.data.data.actionCount}}
+          {{#each item.data.data.actionList as |actionGroup actionGroupName|}}
+              <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" title="{{actionGroupName}}">
+                  <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
+              </li>
+          {{/each}}
+        {{/if}}
+      {{/each}}
+    </ol>
+  </div>
 {{/if}}

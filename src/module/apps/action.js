@@ -20,7 +20,24 @@ import { ActionSheet } from "../apps/action-sheet.js";
  * @param {*} object 
  */
 export function prepareDerivedData(object) {
-    buildActionGroups(object, object.data.data.actionList = {})
+    new Promise((resolve, reject) => {
+        buildActionGroups(object, object.data.data.actionList = {})
+        resolve()
+    }).then(() => {
+        // this counts how many inventory actions we have across all items for
+        // the token-hud layout
+        if (['character', 'npc'].includes(object.type)) {
+            const inventoryActions = (items) => {
+                let itemCount = 0;
+                items.forEach((item) => {
+                    itemCount += item.data.data.actionCount;
+                });
+                return (itemCount);
+            };
+            object.data.data.itemActionCount = inventoryActions(object.items);
+        }
+    }
+    )
 
     // populateFormulaEvals(object, object.data.data.actions);
     // debug.log("action.js prepareDerivedData", { object })
@@ -141,25 +158,6 @@ export async function onManage_action(object, index, actionToPerform = 'create',
         switch (actionToPerform) {
             case "create":
                 let action = createActionEntry(object, actionBundle.length, actionGroup);
-                // let action = duplicate(game.system.template.Item['action']);
-                // if (action.templates instanceof Array) {
-                //     action.templates.forEach((t) => {
-                //         action = mergeObject(action, game.system.template.Item.templates[t]);
-                //     });
-                // }
-
-                // // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-                // action = mergeObject(action, game.system.template.Item['saveCheck']);
-                // action = mergeObject(action, game.system.template.Item['abilityCheck']);
-                // if (!action.id) {
-                //     action.id = randomID(16);
-                // }
-                // delete action.templates;
-
-                // action.index = actionBundle.length;
-                // action.name = actionGroup ? actionGroup : object.name;
-                // // set the default image on action if object unset, to "cast" as it's the default new action type.
-                // action.img = object.img ? object.img : OSRIC.icons.general.combat.cast;
                 actionBundle.push(action);
                 break;
 
