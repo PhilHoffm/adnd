@@ -331,13 +331,13 @@ export default function () {
             })
 
         // add a actorID tag so we can compare. If they click from one token to another display doesnt change
-        let actionButtonText = `<ol class="action-buttons-menu" data-id="${actor.id}">`;
+        let actionButtonText = `<div class="action-buttons-menu" data-id="${actor.id}" >`;
         const actionHTMLText = actionButtonText.concat(
             `<li>`, skillsDisplay, `</li>`,
             `<li>`, weaponsDisplay, `</li>`,
             `<li>`, spellsDisplay, `</li>`,
             `<li>`, actionsDisplay, `</li>`,
-            `</ol>`)
+            `</div>`)
         const allActionsHTML = footer.insertAdjacentHTML('afterbegin', actionHTMLText);
 
         // weapon/skills
