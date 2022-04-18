@@ -389,5 +389,66 @@ export default function () {
         observer.observe(tokenHudElement, { attributes: true, attributeFilter: ['style'], childList: true, subtree: true });
     });
 
+    Hooks.on("renderSidebar", async (app, html) => {
+        debug.log("hooks.js renderSidebar", { app, html })
 
-}
+        // Create tab Party
+        // Calculate new tab width
+        html[0]
+            .querySelector("#sidebar-tabs")
+            .style.setProperty(
+                "--sidebar-tab-width",
+                CSS.px(
+                    Math.floor(
+                        parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
+                        (document.querySelector("#sidebar-tabs").childElementCount + 1)
+                    )
+                )
+            );
+
+        const tab = document.createElement("a");
+        tab.classList.add("item");
+        tab.dataset.tab = "party";
+        tab.dataset.tooltip = "Party details";
+        if (!("tooltip" in game)) tab.title = "Party details";
+
+        // Add icon for tab
+        const icon = document.createElement("i");
+        icon.setAttribute("class", `fas fa-user-cog`);
+        tab.append(icon);
+
+        // Add Macro tab to sidebar before compendiums if it's not already there
+        if (!document.querySelector("#sidebar-tabs > [data-tab='party']"))
+            document.querySelector("#sidebar-tabs > [data-tab='combat']").after(tab);
+
+        const partyTabDisplay = await renderTemplate('systems/osric/templates/sidebar/party-tracker.hbs',
+            {
+                // actor: actor,
+                // data: actor.data.data,
+            })
+
+        // document.querySelector("#sidebar").append(partyTabDisplay);
+        document.querySelector("#sidebar").insertAdjacentHTML('beforeend', partyTabDisplay);
+        // end party tab
+
+    });
+
+    Hooks.on("renderSidebarTab", async (app, html) => {
+        debug.log("hooks.js renderSidebarTab", { app, html })
+        if (app.tabName === "party") {
+            // const partyTabDisplay = await renderTemplate('systems/osric/templates/sidebar/party-tracker.hbs',
+            //     {
+            //         // actor: actor,
+            //         // data: actor.data.data,
+            //     })
+
+            // if (document.querySelectorAll("#party").length <= 1)
+            //     document.querySelector("#sidebar").append(partyTabDisplay);
+
+            // document.querySelector("#party").classList.add("tab");
+
+            // html.style.display = "";
+        }
+    });
+
+} // end hooks initializations

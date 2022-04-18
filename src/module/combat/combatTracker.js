@@ -5,7 +5,7 @@ export class OSRICCombatTracker extends CombatTracker {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: "combat",
-            template: "systems/osric/templates/sidebar/combat/combat-tracker.hbs",
+            template: "systems/osric/templates/sidebar/combat-tracker.hbs",
             title: "COMBAT.SidebarTitle",
             scrollY: [".directory-list"]
         });
