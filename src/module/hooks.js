@@ -409,8 +409,8 @@ export default function () {
         const tab = document.createElement("a");
         tab.classList.add("item");
         tab.dataset.tab = "party";
-        tab.dataset.tooltip = "Party details";
-        if (!("tooltip" in game)) tab.title = "Party details";
+        tab.dataset.tooltip = "Party tracker";
+        if (!("tooltip" in game)) tab.title = "Party tracker";
 
         // Add icon for tab
         const icon = document.createElement("i");
@@ -421,34 +421,14 @@ export default function () {
         if (!document.querySelector("#sidebar-tabs > [data-tab='party']"))
             document.querySelector("#sidebar-tabs > [data-tab='combat']").after(tab);
 
-        const partyTabDisplay = await renderTemplate('systems/osric/templates/sidebar/party-tracker.hbs',
-            {
-                // actor: actor,
-                // data: actor.data.data,
-            })
-
-        // document.querySelector("#sidebar").append(partyTabDisplay);
-        document.querySelector("#sidebar").insertAdjacentHTML('beforeend', partyTabDisplay);
+        // this template determines where the <section> for party is placed
+        document.querySelector("template#combat").insertAdjacentHTML('afterend', `<template class="tab" id="party" data-tab="party"></template>`);
         // end party tab
 
     });
 
     Hooks.on("renderSidebarTab", async (app, html) => {
         debug.log("hooks.js renderSidebarTab", { app, html })
-        if (app.tabName === "party") {
-            // const partyTabDisplay = await renderTemplate('systems/osric/templates/sidebar/party-tracker.hbs',
-            //     {
-            //         // actor: actor,
-            //         // data: actor.data.data,
-            //     })
-
-            // if (document.querySelectorAll("#party").length <= 1)
-            //     document.querySelector("#sidebar").append(partyTabDisplay);
-
-            // document.querySelector("#party").classList.add("tab");
-
-            // html.style.display = "";
-        }
     });
 
 } // end hooks initializations

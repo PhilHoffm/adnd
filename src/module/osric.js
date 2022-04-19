@@ -8,6 +8,7 @@ import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
+import { PartySidebar } from "./sidebar/party.js";
 // import { OSRICToken } from "./token/token.js";
 import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
 
@@ -78,6 +79,7 @@ Hooks.once('init', async function () {
   // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
+  CONFIG.ui.party = PartySidebar;
   // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;
 
   // console.log("osric.js CONFIG", CONFIG);

@@ -58,7 +58,8 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actions-block.hbs",
         //mini
         "systems/osric/templates/parts/actions-block-mini.hbs",
-
+        //sidebar
+        "systems/osric/templates/sidebar/party-tracker.hbs",
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
         "systems/osric/templates/parts/chat/chatCard-combatSelection-block.hbs",
