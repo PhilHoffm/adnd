@@ -4,6 +4,47 @@
  * 
  */
 
+/**
+ * 
+ * Add party TAB to sidebar
+ * 
+ * @param {*} app 
+ * @param {*} html 
+ */
+export function addPartyTab(app, html) {
+    // Create tab Party
+    // Calculate new tab width
+    html[0]
+        .querySelector("#sidebar-tabs")
+        .style.setProperty(
+            "--sidebar-tab-width",
+            CSS.px(
+                Math.floor(
+                    parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
+                    (document.querySelector("#sidebar-tabs").childElementCount + 1)
+                )
+            )
+        );
+
+    const tab = document.createElement("a");
+    tab.classList.add("item");
+    tab.dataset.tab = "party";
+    tab.dataset.tooltip = "Party tracker";
+    if (!("tooltip" in game)) tab.title = "Party tracker";
+
+    // Add icon for tab
+    const icon = document.createElement("i");
+    icon.setAttribute("class", `fas fa-user-cog`);
+    tab.append(icon);
+
+    // Add Party tab to sidebar before compendiums if it's not already there
+    if (!document.querySelector("#sidebar-tabs > [data-tab='party']"))
+        document.querySelector("#sidebar-tabs > [data-tab='combat']").after(tab);
+
+    // this template determines where the <section> for PartySidebar is placed
+    document.querySelector("template#combat").insertAdjacentHTML('afterend', `<template class="tab" id="party" data-tab="party"></template>`);
+    // end party tab
+}
 
 export class PartySidebar extends SidebarTab {
     constructor(options = {}) {
