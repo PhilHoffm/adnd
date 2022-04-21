@@ -1,3 +1,4 @@
+import * as debug from "../debug.js";
 /**
  * 
  * Party Tracker 
@@ -46,6 +47,11 @@ export function addPartyTab(app, html) {
     // end party tab
 }
 
+/**
+ * 
+ * PartySidebar class
+ * 
+ */
 export class PartySidebar extends SidebarTab {
     constructor(options = {}) {
         super(options);
@@ -53,7 +59,9 @@ export class PartySidebar extends SidebarTab {
         // if (!this.popOut) game.party.apps.push(this);
         if (!game.party) {
             game['party'] = {
-                members: {},
+                members: [],
+                awards: [],
+                logs: [],
             };
         }
     }
@@ -69,6 +77,17 @@ export class PartySidebar extends SidebarTab {
         return game.party.members;
     }
 
+    /**
+     * get awards
+     */
+    get awards() {
+        return game.party.awards;
+    }
+
+    get logs() {
+        return game.party.logs;
+    }
+
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
@@ -77,11 +96,6 @@ export class PartySidebar extends SidebarTab {
             title: "Party",
             scrollY: [".directory-list"],
         });
-    }
-
-    /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
     }
 
     /** @override */
@@ -108,13 +122,13 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async getData(options) {
-        const members = this.members;
-
         // Prepare rendering data
         const data = {
             options: options,
             user: game.user,
-            members: members,
+            members: this.members,
+            awards: this.awards,
+            logs: this.logs,
         };
 
         return data;
@@ -126,5 +140,25 @@ export class PartySidebar extends SidebarTab {
         return super._render(force, options);
     }
 
+    _onDrop(event, data) {
+        debug.log("party.js _onDrop", [event, data]);
+    }
+
+    /** @override */
+    _handleDroppedDocument(target, data) {
+        debug.log("party.js _handleDroppedDocument", [target, data]);
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.party-award-create').click(ev => this._onAwardCreate(ev));
+    }
+
+    _onAwardCreate(env) {
+        debug.log("party.js _onAwardCreate", [env], this);
+        this.logs.push({ date: new Date().toString(), text: `CREATED AWARD` })
+    }
 
 } // end Sidebar
