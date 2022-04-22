@@ -47,6 +47,17 @@ export function addPartyTab(app, html) {
     // end party tab
 }
 
+export class PartyMembers extends Actor {
+    constructor() {
+        debug.log("party.js PartyMembers constructor", this)
+    }
+
+    /** @override */
+    prepareDerivedData() {
+        super.prepareDerivedData();
+        debug.log("party.js PartyMembers prepareDerivedData", this)
+    }
+}
 /**
  * 
  * PartySidebar class
@@ -58,34 +69,57 @@ export class PartySidebar extends SidebarTab {
         if (ui.sidebar) ui.sidebar.tabs.party = this;
         // if (!this.popOut) game.party.apps.push(this);
         if (!game.party) {
-            game['party'] = {
-                members: [],
-                awards: [],
-                logs: [],
-            };
+            this._createParty();
         }
+    }
+
+    async _createParty() {
+        const partyMemberID = "HpIwcPNjQC3kwEN8";
+        let partyMembers = game.actors.get(partyMemberID);
+        debug.log("party.js _createParty", [partyMembers]);
+        if (!partyMembers) {
+            partyMembers = await PartyMembers.create({
+                type: 'npc',
+                name: 'PartyMembers',
+                id: partyMemberID,
+                _id: partyMemberID,
+                content: '<b>Party members information, do not delete</b>',
+            }, { displaySheet: false, temporary: false, keepId: true });
+
+            partyMembers.data.data.party = {
+                logs: [],
+                members: [],
+                awards: []
+            }
+        }
+        debug.log("party.js _createParty", [partyMembers]);
+        game['party'] = partyMembers;
+        this.partyMembers = partyMembers;
     }
 
     /** @override */
     static documentName = "Party";
 
+    get party() {
+        return game.party;
+    }
     /**
      * Return an array of party members.
     * @type {Members[]}
     */
     get members() {
-        return game.party.members;
+        return game.party.data.data.party.members;
     }
 
     /**
      * get awards
      */
     get awards() {
-        return game.party.awards;
+        return game.party.data.data.party.awards;
     }
 
     get logs() {
-        return game.party.logs;
+        return game.party.data.data.party.logs;
     }
 
     /** @override */
@@ -108,10 +142,10 @@ export class PartySidebar extends SidebarTab {
     initialize({ party = null, render = true } = {}) {
 
         // Retrieve a default encounter if none was provided
-        if (party === null) {
-            const members = this.members;
-            party = members.length ? members.find(c => c.data.active) || party[0] : null;
-        }
+        // if (party === null) {
+        //     const members = this.members;
+        //     party = members.length ? members.find(c => c.data.active) || party[0] : null;
+        // }
 
         // Also initialize the popout
         if (this._popout) this._popout.initialize({ party, render: false });
@@ -122,13 +156,12 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async getData(options) {
+        debug.log("party.js getData", [options]);
         // Prepare rendering data
         const data = {
             options: options,
             user: game.user,
-            members: this.members,
-            awards: this.awards,
-            logs: this.logs,
+            party: this.partyMembers,
         };
 
         return data;
@@ -154,11 +187,16 @@ export class PartySidebar extends SidebarTab {
         super.activateListeners(html);
 
         html.find('.party-award-create').click(ev => this._onAwardCreate(ev));
+        html.find('#party-sheet').on("drop", this._onDrop.bind(this));
     }
 
     _onAwardCreate(env) {
-        debug.log("party.js _onAwardCreate", [env], this);
-        this.logs.push({ date: new Date().toString(), text: `CREATED AWARD` })
+        debug.log("party.js _onAwardCreate", { env }, this);
+        let dataBundle = foundry.utils.deepClone(Object.values(this.logs));
+        debug.log("party.js _onAwardCreate dataBundle1", dataBundle);
+        dataBundle.push({ date: new Date().toString(), text: `CREATED AWARD` })
+        debug.log("party.js _onAwardCreate dataBundle2", dataBundle);
+        this.party.update({ 'data.party.logs': dataBundle });
     }
 
 } // end Sidebar

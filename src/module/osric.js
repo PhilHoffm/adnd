@@ -8,7 +8,7 @@ import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
-import { PartySidebar } from "./sidebar/party.js";
+import { PartySidebar, PartyMembers } from "./sidebar/party.js";
 // import { OSRICToken } from "./token/token.js";
 import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
 
