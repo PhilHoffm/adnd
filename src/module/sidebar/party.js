@@ -47,17 +47,6 @@ export function addPartyTab(app, html) {
     // end party tab
 }
 
-export class PartyMembers extends Actor {
-    constructor() {
-        debug.log("party.js PartyMembers constructor", this)
-    }
-
-    /** @override */
-    prepareDerivedData() {
-        super.prepareDerivedData();
-        debug.log("party.js PartyMembers prepareDerivedData", this)
-    }
-}
 /**
  * 
  * PartySidebar class
@@ -78,7 +67,7 @@ export class PartySidebar extends SidebarTab {
         let partyMembers = game.actors.get(partyMemberID);
         debug.log("party.js _createParty", [partyMembers]);
         if (!partyMembers) {
-            partyMembers = await PartyMembers.create({
+            partyMembers = await Actor.create({
                 type: 'npc',
                 name: 'PartyMembers',
                 id: partyMemberID,
@@ -86,15 +75,22 @@ export class PartySidebar extends SidebarTab {
                 content: '<b>Party members information, do not delete</b>',
             }, { displaySheet: false, temporary: false, keepId: true });
 
-            partyMembers.data.data.party = {
-                logs: [],
-                members: [],
-                awards: []
-            }
+            // partyMembers.data.data.party = {
+            //     logs: [],
+            //     members: [],
+            //     awards: []
+            // }
+            await partyMembers.update(
+                {
+                    'data.party.logs': [],
+                    'data.party.awards': [],
+                    'data.party.members': []
+                },
+            );
         }
         debug.log("party.js _createParty", [partyMembers]);
+        // game['party'] = partyMembers;
         game['party'] = partyMembers;
-        this.partyMembers = partyMembers;
     }
 
     /** @override */
@@ -161,7 +157,7 @@ export class PartySidebar extends SidebarTab {
         const data = {
             options: options,
             user: game.user,
-            party: this.partyMembers,
+            party: game.party,
         };
 
         return data;
