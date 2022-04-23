@@ -1,7 +1,21 @@
 .sidebar-tab {
+    padding: 1px;
+    margin: 1px;
 
-    .party-members, .party-awards, .party-logs {
-        padding: 10px;
-        margin: 10px;
+    input {
+        color: white;
+    }
+    // .party-members, .party-awards, .party-logs {
+    // }
+    .member {
+        font-size: large;
+        font-weight: bold;
+    }
+
+    .control {
+        flex-basis: 25px;
+        flex-grow: 0;
+        text-align: center;
+        font-size: 10px;
     }
 }
