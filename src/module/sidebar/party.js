@@ -72,6 +72,7 @@ export class PartySidebar extends SidebarTab {
     }
 
     async _createParty() {
+        let firstTimeInitialization = false;
         let partyMembers = game.actors.get(this.sourcePartyID);
         debug.log("party.js _createParty", [partyMembers]);
         if (!partyMembers) {
@@ -85,16 +86,24 @@ export class PartySidebar extends SidebarTab {
 
             await partyMembers.update(
                 {
-                    'data.party.logs': [],
                     'data.party.awards': [],
                     'data.party.members': [],
-                    'data.party.actors': []
+                    'data.party.individualAwards': [],
                 },
             );
+            firstTimeInitialization = true;
         }
         debug.log("party.js _createParty", [partyMembers]);
         game['party'] = this;
         game['party']['partyMembers'] = partyMembers;
+        if (firstTimeInitialization) {
+            this.addLogEntry(`
+            <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
+            <p></p>\n
+            <p>Look here for logs generated from the Party-Tracker.</p>\n
+            <p>***</p>\n
+            `);
+        }
     }
 
     /** @override */
@@ -126,11 +135,16 @@ export class PartySidebar extends SidebarTab {
         return game.party?.partyMembers.data.data.party.awards;
     }
 
+    get individualawards() {
+        return game.party?.partyMembers.data.data.party.awaindividualAwardsrds;
+    }
+
     /**
      * get logs
      */
     get logs() {
-        return game.party?.partyMembers.data.data.party.logs;
+        // return game.party?.partyMembers.data.data.party.logs;
+        return game.party?.partyMembers.data.data.details.biography.value;
     }
 
     /** @override */
@@ -201,25 +215,25 @@ export class PartySidebar extends SidebarTab {
      * @returns 
      */
     async _onDrop(event) {
-        debug.log("party.js _onDrop", [event]);
+        // debug.log("party.js _onDrop", [event]);
         event.preventDefault();
         const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-        debug.log("party.js _onDrop", [data], data.type, data.id);
+        // debug.log("party.js _onDrop", [data], data.type, data.id);
         if (!data.type) return;
         switch (data.type) {
             case 'Actor':
                 let dupe = (this.members.filter((mem) => { return mem.id === data.id }).length > 0);
                 if (!dupe && data.id !== this.sourcePartyID) {
                     const actor = game.actors.get(data.id);
-                    debug.log("party.js _onDrop actor", actor);
+                    // debug.log("party.js _onDrop actor", actor);
                     const membersBundle = foundry.utils.deepClone(Object.values(this.members));
                     membersBundle.push({ id: data.id, name: actor.name });
                     membersBundle.sort(utilitiesManager.sortByRecordName)
                     await this.party.update({
                         'data.party.members': membersBundle
                     });
-                    this._reRender(true);
-                    debug.log("party.js _onDrop this", this);
+                    this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
+                    // debug.log("party.js _onDrop this", this);
                 } else {
                     debug.log("party.js _onDrop duplicate", data.id);
                 }
@@ -255,6 +269,8 @@ export class PartySidebar extends SidebarTab {
         html.find('.award-create').click(ev => this._onAwardCreate(ev));
         html.find('.award-xp').change(this._awardXPChange.bind(this));
         html.find('.award-text').change(this._awardTextChange.bind(this));
+        html.find('.award-destination').change(this._awardDestinationChange.bind(this));
+
         html.find('.award-delete').click(ev => this._onRemoveAward(ev));
         html.find('.award-apply').click(ev => this._onApplyAwards(ev));
 
@@ -275,7 +291,7 @@ export class PartySidebar extends SidebarTab {
     }
 
     /**
-     * Apply all awards in queue to current party members evenly
+     * Apply all awards in queue to current party members
      * 
      * @param {*} event 
      */
@@ -283,31 +299,55 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         const memberCount = this.members.length;
         debug.log("party.js _onApplyAwards", { memberCount }, this.awards.length);
-        if (memberCount > 0 && this.awards.length > 0) {
+        const partyAwards = this.awards.filter((awd) => { return !awd.targetId });
+        const individualAwards = this.awards.filter((awd) => { return awd.targetId });
+        if (memberCount > 0 && partyAwards.length > 0) {
+            debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
             let xpTotal = 0;
             let xpPerMember = 0;
-            for (const awd of this.awards) {
+            for (const awd of partyAwards) {
                 xpTotal += awd.xp;
             }
             xpPerMember = Math.round(xpTotal / memberCount);
             for (const member of this.members) {
                 const actor = game.actors.get(member.id);
                 if (actor) {
-                    awardExperienceToActor(actor, xpPerMember)
+                    this.awardExperienceToActor(actor, xpPerMember)
+                    const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
+                    debug.log("party.js _onApplyAwards", { personalAwards });
+                    if (personalAwards.length) {
+                        this._awardIndividualAward(actor, personalAwards);
+                    }
                 }
             }
             // flush all awards, we just applied them
             await this.party.update({ 'data.party.awards': [] });
-            this.addLogEntry(`Granted experience awards total ${xpTotal} as ${xpPerMember} per member.`)
+            this.addLogEntry(`Granted experience awards of ${xpPerMember} per member from a pool of ${xpTotal}.`)
         }
     }
 
+    /**
+     * 
+     * Award individual experience to actor
+     * 
+     * @param {*} actor 
+     * @param {*} awards 
+     */
+    async _awardIndividualAward(actor, awards) {
+        let xpTotal = 0;
+        for (const awd of awards) {
+            xpTotal += awd.xp;
+        }
+        await this.awardExperienceToActor(actor, xpTotal);
+        await this.addLogEntry(`Granted personal experience award to ${actor.name} for a total of ${xpTotal}.`);
+    }
     /**
      * 
      * Apply experience to single actor
      * 
      * @param {*} actor 
      * @param {*} xpPerMember 
+     * @param {*} xpPerMember (optional)
      */
     async awardExperienceToActor(actor, xpPerMember) {
         // xp is running total of xp ever received
@@ -322,7 +362,7 @@ export class PartySidebar extends SidebarTab {
         let chatData = {
             content: `
                 <div><h2>Experience Awarded!</h2></div>    
-                <div>${actor.name} earned ${xpPerMember} experience from a pool of ${xpTotal}</div>
+                <div>${actor.name} earned ${xpPerMember} experience</div>
             `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
@@ -383,6 +423,21 @@ export class PartySidebar extends SidebarTab {
         await this.party.update({ 'data.party.awards': bundle });
         this._reRender(true);
     }
+
+    async _awardDestinationChange(event) {
+        event.preventDefault()
+        const element = event.currentTarget;
+        const actorId = element.value;
+        const li = element.closest("li");
+        const index = li.dataset.index;
+        debug.log("party.js _editAwardDestination", { element, actorId, index });
+
+        const bundle = foundry.utils.deepClone(this.awards || []);
+        bundle[index].targetId = actorId;
+        await this.party.update({ 'data.party.awards': bundle });
+        this._reRender(true);
+    }
+
     /**
      * 
      * Create an XP award entry
@@ -408,12 +463,13 @@ export class PartySidebar extends SidebarTab {
         const actorId = li.dataset.id;
         const index = li.dataset.index;
         if (actorId) {
+            const actor = game.actors.get(actorId);
             const membersBundle = foundry.utils.deepClone(Object.values(this.members));
             membersBundle.splice(index, 1);
             await this.party.update({
                 'data.party.members': membersBundle
             });
-            this._reRender(true);
+            this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
         }
     }
 
@@ -442,10 +498,10 @@ export class PartySidebar extends SidebarTab {
      * @param {*} xp 
      * @param {*} sourceId (optional)
      */
-    async addAward(description, xp, sourceId = null) {
+    async addAward(description, xp, sourceId = null, targetId = null) {
         debug.log("party.js addAward", { description, xp, sourceId });
         const awardsBundle = foundry.utils.deepClone(Object.values(this.awards)) || [];
-        awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId });
+        awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId, targetId: targetId });
         await this.party.update({
             'data.party.awards': awardsBundle
         });
@@ -456,13 +512,17 @@ export class PartySidebar extends SidebarTab {
      * 
      * Write a log of what happened.
      * 
+     * Disabled for now //TODO find a place for this?
+     * 
+     * We still use it for the central locale for reRender()
+     * 
      * @param {*} text 
      */
     async addLogEntry(text) {
-        const logsBundle = foundry.utils.deepClone(Object.values(this.logs)) || [];
-        logsBundle.push({ date: new Date().toString(), text: text })
+        let logText = foundry.utils.deepClone(this.logs) || "";
+        logText += `<p>${new Date().toString()}: ${text}</p>\n`;
         await this.party.update({
-            'data.party.logs': logsBundle,
+            'data.details.biography.value': logText,
         });
         this._reRender(true);
     }

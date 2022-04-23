@@ -4,8 +4,14 @@
         padding: 1px;
         margin: 1px;
 
-        input {
+        input, select {
             color: white;
+        }
+        select {
+            background-color: rgb(97, 94, 94);
+            option {
+                background-color: rgb(97, 94, 94);
+            }
         }
         // .party-members, .party-awards, .party-logs {
         // }
@@ -14,12 +20,19 @@
             font-weight: bold;
         }
 
+
         .control {
             flex-basis: 25px;
             flex-grow: 0;
             text-align: center;
             font-size: 10px;
         }
+
+        .party-awards {
+            .award-xp {
+                flex-shrink: 1;
+            }
+        }
     }
-    
+
 }
