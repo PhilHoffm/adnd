@@ -1,21 +1,25 @@
 .sidebar-tab {
-    padding: 1px;
-    margin: 1px;
 
-    input {
-        color: white;
-    }
-    // .party-members, .party-awards, .party-logs {
-    // }
-    .member {
-        font-size: large;
-        font-weight: bold;
-    }
+    .party-tracker {
+        padding: 1px;
+        margin: 1px;
 
-    .control {
-        flex-basis: 25px;
-        flex-grow: 0;
-        text-align: center;
-        font-size: 10px;
+        input {
+            color: white;
+        }
+        // .party-members, .party-awards, .party-logs {
+        // }
+        .member {
+            font-size: large;
+            font-weight: bold;
+        }
+
+        .control {
+            flex-basis: 25px;
+            flex-grow: 0;
+            text-align: center;
+            font-size: 10px;
+        }
     }
+    
 }

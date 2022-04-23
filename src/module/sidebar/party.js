@@ -71,7 +71,7 @@ export class PartySidebar extends SidebarTab {
         if (!partyMembers) {
             partyMembers = await Actor.create({
                 type: 'npc',
-                name: 'PartyMembers',
+                name: 'PartyMembers - DO NOT DELETE',
                 id: this.sourcePartyID,
                 _id: this.sourcePartyID,
                 content: '<b>Party members information, do not delete</b>',
@@ -93,21 +93,23 @@ export class PartySidebar extends SidebarTab {
         }
         debug.log("party.js _createParty", [partyMembers]);
         // game['party'] = partyMembers;
-        game['party'] = partyMembers;
+        // game['party'] = partyMembers;
+        game['party'] = this;
+        game['party']['partyMembers'] = partyMembers;
     }
 
     /** @override */
     static documentName = "Party";
 
     get party() {
-        return game.party;
+        return game.party.partyMembers;
     }
     /**
      * Return an array of party members id.
     * @type {Members[]}
     */
     get members() {
-        return game.party?.data.data.party.members;
+        return game.party?.partyMembers.data.data.party.members;
     }
     //TODO ...
     get actors() {
@@ -118,11 +120,11 @@ export class PartySidebar extends SidebarTab {
      * get awards
      */
     get awards() {
-        return game.party?.data.data.party.awards;
+        return game.party?.partyMembers.data.data.party.awards;
     }
 
     get logs() {
-        return game.party?.data.data.party.logs;
+        return game.party?.partyMembers.data.data.party.logs;
     }
 
     /** @override */
@@ -165,7 +167,8 @@ export class PartySidebar extends SidebarTab {
         const data = {
             options: options,
             user: game.user,
-            party: game.party,
+            sidebar: this,
+            party: game.party?.partyMembers,
             members: this.members,
             awards: this.awards,
             logs: this.logs
@@ -239,6 +242,48 @@ export class PartySidebar extends SidebarTab {
         html.find('.award-xp').change(this._awardXPChange.bind(this));
         html.find('.award-text').change(this._awardTextChange.bind(this));
         html.find('.award-delete').click(ev => this._onRemoveAward(ev));
+        html.find('.party-award-apply').click(ev => this._onApplyAwards(ev));
+    }
+
+    async _onApplyAwards(event) {
+        event.preventDefault();
+        const memberCount = this.members.length;
+        debug.log("party.js _onApplyAwards", { memberCount });
+        if (memberCount > 0) {
+            let xpTotal = 0;
+            let xpPerMember = 0;
+            for (const awd of this.awards) {
+                xpTotal += awd.xp;
+            }
+            xpPerMember = Math.round(xpTotal / memberCount);
+            for (const member of this.members) {
+                const actor = game.actors.get(member.id);
+                if (actor) {
+                    // xp is running total of xp ever received
+                    // applyXP is newly received XP that is due to be applied to class(s)
+                    const applyXP = (actor.data.data.applyxp || 0) + xpPerMember;
+                    const xp = (actor.data.data.xp || 0) + xpPerMember;
+                    // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
+                    await actor.update({
+                        'data.applyxp': applyXP,
+                        'data.xp': xp
+                    });
+                    let chatData = {
+                        content: `
+                                    <div><h2>Experience Awarded!</h2></div>    
+                                    <div>${actor.name} earned ${xpPerMember} experience from a pool of ${xpTotal}</div>
+                            `,
+                        user: game.user.id,
+                        speaker: ChatMessage.getSpeaker({ actor: actor }),
+                        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+                    };
+                    ChatMessage.create(chatData);
+                }
+            }
+            // flush all awards, we just applied them
+            await this.party.update({ 'data.party.awards': [] });
+            this.addLogEntry(`Granted experience awards total ${xpTotal} as ${xpPerMember} per member.`)
+        }
     }
 
     async _onRemoveAward(event) {
@@ -282,16 +327,8 @@ export class PartySidebar extends SidebarTab {
      */
     async _onAwardCreate(env) {
         env.preventDefault();
-        debug.log("party.js _onAwardCreate", { env }, this);
-        const logsBundle = foundry.utils.deepClone(Object.values(this.logs));
-        logsBundle.push({ date: new Date().toString(), text: `CREATED AWARD` })
-        const awardsBundle = foundry.utils.deepClone(Object.values(this.awards));
-        awardsBundle.push({ date: new Date().toString(), text: `New Award`, xp: 1 });
-        await this.party.update({
-            'data.party.logs': logsBundle,
-            'data.party.awards': awardsBundle
-        });
-        this._reRender(true);
+        // debug.log("party.js _onAwardCreate", { env }, this);
+        this.addAward('New award', 1);
     }
 
     /**
@@ -314,6 +351,35 @@ export class PartySidebar extends SidebarTab {
             });
             this._reRender(true);
         }
+    }
 
+    async addDefeatedAward(token) {
+        debug.log("party.js addDefeatedAward", { token });
+        const dupe = (this.awards.filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
+        if (!dupe) {
+            const xp = token.actor.data.data.xp.value || 0;
+            this.addAward(`${token.name} defeated`, xp, token.id);
+        } else {
+            debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+        }
+    }
+
+    async addAward(description, xp, sourceId = null) {
+        debug.log("party.js addAward", { description, xp, sourceId });
+        const awardsBundle = foundry.utils.deepClone(Object.values(this.awards)) || [];
+        awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId });
+        await this.party.update({
+            'data.party.awards': awardsBundle
+        });
+        this.addLogEntry(`Added ${description}`);
+    }
+
+    async addLogEntry(text) {
+        const logsBundle = foundry.utils.deepClone(Object.values(this.logs)) || [];
+        logsBundle.push({ date: new Date().toString(), text: text })
+        await this.party.update({
+            'data.party.logs': logsBundle,
+        });
+        this._reRender(true);
     }
 } // end Sidebar

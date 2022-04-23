@@ -1,58 +1,66 @@
 <section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
     <header id="party-sheet">
+        <div class="party-tracker">
 
-        <ol>
-            <nav class="party-members flexrow">
-                <h2>Members</h2>
-            </nav>
-            <nav class="list flexcol">
-                {{#each members as |member index|}}
-                <li class="flexrow" data-index="{{index}}" data-id="{{member.id}}">
-                    <span class="member">{{member.name}}</span>
-                    <a class="party-member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
-                </li>
-                {{/each}}                    
-            </nav>
-        </ol>
-        <br>
-        <ol>
-            <nav class="party-awards flexrow">
-                <h2>Awards</h2>
-                <a class="party-award-create" title="Add party experience award"><i class="fas fa-plus"></i></a>
-            </nav>
-            <nav class="list flexcol">
-                <div class="award-titles">
-                    <li class="flexrow">
-                        <div>XP</div>
-                        <div>Description</div>
+            <ol>
+                <nav class="party-members flexrow">
+                    <h2>Members</h2>
+                </nav>
+                <nav class="list flexcol">
+                    {{#each members as |member index|}}
+                    <li class="flexrow" data-index="{{index}}" data-id="{{member.id}}">
+                        <span class="member">{{member.name}}</span>
+                        <a class="party-member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
                     </li>
-                </div>
-                {{#each awards as |award index|}}
-                    <li class="flexrow" data-index="{{index}}">
-                        <div>
-                            <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
-                        </div>
-                        <div>
-                            <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description"/>
-                        </div>
-                        <div class="control">
-                            <a class="award-delete" title="Delete award"><i class="fas fa-minus"></i></a>
-                        </div>
-                    </li>
-                {{/each}}
-            </nav>
-        </ol>
-        <ol>
-            <nav class="party-logs flexrow">
-                <h3>Logs</h3>
-            </nav>
-            <nav class="list flexcol">
-                {{#each logs as |log index|}}
-                    <span data-index="{{index}}">{{log.date}}:{{log.text}}</span>
-                {{/each}}
-            </nav>
-        </ol>
-
+                    {{/each}}                    
+                </nav>
+            </ol>
+            <br>
+            <ol>
+                <nav class="party-awards flexrow">
+                    <h2>Awards</h2>
+                    <div class="control">
+                        <a class="party-award-create" title="Add party experience award"><i class="fas fa-plus"></i></a>
+                    </div>
+                    <div class="control">
+                        <a class="party-award-apply" title="Grant all queued awards to current party members"><i class="fas fa-trophy"></i></a>
+                    </div>
+                </nav>
+                <nav class="list flexcol">
+                    {{#if awards.length}}
+                    <div class="award-titles">
+                        <li class="flexrow">
+                            <div>XP</div>
+                            <div>Description</div>
+                        </li>
+                    </div>
+                    {{/if}}
+                    {{#each awards as |award index|}}
+                        <li class="flexrow" data-index="{{index}}">
+                            <div>
+                                <input class="award-xp" type="number" value="{{award.xp}}" data-dtype="Number" />
+                            </div>
+                            <div>
+                                <input class="award-text" type="text" value="{{award.text}}" placeholder="Award description"/>
+                            </div>
+                            <div class="control">
+                                <a class="award-delete" title="Delete award"><i class="fas fa-minus"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
+                </nav>
+            </ol>
+            {{!-- <ol>
+                <nav class="party-logs flexrow">
+                    <h3>Logs</h3>
+                </nav>
+                <nav class="list flexcol">
+                    {{#each logs as |log index|}}
+                        <span data-index="{{index}}">{{log.date}}:{{log.text}}</span>
+                    {{/each}}
+                </nav>
+            </ol> --}}
+        </div>
     </header>
 
 

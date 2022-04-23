@@ -207,6 +207,9 @@ async function setHealthStatusMarkers(targetActor) {
     if (thisActorsToken) {
         const defeated = targetActor.data.data.attributes.hp.value <= targetActor.data.data.attributes.hp.min;
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
+        if (!alreadyDown && defeated) {
+            game.party.addDefeatedAward(thisActorsToken);
+        }
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
