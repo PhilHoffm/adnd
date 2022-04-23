@@ -58,6 +58,13 @@ export class PartySidebar extends SidebarTab {
         super(options);
         if (ui.sidebar) ui.sidebar.tabs.party = this;
         // if (!this.popOut) game.party.apps.push(this);
+
+        /**
+         * This is the source id we use for our faux "database"
+         * It's just a actor/npc we use as a data storage device 
+         * until there is something better to use... BaseDocument coming soon?
+         * 
+         */
         this.sourcePartyID = "HpIwcPNjQC3kwEN8";
         if (!game.party) {
             this._createParty();
@@ -65,7 +72,6 @@ export class PartySidebar extends SidebarTab {
     }
 
     async _createParty() {
-        // const partyMemberID = "HpIwcPNjQC3kwEN8";
         let partyMembers = game.actors.get(this.sourcePartyID);
         debug.log("party.js _createParty", [partyMembers]);
         if (!partyMembers) {
@@ -77,11 +83,6 @@ export class PartySidebar extends SidebarTab {
                 content: '<b>Party members information, do not delete</b>',
             }, { displaySheet: false, temporary: false, keepId: true });
 
-            // partyMembers.data.data.party = {
-            //     logs: [],
-            //     members: [],
-            //     awards: []
-            // }
             await partyMembers.update(
                 {
                     'data.party.logs': [],
@@ -92,8 +93,6 @@ export class PartySidebar extends SidebarTab {
             );
         }
         debug.log("party.js _createParty", [partyMembers]);
-        // game['party'] = partyMembers;
-        // game['party'] = partyMembers;
         game['party'] = this;
         game['party']['partyMembers'] = partyMembers;
     }
@@ -101,6 +100,9 @@ export class PartySidebar extends SidebarTab {
     /** @override */
     static documentName = "Party";
 
+    /**
+     * get party
+     */
     get party() {
         return game.party.partyMembers;
     }
@@ -111,6 +113,7 @@ export class PartySidebar extends SidebarTab {
     get members() {
         return game.party?.partyMembers.data.data.party.members;
     }
+
     //TODO ...
     get actors() {
         return this.members.filter(async (mem) => { return await game.actors.get(mem.id) })
@@ -123,6 +126,9 @@ export class PartySidebar extends SidebarTab {
         return game.party?.partyMembers.data.data.party.awards;
     }
 
+    /**
+     * get logs
+     */
     get logs() {
         return game.party?.partyMembers.data.data.party.logs;
     }
@@ -144,6 +150,7 @@ export class PartySidebar extends SidebarTab {
         return pop;
     }
 
+    /** @override */
     initialize({ party = null, render = true } = {}) {
 
         // Retrieve a default encounter if none was provided
@@ -186,6 +193,13 @@ export class PartySidebar extends SidebarTab {
         return super._render(force, options);
     }
 
+    /**
+     * 
+     * When detecting a dropped item on party-tracker window
+     * 
+     * @param {*} event 
+     * @returns 
+     */
     async _onDrop(event) {
         debug.log("party.js _onDrop", [event]);
         event.preventDefault();
@@ -195,7 +209,6 @@ export class PartySidebar extends SidebarTab {
         switch (data.type) {
             case 'Actor':
                 let dupe = (this.members.filter((mem) => { return mem.id === data.id }).length > 0);
-                debug.log("party.js _onDrop dupe", dupe);
                 if (!dupe && data.id !== this.sourcePartyID) {
                     const actor = game.actors.get(data.id);
                     debug.log("party.js _onDrop actor", actor);
@@ -235,30 +248,42 @@ export class PartySidebar extends SidebarTab {
     activateListeners(html) {
         super.activateListeners(html);
 
-        html.find('.party-award-create').click(ev => this._onAwardCreate(ev));
-        html.find('.party-member-remove').click(ev => this._onRemoveMember(ev));
-        html.find('#party-sheet').on("drop", this._onDrop.bind(this));
+        // listen for actors dropped on the party-tracker
+        html.find('.party-tracker').on("drop", this._onDrop.bind(this));
+        html.find('.member-remove').click(ev => this._onRemoveMember(ev));
 
+        html.find('.award-create').click(ev => this._onAwardCreate(ev));
         html.find('.award-xp').change(this._awardXPChange.bind(this));
         html.find('.award-text').change(this._awardTextChange.bind(this));
         html.find('.award-delete').click(ev => this._onRemoveAward(ev));
-        html.find('.party-award-apply').click(ev => this._onApplyAwards(ev));
+        html.find('.award-apply').click(ev => this._onApplyAwards(ev));
 
         html.find('.logs-purge').click(ev => this._onPurgeLogs(ev));
 
     }
 
+    /**
+     * 
+     * Purge all log entries
+     * 
+     * @param {*} event 
+     */
     async _onPurgeLogs(event) {
         event.preventDefault();
         await this.party.update({ 'data.party.logs': [] });
         this._reRender(true);
     }
 
+    /**
+     * Apply all awards in queue to current party members evenly
+     * 
+     * @param {*} event 
+     */
     async _onApplyAwards(event) {
         event.preventDefault();
         const memberCount = this.members.length;
-        debug.log("party.js _onApplyAwards", { memberCount });
-        if (memberCount > 0) {
+        debug.log("party.js _onApplyAwards", { memberCount }, this.awards.length);
+        if (memberCount > 0 && this.awards.length > 0) {
             let xpTotal = 0;
             let xpPerMember = 0;
             for (const awd of this.awards) {
@@ -268,25 +293,7 @@ export class PartySidebar extends SidebarTab {
             for (const member of this.members) {
                 const actor = game.actors.get(member.id);
                 if (actor) {
-                    // xp is running total of xp ever received
-                    // applyXP is newly received XP that is due to be applied to class(s)
-                    const applyXP = (actor.data.data.applyxp || 0) + xpPerMember;
-                    const xp = (actor.data.data.xp || 0) + xpPerMember;
-                    // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
-                    await actor.update({
-                        'data.applyxp': applyXP,
-                        'data.xp': xp
-                    });
-                    let chatData = {
-                        content: `
-                                    <div><h2>Experience Awarded!</h2></div>    
-                                    <div>${actor.name} earned ${xpPerMember} experience from a pool of ${xpTotal}</div>
-                            `,
-                        user: game.user.id,
-                        speaker: ChatMessage.getSpeaker({ actor: actor }),
-                        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
-                    };
-                    ChatMessage.create(chatData);
+                    awardExperienceToActor(actor, xpPerMember)
                 }
             }
             // flush all awards, we just applied them
@@ -295,6 +302,40 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
+    /**
+     * 
+     * Apply experience to single actor
+     * 
+     * @param {*} actor 
+     * @param {*} xpPerMember 
+     */
+    async awardExperienceToActor(actor, xpPerMember) {
+        // xp is running total of xp ever received
+        // applyXP is newly received XP that is due to be applied to class(s)
+        const applyXP = (actor.data.data.applyxp || 0) + xpPerMember;
+        const xp = (actor.data.data.xp || 0) + xpPerMember;
+        // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
+        await actor.update({
+            'data.applyxp': applyXP,
+            'data.xp': xp
+        });
+        let chatData = {
+            content: `
+                <div><h2>Experience Awarded!</h2></div>    
+                <div>${actor.name} earned ${xpPerMember} experience from a pool of ${xpTotal}</div>
+            `,
+            user: game.user.id,
+            speaker: ChatMessage.getSpeaker({ actor: actor }),
+            type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+        };
+        ChatMessage.create(chatData);
+    }
+    /**
+     * 
+     * Delete a select award
+     * 
+     * @param {*} event 
+     */
     async _onRemoveAward(event) {
         event.preventDefault();
         const element = event.currentTarget;
@@ -309,6 +350,12 @@ export class PartySidebar extends SidebarTab {
         this._reRender(true);
     }
 
+    /**
+     * 
+     * Edit XP field on a award
+     * 
+     * @param {*} event 
+     */
     async _awardXPChange(event) {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
@@ -320,6 +367,12 @@ export class PartySidebar extends SidebarTab {
         this._reRender(true);
     }
 
+    /**
+     * 
+     * Edit text field on award
+     * 
+     * @param {*} event 
+     */
     async _awardTextChange(event) {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
@@ -364,6 +417,12 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
+    /**
+     * 
+     * General function to add defeated npc award ... used by system when npc is defeated
+     * 
+     * @param {*} token 
+     */
     async addDefeatedAward(token) {
         debug.log("party.js addDefeatedAward", { token });
         const dupe = (this.awards.filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
@@ -375,6 +434,14 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
+    /**
+     * 
+     * Add an award
+     * 
+     * @param {*} description 
+     * @param {*} xp 
+     * @param {*} sourceId (optional)
+     */
     async addAward(description, xp, sourceId = null) {
         debug.log("party.js addAward", { description, xp, sourceId });
         const awardsBundle = foundry.utils.deepClone(Object.values(this.awards)) || [];

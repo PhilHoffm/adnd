@@ -9,7 +9,7 @@
                     {{#each members as |member index|}}
                     <li class="flexrow" data-index="{{index}}" data-id="{{member.id}}">
                         <span class="member">{{member.name}}</span>
-                        <a class="party-member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
+                        <a class="member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
                     </li>
                     {{/each}}                    
                 </nav>
@@ -20,10 +20,10 @@
                 <nav class="party-awards flexrow">
                     <h2>Awards</h2>
                     <div class="control">
-                        <a class="party-award-create" title="Add party experience award"><i class="fas fa-plus"></i></a>
+                        <a class="award-create" title="Add party experience award"><i class="fas fa-plus"></i></a>
                     </div>
                     <div class="control">
-                        <a class="party-award-apply" title="Grant all queued awards to current party members"><i class="fas fa-trophy"></i></a>
+                        <a class="award-apply" title="Grant all queued awards to current party members"><i class="fas fa-trophy"></i></a>
                     </div>
                 </nav>
                 <nav class="list flexcol">
