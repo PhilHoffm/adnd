@@ -1,7 +1,6 @@
 <section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
-    <header id="party-sheet">
-        <div class="party-tracker">
-
+    {{!-- <header id="party-sheet">Party Tracker</header> --}}
+        <ol class="party-tracker directory-list">
             <ol>
                 <nav class="party-members flexrow">
                     <h2>Members</h2>
@@ -16,6 +15,7 @@
                 </nav>
             </ol>
             <br>
+
             <ol>
                 <nav class="party-awards flexrow">
                     <h2>Awards</h2>
@@ -50,18 +50,21 @@
                     {{/each}}
                 </nav>
             </ol>
-            {{!-- <ol>
+
+            <ol>
                 <nav class="party-logs flexrow">
                     <h3>Logs</h3>
+                    <div class="control">
+                        <a class="logs-purge" title="Purge all log entries"><i class="fas fa-trash"></i></a>
+                    </div>
                 </nav>
                 <nav class="list flexcol">
                     {{#each logs as |log index|}}
                         <span data-index="{{index}}">{{log.date}}:{{log.text}}</span>
                     {{/each}}
                 </nav>
-            </ol> --}}
-        </div>
-    </header>
+            </ol>
+        </ol>
 
-
+    <footer class="directory-footer"></footer>
 </section>

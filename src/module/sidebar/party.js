@@ -243,6 +243,15 @@ export class PartySidebar extends SidebarTab {
         html.find('.award-text').change(this._awardTextChange.bind(this));
         html.find('.award-delete').click(ev => this._onRemoveAward(ev));
         html.find('.party-award-apply').click(ev => this._onApplyAwards(ev));
+
+        html.find('.logs-purge').click(ev => this._onPurgeLogs(ev));
+
+    }
+
+    async _onPurgeLogs(event) {
+        event.preventDefault();
+        await this.party.update({ 'data.party.logs': [] });
+        this._reRender(true);
     }
 
     async _onApplyAwards(event) {
@@ -299,6 +308,7 @@ export class PartySidebar extends SidebarTab {
         });
         this._reRender(true);
     }
+
     async _awardXPChange(event) {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
@@ -309,6 +319,7 @@ export class PartySidebar extends SidebarTab {
         await this.party.update({ 'data.party.awards': bundle });
         this._reRender(true);
     }
+
     async _awardTextChange(event) {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
@@ -374,6 +385,12 @@ export class PartySidebar extends SidebarTab {
         this.addLogEntry(`Added ${description}`);
     }
 
+    /**
+     * 
+     * Write a log of what happened.
+     * 
+     * @param {*} text 
+     */
     async addLogEntry(text) {
         const logsBundle = foundry.utils.deepClone(Object.values(this.logs)) || [];
         logsBundle.push({ date: new Date().toString(), text: text })
