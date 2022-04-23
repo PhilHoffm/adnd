@@ -431,6 +431,7 @@ export class OSRICActorSheet extends ActorSheet {
       // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
       html.find(".item .item-name").click((event) => this._onItemSummary(event));
 
+      html.find('.apply-experience').click(this._applyExperinece.bind(this));
 
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
@@ -581,6 +582,41 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+  /**
+   * 
+   * Actor applies awaiting applyxp to classes
+   * 
+   * @param {*} event 
+   */
+  async _applyExperinece(event) {
+    const xpToApply = this.actor.data.data.applyxp;
+    const classCount = this.actor.getActiveClassCount();
+    debug.log("actor-sheet.js _applyExperinece", { event, xpToApply, classCount });
+    if (xpToApply > 0 && classCount > 0) {
+      const xpPerClass = Math.round(xpToApply / classCount);
+      debug.log("actor-sheet.js _applyExperinece", { xpPerClass });
+      this.actor.data.data.classes.forEach((classEntry) => {
+        // const classSource = this.items.get(classEntry.id);
+        if (classEntry.data.data.active) {
+          const newXPTotal = classEntry.data.data.xp + xpPerClass;
+          classEntry.update({ 'data.xp': newXPTotal });
+          let chatData = {
+            content: `
+                <div><h2>Applied Experience</h2></div>    
+                <div>${this.actor.name} applied ${xpPerClass} experience to ${classEntry.name}</div>
+            `,
+            user: game.user.id,
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+            type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+          };
+          ChatMessage.create(chatData);
+
+        }
+      });
+      // applyxp applied, reset to 0
+      this.actor.update({ 'data.applyxp': 0 });
+    }
+  }
 
   /**
      * Event triggered when a memorization spell slot drop down is selected

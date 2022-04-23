@@ -1015,6 +1015,21 @@ export class OSRICActor extends Actor {
 
   /**
    * 
+   * Return the max active classes for this character
+   * 
+   * @returns 
+   */
+  getActiveClassCount() {
+    let classCount = 0;
+    this.data.data.classes.forEach((classEntry) => {
+      if (classEntry.data.data.active) classCount++;
+    });
+
+    return classCount;
+  }
+
+  /**
+   * 
    * @returns max level for deactive class
    */
   getMaxDeactiveLevel() {

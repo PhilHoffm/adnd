@@ -29,7 +29,7 @@
         </div>
         <div class="flexrow">
             <input style="flex-grow: 1;"type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
-            <input name="data.xp" type="number" value="{{data.xp}}" {{#unless ../isGM}}readonly{{/unless}}/>
+            <input name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/>
         </div>
 
         <ul class="class-advancement-header item-titles">
