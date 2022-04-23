@@ -591,10 +591,8 @@ export class OSRICActorSheet extends ActorSheet {
   async _applyExperinece(event) {
     const xpToApply = this.actor.data.data.applyxp;
     const classCount = this.actor.getActiveClassCount();
-    debug.log("actor-sheet.js _applyExperinece", { event, xpToApply, classCount });
     if (xpToApply > 0 && classCount > 0) {
       const xpPerClass = Math.round(xpToApply / classCount);
-      debug.log("actor-sheet.js _applyExperinece", { xpPerClass });
       this.actor.data.data.classes.forEach((classEntry) => {
         // const classSource = this.items.get(classEntry.id);
         if (classEntry.data.data.active) {
@@ -613,7 +611,7 @@ export class OSRICActorSheet extends ActorSheet {
 
         }
       });
-      // applyxp applied, reset to 0
+      // applyxp used, reset to 0
       this.actor.update({ 'data.applyxp': 0 });
     }
   }
