@@ -23,8 +23,8 @@ export function capitalize(s) {
  *           utilitiesManager.runAsGM({
  *               operation: 'applyActionEffect',
  *               user: game.user.id,
- *               sourceId: source.id,
- *               targetId: target.id,
+ *               sourceActorId: source.id,
+ *               targetActorId: target.id,
  *               targetTokenId: token.id,
  *               targetItemId: item.id,
  *               itemUpdate: {'some.path': value}
@@ -110,6 +110,11 @@ async function runGMCommand(data) {
     // console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
     switch (data.operation) {
 
+        case 'game.party.updateMember':
+            if (data.sourceId) {
+                game.party.updateMember(data.sourceId);
+            }
+            break;
         case "tokenActorUpdate":
             await targetToken.actor.update(data.update);
             break;

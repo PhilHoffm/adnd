@@ -14,6 +14,7 @@ import * as utilitiesManager from "../utilities.js";
  * @param {*} html 
  */
 export function addPartyTab(app, html) {
+    if (!game.user.isGM) return;
     // Create tab Party
     // Calculate new tab width
     html[0]
@@ -274,6 +275,14 @@ export class PartySidebar extends SidebarTab {
             const actorId = li.dataset.id;
             const actor = game.actors.get(actorId);
             if (actor) this.longRest(actor);
+        });
+        html.find('.member, .token-image').click(ev => {
+            ev.preventDefault()
+            const element = ev.currentTarget;
+            const li = element.closest("li");
+            const actorId = li.dataset.id;
+            const actor = game.actors.get(actorId);
+            actor.sheet.render(true);
         });
 
         html.find('.award-create').click(ev => this._onAwardCreate(ev));
@@ -598,4 +607,36 @@ export class PartySidebar extends SidebarTab {
 
         this.addLogEntry(`${actor.name} took a long rest.`);
     }
+
+    /**
+     * 
+     * Update member entry from actorId
+     * 
+     * this is called in deriveddata from actor.js as backend way to keep this updated
+     * 
+     * @param {*} actorId 
+     */
+    async updateMember(actorId) {
+
+        if (!game.party?.partyMembers) return;
+
+        const membersBundle = foundry.utils.deepClone(Object.values(this.members));
+        for (let i = 0; i < membersBundle.length; i++) {
+            if (actorId === membersBundle[i].id) {
+                const actor = game.actors.get(membersBundle[i].id);
+                // remove current entry
+                membersBundle.splice(i, 1);
+                // update
+                membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
+                membersBundle.sort(utilitiesManager.sortByRecordName)
+                // apply
+                await this.party.update({
+                    'data.party.members': membersBundle
+                });
+                this._reRender(true);
+                break;
+            }
+        }
+    }
+
 } // end Sidebar
