@@ -15,9 +15,21 @@
         }
         // .party-members, .party-awards, .party-logs {
         // }
-        .member {
-            font-size: large;
-            font-weight: bold;
+        .party-members {
+            .entry {
+                align-items: center;
+                .member {
+                    font-size: large;
+                    font-weight: bold;
+                }
+                .token-image {
+                    margin: 0;
+                    flex: 0 0 32px;
+                    height: 32px;
+                    margin-right: 10px;                
+                }
+            }
+
         }
 
 

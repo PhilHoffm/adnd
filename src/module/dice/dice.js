@@ -214,7 +214,7 @@ export async function rollCast(dd) {
         if (!game.user.isGM) return;
     }
     else if (!dd.isCastSpell && dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(dd.source, dd.action)) {
+        if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
             console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
@@ -322,7 +322,7 @@ export async function rollAttack(dd) {
     }
     // if this is an action with a "charged" use track it
     else if (dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(dd.source, dd.action)) {
+        if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
             debug.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);

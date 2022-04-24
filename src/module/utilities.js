@@ -279,9 +279,9 @@ export async function useWeaponAmmo(actor, weapon) {
  * @param {*} action 
  * @returns 
  */
-export async function useActionCharge(actor, action) {
+export async function useActionCharge(actor, itemSource, action) {
     // console.log("utilities.js useActionCharge", { actor, action })
-    let actionBundle = foundry.utils.deepClone(actor.data.data.actions);
+    let actionBundle = itemSource ? foundry.utils.deepClone(itemSource.data.data.actions) : foundry.utils.deepClone(actor.data.data.actions);
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;
@@ -289,7 +289,7 @@ export async function useActionCharge(actor, action) {
     let used = action.resource.count.value;
     const itemId = action.resource.itemId;
 
-    // console.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
+    debug.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
 
     switch (type) {
         case 'charged':
@@ -297,7 +297,8 @@ export async function useActionCharge(actor, action) {
                 // console.log("utilities.js useActionCharge itemCount - (used + cost)", (used + cost))
                 // console.log("utilities.js useActionCharge itemCount - max", max)
                 actionBundle[action.index].resource.count.value = (used + cost);
-                await actor.update({ "data.actions": actionBundle })
+                itemSource ? await itemSource.update({ "data.actions": actionBundle }) :
+                    await actor.update({ "data.actions": actionBundle })
                 // console.log("utilities.js useActionCharge TRUE")
                 return true;
             } else {

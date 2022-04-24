@@ -227,7 +227,7 @@ export class PartySidebar extends SidebarTab {
                     const actor = game.actors.get(data.id);
                     // debug.log("party.js _onDrop actor", actor);
                     const membersBundle = foundry.utils.deepClone(Object.values(this.members));
-                    membersBundle.push({ id: data.id, name: actor.name });
+                    membersBundle.push({ id: data.id, name: actor.name, img: actor.img });
                     membersBundle.sort(utilitiesManager.sortByRecordName)
                     await this.party.update({
                         'data.party.members': membersBundle
@@ -264,7 +264,17 @@ export class PartySidebar extends SidebarTab {
 
         // listen for actors dropped on the party-tracker
         html.find('.party-tracker').on("drop", this._onDrop.bind(this));
+        html.find('.party-longrest').click(ev => this.partyLongRest(ev));
+
         html.find('.member-remove').click(ev => this._onRemoveMember(ev));
+        html.find('.member-longrest').click(ev => {
+            ev.preventDefault()
+            const element = ev.currentTarget;
+            const li = element.closest("li");
+            const actorId = li.dataset.id;
+            const actor = game.actors.get(actorId);
+            if (actor) this.longRest(actor);
+        });
 
         html.find('.award-create').click(ev => this._onAwardCreate(ev));
         html.find('.award-xp').change(this._awardXPChange.bind(this));
@@ -347,7 +357,6 @@ export class PartySidebar extends SidebarTab {
      * 
      * @param {*} actor 
      * @param {*} xpPerMember 
-     * @param {*} xpPerMember (optional)
      */
     async awardExperienceToActor(actor, xpPerMember) {
         // xp is running total of xp ever received
@@ -525,5 +534,68 @@ export class PartySidebar extends SidebarTab {
             'data.details.biography.value': logText,
         });
         this._reRender(true);
+    }
+
+    /**
+     * 
+     * Process a long rest for entire party member list
+     * 
+     * @param {*} event 
+     */
+    async partyLongRest(event) {
+        event.preventDefault();
+        for (const member of this.members) {
+            const actor = game.actors.get(member.id);
+            if (actor) this.longRest(actor);
+        }
+    }
+
+    /**
+     * 
+     * Process a long rest for an actor
+     * 
+     * @param {*} actor 
+     */
+    async longRest(actor) {
+        let updates = [];
+        // reset all spell memorizations
+        const memBundle = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
+        for (const spellType of ['arcane', 'divine']) {
+            for (let level = 0; level < memBundle[spellType].length; level++) {
+                for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
+                    memBundle[spellType][level][slot].cast = false;
+                }
+            }
+        }
+        //
+
+        // reset daily actions on actor directly
+        const actionBundle = foundry.utils.deepClone(actor.data.data.actons) || [];
+        for (let act = 0; act < actionBundle.length; act++) {
+            if (actionBundle[act].resource.type === 'daily') {
+                actionBundle[act].resource.value = 0;
+            }
+        }
+        actor.update({
+            'data.spellInfo.memorization': memBundle,
+            'data.actions': actionBundle
+        });
+
+        // scan inventory of actor for items with daily resets
+        for (const item of actor.items) {
+            const itemActionBundle = foundry.utils.deepClone(item.data.data.actions) || [];
+            for (let act = 0; act < itemActionBundle.length; act++) {
+                if (itemActionBundle[act].resource.type === 'charged'
+                    && itemActionBundle[act].resource.reusetime === 'daily') {
+                    itemActionBundle[act].resource.count.value = 0;
+                }
+            }
+            item.update({
+                'data.actions': itemActionBundle
+            });
+        }
+        //
+
+        this.addLogEntry(`${actor.name} took a long rest.`);
     }
 } // end Sidebar
