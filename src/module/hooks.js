@@ -63,8 +63,7 @@ export default function () {
      */
     Hooks.on("createItem", async (item, options, userId) => {
         debug.log("hooks.js createItem", { item, options, userId });
-        debug.log("hooks.js createItem", game.user.isGM);
-        if (!game.user.isGM) return;
+        if (!item.isOwner) return;
 
         if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
 
@@ -229,8 +228,9 @@ export default function () {
             // item coming from actor
             if (actor) {
                 // check quantity?
+                //TODO Dialog for how many to take?
                 const item = await actor.getEmbeddedDocument("Item", itemData.itemId);
-                const itemCount = (parseInt(item.data.data.quantity) || 0) - 1;
+                let itemCount = (parseInt(item.data.data.quantity) || 0) - 1;
                 if (itemCount <= 0) {
                     // actor.deleteEmbeddedDocuments("Item", [itemData.itemId]);
                     utilitiesManager.runAsGM({

@@ -333,6 +333,7 @@ export class OSRICItem extends Item {
    */
   postCreateItem() {
     let updates = {};
+    debug.log("item.js postCreateItem")
     if (this.isOwned) {
       // set quantity to 1 if it's set to 0
       // console.log("item.js postCreateItem", this);
@@ -359,8 +360,7 @@ export class OSRICItem extends Item {
     }
 
     // set a defailt icon when first made
-    if (!this.img || this.image === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
-
+    if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
     // console.log("item.js postCreateItem ", { updates });
     this.update(updates);
   }

@@ -387,7 +387,7 @@ async function osricAttackRoll(dd, targetToken) {
         for (const profItem of dd.source.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === dd.item.id) {
-                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit);
+                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit, dd.source.getRollData());
                     profHit += weaponHitMod;
                 }
             }

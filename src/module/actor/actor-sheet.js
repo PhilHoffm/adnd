@@ -526,10 +526,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _onDragItemStart(event) {
-    // let itemId = event.currentTarget.getAttribute("data-item-id");
-
     debug.log("actor-sheet.js _onDragItemStart", [event]);
-
     const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;
     const li = element.closest("li");
@@ -546,13 +543,11 @@ export class OSRICActorSheet extends ActorSheet {
 
     debug.log("actor-sheet.js _onDragItemStart", [itemId, itemUuid, type, owned]);
 
-    // console.log("actor-sheet.js _onDragItemStart", { event, rootAttr, element, li, itemId, type, controlType, index, level, owned });
-
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
       const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);//await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
       const item = itemSource.toObject();
-      // console.log("actor-sheet.js _onDragItemStart", { itemSource, item });
+
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
         actorId: this.actor.id,
@@ -565,7 +560,9 @@ export class OSRICActorSheet extends ActorSheet {
         },
         root: rootAttr
       }));
+
     } else {
+
       const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
       const item = itemSource.toObject();
       debug.log("actor-sheet.js _onDragItemStart COPYING ITEM");
@@ -579,6 +576,7 @@ export class OSRICActorSheet extends ActorSheet {
         itemId: itemSource.id,
         root: rootAttr
       }));
+
     }
   }
 

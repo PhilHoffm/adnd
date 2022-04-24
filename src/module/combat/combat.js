@@ -753,7 +753,7 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
         for (const profItem of sourceActor.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === sourceItem.id) {
-                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage);
+                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage, sourceActor.getRollData());
                     profDamage += weaponDamageMod;
                 }
             }
