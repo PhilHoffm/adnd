@@ -8,6 +8,8 @@ import * as debug from "../debug.js";
 export function migrationChecks() {
     const currentVersion = game.settings.get("osric", "systemMigrationVersion");
     debug.log("migration.js migrationChecks", { currentVersion }, game.system.data.version);
+
+    // enable this once the versioning has settled in
     // if (!currentVersion) {
     //     return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
     // }
@@ -222,10 +224,13 @@ function _migrateCost(item, updateData) {
     if (['item', 'weapon', 'armor', 'potion'].includes(item.type)) {
         const originalCost = item.data.cost;
         if (originalCost) {
-            const [itemCost, itemCurrency] = originalCost.split(" ");
-            const newCost = { value: itemCost, currency: itemCurrency };
-            // updateData["data.-=cost"] = null;
-            updateData["data.cost"] = newCost;
+            if (originalCost.match(/\d+ \w+/)) {
+                const [itemCost, itemCurrency] = originalCost.split(" ");
+                const newCost = { value: parseInt(itemCost) || 0, currency: itemCurrency };
+                updateData["data.cost"] = newCost;
+            } else {
+                updateData["data.-=cost"] = null;
+            }
         }
     }
     return updateData;
