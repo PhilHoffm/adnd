@@ -1397,14 +1397,17 @@ export class OSRICActorSheet extends ActorSheet {
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
     for (const subItem of source.data.data.itemList) {
-      const abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
+      let abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
       // we have ability and yet we're to low for it now
       if (abilityItem && subItem.level > level) {
         removeAbilityIds.push(subItem.id);
         // dont have ability but we can use it
       } else if (!abilityItem && (!subItem.level || subItem.level <= level)) {
         // const newAbility = game.items.get(subItem.id);
-        const newAbility = await utilitiesManager.getItem(subItem.id);
+        // let newAbility = await utilitiesManager.getItem(subItem.id);
+        // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
+        // get the source of the item
+        let newAbility = await fromUuid(subItem.uuid);
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
           addAbilities.push(newAbilityData);

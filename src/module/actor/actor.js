@@ -1138,7 +1138,7 @@ export class OSRICActor extends Actor {
   * @returns 
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
-    // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
+    // debug.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
         const source = this.items.get(itemId);
@@ -1178,7 +1178,8 @@ export class OSRICActor extends Actor {
             // so if it's a class item we skip it
             if (source.type !== 'class') {
               // const newSubItem = game.items.get(subItem.id);
-              const newSubItem = await utilitiesManager.getItem(subItem.id);
+              // const newSubItem = await utilitiesManager.getItem(subItem.id);
+              const newSubItem = await fromUuid(subItem.uuid);
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                 if (newItemData) {
@@ -1190,7 +1191,7 @@ export class OSRICActor extends Actor {
           }
           if (createSubItems.length) {
             const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
-            // console.log("actor.js createEmbeddedDocuments newList", { newList });
+            // debug.log("actor.js createEmbeddedDocuments newList", { newList });
           }
         }
       }
