@@ -217,10 +217,10 @@ export default function () {
      * 
 
      */
-    Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
-        debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
-        return true; // let super continue
-    });
+    // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
+    // debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
+    // return true; // let super continue
+    // });
 
     /**
      * When something dropped on canvas
