@@ -4,6 +4,15 @@ export const registerSystemSettings = function () {
      * Register initiative dice setting
      */
 
+  // Internal System Migration Version
+  game.settings.register("osric", "systemMigrationVersion", {
+    name: "System Migration Version",
+    scope: "world",
+    config: false,
+    type: String,
+    default: ""
+  });
+
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
     name: "SETTINGS.OsricinitiativeFormula",

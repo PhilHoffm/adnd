@@ -15,6 +15,7 @@ import * as encounterManager from "./item/encounter.js";
 import { hudActions } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
+import { migrationChecks } from "./system/migration.js";
 
 export default function () {
     /**
@@ -123,6 +124,9 @@ export default function () {
      */
     Hooks.on("ready", async () => {
         // console.log("hooks.js Hook:ready");
+
+        migrationChecks();
+
         game.socket.on('system.osric', (data) => {
             // console.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
