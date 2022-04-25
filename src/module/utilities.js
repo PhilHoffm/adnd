@@ -127,6 +127,12 @@ async function runGMCommand(data) {
             }
             break;
 
+        case 'createEmbeddedDocuments':
+            if (targetActor && data.itemData) {
+                await targetActor.createEmbeddedDocuments("Item", [data.itemData]);
+            }
+            break;
+
         case "deleteActiveEffect":
             targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
             break;
@@ -668,5 +674,55 @@ export async function setSaveCache(sourceActor, targetToken) {
             tag: 'saveCache',
             data: { save: 'halve', sourceId: sourceActor.id }
         }
+    });
+}
+
+/**
+ * 
+ * prompt dialog for a quantity of something
+ * 
+ * @param {*} mincount 
+ * @param {*} maxcount 
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', options = {}) {
+
+    debug.log("utilities.js quantityDialog", { mincount, maxcount });
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-quantity.hbs", {
+        question,
+        mincount,
+        maxcount,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        let quantity = 0;
+        quantity = form.quantity.value
+        if (quantity < mincount) quantity = min;
+        if (quantity > maxcount) quantity = maxcount;
+
+        return quantity;
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'Take',
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: 'Leave',
+                    callback: html => resolve(null)
+                }
+            },
+            close: () => resolve(null)
+        }, options).render(true);
     });
 }

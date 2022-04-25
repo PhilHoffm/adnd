@@ -219,40 +219,6 @@ export default function () {
      */
     Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
         debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
-
-        // if loot item we need to manage
-        if (itemData.loot) {
-            itemData.data.data.quantity = 1;
-            const token = await fromUuid(itemData.actorUuid);
-            const actor = token.actor;
-            // item coming from actor
-            if (actor) {
-                // check quantity?
-                //TODO Dialog for how many to take?
-                const item = await actor.getEmbeddedDocument("Item", itemData.itemId);
-                let itemCount = (parseInt(item.data.data.quantity) || 0) - 1;
-                if (itemCount <= 0) {
-                    // actor.deleteEmbeddedDocuments("Item", [itemData.itemId]);
-                    utilitiesManager.runAsGM({
-                        operation: 'deleteEmbeddedDocuments',
-                        user: game.user.id,
-                        targetTokenId: token.id,
-                        targetItemId: itemData.itemId,
-                    });
-                } else {
-                    // update the removed quantity
-                    utilitiesManager.runAsGM({
-                        operation: 'itemUpdate',
-                        user: game.user.id,
-                        targetTokenId: token.id,
-                        targetItemId: itemData.itemId,
-                        update: { 'data.quantity': itemCount },
-                    });
-                    // item.update({ 'data.quantity': itemCount });
-                }
-            }
-        }
-
         return true; // let super continue
     });
 
@@ -391,14 +357,14 @@ export default function () {
     });
 
     Hooks.on("renderSidebar", async (app, html) => {
-        debug.log("hooks.js renderSidebar", { app, html })
+        // debug.log("hooks.js renderSidebar", { app, html })
 
         // add the partyTab
         addPartyTab(app, html);
     });
 
     Hooks.on("renderSidebarTab", async (app, html) => {
-        debug.log("hooks.js renderSidebarTab", { app, html })
+        // debug.log("hooks.js renderSidebarTab", { app, html })
     });
 
 } // end hooks initializations

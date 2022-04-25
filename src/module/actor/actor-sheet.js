@@ -51,6 +51,62 @@ export class OSRICActorSheet extends ActorSheet {
     return `${path}/${this.actor.data.type}-sheet.hbs`;
   }
 
+  /** @override */
+  /**
+   * 
+   * We override this so we can ask for quantity taken when "looting" body/chest/etc
+   * 
+   * @param {*} event 
+   * @param {*} data 
+   * @returns 
+   */
+  async _onDropItem(event, data) {
+    // debug.log("actor-sheet.js _onDropItem", { event, data });
+
+    if (data.type === 'Item' && data.loot) {
+      let count = data.data.data.quantity;
+      // ask how many to take
+      const lootCount = await utilitiesManager.quantityDialog(0, count,
+        `Loot how many (0-${count})?`, `Looting ${data.data.name}`);
+      if (lootCount) {
+        // change the quantity of the item to the amount taken
+        data.data.data.quantity = lootCount;
+        // get actor/owner of item looted
+        const sourceToken = await fromUuid(data.actorUuid);
+        const sourceActor = sourceToken.actor;
+        // item coming from actor
+        if (sourceActor) {
+          // get the original item
+          const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
+          let sourceItemCount = parseInt(item.data.data.quantity)
+          let remainingQuantity = (sourceItemCount - lootCount)
+          if (lootCount && sourceItemCount) {
+            if (remainingQuantity <= 0) {
+              utilitiesManager.runAsGM({
+                operation: 'deleteEmbeddedDocuments',
+                user: game.user.id,
+                targetTokenId: sourceToken.id,
+                targetItemId: data.itemId,
+              });
+            } else {
+              // update the removed quantity
+              utilitiesManager.runAsGM({
+                operation: 'itemUpdate',
+                user: game.user.id,
+                targetTokenId: sourceToken.id,
+                targetItemId: data.itemId,
+                update: { 'data.quantity': remainingQuantity },
+              });
+            }
+          }
+        }
+        // we let the default methods of putting the item on the actor from here
+      }
+    }
+
+    return super._onDropItem(event, data);
+  }
+
   //TODO lootable sheet 
   get canLoot() {
     // add check to see if game.user has permissions?
@@ -564,14 +620,15 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
 
       const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
-      const item = itemSource.toObject();
-      debug.log("actor-sheet.js _onDragItemStart COPYING ITEM");
+      const droppedItem = itemSource.toObject();
+      debug.log("actor-sheet.js droppedItem", { droppedItem })
+
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Item",
         loot: loot,
         actorId: this.actor.id,
         actorUuid: this.actor.uuid,
-        data: item,
+        data: droppedItem,
         itemUuid: itemSource.uuid,
         itemId: itemSource.id,
         root: rootAttr
@@ -1461,4 +1518,4 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-}
+} // end actor-sheet
