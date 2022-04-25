@@ -103,6 +103,20 @@
 
 }
 
+.item {
+  .item-header-input, .item-header-titles {
+    .short-number {
+      flex-shrink: 1;
+    }
+    .short-text {
+      flex-shrink: 2;
+    }
+    .longer-number {
+      flex-grow: 2;
+    }
+
+  }
+}
 .inventory {
 
   .item-location {

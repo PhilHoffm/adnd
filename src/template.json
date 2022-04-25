@@ -313,7 +313,10 @@
             ],
             "quantity":0,
             "weight":0,
-            "cost":"",
+            "cost" : {
+               "value": 0,
+               "currency": "gp"
+            },
             "source": "",
             "xp": 0
          },

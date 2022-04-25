@@ -261,7 +261,20 @@ OSRIC.saveTypes = {
     "breath": "OSRIC.saveTypes.breath",
     "none": "OSRIC.actions.abilityTypes.none",
 };
-
+OSRIC.currency = {
+    "pp": "OSRIC.currency.pp",
+    "ep": "OSRIC.currency.ep",
+    "gp": "OSRIC.currency.gp",
+    "sp": "OSRIC.currency.sp",
+    "cp": "OSRIC.currency.cp"
+};
+OSRIC.currencyAbbrv = {
+    "pp": "OSRIC.currency.abbr.pp",
+    "ep": "OSRIC.currency.abbr.ep",
+    "gp": "OSRIC.currency.abbr.gp",
+    "sp": "OSRIC.currency.abbr.sp",
+    "cp": "OSRIC.currency.abbr.cp"
+};
 OSRIC.ArmorClass = "OSRIC.ArmorClass";
 OSRIC.ArmorClassShort = "OSRIC.ArmorClassShort";
 OSRIC.HitPoints = "OSRIC.HitPoints";

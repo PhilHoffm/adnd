@@ -10,13 +10,13 @@
         <li class="item">
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
                 <div class="item-header-titles flexrow">
-                    <div class="item-quantity">
+                    <div class="item-quantity short-number">
                         <label class="resource-label">Quantity</label>
                     </div>
-                    <div class="item-weight">
+                    <div class="item-weight short-number">
                         <label class="resource-label">Weight</label>
                     </div>
-                    <div class="itemn-cost">
+                    <div class="item-cost longer-number">
                         <label class="resource-label">Cost</label>
                     </div>
                     {{#if isGM}}
@@ -28,14 +28,21 @@
                     {{/if}}
                 </div>
                 <div class="item-header-input flexrow">
-                    <div class="item-quantity">
+                    <div class="item-quantity short-number">
                         <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
                     </div>
-                    <div class="item-weight">
+                    <div class="item-weight short-number">
                         <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
                     </div>
-                    <div class="item-cost">
-                        <input type="text" name="data.cost" value="{{data.cost}}" />
+                    <div class="flexrow item-cost longer-number">
+                        <input class="longer-number" type="number" name="data.cost.value" value="{{data.cost.value}}" data-dtype="Number" />
+                        <select class="selector short-text" name="data.cost.currency">
+                            {{#select data.cost.currency}}
+                                {{#each config.currencyAbbrv as |name type|}}
+                                    <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>                        
                     </div>
                     {{#if isGM}}
                     {{#if item.data.data.attributes.magic}}
