@@ -1,10 +1,15 @@
-{{#if item.data.data.attributes.identified }}
-    {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
-{{else}}
-    {{#if isGM}}
+{{#if item.data.data.attributes }}
+    {{#if item.data.data.attributes.identified }}
         {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+    {{else}}
+        {{#if isGM}}
+            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        {{/if}}
     {{/if}}
+{{else}}
+    {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
 {{/if}}
+
 {{#if isGM}}
     {{editor content=data.dmonlytext target="data.dmonlytext" button=true owner=owner editable=editable}}
 {{/if}}
