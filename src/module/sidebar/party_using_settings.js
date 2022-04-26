@@ -63,78 +63,42 @@ export function addPartyTab(app, html) {
 export class PartySidebar extends SidebarTab {
     constructor(options = {}) {
         super(options);
+        this.initialized = false;
         if (ui.sidebar) ui.sidebar.tabs.party = this;
         // if (!this.popOut) game.party.apps.push(this);
 
-        /**
-         * This is the source id we use for our faux "database"
-         * It's just a actor/npc we use as a data storage device 
-         * until there is something better to use... BaseDocument coming soon?
-         * 
-         */
-        this.sourcePartyID = "HpIwcPNjQC3kwEN8";
         if (!game.party) {
-            // this._createParty();
             game['party'] = this;
         }
     }
 
     async _createParty() {
+        this.initialized = true;
         let firstTimeInitialization = false;
-        // let partyMembers = game.actors.get(this.sourcePartyID);
-        let partyMembers = game.settings.get("osric", "partyMembers");
-        debug.log("party.js _createParty", [partyMembers]);
+        let partyMembers = await game.settings.get("osric", "partyMembers");
+        debug.log("party.js _createParty", { partyMembers });
         if (!partyMembers) {
             game.settings.set("osric", "partyMembers", []);
             game.settings.set("osric", "partAwards", []);
             game.settings.set("osric", "partyLogs", []);
-            // partyMembers = await Actor.create({
-            //     type: 'npc',
-            //     name: 'PartyMembers - DO NOT DELETE',
-            //     id: this.sourcePartyID,
-            //     _id: this.sourcePartyID,
-            //     content: '<b>Party members information, do not delete</b>',
-            // }, { displaySheet: false, temporary: false, keepId: true });
-
-            // await partyMembers.update(
-            //     {
-            //         'data.party.awards': [],
-            //         'data.party.members': [],
-            //     },
-            // );
             firstTimeInitialization = true;
         }
-        debug.log("party.js _createParty", [partyMembers]);
+        debug.log("party.js _createParty", { partyMembers });
         game['party'] = this;
         game['party']['partyMembers'] = partyMembers;
         if (firstTimeInitialization) {
             this.addLogEntry(`
-            <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
-            <p></p>\n
-            <p>Look here for logs generated from the Party-Tracker.</p>\n
-            <p>***</p>\n
-            `);
+              <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
+              <p></p>\n
+              <p>Look here for logs generated from the Party-Tracker.</p>\n
+              <p>***</p>\n
+              `);
         }
+        this._reRender(true);
     }
 
     /** @override */
     static documentName = "Party";
-
-    // /**
-    //  * get party
-    //  */
-    // get party() {
-    //     return game.party.partyMembers;
-    // }
-    // /**
-    //  * Return an array of party members id.
-    // * @type {Members[]}
-    // */
-    // get members() {
-    //     // return game.party?.partyMembers.data.data.party.members;
-    //     // return game.party?.partyMembers.members;
-    //     return game.settings.get("osric", "partyMembers");
-    // }
 
     getMembers() {
         return game.settings.get("osric", "partyMembers");
@@ -143,23 +107,15 @@ export class PartySidebar extends SidebarTab {
         await game.settings.set("osric", "partyMembers", memberList);
     }
 
-    /**
-     * get awards
-     */
-    get awards() {
-        // return game.party?.partyMembers.data.data.party.awards;
-        return game.party?.partyMembers.awards;
-    }
-
     getAwards() {
-        return game.settings.get("osric", "partyAwards");
+        return game.settings.get("osric", "partyAwards") || [];
     }
     async setAwards(awardsList) {
         await game.settings.set("osric", "partyAwards", awardsList);
     }
 
     getLogs() {
-        return game.settings.get("osric", "partyLogs");
+        return game.settings.get("osric", "partyLogs") || [];
     }
     async setLogs(logsList) {
         await game.settings.set("osric", "partyLogs", logsList);
@@ -200,27 +156,27 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async getData(options) {
-        debug.log("party.js getData", [options]);
+        // debug.log("party.js getData", [options]);
         // Prepare rendering data
-
-        const data = {
-            options: options,
-            user: game.user,
-            sidebar: this,
-            // party: game.party?.partyMembers,
-            members: this.getMembers(),
-            awards: this.getAwards(),
-            logs: this.getLogs()
-        };
-
-        this.data = data;
+        let data;
+        if (this.initialized) {
+            data = {
+                options: options,
+                user: game.user,
+                sidebar: this,
+                members: this.getMembers(),
+                awards: this.getAwards(),
+                logs: this.getLogs()
+            };
+            this.data = data;
+        }
 
         return data;
     }
 
     /** @override */
     async _render(force, options) {
-        debug.log("party.js _render", force, options);
+        // debug.log("party.js _render", force, options);
         if (!game.user.isGM) return;
         return super._render(force, options);
     }
@@ -240,7 +196,7 @@ export class PartySidebar extends SidebarTab {
         if (!data.type) return;
         switch (data.type) {
             case 'Actor':
-                let dupe = (this.members.filter((mem) => { return mem.id === data.id }).length > 0);
+                let dupe = (this.getMembers().filter((mem) => { return mem.id === data.id }).length > 0);
                 if (!dupe && data.id !== this.sourcePartyID) {
                     const actor = game.actors.get(data.id);
                     // debug.log("party.js _onDrop actor", actor);
@@ -332,7 +288,6 @@ export class PartySidebar extends SidebarTab {
     async _onApplyAwards(event) {
         event.preventDefault();
         const memberCount = this.getMembers().length;
-        debug.log("party.js _onApplyAwards", { memberCount }, this.getAwards().length);
         const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
         const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
         if (memberCount > 0 && partyAwards.length > 0) {
@@ -394,9 +349,9 @@ export class PartySidebar extends SidebarTab {
         });
         let chatData = {
             content: `
-                <div><h2>Experience Awarded!</h2></div>    
-                <div>${actor.name} earned ${xpPerMember} experience</div>
-            `,
+                  <div><h2>Experience Awarded!</h2></div>    
+                  <div>${actor.name} earned ${xpPerMember} experience</div>
+              `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
             type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
@@ -414,7 +369,6 @@ export class PartySidebar extends SidebarTab {
         const element = event.currentTarget;
         const li = element.closest("li");
         const index = li.dataset.index;
-        debug.log("party.js _awardXPChange", { element, index });
         const bundle = foundry.utils.deepClone(Object.values(this.getAwards()));
         bundle.splice(index, 1);
         await this.setAwards(bundle);
@@ -431,7 +385,6 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
         const value = event.target.value;
-        debug.log("party.js _awardXPChange", { index, value });
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].xp = parseInt(value) || 0;
         await this.setAwards(bundle);
@@ -448,7 +401,6 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         const index = $(event.currentTarget).closest('li').data("index");
         const value = event.target.value;
-        debug.log("party.js _awardTextChange", { index, value });
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].text = value;
         await this.setAwards(bundle);
@@ -461,7 +413,6 @@ export class PartySidebar extends SidebarTab {
         const actorId = element.value;
         const li = element.closest("li");
         const index = li.dataset.index;
-        debug.log("party.js _editAwardDestination", { element, actorId, index });
 
         const bundle = foundry.utils.deepClone(this.getAwards() || []);
         bundle[index].targetId = actorId;
@@ -546,7 +497,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} text 
      */
     async addLogEntry(text) {
-        let logBundle = foundry.utils.deepClone(this.getLogs()) || "";
+        let logBundle = foundry.utils.deepClone(this.getLogs()) || [];
         logBundle.push({ date: new Date().toString(), text: text });
         await this.setLogs(logBundle);
         this._reRender(true);
@@ -624,8 +575,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} actorId 
      */
     async updateMember(actorId) {
-
-        if (!game.party?.partyMembers) return;
+        if (!game.party?.getMembers().length) return;
 
         const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
         for (let i = 0; i < membersBundle.length; i++) {

@@ -18,22 +18,22 @@ export const registerSystemSettings = function () {
     name: "System Party Tracker - Members",
     scope: "world",
     config: false,
-    type: String,
-    default: ""
+    type: Array,
+    default: []
   });
-  game.settings.register("osric", "partAwards", {
+  game.settings.register("osric", "partyAwards", {
     name: "System Party Tracker - Awards",
     scope: "world",
     config: false,
-    type: String,
-    default: ""
+    type: Array,
+    default: []
   });
   game.settings.register("osric", "partyLogs", {
     name: "System Party Tracker - Logs",
     scope: "world",
     config: false,
-    type: String,
-    default: ""
+    type: Array,
+    default: []
   });
 
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");

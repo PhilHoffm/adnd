@@ -136,6 +136,8 @@ export default function () {
         Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
 
         await initLibrary.default();
+
+        game.party._createParty();
     });
 
     /**

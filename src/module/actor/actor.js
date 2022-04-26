@@ -96,13 +96,12 @@ export class OSRICActor extends Actor {
 
     // this is a backhanded way to make sure the party-tracker entry
     // is current.
-    if (isPC && game.party) {
+    if (isPC && game.party?.getMembers().length) {
       utilitiesManager.runAsGM({
         operation: 'game.party.updateMember',
         user: game.user.id,
         sourceActorId: this.id
       })
-      // game.party.updateMember(this.id);
     }
 
     debug.log("actor.js prepareDerivedData", this);
