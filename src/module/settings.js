@@ -13,6 +13,29 @@ export const registerSystemSettings = function () {
     default: ""
   });
 
+  // future use with settings instead of stub actor?
+  game.settings.register("osric", "partyMembers", {
+    name: "System Party Tracker - Members",
+    scope: "world",
+    config: false,
+    type: String,
+    default: ""
+  });
+  game.settings.register("osric", "partAwards", {
+    name: "System Party Tracker - Awards",
+    scope: "world",
+    config: false,
+    type: String,
+    default: ""
+  });
+  game.settings.register("osric", "partyLogs", {
+    name: "System Party Tracker - Logs",
+    scope: "world",
+    config: false,
+    type: String,
+    default: ""
+  });
+
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
     name: "SETTINGS.OsricinitiativeFormula",

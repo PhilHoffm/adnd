@@ -26,6 +26,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
+import { migrationChecks } from "./system/migration.js";
 import * as initHooks from "./hooks.js"
 import * as initHandlebars from "./handlebars.js"
 
@@ -46,7 +47,6 @@ Hooks.once('init', async function () {
     },
     OSRICActor,
     OSRICItem,
-    // OSRICCombat,
     config: OSRIC,
     const: CONST,
     diceManager: diceManager,
@@ -55,6 +55,7 @@ Hooks.once('init', async function () {
     effectManager: effectManager,
     actionManager: actionManager,
     utilitiesManager: utilitiesManager,
+    migrationChecks: migrationChecks,
     library: {},
     //    chat: chat,
     rollItemMacro: macrosManager.rollItemMacro,

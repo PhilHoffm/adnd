@@ -1,0 +1,647 @@
+/**
+ * 
+ * Not used currently, need to figure out how to intiate in "ready" instead
+ * of renderSidebar hook
+ * 
+ */
+import * as debug from "../debug.js";
+import * as utilitiesManager from "../utilities.js";
+/**
+ * 
+ * Party Tracker 
+ * 
+ */
+
+/**
+ * 
+ * Add party TAB to sidebar
+ * 
+ * @param {*} app 
+ * @param {*} html 
+ */
+export function addPartyTab(app, html) {
+    if (!game.user.isGM) return;
+    // Create tab Party
+    // Calculate new tab width
+    html[0]
+        .querySelector("#sidebar-tabs")
+        .style.setProperty(
+            "--sidebar-tab-width",
+            CSS.px(
+                Math.floor(
+                    parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
+                    (document.querySelector("#sidebar-tabs").childElementCount + 1)
+                )
+            )
+        );
+
+    const tab = document.createElement("a");
+    tab.classList.add("item");
+    tab.dataset.tab = "party";
+    tab.dataset.tooltip = "Party tracker";
+    if (!("tooltip" in game)) tab.title = "Party tracker";
+
+    // Add icon for tab
+    const icon = document.createElement("i");
+    icon.setAttribute("class", `fas fa-user-cog`);
+    tab.append(icon);
+
+    // Add Party tab to sidebar before compendiums if it's not already there
+    if (!document.querySelector("#sidebar-tabs > [data-tab='party']"))
+        document.querySelector("#sidebar-tabs > [data-tab='combat']").after(tab);
+
+    // this template determines where the <section> for PartySidebar is placed
+    document.querySelector("template#combat").insertAdjacentHTML('afterend', `<template class="tab" id="party" data-tab="party"></template>`);
+    // end party tab
+}
+
+/**
+ * 
+ * PartySidebar class
+ * 
+ */
+export class PartySidebar extends SidebarTab {
+    constructor(options = {}) {
+        super(options);
+        if (ui.sidebar) ui.sidebar.tabs.party = this;
+        // if (!this.popOut) game.party.apps.push(this);
+
+        /**
+         * This is the source id we use for our faux "database"
+         * It's just a actor/npc we use as a data storage device 
+         * until there is something better to use... BaseDocument coming soon?
+         * 
+         */
+        this.sourcePartyID = "HpIwcPNjQC3kwEN8";
+        if (!game.party) {
+            // this._createParty();
+            game['party'] = this;
+        }
+    }
+
+    async _createParty() {
+        let firstTimeInitialization = false;
+        // let partyMembers = game.actors.get(this.sourcePartyID);
+        let partyMembers = game.settings.get("osric", "partyMembers");
+        debug.log("party.js _createParty", [partyMembers]);
+        if (!partyMembers) {
+            game.settings.set("osric", "partyMembers", []);
+            game.settings.set("osric", "partAwards", []);
+            game.settings.set("osric", "partyLogs", []);
+            // partyMembers = await Actor.create({
+            //     type: 'npc',
+            //     name: 'PartyMembers - DO NOT DELETE',
+            //     id: this.sourcePartyID,
+            //     _id: this.sourcePartyID,
+            //     content: '<b>Party members information, do not delete</b>',
+            // }, { displaySheet: false, temporary: false, keepId: true });
+
+            // await partyMembers.update(
+            //     {
+            //         'data.party.awards': [],
+            //         'data.party.members': [],
+            //     },
+            // );
+            firstTimeInitialization = true;
+        }
+        debug.log("party.js _createParty", [partyMembers]);
+        game['party'] = this;
+        game['party']['partyMembers'] = partyMembers;
+        if (firstTimeInitialization) {
+            this.addLogEntry(`
+            <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
+            <p></p>\n
+            <p>Look here for logs generated from the Party-Tracker.</p>\n
+            <p>***</p>\n
+            `);
+        }
+    }
+
+    /** @override */
+    static documentName = "Party";
+
+    // /**
+    //  * get party
+    //  */
+    // get party() {
+    //     return game.party.partyMembers;
+    // }
+    // /**
+    //  * Return an array of party members id.
+    // * @type {Members[]}
+    // */
+    // get members() {
+    //     // return game.party?.partyMembers.data.data.party.members;
+    //     // return game.party?.partyMembers.members;
+    //     return game.settings.get("osric", "partyMembers");
+    // }
+
+    getMembers() {
+        return game.settings.get("osric", "partyMembers");
+    }
+    async setMembers(memberList) {
+        await game.settings.set("osric", "partyMembers", memberList);
+    }
+
+    /**
+     * get awards
+     */
+    get awards() {
+        // return game.party?.partyMembers.data.data.party.awards;
+        return game.party?.partyMembers.awards;
+    }
+
+    getAwards() {
+        return game.settings.get("osric", "partyAwards");
+    }
+    async setAwards(awardsList) {
+        await game.settings.set("osric", "partyAwards", awardsList);
+    }
+
+    getLogs() {
+        return game.settings.get("osric", "partyLogs");
+    }
+    async setLogs(logsList) {
+        await game.settings.set("osric", "partyLogs", logsList);
+    }
+
+    /** @override */
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            id: "party",
+            template: "systems/osric/templates/sidebar/party-tracker.hbs",
+            title: "Party",
+            scrollY: [".directory-list"],
+        });
+    }
+
+    /** @override */
+    createPopout() {
+        const pop = super.createPopout();
+        pop.initialize({ party: this.viewed, render: true });
+        return pop;
+    }
+
+    /** @override */
+    initialize({ party = null, render = true } = {}) {
+
+        // Retrieve a default encounter if none was provided
+        // if (party === null) {
+        //     const members = this.members;
+        //     party = members.length ? members.find(c => c.data.active) || party[0] : null;
+        // }
+
+        // Also initialize the popout
+        if (this._popout) this._popout.initialize({ party, render: false });
+
+        // Render the tracker
+        if (render) this.render();
+    }
+
+    /** @override */
+    async getData(options) {
+        debug.log("party.js getData", [options]);
+        // Prepare rendering data
+
+        const data = {
+            options: options,
+            user: game.user,
+            sidebar: this,
+            // party: game.party?.partyMembers,
+            members: this.getMembers(),
+            awards: this.getAwards(),
+            logs: this.getLogs()
+        };
+
+        this.data = data;
+
+        return data;
+    }
+
+    /** @override */
+    async _render(force, options) {
+        debug.log("party.js _render", force, options);
+        if (!game.user.isGM) return;
+        return super._render(force, options);
+    }
+
+    /**
+     * 
+     * When detecting a dropped item on party-tracker window
+     * 
+     * @param {*} event 
+     * @returns 
+     */
+    async _onDrop(event) {
+        // debug.log("party.js _onDrop", [event]);
+        event.preventDefault();
+        const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+        // debug.log("party.js _onDrop", [data], data.type, data.id);
+        if (!data.type) return;
+        switch (data.type) {
+            case 'Actor':
+                let dupe = (this.members.filter((mem) => { return mem.id === data.id }).length > 0);
+                if (!dupe && data.id !== this.sourcePartyID) {
+                    const actor = game.actors.get(data.id);
+                    // debug.log("party.js _onDrop actor", actor);
+                    const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
+                    membersBundle.push({ id: data.id, name: actor.name, img: actor.img });
+                    membersBundle.sort(utilitiesManager.sortByRecordName)
+                    await this.setMembers(membersBundle)
+                    this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
+                    // debug.log("party.js _onDrop this", this);
+                } else {
+                    debug.log("party.js _onDrop duplicate", data.id);
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    // one shot function to render in popout and original sidebar
+    _reRender(ref) {
+        if (this._original?.render) {
+            this._original.render(ref);
+        } else {
+            this.render(ref)
+        }
+        if (this._popout) this._popout.render(ref);
+    }
+
+    /** @override */
+    _handleDroppedDocument(target, data) {
+        debug.log("party.js _handleDroppedDocument", [target, data]);
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        // listen for actors dropped on the party-tracker
+        html.find('.party-tracker').on("drop", this._onDrop.bind(this));
+        html.find('.party-longrest').click(ev => this.partyLongRest(ev));
+
+        html.find('.member-remove').click(ev => this._onRemoveMember(ev));
+        html.find('.member-longrest').click(ev => {
+            ev.preventDefault()
+            const element = ev.currentTarget;
+            const li = element.closest("li");
+            const actorId = li.dataset.id;
+            const actor = game.actors.get(actorId);
+            if (actor) this.longRest(actor);
+        });
+        html.find('.member, .token-image').click(ev => {
+            ev.preventDefault()
+            const element = ev.currentTarget;
+            const li = element.closest("li");
+            const actorId = li.dataset.id;
+            const actor = game.actors.get(actorId);
+            actor.sheet.render(true);
+        });
+
+        html.find('.award-create').click(ev => this._onAwardCreate(ev));
+        html.find('.award-xp').change(this._awardXPChange.bind(this));
+        html.find('.award-text').change(this._awardTextChange.bind(this));
+        html.find('.award-destination').change(this._awardDestinationChange.bind(this));
+
+        html.find('.award-delete').click(ev => this._onRemoveAward(ev));
+        html.find('.award-apply').click(ev => this._onApplyAwards(ev));
+
+        html.find('.logs-purge').click(ev => this._onPurgeLogs(ev));
+
+    }
+
+    /**
+     * 
+     * Purge all log entries
+     * 
+     * @param {*} event 
+     */
+    async _onPurgeLogs(event) {
+        event.preventDefault();
+        this.setLogs([]);
+        this._reRender(true);
+    }
+
+    /**
+     * Apply all awards in queue to current party members
+     * 
+     * @param {*} event 
+     */
+    async _onApplyAwards(event) {
+        event.preventDefault();
+        const memberCount = this.getMembers().length;
+        debug.log("party.js _onApplyAwards", { memberCount }, this.getAwards().length);
+        const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
+        const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
+        if (memberCount > 0 && partyAwards.length > 0) {
+            debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
+            let xpTotal = 0;
+            let xpPerMember = 0;
+            for (const awd of partyAwards) {
+                xpTotal += awd.xp;
+            }
+            xpPerMember = Math.round(xpTotal / memberCount);
+            for (const member of this.getMembers()) {
+                const actor = game.actors.get(member.id);
+                if (actor) {
+                    this.awardExperienceToActor(actor, xpPerMember)
+                    const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
+                    debug.log("party.js _onApplyAwards", { personalAwards });
+                    if (personalAwards.length) {
+                        this._awardIndividualAward(actor, personalAwards);
+                    }
+                }
+            }
+            // flush all awards, we just applied them
+            await this.setAwards([]);
+            this.addLogEntry(`Granted experience awards of ${xpPerMember} per member from a pool of ${xpTotal}.`)
+        }
+    }
+
+    /**
+     * 
+     * Award individual experience to actor
+     * 
+     * @param {*} actor 
+     * @param {*} awards 
+     */
+    async _awardIndividualAward(actor, awards) {
+        let xpTotal = 0;
+        for (const awd of awards) {
+            xpTotal += awd.xp;
+        }
+        await this.awardExperienceToActor(actor, xpTotal);
+        await this.addLogEntry(`Granted personal experience award to ${actor.name} for a total of ${xpTotal}.`);
+    }
+    /**
+     * 
+     * Apply experience to single actor
+     * 
+     * @param {*} actor 
+     * @param {*} xpPerMember 
+     */
+    async awardExperienceToActor(actor, xpPerMember) {
+        // xp is running total of xp ever received
+        // applyXP is newly received XP that is due to be applied to class(s)
+        const applyXP = (actor.data.data.applyxp || 0) + xpPerMember;
+        const xp = (actor.data.data.xp || 0) + xpPerMember;
+        // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
+        await actor.update({
+            'data.applyxp': applyXP,
+            'data.xp': xp
+        });
+        let chatData = {
+            content: `
+                <div><h2>Experience Awarded!</h2></div>    
+                <div>${actor.name} earned ${xpPerMember} experience</div>
+            `,
+            user: game.user.id,
+            speaker: ChatMessage.getSpeaker({ actor: actor }),
+            type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+        };
+        ChatMessage.create(chatData);
+    }
+    /**
+     * 
+     * Delete a select award
+     * 
+     * @param {*} event 
+     */
+    async _onRemoveAward(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const li = element.closest("li");
+        const index = li.dataset.index;
+        debug.log("party.js _awardXPChange", { element, index });
+        const bundle = foundry.utils.deepClone(Object.values(this.getAwards()));
+        bundle.splice(index, 1);
+        await this.setAwards(bundle);
+        this._reRender(true);
+    }
+
+    /**
+     * 
+     * Edit XP field on a award
+     * 
+     * @param {*} event 
+     */
+    async _awardXPChange(event) {
+        event.preventDefault();
+        const index = $(event.currentTarget).closest('li').data("index");
+        const value = event.target.value;
+        debug.log("party.js _awardXPChange", { index, value });
+        const bundle = foundry.utils.deepClone(this.getAwards() || []);
+        bundle[index].xp = parseInt(value) || 0;
+        await this.setAwards(bundle);
+        this._reRender(true);
+    }
+
+    /**
+     * 
+     * Edit text field on award
+     * 
+     * @param {*} event 
+     */
+    async _awardTextChange(event) {
+        event.preventDefault();
+        const index = $(event.currentTarget).closest('li').data("index");
+        const value = event.target.value;
+        debug.log("party.js _awardTextChange", { index, value });
+        const bundle = foundry.utils.deepClone(this.getAwards() || []);
+        bundle[index].text = value;
+        await this.setAwards(bundle);
+        this._reRender(true);
+    }
+
+    async _awardDestinationChange(event) {
+        event.preventDefault()
+        const element = event.currentTarget;
+        const actorId = element.value;
+        const li = element.closest("li");
+        const index = li.dataset.index;
+        debug.log("party.js _editAwardDestination", { element, actorId, index });
+
+        const bundle = foundry.utils.deepClone(this.getAwards() || []);
+        bundle[index].targetId = actorId;
+        await this.setAwards(bundle);
+        this._reRender(true);
+    }
+
+    /**
+     * 
+     * Create an XP award entry
+     * 
+     * @param {*} env 
+     */
+    async _onAwardCreate(env) {
+        env.preventDefault();
+        // debug.log("party.js _onAwardCreate", { env }, this);
+        this.addAward('New award', 1);
+    }
+
+    /**
+     * 
+     * Remove a party member
+     * 
+     * @param {*} event 
+     */
+    async _onRemoveMember(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const li = element.closest("li");
+        const actorId = li.dataset.id;
+        const index = li.dataset.index;
+        if (actorId) {
+            const actor = game.actors.get(actorId);
+            const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
+            membersBundle.splice(index, 1);
+            await this.setMembers(membersBundle);
+            this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
+        }
+    }
+
+    /**
+     * 
+     * General function to add defeated npc award ... used by system when npc is defeated
+     * 
+     * @param {*} token 
+     */
+    async addDefeatedAward(token) {
+        debug.log("party.js addDefeatedAward", { token });
+        const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
+        if (!dupe) {
+            const xp = token.actor.data.data.xp.value || 0;
+            this.addAward(`${token.name} defeated`, xp, token.id);
+        } else {
+            debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+        }
+    }
+
+    /**
+     * 
+     * Add an award
+     * 
+     * @param {*} description 
+     * @param {*} xp 
+     * @param {*} sourceId (optional)
+     */
+    async addAward(description, xp, sourceId = null, targetId = null) {
+        debug.log("party.js addAward", { description, xp, sourceId });
+        const awardsBundle = foundry.utils.deepClone(Object.values(this.getAwards())) || [];
+        awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId, targetId: targetId });
+        await this.setAwards(awardsBundle);
+        this.addLogEntry(`Added ${description}`);
+    }
+
+    /**
+     * 
+     * Write a log of what happened.
+     * 
+     * Disabled for now //TODO find a place for this?
+     * 
+     * We still use it for the central locale for reRender()
+     * 
+     * @param {*} text 
+     */
+    async addLogEntry(text) {
+        let logBundle = foundry.utils.deepClone(this.getLogs()) || "";
+        logBundle.push({ date: new Date().toString(), text: text });
+        await this.setLogs(logBundle);
+        this._reRender(true);
+    }
+
+    /**
+     * 
+     * Process a long rest for entire party member list
+     * 
+     * @param {*} event 
+     */
+    async partyLongRest(event) {
+        event.preventDefault();
+        for (const member of this.getMembers()) {
+            const actor = game.actors.get(member.id);
+            if (actor) this.longRest(actor);
+        }
+    }
+
+    /**
+     * 
+     * Process a long rest for an actor
+     * 
+     * @param {*} actor 
+     */
+    async longRest(actor) {
+        let updates = [];
+        // reset all spell memorizations
+        const memBundle = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
+        for (const spellType of ['arcane', 'divine']) {
+            for (let level = 0; level < memBundle[spellType].length; level++) {
+                for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
+                    memBundle[spellType][level][slot].cast = false;
+                }
+            }
+        }
+        //
+
+        // reset daily actions on actor directly
+        const actionBundle = foundry.utils.deepClone(actor.data.data.actons) || [];
+        for (let act = 0; act < actionBundle.length; act++) {
+            if (actionBundle[act].resource.type === 'daily') {
+                actionBundle[act].resource.value = 0;
+            }
+        }
+        actor.update({
+            'data.spellInfo.memorization': memBundle,
+            'data.actions': actionBundle
+        });
+
+        // scan inventory of actor for items with daily resets
+        for (const item of actor.items) {
+            const itemActionBundle = foundry.utils.deepClone(item.data.data.actions) || [];
+            for (let act = 0; act < itemActionBundle.length; act++) {
+                if (itemActionBundle[act].resource.type === 'charged'
+                    && itemActionBundle[act].resource.reusetime === 'daily') {
+                    itemActionBundle[act].resource.count.value = 0;
+                }
+            }
+            item.update({
+                'data.actions': itemActionBundle
+            });
+        }
+        //
+
+        this.addLogEntry(`${actor.name} took a long rest.`);
+    }
+
+    /**
+     * 
+     * Update member entry from actorId
+     * 
+     * this is called in deriveddata from actor.js as backend way to keep this updated
+     * 
+     * @param {*} actorId 
+     */
+    async updateMember(actorId) {
+
+        if (!game.party?.partyMembers) return;
+
+        const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
+        for (let i = 0; i < membersBundle.length; i++) {
+            if (actorId === membersBundle[i].id) {
+                const actor = game.actors.get(membersBundle[i].id);
+                // remove current entry
+                membersBundle.splice(i, 1);
+                // update
+                membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
+                membersBundle.sort(utilitiesManager.sortByRecordName)
+                // apply
+                await this.setMembers(membersBundle);
+                this._reRender(true);
+                break;
+            }
+        }
+    }
+
+} // end Sidebar
