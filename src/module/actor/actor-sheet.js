@@ -225,23 +225,25 @@ export class OSRICActorSheet extends ActorSheet {
       data: this.actor.data.data,
     };
 
-    // console.log("actor-sheet.js getData", { data })
+    if (this.actor.isOwner) {
+      // console.log("actor-sheet.js getData", { data })
 
-    // Prepare active effects
-    data.effects = prepareActiveEffectCategories(this.actor.effects);
+      // Prepare active effects
+      data.effects = prepareActiveEffectCategories(this.actor.effects);
 
-    // this.actor._prepareSpellSlots();
+      // this.actor._prepareSpellSlots();
 
-    this._prepareAbilityAndSaveLabels(data);
+      this._prepareAbilityAndSaveLabels(data);
 
-    // build object for dropdown list in mem-slot/actions
-    // this._prepareSpellsByLevel(data);
-    // this._prepareMemorizationSlotData(data);
+      // build object for dropdown list in mem-slot/actions
+      // this._prepareSpellsByLevel(data);
+      // this._prepareMemorizationSlotData(data);
 
-    // prep dynamic data for class details
-    this._prepareClassData(data);
+      // prep dynamic data for class details
+      this._prepareClassData(data);
 
-    this._prepareWeaponProficiencyIndicator(data);
+      this._prepareWeaponProficiencyIndicator(data);
+    }
 
     debug.log("actor-sheet.js getData", this)
     return data;
