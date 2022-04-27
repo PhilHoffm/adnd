@@ -14,6 +14,9 @@ import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
+import { OSRICLootableSheet } from "./actor/actor-sheet-lootable.js";
+import { OSRICNPCSheet } from "./actor/actor-sheet-npc.js";
+import { OSRICCharacterSheet } from "./actor/actor-sheet-character.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
@@ -44,6 +47,9 @@ Hooks.once('init', async function () {
     runAsGMRequestIds: [],
     applications: {
       ActionSheet,
+      OSRICCharacterSheet,
+      OSRICNPCSheet,
+      OSRICLootableSheet,
     },
     OSRICActor,
     OSRICItem,
@@ -100,22 +106,22 @@ Hooks.once('init', async function () {
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
-  // Actors.registerSheet("osric", OSRICActorSheetCharacter, {
-  //   types: ["character"],
-  //   makeDefault: true,
-  //   label: "OSRIC.sheet.actor.character"
-  // });
-  // Actors.registerSheet("osric", OSRICActorSheetNPC, {
-  //   types: ["npc"],
-  //   makeDefault: true,
-  //   label: "OSRIC.sheet.actor.npc"
-  // });
-  // Actors.registerSheet("osric", OSRICActorSheetLootable, {
-  //   types: ["lootable"],
-  //   makeDefault: true,
-  //   label: "OSRIC.sheet.actor.lootable"
-  // });  
+  // Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
+  Actors.registerSheet("osric", OSRICCharacterSheet, {
+    types: ["character"],
+    makeDefault: true,
+    label: "OSRIC.sheet.actor.character"
+  });
+  Actors.registerSheet("osric", OSRICNPCSheet, {
+    types: ["npc"],
+    makeDefault: true,
+    label: "OSRIC.sheet.actor.npc"
+  });
+  Actors.registerSheet("osric", OSRICLootableSheet, {
+    types: ["lootable"],
+    makeDefault: true,
+    label: "OSRIC.sheet.actor.lootable"
+  });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
   // Items.unregisterSheet("core", ActiveEffectConfig);

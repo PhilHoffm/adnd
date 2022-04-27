@@ -2,7 +2,8 @@
    "Actor":{
       "types":[
          "character",
-         "npc"
+         "npc",
+         "lootable"
       ],
       "templates":{
          "base":{
@@ -261,6 +262,11 @@
          "templates":[
             "base",
             "creature"
+         ]
+      },
+      "lootable": {
+         "templates" : [
+            "base"
          ]
       }
    },

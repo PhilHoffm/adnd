@@ -756,7 +756,7 @@ export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Tak
  * @returns 
  */
 export async function confirmDialog(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
-    debug.log("utilities.js confirmDialog", { title, question });
+    // debug.log("utilities.js confirmDialog", { title, question });
     return Dialog.confirm({
         title: title,
         content: question,
