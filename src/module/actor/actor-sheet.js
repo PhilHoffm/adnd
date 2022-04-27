@@ -179,7 +179,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    return _onDropItem(event, data);
+    return super._onDropItem(event, data);
   }
 
   //TODO lootable sheet 
