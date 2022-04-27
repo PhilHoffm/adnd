@@ -112,16 +112,29 @@
   
   }  
 
-  .currency.coin-loot {
-    .coin-value {
-      flex-grow:3;
-    }
-    .control {
-      flex-shrink: 2;
+  .lootable {
 
+    .share-looted-coins {
+      flex-basis: 24px;
+      flex-grow: 0;
+      text-align: center;
+      font-size: 15px;
     }
-    .coin-type {
-      flex-shrink: 1;
+
+    .currency.coin-loot {
+      .coin-value {
+        flex-grow:3;
+      }
+
+      .control {
+        flex-shrink: 2;
+  
+      }
+
+      .coin-type {
+        flex-shrink: 1;
+      }
     }
   }
+
 }

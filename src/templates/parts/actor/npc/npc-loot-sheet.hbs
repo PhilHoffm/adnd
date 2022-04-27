@@ -7,7 +7,7 @@
         <h2 class="name">Looting {{actor.name}}</h2>
     </div>
 
-<div class="npc-body">
+<div class="npc-body lootable">
 {{!-- start --}}
 
     <div class="grouping-border">
@@ -57,8 +57,9 @@
     </div>
 
     <div class="grouping-border">
-        <div class="item-titles">
+        <div class="item-titles flexrow">
             <div class="item-header" style="text-align: center;">Coins</div>
+            <div class="share-looted-coins"><i class="fas fa-hands-helping" title="Share all remaining coins with party"></i></div>
         </div>
         <div class="currency flexrow">
             {{#each data.currency as |value currency|}}

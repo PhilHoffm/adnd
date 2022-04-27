@@ -24,6 +24,7 @@ export function capitalize(s) {
  *               operation: 'applyActionEffect',
  *               user: game.user.id,
  *               sourceActorId: source.id,
+ *               sourceTokenIdL sourceToken.id
  *               targetActorId: target.id,
  *               targetTokenId: token.id,
  *               targetItemId: item.id,
@@ -103,6 +104,7 @@ async function runGMCommand(data) {
     debug.log("utilitis.js runGMCommand", { data })
 
     const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
     const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
@@ -163,13 +165,22 @@ async function runGMCommand(data) {
             break;
 
         case 'actorUpdate':
-            debug.log("utilities.js runAsGM actorUpdate", { targetActor }, data.update)
             if (targetActor && data.update) {
-                debug.log("utilities.js runAsGM actorUpdate targetActor PROCESSING");
                 await targetActor.update(data.update);
             } else if (targetToken && data.update) {
-                debug.log("utilities.js runAsGM actorUpdate targetToken PROCESSING");
                 await targetToken.actor.update(data.update);
+            }
+            break;
+
+        case 'partyAddLogEntry':
+            if (data.text && game.party?.addLogEntry) {
+                await game.party.addLogEntry(data.text);
+            }
+            break;
+
+        case 'partyShareLootedCoins':
+            if (sourceToken && game.party?.shareLootedCoins) {
+                game.party.shareLootedCoins(sourceToken);
             }
             break;
 
@@ -732,5 +743,24 @@ export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Tak
             },
             close: () => resolve(null)
         }, options).render(true);
+    });
+}
+
+/**
+ * 
+ * prompt a confirmation dialog
+ * 
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function confirmDialog(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
+    debug.log("utilities.js confirmDialog", { title, question });
+    return Dialog.confirm({
+        title: title,
+        content: question,
+        yes: () => { return true },
+        no: () => { return false },
     });
 }

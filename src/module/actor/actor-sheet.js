@@ -103,22 +103,19 @@ export class OSRICActorSheet extends ActorSheet {
       if (lootCount) {
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
-        debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
+        // debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
 
-        const sourceCoinBundle = foundry.utils.deepClone(sourceActor.data.data.currency)
+        // remove count from loot source
         const sourceCountRemaining = sourceActor.data.data.currency[currencyType] - lootCount;
-        sourceCoinBundle[currencyType] = sourceCountRemaining;
-        // sourceActor.update({ 'data.currency': sourceCoinBundle });
         await utilitiesManager.runAsGM({
           operation: 'actorUpdate',
           user: game.user.id,
           targetTokenId: sourceToken.id,
-          update: { 'data.currency': sourceCoinBundle },
+          update: { [`data.currency.${currencyType}`]: sourceCountRemaining },
         });
-        const coinBundle = foundry.utils.deepClone(this.actor.data.data.currency);
-        debug.log("actor-sheet.js _onDropCoin TARGET", { coinBundle, currencyType }, coinBundle[currencyType])
-        coinBundle[currencyType] = parseInt(coinBundle[currencyType]) + parseInt(lootCount);
-        this.actor.update({ 'data.currency': coinBundle });
+        // add looted coins to actor
+        const newTargetCount = parseInt(this.actor.data.data.currency[currencyType]) + parseInt(lootCount);
+        this.actor.update({ [`data.currency.${currencyType}`]: newTargetCount });
 
       }
     }
@@ -555,6 +552,17 @@ export class OSRICActorSheet extends ActorSheet {
       // debug.log("actor-sheet.js _dragHandler", [li])
       li.setAttribute("draggable", true);
       li.addEventListener("dragstart", _dragHandler, false);
+    });
+
+    html.find(".lootable .share-looted-coins").click(async (event) => {
+      if (await utilitiesManager.confirmDialog()) {
+        utilitiesManager.runAsGM({
+          operation: 'partyShareLootedCoins',
+          user: game.user.id,
+          sourceTokenId: this.actor.token.id,
+        });
+      }
+      // game.party.shareLootedCoins(this.actor);
     });
 
     // implement this for collapsable lists?

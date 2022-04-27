@@ -597,4 +597,55 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
+    async shareLootedCoins(lootedToken) {
+        const lootedActor = lootedToken.actor;
+        debug.log("party.js shareLootedCoins", { lootedActor })
+        const memberCount = this.getMembers().length;
+        if (memberCount) {
+            for (const coin in lootedActor.data.data.currency) {
+                const count = parseInt(lootedActor.data.data.currency[coin]);
+                debug.log("party.js shareLootedCoins", { coin, count })
+                await this.memberSplit(count, coin);
+                lootedActor.update({ [`data.currency.${coin}`]: 0 });
+                // await utilitiesManager.runAsGM({
+                //     operation: 'actorUpdate',
+                //     user: game.user.id,
+                //     targetTokenId: lootedActor.token.id,
+                //     update: { [`data.currency.${coin}`]: 0 },
+                // });
+                // await utilitiesManager.runAsGM({
+                //     operation: 'partyAddLogEntry',
+                //     user: game.user.id,
+                //     text: `Split ${count} ${coin} among party members.`
+                // });
+            }
+        }
+    }
+
+    async memberSplit(count, coinType) {
+        const memberCount = this.getMembers().length;
+        const coinPer = Math.round(count / memberCount);
+        for (const member of this.getMembers()) {
+            const actor = game.actors.get(member.id);
+            if (actor) {
+                const current = parseInt(actor.data.data.currency[coinType]) || 0;
+                actor.update({ [`data.currency.${coinType}`]: current + coinPer })
+                debug.log("party.js memberSplit", { actor, coinPer, current })
+                await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);
+                // await utilitiesManager.runAsGM({
+                //     operation: 'actorUpdate',
+                //     user: game.user.id,
+                //     targetActorId: actor.id,
+                //     update: { [`data.currency.${coinType}`]: current + coinPer },
+                // });
+                // // this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`)
+                // await utilitiesManager.runAsGM({
+                //     operation: 'partyAddLogEntry',
+                //     user: game.user.id,
+                //     text: `${actor.name} received ${coinPer} ${coinType} from party split.`
+                // });
+            }
+        }
+    }
+
 } // end Sidebar
