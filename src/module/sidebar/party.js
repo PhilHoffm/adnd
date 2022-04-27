@@ -72,7 +72,7 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
-    async _createParty() {
+    async initializePartyTracker() {
         this.initialized = true;
         let firstTimeInitialization = false;
         let partyMembers = await game.settings.get("osric", "partyMembers");
@@ -97,30 +97,6 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     static documentName = "Party";
-
-    get party() {
-        return this.getMembers();
-    }
-    getMembers() {
-        return game.settings.get("osric", "partyMembers");
-    }
-    async setMembers(memberList) {
-        await game.settings.set("osric", "partyMembers", memberList);
-    }
-
-    getAwards() {
-        return game.settings.get("osric", "partyAwards") || [];
-    }
-    async setAwards(awardsList) {
-        await game.settings.set("osric", "partyAwards", awardsList);
-    }
-
-    getLogs() {
-        return game.settings.get("osric", "partyLogs") || [];
-    }
-    async setLogs(logsList) {
-        await game.settings.set("osric", "partyLogs", logsList);
-    }
 
     /** @override */
     static get defaultOptions() {
@@ -176,6 +152,36 @@ export class PartySidebar extends SidebarTab {
         return super._render(force, options);
     }
 
+    /** @override */
+    _handleDroppedDocument(target, data) {
+        debug.log("party.js _handleDroppedDocument", [target, data]);
+    }
+
+    get party() {
+        return this.getMembers();
+    }
+    getMembers() {
+        return game.settings.get("osric", "partyMembers");
+    }
+    async setMembers(memberList) {
+        await game.settings.set("osric", "partyMembers", memberList);
+    }
+
+    getAwards() {
+        return game.settings.get("osric", "partyAwards") || [];
+    }
+    async setAwards(awardsList) {
+        await game.settings.set("osric", "partyAwards", awardsList);
+    }
+
+    getLogs() {
+        return game.settings.get("osric", "partyLogs") || [];
+    }
+    async setLogs(logsList) {
+        await game.settings.set("osric", "partyLogs", logsList);
+    }
+
+
     /**
      * 
      * When detecting a dropped item on party-tracker window
@@ -221,11 +227,6 @@ export class PartySidebar extends SidebarTab {
     }
 
     /** @override */
-    _handleDroppedDocument(target, data) {
-        debug.log("party.js _handleDroppedDocument", [target, data]);
-    }
-
-    /** @override */
     activateListeners(html) {
         super.activateListeners(html);
 
@@ -255,7 +256,6 @@ export class PartySidebar extends SidebarTab {
         html.find('.award-xp').change(this._awardXPChange.bind(this));
         html.find('.award-text').change(this._awardTextChange.bind(this));
         html.find('.award-destination').change(this._awardDestinationChange.bind(this));
-
         html.find('.award-delete').click(ev => this._onRemoveAward(ev));
         html.find('.award-apply').click(ev => this._onApplyAwards(ev));
 
@@ -285,8 +285,9 @@ export class PartySidebar extends SidebarTab {
         const memberCount = this.getMembers().length;
         const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
         const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
-        if (memberCount > 0 && partyAwards.length > 0) {
-            debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
+        // debug.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
+        if (memberCount > 0 && (partyAwards.length > 0 || individualAwards.length > 0)) {
+            // debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
             let xpTotal = 0;
             let xpPerMember = 0;
             for (const awd of partyAwards) {
@@ -296,7 +297,10 @@ export class PartySidebar extends SidebarTab {
             for (const member of this.getMembers()) {
                 const actor = game.actors.get(member.id);
                 if (actor) {
-                    this.awardExperienceToActor(actor, xpPerMember)
+                    if (xpPerMember > 0) {
+                        this.awardExperienceToActor(actor, xpPerMember);
+                        // this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
+                    }
                     const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
                     debug.log("party.js _onApplyAwards", { personalAwards });
                     if (personalAwards.length) {
@@ -306,7 +310,7 @@ export class PartySidebar extends SidebarTab {
             }
             // flush all awards, we just applied them
             await this.setAwards([]);
-            this.addLogEntry(`Granted experience awards of ${xpPerMember} per member from a pool of ${xpTotal}.`)
+            this.addLogEntry(`Group experience dispersed, awards of ${xpPerMember} per member from ${xpTotal}.`)
         }
     }
 
@@ -351,6 +355,8 @@ export class PartySidebar extends SidebarTab {
             speaker: ChatMessage.getSpeaker({ actor: actor }),
             type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
         };
+        //use user current setting? game.settings.get("core", "rollMode") 
+        ChatMessage.applyRollMode(chatData, 'selfroll')
         ChatMessage.create(chatData);
     }
     /**
@@ -493,7 +499,7 @@ export class PartySidebar extends SidebarTab {
      */
     async addLogEntry(text) {
         let logBundle = foundry.utils.deepClone(this.getLogs()) || [];
-        logBundle.push({ date: new Date().toString(), text: text });
+        logBundle.push({ date: new Date().toLocaleString(), text: text });
         await this.setLogs(logBundle);
         this._reRender(true);
     }

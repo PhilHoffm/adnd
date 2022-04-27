@@ -13,7 +13,12 @@ export const registerSystemSettings = function () {
     default: ""
   });
 
-  // future use with settings instead of stub actor?
+
+  /**
+   * 
+   * Settings used internally for Party-Tracker
+   * 
+   */
   game.settings.register("osric", "partyMembers", {
     name: "System Party Tracker - Members",
     scope: "world",
@@ -35,6 +40,7 @@ export const registerSystemSettings = function () {
     type: Array,
     default: []
   });
+  // end Party-Tracker settings
 
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {

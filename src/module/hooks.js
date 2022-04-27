@@ -137,7 +137,8 @@ export default function () {
 
         await initLibrary.default();
 
-        game.party._createParty();
+        // last thing we do is initiallize the party-tracker bits
+        game.party.initializePartyTracker();
     });
 
     /**
