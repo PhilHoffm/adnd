@@ -30,26 +30,26 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  /** @override */
-  get template() {
-    const path = "systems/osric/templates/actor";
+  // /** @override */
+  // get template() {
+  //   const path = "systems/osric/templates/actor";
 
-    // //TODO Add lootable sheet for npcs
-    if (this.actor.data.type === 'npc' && (!this.actor.isOwner || !game.user.isGM)) {
-      if (this.canLoot) {
-        debug.log("actor-sheet.js template using npc-loot-sheet")
-        this.position.width = 500;
-        this.position.height = 500;
-        return `systems/osric/templates/parts/actor/npc/npc-loot-sheet.hbs`;
-      } else {
-        debug.log("actor-sheet.js template using npc-limited-sheet")
-        return `systems/osric/templates/parts/actor/npc/npc-limited-sheet.hbs`;
-      }
+  //   // //TODO Add lootable sheet for npcs
+  //   if (this.actor.data.type === 'npc' && (!this.actor.isOwner || !game.user.isGM)) {
+  //     if (this.canLoot) {
+  //       debug.log("actor-sheet.js template using npc-loot-sheet")
+  //       this.position.width = 500;
+  //       this.position.height = 500;
+  //       return `systems/osric/templates/actor/npc-loot-sheet.hbs`;
+  //     } else {
+  //       debug.log("actor-sheet.js template using npc-limited-sheet")
+  //       return `systems/osric/templates/actor/npc-limited-sheet.hbs`;
+  //     }
 
-    }
+  //   }
 
-    return `${path}/${this.actor.data.type}-sheet.hbs`;
-  }
+  //   return `${path}/${this.actor.data.type}-sheet.hbs`;
+  // }
 
 
   /** @override so we can drop coins */
@@ -98,7 +98,7 @@ export class OSRICActorSheet extends ActorSheet {
       const currencyType = data.currencyType;
       const cointLabel =
         game.i18n.localize(game.osric.config.currency[currencyType])
-      const lootCount = count == 1 ? 1 :
+      const lootCount = currencyCount == 1 ? 1 :
         await utilitiesManager.quantityDialog(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
       if (lootCount) {
         const sourceToken = await fromUuid(data.actorUuid);
@@ -333,137 +333,13 @@ export class OSRICActorSheet extends ActorSheet {
     }).join("/");
   }
 
-  // /**
-  //  * 
-  //  * We use this to add values that can easily be accessed from
-  //  * handlebars to generate specific output in the spell/memorization
-  //  * section
-  //  * 
-  //  * Currently we only care if the value is 1 (not enough) or 2 (to full)
-  //  * 
-  //  * @param {*} data 
-  //  */
-  // _prepareMemorizationSlotData(data) {
-  //   debug.log("actor-sheet.js _prepareMemorizationSlotData data", data)
-  //   debug.log("actor-sheet.js _prepareMemorizationSlotData NAME:", this.name)
 
-  //   //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
-  //   // data.spellInfo.slots.arcane.1 ADD #
-  //   data.data.memorizations = {};
-  //   let hasSpellSlots = false;
-  //   for (const spellType in data.data.spellInfo.slots) {
-  //     let bTypeHasSlots = false;
-  //     // console.log("actor-sheet.js _prepareMemorizationSlotData type", { spellType });
-  //     Object.values(data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
-  //       if (slotCount > 0) {
-  //         hasSpellSlots = true;
-  //         bTypeHasSlots = true;
-
-  //         if (spellType === 'divine') {
-  //           const wis = data.data.abilities.wis.value;
-  //           if (wis > 25) wis = 25;
-  //           if (wis < 1) wis = 1;
-  //           const wisBonusSlots = game.osric.config.wisdomBonusSlots[wis][index];
-  //           slotCount += wisBonusSlots;
-  //         }
-  //         //TODO add optional bonus for high int here?
-  //         //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
-  //       }
-
-  //       // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
-  //       // populate prepSlots that don't exist so we have blanks to fill in character sheet
-
-  //       if (slotCount < 1 || !data.data.spellInfo.memorization[spellType][index]) {
-  //         data.data.spellInfo.memorization[spellType][index] = {};
-  //       }
-
-  //       let prepSlots = Object.values(data.data.spellInfo.memorization[spellType][index]).length || 0;
-  //       if (prepSlots < slotCount) { // add blank slots that were added
-  //         for (let i = prepSlots; i < slotCount; i++) {
-  //           data.data.spellInfo.memorization[spellType][index][i] = {
-  //             name: null,
-  //             level: index,
-  //           }
-  //         }
-  //       } else if (prepSlots > slotCount) { // remove slots that no longer exist
-  //         for (let i = prepSlots; i > slotCount; i--) {
-  //           delete data.data.spellInfo.memorization[spellType][index][Object.keys(data.data.spellInfo.memorization[spellType][index])[Object.keys(data.data.spellInfo.memorization[spellType][index]).length - 1]]
-  //         }
-  //       }
-
-  //     });
-
-  //     if (bTypeHasSlots) {
-  //       data.data.memorizations[spellType] = {
-  //         'memslots': data.data.spellInfo.memorization[spellType],
-  //         'spellslots': data.data.spellInfo.slots[spellType],
-  //         'spellsByLevel': data.data.spellsByLevel[spellType],
-  //       }
-  //     }
-
-  //   }
-
-  //   // data.actor.data.data.spellInfo.memorization;
-
-  //   debug.log("actor-sheet.js _prepareMemorizationSlotData hasSpellSlots", hasSpellSlots)
-  //   this.actor.hasSpellSlots = hasSpellSlots;
-  // }
-
-  // /**
-  //  * create drop down object for spell memorization for spells in inventory
-  //  * 
-  //  * spellsByLevel[arcane|divine][level][spellId] = spellName
-  //  * 
-  //  * @param {*} data 
-  //  */
-  // _prepareSpellsByLevel(data) {
-  //   // console.log("actor-sheet.js", { data }, this.actor)
-  //   data.data.spellsByLevel = {};
-
-  //   for (const typeOfSpell of ['arcane', 'divine']) {
-  //     data.data.spellsByLevel[typeOfSpell] = {};
-  //     // check inventory for arcane spells for everyone
-  //     if (typeOfSpell === 'arcane') {
-  //       this.actor.data.data.spells.forEach(spell => {
-  //         const spellType = spell.data.data.type.toLowerCase();
-  //         //TODO check if the spell is "known" ?
-  //         if (spellType) {
-  //           const spellLevel = spell.data.data.level;
-  //           const spellId = spell.id;
-  //           if (this.actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-  //             if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
-  //             data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-  //           }
-  //         }
-  //       });
-  //     } // end was arcane
-
-  //     // npcs get to see all spells (arcane and divine) on the system
-  //     // if (this.actor.type === 'npc' || typeOfSpell === 'divine') {
-  //     //   // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
-  //     //   game.osric.library.spells[typeOfSpell].all.forEach(spell => {
-  //     //     const spellType = spell.spellType;
-  //     //     if (spellType) {
-  //     //       const spellLevel = spell.level;
-  //     //       const spellId = spell.id;
-
-  //     //       // console.log("actor-sheet.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
-
-  //     //       if (data.data.spellInfo.slots[spellType].value[spellLevel]) {
-  //     //         if (!data.data.spellsByLevel[spellType][spellLevel]) data.data.spellsByLevel[spellType][spellLevel] = {};
-  //     //         data.data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-  //     //       }
-  //     //     }
-  //     //   });
-  //     // }
-
-
-  //   } // end for
-
-  //   // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[arcane]2-->", data.data.spellsByLevel['arcane']);
-  //   // console.log("actor-sheet.js _prepareSpellsToMem data.data.spellsByLevel[divine]-->", data.data.spellsByLevel['divine']);
-  // }
-
+  /**
+   * 
+   * populate variables used to indicate proficiency
+   * 
+   * @param {*} data 
+   */
   _prepareWeaponProficiencyIndicator(data) {
 
     let profWeapons = {};
@@ -480,7 +356,7 @@ export class OSRICActorSheet extends ActorSheet {
       weap.update({ 'data.proficient': prof });
     }
 
-    debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
+    // debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
   }
 
   // TODO implement this...

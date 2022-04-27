@@ -104,7 +104,7 @@ export class OSRICActor extends Actor {
       })
     }
 
-    debug.log("actor.js prepareDerivedData", this);
+    // debug.log("actor.js prepareDerivedData", this);
   }
 
 
@@ -172,7 +172,7 @@ export class OSRICActor extends Actor {
      * @param {*} data 
      */
   _prepareMemorizationSlotData(data) {
-    console.log("actor.js _prepareMemorizationSlotData data", this, data)
+    // console.log("actor.js _prepareMemorizationSlotData data", this, data)
 
     //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
     // data.spellInfo.slots.arcane.1 ADD #
@@ -951,7 +951,7 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-    debug.log("actor.js _chatRoll this ", this);
+    // debug.log("actor.js _chatRoll this ", this);
     // debug.log("actor.js _chatRoll", { data, actionSource });
 
     const token = this.getToken();
@@ -1163,7 +1163,7 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    debug.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
+    // debug.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {

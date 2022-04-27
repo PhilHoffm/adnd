@@ -1,8 +1,12 @@
 export const preloadHandlebarsTemplates = async function () {
     const templatePaths = [
         //Character Sheets
-        "systems/osric/templates/parts/actor/character-header.hbs",
+
         "systems/osric/templates/parts/actor/npc-header.hbs",
+        // "systems/osric/templates/actor/npc-loot-sheet.hbs",
+        // "systems/osric/templates/actor/npc-limited-sheet.hbs",
+
+        "systems/osric/templates/parts/actor/character-header.hbs",
         "systems/osric/templates/parts/actor/character-nav.hbs",
         "systems/osric/templates/parts/actor/character-nav-alt.hbs",
         "systems/osric/templates/parts/actor/character-nav-items.hbs",
@@ -15,8 +19,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/save-block.hbs",
         "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs",
         "systems/osric/templates/parts/actor/inventorylist-block.hbs",
-        "systems/osric/templates/parts/actor/npc/npc-loot-sheet.hbs",
-        "systems/osric/templates/parts/actor/npc/npc-limited-sheet.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block-mini.hbs",
         "systems/osric/templates/parts/actor/currency-block.hbs",

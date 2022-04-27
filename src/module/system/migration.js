@@ -15,7 +15,11 @@ export function migrationChecks() {
     // }
 
     const needsMigration = !currentVersion || isNewerVersion('1.0.76', currentVersion);
-    if (!needsMigration) return;
+    if (!needsMigration) {
+        if (game.system.data.version != currentVersion)
+            game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
+        return;
+    }
 
     debug.log("migration.js migrationChecks UPDATING");
     migrateWorld();

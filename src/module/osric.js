@@ -53,6 +53,7 @@ Hooks.once('init', async function () {
     },
     OSRICActor,
     OSRICItem,
+    OSRICActorSheet,
     config: OSRIC,
     const: CONST,
     diceManager: diceManager,

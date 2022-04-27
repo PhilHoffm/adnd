@@ -271,8 +271,10 @@ export class PartySidebar extends SidebarTab {
      */
     async _onPurgeLogs(event) {
         event.preventDefault();
-        this.setLogs([]);
-        this._reRender(true);
+        if (await utilitiesManager.confirmDialog(`Purge all party logs?`)) {
+            this.setLogs([]);
+            this._reRender(true);
+        }
     }
 
     /**
@@ -615,8 +617,10 @@ export class PartySidebar extends SidebarTab {
         if (memberCount) {
             for (const coin in lootedActor.data.data.currency) {
                 const count = parseInt(lootedActor.data.data.currency[coin]);
-                await this.memberSplit(count, coin);
-                lootedActor.update({ [`data.currency.${coin}`]: 0 });
+                if (count > 0) {
+                    await this.memberSplit(count, coin);
+                    lootedActor.update({ [`data.currency.${coin}`]: 0 });
+                }
             }
         }
     }
