@@ -85,7 +85,7 @@ export class PartySidebar extends SidebarTab {
         game['party'] = this;
         game['party']['partyMembers'] = partyMembers;
         if (firstTimeInitialization) {
-            this.addLogEntry(`
+            await this.addLogEntry(`
                <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
                <p></p>\n
                <p>Look here for logs generated from the Party-Tracker.</p>\n
@@ -205,7 +205,7 @@ export class PartySidebar extends SidebarTab {
                     membersBundle.push({ id: data.id, name: actor.name, img: actor.img });
                     membersBundle.sort(utilitiesManager.sortByRecordName)
                     await this.setMembers(membersBundle)
-                    this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
+                    await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
                     // debug.log("party.js _onDrop this", this);
                 } else {
                     debug.log("party.js _onDrop duplicate", data.id);
@@ -299,7 +299,7 @@ export class PartySidebar extends SidebarTab {
                 if (actor) {
                     if (xpPerMember > 0) {
                         this.awardExperienceToActor(actor, xpPerMember);
-                        // this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
+                        await this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
                     }
                     const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
                     debug.log("party.js _onApplyAwards", { personalAwards });
@@ -310,7 +310,7 @@ export class PartySidebar extends SidebarTab {
             }
             // flush all awards, we just applied them
             await this.setAwards([]);
-            this.addLogEntry(`Group experience dispersed, awards of ${xpPerMember} per member from ${xpTotal}.`)
+            await this.addLogEntry(`Group experience dispersed, awards of ${xpPerMember} per member from ${xpTotal}.`)
         }
     }
 
@@ -480,7 +480,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} sourceId (optional)
      */
     async addAward(description, xp, sourceId = null, targetId = null) {
-        debug.log("party.js addAward", { description, xp, sourceId });
+        // debug.log("party.js addAward", { description, xp, sourceId });
         const awardsBundle = foundry.utils.deepClone(Object.values(this.getAwards())) || [];
         awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId, targetId: targetId });
         await this.setAwards(awardsBundle);
@@ -489,11 +489,13 @@ export class PartySidebar extends SidebarTab {
 
     /**
      * 
-     * Write a log of what happened.
+     * Write a log of what happened. 
      * 
-     * Disabled for now //TODO find a place for this?
+     * Sometimes you want to await if you're doing a lot 
+     * of log entries because it's just an array object and 
+     * things get tricky otherwise.
      * 
-     * We still use it for the central locale for reRender()
+     * We use it for the central locale for reRender()
      * 
      * @param {*} text 
      */

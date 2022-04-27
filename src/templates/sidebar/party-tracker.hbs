@@ -77,7 +77,9 @@
             </nav>
             <nav class="list flexcol">
                 {{#each logs as |log index|}}
-                    <span data-index="{{index}}">{{log.date}}:{{log.text}}</span>
+                    <span data-index="{{index}}">
+                        <div class="date">[{{log.date}}]</div><div class="log"> {{log.text}}</div>
+                    </span>
                 {{/each}}
             </nav>
         </ol>
