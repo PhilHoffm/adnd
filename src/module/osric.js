@@ -101,7 +101,21 @@ Hooks.once('init', async function () {
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
   Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
-  // Actors.registerSheet("osric", OSRICActorSheetAlternate, { makeDefault: false });
+  // Actors.registerSheet("osric", OSRICActorSheetCharacter, {
+  //   types: ["character"],
+  //   makeDefault: true,
+  //   label: "OSRIC.sheet.actor.character"
+  // });
+  // Actors.registerSheet("osric", OSRICActorSheetNPC, {
+  //   types: ["npc"],
+  //   makeDefault: true,
+  //   label: "OSRIC.sheet.actor.npc"
+  // });
+  // Actors.registerSheet("osric", OSRICActorSheetLootable, {
+  //   types: ["lootable"],
+  //   makeDefault: true,
+  //   label: "OSRIC.sheet.actor.lootable"
+  // });  
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
   // Items.unregisterSheet("core", ActiveEffectConfig);
@@ -112,15 +126,6 @@ Hooks.once('init', async function () {
   initHandlebars.default();
 
   await preloadHandlebarsTemplates();
-
-  // // individually override a function
-  // const original_onDropActorData = TokenLayer.prototype._onDropActorData;
-  // TokenLayer.prototype._onDropActorData = (event, data) => {
-  //   console.log("osric.js _onDropActorData", { event, data });
-  //   return original_onDropActorData(this)(event, data);
-  //   // super._onDropActorData(event, data);
-  // }
-
 });
 
 initHooks.default();

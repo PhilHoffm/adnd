@@ -366,6 +366,15 @@
             "huge":"Huge",
             "gargantuan":"Gargantuan"
         },
+
+        "sheet": {
+            "actor": {
+                "actor" : "Actor",
+                "character": "Character",
+                "npc": "NPC",
+                "lootable": "Lootable"
+            }
+        },
     
         "abilityFields": {
             "str": {
