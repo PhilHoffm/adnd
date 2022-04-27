@@ -532,11 +532,9 @@ async function osricAttackRoll(dd, targetToken) {
                     }
                 }); // end mirror/stone check
                 utilitiesManager.runAsGM({
-                    operation: 'tokenActorUpdate',
+                    operation: 'actorUpdate',
                     user: game.user.id,
-                    targetActorId: targetToken.actor.id,
                     targetTokenId: targetToken.id,
-                    sourceActorId: dd.source.id,
                     update: { 'effects': effectsBundle },
                 });
                 if (depletedEffect.length)

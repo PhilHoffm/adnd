@@ -51,6 +51,81 @@ export class OSRICActorSheet extends ActorSheet {
     return `${path}/${this.actor.data.type}-sheet.hbs`;
   }
 
+
+  /** @override so we can drop coins */
+  async _onDrop(event) {
+    const data = TextEditor.getDragEventData(event);
+    const actor = this.actor;
+
+    /**
+     * A hook event that fires when some useful data is dropped onto an ActorSheet.
+     * @function dropActorSheetData
+     * @memberof hookEvents
+     * @param {Actor} actor      The Actor
+     * @param {ActorSheet} sheet The ActorSheet application
+     * @param {object} data      The data that has been dropped onto the sheet
+     */
+    const allowed = Hooks.call("dropActorSheetData", actor, this, data);
+    if (allowed === false) return;
+
+    // Handle different data types
+    switch (data.type) {
+      case "ActiveEffect":
+        return this._onDropActiveEffect(event, data);
+      case "Actor":
+        return this._onDropActor(event, data);
+      case "Item":
+        return this._onDropItem(event, data);
+      case "Folder":
+        return this._onDropFolder(event, data);
+      case "Coin":
+        return this._onDropCoin(event, data);
+    }
+  }
+
+  /**
+   * 
+   * Custom drop to be able to drag/drop coins from loots
+   * 
+   * @param {*} event 
+   * @param {*} data 
+   */
+  async _onDropCoin(event, data) {
+    debug.log("actor-sheet.js _onDropCoin", { event, data })
+
+    if (data.loot) {
+      const currencyCount = parseInt(data.currencyCount);
+      const currencyType = data.currencyType;
+      const cointLabel =
+        game.i18n.localize(game.osric.config.currency[currencyType])
+      const lootCount =
+        await utilitiesManager.quantityDialog(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
+      if (lootCount) {
+        const sourceToken = await fromUuid(data.actorUuid);
+        const sourceActor = sourceToken.actor;
+        debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
+
+        const sourceCoinBundle = foundry.utils.deepClone(sourceActor.data.data.currency)
+        const sourceCountRemaining = sourceActor.data.data.currency[currencyType] - lootCount;
+        sourceCoinBundle[currencyType] = sourceCountRemaining;
+        // sourceActor.update({ 'data.currency': sourceCoinBundle });
+        await utilitiesManager.runAsGM({
+          operation: 'actorUpdate',
+          user: game.user.id,
+          targetTokenId: sourceToken.id,
+          update: { 'data.currency': sourceCoinBundle },
+        });
+        const coinBundle = foundry.utils.deepClone(this.actor.data.data.currency);
+        debug.log("actor-sheet.js _onDropCoin TARGET", { coinBundle, currencyType }, coinBundle[currencyType])
+        coinBundle[currencyType] = parseInt(coinBundle[currencyType]) + parseInt(lootCount);
+        this.actor.update({ 'data.currency': coinBundle });
+
+      }
+    }
+
+    return null;
+  }
+
   /** @override */
   /**
    * 
@@ -104,7 +179,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    return super._onDropItem(event, data);
+    return _onDropItem(event, data);
   }
 
   //TODO lootable sheet 
@@ -474,6 +549,11 @@ export class OSRICActorSheet extends ActorSheet {
       li.setAttribute("draggable", true);
       li.addEventListener("dragstart", _dragHandler, false);
     });
+    html.find('li.coin-loot').each((i, li) => {
+      // debug.log("actor-sheet.js _dragHandler", [li])
+      li.setAttribute("draggable", true);
+      li.addEventListener("dragstart", _dragHandler, false);
+    });
 
     // implement this for collapsable lists?
     // html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
@@ -589,6 +669,8 @@ export class OSRICActorSheet extends ActorSheet {
     const itemId = li.dataset.id;
     const itemUuid = li.dataset.uuid;
     const type = li.dataset.type;
+    const currencyType = li.dataset.currency;
+    const currencyCount = li.dataset.count;
     const owned = ((li.dataset?.owned === 'true') || false);
     const loot = ((li.dataset?.loot === 'true') || false);
 
@@ -619,21 +701,32 @@ export class OSRICActorSheet extends ActorSheet {
 
     } else {
 
-      const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
-      const droppedItem = itemSource.toObject();
-      debug.log("actor-sheet.js droppedItem", { droppedItem })
+      if (itemId) {
+        const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
+        const droppedItem = itemSource.toObject();
+        debug.log("actor-sheet.js droppedItem", { droppedItem })
 
-      event.dataTransfer.setData("text/plain", JSON.stringify({
-        type: "Item",
-        loot: loot,
-        actorId: this.actor.id,
-        actorUuid: this.actor.uuid,
-        data: droppedItem,
-        itemUuid: itemSource.uuid,
-        itemId: itemSource.id,
-        root: rootAttr
-      }));
+        event.dataTransfer.setData("text/plain", JSON.stringify({
+          type: "Item",
+          loot: loot,
+          actorId: this.actor.id,
+          actorUuid: this.actor.uuid,
+          data: droppedItem,
+          itemUuid: itemSource.uuid,
+          itemId: itemSource.id,
+          root: rootAttr
+        }));
 
+      } else if (currencyType && currencyCount) {
+        event.dataTransfer.setData("text/plain", JSON.stringify({
+          type: "Coin",
+          loot: loot,
+          actorId: this.actor.id,
+          actorUuid: this.actor.uuid,
+          currencyCount: currencyCount,
+          currencyType: currencyType,
+        }));
+      }
     }
   }
 

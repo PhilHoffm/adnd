@@ -435,11 +435,11 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 }
             });
             utilitiesManager.runAsGM({
-                operation: 'tokenActorUpdate',
+                operation: 'actorUpdate',
                 user: game.user.id,
-                targetActorId: targetToken.actor.id,
+                // targetActorId: targetToken.actor.id,
                 targetTokenId: targetToken.id,
-                sourceActorId: sourceActor.id,
+                // sourceActorId: sourceActor.id,
                 update: { 'effects': effectsBundle },
             });
             if (depletedEffect.length)

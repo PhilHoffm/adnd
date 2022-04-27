@@ -56,7 +56,23 @@
         {{/each}}
     </div>
 
-    {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
+    <div class="grouping-border">
+        <div class="item-titles">
+            <div class="item-header" style="text-align: center;">Coins</div>
+        </div>
+        <div class="currency flexrow">
+            {{#each data.currency as |value currency|}}
+            <div class="grouping-border">
+                <li class="coin-loot flexrow" data-loot="true" data-source="{{actor.id}}" data-count="{{value}}" data-currency="{{currency}}">
+                    <div class="coin-value" style="flex-grow: 3;">{{value}}</div>
+                    <div class="control"><i class="fas fa-coins"></i></div>
+                    <div class="coin-type" style="font-weight: bold;text-align:center;">{{allcaps currency}}</div>
+                </li>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+
 {{!-- end --}}
 
 

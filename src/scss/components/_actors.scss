@@ -111,4 +111,17 @@
     }
   
   }  
+
+  .currency.coin-loot {
+    .coin-value {
+      flex-grow:3;
+    }
+    .control {
+      flex-shrink: 2;
+
+    }
+    .coin-type {
+      flex-shrink: 1;
+    }
+  }
 }

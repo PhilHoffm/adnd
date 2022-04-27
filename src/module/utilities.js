@@ -115,9 +115,6 @@ async function runGMCommand(data) {
                 game.party.updateMember(data.sourceActorId);
             }
             break;
-        case "tokenActorUpdate":
-            await targetToken.actor.update(data.update);
-            break;
 
         case 'deleteEmbeddedDocuments':
             if (targetActor && targetItemId) {
@@ -162,6 +159,17 @@ async function runGMCommand(data) {
             } else if (targetToken && targetItemId && data.update) {
                 itemToUpdate = await targetToken.actor.getEmbeddedDocument("Item", targetItemId);
                 if (itemToUpdate) itemToUpdate.update(data.update);
+            }
+            break;
+
+        case 'actorUpdate':
+            debug.log("utilities.js runAsGM actorUpdate", { targetActor }, data.update)
+            if (targetActor && data.update) {
+                debug.log("utilities.js runAsGM actorUpdate targetActor PROCESSING");
+                await targetActor.update(data.update);
+            } else if (targetToken && data.update) {
+                debug.log("utilities.js runAsGM actorUpdate targetToken PROCESSING");
+                await targetToken.actor.update(data.update);
             }
             break;
 
@@ -705,7 +713,7 @@ export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Tak
         if (quantity < mincount) quantity = min;
         if (quantity > maxcount) quantity = maxcount;
 
-        return quantity;
+        return parseInt(quantity);
     }
 
     return new Promise(resolve => {
