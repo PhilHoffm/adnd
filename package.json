@@ -1,6 +1,6 @@
 {
   "name": "osric",
-  "version": "1.0.76",
+  "version": "1.0.78",
   "description": "CSS compiler for the OSRIC system",
   "scripts": {
     "build": "gulp",
