@@ -61,7 +61,7 @@
  
 
 
-.character, .npc {
+.character, .npc, .lootable {
 
   .race-background-block {
     .itemsbytype-align-title {
@@ -112,29 +112,27 @@
   
   }  
 
-  .lootable {
+  .share-looted-coins {
+    flex-basis: 24px;
+    flex-grow: 0;
+    text-align: center;
+    font-size: 15px;
+  }
 
-    .share-looted-coins {
-      flex-basis: 24px;
-      flex-grow: 0;
-      text-align: center;
-      font-size: 15px;
-    }
+  .currency {
 
-    .currency.coin-loot {
       .coin-value {
         flex-grow:3;
       }
 
       .control {
         flex-shrink: 2;
-  
+
       }
 
       .coin-type {
         flex-shrink: 1;
       }
     }
-  }
 
-}
+} // end character/npc
