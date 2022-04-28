@@ -63,6 +63,9 @@
 
 .character, .npc, .lootable {
 
+  .actorname {
+    font-size: 2em;
+  }
   .race-background-block {
     .itemsbytype-align-title {
       text-align: center;
@@ -119,6 +122,9 @@
     font-size: 15px;
   }
 
+  .actor-lootable-portrait {
+    flex: 0 0 64px;
+  }
   .currency {
 
       .coin-value {

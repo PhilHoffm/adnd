@@ -1,10 +1,8 @@
 <form class="npc-sheet dead" autocomplete="off">
 
-    <div class="side-bar" >
-        {{!-- <div style="height:256px;width:256px;">
-            <img class="npc-profile-img" src="{{actor.img}}" data-edit="img" height="256" width="256" />
-        </div> --}}
-        <h2 class="name">Looting {{actor.name}}</h2>
+    <div class="side-bar flexrow" >
+        <img class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64" width="64" />
+        <div class="actorname">Looting {{actor.name}}</div>
     </div>
 
 <div class="npc-body lootable">

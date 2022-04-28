@@ -10,12 +10,12 @@
             </nav>
             <nav class="list flexcol">
                 {{#each members as |member index|}}
-                <li class="entry flexrow" data-index="{{index}}" data-id="{{member.id}}">
-                    <img class="token-image" src="{{member.img}}" title="{{member.name}}" />
-                    <span class="member">{{member.name}}</span>
-                    <a class="member-longrest control" title="Long rest for member"><i class="fas fa-campground"></i></a>
-                    <a class="member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
-                </li>
+                    <li class="entry actor flexrow" data-index="{{index}}" data-id="{{member.id}}">
+                        <img class="token-image" src="{{member.img}}" title="{{member.name}}" />
+                        <span class="member">{{member.name}}</span>
+                        <a class="member-longrest control" title="Long rest for member"><i class="fas fa-campground"></i></a>
+                        <a class="member-remove control" title="Remove party member"><i class="fas fa-minus"></i></a>
+                    </li>
                 {{/each}}                    
             </nav>
         </ol>

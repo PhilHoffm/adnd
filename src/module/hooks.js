@@ -234,7 +234,7 @@ export default function () {
      * When something dropped on canvas
      */
     Hooks.on("dropCanvasData", async function (canvas, object) {
-        // console.log("Hooks:dropCanvasData", { canvas, object });
+        console.log("Hooks:dropCanvasData", { canvas, object });
 
         switch (object.type) {
 

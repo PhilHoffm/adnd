@@ -230,6 +230,13 @@ export class PartySidebar extends SidebarTab {
     activateListeners(html) {
         super.activateListeners(html);
 
+        // allow drag member to map from party-tracker
+        let _dragHandler = ev => this._onDragStart(ev);
+        html.find('.entry.actor').each((i, li) => {
+            li.setAttribute("draggable", true);
+            li.addEventListener("dragstart", _dragHandler, false);
+        });
+
         // listen for actors dropped on the party-tracker
         html.find('.party-tracker').on("drop", this._onDrop.bind(this));
         html.find('.party-longrest').click(ev => this.partyLongRest(ev));
@@ -261,6 +268,33 @@ export class PartySidebar extends SidebarTab {
 
         html.find('.logs-purge').click(ev => this._onPurgeLogs(ev));
 
+    }
+
+    _onDragStart(event) {
+        debug.log("party.js _onDragStart", { event })
+        const li = event.currentTarget.closest(".entry");
+        let actor = null;
+        if (li.dataset.id) {
+            actor = game.actors.get(li.dataset.id);
+            if (!actor || !actor.visible) return false;
+        }
+
+        // Parent directory drag start handling
+        super._onDragStart(event);
+
+        const dragData = { type: actor.documentName, id: actor.id };
+        event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+
+
+        // Create the drag preview for the Token
+        if (actor && canvas.ready) {
+            const img = li.querySelector("img");
+            const td = actor.data.token;
+            const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
+            const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
+            const preview = DragDrop.createDragImage(img, w, h);
+            event.dataTransfer.setDragImage(preview, w / 2, h / 2);
+        }
     }
 
     /**

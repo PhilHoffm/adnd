@@ -19,9 +19,9 @@ export class OSRICLootableSheet extends OSRICActorSheet {
             classes: ["osric", "sheet", "actor", "lootable"],
             template: "systems/osric/templates/actor/lootable-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
-            width: 550,
-            height: 500,
-            // height: "auto",
+            // width: 550,
+            // height: 500,
+            height: "auto",
             // tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
         });
     }

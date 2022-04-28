@@ -1,11 +1,11 @@
 <form class="npc-sheet" autocomplete="off">
     <div class="side-bar flexrow" >
-        <img style="flex: 0 0 64px;" src="{{actor.img}}" data-edit="img" height="64" width="64" />
+        <img class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64" width="64" />
         {{#if game.user.isGM}}
-            <h2><input class="npcname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></h2>
+            <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>
             <input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable
         {{else}}
-            <h2 class="name">{{actor.name}}</h2>
+            <div class="actorname">{{actor.name}}</div>
         {{/if}}
     </div>
 
