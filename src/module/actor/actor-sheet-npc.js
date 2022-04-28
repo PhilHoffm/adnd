@@ -37,4 +37,17 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         return `systems/osric/templates/actor/npc-sheet.hbs`;
     }
 
+    /** @override */
+    get title() {
+        if (this.canLoot) {
+            const actorName = this.token?.name ?? this.actor.name;
+            if (this.actor.isDead) {
+                return `${actorName} [DEAD]`; // `;
+            } else {
+                return actorName;
+            }
+        }
+        return super.title;
+    }
+
 }

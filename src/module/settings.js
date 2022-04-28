@@ -132,4 +132,16 @@ export const registerSystemSettings = function () {
     onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
   });
 
+  //const npcLootable = game.settings.get("osric", "npcLootable");
+  game.settings.register("osric", "npcLootable", {
+    name: "SETTINGS.npcLootable",
+    hint: "SETTINGS.npcLootableTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
+  });
+
+
 }

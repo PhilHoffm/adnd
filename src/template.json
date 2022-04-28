@@ -267,7 +267,8 @@
       "lootable": {
          "templates" : [
             "base"
-         ]
+         ],
+         "lootable": true
       }
    },
    "Item":{

@@ -1230,14 +1230,24 @@ export class OSRICActor extends Actor {
   // is this npc dead?
   get isDead() {
     if (this.type === 'character') return false;
-    // debug.log("actor.js isDead", this.data.data.attributes.hp.value, this.data.data.attributes.hp.max)
     return (this.data.data.attributes.hp.value === 0);
   }
 
   get isLootable() {
-    // const npcsAreLootable = game.settings.get("osric", "automation.lootableNPCs");
-    const npcsAreLootable = true;
-    return this.isDead && (npcsAreLootable);
+
+    switch (this.type) {
+      case 'npc':
+        const npcLootable = game.osric.config.settings.npcLootable;
+        if (this.isDead && npcLootable) return true;
+        break;
+
+      case 'lootable':
+        const lootable = this.data.data.lootable;
+        if (lootable) return true;
+        break;
+    }
+
+    return false;
   }
 
   // give pcs limited view if the npc is lootable
@@ -1246,7 +1256,7 @@ export class OSRICActor extends Actor {
     if (game.user.isGM || !this.isLootable) {
       return super.permission;
     }
-    if (this.type === 'npc') return Math.max(super.permission, 1);
+    if (['lootable', 'npc'].includes(this.type)) return Math.max(super.permission, 1);
   }
 
   /**

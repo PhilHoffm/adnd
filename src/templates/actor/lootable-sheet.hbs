@@ -1,0 +1,87 @@
+<form class="npc-sheet dead lootable" autocomplete="off">
+    <div class="side-bar flexrow" >
+        <img style="flex: 0 0 64px;" src="{{actor.img}}" data-edit="img" height="64" width="64" />
+        {{#if game.user.isGM}}
+            <h2><input class="npcname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></h2>
+            <input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable
+        {{else}}
+            <h2 class="name">{{actor.name}}</h2>
+        {{/if}}
+    </div>
+
+<div class="npc-body lootable">
+{{!-- start --}}
+
+    <div class="grouping-border">
+        {{#each config.lootableItemTypes as |category id|}}
+            {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+            <ul>
+                <div class="category inventory">
+                    <div class="actor-titles item-titles" >
+                        <div class="flexrow actor-header item-header">
+                            <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
+                        </div>
+                    </div>
+                    {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+                    <div class="item item-list inventory">
+                        <div class="actor-titles">
+                            <div class="item flexrow">
+                                <div class="item-image"></div>
+                                <div class="item-name-details flexrow">
+                                    <div>
+                                        <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
+                                    </div>
+                                </div>
+                                <div class="short-field"><i class="fas fa-hashtag"></i></div>
+                                <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
+                            </div>
+                        </div>
+                        {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                            <li 
+                                class="item item-entry flexrow"
+                                data-id="{{item.id}}" data-loot="true" data-type="{{item.type}}" data-uuid="{{item.uuid}}">
+                                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                                <div class="item-name-details flexrow">
+                                    <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
+                                </div>
+                                
+                                <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
+                                <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
+                            </li>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                </div>
+            </ul>
+            {{/if}}
+        {{/each}}
+    </div>
+
+    <div class="grouping-border">
+        <div class="item-titles flexrow">
+            <div class="item-header" style="text-align: center;flex-grow:6">Coins</div>
+            <div class="share-looted-coins" title="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div>
+        </div>
+        <div class="currency flexrow">
+            {{#each data.currency as |value currency|}}
+            <div class="grouping-border">
+                <li class="flexrow {{#if @root.game.user.isGM}}{{else}} coin-loot{{/if}}" data-loot="true" data-source="{{actor.id}}" data-count="{{value}}" data-currency="{{currency}}">
+                    {{#if @root.game.user.isGM}}
+                        <input class="coin-value" style="flex-grow:3;" name="data.currency.{{currency}}" type="text" value="{{value}}" type="number" data-dtype="number" />
+                    {{else}}
+                        <div class="coin-value" style="flex-grow:3;">{{value}}</div>
+                    {{/if}}
+                    <div class="control"><i class="fas fa-coins"></i></div>
+                    <div class="coin-type" style="font-weight: bold;text-align:center;">{{allcaps currency}}</div>
+                </li>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+
+{{!-- end --}}
+
+
+
+</div>
+</form>

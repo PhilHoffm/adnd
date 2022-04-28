@@ -101,6 +101,7 @@ Hooks.once('init', async function () {
   CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
+    npcLootable: game.settings.get("osric", "npcLootable"),
   }
 
   // CONFIG.Dice.rolls.push(diceManager.DamageRoll);

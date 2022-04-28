@@ -17,7 +17,7 @@ export class OSRICLootableSheet extends OSRICActorSheet {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             classes: ["osric", "sheet", "actor", "lootable"],
-            template: "systems/osric/templates/actor/npc-loot-sheet.hbs",
+            template: "systems/osric/templates/actor/lootable-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 550,
             height: 500,
@@ -29,6 +29,37 @@ export class OSRICLootableSheet extends OSRICActorSheet {
 
     /** @override */
     get template() {
-        return `systems/osric/templates/parts/actor/npc/npc-loot-sheet.hbs`;
+        if (!this.actor.isOwner || !game.user.isGM) {
+            if (this.canLoot) {
+                return "systems/osric/templates/actor/lootable-sheet.hbs";
+            } else {
+                return `systems/osric/templates/actor/lootable-limited-sheet.hbs`;
+            }
+        }
+        return `systems/osric/templates/actor/lootable-sheet.hbs`;
     }
+
+    /** @override */
+    get title() {
+        const actorName = this.token?.name ?? this.actor.name;
+        if (this.canLoot) return `${actorName} [LOOT]`; // `;
+        return super.title;
+    }
+
+    get canLoot() {
+        return this.actor.isLootable && !this.actor.isOwner;
+    }
+
+    // give pcs limited view if lootable
+    get permission() {
+        debug.log("actor-sheet-lootable.js 1")
+        if (game.user.isGM || !this.actor.isLootable) {
+            debug.log("actor-sheet-lootable.js 2")
+            return super.permission;
+        }
+        debug.log("actor-sheet-lootable.js 3")
+        return Math.max(super.permission, 1);
+    }
+
+
 }
