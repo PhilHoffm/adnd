@@ -272,7 +272,7 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     _onDragStart(event) {
-        debug.log("party.js _onDragStart", { event })
+        // debug.log("party.js _onDragStart", { event })
         const li = event.currentTarget.closest(".entry");
         let actor = null;
         if (li.dataset.id) {

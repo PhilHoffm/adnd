@@ -1077,7 +1077,7 @@ export class OSRICActor extends Actor {
         // Default characters to HasVision = true and Link Data = true
         createData.token.vision = true;
         createData.token.actorLink = true;
-      } else {
+      } else if (data.type === 'npc') {
         // NPC settings
         // console.log("actor.js _preCreate createData:NPC");
         let visionRange = 0;
@@ -1121,6 +1121,19 @@ export class OSRICActor extends Actor {
             "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
             "token.name": data.name                                         // Set token name to actor name
           }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+      } else if (data.type === 'lootable') {
+
+        mergeObject(createData,
+          {
+            "token.vision": false,
+            "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
+            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+            "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+            "token.name": data.name                                         // Set token name to actor name
+          }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+
+      } else {
+        // unknown actor type
       }
       await this.data.update(createData);
     }

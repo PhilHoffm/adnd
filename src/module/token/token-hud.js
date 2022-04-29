@@ -15,6 +15,9 @@ import * as debug from "../debug.js";
  * @param {*} token 
  */
 export async function hudActions(hud, html, token) {
+    //TODO let players access this for their own stuff?
+    if (!game.user.isGM) return;
+
     const actor = hud.object.actor;
     debug.log("hooks.js hudActions START", { hud, html, token, actor })
     const doc = html[0].ownerDocument;
