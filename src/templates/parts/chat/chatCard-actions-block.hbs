@@ -6,6 +6,8 @@
 {{log "chatCard-actions-block.hbs message-->" message}}
 {{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}} --}}
 
+{{> "systems/osric/templates/parts/chat/chatCard-situationalMods.hbs" hasMelee=actionGroupData.data.hasMelee hasDamage=actionGroupData.data.hasDamage}}
+
 {{#each actions as |action index|}}
     
     {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}

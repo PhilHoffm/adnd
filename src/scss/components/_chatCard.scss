@@ -1,3 +1,26 @@
+.combat-situationals {
+    margin: 1px;
+    .situation {
+        font-weight: 700;
+    }
+    .flexcol {
+        flex: 0 0 30px;
+    }
+    .attack-left {
+        text-align: left;
+        input {
+            width:24px;
+        }
+    }
+    .damage-right {
+        text-align: right;
+        justify-content: right;
+        
+        input {
+            width:24px;
+        }
+    }
+}
 
 .failedCheck {
     background-color: rgb(194, 167, 167);
@@ -46,13 +69,6 @@
 
 .chatCard-button {
     height: 29px;
-}
-
-.ac-locations {
-    .active {
-        color: gray;
-        text-shadow:0px 0px 4px black;
-    }
 }
 
 .action-card, .weapon-card , .actionChat-list {

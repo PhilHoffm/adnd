@@ -271,7 +271,7 @@ export async function rollDamage(dd, targetToken = null) {
         for (let target of dd.targets) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
 
-            const meleeDmg = await combatManager.getDamageFormulas(dd.source, target, dd.item, dd.action, dd.dmgAdj);
+            const meleeDmg = await combatManager.getDamageFormulas(target, dd);
             dd.options.flavor = meleeDmg.damageFlavor;
             const damageFormulas = meleeDmg.damageFormulas;
             const largeDamageFormulas = meleeDmg.largeDamageFormulas;
@@ -288,7 +288,7 @@ export async function rollDamage(dd, targetToken = null) {
         }
     } else {
         // Cast spell or no targets.
-        const meleeDmg = await combatManager.getDamageFormulas(dd.source, null, dd.item, dd.action, dd.dmgAdj);
+        const meleeDmg = await combatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;
         dd.data.dmgFormulas = meleeDmg.damageFormulas;
 
@@ -304,7 +304,6 @@ export async function rollDamage(dd, targetToken = null) {
  * @param {*} sourceActor 
  * @param {*} sourceItem 
  */
-// export async function rollAttack(sourceActor, sourceItem = undefined, sourceAction = undefined, acLocation = 'normal', dmgAdjustment = 'normal') {
 export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
@@ -456,6 +455,7 @@ async function osricAttackRoll(dd, targetToken) {
     const _roll = async () => {
         const lastFormula = formula +
             (profHit ? `+ ${profHit}` : '') +
+            (dd.atkSituational != 0 ? `+ ${dd.atkSituational}` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ ${targeted}` : '');
         let roll;
@@ -468,6 +468,7 @@ async function osricAttackRoll(dd, targetToken) {
         }
         roll.rawformula = formula +
             (profHit ? `+ @proficiency` : '') +
+            (dd.atkSituational != 0 ? `+ @situational` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ @targeted` : '');
         return roll;

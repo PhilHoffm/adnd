@@ -124,8 +124,12 @@ export class OSRICItem extends Item {
     const dataset = element.dataset;
 
     const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
-    // console.log("item.js chatAction - acLocation", acLocation);
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
+
+    const atkSituational = element.closest('.card-buttons').querySelector('input[name="attack-situation"]')?.value;
+    const dmgSituational = element.closest('.card-buttons').querySelector('input[name="damage-situation"]')?.value;
+
+    debug.log("item.js chatAction", { atkSituational, dmgSituational })
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
@@ -201,6 +205,8 @@ export class OSRICItem extends Item {
         isCastSpell: bCastSpell,
         acLocation: acLocation,
         dmgAdjustment: dmgAdjustment,
+        atkSituational: atkSituational,
+        dmgSituational: dmgSituational,
 
         slotIndex: slotIndex,
         slotType: slotType,
@@ -211,17 +217,14 @@ export class OSRICItem extends Item {
     switch (performAction) {
 
       case "action-attack-roll":
-        // diceManager.rollAttack(sourceActor, item, sourceAction, acLocation);
         diceManager.rollAttack(dd);
         break;
 
       case "action-damage-roll":
-        // diceManager.rollDamage(sourceActor, item, sourceAction, true, null, dmgAdjustment);
         diceManager.rollDamage(dd);
         break;
 
       case "action-heal-roll":
-        // diceManager.rollDamage(sourceActor, item, sourceAction, false, null, dmgAdjustment);
         diceManager.rollDamage(dd);
         break;
 
@@ -265,17 +268,14 @@ export class OSRICItem extends Item {
         break;
 
       case "attack-roll":
-        // diceManager.rollAttack(sourceActor, item, null, acLocation);
         diceManager.rollAttack(dd);
         break;
 
       case "healthchange-roll":
-        // diceManager.rollDamage(sourceActor, item, sourceAction, undefined, undefined, dmgAdjustment);
         diceManager.rollDamage(dd);
         break;
 
       case "cast-roll":
-        // diceManager.rollCast(sourceActor, item, bCastSpell, slotIndex, slotType, slotLevel, sourceAction);
         diceManager.rollCast(dd);
         break;
 

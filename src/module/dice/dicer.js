@@ -35,6 +35,8 @@ export class OSRICDicer {
 
             acLocation = 'normal',
             dmgAdjustment = 'normal',
+            atkSituational = 0,
+            dmgSituational = 0,
 
             flavor = '',
 
@@ -58,6 +60,9 @@ export class OSRICDicer {
 
             acLocation: acLocation,
             dmgAdjustment: dmgAdjustment,
+
+            atkSituational: atkSituational,
+            dmgSituational: dmgSituational,
 
             flavor: flavor,
 
@@ -115,6 +120,12 @@ export class OSRICDicer {
     }
     get dmgAdj() {
         return this.options.dmgAdjustment;
+    }
+    get atkSituational() {
+        return this.options.atkSituational;
+    }
+    get dmgSituational() {
+        return this.options.dmgSituational;
     }
     get isDamage() {
         return this.options.isDamage;

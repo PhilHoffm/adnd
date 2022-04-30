@@ -1,4 +1,5 @@
 <div class="sheet-card" style="background: rgb(240, 239, 209);">
+
     {{!-- {{log "chatCard-weapon.hbs THIS-->" this}}
     {{log "chatCard-weapon.hbs ITEM-->" item}}
     {{log "chatCard-weapon.hbs SOURCE-->" sourceToken}}
@@ -19,6 +20,8 @@
         </div>
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
             data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
+
+    {{> "systems/osric/templates/parts/chat/chatCard-situationalMods.hbs" hasMelee=true hasDamage=true}}
 
             <button data-action="attack-roll">
                 <div class="flexrow" >

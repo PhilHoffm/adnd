@@ -722,7 +722,12 @@ export async function getRolledDamage(dd) {
     // return returnData;
 }
 
-export async function getDamageFormulas(sourceActor, targetToken, sourceItem, sourceAction, damageStyle) {
+export async function getDamageFormulas(targetToken, dd) {
+
+    const sourceActor = dd.source;
+    const sourceItem = dd.item;
+    const sourceAction = dd.action;
+    const damageStyle = dd.dmgAdj;
 
     let damageFormulas, largeDamageFormulas;
 
@@ -784,11 +789,16 @@ export async function getDamageFormulas(sourceActor, targetToken, sourceItem, so
             targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
-        const formulaTail = (profDamage ? `+${profDamage}` : '') +
+        // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
+        const formulaTail =
+            (profDamage ? `+${profDamage}` : '') +
+            (dd.dmgSituational != 0 ? `+ ${dd.dmgSituational}` : '') +
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
             (targeted ? `+${targeted}` : '');
 
-        const rawFormulaTail = (profDamage ? `+@proficiency` : '') +
+        const rawFormulaTail =
+            (profDamage ? `+@proficiency` : '') +
+            (dd.dmgSituational != 0 ? `+ @situational` : '') +
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
             (targeted ? `+@targeted` : '');
 
