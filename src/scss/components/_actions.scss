@@ -9,61 +9,79 @@
 //     text-align: left;    
 // }
 
-.mini-actions-buttons {
-  flex-wrap: nowrap;
-  height: 50px;
-  list-style: none;
-  margin: 0 2px;
-  padding: 0;
-  border: 1px solid grey;
-  border-radius: 3px;
-  display: grid;
-  gap: 2px;
-  padding: 1px;
-  margin: 1px;
-  grid-template-columns: repeat(var(--action-button-size), 50px);
-}
-.mini-action-button {
-  height:100%;
-  width:100%;
-  word-wrap: break-word;
-}
-li.mini-action {
-  height: 49px;
-  width: 50px;
-}
-
-
-.hud-actions {
-  pointer-events: all;
-
+.action-buttons-menu {
+    bottom: 150px;
+    display: flex;
+    flex-direction: row;
+    flex-flow: wrap-reverse;
+    max-width: 60%;
+    font-weight: 600;
+    margin-left: 0px;
+    padding: 0px 0.5rem;
+    position: absolute;
+  
   .mini-actions-buttons {
-    color : white;
+    display: flex;
+    flex-wrap:wrap;
+   
+    height: 50px;
+    list-style: none;
+    margin: 0 2px;
+    padding: 0;
+    border: 1px solid grey;
+    border-radius: 3px;
+    // display: grid;
+    gap: 2px;
+    padding: 1px;
+    margin: 1px;
 
-    .with-background-image {
-      background-size:100%;
-    }
-
-    .no-image {
-      color : black;
-      background-color: rgb(194, 192, 192);
-    }
-
+    grid-template-columns: repeat(var(--action-button-size), 50px);
   }
 
-  .action-name {
-    border: 1px groove;
-    text-align: center;
-    font-size: 0.9em;
-    // font-weight: bold;
-    &:hover,
-    &:focus {
-      background-color: whitesmoke;
-      cursor: pointer;
-    }
+  .mini-action-button {
+    height:100%;
+    width:100%;
+    word-wrap: break-word;
   }
 
-}
+  li.mini-action {
+    height: 49px;
+    width: 50px;
+  }
+  
+  
+  .hud-actions {
+    pointer-events: all;
+  
+    .mini-actions-buttons {
+      color : white;
+  
+      .with-background-image {
+        background-size:100%;
+      }
+  
+      .no-image {
+        color : black;
+        background-color: rgb(194, 192, 192);
+      }
+  
+    }
+  
+    .action-name {
+      border: 1px groove;
+      text-align: center;
+      font-size: 0.9em;
+      // font-weight: bold;
+      &:hover,
+      &:focus {
+        background-color: whitesmoke;
+        cursor: pointer;
+      }
+    }
+  
+  }
+ 
+} // end action-buttons-menu
  
 .action-sheet.action-name {
     flex: auto 1;

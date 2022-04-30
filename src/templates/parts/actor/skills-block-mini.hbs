@@ -1,7 +1,7 @@
 
 <div class="mini-skills-list">
     {{#if actor.data.data.skills.length}}
-        <div class="grouping-border">
+        {{!-- <div class="grouping-border"> --}}
             <div class="hud-actions">
                 <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.skills.length}};">
                     {{#each actor.data.data.skills as |item id|}}
@@ -13,6 +13,6 @@
                     {{/each}}
                 </ol>
             </div>
-        </div>
+        {{!-- </div> --}}
     {{/if}}
 </div>

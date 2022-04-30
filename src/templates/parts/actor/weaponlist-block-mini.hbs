@@ -1,17 +1,17 @@
 <div class="mini-weapon-list">
     {{#if actor.data.data.weapons.length}}
-        <div class="grouping-border">
-                <div class="hud-actions">
-                    <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.weapons.length}};">
-                        {{#each actor.data.data.weapons as |item id|}}
-                                <li class="mini-action item flexrow weapon-card with-background-image" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}" title="{{item.name}}" style="background-image: url('{{item.img}}')">
-                                    <div class="mini-action-button action-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
-                                        <div class="item-name" >{{item.name}}</div>
-                                    </div>
-                                </li>
-                        {{/each}}
-                    </ol>
-                </div>
-        </div>
+        {{!-- <div class="grouping-border"> --}}
+            <div class="hud-actions">
+                <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.weapons.length}};">
+                    {{#each actor.data.data.weapons as |item id|}}
+                            <li class="mini-action item flexrow weapon-card with-background-image" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}" title="{{item.name}}" style="background-image: url('{{item.img}}')">
+                                <div class="mini-action-button action-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
+                                    <div class="item-name" >{{item.name}}</div>
+                                </div>
+                            </li>
+                    {{/each}}
+                </ol>
+            </div>
+        {{!-- </div> --}}
     {{/if}}
 </div>
