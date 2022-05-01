@@ -722,6 +722,13 @@ export async function getRolledDamage(dd) {
     // return returnData;
 }
 
+/**
+ * Populate damage formulas
+ * 
+ * @param {*} targetToken 
+ * @param {*} dd 
+ * @returns 
+ */
 export async function getDamageFormulas(targetToken, dd) {
 
     const sourceActor = dd.source;

@@ -4,7 +4,7 @@
       {{#each actor.data.data.actionInventory as |item id|}}
         {{#if item.data.data.actionCount}}
           {{#each item.data.data.actionList as |actionGroup actionGroupName|}}
-              <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" title="{{actionGroupName}}">
+              <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}" title="{{actionGroupName}}">
                   <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
               </li>
           {{/each}}
