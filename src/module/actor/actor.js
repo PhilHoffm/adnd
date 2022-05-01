@@ -954,9 +954,9 @@ export class OSRICActor extends Actor {
 
     const token = this.getToken();
 
-    debug.log("actor.js _chatRoll this ", this);
-    debug.log("actor.js _chatRoll token===================", { token });
-    debug.log("actor.js _chatRoll", { data, actionSource });
+    // debug.log("actor.js _chatRoll this ", this);
+    // debug.log("actor.js _chatRoll token===================", { token });
+    // debug.log("actor.js _chatRoll", { data, actionSource });
 
     // await action.populateFormulaEvals(this, actions);
     const actions = actionSource.data.data.actionList[data.actionGroup].actions;

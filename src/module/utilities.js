@@ -759,3 +759,25 @@ export async function confirmDialog(question = `<p>Are you sure?</p>`, title = '
         no: () => { return false },
     });
 }
+
+/**
+ * 
+ * Send generic chat message with minimal requirements
+ * 
+ * @param {*} speaker  ChatMessage.getSpeaker({ actor: this.actor })
+ * @param {*} title 
+ * @param {*} message 
+ */
+export function chatMessage(speaker, title = `Message`, message = `Forgot something...`) {
+    let chatData = {
+        title: title,
+        content: `<div><h2>${title}</h2></div>    
+               <div>${message}</div>`,
+        user: game.user.id,
+        speaker: speaker,
+        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+    };
+    //use user current setting? game.settings.get("core", "rollMode") 
+    // ChatMessage.applyRollMode(chatData, 'selfroll')
+    ChatMessage.create(chatData);
+}

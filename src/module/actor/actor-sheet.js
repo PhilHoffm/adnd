@@ -29,29 +29,6 @@ export class OSRICActorSheet extends ActorSheet {
     });
   }
 
-
-  // /** @override */
-  // get template() {
-  //   const path = "systems/osric/templates/actor";
-
-  //   // //TODO Add lootable sheet for npcs
-  //   if (this.actor.data.type === 'npc' && (!this.actor.isOwner || !game.user.isGM)) {
-  //     if (this.canLoot) {
-  //       debug.log("actor-sheet.js template using npc-loot-sheet")
-  //       this.position.width = 500;
-  //       this.position.height = 500;
-  //       return `systems/osric/templates/actor/npc-loot-sheet.hbs`;
-  //     } else {
-  //       debug.log("actor-sheet.js template using npc-limited-sheet")
-  //       return `systems/osric/templates/actor/npc-limited-sheet.hbs`;
-  //     }
-
-  //   }
-
-  //   return `${path}/${this.actor.data.type}-sheet.hbs`;
-  // }
-
-
   /** @override so we can drop coins */
   async _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
@@ -117,6 +94,7 @@ export class OSRICActorSheet extends ActorSheet {
         const newTargetCount = parseInt(this.actor.data.data.currency[currencyType]) + parseInt(lootCount);
         this.actor.update({ [`data.currency.${currencyType}`]: newTargetCount });
 
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`)
       }
     }
 
@@ -173,6 +151,8 @@ export class OSRICActorSheet extends ActorSheet {
           }
         }
         // we let the default methods of putting the item on the actor from here
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${data.data.name} from ${sourceToken.name}.`)
+
       }
     }
 
@@ -967,13 +947,13 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _actionChatRoll(event) {
-    debug.log("actor-sheet.js _actionChatRoll", [event])
-    debug.log("actor-sheet.js _actionChatRoll this", this)
+    // debug.log("actor-sheet.js _actionChatRoll", [event])
+    // debug.log("actor-sheet.js _actionChatRoll this", this)
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
     const li = event.currentTarget.closest("li");
     const itemId = li.dataset.sourceitemId;
 
-    debug.log("actor-sheet.js _actionChatRoll", { li, actionGroup }, li.dataset);
+    // debug.log("actor-sheet.js _actionChatRoll", { li, actionGroup }, li.dataset);
 
     let item;
     if (itemId) {
