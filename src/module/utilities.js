@@ -466,14 +466,16 @@ export async function postNPCTokenCreate(token) {
         'name': newName,
     };
 
+    // generate coin formulas when spawning npc
     for (const coin in token.actor.data.data.currency) {
         const formula = token.actor.data.data.currency[coin];
         if (formula) {
-            actorUpdates[`data.currency.${coin}`] = await evaluateFormulaValue(formula, null) || 0;
+            const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
+            actorUpdates[`data.currency.${coin}`] = coinValue;
         }
 
     }
-    debug.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
+    // debug.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
 
     const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
     // without this I sometimes will see (50%) errors with hud.*
