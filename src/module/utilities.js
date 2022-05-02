@@ -429,7 +429,9 @@ export async function postNPCTokenCreate(token) {
         do {
             loops += 1;
             const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
-            const sName = `${token.name} #${nNumber}`;
+            // if the name contains #XX remove it, happens when you copy/paste a existing npc token
+            let sName = token.name.replace(/#\d+/, '');
+            sName = `${sName} #${nNumber}`;
             const matchedNPCs = npcTokens.filter(function (npcToken) { return npcToken.name.toLowerCase() === sName.toLowerCase() });
             if (matchedNPCs.length < 1) {
                 newName = sName;
@@ -447,28 +449,35 @@ export async function postNPCTokenCreate(token) {
 
     console.log("Error in _postNPCTokenCreate: ", { damageList, token })
 
-    if (damageList && damageList.length) {
+    if (damageList?.length) {
         if (!token.actor.data.data.actions || token.actor.data.data.actions?.length < 1) {
             actionManager.createActionForNPCToken(token, damageList);
         }
     }
 
-    // const updates = {
-    //     "data.attributes.hp.value": hp,
-    //     "data.attributes.hp.max": hp,
-    //     "data.attributes.hp.min": 0,
-    //     "name": newName
-    // };
-    const updates = {
+    // set values for updates
+    const actorUpdates = {
         "data.attributes.hp.value": hp,
         "data.attributes.hp.max": hp,
         "data.attributes.hp.min": 0,
         "name": newName,
     };
+    const tokenUpdates = {
+        'name': newName,
+    };
 
-    const _timeout1 = setTimeout(async () => await token.update({ "name": newName }), 300);
+    for (const coin in token.actor.data.data.currency) {
+        const formula = token.actor.data.data.currency[coin];
+        if (formula) {
+            actorUpdates[`data.currency.${coin}`] = await evaluateFormulaValue(formula, null) || 0;
+        }
+
+    }
+    debug.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
+
+    const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
     // without this I sometimes will see (50%) errors with hud.*
-    const _timeout2 = setTimeout(async () => await token.actor.update(updates), 300);
+    const _timeout2 = setTimeout(async () => await token.actor.update(actorUpdates), 300);
 }
 
 /**

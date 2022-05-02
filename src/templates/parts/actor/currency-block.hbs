@@ -6,7 +6,7 @@
         {{#each data.currency as |value index|}}
             <div class="grouping-border flexrow">
                 <div class="coin-value" style="flex-grow: 3;">
-                    <input name="data.currency.{{index}}" type="number" value="{{value}}" data-dtype="Number" />
+                    <input name="data.currency.{{index}}" type="text" value="{{value}}" />
                 </div>
                 <div class="coin-type" style="font-weight: bold;text-align:center;">{{allcaps index}}</div>
             </div>

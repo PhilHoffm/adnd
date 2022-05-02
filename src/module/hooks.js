@@ -117,6 +117,13 @@ export default function () {
 
     });
 
+
+    /**
+     * Do anything after initialization but before "ready"
+     */
+    Hooks.once('setup', function () {
+    });
+
     /**
      * 
      * Hook to capture socket requests to run action as GM

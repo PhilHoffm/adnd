@@ -1,5 +1,12 @@
 .combat-situationals {
     margin: 1px;
+    input {
+        text-align: center;
+        width:24px;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+    }
     .situation {
         font-weight: 700;
     }
@@ -8,17 +15,10 @@
     }
     .attack-left {
         text-align: left;
-        input {
-            width:24px;
-        }
     }
     .damage-right {
         text-align: right;
         justify-content: right;
-        
-        input {
-            width:24px;
-        }
     }
 }
 
