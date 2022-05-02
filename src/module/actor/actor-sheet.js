@@ -111,7 +111,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   async _onDropItem(event, data) {
-    // debug.log("actor-sheet.js _onDropItem", { event, data });
+    debug.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
       let count = data.data.data.quantity;
@@ -153,6 +153,27 @@ export class OSRICActorSheet extends ActorSheet {
         // we let the default methods of putting the item on the actor from here
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${data.data.name} from ${sourceToken.name}.`)
 
+      }
+    } // look for "bundle" items dropped on someone and place contents of item only
+    else if (data.type === 'Item') {
+      const item = game.items.get(data.id);
+      if (item && item.type === 'bundle') {
+        const createSubItems = [];
+        if (item.data.data.itemList.length) {
+          for (const subItem of item.data.data.itemList) {
+            const newSubItem = await fromUuid(subItem.uuid);
+            if (newSubItem) {
+              const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+              // set the number of items
+              newItemData.data.quantity = parseInt(subItem.count);
+              if (newItemData) createSubItems.push(newItemData);
+            }
+          }
+          if (createSubItems.length) {
+            await this.actor.createEmbeddedDocuments("Item", createSubItems);
+            return null;
+          }
+        }
       }
     }
 

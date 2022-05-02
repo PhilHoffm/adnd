@@ -1129,7 +1129,7 @@ export class OSRICActor extends Actor {
           {
             "token.vision": false,
             "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
-            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE,           // Default display bars to be on always for owner
             "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
             "token.name": data.name                                         // Set token name to actor name
           }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
