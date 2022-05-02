@@ -1,0 +1,19 @@
+<form>
+  <div class="flexrow">
+      <h3>{{question}}</h3>
+      <div >
+        <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" min="{{min}}" max="{{max}}" data-dtype="Number" />
+      </div>
+    <div>
+      <select class="roll-type-select" name="rollMode">
+        <optgroup label="{{localize 'CHAT.RollDefault'}}">
+          {{#select rollMode}}
+            {{#each CONFIG.Dice.rollModes as |name rt|}}
+              <option value="{{rt}}">{{localize name}}</option>
+            {{/each}}
+          {{/select}}
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</form>

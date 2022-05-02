@@ -23,37 +23,37 @@
     {{!-- Main Tab --}}
     <div class="tab" data-group="primary" data-tab="main">
         {{#if item.isOwned}}
-        <div class="flexrow flex-text-center">
-            <div style="flex-grow: 1;" class="class-active checkbox">Active</div>
-            <div class="class-earned-xp">XP Earned</div>
-        </div>
-        <div class="flexrow">
-            <input style="flex-grow: 1;"type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
-            <input name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/>
-        </div>
+            <div class="flexrow flex-text-center">
+                <div style="flex-grow: 1;" class="class-active checkbox">Active</div>
+                <div class="class-earned-xp">XP Earned</div>
+            </div>
+            <div class="flexrow">
+                <input style="flex-grow: 1;" type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
+                <div class="flex-text-center"><input  name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+            </div>
 
-        <ul class="class-advancement-header item-titles">
-            <li class="class-advancement-header">
-                <h4 class="item-header" align="center">Advancement</h4>
-            </li>
-            <li class="class-advancement-header flexrow text-trunc flex-text-center">
-                <div class="class-level">Level</div>
-                <div class="class-hprolled">HP</div>
-            </li>
-        </ul>
-        <ul class="class-advancement-header">
-            {{#each item.data.data.advancement as |advance index| }}
-                <li class="class-advancement-header flexrow" data-index={{index}}>
-                    {{!-- without having a INPUT advancement.level is lost, so we readonly it --}}
-                    <div class="class-level">
-                        <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>
-                    </div>
-                    <div class="class-hprolled">
-                        <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
-                    </div>
+            <ul class="class-advancement-header item-titles">
+                <li class="class-advancement-header">
+                    <h4 class="item-header" align="center">Advancement</h4>
                 </li>
-            {{/each}}
-        </ul>
+                <li class="class-advancement-header flexrow text-trunc flex-text-center">
+                    <div class="class-level">Level</div>
+                    <div class="class-hprolled">HP</div>
+                </li>
+            </ul>
+            <ul class="class-advancement-header">
+                {{#each item.data.data.advancement as |advance index| }}
+                    <li class="class-advancement-header flexrow" data-index={{index}}>
+                        {{!-- without having a INPUT advancement.level is lost, so we readonly it --}}
+                        <div class="class-level flex-text-center">
+                            {{advance.level}}
+                        </div>
+                        <div class="class-hprolled flex-text-center">
+                            <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
+                        </div>
+                    </li>
+                {{/each}}
+            </ul>
         {{/if}}
 
         <ul class="class-ranks-header item-titles">

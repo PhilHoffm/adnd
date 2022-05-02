@@ -727,7 +727,7 @@ export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Tak
         const form = html[0].querySelector("form");
         let quantity = 0;
         quantity = form.quantity.value
-        if (quantity < mincount) quantity = min;
+        if (quantity < mincount) quantity = mincount;
         if (quantity > maxcount) quantity = maxcount;
 
         return parseInt(quantity);
@@ -791,4 +791,56 @@ export function chatMessage(speaker, title = `Message`, message = `Forgot someth
     //use user current setting? game.settings.get("core", "rollMode") 
     // ChatMessage.applyRollMode(chatData, 'selfroll')
     ChatMessage.create(chatData);
+}
+
+/**
+ * 
+ * Get a situational modifer value
+ * 
+ * @param {*} min 
+ * @param {*} max 
+ * @param {*} defmod Default modifier value
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns Number
+ */
+export async function getSituationalDialog(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', options = {}) {
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
+        question,
+        min,
+        max,
+        defmod,
+        CONFIG,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        let modifier = 0;
+        modifier = parseInt(form.modifier.value);
+        if (isNaN(modifier)) modifier = 0;
+        if (modifier < min) modifier = min;
+        if (modifier > max) modifier = max;
+
+        return { mod: modifier, rollMode: form.rollMode.value };
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'Apply',
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: 'None',
+                    callback: html => resolve(_onDialogSubmit(html))
+                }
+            },
+            close: () => resolve({ mod: undefined, rollMode: undefined })
+        }, options).render(true);
+    });
 }

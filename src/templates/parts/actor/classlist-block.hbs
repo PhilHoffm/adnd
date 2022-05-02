@@ -17,7 +17,8 @@
                     <div class="class-name">Name</div>
                     <div class="class-level">Level</div>
                     <div class="class-xp">XP Next</div>
-                    <div class="class-controls">
+                    <div class="class-controls1"></div>
+                    <div class="class-controls2">
                         {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
                         a class created and then dropped onto the PC
                         <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
@@ -28,21 +29,25 @@
             </div>
             {{#each actor.data.data.classes as |item id|}}
                 {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
-                <li class="class item flexrow" data-id="{{item.id}}">
+                <li  style="align-items: center;" class="class item flexrow" data-id="{{item.id}}">
 
                     {{!-- style="background-image: url('{{item.img}}')" --}}
                     <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                     <div class="class-active">
                         {{#if item.data.data.active}}ACTIVE{{else}}DEACTIVE{{/if}}
                     </div>
-                    <h4 class="class-name">{{item.name}}</h4>
+                    <div class="class-name">{{item.name}}</div>
                     <div class="class-advancement-level">{{item.classDetails.level}}</div>
                     <div class="class-level-exp">{{item.classDetails.neededxp}}</div>
-                    <div style="font-size:0.8em;" class="class-controls flexcol">
-                        <a class="class-control class-addlevel" data-action="addlevel" title="{{ localize "OSRIC.class.addlevel" }}"><i
-                                class="fas fa-plus"></i></a>
-                        <a class="class-control class-removelevel" data-action="removelevel" title="{{ localize "OSRIC.class.removelevel" }}"><i
-                                class="fas fa-minus"></i></a>
+                    <div style="font-size: 10px;" class="class-controls flex-text-center">
+                        <div style="border: 1px outset;" title="{{ localize "OSRIC.class.addlevel" }}">
+                            <a class="class-control class-addlevel" data-action="addlevel" ><i
+                                    class="fas fa-plus"></i></a>
+                        </div>
+                        <div style="border: 1px outset;" title="{{ localize "OSRIC.class.removelevel" }}">
+                            <a class="class-control class-removelevel" data-action="removelevel" ><i
+                                    class="fas fa-minus"></i></a>
+                        </div>
                     </div>
                     <div class="item-controls">
                         <a class="item-control item-edit" title="{{ localize "OSRIC.class.edit" }}"><i class="fas fa-edit"></i></a>

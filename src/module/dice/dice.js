@@ -704,13 +704,28 @@ export function rollSave(event) {
  */
 export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
 
+
     // console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
+
+    // as for situational modifier
+    const situational = await utilitiesManager.getSituationalDialog(-10000, 10000, 0, `Modifier`, sLabel);
+    const mod = situational.mod;
+    // if "undefined" they clicked close
+    if (isNaN(mod)) return null;
+    if (mod != 0) {
+        if (bAscendingCheck) {
+            sFormula += ` + ${mod}`
+        } else {
+            // otherwise add to roll
+            nTarget = parseInt(nTarget) + mod;
+        }
+    }
 
     const _roll = async () => {
         // Execute the roll
         let roll;
         try {
-            roll = await new Roll(sFormula, data).roll({ async: true });
+            roll = await new Roll(sFormula, data, { rollMode: situational.rollMode }).roll({ async: true });
             // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
             console.error(err);
@@ -762,6 +777,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             user: game.user.id,
             speaker: sourceSpeaker,
             roll: roll,
+            rollMode: situational.rollMode,
             type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
         };
         ChatMessage.create(chatData);
