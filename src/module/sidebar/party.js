@@ -697,24 +697,25 @@ export class PartySidebar extends SidebarTab {
      * @param {*} amount 
      */
     async _onTimeAdvance(type, amount, skipDialog = false) {
-        if (skipDialog || (await utilitiesManager.confirmDialog(`Advance ${type} by ${amount}?`, `Time`))) {
-            amount = Math.round(amount);
-            let advance = amount;
+        amount = Math.round(amount);
+        const finalAmount = skipDialog ? amount : await utilitiesManager.quantityDialog(-100000, 100000, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
+        if (finalAmount) {
+            let advance = finalAmount;
             switch (type) {
                 case 'round':
-                    advance = (60 * amount);
+                    advance = (60 * finalAmount);
                     break;
                 case 'turn':
-                    advance = (60 * 10) * amount;
+                    advance = (60 * 10) * finalAmount;
                     break;
                 case 'hour':
-                    advance = (60 * 60) * amount;
+                    advance = (60 * 60) * finalAmount;
                     break;
                 case 'day':
-                    advance = (60 * 60 * 24) * amount;
+                    advance = (60 * 60 * 24) * finalAmount;
                     break;
             }
-            // debug.log("party.js _onTimeAdvance", { advance })
+            debug.log("party.js _onTimeAdvance", { type, advance })
             game.time.advance(advance);
         }
     }

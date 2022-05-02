@@ -713,7 +713,7 @@ export async function setSaveCache(sourceActor, targetToken) {
  * @param {*} options 
  * @returns 
  */
-export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', options = {}) {
+export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Take', cancelLabel = 'Leave', options = {}) {
 
     debug.log("utilities.js quantityDialog", { mincount, maxcount });
 
@@ -739,11 +739,11 @@ export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Tak
             content,
             buttons: {
                 submit: {
-                    label: 'Take',
+                    label: confirmLabel,
                     callback: html => resolve(_onDialogSubmit(html))
                 },
                 cancel: {
-                    label: 'Leave',
+                    label: cancelLabel,
                     callback: html => resolve(null)
                 }
             },
