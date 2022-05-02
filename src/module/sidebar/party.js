@@ -268,6 +268,11 @@ export class PartySidebar extends SidebarTab {
 
         html.find('.logs-purge').click(ev => this._onPurgeLogs(ev));
 
+        html.find('.time-round1').click(ev => this._onTimeAdvance('round', 1));
+        html.find('.time-turn1').click(ev => this._onTimeAdvance('turn', 1));
+        html.find('.time-hour1').click(ev => this._onTimeAdvance('hour', 1));
+        html.find('.time-day1').click(ev => this._onTimeAdvance('day', 1));
+        html.find('.time-custom').click(ev => this._onTimeAdvanceCustom(ev));
     }
 
     /** @override */
@@ -684,4 +689,95 @@ export class PartySidebar extends SidebarTab {
         }
     }
 
+    /**
+     * 
+     * Advance time of type amount 
+     * 
+     * @param {*} type 
+     * @param {*} amount 
+     */
+    async _onTimeAdvance(type, amount, skipDialog = false) {
+        if (skipDialog || (await utilitiesManager.confirmDialog(`Advance ${type} by ${amount}?`, `Time`))) {
+            amount = Math.round(amount);
+            let advance = amount;
+            switch (type) {
+                case 'round':
+                    advance = (60 * amount);
+                    break;
+                case 'turn':
+                    advance = (60 * 10) * amount;
+                    break;
+                case 'hour':
+                    advance = (60 * 60) * amount;
+                    break;
+                case 'day':
+                    advance = (60 * 60 * 24) * amount;
+                    break;
+            }
+            // debug.log("party.js _onTimeAdvance", { advance })
+            game.time.advance(advance);
+        }
+    }
+
+    async _onTimeAdvanceCustom(event) {
+        // debug.log("party.js _onTimeAdvanceCustom", { event });
+        const timePassage = await this.getTimePassage(`Passage of TIme`);
+        if (timePassage) {
+            for (const key in timePassage) {
+                // debug.log("party.js _onTimeAdvanceCustom", { key }, timePassage[key])
+                this._onTimeAdvance(key, timePassage[key], true);
+            }
+        }
+    }
+
+    /**
+     * 
+     * Dialog to ask for custom time passage values
+     * 
+     * @param {*} title 
+     * @param {*} options 
+     * @returns 
+     */
+    async getTimePassage(title, options = {}) {
+
+        const content = await renderTemplate("systems/osric/templates/dialogs/dialog-getTimePassage.hbs", {
+            CONFIG,
+        });
+
+        const _onDialogSubmit = (html) => {
+            const form = html[0].querySelector("form");
+            let round = 0;
+            let turn = 0;
+            let hour = 0;
+            let day = 0;
+            round = parseInt(form.round.value);
+            turn = parseInt(form.turn.value);
+            hour = parseInt(form.hour.value);
+            day = parseInt(form.day.value);
+            if (isNaN(round)) round = 0;
+            if (isNaN(turn)) turn = 0;
+            if (isNaN(hour)) hour = 0;
+            if (isNaN(day)) day = 0;
+
+            return { round: round, turn: turn, hour: hour, day: day };
+        }
+
+        return new Promise(resolve => {
+            new Dialog({
+                title,
+                content,
+                buttons: {
+                    submit: {
+                        label: 'Apply',
+                        callback: html => resolve(_onDialogSubmit(html))
+                    },
+                    cancel: {
+                        label: 'None',
+                        callback: html => resolve(undefined)
+                    }
+                },
+                close: () => resolve(undefined)
+            }, options).render(true);
+        });
+    }
 } // end Sidebar

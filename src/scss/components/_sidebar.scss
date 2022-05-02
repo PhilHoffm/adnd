@@ -15,6 +15,18 @@
         }
         // .party-members, .party-awards, .party-logs {
         // }
+
+        .party-commands {
+            .boxed {
+                text-align: center;
+                border: 1px ridge rgb(87, 29, 29);
+                &:hover,
+                &:focus {
+                  background-color: grey;
+                  cursor: pointer;
+                }                
+            }
+        }
         .party-members {
             .entry {
                 align-items: center;
