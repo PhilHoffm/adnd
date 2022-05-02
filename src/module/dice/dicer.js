@@ -35,8 +35,7 @@ export class OSRICDicer {
 
             acLocation = 'normal',
             dmgAdjustment = 'normal',
-            atkSituational = 0,
-            dmgSituational = 0,
+            situational = { mod: undefined, rollMode: game.settings.get("core", "rollMode") },
 
             flavor = '',
 
@@ -61,8 +60,7 @@ export class OSRICDicer {
             acLocation: acLocation,
             dmgAdjustment: dmgAdjustment,
 
-            atkSituational: atkSituational,
-            dmgSituational: dmgSituational,
+            situational: {},
 
             flavor: flavor,
 
@@ -121,11 +119,11 @@ export class OSRICDicer {
     get dmgAdj() {
         return this.options.dmgAdjustment;
     }
-    get atkSituational() {
-        return this.options.atkSituational;
+    get situational() {
+        return this.options.situational;
     }
-    get dmgSituational() {
-        return this.options.dmgSituational;
+    get rollMode() {
+        return this.options.situational.rollMode;
     }
     get isDamage() {
         return this.options.isDamage;

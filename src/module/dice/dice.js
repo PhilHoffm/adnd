@@ -272,6 +272,8 @@ export async function rollDamage(dd, targetToken = null) {
             const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
 
             const meleeDmg = await combatManager.getDamageFormulas(target, dd);
+            if (!meleeDmg) return null;
+
             dd.options.flavor = meleeDmg.damageFlavor;
             const damageFormulas = meleeDmg.damageFormulas;
             const largeDamageFormulas = meleeDmg.largeDamageFormulas;
@@ -452,15 +454,18 @@ async function osricAttackRoll(dd, targetToken) {
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
+    dd.options.situational = await utilitiesManager.getSituationalDialog(-10000, 100000, 0, `Modifier`, `Attack`)
+    if (isNaN(dd.situational.mod)) return null;
+
     const _roll = async () => {
         const lastFormula = formula +
             (profHit ? `+ ${profHit}` : '') +
-            (dd.atkSituational != 0 ? `+ ${dd.atkSituational}` : '') +
+            (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ ${targeted}` : '');
         let roll;
         try {
-            roll = await new Roll(lastFormula, dd.source.getRollData()).roll({ async: true });
+            roll = await new Roll(lastFormula, dd.source.getRollData(), { rollMode: dd.situational.rollMode }).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
@@ -468,7 +473,7 @@ async function osricAttackRoll(dd, targetToken) {
         }
         roll.rawformula = formula +
             (profHit ? `+ @proficiency` : '') +
-            (dd.atkSituational != 0 ? `+ @situational` : '') +
+            (dd.situational.mod != 0 ? `+ @situational` : '') +
             (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
             (targeted ? `+ @targeted` : '');
         return roll;
@@ -593,6 +598,7 @@ async function osricAttackRoll(dd, targetToken) {
             user: game.user.id,
             speaker: sourceSpeaker,
             roll: roll,
+            rollMode: dd.situational.rollMode,
             type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
         };
         ChatMessage.create(chatData);
@@ -619,11 +625,11 @@ async function adjustHPRoll(dd, targetToken = null) {
     if (targetToken) dd.data.targets = new Set().add(targetToken);
     if (!dd.targets.size > 0) {
         const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone);
-        await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName);
+        await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
     } else {
         for (let target of dd.targets) {
             const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone);
-            await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName);
+            await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
         } // end for targetToken
     }
 }

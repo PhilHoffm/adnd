@@ -503,12 +503,14 @@ export class PartySidebar extends SidebarTab {
      */
     async addDefeatedAward(token) {
         debug.log("party.js addDefeatedAward", { token });
-        const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
-        if (!dupe) {
-            const xp = token.actor.data.data.xp.value || 0;
-            this.addAward(`${token.name} defeated`, xp, token.id);
-        } else {
-            debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+        if (token.actor.type === 'npc') {
+            const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
+            if (!dupe) {
+                const xp = token.actor.data.data.xp.value || 0;
+                this.addAward(`${token.name} defeated`, xp, token.id);
+            } else {
+                debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+            }
         }
     }
 

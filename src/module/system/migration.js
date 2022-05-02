@@ -9,15 +9,14 @@ export function migrationChecks() {
     const currentVersion = game.settings.get("osric", "systemMigrationVersion");
     debug.log("migration.js migrationChecks", { currentVersion }, game.system.data.version);
 
-    // enable this once the versioning has settled in
-    // if (!currentVersion) {
-    //     return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
-    // }
+    if (!currentVersion) {
+        return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
+    }
 
     const needsMigration = !currentVersion || isNewerVersion('1.0.76', currentVersion);
     if (!needsMigration) {
         if (game.system.data.version != currentVersion)
-            game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
+            return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
         return;
     }
 

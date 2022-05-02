@@ -21,8 +21,6 @@
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
             data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
 
-    {{> "systems/osric/templates/parts/chat/chatCard-situationalMods.hbs" hasMelee=true hasDamage=true}}
-
             <button data-action="attack-roll">
                 <div class="flexrow" >
                     <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>

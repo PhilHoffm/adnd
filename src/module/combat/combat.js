@@ -481,7 +481,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
  * @param {*} damageTypes 
  * @param {*} damageFlavor 
  */
-export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '') {
+export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '', rollMode = game.settings.get("core", "rollMode")) {
     console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
@@ -558,9 +558,10 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         content: content,
         user: game.user.id,
         speaker: ChatMessage.getSpeaker(),
+        rollMode: rollMode,
         roll: roll,
     };
-
+    ChatMessage.applyRollMode(chatData, rollMode);
     ChatMessage.create(chatData);
 } // end makeHealthAdjustChatCard
 
@@ -649,12 +650,12 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
  * @param {*} dd 
  */
 export async function getRolledDamage(dd) {
-
     const _roll = async (localFormula) => {
         let roll;
         let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         try {
-            roll = new Roll(localFormula, dd.source.getRollData());
+            roll = new Roll(localFormula, dd.source.getRollData(), { rollMode: dd.rollMode });
+            debug.log("getRolledDamage 1", { roll })
             if (dd.dmgAdj === 'double') roll.alter(2, 0);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -708,7 +709,7 @@ export async function getRolledDamage(dd) {
         dmgDone.push({
             dmg: rolledTotal,
             type: damageType,
-            roll: roll,
+            roll: roll, sendHealthAdjustChatCard
         });
     } // end for damageFormulas
 
@@ -797,15 +798,18 @@ export async function getDamageFormulas(targetToken, dd) {
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
+        dd.options.situational = await utilitiesManager.getSituationalDialog(-10000, 100000, 0, `Modifier`, `Attack`)
+        if (isNaN(dd.situational.mod)) return null;
+
         const formulaTail =
             (profDamage ? `+${profDamage}` : '') +
-            (dd.dmgSituational != 0 ? `+ ${dd.dmgSituational}` : '') +
+            (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
             (targeted ? `+${targeted}` : '');
 
         const rawFormulaTail =
             (profDamage ? `+@proficiency` : '') +
-            (dd.dmgSituational != 0 ? `+ @situational` : '') +
+            (dd.situational.mod != 0 ? `+ @situational` : '') +
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
             (targeted ? `+@targeted` : '');
 

@@ -126,11 +126,6 @@ export class OSRICItem extends Item {
     const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
-    const atkSituational = element.closest('.card-buttons').querySelector('input[name="attack-situation"]')?.value;
-    const dmgSituational = element.closest('.card-buttons').querySelector('input[name="damage-situation"]')?.value;
-
-    debug.log("item.js chatAction", { atkSituational, dmgSituational })
-
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
@@ -205,8 +200,6 @@ export class OSRICItem extends Item {
         isCastSpell: bCastSpell,
         acLocation: acLocation,
         dmgAdjustment: dmgAdjustment,
-        atkSituational: atkSituational,
-        dmgSituational: dmgSituational,
 
         slotIndex: slotIndex,
         slotType: slotType,
