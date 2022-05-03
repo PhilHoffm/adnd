@@ -315,6 +315,18 @@ export class OSRICActor extends Actor {
       }
     }
 
+    // calculate used weapon/non-weapon profs
+    let spentWeapon = 0;
+    let spentNonWeapon = 0;
+    for (const profItem of data.proficiencies) {
+      spentWeapon += parseInt(profItem.data.data.cost);
+    }
+    for (const skillItem of data.skills) {
+      spentNonWeapon += parseInt(skillItem.data.data.features.cost);
+    }
+
+    data.attributes.proficiencies.weapon.used = spentWeapon;
+    data.attributes.proficiencies.skill.used = spentNonWeapon;
     data.attributes.proficiencies.weapon.value = weaponProfs;
     data.attributes.proficiencies.weapon.penalty = nonProfPenalty;
     data.attributes.proficiencies.skill.value = skillProfs;
