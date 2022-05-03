@@ -1,3 +1,4 @@
+import * as debug from "./debug.js"
 export const registerSystemSettings = function () {
 
   /**
@@ -41,6 +42,41 @@ export const registerSystemSettings = function () {
     default: []
   });
   // end Party-Tracker settings
+
+  //const osricVariant = game.settings.get("osric", "osricVariant");
+  game.settings.register("osric", "osricVariant", {
+    name: "SETTINGS.osricVariantLabel",
+    hint: "SETTINGS.osricVariantTT",
+    scope: "world",
+    config: true,
+    type: String,
+    choices: {
+      "0": "SETTINGS.osricVariant.0",
+      "1": "SETTINGS.osricVariant.1",
+      "2": "SETTINGS.osricVariant.2"
+    },
+    default: "0",
+    onChange: osricVariant => {
+      CONFIG.OSRIC.settings.osricVariant = osricVariant;
+      // change initiative based on variant
+      switch (osricVariant) {
+        case '0':
+          game.settings.set("osric", "initiativeFormula", "1d6");
+          break;
+        case '1':
+          game.settings.set("osric", "initiativeFormula", "1d6");
+          break;
+        case '2':
+          game.settings.set("osric", "initiativeFormula", "1d10");
+          break;
+        default:
+          game.settings.set("osric", "initiativeFormula", "1d6");
+          break;
+      }
+
+    }
+  });
+
 
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
@@ -109,6 +145,17 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const npcLootable = game.settings.get("osric", "npcLootable");
+  game.settings.register("osric", "npcLootable", {
+    name: "SETTINGS.npcLootable",
+    hint: "SETTINGS.npcLootableTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
+  });
+
   //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
   game.settings.register("osric", "useAutoHitFailDice", {
     name: "SETTINGS.OsricAutoHitFailDice",
@@ -130,17 +177,6 @@ export const registerSystemSettings = function () {
     default: false,
     type: Boolean,
     onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
-  });
-
-  //const npcLootable = game.settings.get("osric", "npcLootable");
-  game.settings.register("osric", "npcLootable", {
-    name: "SETTINGS.npcLootable",
-    hint: "SETTINGS.npcLootableTT",
-    scope: "world",
-    config: true,
-    default: true,
-    type: Boolean,
-    onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
   });
 
 

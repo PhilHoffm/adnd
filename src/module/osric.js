@@ -103,6 +103,7 @@ Hooks.once('init', async function () {
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
     npcLootable: game.settings.get("osric", "npcLootable"),
+    osricVariant: game.settings.get("osric", "osricVariant"),
   }
 
   // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
