@@ -23,7 +23,13 @@
 
             <button data-action="attack-roll">
                 <div class="flexrow" >
-                    <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>
+                    {{#if (eq item.data.data.attack.type 'ranged') }}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.ranged}}" /></div>
+                    {{else if (eq item.data.data.attack.type "thrown")}}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.thrown}}" /></div>
+                    {{else}}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>
+                    {{/if}}
                     <div class="center-text">{{localize "OSRIC.chat.attack"}}</div>
                 </div>
             </button>

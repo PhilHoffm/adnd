@@ -43,7 +43,7 @@ OSRIC.icons = {
             "castranged": "icons/weapons/wands/wand-gem-purple.webp",
             "ranged": "icons/skills/ranged/target-bullseye-arrow-glowing.webp",
             "melee": "icons/weapons/swords/swords-cutlasses-white.webp",
-            "thrown": "icons/weapons/thrown/bomb-fuse-black.webp",
+            "thrown": "icons/weapons/thrown/bomb-fuse-red-black.webp",
             "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
         }
     }
