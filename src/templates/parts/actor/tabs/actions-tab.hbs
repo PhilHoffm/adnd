@@ -1,3 +1,9 @@
+<div class="initiative-block flexrow" style="margin-left: 5px;">
+    {{!-- {{log "token.combatant" token.combatant }} --}}
+    <div class="roll-initiative" title="Roll initiative"><i class="fas fa-dice-d20"></i></div> 
+    <div class="initiative" title="Current initiative">{{token.combatant.data.initiative}}</div>
+</div>
+
 {{#if actor.data.data.weapons}}
     <div class="weapon-block">
         {{> "systems/osric/templates/parts/actor/weaponlist-block.hbs"}}

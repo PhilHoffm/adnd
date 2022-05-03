@@ -1,5 +1,26 @@
 .character {
-
+  
+  .initiative-block{
+    margin-left: 5px;
+    
+    .roll-initiative {
+      flex-basis: 30px;
+      flex-grow: 0;
+      font-size: 20px;
+      &:hover,
+      &:focus {
+        text-shadow: 0 0 8px red;
+        cursor: pointer;
+      }      
+    }
+    .initiative {
+      flex-basis: 24px;
+      flex-grow: 0;
+      text-align: center;
+      border-left: inset;
+      border-right: inset;
+    }
+  }
   .character-combat {
     padding: 0px;
     border: 1px groove;
@@ -16,15 +37,5 @@
       font-size: 1em;
     }
   }
-
-  .character-label {
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-  
-  .sheet.actor.character {
-    min-width: 550px;
-    min-height: 610px;
-  }
-  
+ 
 }

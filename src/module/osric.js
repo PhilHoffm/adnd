@@ -79,6 +79,7 @@ Hooks.once('init', async function () {
   };
 
   CONFIG.time.roundTime = 60;
+  CONFIG.time.turnTime = 600;
   // Define custom Entity classes
   CONFIG.Actor.documentClass = OSRICActor;
   CONFIG.Item.documentClass = OSRICItem;

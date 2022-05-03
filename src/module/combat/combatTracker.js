@@ -24,6 +24,8 @@ export class OSRICCombatTracker extends CombatTracker {
         const combat = this.viewed;
         const c = combat.combatants.get(li.dataset.combatantId);
 
+        console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
+
         // Switch control action
         switch (btn.dataset.control) {
 
@@ -42,6 +44,11 @@ export class OSRICCombatTracker extends CombatTracker {
             // delay turn to end of turn order +1
             case "delayTurn":
                 const lastInit = combat._getLastInInitiative();
+                // console.log("_onCombatantControl", c.id, combat.combatant.id);
+                if (c.id == combat.combatant.id) {
+                    // if the combatant and this person are the same, flip to next turn
+                    await combat.nextTurn();
+                }
                 return combat.setInitiative(c.id, lastInit + 1)
         }
     }

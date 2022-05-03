@@ -218,6 +218,7 @@ export class OSRICActorSheet extends ActorSheet {
       game: game,
 
       actor: this.object,
+      token: this.token,
       effects: this.actor.effects,
       items: this.actor.items,
       data: this.actor.data.data,
@@ -449,6 +450,8 @@ export class OSRICActorSheet extends ActorSheet {
 
     // owner specific listeners
     if (this.actor.isOwner) {
+
+      html.find(".roll-initiative").click((event) => this._initiativeRoll(event));
 
       //TODO switch to a non-jquery for all the event listeners at some point
       // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
@@ -1503,5 +1506,29 @@ export class OSRICActorSheet extends ActorSheet {
     await this.actor.update({ "data.spellInfo": dataBundle });
   }
 
+  /**
+   * 
+   * Roll initiative for PC
+   * 
+   * @param {*} event 
+   */
+  async _initiativeRoll(event) {
+    if (this?.token?.combatant) {
+      const combat = this.token.combatant.combat;
+      if (combat) {
+        if (this.token.combatant.data.manualInitiative) {
+          if (!await utilitiesManager.confirmDialog('Force re-roll initiative?', 'Confirm Re-Roll')) {
+            return;
+          }
+        }
+        const init = await utilitiesManager.getSituationalDialog(-10000, 10000, 0, 'Modifier', 'Initiative');
+        if (isNaN(init.mod)) return null;
+        const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()}+${init.mod}` : ``;
+        await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
+        this.token.combatant.data.manualInitiative = true;
+        if (this.rendered) this.render(true);
+      }
+    }
+  } // end _initiativeRoll()
 
 } // end actor-sheet

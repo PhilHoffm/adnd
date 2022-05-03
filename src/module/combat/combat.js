@@ -35,7 +35,6 @@ export class OSRICCombat extends Combat {
         return lastInit;
     }
 
-
 }
 
 /**
@@ -109,6 +108,8 @@ export function nextCombatantsTurn(combat) {
 export function newRound(combat) {
     // debug.log("combat.js newRound", { combat });
     combat.combatants.forEach(entry => {
+        // reset our internal tracker for initiative rolled this round
+        entry.data.manualInitiative = false;
         // clear saveCache
         processSaveCache(entry);
 
@@ -134,11 +135,13 @@ export async function reRollInitiative(combat) {
         // await combat.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
         // for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
         combat.resetAll();
-        const reRollIds = combat.combatants.filter(c => c.actor.type === 'npc').map(c => c.id);
+        const reRollIds = combat.combatants.filter(c => ['character', 'npc'].includes(c.actor.type)).map(c => c.id);
+        debug.log("combat.js reRollInitiative", { combat, reRollIds })
         await combat.rollInitiative(reRollIds);
         await combat.update({ turn: 0 });
     }
 }
+
 
 /**
  * 
