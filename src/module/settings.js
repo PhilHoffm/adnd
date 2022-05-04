@@ -112,6 +112,18 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
+  game.settings.register("osric", "useAutoHitFailDice", {
+    name: "SETTINGS.OsricAutoHitFailDice",
+    hint: "SETTINGS.OsricAutoHitFailDiceTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
+  });
+
   //const autoDamage = game.settings.get("osric", "autoDamage");
   game.settings.register("osric", "autoDamage", {
     name: "SETTINGS.OsricautoDamage",
@@ -154,18 +166,6 @@ export const registerSystemSettings = function () {
     default: true,
     type: Boolean,
     onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
-  });
-
-  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
-  game.settings.register("osric", "useAutoHitFailDice", {
-    name: "SETTINGS.OsricAutoHitFailDice",
-    hint: "SETTINGS.OsricAutoHitFailDiceTT",
-    scope: "world",
-    config: true,
-    default: true,
-    restricted: true,
-    type: Boolean,
-    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
   });
 
   //const debugMode = game.settings.get("osric", "debugMode");

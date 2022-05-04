@@ -195,6 +195,7 @@
         "hpCalculation":"HP Calculation",
         "movement":"Movement",
         "move":"Move",
+        "movebase": "Move Base",
         "numberAttacks": "# Attacks",
         "specialAttacks":"Special Attacks",
         "specialDefenses":"Special Defenses",
@@ -323,6 +324,7 @@
         "origin": "Origin",
         "race": "Race",
         "thaco": "THACO",
+        "thacolongform": "To-Hit AC0",
         "memorize": "Memorize",
         "resetusage": "Toggle spell slot used/unused",
         "clearslot": "Remove spell from slot",
@@ -377,6 +379,11 @@
         },
     
         "abilityFields": {
+            "all": {
+                "percent": {
+                    "label": "%"
+                }
+            },
             "str": {
                 "hit": "Hit Adj",
                 "dmg": "Damage Adj",
@@ -415,7 +422,7 @@
                 "magic":"Magic Adj",
                 "bonus":"Spell Bonuses",
                 "failure":"Spell Failure",
-                "imm":"Imminity"
+                "imm":"Immunity"
             },
             "cha": {
                 "max":"Max Henchmen",
@@ -465,8 +472,8 @@
         "OsricrollInitEachRound": "Auto: Initiative",
         "OsricrollInitEachRoundTT": "Auto-roll initiative each new round?",
 
-        "OsricAutoHitFailDice": "Dice: Auto Miss/Hit",
-        "OsricAutoHitFailDiceTT": "On a natural dice roll of 1 fail/fumble, on 20 hit/crit",
+        "OsricAutoHitFailDice": "Auto: Miss/Hit",
+        "OsricAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
 
         "OsricdebugMode": "Log: Debug Mode",
         "OsricdebugModeTT": "Enable/disable console log output",
