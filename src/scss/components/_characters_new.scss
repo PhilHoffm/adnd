@@ -32,12 +32,11 @@
 
         .ability-tables {
             text-align: center;
-            .title-ability-scores {
-                font-weight: 600;
-            }
+
             .ability-label {
                 text-transform: uppercase;
             }
+
             .ability-score {
                 input {
                     align-items: center;
@@ -75,7 +74,7 @@
                 margin: 0px;
                 input.percent {
                     border: none;
-                    border-bottom: 1px groove;
+                    border-bottom: 1px solid;
                     font-weight: 200;
                     width: 40px;
                     padding: 1px;
@@ -87,52 +86,47 @@
 
         }
 
-        div.combat-stats {
+        .combat-stats {
             padding: 0px;
             margin: 0px;
-            .armor-icon {
-                height:100%;
-                background-size: 100%;
-                background-image: url("../../icons/svg/shield.svg");
-                flex-basis: 40px;
+            height: 78px;
 
+            .combat-box {
+                height: 50px;
+            }
+
+            .armor-icon,.hp-icon,.movement-icon,.thaco-icon {
+                margin-right: 10px;
+                background-size: 100%;
+            }
+            .armor-icon {
+                background-image: url("../../icons/svg/shield.svg");
             }
             .hp-icon {
-                height:100%;
-                margin-left: 10px;
-                background-size: 100%;
                 background-image: url("../../icons/svg/blood.svg");
-                flex-basis: 40px;
-
             }
             .movement-icon {
-                height:100%;
-                margin-left: 10px;
-                background-size: 100%;
                 background-image: url("../../icons/svg/paralysis.svg");
-                flex-basis: 40px;
-
             }
             .thaco-icon {
-                height:100%;
-                margin-left: 10px;
-                background-size: 100%;
                 background-image: url("../../icons/svg/combat.svg");
-                flex-basis: 40px;
-
             }
+
             .hp-value, .ac-value, .movement-value, .thaco-value {
                 align-self: center;
                 font-size: 20px;
                 font-weight: 600;
             }
-            label, .variant, .hp-value, .ac-value, .movement-value, .thaco-value {
+            .variant, .hp-value, .ac-value, .movement-value, .thaco-value {
                 flex-basis: 20px;
                 flex-grow: 0;
             }
             label {
+                text-align: center;
                 margin: 4px;
-                align-self: center;
+                height: 50px;
+                flex-basis: 50px;
+                flex-grow: 0;
             }
             .combat-value {
                 text-align: center;
@@ -145,6 +139,21 @@
                 border-right: 1px solid black;
                 font-size: 10px;
                 font-weight: 600;
+            }
+        }
+
+        .save-stats {
+            .save-label {
+                text-align: center;
+                font-weight: 700;
+                flex-grow: 0;
+            }
+            .save-value {
+                font-weight: normal;
+                text-align: center;
+                border: 2px solid black;
+                border-radius: 12px;
+                padding: 5px;                
             }
         }
     }

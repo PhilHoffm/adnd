@@ -26,6 +26,7 @@
         "critical": "Critical",
         "cancel":"Cancel",
         "choose": "Choose",
+        "combat": "Combat",
         "empty": "Empty",
         "failure": "Failure",
         "failed": "Failed",
@@ -354,7 +355,19 @@
             "petrification":"Petrification",
             "polymorph":"Polymorph",
             "breath":"Breath",
-            "spell":"Spell"
+            "spell":"Spell",
+            "abbr": {
+                "paralyzation": "Para",
+                "poison":"Poison",
+                "death":"Death",
+                "rod":"Rod",
+                "staff":"Staff",
+                "wand":"Wand",
+                "petrification":"Petri",
+                "polymorph":"Poly",
+                "breath":"Breath",
+                "spell":"Spell"
+            }
         },
 
        

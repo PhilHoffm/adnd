@@ -45,8 +45,8 @@
                 </div>
                 {{!-- ability scores --}}
 
-                <div class="ability-tables">
-                    <span class="title-ability-scores">{{ localize "OSRIC.abilities" }}</span>
+                <fieldset class="ability-tables">
+                    <legend>{{ localize "OSRIC.abilities" }}</legend>
                     <table>
                         {{#each data.abilities as |ability key|}}
                         <tr>
@@ -90,14 +90,14 @@
                         </tr>
                         {{/each}}
                     </table>
-                </div>
+                </fieldset>
                 {{!-- end ability scores --}}
 
                 {{!-- ac/hp/thaco/move/etc --}}
-                <div class="grouping-border combat-stats">
-
-                    {{!-- armor class --}}
-                    <div class="flexrow">
+                <fieldset class="title-label combat-stats">
+                    <legend>{{ localize "OSRIC.combat" }}</legend>
+                    <div class="flexrow combat-box">
+                        {{!-- armor class --}}
                         <label class="armor-icon" >{{ localize "OSRIC.armorclass" }}</label>
                         <div class="ac-value">{{actor.data.data.armorClass.normal}}</div>
                         
@@ -124,21 +124,36 @@
                         {{!-- <div></div> --}}
 
                         {{!-- movement speeds --}}
-                        <label class="movement-icon">{{ localize "OSRIC.movebase" }}</label>
+                        <label style="padding-top:13px;" class="movement-icon">{{ localize "OSRIC.move" }}</label>
                         <div class="movement-value">{{actor.data.data.attributes.movement.value}}</div>
 
+                        {{!-- so we have a bar between move|thac0 --}}
                         <div class="variant flexcol"><div style="border-right: 1px solid black;"></div></div>
 
                         {{!-- thaco/attack --}}
-                        <label class="thaco-icon">{{ localize "OSRIC.thacolongform" }}</label>
+                        <label style="padding-top:13px;" class="thaco-icon">{{ localize "OSRIC.thaco" }}</label>
                         <div class="thaco-value">{{actor.data.data.attributes.thaco.value}}</div>
 
+   
                     </div>
 
 
-                </div>
+                </fieldset>
                 {{!-- end ac/hp/thaco/move/etc --}}
 
+                <fieldset class="title-label save-border save-stats">
+                    <legend>{{ localize "OSRIC.saves" }}</legend>
+                    {{!-- <div class="title-label">{{ localize "OSRIC.saves" }}</div> --}}
+                    <div class="flexrow save-box">
+                        {{#each data.saves as |save key|}}
+                        <li class="flexcol save">
+                            <div class="save-value">{{save.value}}</div>
+                            <div class="save-check rollable save-label"
+                                data-save-type="{{key}}" data-target="{{save.value}}" data-label="{{ localize (concat "OSRIC.saveTypes." key) }}" title="{{ localize (concat "OSRIC.saveTypes." key) }}" >{{ localize (concat "OSRIC.saveTypes.abbr." key) }}</div>
+                        </li>
+                        {{/each}}
+                    </div>
+                </fieldset>
 
 
             </div> 
