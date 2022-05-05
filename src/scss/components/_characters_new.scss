@@ -161,7 +161,7 @@
     .tab.combat {
         
         .combat-bar {
-            // margin-left: 5px;
+            margin-left: auto;
             font-size: 12px;
 
             .combat-value {
@@ -208,7 +208,7 @@
         .matrix-block {
             .matrix-label {
                 font-weight: 700;
-                padding-right: 2px;
+                padding-left: 2px;
                 .ac-label {
                     border-bottom: 1px solid black;
                 }
