@@ -157,4 +157,74 @@
             }
         }
     }
+    
+    .tab.combat {
+        
+        .combat-bar {
+            // margin-left: 5px;
+            font-size: 12px;
+
+            .combat-value {
+                text-align: center;
+                border-bottom: 1px solid black;
+                border-right: 1px solid black;
+            }
+
+            .combat-label {
+                font-weight: 700;
+            }
+    
+            .bar {
+                margin: 2px;
+                flex-basis: 20px;
+                flex-grow: 0;
+
+            }
+            .bar-right {
+                margin: 2px;
+                margin-left: auto;
+                flex-basis: 20px;
+                flex-grow: 0;
+            }
+            .initiative-block {
+                margin-left: 5px;
+                flex-basis: 30px;
+                flex-grow: 0;
+
+                .roll-initiative {
+                    flex-basis: 30px;
+                    flex-grow: 0;
+                    font-size: 20px;
+                    &:hover,
+                    &:focus {
+                      text-shadow: 0 0 8px red;
+                      cursor: pointer;
+                    }      
+                }
+            }
+            
+        }
+
+        .matrix-block {
+            .matrix-label {
+                font-weight: 700;
+                padding-right: 2px;
+                .ac-label {
+                    border-bottom: 1px solid black;
+                }
+            }
+            .ac, .hit {
+                text-align: center;
+            }
+            .ac {
+                border-top: 1px solid black;
+                border-left: 1px solid black;
+                border-right: 1px solid black;
+            }
+            .hit {
+                border: 1px solid black;
+            }
+        }
+
+    }
 }

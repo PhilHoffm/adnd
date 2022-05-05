@@ -6,6 +6,10 @@ export const preloadHandlebarsTemplates = async function () {
         // "systems/osric/templates/actor/npc-loot-sheet.hbs",
         // "systems/osric/templates/actor/npc-limited-sheet.hbs",
 
+        // character-sheet-tab
+        "systems/osric/templates/actor/tabs/character-sheet-tab-main.hbs",
+        "systems/osric/templates/actor/tabs/character-sheet-tab-combat.hbs",
+
         "systems/osric/templates/parts/actor/character-header.hbs",
         "systems/osric/templates/parts/actor/character-nav.hbs",
         "systems/osric/templates/parts/actor/character-nav-alt.hbs",

@@ -29,6 +29,56 @@ export class OSRICActorSheet extends ActorSheet {
     });
   }
 
+  /** @override */
+  getData() {
+
+    const sheetData = super.getData();
+    // console.log("actor-sheet.js getData", { baseData })
+
+    const data = {
+      isGM: game.user.isGM,
+      isNPC: this.actor.type === "npc",
+      isPC: this.actor.type === "character",
+      cssClass: this.actor.owner ? "editable" : "locked",
+      owner: this.actor.isOwner,
+      editable: this.isEditable,
+      config: CONFIG.OSRIC,
+      const: CONST,
+      game: game,
+
+      actor: this.object,
+      token: this.token,
+      effects: this.actor.effects,
+      items: this.actor.items,
+      data: this.actor.data.data,
+    };
+
+    if (this.actor.isOwner) {
+      // console.log("actor-sheet.js getData", { data })
+
+      // Prepare active effects
+      data.effects = prepareActiveEffectCategories(this.actor.effects);
+
+      // this.actor._prepareSpellSlots();
+
+      this._prepareAbilityAndSaveLabels(data);
+
+      // build object for dropdown list in mem-slot/actions
+      // this._prepareSpellsByLevel(data);
+      // this._prepareMemorizationSlotData(data);
+
+      // prep dynamic data for class details
+      this._prepareClassData(data);
+
+      this._prepareWeaponProficiencyIndicator(data);
+
+      this._prepareMatrix(data);
+    }
+
+    debug.log("actor-sheet.js getData", this)
+    return data;
+  }
+
   /** @override so we can drop coins */
   async _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
@@ -200,54 +250,6 @@ export class OSRICActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
 
-  /** @override */
-  getData() {
-
-    const sheetData = super.getData();
-    // console.log("actor-sheet.js getData", { baseData })
-
-    const data = {
-      isGM: game.user.isGM,
-      isNPC: this.actor.type === "npc",
-      isPC: this.actor.type === "character",
-      cssClass: this.actor.owner ? "editable" : "locked",
-      owner: this.actor.isOwner,
-      editable: this.isEditable,
-      config: CONFIG.OSRIC,
-      const: CONST,
-      game: game,
-
-      actor: this.object,
-      token: this.token,
-      effects: this.actor.effects,
-      items: this.actor.items,
-      data: this.actor.data.data,
-    };
-
-    if (this.actor.isOwner) {
-      // console.log("actor-sheet.js getData", { data })
-
-      // Prepare active effects
-      data.effects = prepareActiveEffectCategories(this.actor.effects);
-
-      // this.actor._prepareSpellSlots();
-
-      this._prepareAbilityAndSaveLabels(data);
-
-      // build object for dropdown list in mem-slot/actions
-      // this._prepareSpellsByLevel(data);
-      // this._prepareMemorizationSlotData(data);
-
-      // prep dynamic data for class details
-      this._prepareClassData(data);
-
-      this._prepareWeaponProficiencyIndicator(data);
-    }
-
-    debug.log("actor-sheet.js getData", this)
-    return data;
-  }
-
   /**
    * 
    * Populate Ability score and Save labels
@@ -335,6 +337,22 @@ export class OSRICActorSheet extends ActorSheet {
     }).join("/");
   }
 
+  /**
+   * 
+   * Create a "matrix" array for display in the actor-sheet
+   * 
+   * @param {*} data 
+   */
+  _prepareMatrix(data) {
+    const thaco = parseInt(data.data.attributes.thaco.value);
+    // debug.log("_prepareMatrix", { data, thaco })
+    const hits = [];
+    for (let i = 10; i > -11; i--) {
+      hits.push({ ac: i, hit: thaco - i });
+    }
+    data.data.matrix = hits;
+    // debug.log("_prepareMatrix", { hits })
+  }
 
   /**
    * 

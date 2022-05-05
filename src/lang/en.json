@@ -33,8 +33,11 @@
         "fumbled": "Fumbled",
         "fumble": "Fumble",
         "hit":"Hit",
+        "initiative": "Initiative",
+        "init": "INIT",
         "missed":"Missed",
         "remove": "Remove",
+        "roll": "Roll",
         "yes":"Yes",
         "no":"No",
         "uses": "uses",
@@ -329,7 +332,12 @@
         "memorize": "Memorize",
         "resetusage": "Toggle spell slot used/unused",
         "clearslot": "Remove spell from slot",
-
+        "matrix" : {
+            "targetac": "AC",
+            "targetactip": "Target armor class",
+            "hitroll": "ROLL",
+            "hitrolltip": "Attack roll required to hit target armorclass"
+        },
         "weapon":"Weapon",
         "weapons":"Weapons",
         "weaponTypes" : {
