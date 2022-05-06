@@ -1,17 +1,13 @@
-<fieldset>
+<fieldset class="border-top">
     <legend>{{ localize "OSRIC.coins" }} </legend>
-    {{!-- <div class="item-titles">
-        <div class="item-header" style="text-align: center;">Coins</div>
-    </div> --}}
     <div class="currency flexrow">
         {{#each data.currency as |value index|}}
-            <fieldset>
+            <fieldset class="no-border">
                 <legend>{{ localize (concat "OSRIC.currency.short." index) }}</legend>
                 <div class="flexrow">
                     <div class="coin-value" style="flex-grow: 3;">
                         <input class="coins" name="data.currency.{{index}}" type="text" value="{{value}}" />
                     </div>
-                    {{!-- <div class="coin-type" style="font-weight: bold;text-align:center;">{{allcaps index}}</div> --}}
                 </div>
             </fieldset>
         {{/each}}

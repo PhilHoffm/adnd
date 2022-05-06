@@ -21,7 +21,7 @@
 </div>
 {{!-- ability scores --}}
 
-<fieldset class="ability-tables">
+<fieldset class="border-top ability-tables">
     <legend>{{ localize "OSRIC.abilities" }}</legend>
     <table>
         {{#each data.abilities as |ability key|}}
@@ -70,7 +70,7 @@
 {{!-- end ability scores --}}
 
 {{!-- ac/hp/thaco/move/etc --}}
-<fieldset class="title-label combat-stats">
+<fieldset class="border-top title-label combat-stats">
     <legend>{{ localize "OSRIC.combat" }}</legend>
     <div class="flexrow combat-box">
         {{!-- armor class --}}
@@ -117,7 +117,7 @@
 </fieldset>
 {{!-- end ac/hp/thaco/move/etc --}}
 
-<fieldset class="title-label save-border save-stats">
+<fieldset class="border-top  title-label save-border save-stats">
     <legend>{{ localize "OSRIC.saves" }}</legend>
     {{!-- <div class="title-label">{{ localize "OSRIC.saves" }}</div> --}}
     <div class="flexrow save-box">

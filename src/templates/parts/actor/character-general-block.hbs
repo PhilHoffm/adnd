@@ -1,7 +1,7 @@
 {{!-- <fieldset> --}}
     
     {{#if isPC}}
-    <fieldset>
+    <fieldset class="border-top">
         <legend>{{ localize "OSRIC.combat" }}</legend>
         {{!-- PC stuff --}}
         <div class="actor-titles flexrow">
@@ -37,7 +37,7 @@
             </div>
         </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="border-top">
         <legend>{{ localize "OSRIC.exp" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-xp">Total Earned</label>
@@ -52,7 +52,7 @@
             </div>
         </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="border-top">
         <legend>{{ localize "OSRIC.actorsheet.general.proficiency" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-label">{{localize "OSRIC.actorsheet.general.penalty"}}</label>
@@ -83,7 +83,7 @@
 
     {{else}}
     {{!-- NPC stuff --}}
-    <fieldset>
+    <fieldset class="border-top">
         <legend>{{ localize "OSRIC.hpmax" }}</legend>
         <div class="general-config flexrow">
             <div>
@@ -119,13 +119,10 @@
     {{/if}}
 
 
-    <fieldset class="title-label save-border save-stats">
+    <fieldset class="border-top title-label save-border save-stats">
         <legend>{{ localize "OSRIC.saves" }}</legend>
         <div class="flexrow save-box">
-{{log "data.saves" data }}
             {{#each data.saves as |save key|}}
-{{log "data.saves save" save }}
-{{log "data.saves key" key }}
             <li class="flexcol save">
                 <div>
                     <input class="save-value" name="data.saves.{{key}}.value" type="number" value="{{save.value}}" data-dtype="Number" />
@@ -136,7 +133,7 @@
         </div>
     </fieldset>
 
-     <fieldset>
+     <fieldset class="border-top">
         <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
 
         <div class="flexrow">

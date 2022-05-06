@@ -2,18 +2,9 @@
 <div class="disabled-grouping-border">
     <div class="spells-list">
         
-        <div class="actor-titles">
-            {{!-- <div class="actor-header flexrow">
-                <div style="text-align:center;flex-grow: 6">Spells</div>            
-            </div> --}}
-            
-        </div>           
         {{#each data.memorizations as |slotData spellType|}}
-        <fieldset>
+        <fieldset class="border-top">
             <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>
-            {{!-- <div class="actor-titles">
-                <div class="item-header memorization-titles" style="text-align:center;">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
-            </div> --}}
             <div class="actor-titles flexrow" style="font-weight: 400;">
                 {{!-- <div class="actor-image" ></div> --}}
                 <div style="flex-grow: 2;" class="actor-name">Name</div>

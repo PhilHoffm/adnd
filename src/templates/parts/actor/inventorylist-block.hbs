@@ -1,22 +1,9 @@
-    {{!-- {{log "inventorylist-block.hbs, data----------->" data}}
-    {{log "inventorylist-block.hbs, this----------->" this}}
-    {{log "inventorylist-block.hbs, actor----------->" actor}}
-    {{log "inventorylist-block.hbs, config----------->" config}} --}}
-
-{{!-- <fieldset>
-    <legend>{{localize "OSRIC.equipment" }}</legend> --}}
+{{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
     {{#each config.inventoryTypes as |category id|}}
         {{!-- {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}} --}}
-        <fieldset>
+        <fieldset class="border-top">
             <legend>{{ localize (concat "OSRIC.inventoryTypes." category) }}<a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
             <div class="category inventory">
-
-                {{!-- <div class="actor-titles item-titles" >
-                    <div class="flexrow actor-header item-header">
-                        <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
-                        <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></div>                        
-                    </div>
-                </div> --}}
 
                 {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
                 <div class="item item-list inventory">
@@ -119,6 +106,3 @@
         </ul>
         {{!-- {{/if}} --}}
     {{/each}}
-{{!-- </fieldset> --}}
-
-{{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
