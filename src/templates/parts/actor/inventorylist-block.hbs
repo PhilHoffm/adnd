@@ -6,13 +6,13 @@
             <div class="category inventory">
 
                 {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
-                <div class="item item-list inventory">
+                <div class="item-list inventory">
                     <div class="actor-titles">
-                        <div class="item flexrow">
-                            <div class="item-image"></div>
+                        <div class="flexrow">
+                            <div class="short-field"></div>
                             <div class="item-name-details flexrow">
                                 <div>
-                                    <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
+                                    <div class="item-name">{{localize "OSRIC.Name"}}</div>
                                 </div>
                                 {{#ifeq category 'item'}}
                                     <div class="item-location">

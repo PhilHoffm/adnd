@@ -1,3 +1,5 @@
+$item-background-color: rgb(233, 229, 208);
+
 .item-magic-checks {
   flex: 0 0 24px;
   overflow: hidden;
@@ -47,6 +49,7 @@
     height: 25px;
     line-height: 24px;
     padding: 1px 0;
+    background-color: $item-background-color;
     border-bottom: 1px solid #bbb;
     
     .item-name {

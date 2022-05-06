@@ -3,31 +3,23 @@
         <legend>{{ localize "OSRIC.class.classTitle" }} </legend>
 
             <div class="class-list">
-                <div class="actor-titles">
-                    <div class="flexrow">
-                        <div class="class-image"></div>
-                        <div class="class-active">Active</div>
-                        <div class="class-name">Name</div>
-                        <div class="class-level">Level</div>
-                        <div class="class-xp">XP Next</div>
-                        <div class="class-controls1"></div>
-                        <div class="class-controls2">
-                            {{!-- Disabling "add custom" class. This is not something we can deal with elegantly so they will need to have
-                            a class created and then dropped onto the PC
-                            <a class="item-control item-create" title="Create item" data-type="class"><i class="fas fa-plus"></i>
-                                Add</a> --}}
-                        </div>
-                        <div class="item-controls"></div>
-                    </div>
+                <div style="text-align: center;" class="actor-titles flexrow">
+                    <div class="short-field"></div>
+                    <div class="class-active">Active</div>
+                    <div class="class-name">Name</div>
+                    <div class="class-level">Level</div>
+                    <div class="class-xp">XP Next</div>
+                    <div class="class-controls1"></div>
+                    <div class="class-controls2"></div>
                 </div>
                 {{#each actor.data.data.classes as |item id|}}
                     {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
-                    <li  style="align-items: center;" class="class item flexrow" data-id="{{item.id}}">
+                    <li  style="text-align: center;" class="class item flexrow" data-id="{{item.id}}">
 
                         {{!-- style="background-image: url('{{item.img}}')" --}}
-                        <div class="class-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                        <div class="short-field"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                         <div class="class-active">
-                            {{#if item.data.data.active}}ACTIVE{{else}}DEACTIVE{{/if}}
+                            {{#if item.data.data.active}}yes{{else}}no{{/if}}
                         </div>
                         <div class="class-name">{{item.name}}</div>
                         <div class="class-advancement-level">{{item.classDetails.level}}</div>
