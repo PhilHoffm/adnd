@@ -89,11 +89,11 @@ OSRIC.notLargeCreature = [
 ];
 
 OSRIC.inventoryTypes = [
-    "weapon",
+    "item",
     "armor",
     "potion",
     "spell",
-    "item",
+    "weapon",
     // "container",
 ];
 

@@ -359,6 +359,7 @@
         "resetusage": "Toggle spell slot used/unused",
         "clearslot": "Remove spell from slot",
         "matrix" : {
+            "matrixTitle": "Combat Matrix",
             "targetac": "AC",
             "targetactip": "Target armor class",
             "hitroll": "ROLL",

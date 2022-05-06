@@ -44,18 +44,21 @@
 </div>
 
 {{!-- matrix attack block --}}
-<div class="matrix-block flexrow">
-    {{#each actor.data.data.matrix as |matrix index|}}
-        <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
-            <div class="ac">{{matrix.ac}}</div>
-            <div class="hit">{{matrix.hit}}</div>
+<fieldset class="border-top">
+    <legend>{{localize "OSRIC.matrix.matrixTitle" }}</legend>
+    <div class="matrix-block flexrow">
+        {{#each actor.data.data.matrix as |matrix index|}}
+            <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
+                <div class="ac">{{matrix.ac}}</div>
+                <div class="hit">{{matrix.hit}}</div>
+            </div>
+        {{/each}}
+        <div class="matrix-label flexcol">
+            <div class="ac-label" title="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
+            <div class="roll-label" title="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
         </div>
-    {{/each}}
-    <div class="matrix-label flexcol">
-        <div class="ac-label" title="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
-        <div class="roll-label" title="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
     </div>
-</div>
+</fieldset>
 
 {{!-- weapons --}}
 {{#if actor.data.data.weapons}}
