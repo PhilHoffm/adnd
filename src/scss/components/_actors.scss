@@ -77,12 +77,17 @@
     }
   }
 
+  .actor-titles.center {
+    text-align: center;
+  }
+
   .actor-titles {
     list-style: none;
     margin: 0px;
     padding: 0px;
     background-color: $c-mid;
     border: 2px ridge  gray;
+    font-weight: 600;
 
     .actor-header {
       font-weight: bold;
@@ -111,6 +116,7 @@
         font-size: 13px;
         text-align: left;
         align-items: center;  
+        font-weight: 600;
       }  
     }
   

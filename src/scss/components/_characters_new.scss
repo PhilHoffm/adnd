@@ -199,7 +199,8 @@
     }
     
     .tab.combat {
-        
+        font-size:smaller;
+
         .combat-bar {
             margin-left: auto;
             font-size: 12px;
@@ -277,6 +278,8 @@
     }
 
     .tab.items {
+        
+        font-size:smaller;
 
         .currency {
             .coin-value {
@@ -288,12 +291,14 @@
         }
     }
     
-    // .tab.proficiences {
-    // }
+    .tab.proficiencies {
+        font-size:smaller;
+    }
 
     .tab.details {
-
+        font-size:smaller;
     }
+
     .tab.description {
     
         // .desc-block  {

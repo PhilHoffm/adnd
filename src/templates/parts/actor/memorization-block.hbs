@@ -5,8 +5,7 @@
         {{#each data.memorizations as |slotData spellType|}}
         <fieldset class="border-top">
             <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>
-            <div class="actor-titles flexrow" style="font-weight: 400;">
-                {{!-- <div class="actor-image" ></div> --}}
+            <div class="actor-titles flexrow">
                 <div style="flex-grow: 2;" class="actor-name">Name</div>
                 <div>Level</div>
                 <div>Status</div>

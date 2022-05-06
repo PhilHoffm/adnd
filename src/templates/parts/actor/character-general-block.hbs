@@ -136,12 +136,12 @@
      <fieldset class="border-top">
         <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
 
-        <div class="actor-titles flexrow">
-            <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">Type</div>
-            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
+        <div class="actor-titles center flexrow">
+            <div style="flex-grow: 2;" class="class-spelltype" title="Spell class type">Type</div>
+            <div class="class-casterlevel" title="Caster Level">Level</div>
             <div class="class-null"></div>
             {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                <div class="flex-text-center class-spell-levelX">{{index}}</div>
+                <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </div>
         <div class="class-rank-header">
