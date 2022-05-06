@@ -1,16 +1,8 @@
-<section>
-    {{!-- {{log "character-general-block, data----------->" data}}
-    {{log "character-general-block, this----------->" this}}
-    {{log "character-general-block, actor----------->" actor}} --}}
-<div class="grouping-border">
-
-
-
-    <div class="actor-titles">
-        <div class="actor-header" style="text-align: center;">General</div>
-    </div>    
+{{!-- <fieldset> --}}
+    
     {{#if isPC}}
-    <ol>
+    <fieldset>
+        <legend>{{ localize "OSRIC.combat" }}</legend>
         {{!-- PC stuff --}}
         <div class="actor-titles flexrow">
             {{!-- <label class="general-xp">EXP</label> --}}
@@ -44,11 +36,9 @@
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
             </div>
         </div>
-    </ol>
-    <div class="actor-titles">
-        <div class="actor-header" style="text-align: center;">Experience</div>
-    </div>    
-    <ol>
+    </fieldset>
+    <fieldset>
+        <legend>{{ localize "OSRIC.exp" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-xp">Total Earned</label>
             <label class="general-xpearned">To Apply <a class="apply-experience" title="Apply awarded experience"><i class="fas fa-trophy"></i></a></label>
@@ -61,11 +51,9 @@
                 <input type="number" name="data.applyxp" value="{{data.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
             </div>
         </div>
-    </ol>
-    <ol>
-        <div class="actor-titles">
-            <div class="actor-header" style="text-align: center;">{{localize "OSRIC.actorsheet.general.proficiency"}}</div>
-        </div>    
+    </fieldset>
+    <fieldset>
+        <legend>{{ localize "OSRIC.actorsheet.general.proficiency" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-label">{{localize "OSRIC.actorsheet.general.penalty"}}</label>
             <label class="general-profs">{{localize "OSRIC.actorsheet.general.weapon"}}</label>
@@ -90,16 +78,13 @@
                 <label>{{data.attributes.proficiencies.skill.used}}</label>
             </div>
         </div>
-    </ol>
+    </fieldset>
 
 
     {{else}}
     {{!-- NPC stuff --}}
-    <ol>
-        <div class="actor-titles flexrow">
-            <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
-            <label class="general-label">Magic Potency To Hit</label>
-        </div>
+    <fieldset>
+        <legend>{{ localize "OSRIC.hpmax" }}</legend>
         <div class="general-config flexrow">
             <div>
                 <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" {{#if data.classes}}readonly{{/if}} />
@@ -130,62 +115,41 @@
                 </div>
             </li>
         {{/each}}
-    </ol>
+    </fieldset>
     {{/if}}
 
-    <ol>
-        <div>
-            {{!-- {{log "ACTOR----------->" actor}}
-            {{log "data.saves----------->" data.saves}} --}}
-            <div class="actor-titles">
-                <div class="actor-header" style="text-align: center;">Saves</div>
-            </div>
 
-        <div class="actor-titles details-header">
-            <div class="flexrow">
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.paralyzation"}}" >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.poison"}}" >{{localize "OSRIC.saveTypes.poison"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.death"}}" >{{localize "OSRIC.saveTypes.death"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.rod"}}" >{{localize "OSRIC.saveTypes.rod"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.staff"}}" >{{localize "OSRIC.saveTypes.staff"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.wand"}}" >{{localize "OSRIC.saveTypes.wand"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.petrification"}}" >{{localize "OSRIC.saveTypes.petrification"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.polymorph"}}" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.breath"}}" >{{localize "OSRIC.saveTypes.breath"}}</div>
-                <div class="resource-save" title="{{localize "OSRIC.saveTypes.spell"}}" >{{localize "OSRIC.saveTypes.spell"}}</div>
-            </div>
-        </div>
-            <div class="class-header flexrow">
-                <input name="data.saves.paralyzation.value" type="number" value="{{data.saves.paralyzation.value}}" data-dtype="Number" />
-                <input name="data.saves.poison.value" type="number" value="{{data.saves.poison.value}}" data-dtype="Number" />
-                <input name="data.saves.death.value" type="number" value="{{data.saves.death.value}}" data-dtype="Number" />
-                <input name="data.saves.rod.value" type="number" value="{{data.saves.rod.value}}" data-dtype="Number" />
-                <input name="data.saves.staff.value" type="number" value="{{data.saves.staff.value}}" data-dtype="Number" />
-                <input name="data.saves.wand.value" type="number" value="{{data.saves.wand.value}}" data-dtype="Number" />
-                <input name="data.saves.petrification.value" type="number" value="{{data.saves.petrification.value}}" data-dtype="Number" />
-                <input name="data.saves.polymorph.value" type="number" value="{{data.saves.polymorph.value}}" data-dtype="Number" />
-                <input name="data.saves.breath.value" type="number" value="{{data.saves.breath.value}}" data-dtype="Number" />
-                <input name="data.saves.spell.value" type="number" value="{{data.saves.spell.value}}" data-dtype="Number" />
-            </div>
-        </div>
-    </ol>
-    <ol>
-        <div class="class-ranks-header">
-            <div class="actor-titles">
-                <div class="actor-header" style="text-align: center;">Spell Slots Per-Level</div>
-                <div class="flexrow">
-                    <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">Type</div>
-                    <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
-                    <div class="class-null"></div>
-                    {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
-                        <div class="flex-text-center class-spell-levelX">{{index}}</div>
-                    {{/each}}
+    <fieldset class="title-label save-border save-stats">
+        <legend>{{ localize "OSRIC.saves" }}</legend>
+        <div class="flexrow save-box">
+{{log "data.saves" data }}
+            {{#each data.saves as |save key|}}
+{{log "data.saves save" save }}
+{{log "data.saves key" key }}
+            <li class="flexcol save">
+                <div>
+                    <input class="save-value" name="data.saves.{{key}}.value" type="number" value="{{save.value}}" data-dtype="Number" />
                 </div>
-            </div>
+                <div class="save-label" title="{{ localize (concat "OSRIC.saveTypes." key) }}" >{{ localize (concat "OSRIC.saveTypes.abbr." key) }}</div>
+            </li>
+            {{/each}}
+        </div>
+    </fieldset>
+
+     <fieldset>
+        <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
+
+        <div class="flexrow">
+            <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">Type</div>
+            <div class="class-casterlevel flex-text-center" title="Caster Level">Level</div>
+            <div class="class-null"></div>
+            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
+                <div class="flex-text-center class-spell-levelX">{{index}}</div>
+            {{/each}}
         </div>
         <div class="class-rank-header">
-            <div class="actor-titles flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">Arcane</div>
+            <div class="flexrow">
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.arcane"}}</div>
                 <div class="class-spell-level-arcane">
                     <input name="data.spellInfo.level.arcane.value" type="text" value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
                 </div>
@@ -196,8 +160,8 @@
                     </div>
                 {{/each}}
             </div>
-            <div class="actor-titles flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">Divine</div>
+            <div class="flexrow">
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.divine"}}</div>
                 <div class="class-spell-divinelevel">
                     <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
                 </div>
@@ -211,7 +175,6 @@
                 <div class="class-spell-levelX-empty"></div>
             </div>
         </div>
-    </ol>        
+    </fieldset>        
 
-</div>
-</section>
+{{!-- </fieldset> --}}

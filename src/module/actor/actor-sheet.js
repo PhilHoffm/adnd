@@ -825,7 +825,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {Event} event   The originating click event
    * @private
    */
-  _onItemCreate(event) {
+  async _onItemCreate(event) {
     event.preventDefault();
     // console.log("actor-sheet.js _onItemCreate event", event);
     const header = event.currentTarget;
@@ -850,7 +850,9 @@ export class OSRICActorSheet extends ActorSheet {
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
     // console.log("actor-sheet.js _onItemCreate itemData", itemData);
-    return this.actor.createEmbeddedDocuments("Item", [itemData]);
+    const items = await this.actor.createEmbeddedDocuments("Item", [itemData]);
+    // open up the item when it's made
+    items[0].sheet.render(true);
   }
 
   /**
@@ -1099,11 +1101,15 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = element.dataset;
     const actionToPerform = dataset.action;
     const li = element.closest("li");
-    const index = li.dataset.id;
-    const itemId = li.dataset.sourceitemId;
-
-    const actionGroup = li.dataset.actionGroup || "";
-    let item = this.actor.getEmbeddedDocument("Item", itemId);
+    let index = 0;
+    let itemId;
+    let actionGroup;
+    if (li) {
+      index = li.dataset.id;
+      itemId = li.dataset.sourceitemId;
+      actionGroup = li.dataset.actionGroup || "";
+    }
+    let item = itemId ? this.actor.getEmbeddedDocument("Item", itemId) : undefined;
     let sourceObject = item ? item : this.actor;
     return actionManager.onManage_action(sourceObject, index, actionToPerform, actionGroup);
   }

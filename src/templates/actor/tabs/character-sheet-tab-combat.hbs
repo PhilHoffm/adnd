@@ -43,8 +43,7 @@
 
 </div>
 
-
-
+{{!-- matrix attack block --}}
 <div class="matrix-block flexrow">
     {{#each actor.data.data.matrix as |matrix index|}}
         <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
@@ -54,7 +53,7 @@
     {{/each}}
     <div class="matrix-label flexcol">
         <div class="ac-label" title="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
-        <div title="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
+        <div class="roll-label" title="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
     </div>
 </div>
 

@@ -1,80 +1,106 @@
 <form class="{{cssClass}}" autocomplete="off">
-  {{!-- Sheet Header --}}
+    <div class="character">
+        <header class="sheet-header character">
+            <div class="header-fields">
+                <h1 class="character-name"><input name="name" type="text" value="{{actor.name}}" placeholder="Name"/></h1>
+            </div>
+            <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+        </header>
 
-  <div class="character">
+        <nav class="sheet-tabs" data-group="primary">
+            <div class="tabs flexrow">
+                    <a class="item" data-tab="main">{{localize "OSRIC.tabs.main"}}</a>    
+                    <a class="item" data-tab="combat">{{localize "OSRIC.tabs.combat"}}</a>
+                    <a class="item" data-tab="items">{{localize "OSRIC.tabs.items"}}</a>
+                    <a class="item" data-tab="proficiencies">{{localize "OSRIC.tabs.proficiencies"}}</a>
+                    <a class="item" data-tab="details">{{localize "OSRIC.tabs.details"}}</a>
+                    <a class="item" data-tab="description">{{localize "OSRIC.tabs.description"}}</a>
+            </div>
+        </nav>
 
-  <header class="sheet-header flexrow">
-    {{> "systems/osric/templates/parts/actor/character-header.hbs" }}
-  </header>
+          <section class="sheet-body">
 
-  {{!-- Sheet Tab Navigation --}}
-  {{!-- {{#if this.config.alt_charsheet}}
-    {{> "systems/osric/templates/parts/actor/character-nav-alt.hbs" }}
-  {{else}} --}}
-    {{> "systems/osric/templates/parts/actor/character-nav.hbs" }}
-  {{!-- {{/if}} --}}
-
-  {{!-- Sheet Body --}}
-  <section class="sheet-body">
+            {{!-- Main Tab --}}
+            <div class="tab main" data-group="primary" data-tab="main">
+                {{> "systems/osric/templates/actor/tabs/character-sheet-tab-main.hbs" }}
+            </div> 
+            {{!-- end main tab --}}
     
-    {{!-- Main Tab --}}
-    <div class="tab" data-group="primary" data-tab="main">
-      {{> "systems/osric/templates/parts/actor/tabs/actor-main-tab.hbs"}}
-    </div>
-
-    {{!-- details Tab --}}
-    <div class="tab" data-group="primary" data-tab="details">
-      {{> "systems/osric/templates/parts/actor/character-details.hbs"}}
-
-      <div class="race-background-block">
-        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
-      </div>      
-
-      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-
-      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
-
-      <div class="grouping-border">
-         <div class="actor-titles effectList-header">
-          <div class="actor-header" style="text-align:center;">Effects</div>
-        </div>
-        {{> "systems/osric/templates/parts/active-effects.hbs"}}
-      </div>
-
-
-     
-    </div>
-
-    {{!-- Actions & Weapons & Spells Tab--}}
-    <div class="tab" data-group="primary" data-tab="actions">
-      {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
-      {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
-    </div>
-
-    {{!-- Academics Tab --}}
-    <div class="tab" data-group="primary" data-tab="academics">
-      <div class="academics-block">
-        {{!-- {{> "systems/osric/templates/parts/actor/academics-block.hbs"}} --}}
-        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
-      </div>
-    </div>
-
-    {{!-- Owned Items Tab --}}
-    <div class="tab" data-group="primary" data-tab="items">
-      <div class="gear-block">
-        {{> "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs"}}
-      </div>
-    </div>
-
-    {{!-- Description/Notes Tab--}}
-    <div class="tab" data-group="primary" data-tab="description">
-      <div style="text-align: center;font-weight: bold;">
-        <span>Notes</span>
-      </div>
-      
-      {{> "systems/osric/templates/parts/actor/description.hbs"}}
-    </div>
+            {{!-- Combat Tab --}}
+            <div class="tab combat" data-group="primary" data-tab="combat">
+                {{> "systems/osric/templates/actor/tabs/character-sheet-tab-combat.hbs" }}
+            </div> 
+            {{!-- end combat tab --}}
     
-  </section>
-  </div>
-</form>
+            {{!-- Gear/Owned Items Tab --}}
+            <div class="tab items" data-group="primary" data-tab="items">
+                <div class="gear-block">
+                    {{> "systems/osric/templates/parts/actor/inventorylist-block.hbs"}}
+                </div>
+            </div>
+
+            {{!-- Proficieinces Tab --}}
+            <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
+                <div class="proficiencies-block">
+                    {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
+                </div>
+            </div>
+
+
+            {{!-- details Tab --}}
+            <div class="tab details" data-group="primary" data-tab="details">
+
+                <div class="race-background-block">
+                    {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+                </div>      
+
+                {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+
+                {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+
+                <fieldset>
+                    <legend>{{ localize "OSRIC.effects" }}</legend>
+                    {{> "systems/osric/templates/parts/active-effects.hbs"}}
+                </fieldset>
+            </div>
+            {{!-- end details Tab --}}
+
+
+            {{!-- Description/Notes Tab--}}
+            <div class="tab description" data-group="primary" data-tab="description">
+                <fieldset>
+                    <legend>{{ localize "OSRIC.characterdescription" }}</legend>
+                    <div class="desc-block flexrow">
+                        <label class="desc-label">{{ localize "OSRIC.age" }}</label>
+                        <input class="desc-value" type="text" name="data.details.age" value="{{data.details.age}}" />
+                        <label class="desc-label">{{ localize "OSRIC.sex" }}</label>
+                        <input class="desc-value" type="text" name="data.details.sex" value="{{data.details.sex}}" />
+                        <label class="desc-label">{{ localize "OSRIC.deity" }}</label>
+                        <input class="desc-value" name="data.details.deity" type="text" value="{{data.details.deity}}" />
+                    </div>
+
+                    <div class="desc-block flexrow">
+                        <label class="desc-label">{{ localize "OSRIC.height" }}</label>
+                        <input class="desc-value" type="text" name="data.details.height" value="{{data.details.height}}" />
+                        <label class="desc-label">{{ localize "OSRIC.weight" }}</label>
+                        <input class="desc-value" type="text" name="data.details.weight" value="{{data.details.weight}}" />
+                        <label for="data.attributes.size" class="desc-label">{{ localize "OSRIC.size" }}</label>
+                        <select class="desc-value selector" name="data.attributes.size">
+                            {{#select data.attributes.size}}
+                                {{#each config.sizeTypes as |name type|}}
+                                    <option value="{{type}}">{{localize name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+                    </div>
+
+                    <fieldset>
+                        <legend>{{ localize "OSRIC.notes" }}</legend>
+                        {{> "systems/osric/templates/parts/actor/description.hbs"}}
+                    </fieldset>
+                </fieldset>
+            </div>
+
+        </section>
+    </div>
+</form>    

@@ -9,6 +9,13 @@
             "gp": "Gold Pieces",
             "sp": "Silver Pieces",
             "cp": "Copper Pieces",
+            "short" : {
+                "pp": "Platinum",
+                "ep": "Electrum",
+                "gp": "Gold",
+                "sp": "Silver",
+                "cp": "Copper"
+            },
             "abbr": {
                 "pp": "PP",
                 "ep": "EP",
@@ -26,16 +33,23 @@
         "critical": "Critical",
         "cancel":"Cancel",
         "choose": "Choose",
+        "classes": "Classes",
         "combat": "Combat",
+        "coins": "Coins",
+        "effects": "Effects",
         "empty": "Empty",
+        "equipment": "Equipment",
         "failure": "Failure",
         "failed": "Failed",
         "fumbled": "Fumbled",
         "fumble": "Fumble",
+        "general": "General",
         "hit":"Hit",
         "initiative": "Initiative",
         "init": "INIT",
         "missed":"Missed",
+        "notes": "Notes",
+        "proficiencies": "Proficiencies",
         "remove": "Remove",
         "roll": "Roll",
         "yes":"Yes",
@@ -129,6 +143,7 @@
         },
         
         "class" : {
+            "classTitle": "Class",
             "addlevel": "Add level",
             "removelevel": "Remove level",
             "edit": "Edit class",
@@ -257,6 +272,7 @@
             "damageStyle": "Damage style"
         },
         "actions": {
+            "actionsTitle": "Actions",
             "create": "Create new action",
             "group": {
                 "create": "Create action in this group"
@@ -307,6 +323,15 @@
             "ascending":"High",
             "decending":"Low"
         },
+        "tabs" : {
+            "main": "Main",
+            "combat": "Combat",
+            "items": "Gear",
+            "proficiencies": "Proficiences",
+            "details": "Details",
+            "notes": "Notes",
+            "description": "Description"
+        },
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
         "shielddefense": "SHLD",
@@ -327,6 +352,7 @@
         "max": "Max",
         "origin": "Origin",
         "race": "Race",
+        "skills": "Skills",
         "thaco": "THACO",
         "thacolongform": "To-Hit AC0",
         "memorize": "Memorize",
@@ -346,6 +372,8 @@
             "thrown":"Thrown"
         },
         
+        "spells": "Spells",
+        "slotsperlevel": "Spell-Slots-Per-Level",
         "spellTypes" : {
             "arcane":"Arcane",
             "divine":"Divine"

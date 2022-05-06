@@ -11,6 +11,24 @@
         }
     }
 
+    .tab.main, .tab.details {
+        .save-stats {
+            .save-label {
+                text-align: center;
+                font-weight: 700;
+                flex-grow: 0;
+            }
+            .save-value {
+                font-weight: normal;
+                text-align: center;
+                border: 2px solid black;
+                border-radius: 12px;
+                padding: 5px;                
+            }
+        }
+    }
+
+    
     .tab.main {
         text-align: left;
         .flexcol {
@@ -142,20 +160,6 @@
             }
         }
 
-        .save-stats {
-            .save-label {
-                text-align: center;
-                font-weight: 700;
-                flex-grow: 0;
-            }
-            .save-value {
-                font-weight: normal;
-                text-align: center;
-                border: 2px solid black;
-                border-radius: 12px;
-                padding: 5px;                
-            }
-        }
     }
     
     .tab.combat {
@@ -206,15 +210,19 @@
         }
 
         .matrix-block {
+            text-align: center;
             .matrix-label {
                 font-weight: 700;
                 padding-left: 2px;
                 .ac-label {
                     border-bottom: 1px solid black;
+                    border-top: 1px solid black;
+                    border-right: 1px solid black;
                 }
-            }
-            .ac, .hit {
-                text-align: center;
+                .roll-label {
+                    border-bottom: 1px solid black;
+                    border-right: 1px solid black;
+                }
             }
             .ac {
                 border-top: 1px solid black;
@@ -226,5 +234,38 @@
             }
         }
 
+    }
+
+    .tab.items {
+
+        .currency {
+            .coin-value {
+                input.coins {
+                    border: none;
+                    border-bottom: 1px solid black;
+                }
+            }
+        }
+    }
+    
+    // .tab.proficiences {
+    // }
+
+    .tab.description {
+    
+        // .desc-block  {
+        // }
+        .desc-label, .desc-value {
+            margin-left: 5px;
+        }
+        .desc-label {
+            flex-basis: 50px;
+            flex-grow: 0;
+            // max-width: 80px;
+            font-weight: 700;
+        }
+        .desc-value {
+            flex-grow: 1;
+        }
     }
 }

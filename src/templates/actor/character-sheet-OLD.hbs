@@ -1,0 +1,79 @@
+<form class="{{cssClass}}" autocomplete="off">
+  {{!-- Sheet Header --}}
+
+  <div class="character">
+
+  <header class="sheet-header flexrow">
+    {{> "systems/osric/templates/parts/actor/character-header.hbs" }}
+  </header>
+
+  {{!-- Sheet Tab Navigation --}}
+  {{!-- {{#if this.config.alt_charsheet}}
+    {{> "systems/osric/templates/parts/actor/character-nav-alt.hbs" }}
+  {{else}} --}}
+    {{> "systems/osric/templates/parts/actor/character-nav.hbs" }}
+  {{!-- {{/if}} --}}
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body">
+    
+    {{!-- Main Tab --}}
+    <div class="tab" data-group="primary" data-tab="main">
+      {{> "systems/osric/templates/parts/actor/tabs/actor-main-tab.hbs"}}
+    </div>
+
+    {{!-- details Tab --}}
+    <div class="tab" data-group="primary" data-tab="details">
+
+      <div class="race-background-block">
+        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+      </div>      
+
+      {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+
+      {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+
+      <div class="grouping-border">
+         <div class="actor-titles effectList-header">
+          <div class="actor-header" style="text-align:center;">Effects</div>
+        </div>
+        {{> "systems/osric/templates/parts/active-effects.hbs"}}
+      </div>
+
+
+     
+    </div>
+
+    {{!-- Actions & Weapons & Spells Tab--}}
+    <div class="tab" data-group="primary" data-tab="actions">
+      {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
+      {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+    </div>
+
+    {{!-- Academics Tab --}}
+    <div class="tab" data-group="primary" data-tab="academics">
+      <div class="academics-block">
+        {{!-- {{> "systems/osric/templates/parts/actor/academics-block.hbs"}} --}}
+        {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
+      </div>
+    </div>
+
+    {{!-- Owned Items Tab --}}
+    <div class="tab" data-group="primary" data-tab="items">
+      <div class="gear-block">
+        {{> "systems/osric/templates/parts/actor/tabs/inventory-tab.hbs"}}
+      </div>
+    </div>
+
+    {{!-- Description/Notes Tab--}}
+    <div class="tab" data-group="primary" data-tab="description">
+      <div style="text-align: center;font-weight: bold;">
+        <span>Notes</span>
+      </div>
+      
+      {{> "systems/osric/templates/parts/actor/description.hbs"}}
+    </div>
+    
+  </section>
+  </div>
+</form>

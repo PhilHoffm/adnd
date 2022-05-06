@@ -11,7 +11,7 @@ export class OSRICCharacterSheet extends OSRICActorSheet {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             classes: ["osric", "sheet", "actor", "character"],
-            template: "systems/osric/templates/actor/character-sheet-new.hbs",
+            template: "systems/osric/templates/actor/character-sheet.hbs",
             // template: "systems/osric/templates/actor/character-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 550,
