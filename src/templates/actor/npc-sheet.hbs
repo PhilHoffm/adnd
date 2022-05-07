@@ -2,15 +2,26 @@
   <div class="npc">
 
     {{!-- Sheet Header --}}
-    {{> "systems/osric/templates/parts/actor/npc-header.hbs" }}
+    <header class="npc-sheet-header flexrow">
+
+        <img class="npc-profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
+        <div class="npc-header-fields">
+            <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>
+        </div>
+
+    </header>
     
-    {{!-- Sheet Tab Navigation --}}
-    {{!-- {{#if this.config.alt_charsheet}}
-      {{> "systems/osric/templates/parts/actor/npc-nav-alt.hbs" }}
-    {{else}} --}}
-      {{> "systems/osric/templates/parts/actor/npc-nav.hbs" }}
-    {{!-- {{/if}} --}}
-    
+    <nav class="sheet-tabs" data-group="primary">
+      <div class="tab-items flexrow">
+          <a class="item" data-tab="main">Main</a>
+          <a class="item" data-tab="attributes">Attributes</a>
+          <a class="item" data-tab="combat">Combat</a>
+          <a class="item" data-tab="inventory">Gear</a>
+          <a class="item" data-tab="details">Details</a>
+          <a class="item" data-tab="description">Description</a>
+      </div>
+    </nav>    
+
       {{!-- Sheet Body --}}
     <section class="sheet-body">
       {{!-- Main --}}
@@ -38,11 +49,11 @@
         </div>
       </div>
 
-      {{!-- Actions --}}
-      <div class="tab" data-group="primary" data-tab="actions">
-        {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
-        {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
-
+      {{!-- Combat --}}
+      <div class="tab combat" data-group="primary" data-tab="combat">
+        {{> "systems/osric/templates/actor/tabs/tab-combat.hbs" }}
+        {{!-- {{> "systems/osric/templates/parts/actor/tabs/actions-tab.hbs"}}
+        {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }} --}}
       </div>
 
 
@@ -63,6 +74,7 @@
         {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
       </div>
       
+      {{!-- description tab --}}
       <div class="tab description" data-group="primary" data-tab="description">
         <label>{{ localize "OSRIC.npcdescription" }}</label>
         {{> "systems/osric/templates/parts/actor/description.hbs"}}

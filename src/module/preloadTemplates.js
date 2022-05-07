@@ -8,7 +8,8 @@ export const preloadHandlebarsTemplates = async function () {
 
         // character-sheet-tab
         "systems/osric/templates/actor/tabs/character-sheet-tab-main.hbs",
-        "systems/osric/templates/actor/tabs/character-sheet-tab-combat.hbs",
+
+        "systems/osric/templates/actor/tabs/tab-combat.hbs",
 
         "systems/osric/templates/parts/actor/character-header.hbs",
         "systems/osric/templates/parts/actor/character-nav.hbs",
@@ -45,7 +46,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/actions-block-inventory-mini.hbs",
         // hud actions
         "systems/osric/templates/parts/actor/actions-block-list-mini.hbs",
-        // "systems/osric/templates/parts/actor/academics-block.hbs",
         "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs",
         // Items sheets
         "systems/osric/templates/parts/item/item-header.hbs",
