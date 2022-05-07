@@ -118,21 +118,6 @@
     </fieldset>
     {{/if}}
 
-
-    <fieldset class="border-top title-label save-border save-stats">
-        <legend>{{ localize "OSRIC.saves" }}</legend>
-        <div class="flexrow save-box">
-            {{#each data.saves as |save key|}}
-            <li class="flexcol save">
-                <div>
-                    <input class="save-value" name="data.saves.{{key}}.value" type="number" value="{{save.value}}" data-dtype="Number" />
-                </div>
-                <div class="save-label" title="{{ localize (concat "OSRIC.saveTypes." key) }}" >{{ localize (concat "OSRIC.saveTypes.abbr." key) }}</div>
-            </li>
-            {{/each}}
-        </div>
-    </fieldset>
-
      <fieldset class="border-top">
         <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
 

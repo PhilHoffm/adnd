@@ -21,72 +21,11 @@
 </div>
 
 <div class="ability-save-grid">
-    
     {{!-- ability scores --}}
-    <fieldset class="border-top ability-tables">
-        <legend>{{ localize "OSRIC.abilities" }}</legend>
-        <table>
-            {{#each data.abilities as |ability key|}}
-            <tr>
-                <td>
-                    <div class="ability-label" >
-                        <label for="data.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
-                            data-label="{{ability.labelExtended}}">{{ability.label}}</label>
-                    </div>
-
-                    <div class="ability-score">
-                        <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
-                    </div>
-                </td>
-                
-                <td>
-                    <table class="fields">
-                        <tr>
-                            <th class="percent">
-                                <label>{{localize "OSRIC.abilityFields.all.percent.label"}}</label>
-                            </th>
-
-                            {{#each ability.fields as | field fkey|}}
-                                <th>
-                                    <label data-value={{field.value}}>{{localize field.label}}</label>
-                                </th>
-                            {{/each}}
-                        </tr>
-                        <tr>
-                            <td class="percent">
-                                <input class="percent" type="text" name="data.abilities.{{key}}.percent" value="{{ability.percent}}" data-dtype="Number" />
-                            </td>
-
-                            {{#each ability.fields as | field fkey|}}
-                                <td >
-                                    <label data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
-                                </td>
-                            {{/each}}
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-            {{/each}}
-        </table>
-    </fieldset>
-    {{!-- end ability scores --}}
-
+    {{> "systems/osric/templates/parts/actor/abilityScore-block.hbs"}}
+    
     {{!-- saves --}}
-    <fieldset class="border-top  title-label save-border save-stats">
-        <legend>{{ localize "OSRIC.saves" }}</legend>
-        {{!-- <div class="title-label">{{ localize "OSRIC.saves" }}</div> --}}
-        <div class="flexrow save-box">
-            {{#each data.saves as |save key|}}
-            <li class="flexcol save">
-                <div class="save-check rollable save-label"
-                    data-save-type="{{key}}" data-target="{{save.value}}" data-label="{{ localize (concat "OSRIC.saveTypes." key) }}" title="{{ localize (concat "OSRIC.saveTypes." key) }}" >{{ localize (concat "OSRIC.saveTypes.abbr." key) }}</div>
-                <div class="save-value">{{save.value}}</div>
-            </li>
-            {{/each}}
-        </div>
-    </fieldset>
-    {{!-- end saves --}}
-
+    {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
 </div>
 
 {{!-- ac/hp/thaco/move/etc --}}

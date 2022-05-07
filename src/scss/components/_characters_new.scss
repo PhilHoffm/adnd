@@ -1,4 +1,4 @@
-.character {
+.character, .npc {
 
     .sheet-header {
         h1.character-name {
@@ -11,26 +11,7 @@
         }
     }
 
-    .tab.main, .tab.details {
-
-        .save-stats {
-            .save-label {
-                text-align: center;
-                font-weight: 700;
-                flex-grow: 0;
-            }
-            .save-value {
-                font-weight: normal;
-                text-align: center;
-                border: 2px solid black;
-                border-radius: 12px;
-                padding: 5px;                
-            }
-        }
-    }
-
-    
-    .tab.main {
+    .tab.main, .tab.attributes {
         text-align: left;
 
         .ability-save-grid {
@@ -43,7 +24,6 @@
             height: 100%;            
         }
         .ability-tables {
-            // background-color: #7A9BFB; 
             grid-row-start: 1;
             grid-column-start: 1;
          
@@ -53,7 +33,6 @@
             padding: 1px;
          }
          .save-stats {
-            // background-color: #9EC75B; 
             grid-row-start: 1;
             grid-column-start: 2;
          
@@ -61,6 +40,45 @@
             grid-column-end: 3;
             margin: 1px;
             padding: 1px;
+
+            .save-label {
+                text-align: center;
+                font-weight: 700;
+                flex-grow: 0;
+
+                grid-row-start: 1;
+                grid-column-start: 1;
+             
+                grid-row-end: 2;
+                grid-column-end: 2;
+                margin: 1px;
+                padding: 1px;
+    
+            }
+            .save-value {
+                font-weight: normal;
+                text-align: center;
+                border: 2px solid black;
+                border-radius: 12px;
+                padding: 2px;     
+
+                grid-row-start: 1;
+                grid-column-start: 2;
+             
+                grid-row-end: 2;
+                grid-column-end: 3;
+                margin: 1px;
+                padding: 1px;
+    
+            }
+
+         }
+         .save-box {
+            display: grid; 
+            grid-template-rows: 1fr;
+            grid-template-columns: 1fr 1fr;
+            gap: 0px;
+            // height: 100%;            
          }
 
         .flexcol {
@@ -109,8 +127,6 @@
                 border-top: none;
             }
             .fields {
-                // table-layout: fixed;
-                // overflow-x: auto;
                 padding: 4px;
                 font-size: smaller;
             }
@@ -297,6 +313,7 @@
 
     .tab.details {
         font-size:smaller;
+        text-align: center;
     }
 
     .tab.description {
@@ -309,7 +326,6 @@
         .desc-label {
             flex-basis: 50px;
             flex-grow: 0;
-            // max-width: 80px;
             font-weight: 700;
         }
         .desc-value {

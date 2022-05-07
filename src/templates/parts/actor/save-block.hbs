@@ -1,20 +1,15 @@
-<section>
-    <div class="row-stripe-soft">
-        <table>
-            <caption>{{ localize "OSRIC.saves" }}</caption>
-            {{#each data.saves as |save key|}}
-            <tr aria-colspan="0">
-                <th>
-                    <label for="data.saves.{{key}}.value" class="resource-label save-check rollable"
-                        data-save-type="{{key}}" data-target="{{save.value}}" data-label="{{save.label}}">{{save.label}}</label>
-                </th>
-                <td>
-                    <div class="">
-                        <label />{{save.value}}</label>
-                    </div>
-                </td>
-            </tr>
-            {{/each}}
-        </table>
+{{!-- saves --}}
+<fieldset class="border-top  title-label save-border save-stats">
+    <legend>{{ localize "OSRIC.saves" }}</legend>
+    {{!-- <div class="title-label">{{ localize "OSRIC.saves" }}</div> --}}
+    <div class="save-box">
+        {{#each data.saves as |save key|}}
+        <li class="flexcol save">
+            <div class="save-check rollable save-label"
+                data-save-type="{{key}}" data-target="{{save.value}}" data-label="{{ localize (concat "OSRIC.saveTypes." key) }}" title="{{ localize (concat "OSRIC.saveTypes." key) }}" >{{ localize (concat "OSRIC.saveTypes.abbr." key) }}</div>
+            <input class="save-value" name="data.saves.{{key}}.value" type="number" value="{{save.value}}" data-dtype="Number" />
+        </li>
+        {{/each}}
     </div>
-</section>
+</fieldset>
+{{!-- end saves --}}

@@ -1,46 +1,48 @@
-<section>
-    <div class="row-stripe-soft">
-        <table style="border: groove 0.5px black;padding: 0px;margin: 0px;">
-            <caption>{{ localize "OSRIC.abilities" }}</caption>
-            {{#each data.abilities as |ability key|}}
-            <tr>
-                <td style="border: groove 0.5px black;padding: 0px;margin: 0px;font-size:0.85em">
-                    <div class="resource-label-ability">
-                        <label for="data.abilities.{{key}}.value" class="resource-label rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
-                            data-label="{{ability.labelExtended}}">{{ability.label}}</label>
-                    </div>
+{{!-- ability scores --}}
+<fieldset class="border-top ability-tables">
+    <legend>{{ localize "OSRIC.abilities" }}</legend>
+    <table>
+        {{#each data.abilities as |ability key|}}
+        <tr>
+            <td>
+                <div class="ability-label" >
+                    <label for="data.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
+                        data-label="{{ability.labelExtended}}">{{ability.label}}</label>
+                </div>
 
-                    <div class="resource-numberfield">
-                        <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
-                        {{#if (eq key 'str')}}
-                        {{#if (eq ability.value 18)}}
-                            <input class="resource-percent" type="text" name="data.abilities.{{key}}.percent" value="{{ability.percent}}" data-dtype="Number" />
-                        {{/if}}
-                        {{/if}}
-                    </div>
-                </td>
-                
-                <td style="font-size:0.95em;padding: 0px;">
-                    <table style="border-bottom: 1px solid black;padding: 0px;margin: 0px;">
-                        <tr >
-                            {{#each ability.fields as | field fkey|}}
-                                <th style="padding: 4px; border-width: 1px; ">
-                                    <label data-value={{field.value}}>{{localize field.label}}</label>
-                                </th>
-                            {{/each}}
-                        </tr>
-                        <tr>
-                            {{#each ability.fields as | field fkey|}}
-                                <td style="font-size:1.2em;text-align: center;padding: 4px; ">
-                                    <label data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
-                                </td>
-                            {{/each}}
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-            {{/each}}
-        </table>
-    </div>
+                <div class="ability-score">
+                    <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+                </div>
+            </td>
+            
+            <td>
+                <table class="fields">
+                    <tr>
+                        <th class="percent">
+                            <label>{{localize "OSRIC.abilityFields.all.percent.label"}}</label>
+                        </th>
 
-</section>
+                        {{#each ability.fields as | field fkey|}}
+                            <th>
+                                <label data-value={{field.value}}>{{localize field.label}}</label>
+                            </th>
+                        {{/each}}
+                    </tr>
+                    <tr>
+                        <td class="percent">
+                            <input class="percent" type="text" name="data.abilities.{{key}}.percent" value="{{ability.percent}}" data-dtype="Number" />
+                        </td>
+
+                        {{#each ability.fields as | field fkey|}}
+                            <td >
+                                <label data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
+                            </td>
+                        {{/each}}
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</fieldset>
+{{!-- end ability scores --}}
