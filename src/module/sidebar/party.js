@@ -86,8 +86,6 @@ export class PartySidebar extends SidebarTab {
         game['party']['partyMembers'] = partyMembers;
         if (firstTimeInitialization) {
             await this.addLogEntry(`
-               <p>This actor is used as a data point for the Party-Tracker. Do not delete.</p>\n
-               <p></p>\n
                <p>Look here for logs generated from the Party-Tracker.</p>\n
                <p>***</p>\n
                `);

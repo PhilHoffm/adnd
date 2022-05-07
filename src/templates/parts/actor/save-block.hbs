@@ -10,6 +10,7 @@
             <input class="save-value" name="data.saves.{{key}}.value" type="number" value="{{save.value}}" data-dtype="Number" />
         </li>
         {{/each}}
+        {{#if isNPC}}<div></div><div class="saves-recalculate rollable" title="Recalculate saves based on current hit dice value"><i class="fas fa-recycle"></i></div>{{/if}}
     </div>
 </fieldset>
 {{!-- end saves --}}

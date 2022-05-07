@@ -79,6 +79,9 @@
             grid-template-columns: 1fr 1fr;
             gap: 0px;
             // height: 100%;            
+            .saves-recalculate {
+                text-align: right;
+            }
          }
 
         .flexcol {

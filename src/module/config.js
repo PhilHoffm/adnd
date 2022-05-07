@@ -653,8 +653,23 @@ OSRIC.intelligenceTable = {
     125: [20, 9, 100, "All", "Level: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th"]
 };
 
-// Death, Rod, Poly, Breath, Spell
-OSRIC.warriorSaveTable = {
+OSRIC.saveArrayMap = {
+    'paralyzation': 0,
+    'poison': 0,
+    'death': 0,
+
+    'rod': 1,
+    'staff': 1,
+    'wand': 1,
+
+    'petrification': 2,
+    'polymorph': 2,
+
+    'breath': 3,
+    'spell': 4,
+}
+// para/poison/Death, Rod/staff/wand, petri/Poly, Breath, Spell
+OSRIC.npcSaveTable = {
     0: [16, 18, 17, 20, 19],
     1: [14, 16, 15, 17, 17],
     2: [14, 16, 15, 17, 17],

@@ -1,20 +1,33 @@
+{{log "isPC" isPC}}
+{{log "isNPC" isNPC}}
+{{log "this" this}}
 <fieldset class="border-top">
     <legend>{{ localize "OSRIC.weapons" }}</legend>
     <div class="category">
-        <div class="items-list">
+        <div class="item-list">
 
             <div class="actor-titles flexrow">
-                <div class="item-name ">Name</div>
+                <div style="flex: 0 0 24px;height:14px;" class="a-image"></div>
+                {{!-- 
+                    Not happy with statically setting "Name" but I dont know a way around it 
+                    if a new field is added to the weapon item list it needs to be adjusted
+                --}}
+                <div style="flex: 0 0 160px" class="item-name ">Name</div>
+                <div class="item-proficient short-field">{{#if isPC}}PROF{{/if}}</div>
+                <div class="item-speed short-field">SP</div>
+                <div class="item-damage">DMG</div>
+                <div class="item-type">Type</div>
+                <div class="item-controls "></div>
             </div>
             
-            <div class="item item-list">
             {{#each actor.data.data.weapons as |item id|}}
                 <li class="item flexrow weapon-card reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                     <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                         <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                         <div class="item-name" >{{item.name}}</div>
                     </div>
-                    <div class="item-proficient short-field">{{#if item.data.data.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency"></i>{{/if}}</i></div>
+                    <div class="item-proficient short-field">{{#if @root.isPC}}{{#if item.data.data.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}</div>
+                    <div class="item-speed short-field">{{item.data.data.attack.speed}}</div>
                     <div class="item-damage">
                         {{item.data.data.damage.normal~}}
                         {{~#if item.data.data.damage.large~}}
@@ -34,7 +47,6 @@
                     </div>
                 </li>
             {{/each}}
-            </div>
         </div>
     </div>
 </fieldset>
