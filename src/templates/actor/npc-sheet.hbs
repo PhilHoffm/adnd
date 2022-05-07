@@ -63,11 +63,10 @@
 
       {{!-- Details tab --}}
       <div class="tab details" data-group="primary" data-tab="details">
-        <div class="grouping-border">
-          <div>
+        <fieldset>
+            <legend>{{ localize "OSRIC.effects" }}</legend>
             {{> "systems/osric/templates/parts/active-effects.hbs"}}
-          </div>
-        </div>
+        </fieldset>
 
         {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
         {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}

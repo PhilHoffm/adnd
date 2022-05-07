@@ -49,6 +49,10 @@
 
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
+                <fieldset>
+                    <legend>{{ localize "OSRIC.effects" }}</legend>
+                    {{> "systems/osric/templates/parts/active-effects.hbs"}}
+                </fieldset>
 
                 <div class="race-background-block flexrow">
                     {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
@@ -58,10 +62,6 @@
 
                 {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
 
-                <fieldset>
-                    <legend>{{ localize "OSRIC.effects" }}</legend>
-                    {{> "systems/osric/templates/parts/active-effects.hbs"}}
-                </fieldset>
             </div>
             {{!-- end details Tab --}}
 

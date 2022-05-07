@@ -317,6 +317,9 @@
     .tab.details {
         font-size:smaller;
         text-align: center;
+        .effect-list-types {
+            border-bottom: 1px groove black;
+        }
     }
 
     .tab.description {
