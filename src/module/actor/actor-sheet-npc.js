@@ -67,11 +67,13 @@ export class OSRICNPCSheet extends OSRICActorSheet {
      */
     async _recalculateSaves(event) {
         debug.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
+        const osricVariant = game.settings.get("osric", "osricVariant");
+        const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
         const hdValue = this.getEffectiveLevel();
         if (await utilitiesManager.confirmDialog(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
             const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
             for (let [key, cSaveType] of Object.entries(saveBundle)) {
-                saveBundle[key].value = OSRIC.npcSaveTable[hdValue][OSRIC.saveArrayMap[key]];
+                saveBundle[key].value = systemSaveTable[hdValue][OSRIC.saveArrayMap[key]];
             };
             this.actor.update({ 'data.saves': saveBundle });
 
@@ -86,12 +88,12 @@ export class OSRICNPCSheet extends OSRICActorSheet {
     getEffectiveLevel() {
         const hitDice = this.actor.data.data.hitdice;
         // debug.log("actor-sheet-npc.js getEffectiveLevel", { hitDice })
-        const [match, ...remain] = hitDice.match(/^(\d+)([+\-])(\d+)/);
+        const [match, ...remain] = hitDice.match(/^(\d+)(([+\-])(\d+))?/);
         let hdValue = 0;
         if (remain.length) {
             hdValue = remain[0];
-            let modType = remain[1] || '';
-            let modValue = remain[2] || 0;
+            let modType = remain[2] || '';
+            let modValue = remain[3] || 0;
             if (hdValue) hdValue = parseInt(hdValue);
             if (modValue) modValue = parseInt(modValue);
             // calculate bonusHD, +1 for every 4. +6 would be bonus hd 1, +8 would be bonus 2 and so on.
