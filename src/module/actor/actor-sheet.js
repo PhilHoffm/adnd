@@ -1080,7 +1080,12 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {Event} event 
    */
   _onToggleHidden(event) {
-    const hidden = event.currentTarget.getElementsByClassName('item-control');
+    const li = event.currentTarget.closest("li");
+    let hidden = event.currentTarget.getElementsByClassName('item-control');
+    if (!hidden.length) {
+      // we look for li's parent and then from there look for item-control otherwise
+      hidden = li.parentNode.getElementsByClassName('item-control');
+    }
     $.each(hidden, function (index, value) {
       $(value).toggleClass('hidden');
     });

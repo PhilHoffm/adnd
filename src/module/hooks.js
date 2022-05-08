@@ -83,8 +83,13 @@ export default function () {
      * This is for ActiveEffect mode CUSTOM, not used yet
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
-        // console.log("hooks.js applyActiveEffect", { actor, effectData });
+        console.log("hooks.js applyActiveEffect", { actor, effectData });
     });
+    //     * Seems to be gone now in 0.9+
+    // Hooks.on("updateActiveEffect", (actor, updatedData) => {
+    //     debug.log("hooks.js Hook: updateActiveEffect", { actor, updatedData });
+    // });
+
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         // console.log("Hooks:preCreateToken", { token, tokenData, options });
@@ -216,16 +221,6 @@ export default function () {
 
         // console.log("hooks.js", "Hook: preUpdateActor __END");
     });
-
-    //     * Seems to be gone now in 0.9+
-    // Hooks.on("updateActiveEffect", (actor, updatedData) => {
-    //     console.log("hooks.js Hook: updateActiveEffect", { actor, updatedData });
-
-    //     // const slotBundle = actor.buildSpellInfoBundle(actor.data);
-    //     // actor.update({ "data.spellInfo": slotBundle });
-
-    //     // console.log("hooks.js", "Hook: updateActiveEffect __END");
-    // });
 
     /**
      * Hook to capture the drop item on actor sheet
