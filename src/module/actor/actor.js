@@ -118,7 +118,7 @@ export class OSRICActor extends Actor {
   _prepareToken(data) {
     let lightFound = false;
     let sightFound = false;
-    debug.log("actor.js _prepareToken", { data }, this)
+    // debug.log("actor.js _prepareToken", { data }, this)
     const token = this?.token ? this.token : (this?.sheet?.token ? this.sheet.token : null);
     if (token) {
       for (const effect of this.effects) {
@@ -165,7 +165,9 @@ export class OSRICActor extends Actor {
           const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
           visionRange = match ? parseInt(remain[0]) : 0;
         } else {
-          visionRange = parseInt(this.data.data.attributes.vision?.value);
+          // pcs are assumed to have a race applied and race will have effects
+          // to manage their own vision
+          // visionRange = parseInt(this.data.data.attributes.vision?.value);
         }
         if (visionRange) {
           token.update({
@@ -1298,10 +1300,12 @@ export class OSRICActor extends Actor {
             if (source.type !== 'class') {
               // const newSubItem = game.items.get(subItem.id);
               // const newSubItem = await utilitiesManager.getItem(subItem.id);
-              const newSubItem = await fromUuid(subItem.uuid);
+              let newSubItem = game.items.get(subItem.id);
+              if (!newSubItem) newSubItem = await fromUuid(subItem.uuid);
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                 if (newItemData) {
+                  // debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem, newItemData });
                   createSubItems.push(newItemData);
                   // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
                 }
@@ -1318,10 +1322,9 @@ export class OSRICActor extends Actor {
     let item;
     try {
       item = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
-      if (this.sheet && item.type === 'background' || item.type === 'race') {
+      if (this.sheet && ['background', 'race'].includes(item.type)) {
         this.sheet._reconfigureAcademics(item, this.getMaxLevel());
       }
-      // item = super.createEmbeddedDocuments(embeddedName, data, contextopt);
     } catch (error) {
       ui.notifications.warn(`Error: ${error}.`);
       // console.log("actor.js createEmbeddedDocuments", error);

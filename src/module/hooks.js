@@ -80,15 +80,18 @@ export default function () {
     });
 
     /**
-     * This is for ActiveEffect mode CUSTOM, not used yet
+     * This is for ActiveEffects
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         console.log("hooks.js applyActiveEffect", { actor, effectData });
     });
-    //     * Seems to be gone now in 0.9+
-    // Hooks.on("updateActiveEffect", (actor, updatedData) => {
-    //     debug.log("hooks.js Hook: updateActiveEffect", { actor, updatedData });
-    // });
+    Hooks.on("createActiveEffect", (effect, options, id) => {
+        console.log("hooks.js createActiveEffect", { effect, options, id });
+    });
+    Hooks.on("deleteActiveEffect", (effect, options, id) => {
+        console.log("hooks.js deleteActiveEffect", { effect, options, id });
+    });
+
 
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {

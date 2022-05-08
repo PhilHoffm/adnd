@@ -84,7 +84,11 @@
     {{else}}
     {{!-- NPC stuff --}}
     <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.hpmax" }}</legend>
+        <legend>{{ localize "OSRIC.sheet.actor.npc" }}</legend>
+        <div class="actor-titles general-config flexrow">
+            <div><label class="general-label">{{localize "OSRIC.hpmax"}}</label></div>
+            <div><label class="general-label">{{localize "OSRIC.resistTypes.magicpotency"}}</label></div>
+        </div>
         <div class="general-config flexrow">
             <div>
                 <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" {{#if data.classes}}readonly{{/if}} />
@@ -93,9 +97,7 @@
                 <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </div>
-        <div class="general-config flexrow">
-            <div class="title weapon-metal-label">Weapon Substance Vulnerability  <a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
-        </div>
+        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
         {{#each data.resistances.weapon.metals as |metal index|}}
             <li class="weapon-metal-protection" data-index={{index}}>
                 <div class="flexrow">
