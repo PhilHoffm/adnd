@@ -84,14 +84,8 @@
                         <input class="desc-value" type="text" name="data.details.height" value="{{data.details.height}}" />
                         <label class="desc-label">{{ localize "OSRIC.weight" }}</label>
                         <input class="desc-value" type="text" name="data.details.weight" value="{{data.details.weight}}" />
-                        <label for="data.attributes.size" class="desc-label">{{ localize "OSRIC.size" }}</label>
-                        <select class="desc-value selector" name="data.attributes.size">
-                            {{#select data.attributes.size}}
-                                {{#each config.sizeTypes as |name type|}}
-                                    <option value="{{type}}">{{localize name}}</option>
-                                {{/each}}
-                            {{/select}}
-                        </select>
+                        <label class="desc-label">{{ localize "OSRIC.patron" }}</label>
+                        <input class="desc-value" name="data.details.patron" type="text" value="{{data.details.patron}}" />
                     </div>
 
                     <fieldset>

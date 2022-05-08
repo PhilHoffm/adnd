@@ -109,20 +109,23 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js prepareDerivedData", this);
   }
 
+  /**
+   * 
+   * Prepare token with vision/light effects, or default for npc/pc
+   * 
+   * @param {*} data 
+   */
   _prepareToken(data) {
+    let lightFound = false;
+    let sightFound = false;
     debug.log("actor.js _prepareToken", { data }, this)
     const token = this?.token ? this.token : (this?.sheet?.token ? this.sheet.token : null);
     if (token) {
-      debug.log("actor.js _prepareToken token", { token })
       for (const effect of this.effects) {
-        debug.log("actor.js _prepareToken", { effect })
         if (!effect.data.disabled) {
           for (const change of effect.data.changes) {
-            debug.log("actor.js _prepareToken", { change })
             if (change.key === "VISION" && change.value.length) {
-              debug.log("actor.js _prepareToken", change.value)
               const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-              debug.log("actor.js _prepareToken", { match, remain })
               if (remain.length) {
                 const dimSight = parseInt(remain[0])
                 const brightSight = parseInt(remain[2]) || dim;
@@ -133,13 +136,12 @@ export class OSRICActor extends Actor {
                   'sightAngle': sightAngle,
                   'vision': true,
                 });
+                sightFound = true;
               }
 
             } else if (change.key === "LIGHT" && change.value.length) {
               const [match, ...remain] = change.value.match(/^(#\d+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
-              debug.log("actor.js _prepareToken", { match, remain })
               if (remain.length) {
-                debug.log("actor.js _prepareToken APPLYING", { match, remain })
                 const color = remain[0]
                 const dim = parseInt(remain[2])
                 const bright = parseInt(remain[3]) || dim;
@@ -150,15 +152,42 @@ export class OSRICActor extends Actor {
                   'light.angle': angle,
                   'light.color': color,
                 });
+                lightFound = true;
               }
             }
           }
         }
       }
-
-    } else {
-      // debug.log("actor.js _prepareToken no sheet", this)
+      if (!sightFound) {
+        let visionRange = 0;
+        if (this.type === 'npc') {
+          const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
+          const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+          visionRange = match ? parseInt(remain[0]) : 0;
+        } else {
+          visionRange = parseInt(this.data.data.attributes.vision?.value);
+        }
+        if (visionRange) {
+          token.update({
+            'dimSight': visionRange,
+            'brightSight': visionRange,
+            'vision': true,
+          });
+        } else {
+          token.update({
+            'vision': false,
+          });
+        }
+      }
+      if (!lightFound) {
+        token.update({
+          'light.dim': 0,
+          'light.bright': 0,
+          'light.color': null,
+        });
+      }
     }
+
 
   }
 

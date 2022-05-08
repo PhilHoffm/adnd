@@ -50,8 +50,10 @@
         "missed":"Missed",
         "notes": "Notes",
         "proficiencies": "Proficiencies",
+        "patron":"Patron",
         "remove": "Remove",
         "roll": "Roll",
+        "vision": "Vision",
         "yes":"Yes",
         "no":"No",
         "uses": "uses",
@@ -223,7 +225,6 @@
         "xp":"XP",
         "exp":"Experience",
         "source":"Source",
-
         "damage":"Damage",
         "damageTypes": {
             "slashing":"Slashing",
