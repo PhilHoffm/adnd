@@ -150,7 +150,7 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  */
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
     const _evaluateFormulaValue = async (match, p1, offset, string) => {
-        // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
+        // debug.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(/[\[\[\]\]]/g, '');
         return await utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.getRollData());
@@ -173,8 +173,11 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
     const formula = action.effect.duration.formula || '';
+    console.log("effects.js applyActionEffect", { formula });
     if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    const effectDuration = formula ? durationRollResult.total : 0
+    console.log("effects.js applyActionEffect durationRollResult1", { durationRollResult });
+    const effectDuration = formula ? durationRollResult.total : 0;
+    console.log("effects.js applyActionEffect durationRollResult2", { durationRollResult });
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
     // debug.log("effects.js applyActionEffect", { effectDuration })
@@ -183,7 +186,10 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         icon: action.img,
         // id: randomID(16),
         origin: `${targetToken.actor.uuid}`,
-        "duration.rounds": effectDuration,
+        "duration.seconds": effectDuration,
+        // "duration.rounds": effectDuration,
+        // "duration.rounds": effectDuration,
+        // "duration.rounds": effectDuration,
         "duration.startTime": game.time.worldTime,
         "duration.startRound": game.combat?.round,
         "duration.startTurn": game.combat?.turn,

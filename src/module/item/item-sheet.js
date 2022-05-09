@@ -156,8 +156,6 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.item-edit').click(async (ev) => {
       const li = $(ev.currentTarget).parents(".item");
       const itemId = li.data("id");
-      // console.log("item-sheet.js item-edit ", { itemId });
-      // const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
       // check if the item is owned, if so open it from that actor
       const item = this.item.isOwned ? await this.item.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);
       if (!item) {

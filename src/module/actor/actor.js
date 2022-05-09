@@ -125,34 +125,45 @@ export class OSRICActor extends Actor {
         if (!effect.data.disabled) {
           for (const change of effect.data.changes) {
             if (change.key === "VISION" && change.value.length) {
-              const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-              if (remain.length) {
-                const dimSight = parseInt(remain[0])
-                const brightSight = parseInt(remain[2]) || dim;
-                const sightAngle = parseInt(remain[3]) || 360;
-                token.update({
-                  'dimSight': dimSight,
-                  'brightSight': brightSight,
-                  'sightAngle': sightAngle,
-                  'vision': true,
-                });
-                sightFound = true;
+              try {
+                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
+                if (remain.length) {
+                  const dimSight = parseInt(remain[0])
+                  const brightSight = parseInt(remain[2]) || dim;
+                  const sightAngle = parseInt(remain[3]) || 360;
+                  token.update({
+                    'dimSight': dimSight,
+                    'brightSight': brightSight,
+                    'sightAngle': sightAngle,
+                    'vision': true,
+                  });
+                  sightFound = true;
+                }
+
+              } catch (err) {
+                ui.notifications.error(`VISION data field "${change.value}" is formated incorrected. It must be at least "sightRange#"`);
               }
 
             } else if (change.key === "LIGHT" && change.value.length) {
-              const [match, ...remain] = change.value.match(/^(#\d+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
-              if (remain.length) {
-                const color = remain[0]
-                const dim = parseInt(remain[2])
-                const bright = parseInt(remain[3]) || dim;
-                const angle = parseInt(remain[4]) || 360;
-                token.update({
-                  'light.dim': dim,
-                  'light.bright': bright,
-                  'light.angle': angle,
-                  'light.color': color,
-                });
-                lightFound = true;
+              try {
+                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
+                debug.log("actor.js _prepareToken", { match, remain })
+                if (remain.length) {
+                  const color = remain[0]
+                  const dim = parseInt(remain[2])
+                  const bright = parseInt(remain[3]) || dim;
+                  const angle = parseInt(remain[4]) || 360;
+                  debug.log("actor.js _prepareToken", { color, dim, bright, angle })
+                  token.update({
+                    'light.dim': dim,
+                    'light.bright': bright,
+                    'light.angle': angle,
+                    'light.color': color,
+                  });
+                  lightFound = true;
+                }
+              } catch (err) {
+                ui.notifications.error(`LIGHT data field "${change.value}" is formated incorrected. It must be at least "#htmlcolor lightrange"`);
               }
             }
           }
