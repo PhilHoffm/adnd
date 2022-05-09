@@ -12,7 +12,7 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    // console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
+    // debug.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
 
     switch (a.dataset.action) {
         case "create":
@@ -23,12 +23,18 @@ export async function onManageActiveEffect(event, owner) {
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
                 disabled: li.dataset.effectType === "inactive"
             }]);
+            break;
         case "edit":
             return effect.sheet.render(true);
+            break;
         case "delete":
-            return effect.delete();
+            if (await utilitiesManager.confirmDialog(`Delete <b>${effect.data.label}</b> effect?`, 'Delete Effect')) {
+                return effect.delete();
+            }
+            break;
         case "toggle":
             return effect.update({ disabled: !effect.data.disabled });
+            break;
     }
 }
 

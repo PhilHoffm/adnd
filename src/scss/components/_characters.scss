@@ -325,6 +325,12 @@
         .effect-list-types {
             border-bottom: 1px groove black;
         }
+        .class-list {
+            .class-controls {
+                flex: 0 0 50px;
+                font-size: 10px;
+            }
+        }
     }
 
     .tab.description {

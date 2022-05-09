@@ -207,6 +207,24 @@ export default function () {
         // console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatManager._updateCombat(combat, updateData, options, userId);
     });
+
+    //triggers when adding combatant to combat tracker. also preCreateCombatant 
+    Hooks.on("createCombatant", async (combat, options, id) => {
+        debug.log("hooks.js Hook: createCombatant", { combat, options, id });
+
+        // to refresh initiative indicator
+        if (combat.token.actor.type === 'character') {
+            combat.token.actor.reRender();
+        }
+    });
+    Hooks.on("deleteCombatant", async (combat, options, id) => {
+        debug.log("hooks.js Hook: deleteCombatant", { combat, options, id });
+
+        // to refresh initiative indicator
+        if (combat.token.actor.type === 'character') {
+            combat.token.actor.reRender();
+        }
+    });
     /**
      * 
      * If needed you can manipulate data in updatedData before it's

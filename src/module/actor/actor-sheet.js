@@ -488,7 +488,8 @@ export class OSRICActorSheet extends ActorSheet {
       // Update Inventory Item
       html.find('.item-edit').click(ev => {
         const li = $(ev.currentTarget).parents(".item");
-        const item = this.actor.items.get(li.data("id"));
+        // const item = this.actor.items.get(li.data("id"));
+        const item = this.actor.getEmbeddedDocument("Item", li.data("id"));
         if (!item) {
           ui.notifications.error(`Item cannot be found in inventory.`)
           return;
@@ -646,6 +647,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _applyExperinece(event) {
     const xpToApply = this.actor.data.data.applyxp;
+    const xp = this.actor.data.data.xp;
     const classCount = this.actor.getActiveClassCount();
     if (xpToApply > 0 && classCount > 0) {
       const xpPerClass = Math.round(xpToApply / classCount);

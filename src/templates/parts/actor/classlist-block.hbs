@@ -4,27 +4,28 @@
 
             <div class="class-list">
                 <div style="text-align: center;" class="actor-titles flexrow">
-                    <div class="short-field"></div>
+                    <div style="flex: 0 0 24px;" class="short-field"></div>
                     <div class="class-active">Active</div>
                     <div class="class-name">Name</div>
                     <div class="class-level">Level</div>
-                    <div class="class-xp">XP Next</div>
-                    <div class="class-controls1"></div>
-                    <div class="class-controls2"></div>
+                    <div class="class-xp" title="{{localize "OSRIC.exp"}}">Earned / Next</div>
+                    {{!-- <div class="class-xp">Next</div> --}}
+                    <div class="class-controls"></div>
+                    <div class="item-controls"></div>
                 </div>
                 {{#each actor.data.data.classes as |item id|}}
                     {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
-                    <li  style="text-align: center;" class="class item flexrow" data-id="{{item.id}}">
+                    <li  style="align-items:center;text-align: center;" class="class item flexrow" data-id="{{item.id}}">
 
-                        {{!-- style="background-image: url('{{item.img}}')" --}}
                         <div class="short-field"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
                         <div class="class-active">
-                            {{#if item.data.data.active}}yes{{else}}no{{/if}}
+                            {{#if item.data.data.active}}Yes{{else}}No{{/if}}
                         </div>
                         <div class="class-name">{{item.name}}</div>
                         <div class="class-advancement-level">{{item.classDetails.level}}</div>
-                        <div class="class-level-exp">{{item.classDetails.neededxp}}</div>
-                        <div style="font-size: 10px;" class="class-controls flex-text-center">
+                        <div class="class-level-exp">{{item.data.data.xp}} / {{item.classDetails.neededxp}}</div>
+                        {{!-- <div class="class-level-exp">{{item.classDetails.neededxp}}</div> --}}
+                        <div class="class-controls flex-text-center flexrow">
                             <div style="border: 1px outset;" title="{{ localize "OSRIC.class.addlevel" }}">
                                 <a class="class-control class-addlevel" data-action="addlevel" ><i
                                         class="fas fa-plus"></i></a>
@@ -34,7 +35,7 @@
                                         class="fas fa-minus"></i></a>
                             </div>
                         </div>
-                        <div class="item-controls">
+                        <div class="item-controls" >
                             <a class="item-control item-edit" title="{{ localize "OSRIC.class.edit" }}"><i class="fas fa-edit"></i></a>
                             <a class="item-control item-delete" title="{{ localize "OSRIC.class.delete" }}"><i class="fas fa-trash"></i></a>
                         </div>

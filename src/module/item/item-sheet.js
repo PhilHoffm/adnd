@@ -154,13 +154,17 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.item-delete').click(event => this._confirmItemDelete(event));
     // Update sub-items on items
     html.find('.item-edit').click(async (ev) => {
-      // console.log("item-sheet.js item-edit", "ev", ev);
       const li = $(ev.currentTarget).parents(".item");
       const itemId = li.data("id");
       // console.log("item-sheet.js item-edit ", { itemId });
       // const item = game.items.get(li.data("id")); //this.actor.items.get(li.data("id"));
-      const item = await utilitiesManager.getItem(itemId);
-      if (item) item.sheet.render(true);
+      // check if the item is owned, if so open it from that actor
+      const item = this.item.isOwned ? await this.item.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);
+      if (!item) {
+        ui.notifications.error(`Item ${itemId} cannot be found in inventory.`)
+        return;
+      }
+      item.sheet.render(true);
     });
 
     html.find('.npc-delete').click(event => {

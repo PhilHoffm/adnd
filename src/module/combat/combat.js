@@ -142,7 +142,7 @@ export async function reRollInitiative(combat) {
         // for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
         combat.resetAll();
         const reRollIds = combat.combatants.filter(c => ['character', 'npc'].includes(c.actor.type)).map(c => c.id);
-        debug.log("combat.js reRollInitiative", { combat, reRollIds })
+        // debug.log("combat.js reRollInitiative", { combat, reRollIds })
         await combat.rollInitiative(reRollIds);
         await combat.update({ turn: 0 });
     }

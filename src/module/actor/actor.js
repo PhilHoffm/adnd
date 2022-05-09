@@ -1287,7 +1287,7 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    // debug.log("actor.js EmbeddedDocuments create", { embeddedName, data, contextopt });
+    // debug.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
@@ -1303,7 +1303,7 @@ export class OSRICActor extends Actor {
               // const newSubItem = game.items.get(subItem.id);
               // const newSubItem = await utilitiesManager.getItem(subItem.id);
               let newSubItem = game.items.get(subItem.id);
-              if (!newSubItem) newSubItem = await fromUuid(subItem.uuid);
+              if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                 if (newItemData) {
@@ -1315,7 +1315,17 @@ export class OSRICActor extends Actor {
             }
           }
           if (createSubItems.length) {
-            const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
+            // const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
+            const newList = await this.createEmbeddedDocuments("Item", createSubItems);
+            // rebuild itemList
+            if (newList.length) {
+              debug.log("actor.js createEmbeddedDocuments itemList before", duplicate(source.data.itemList));
+              source.data.itemList = [];
+              for (const itm of newList) {
+                source.data.itemList.push({ id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type })
+              }
+              debug.log("actor.js createEmbeddedDocuments itemList after", duplicate(source.data.itemList));
+            }
             // debug.log("actor.js createEmbeddedDocuments newList", { newList });
           }
         }
@@ -1404,5 +1414,13 @@ export class OSRICActor extends Actor {
     return super.testUserPermission(user, permission, options);
   }
 
+  // re-render if sheet is showing
+  reRender() {
+    if (this.sheet && this.type === 'character') {
+      if (this.sheet.rendered)
+        this.sheet.render(true);
+    }
+
+  }
 } // end export
 
