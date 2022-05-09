@@ -31,6 +31,7 @@
     </div>
 
     {{!-- initiative --}}
+    {{#if token.combatant}}
      <div class="bar-right">
         <div class="combat-value" title="Current initiative">{{token.combatant.data.initiative}}</div>
         <div class="combat-label">{{ localize "OSRIC.initiative" }}</div>
@@ -40,6 +41,7 @@
             <i class="fas fa-dice-d20"></i>
         </div> 
     </div>
+    {{/if}}
 
 </div>
 

@@ -978,7 +978,8 @@ export class OSRICActor extends Actor {
             },
             bonus: {
               value: OSRIC.wisdomTable[abl.value][1],
-              label: OSRIC.wisdomTable[0][1]
+              label: OSRIC.wisdomTable[0][1],
+              tip: abl.value > 18 ? OSRIC.wisdomTable[(abl.value + 100)][1] : '',
             },
             failure: {
               value: OSRIC.wisdomTable[abl.value][2],
@@ -986,7 +987,8 @@ export class OSRICActor extends Actor {
             },
             imm: {
               value: OSRIC.wisdomTable[abl.value][3],
-              label: OSRIC.wisdomTable[0][3]
+              label: OSRIC.wisdomTable[0][3],
+              tip: abl.value > 18 ? OSRIC.wisdomTable[(abl.value + 100)][3] : '',
             }
           };
           abl.magic = OSRIC.wisdomTable[abl.value][0];
