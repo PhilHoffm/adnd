@@ -298,8 +298,15 @@ export async function undoEffect(targetToken, effectId) {
  */
 export async function manageEffectExpirations(worldTime) {
 
+    /**
+     * 
+     * Checks actor for expired effects, flags them and bulk removes
+     * 
+     * @param {*} actor 
+     */
     async function _expireEffects(actor) {
         if (actor) {
+            debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
@@ -339,7 +346,8 @@ export async function manageEffectExpirations(worldTime) {
     for (const combat of game.combats.combats) {
         for (const combatant of combat.combatants) {
             const actor = combatant.token.actor;
-            if (!actor.type === 'character') {
+            // check everything in CT but PCs
+            if (actor.type !== 'character') {
                 _expireEffects(actor);
             }
         }
