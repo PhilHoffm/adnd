@@ -13,15 +13,6 @@ export const registerSystemSettings = function () {
     type: String,
     default: ""
   });
-  // internal actor list for effect monitoring
-  game.settings.register("osric", "activeActorEffectsList", {
-    name: "Active Actor Effect queue",
-    default: {},
-    type: Object,
-    scope: 'world',
-    config: false,
-    // onChange: fetchQueue
-  });
 
   /**
    * 
@@ -92,7 +83,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.OsricinitiativeFormulaTT",
     scope: "world",
     config: true,
-    default: "1d10",
+    default: "1d6",
     restricted: true,
     type: String,
     onChange: initiativeFormula => CONFIG.Combat.initiative.formula = initiativeFormula
@@ -132,12 +123,13 @@ export const registerSystemSettings = function () {
     onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
   });
 
+  // *** disabling this for now.
   //const autoDamage = game.settings.get("osric", "autoDamage");
   game.settings.register("osric", "autoDamage", {
     name: "SETTINGS.OsricautoDamage",
     hint: "SETTINGS.OsricautoDamageTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
     restricted: true,
     type: Boolean,

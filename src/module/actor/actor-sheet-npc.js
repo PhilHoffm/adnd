@@ -57,6 +57,12 @@ export class OSRICNPCSheet extends OSRICActorSheet {
 
         if (this.actor.isOwner) {
             html.find(".saves-recalculate").click((event) => this._recalculateSaves(event));
+            html.find(".actor-npc-longrest").click(async (event) => {
+                if (await utilitiesManager.confirmDialog('Perform long rest?', 'Rest')) {
+                    this.actor.longRest();
+                }
+            });
+
         }
     }
 

@@ -84,20 +84,29 @@ export default function () {
      * This is for ActiveEffects
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
-        console.log("hooks.js applyActiveEffect", { actor, effectData });
+        debug.log("hooks.js applyActiveEffect", { actor, effectData });
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
-        console.log("hooks.js createActiveEffect", { effect, options, id });
+        debug.log("hooks.js createActiveEffect", { effect, options, id });
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            debug.log("hooks.js createActiveEffect========", effect.parent);
+            effect.parent.updateTokenLightVision();
+        }
+
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
-        console.log("hooks.js deleteActiveEffect", { effect, options, id });
+        debug.log("hooks.js deleteActiveEffect", { effect, options, id });
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            debug.log("hooks.js deleteActiveEffect=====", effect.parent);
+            effect.parent.updateTokenLightVision();
+        }
     });
 
 
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        // console.log("Hooks:preCreateToken", { token, tokenData, options });
-        // console.log("Hooks:preCreateToken END");
+        // debug.log("Hooks:preCreateToken", { token, tokenData, options });
+        // debug.log("Hooks:preCreateToken END");
     });
     /**
      * Hook to run when a token is created
@@ -110,7 +119,7 @@ export default function () {
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
         }
-        // console.log("Hooks:createToken END", { token });
+        // debug.log("Hooks:createToken END", { token });
     });
 
     /**
@@ -139,12 +148,12 @@ export default function () {
      * 
      */
     Hooks.on("ready", async () => {
-        // console.log("hooks.js Hook:ready");
+        // debug.log("hooks.js Hook:ready");
 
         migrationChecks();
 
         game.socket.on('system.osric', (data) => {
-            // console.log("hooks.js game.socket.on", { data });
+            // debug.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
         });
 

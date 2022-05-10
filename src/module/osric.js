@@ -104,8 +104,9 @@ Hooks.once('init', async function () {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
     npcLootable: game.settings.get("osric", "npcLootable"),
     osricVariant: game.settings.get("osric", "osricVariant"),
+    debugMode: game.settings.get("osric", "debugMode"),
   }
-
+  
   // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
 
   // Register sheet application classes

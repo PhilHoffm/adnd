@@ -348,6 +348,7 @@
         "background": "Background",
         "proficiency":"Proficiency",
         "level": "Level",
+        "longrest": "Long Rest",
         "modifier": "Modifier",
         "mod": "Mod",
         "max": "Max",

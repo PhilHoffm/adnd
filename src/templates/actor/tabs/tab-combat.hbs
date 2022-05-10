@@ -30,6 +30,13 @@
         <div class="combat-label">{{ localize "OSRIC.move" }}</div>
     </div>
 
+    {{#if isNPC}}
+     <div class="bar">
+        <div class="combat-value"><a class="actor-npc-longrest" title="Long rest for actor"><i class="fas fa-campground"></i></a></div>
+        <div class="combat-label">{{ localize "OSRIC.longrest" }}</div>
+    </div>
+    {{/if}}
+
     {{!-- initiative --}}
     {{#if token.combatant}}
      <div class="bar-right">

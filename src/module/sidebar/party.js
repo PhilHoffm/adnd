@@ -577,45 +577,7 @@ export class PartySidebar extends SidebarTab {
      */
     async longRest(actor) {
         debug.log("party.js longRest:", actor.name)
-        let updates = [];
-        // reset all spell memorizations
-        const memBundle = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
-        for (const spellType of ['arcane', 'divine']) {
-            for (let level = 0; level < memBundle[spellType].length; level++) {
-                for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
-                    memBundle[spellType][level][slot].cast = false;
-                }
-            }
-        }
-        //
-
-        // reset daily actions on actor directly
-        const actionBundle = foundry.utils.deepClone(actor.data.data.actons) || [];
-        for (let act = 0; act < actionBundle.length; act++) {
-            if (actionBundle[act].resource.type === 'daily') {
-                actionBundle[act].resource.value = 0;
-            }
-        }
-        actor.update({
-            'data.spellInfo.memorization': memBundle,
-            'data.actions': actionBundle
-        });
-
-        // scan inventory of actor for items with daily resets
-        for (const item of actor.items) {
-            const itemActionBundle = foundry.utils.deepClone(item.data.data.actions) || [];
-            for (let act = 0; act < itemActionBundle.length; act++) {
-                if (itemActionBundle[act].resource.type === 'charged'
-                    && itemActionBundle[act].resource.reusetime === 'daily') {
-                    itemActionBundle[act].resource.count.value = 0;
-                }
-            }
-            item.update({
-                'data.actions': itemActionBundle
-            });
-        }
-        //
-
+        actor.longRest();
         await this.addLogEntry(`${actor.name} took a long rest.`);
     }
 

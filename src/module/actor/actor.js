@@ -92,8 +92,6 @@ export class OSRICActor extends Actor {
     this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
 
-    this._prepareToken(data);
-
     action.populateFormulaEvals(this, this.data.data.actions);
 
     // this is a backhanded way to make sure the party-tracker entry
@@ -110,107 +108,12 @@ export class OSRICActor extends Actor {
   }
 
   /**
-   * 
-   * Prepare token with vision/light effects, or default for npc/pc
-   * 
-   * @param {*} data 
-   */
-  _prepareToken(data) {
-    let lightFound = false;
-    let sightFound = false;
-    // debug.log("actor.js _prepareToken", { data }, this)
-    const token = this?.token ? this.token : (this?.sheet?.token ? this.sheet.token : null);
-    if (token) {
-      for (const effect of this.effects) {
-        if (!effect.data.disabled) {
-          for (const change of effect.data.changes) {
-            if (change.key === "VISION" && change.value.length) {
-              try {
-                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-                if (remain.length) {
-                  const dimSight = parseInt(remain[0])
-                  const brightSight = parseInt(remain[2]) || dim;
-                  const sightAngle = parseInt(remain[3]) || 360;
-                  token.update({
-                    'dimSight': dimSight,
-                    'brightSight': brightSight,
-                    'sightAngle': sightAngle,
-                    'vision': true,
-                  });
-                  sightFound = true;
-                }
-
-              } catch (err) {
-                ui.notifications.error(`VISION data field "${change.value}" is formated incorrected. It must be at least "sightRange#"`);
-              }
-
-            } else if (change.key === "LIGHT" && change.value.length) {
-              try {
-                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
-                debug.log("actor.js _prepareToken", { match, remain })
-                if (remain.length) {
-                  const color = remain[0]
-                  const dim = parseInt(remain[2])
-                  const bright = parseInt(remain[3]) || dim;
-                  const angle = parseInt(remain[4]) || 360;
-                  debug.log("actor.js _prepareToken", { color, dim, bright, angle })
-                  token.update({
-                    'light.dim': dim,
-                    'light.bright': bright,
-                    'light.angle': angle,
-                    'light.color': color,
-                  });
-                  lightFound = true;
-                }
-              } catch (err) {
-                ui.notifications.error(`LIGHT data field "${change.value}" is formated incorrected. It must be at least "#htmlcolor lightrange"`);
-              }
-            }
-          }
-        }
-      }
-      if (!sightFound) {
-        let visionRange = 0;
-        if (this.type === 'npc') {
-          const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
-          const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-          visionRange = match ? parseInt(remain[0]) : 0;
-        } else {
-          // pcs are assumed to have a race applied and race will have effects
-          // to manage their own vision
-          // visionRange = parseInt(this.data.data.attributes.vision?.value);
-        }
-        if (visionRange) {
-          token.update({
-            'dimSight': visionRange,
-            'brightSight': visionRange,
-            'vision': true,
-          });
-        } else {
-          token.update({
-            'vision': false,
-          });
-        }
-      }
-      if (!lightFound) {
-        token.update({
-          'light.dim': 0,
-          'light.bright': 0,
-          'light.color': null,
-        });
-      }
-    }
-
-
-  }
-
-  /**
- * create drop down object for spell memorization for spells in inventory
- * 
- * spellsByLevel[arcane|divine][level][spellId] = spellName
- * 
- * @param {*} data 
- */
+  * create drop down object for spell memorization for spells in inventory
+  * 
+  * spellsByLevel[arcane|divine][level][spellId] = spellName
+  * 
+  * @param {*} data 
+  */
   _prepareSpellsByLevel(data) {
     // console.log("actor.js", { data }, this.actor)
     data.spellsByLevel = {};
@@ -1039,22 +942,27 @@ export class OSRICActor extends Actor {
    * return the token for this actor
    */
   getToken() {
+    let token;
     if (this.type === 'npc') {
-      return this.token;
+      token = this.token;
     } else if (this.type === 'character') {
-      return this.hasPlayerOwner ? this.getActiveTokens(true)[0] : this.token;
+      token = this.hasPlayerOwner ? this.getActiveTokens(true, true)[0] : this.token;
+      if (!token) {
+        token = this.sheet.token;
+      }
     }
+    return token;
   }
 
   /**
    * return the tokenid for this actor 
    */
   getTokenId() {
-    debug.log("actor.js getTokenId", this)
+    // debug.log("actor.js getTokenId", this)
     if (this.token) {
       return this.getToken()?.id;
     } else {
-      return null;
+      return this.getToken.id;
     }
 
   }
@@ -1433,5 +1341,153 @@ export class OSRICActor extends Actor {
     }
 
   }
+
+
+  /**
+   * Perform a long rest for the actor
+   * 
+   * reset memorizations for the day
+   * reset all items with daily resets
+   * 
+   */
+  longRest() {
+    debug.log("actor.js longRest:", this.name)
+    let updates = [];
+    // reset all spell memorizations
+    const memBundle = foundry.utils.deepClone(this.data.data.spellInfo.memorization);
+    for (const spellType of ['arcane', 'divine']) {
+      for (let level = 0; level < memBundle[spellType].length; level++) {
+        for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
+          memBundle[spellType][level][slot].cast = false;
+        }
+      }
+    }
+    //
+
+    // reset daily actions on actor directly
+    const actionBundle = foundry.utils.deepClone(this.data.data.actons) || [];
+    for (let act = 0; act < actionBundle.length; act++) {
+      if (actionBundle[act].resource.type === 'daily') {
+        actionBundle[act].resource.value = 0;
+      }
+    }
+    this.update({
+      'data.spellInfo.memorization': memBundle,
+      'data.actions': actionBundle
+    });
+
+    // scan inventory of actor for items with daily resets
+    for (const item of this.items) {
+      const itemActionBundle = foundry.utils.deepClone(item.data.data.actions) || [];
+      for (let act = 0; act < itemActionBundle.length; act++) {
+        if (itemActionBundle[act].resource.type === 'charged'
+          && itemActionBundle[act].resource.reusetime === 'daily') {
+          itemActionBundle[act].resource.count.value = 0;
+        }
+      }
+      item.update({
+        'data.actions': itemActionBundle
+      });
+    }
+    //  
+  }
+
+  /**
+    * 
+    * Prepare token with vision/light effects, or default for npc/pc
+    * 
+    */
+  updateTokenLightVision() {
+    debug.log("actor.js updateTokenLightVision", this);
+    let lightFound = false;
+    let sightFound = false;
+    const token = this.getToken();
+    if (token) {
+      debug.log("actor.js updateTokenLightVision", token);
+      for (const effect of this.effects) {
+        if (!effect.data.disabled) {
+          for (const change of effect.data.changes) {
+            if (change.key === "VISION" && change.value.length) {
+              try {
+                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
+                if (remain.length) {
+                  const dimSight = parseInt(remain[0])
+                  const brightSight = parseInt(remain[2]) || dim;
+                  const sightAngle = parseInt(remain[3]) || 360;
+                  token.update({
+                    'dimSight': dimSight,
+                    'brightSight': brightSight,
+                    'sightAngle': sightAngle,
+                    'vision': true,
+                  });
+                  sightFound = true;
+                }
+
+              } catch (err) {
+                ui.notifications.error(`VISION data field "${change.value}" is formated incorrected. It must be at least "sightRange#"`);
+              }
+
+            } else if (change.key === "LIGHT" && change.value.length) {
+              try {
+                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
+                debug.log("actor.js updateTokenLightVision", { match, remain })
+                if (remain.length) {
+                  const color = remain[0]
+                  const dim = parseInt(remain[2])
+                  const bright = parseInt(remain[3]) || dim;
+                  const angle = parseInt(remain[4]) || 360;
+                  debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle })
+                  token.update({
+                    'light.dim': dim,
+                    'light.bright': bright,
+                    'light.angle': angle,
+                    'light.color': color,
+                  });
+                  lightFound = true;
+                }
+              } catch (err) {
+                ui.notifications.error(`LIGHT data field "${change.value}" is formated incorrected. It must be at least "#htmlcolor lightrange"`);
+              }
+            }
+          }
+        }
+      }
+      if (!sightFound) {
+        let visionRange = 0;
+        if (this.type === 'npc') {
+          const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
+          const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+          visionRange = match ? parseInt(remain[0]) : 0;
+        } else {
+          // pcs are assumed to have a race applied and race will have effects
+          // to manage their own vision
+          // visionRange = parseInt(this.data.data.attributes.vision?.value);
+        }
+        if (visionRange) {
+          token.update({
+            'dimSight': visionRange,
+            'brightSight': visionRange,
+            'vision': true,
+          });
+        } else {
+          token.update({
+            'vision': false,
+          });
+        }
+      }
+      if (!lightFound) {
+        token.update({
+          'light.dim': 0,
+          'light.bright': 0,
+          'light.color': null,
+        });
+      }
+    } else {
+      debug.log("actor.js updateTokenLightVision no token?", this)
+    }
+
+
+  }
+
 } // end export
 

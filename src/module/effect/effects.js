@@ -173,11 +173,10 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js", "applyActionEffect", { ef });
     let durationRollResult;
     const formula = action.effect.duration.formula || '';
-    console.log("effects.js applyActionEffect", { formula });
+    // console.log("effects.js applyActionEffect", { formula });
     if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    console.log("effects.js applyActionEffect durationRollResult1", { durationRollResult });
+    //TODO adjust duration for turn, day,hour/etc to seconds
     const effectDuration = formula ? durationRollResult.total : 0;
-    console.log("effects.js applyActionEffect durationRollResult2", { durationRollResult });
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
     // debug.log("effects.js applyActionEffect", { effectDuration })
@@ -332,9 +331,7 @@ export async function manageEffectExpirations(worldTime) {
             }
 
             if (expiredEffects.length) {
-                // if we dont wait for this the derivedData for actor _prepareToken() still has the effect so wont trigger
-                // the light/vision changes
-                await actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
+                actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
             }
             if (disableEffects.length) {
                 //TODO add option to disable only expired effect?

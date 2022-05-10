@@ -7,8 +7,8 @@
  * 
  */
 export function log(...args) {
-    const debugMode = game.settings?.get("osric", "debugMode") || true;
-    if (debugMode) {
+    // console.log("debug.js log", game.osric.config.settings.debugMode);
+    if (game.osric?.config.settings.debugMode) {
         console.log(`DEBUG|`, ...args);
     }
 }
