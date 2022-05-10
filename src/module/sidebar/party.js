@@ -5,6 +5,7 @@
  * 
  */
 import * as debug from "../debug.js";
+import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 /**
  * 

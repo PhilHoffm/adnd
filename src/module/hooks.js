@@ -9,6 +9,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as chat from "./chat.js";
+import * as effectManager from "./effect/effects.js";
 import * as combatManager from "./combat/combat.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
@@ -223,6 +224,13 @@ export default function () {
         // to refresh initiative indicator
         if (combat.token.actor.type === 'character') {
             combat.token.actor.reRender();
+        }
+    });
+
+    Hooks.on("updateWorldTime", async (worldTime, advanceTime) => {
+        debug.log("hooks.js Hook: updateWorldTime", { worldTime, advanceTime });
+        if (game.user.isGM) {
+            effectManager.manageEffectExpirations(worldTime);
         }
     });
     /**

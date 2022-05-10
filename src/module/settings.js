@@ -13,7 +13,15 @@ export const registerSystemSettings = function () {
     type: String,
     default: ""
   });
-
+  // internal actor list for effect monitoring
+  game.settings.register("osric", "activeActorEffectsList", {
+    name: "Active Actor Effect queue",
+    default: {},
+    type: Object,
+    scope: 'world',
+    config: false,
+    // onChange: fetchQueue
+  });
 
   /**
    * 

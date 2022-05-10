@@ -188,8 +188,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         origin: `${targetToken.actor.uuid}`,
         "duration.seconds": effectDuration,
         // "duration.rounds": effectDuration,
-        // "duration.rounds": effectDuration,
-        // "duration.rounds": effectDuration,
+        // "duration.turns": effectDuration,
         "duration.startTime": game.time.worldTime,
         "duration.startRound": game.combat?.round,
         "duration.startTurn": game.combat?.turn,
@@ -285,5 +284,70 @@ export async function undoEffect(targetToken, effectId) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {
         ui.notifications.info(`Removed effect ${deleted[0].data.label} on ${targetToken.name}.`);
+    }
+}
+
+/**
+ * 
+ * Manage expirations for effects on NPCs in combat tracker
+ * and PCs in the Party Tracker (ignored otherwise)
+ * 
+ * Currently duration.seconds is all we watch for duration
+ * 
+ * @param {*} worldTime 
+ */
+export async function manageEffectExpirations(worldTime) {
+
+    async function _expireEffects(actor) {
+        if (actor) {
+            const expiredEffects = [];
+            const disableEffects = []; //TODO add option to disable only expired effect?
+            for (const effect of actor.effects) {
+                // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
+                if (!effect.data.disabled) {
+                    if (effect.data.duration?.seconds) {
+                        if (!effect.data.duration?.startTime) {
+                            // set a startTime to game.time.worldTime?
+                        } else {
+                            const startTime = effect.data.duration.startTime;
+                            const duration = effect.data.duration.seconds;
+                            // expired?
+                            // debug.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
+                            if ((worldTime - startTime) >= duration) {
+                                //TODO if disable expired effects 
+                                // disableEffects.push(effect.id);
+                                debug.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
+                                expiredEffects.push(effect.id);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (expiredEffects.length) {
+                // if we dont wait for this the derivedData for actor _prepareToken() still has the effect so wont trigger
+                // the light/vision changes
+                await actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
+            }
+            if (disableEffects.length) {
+                //TODO add option to disable only expired effect?
+            }
+        }
+    }
+
+    // flip through all NPCs in combat tracker
+    for (const combat of game.combats.combats) {
+        for (const combatant of combat.combatants) {
+            const actor = combatant.token.actor;
+            if (!actor.type === 'character') {
+                _expireEffects(actor);
+            }
+        }
+    }
+    // flip through all PCs in combat tracker
+    const partyMembers = game.party.getMembers();
+    for (const member of partyMembers) {
+        const actor = game.actors.get(member.id);
+        _expireEffects(actor);
     }
 }
