@@ -306,7 +306,7 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _expireEffects(actor) {
         if (actor) {
-            debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
+            // debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
