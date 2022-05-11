@@ -1,11 +1,15 @@
 
+{{!-- {{log "skills-block.hbs" data}} --}}
 <fieldset class="border-top">
     <legend>{{ localize "OSRIC.skills" }}</legend>
     <div class="category">
         <div class="item-list">
             <div class="actor-titles">
                 <div class="flexrow">
-                    <div class="item-name">Name</div>
+                    <div style="flex-grow:2;" class="item-name">Name</div>
+                    <div>Range</div>
+                    <div>Target</div>
+                    <div class="item-controls"></div>
                     {{!-- <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div> --}}
                 </div>
             </div>
@@ -14,14 +18,17 @@
                 <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
                     <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
                         <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
-                        <div class="item-name" style="height: 25px;"><h4>{{item.name}}</h4></div>
+                        <div class="item-name text-trunc" style="height: 25px;"><h4>{{item.name}}</h4></div>
                     </div>                
-
-
-                    <div style="flex-grow:2;" class="item-details">{{item.data.data.features.formula}} /
+                    <div class="item-details text-trunc">{{item.data.data.features.formula}}</div>
+                    <div class="text-trunc">
                         {{#if (eq item.data.data.features.ability 'none')}}{{item.data.data.features.target}}
-                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}
+                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}} ({{lookup (lookup @root.data.abilities item.data.data.features.ability) 'value'}})
                         {{/if}}
+                    </div>
+                    <div class="item-controls">
+                        <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+                        <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
                     </div>
                 </li>
             {{/each}}

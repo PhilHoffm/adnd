@@ -83,6 +83,9 @@
     </div>
 {{/if}}
 
+{{!-- actions for self and all items --}}
+{{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+
 {{!-- skills --}}
 {{#if actor.data.data.skills}}
     <div class="skill-block">
@@ -90,5 +93,3 @@
     </div>
 {{/if}}
 
-{{!-- actions for self and all items --}}
-{{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
