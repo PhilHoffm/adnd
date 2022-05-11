@@ -1,7 +1,7 @@
 // import { OSRIC } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 // import * as utils from "../utils.js";
-import * as action from "../apps/action.js";
+import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as debug from "../debug.js"
 import { OSRICItem } from "./item.js";
@@ -84,6 +84,8 @@ export class OSRICItemSheet extends ItemSheet {
     // console.log("item-sheet.js prepareData data", sheetData);
 
     await this._prepareSubItems(sheetData);
+
+    await actionManager.populateFormulaEvals(this.item, this.item.data.data.actions);
 
     return sheetData;
   }
@@ -644,7 +646,7 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li.dataset.id;
     const actionGroup = li.dataset.actionGroup || "";
 
-    return action.onManage_action(this.item, index, actionToPerform, actionGroup);
+    return actionManager.onManage_action(this.item, index, actionToPerform, actionGroup);
   }
 
   /**

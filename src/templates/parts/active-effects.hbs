@@ -1,33 +1,32 @@
-<ol class="item-list effects-list">
+<ol class="items-list effects-list">
     {{#each effects as |section sid|}}
-    <div {{#if section.effects.length}}class="effect-list-types"{{/if}}>
+    {{!-- <div {{#if section.effects.length}}class="effect-list-types"{{/if}}> --}}
 
-        <div class="actor-titles item-titles">
-            <li class="flexrow" data-effect-type="{{section.type}}">
-                <div class="effect-name flexrow">{{localize section.label}}</div>
-                <div class="effect-source">Source</div>
-                <div class="effect-source">Duration</div>
-                <div class="item-controls effect-controls flexrow">
-                    <a class="effect-control" data-action="create" title='Create'> <i class="fas fa-plus"></i>Add</a>
-                </div>
-            </li>
-        </div>
+        <li class="actor-titles items-header flexrow" data-effect-type="{{section.type}}">
+            <div style="flex-grow:2;" class="effect-name flexrow">{{localize section.label}}</div>
+            <div class="effect-source">Source</div>
+            <div class="effect-source">Duration</div>
+            <div class="item-controls effect-controls flexrow">
+                <a class="effect-control" data-action="create" title='Create'> <i class="fas fa-plus"></i>Add</a>
+            </div>
+        </li>
 
         <ol class="item-list">
             {{#each section.effects as |effect|}}
             
-            {{!-- {{log "active-effects.hbs effect" effect}} --}}
+            {{!-- {{log "active-effects.hbs effect" effect}}
+            {{log "active-effects.hbs sourceName" effect.sourceName}} --}}
 
             <li class="item effect flexrow" data-effect-id="{{effect.id}}">
                 <div class="item-name effect-name flexrow">
-                    {{!-- <img class="item-image" src="{{effect.data.icon}}" /> --}}
-                    <div>{{effect.data.label}}</div>
+                    <img class="item-image" src="{{effect.data.icon}}" />
+                    <div class="text-trunc">{{effect.data.label}}</div>
                 </div>
-                {{!-- <div class="effect-source">{{effect.sourceName}}</div> --}}
-                {{!-- <div class="effect-duration">{{effect.duration.label}}</div> --}}
+                <div class="effect-source text-trunc">{{effect.sourceName}}</div>
+                <div class="effect-source text-trunc">{{effect.duration.label}}</div>
                 <div class="item-controls effect-controls flexrow">
                     <a class="effect-control" data-action="toggle" title='Toggle'>
-                        <i class="fas {{#if effect.data.disabled}}fa-check{{else}}fa-times{{/if}}"></i>
+                        <i class="fas {{#if effect.data.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
                     </a>
                     <a class="effect-control" data-action="edit" title='Edit'>
                         <i class="fas fa-edit"></i>
@@ -39,6 +38,6 @@
             </li>
             {{/each}}
         </ol>
-    </div>
+    {{!-- </div> --}}
     {{/each}}
 </ol>

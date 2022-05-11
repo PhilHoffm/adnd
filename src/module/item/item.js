@@ -51,8 +51,8 @@ export class OSRICItem extends Item {
         itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
       }
 
-      // console.log("item.js prepareDerivedData this.actor", this, this.actor);
-      if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
+      // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
+      // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
     })
   }
 
@@ -80,7 +80,7 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    await action.populateFormulaEvals(data.sourceActor, data.actions);
+    // await action.populateFormulaEvals(data.sourceActor, data.actions);
 
     const rAG = this.data.data.actionList[this.data.data.actions[0]?.name];
     let cardData = {

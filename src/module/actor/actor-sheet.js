@@ -30,7 +30,7 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   /** @override */
-  getData() {
+  async getData() {
 
     const sheetData = super.getData();
     // console.log("actor-sheet.js getData", { baseData })
@@ -73,7 +73,18 @@ export class OSRICActorSheet extends ActorSheet {
       this._prepareWeaponProficiencyIndicator(data);
 
       this._prepareMatrix(data);
+
     }
+
+    // hack suggested by Mana to force sourceName initialization
+    // otherwise it wont show up first time the sheet is brought up.
+    const ps = [];
+    for (const ae of this.actor.effects)
+      ps.push(ae._getSourceName());
+    await Promise.allSettled(ps);
+    // sourceName correction
+
+    await actionManager.populateFormulaEvals(this.actor, this.actor.data.data.actions);
 
     debug.log("actor-sheet.js getData", this)
     return data;

@@ -92,7 +92,7 @@ export class OSRICActor extends Actor {
     this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
 
-    action.populateFormulaEvals(this, this.data.data.actions);
+    // actionManager.populateFormulaEvals(this, this.data.data.actions);
 
     // this is a backhanded way to make sure the party-tracker entry
     // is current.
@@ -986,7 +986,6 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js _chatRoll token===================", { token });
     // debug.log("actor.js _chatRoll", { data, actionSource });
 
-    // await action.populateFormulaEvals(this, actions);
     const actions = actionSource.data.data.actionList[data.actionGroup].actions;
     const rAG = actionSource.data.data.actionList[data.actionGroup];
 

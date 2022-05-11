@@ -39,7 +39,6 @@ export function prepareDerivedData(object) {
     }
     )
 
-    // populateFormulaEvals(object, object.data.data.actions);
     // debug.log("action.js prepareDerivedData", { object })
     // debug.log("action.js prepareDerivedData", object.data.data.actionList)
 }

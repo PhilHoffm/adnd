@@ -72,7 +72,6 @@ export class ActionSheet extends FormApplication {
         };
 
         // console.log('action-sheet.js getData ', { actionData });
-
         return actionData;
     }
 
