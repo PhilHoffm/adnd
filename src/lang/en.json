@@ -275,6 +275,7 @@
         "actions": {
             "actionsTitle": "Actions",
             "create": "Create new action",
+            "viewsource": "View source of action",
             "group": {
                 "create": "Create action in this group"
             },

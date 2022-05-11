@@ -144,7 +144,9 @@
   .action-control-buttons {
     align-content: center;
     text-align: center;
-    color: rgb(90, 163, 18);
+    .green {
+      color: rgb(90, 163, 18);
+    }
   }
 
   .action-control {

@@ -145,8 +145,9 @@ function reIndexActions(actionBundle) {
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
 export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    // console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
+    debug.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
 
+    let updatedActions = false;
     if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
     } else {
@@ -155,15 +156,21 @@ export async function onManage_action(object, index, actionToPerform = 'create',
         // console.log("item-sheet.js", "onManage_action", { item, dataset, actionToPerform, index, actionBundle });
 
         switch (actionToPerform) {
+            case "view-source":
+                if (object.sheet) object.sheet.render(true);
+                break;
+
             case "create":
                 let action = createActionEntry(object, actionBundle.length, actionGroup);
                 actionBundle.push(action);
+                updatedActions = true;
                 break;
 
             case "moveup":
                 if (index > 0) {
                     actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
                     reIndexActions(actionBundle);
+                    updatedActions = true;
                 }
                 break;
 
@@ -171,6 +178,7 @@ export async function onManage_action(object, index, actionToPerform = 'create',
                 if (index < actionBundle.length - 1) {
                     actionBundle.splice(index + 1, 0, actionBundle.splice(index, 1)[0]);
                     reIndexActions(actionBundle);
+                    updatedActions = true;
                 }
                 break;
 
@@ -181,10 +189,13 @@ export async function onManage_action(object, index, actionToPerform = 'create',
             case "delete":
                 actionBundle.splice(index, 1);
                 reIndexActions(actionBundle);
+                updatedActions = true;
                 break;
         }
-
-        return await setActions(object, actionBundle);
+        if (updatedActions) {
+            return await setActions(object, actionBundle);
+        }
+        return null;
     }
 }
 
@@ -372,7 +383,7 @@ export async function populateFormulaEvals(object, actions) {
                 try {
                     let roll = new Roll(action.formula, rollData);
                     await roll.evaluate({ async: true });
-                    debug.log("action.js populateFormulaEvals", { roll });
+                    // debug.log("action.js populateFormulaEvals", { roll });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     action.formulaEvaluated = action.formula;
