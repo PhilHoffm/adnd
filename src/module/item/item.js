@@ -80,7 +80,9 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // await action.populateFormulaEvals(data.sourceActor, data.actions);
+    // debug.log("item.js _chatRoll", { data });
+
+    await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
 
     const rAG = this.data.data.actionList[this.data.data.actions[0]?.name];
     let cardData = {

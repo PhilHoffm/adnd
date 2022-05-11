@@ -357,17 +357,22 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
  * 
  * pre-calculate formulas for tooltips/visual information
  * 
- * @param {*} actor 
+ * @param {*} object 
  * @param {*} actions 
  */
-export async function populateFormulaEvals(actor, actions) {
-    // console.log("action.js populateFormulaEvals", { actor, actions });
+export async function populateFormulaEvals(object, actions) {
+    // debug.log("action.js populateFormulaEvals", { object, actions }, object.documentName);
     if (actions) {
+        let rollData = object.getRollData();
+        if (object.documentName === 'Item' && object.isOwned) {
+            rollData = object.actor.getRollData();
+        }
         for (const action of actions) {
             if (action.formula) {
                 try {
-                    let roll = new Roll(action.formula, actor.getRollData());
+                    let roll = new Roll(action.formula, rollData);
                     await roll.evaluate({ async: true });
+                    debug.log("action.js populateFormulaEvals", { roll });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     action.formulaEvaluated = action.formula;
