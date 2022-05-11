@@ -104,6 +104,8 @@ export class PartySidebar extends SidebarTab {
             template: "systems/osric/templates/sidebar/party-tracker.hbs",
             title: "Party",
             scrollY: [".directory-list"],
+            height: 500,
+            resizable: true,
         });
     }
 
