@@ -811,7 +811,7 @@ export async function rollSkillCheck(dd) {
     const targetType = dd.options.rollAscending ? "above" : "below";
     dd.options.formula = dd.item.data.data.features.formula;
 
-    let nTarget, checkName;
+    let nTarget, checkName, slugifyCheckName;
 
     // this is an ability check type.
     if (dd.item.data.data.features.ability !== 'none') {
@@ -820,9 +820,11 @@ export async function rollSkillCheck(dd) {
     } else {
         // this is a skill check, general type
         checkName = dd.item.name;
+        slugifyCheckName = checkName.slugify({ strict: true });
         nTarget = dd.item.data.data.features.target;
     }
-    nTarget = await utilitiesManager.evaluateFormulaValue(nTarget, dd.source.getRollData());
+    const targetFormula = slugifyCheckName ? `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
+    nTarget = await utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
     nTarget = parseInt(nTarget);
 
     /// apply modifiers, set label, run roll
@@ -837,22 +839,17 @@ export async function rollSkillCheck(dd) {
     });
     // not sure what use the formula will be in future but here it is.
 
-    let modRollResult = 0;
-    if (dd.item.data.data.features.modifiers.formula) {
-        const roll = await new Roll(String(dd.item.data.data.features.modifiers.formula), dd.source.getRollData()).roll({ async: true });
-        modRollResult = roll.total;
-        dd.options.roll = roll;
-    }
-    const modForumula = dd.item.data.data.features.modifiers.formula ? modRollResult : 0;
+    const modFormula = dd.item.data.data.features.modifiers.formula ? dd.item.data.data.features.modifiers.formula : 0;
+    const modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (dd.options.rollAscending) {
         nTarget -= mod;
     } else {
         nTarget += mod;
     }
-    // console.log("dice.js", "rollSkillCheck", { target, mod, dd.options.rollAscending, modForumula, targetType });
-    if (modForumula) dd.options.formula = `${dd.options.formula}+${modForumula}`;
+    if (modRoll) dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
 
+    // debug.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
     dd.options.targetNumber = nTarget;
     dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 

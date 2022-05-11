@@ -18,12 +18,11 @@
                     </div>                
 
 
-                    <div class="item-details">{{item.data.data.features.formula}}</div>
-                    {{#if (eq data.data.features.ability 'none')}}
-                        <div class="item-details">Target {{item.data.data.features.value}}</div>
-                    {{else}}
-                        <div class="item-details">Target {{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}</div>
-                    {{/if}}
+                    <div style="flex-grow:2;" class="item-details">{{item.data.data.features.formula}} /
+                        {{#if (eq item.data.data.features.ability 'none')}}{{item.data.data.features.target}}
+                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}}
+                        {{/if}}
+                    </div>
                 </li>
             {{/each}}
         </div>

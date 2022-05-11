@@ -1210,7 +1210,7 @@ export class OSRICActor extends Actor {
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
-        // console.log("actor.js createEmbeddedDocuments source", source);
+        console.log("actor.js createEmbeddedDocuments source", source);
 
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {

@@ -27,9 +27,9 @@ export default function () {
 
     // //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
     // Hooks.on("preCreateActor", (document, createData, options, userId) => {
-    //   console.log("hooks.js preCreateActor createData", { document, createData, options, userId });
+    //   debug.log("hooks.js preCreateActor createData", { document, createData, options, userId });
     // if (createData.type === "character") {
-    //   console.log("hooks.js", "createActor", "createData:PC");
+    //   debug.log("hooks.js", "createActor", "createData:PC");
     //   mergeObject(createData,
     //     {
     //       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
@@ -43,7 +43,7 @@ export default function () {
     //   createData.token.actorLink = true;
     // } else if (createData.type === "npc") {
     //   // NPC settings
-    //   console.log("hooks.js", "createActor", "createData:NPC");
+    //   debug.log("hooks.js", "createActor", "createData:NPC");
     //   mergeObject(createData,
     //     {
     //       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
@@ -77,7 +77,7 @@ export default function () {
      * 
      */
     Hooks.on("preCreateItem", async (createData, options, userId) => {
-        // console.log("hooks.js preCreateItem", { createData, options, userId });
+        // debug.log("hooks.js preCreateItem", { createData, options, userId });
     });
 
     /**
@@ -173,7 +173,7 @@ export default function () {
      * 
      */
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
-        // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
+        // debug.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
 
         // we've disabled the compendium cache method
         // initLibrary.default();
@@ -190,11 +190,11 @@ export default function () {
      *  Hover over token hook
      */
     // Hooks.on("hoverToken", async function(tokenData,onControl) {
-    //   // console.log("Hooks:hoverToken",{tokenData, onControl});
+    //   // debug.log("Hooks:hoverToken",{tokenData, onControl});
     //   // token.actor.data.data.attributes.hp.value = 15;
     //   // token.actor.data.data.attributes.hp.max = 15;
 
-    //   console.log("hoverToken:token",{tokenData});
+    //   debug.log("hoverToken:token",{tokenData});
     // })
 
     // /**
@@ -210,11 +210,11 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatManager._preUpdateCombat(combat, updateData, options, userId);
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatManager._updateCombat(combat, updateData, options, userId);
     });
 
@@ -249,15 +249,15 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateActor", (actor, updatedData) => {
-        // console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
+        // debug.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
 
         // if (updatedData.data.spellInfo) {
-        //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+        //   debug.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
         //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
         //   updatedData.data.spellInfo = slotBundle;
         // }
 
-        // console.log("hooks.js", "Hook: preUpdateActor __END");
+        // debug.log("hooks.js", "Hook: preUpdateActor __END");
     });
 
     /**
@@ -274,13 +274,13 @@ export default function () {
      * When something dropped on canvas
      */
     Hooks.on("dropCanvasData", async function (canvas, object) {
-        console.log("Hooks:dropCanvasData", { canvas, object });
+        debug.log("Hooks:dropCanvasData", { canvas, object });
 
         switch (object.type) {
 
             case 'Item':
                 const item = game.items.get(object.id);
-                // console.log("Hooks:dropCanvasData", { item });
+                // debug.log("Hooks:dropCanvasData", { item });
                 if (item) {
                     switch (item.type) {
                         case 'encounter':
