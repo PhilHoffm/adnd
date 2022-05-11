@@ -53,6 +53,7 @@ export class OSRICItem extends Item {
 
       // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
       // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
+
     })
   }
 

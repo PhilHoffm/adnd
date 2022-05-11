@@ -85,6 +85,7 @@ export class OSRICActorSheet extends ActorSheet {
     // sourceName correction
 
     await actionManager.populateFormulaEvals(this.actor, this.actor.data.data.actions);
+    await this._prepareActionItems();
 
     debug.log("actor-sheet.js getData", this)
     return data;
@@ -388,6 +389,15 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
+  }
+
+  /**
+   * initialize the formula evaluations of actions on items held for QOL view
+   */
+  async _prepareActionItems() {
+    for (const item of this.actor.items) {
+      await actionManager.populateFormulaEvals(item, item.data.data.actions);
+    }
   }
 
   // TODO implement this...
@@ -1150,15 +1160,19 @@ export class OSRICActorSheet extends ActorSheet {
     const sourceClass = this.actor.items.get(itemId);
     // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
-    switch (actionToPerform) {
+    if (await utilitiesManager.confirmDialog(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
-      case "addlevel":
-        this._addLevel(sourceClass);
-        break;
+      switch (actionToPerform) {
 
-      case "removelevel":
-        this._removeLevel(sourceClass);
-        break;
+        case "addlevel":
+          this._addLevel(sourceClass);
+          break;
+
+        case "removelevel":
+          this._removeLevel(sourceClass);
+          break;
+
+      }
 
     }
   }
@@ -1565,7 +1579,7 @@ export class OSRICActorSheet extends ActorSheet {
         }
         const init = await utilitiesManager.getSituationalDialog(-10000, 10000, 0, 'Modifier', 'Initiative');
         if (isNaN(init.mod)) return null;
-        const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()}+${init.mod}` : ``;
+        const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()} +${init.mod} ` : ``;
         await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
         this.token.combatant.data.manualInitiative = true;
         if (this.rendered) this.render(true);
