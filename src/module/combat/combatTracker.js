@@ -7,7 +7,9 @@ export class OSRICCombatTracker extends CombatTracker {
             id: "combat",
             template: "systems/osric/templates/sidebar/combat-tracker.hbs",
             title: "COMBAT.SidebarTitle",
-            scrollY: [".directory-list"]
+            scrollY: [".directory-list"],
+            height: 500,
+            resizable: true,
         });
     }
     /**
