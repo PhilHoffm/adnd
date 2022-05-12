@@ -85,6 +85,10 @@ export default function () {
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         debug.log("hooks.js applyActiveEffect", { actor, effectData });
+        if (['character', 'npc'].includes(effectData.effect.parent.type)) {
+            debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
+            effectData.effect.parent.updateTokenLightVision();
+        }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         debug.log("hooks.js createActiveEffect", { effect, options, id });

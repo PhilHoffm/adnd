@@ -943,13 +943,11 @@ export class OSRICActor extends Actor {
    */
   getToken() {
     let token;
-    if (this.type === 'npc') {
+    if (this.type !== 'character') {
       token = this.token;
-    } else if (this.type === 'character') {
-      token = this.hasPlayerOwner ? this.getActiveTokens(true, true)[0] : this.token;
-      if (!token) {
-        token = this.sheet.token;
-      }
+    } else {
+      token = this.getActiveTokens(true, true)[0];
+      if (!token) token = this.sheet?.token;
     }
     return token;
   }
@@ -1428,19 +1426,21 @@ export class OSRICActor extends Actor {
 
             } else if (change.key === "LIGHT" && change.value.length) {
               try {
-                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?)?/i);
+                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
                 debug.log("actor.js updateTokenLightVision", { match, remain })
                 if (remain.length) {
                   const color = remain[0]
                   const dim = parseInt(remain[2])
                   const bright = parseInt(remain[3]) || dim;
                   const angle = parseInt(remain[4]) || 360;
-                  debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle })
+                  const animationType = remain[5] || undefined;
+                  debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle, animationType })
                   token.update({
                     'light.dim': dim,
                     'light.bright': bright,
                     'light.angle': angle,
                     'light.color': color,
+                    'light.animation.type': animationType,
                   });
                   lightFound = true;
                 }
@@ -1469,9 +1469,20 @@ export class OSRICActor extends Actor {
             'vision': true,
           });
         } else {
-          token.update({
-            'vision': false,
-          });
+          if (this.type === 'character') {
+            // pcs have vision, just no range w/o light by default
+            token.update({
+              'dimSight': 0,
+              'brightSight': 0,
+              'vision': true,
+            });
+          } else {
+            // npcs with no vision settings can see forever, useful for GM
+            token.update({
+              'vision': false,
+            });
+
+          }
         }
       }
       if (!lightFound) {
@@ -1479,12 +1490,14 @@ export class OSRICActor extends Actor {
           'light.dim': 0,
           'light.bright': 0,
           'light.color': null,
+          'light.animation.type': null,
         });
       }
     } else {
       debug.log("actor.js updateTokenLightVision no token?", this)
     }
 
+    debug.log("actor.js updateTokenLightVision", { lightFound, sightFound });
 
   }
 

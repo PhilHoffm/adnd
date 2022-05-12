@@ -320,21 +320,34 @@ export async function manageEffectExpirations(worldTime) {
                             // expired?
                             // debug.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
                             if ((worldTime - startTime) >= duration) {
-                                //TODO if disable expired effects 
-                                // disableEffects.push(effect.id);
-                                debug.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
-                                expiredEffects.push(effect.id);
+                                // if this is a from a item that the pc owns then we dont delete the effect
+                                if (effect.data.origin.startsWith(`Actor.${actor.id}.Item.`)) {
+                                    debug.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
+                                    disableEffects.push(effect.id);
+                                } else {
+                                    debug.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
+                                    expiredEffects.push(effect.id);
+                                }
                             }
                         }
                     }
                 }
             }
 
+            if (disableEffects.length) {
+                for (const effectId of disableEffects) {
+                    const effect = await actor.getEmbeddedDocument("ActiveEffect", effectId);
+                    debug.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect.data._source.duration.seconds);
+                    //TODO trying to reset duration to source value but it doesnt stick
+                    effect.update({
+                        'duration.seconds': effect.data._source.duration.seconds,
+                        'disabled': true
+                    });
+                }
+                // if (!expiredEffects.length) actor.updateTokenLightVision();
+            }
             if (expiredEffects.length) {
                 actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
-            }
-            if (disableEffects.length) {
-                //TODO add option to disable only expired effect?
             }
         }
     }
@@ -355,4 +368,6 @@ export async function manageEffectExpirations(worldTime) {
         const actor = game.actors.get(member.id);
         _expireEffects(actor);
     }
+
+    debug.log("effects.js manageEffectExpirations _expireEffects DONE");
 }
