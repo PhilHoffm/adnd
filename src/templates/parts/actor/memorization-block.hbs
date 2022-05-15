@@ -5,65 +5,74 @@
         {{#each data.memorizations as |slotData spellType|}}
         <fieldset class="border-top">
             <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>
-            <div class="actor-titles flexrow">
-                <div style="flex-grow: 2;" class="actor-name">Name</div>
-                <div>Level</div>
-                <div>Status</div>
-                <div></div>
-            </div>    
-            {{#each slotData.spellslots.value as |slotCount level| }}
-                {{#if slotCount}}
-                <div class="item item-list">
-                    {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
-                        <li class="spell-memorization-slots memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
-                            data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
-                            data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
-                            {{#if memslot.id}}
-                                <div class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
-                                    <div class="item-image" tabindex="0" role="button" aria-label="{{memslot.name}}" style="background-image: url('{{memslot.img}}')"></div>
-                                    <div class="item-name text-trunc" >{{memslot.name}}</div>
-                                </div>
-                                
-                                
-                                <div class="spell-memorization-slot-level">{{memslot.level}}</div>
-                                <div class="spell-memorization-slot">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                                <div class="memorization-controls">
-                                    {{#if memslot.owned}}
-                                        <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                                    {{/if}}
-                                    <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                                    <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
-                                </div>
-                            {{else}}
-                                <div class="memorization-slot-empty">
-                                    {{!-- DROP SPELL OR SELECT --}}
-                                    <select class="memspell-select">
-                                        {{#select newSpellID}}
-                                            <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
-                                            {{#ifeq ../../../actor.type 'npc'}}
-                                                {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
-                                                    <option value="{{id}}">{{name}}</option>
-                                                {{/each}}
-                                            {{else}}
-                                                {{#ifeq spellType 'arcane'}}
-                                                    {{#each (lookup slotData.spellsByLevel level) as |name id|}}
-                                                        <option value="{{id}}">{{name}}</option>
-                                                    {{/each}}
-                                                {{else}}
+            <div class="item-list">
+                <div class="memorization-slot actor-titles flexrow">
+                    <div style="flex-grow:2;" class="flexrow">
+                        <div style="flex: 0 0 24px;margin-right: 5px;"></div>
+                        <div class="actor-name">Name</div>
+                    </div>
+                    <div class="short-spell-field text-trunc">Level</div>
+                    <div class="short-spell-field text-trunc">Status</div>
+                    <div class="short-spell-field text-trunc" title="Components">Comp</div>
+                    <div>Range</div>
+                    <div>AOE</div>
+                    <div class="memorization-controls"></div>
+                </div>    
+                {{#each slotData.spellslots.value as |slotCount level| }}
+                    {{#if slotCount}}
+                        {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
+                            <li class="memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
+                                data-control-type="memorization" data-id="{{memslot.id}}" data-level="{{level}}"
+                                data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
+                                {{#if memslot.id}}
+                                    <div title="{{memslot.name}}" class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
+                                        <div class="item-image" aria-label="{{memslot.name}}" style="background-image: url('{{memslot.img}}')"></div>
+                                        <div class="item-name text-trunc" >{{memslot.name}}</div>
+                                    </div>
+                                    
+                                    
+                                    <div class="short-spell-field text-trunc">{{memslot.level}}</div>
+                                    <div class="short-spell-field text-trunc">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
+                                    <div class="short-spell-field text-trunc">{{#if memslot.spellItem.data.data.components.verbal}}V{{/if}}{{#if memslot.spellItem.data.data.components.somatic}}S{{/if}}{{#if memslot.spellItem.data.data.components.material}}M{{/if}}</div>
+                                    <div class="text-trunc" title="{{memslot.spellItem.data.data.range}}">{{memslot.spellItem.data.data.range}}</div>
+                                    <div class="text-trunc" title="{{memslot.spellItem.data.data.areaOfEffect}}">{{memslot.spellItem.data.data.areaOfEffect}}</div>
+                                    <div class="memorization-controls">
+                                        {{#if memslot.owned}}
+                                            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+                                        {{/if}}
+                                        <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
+                                        <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                    </div>
+                                {{else}}
+                                    <div class="memorization-slot-empty">
+                                        {{!-- DROP SPELL OR SELECT --}}
+                                        <select class="memspell-select">
+                                            {{#select newSpellID}}
+                                                <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
+                                                {{#ifeq ../../../actor.type 'npc'}}
                                                     {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
                                                         <option value="{{id}}">{{name}}</option>
                                                     {{/each}}
+                                                {{else}}
+                                                    {{#ifeq spellType 'arcane'}}
+                                                        {{#each (lookup slotData.spellsByLevel level) as |name id|}}
+                                                            <option value="{{id}}">{{name}}</option>
+                                                        {{/each}}
+                                                    {{else}}
+                                                        {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
+                                                            <option value="{{id}}">{{name}}</option>
+                                                        {{/each}}
+                                                    {{/ifeq}}
                                                 {{/ifeq}}
-                                            {{/ifeq}}
-                                        {{/select}}
-                                    </select>
-                                </div>                            
-                            {{/if}}
-                        </li>             
-                    {{/each}}
-                </div>
-                {{/if}}
-            {{/each}}
+                                            {{/select}}
+                                        </select>
+                                    </div>                            
+                                {{/if}}
+                            </li>             
+                        {{/each}}
+                    {{/if}}
+                {{/each}}
+            </div>
         </fieldset>    
         {{/each}}
     </div>    

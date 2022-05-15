@@ -10,6 +10,12 @@
     margin-bottom: 0px;
     margin-right: 2px;
     margin-left: 2px;
+
+    .short-spell-field {
+      flex-basis: 40px;
+      flex-grow: 0;
+      text-align: center;
+    }
   }
   
   .memorization-used {

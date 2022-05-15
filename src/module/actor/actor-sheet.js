@@ -74,6 +74,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       this._prepareMatrix(data);
 
+      this._prepareMemorization(data)
+
     }
 
     // hack suggested by Mana to force sourceName initialization
@@ -397,6 +399,30 @@ export class OSRICActorSheet extends ActorSheet {
   async _prepareActionItems() {
     for (const item of this.actor.items) {
       await actionManager.populateFormulaEvals(item, item.data.data.actions);
+    }
+  }
+
+
+  /**
+   * 
+   * data for memslots we only need if we have a sheet populated
+   * 
+   * @param {*} data 
+   */
+  _prepareMemorization(data) {
+    for (const spellType of ['arcane', 'divine']) {
+      if (data.data.memorizations[spellType]) {
+        for (let level = 0; level < data.data.memorizations[spellType].memslots.length; level++) {
+          for (let slot = 0; slot < Object.values(data.data.memorizations[spellType].memslots[level]).length; slot++) {
+            const spellId = data.data.memorizations[spellType].memslots[level][slot].id;
+            if (spellId) {
+              let spellItem = this.actor.getEmbeddedDocument("Item", spellId)
+              if (!spellItem) spellItem = game.items.get(spellId);
+              if (spellItem) data.data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+            }
+          }
+        }
+      }
     }
   }
 
