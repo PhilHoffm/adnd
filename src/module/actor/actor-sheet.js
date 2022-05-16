@@ -788,31 +788,25 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     if (actionToPerform) {
-      let memSlots = foundry.utils.deepClone(this.actor.data.data.spellInfo.memorization);
-      switch (actionToPerform) {
-        // case "create":
-        //   memSlots[type][level].push({ name: 'empty slot', level: level, img: null, cast: false, id: null });
-        //   break;
+      if (await utilitiesManager.confirmDialog(`Are you sure you want to ${actionToPerform} this spell?`)) {
+        let memSlots = foundry.utils.deepClone(this.actor.data.data.spellInfo.memorization);
+        switch (actionToPerform) {
+          case "remove":
+            memSlots[type][level][index] = {
+              name: null,
+              img: null,
+              id: null,
+              cast: false,
+              level: level
+            };
+            break;
 
-        // case "clear":
-        //   memSlots[type][level][index] = { name: 'empty slot', level: level, img: null, cast: false, id: null };
-        //   break;
-
-        case "remove":
-          memSlots[type][level][index] = {
-            name: null,
-            img: null,
-            id: null,
-            cast: false,
-            level: level
-          };
-          break;
-
-        case "toggle":
-          memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
-          break;
+          case "toggle":
+            memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+            break;
+        }
+        await this.actor.update({ "data.spellInfo.memorization": memSlots })
       }
-      await this.actor.update({ "data.spellInfo.memorization": memSlots })
     }
   }
 

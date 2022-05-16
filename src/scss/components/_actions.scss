@@ -1,3 +1,5 @@
+$action-background-color: rgb(233, 229, 208);
+
 .rollable.actionCard-roll {
     background-color: rgb(194, 192, 192);
     // flex: 4;
@@ -120,6 +122,7 @@
     text-align: center;
     align-items: center;
     height: 24px;
+    background-color: $action-background-color;
   }
 
   .action-groupname {

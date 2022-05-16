@@ -1,39 +1,48 @@
 .memorization-slot {
-    font-size: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(253, 253, 253, 0.692);
-    border: 1px groove;
-    border-radius: 2px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    margin-right: 2px;
-    margin-left: 2px;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(253, 253, 253, 0.692);
+  border: 1px groove;
+  border-radius: 2px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  margin-right: 2px;
+  margin-left: 2px;
 
-    .short-spell-field {
-      flex-basis: 40px;
-      flex-grow: 0;
-      text-align: center;
-    }
+  // .long-spell-field, .short-spell-field {
+  //   border-right: 1px groove black;
+  // }
+  .short-spell-field {
+    flex-basis: 40px;
+    flex-grow: 0;
+    text-align: center;
   }
-  
-  .memorization-used {
-    opacity: 0.5;
+  .long-spell-field {
+    flex-grow: 2;
+    text-align: center;
+    margin-right: 3px;
   }
+}
 
-  .memorization-titles {
-    align-content: center;
-    margin: 0px;
-    padding: 0px;
-    font-weight: bold;
-    background-color: rgba(0, 0, 0, 0.1);
-  }
+.memorization-used {
+  opacity: 0.5;
+}
 
-  .memorization-controls {
-    flex: 0 0 86px;
-    text-align: right;
-  }
+.memorization-titles {
+  align-content: center;
+  margin: 0px;
+  padding: 0px;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.memorization-controls {
+  flex: 0 0 60px;
+  text-align: right;
+  margin-right: 5px;
+}
 
   .biography {
     border: 1px groove;

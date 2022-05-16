@@ -11,11 +11,11 @@
                         <div style="flex: 0 0 24px;margin-right: 5px;"></div>
                         <div class="actor-name">Name</div>
                     </div>
-                    <div class="short-spell-field text-trunc">Level</div>
-                    <div class="short-spell-field text-trunc">Status</div>
-                    <div class="short-spell-field text-trunc" title="Components">Comp</div>
-                    <div>Range</div>
-                    <div>AOE</div>
+                    <div class="short-spell-field text-trunc">{{localize "OSRIC.level"}}</div>
+                    <div class="short-spell-field text-trunc">{{localize "OSRIC.status"}}</div>
+                    <div class="short-spell-field text-trunc" title="Components">{{localize "OSRIC.components"}}</div>
+                    <div class="long-spell-field">{{localize "OSRIC.range"}}</div>
+                    <div class="">{{localize "OSRIC.aoe"}}</div>
                     <div class="memorization-controls"></div>
                 </div>    
                 {{#each slotData.spellslots.value as |slotCount level| }}
@@ -34,7 +34,7 @@
                                     <div class="short-spell-field text-trunc">{{memslot.level}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.spellItem.data.data.components.verbal}}V{{/if}}{{#if memslot.spellItem.data.data.components.somatic}}S{{/if}}{{#if memslot.spellItem.data.data.components.material}}M{{/if}}</div>
-                                    <div class="text-trunc" title="{{memslot.spellItem.data.data.range}}">{{memslot.spellItem.data.data.range}}</div>
+                                    <div class="long-spell-field text-trunc" title="{{memslot.spellItem.data.data.range}}">{{memslot.spellItem.data.data.range}}</div>
                                     <div class="text-trunc" title="{{memslot.spellItem.data.data.areaOfEffect}}">{{memslot.spellItem.data.data.areaOfEffect}}</div>
                                     <div class="memorization-controls">
                                         {{#if memslot.owned}}
