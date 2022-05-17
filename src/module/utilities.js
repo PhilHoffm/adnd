@@ -285,7 +285,11 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
  */
 export async function useWeaponAmmo(actor, weapon) {
     // console.log("utilities.js useWeaponAmmo", { actor, weapon })
-    const itemId = weapon.data.data.resource.itemId;
+    let itemId = weapon.data.data.resource.itemId;
+    if (!itemId) {
+        itemId = await dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
+        weapon.update({ 'data.resource.itemId': itemId });
+    }
     if (itemId) {
         let item = actor.items.get(itemId);
         if (item) {
@@ -315,7 +319,7 @@ export async function useActionCharge(actor, itemSource, action) {
     const cost = action.resource.count.cost;
     const max = action.resource.count.max;
     let used = action.resource.count.value;
-    const itemId = action.resource.itemId;
+    let itemId = action.resource.itemId;
 
     debug.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
 
@@ -335,7 +339,17 @@ export async function useActionCharge(actor, itemSource, action) {
             break;
 
         case 'item':
-            let item = actor.items.get(itemId);
+            if (!itemId) {
+                itemId = await dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                actionBundle[action.index].resource.itemId = itemId;
+                if (itemSource) {
+                    await itemSource.update({ "data.actions": actionBundle })
+                } else {
+                    await actor.update({ "data.actions": actionBundle });
+                }
+            }
+            // let item = actor.items.get(itemId);
+            let item = await actor.getEmbeddedDocument("Item", itemId);
             // console.log("utilities.js useActionCharge item", item)
             if (item) {
                 let itemCount = item.data.data.quantity;
@@ -839,6 +853,50 @@ export async function getSituationalDialog(min = 0, max = 1, defmod = 0, questio
                 }
             },
             close: () => resolve({ mod: undefined, rollMode: undefined })
+        }, options).render(true);
+    });
+}
+
+/**
+ * 
+ * Select a item in actor's inventory and return itemId of selected
+ * 
+ * @param {*} actor 
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function dialogGetInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-inventory-item.hbs", {
+        actor,
+        title,
+        question,
+        CONFIG,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        const itemId = form.inventorySelect.value || undefined;
+        return itemId;
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'Select',
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                // cancel: {
+                //     label: 'None',
+                //     callback: html => resolve(_onDialogSubmit(html))
+                // }
+            },
+            close: () => resolve(undefined)
         }, options).render(true);
     });
 }

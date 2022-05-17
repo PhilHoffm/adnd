@@ -63,6 +63,7 @@ export class ActionSheet extends FormApplication {
         const actionData = {
             data: data,
             owner: item.isOwner,
+            actor: item.actor,
             editable: this.isEditable,
             isEditable: this.isEditable,
             item: this.object,
