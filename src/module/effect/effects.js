@@ -314,6 +314,9 @@ export async function manageEffectExpirations(worldTime) {
                     if (effect.data.duration?.seconds) {
                         if (!effect.data.duration?.startTime) {
                             // set a startTime to game.time.worldTime?
+                            effect.update({
+                                'duration.startTime': worldTime
+                            })
                         } else {
                             const startTime = effect.data.duration.startTime;
                             const duration = effect.data.duration.seconds;
@@ -338,9 +341,8 @@ export async function manageEffectExpirations(worldTime) {
                 for (const effectId of disableEffects) {
                     const effect = await actor.getEmbeddedDocument("ActiveEffect", effectId);
                     debug.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect.data._source.duration.seconds);
-                    //TODO trying to reset duration to source value but it doesnt stick
                     effect.update({
-                        'duration.seconds': effect.data._source.duration.seconds,
+                        'duration.startTime': 0,
                         'disabled': true
                     });
                 }

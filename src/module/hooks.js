@@ -87,6 +87,12 @@ export default function () {
         debug.log("hooks.js applyActiveEffect", { actor, effectData });
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
             debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
+            // if the duration.seconds has a value and startTIme is 0, set it.
+            if (!effectData.effect.data.disabled &&
+                effectData.effect.data.duration.seconds &&
+                !effectData.effect.data.duration.startTime) {
+                effectData.effect.update({ 'duration.startTime': game.time.worldTime });
+            }
             effectData.effect.parent.updateTokenLightVision();
         }
     });
