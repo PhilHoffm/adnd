@@ -287,7 +287,17 @@ export class OSRICItem extends Item {
         diceManager.rollSkillCheck(dd);
         break;
 
+      case "use-roll":
+        const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action);
+        if (itemUsed) {
+          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`)
+        } else {
+          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`)
+        }
+        break;
+
       default:
+        debug.log("item.js chatAction unknown performAction", { performAction })
         break;
     }
   }

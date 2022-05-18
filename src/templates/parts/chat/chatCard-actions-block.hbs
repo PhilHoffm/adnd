@@ -17,6 +17,15 @@
             <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="60" height="60" />
         </div> --}}
 
+        {{#if (eq action.type 'use')}}
+            <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
+                <div class="flexrow">
+                    <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
+                    <div class="center-text">{{localize "OSRIC.chat.use"}}</div>
+                </div>
+            </button>
+        {{/if}}
+
         {{#if (eq action.type 'cast')}}
             <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                 <div class="flexrow">

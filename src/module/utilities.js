@@ -335,6 +335,7 @@ export async function useActionCharge(actor, itemSource, action) {
                 return true;
             } else {
                 // no charges left
+                return false;
             }
             break;
 

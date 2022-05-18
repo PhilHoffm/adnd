@@ -134,6 +134,7 @@
             "damage":"Damage",
             "heal":"Heal",
             "effect": "Effect",
+            "use": "Use",
             "save": "Save",
             "check": "Ability Check",
             "fumble":"Fumble",
