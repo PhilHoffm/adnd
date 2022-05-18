@@ -1454,12 +1454,15 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureAcademics(source, level) {
     const actor = this.actor;
+    debug.log("actor-sheet.js _reconfigureAcademics", { source, level, actor })
     // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
     for (const subItem of source.data.data.itemList) {
+      // debug.log("actor-sheet.js _reconfigureAcademics", { subItem })
       let abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
+      // debug.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
       // we have ability and yet we're to low for it now
       if (abilityItem && subItem.level > level) {
         removeAbilityIds.push(subItem.id);
@@ -1470,6 +1473,10 @@ export class OSRICActorSheet extends ActorSheet {
         // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
         // get the source of the item
         let newAbility = await fromUuid(subItem.uuid);
+        // class items do not have their sub-items added until proper level.
+        if (!newAbility && source.type === 'class') newAbility = game.items.get(subItem.id);
+
+        // debug.log("actor-sheet.js _reconfigureAcademics", { newAbility })
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
           addAbilities.push(newAbilityData);
@@ -1477,7 +1484,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
+    debug.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
     // remove any abilities we dont have

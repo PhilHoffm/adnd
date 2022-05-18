@@ -1222,10 +1222,11 @@ export class OSRICActor extends Actor {
               // const newSubItem = await utilitiesManager.getItem(subItem.id);
               let newSubItem = game.items.get(subItem.id);
               if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
+              debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                debug.log("actor.js createEmbeddedDocuments newItemData", { newItemData });
                 if (newItemData) {
-                  // debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem, newItemData });
                   createSubItems.push(newItemData);
                   // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
                 }
