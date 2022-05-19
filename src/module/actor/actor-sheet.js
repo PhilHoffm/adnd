@@ -4,7 +4,7 @@ import * as diceManager from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "./dialog.js";
+import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 /**
@@ -1458,6 +1458,7 @@ export class OSRICActorSheet extends ActorSheet {
     debug.log("actor-sheet.js _reconfigureAcademics", { source, level, actor })
     // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
+    const addAbilitiesIds = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
     for (const subItem of source.data.data.itemList) {
@@ -1481,15 +1482,22 @@ export class OSRICActorSheet extends ActorSheet {
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
           addAbilities.push(newAbilityData);
+          addAbilitiesIds.push(newAbility.id);
         }
       }
     }
 
-    debug.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
+    // debug.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
-    if (addAbilities.length) this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true })
+    if (addAbilities.length) {
+      this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
+      await dialogManager.dialogShowItems(addAbilitiesIds, `Added the following`, `Items Added`)
+    }
     // remove any abilities we dont have
-    if (removeAbilityIds.length) this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
+    if (removeAbilityIds.length) {
+      this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
+      await dialogManager.dialogShowItems(removeAbilityIds, `Removed the following`, `Items Added`)
+    }
   }
 
   /**

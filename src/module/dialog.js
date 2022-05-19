@@ -168,3 +168,55 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
         }, options).render(true);
     });
 }
+
+/**
+ * 
+ * SHOW a list of items in a dialog
+ * 
+ * @param {*} itemList Array of item Ids 
+ * @param {*} text 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function dialogShowItems(itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
+
+    let items = [];
+    for (const itemIds of itemList) {
+        const item = game.items.get(itemIds);
+        if (item) items.push(item);
+    }
+    // debug.log("dialog.js dialogShowItems", { text, itemList, items })
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-show-items.hbs", {
+        text,
+        items,
+        CONFIG,
+    });
+
+    // const content = `
+    // <h3>${text}</h3>
+    // <div class="flexcol">
+    //     {{#each ${itemList} as |item index| }}
+    //         <div class="flexrow">
+    //             <div style="flex: 0 0 24px;height:14px;margin-right: 5px; background-image: url('{{item.img}}')" aria-label="{{item.name}}"></div>
+    //             <div >{{item.type}}</div>
+    //             <div style="flex-grow:2;" >{{item.name}}</div>
+    //         </div>
+    //     {{/each}}
+    // </div>
+    // `;
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'OK',
+                    callback: html => resolve(undefined)
+                },
+            },
+            close: () => resolve(undefined)
+        }, options).render(true);
+    });
+}

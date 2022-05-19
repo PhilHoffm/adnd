@@ -1,7 +1,7 @@
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
 import * as combatManager from "../combat/combat.js";
-import * as dialogManager from "./dialog.js";
+import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 
 // export { default as DamageRoll } from "./damage.js";

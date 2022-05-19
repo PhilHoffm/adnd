@@ -3,7 +3,7 @@ import { OSRICActorSheet } from "./actor-sheet.js";
 import * as diceManager from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "./dialog.js";
+import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 export class OSRICNPCSheet extends OSRICActorSheet {
 
