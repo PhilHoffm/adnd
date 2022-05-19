@@ -179,11 +179,11 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
  * @param {*} options 
  * @returns 
  */
-export async function dialogShowItems(itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
+export async function dialogShowItems(actor = null, itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
 
     let items = [];
     for (const itemIds of itemList) {
-        const item = game.items.get(itemIds);
+        const item = actor ? actor.items.get(itemIds) : game.items.get(itemIds);
         if (item) items.push(item);
     }
     // debug.log("dialog.js dialogShowItems", { text, itemList, items })

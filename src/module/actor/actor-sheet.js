@@ -1491,12 +1491,12 @@ export class OSRICActorSheet extends ActorSheet {
     // add any abilities missing
     if (addAbilities.length) {
       this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
-      await dialogManager.dialogShowItems(addAbilitiesIds, `Added the following`, `Items Added`)
+      await dialogManager.dialogShowItems(null, addAbilitiesIds, `Added the following`, `Items Added`)
     }
     // remove any abilities we dont have
     if (removeAbilityIds.length) {
       this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
-      await dialogManager.dialogShowItems(removeAbilityIds, `Removed the following`, `Items Added`)
+      await dialogManager.dialogShowItems(null, removeAbilityIds, `Removed the following`, `Items Added`)
     }
   }
 

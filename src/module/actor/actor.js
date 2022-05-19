@@ -1,6 +1,7 @@
 import { OSRIC } from '../config.js';
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 /**
@@ -1189,7 +1190,10 @@ export class OSRICActor extends Actor {
             const deleteItem = this.getEmbeddedDocument("Item", entry.id);
             if (deleteItem) itemIdList.push(entry.id);
           }
-          this.deleteEmbeddedDocuments("Item", itemIdList);
+          if (itemIdList.length) {
+            await dialogManager.dialogShowItems(this, itemIdList, `Removing Items`, `Items Removed`);
+            this.deleteEmbeddedDocuments("Item", itemIdList);
+          }
         }
       }
     }
@@ -1214,6 +1218,7 @@ export class OSRICActor extends Actor {
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
           const createSubItems = [];
+          const addedSubItemIds = [];
           for (const subItem of source.data.itemList) {
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
@@ -1222,12 +1227,13 @@ export class OSRICActor extends Actor {
               // const newSubItem = await utilitiesManager.getItem(subItem.id);
               let newSubItem = game.items.get(subItem.id);
               if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
-              debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem });
+              // debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                debug.log("actor.js createEmbeddedDocuments newItemData", { newItemData });
+                // debug.log("actor.js createEmbeddedDocuments newItemData", { newItemData });
                 if (newItemData) {
                   createSubItems.push(newItemData);
+                  // addedSubItemIds.push(newSubItem.id);
                   // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
                 }
               }
@@ -1238,12 +1244,14 @@ export class OSRICActor extends Actor {
             const newList = await this.createEmbeddedDocuments("Item", createSubItems);
             // rebuild itemList
             if (newList.length) {
-              debug.log("actor.js createEmbeddedDocuments itemList before", duplicate(source.data.itemList));
+              // debug.log("actor.js createEmbeddedDocuments itemList before", duplicate(source.data.itemList));
               source.data.itemList = [];
               for (const itm of newList) {
+                addedSubItemIds.push(itm.id);
                 source.data.itemList.push({ id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type })
               }
-              debug.log("actor.js createEmbeddedDocuments itemList after", duplicate(source.data.itemList));
+              // debug.log("actor.js createEmbeddedDocuments itemList after", duplicate(source.data.itemList));
+              await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
             }
             // debug.log("actor.js createEmbeddedDocuments newList", { newList });
           }
