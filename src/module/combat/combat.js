@@ -1,4 +1,5 @@
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "./dialog.js";
 import * as debug from "../debug.js";
 
 let lastTurn;
@@ -807,7 +808,7 @@ export async function getDamageFormulas(targetToken, dd) {
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
-        dd.options.situational = await utilitiesManager.getSituationalDialog(-10000, 100000, 0, `Modifier`, `Attack`)
+        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
         if (isNaN(dd.situational.mod)) return null;
 
         const formulaTail =

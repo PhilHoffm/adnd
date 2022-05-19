@@ -7,6 +7,7 @@
 import * as debug from "../debug.js";
 import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "./dialog.js";
 /**
  * 
  * Party Tracker 
@@ -313,7 +314,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onPurgeLogs(event) {
         event.preventDefault();
-        if (await utilitiesManager.confirmDialog(`Purge all party logs?`)) {
+        if (await dialogManager.dialogConfirm(`Purge all party logs?`)) {
             this.setLogs([]);
             this._reRender(true);
         }
@@ -326,7 +327,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onApplyAwards(event) {
         event.preventDefault();
-        if (await utilitiesManager.confirmDialog(`Grant all experience awards to party members?`)) {
+        if (await dialogManager.dialogConfirm(`Grant all experience awards to party members?`)) {
             const memberCount = this.getMembers().length;
             const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
             const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
@@ -563,7 +564,7 @@ export class PartySidebar extends SidebarTab {
      */
     async partyLongRest(event) {
         event.preventDefault();
-        if (await utilitiesManager.confirmDialog('Longrest for all party members?')) {
+        if (await dialogManager.dialogConfirm('Longrest for all party members?')) {
             for (const member of this.getMembers()) {
                 const actor = game.actors.get(member.id);
                 if (actor) await this.longRest(actor);
@@ -661,7 +662,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onTimeAdvance(type, amount, skipDialog = false) {
         amount = Math.round(amount);
-        const finalAmount = skipDialog ? amount : await utilitiesManager.quantityDialog(-100000, 100000, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
+        const finalAmount = skipDialog ? amount : await dialogManager.dialogQuantity(-100000, 100000, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
         if (finalAmount) {
             let advance = finalAmount;
             switch (type) {

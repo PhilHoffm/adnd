@@ -2,6 +2,7 @@
 import * as effectManager from "./effect/effects.js";
 import * as actionManager from "./apps/action.js";
 import * as initLibrary from "./library.js"
+import * as dialogManager from "./dialog.js";
 import * as debug from "./debug.js";
 
 /**
@@ -287,7 +288,7 @@ export async function useWeaponAmmo(actor, weapon) {
     // console.log("utilities.js useWeaponAmmo", { actor, weapon })
     let itemId = weapon.data.data.resource.itemId;
     if (!itemId) {
-        itemId = await dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
+        itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
         weapon.update({ 'data.resource.itemId': itemId });
     }
     if (itemId) {
@@ -341,7 +342,7 @@ export async function useActionCharge(actor, itemSource, action) {
 
         case 'item':
             if (!itemId) {
-                itemId = await dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {
                     await itemSource.update({ "data.actions": actionBundle })
@@ -717,75 +718,6 @@ export async function setSaveCache(sourceActor, targetToken) {
 
 /**
  * 
- * prompt dialog for a quantity of something
- * 
- * @param {*} mincount 
- * @param {*} maxcount 
- * @param {*} question 
- * @param {*} title 
- * @param {*} options 
- * @returns 
- */
-export async function quantityDialog(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Take', cancelLabel = 'Leave', options = {}) {
-
-    debug.log("utilities.js quantityDialog", { mincount, maxcount });
-
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-quantity.hbs", {
-        question,
-        mincount,
-        maxcount,
-    });
-
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector("form");
-        let quantity = 0;
-        quantity = form.quantity.value
-        if (quantity < mincount) quantity = mincount;
-        if (quantity > maxcount) quantity = maxcount;
-
-        return parseInt(quantity);
-    }
-
-    return new Promise(resolve => {
-        new Dialog({
-            title,
-            content,
-            buttons: {
-                submit: {
-                    label: confirmLabel,
-                    callback: html => resolve(_onDialogSubmit(html))
-                },
-                cancel: {
-                    label: cancelLabel,
-                    callback: html => resolve(null)
-                }
-            },
-            close: () => resolve(null)
-        }, options).render(true);
-    });
-}
-
-/**
- * 
- * prompt a confirmation dialog
- * 
- * @param {*} question 
- * @param {*} title 
- * @param {*} options 
- * @returns 
- */
-export async function confirmDialog(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
-    // debug.log("utilities.js confirmDialog", { title, question });
-    return Dialog.confirm({
-        title: title,
-        content: question,
-        yes: () => { return true },
-        no: () => { return false },
-    });
-}
-
-/**
- * 
  * Send generic chat message with minimal requirements
  * 
  * @param {*} speaker  ChatMessage.getSpeaker({ actor: this.actor })
@@ -806,98 +738,3 @@ export function chatMessage(speaker, title = `Message`, message = `Forgot someth
     ChatMessage.create(chatData);
 }
 
-/**
- * 
- * Get a situational modifer value
- * 
- * @param {*} min 
- * @param {*} max 
- * @param {*} defmod Default modifier value
- * @param {*} question 
- * @param {*} title 
- * @param {*} options 
- * @returns Number
- */
-export async function getSituationalDialog(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', options = {}) {
-
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
-        question,
-        min,
-        max,
-        defmod,
-        CONFIG,
-    });
-
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector("form");
-        let modifier = 0;
-        modifier = parseInt(form.modifier.value);
-        if (isNaN(modifier)) modifier = 0;
-        if (modifier < min) modifier = min;
-        if (modifier > max) modifier = max;
-
-        return { mod: modifier, rollMode: form.rollMode.value };
-    }
-
-    return new Promise(resolve => {
-        new Dialog({
-            title,
-            content,
-            buttons: {
-                submit: {
-                    label: 'Apply',
-                    callback: html => resolve(_onDialogSubmit(html))
-                },
-                cancel: {
-                    label: 'None',
-                    callback: html => resolve(_onDialogSubmit(html))
-                }
-            },
-            close: () => resolve({ mod: undefined, rollMode: undefined })
-        }, options).render(true);
-    });
-}
-
-/**
- * 
- * Select a item in actor's inventory and return itemId of selected
- * 
- * @param {*} actor 
- * @param {*} question 
- * @param {*} title 
- * @param {*} options 
- * @returns 
- */
-export async function dialogGetInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
-
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-inventory-item.hbs", {
-        actor,
-        title,
-        question,
-        CONFIG,
-    });
-
-    const _onDialogSubmit = (html) => {
-        const form = html[0].querySelector("form");
-        const itemId = form.inventorySelect.value || undefined;
-        return itemId;
-    }
-
-    return new Promise(resolve => {
-        new Dialog({
-            title,
-            content,
-            buttons: {
-                submit: {
-                    label: 'Select',
-                    callback: html => resolve(_onDialogSubmit(html))
-                },
-                // cancel: {
-                //     label: 'None',
-                //     callback: html => resolve(_onDialogSubmit(html))
-                // }
-            },
-            close: () => resolve(undefined)
-        }, options).render(true);
-    });
-}

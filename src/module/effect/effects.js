@@ -1,4 +1,5 @@
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "./dialog.js";
 import * as debug from "../debug.js"
 
 /**
@@ -28,7 +29,7 @@ export async function onManageActiveEffect(event, owner) {
             return effect.sheet.render(true);
             break;
         case "delete":
-            if (await utilitiesManager.confirmDialog(`Delete <b>${effect.data.label}</b> effect?`, 'Delete Effect')) {
+            if (await dialogManager.dialogConfirm(`Delete <b>${effect.data.label}</b> effect?`, 'Delete Effect')) {
                 return effect.delete();
             }
             break;

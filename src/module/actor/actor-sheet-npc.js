@@ -3,6 +3,7 @@ import { OSRICActorSheet } from "./actor-sheet.js";
 import * as diceManager from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "./dialog.js";
 import * as debug from "../debug.js"
 export class OSRICNPCSheet extends OSRICActorSheet {
 
@@ -57,7 +58,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         if (this.actor.isOwner) {
             html.find(".saves-recalculate").click((event) => this._recalculateSaves(event));
             html.find(".actor-npc-longrest").click(async (event) => {
-                if (await utilitiesManager.confirmDialog('Perform long rest?', 'Rest')) {
+                if (await dialogManager.dialogConfirm('Perform long rest?', 'Rest')) {
                     this.actor.longRest();
                 }
             });
@@ -75,7 +76,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         const osricVariant = game.settings.get("osric", "osricVariant");
         const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
         const hdValue = this.getEffectiveLevel();
-        if (await utilitiesManager.confirmDialog(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
+        if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
             const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
             for (let [key, cSaveType] of Object.entries(saveBundle)) {
                 saveBundle[key].value = systemSaveTable[hdValue][OSRIC.saveArrayMap[key]];

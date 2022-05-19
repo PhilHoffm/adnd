@@ -4,6 +4,7 @@ import * as diceManager from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "./dialog.js";
 import * as debug from "../debug.js"
 
 /**
@@ -140,7 +141,7 @@ export class OSRICActorSheet extends ActorSheet {
       const cointLabel =
         game.i18n.localize(game.osric.config.currency[currencyType])
       const lootCount = currencyCount == 1 ? 1 :
-        await utilitiesManager.quantityDialog(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
+        await dialogManager.dialogQuantity(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
       if (lootCount) {
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
@@ -180,7 +181,7 @@ export class OSRICActorSheet extends ActorSheet {
     if (data.type === 'Item' && data.loot) {
       let count = data.data.data.quantity;
       // ask how many to take
-      const lootCount = count == 1 ? 1 : await utilitiesManager.quantityDialog(0, count,
+      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,
         `Loot how many (0-${count})?`, `Looting ${data.data.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
@@ -498,7 +499,7 @@ export class OSRICActorSheet extends ActorSheet {
     });
 
     html.find(".lootable .share-looted-coins").click(async (event) => {
-      if (await utilitiesManager.confirmDialog()) {
+      if (await dialogManager.dialogConfirm()) {
         utilitiesManager.runAsGM({
           operation: 'partyShareLootedCoins',
           user: game.user.id,
@@ -788,7 +789,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     if (actionToPerform) {
-      if (await utilitiesManager.confirmDialog(`Are you sure you want to ${actionToPerform} this spell?`)) {
+      if (await dialogManager.dialogConfirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
         let memSlots = foundry.utils.deepClone(this.actor.data.data.spellInfo.memorization);
         switch (actionToPerform) {
           case "remove":
@@ -1180,7 +1181,7 @@ export class OSRICActorSheet extends ActorSheet {
     const sourceClass = this.actor.items.get(itemId);
     // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
-    if (await utilitiesManager.confirmDialog(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
+    if (await dialogManager.dialogConfirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
       switch (actionToPerform) {
 
@@ -1600,11 +1601,11 @@ export class OSRICActorSheet extends ActorSheet {
       const combat = this.token.combatant.combat;
       if (combat) {
         if (this.token.combatant.data.manualInitiative) {
-          if (!await utilitiesManager.confirmDialog('Force re-roll initiative?', 'Confirm Re-Roll')) {
+          if (!await dialogManager.dialogConfirm('Force re-roll initiative?', 'Confirm Re-Roll')) {
             return;
           }
         }
-        const init = await utilitiesManager.getSituationalDialog(-10000, 10000, 0, 'Modifier', 'Initiative');
+        const init = await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative');
         if (isNaN(init.mod)) return null;
         const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()} +${init.mod} ` : ``;
         await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });

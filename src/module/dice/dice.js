@@ -1,6 +1,7 @@
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
 import * as combatManager from "../combat/combat.js";
+import * as dialogManager from "./dialog.js";
 import * as debug from "../debug.js";
 
 // export { default as DamageRoll } from "./damage.js";
@@ -454,7 +455,7 @@ async function osricAttackRoll(dd, targetToken) {
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
-    dd.options.situational = await utilitiesManager.getSituationalDialog(-10000, 100000, 0, `Modifier`, `Attack`)
+    dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
     if (isNaN(dd.situational.mod)) return null;
 
     const _roll = async () => {
@@ -714,7 +715,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
     // console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     // as for situational modifier
-    const situational = await utilitiesManager.getSituationalDialog(-10000, 10000, 0, `Modifier`, sLabel);
+    const situational = await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
     const mod = situational.mod;
     // if "undefined" they clicked close
     if (isNaN(mod)) return null;
