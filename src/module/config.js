@@ -113,7 +113,6 @@ OSRIC.detailsItemTypes = [
     "background",
 ]
 OSRIC.nonInventoryTypes = [
-    "spell",
     "class",
     "race",
     "background",

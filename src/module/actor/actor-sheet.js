@@ -90,9 +90,40 @@ export class OSRICActorSheet extends ActorSheet {
     await actionManager.populateFormulaEvals(this.actor, this.actor.data.data.actions);
     await this._prepareActionItems();
 
+    // await this._prepareContainers();
+
     debug.log("actor-sheet.js getData", this)
     return data;
   }
+
+
+  /**
+   * 
+   * Set contains and contanedIn values for owned items
+   * 
+   */
+  //  async _prepareContainers() {
+  //   let contains = [];
+  //   for (const item of this.actor.items) {
+  //     if (item.data.data.itemList.length) {
+  //       debug.log("actor-sheet.js _prepareContainers", { item }, this.actor)
+  //       for (const carried of item.data.data.itemList) {
+  //         const subItem = this.actor.items.get(carried.id);
+  //         debug.log("actor-sheet.js _prepareContainers", carried.id, { subItem })
+  //         if (subItem) {
+  //           contains.push(subItem);
+  //           // subItem.data.data.containedIn = item;
+  //           // await subItem.update({
+  //           //   'data.containedIn': [item]
+  //           // });
+  //         }
+
+  //       }
+  //     }
+
+  //     await item.update({ 'data.contains': contains });
+  //   }
+  // }
 
   /** @override so we can drop coins */
   async _onDrop(event) {

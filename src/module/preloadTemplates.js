@@ -11,6 +11,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/actor/abilityScore-block.hbs",
         "systems/osric/templates/parts/actor/save-block.hbs",
         "systems/osric/templates/parts/actor/inventorylist-block.hbs",
+        "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block.hbs",
         "systems/osric/templates/parts/actor/weaponlist-block-mini.hbs",
         "systems/osric/templates/parts/actor/currency-block.hbs",
@@ -40,6 +41,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/item/actions-block-list.hbs",
         "systems/osric/templates/parts/item-attributes-block.hbs",
         "systems/osric/templates/parts/item/subitem-ability-block.hbs",
+        "systems/osric/templates/parts/item/contents-block.hbs",
 
         // Actions
         "systems/osric/templates/parts/apps/action-properties-block.hbs",

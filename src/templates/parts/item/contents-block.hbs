@@ -1,0 +1,27 @@
+{{!-- {{log "contents-block.hbs item" item}}
+{{log "contents-block.hbs this" this}}
+{{log "contents-block.hbs data" data}} --}}
+<div class="item-list">
+    <div class="item-titles">
+        <div class="item-header">
+            <span>{{localize "OSRIC.contents" }}</span>
+        </div>
+    </div>
+    <div class="item flexrow item-header">
+        <div class="item-image"></div>
+        <div class="item-name">Name</div>
+    </div>
+    {{!-- {{#each data.itemList as |subitem index|}} --}}
+    {{#each item.contains as |subitem index|}}
+        <li class="item flexrow" data-type="level" data-id="{{subitem.id}}" data-index="{{index}}">
+            <div class="item-image"><img src="{{subitem.img}}" title="{{subitem.name}}" width="24" height="24" />
+            </div>
+            <div class="text-trunc">{{subitem.name}}</div>
+            <div class="item-controls">
+                <a class="item-control item-takeout" title="Remove from container"><i class="fas fa-sign-out-alt"></i></a>
+                <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+            </div>
+        </li>
+    {{/each}}
+</div>

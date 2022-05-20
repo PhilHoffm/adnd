@@ -80,6 +80,16 @@ $item-background-color: rgb(233, 229, 208);
       flex-shrink: 1;
     }
 
+    .item-image-contained {
+      flex: 0 0 24px;
+      height: 6px;
+      background-size: 6px;
+      border: none;
+      // margin-left: 12px;
+      margin-right: 5px;
+      flex-shrink: 1;
+    }
+
     .icon-row {
       .tooltip {
         position: relative;

@@ -80,6 +80,9 @@ export class OSRICActor extends Actor {
       this._prepareCharacterItems(data);
     }
 
+    // create inventoryItems list for easy display
+    // this._prepareInventoryItems(data);
+
     // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
     // @rank.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(data);
@@ -106,6 +109,31 @@ export class OSRICActor extends Actor {
     }
 
     // debug.log("actor.js prepareDerivedData", this);
+  }
+
+  _prepareInventoryItems(data) {
+    console.log("actor.js inventoryItems", this)
+    const sortedItems = foundry.utils.deepClone(Array.from(this.items));
+    console.log("actor.js inventoryItems", { sortedItems })
+    sortedItems.sort(utilitiesManager.sortByRecordName);
+    const inventory = [];
+
+    for (const item of sortedItems) {
+      item.inContainer
+      console.log("actor.js inventoryItems", item.name, item.inContainer, item)
+      if (!game.osric.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
+        inventory.push(item);
+        if (item.contains) {
+          for (const subItem of item.contains) {
+            if (!game.osric.config.nonInventoryTypes.includes(item.type))
+              inventory.push(subItem);
+          }
+        }
+
+      }
+    }
+    console.log("actor.js inventoryItems", { inventory })
+    data.inventoryItems = inventory;
   }
 
   /**
@@ -1287,6 +1315,31 @@ export class OSRICActor extends Actor {
       });
     }
     return hasSlots;
+  }
+
+  get inventoryItems() {
+    console.log("actor.js inventoryItems", this)
+    const sortedItems = foundry.utils.deepClone(Array.from(this.items));
+    console.log("actor.js inventoryItems", { sortedItems })
+    sortedItems.sort(utilitiesManager.sortByRecordName);
+    const inventory = [];
+
+    for (const item of sortedItems) {
+      item.inContainer
+      console.log("actor.js inventoryItems", item.name, item.inContainer)
+      if (!game.osric.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
+        inventory.push(item);
+        if (item.contains) {
+          for (const subItem of item.contains) {
+            if (!game.osric.config.nonInventoryTypes.includes(item.type))
+              inventory.push(subItem);
+          }
+        }
+
+      }
+    }
+    console.log("actor.js inventoryItems", { inventory })
+    return inventory;
   }
 
   // is this npc dead?

@@ -90,8 +90,15 @@ export class OSRICItemSheet extends ItemSheet {
     return sheetData;
   }
 
+
   /* -------------------------------------------- */
 
+  /**
+   * 
+   * This makes sure various fields of itemList are populated with current data
+   * 
+   * @param {*} data 
+   */
   async _prepareSubItems(data) {
 
     // console.log("item.js _prepareSubItems", { data });
@@ -100,7 +107,9 @@ export class OSRICItemSheet extends ItemSheet {
       // data.data.itemList.forEach((entry) => {
       for (let entry of data.data.itemList) {
         // const item = game.items.get(entry.id);
-        const item = await utilitiesManager.getItem(entry.id);
+        // const item = await utilitiesManager.getItem(entry.id);
+        // console.log("item.js _prepareSubItems ", { data });
+        const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
         // console.log("item.js _prepareSubItems===> 1", { item });
         if (item) {
           if (!entry.type || entry.type !== item.type) {
@@ -123,7 +132,7 @@ export class OSRICItemSheet extends ItemSheet {
           }
 
         }
-      };
+      }
     }
 
     // console.log("item.js _prepareSubItems===> 2", { data });
@@ -166,6 +175,22 @@ export class OSRICItemSheet extends ItemSheet {
       }
       item.sheet.render(true);
     });
+
+    html.find('.item-takeout').click(async (ev) => {
+      const li = $(ev.currentTarget).parents(".item");
+      const itemId = li.data("id");
+      // check if the item is owned, if so open it from that actor
+      const item = this.item.isOwned ? await this.item.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);
+      if (!item) {
+        ui.notifications.error(`Item ${itemId} cannot be found in inventory.`)
+        return;
+      }
+      const containedIn = item.containedIn;
+      const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
+      item.containedIn = undefined;
+      await containedIn.update({ 'data.itemList': newBundle });
+    });
+
 
     html.find('.npc-delete').click(event => {
       const li = $(event.currentTarget).parents(".npc");
@@ -294,7 +319,7 @@ export class OSRICItemSheet extends ItemSheet {
     event.stopPropagation();
 
     // debug.log("item-sheet.js _onDrop event", event);
-    // console.log("item-sheet.js _onDrop this", this);
+    console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
       data = JSON.parse(event.dataTransfer.getData('text/plain'));
@@ -307,12 +332,17 @@ export class OSRICItemSheet extends ItemSheet {
       return false;
     }
 
+    console.log("item-sheet.js _onDrop ", { data });
 
     if (data.type === 'Item') {
-      const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
-      bundle.push({ id: data.id, sourceuuid: this.object.uuid });
-      // debug.log("item-sheet.js _onDrop bundle", bundle, data);
-      this.object.update({ 'data.itemList': bundle });
+      if (!this.object.data.data.itemList.find(entry => { entry.id === data.id })) {
+        const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+        bundle.push({ id: data.id, sourceuuid: this.object.uuid });
+        console.log("item-sheet.js _onDrop bundle", bundle, data);
+        this.object.update({ 'data.itemList': bundle });
+      } else {
+        console.log("item-sheet.js _onDrop already there ", { data });
+      }
 
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {
       const npcBundle = foundry.utils.deepClone(this.object.data.data.npcList || []);

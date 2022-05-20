@@ -55,8 +55,43 @@ export class OSRICItem extends Item {
       // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
 
     })
+    this._prepareContains(this.data);
   }
 
+  /**
+   * getter for contained items
+   */
+  _prepareContains(data) {
+    let contains = [];
+    if (data.data.itemList.length) {
+      for (const carried of data.data.itemList) {
+        try {
+          const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
+          // debug.log("item.js _prepareContainers", carried.id, { subItem })
+          if (subItem) {
+            contains.push(subItem);
+            subItem.containedIn = this;
+          }
+        } catch (err) {
+          // error, this happens due to sequencing. game.items and 
+          // this.actor.items don't exist during certain phases but eventually do.
+        }
+
+      }
+    }
+
+    this.contains = contains;
+  }
+
+  /**
+   * inContainer getter
+   */
+  get inContainer() {
+    if (this.containedIn)
+      return true;
+
+    return false;
+  }
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
     // console.log("item.js _preCreate", { data, options, user })

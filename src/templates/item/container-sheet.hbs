@@ -17,14 +17,22 @@
             {{!-- As you add new fields, add them in here! --}}
             {{> "systems/osric/templates/parts/item-attributes-block.hbs"}}
         </div>
-    </section>
 
-    {{!-- Effects Tab --}}
-    <div class="tab effects flexcol" data-group="primary" data-tab="effects">
-        <div class="grouping-border">
-            {{> "systems/osric/templates/parts/active-effects.hbs"}}
+        {{!-- Effects Tab --}}
+        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+            <div class="grouping-border">
+                {{> "systems/osric/templates/parts/active-effects.hbs"}}
+            </div>
         </div>
-    </div>
 
+        {{!-- contents tab --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+            </div>        
+        </div>  
+
+
+    </section>
 
 </form>
