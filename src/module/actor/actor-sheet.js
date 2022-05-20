@@ -130,6 +130,8 @@ export class OSRICActorSheet extends ActorSheet {
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;
 
+    debug.log("actor-sheet.js _onDrop", { event, data })
+
     /**
      * A hook event that fires when some useful data is dropped onto an ActorSheet.
      * @function dropActorSheetData
@@ -273,7 +275,76 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
+    // debug.log("actor-sheet.js _onDropItem _isFromSameActor", (await this._isFromSameActor(data)));
+
     return super._onDropItem(event, data);
+  }
+
+  /**@override */
+  /**
+   * 
+   * This handles item move/sorting as well as placing items in containers
+   * 
+   * @param {*} event 
+   * @param {*} itemData 
+   * @returns 
+   */
+  async _onSortItem(event, itemData) {
+    debug.log("actor-sheet.js _onSortItem ", { event, itemData });
+
+    // Get the drag source and its siblings
+    const source = this.actor.items.get(itemData._id);
+    // debug.log("actor-sheet.js _onSortItem ", { source });
+    // const siblings = this.actor.items.filter(i => {
+    //   return (i.data.type === source.data.type) && (i.data._id !== source.data._id);
+    // });
+    const siblings = this.actor.items.filter(i => {
+      return (i.data._id !== source.data._id);
+    });
+    // debug.log("actor-sheet.js _onSortItem ", { siblings });
+    // Get the drop target
+    const dropTarget = event.target.closest("[data-item-id]");
+    const targetId = dropTarget ? dropTarget.dataset.itemId : null;
+    const target = siblings.find(s => s.data._id === targetId);
+
+    // debug.log("actor-sheet.js _onSortItem ", { dropTarget, targetId, target });
+    // Ensure we are only sorting like-types
+    // if (target && (source.data.type !== target.data.type)) return;
+    if (!target) return;
+
+    if (target.type === 'container') {
+      // debug.log("actor-sheet.js _onSortItem 2", { target });
+      const bundle = foundry.utils.deepClone(target.data.data.itemList) || [];
+      if (!bundle.find((entry) => { entry.id === source.id })) {
+        bundle.push(utilitiesManager.makeItemListRecord(source));
+        source.containedIn = undefined;
+        source.contains = undefined; // shouldn't need this but, to be safe
+        await target.update({ 'data.itemList': bundle });
+      }
+      return null;
+    } else {
+      if ((source.inContainer && source.containedIn.id)) {
+        // debug.log("actor-sheet.js _onSortItem source.inContainer", source.inContainer);
+        const containedIn = source.containedIn;
+        const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != source.id });
+        source.containedIn = undefined;
+        source.contains = undefined; // shouldn't need this but, to be safe
+        await containedIn.update({ 'data.itemList': newBundle });
+      }
+      // Perform the sort
+      const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
+      // debug.log("actor-sheet.js _onSortItem ", { sortUpdates });
+      const updateData = sortUpdates.map(u => {
+        const update = u.update;
+        update._id = u.target.data._id;
+        return update;
+      });
+      // debug.log("actor-sheet.js _onSortItem ", { updateData });
+      // Perform the update
+      return this.actor.updateEmbeddedDocuments("Item", updateData);
+    }
+
+    // end _onSortItem
   }
 
   //TODO lootable sheet 
@@ -612,7 +683,8 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
-    }
+
+    } // end was owner
 
 
     // html.find('.memorization-spelllist-refresh').click(async (ev) => {

@@ -176,6 +176,9 @@ export class OSRICItemSheet extends ItemSheet {
       item.sheet.render(true);
     });
 
+    /**
+     * remove a item from a container
+     */
     html.find('.item-takeout').click(async (ev) => {
       const li = $(ev.currentTarget).parents(".item");
       const itemId = li.data("id");
@@ -188,6 +191,7 @@ export class OSRICItemSheet extends ItemSheet {
       const containedIn = item.containedIn;
       const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
       item.containedIn = undefined;
+      item.contains = undefined; // shouldn't need this but, to be safe
       await containedIn.update({ 'data.itemList': newBundle });
     });
 

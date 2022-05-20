@@ -518,6 +518,26 @@ export function sortByRecordName(a, b) {
 
 /**
  * 
+ * Sort by the item.data.sort value
+ * 
+ * @param {*} a 
+ * @param {*} b 
+ * @returns 
+ */
+export function sortBySort(a, b) {
+    const nameA = a.data.sort;
+    const nameB = b.data.sort;
+    if (nameA < nameB) {
+        return -1;
+    }
+    if (nameA > nameB) {
+        return 1;
+    }
+    return 0;
+}
+
+/**
+ * 
  * Sort callback function to sort by record.level
  * 
  * @param {*} a 
@@ -738,3 +758,15 @@ export function chatMessage(speaker, title = `Message`, message = `Forgot someth
     ChatMessage.create(chatData);
 }
 
+/**
+ * 
+ * Return a itemList record from a item
+ * 
+ * @param {*} itm Item Record
+ * @returns { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type }
+ */
+export function makeItemListRecord(itm) {
+    if (itm) {
+        return { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type };
+    }
+}

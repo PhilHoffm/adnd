@@ -23,7 +23,7 @@
                 </div>
                 {{#each actor.inventoryItems as |item id|}}
                     <li class="item item-entry flexrow reveal-hidden"
-                        data-id="{{item.id}}" data-type="{{item.type}}">
+                        data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
                             <div class="flexrow item-image">
                                 {{#if item.inContainer}}
                                     <div><i class="fas fa-level-up-alt fa-flip-horizontal"></i></div>
