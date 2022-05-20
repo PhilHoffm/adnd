@@ -97,34 +97,6 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  /**
-   * 
-   * Set contains and contanedIn values for owned items
-   * 
-   */
-  //  async _prepareContainers() {
-  //   let contains = [];
-  //   for (const item of this.actor.items) {
-  //     if (item.data.data.itemList.length) {
-  //       debug.log("actor-sheet.js _prepareContainers", { item }, this.actor)
-  //       for (const carried of item.data.data.itemList) {
-  //         const subItem = this.actor.items.get(carried.id);
-  //         debug.log("actor-sheet.js _prepareContainers", carried.id, { subItem })
-  //         if (subItem) {
-  //           contains.push(subItem);
-  //           // subItem.data.data.containedIn = item;
-  //           // await subItem.update({
-  //           //   'data.containedIn': [item]
-  //           // });
-  //         }
-
-  //       }
-  //     }
-
-  //     await item.update({ 'data.contains': contains });
-  //   }
-  // }
-
   /** @override so we can drop coins */
   async _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
@@ -290,26 +262,28 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   async _onSortItem(event, itemData) {
-    debug.log("actor-sheet.js _onSortItem ", { event, itemData });
+    // debug.log("actor-sheet.js _onSortItem ", { event, itemData });
 
     // Get the drag source and its siblings
     const source = this.actor.items.get(itemData._id);
-    // debug.log("actor-sheet.js _onSortItem ", { source });
     // const siblings = this.actor.items.filter(i => {
     //   return (i.data.type === source.data.type) && (i.data._id !== source.data._id);
     // });
     const siblings = this.actor.items.filter(i => {
       return (i.data._id !== source.data._id);
     });
-    // debug.log("actor-sheet.js _onSortItem ", { siblings });
     // Get the drop target
     const dropTarget = event.target.closest("[data-item-id]");
     const targetId = dropTarget ? dropTarget.dataset.itemId : null;
     const target = siblings.find(s => s.data._id === targetId);
 
-    // debug.log("actor-sheet.js _onSortItem ", { dropTarget, targetId, target });
     // Ensure we are only sorting like-types
     // if (target && (source.data.type !== target.data.type)) return;
+
+    // drag/drop outside of container removes item
+    if ((!target || target.type !== 'container') && source.inContainer) {
+      this._removedItemFromContainer(source);
+    }
     if (!target) return;
 
     if (target.type === 'container') {
@@ -318,18 +292,21 @@ export class OSRICActorSheet extends ActorSheet {
       if (!bundle.find((entry) => { entry.id === source.id })) {
         bundle.push(utilitiesManager.makeItemListRecord(source));
         source.containedIn = undefined;
-        source.contains = undefined; // shouldn't need this but, to be safe
+        // any items we're holding get moved into container also
+        source.contains.forEach(sub => {
+          sub.containedIn = target;
+          bundle.push(utilitiesManager.makeItemListRecord(sub));
+        });
+        // now set to empty
+        source.contains = undefined;
+        await source.update({ 'data.itemList': [] }); // if it was a container, it's empty
         await target.update({ 'data.itemList': bundle });
       }
       return null;
     } else {
       if ((source.inContainer && source.containedIn.id)) {
         // debug.log("actor-sheet.js _onSortItem source.inContainer", source.inContainer);
-        const containedIn = source.containedIn;
-        const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != source.id });
-        source.containedIn = undefined;
-        source.contains = undefined; // shouldn't need this but, to be safe
-        await containedIn.update({ 'data.itemList': newBundle });
+        this._removedItemFromContainer(source);
       }
       // Perform the sort
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
@@ -339,12 +316,24 @@ export class OSRICActorSheet extends ActorSheet {
         update._id = u.target.data._id;
         return update;
       });
-      // debug.log("actor-sheet.js _onSortItem ", { updateData });
       // Perform the update
       return this.actor.updateEmbeddedDocuments("Item", updateData);
     }
 
     // end _onSortItem
+  }
+
+  /**
+   * Remove a contained item from container
+   * 
+   * @param {*} item 
+   */
+  async _removedItemFromContainer(item) {
+    const containedIn = item.containedIn;
+    const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
+    item.containedIn = undefined;
+    item.contains = undefined; // shouldn't need this but, to be safe
+    await containedIn.update({ 'data.itemList': newBundle });
   }
 
   //TODO lootable sheet 

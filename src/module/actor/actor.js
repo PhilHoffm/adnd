@@ -1302,12 +1302,13 @@ export class OSRICActor extends Actor {
     const inventory = [];
 
     for (const item of sortedItems) {
-      item.inContainer
       // console.log("actor.js inventoryItems", item.name, item.inContainer)
       if (!game.osric.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
         inventory.push(item);
         if (item.contains) {
-          for (const subItem of item.contains) {
+          const sortSubItems = item.contains;
+          sortSubItems.sort(utilitiesManager.sortBySort);
+          for (const subItem of sortSubItems) {
             if (!game.osric.config.nonInventoryTypes.includes(item.type))
               inventory.push(subItem);
           }

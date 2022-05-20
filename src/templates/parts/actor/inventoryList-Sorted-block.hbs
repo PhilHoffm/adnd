@@ -22,31 +22,28 @@
                     </div>
                 </div>
                 {{#each actor.inventoryItems as |item id|}}
-                    <li class="item item-entry flexrow reveal-hidden"
-                        data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
-                            <div class="flexrow item-image">
-                                {{#if item.inContainer}}
-                                    <div><i class="fas fa-level-up-alt fa-flip-horizontal"></i></div>
-                                {{/if}}
-                                <div><img src="{{item.img}}" title="{{item.name}}" /></div>
-                            </div>
-                            
-                            <div class="item-name-details flexrow">
-                                <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
-                                <div class="item-location">
-                                    <div class="item-location-controls">
-                                        <i class="fas fa-{{lookup ../config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
+                    {{!-- <div {{#if item.inContainer}}class="in-container"{{/if}}> --}}
+                        <li class="{{#if item.inContainer}}in-container {{/if}}item item-entry flexrow reveal-hidden"
+                        {{!-- <li class="item item-entry flexrow reveal-hidden " --}}
+                            data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
+                                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
+                                <div class="flexrow">
+                                    <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
+                                    <div class="item-location">
+                                        <div class="item-location-controls">
+                                            <i class="fas fa-{{lookup @root.config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
+                                        </div>
                                     </div>
                                 </div>
+                                
+                            <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
+                            <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
+                            <div class="item-controls">
+                                <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
+                                <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
                             </div>
-                            
-                        <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
-                        <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
-                        <div class="item-controls">
-                            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
-                        </div>
-                    </li>
+                        </li>
+                    {{!-- </div> --}}
                 {{/each}}
             </div>
     </fieldset>

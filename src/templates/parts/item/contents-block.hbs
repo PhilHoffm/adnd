@@ -1,6 +1,6 @@
-{{!-- {{log "contents-block.hbs item" item}}
+{{log "contents-block.hbs item" item}}
 {{log "contents-block.hbs this" this}}
-{{log "contents-block.hbs data" data}} --}}
+{{log "contents-block.hbs data" data}}
 <div class="item-list">
     <div class="item-titles">
         <div class="item-header">
@@ -19,8 +19,10 @@
             <div class="text-trunc">{{subitem.name}}</div>
             <div class="item-controls">
                 <a class="item-control item-takeout" title="Remove from container"><i class="fas fa-sign-out-alt"></i></a>
+                {{#if @root.item.isOwned}}
                 <a class="item-control item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
                 <a class="item-control item-delete" title="Delete Item"><i class="fas fa-trash"></i></a>
+                {{/if}}
             </div>
         </li>
     {{/each}}
