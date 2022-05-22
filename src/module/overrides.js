@@ -5,6 +5,56 @@ import * as utilitiesManager from "./utilities.js";
  * 
  */
 
+export class OSRICTokenDocument extends TokenDocument {
+    /**@override */
+    static getTrackedAttributes(data, _path = []) {
+        // these are used to manage containers easily
+        // so we skip scanning these as it would cause recursive stack error
+        const skipThese = ['containedIn', 'contains'];
+        //
+
+        if (!data) {
+            data = {};
+            for (let model of Object.values(game.system.model.Actor)) {
+                foundry.utils.mergeObject(data, model);
+            }
+        }
+
+        // Track the path and record found attributes
+        const attributes = {
+            "bar": [],
+            "value": []
+        };
+
+        // Recursively explore the object
+        for (let [k, v] of Object.entries(data)) {
+            // and here we check the list of things to ignore
+            if (!skipThese.includes(k)) {
+
+                let p = _path.concat([k]);
+
+                // Check objects for both a "value" and a "max"
+                if (v instanceof Object) {
+                    const isBar = ("value" in v) && ("max" in v);
+                    if (isBar) attributes.bar.push(p);
+                    else {
+                        const inner = this.getTrackedAttributes(data[k], p);
+                        attributes.bar.push(...inner.bar);
+                        attributes.value.push(...inner.value);
+                    }
+                }
+
+                // Otherwise identify values which are numeric or null
+                else if (Number.isNumeric(v) || (v === null)) {
+                    attributes.value.push(p);
+                }
+            }
+        }
+        return attributes;
+    }
+
+}
+
 /**
  * 
  * Extend this to override _applyUpgrade

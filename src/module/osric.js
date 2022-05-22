@@ -10,7 +10,7 @@ import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 // import { OSRICToken } from "./token/token.js";
-import { OSRICActiveEffect, OSRICTokenLayer } from "./overrides.js";
+import { OSRICActiveEffect, OSRICTokenLayer, OSRICTokenDocument } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -54,6 +54,7 @@ Hooks.once('init', async function () {
     OSRICActor,
     OSRICItem,
     OSRICActorSheet,
+    OSRICTokenDocument,
     config: OSRIC,
     const: CONST,
     diceManager: diceManager,
@@ -85,6 +86,7 @@ Hooks.once('init', async function () {
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
+  CONFIG.Token.documentClass = OSRICTokenDocument;
   // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
@@ -106,7 +108,7 @@ Hooks.once('init', async function () {
     osricVariant: game.settings.get("osric", "osricVariant"),
     debugMode: game.settings.get("osric", "debugMode"),
   }
-  
+
   // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
 
   // Register sheet application classes

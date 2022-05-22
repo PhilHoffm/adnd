@@ -39,6 +39,7 @@ export class OSRICActor extends Actor {
    * Augment the basic actor data with additional dynamic data.
    */
   prepareData() {
+    // console.trace("prepareData", this)
     this.data.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
 
@@ -56,6 +57,7 @@ export class OSRICActor extends Actor {
 
   /** @override */
   prepareDerivedData() {
+    // console.trace("prepareDerivedData", this)
     super.prepareDerivedData();
 
     const data = this.data.data;
@@ -97,12 +99,13 @@ export class OSRICActor extends Actor {
 
     // this is a backhanded way to make sure the party-tracker entry
     // is current.
-    if (isPC && game.party?.getMembers().length) {
-      utilitiesManager.runAsGM({
-        operation: 'game.party.updateMember',
-        user: game.user.id,
-        sourceActorId: this.id
-      })
+    if (game.user.isGM && isPC && game.party?.getMembers().length) {
+      game.party.updateMember();
+      // utilitiesManager.runAsGM({
+      //   operation: 'game.party.updateMember',
+      //   user: game.user.id,
+      //   sourceActorId: this.id
+      // })
     }
 
     // debug.log("actor.js prepareDerivedData", this);
@@ -1223,35 +1226,25 @@ export class OSRICActor extends Actor {
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
             if (source.type !== 'class' && subItem.id !== source._id) {
-              // const newSubItem = game.items.get(subItem.id);
-              // const newSubItem = await utilitiesManager.getItem(subItem.id);
               let newSubItem = game.items.get(subItem.id);
               if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
-              // debug.log("actor.js createEmbeddedDocuments newItemData", newSubItem.name, { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                // debug.log("actor.js createEmbeddedDocuments newItemData", { newItemData });
                 if (newItemData) {
                   createSubItems.push(newItemData);
-                  // addedSubItemIds.push(newSubItem.id);
-                  // console.log("actor.js EmbeddedDocuments create adding ", { newItemData });
                 }
               }
             }
           }
           if (createSubItems.length) {
-            // const newList = await this.createEmbeddedDocuments("Item", createSubItems, { keepId: true });
             const newList = await this.createEmbeddedDocuments("Item", createSubItems);
             // rebuild itemList
             if (newList.length) {
-              // debug.log("actor.js createEmbeddedDocuments itemList before", duplicate(source.data.itemList));
               source.data.itemList = [];
               for (const itm of newList) {
                 addedSubItemIds.push(itm.id);
-                // source.data.itemList.push({ id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type });
                 source.data.itemList.push(utilitiesManager.makeItemListRecord(itm));
               }
-              // debug.log("actor.js createEmbeddedDocuments itemList after", duplicate(source.data.itemList));
               await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
             }
             // debug.log("actor.js createEmbeddedDocuments newList", { newList });
@@ -1442,7 +1435,7 @@ export class OSRICActor extends Actor {
     let sightFound = false;
     const token = this.getToken();
     if (token) {
-      debug.log("actor.js updateTokenLightVision", token);
+      // debug.log("actor.js updateTokenLightVision", token);
       for (const effect of this.effects) {
         if (!effect.data.disabled) {
           for (const change of effect.data.changes) {
@@ -1469,14 +1462,14 @@ export class OSRICActor extends Actor {
             } else if (change.key === "LIGHT" && change.value.length) {
               try {
                 const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-                debug.log("actor.js updateTokenLightVision", { match, remain })
+                // debug.log("actor.js updateTokenLightVision", { match, remain })
                 if (remain.length) {
-                  const color = remain[0]
-                  const dim = parseInt(remain[2])
+                  const color = remain[0];
+                  const dim = parseInt(remain[2]) || 0;
                   const bright = parseInt(remain[3]) || dim;
                   const angle = parseInt(remain[4]) || 360;
-                  const animationType = remain[5] || undefined;
-                  debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle, animationType })
+                  const animationType = remain[5] || null;
+                  // debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle, animationType })
                   token.update({
                     'light.dim': dim,
                     'light.bright': bright,
@@ -1539,7 +1532,7 @@ export class OSRICActor extends Actor {
       debug.log("actor.js updateTokenLightVision no token?", this)
     }
 
-    debug.log("actor.js updateTokenLightVision", { lightFound, sightFound });
+    // debug.log("actor.js updateTokenLightVision", { lightFound, sightFound });
 
   }
 

@@ -105,7 +105,8 @@ export class OSRICItemSheet extends ItemSheet {
 
     if (data.data.itemList) {
       // data.data.itemList.forEach((entry) => {
-      for (let entry of data.data.itemList) {
+      for (const entry of data.data.itemList) {
+        // console.log("item.js _prepareSubItems===>", { entry });
         // const item = game.items.get(entry.id);
         // const item = await utilitiesManager.getItem(entry.id);
         // console.log("item.js _prepareSubItems ", { data });
@@ -131,6 +132,10 @@ export class OSRICItemSheet extends ItemSheet {
             entry.count = 1;
           }
 
+        } else {
+          // console.log("item.js _prepareSubItems===>", { item });
+          const spliceIndex = data.data.itemList.findIndex((itm => { return itm.id === entry.id }));
+          data.data.itemList.splice(spliceIndex, 1);
         }
       }
     }

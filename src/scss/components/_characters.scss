@@ -1,5 +1,13 @@
 .character, .npc {
 
+    .rollable {
+        &:hover,
+        &:focus {
+          cursor: pointer;
+          text-shadow: 0 0 8px red;
+        }
+    }
+
     .sheet-header {
         h1.character-name {
             width: 100%;

@@ -59,7 +59,7 @@ export class OSRICItem extends Item {
   }
 
   /**
-   * getter for contained items
+   * prepare contans list for contained items
    */
   _prepareContains(data) {
     let contains = [];

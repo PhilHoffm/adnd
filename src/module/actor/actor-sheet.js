@@ -261,8 +261,9 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} itemData 
    * @returns 
    */
+  //TODO revisit this and split out container management?
   async _onSortItem(event, itemData) {
-    // debug.log("actor-sheet.js _onSortItem ", { event, itemData });
+    debug.log("actor-sheet.js _onSortItem ", { event, itemData });
 
     // Get the drag source and its siblings
     const source = this.actor.items.get(itemData._id);
@@ -289,7 +290,8 @@ export class OSRICActorSheet extends ActorSheet {
     if (target.type === 'container') {
       // debug.log("actor-sheet.js _onSortItem 2", { target });
       const bundle = foundry.utils.deepClone(target.data.data.itemList) || [];
-      if (!bundle.find((entry) => { entry.id === source.id })) {
+      // does this source already exist in target list of items?
+      if (!(bundle.find((entry) => { return (entry.id === source.id) }))) {
         bundle.push(utilitiesManager.makeItemListRecord(source));
         source.containedIn = undefined;
         // any items we're holding get moved into container also
@@ -301,12 +303,16 @@ export class OSRICActorSheet extends ActorSheet {
         source.contains = undefined;
         await source.update({ 'data.itemList': [] }); // if it was a container, it's empty
         await target.update({ 'data.itemList': bundle });
+      } else {
+        // item was already in container, do nothing
+        return null;
       }
-      return null;
     } else {
+      // if source in container and target is not container, remove from container
       if ((source.inContainer && source.containedIn.id)) {
         // debug.log("actor-sheet.js _onSortItem source.inContainer", source.inContainer);
         this._removedItemFromContainer(source);
+        // let reorders happen now
       }
       // Perform the sort
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });

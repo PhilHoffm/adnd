@@ -25,38 +25,6 @@ export default function () {
 
     debug.log("hooks.js DEFAULT()");
 
-    // //  preCreateActor doesn't work anymore in 0.8+, I moved to createActor
-    // Hooks.on("preCreateActor", (document, createData, options, userId) => {
-    //   debug.log("hooks.js preCreateActor createData", { document, createData, options, userId });
-    // if (createData.type === "character") {
-    //   debug.log("hooks.js", "createActor", "createData:PC");
-    //   mergeObject(createData,
-    //     {
-    //       "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-    //       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-    //       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-    //       "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-    //       "token.name": createData.name                             // Set token name to actor name
-    //     });
-    //   // Default characters to HasVision = true and Link Data = true
-    //   createData.token.vision = true;
-    //   createData.token.actorLink = true;
-    // } else if (createData.type === "npc") {
-    //   // NPC settings
-    //   debug.log("hooks.js", "createActor", "createData:NPC");
-    //   mergeObject(createData,
-    //     {
-    //       "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-    //       "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,          // Default display name to be on always for owner
-    //       "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-    //       "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-    //       "token.name": createData.name                                   // Set token name to actor name
-    //     }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
-    // }
-
-    //   document.data.update(createData);
-    // });
-
     /**
      * 
      * Hook run on items created. 
@@ -65,8 +33,8 @@ export default function () {
      * 
      */
     Hooks.on("createItem", async (item, options, userId) => {
+        if (!game.user.isGM) return;
         debug.log("hooks.js createItem", { item, options, userId });
-        if (!item.isOwner) return;
 
         if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
 
@@ -84,9 +52,11 @@ export default function () {
      * This is for ActiveEffects
      */
     Hooks.on("applyActiveEffect", (actor, effectData) => {
+        if (!game.user.isGM) return;
         debug.log("hooks.js applyActiveEffect", { actor, effectData });
+
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
-            debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
+            // debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
             // if the duration.seconds has a value and startTIme is 0, set it.
             if (!effectData.effect.data.disabled &&
                 effectData.effect.data.duration.seconds &&
@@ -97,6 +67,7 @@ export default function () {
         }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
+        if (!game.user.isGM) return;
         debug.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             debug.log("hooks.js createActiveEffect========", effect.parent);
@@ -105,6 +76,7 @@ export default function () {
 
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
+        if (!game.user.isGM) return;
         debug.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             debug.log("hooks.js deleteActiveEffect=====", effect.parent);
@@ -115,16 +87,15 @@ export default function () {
 
 
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        // debug.log("Hooks:preCreateToken", { token, tokenData, options });
+        debug.log("Hooks:preCreateToken", { token, tokenData, options });
         // debug.log("Hooks:preCreateToken END");
     });
     /**
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        debug.log("Hooks:createToken", { token, options, id });
-
         if (!game.user.isGM) return;
+        debug.log("Hooks:createToken", { token, options, id });
 
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
@@ -220,11 +191,11 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+        debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatManager._preUpdateCombat(combat, updateData, options, userId);
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatManager._updateCombat(combat, updateData, options, userId);
     });
 
@@ -315,7 +286,7 @@ export default function () {
     });
 
     Hooks.on("renderSidebar", async (app, html) => {
-        // debug.log("hooks.js renderSidebar", { app, html })
+        debug.log("hooks.js renderSidebar", { app, html })
 
         // add the partyTab
         addPartyTab(app, html);
@@ -324,5 +295,25 @@ export default function () {
     Hooks.on("renderSidebarTab", async (app, html) => {
         // debug.log("hooks.js renderSidebarTab", { app, html })
     });
+
+
+    //TODO add custom command lines
+    Hooks.on('chatMessage', async (log, data, chatData) => {
+        if (data[0] !== '/') return;
+
+        // check for valid command line
+        // if (!cfn) return;
+
+        // try {
+        //     //run valid command like
+        //     cfn(args, chatData);
+        //     return false;
+        // }
+        // catch (error) {
+        //     console.error({ command, args }, error);
+        // }
+
+    });
+
 
 } // end hooks initializations
