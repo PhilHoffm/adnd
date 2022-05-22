@@ -8,10 +8,7 @@ import * as utilitiesManager from "./utilities.js";
 export class OSRICTokenDocument extends TokenDocument {
     /**@override */
     static getTrackedAttributes(data, _path = []) {
-        // these are used to manage containers easily
-        // so we skip scanning these as it would cause recursive stack error
-        const skipThese = ['containedIn', 'contains'];
-        //
+        // console.log("getTrackedAttributes START", { data, _path });
 
         if (!data) {
             data = {};
@@ -20,39 +17,24 @@ export class OSRICTokenDocument extends TokenDocument {
             }
         }
 
-        // Track the path and record found attributes
-        const attributes = {
-            "bar": [],
-            "value": []
-        };
+        /**
+         * we need to filter the data of getTrackedAttributes()
+         * otherwise it gets in a recursion loop and have stack error
+         * 
+         * we NEED to ignore "contains" and "containedIn" but the others are simply
+         * to reduce the spam in the resources drop down for Token config
+         * 
+         */
+        // const checkThese = ['attributes', 'abilities', 'details', 'power'];
+        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', , 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
 
-        // Recursively explore the object
-        for (let [k, v] of Object.entries(data)) {
-            // and here we check the list of things to ignore
-            if (!skipThese.includes(k)) {
-
-                let p = _path.concat([k]);
-
-                // Check objects for both a "value" and a "max"
-                if (v instanceof Object) {
-                    const isBar = ("value" in v) && ("max" in v);
-                    if (isBar) attributes.bar.push(p);
-                    else {
-                        const inner = this.getTrackedAttributes(data[k], p);
-                        attributes.bar.push(...inner.bar);
-                        attributes.value.push(...inner.value);
-                    }
-                }
-
-                // Otherwise identify values which are numeric or null
-                else if (Number.isNumeric(v) || (v === null)) {
-                    attributes.value.push(p);
-                }
-            }
-        }
-        return attributes;
+        let reducedData = data;
+        // delete entries we ignore
+        ignoreThese.forEach(entry => { delete reducedData[entry] })
+        // console.log("getTrackedAttributes", { reducedData });        
+        // cleaned up data, now send to the super.
+        return super.getTrackedAttributes(reducedData, _path);
     }
-
 }
 
 /**
