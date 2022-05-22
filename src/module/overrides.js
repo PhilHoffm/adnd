@@ -28,7 +28,7 @@ export class OSRICTokenDocument extends TokenDocument {
         // const checkThese = ['attributes', 'abilities', 'details', 'power'];
         const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', , 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
 
-        let reducedData = data;
+        let reducedData = duplicate(data);
         // delete entries we ignore
         ignoreThese.forEach(entry => { delete reducedData[entry] })
         // console.log("getTrackedAttributes", { reducedData });        

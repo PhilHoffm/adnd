@@ -120,26 +120,24 @@ export class OSRICActor extends Actor {
   */
   _prepareSpellsByLevel(data) {
     // console.log("actor.js", { data }, this.actor)
-    data.spellsByLevel = {};
+    data.spellsByLevel = { arcane: {}, divine: {} };
 
     for (const typeOfSpell of ['arcane', 'divine']) {
 
-      data.spellsByLevel[typeOfSpell] = {};
+      // data.spellsByLevel[typeOfSpell] = {};
       // check inventory for arcane spells for everyone
-      if (typeOfSpell === 'arcane') {
-        this.data.data.spells.forEach(spell => {
-          const spellType = spell.data.data.type.toLowerCase();
-          //TODO check if the spell is "known" ?
-          if (spellType) {
-            const spellLevel = spell.data.data.level;
-            const spellId = spell.id;
-            if (this.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-              if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
-              data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-            }
+      this.data.data.spells.forEach(spell => {
+        const spellType = spell.data.data.type.toLowerCase();
+        //TODO check if the spell is "known" ?
+        if (spellType && spellType === typeOfSpell) {
+          const spellLevel = spell.data.data.level;
+          const spellId = spell.id;
+          if (this.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+            if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
+            data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
           }
-        });
-      } // end was arcane
+        }
+      });
 
       // // npcs get to see all spells (arcane and divine) on the system
       // // if ((this.type === 'npc' || typeOfSpell === 'divine') && game.osric.library.spells?.[typeOfSpell]) {
