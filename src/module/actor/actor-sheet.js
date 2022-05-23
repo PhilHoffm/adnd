@@ -342,7 +342,7 @@ export class OSRICActorSheet extends ActorSheet {
     await containedIn.update({ 'data.itemList': newBundle });
   }
 
-  //TODO lootable sheet 
+  //for  lootable sheet 
   get canLoot() {
     // add check to see if game.user has permissions?
     return this.actor.isLootable && !this.actor.isOwner;
