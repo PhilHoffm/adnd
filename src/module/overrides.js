@@ -1,3 +1,4 @@
+import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
 /**
  * 
@@ -5,6 +6,12 @@ import * as utilitiesManager from "./utilities.js";
  * 
  */
 
+/**
+ * 
+ * Extending tokenDocument so that we can filter the TokenConfig
+ * dropdown list and block recursion issues
+ * 
+ */
 export class OSRICTokenDocument extends TokenDocument {
     /**@override */
     static getTrackedAttributes(data, _path = []) {
@@ -172,3 +179,250 @@ export class OSRICTokenLayer extends TokenLayer {
     }
 }
 
+/**
+ * 
+ * We override this so that the permissions are set recursively.
+ * 
+ * this will check for children in folder and if exist also set permissions in those
+ * 
+ */
+export class OSRICPermissionControl extends PermissionControl {
+
+    async _updateObject(event, formData) {
+
+        const allFolders = (folderDoc) => {
+            // console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
+            const cls = getDocumentClass(folderDoc.type);
+            const updates = folderDoc.content.map(e => {
+                const p = foundry.utils.deepClone(e.data.permission);
+                for (let [k, v] of Object.entries(perms)) {
+                    if (v === -2) delete p[k];
+                    else p[k] = v;
+                }
+                return { _id: e.id, permission: p }
+            });
+            const children = folderDoc?.children;
+            if (children) children.forEach(e => allFolders(e));
+            return cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
+        };
+
+        // console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
+        // console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
+        event.preventDefault();
+        if (!game.user.isGM) throw new Error("You do not have the ability to configure permissions.");
+
+        // Collect user permissions
+        const perms = {};
+        for (let [user, level] of Object.entries(formData)) {
+            if (level === -1) {
+                delete perms[user];
+                continue;
+            }
+            perms[user] = level;
+        }
+
+        // Update all documents in a Folder
+        if (this.document instanceof Folder) {
+            return allFolders(this.document);
+        }
+
+        // Update a single Document
+        return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
+    }
+}
+
+/**
+ * Override to point the permissions to our OSRICPermissionControl so we can set permissions
+ * across all subfolders also.
+ * 
+ * This is is extended per ui in OSRIC.ui.*
+ */
+export class OSRICSidebarDirectory extends SidebarDirectory {
+
+    _getFolderContextOptions() {
+        debug.log("overrides.js OSRICSidebarDirectory _getFolderContextOptions")
+        return [
+            {
+                name: "FOLDER.Edit",
+                icon: '<i class="fas fa-edit"></i>',
+                condition: game.user.isGM,
+                callback: header => {
+                    const li = header.parent()[0];
+                    const folder = game.folders.get(li.dataset.folderId);
+                    const options = { top: li.offsetTop, left: window.innerWidth - 310 - FolderConfig.defaultOptions.width };
+                    new FolderConfig(folder, options).render(true);
+                }
+            },
+            {
+                name: "PERMISSION.Configure",
+                icon: '<i class="fas fa-lock"></i>',
+                condition: () => game.user.isGM,
+                callback: header => {
+                    const li = header.parent()[0];
+                    const folder = game.folders.get(li.dataset.folderId);
+                    new OSRICPermissionControl(folder, {
+                        top: Math.min(li.offsetTop, window.innerHeight - 350),
+                        left: window.innerWidth - 720
+                    }).render(true);
+                }
+            },
+            {
+                name: "FOLDER.Export",
+                icon: `<i class="fas fa-atlas"></i>`,
+                condition: header => {
+                    const folder = game.folders.get(header.parent().data("folderId"));
+                    return CONST.COMPENDIUM_DOCUMENT_TYPES.includes(folder.type);
+                },
+                callback: header => {
+                    const li = header.parent();
+                    const folder = game.folders.get(li.data("folderId"));
+                    return folder.exportDialog(null, {
+                        top: Math.min(li[0].offsetTop, window.innerHeight - 350),
+                        left: window.innerWidth - 720,
+                        width: 400
+                    });
+                }
+            },
+            {
+                name: "FOLDER.CreateTable",
+                icon: `<i class="${CONFIG.RollTable.sidebarIcon}"></i>`,
+                condition: header => {
+                    const folder = game.folders.get(header.parent().data("folderId"));
+                    return CONST.COMPENDIUM_DOCUMENT_TYPES.includes(folder.type);
+                },
+                callback: header => {
+                    const li = header.parent()[0];
+                    const folder = game.folders.get(li.dataset.folderId);
+                    return Dialog.confirm({
+                        title: `${game.i18n.localize("FOLDER.CreateTable")}: ${folder.name}`,
+                        content: game.i18n.localize("FOLDER.CreateTableConfirm"),
+                        yes: () => RollTable.fromFolder(folder),
+                        options: {
+                            top: Math.min(li.offsetTop, window.innerHeight - 350),
+                            left: window.innerWidth - 680,
+                            width: 360
+                        }
+                    });
+                }
+            },
+            {
+                name: "FOLDER.Remove",
+                icon: '<i class="fas fa-trash"></i>',
+                condition: game.user.isGM,
+                callback: header => {
+                    const li = header.parent();
+                    const folder = game.folders.get(li.data("folderId"));
+                    return Dialog.confirm({
+                        title: `${game.i18n.localize("FOLDER.Remove")} ${folder.name}`,
+                        content: `<h4>${game.i18n.localize("AreYouSure")}</h4><p>${game.i18n.localize("FOLDER.RemoveWarning")}</p>`,
+                        yes: () => folder.delete({ deleteSubfolders: false, deleteContents: false }),
+                        options: {
+                            top: Math.min(li[0].offsetTop, window.innerHeight - 350),
+                            left: window.innerWidth - 720,
+                            width: 400
+                        }
+                    });
+                }
+            },
+            {
+                name: "FOLDER.Delete",
+                icon: '<i class="fas fa-dumpster"></i>',
+                condition: game.user.isGM,
+                callback: header => {
+                    const li = header.parent();
+                    const folder = game.folders.get(li.data("folderId"));
+                    return Dialog.confirm({
+                        title: `${game.i18n.localize("FOLDER.Delete")} ${folder.name}`,
+                        content: `<h4>${game.i18n.localize("AreYouSure")}</h4><p>${game.i18n.localize("FOLDER.DeleteWarning")}</p>`,
+                        yes: () => folder.delete({ deleteSubfolders: true, deleteContents: true }),
+                        options: {
+                            top: Math.min(li[0].offsetTop, window.innerHeight - 350),
+                            left: window.innerWidth - 720,
+                            width: 400
+                        }
+                    });
+                }
+            }
+        ];
+    }
+
+}
+/**
+ * override for subfolder permissions
+ */
+export class OSRICJournalDirectory extends OSRICSidebarDirectory {
+
+    /** @override */
+    static documentName = "JournalEntry";
+
+    /* -------------------------------------------- */
+
+    /** @override */
+    _getEntryContextOptions() {
+        const options = super._getEntryContextOptions();
+        return options.concat([
+            {
+                name: "SIDEBAR.JumpPin",
+                icon: '<i class="fas fa-crosshairs"></i>',
+                condition: li => {
+                    const entry = game.journal.get(li.data("document-id"));
+                    return !!entry.sceneNote;
+                },
+                callback: li => {
+                    const entry = game.journal.get(li.data("document-id"));
+                    return entry.panToNote();
+                }
+            }
+        ]);
+    }
+}
+
+/**
+ * override for subfolder permissions
+ */
+export class OSRICItemDirectory extends OSRICSidebarDirectory {
+
+    /** @override */
+    static documentName = "Item";
+
+    /* -------------------------------------------- */
+
+    /** @override */
+    _canDragDrop(selector) {
+        return game.user.can("ITEM_CREATE");
+    }
+
+    /* -------------------------------------------- */
+
+    /** @override */
+    _getEntryContextOptions() {
+        const options = super._getEntryContextOptions();
+        return [
+            {
+                name: "ITEM.ViewArt",
+                icon: '<i class="fas fa-image"></i>',
+                condition: li => {
+                    const item = game.items.get(li.data("documentId"));
+                    return item.data.img !== CONST.DEFAULT_TOKEN;
+                },
+                callback: li => {
+                    const item = game.items.get(li.data("documentId"));
+                    new ImagePopout(item.data.img, {
+                        title: item.name,
+                        shareable: true,
+                        uuid: item.uuid
+                    }).render(true);
+                }
+            }
+        ].concat(options);
+    }
+}
+
+/**
+ * override for subfolder permissions
+ */
+export class OSRICRollTableDirectory extends OSRICSidebarDirectory {
+
+    /** @override */
+    static documentName = "RollTable";
+}

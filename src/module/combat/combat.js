@@ -174,6 +174,7 @@ export function processSaveCache(tokenDocument) {
  * 
  * @param {*} token 
  */
+
 function processOngoingHealthAdjustments(combatant) {
     // console.log("processOngoingHealthAdjustments token", combatant);
     const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;

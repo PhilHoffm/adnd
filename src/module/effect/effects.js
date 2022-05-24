@@ -298,6 +298,8 @@ export async function undoEffect(targetToken, effectId) {
  */
 export async function manageEffectExpirations(worldTime) {
 
+    // debug.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
+
     /**
      * 
      * Checks actor for expired effects, flags them and bulk removes
@@ -321,9 +323,13 @@ export async function manageEffectExpirations(worldTime) {
                         } else {
                             const startTime = effect.data.duration.startTime;
                             const duration = effect.data.duration.seconds;
+                            const timePassed = (worldTime - startTime);
+                            // const roundRemainder = timePassed % CONFIG.time.roundTime;
+                            // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
+                            // debug.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
                             // expired?
                             // debug.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
-                            if ((worldTime - startTime) >= duration) {
+                            if (timePassed >= duration) {
                                 // if this is a from a item that the pc owns then we dont delete the effect
                                 if (effect.data.origin.startsWith(`Actor.${actor.id}.Item.`)) {
                                     debug.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
