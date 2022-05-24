@@ -1281,6 +1281,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (await dialogManager.dialogConfirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
+      debug.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
       switch (actionToPerform) {
 
         case "addlevel":
@@ -1289,6 +1290,10 @@ export class OSRICActorSheet extends ActorSheet {
 
         case "removelevel":
           this._removeLevel(sourceClass);
+          break;
+
+        default:
+          debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform })
           break;
 
       }
