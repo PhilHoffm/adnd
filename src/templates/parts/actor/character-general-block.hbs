@@ -11,6 +11,7 @@
             <label class="general-label">{{ localize "OSRIC.hp" }}</label>
             <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
             <label class="general-label">{{ localize "OSRIC.thaco" }}</label>
+            <label class="general-label">{{ localize "OSRIC.move" }}</label>
         </div>
         <div class="general-config flexrow">
             {{!-- <div>
@@ -34,6 +35,9 @@
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+            </div>
+            <div>
+                <input class="resource" type="number" name="data.attributes.movement.value" value="{{data.attributes.movement.value}}" data-dtype="Number" />
             </div>
         </div>
     </fieldset>

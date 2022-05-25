@@ -1154,7 +1154,7 @@ export class OSRICActor extends Actor {
 
         mergeObject(createData,
           {
-            "token.vision": true,                                           // default to have vision but range 0 (need light)
+            "token.vision": false,
             "token.brightSight": 0,                                         // default vision range is 0 w/o light
             "token.dimSight": 0,
             "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner

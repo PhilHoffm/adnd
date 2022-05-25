@@ -228,6 +228,11 @@ export class OSRICActorSheet extends ActorSheet {
     else if (data.type === 'Item') {
       const item = game.items.get(data.id);
       if (item && item.type === 'bundle') {
+        Object.keys(item.data.data.currency).forEach(coin => {
+          if (item.data.data.currency[coin] > 0) {
+            this.actor.update({ [`data.currency.${coin}`]: (parseInt(this.actor.data.data.currency[coin]) + parseInt(item.data.data.currency[coin])) });
+          }
+        })
         const createSubItems = [];
         if (item.data.data.itemList.length) {
           for (const subItem of item.data.data.itemList) {

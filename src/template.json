@@ -160,7 +160,7 @@
                   "modifier":0
                },
                "movement":{
-                  "value":12,
+                  "value":0,
                   "unit":"ft"
                },
                "vision": {

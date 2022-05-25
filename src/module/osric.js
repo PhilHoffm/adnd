@@ -93,9 +93,13 @@ Hooks.once('init', async function () {
   CONFIG.ui.combat = OSRICCombatTracker;
   CONFIG.ui.party = PartySidebar;
   // CONFIG.SidebarDirectory = { documentClass: OSRICSidebarDirectory };
+
+  // these cause issues with Compendium Folders but are required for 
+  // sub-folder permission settings
   CONFIG.ui.journal = OSRICJournalDirectory;
   CONFIG.ui.items = OSRICItemDirectory;
   CONFIG.ui.tables = OSRICRollTableDirectory;
+  //----
 
   // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;
   // console.log("osric.js CONFIG", CONFIG);
