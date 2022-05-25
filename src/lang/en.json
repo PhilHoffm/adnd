@@ -552,5 +552,6 @@
         "OsricNPCNumberedName": "NPC: Number Tokens",
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
         
-    }
+    },
+    "PERMISSION.HintFolder" : "Configure access for all Documents and sub-folders within this Folder."
 }

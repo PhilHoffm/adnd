@@ -206,8 +206,8 @@ export class OSRICPermissionControl extends PermissionControl {
             return cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
         };
 
-        // console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
-        // console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
+        console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
+        console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
         event.preventDefault();
         if (!game.user.isGM) throw new Error("You do not have the ability to configure permissions.");
 

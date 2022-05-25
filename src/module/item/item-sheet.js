@@ -228,13 +228,13 @@ export class OSRICItemSheet extends ItemSheet {
       const npcId = li.data("id");
       const index = li.data("index")
       const packName = li.data("pack");
-      let npc;
-      if (packName) {
-        const pack = await game.packs.get(packName);
-        npc = await pack.getDocument(npcId);
-      } else {
-        npc = game.actors.get(npcId);
-      }
+      let npc = game.actors.get(npcId);
+      // if (packName) {
+      //   const pack = await game.packs.get(packName);
+      //   npc = await pack.getDocument(npcId);
+      // } else {
+      //   npc = game.actors.get(npcId);
+      // }
       const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
       bundle[index].xp = parseInt(npc.data.data.xp.value);
       bundle[index].name = npc.name;

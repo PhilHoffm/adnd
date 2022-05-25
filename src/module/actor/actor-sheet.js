@@ -231,7 +231,7 @@ export class OSRICActorSheet extends ActorSheet {
         const createSubItems = [];
         if (item.data.data.itemList.length) {
           for (const subItem of item.data.data.itemList) {
-            const newSubItem = await fromUuid(subItem.uuid);
+            const newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : game.items.get(subItem.id);
             if (newSubItem) {
               const newItemData = foundry.utils.deepClone(newSubItem.toObject());
               // set the number of items

@@ -3,6 +3,40 @@ import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 /**
+ * 
+ * Take a time type (round|turn|hour|day) and convert the
+ * count to seconds for duration management.
+ * 
+ * @param {*} type 
+ * @param {*} count 
+ * @returns Integer (seconds)
+ */
+function convertTimeToSeconds(count, type = 'round') {
+    let timeMultiplier = 60;
+    switch (type) {
+        // turn is 10 rounds
+        case 'turn':
+            timeMultiplier = 1800;
+            break;
+        // hour is 6 turns
+        case 'hour':
+            timeMultiplier = 3600;
+            break;
+        // day is 24 hours
+        case 'day':
+            timeMultiplier = 86400;
+            break;
+
+        // default is round, 60 seconds
+        default:
+            timeMultiplier = 60;
+            break;
+    }
+
+    return count * timeMultiplier;
+}
+
+/**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
  * @param {MouseEvent} event      The left-click event on the effect control
  * @param {Actor|Item} owner      The owning entity which manages this effect
@@ -150,6 +184,7 @@ export function getEffectChangesValueTotal(keymatch, effectList) {
  * 
  */
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
+    debug.log("effects.js applyActionEffect ", { sourceActor, targetToken, action, chatUser });
     const _evaluateFormulaValue = async (match, p1, offset, string) => {
         // debug.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
@@ -176,8 +211,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    //TODO adjust duration for turn, day,hour/etc to seconds
-    const effectDuration = formula ? durationRollResult.total : 0;
+    let effectDuration = convertTimeToSeconds((formula ? durationRollResult.total : 0), action.effect.duration.type);
+
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
     // debug.log("effects.js applyActionEffect", { effectDuration })
@@ -230,6 +265,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     ChatMessage.create(chatData);
     // });
 }
+
 
 /**
  * Apply effect to sourceActor's targets using sourceAction properties
