@@ -63,29 +63,37 @@ export default function () {
                 !effectData.effect.data.duration.startTime) {
                 effectData.effect.update({ 'duration.startTime': game.time.worldTime });
             }
-            effectData.effect.parent.updateTokenLightVision();
+            // dont need this, updateActiveEffect always triggers so dont need this
+            // effectData.effect.parent.updateTokenLightVision();
         }
     });
-    Hooks.on("createActiveEffect", (effect, options, id) => {
+    /**
+     * when a update is triggered for an effect we check vision/light on token settings
+     */
+    Hooks.on("updateActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js createActiveEffect", { effect, options, id });
+        debug.log("hooks.js updateActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            debug.log("hooks.js createActiveEffect========", effect.parent);
-            effect.parent.updateTokenLightVision();
-        }
-
-    });
-    Hooks.on("deleteActiveEffect", (effect, options, id) => {
-        if (!game.user.isGM) return;
-        debug.log("hooks.js deleteActiveEffect", { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            debug.log("hooks.js deleteActiveEffect=====", effect.parent);
+            // debug.log("hooks.js updateActiveEffect=====", effect.parent);
             effect.parent.updateTokenLightVision();
         }
     });
-
-
-
+    // Hooks.on("createActiveEffect", (effect, options, id) => {
+    //     if (!game.user.isGM) return;
+    //     debug.log("hooks.js createActiveEffect", { effect, options, id });
+    //     if (['character', 'npc'].includes(effect.parent.type)) {
+    //         debug.log("hooks.js createActiveEffect========", effect.parent);
+    //         effect.parent.updateTokenLightVision();
+    //     }
+    // });
+    // Hooks.on("deleteActiveEffect", (effect, options, id) => {
+    //     if (!game.user.isGM) return;
+    //     debug.log("hooks.js deleteActiveEffect", { effect, options, id });
+    //     if (['character', 'npc'].includes(effect.parent.type)) {
+    //         debug.log("hooks.js deleteActiveEffect=====", effect.parent);
+    //         effect.parent.updateTokenLightVision();
+    //     }
+    // });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         debug.log("Hooks:preCreateToken", { token, tokenData, options });
         // debug.log("Hooks:preCreateToken END");
