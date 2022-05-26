@@ -256,6 +256,7 @@ export class OSRICItem extends Item {
         break;
 
       case "action-heal-roll":
+        dd.options.isDamage = false;
         diceManager.rollDamage(dd);
         break;
 

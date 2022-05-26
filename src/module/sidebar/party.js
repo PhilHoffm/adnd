@@ -648,6 +648,7 @@ export class PartySidebar extends SidebarTab {
                 const current = parseInt(actor.data.data.currency[coinType]) || 0;
                 actor.update({ [`data.currency.${coinType}`]: current + coinPer })
                 debug.log("party.js memberSplit", { actor, coinPer, current })
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)
                 await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);
             }
         }

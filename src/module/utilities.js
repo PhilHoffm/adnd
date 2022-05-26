@@ -745,7 +745,7 @@ export async function setSaveCache(sourceActor, targetToken) {
  * @param {*} title 
  * @param {*} message 
  */
-export function chatMessage(speaker, title = `Message`, message = `Forgot something...`) {
+export function chatMessage(speaker, title = `Message`, message = `Forgot something...`, rollMode = null) {
     let chatData = {
         title: title,
         content: `<div><h2>${title}</h2></div>    
@@ -755,7 +755,7 @@ export function chatMessage(speaker, title = `Message`, message = `Forgot someth
         type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode") 
-    // ChatMessage.applyRollMode(chatData, 'selfroll')
+    if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
     ChatMessage.create(chatData);
 }
 
