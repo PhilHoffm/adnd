@@ -386,14 +386,17 @@ async function osricAttackRoll(dd, targetToken) {
         }
 
         // get the modifiers for hit from proficiencies
+        let proficientWithWeapon = false;
         for (const profItem of dd.source.data.data.proficiencies) {
             for (const weapon of Object.values(profItem.data.data.appliedto)) {
                 if (weapon.id === dd.item.id) {
                     const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit, dd.source.getRollData());
                     profHit += weaponHitMod;
+                    proficientWithWeapon = true;
                 }
             }
         } // end profs check
+        if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
 
         switch (dd.item.data.data.attack.type) {
             case "melee":

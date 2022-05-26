@@ -50,6 +50,7 @@
             padding: 1px;
 
             .save-label {
+                // background-color: $c-mid;
                 text-align: center;
                 font-weight: 700;
                 flex-grow: 0;
@@ -143,6 +144,15 @@
                 border-top: none;
             }
             .fields {
+                tr:nth-of-type(odd) {
+                    background-color: $item-background-color;
+                  }
+                
+                  tr:nth-of-type(even) {
+                    background-color: $item-background-alt-color;
+                  }
+    
+    
                 padding: 4px;
                 font-size: smaller;
             }
@@ -334,6 +344,13 @@
             border-bottom: 1px groove black;
         }
         .class-list {
+            li:nth-of-type(odd) {
+                background-color: $item-background-color;
+              }
+            
+              li:nth-of-type(even) {
+                background-color: $item-background-alt-color;
+              }            
             .class-controls {
                 flex: 0 0 50px;
                 font-size: 10px;
