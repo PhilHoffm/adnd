@@ -10,7 +10,7 @@ import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 // import { OSRICToken } from "./token/token.js";
-import { OSRICActiveEffect, OSRICTokenLayer, OSRICTokenDocument, OSRICSidebarDirectory, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory } from "./overrides.js";
+import { OSRICActiveEffect, OSRICTokenLayer, OSRICTokenDocument, OSRICSidebarDirectory, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -99,6 +99,7 @@ Hooks.once('init', async function () {
   CONFIG.ui.journal = OSRICJournalDirectory;
   CONFIG.ui.items = OSRICItemDirectory;
   CONFIG.ui.tables = OSRICRollTableDirectory;
+  CONFIG.ui.actors = OSRICActorDirectory;
   //----
 
   // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;

@@ -22,7 +22,6 @@ export class OSRICNPCSheet extends OSRICActorSheet {
 
     /** @override */
     get template() {
-        // //TODO Add lootable sheet for npcs
         if (!this.actor.isOwner || !game.user.isGM) {
             if (this.canLoot) {
                 debug.log("actor-sheet.js template using npc-loot-sheet")
@@ -60,6 +59,8 @@ export class OSRICNPCSheet extends OSRICActorSheet {
             html.find(".actor-npc-longrest").click(async (event) => {
                 if (await dialogManager.dialogConfirm('Perform long rest?', 'Rest')) {
                     this.actor.longRest();
+                } else {
+                    debug.log("actor-sheet-nps.js OSRICNPCSheet FALSE CONFIRM");
                 }
             });
 
@@ -82,8 +83,10 @@ export class OSRICNPCSheet extends OSRICActorSheet {
                 saveBundle[key].value = systemSaveTable[hdValue][OSRIC.saveArrayMap[key]];
             };
             this.actor.update({ 'data.saves': saveBundle });
-
+        } else {
+            debug.log("actor-sheet-nps.js _recalculateSaves FALSE CONFIRM");
         }
+
     }
 
     /**

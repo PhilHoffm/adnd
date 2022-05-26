@@ -202,9 +202,18 @@ export default function () {
         debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatManager._preUpdateCombat(combat, updateData, options, userId);
     });
+    Hooks.on("createCombat", async (combat, updateData, options, userId) => {
+        debug.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
+    });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
         debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatManager._updateCombat(combat, updateData, options, userId);
+    });
+    Hooks.on("preDeleteCombat", async (combat, updateData, options, userId) => {
+        debug.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
+    });
+    Hooks.on("deleteCombat", async (combat, updateData, options, userId) => {
+        debug.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
     });
 
     //triggers when adding combatant to combat tracker. also preCreateCombatant 

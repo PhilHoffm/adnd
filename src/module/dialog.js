@@ -159,10 +159,6 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
                     label: 'Select',
                     callback: html => resolve(_onDialogSubmit(html))
                 },
-                // cancel: {
-                //     label: 'None',
-                //     callback: html => resolve(_onDialogSubmit(html))
-                // }
             },
             close: () => resolve(undefined)
         }, options).render(true);

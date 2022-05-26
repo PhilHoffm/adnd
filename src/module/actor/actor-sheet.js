@@ -607,6 +607,8 @@ export class OSRICActorSheet extends ActorSheet {
           user: game.user.id,
           sourceTokenId: this.actor.token.id,
         });
+      } else {
+        debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
       }
       // game.party.shareLootedCoins(this.actor);
     });
@@ -1303,6 +1305,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       }
 
+    } else {
+      debug.log("actor-sheet.js _classControl FALSE CONFIRM");
     }
   }
 

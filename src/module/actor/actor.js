@@ -1314,10 +1314,13 @@ export class OSRICActor extends Actor {
   // is this npc dead?
   get isDead() {
     if (this.type === 'character') return false;
-    return (this.data.data.attributes.hp.value === 0);
+    // debug.log("actor.js isDead", this.data.data.attributes.hp)
+    return (this.data.data.attributes.hp.max !== 0 && this.data.data.attributes.hp.value === 0);
   }
 
   get isLootable() {
+
+    // debug.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.data.data.lootable)
 
     switch (this.type) {
       case 'npc':
@@ -1336,7 +1339,7 @@ export class OSRICActor extends Actor {
 
   // give pcs limited view if the npc is lootable
   get permission() {
-    // debug.log("actor.js permission", super.permission, Math.max(super.permission, 1))
+    // debug.log("actor.js permission", super.permission, Math.max(super.permission, 1), this.isLootable)
     if (game.user.isGM || !this.isLootable) {
       return super.permission;
     }
