@@ -498,7 +498,8 @@ export class PartySidebar extends SidebarTab {
             const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
             membersBundle.splice(index, 1);
             await this.setMembers(membersBundle);
-            this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
+            if (actor && actor.name)
+                this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
         }
     }
 

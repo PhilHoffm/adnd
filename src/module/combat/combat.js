@@ -412,6 +412,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             let effectsBundle = duplicate(targetToken.actor.data.effects);
             let absorbed = 0;
             let depletedEffect = []
+            let updatedEffects = false;
             effectsBundle.forEach((effect, efindex) => {
                 if (!effect.disabled) {
                     effect.changes.forEach((change, index) => {
@@ -419,6 +420,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                             const rollTotalOrig = rollTotal;
                             let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
                             if (amount && dmgtype) {
+                                updatedEffects = true;
                                 amount = parseInt(amount);
                                 if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
                                     let amountleft = amount;
@@ -445,14 +447,17 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                     });
                 }
             });
-            utilitiesManager.runAsGM({
-                operation: 'actorUpdate',
-                user: game.user.id,
-                // targetActorId: targetToken.actor.id,
-                targetTokenId: targetToken.id,
-                // sourceActorId: sourceActor.id,
-                update: { 'effects': effectsBundle },
-            });
+            if (updatedEffects) {
+                utilitiesManager.runAsGM({
+                    sourceFunction: 'applyDamageAdjustments',
+                    operation: 'actorUpdate',
+                    user: game.user.id,
+                    // targetActorId: targetToken.actor.id,
+                    targetTokenId: targetToken.id,
+                    // sourceActorId: sourceActor.id,
+                    update: { 'effects': effectsBundle },
+                });
+            }
             if (depletedEffect.length)
                 utilitiesManager.runAsGM({
                     operation: 'deleteActiveEffect',
@@ -517,17 +522,16 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         // console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
 
         if (bDamage) {
-            nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment),
-                hpPath.min, hpPath.max);
+            nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment), hpPath.min, hpPath.max);
         } else {
-            nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment),
-                hpPath.min, hpPath.max);
+            nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment), hpPath.min, hpPath.max);
         }
 
         nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
 
         // console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
         utilitiesManager.runAsGM({
+            sourceFunction: 'sendHealthAdjustChatCard',
             operation: 'adjustTargetHealth',
             user: game.user.id,
             targetTokenId: targetToken.id,

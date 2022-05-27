@@ -505,6 +505,7 @@ async function osricAttackRoll(dd, targetToken) {
                 let effectsBundle = duplicate(targetToken.actor.data.effects);
                 // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
                 let depletedEffect = [];
+                let updatedEffects = false;
                 effectsBundle.forEach((effect, efindex) => {
                     if (!effect.disabled && bSuccess) { // we check success incase we mirrored this already in the loop
                         effect.changes.forEach(change => {
@@ -522,6 +523,7 @@ async function osricAttackRoll(dd, targetToken) {
                                         // remove a mirror
                                         change.value -= 1;
                                         bSuccess = false;
+                                        updatedEffects = true;
                                         dd.options.label += ' STRUCK MIRROR ';
                                         if (change.value <= 0) depletedEffect.push(effect._id);
                                     }
@@ -534,6 +536,7 @@ async function osricAttackRoll(dd, targetToken) {
                                     // remove a mirror
                                     change.value -= 1;
                                     bSuccess = false;
+                                    updatedEffects = true;
                                     dd.options.label += ' STRUCK STONESKIN ';
                                     if (change.value <= 0) depletedEffect.push(effect._id);
                                 }
@@ -541,12 +544,15 @@ async function osricAttackRoll(dd, targetToken) {
                         });
                     }
                 }); // end mirror/stone check
-                utilitiesManager.runAsGM({
-                    operation: 'actorUpdate',
-                    user: game.user.id,
-                    targetTokenId: targetToken.id,
-                    update: { 'effects': effectsBundle },
-                });
+                if (updatedEffects) {
+                    utilitiesManager.runAsGM({
+                        sourceFunction: 'osricAttackRoll',
+                        operation: 'actorUpdate',
+                        user: game.user.id,
+                        targetTokenId: targetToken.id,
+                        update: { 'effects': effectsBundle },
+                    });
+                }
                 if (depletedEffect.length)
                     utilitiesManager.runAsGM({
                         operation: 'deleteActiveEffect',

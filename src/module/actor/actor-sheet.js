@@ -155,6 +155,7 @@ export class OSRICActorSheet extends ActorSheet {
         // remove count from loot source
         const sourceCountRemaining = sourceActor.data.data.currency[currencyType] - lootCount;
         await utilitiesManager.runAsGM({
+          sourceFunction: '_onDropCoin',
           operation: 'actorUpdate',
           user: game.user.id,
           targetTokenId: sourceToken.id,
