@@ -1721,7 +1721,7 @@ export class OSRICActorSheet extends ActorSheet {
     if (this?.token?.combatant) {
       const combat = this.token.combatant.combat;
       if (combat) {
-        if (this.token.combatant.data.manualInitiative) {
+        if (this.token.actor.manualInitiative) {
           if (!await dialogManager.dialogConfirm('Force re-roll initiative?', 'Confirm Re-Roll')) {
             return;
           }
@@ -1730,7 +1730,7 @@ export class OSRICActorSheet extends ActorSheet {
         if (isNaN(init.mod)) return null;
         const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()} +${init.mod} ` : ``;
         await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
-        this.token.combatant.data.manualInitiative = true;
+        this.token.actor.update({ 'data.manualInitiative': true });
         if (this.rendered) this.render(true);
       }
     }
