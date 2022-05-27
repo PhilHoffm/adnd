@@ -16,8 +16,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
     // console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
-    // console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", { chatCard });
-    // console.log("chat.js", "-------------------setVisibilityChatActionButtons chatCard-----------------------", chatCard.length);
+    // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
     if (chatCard.length > 0) {
         // console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
@@ -29,27 +28,34 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
 
         // Otherwise conceal action buttons except for saving throw
         const buttons = chatCard.find("button[data-action]");
-        // console.log("chat.js", "setVisibilityChatActionButtons", { chatCard, buttons, isOwner, isGM });
         buttons.each((i, btn) => {
-            // console.log("chat.js", "setVisibilityChatActionButtons", "btn", btn);
-            // console.log("chat.js", "setVisibilityChatActionButtons", "btn.dataset", btn.dataset.action);
             const buttonAction = btn.dataset.action || "";
-
-            // console.log("chat.js", "setVisibilityChatActionButtons", "buttonAction:", buttonAction);
             switch (buttonAction) {
-
                 case "undo-action-effect":
                 case "undo-healthadjust":
                     if (!isGM) btn.style.display = "none";
                     break;
 
                 default:
-                    if (!isGM && !isOwner) btn.style.display = "none";
+                    if (!isGM && !isOwner) {
+                        btn.style.display = "none";
+                    }
+                    // console.log("chat.js setVisibilityChatActionButtons", { isGM, isOwner })
                     break;
             }
-
         });
-
+        // const selections = chatCard.find("select");
+        // selections.each((i, select) => {
+        //     if (!isGM && !isOwner) {
+        //         select.style.display = "none";
+        //     }
+        // });
+        const divs = chatCard.find("div.card-buttons");
+        divs.each((i, dv) => {
+            if (!isGM && !isOwner) {
+                dv.style.display = "none";
+            }
+        });
     }
 }
 

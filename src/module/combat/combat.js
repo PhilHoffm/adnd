@@ -64,8 +64,8 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  * @param {*} userId 
  */
 export async function _updateCombat(combat, updateData, options, userId) {
-    if (!game.user.isGM) return;
-    // debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
+    // if (!game.user.isGM) return;
+    debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
@@ -107,8 +107,9 @@ export function nextCombatantsTurn(combat) {
  * @param {*} combat 
  */
 export function newRound(combat) {
-    // debug.log("combat.js newRound", { combat });
+    debug.log("combat.js newRound", { combat });
     combat.combatants.forEach(entry => {
+        debug.log("combat.js newRound", { entry });
         // reset our internal tracker for initiative rolled this round
         entry.data.manualInitiative = false;
         // this is done so the manualInitiative token trigger for initiative roll 

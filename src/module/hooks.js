@@ -225,6 +225,14 @@ export default function () {
             combat.token.actor.reRender();
         }
     });
+    Hooks.on("updateCombatant", async (combat, options, id) => {
+        debug.log("hooks.js Hook: updateCombatant", { combat, options, id });
+
+        // to refresh initiative indicator
+        if (combat.token.actor.type === 'character') {
+            combat.token.actor.reRender();
+        }
+    });
     Hooks.on("deleteCombatant", async (combat, options, id) => {
         debug.log("hooks.js Hook: deleteCombatant", { combat, options, id });
 
