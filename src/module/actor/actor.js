@@ -1330,7 +1330,8 @@ export class OSRICActor extends Actor {
 
       case 'lootable':
         const lootable = this.data.data.lootable;
-        if (lootable) return true;
+        // if this is loot actor and it's a token
+        if (lootable && this.isToken) return true;
         break;
     }
 

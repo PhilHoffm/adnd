@@ -112,12 +112,6 @@ export function newRound(combat) {
         debug.log("combat.js newRound", { entry });
         // reset our internal tracker for initiative rolled this round
         entry.actor.update({ 'data.manualInitiative': false });
-        // this is done so the manualInitiative token trigger for initiative roll 
-        // is updated since it's not actor/actor-sheet data
-        if (entry.actor.type === 'character') {
-            if (entry.actor.sheet.rendered)
-                entry.actor.sheet.render(true);
-        }
         // clear saveCache
         processSaveCache(entry);
 

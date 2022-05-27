@@ -204,7 +204,7 @@ export class OSRICPermissionControl extends PermissionControl {
         }
 
         const allFolders = (folderDoc) => {
-            console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
+            // console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
             const cls = getDocumentClass(folderDoc.type);
             const updates = folderDoc.content.map(e => {
                 const p = foundry.utils.deepClone(e.data.permission);

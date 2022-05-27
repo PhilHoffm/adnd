@@ -51,6 +51,9 @@ export default function () {
     /**
      * This is for ActiveEffects
      */
+    Hooks.on("preCreateActiveEffect", (effect, effectData, options, userId) => {
+        debug.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
+    });
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js applyActiveEffect", { actor, effectData });
