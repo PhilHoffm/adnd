@@ -60,10 +60,14 @@ export class OSRICActiveEffect extends ActiveEffect {
         if (!this.parent instanceof OSRICActor) {
             return null;
         }
-        const [match, itemId] = this.data.origin.match(/Item\.([a-zA-Z0-9]+$)/i);
-        if (itemId) {
-            const item = this.parent.items.get(itemId);
-            return item;
+        console.log("OSRICActiveEffect originItem", this.data.origin)
+        if (this.data?.origin && this.data.origin.search("\.Item\.") > 0) {
+            console.log("OSRICActiveEffect originItem 2", this.data.origin)
+            const [match, itemId] = this.data.origin.match(/Item\.([a-zA-Z0-9]+$)/i);
+            if (itemId) {
+                const item = this.parent.items.get(itemId);
+                return item;
+            }
         }
 
         return null;

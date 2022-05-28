@@ -104,7 +104,7 @@ async function processSave(dd) {
             const modes = game.osric.const.ACTIVE_EFFECT_MODES;
             for (const effect of targetActor.data.effects) {
                 // console.log("dice.js processSave save effect mods ", effect)
-                if (!effect.data.disabled) {
+                if (!effect.data.disabled && !effect.isSuppressed) {
                     let nModifier = 0;
                     for (const change of effect.data.changes) {
                         // console.log("dice.js processSave save effect mods ", change)
@@ -507,7 +507,7 @@ async function osricAttackRoll(dd, targetToken) {
                 let depletedEffect = [];
                 let updatedEffects = false;
                 effectsBundle.forEach((effect, efindex) => {
-                    if (!effect.disabled && bSuccess) { // we check success incase we mirrored this already in the loop
+                    if (!effect.disabled && !effect.isSuppressed && bSuccess) { // we check success incase we mirrored this already in the loop
                         effect.changes.forEach(change => {
                             if (change.key === 'MIRRORIMAGE' && bSuccess) {
                                 const mirrorCount = parseInt(change.value);

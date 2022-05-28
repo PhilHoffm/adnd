@@ -61,7 +61,7 @@ export default function () {
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
             // debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
             // if the duration.seconds has a value and startTIme is 0, set it.
-            if (!effectData.effect.data.disabled &&
+            if (!effectData.effect.data.disabled && !effectData.effect.isSuppressed &&
                 effectData.effect.data.duration.seconds &&
                 !effectData.effect.data.duration.startTime) {
                 effectData.effect.update({ 'duration.startTime': game.time.worldTime });
@@ -93,14 +93,13 @@ export default function () {
     //         effect.parent.updateTokenLightVision();
     //     }
     // });
-    // Hooks.on("deleteActiveEffect", (effect, options, id) => {
-    //     if (!game.user.isGM) return;
-    //     debug.log("hooks.js deleteActiveEffect", { effect, options, id });
-    //     if (['character', 'npc'].includes(effect.parent.type)) {
-    //         debug.log("hooks.js deleteActiveEffect=====", effect.parent);
-    //         effect.parent.updateTokenLightVision();
-    //     }
-    // });
+    Hooks.on("deleteActiveEffect", (effect, options, id) => {
+        if (!game.user.isGM) return;
+        debug.log("hooks.js deleteActiveEffect", { effect, options, id });
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            effect.parent.updateTokenLightVision();
+        }
+    });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         debug.log("Hooks:preCreateToken", { token, tokenData, options });
         // debug.log("Hooks:preCreateToken END");

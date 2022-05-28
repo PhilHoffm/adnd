@@ -183,7 +183,7 @@ function processOngoingDamage(tokenDocument) {
     // console.log("combat.js processOngoingDamage", tokenDocument);
     // combat.combatant.id;
     for (const effect of tokenDocument.actor.data.effects) {
-        if (!effect.data.disabled) {
+        if (!effect.data.disabled && !effect.isSuppressed) {
             for (const change of effect.data.changes) {
                 if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
                     // console.log("combat.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
@@ -260,7 +260,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         let newTotal = rollTotal;
         findOneMatch:
         for (const effect of targetActor.data.effects) {
-            if (!effect.data.disabled) {
+            if (!effect.data.disabled && !effect.isSuppressed) {
                 for (const change of effect.data.changes) {
                     if (change.key === `data.mods.${resistanceType}`) {
                         const resists = change.value.split(",").map(function (entry) {
@@ -409,7 +409,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             let depletedEffect = []
             let updatedEffects = false;
             effectsBundle.forEach((effect, efindex) => {
-                if (!effect.disabled) {
+                if (!effect.disabled && !effect.isSuppressed) {
                     effect.changes.forEach((change, index) => {
                         if (rollTotal > 0 && change.key === 'ABSORB') {
                             const rollTotalOrig = rollTotal;
@@ -600,7 +600,7 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
     for (const effect of sourceActor.data.effects) {
         // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
-        if (!effect.data.disabled &&
+        if (!effect.data.disabled &&  !effect.isSuppressed &&
             ((sourceItem && effect.data.origin === sourceItem.uuid) ||
                 effect.data.origin === sourceActor.uuid)) {
             for (const change of effect.data.changes) {

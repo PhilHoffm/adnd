@@ -98,7 +98,7 @@ export class OSRICItem extends Item {
    * is this item equpped?
    */
   get isEquipped() {
-    return (this.isOwned && this.data.data.location.state === 'equipped');
+    return (this.isOwned && this.data.data.location?.state === 'equipped');
   }
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc

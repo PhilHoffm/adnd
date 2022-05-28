@@ -127,25 +127,25 @@ export function getEffectsByChangesKey(keymatch, effects) {
     return effects.filter((e) => e.data.changes?.find((ee) => ee.key === keymatch));
 }
 
-/**
- * 
- * Returns effects with remaining uses of keymatch
- * 
- * @param {String} keymatch  MIRRORIMAGE or STONESKIN 
- * @param {Array of Object} effects array
- * @returns array of effects
- */
-export function getEffectKeyWithUses(keymatch, effects) {
-    const filtered = effects.filter((effect) => {
-        if (!effect.disabled) {
-            for (let step = 0; step < effect.data.changes.length; step++) {
-                const nCount = parseInt(effect.data.changes[step].value || 0)
-                return (nCount && effect.data.changes[step].key === keymatch);
-            }
-        }
-    });
-    return filtered;
-}
+// /**
+//  * 
+//  * Returns effects with remaining uses of keymatch
+//  * 
+//  * @param {String} keymatch  MIRRORIMAGE or STONESKIN 
+//  * @param {Array of Object} effects array
+//  * @returns array of effects
+//  */
+// export function getEffectKeyWithUses(keymatch, effects) {
+//     const filtered = effects.filter((effect) => {
+//         if (!effect.disabled && !effect.isSuppressed) {
+//             for (let step = 0; step < effect.data.changes.length; step++) {
+//                 const nCount = parseInt(effect.data.changes[step].value || 0)
+//                 return (nCount && effect.data.changes[step].key === keymatch);
+//             }
+//         }
+//     });
+//     return filtered;
+// }
 
 /**
  * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
@@ -349,7 +349,7 @@ export async function manageEffectExpirations(worldTime) {
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
                 // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
-                if (!effect.data.disabled) {
+                if (!effect.data.disabled && !effect.isSuppressed) {
                     if (effect.data.duration?.seconds) {
                         if (!effect.data.duration?.startTime) {
                             // set a startTime to game.time.worldTime?
