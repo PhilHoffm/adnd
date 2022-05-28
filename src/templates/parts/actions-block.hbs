@@ -33,7 +33,7 @@
                             <div class="action-type">{{ capfirst action.type }}</div>
 
                             {{#if (eq action.type 'use') }}
-                            <div class="action-type">Uses {{ action.resource.count.value }}</div>
+                            <div class="action-type">Used {{ action.resource.count.value }}</div>
                             {{/if}}
 
                             {{#if (eq action.ability 'none') }}

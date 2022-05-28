@@ -74,8 +74,27 @@ export class OSRICActiveEffect extends ActiveEffect {
      * getter override to determine if the item is equipped, if not, supress.
      */
     get isSuppressed() {
-        if (this.originItem) {
-            return !this.originItem.isEquipped;
+        const originItem = this.originItem;
+        if (originItem) {
+            "item",
+                "ability",
+                "armor",
+                "background",
+                "bundle",
+                "container",
+                "class",
+                "encounter",
+                "potion",
+                "proficiency",
+                "race",
+                "spell",
+                "skill",
+                "weapon"
+            if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
+                return super.isSuppressed;
+            } else {
+                return !this.originItem.isEquipped;
+            }
         }
         return super.isSuppressed;
     }

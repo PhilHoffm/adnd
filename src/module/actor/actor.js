@@ -1439,7 +1439,9 @@ export class OSRICActor extends Actor {
     if (token) {
       // debug.log("actor.js updateTokenLightVision", token);
       for (const effect of this.effects) {
+        // debug.log("actor.js updateTokenLightVision1 ", { effect }, effect.isSuppressed)
         if (!effect.data.disabled && !effect.isSuppressed) {
+          // debug.log("actor.js updateTokenLightVision2 ", { effect })
           for (const change of effect.data.changes) {
             if (change.key === "VISION" && change.value.length) {
               try {
@@ -1489,6 +1491,7 @@ export class OSRICActor extends Actor {
         }
       }
       if (!sightFound) {
+        // debug.log("actor.js updateTokenLightVision no sightFound")
         let visionRange = 0;
         if (this.type === 'npc') {
           const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
@@ -1523,6 +1526,7 @@ export class OSRICActor extends Actor {
         }
       }
       if (!lightFound) {
+        // debug.log("actor.js updateTokenLightVision no lightFound")
         token.update({
           'light.dim': 0,
           'light.bright': 0,
