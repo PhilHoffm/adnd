@@ -772,3 +772,37 @@ export function makeItemListRecord(itm) {
         return { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type };
     }
 }
+
+/**
+ * 
+ * Take a time type (round|turn|hour|day) and convert the
+ * count to seconds for duration management.
+ * 
+ * @param {*} type 
+ * @param {*} count 
+ * @returns Integer (seconds)
+ */
+export function convertTimeToSeconds(count, type = 'round') {
+    let timeMultiplier = 60;
+    switch (type) {
+        // turn is 10 rounds
+        case 'turn':
+            timeMultiplier = 600;
+            break;
+        // hour is 6 turns
+        case 'hour':
+            timeMultiplier = 3600;
+            break;
+        // day is 24 hours
+        case 'day':
+            timeMultiplier = 86400;
+            break;
+
+        // default is round, 60 seconds
+        default:
+            timeMultiplier = 60;
+            break;
+    }
+
+    return count * timeMultiplier;
+}

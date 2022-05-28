@@ -2,39 +2,7 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
-/**
- * 
- * Take a time type (round|turn|hour|day) and convert the
- * count to seconds for duration management.
- * 
- * @param {*} type 
- * @param {*} count 
- * @returns Integer (seconds)
- */
-function convertTimeToSeconds(count, type = 'round') {
-    let timeMultiplier = 60;
-    switch (type) {
-        // turn is 10 rounds
-        case 'turn':
-            timeMultiplier = 1800;
-            break;
-        // hour is 6 turns
-        case 'hour':
-            timeMultiplier = 3600;
-            break;
-        // day is 24 hours
-        case 'day':
-            timeMultiplier = 86400;
-            break;
 
-        // default is round, 60 seconds
-        default:
-            timeMultiplier = 60;
-            break;
-    }
-
-    return count * timeMultiplier;
-}
 
 /**
  * Manage Active Effect instances through the Actor Sheet via effect control buttons.
@@ -147,30 +115,30 @@ export function getEffectsByChangesKey(keymatch, effects) {
 //     return filtered;
 // }
 
-/**
- * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
- * First, collect a list of effects that contain the values you want.
- * hand off to this function and get a total from all values appened together
- * 
- * getEffectChangesValueTotal("ATTACK",effectList)
- * 
- * @param {String} keymatch 
- * @param {List of effects} effectList 
- */
-export function getEffectChangesValueTotal(keymatch, effectList) {
-    let formula = "";
-    effectList.forEach(element => {
-        element.changes.forEach(chg => {
-            if (keymatch === chg.key) {
-                if (chg.value.length > 0) {
-                    formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value
-                }
-            }
-        });
-    });
+// /**
+//  * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
+//  * First, collect a list of effects that contain the values you want.
+//  * hand off to this function and get a total from all values appened together
+//  * 
+//  * getEffectChangesValueTotal("ATTACK",effectList)
+//  * 
+//  * @param {String} keymatch 
+//  * @param {List of effects} effectList 
+//  */
+// export function getEffectChangesValueTotal(keymatch, effectList) {
+//     let formula = "";
+//     effectList.forEach(element => {
+//         element.changes.forEach(chg => {
+//             if (keymatch === chg.key) {
+//                 if (chg.value.length > 0) {
+//                     formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value
+//                 }
+//             }
+//         });
+//     });
 
-    return formula;
-}
+//     return formula;
+// }
 
 
 /**
@@ -211,7 +179,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    let effectDuration = convertTimeToSeconds((formula ? durationRollResult.total : 0), action.effect.duration.type);
+    let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult.total : 0), action.effect.duration.type);
 
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
