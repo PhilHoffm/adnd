@@ -1083,7 +1083,7 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * @param {*} event 
    */
-  _itemLocationControls(event) {
+  async _itemLocationControls(event) {
     // console.log("actor-sheet.js _itemLocationControls", { event });
     const li = $(event.currentTarget).parents(".item");
     const itemId = li.data("id");
@@ -1099,7 +1099,8 @@ export class OSRICActorSheet extends ActorSheet {
       newState = locationState.EQUIPPED;
     }
 
-    item.update({ 'data.location.state': newState });
+    await item.update({ 'data.location.state': newState });
+    Hooks.call("updateItemLocationState", this.actor, item);
   }
 
   /**

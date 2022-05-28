@@ -45,7 +45,8 @@ export class OSRICItem extends Item {
       // console.log("item.js prepareDerivedData itemData", itemData);
       action.prepareDerivedData(this);
 
-      if (this.isOwned && itemData.data.quantity > 0 && !game.osric.config.nonInventoryTypes.includes(this.type) &&
+      if (this.isOwned && itemData.data.quantity > 0 &&
+        !game.osric.config.nonInventoryTypes.includes(this.type) &&
         (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
 
         itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
@@ -91,6 +92,13 @@ export class OSRICItem extends Item {
       return true;
 
     return false;
+  }
+
+  /**
+   * is this item equpped?
+   */
+  get isEquipped() {
+    return (this.isOwned && this.data.data.location.state === 'equipped');
   }
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc

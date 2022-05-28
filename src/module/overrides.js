@@ -1,3 +1,4 @@
+import { OSRICActor } from "./actor/actor.js";
 import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
 /**
@@ -54,6 +55,29 @@ export class OSRICTokenDocument extends TokenDocument {
  * 
  */
 export class OSRICActiveEffect extends ActiveEffect {
+
+    get originItem() {
+        if (!this.parent instanceof OSRICActor) {
+            return null;
+        }
+        const [match, itemId] = this.data.origin.match(/Item\.([a-zA-Z0-9]+$)/i);
+        if (itemId) {
+            const item = this.parent.items.get(itemId);
+            return item;
+        }
+
+        return null;
+    }
+    /**
+     * getter override to determine if the item is equipped, if not, supress.
+     */
+    get isSuppressed() {
+        if (this.originItem) {
+            return !this.originItem.isEquipped;
+        }
+        return super.isSuppressed;
+    }
+
     _applyUpgrade(actor, change) {
         // console.log("osric.js _applyUpgrade", { actor, change });
         let { key, value, mode } = change;

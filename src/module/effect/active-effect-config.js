@@ -30,5 +30,4 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
 
         return sheetData;
     }
-
 }

@@ -73,11 +73,15 @@ export default function () {
     /**
      * when a update is triggered for an effect we check vision/light on token settings
      */
+    Hooks.on("updateItemLocationState", (actor, item) => {
+        debug.log("hooks.js updateItemLocationState", { actor, item });
+        actor.updateTokenLightVision();
+    });
+
     Hooks.on("updateActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js updateActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            // debug.log("hooks.js updateActiveEffect=====", effect.parent);
             effect.parent.updateTokenLightVision();
         }
     });

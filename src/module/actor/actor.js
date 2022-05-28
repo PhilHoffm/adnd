@@ -1439,7 +1439,7 @@ export class OSRICActor extends Actor {
     if (token) {
       // debug.log("actor.js updateTokenLightVision", token);
       for (const effect of this.effects) {
-        if (!effect.data.disabled) {
+        if (!effect.data.disabled && !effect.isSuppressed) {
           for (const change of effect.data.changes) {
             if (change.key === "VISION" && change.value.length) {
               try {
