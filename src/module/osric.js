@@ -117,6 +117,10 @@ Hooks.once('init', async function () {
     osricVariant: game.settings.get("osric", "osricVariant"),
     debugMode: game.settings.get("osric", "debugMode"),
   }
+  // set defeated icon to something special
+  CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;
+  const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });
+  if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = OSRIC.icons.general.combat.effects.defeated;
 
   // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
 

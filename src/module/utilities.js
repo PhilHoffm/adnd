@@ -1,4 +1,5 @@
 
+import { OSRIC } from './config.js';
 import * as effectManager from "./effect/effects.js";
 import * as actionManager from "./apps/action.js";
 import * as initLibrary from "./library.js"
@@ -248,6 +249,8 @@ async function setHealthStatusMarkers(targetActor) {
             game.party.addDefeatedAward(thisActorsToken);
         }
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
+        debug.log("OSRIC", CONFIG.controlIcons.defeated)
+        // const defeatedIcon = OSRIC.icons.general.combat.effects.defeated;
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
         if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {

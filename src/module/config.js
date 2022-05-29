@@ -45,7 +45,10 @@ OSRIC.icons = {
             "melee": "icons/weapons/swords/swords-cutlasses-white.webp",
             "thrown": "icons/weapons/thrown/bomb-fuse-red-black.webp",
             "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
-        }
+            "effects": {
+                "defeated": "systems/osric/icons/general/rip.png",
+            }
+        },
     }
 }
 
