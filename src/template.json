@@ -167,7 +167,8 @@
                   "type": "",
                   "value": 0
                },
-               "size":"medium"
+               "size":"medium",
+               "identified": false
             },
             "details":{
                "biography":{
