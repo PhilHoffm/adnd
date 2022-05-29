@@ -46,6 +46,7 @@ export async function runAsGM(data = {}) {
             ...data
         }
         // Emit a socket event
+        console.trace("runAsGM", { data, dataPacket });
         await game.socket.emit('system.osric', dataPacket);
     }
 }
@@ -57,11 +58,13 @@ export async function runAsGM(data = {}) {
  * @param {*} data Requested command data
  */
 export async function processGMCommand(data = {}) {
-    const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
+    // const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
+    const activeGMs = game.users.filter((user) => user.isGM && user.active);
+    const findGM = activeGMs.length ? activeGMs[0] : null;
+    console.trace("processGMCommand", { data, activeGMs, findGM });
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
-        console.log("utilities.js processGMCommand", { data })
-        console.log("utilities.js processGMCommand game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];", game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id))
+        console.trace("processGMCommand No GM connected to process requested command.");
     } else {
         if (!game.osric.runAsGMRequestIds[data.requestId]) {
 

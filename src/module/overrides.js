@@ -76,20 +76,7 @@ export class OSRICActiveEffect extends ActiveEffect {
     get isSuppressed() {
         const originItem = this.originItem;
         if (originItem) {
-            "item",
-                "ability",
-                "armor",
-                "background",
-                "bundle",
-                "container",
-                "class",
-                "encounter",
-                "potion",
-                "proficiency",
-                "race",
-                "spell",
-                "skill",
-                "weapon"
+            // these types of items dont need to be equipped to work
             if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
                 return super.isSuppressed;
             } else {
