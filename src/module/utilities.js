@@ -65,38 +65,39 @@ export async function processGMCommand(data = {}) {
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
         console.trace("processGMCommand No GM connected to process requested command.");
-    } else {
-        if (!game.osric.runAsGMRequestIds[data.requestId]) {
+    } else
+        // check to see if the GM we found is the person we've emit'd to and if so run command.
+        if (findGM.id === game.user.id) {
+            if (!game.osric.runAsGMRequestIds[data.requestId]) {
 
-            // console.log("utilities.js processGMCommand", { data });
+                // console.log("utilities.js processGMCommand", { data });
 
-            // We do this to make sure the command is only run once if more than 
-            // one GM is on the server
-            game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
+                // We do this to make sure the command is only run once if more than 
+                // one GM is on the server
+                game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
 
-            /**
-             * "data" is serialized and deserialized so the type is lost.
-             * Because of that we just exchange IDs when we need protos/etc 
-             * and load them where needed
-             * 
-             */
-            // let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
-            // let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
+                /**
+                 * "data" is serialized and deserialized so the type is lost.
+                 * Because of that we just exchange IDs when we need protos/etc 
+                 * and load them where needed
+                 * 
+                 */
+                // let source = data.sourceId ? canvas.tokens.get(data.sourceId) : undefined;
+                // let target = data.targetId ? canvas.tokens.get(data.targetId) : undefined;
 
-            // const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
-            // const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
-            // const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
+                // const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+                // const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+                // const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
 
-            // console.log("utilities.js processGMCommand", { data });
+                // console.log("utilities.js processGMCommand", { data });
 
-            await runGMCommand(data);
-        } else {
-            // requestId already processed
-            console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
-            ui.notifications.error(`Duplicate asGM request command.`, { permanent: true });
+                await runGMCommand(data);
+            } else {
+                // requestId already processed
+                console.log("utilities.js", "processGMCommand", "Unknown asGM request DUPLICATE ", { data });
+                ui.notifications.error(`Duplicate asGM request command.`, { permanent: true });
+            }
         }
-    }
-
 }
 
 /**
