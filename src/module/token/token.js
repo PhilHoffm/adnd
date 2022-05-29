@@ -1,0 +1,124 @@
+import * as debug from "../debug.js"
+import * as utilitiesManager from "../utilities.js";
+
+/**
+ * 
+ * Extending tokenDocument so that we can filter the TokenConfig
+ * dropdown list and block recursion issues
+ * 
+ * and also override name to hide npc names everywhere
+ * 
+ */
+export class OSRICTokenDocument extends TokenDocument {
+
+    /** @override */
+    get name() {
+        if (['npc', 'lootable'].includes(this.actor.type)) {
+            if (!game.user.isGM) {
+                return game.i18n.localize("OSRIC.unknownActor");
+            }
+        }
+
+        return super.name;
+    }
+
+    /**@override */
+    static getTrackedAttributes(data, _path = []) {
+        // console.log("getTrackedAttributes START", { data, _path });
+
+        if (!data) {
+            data = {};
+            for (let model of Object.values(game.system.model.Actor)) {
+                foundry.utils.mergeObject(data, model);
+            }
+        }
+
+        /**
+         * we need to filter the data of getTrackedAttributes()
+         * otherwise it gets in a recursion loop and have stack error
+         * 
+         * we NEED to ignore "contains" and "containedIn" but the others are simply
+         * to reduce the spam in the resources drop down for Token config
+         * 
+         */
+        // const checkThese = ['attributes', 'abilities', 'details', 'power'];
+        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', , 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
+
+        let reducedData = duplicate(data);
+        // delete entries we ignore
+        ignoreThese.forEach(entry => { delete reducedData[entry] })
+        // console.log("getTrackedAttributes", { reducedData });        
+        // cleaned up data, now send to the super.
+        return super.getTrackedAttributes(reducedData, _path);
+    }
+}
+
+export class OSRICTokenLayer extends TokenLayer {
+    /**
+     * 
+     * This override is to push pack versions be dropped into folder called "Map Drops"
+     * and to prevent it from making multiple copies there of the same creature (use local if id exists)
+     * -cel
+     * 
+     * The bulk of this is copy/paste from foundry.js otherwise
+     * 
+     * @param {*} event 
+     * @param {*} data 
+     * @returns 
+     */
+    async _onDropActorData(event, data) {
+        // console.log("overrides.js _onDropActorData", { event, data });
+
+        // Ensure the user has permission to drop the actor and create a Token
+        if (!game.user.can("TOKEN_CREATE")) {
+            return ui.notifications.warn(`You do not have permission to create new Tokens!`);
+        }
+
+        //** new code -cel
+        let actor = await game.actors.get(data.id);
+        //** end new code -cel
+
+        // Acquire dropped data and import the actor
+        if (!actor) actor = await Actor.implementation.fromDropData(data);
+        if (!actor.isOwner) {
+            return ui.notifications.warn(`You do not have permission to create a new Token for the ${actor.name} Actor.`);
+        }
+        if (actor.compendium) {
+            const actorData = game.actors.fromCompendium(actor);
+            // actor = await Actor.implementation.create(actorData);
+            //** new piece -cel
+            actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
+            const dumpfolder = await utilitiesManager.getFolder("Map Drops", "Actor");
+            // console.log("overrides.js _onDropActorData", { dumpfolder });
+            // actor.update({ 'folder': dumpfolder.id });
+            // without the delay see .hud errors
+            const _timeout = setTimeout(() => actor.update({ 'folder': dumpfolder.id }), 300);
+            //** end new piece -cel
+        }
+
+        // Prepare the Token data
+        const td = await actor.getTokenData({ x: data.x, y: data.y, hidden: event.altKey });
+
+        // Bypass snapping
+        if (event.shiftKey) td.update({
+            x: td.x - (td.width * canvas.grid.w / 2),
+            y: td.y - (td.height * canvas.grid.h / 2)
+        });
+
+        // Otherwise snap to nearest vertex, adjusting for large tokens
+        else {
+            const hw = canvas.grid.w / 2;
+            const hh = canvas.grid.h / 2;
+            td.update(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
+        }
+
+        // Validate the final position
+        if (!canvas.dimensions.rect.contains(td.x, td.y)) return false;
+
+        // Submit the Token creation request and activate the Tokens layer (if not already active)
+        this.activate();
+        const cls = getDocumentClass("Token");
+        return cls.create(td, { parent: canvas.scene });
+    }
+}
+

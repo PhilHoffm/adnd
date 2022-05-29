@@ -13,7 +13,16 @@ export class OSRICActor extends Actor {
   chatTemplate = {
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
   }
+  /** @override */
+  get name() {
+    if (['npc', 'lootable'].includes(this.type)) {
+      if (!game.user.isGM) {
+        return game.i18n.localize("OSRIC.unknownActor");
+      }
+    }
 
+    return super.name;
+  }
   /**
    * 
    * called before actor created

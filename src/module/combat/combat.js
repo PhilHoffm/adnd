@@ -37,6 +37,8 @@ export class OSRICCombat extends Combat {
     }
 
     /**
+     * @override to remove time passage (it's only advanced at end of round)
+     * 
      * Advance the combat to the next turn
      * @return {Promise<Combat>}
      */
@@ -70,6 +72,8 @@ export class OSRICCombat extends Combat {
     }
 
     /**
+     * @override to make adjustments to time passage
+     * 
      * Advance the combat to the next round
      * @return {Promise<Combat>}
      */
@@ -87,6 +91,35 @@ export class OSRICCombat extends Combat {
         // OSR systems advance time by round counter, not turns, per round.
         const advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.roundTime;
         return this.update({ round: this.round + 1, turn }, { advanceTime });
+    }
+    /**
+     * @override time is roundTime, not turnTime for a round
+     * 
+     * Rewind the combat to the previous round
+     * @return {Promise<Combat>}
+     */
+    async previousRound() {
+        let turn = (this.round === 0) ? 0 : Math.max(this.turns.length - 1, 0);
+        if (this.data.turn === null) turn = null;
+        const round = Math.max(this.round - 1, 0);
+        // let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.turnTime;
+        let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.roundTime;
+        if (round > 0) advanceTime -= CONFIG.time.roundTime;
+        return this.update({ round, turn }, { advanceTime });
+    }
+
+    /**
+     * @override no time for just previous persons play turn
+     * 
+     * Rewind the combat to the previous turn
+     * @return {Promise<Combat>}
+     */
+    async previousTurn() {
+        if ((this.turn === 0) && (this.round === 0)) return this;
+        else if ((this.turn <= 0) && (this.turn !== null)) return this.previousRound();
+        // const advanceTime = -1 * CONFIG.time.turnTime;
+        // return this.update({ turn: (this.turn ?? this.turns.length) - 1 }, { advanceTime });
+        return this.update({ turn: (this.turn ?? this.turns.length) - 1 });
     }
 }
 
@@ -189,10 +222,10 @@ export async function reRollInitiative(combat) {
         // await combat.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
         // for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
         combat.resetAll();
-        const reRollIds = combat.combatants.filter(c => ['character', 'npc'].includes(c.actor.type)).map(c => c.id);
-        // debug.log("combat.js reRollInitiative", { combat, reRollIds })
-        await combat.rollInitiative(reRollIds);
-        await combat.update({ turn: 0 });
+        combat.rollNPC();
+        // const reRollIds = combat.combatants.filter(c => ['character', 'npc'].includes(c.actor.type)).map(c => c.id);
+        // await combat.rollInitiative(reRollIds);
+        // await combat.update({ turn: 0 });
     }
 }
 

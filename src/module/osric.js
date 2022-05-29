@@ -9,8 +9,8 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombat } from "./combat/combat.js";
 import { OSRICCombatTracker } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
-// import { OSRICToken } from "./token/token.js";
-import { OSRICActiveEffect, OSRICTokenLayer, OSRICTokenDocument, OSRICSidebarDirectory, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
+import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
+import { OSRICActiveEffect, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
