@@ -36,6 +36,58 @@ export class OSRICCombat extends Combat {
         return lastInit;
     }
 
+    /**
+     * Advance the combat to the next turn
+     * @return {Promise<Combat>}
+     */
+    async nextTurn() {
+        debug.log("combat.jsnextTurn START");
+        let turn = this.turn ?? -1;
+        let skip = this.settings.skipDefeated;
+
+        // Determine the next turn number
+        let next = null;
+        if (skip) {
+            for (let [i, t] of this.turns.entries()) {
+                if (i <= turn) continue;
+                if (t.isDefeated) continue;
+                next = i;
+                break;
+            }
+        }
+        else next = turn + 1;
+
+        // Maybe advance to the next round
+        let round = this.round;
+        if ((this.round === 0) || (next === null) || (next >= this.turns.length)) {
+            return this.nextRound();
+        }
+
+        // Update the encounter
+        // const advanceTime = CONFIG.time.turnTime;
+        // return this.update({ round: round, turn: next }, { advanceTime });
+        return this.update({ round: round, turn: next });
+    }
+
+    /**
+     * Advance the combat to the next round
+     * @return {Promise<Combat>}
+     */
+    async nextRound() {
+        let turn = this.data.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
+        if (this.settings.skipDefeated && (turn !== null)) {
+            turn = this.turns.findIndex(t => !t.isDefeated);
+            if (turn === -1) {
+                ui.notifications.warn("COMBAT.NoneRemaining", { localize: true });
+                turn = 0;
+            }
+        }
+        // let advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.turnTime;
+        // advanceTime += CONFIG.time.roundTime;
+        // OSR systems advance time by round counter, not turns, per round.
+        const advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.roundTime;
+        return this.update({ round: this.round + 1, turn }, { advanceTime });
+    }
 }
 
 /**
@@ -600,7 +652,7 @@ export async function getTargedEffectModifiers(sourceActor, targetActor, sourceI
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
     for (const effect of sourceActor.data.effects) {
         // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
-        if (!effect.data.disabled &&  !effect.isSuppressed &&
+        if (!effect.data.disabled && !effect.isSuppressed &&
             ((sourceItem && effect.data.origin === sourceItem.uuid) ||
                 effect.data.origin === sourceActor.uuid)) {
             for (const change of effect.data.changes) {
