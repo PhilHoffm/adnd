@@ -623,11 +623,24 @@ export class PartySidebar extends SidebarTab {
         const lootedActor = lootedToken.actor;
         const memberCount = this.getMembers().length;
         if (memberCount) {
+            let coinDetails = []
             for (const coin in lootedActor.data.data.currency) {
                 const count = parseInt(lootedActor.data.data.currency[coin]);
-                if (count > 0) {
-                    await this.memberSplit(count, coin);
+                const coinPer = Math.round(count / memberCount);
+                if (count > 0 && coinPer > 0) {
+                    await this.memberSplit(coinPer, coin);
                     lootedActor.update({ [`data.currency.${coin}`]: 0 });
+                    coinDetails.push(`${coinPer} ${coin}`)
+                }
+            }
+            if (coinDetails.length) {
+                const coinText = coinDetails.join(', ');
+                for (const member of this.getMembers()) {
+                    const actor = game.actors.get(member.id);
+                    if (actor) {
+                        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinText}.`)
+                        await this.addLogEntry(`${actor.name} received ${coinText} from party split.`);
+                    }
                 }
             }
         }
@@ -640,17 +653,17 @@ export class PartySidebar extends SidebarTab {
      * @param {*} count 
      * @param {*} coinType 
      */
-    async memberSplit(count, coinType) {
-        const memberCount = this.getMembers().length;
-        const coinPer = Math.round(count / memberCount);
+    async memberSplit(coinPer, coinType) {
+        // const memberCount = this.getMembers().length;
+        // const coinPer = Math.round(count / memberCount);
         for (const member of this.getMembers()) {
             const actor = game.actors.get(member.id);
             if (actor) {
                 const current = parseInt(actor.data.data.currency[coinType]) || 0;
                 actor.update({ [`data.currency.${coinType}`]: current + coinPer })
                 debug.log("party.js memberSplit", { actor, coinPer, current })
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)
-                await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);
+                // utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)
+                // await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);
             }
         }
     }

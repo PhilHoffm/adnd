@@ -67,7 +67,7 @@ export class OSRICItemSheet extends ItemSheet {
     const sheetData = {
       isGM: game.user.isGM,
       owner: this.item.isOwner,
-      editable: this.isEditable,
+      editable: this.isEditable && baseData.item.isIdentified,
       item: baseData.item,
       data: baseData.item.data.data,
       config: CONFIG.OSRIC,
@@ -276,7 +276,17 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
     html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
 
+    // sheet-header.item.header-fields.itemname
+    html.find('.item-name-field').change(this._itemNameChange.bind(this));
+
     this.form.ondrop = event => this._onDrop(event);
+  }
+
+  _itemNameChange(event) {
+    event.preventDefault();
+    const value = event.target.value;
+    debug.log("_itemNameChange item-sheet.js", { value });
+    this.item.update({ 'name': value });
   }
 
   /**
