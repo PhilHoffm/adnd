@@ -3,7 +3,7 @@
     <div class="header-fields">
         {{log "item-header.hbs" this}}
         {{log "item-header.hbs" this.editable}}
-        <h1 class="item-name-field"><input type="text" value="{{item.name}}" placeholder="Name" {{#if item.isIdentified}}{{else}}readonly{{/if}}/></h1>
+        <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
     </div>
 </header>
 
