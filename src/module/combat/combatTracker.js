@@ -1,5 +1,5 @@
+import * as dialogManager from "../dialog.js";
 export class OSRICCombatTracker extends CombatTracker {
-
 
     /** @inheritdoc */
     static get defaultOptions() {
@@ -41,7 +41,14 @@ export class OSRICCombatTracker extends CombatTracker {
 
             // Roll combatant initiative
             case "rollInitiative":
-                return combat.rollInitiative([c.id]);
+                // we do this because we reset the turn to 0 which is the 
+                // "new" person with first initiative
+                if (!game.user.isGM && combat.startedNewRound) {
+                    ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
+                    return;
+                }
+                await combat.rollInitiative([c.id]);
+                return await combat.update({ turn: 0 });
 
             // delay turn to end of turn order +1
             case "delayTurn":

@@ -1712,29 +1712,29 @@ export class OSRICActorSheet extends ActorSheet {
     await this.actor.update({ "data.spellInfo": dataBundle });
   }
 
-  /**
-   * 
-   * Roll initiative for PC
-   * 
-   * @param {*} event 
-   */
-  async _initiativeRoll(event) {
-    if (this?.token?.combatant) {
-      const combat = this.token.combatant.combat;
-      if (combat) {
-        if (this.token.actor.manualInitiative) {
-          if (!await dialogManager.dialogConfirm('Force re-roll initiative?', 'Confirm Re-Roll')) {
-            return;
-          }
-        }
-        const init = await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative');
-        if (isNaN(init.mod)) return null;
-        const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()} +${init.mod} ` : ``;
-        await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
-        this.token.actor.update({ 'data.manualInitiative': true });
-        if (this.rendered) this.render(true);
-      }
-    }
-  } // end _initiativeRoll()
+  // /**
+  //  * 
+  //  * Roll initiative for PC
+  //  * 
+  //  * @param {*} event 
+  //  */
+  // async _initiativeRoll(event) {
+  //   if (this?.token?.combatant) {
+  //     const combat = this.token.combatant.combat;
+  //     if (combat) {
+  //       if (this.token.actor.manualInitiative) {
+  //         if (!await dialogManager.dialogConfirm('Force re-roll initiative?', 'Confirm Re-Roll')) {
+  //           return;
+  //         }
+  //       }
+  //       const init = await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative');
+  //       if (isNaN(init.mod)) return null;
+  //       const formula = init.mod != 0 ? `${this.token.combatant._getInitiativeFormula()} +${init.mod} ` : ``;
+  //       await combat.rollInitiative([this.token.combatant.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
+  //       this.token.actor.update({ 'data.manualInitiative': true });
+  //       if (this.rendered) this.render(true);
+  //     }
+  //   }
+  // } // end _initiativeRoll()
 
 } // end actor-sheet

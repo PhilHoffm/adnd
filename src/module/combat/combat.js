@@ -28,6 +28,7 @@ export class OSRICCombat extends Combat {
         return a.tokenId - b.tokenId;
     }
 
+
     _getLastInInitiative() {
         let lastInit = 0;
         this.combatants.forEach(element => {
@@ -35,7 +36,13 @@ export class OSRICCombat extends Combat {
         });
         return lastInit;
     }
-
+    _getFirstInInitiative() {
+        let firstInit = 0;
+        this.combatants.forEach(element => {
+            if (element.initiative < firstInit) firstInit = element.initiative;
+        });
+        return firstInit;
+    }
     /**
      * @override to remove time passage (it's only advanced at end of round)
      * 
@@ -43,7 +50,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        debug.log("combat.jsnextTurn START");
+        debug.log("combat.js nextTurn START");
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -89,7 +96,7 @@ export class OSRICCombat extends Combat {
         // let advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.turnTime;
         // advanceTime += CONFIG.time.roundTime;
         // OSR systems advance time by round counter, not turns, per round.
-        const advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.roundTime;
+        const advanceTime = CONFIG.time.roundTime;
         return this.update({ round: this.round + 1, turn }, { advanceTime });
     }
     /**
@@ -103,8 +110,8 @@ export class OSRICCombat extends Combat {
         if (this.data.turn === null) turn = null;
         const round = Math.max(this.round - 1, 0);
         // let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.turnTime;
-        let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.roundTime;
-        if (round > 0) advanceTime -= CONFIG.time.roundTime;
+        // let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.roundTime;
+        const advanceTime = round > 0 ? -CONFIG.time.roundTime : 0;
         return this.update({ round, turn }, { advanceTime });
     }
 
@@ -182,6 +189,7 @@ export function nextCombatantsTurn(combat) {
     // if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
     // processOngoingHealthAdjustments(combat.combatant);
     lastTurn = combat.combatant;
+    combat.startedNewRound = true;
     // }
 }
 
@@ -194,9 +202,9 @@ export function nextCombatantsTurn(combat) {
 export function newRound(combat) {
     debug.log("combat.js newRound", { combat });
     combat.combatants.forEach(entry => {
-        debug.log("combat.js newRound", { entry });
+        // debug.log("combat.js newRound", { entry });
         // reset our internal tracker for initiative rolled this round
-        entry.actor.update({ 'data.manualInitiative': false });
+        // entry.actor.update({ 'data.manualInitiative': false });
         // clear saveCache
         processSaveCache(entry);
 
@@ -205,7 +213,7 @@ export function newRound(combat) {
         // each round it's a mess and I couldn't get it working right.
         processOngoingHealthAdjustments(entry);
     });
-
+    combat.startedNewRound = false;
 }
 
 /**
@@ -218,14 +226,9 @@ export async function reRollInitiative(combat) {
     // console.log("combat.js reRollInitiative", { combat });
     const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
     if (rollInitEachRound) {
-        // get npcs and roll their initiative
-        // await combat.rollInitiative(npcs.map(t => t.id), { messageOptions: { rollMode: 'selfroll' } });
-        // for (let c of combat.combatants) { await c.data.update({ initiative: null }); }
-        combat.resetAll();
-        combat.rollNPC();
-        // const reRollIds = combat.combatants.filter(c => ['character', 'npc'].includes(c.actor.type)).map(c => c.id);
-        // await combat.rollInitiative(reRollIds);
-        // await combat.update({ turn: 0 });
+        await combat.resetAll();
+        await combat.rollNPC();
+        await combat.update({ turn: 0 });
     }
 }
 

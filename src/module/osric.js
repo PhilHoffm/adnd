@@ -71,9 +71,6 @@ Hooks.once('init', async function () {
 
   CONFIG.OSRIC = OSRIC;
 
-  // Combat.prototype._sortCombatants = sortCombatants;
-  // Combat.prototype.nextRound = nextRound;
-  // Combat.prototype.rollInitiative = rollInitiative;
   CONFIG.Combat.initiative = {
     formula: "1d10",
     decimals: 2
