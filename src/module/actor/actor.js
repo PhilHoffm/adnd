@@ -23,6 +23,9 @@ export class OSRICActor extends Actor {
 
     return super.name;
   }
+  get nameRaw() {
+    return super.name;
+  }
   /** getting for identified */
   get isIdentified() {
     return this.data.data.attributes.identified;

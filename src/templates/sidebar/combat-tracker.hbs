@@ -93,9 +93,13 @@
 
             <div class="token-initiative">
                 {{#if this.hasRolled}}
-                <span class="initiative">{{this.initiative}}</span>
+                    {{#if this.owner}}
+                    <span class="initiative">{{this.initiative}}</span>
+                    {{else}}
+                    <span class="initiative">?</span>
+                    {{/if}}
                 {{else if this.owner}}
-                <a class="combatant-control roll" title="{{localize 'COMBAT.InitiativeRoll'}}" data-control="rollInitiative"></a>
+                    <a class="combatant-control roll" title="{{localize 'COMBAT.InitiativeRoll'}}" data-control="rollInitiative"></a>
                 {{/if}}
             </div>
         </li>

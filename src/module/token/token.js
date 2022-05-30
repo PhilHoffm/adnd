@@ -21,6 +21,9 @@ export class OSRICTokenDocument extends TokenDocument {
 
         return super.name;
     }
+    get nameRaw() {
+        return super.name;
+    }
 
     /**@override */
     static getTrackedAttributes(data, _path = []) {
