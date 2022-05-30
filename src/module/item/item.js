@@ -84,6 +84,30 @@ export class OSRICItem extends Item {
     this.contains = contains;
   }
 
+  get isIdentified() {
+    if (game.user.isGM) {
+      return true;
+    } else {
+      const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
+      return identified;
+    }
+  }
+  get isIdentifiedRaw() {
+    const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
+    return identified;
+  }
+  /** @override */
+  get name() {
+    if (game.user.isGM)
+      return super.name;
+    if (!this.isIdentified) {
+      return game.i18n.localize("OSRIC.unknownItem");
+    }
+    return super.name;
+  }
+  get nameRaw() {
+    return super.name;
+  }
   /**
    * inContainer getter
    */

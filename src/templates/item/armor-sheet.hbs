@@ -70,11 +70,13 @@
         </div>
 
         {{!-- Effects Tab --}}
+        {{#if item.isIdentified}}
         <div class="tab effects flexcol" data-group="primary" data-tab="effects">
             <div class="grouping-border">
                 {{> "systems/osric/templates/parts/active-effects.hbs"}}
             </div>
         </div>
+        {{/if}}
 
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">

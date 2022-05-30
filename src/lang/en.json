@@ -78,6 +78,7 @@
         "title": "OSRIC, Advanced Roleplaying System",
         "target": "Target",
         "unknownActor":"Unknown Actor",
+        "unknownItem":"Unknown Item",
 
         "actorsheet": {
             "general": {

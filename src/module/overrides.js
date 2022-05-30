@@ -33,7 +33,7 @@ export class OSRICActiveEffect extends ActiveEffect {
         return null;
     }
     /**
-     * getter override to determine if the item is equipped, if not, supress.
+     * getter override to determine if the item is equipped/identified, if not, supress.
      */
     get isSuppressed() {
         const originItem = this.originItem;
@@ -42,10 +42,17 @@ export class OSRICActiveEffect extends ActiveEffect {
             if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
                 return super.isSuppressed;
             } else {
-                return !this.originItem.isEquipped;
+                const activeEffect = this.originItem.isEquipped && this.originItem.isIdentifiedRaw;
+                return !activeEffect;
             }
         }
         return super.isSuppressed;
+    }
+
+    /** should effect be visible in UI */
+    get isVisible() {
+        if (game.user.isGM) return true;
+        return !this.isSuppressed;
     }
 
     _applyUpgrade(actor, change) {
