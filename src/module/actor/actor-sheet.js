@@ -1641,7 +1641,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureAttributes() {
     let ac = 10;
-    let move = 12;
+    let move = 0;
     let thaco = 20;
 
     this.actor.data.data.classes.forEach((classEntry) => {

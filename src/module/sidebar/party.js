@@ -638,8 +638,8 @@ export class PartySidebar extends SidebarTab {
                 for (const member of this.getMembers()) {
                     const actor = game.actors.get(member.id);
                     if (actor) {
-                        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinText}.`)
-                        await this.addLogEntry(`${actor.name} received ${coinText} from party split.`);
+                        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinText} from ${lootedActor.name}.`)
+                        await this.addLogEntry(`${actor.name} received ${coinText} from party split from ${lootedActor.name}.`);
                     }
                 }
             }

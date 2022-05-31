@@ -79,6 +79,7 @@
         "target": "Target",
         "unknownActor":"Unknown Actor",
         "unknownItem":"Unknown Item",
+        "unknown":"Unknown",
 
         "actorsheet": {
             "general": {

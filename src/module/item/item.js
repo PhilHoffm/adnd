@@ -84,6 +84,7 @@ export class OSRICItem extends Item {
     this.contains = contains;
   }
 
+  /**getter to determine if item is identified  */
   get isIdentified() {
     if (game.user.isGM) {
       return true;
@@ -101,7 +102,7 @@ export class OSRICItem extends Item {
     if (game.user.isGM)
       return super.name;
     if (!this.isIdentified) {
-      return game.i18n.localize("OSRIC.unknownItem");
+      return `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
     }
     return super.name;
   }
