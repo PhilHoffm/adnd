@@ -63,6 +63,7 @@ README.txt
 rungulp.bat
 
 # FoundryVTT Dev
+package-lock.json
 dist
 foundryconfig.json
 .vscode/

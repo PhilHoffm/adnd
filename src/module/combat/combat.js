@@ -2,9 +2,6 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 
-let lastTurn;
-
-
 /**
  * 
  * function run from hook for preUpdateCombat
@@ -61,9 +58,6 @@ export async function _updateCombat(combat, updateData, options, userId) {
  */
 export function nextCombatantsTurn(combat) {
     // console.log("combat.js nextCombatantsTurn", { combat });
-    // if (combat && combat.combatant && combat.started && lastTurn != combat.combatant.id) {
-    // processOngoingHealthAdjustments(combat.combatant);
-    lastTurn = combat.combatant;
     combat.startedNewRound = true;
     // }
 }
