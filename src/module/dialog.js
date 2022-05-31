@@ -216,3 +216,24 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
         }, options).render(true);
     });
 }
+
+/**
+ * 
+ * Simple notification popup
+ * 
+ * @param {*} content 
+ * @param {*} buttontext 
+ * @param {*} title 
+ * @returns 
+ */
+export async function dialogNotification(content = 'Empty notice text', buttontext = 'OK', title = 'Notification') {
+
+    const response = await Dialog.prompt({
+        title: `${title}`,
+        content: `${content}`,
+        label: `${buttontext}`,
+        callback: async (html) => { }
+    })
+
+    return response;
+}

@@ -52,7 +52,7 @@ export default function () {
      * This is for ActiveEffects
      */
     Hooks.on("preCreateActiveEffect", (effect, effectData, options, userId) => {
-        debug.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
+        // debug.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
     });
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         if (!game.user.isGM) return;
@@ -100,8 +100,7 @@ export default function () {
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        debug.log("Hooks:preCreateToken", { token, tokenData, options });
-        // debug.log("Hooks:preCreateToken END");
+        // debug.log("Hooks:preCreateToken", { token, tokenData, options });
     });
     /**
      * Hook to run when a token is created

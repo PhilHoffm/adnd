@@ -6,8 +6,7 @@ import { preloadHandlebarsTemplates } from "./preloadTemplates.js";
 // Overrides
 import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
-import { OSRICCombat } from "./combat/combat.js";
-import { OSRICCombatTracker } from "./combat/combatTracker.js";
+import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
 import { OSRICActiveEffect, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
