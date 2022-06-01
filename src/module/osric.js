@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICActiveEffect, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
+import { OSRICActiveEffect, OSRICSidebarDirectory, OSRICPermissionControl, OSRICJournalDirectory, OSRICItemDirectory, OSRICRollTableDirectory, OSRICActorDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -49,6 +49,7 @@ Hooks.once('init', async function () {
       OSRICCharacterSheet,
       OSRICNPCSheet,
       OSRICLootableSheet,
+      OSRICPermissionControl,
     },
     OSRICActor,
     OSRICItem,
@@ -68,15 +69,19 @@ Hooks.once('init', async function () {
     rollItemMacro: macrosManager.rollItemMacro,
   };
 
+  // osric config
   CONFIG.OSRIC = OSRIC;
 
+  // default initiative
   CONFIG.Combat.initiative = {
     formula: "1d10",
     decimals: 2
   };
 
+  // round/turn time (in seconds)
   CONFIG.time.roundTime = 60;
   CONFIG.time.turnTime = 600;
+
   // Define custom Entity classes
   CONFIG.Actor.documentClass = OSRICActor;
   CONFIG.Item.documentClass = OSRICItem;
@@ -85,6 +90,8 @@ Hooks.once('init', async function () {
   CONFIG.Token.documentClass = OSRICTokenDocument;
   /**
    * Configuration for the ChatMessage document
+   * 
+   * needed to tweak the chat-message template
    */
   CONFIG.ChatMessage = {
     documentClass: ChatMessage,
@@ -99,15 +106,9 @@ Hooks.once('init', async function () {
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
   CONFIG.ui.party = PartySidebar;
-  // CONFIG.SidebarDirectory = { documentClass: OSRICSidebarDirectory };
-
-  // these cause issues with Compendium Folders but are required for 
-  // sub-folder permission settings
-  CONFIG.ui.journal = OSRICJournalDirectory;
-  CONFIG.ui.items = OSRICItemDirectory;
-  CONFIG.ui.tables = OSRICRollTableDirectory;
-  CONFIG.ui.actors = OSRICActorDirectory;
-  //----
+  // this overrides/extends the PermissionControl app class, we 
+  // do subfolder permission settings with this.
+  PermissionControl = OSRICPermissionControl;
 
   // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;
   // console.log("osric.js CONFIG", CONFIG);
