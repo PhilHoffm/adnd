@@ -13,7 +13,7 @@ import * as combatManager from "./combat/combat.js";
  * @param {*} data 
  */
 export const setVisibilityChatActionButtons = function (message, html, data) {
-    console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
+    // console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
@@ -57,54 +57,53 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
         }
     });
 
-    /**
-     * show safe names to pcs or real names if identified
-     * show real names to DMs
-     */
+    // check for identified npcs and hide/show names for such
+    updateForNPCIdentification(message, html);
+}
+
+/**
+ * 
+ * show safe names to pcs or real names if identified
+ * 
+ * show real names to DMs
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+export function updateForNPCIdentification(message, html) {
     // ChatMessage X.data.speaker.token
     const sceneId = message.data.speaker.scene;
     const tokenId = message.data.speaker.token;
     // debug.log("chat.js setVisibilityChatActionButtons", { sceneId, tokenId })
-    if (sceneId) {
-        if (tokenId) {
-            const scene = game.scenes.get(sceneId)
-            if (scene) {
-                const token = scene.tokens.find((tk) => tk.id === tokenId);
-                if (token) {
-                    if (['npc', 'lootable'].includes(token.actor.type)) {
-                        const safeNames = html.find(".safe-name");
-                        const realNames = html.find(".real-name");
-                        debug.log("chat.js setVisibilityChatActionButtons", { safeNames, realNames })
-                        if (!game.user.isGM && !token.actor.isIdentified) {
-                            debug.log("chat.js setVisibilityChatActionButtons hiding real names")
-                            // show safe name
-                            realNames.each((i, real) => {
-                                real.style.display = "none";
-                            });
-                            // safeNames.each((i, safe) => {
-                            //     safe.style.display = "inline";
-                            // });
-                        } else {
-                            // show real name
-                            // realNames.each((i, real) => {
-                            //     real.style.display = "inline";
-                            // });
-                            safeNames.each((i, safe) => {
-                                safe.style.display = "none";
-                            });
-
-                        }
+    if (sceneId && tokenId) {
+        const scene = game.scenes.get(sceneId)
+        const safeNames = html.find(".safe-name");
+        const realNames = html.find(".real-name");
+        if (scene) {
+            const token = scene.tokens.find((tk) => tk.id === tokenId);
+            if (token) {
+                if (['npc', 'lootable'].includes(token.actor.type)) {
+                    if (!game.user.isGM && !token.actor.isIdentified) {
+                        // show safe name
+                        realNames.each((i, real) => {
+                            real.style.display = "none";
+                        });
+                    } else {
+                        safeNames.each((i, safe) => {
+                            safe.style.display = "none";
+                        });
                     }
+                } else {
+                    // otherwise we hide safe names and use real ones
+                    safeNames.each((i, safe) => {
+                        safe.style.display = "none";
+                    });
                 }
             }
         }
     }
-
-    // }
 }
-
-
-// we dont use this but I was testing it out to see how it worked out 
+// we dont use this but I was testing it out to see how it worked out
 //
 // /**
 //  * This function is used to hook into the Chat Log context menu to add additional options to each message

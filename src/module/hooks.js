@@ -56,18 +56,15 @@ export default function () {
     });
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js applyActiveEffect", { actor, effectData });
+        // debug.log("hooks.js applyActiveEffect", { actor, effectData });
 
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
-            // debug.log("hooks.js applyActiveEffect========", effectData.effect.parent);
             // if the duration.seconds has a value and startTIme is 0, set it.
             if (!effectData.effect.data.disabled && !effectData.effect.isSuppressed &&
                 effectData.effect.data.duration.seconds &&
                 !effectData.effect.data.duration.startTime) {
                 effectData.effect.update({ 'duration.startTime': game.time.worldTime });
             }
-            // dont need this, updateActiveEffect always triggers so dont need this
-            // effectData.effect.parent.updateTokenLightVision();
         }
     });
     /**
@@ -123,11 +120,31 @@ export default function () {
 
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on("renderChatMessage", (app, html, data) => {
-
+        // debug.log("hooks.js renderChatMessage", { app, html, data });
         chatManager.setVisibilityChatActionButtons(app, html, data);
 
     });
 
+    Hooks.on("updateActor", (actor, data, diff, id) => {
+        // debug.log("hooks.js updateActor", { actor, data, diff, id });
+
+        if (actor.type === 'npc' && data.data?.attributes) {
+            if (data.data.attributes.identified || data.data.attributes.identified == false) {
+
+                // refresh the combat-tracker with new display modes
+                ui.combat.render();
+
+                // flip through messages and update the relevant ones
+                game.messages.forEach((msg) => {
+                    const tokenId = msg.data.speaker.token;
+                    if (actor.token.id === tokenId) {
+                        //triggers renderChatMessage which updates for display modes
+                        ui.chat.updateMessage(msg);
+                    }
+                });
+            }
+        }
+    });
 
     /**
      * Do anything after initialization but before "ready"
@@ -142,6 +159,7 @@ export default function () {
      */
     Hooks.on("ready", async () => {
         // debug.log("hooks.js Hook:ready");
+        if (!game.user.isGM) return;
 
         migrationChecks();
 
