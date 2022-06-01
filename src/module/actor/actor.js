@@ -76,6 +76,16 @@ export class OSRICActor extends Actor {
     // console.trace("prepareDerivedData", this)
     super.prepareDerivedData();
 
+    // for v10
+    // this.nameRaw = this.name;
+    // // pcs don't get to see name
+    // if (['npc', 'lootable'].includes(this.type)) {
+    //   if (!game.user.isGM && !this.isIdentified) {
+    //     this.name = game.i18n.localize("OSRIC.unknownActor");
+    //   }
+    // }
+
+
     const data = this.data.data;
     const isPC = (this.type === "character");
 

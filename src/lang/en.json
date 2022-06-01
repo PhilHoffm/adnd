@@ -64,7 +64,7 @@
         "no":"No",
         "uses": "uses",
 
-        "name": "OSRIC",
+        "id": "OSRIC",
         "Name" : "Name",
         "none":"None",
         "noinventory": "No inventory found",

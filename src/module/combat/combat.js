@@ -492,10 +492,16 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         });
 
         //TODO this needs to be made more understandable !!
-        sFlavor = sNameTarget + (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";
+        sFlavor =
+            `<div class="real-name">${sNameTarget}</div>` +
+            `<div class="safe-name">${game.i18n.localize("OSRIC.unknownActor")}</div>` +
+            (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";
 
     } else {
-        sFlavor = sourceName + (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
+        sFlavor =
+            `<div class="real-name">${sourceName}</div>` +
+            `<div class="safe-name">${game.i18n.localize("OSRIC.unknownActor")}</div>` +
+            (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
     }
 
     let speaker = ChatMessage.getSpeaker({ actor: sourceActor });

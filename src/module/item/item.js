@@ -39,6 +39,13 @@ export class OSRICItem extends Item {
       super.prepareDerivedData();
       resolve();
     }).then(() => {
+
+      // for v10
+      // this.nameRaw = this.name;
+      // if (!this.isIdentified) {
+      //   this.name = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+      // }
+
       // console.log("item.js prepareDerivedData this", duplicate(this));
       const itemData = this.data;
 

@@ -13,50 +13,94 @@ import * as combatManager from "./combat/combat.js";
  * @param {*} data 
  */
 export const setVisibilityChatActionButtons = function (message, html, data) {
-    // console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
+    console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
-    if (chatCard.length > 0) {
-        // console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
-        let actor = game.actors.get(data.message.speaker.actor);
+    // if (chatCard.length > 0) {
+    // console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
+    let actor = game.actors.get(message.data.speaker.actor);
 
-        const isOwner = (actor && actor.isOwner);
-        // const isAuthor = (actor && (actor.id == data.author.id));
-        const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
+    const isOwner = (actor && actor.isOwner);
+    // const isAuthor = (actor && (actor.id == data.author.id));
+    const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
 
-        // Otherwise conceal action buttons except for saving throw
-        const buttons = chatCard.find("button[data-action]");
-        buttons.each((i, btn) => {
-            const buttonAction = btn.dataset.action || "";
-            switch (buttonAction) {
-                case "undo-action-effect":
-                case "undo-healthadjust":
-                    if (!isGM) btn.style.display = "none";
-                    break;
+    // Otherwise conceal action buttons except for saving throw
+    const buttons = chatCard.find("button[data-action]");
+    buttons.each((i, btn) => {
+        const buttonAction = btn.dataset.action || "";
+        switch (buttonAction) {
+            case "undo-action-effect":
+            case "undo-healthadjust":
+                if (!isGM) btn.style.display = "none";
+                break;
 
-                default:
-                    if (!isGM && !isOwner) {
-                        btn.style.display = "none";
+            default:
+                if (!isGM && !isOwner) {
+                    btn.style.display = "none";
+                }
+                // console.log("chat.js setVisibilityChatActionButtons", { isGM, isOwner })
+                break;
+        }
+    });
+    // const selections = chatCard.find("select");
+    // selections.each((i, select) => {
+    //     if (!isGM && !isOwner) {
+    //         select.style.display = "none";
+    //     }
+    // });
+    const divs = chatCard.find("div.card-buttons");
+    divs.each((i, dv) => {
+        if (!isGM && !isOwner) {
+            dv.style.display = "none";
+        }
+    });
+
+    /**
+     * show safe names to pcs or real names if identified
+     * show real names to DMs
+     */
+    // ChatMessage X.data.speaker.token
+    const sceneId = message.data.speaker.scene;
+    const tokenId = message.data.speaker.token;
+    // debug.log("chat.js setVisibilityChatActionButtons", { sceneId, tokenId })
+    if (sceneId) {
+        if (tokenId) {
+            const scene = game.scenes.get(sceneId)
+            if (scene) {
+                const token = scene.tokens.find((tk) => tk.id === tokenId);
+                if (token) {
+                    if (['npc', 'lootable'].includes(token.actor.type)) {
+                        const safeNames = html.find(".safe-name");
+                        const realNames = html.find(".real-name");
+                        debug.log("chat.js setVisibilityChatActionButtons", { safeNames, realNames })
+                        if (!game.user.isGM && !token.actor.isIdentified) {
+                            debug.log("chat.js setVisibilityChatActionButtons hiding real names")
+                            // show safe name
+                            realNames.each((i, real) => {
+                                real.style.display = "none";
+                            });
+                            // safeNames.each((i, safe) => {
+                            //     safe.style.display = "inline";
+                            // });
+                        } else {
+                            // show real name
+                            // realNames.each((i, real) => {
+                            //     real.style.display = "inline";
+                            // });
+                            safeNames.each((i, safe) => {
+                                safe.style.display = "none";
+                            });
+
+                        }
                     }
-                    // console.log("chat.js setVisibilityChatActionButtons", { isGM, isOwner })
-                    break;
+                }
             }
-        });
-        // const selections = chatCard.find("select");
-        // selections.each((i, select) => {
-        //     if (!isGM && !isOwner) {
-        //         select.style.display = "none";
-        //     }
-        // });
-        const divs = chatCard.find("div.card-buttons");
-        divs.each((i, dv) => {
-            if (!isGM && !isOwner) {
-                dv.style.display = "none";
-            }
-        });
+        }
     }
+
+    // }
 }
 
 

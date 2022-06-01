@@ -54,6 +54,13 @@ export class OSRICNPCSheet extends OSRICActorSheet {
     activateListeners(html) {
         super.activateListeners(html);
 
+        html.find(".npc-identification").change((event) => {
+            debug.log("actor-sheet-nps.js npc-identification");
+            //TODO this doesn't refresh the players.
+            ui.combat.render()
+            ui.chat.render()
+        });
+
         if (this.actor.isOwner) {
             html.find(".saves-recalculate").click((event) => this._recalculateSaves(event));
             html.find(".actor-npc-longrest").click(async (event) => {

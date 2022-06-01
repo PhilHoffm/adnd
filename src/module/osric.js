@@ -83,6 +83,17 @@ Hooks.once('init', async function () {
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.documentClass = OSRICTokenDocument;
+  /**
+   * Configuration for the ChatMessage document
+   */
+  CONFIG.ChatMessage = {
+    documentClass: ChatMessage,
+    collection: Messages,
+    template: "systems/osric/templates/parts/chat/chat-message.hbs",
+    sidebarIcon: "fas fa-comments",
+    batchSize: 100
+  }
+
   console.log("CONFIG===============", CONFIG)
   // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
@@ -142,6 +153,7 @@ Hooks.once('init', async function () {
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
   // Items.unregisterSheet("core", ActiveEffectConfig);
   // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
+
 
   // set some global consts to be used
 

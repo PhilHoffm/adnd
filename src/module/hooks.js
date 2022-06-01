@@ -329,5 +329,4 @@ export default function () {
 
     });
 
-
 } // end hooks initializations
