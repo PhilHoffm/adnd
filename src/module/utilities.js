@@ -298,7 +298,7 @@ export async function useWeaponAmmo(actor, weapon) {
     let itemId = weapon.data.data.resource.itemId;
     if (!itemId) {
         itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
-        weapon.update({ 'data.resource.itemId': itemId });
+        await weapon.update({ 'data.resource.itemId': itemId });
     }
     if (itemId) {
         let item = actor.items.get(itemId);
