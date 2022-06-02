@@ -20,6 +20,14 @@ import { ActionSheet } from "../apps/action-sheet.js";
  * @param {*} object 
  */
 export function prepareDerivedData(object) {
+    //TODO messing about with mapping objects
+    // if (object.data.data?.actions) {
+    //     object.data.data.actionMap = object.data.data.actionMap ? object.data.data.actionMap : new Map();
+    //     object.data.data?.actions.forEach((action) => {
+    //         object.data.data.actionMap.set(action.id, action);
+    //     });
+    // }
+    //--end
     new Promise((resolve, reject) => {
         buildActionGroups(object, object.data.data.actionList = {})
         resolve()

@@ -71,11 +71,10 @@
                         <i class="fas fa-eye-slash"></i></a>
                     <a class="combatant-control {{#if this.defeated}}active{{/if}}" title="{{localize 'COMBAT.ToggleDead'}}" data-control="toggleDefeated">
                         <i class="fas fa-skull"></i></a>
-                    {{#if this.isLastInit}}
-                    {{else}}
+                    {{/if}}
+                    {{#if this.active}}
                     <a class="combatant-control" title="{{localize 'OSRIC.COMBAT.delay'}}" data-control="delayTurn">
                         <i class="far fa-clock" style="color: white;"></i></a>
-                    {{/if}}
                     {{/if}}
                     <div class="token-effects">
                         {{#each this.effects}}
