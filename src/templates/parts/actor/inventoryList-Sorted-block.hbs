@@ -32,9 +32,9 @@
 
                     {{else if item.containedIn}}
                     {{else}}
-                    <div class="item-default">
+                    {{!-- <div class="item-default"> --}}
                         {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
-                    </div>
+                    {{!-- </div> --}}
                     {{/if}}
                 {{/each}}
             </div>

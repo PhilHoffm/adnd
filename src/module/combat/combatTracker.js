@@ -34,7 +34,7 @@ export class OSRICCombatTracker extends CombatTracker {
      * @param {Event} event   The originating mousedown event
      */
     async _onCombatantControl(event) {
-        console.log("combatTracker.js _onCombatantControl", { event });
+        // console.log("combatTracker.js _onCombatantControl", { event });
         event.preventDefault();
         event.stopPropagation();
         const btn = event.currentTarget;
@@ -42,7 +42,7 @@ export class OSRICCombatTracker extends CombatTracker {
         const combat = this.viewed;
         const c = combat.combatants.get(li.dataset.combatantId);
 
-        console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
+        // console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
 
         // Switch control action
         switch (btn.dataset.control) {
@@ -130,7 +130,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        debug.log("combat.js nextTurn START");
+        // debug.log("combatTracker.js nextTurn START");
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -224,7 +224,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    // console.log("combat.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 }
 
 /**
@@ -238,10 +238,10 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  */
 export async function _updateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
-    debug.log("combat.js _updateCombat", { combat, updateData, options, userId });
+    // debug.log("combatTracker.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    // console.log("combat.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         // start of the new round
         await reRollInitiative(combat);
@@ -255,7 +255,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
             nextCombatantsTurn(combat);
             // }
         } else {
-            // console.log("combat.js _updateCombat");
+            // console.log("combatTracker.js _updateCombat");
         }
 }
 
@@ -266,9 +266,8 @@ export async function _updateCombat(combat, updateData, options, userId) {
  * @param {*} combat 
  */
 function nextCombatantsTurn(combat) {
-    // console.log("combat.js nextCombatantsTurn", { combat });
+    // console.log("combatTracker.js nextCombatantsTurn", { combat });
     combat.startedNewRound = true;
-    // }
 }
 
 /**
@@ -278,9 +277,9 @@ function nextCombatantsTurn(combat) {
  * @param {*} combat 
  */
 function newRound(combat) {
-    debug.log("combat.js newRound", { combat });
+    // debug.log("combatTracker.js newRound", { combat });
     combat.combatants.forEach(entry => {
-        // debug.log("combat.js newRound", { entry });
+        // debug.log("combatTracker.js newRound", { entry });
         // reset our internal tracker for initiative rolled this round
         // entry.actor.update({ 'data.manualInitiative': false });
         // clear saveCache
@@ -301,7 +300,7 @@ function newRound(combat) {
  * @param {*} combat 
  */
 async function reRollInitiative(combat) {
-    // console.log("combat.js reRollInitiative", { combat });
+    // console.log("combatTracker.js reRollInitiative", { combat });
     const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
     if (rollInitEachRound) {
         await combat.resetAll();
@@ -346,18 +345,18 @@ function processOngoingHealthAdjustments(combatant) {
 
 function processOngoingDamage(tokenDocument) {
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    // console.log("combat.js processOngoingDamage", tokenDocument);
+    // console.log("combatTracker.js processOngoingDamage", tokenDocument);
     // combat.combatant.id;
     for (const effect of tokenDocument.actor.data.effects) {
         if (!effect.data.disabled && !effect.isSuppressed) {
             for (const change of effect.data.changes) {
                 if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
-                    // console.log("combat.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
+                    // console.log("combatTracker.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
                     let match = change.key.match(/[\w\.]+\s(.*)$/i);
                     if (match && match[1]) {
                         const dmgFormula = match[1].trim();
                         const dmgType = change.value.trim();
-                        // console.log("combat.js processOngoingDamage", { dmgFormula, dmgType });
+                        // console.log("combatTracker.js processOngoingDamage", { dmgFormula, dmgType });
                         const roll = new Roll(dmgFormula, tokenDocument.actor.getRollData()).roll({ async: true })
                             .then(async (roll) => {
                                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -378,7 +377,7 @@ function processOngoingDamage(tokenDocument) {
                                 const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
                                 const rdmg = await applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                // console.log("combat.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
+                                // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
                                 const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
                                 utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                             });

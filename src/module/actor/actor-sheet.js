@@ -307,7 +307,11 @@ export class OSRICActorSheet extends ActorSheet {
         });
         // now set to empty
         source.contains = undefined;
-        await source.update({ 'data.itemList': [] }); // if it was a container, it's empty
+        // if it was a container, it's empty. if equipped, now carried
+        await source.update({
+          'data.itemList': [],
+          'data.location.state': source.isEquipped ? 'carried' : source.data.data.location.state
+        });
         await target.update({ 'data.itemList': bundle });
       } else {
         // item was already in container, do nothing
@@ -1093,10 +1097,22 @@ export class OSRICActorSheet extends ActorSheet {
     const carriedState = item.data.data.location.state;
     const locationState = game.osric.library.const.location;
     let newState = locationState.NOCARRIED;
-    if (carriedState === locationState.NOCARRIED) {
-      newState = locationState.CARRIED;
-    } else if (carriedState === locationState.CARRIED) {
-      newState = locationState.EQUIPPED;
+
+    switch (carriedState) {
+
+      case locationState.NOCARRIED:
+        newState = locationState.CARRIED;
+        break;
+
+      case locationState.CARRIED:
+        if (item.containedIn) {
+          // cannot equip something in a bag
+          newState = locationState.NOCARRIED;
+        } else {
+          newState = locationState.EQUIPPED;
+        }
+        break;
+
     }
 
     await item.update({ 'data.location.state': newState });

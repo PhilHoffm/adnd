@@ -1,8 +1,8 @@
 $item-background-color: rgb(230, 229, 224);
 $item-background-alt-color: rgb(212, 212, 211);
 
-$contained-item-background-color: rgb(163, 150, 140);
-$contained-item-background-alt-color: rgb(170, 145, 126);
+$contained-item-background-color: rgb(179, 179, 179);
+$contained-item-background-alt-color: rgb(172, 172, 172);
 
 .item-magic-checks {
   flex: 0 0 24px;
@@ -50,6 +50,18 @@ $contained-item-background-alt-color: rgb(170, 145, 126);
   // items in a container specifics. 
   .in-container {
     margin-left: 10px;
+
+    // li {
+    //   background-color: $contained-item-background-color;
+    // }
+
+    li:nth-of-type(odd) {
+      background-color: $contained-item-background-color;
+    }
+  
+    li:nth-of-type(even) {
+      background-color: $contained-item-background-alt-color;
+    }
 
     li:first-of-type::before {
       height: 50%;

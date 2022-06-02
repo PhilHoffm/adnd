@@ -222,32 +222,32 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
-        debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatTracker._preUpdateCombat(combat, updateData, options, userId);
     });
     Hooks.on("createCombat", async (combat, updateData, options, userId) => {
-        debug.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
-        debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatTracker._updateCombat(combat, updateData, options, userId);
     });
     Hooks.on("preDeleteCombat", async (combat, updateData, options, userId) => {
-        debug.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("deleteCombat", async (combat, updateData, options, userId) => {
-        debug.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
+        // debug.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
     });
 
     //triggers when adding combatant to combat tracker. also preCreateCombatant 
     Hooks.on("createCombatant", async (combat, options, id) => {
-        debug.log("hooks.js Hook: createCombatant", { combat, options, id });
+        // debug.log("hooks.js Hook: createCombatant", { combat, options, id });
     });
     Hooks.on("updateCombatant", async (combat, options, id) => {
-        debug.log("hooks.js Hook: updateCombatant", { combat, options, id });
+        // debug.log("hooks.js Hook: updateCombatant", { combat, options, id });
     });
     Hooks.on("deleteCombatant", async (combat, options, id) => {
-        debug.log("hooks.js Hook: deleteCombatant", { combat, options, id });
+        // debug.log("hooks.js Hook: deleteCombatant", { combat, options, id });
     });
 
     Hooks.on("updateWorldTime", async (worldTime, advanceTime) => {

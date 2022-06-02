@@ -412,7 +412,7 @@ OSRIC.locationStates.images = {
 OSRIC.locationStates.fasicons = {
     "carried": "box",
     "nocarried": "exclamation-circle",
-    "equipped": "fist-raised"
+    "equipped": "tshirt"
 };
 
 
