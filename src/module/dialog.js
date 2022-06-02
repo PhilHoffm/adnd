@@ -86,14 +86,14 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @returns Number
  */
 export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', options = {}) {
+
+    // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
-    debug.log("dialog.js dialogGetSituational", situationalDice)
+    // debug.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
-        debug.log("dialog.js dialogGetSituational mod/defmod", mod, defmod)
     }
-    debug.log("dialog.js dialogGetSituational", defmod)
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
         question,
         min,

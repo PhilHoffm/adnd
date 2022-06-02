@@ -543,7 +543,7 @@ export async function getDamageFormulas(targetToken, dd) {
         const weaponFormulaDamage = sourceItem.data.data.damage.normal;
         const weaponFormulaBonusDamage = sourceItem.data.data.damage.magicBonus;
 
-        const largeWeaponFormulaDamage = sourceItem.data.data.damage.large;
+        const largeWeaponFormulaDamage = sourceItem.data.data.damage.large || weaponFormulaDamage;
 
         // addin bonus magic damage if the weapon is identified
         const formulaDamage = weaponFormulaDamage +
@@ -551,6 +551,7 @@ export async function getDamageFormulas(targetToken, dd) {
 
         const largeFormulaDamage = largeWeaponFormulaDamage +
             ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+
 
         // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
@@ -592,7 +593,7 @@ export async function getDamageFormulas(targetToken, dd) {
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
-        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
+        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Damage`)
         if (isNaN(dd.situational.mod)) return null;
 
         const formulaTail =

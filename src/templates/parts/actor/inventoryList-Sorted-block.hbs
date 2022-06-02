@@ -23,17 +23,17 @@
                 </div>
                 {{#each actor.inventoryItems as |item id|}}
                     {{#if item.contains}}
-                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=config}}
+                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
                         <div class="in-container">
                             {{#each item.contains as |subItem subId|}}
-                                {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=config}}
+                                {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
                             {{/each}}
                         </div>
 
                     {{else if item.containedIn}}
                     {{else}}
                     <div class="item-default">
-                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=config}}
+                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
                     </div>
                     {{/if}}
                 {{/each}}

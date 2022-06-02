@@ -17,7 +17,8 @@
           <a class="item" data-tab="main">Main</a>
           <a class="item" data-tab="attributes">Attributes</a>
           <a class="item" data-tab="combat">Combat</a>
-          <a class="item" data-tab="inventory">Gear</a>
+          <a class="item" data-tab="items">Gear</a>
+          <a class="item" data-tab="proficiencies">{{localize "OSRIC.tabs.proficiencies"}}</a>
           <a class="item" data-tab="details">Details</a>
           <a class="item" data-tab="description">Description</a>
       </div>
@@ -47,7 +48,10 @@
 
           {{!-- saves --}}
           {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
+
         </div>
+          {{!-- combatStats ac/hp/thaco/move/etc --}}
+          {{> "systems/osric/templates/parts/actor/combat-stats-block.hbs"}}          
       </div>
 
       {{!-- Combat --}}
@@ -56,10 +60,21 @@
       </div>
 
 
-      {{!-- Owned Items Tab --}}
-      <div class="tab inventory" data-group="primary" data-tab="inventory">
-        {{!-- Inventory list by inventoryTypes --}} 
+      {{!-- <div class="tab inventory" data-group="primary" data-tab="inventory">
         {{> "systems/osric/templates/parts/actor/inventorylist-block.hbs"}} 
+      </div> --}}
+      {{!-- Gear/Owned Items Tab --}}
+      <div class="tab items" data-group="primary" data-tab="items">
+          <div class="gear-block">
+              {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs"}}
+          </div>
+      </div>
+
+      {{!-- Proficieinces Tab --}}
+      <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
+          <div class="proficiencies-block">
+              {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
+          </div>
       </div>
 
       {{!-- Details tab --}}
@@ -68,6 +83,10 @@
             <legend>{{ localize "OSRIC.effects" }}</legend>
             {{> "systems/osric/templates/parts/active-effects.hbs"}}
         </fieldset>
+
+        <div class="race-background-block flexrow">
+            {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+        </div>      
 
         {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
         {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
