@@ -86,7 +86,14 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @returns Number
  */
 export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', options = {}) {
-
+    const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
+    debug.log("dialog.js dialogGetSituational", situationalDice)
+    if (situationalDice[title.slugify({ strict: true })]) {
+        const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
+        if (mod) defmod = mod;
+        debug.log("dialog.js dialogGetSituational mod/defmod", mod, defmod)
+    }
+    debug.log("dialog.js dialogGetSituational", defmod)
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
         question,
         min,
@@ -103,6 +110,8 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
         if (modifier < min) modifier = min;
         if (modifier > max) modifier = max;
 
+        situationalDice[title.slugify({ strict: true })] = { value: modifier };
+        game.user.setFlag("osric", 'situationalDice', situationalDice);
         return { mod: modifier, rollMode: form.rollMode.value };
     }
 

@@ -11,6 +11,7 @@ import * as macrosManager from "./macros.js";
 import * as chat from "./chat.js";
 import * as effectManager from "./effect/effects.js";
 import * as combatManager from "./combat/combat.js";
+import * as combatTracker from "./combat/combatTracker.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
 import { hudActions } from "./token/token-hud.js";
@@ -222,14 +223,14 @@ export default function () {
      */
     Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
         debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
-        combatManager._preUpdateCombat(combat, updateData, options, userId);
+        combatTracker._preUpdateCombat(combat, updateData, options, userId);
     });
     Hooks.on("createCombat", async (combat, updateData, options, userId) => {
         debug.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
         debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
-        await combatManager._updateCombat(combat, updateData, options, userId);
+        await combatTracker._updateCombat(combat, updateData, options, userId);
     });
     Hooks.on("preDeleteCombat", async (combat, updateData, options, userId) => {
         debug.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
