@@ -399,6 +399,7 @@
          ],
          "active":true,
          "xp": 0,
+         "xpbonus": 0,
          "advancement":[
             
          ],

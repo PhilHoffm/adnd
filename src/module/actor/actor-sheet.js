@@ -632,7 +632,7 @@ export class OSRICActorSheet extends ActorSheet {
       // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
       html.find(".item .item-name").click((event) => this._onItemSummary(event));
 
-      html.find('.apply-experience').click(this._applyExperinece.bind(this));
+      html.find('.apply-experience').click(this._applyExperience.bind(this));
 
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
@@ -799,11 +799,11 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**
    * 
-   * Actor applies awaiting applyxp to classes
+   * Actor applies applyxp to classes
    * 
    * @param {*} event 
    */
-  async _applyExperinece(event) {
+  async _applyExperience(event) {
     const xpToApply = this.actor.data.data.applyxp;
     const xp = this.actor.data.data.xp;
     const classCount = this.actor.getActiveClassCount();
@@ -812,12 +812,15 @@ export class OSRICActorSheet extends ActorSheet {
       this.actor.data.data.classes.forEach((classEntry) => {
         // const classSource = this.items.get(classEntry.id);
         if (classEntry.data.data.active) {
-          const newXPTotal = classEntry.data.data.xp + xpPerClass;
+          const xpBonus = classEntry.data.data.xpbonus;
+          // calculate for bonus/penalty xp for this class
+          const xpModifiedPerClass = xpBonus ? xpPerClass + Math.round(xpPerClass * (xpBonus * .01)) : xpPerClass;
+          const newXPTotal = classEntry.data.data.xp + xpModifiedPerClass;
           classEntry.update({ 'data.xp': newXPTotal });
           let chatData = {
             content: `
                 <div><h2>Applied Experience</h2></div>    
-                <div>${this.actor.name} applied ${xpPerClass} experience to ${classEntry.name}</div>
+                <div>${this.actor.name} applied ${xpModifiedPerClass} experience to ${classEntry.name}</div>
             `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),

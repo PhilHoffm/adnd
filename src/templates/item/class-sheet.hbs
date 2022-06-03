@@ -25,13 +25,15 @@
         {{#if item.isOwned}}
             <div class="item-titles">
                 <div class="item-subheader flexrow flex-text-center">
-                    <div style="flex-grow: 1;" class="class-active checkbox">Active</div>
-                    <div class="class-earned-xp">XP Earned</div>
+                    <div style="flex: 0 0 50px;" class="class-active checkbox">Active</div>
+                    <div style="flex: 0 0 100px;" class="class-bonus-xp">XP Bonus</div>
+                    <div style="flex-grow: 2;" class="class-earned-xp">XP Earned</div>
                 </div>
             </div>
             <div class="flexrow">
-                <input style="flex-grow: 1;" type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
-                <div class="flex-text-center"><input  name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+                <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
+                <div style="flex: 0 0 100px;" class="flex-text-center" title="Bonus percent XP earned when experience applied"><input  name="data.xpbonus" type="number" value="{{data.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+                <div style="flex-grow: 2;" class="flex-text-center"><input  name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
             </div>
 
             <div class="item-titles">
