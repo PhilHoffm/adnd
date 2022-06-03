@@ -316,7 +316,10 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         sFlavor =
             `<div class="real-name">${sNameTarget}</div>` +
             `<div class="safe-name">${game.i18n.localize("OSRIC.unknownActor")}</div>` +
-            (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + (bDamage ? "" : ` from ${sourceName}`) + ".";
+            (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") +
+            (bDamage ? "" : ` from <div class="real-name">${sourceName}</div>` +
+                `<div class="safe-name">${game.i18n.localize("OSRIC.unknownActor")}</div>`) +
+            ".";
 
     } else {
         sFlavor =

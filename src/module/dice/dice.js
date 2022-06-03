@@ -310,7 +310,10 @@ export async function rollDamage(dd, targetToken = null) {
 export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
-    dd.options.label = dd.item ? `${dd.item.name} attack` : `(Action) ${dd.action.name}`;
+    // only show weapon in flavor if it's truely identified (even if DM)
+    (dd.options.label = dd.item ?
+        (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
+        `(Action) ${dd.action.name}`);
     dd.options.isDamage = true;
 
     // if this is a weapon with ammo, use it

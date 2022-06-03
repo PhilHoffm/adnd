@@ -8,14 +8,16 @@
         <div class="weaponCard-name">
             {{#if item.img}}
             <div class="spell-image">
-                <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
+                <img class="actionImage" src="{{item.img}}" title="{{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}" width="60" height="60" />
             </div>
             {{/if}}
             <div class="weapon-name">
-                {{item.name}}
+                {{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}
             </div>
             <div class="weapon-description">
+                {{#if item.isIdentifiedRaw}}
                 {{{ item.data.data.description }}}
+                {{/if}}
             </div>
         </div>
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
