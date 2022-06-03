@@ -544,6 +544,9 @@
         "npcLootable": "NPC: Loot Dead",
         "npcLootableTT": "Can characters loot dead npcs",
 
+        "ctShowOnlyVisible": "Combat-Tracker: Show only Visible",
+        "ctShowOnlyVisibleTT": "Player can only see tokens in the CT that they can see with their character on the map",
+
         "osricVariantLabel": "Variant",
         "osricVariantTT": "OSRIC Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "osricVariant" : {

@@ -114,10 +114,14 @@ export default function () {
     });
 
     Hooks.on("updateToken", (token, data, options, tokenId) => {
-        debug.log("hooks.js updateToken", { token, data, options, tokenId });
+        // debug.log("hooks.js updateToken", { token, data, options, tokenId });
         if (data.x || data.y) {
             // refresh ct for vision changes since x/y changed?
-            ui.combat.render();
+            // this is for when other tokens move
+            // debug.log("hooks.js updateToken data", { data });
+            if (game.osric.config.settings.ctShowOnlyVisible) {
+                ui.combat.render();
+            }
         }
     });
 
@@ -356,12 +360,21 @@ export default function () {
 
     });
 
-    // possible hook tags for token vision updates to use for updating CT views.
-    // lightingRefresh 
-    // sightRefresh 
-    // Hooks.on('sightRefresh', async (sightLayer) => {
-    //     debug.log("hooks.js sightRefresh", { sightLayer })
-    //     // sightLayer.sources contains objects that had vision change?
-    // });
+    // hook tags for token vision updates to use for updating CT views.
+    // lightingRefreshm, sightRefresh 
+    Hooks.on('sightRefresh', async (sightLayer) => {
+        // debug.log("hooks.js sightRefresh", { sightLayer })
+
+        // dont need this, siteRefresh only triggers for the user, not everyone
+        // sightLayer.sources.forEach((tokenObject) => {
+        //     debug.log("hooks.js sightRefresh", { tokenObject }, tokenObject.object.actor.id, game.user.data.character)
+        //     if (game.user.data.character === tokenObject.object.actor.id) {
+        //         ui.combat.render();
+        //     }
+        // });
+        if (game.osric.config.settings.ctShowOnlyVisible) {
+            ui.combat.render();
+        }
+    });
 
 } // end hooks initializations

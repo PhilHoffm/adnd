@@ -146,6 +146,21 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+
+  //const ctShowOnlyVisible = game.settings.get("osric", "ctShowOnlyVisible");
+  game.settings.register("osric", "ctShowOnlyVisible", {
+    name: "SETTINGS.ctShowOnlyVisible",
+    hint: "SETTINGS.ctShowOnlyVisibleTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: ctShowOnlyVisible => {
+      CONFIG.OSRIC.settings.ctShowOnlyVisible = ctShowOnlyVisible
+      ui.combat.render();
+    }
+  });
+
   //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
   game.settings.register("osric", "npcNumberedNames", {
     name: "SETTINGS.OsricNPCNumberedName",
@@ -178,6 +193,5 @@ export const registerSystemSettings = function () {
     type: Boolean,
     onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
   });
-
 
 }

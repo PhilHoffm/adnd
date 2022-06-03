@@ -124,6 +124,7 @@ Hooks.once('init', async function () {
     npcLootable: game.settings.get("osric", "npcLootable"),
     osricVariant: game.settings.get("osric", "osricVariant"),
     debugMode: game.settings.get("osric", "debugMode"),
+    ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
   }
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;

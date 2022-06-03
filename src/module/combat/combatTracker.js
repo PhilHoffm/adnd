@@ -19,6 +19,15 @@ export class OSRICCombatTracker extends CombatTracker {
         });
     }
 
+    /** @override
+     * we do this so we can inject "game" to check system settings
+     */
+    async getData(options) {
+        const data = await super.getData(options);
+
+        data.game = game;
+        return data;
+    }
     // /**@override */
     // async getData(options) {
     //     const data = await super.getData(options)
