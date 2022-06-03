@@ -44,12 +44,7 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
                 break;
         }
     });
-    // const selections = chatCard.find("select");
-    // selections.each((i, select) => {
-    //     if (!isGM && !isOwner) {
-    //         select.style.display = "none";
-    //     }
-    // });
+
     const divs = chatCard.find("div.card-buttons");
     divs.each((i, dv) => {
         if (!isGM && !isOwner) {

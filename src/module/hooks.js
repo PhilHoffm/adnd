@@ -113,6 +113,14 @@ export default function () {
         // debug.log("Hooks:createToken END", { token });
     });
 
+    Hooks.on("updateToken", (token, data, options, tokenId) => {
+        debug.log("hooks.js updateToken", { token, data, options, tokenId });
+        if (data.x || data.y) {
+            // refresh ct for vision changes since x/y changed?
+            ui.combat.render();
+        }
+    });
+
     /**
      * hooks to add listeners for chat
      */
@@ -347,5 +355,13 @@ export default function () {
         // }
 
     });
+
+    // possible hook tags for token vision updates to use for updating CT views.
+    // lightingRefresh 
+    // sightRefresh 
+    // Hooks.on('sightRefresh', async (sightLayer) => {
+    //     debug.log("hooks.js sightRefresh", { sightLayer })
+    //     // sightLayer.sources contains objects that had vision change?
+    // });
 
 } // end hooks initializations

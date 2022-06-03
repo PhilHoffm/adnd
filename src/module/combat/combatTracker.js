@@ -1,6 +1,10 @@
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
+
+//TODO add filter to hide/show npcs that this player cannot see from the CT view? 
+// trigger ui.combat.render() when updateToken triggered? (triggered when x/y position changes)
+
 export class OSRICCombatTracker extends CombatTracker {
 
     /** @inheritdoc */
