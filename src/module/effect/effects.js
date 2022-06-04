@@ -15,7 +15,7 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    // debug.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
+    // console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
 
     switch (a.dataset.action) {
         case "create":
@@ -152,38 +152,61 @@ export function getEffectsByChangesKey(keymatch, effects) {
  * 
  */
 export async function applyActionEffect(sourceActor, targetToken, action, chatUser = game.user.id) {
-    debug.log("effects.js applyActionEffect ", { sourceActor, targetToken, action, chatUser });
+    console.log("effects.js applyActionEffect ", { sourceActor, targetToken, action, chatUser });
+    /**
+     * 
+     * we use this since you can't async in a string.replace() and we need it to get formula results
+     * 
+     * @param {*} str 
+     * @param {*} regex 
+     * @param {*} asyncFn 
+     * @returns 
+     */
+    async function replaceAsync(str, regex, asyncFn) {
+        const promises = [];
+        str.replace(regex, (match, ...args) => {
+            const promise = asyncFn(match, ...args);
+            promises.push(promise);
+        });
+        const data = await Promise.all(promises);
+        return str.replace(regex, () => data.shift());
+    }
     const _evaluateFormulaValue = async (match, p1, offset, string) => {
-        // debug.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
+        // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(/[\[\[\]\]]/g, '');
-        return await utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.getRollData());
+        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.getRollData());
+        return formulaResult;
     }
-    const _evalKeys = (changes) => {
-        changes.forEach((value, index) => {
+    const _evalKeys = async (changes) => {
+        // changes.forEach(async (value, index) => {
+        for (let index = 0; index < changes.length; index++) {
             const regEx = new RegExp("(\\[.*\\])", "ig");
             if (changes[index].key.match(regEx)) {
-                changes[index].key = changes[index].key.replace(regEx, _evaluateFormulaValue)
+                // changes[index].key = await changes[index].key.replace(regEx, _evaluateFormulaValue)
+                changes[index].key = await replaceAsync(changes[index].key, regEx, _evaluateFormulaValue);
             }
             if (changes[index].value.match(regEx)) {
-                changes[index].value = changes[index].value.replace(regEx, _evaluateFormulaValue)
+                // changes[index].value = await changes[index].value.replace(regEx, _evaluateFormulaValue)
+                changes[index].value = await replaceAsync(changes[index].value, regEx, _evaluateFormulaValue);
             }
-        })
+        }
         return changes;
     };
 
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     // console.log("effects.js", "applyActionEffect", { ef });
-    let durationRollResult;
+    // let durationRollResult;
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
-    if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
+    // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
+    const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, sourceActor.data) : 0;
     let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult.total : 0), action.effect.duration.type);
 
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
-    // debug.log("effects.js applyActionEffect", { effectDuration })
+    // console.log("effects.js applyActionEffect", { effectDuration })
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,
@@ -196,11 +219,11 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "duration.startRound": game.combat?.round,
         "duration.startTurn": game.combat?.turn,
         transfer: false,
-        "changes": _evalKeys(foundry.utils.deepClone(action.effect.changes)),
+        "changes": await _evalKeys(foundry.utils.deepClone(action.effect.changes)),
     }], { parent: targetToken.actor });
     // console.log("effects.js effect", { effect });
     const appliedEffect = Object.values(effect)[0];
-    // console.log("effects.js applyActionEffect", { appliedEffect });
+    console.log("effects.js applyActionEffect", { appliedEffect });
 
     // if (game.combat) {
     //     effect.duration.startRound = game.combat.round;
@@ -302,7 +325,7 @@ export async function undoEffect(targetToken, effectId) {
  */
 export async function manageEffectExpirations(worldTime) {
 
-    // debug.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
+    // console.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
 
     /**
      * 
@@ -312,11 +335,11 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _expireEffects(actor) {
         if (actor) {
-            // debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
+            // console.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
-                // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
+                // console.log("effects.js manageEffectExpirations _expireEffects", { effect });
                 if (!effect.data.disabled && !effect.isSuppressed) {
                     if (effect.data.duration?.seconds) {
                         if (!effect.data.duration?.startTime) {
@@ -330,16 +353,16 @@ export async function manageEffectExpirations(worldTime) {
                             const timePassed = (worldTime - startTime);
                             // const roundRemainder = timePassed % CONFIG.time.roundTime;
                             // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
-                            // debug.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
+                            // console.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
                             // expired?
-                            // debug.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
+                            // console.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
                             if (timePassed >= duration) {
                                 // if this is a from a item that the pc owns then we dont delete the effect
                                 if (effect.data.origin.startsWith(`Actor.${actor.id}.Item.`)) {
-                                    debug.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
+                                    console.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
                                     disableEffects.push(effect.id);
                                 } else {
-                                    debug.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
+                                    console.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
                                     expiredEffects.push(effect.id);
                                 }
                             }
@@ -351,7 +374,7 @@ export async function manageEffectExpirations(worldTime) {
             if (disableEffects.length) {
                 for (const effectId of disableEffects) {
                     const effect = await actor.getEmbeddedDocument("ActiveEffect", effectId);
-                    debug.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect.data._source.duration.seconds);
+                    console.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect.data._source.duration.seconds);
                     effect.update({
                         'duration.startTime': 0,
                         'disabled': true
@@ -382,5 +405,5 @@ export async function manageEffectExpirations(worldTime) {
         _expireEffects(actor);
     }
 
-    debug.log("effects.js manageEffectExpirations _expireEffects DONE");
+    console.log("effects.js manageEffectExpirations _expireEffects DONE");
 }

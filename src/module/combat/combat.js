@@ -221,7 +221,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 }
             });
             if (updatedEffects) {
-                utilitiesManager.runAsGM({
+                await utilitiesManager.runAsGM({
                     sourceFunction: 'applyDamageAdjustments',
                     operation: 'actorUpdate',
                     user: game.user.id,
@@ -232,7 +232,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 });
             }
             if (depletedEffect.length)
-                utilitiesManager.runAsGM({
+                await utilitiesManager.runAsGM({
                     operation: 'deleteActiveEffect',
                     user: game.user.id,
                     targetActorId: targetToken.actor.id,

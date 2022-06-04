@@ -161,3 +161,4 @@ export class OSRICPermissionControl extends PermissionControl {
         return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
     }
 }
+

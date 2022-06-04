@@ -67,36 +67,39 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
  */
 export function updateForNPCIdentification(message, html) {
     // ChatMessage X.data.speaker.token
+    const _hideSafeNames = () => {
+        const safeNames = html.find(".safe-name");
+        safeNames.each((i, safe) => {
+            safe.style.display = "none";
+        });
+    };
+    const _hideRealNames = () => {
+        const realNames = html.find(".real-name");
+        realNames.each((i, real) => {
+            real.style.display = "none";
+        });
+    };
+
     const sceneId = message.data.speaker.scene;
     const tokenId = message.data.speaker.token;
     // debug.log("chat.js setVisibilityChatActionButtons", { sceneId, tokenId })
     if (sceneId && tokenId) {
         const scene = game.scenes.get(sceneId)
-        const safeNames = html.find(".safe-name");
-        const realNames = html.find(".real-name");
-        if (scene) {
-            const token = scene.tokens.find((tk) => tk.id === tokenId);
-            if (token) {
-                if (['npc', 'lootable'].includes(token.actor.type)) {
-                    if (!game.user.isGM && !token.actor.isIdentified) {
-                        // show safe name
-                        realNames.each((i, real) => {
-                            real.style.display = "none";
-                        });
-                    } else {
-                        safeNames.each((i, safe) => {
-                            safe.style.display = "none";
-                        });
-                    }
+        const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
+        if (token) {
+            if (['npc', 'lootable'].includes(token.actor.type)) {
+                if (!game.user.isGM && !token.actor.isIdentified) {
+                    // show safe names only
+                    return _hideRealNames();
                 } else {
-                    // otherwise we hide safe names and use real ones
-                    safeNames.each((i, safe) => {
-                        safe.style.display = "none";
-                    });
+                    // show real names only
+                    return _hideSafeNames();
                 }
             }
         }
     }
+    // otherwise we hide safenames and assume all is good.
+    return _hideSafeNames();
 }
 // we dont use this but I was testing it out to see how it worked out
 //

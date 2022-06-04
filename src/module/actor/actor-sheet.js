@@ -1321,6 +1321,7 @@ export class OSRICActorSheet extends ActorSheet {
           break;
 
         default:
+          ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`)
           debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform })
           break;
 

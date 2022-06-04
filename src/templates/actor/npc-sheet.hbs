@@ -4,7 +4,7 @@
     {{!-- Sheet Header --}}
     <header class="npc-sheet-header flexrow">
 
-        <img class="npc-profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
+        <img class="chat-profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
         <div class="npc-header-fields">
           <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>
           <div title="If not identified the players will not see the NPC name"><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>    

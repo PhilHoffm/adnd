@@ -550,7 +550,7 @@ async function osricAttackRoll(dd, targetToken) {
                     }
                 }); // end mirror/stone check
                 if (updatedEffects) {
-                    utilitiesManager.runAsGM({
+                    await utilitiesManager.runAsGM({
                         sourceFunction: 'osricAttackRoll',
                         operation: 'actorUpdate',
                         user: game.user.id,
@@ -559,7 +559,7 @@ async function osricAttackRoll(dd, targetToken) {
                     });
                 }
                 if (depletedEffect.length)
-                    utilitiesManager.runAsGM({
+                    await utilitiesManager.runAsGM({
                         operation: 'deleteActiveEffect',
                         user: game.user.id,
                         targetActorId: targetToken.actor.id,

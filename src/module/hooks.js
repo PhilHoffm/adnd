@@ -115,7 +115,7 @@ export default function () {
 
     Hooks.on("updateToken", (token, data, options, tokenId) => {
         // debug.log("hooks.js updateToken", { token, data, options, tokenId });
-        if (data.x || data.y) {
+        if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
             // refresh ct for vision changes since x/y changed?
             // this is for when other tokens move
             // debug.log("hooks.js updateToken data", { data });

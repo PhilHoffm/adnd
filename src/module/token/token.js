@@ -25,20 +25,20 @@ export class OSRICTokenDocument extends TokenDocument {
         return super.name;
     }
 
-    prepareDerivedData() {
-        // for v10 requirements
-        // debug.log("token.js prepareDerivedData", this)
-        // super.prepareDerivedData();
+    // prepareDerivedData() {
+    //     // for v10 requirements
+    //     // debug.log("token.js prepareDerivedData", this)
+    //     // super.prepareDerivedData();
 
-        // this.nameRaw = this.name;
-        // if (['npc', 'lootable'].includes(this.actor?.type)) {
-        //     if (!game.user.isGM) {
-        //         if (!this.actor.isIdentified) {
-        //             this.name = game.i18n.localize("OSRIC.unknownActor");
-        //         }
-        //     }
-        // }
-    }
+    //     // this.nameRaw = this.name;
+    //     // if (['npc', 'lootable'].includes(this.actor?.type)) {
+    //     //     if (!game.user.isGM) {
+    //     //         if (!this.actor.isIdentified) {
+    //     //             this.name = game.i18n.localize("OSRIC.unknownActor");
+    //     //         }
+    //     //     }
+    //     // }
+    // }
 
     /**@override */
     static getTrackedAttributes(data, _path = []) {

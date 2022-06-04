@@ -141,7 +141,7 @@ async function runGMCommand(data) {
             break;
 
         case "deleteActiveEffect":
-            targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
+            await targetToken.actor.deleteEmbeddedDocuments("ActiveEffect", data.effectIds);
             break;
 
         case "applyActionEffect":
