@@ -55,26 +55,34 @@ export function prepareActiveEffectCategories(effects) {
         temporary: {
             type: "temporary",
             label: "Temporary Effects",
+            info: ["Temporary Effects"],
             effects: []
         },
         passive: {
             type: "passive",
             label: "Passive Effects",
+            info: ["Passive Effects"],
             effects: []
         },
         inactive: {
             type: "inactive",
             label: "Inactive Effects",
+            info: ["Inactive Effects"],
             effects: []
+        },
+        suppressed: {
+            type: "suppressed",
+            label: `Suppressed`,
+            effects: [],
+            info: [`Suppressed`]
         }
     };
 
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
-        // e._getSourceName(); // Trigger a lookup for the source name
-        // console.log("effects.js prepareActiveEffectCategories e:", e);
-        // console.log("effects.js prepareActiveEffectCategories e.isTemporary:", e.isTemporary);
-        if (e.data.disabled) categories.inactive.effects.push(e);
+        e._getSourceName(); // Trigger a lookup for the source name
+        if (e.isSuppressed) categories.suppressed.effects.push(e);
+        else if (e.data.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
@@ -202,11 +210,12 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js applyActionEffect", { formula });
     // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
     const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, sourceActor.data) : 0;
+    console.log("effects.js applyActionEffect", { durationRollResult })
     let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult.total : 0), action.effect.duration.type);
 
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
-    // console.log("effects.js applyActionEffect", { effectDuration })
+    console.log("effects.js applyActionEffect", { effectDuration })
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         label: action.name,
         icon: action.img,

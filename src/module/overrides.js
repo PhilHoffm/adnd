@@ -25,7 +25,7 @@ export class OSRICActiveEffect extends ActiveEffect {
         if (this.data?.origin) {
             const itemId = this.data.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
             if (itemId) {
-                const item = this.parent.items.get(itemId);
+                const item = this.parent.items?.get(itemId) || null;
                 return item;
             }
         }

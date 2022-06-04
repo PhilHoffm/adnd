@@ -1,3 +1,4 @@
+{{log "combat-tracker.hbs" this}}
 <section class="tab sidebar-tab directory flexcol" id="combat" data-tab="combat">
     <header id="combat-round">
         {{#if user.isGM}}
@@ -60,12 +61,16 @@
 
     <ol id="combat-tracker" class="directory-list">
         {{#each combat.turns}}
-            {{#if @root.game.osric.config.settings.ctShowOnlyVisible}}
-                {{#if this.token.object.isVisible}}
-                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat }}
-                {{/if}}
+            {{#if @root.user.isGM}}
+                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
             {{else}}
-                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat }}
+                {{#if @root.game.osric.config.settings.ctShowOnlyVisible}}
+                    {{#if this.token.object.isVisible}}
+                        {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
+                    {{/if}}
+                {{else}}
+                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
+                {{/if}}
             {{/if}}
         {{/each}}
     </ol>
