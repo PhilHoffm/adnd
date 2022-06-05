@@ -1,4 +1,4 @@
-{{log "combat-tracker-actor-entry.hbs" this}}
+{{!-- {{log "combat-tracker-actor-entry.hbs" this}} --}}
 {{!-- <li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}"> --}}
 <li class="combatant actor directory-item flexrow {{#if (eq combat.turn index)}}active{{else}}{{#if turn.isDefeated}}defeated{{/if}}{{#if turn.hidden}}hidden{{/if}}{{/if}}" data-combatant-id="{{turn.id}}">
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>

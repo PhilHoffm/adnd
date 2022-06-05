@@ -779,6 +779,7 @@ export class OSRICActor extends Actor {
       if (abl.value > 25) abl.value = 25;
       if (abl.value < 1) abl.value = 1;
 
+      // console.log("_buildAbilityFields", { abl })
       switch (key) {
         case "str":
           let strValue = abl.value;

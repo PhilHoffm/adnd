@@ -789,7 +789,8 @@ export function makeItemListRecord(itm) {
  * @param {*} count 
  * @returns Integer (seconds)
  */
-export function convertTimeToSeconds(count, type = 'round') {
+export function convertTimeToSeconds(count = 1, type = 'round') {
+    // debug.log("utilities.js convertTimeToSeconds", { count, type })
     let timeMultiplier = 60;
     switch (type) {
         // turn is 10 rounds
@@ -811,5 +812,6 @@ export function convertTimeToSeconds(count, type = 'round') {
             break;
     }
 
+    // debug.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
     return count * timeMultiplier;
 }
