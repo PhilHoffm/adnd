@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICActiveEffect, OSRICPermissionControl } from "./overrides.js";
+import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -28,6 +28,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
+import * as dialogManager from "./dialog.js";
 import { migrationChecks } from "./system/migration.js";
 import * as initHooks from "./hooks.js"
 import * as initHandlebars from "./handlebars.js"
@@ -50,6 +51,7 @@ Hooks.once('init', async function () {
       OSRICNPCSheet,
       OSRICLootableSheet,
       OSRICPermissionControl,
+      OSRICJournalDirectory,
     },
     OSRICActor,
     OSRICItem,
@@ -63,6 +65,7 @@ Hooks.once('init', async function () {
     effectManager: effectManager,
     actionManager: actionManager,
     utilitiesManager: utilitiesManager,
+    dialogManager: dialogManager,
     migrationChecks: migrationChecks,
     library: {},
     //    chat: chat,
@@ -105,6 +108,7 @@ Hooks.once('init', async function () {
   // CONFIG.Token.objectClass = OSRICToken;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
+  CONFIG.ui.journal = OSRICJournalDirectory;
   CONFIG.ui.party = PartySidebar;
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.

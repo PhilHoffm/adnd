@@ -162,3 +162,11 @@ export class OSRICPermissionControl extends PermissionControl {
     }
 }
 
+export class OSRICJournalDirectory extends JournalDirectory {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        const opts = super.defaultOptions;
+        opts.resizable = true;
+        return opts;
+    }
+}
