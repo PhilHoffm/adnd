@@ -9,4 +9,4 @@ https://github.com/CelestianGC/osric-compendium
 Manifest to install:
 https://github.com/CelestianGC/osric-compendium/releases/latest/download/module.json
 
-(currently has only the OSRIC PC content, GM content will come as the content dev gets it to me)
+(Onced the module is enabled you'll have multiple Compendiums with Player and GM Content)
