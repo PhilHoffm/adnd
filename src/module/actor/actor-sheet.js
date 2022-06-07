@@ -1303,6 +1303,16 @@ export class OSRICActorSheet extends ActorSheet {
     const itemId = element.closest("li")?.dataset.id || undefined;
     const actor = this.actor;
 
+    /**
+     * this happens for some reason I can't figure yet but if they click the exact same
+     * button again it works??!?!?! //BUG: fix this, 
+     */
+    if (!actionToPerform) {
+      ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`)
+      debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform })
+      return;
+    }
+
     // const itemId = element.closest("li")?.dataset.id || undefined;
     const sourceClass = this.actor.items.get(itemId);
     // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
