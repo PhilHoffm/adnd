@@ -683,7 +683,7 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.action-controls').click(this._onManage_action.bind(this));
 
       // management of class options
-      html.find('.class-controls').click(this._classControl.bind(this));
+      html.find('.class-control').click(this._classControl.bind(this));
 
       html.find(".weapon-metal-controls").click(this._manageWeaponMetals.bind(this));
 
@@ -1298,20 +1298,12 @@ export class OSRICActorSheet extends ActorSheet {
   async _classControl(event) {
     // debug.log("actor-sheet.js _classControl", { event })
     event.preventDefault();
+
     const element = event.currentTarget;
-    const actionToPerform = event.target.parentNode.dataset.action;
+    const dataset = element.dataset;
+    const actionToPerform = dataset.action;
     const itemId = element.closest("li")?.dataset.id || undefined;
     const actor = this.actor;
-
-    /**
-     * this happens for some reason I can't figure yet but if they click the exact same
-     * button again it works??!?!?! //BUG: fix this, 
-     */
-    if (!actionToPerform) {
-      ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`)
-      debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform })
-      return;
-    }
 
     // const itemId = element.closest("li")?.dataset.id || undefined;
     const sourceClass = this.actor.items.get(itemId);
@@ -1332,7 +1324,7 @@ export class OSRICActorSheet extends ActorSheet {
 
         default:
           ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`)
-          debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform })
+          debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform, element, dataset })
           break;
 
       }
