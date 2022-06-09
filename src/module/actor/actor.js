@@ -97,15 +97,13 @@ export class OSRICActor extends Actor {
 
     action.prepareDerivedData(this);
 
-    // Prepare items.
+    this._prepareCharacterItems(data);
+
+    // Prepare PC specific 
     if (isPC) {
-      this._prepareCharacterItems(data);
-
       this._prepareClassProficiencySlots(data);
-
-      // this._prepareClassLevels(data);
     } else {
-      this._prepareCharacterItems(data);
+      // NPC specific
     }
 
     // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
@@ -764,6 +762,21 @@ export class OSRICActor extends Actor {
     // TODO How to deal with this for scrolls?
     data.actionInventory = this.data.items.filter(function (item) { return item.type !== 'spell' });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
+
+    // calculate weight carried
+    const weightItems = this.items.filter((item) => {
+      return ['equipped', 'carried'].includes(item.data?.data?.location?.state);
+    });
+    let carriedWeight = 0;
+    weightItems.forEach(item => {
+      const count = parseFloat(item.data?.data?.quantity) || 0;
+      const weight = parseFloat(item.data?.data?.weight) || 0;
+      carriedWeight += (count * weight);
+    });
+    //TODO: add coin weight carried 
+    this.carriedweight = carriedWeight;
+    //
+
   }
 
   /**

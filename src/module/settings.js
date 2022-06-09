@@ -167,7 +167,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.OsricNPCNumberedNameTT",
     scope: "world",
     config: true,
-    default: true,
+    default: false,
     restricted: true,
     type: Boolean,
   });

@@ -14,7 +14,7 @@ import * as combatManager from "./combat/combat.js";
 import * as combatTracker from "./combat/combatTracker.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
-import { hudActions } from "./token/token-hud.js";
+import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { migrationChecks } from "./system/migration.js";
@@ -329,7 +329,12 @@ export default function () {
      * Hook for when a token hud is rendered
      */
     Hooks.on('renderTokenHUD', async (hud, html, token) => {
-        hudActions(hud, html, token);
+    });
+
+    /** hook triggers when user clicks on token. */
+    Hooks.on('controlToken', async (token, selected) => {
+        // debug.log("hooks.js controlToken", { token, selected })
+        actionsHUD(token, selected);
     });
 
     Hooks.on("renderSidebar", async (app, html) => {

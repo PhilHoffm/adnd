@@ -1,41 +1,44 @@
 {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
-{{!-- {{log "inventoryList-Sorted-block.hbs this" this}} --}}
+{{log "inventoryList-Sorted-block.hbs this" this}}
 <fieldset class="border-top">
     <legend>{{ localize "OSRIC.equipment" }}<a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i></a></legend>
     <div class="category inventory">
-
-            <div class="item-list inventory">
-                <div class="actor-titles">
-                    <div class="flexrow">
-                        <div class="short-field"></div>
-                        <div class="item-name-details flexrow">
-                            <div>
-                                <div class="item-name">{{localize "OSRIC.Name"}}</div>
-                            </div>
-                            <div class="item-location">
-                                <div title="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
-                            </div>
+        <div class="item-list inventory">
+            <div class="actor-titles">
+                <div class="flexrow">
+                    <div class="short-field"></div>
+                    <div class="item-name-details flexrow">
+                        <div>
+                            <div class="item-name">{{localize "OSRIC.Name"}}</div>
                         </div>
-                        <div class="short-field"><i class="fas fa-hashtag"></i></div>
-                        <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
-                        <div class="item-controls" ></div>
+                        <div class="item-location">
+                            <div title="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
+                        </div>
                     </div>
+                    <div class="short-field"><i class="fas fa-hashtag"></i></div>
+                    <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
+                    <div class="item-controls" ></div>
                 </div>
-                {{#each actor.inventoryItems as |item id|}}
-                    {{#if item.contains}}
-                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
-                        <div class="in-container">
-                            {{#each item.contains as |subItem subId|}}
-                                {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
-                            {{/each}}
-                        </div>
-
-                    {{else if item.containedIn}}
-                    {{else}}
-                    {{!-- <div class="item-default"> --}}
-                        {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
-                    {{!-- </div> --}}
-                    {{/if}}
-                {{/each}}
             </div>
-    </fieldset>
+            {{#each actor.inventoryItems as |item id|}}
+                {{#if item.contains}}
+                    {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
+                    <div class="in-container">
+                        {{#each item.contains as |subItem subId|}}
+                            {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
+                        {{/each}}
+                    </div>
+
+                {{else if item.containedIn}}
+                {{else}}
+                {{!-- <div class="item-default"> --}}
+                    {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
+                {{!-- </div> --}}
+                {{/if}}
+            {{/each}}
+        </div>
+        <div class="carried-weight actor-titles flexrow">
+            <div style="text-align:left;" title="Weight allowance/carry">{{localize "OSRIC.max"}} {{actor.data.data.abilities.str.allow}}</div><div style="text-align:right;" title="Carried weight total">{{localize "OSRIC.total"}} {{actor.carriedweight}}</div>
+        </div>
+    </div>
+</fieldset>

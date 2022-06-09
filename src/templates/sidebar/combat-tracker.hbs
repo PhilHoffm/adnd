@@ -61,6 +61,7 @@
 
     <ol id="combat-tracker" class="directory-list">
         {{#each combat.turns}}
+        {{!-- I am leaving cturn=... in here as I think I will need to use cturn.name once v.10 goes live if not can probably remove --}}
             {{#if @root.user.isGM}}
                 {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=(lookup @root.turns @index) user=user combat=combat index=@index cturn=this }}
             {{else}}
