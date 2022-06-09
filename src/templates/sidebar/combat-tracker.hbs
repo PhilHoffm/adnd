@@ -62,14 +62,14 @@
     <ol id="combat-tracker" class="directory-list">
         {{#each combat.turns}}
             {{#if @root.user.isGM}}
-                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
+                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=(lookup @root.turns @index) user=user combat=combat index=@index cturn=this }}
             {{else}}
                 {{#if @root.game.osric.config.settings.ctShowOnlyVisible}}
                     {{#if this.token.object.isVisible}}
-                        {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
+                        {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=(lookup @root.turns @index) user=user combat=combat index=@index cturn=this }}
                     {{/if}}
                 {{else}}
-                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user combat=combat index=@index }}
+                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=(lookup @root.turns @index) user=user combat=combat index=@index cturn=this }}
                 {{/if}}
             {{/if}}
         {{/each}}

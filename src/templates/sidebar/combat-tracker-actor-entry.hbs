@@ -1,6 +1,9 @@
-{{!-- {{log "combat-tracker-actor-entry.hbs" this}} --}}
-{{!-- <li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}"> --}}
-<li class="combatant actor directory-item flexrow {{#if (eq combat.turn index)}}active{{else}}{{#if turn.isDefeated}}defeated{{/if}}{{#if turn.hidden}}hidden{{/if}}{{/if}}" data-combatant-id="{{turn.id}}">
+{{!-- {{log "combat-tracker-actor-entry.hbs" this}}
+{{log "combat-tracker-actor-entry.hbs combat" combat}}
+{{log "combat-tracker-actor-entry.hbs turn" turn}}
+{{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
+<li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}">
+{{!-- <li class="combatant actor directory-item flexrow {{#if (eq combat.turn index)}}active{{else}}{{#if turn.isDefeated}}defeated{{/if}}{{#if turn.hidden}}hidden{{/if}}{{/if}}" data-combatant-id="{{turn.id}}"> --}}
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>
     <div class="token-name flexcol" >
         <h4 style="white-space: normal; overflow: visible;">{{turn.name}}</h4>
@@ -11,7 +14,7 @@
             <a class="combatant-control {{#if turn.defeated}}active{{/if}}" title="{{localize 'COMBAT.ToggleDead'}}" data-control="toggleDefeated">
                 <i class="fas fa-skull"></i></a>
             {{/if}}
-            {{#if (eq combat.turn index)}}
+            {{#if turn.active}}
             <a class="combatant-control" title="{{localize 'OSRIC.COMBAT.delay'}}" data-control="delayTurn">
                 <i class="fas fa-hourglass-end" style="color: white;"></i></a>
             {{/if}}
