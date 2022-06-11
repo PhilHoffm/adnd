@@ -1,0 +1,246 @@
+import { OSRIC } from '../config.js';
+import * as diceManager from "../dice/dice.js";
+import * as dialogManager from "../dialog.js";
+import * as debug from "../debug.js"
+
+export function addBrowserButton(app, html) {
+    // debug.log("item-browser.js addBrowserButton", { app, html })
+    if (app.options.id == "compendium" || app.options.id == "items") {
+        const browserButton = $(`<button class='item-browser' title='Browse Items'> ` +
+            `<i class='fas fa-file-import'></i>` +
+            `Item Browser` +
+            `</button>`);
+
+        browserButton.click(function (env) {
+            console.log("item-browser.js addBrowserButton CLICKED!", { env });
+            game.osric.ui.itembrowser.render(true);
+        });
+
+        html.find(".directory-footer").append(browserButton);
+    }
+}
+export class OSRICItemBrowser extends Application {
+    constructor(app) {
+        super(app)
+        this.items = [];
+        this.filters = {
+            type: 'item',
+
+            general: {
+                name: '',
+                description: '',
+            },
+
+            spell: {
+                type: '',
+                level: '1',
+                sphere: '',
+                school: '',
+            },
+
+            weapon: {
+                type: '',
+                damage: '',
+                damagetype: '',
+            },
+
+            armor: {
+                type: '',
+                ac: '',
+            }
+
+        };
+
+    }
+
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: "item-browser-sheet",
+            classes: ["osric", "item-browser"],
+            title: "Item Browser",
+            template: "systems/osric/templates/apps/item-browser.hbs",
+            width: 700,
+            height: 800,
+            scrollY: [".filter-list", ".item-list"],
+        });
+    }
+
+    /** @override */
+    getData() {
+        const data = super.getData();
+
+        data.this = this;
+        data.filters = this.filters;
+        data.game = game;
+        data.config = OSRIC;
+
+        // filter item list
+        data.items = this.items.filter((i) =>
+            i.isIdentified &&
+            i.type === this.filters.type &&
+            ((!this.filters.general.name) || (i.name.match(new RegExp(`${this.filters.general.name}`, 'ig'))))
+        );
+
+        // if this item type has special filters...
+        if (this.filters[this.filters.type]) {
+            const specialFilters = this.filters[this.filters.type];
+            for (const filter of Object.keys(specialFilters)) {
+                const value = String(specialFilters[filter]);
+                debug.log("item-browser.js getData", { filter, value })
+                if (value) {
+                    data.items = data.items.filter(i => i.data?.data?.[filter] && String(i.data?.data?.[filter])?.match(new RegExp(`${value}`, 'ig')))
+                }
+            }
+        }
+        // end special filters
+
+        return data;
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+
+        html.find('.filter-item-type').change((event) => this._searchGeneral(event));
+        html.find('.filter-name').change((event) => this._searchGeneral(event));
+
+        html.find('.filter-search').click((event) => this._performSearch(event));
+
+        for (const tag of game.system.documentTypes.Item) {
+            if (this.filters[tag]) {
+                const specialFilters = this.filters[tag];
+                for (const filter of Object.keys(specialFilters)) {
+                    html.find(`.filter-field-${filter}`).change((event) => this._performSearch(event));
+                }
+            }
+
+        }
+        html.find('.item-take').click((event) => this._itemTake(event));
+        html.find('.item-buy').click((event) => this._itemBuy(event));
+
+        html.find('.item-edit').click(async (ev) => {
+            const li = $(ev.currentTarget).parents(".item");
+            const itemId = li.data("id");
+            // check if the item is owned, if so open it from that actor
+            const item = game.items.get(itemId);
+            if (!item) {
+                ui.notifications.error(`Item ${itemId} cannot be found in inventory.`)
+                return;
+            }
+            item.sheet.render(true);
+        });
+    }
+
+    /** @override to add item population */
+    async _render(force = false, options = {}) {
+        this.items = game.items.contents.filter(i => i.permission > 1);
+        await super._render(force, options);
+    }
+
+    _searchGeneral(event) {
+        debug.log("item-browser.js _searchGeneral", { event }, this)
+        event.preventDefault();
+        const element = event.currentTarget;
+        const filterFields = element.closest('.filter-fields');
+
+        const itemFilter = filterFields.querySelector('select[name="item-type"]')?.value;
+        const nameFilter = filterFields.querySelector('input[name="filter-name"]')?.value;
+
+        if (itemFilter) {
+            this.filters.type = itemFilter;
+            this.filters.general.name = nameFilter;
+            this.render();
+        }
+    }
+
+    /**
+     * 
+     * Apply current filters to item list
+     * 
+     * @param {*} event 
+     */
+    _performSearch(event) {
+        debug.log("item-browser.js _performSearch", { event }, this)
+        event.preventDefault();
+        const element = event.currentTarget;
+        const filterFields = element.closest('.filter-fields');
+
+        //special filters
+        if (this.filters[this.filters.type]) {
+            for (const filter of Object.keys(this.filters[this.filters.type])) {
+                const value = filterFields.querySelector(`input[name="filter-field-${filter}"]`)?.value;
+                this.filters[this.filters.type][filter] = value;
+            }
+            // debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
+        }
+        //
+
+        this.render();
+    }
+
+    //** take a item */
+    async _itemTake(event) {
+        // debug.log("item-browser.js _itemTake", { event }, this)
+        event.preventDefault();
+        const itemId = event.currentTarget.closest(".item").dataset.id;
+        const item = itemId ? game.items.get(itemId) : null;
+        this._aquireItem(item, false);
+    }
+    //** buy a item */
+    async _itemBuy(event) {
+        // debug.log("item-browser.js _itemBuy", { event }, this)
+        event.preventDefault();
+        const itemId = event.currentTarget.closest(".item").dataset.id;
+        const item = itemId ? game.items.get(itemId) : null;
+        this._aquireItem(item, true);
+    }
+
+    //** get actor to place item on */
+    _getTargetOfItem() {
+        const token = canvas.tokens.controlled?.[0];
+        let actor = game.user.character;
+        if (game.user.isGM && token) {
+            actor = token.actor;
+        }
+        return actor;
+    }
+    /**
+     * 
+     * Take or purchase a item
+     * 
+     * @param {*} item 
+     * @param {Boolean} purchase 
+     * @returns 
+     */
+    async _aquireItem(item, purchase) {
+        if (item) {
+            const actor = this._getTargetOfItem();
+            if (actor) {
+                const count = await dialogManager.dialogQuantity(1, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`);
+                if (purchase) {
+                    //TODO: apply discount/overcharge?
+                    const price = (item.data.data.cost.value * count);
+                    const currency = item.data.data.cost.currency;
+                    const purse = parseInt(actor.data.data.currency[currency]);
+                    if (purse < price) {
+                        ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
+                        return;
+                    } else {
+                        const newPurse = purse - price;
+                        await actor.update({ [`data.currency.${currency}`]: newPurse });
+                    }
+                }
+                const itemData = item.toObject();
+                itemData.data.quantity = count;
+                actor.createEmbeddedDocuments("Item", [itemData]);
+                ui.notifications.info(`${actor.name} aquired ${count} ${item.name}.`);
+            } else {
+                ui.notifications.error(`Must control an actor to take items.`);
+            }
+        }
+    }
+
+}

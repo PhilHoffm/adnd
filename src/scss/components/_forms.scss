@@ -97,4 +97,42 @@
   }
 }
 
+#item-browser-sheet {
 
+  .item-header {
+    text-transform: uppercase;
+  }
+  
+  .item-browser-sheet {
+    padding: 6px;
+  }
+  
+  .filter-item-type {
+    flex-shrink: 1;
+  }
+  .filter-name {
+    flex-grow: 3;
+  }
+
+  .item-wt, .item-level {
+    flex-shrink: 2;
+  }
+
+  .item-list-controls {
+    flex: 0 0 53px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .filter-search {
+    flex-basis: 25px;
+    flex-grow: 0;
+    text-align: center;
+    &:hover,
+    &:focus {
+      cursor: pointer;
+      text-shadow: 0 0 8px red;
+    }    
+  }  
+}

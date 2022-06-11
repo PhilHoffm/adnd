@@ -17,6 +17,8 @@ import * as encounterManager from "./item/encounter.js";
 import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
+import { addBrowserButton } from "./apps/item-browser.js";
+import { OSRICItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks } from "./system/migration.js";
 
 export default function () {
@@ -188,6 +190,11 @@ export default function () {
 
         await initLibrary.default();
 
+        if (!game.osric.ui?.itembrowser)
+            game.osric.ui = {
+                itembrowser: new OSRICItemBrowser()
+            }
+
         // last thing we do is initiallize the party-tracker bits
         game.party.initializePartyTracker();
     });
@@ -339,13 +346,13 @@ export default function () {
 
     Hooks.on("renderSidebar", async (app, html) => {
         debug.log("hooks.js renderSidebar", { app, html })
-
         // add the partyTab
         addPartyTab(app, html);
     });
 
     Hooks.on("renderSidebarTab", async (app, html) => {
-        // debug.log("hooks.js renderSidebarTab", { app, html })
+        debug.log("hooks.js renderSidebarTab", { app, html })
+        addBrowserButton(app, html);
     });
 
 

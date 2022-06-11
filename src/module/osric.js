@@ -17,6 +17,7 @@ import { OSRICLootableSheet } from "./actor/actor-sheet-lootable.js";
 import { OSRICNPCSheet } from "./actor/actor-sheet-npc.js";
 import { OSRICCharacterSheet } from "./actor/actor-sheet-character.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
+import { OSRICItemBrowser } from "./apps/item-browser.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
@@ -52,6 +53,7 @@ Hooks.once('init', async function () {
       OSRICLootableSheet,
       OSRICPermissionControl,
       OSRICJournalDirectory,
+      OSRICItemBrowser,
     },
     OSRICActor,
     OSRICItem,

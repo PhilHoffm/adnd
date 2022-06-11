@@ -64,6 +64,10 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/chat/chat-message.hbs",
         // dialogs
         "systems/osric/templates/dialogs/dialog-quantity.hbs",
+
+        //apps
+        "systems/osric/templates/apps/item-browser.hbs",
+
     ];
     return loadTemplates(templatePaths);
 };
