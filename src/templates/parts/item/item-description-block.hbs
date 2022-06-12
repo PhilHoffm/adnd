@@ -11,7 +11,9 @@
 {{/if}} --}}
 
 {{#if item.isIdentified}}
-    {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
+    {{#includes item.type 'item||weapon||armor||container||potion||spell'}}
+        {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
+    {{/includes}}
     <fieldset>
         <legend>{{ localize "OSRIC.description" }}</legend>
             {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}

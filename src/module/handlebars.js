@@ -146,6 +146,18 @@ export default function () {
         return str.toUpperCase();
     });
 
+    /** used to cleanup vars used in class="" entries */
+    Handlebars.registerHelper('removedots', function (str) {
+        if (typeof str !== "string") return str;
+
+        try {
+            const result = str.replace(/\./g, '_');
+            return result;
+        } catch (err) {
+            return `handlebars.js removedots error: ${err}`;
+        }
+
+    });
     /**
      * Concat handlebars helper
      * 
@@ -175,5 +187,18 @@ export default function () {
             if (a.toLowerCase() != b.toLowerCase()) { return options.fn(this); }
         } else if (a != b) { return options.fn(this); }
         return options.inverse(this);
+    });
+
+    /** (getproperty item.data.data 'protection.ac') */
+    Handlebars.registerHelper('getproperty', function (data, varpath) {
+        if (data && varpath) {
+            try {
+                const value = getProperty(data, varpath);
+                return value;
+            } catch (err) {
+                return `handlebars.js getproperty error: ${err}`;
+            }
+        }
+        return `handlebars.js getproperty error: data or varpath missing`;
     });
 }

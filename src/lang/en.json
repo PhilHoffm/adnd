@@ -1,29 +1,5 @@
 {
     "OSRIC": {
-        "COMBAT": {
-            "delay": "Delay actor turn to end of round"
-        },
-        "currency": {
-            "pp": "Platinum Pieces",
-            "ep": "Electrum Pieces",
-            "gp": "Gold Pieces",
-            "sp": "Silver Pieces",
-            "cp": "Copper Pieces",
-            "short" : {
-                "pp": "Platinum",
-                "ep": "Electrum",
-                "gp": "Gold",
-                "sp": "Silver",
-                "cp": "Copper"
-            },
-            "abbr": {
-                "pp": "PP",
-                "ep": "EP",
-                "gp": "GP",
-                "sp": "SP",
-                "cp": "CP"
-            }
-        },
         "ActorName" : "Character Name",
         "aoe": "AOE",
         "areaofeffect": "Area of Effect",
@@ -39,7 +15,7 @@
         "choose": "Choose",
         "classes": "Classes",
         "combat": "Combat",
-        "components": "Componets",
+        "components": "Components",
         "coins": "Coins",
         "dmdescription": "DM Description",
         "description": "Description",
@@ -88,6 +64,31 @@
         "unknownActor":"Unknown Actor",
         "unknownItem":"Unknown Item",
         "unknown":"Unknown",
+        
+        "COMBAT": {
+            "delay": "Delay actor turn to end of round"
+        },
+        "currency": {
+            "pp": "Platinum Pieces",
+            "ep": "Electrum Pieces",
+            "gp": "Gold Pieces",
+            "sp": "Silver Pieces",
+            "cp": "Copper Pieces",
+            "short" : {
+                "pp": "Platinum",
+                "ep": "Electrum",
+                "gp": "Gold",
+                "sp": "Silver",
+                "cp": "Copper"
+            },
+            "abbr": {
+                "pp": "PP",
+                "ep": "EP",
+                "gp": "GP",
+                "sp": "SP",
+                "cp": "CP"
+            }
+        },
 
         "actorsheet": {
             "general": {
@@ -175,6 +176,39 @@
                 "ability": "Abilities",
                 "skill": "Skills",
                 "proficiency": "Proficiency"
+            }
+        },
+        "itembrowser" : {
+            "type": "Type",
+            "sphere": "Sphere",
+            "school": "School",            
+            "level": "Level",
+            "weight": "Weight",
+            "cost": "Cost",
+            "groups": "Groups",
+            "features": {
+                "ability": "Ability",
+                "cost": "Cost",
+                "modifiers": {
+                    "formula": "Modifier"
+                }
+            },
+            "attack": {
+                "type": "Type"
+            },
+            "damage": {
+                "normal": "Damage",
+                "large": "Lg Dmg",
+                "type": "Dmg Type"
+            },
+            "attributes": {
+                "rarity": "Rarity",
+                "subtype": "Subtype",
+                "type": "Type"
+            },            
+            "protection": {
+                "type": "Type",
+                "ac": "AC"
             }
         },
         "inventoryTypes" : {

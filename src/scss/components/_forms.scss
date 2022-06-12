@@ -114,7 +114,8 @@
     flex-shrink: 1;
   }
 
-  .filter-name, .item-weapon, .item-item, .item-wt, .item-level, .item-ac,.item-skill,.item-weapon-type {
+  .item-filter-value,.item-filter-header,.filter-name, .item-weapon, .item-item, .item-wt, .item-level, .item-ac,.item-skill,.item-weapon-type {
+    margin-right: 5px;
     white-space: nowrap ;
     overflow: hidden ;
     text-overflow: ellipsis ;
@@ -124,8 +125,17 @@
     flex-grow: 3;
   }
 
-  .item-wt, .item-level, .item-ac,.item-skill, .item-item,.item-weapon-type {
-    flex-shrink: 2;
+  .item-filter-header {
+    // flex-shrink: 2;
+    text-transform: uppercase;
+  }
+
+  // .item-filter-value, .item-wt, .item-level, .item-ac,.item-skill, .item-item,.item-weapon-type {
+  //   flex-shrink: 2;
+  // }
+
+  .item-filter-level, .item-filter-header-level, .item-wt, .item-cost {
+    text-align: center;
   }
 
   .item-list-controls {

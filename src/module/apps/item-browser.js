@@ -1,5 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as diceManager from "../dice/dice.js";
+import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
@@ -53,26 +54,26 @@ export class OSRICItemBrowser extends Application {
             },
 
             weapon: {
-                type: {
+                'attack.type': {
                     value: '',
                     listOptions: [],
                 },
-                damage: {
+                'damage.normal': {
                     value: '',
                     listOptions: [],
                 },
-                damagetype: {
+                'damage.type': {
                     value: '',
                     listOptions: [],
                 },
             },
 
             armor: {
-                'protection_type': {
+                'protection.type': {
                     value: '',
                     listOptions: [],
                 },
-                'protection_ac': {
+                'protection.ac': {
                     value: '',
                     listOptions: [],
                 },
@@ -82,25 +83,29 @@ export class OSRICItemBrowser extends Application {
                     value: '',
                     listOptions: [],
                 },
-                'features_cost': {
+                'features.cost': {
                     value: '',
                     listOptions: [],
                 },
-                'features_ability': {
+                'features.ability': {
+                    value: '',
+                    listOptions: [],
+                },
+                'features.modifiers.formula': {
                     value: '',
                     listOptions: [],
                 },
             },
             item: {
-                'attributes_type': {
+                'attributes.type': {
                     value: '',
                     listOptions: [],
                 },
-                'attributes_subtype': {
+                'attributes.subtype': {
                     value: '',
                     listOptions: [],
                 },
-                'attributes_rarity': {
+                'attributes.rarity': {
                     value: '',
                     listOptions: [],
                 },
@@ -145,12 +150,10 @@ export class OSRICItemBrowser extends Application {
             const specialFilters = this.filters[this.filters.type];
             for (const filter of Object.keys(specialFilters)) {
                 const value = String(specialFilters[filter].value);
-                // we use _ in place of . for long paths and to keep it working in html classes
-                const filterpathed = filter.replace(/_/g, '.')
-                // debug.log("item-browser.js getData", { filter, filterpathed, value })
+                // debug.log("item-browser.js getData", { filter, value })
                 if (value) {
                     data.items = data.items.filter(i => {
-                        const dataValue = getProperty(i.data.data, filterpathed);
+                        const dataValue = getProperty(i.data.data, filter);
                         return (dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig')));
                     });
                 }
@@ -199,12 +202,16 @@ export class OSRICItemBrowser extends Application {
 
     /** @override to add item population */
     async _render(force = false, options = {}) {
-        this.items = game.items.contents.filter(i => i.permission > 1);
+        if (game.user.isGM) {
+            this.items = game.items.contents.filter(i => i.permission > 0);
+        } else {
+            this.items = game.items.contents.filter(i => i.permission > 1);
+        }
         await super._render(force, options);
     }
 
     _searchGeneral(event) {
-        debug.log("item-browser.js _searchGeneral", { event }, this)
+        // debug.log("item-browser.js _searchGeneral", { event }, this)
         event.preventDefault();
         const element = event.currentTarget;
         const filterFields = element.closest('.filter-fields');
@@ -226,7 +233,7 @@ export class OSRICItemBrowser extends Application {
      * @param {*} event 
      */
     _performSearch(event) {
-        debug.log("item-browser.js _performSearch", { event }, this)
+        // debug.log("item-browser.js _performSearch", { event }, this)
         event.preventDefault();
         const element = event.currentTarget;
         const filterFields = element.closest('.filter-fields');
@@ -234,10 +241,11 @@ export class OSRICItemBrowser extends Application {
         //special filters
         if (this.filters[this.filters.type]) {
             for (const filter of Object.keys(this.filters[this.filters.type])) {
-                const value = filterFields.querySelector(`input[name="filter-field-${filter}"]`)?.value;
+                const nodotsFilter = filter.replace(/\./g, '_');
+                const value = filterFields.querySelector(`input[name="filter-field-${nodotsFilter}"]`)?.value;
                 this.filters[this.filters.type][filter].value = value;
             }
-            debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
+            // debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
         }
         //
 
@@ -299,6 +307,7 @@ export class OSRICItemBrowser extends Application {
                 const itemData = item.toObject();
                 itemData.data.quantity = count;
                 actor.createEmbeddedDocuments("Item", [itemData]);
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${item.name}.`)
                 ui.notifications.info(`${actor.name} aquired ${count} ${item.name}.`);
             } else {
                 ui.notifications.error(`Must control an actor to take items.`);
