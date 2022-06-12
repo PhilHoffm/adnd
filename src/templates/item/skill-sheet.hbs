@@ -114,23 +114,11 @@
     </div>
     <div class="skill-header">
         <div class="skill-header flexrow">
-            <div class="skill-groups">Groups</div>
+            <div class="skill-groups" title="Groups separated by comma">Groups</div>
         </div>
     </div>
-    <div class="skill-header">
-        <div class="skill-header">
-            <div class="skill-groups">
-                <a class="skill-groups-controls add-group" data-action="add"><i class="fas fa-plus"></i><input
-                        name="data.features.group" type="text" value="{{data.features.group}}" />
-                </a>
-            </div>
-            {{#each data.features.groups as |grp index| }}
-                <div class="skill-groups">
-                    <a class="skill-groups-controls remove-group" data-index={{index}} data-action="remove">{{grp}}<i
-                            class="fas fa-minus"></i></a>
-                </div>
-            {{/each}}
-        </ldivi>
+    <div class="skill-header flexrow">
+        <input name="data.groups" type="text" value="{{data.groups}}" />
     </div>
 
     <div class="skills-header">

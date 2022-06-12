@@ -748,3 +748,57 @@ OSRIC.npcSaveTable = {
         21: [3, 5, 4, 4, 6]
     }
 }
+
+// // game.osric.config.settings.osricVariant
+// OSRIC.currencyValue = {
+//     "0": {
+//         "cp": 1,
+//         "sp": 10,
+//         "ep": 50,
+//         "gp": 100,
+//         "pp": 500
+//     },
+//     "1": {
+//         "cp": 1,
+//         "sp": 10,
+//         "ep": 50,
+//         "gp": 100,
+//         "pp": 500
+//     },
+//     "2": {
+//         "cp": 1,
+//         "sp": 10,
+//         "ep": 50,
+//         "gp": 100,
+//         "pp": 500
+//     }
+// }
+
+OSRIC.itemTypes = [
+    "Alchemical",
+    "Ammunition",
+    "Animal",
+    "Art",
+    "Clothing",
+    "Daily Food and Lodging",
+    "Equipment Packs",
+    "Gear",
+    "Gem",
+    "Jewelry",
+    "Provisions",
+    "Service",
+    "Herb or Spice",
+    "Tack and Harness",
+    "Tool",
+    "Transport",
+    "Other"
+];
+
+OSRIC.itemRarityTypes = [
+    "Common",
+    "Uncommon",
+    "Rare",
+    "Very Rare",
+    "Unique",
+    "Other"
+]

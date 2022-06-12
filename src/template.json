@@ -553,12 +553,8 @@
             "itemDetails",
             "itemSound"
          ],
+         "groups":"",
          "features":{
-            "group":"",
-            "groups":[
-               
-            ],
-            "property":"",
             "type":"decending",
             "ability":"none",
             "target":20,

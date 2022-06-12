@@ -815,3 +815,4 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
     // debug.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
     return count * timeMultiplier;
 }
+

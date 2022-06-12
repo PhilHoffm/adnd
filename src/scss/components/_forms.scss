@@ -99,10 +99,13 @@
 
 #item-browser-sheet {
 
-  .item-header {
+  .search-filters-box {
+    background-color: rgb(199, 199, 199);
+  }
+  .item-header, .filter-titles {
     text-transform: uppercase;
   }
-  
+
   .item-browser-sheet {
     padding: 6px;
   }
@@ -110,11 +113,18 @@
   .filter-item-type {
     flex-shrink: 1;
   }
+
+  .filter-name, .item-weapon, .item-item, .item-wt, .item-level, .item-ac,.item-skill,.item-weapon-type {
+    white-space: nowrap ;
+    overflow: hidden ;
+    text-overflow: ellipsis ;
+  }
+
   .filter-name {
     flex-grow: 3;
   }
 
-  .item-wt, .item-level {
+  .item-wt, .item-level, .item-ac,.item-skill, .item-item,.item-weapon-type {
     flex-shrink: 2;
   }
 

@@ -7,22 +7,25 @@ export function addBrowserButton(app, html) {
     // debug.log("item-browser.js addBrowserButton", { app, html })
     if (app.options.id == "compendium" || app.options.id == "items") {
         const browserButton = $(`<button class='item-browser' title='Browse Items'> ` +
-            `<i class='fas fa-file-import'></i>` +
+            `<i class='fas fa-shopping-basket'></i>` +
             `Item Browser` +
             `</button>`);
 
         browserButton.click(function (env) {
-            console.log("item-browser.js addBrowserButton CLICKED!", { env });
             game.osric.ui.itembrowser.render(true);
         });
 
-        html.find(".directory-footer").append(browserButton);
+        html.find(".header-actions").append(browserButton);
     }
 }
 export class OSRICItemBrowser extends Application {
     constructor(app) {
         super(app)
         this.items = [];
+
+        //TODO: the idea behind listOptions (not used right now) is that we might add a drop down instead of free form text
+        // each time a filter is run it would build the drop down based on that fields options
+        // but, free form gives the option to use regex so... not sure, will see
         this.filters = {
             type: 'item',
 
@@ -32,21 +35,75 @@ export class OSRICItemBrowser extends Application {
             },
 
             spell: {
-                type: '',
-                level: '1',
-                sphere: '',
-                school: '',
+                type: {
+                    value: '',
+                },
+                level: {
+                    value: '1',
+                    listOptions: [],
+                },
+                sphere: {
+                    value: '',
+                    listOptions: [],
+                },
+                school: {
+                    value: '',
+                    listOptions: [],
+                }
             },
 
             weapon: {
-                type: '',
-                damage: '',
-                damagetype: '',
+                type: {
+                    value: '',
+                    listOptions: [],
+                },
+                damage: {
+                    value: '',
+                    listOptions: [],
+                },
+                damagetype: {
+                    value: '',
+                    listOptions: [],
+                },
             },
 
             armor: {
-                type: '',
-                ac: '',
+                'protection_type': {
+                    value: '',
+                    listOptions: [],
+                },
+                'protection_ac': {
+                    value: '',
+                    listOptions: [],
+                },
+            },
+            skill: {
+                'groups': {
+                    value: '',
+                    listOptions: [],
+                },
+                'features_cost': {
+                    value: '',
+                    listOptions: [],
+                },
+                'features_ability': {
+                    value: '',
+                    listOptions: [],
+                },
+            },
+            item: {
+                'attributes_type': {
+                    value: '',
+                    listOptions: [],
+                },
+                'attributes_subtype': {
+                    value: '',
+                    listOptions: [],
+                },
+                'attributes_rarity': {
+                    value: '',
+                    listOptions: [],
+                },
             }
 
         };
@@ -62,7 +119,7 @@ export class OSRICItemBrowser extends Application {
             title: "Item Browser",
             template: "systems/osric/templates/apps/item-browser.hbs",
             width: 700,
-            height: 800,
+            height: 830,
             scrollY: [".filter-list", ".item-list"],
         });
     }
@@ -87,10 +144,15 @@ export class OSRICItemBrowser extends Application {
         if (this.filters[this.filters.type]) {
             const specialFilters = this.filters[this.filters.type];
             for (const filter of Object.keys(specialFilters)) {
-                const value = String(specialFilters[filter]);
-                debug.log("item-browser.js getData", { filter, value })
+                const value = String(specialFilters[filter].value);
+                // we use _ in place of . for long paths and to keep it working in html classes
+                const filterpathed = filter.replace(/_/g, '.')
+                // debug.log("item-browser.js getData", { filter, filterpathed, value })
                 if (value) {
-                    data.items = data.items.filter(i => i.data?.data?.[filter] && String(i.data?.data?.[filter])?.match(new RegExp(`${value}`, 'ig')))
+                    data.items = data.items.filter(i => {
+                        const dataValue = getProperty(i.data.data, filterpathed);
+                        return (dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig')));
+                    });
                 }
             }
         }
@@ -109,6 +171,7 @@ export class OSRICItemBrowser extends Application {
 
         html.find('.filter-search').click((event) => this._performSearch(event));
 
+        // add listeners for the specific fields
         for (const tag of game.system.documentTypes.Item) {
             if (this.filters[tag]) {
                 const specialFilters = this.filters[tag];
@@ -172,9 +235,9 @@ export class OSRICItemBrowser extends Application {
         if (this.filters[this.filters.type]) {
             for (const filter of Object.keys(this.filters[this.filters.type])) {
                 const value = filterFields.querySelector(`input[name="filter-field-${filter}"]`)?.value;
-                this.filters[this.filters.type][filter] = value;
+                this.filters[this.filters.type][filter].value = value;
             }
-            // debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
+            debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
         }
         //
 

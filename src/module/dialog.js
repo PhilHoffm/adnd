@@ -246,3 +246,49 @@ export async function dialogNotification(content = 'Empty notice text', buttonte
 
     return response;
 }
+
+/**
+ * 
+ * Prompt for a string value 
+ * 
+ * @param {*} text 
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function dialogGetString(text = '', question = 'Enter the string:', title = 'Get String', options = {}) {
+
+    const content =
+        `<form>
+            <div class="flexrow">
+                <h3>${question}</h3>
+                <div>
+                    <input name="enteredText" type="text" value=${text} placeholder="Enter text"/>
+                </div>
+            </div>
+        </form>`;
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        return form.enteredText.value;
+    }
+
+    return await new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'Submit',
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: 'Cancel',
+                    callback: html => resolve('')
+                }
+            },
+            close: () => resolve('')
+        }, options).render(true);
+    });
+}

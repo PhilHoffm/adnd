@@ -1,4 +1,4 @@
-{{#if item.data.data.attributes }}
+{{!-- {{#if item.data.data.attributes }}
     {{#if item.data.data.attributes.identified }}
         {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
     {{else}}
@@ -8,8 +8,18 @@
     {{/if}}
 {{else}}
     {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
-{{/if}}
+{{/if}} --}}
 
+{{#if item.isIdentified}}
+    {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
+    <fieldset>
+        <legend>{{ localize "OSRIC.description" }}</legend>
+            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+    </fieldset>
+{{/if}}
 {{#if isGM}}
-    {{editor content=data.dmonlytext target="data.dmonlytext" button=true owner=owner editable=editable}}
+    <fieldset>
+        <legend>{{ localize "OSRIC.dmdescription" }}</legend>
+            {{editor content=data.dmonlytext target="data.dmonlytext" button=true owner=owner editable=editable}}
+    </fieldset>
 {{/if}}
