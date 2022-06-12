@@ -176,6 +176,12 @@ export default function () {
      */
     Hooks.on("ready", async () => {
         // debug.log("hooks.js Hook:ready");
+
+        if (!game.osric.ui?.itembrowser) {
+            game.osric.ui = {
+                itembrowser: new OSRICItemBrowser()
+            }
+        }
         if (!game.user.isGM) return;
 
         migrationChecks();
@@ -190,13 +196,9 @@ export default function () {
 
         await initLibrary.default();
 
-        if (!game.osric.ui?.itembrowser)
-            game.osric.ui = {
-                itembrowser: new OSRICItemBrowser()
-            }
-
         // last thing we do is initiallize the party-tracker bits
         game.party.initializePartyTracker();
+
     });
 
     /**

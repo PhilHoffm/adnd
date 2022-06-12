@@ -190,8 +190,13 @@ export class OSRICItemBrowser extends Application {
         html.find('.item-edit').click(async (ev) => {
             const li = $(ev.currentTarget).parents(".item");
             const itemId = li.data("id");
-            // check if the item is owned, if so open it from that actor
-            const item = game.items.get(itemId);
+            const itemPack = li.data("pack");
+            let item;
+            if (itemPack && itemId) {
+                item = await game.packs.get(itemPack).getDocument(itemId);
+            } else {
+                item = game.items.get(itemId);
+            }
             if (!item) {
                 ui.notifications.error(`Item ${itemId} cannot be found in inventory.`)
                 return;
@@ -202,11 +207,35 @@ export class OSRICItemBrowser extends Application {
 
     /** @override to add item population */
     async _render(force = false, options = {}) {
+
+        let worldItems = [];
+        let gmPackItems = [];
+        let packItems = []
+
+        const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
+        debug.log("item-browser.js _render 1", { allItemPacks });
+        for (const pack of allItemPacks) {
+            for (const entry of pack.index) {
+                const item = await game.packs.get(pack.collection).getDocument(entry._id);
+                if (item) {
+                    if (item.name.toLowerCase() !== '#[cf_tempentity]') {
+                        gmPackItems.push(item);
+                        if (!pack.private) {
+                            packItems.push(item);
+                        }
+                    }
+                }
+            };
+        };
+        debug.log("item-browser.js _render", { packItems });
+        debug.log("item-browser.js _render", { gmPackItems });
+
         if (game.user.isGM) {
-            this.items = game.items.contents.filter(i => i.permission > 0);
+            worldItems = game.items.contents;
         } else {
-            this.items = game.items.contents.filter(i => i.permission > 1);
+            worldItems = game.items.contents.filter(i => i.permission > 1);
         }
+        this.items = worldItems.concat(game.user.isGM ? gmPackItems : packItems);
         await super._render(force, options);
     }
 

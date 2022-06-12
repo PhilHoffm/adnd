@@ -1,4 +1,4 @@
-{{log "item-browser.hbs" this}}
+{{!-- {{log "item-browser.hbs" this}} --}}
 <div class="item-browser-sheet">
 
     <fieldset class="search-filters-box">
@@ -63,7 +63,7 @@
 
         {{#each items as |item idx|}}
         {{!-- {{log "item-browser.hbs" (getproperty item.data.data 'attributes.magic')}} --}}
-        <li class="item item-entries flexrow" data-id="{{item.id}}">
+        <li class="item item-entries flexrow" data-id="{{item.id}}" data-pack="{{item.pack}}">
             
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
             
