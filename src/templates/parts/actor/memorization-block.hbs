@@ -49,21 +49,15 @@
                                         <select class="memspell-select">
                                             {{#select newSpellID}}
                                                 <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
-                                                {{#ifeq ../../../actor.type 'npc'}}
+                                                {{!-- {{#ifeq ../../../actor.type 'npc'}}
                                                     {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
                                                         <option value="{{id}}">{{name}}</option>
                                                     {{/each}}
-                                                {{else}}
-                                                    {{#ifeq spellType 'arcane'}}
-                                                        {{#each (lookup slotData.spellsByLevel level) as |name id|}}
-                                                            <option value="{{id}}">{{name}}</option>
-                                                        {{/each}}
-                                                    {{else}}
-                                                        {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
-                                                            <option value="{{id}}">{{name}}</option>
-                                                        {{/each}}
-                                                    {{/ifeq}}
-                                                {{/ifeq}}
+                                                {{else}} --}}
+                                                    {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |name id|}}
+                                                        <option value="{{id}}">{{name}}</option>
+                                                    {{/each}}
+                                                {{!-- {{/ifeq}} --}}
                                             {{/select}}
                                         </select>
                                     </div>                            

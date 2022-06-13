@@ -116,7 +116,7 @@ export class OSRICActor extends Actor {
     // setup Armor values based on worn/etc
     this._prepareArmorClass(data);
 
-    this._prepareSpellsByLevel(data);
+    // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
 
     // actionManager.populateFormulaEvals(this, this.data.data.actions);
@@ -142,49 +142,38 @@ export class OSRICActor extends Actor {
   * 
   * @param {*} data 
   */
-  _prepareSpellsByLevel(data) {
-    // console.log("actor.js", { data }, this.actor)
-    data.spellsByLevel = { arcane: {}, divine: {} };
+  // _prepareSpellsByLevel(data) {
+  //   // console.log("actor.js", { data }, this.actor)
 
-    for (const typeOfSpell of ['arcane', 'divine']) {
+  //   const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
+  //     const spellLevel = spell.data.data.level;
+  //     const spellId = spell.id;
+  //     if (!spellsByLevel[spellType][spellLevel]) spellsByLevel[spellType][spellLevel] = {};
+  //     spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+  //     return spellsByLevel;
+  //   };
 
-      // data.spellsByLevel[typeOfSpell] = {};
-      // check inventory for arcane spells for everyone
-      this.data.data.spells.forEach(spell => {
-        const spellType = spell.data.data.type.toLowerCase();
-        //TODO check if the spell is "known" ?
-        if (spellType && spellType === typeOfSpell) {
-          const spellLevel = spell.data.data.level;
-          const spellId = spell.id;
-          if (this.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-            if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
-            data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-          }
-        }
-      });
+  //   data.spellsByLevel = { arcane: {}, divine: {} };
 
-      // // npcs get to see all spells (arcane and divine) on the system
-      // // if ((this.type === 'npc' || typeOfSpell === 'divine') && game.osric.library.spells?.[typeOfSpell]) {
-      // if ((this.type === 'npc' || typeOfSpell === 'divine')) {
-      //   // these look like: { id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase() };
-      //   game.osric.library.spells[typeOfSpell].all.forEach(spell => {
-      //     const spellType = spell.spellType;
-      //     if (spellType) {
-      //       const spellLevel = spell.level;
-      //       const spellId = spell.id;
+  //   for (const typeOfSpell of ['arcane', 'divine']) {
+  //     // check inventory for arcane spells for everyone
+  //     this.data.data.spells.forEach(spell => {
+  //       const spellType = spell.data.data.type.toLowerCase();
+  //       //TODO check if the spell is "known" ?
+  //       if (spellType && spellType === typeOfSpell) {
+  //         const spellLevel = spell.data.data.level;
+  //         const spellId = spell.id;
+  //         if (this.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+  //           // data.spellsByLevel = _insertSpellByLevel(data.spellsByLevel, spell, spellType);
+  //           _insertSpellByLevel(data.spellsByLevel, spell, spellType);
+  //           // if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
+  //           // data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+  //         }
+  //       }
+  //     });
+  //   } // end for
 
-      //       // console.log("actor.js _prepareSpellsToMem spellLevel-->", { spellType, spellLevel, spellId });
-
-      //       if (data.spellInfo.slots[spellType].value[spellLevel]) {
-      //         if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
-      //         data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-      //       }
-      //     }
-      //   });
-      // }
-
-    } // end for
-  }
+  // }
 
   /**
      * 
@@ -253,7 +242,7 @@ export class OSRICActor extends Actor {
           'memslots': data.spellInfo.memorization[spellType],
           'totalSlots': slotsCount[spellType],
           'spellslots': data.spellInfo.slots[spellType],
-          'spellsByLevel': data.spellsByLevel[spellType],
+          // 'spellsByLevel': data.spellsByLevel[spellType],
         }
       }
 
@@ -799,11 +788,11 @@ export class OSRICActor extends Actor {
           if (abl.value === 18 && abl.percent > 0) {
             if (abl.percent >= 100) {
               strValue = 100;
-            } else if (abl.percent >= 99) {
+            } else if (abl.percent >= 91) {
               strValue = 99;
-            } else if (abl.percent >= 90) {
+            } else if (abl.percent >= 76) {
               strValue = 90;
-            } else if (abl.percent >= 75) {
+            } else if (abl.percent >= 51) {
               strValue = 75;
             } else {
               strValue = 50;
@@ -1581,6 +1570,107 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js updateTokenLightVision", { lightFound, sightFound });
 
   }
+
+  /**
+   * getter for spellsByLevel array
+   */
+  get spellsByLevel() {
+    const actor = this;
+    debug.log("actor.js _prepareSpellsByLevel", actor.name);
+
+    const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
+      const spellLevel = spell.data.data.level;
+      const spellId = spell.id;
+      if (!spellsByLevel[spellType][spellLevel]) spellsByLevel[spellType][spellLevel] = {};
+      spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+      return spellsByLevel;
+    };
+
+    const arcaneSpellList = game.collections.get('Item').filter(i =>
+      i.type === 'spell' &&
+      i.data.data.type.toLowerCase() === 'arcane');
+    const divineSpellList = game.collections.get('Item').filter(i =>
+      i.type === 'spell' &&
+      i.data.data.type.toLowerCase() === 'divine');
+
+    debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList });
+
+    const spellsByLevel = { arcane: {}, divine: {} };
+
+    // arcane and local divine spells
+    for (const typeOfSpell of ['arcane', 'divine']) {
+      // check inventory for arcane spells for everyone
+      actor.data.data.spells.forEach(spell => {
+        const spellType = spell.data.data.type.toLowerCase();
+        //TODO check if the spell is "known" ?
+        if (spellType && spellType === typeOfSpell) {
+          const spellLevel = spell.data.data.level;
+          const spellId = spell.id;
+          if (actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
+            _insertSpellByLevel(spellsByLevel, spell, spellType);
+          }
+        }
+      });
+    } // end for
+
+    if (actor.type === 'npc') {
+      //they get everything
+      arcaneSpellList.forEach(spell => {
+        _insertSpellByLevel(spellsByLevel, spell, 'arcane');
+      });
+    }
+    // for divine spells, filter by minor/major focus
+    let minorFocusFilters = '';
+    let majorFocusFilters = '';
+    let majorFilter = [];
+    let minorFilter = [];
+    actor.data.data.classes.forEach(c => {
+      if (c.data.data.features.focus.minor)
+        minorFilter.push(c.data.data.features.focus.minor)
+      if (c.data.data.features.focus.major)
+        majorFilter.push(c.data.data.features.focus.major)
+    });
+    if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
+    if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
+
+    debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    if (minorFocusFilters || majorFocusFilters) {
+
+      let minorSpells;
+      let majorSpells;
+      if (minorFocusFilters) {
+        //level 1-3
+        minorSpells = divineSpellList.filter(i => {
+          return (
+            (parseInt(i.data.data.level) || 0) <= 3 &&
+            String(i.data.data.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
+        });
+        if (minorSpells) {
+          minorSpells.forEach(spell => {
+            _insertSpellByLevel(spellsByLevel, spell, 'divine');
+          });
+        }
+      }
+      if (majorFocusFilters) {
+        //level 1-max
+        majorSpells = divineSpellList.filter(i => {
+          return (String(i.data.data.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
+        });
+
+        majorSpells.forEach(spell => {
+          _insertSpellByLevel(spellsByLevel, spell, 'divine');
+        });
+      }
+      debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel, minorSpells, majorSpells });
+
+    } else {
+      //no major/minor, they get everything
+      divineSpellList.forEach(spell => {
+        _insertSpellByLevel(spellsByLevel, spell, 'divine');
+      });
+    }
+    return spellsByLevel;
+  } // end spellsByLevel
 
 } // end export
 

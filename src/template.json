@@ -407,7 +407,11 @@
             "acDexFormula":"@abilities.dex.defensive",
             "hpConFormula":"@abilities.con.hp",
             "lasthitdice":9,
-            "bonuscon": false
+            "bonuscon": false,
+            "focus": {
+               "major": "",
+               "minor": ""
+            }
          },
          "proficiencies":{
             "penalty": -4,
