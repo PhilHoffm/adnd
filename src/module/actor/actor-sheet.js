@@ -237,7 +237,8 @@ export class OSRICActorSheet extends ActorSheet {
         const createSubItems = [];
         if (item.data.data.itemList.length) {
           for (const subItem of item.data.data.itemList) {
-            const newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : game.items.get(subItem.id);
+            // const newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : game.items.get(subItem.id);
+            const newSubItem = subItem.uuid ? await utilitiesManager.getPackItem(subItem.id) : game.items.get(subItem.id);
             if (newSubItem) {
               const newItemData = foundry.utils.deepClone(newSubItem.toObject());
               // set the number of items
@@ -1610,7 +1611,8 @@ export class OSRICActorSheet extends ActorSheet {
         // let newAbility = await utilitiesManager.getItem(subItem.id);
         // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
         // get the source of the item
-        let newAbility = await fromUuid(subItem.uuid);
+        // let newAbility = await fromUuid(subItem.uuid);
+        let newAbility = await utilitiesManager.getPackItem(subItem.id);
         // class items do not have their sub-items added until proper level.
         if (!newAbility && source.type === 'class') newAbility = game.items.get(subItem.id);
 

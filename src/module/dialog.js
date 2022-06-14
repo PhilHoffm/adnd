@@ -1,6 +1,7 @@
 import * as effectManager from "./effect/effects.js";
 import * as actionManager from "./apps/action.js";
-import * as initLibrary from "./library.js"
+import * as initLibrary from "./library.js";
+import * as utilitiesManager from "./utilities.js";
 import * as debug from "./debug.js";
 
 /**
@@ -187,11 +188,18 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
 export async function dialogShowItems(actor = null, itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
 
     let items = [];
-    for (const itemIds of itemList) {
-        const item = actor ? actor.items.get(itemIds) : game.items.get(itemIds);
+    for (const itemId of itemList) {
+        let item;
+        if (actor) {
+            item = actor.items.get(itemId);
+        } else {
+            item = game.items.get(itemId);
+            if (!item) item = await utilitiesManager.getPackItem(itemId);
+        }
+        debug.log("dialog.js dialogShowItems item", { item })
         if (item) items.push(item);
     }
-    // debug.log("dialog.js dialogShowItems", { text, itemList, items })
+    debug.log("dialog.js dialogShowItems", { text, itemList, items })
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-show-items.hbs", {
         text,
         items,

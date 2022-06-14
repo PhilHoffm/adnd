@@ -601,19 +601,18 @@ export async function getItemByName(name) {
  * @returns 
  */
 export async function getPackItem(itemId) {
-    const _getPackItem = async (itemId) => {
-        let matchedItem;
-        for (const foundItem of game.osric.library.allItems) {
-            if (foundItem.id === itemId) {
-                matchedItem = await foundItem.pack.getDocument(itemId);
-                break;
+    let item;
+    const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
+    // debug.log("utilities.js getPackItem", { allItemPacks });
+    for (const pack of allItemPacks) {
+        const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
+        if (foundItem) {
+            if (game.user.isGM || !pack.private) {
+                item = foundItem;
             }
+            break;
         }
-        return matchedItem;
-    }
-    const item = await _getPackItem(itemId);
-
-    // console.log("utilitiesManager.js getPackItem 1", { itemId, item });
+    };
     return item;
 }
 

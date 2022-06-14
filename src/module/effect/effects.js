@@ -209,7 +209,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, sourceActor.data.data) : 0;
+    const durationRollResult = formula ? await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData()) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult : 0), action.effect.duration.type);
 

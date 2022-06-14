@@ -1211,18 +1211,21 @@ export class OSRICActor extends Actor {
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
-        console.log("actor.js createEmbeddedDocuments source", source);
+        // console.log("actor.js createEmbeddedDocuments source", source);
 
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
           const createSubItems = [];
           const addedSubItemIds = [];
           for (const subItem of source.data.itemList) {
+            // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
             if (source.type !== 'class' && subItem.id !== source._id) {
               let newSubItem = game.items.get(subItem.id);
-              if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
+              // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
+              if (!newSubItem) newSubItem = await utilitiesManager.getPackItem(subItem.id);
+              // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                 if (newItemData) {
@@ -1587,6 +1590,7 @@ export class OSRICActor extends Actor {
         _insertSpellByLevel(spellsByLevel, spell, 'arcane');
       });
     }
+
     // for divine spells, filter by minor/major focus
     let minorFocusFilters = '';
     let majorFocusFilters = '';
