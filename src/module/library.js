@@ -23,6 +23,11 @@ import * as debug from "./debug.js";
 //     game.osric.library['spellListByLevel'] = spellListByLevel;
 // }
 
+export async function buildPackItemList() {
+    const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+    game.osric.library['packs'] = { items: packItems };
+    debug.log("Pack items list built as game.osric.library.packs.items", { game });
+}
 /**
  * 
  * This scans compendiums and world spells and places them into game.osric.library.spells.*
@@ -31,15 +36,11 @@ import * as debug from "./debug.js";
  */
 export default async function () {
 
-    const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+    // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
     // const GMpackItems = await utilitiesManager.getPackItems('Item', true);
     // set some global consts to be used
 
     game.osric.library = {
-        packs: {
-            items: packItems,
-            // gmItems: GMpackItems,
-        },
         const: {
             location: {
                 CARRIED: 'carried',
@@ -48,6 +49,8 @@ export default async function () {
             }
         }
     }
+
+    buildPackItemList();
 
     // refreshWorldSpellsList();
 

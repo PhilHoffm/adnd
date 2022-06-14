@@ -396,4 +396,9 @@ export default function () {
         }
     });
 
+    // updateSetting comendium setting
+    Hooks.on('updateSetting', async (setting, value, diff, id) => {
+        // debug.log("hooks.js updateSetting", { setting, value, diff, id })
+        initLibrary.buildPackItemList();
+    });
 } // end hooks initializations

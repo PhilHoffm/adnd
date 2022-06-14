@@ -1579,7 +1579,10 @@ export class OSRICActor extends Actor {
     const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
     const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
 
-    debug.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
+    arcaneSpells.sort(utilitiesManager.sortByRecordName);
+    divineSpells.sort(utilitiesManager.sortByRecordName);
+
+    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
     const spellsByLevel = { arcane: {}, divine: {} };
 
     // arcane and local divine spells
@@ -1619,7 +1622,7 @@ export class OSRICActor extends Actor {
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
 
-    // debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
     if (minorFocusFilters || majorFocusFilters) {
 
       let minorSpells;
@@ -1647,7 +1650,7 @@ export class OSRICActor extends Actor {
           _insertSpellByLevel(spellsByLevel, spell, 'divine');
         });
       }
-
+      // debug.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
     } else {
       //no major/minor, they get everything
       divineSpells.forEach(spell => {
