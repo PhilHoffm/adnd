@@ -389,6 +389,7 @@ export async function evaluateFormulaValue(formula, data = {}) {
         try {
             // fRoll = new Roll(String(formula), data).roll({ async: false });
             fRoll = await new Roll(String(formula), data).roll({ async: true });
+            // console.log("utilities.js evaluateFormulaValue", { fRoll });
         } catch {
             return 0
         }

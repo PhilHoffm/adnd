@@ -282,20 +282,27 @@ export class OSRICItemBrowser extends Application {
     }
 
     //** take a item */
-    async _itemTake(event) {
+    _itemTake(event) {
         // debug.log("item-browser.js _itemTake", { event }, this)
-        event.preventDefault();
-        const itemId = event.currentTarget.closest(".item").dataset.id;
-        const item = itemId ? game.items.get(itemId) : null;
-        this._aquireItem(item, false);
+        this._itemAquire(false, event)
     }
     //** buy a item */
-    async _itemBuy(event) {
+    _itemBuy(event) {
         // debug.log("item-browser.js _itemBuy", { event }, this)
+        this._itemAquire(true, event)
+    }
+    async _itemAquire(buy, event) {
         event.preventDefault();
         const itemId = event.currentTarget.closest(".item").dataset.id;
-        const item = itemId ? game.items.get(itemId) : null;
-        this._aquireItem(item, true);
+        const pack = event.currentTarget.closest(".item").dataset.pack;
+        // debug.log("item-browser.js _itemAquire", { pack, itemId })
+        let item;
+        if (pack) {
+            item = await game.packs.get(pack).get(itemId);
+        } else {
+            item = game.items.get(itemId);
+        }
+        if (item) this._aquireItem(item, buy);
     }
 
     //** get actor to place item on */
@@ -316,10 +323,11 @@ export class OSRICItemBrowser extends Application {
      * @returns 
      */
     async _aquireItem(item, purchase) {
+        debug.log("item-browser.js _aquireItem", { item, purchase })
         if (item) {
             const actor = this._getTargetOfItem();
             if (actor) {
-                const count = await dialogManager.dialogQuantity(1, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`);
+                const count = await dialogManager.dialogQuantity(1, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel');
                 if (purchase) {
                     //TODO: apply discount/overcharge?
                     const price = (item.data.data.cost.value * count);

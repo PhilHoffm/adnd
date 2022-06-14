@@ -14,7 +14,7 @@ import * as debug from "./debug.js";
  * @param {*} options 
  * @returns 
  */
-export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Take', cancelLabel = 'Leave', options = {}) {
+export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
 
     debug.log("utilities.js dialogQuantity", { mincount, maxcount });
 

@@ -135,45 +135,6 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js prepareDerivedData", this);
   }
 
-  /**
-  * create drop down object for spell memorization for spells in inventory
-  * 
-  * spellsByLevel[arcane|divine][level][spellId] = spellName
-  * 
-  * @param {*} data 
-  */
-  // _prepareSpellsByLevel(data) {
-  //   // console.log("actor.js", { data }, this.actor)
-
-  //   const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
-  //     const spellLevel = spell.data.data.level;
-  //     const spellId = spell.id;
-  //     if (!spellsByLevel[spellType][spellLevel]) spellsByLevel[spellType][spellLevel] = {};
-  //     spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-  //     return spellsByLevel;
-  //   };
-
-  //   data.spellsByLevel = { arcane: {}, divine: {} };
-
-  //   for (const typeOfSpell of ['arcane', 'divine']) {
-  //     // check inventory for arcane spells for everyone
-  //     this.data.data.spells.forEach(spell => {
-  //       const spellType = spell.data.data.type.toLowerCase();
-  //       //TODO check if the spell is "known" ?
-  //       if (spellType && spellType === typeOfSpell) {
-  //         const spellLevel = spell.data.data.level;
-  //         const spellId = spell.id;
-  //         if (this.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-  //           // data.spellsByLevel = _insertSpellByLevel(data.spellsByLevel, spell, spellType);
-  //           _insertSpellByLevel(data.spellsByLevel, spell, spellType);
-  //           // if (!data.spellsByLevel[spellType][spellLevel]) data.spellsByLevel[spellType][spellLevel] = {};
-  //           // data.spellsByLevel[spellType][spellLevel][spellId] = spell.name;
-  //         }
-  //       }
-  //     });
-  //   } // end for
-
-  // }
 
   /**
      * 
@@ -721,6 +682,10 @@ export class OSRICActor extends Actor {
 
     data.spells = this.data.items.filter(function (item) { return item.type === 'spell' });
 
+    data.scrolls = this.data.items.filter(function (item) {
+      return item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll'
+    });
+
     data.armors = this.data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
 
     data.containers = this.data.items.filter(function (item) { return item.type === 'container' });
@@ -749,7 +714,10 @@ export class OSRICActor extends Actor {
 
     // for now we're excluding spells, we'll need to sort out how to do scrolls if we want to use them like that
     // TODO How to deal with this for scrolls?
-    data.actionInventory = this.data.items.filter(function (item) { return item.type !== 'spell' });
+    data.actionInventory = this.data.items.filter(function (item) {
+      return ((item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll') ||
+        item.type !== 'spell')
+    });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
 
     // calculate weight carried
@@ -1576,7 +1544,7 @@ export class OSRICActor extends Actor {
    */
   get spellsByLevel() {
     const actor = this;
-    debug.log("actor.js _prepareSpellsByLevel", actor.name);
+    // debug.log("actor.js _prepareSpellsByLevel", actor.name);
 
     const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
       const spellLevel = spell.data.data.level;
@@ -1593,7 +1561,7 @@ export class OSRICActor extends Actor {
       i.type === 'spell' &&
       i.data.data.type.toLowerCase() === 'divine');
 
-    debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList });
+    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList });
 
     const spellsByLevel = { arcane: {}, divine: {} };
 
@@ -1633,7 +1601,7 @@ export class OSRICActor extends Actor {
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
 
-    debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    // debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
     if (minorFocusFilters || majorFocusFilters) {
 
       let minorSpells;
@@ -1661,7 +1629,6 @@ export class OSRICActor extends Actor {
           _insertSpellByLevel(spellsByLevel, spell, 'divine');
         });
       }
-      debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel, minorSpells, majorSpells });
 
     } else {
       //no major/minor, they get everything
@@ -1669,6 +1636,7 @@ export class OSRICActor extends Actor {
         _insertSpellByLevel(spellsByLevel, spell, 'divine');
       });
     }
+    // debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel, minorSpells, majorSpells });
     return spellsByLevel;
   } // end spellsByLevel
 

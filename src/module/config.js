@@ -786,6 +786,7 @@ OSRIC.itemTypes = [
     "Gem",
     "Jewelry",
     "Provisions",
+    "Scroll",
     "Service",
     "Herb or Spice",
     "Tack and Harness",

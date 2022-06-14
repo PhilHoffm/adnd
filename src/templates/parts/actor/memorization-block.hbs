@@ -49,15 +49,9 @@
                                         <select class="memspell-select">
                                             {{#select newSpellID}}
                                                 <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
-                                                {{!-- {{#ifeq ../../../actor.type 'npc'}}
-                                                    {{#each (lookup (lookup ../../../game.osric.library.spellListByLevel spellType) level) as |name id|}}
-                                                        <option value="{{id}}">{{name}}</option>
-                                                    {{/each}}
-                                                {{else}} --}}
                                                     {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |name id|}}
                                                         <option value="{{id}}">{{name}}</option>
                                                     {{/each}}
-                                                {{!-- {{/ifeq}} --}}
                                             {{/select}}
                                         </select>
                                     </div>                            

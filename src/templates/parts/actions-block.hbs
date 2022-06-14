@@ -10,7 +10,7 @@
             <div class="actionGroup" >
                 <ul class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
-                        <div class="action-groupname rollable actionCard-roll">{{actionGroupName}}</div>
+                        <div class="action-groupname rollable actionCard-roll">{{capfirst ../item.type}}:{{actionGroupName}}</div>
                         {{#if ../item}}
                             <div class="action-control-buttons short-field">
                                     <a class="action-controls action-view-source" title="{{ localize "OSRIC.actions.viewsource" }}" data-action="view-source"><i class='fa fa-cog'></i></a>

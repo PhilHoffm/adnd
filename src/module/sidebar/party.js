@@ -493,14 +493,16 @@ export class PartySidebar extends SidebarTab {
         const li = element.closest("li");
         const actorId = li.dataset.id;
         const index = li.dataset.index;
-        if (actorId) {
-            const actor = game.actors.get(actorId);
-            const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
-            membersBundle.splice(index, 1);
-            await this.setMembers(membersBundle);
-            if (actor && actor.name)
-                this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
-        }
+        const actor = game.actors.get(actorId);
+
+        const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
+        membersBundle.splice(index, 1);
+        await this.setMembers(membersBundle);
+
+        if (actor && actor.name)
+            this.addLogEntry(`Removed ${actor.name} from Party-Tracker`);
+        else
+            this.addLogEntry(`Removed stale actor from Party-Tracker`);
     }
 
     /**

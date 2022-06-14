@@ -1025,19 +1025,19 @@ export class OSRICActorSheet extends ActorSheet {
     const itemId = li.dataset.id;
     const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
     if (itemSource) {
-      let itemData = {
-        name: itemSource.name,
-        type: 'proficiency',
-        // img: CONFIG.OSRIC.icons.general.proficiency.weapon,
-        data: {
-          appliedto: [{ id: itemSource.id }],
-          description: `Auto-created for ${itemSource.name}`,
-        }
-      };
-      this.actor.createEmbeddedDocuments("Item", [itemData], { renderSheet: true });
-      // debug.log("actor-sheet.js _onMissingProficiency itemProf", [itemProf]);
-      // itemProf[0].sheet.render(true);
-
+      if (await dialogManager.dialogConfirm(`Create proficiency for ${itemSource.name}?`, 'Auto-Create Weapon Proficiency')) {
+        let itemData = {
+          name: itemSource.name,
+          type: 'proficiency',
+          // img: CONFIG.OSRIC.icons.general.proficiency.weapon,
+          data: {
+            cost: 1,
+            appliedto: [{ id: itemSource.id }],
+            description: `Auto-created for ${itemSource.name}`,
+          }
+        };
+        this.actor.createEmbeddedDocuments("Item", [itemData], { renderSheet: true });
+      }
     }
   }
 
