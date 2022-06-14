@@ -1222,9 +1222,9 @@ export class OSRICActor extends Actor {
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
             if (source.type !== 'class' && subItem.id !== source._id) {
-              let newSubItem = game.items.get(subItem.id);
+              // let newSubItem = game.items.get(subItem.id);
+              let newSubItem = await utilitiesManager.getItem(subItem.id);
               // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
-              if (!newSubItem) newSubItem = await utilitiesManager.getPackItem(subItem.id);
               // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());

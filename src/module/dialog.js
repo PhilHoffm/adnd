@@ -193,8 +193,7 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
         if (actor) {
             item = actor.items.get(itemId);
         } else {
-            item = game.items.get(itemId);
-            if (!item) item = await utilitiesManager.getPackItem(itemId);
+            item = await utilitiesManager.getItem(itemId);
         }
         debug.log("dialog.js dialogShowItems item", { item })
         if (item) items.push(item);

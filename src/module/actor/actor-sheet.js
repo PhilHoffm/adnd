@@ -227,7 +227,8 @@ export class OSRICActorSheet extends ActorSheet {
       }
     } // look for "bundle" items dropped on someone and place contents of item only
     else if (data.type === 'Item') {
-      const item = game.items.get(data.id);
+      // const item = game.items.get(data.id);
+      const item = await utilitiesManager.getItem(data.id);
       if (item && item.type === 'bundle') {
         Object.keys(item.data.data.currency).forEach(coin => {
           if (item.data.data.currency[coin] > 0) {
@@ -238,7 +239,7 @@ export class OSRICActorSheet extends ActorSheet {
         if (item.data.data.itemList.length) {
           for (const subItem of item.data.data.itemList) {
             // const newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : game.items.get(subItem.id);
-            const newSubItem = subItem.uuid ? await utilitiesManager.getPackItem(subItem.id) : game.items.get(subItem.id);
+            const newSubItem = await utilitiesManager.getItem(subItem.id);
             if (newSubItem) {
               const newItemData = foundry.utils.deepClone(newSubItem.toObject());
               // set the number of items
@@ -518,7 +519,7 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * @param {*} data 
    */
-  _prepareMemorization(data) {
+  async _prepareMemorization(data) {
     for (const spellType of ['arcane', 'divine']) {
       if (data.data.memorizations[spellType]) {
         for (let level = 0; level < data.data.memorizations[spellType].memslots.length; level++) {
@@ -526,7 +527,8 @@ export class OSRICActorSheet extends ActorSheet {
             const spellId = data.data.memorizations[spellType].memslots[level][slot].id;
             if (spellId) {
               let spellItem = this.actor.getEmbeddedDocument("Item", spellId)
-              if (!spellItem) spellItem = game.items.get(spellId);
+              // if (!spellItem) spellItem = game.items.get(spellId);
+              if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
               if (spellItem) data.data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
             }
           }
@@ -1612,9 +1614,10 @@ export class OSRICActorSheet extends ActorSheet {
         // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
         // get the source of the item
         // let newAbility = await fromUuid(subItem.uuid);
-        let newAbility = await utilitiesManager.getPackItem(subItem.id);
+        let newAbility = await utilitiesManager.getItem(subItem.id);
+
         // class items do not have their sub-items added until proper level.
-        if (!newAbility && source.type === 'class') newAbility = game.items.get(subItem.id);
+        // if (!newAbility && source.type === 'class') newAbility = await utilitiesManager.getItem(subItem.id);
 
         // debug.log("actor-sheet.js _reconfigureAcademics", { newAbility })
         if (newAbility) {

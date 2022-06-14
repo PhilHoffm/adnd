@@ -69,12 +69,13 @@ export class OSRICItem extends Item {
   /**
    * prepare contans list for contained items
    */
-  _prepareContains(data) {
+  async _prepareContains(data) {
     let contains = [];
     if (data.data.itemList.length) {
       for (const carried of data.data.itemList) {
         try {
-          const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
+          // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
+          const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
           // debug.log("item.js _prepareContainers", carried.id, { subItem })
           if (subItem) {
             contains.push(subItem);

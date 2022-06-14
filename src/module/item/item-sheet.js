@@ -117,7 +117,8 @@ export class OSRICItemSheet extends ItemSheet {
         // const item = game.items.get(entry.id);
         // const item = await utilitiesManager.getItem(entry.id);
         // console.log("item.js _prepareSubItems ", { data });
-        const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
+        // const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
+        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
         // console.log("item.js _prepareSubItems===> 1", { item });
         if (item) {
           if (!entry.type || entry.type !== item.type) {

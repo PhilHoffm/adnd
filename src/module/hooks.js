@@ -316,7 +316,8 @@ export default function () {
         switch (object.type) {
 
             case 'Item':
-                const item = game.items.get(object.id);
+                // const item = game.items.get(object.id);
+                const item = utilitiesManager.getItem(object.id);
                 // debug.log("Hooks:dropCanvasData", { item });
                 if (item) {
                     switch (item.type) {
