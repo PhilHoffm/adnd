@@ -72,7 +72,7 @@ export class OSRICCombatTracker extends CombatTracker {
             case "rollInitiative":
                 // we do this because we reset the turn to 0 which is the 
                 // "new" person with first initiative
-                if (!game.user.isGM && combat.startedNewRound) {
+                if (!game.user.isGM && combat.turn !== 0) {
                     ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
                     return;
                 }
@@ -143,7 +143,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        // debug.log("combatTracker.js nextTurn START");
+        debug.log("combatTracker.js nextTurn START", this);
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -250,37 +250,24 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  * @param {*} userId 
  */
 export async function _updateCombat(combat, updateData, options, userId) {
-    if (!game.user.isGM) return;
     // debug.log("combatTracker.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         // start of the new round
-        await reRollInitiative(combat);
-        newRound(combat);
-    } else
-        if (turnUpdate) {
-            const turnCount = getProperty(updateData, "turn");
-            // next players turn
-            // if (!newRoundStarted || (newRoundStarted && turnCount == 0)) {
-            //     newRoundStarted = false;
-            nextCombatantsTurn(combat);
-            // }
-        } else {
-            // console.log("combatTracker.js _updateCombat");
+        if (game.user.isGM) {
+            await reRollInitiative(combat);
+            newRound(combat);
         }
-}
+    } else if (turnUpdate) {
+        // const turnCount = getProperty(updateData, "turn");
+        // next Combatants Turn
+    } else {
+        // console.log("combatTracker.js _updateCombat");
+    }
 
-/**
- * 
- * Next turn in the round of combat
- * 
- * @param {*} combat 
- */
-function nextCombatantsTurn(combat) {
-    // console.log("combatTracker.js nextCombatantsTurn", { combat });
-    combat.startedNewRound = true;
+    // debug.log("combatTracker.js _updateCombat");
 }
 
 /**
@@ -292,9 +279,6 @@ function nextCombatantsTurn(combat) {
 function newRound(combat) {
     // debug.log("combatTracker.js newRound", { combat });
     combat.combatants.forEach(entry => {
-        // debug.log("combatTracker.js newRound", { entry });
-        // reset our internal tracker for initiative rolled this round
-        // entry.actor.update({ 'data.manualInitiative': false });
         // clear saveCache
         processSaveCache(entry);
 
@@ -303,7 +287,6 @@ function newRound(combat) {
         // each round it's a mess and I couldn't get it working right.
         processOngoingHealthAdjustments(entry);
     });
-    combat.startedNewRound = false;
 }
 
 /**
