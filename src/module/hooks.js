@@ -38,9 +38,7 @@ export default function () {
     Hooks.on("createItem", async (item, options, userId) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js createItem", { item, options, userId });
-
-        if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
-
+        // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
         item.postCreateItem();
     });
     /**
@@ -182,6 +180,9 @@ export default function () {
                 itembrowser: new OSRICItemBrowser()
             }
         }
+        // generate some data used in various places
+        await initLibrary.default();
+
         if (!game.user.isGM) return;
 
         migrationChecks();
@@ -194,7 +195,6 @@ export default function () {
         // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
         Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
 
-        await initLibrary.default();
 
         // last thing we do is initiallize the party-tracker bits
         game.party.initializePartyTracker();
@@ -348,13 +348,13 @@ export default function () {
     });
 
     Hooks.on("renderSidebar", async (app, html) => {
-        debug.log("hooks.js renderSidebar", { app, html })
+        // debug.log("hooks.js renderSidebar", { app, html })
         // add the partyTab
         addPartyTab(app, html);
     });
 
     Hooks.on("renderSidebarTab", async (app, html) => {
-        debug.log("hooks.js renderSidebarTab", { app, html })
+        // debug.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
     });
 

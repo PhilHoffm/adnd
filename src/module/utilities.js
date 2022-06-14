@@ -629,27 +629,27 @@ export function getWorldItem(itemId) {
     return item;
 }
 
-/**
- * 
- * Get a item by name from pack files
- * 
- * @param {*} name 
- * @returns 
- */
-export async function getPackItemByName(name) {
-    const _getPackItemEntry = async (name) => {
-        let matchedItem;
-        for (const foundItem of game.osric.library.allItems) {
-            if (foundItem.name === name) {
-                matchedItem = await foundItem.pack.getDocument(foundItem.id);
-                break;
-            }
-        }
-        return matchedItem;
-    }
-    const item = await _getPackItemEntry(name);
-    return item;
-}
+// /**
+//  * 
+//  * Get a item by name from pack files
+//  * 
+//  * @param {*} name 
+//  * @returns 
+//  */
+// export async function getPackItemByName(name) {
+//     const _getPackItemEntry = async (name) => {
+//         let matchedItem;
+//         for (const foundItem of game.osric.library.allItems) {
+//             if (foundItem.name === name) {
+//                 matchedItem = await foundItem.pack.getDocument(foundItem.id);
+//                 break;
+//             }
+//         }
+//         return matchedItem;
+//     }
+//     const item = await _getPackItemEntry(name);
+//     return item;
+// }
 
 /**
  * 
@@ -816,3 +816,31 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
     return count * timeMultiplier;
 }
 
+/**
+ * 
+ * @param {String} objectType Default 'Item'
+ * @param {Boolean} gmOnly  Default false
+ * @returns 
+ */
+export async function getPackItems(objectType = 'Item', isGM = false) {
+    const allItemPacks = game.packs.filter(i => i.metadata.type === objectType);
+    let gmPackItems = [];
+    let packItems = [];
+    for (const pack of allItemPacks) {
+        for (const entry of pack.index) {
+            const item = await game.packs.get(pack.collection).getDocument(entry._id);
+            if (item) {
+                if (item.name.toLowerCase() !== '#[cf_tempentity]') {
+                    gmPackItems.push(item);
+                    if (!pack.private) {
+                        packItems.push(item);
+                    }
+                }
+            }
+        };
+    };
+
+    if (isGM) return gmPackItems;
+
+    return packItems;
+}

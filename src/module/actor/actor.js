@@ -1564,8 +1564,22 @@ export class OSRICActor extends Actor {
       i.type === 'spell' &&
       i.data.data.type.toLowerCase() === 'divine');
 
-    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList });
+    const packItems = game.osric.library.packs?.items;
 
+    // debug.log("actor.js _prepareSpellsByLevel", { packItems });
+    const arcanePackList = packItems?.filter(i =>
+      i.type === 'spell' &&
+      i.data.data.type.toLowerCase() === 'arcane');
+    const divinePackList = packItems?.filter(i =>
+      i.type === 'spell' &&
+      i.data.data.type.toLowerCase() === 'divine');
+
+    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
+
+    const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
+    const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
+
+    debug.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
     const spellsByLevel = { arcane: {}, divine: {} };
 
     // arcane and local divine spells
@@ -1586,7 +1600,7 @@ export class OSRICActor extends Actor {
 
     if (actor.type === 'npc') {
       //they get everything
-      arcaneSpellList.forEach(spell => {
+      arcaneSpells.forEach(spell => {
         _insertSpellByLevel(spellsByLevel, spell, 'arcane');
       });
     }
@@ -1612,7 +1626,7 @@ export class OSRICActor extends Actor {
       let majorSpells;
       if (minorFocusFilters) {
         //level 1-3
-        minorSpells = divineSpellList.filter(i => {
+        minorSpells = divineSpells.filter(i => {
           return (
             (parseInt(i.data.data.level) || 0) <= 3 &&
             String(i.data.data.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
@@ -1625,7 +1639,7 @@ export class OSRICActor extends Actor {
       }
       if (majorFocusFilters) {
         //level 1-max
-        majorSpells = divineSpellList.filter(i => {
+        majorSpells = divineSpells.filter(i => {
           return (String(i.data.data.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
         });
 
@@ -1636,11 +1650,11 @@ export class OSRICActor extends Actor {
 
     } else {
       //no major/minor, they get everything
-      divineSpellList.forEach(spell => {
+      divineSpells.forEach(spell => {
         _insertSpellByLevel(spellsByLevel, spell, 'divine');
       });
     }
-    // debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel, minorSpells, majorSpells });
+    // debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
     return spellsByLevel;
   } // end spellsByLevel
 

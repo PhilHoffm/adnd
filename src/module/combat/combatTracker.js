@@ -143,7 +143,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        debug.log("combatTracker.js nextTurn START", this);
+        // debug.log("combatTracker.js nextTurn START", this);
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 

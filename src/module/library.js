@@ -5,24 +5,24 @@ import * as macrosManager from "./macros.js";
 import * as combatManager from "./combat.js";
 import * as debug from "./debug.js";
 
-export function refreshWorldSpellsList() {
-    debug.log("library.js refreshWorldSpellsList()")
-    const worldSpells = game.items.filter(it => { return it.type === 'spell' });
-    const spellListByLevel = { arcane: [], divine: [] };
-    ['arcane', 'divine'].forEach(spellType => {
-        // debug.log("game.osric.library spellType", spellType)
-        worldSpells.forEach(spell => {
-            // debug.log("game.osric.library spell", spell)
-            if (spellType && spell.data.data.type.toLowerCase() === spellType) { // get divine or arcane
-                if (!spellListByLevel[spellType][spell.data.data.level]) spellListByLevel[spellType][spell.data.data.level] = {};
-                spellListByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
-            } else if (!spellType) { // no type
-            }
-        });
-    });
-    game.osric.library['spellListByLevel'] = spellListByLevel;
+// export function refreshWorldSpellsList() {
+//     debug.log("library.js refreshWorldSpellsList()")
+//     const worldSpells = game.items.filter(it => { return it.type === 'spell' });
+//     const spellListByLevel = { arcane: [], divine: [] };
+//     ['arcane', 'divine'].forEach(spellType => {
+//         // debug.log("game.osric.library spellType", spellType)
+//         worldSpells.forEach(spell => {
+//             // debug.log("game.osric.library spell", spell)
+//             if (spellType && spell.data.data.type.toLowerCase() === spellType) { // get divine or arcane
+//                 if (!spellListByLevel[spellType][spell.data.data.level]) spellListByLevel[spellType][spell.data.data.level] = {};
+//                 spellListByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+//             } else if (!spellType) { // no type
+//             }
+//         });
+//     });
+//     game.osric.library['spellListByLevel'] = spellListByLevel;
+// }
 
-}
 /**
  * 
  * This scans compendiums and world spells and places them into game.osric.library.spells.*
@@ -31,17 +31,25 @@ export function refreshWorldSpellsList() {
  */
 export default async function () {
 
+    const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+    // const GMpackItems = await utilitiesManager.getPackItems('Item', true);
     // set some global consts to be used
 
-    game.osric.library.const = {
-        location: {
-            CARRIED: 'carried',
-            EQUIPPED: 'equipped',
-            NOCARRIED: 'nocarried',
+    game.osric.library = {
+        packs: {
+            items: packItems,
+            // gmItems: GMpackItems,
+        },
+        const: {
+            location: {
+                CARRIED: 'carried',
+                EQUIPPED: 'equipped',
+                NOCARRIED: 'nocarried',
+            }
         }
     }
 
-    refreshWorldSpellsList();
+    // refreshWorldSpellsList();
 
     // debug.log("game.osric.library spellListByLevel", game.osric.library.spellListByLevel)
 

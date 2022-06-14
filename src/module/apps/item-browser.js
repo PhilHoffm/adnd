@@ -209,33 +209,31 @@ export class OSRICItemBrowser extends Application {
     async _render(force = false, options = {}) {
 
         let worldItems = [];
-        let gmPackItems = [];
-        let packItems = []
-
-        const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
-        debug.log("item-browser.js _render 1", { allItemPacks });
-        for (const pack of allItemPacks) {
-            for (const entry of pack.index) {
-                const item = await game.packs.get(pack.collection).getDocument(entry._id);
-                if (item) {
-                    if (item.name.toLowerCase() !== '#[cf_tempentity]') {
-                        gmPackItems.push(item);
-                        if (!pack.private) {
-                            packItems.push(item);
-                        }
-                    }
-                }
-            };
-        };
+        const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+        // const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
+        // debug.log("item-browser.js _render 1", { allItemPacks });
+        // for (const pack of allItemPacks) {
+        //     for (const entry of pack.index) {
+        //         const item = await game.packs.get(pack.collection).getDocument(entry._id);
+        //         if (item) {
+        //             if (item.name.toLowerCase() !== '#[cf_tempentity]') {
+        //                 gmPackItems.push(item);
+        //                 if (!pack.private) {
+        //                     packItems.push(item);
+        //                 }
+        //             }
+        //         }
+        //     };
+        // };
         debug.log("item-browser.js _render", { packItems });
-        debug.log("item-browser.js _render", { gmPackItems });
+        // debug.log("item-browser.js _render", { gmPackItems });
 
         if (game.user.isGM) {
             worldItems = game.items.contents;
         } else {
             worldItems = game.items.contents.filter(i => i.permission > 1);
         }
-        this.items = worldItems.concat(game.user.isGM ? gmPackItems : packItems);
+        this.items = worldItems.concat(packItems);
         await super._render(force, options);
     }
 
