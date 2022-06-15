@@ -13,6 +13,7 @@ export function addBrowserButton(app, html) {
             `</button>`);
 
         browserButton.click(function (env) {
+            debug.log("item-browser.js browserButton", { env })
             game.osric.ui.itembrowser.render(true);
         });
 

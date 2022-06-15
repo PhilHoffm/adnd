@@ -26,7 +26,7 @@ export function capitalize(s) {
  *               operation: 'applyActionEffect',
  *               user: game.user.id,
  *               sourceActorId: source.id,
- *               sourceTokenIdL sourceToken.id
+ *               sourceTokenId: sourceToken.id
  *               targetActorId: target.id,
  *               targetTokenId: token.id,
  *               targetItemId: item.id,
@@ -117,7 +117,7 @@ async function runGMCommand(data) {
     const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
 
-    // console.log("utilitis.js runGMCommand", { sourceActor, targetActor, targetToken })
+    // console.log("utilitis.js runGMCommand", { sourceActor, sourceToken, targetActor, targetToken, targetItemId })
     switch (data.operation) {
 
         case 'game.party.updateMember':
@@ -145,7 +145,7 @@ async function runGMCommand(data) {
             break;
 
         case "applyActionEffect":
-            await effectManager.applyActionEffect(sourceActor, targetToken, data.sourceAction, data.user);
+            await effectManager.applyActionEffect(sourceToken ? sourceToken.actor : sourceActor, targetToken, data.sourceAction, data.user);
             break;
 
         case "adjustTargetHealth":

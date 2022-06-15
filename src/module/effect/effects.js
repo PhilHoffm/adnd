@@ -285,10 +285,12 @@ export async function applyEffect(sourceActor, sourceAction) {
             // } else {
             utilitiesManager.runAsGM({
                 operation: 'applyActionEffect',
+                sourceFunction: 'applyEffect',
                 user: game.user.id,
                 targetActorId: target.actor.id,
                 targetTokenId: target.id,
                 sourceActorId: sourceActor.id,
+                sourceTokenId: sourceActor.token ? sourceActor.token.id : null,
                 sourceAction: sourceAction
             });
             // }

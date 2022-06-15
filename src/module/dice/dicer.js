@@ -20,6 +20,7 @@ export class OSRICDicer {
         {
             event = null,
             sourceActor = null,
+            sourceToken = null,
             targetToken = null,
             sourceItem = null,
             sourceAction = null,
@@ -80,6 +81,7 @@ export class OSRICDicer {
             event: event,
 
             sourceActor: sourceActor,
+            sourceToken: sourceToken,
             // used for damage functions, not atk
             targetToken: targetToken,
 

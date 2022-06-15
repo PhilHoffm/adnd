@@ -238,6 +238,8 @@ export class OSRICItem extends Item {
       sourceActor = game.actors.get(sourceActorId) || null;
     }
 
+    // console.log("item.js chatAction actors", { sourceActor, sourceToken });
+
     if (targetTokenId) {
       targetToken = canvas.tokens.get(targetTokenId) || null;
       targetActor = targetToken.actor;
@@ -271,6 +273,7 @@ export class OSRICItem extends Item {
       {
         event: event,
         sourceActor: sourceActor,
+        sourceToken: sourceToken,
         targetToken: targetToken,
         sourceItem: item,
         sourceAction: sourceAction,
@@ -303,7 +306,7 @@ export class OSRICItem extends Item {
 
       case "action-effect-roll":
         if (sourceActor) {
-          effectManager.applyEffect(sourceActor, sourceAction);
+          effectManager.applyEffect(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
         } else {
           ui.notifications.error(`Action effects require sourceActor.`);
         }
