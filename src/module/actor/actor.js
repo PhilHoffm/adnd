@@ -715,8 +715,10 @@ export class OSRICActor extends Actor {
     // for now we're excluding spells, we'll need to sort out how to do scrolls if we want to use them like that
     // TODO How to deal with this for scrolls?
     data.actionInventory = this.data.items.filter(function (item) {
-      return ((item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll') ||
-        item.type !== 'spell')
+      if (!item.isIdentified) return false;
+      if ((item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll'))
+        return true;
+      if (item.type !== 'spell') return true;
     });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
 

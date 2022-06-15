@@ -183,7 +183,7 @@ export async function actionsHUD(token, selected) {
             data: actor.data.data,
         })
 
-    // add a action based selection to TokenHUD when right clicked for quick access
+    // add a action based selection to TokenHUD when clicked for quick access
     const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
         {
             actor: actor,

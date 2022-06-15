@@ -64,6 +64,11 @@ export function prepareDerivedData(object) {
  */
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
+    if (!game.user.isGM && object.documentName === 'Item' && !object.isIdentified) {
+        object.data.data.actionCount = 0;
+        return data;
+    }
+
     const groupList = new Array();
     if (object.data.data.actions?.length) {
         object.data.data.actions.forEach((action) => {
