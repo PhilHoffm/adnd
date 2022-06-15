@@ -61,5 +61,28 @@ export class OSRICLootableSheet extends OSRICActorSheet {
         return Math.max(super.permission, 1);
     }
 
+    /** @override to apply/manage locking lootable npc */
+    async render(force, options) {
+        // debug.log("actor-sheet-lootable.js render", { force, options }, this)
+        // when pc openes the loot window, set opened flag
+
+        utilitiesManager.cleanStaleSheetLocks(this);
+        // debug.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.data.data.opened, game.user.id);
+        if (force && !game.user.isGM &&
+            (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
+            utilitiesManager.runAsGM({
+                sourceFunction: 'actor-sheet-lootable.js render',
+                operation: 'actorUpdate',
+                user: game.user.id,
+                targetTokenId: this.object.token.id,
+                update: { 'data.opened': game.user.id },
+            });
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.data.img);
+            super.render(force, options);
+        } else if (game.user.isGM) {
+            super.render(force, options);
+        }
+
+    }
 
 }

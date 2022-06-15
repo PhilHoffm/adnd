@@ -11,6 +11,7 @@ import * as macrosManager from "./macros.js";
 import * as chat from "./chat.js";
 import * as effectManager from "./effect/effects.js";
 import * as combatManager from "./combat/combat.js";
+import * as dialogManager from "./dialog.js";
 import * as combatTracker from "./combat/combatTracker.js";
 import * as initLibrary from "./library.js"
 import * as encounterManager from "./item/encounter.js";
@@ -401,4 +402,39 @@ export default function () {
         // debug.log("hooks.js updateSetting", { setting, value, diff, id })
         initLibrary.buildPackItemList();
     });
+
+    // Hooks.on('renderOSRICLootableSheet ', async (lootable, html, data) => {
+    //     debug.log("hooks.js openOSRICLootableSheet", { lootable, html })
+    // });
+
+
+    //hooks for when lootable sheets close for lock flags
+    Hooks.on('closeOSRICLootableSheet', async (lootable, html) => {
+        // debug.log("hooks.js closeOSRICLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+        // when pc closes the loot window, remove opened flag
+        if (!game.user.isGM) {
+            _unlockSheet(lootable);
+        }
+    });
+    Hooks.on('closeOSRICNPCSheet', async (lootable, html) => {
+        // debug.log("hooks.js closeOSRICNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+        // when pc closes the loot window, remove opened flag
+        if (!game.user.isGM) {
+            _unlockSheet(lootable);
+        }
+    });
+    // toggle the lock flag on a lootable npc
+    function _unlockSheet(sheet) {
+        if (!game.user.isGM) {
+            utilitiesManager.runAsGM({
+                sourceFunction: 'hooks.js: _unlockSheet',
+                operation: 'actorUpdate',
+                user: game.user.id,
+                targetTokenId: sheet.object.token.id,
+                update: { 'data.opened': null },
+            });
+        }
+    }
+
 } // end hooks initializations
+

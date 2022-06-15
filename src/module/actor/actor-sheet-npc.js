@@ -125,4 +125,26 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         return hdValue;
     }
 
+
+    /** @override to apply/manage locking lootable npc */
+    async render(force, options) {
+        // debug.log("actor-sheet-npc.js render", { force, options }, this)
+        // when pc openes the loot window, set opened flag
+        await utilitiesManager.cleanStaleSheetLocks(this);
+        if (force && !game.user.isGM &&
+            (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
+            utilitiesManager.runAsGM({
+                sourceFunction: 'actor-sheet-npc.js render',
+                operation: 'actorUpdate',
+                user: game.user.id,
+                targetTokenId: this.object.token.id,
+                update: { 'data.opened': game.user.id },
+            });
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.data.img);
+            super.render(force, options);
+        } else if (game.user.isGM) {
+            super.render(force, options);
+        }
+    }
+
 } // end OSRICNPCSheet

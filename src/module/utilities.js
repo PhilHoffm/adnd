@@ -849,3 +849,30 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 
     return packItems;
 }
+
+/**
+ * 
+ * Check for sale npc/lootable npc actor locks
+ * If the player is no longer active, remove it.
+ * 
+ * @param {*} sheet 
+ */
+export async function cleanStaleSheetLocks(sheet) {
+    const lockId = sheet.object.data.data.opened;
+    if (lockId) {
+        // debug.log("utilities.js cleanStaleSheetLocks", { lockId });
+        const lockedBy = game.users.get(lockId);
+        // debug.log("utilities.js cleanStaleSheetLocks", { lockedBy });
+        if (!lockedBy || !lockedBy?.active) {
+            await runAsGM({
+                sourceFunction: 'cleanSheetLocks',
+                operation: 'actorUpdate',
+                user: game.user.id,
+                targetTokenId: sheet.object.token.id,
+                update: { 'data.opened': null },
+            });
+        }
+    }
+    debug.log("utilities.js cleanStaleSheetLocks end");
+
+}
