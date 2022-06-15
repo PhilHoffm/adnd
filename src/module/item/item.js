@@ -367,9 +367,9 @@ export class OSRICItem extends Item {
       case "use-roll":
         const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action);
         if (itemUsed) {
-          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`)
+          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`, dd.item.img)
         } else {
-          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`)
+          utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`, dd.item.img)
         }
         break;
 

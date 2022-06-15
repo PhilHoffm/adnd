@@ -89,3 +89,16 @@
     width: 64px;
     margin-right: 10px;
 }
+
+.message-content {
+    .a25-image {
+        img {
+            flex: 0 0 64px;
+            height: 64px;
+            background-size: 64px;
+            border: none;
+            margin-right: 5px;
+            flex-shrink: 1;
+        }
+    }
+}

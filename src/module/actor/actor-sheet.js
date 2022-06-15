@@ -165,7 +165,7 @@ export class OSRICActorSheet extends ActorSheet {
         const newTargetCount = parseInt(this.actor.data.data.currency[currencyType]) + parseInt(lootCount);
         this.actor.update({ [`data.currency.${currencyType}`]: newTargetCount });
 
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`)
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp')
       }
     }
 
@@ -222,7 +222,10 @@ export class OSRICActorSheet extends ActorSheet {
           }
         }
         // we let the default methods of putting the item on the actor from here
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${data.data.name} from ${sourceToken.name}.`)
+        // since we dont have the item yet we have to check if it's ID'd.
+        const itemName = data.data.data.attributes.identified ?
+          data.data.name : `${game.i18n.localize("OSRIC.unknown")} ${data.data.type}`;
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
 
       }
     } // look for "bundle" items dropped on someone and place contents of item only

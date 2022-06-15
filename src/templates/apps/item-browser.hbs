@@ -4,6 +4,7 @@
     <fieldset class="search-filters-box">
         <div class="filter-titles flexrow">
             <div class="filter-item-type">Type</div>
+            <div class="filter-source">Source</div>
             <div class="filter-name">Name</div>
             {{!-- <div>Description</div> --}}
             <div class="filter-search"></div>
@@ -16,6 +17,16 @@
                         {{#select 'item-type'}}
                             <option value="{{filters.type}}">{{localize filters.type}}</option>
                             {{#each game.system.documentTypes.Item}}
+                                <option value="{{this}}">{{localize this}}</option>
+                            {{/each}}
+                        {{/select}}
+                    </select>            
+                </div>
+                <div class="filter-source">
+                    <select class="filter-source" name="filter-source">
+                        {{#select 'filter-source'}}
+                            <option value="{{filters.source}}">{{localize filters.source}}</option>
+                            {{#each sourceList}}
                                 <option value="{{this}}">{{localize this}}</option>
                             {{/each}}
                         {{/select}}
@@ -67,7 +78,7 @@
             
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
             
-            <div class="filter-name">{{item.name}}</div>
+            <div class="filter-name" title="Source, {{#if item.pack}}Compendium: {{item.pack}}{{else}}World{{/if}}">{{item.name}}</div>
 
             {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                 <div class="item-filter-value item-filter-{{removedots field}}">

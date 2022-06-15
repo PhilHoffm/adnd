@@ -753,11 +753,16 @@ export async function setSaveCache(sourceActor, targetToken) {
  * @param {*} title 
  * @param {*} message 
  */
-export function chatMessage(speaker, title = `Message`, message = `Forgot something...`, rollMode = null) {
+export function chatMessage(speaker, title = `Message`, message = `Forgot something...`, img = '', rollMode = null) {
+    let imageHTML = '';
+    if (img) {
+        imageHTML = `<div class="a25-image"><img src="${img}" /></div>`;
+    }
     let chatData = {
         title: title,
-        content: `<div><h2>${title}</h2></div>    
-               <div>${message}</div>`,
+        content: `<div><h2>${title}</h2></div>` +
+            `${imageHTML ? imageHTML : ''}` +
+            `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
         type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,

@@ -29,7 +29,7 @@ export class OSRICItemBrowser extends Application {
         // but, free form gives the option to use regex so... not sure, will see
         this.filters = {
             type: 'item',
-
+            source: 'All',
             general: {
                 name: '',
                 description: '',
@@ -138,8 +138,18 @@ export class OSRICItemBrowser extends Application {
         data.game = game;
         data.config = OSRIC;
 
-        // filter item list
-        data.items = this.items.filter((i) =>
+        data.items = this.items;
+        // filter item list by source
+        if (this.filters.source && this.filters.source !== 'All') {
+            data.items = data.items.filter((i) => {
+                return (
+                    (this.filters.source === 'World' && !i.pack) ||
+                    (i.pack === this.filters.source)
+                );
+            });
+        }
+        // filter item list by name
+        data.items = data.items.filter((i) =>
             i.isIdentified &&
             i.type === this.filters.type &&
             ((!this.filters.general.name) || (i.name.match(new RegExp(`${this.filters.general.name}`, 'ig'))))
@@ -161,6 +171,10 @@ export class OSRICItemBrowser extends Application {
         }
         // end special filters
 
+        const sourceList = ['All', 'World'];
+        const sources = this.items.filter(i => i.pack).forEach(m => { if (!sourceList.includes(m.pack)) sourceList.push(m.pack) });
+        data.sourceList = sourceList;
+        // debug.log("item-browser.js getData", { data })
         return data;
     }
 
@@ -171,6 +185,7 @@ export class OSRICItemBrowser extends Application {
 
         html.find('.filter-item-type').change((event) => this._searchGeneral(event));
         html.find('.filter-name').change((event) => this._searchGeneral(event));
+        html.find('.filter-source').change((event) => this._searchGeneral(event));
 
         html.find('.filter-search').click((event) => this._performSearch(event));
 
@@ -210,23 +225,7 @@ export class OSRICItemBrowser extends Application {
 
         let worldItems = [];
         const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
-        // const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
-        // debug.log("item-browser.js _render 1", { allItemPacks });
-        // for (const pack of allItemPacks) {
-        //     for (const entry of pack.index) {
-        //         const item = await game.packs.get(pack.collection).getDocument(entry._id);
-        //         if (item) {
-        //             if (item.name.toLowerCase() !== '#[cf_tempentity]') {
-        //                 gmPackItems.push(item);
-        //                 if (!pack.private) {
-        //                     packItems.push(item);
-        //                 }
-        //             }
-        //         }
-        //     };
-        // };
-        debug.log("item-browser.js _render", { packItems });
-        // debug.log("item-browser.js _render", { gmPackItems });
+        // debug.log("item-browser.js _render", { packItems });
 
         if (game.user.isGM) {
             worldItems = game.items.contents;
@@ -234,6 +233,7 @@ export class OSRICItemBrowser extends Application {
             worldItems = game.items.contents.filter(i => i.permission > 1);
         }
         this.items = worldItems.concat(packItems);
+        this.items.sort(utilitiesManager.sortByRecordName);
         await super._render(force, options);
     }
 
@@ -244,10 +244,12 @@ export class OSRICItemBrowser extends Application {
         const filterFields = element.closest('.filter-fields');
 
         const itemFilter = filterFields.querySelector('select[name="item-type"]')?.value;
+        const sourceFilter = filterFields.querySelector('select[name="filter-source"]')?.value;
         const nameFilter = filterFields.querySelector('input[name="filter-name"]')?.value;
 
         if (itemFilter) {
             this.filters.type = itemFilter;
+            this.filters.source = sourceFilter;
             this.filters.general.name = nameFilter;
             this.render();
         }
@@ -341,9 +343,10 @@ export class OSRICItemBrowser extends Application {
                 }
                 const itemData = item.toObject();
                 itemData.data.quantity = count;
-                actor.createEmbeddedDocuments("Item", [itemData]);
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${item.name}.`)
-                ui.notifications.info(`${actor.name} aquired ${count} ${item.name}.`);
+                const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
+                debug.log("item-browser.js _aquireItem", { itemAquired })
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}.`, itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
+                ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
             } else {
                 ui.notifications.error(`Must control an actor to take items.`);
             }
