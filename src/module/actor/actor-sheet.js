@@ -694,6 +694,7 @@ export class OSRICActorSheet extends ActorSheet {
       html.find(".weapon-metal-controls").click(this._manageWeaponMetals.bind(this));
 
       html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
+      html.find('.item-image').click(event => this.onItemImageClicked(event, html));
 
       new ContextMenu(html, ".weapon-card", this.itemContextMenu);
 
@@ -1126,6 +1127,19 @@ export class OSRICActorSheet extends ActorSheet {
 
     await item.update({ 'data.location.state': newState });
     Hooks.call("updateItemLocationState", this.actor, item);
+  }
+
+  /**
+   * 
+   * This is triggered when clicking an item image
+   * 
+   * @param {*} event 
+   */
+  async onItemImageClicked(event, html) {
+    let parentData = event.currentTarget.parentElement.dataset;
+    if (parentData.type == "container"){
+      html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
+    }
   }
 
   /**
