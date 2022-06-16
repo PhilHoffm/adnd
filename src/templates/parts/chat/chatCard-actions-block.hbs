@@ -21,7 +21,7 @@
             <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
                 <div class="flexrow">
                     <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                    <div class="center-text">{{localize "OSRIC.chat.use"}}</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.use"}}</div>
                 </div>
             </button>
         {{/if}}
@@ -30,7 +30,7 @@
             <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                 <div class="flexrow">
                     <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                    <div class="center-text">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</div>
                 </div>
             </button>
         {{/if}}
@@ -42,7 +42,7 @@
                     <div class="action-icon" >
                         <img src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text">{{localize "OSRIC.chat.attack"}}</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.attack"}}</div>
                 </div>
             </button>
         {{/includes}}
@@ -55,7 +55,7 @@
                 <button data-action="save-roll">
                     <div class="flexrow">
                         <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                        <div class="center-text">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}</div>
+                        <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}</div>
                     </div>
 
                 </button>
@@ -68,7 +68,7 @@
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                    <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
                         {{localize "OSRIC.chat.damage"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                     <div class="action-icon" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
+                    <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
                 </div>
                 
             </button>
@@ -94,7 +94,7 @@
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text">{{localize "OSRIC.chat.effect"}} ({{action.effect.changes.0.key}})</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.effect"}} ({{action.effect.changes.0.key}})</div>
                 </div>
             
 
@@ -110,7 +110,7 @@
                     <div class="action-icon" >
                         <img src="{{action.img}}" title="{{action.name}}" />
                     </div>
-                    <div class="center-text">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
                 </div>
                 </button>
             {{/if}}
