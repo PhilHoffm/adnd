@@ -23,7 +23,7 @@
             {{#each actor.inventoryItems as |item id|}}
                 {{#if item.contains}}
                     {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
-                    <div class="in-container">
+                    <div class="in-container" data-container-id="{{item.id}}">
                         {{#each item.contains as |subItem subId|}}
                             {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
                         {{/each}}
