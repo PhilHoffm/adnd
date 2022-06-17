@@ -1395,6 +1395,9 @@ export class OSRICActorSheet extends ActorSheet {
     let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.data.data.advancement));
     // the record we store on the class item to track what happened in this level
     let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
+    const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
+    const levelIndex = level - 1;
+    advancement.level = level;
 
     const maxLevel = Object.values(sourceClass.data.data.ranks).length;
     const currentLevel = advancementBundle.length;
@@ -1410,9 +1413,8 @@ export class OSRICActorSheet extends ActorSheet {
       // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
 
       // set level to the new level or previous level depending on levelup
-      const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
-
-      const levelIndex = level - 1;
+      // const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
+      // const levelIndex = level - 1;
 
       // pop last entry in advancement records if removing level
       if (!levelup) {
@@ -1462,7 +1464,7 @@ export class OSRICActorSheet extends ActorSheet {
   async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
     const currentRanks = Object.values(sourceClass.data.data.ranks);
     if (levelup) {
-      advancement.level = advancementBundle.length + 1;
+      // advancement.level = advancementBundle.length + 1;
       let activeClassCount = Object.values(this.actor.data.data.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.data.data.deactiveClasses).length;
 

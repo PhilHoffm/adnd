@@ -48,9 +48,8 @@
             <div class="class-advancement-header">
                 {{#each item.data.data.advancement as |advance index| }}
                     <li class="flexrow" data-index={{index}}>
-                        {{!-- without having a INPUT advancement.level is lost, so we readonly it --}}
                         <div class="class-level flex-text-center">
-                            {{advance.level}}
+                            <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>                            
                         </div>
                         <div class="class-hprolled flex-text-center">
                             <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>

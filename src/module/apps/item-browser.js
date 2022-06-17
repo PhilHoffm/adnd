@@ -334,7 +334,7 @@ export class OSRICItemBrowser extends Application {
             if (actor) {
                 const count = await dialogManager.dialogQuantity(1, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel');
                 if (purchase) {
-                    //TODO: apply discount/overcharge?
+                    //TODO: apply margin value? discount/overcharge?
                     const price = (item.data.data.cost.value * count);
                     const currency = item.data.data.cost.currency;
                     const purse = parseInt(actor.data.data.currency[currency]);
