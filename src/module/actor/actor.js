@@ -733,7 +733,7 @@ export class OSRICActor extends Actor {
       carriedWeight += (count * weight);
     });
     //TODO: add coin weight carried 
-    this.carriedweight = carriedWeight;
+    this.carriedweight = Number(carriedWeight).toFixed(2);
     //
 
   }

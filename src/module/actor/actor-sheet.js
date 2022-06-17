@@ -292,34 +292,34 @@ export class OSRICActorSheet extends ActorSheet {
     // Ensure we are only sorting like-types
     // if (target && (source.data.type !== target.data.type)) return;
 
-    if (!target){
+    if (!target) {
       // drag/drop outside of container removes item
       this._removeItemFromContainer(source);
     } else if (target.type === 'container') {
-      if (source.containedIn != null && source.containedIn.id == target.id){
+      if (source.containedIn != null && source.containedIn.id == target.id) {
         debug.log("tried to drag item to container it was already in")
         return;
       }
 
       // TODO: Should find a better place for this method to live.
-      function containsItem(currentItem, targetItem){
-        if (targetItem == null || currentItem == null){
+      function containsItem(currentItem, targetItem) {
+        if (targetItem == null || currentItem == null) {
           return false;
         }
 
-        if (targetItem.id === currentItem.id){
+        if (targetItem.id === currentItem.id) {
           return true;
         }
 
-        if (currentItem.contains != null){
-          return currentItem.contains.some(function(item){
+        if (currentItem.contains != null) {
+          return currentItem.contains.some(function (item) {
             return containsItem(item, targetItem);
           });
         }
       }
 
       // Don't allow someone to drop a container inside a container it contains
-      if (containsItem(source, target)){
+      if (containsItem(source, target)) {
         debug.log("prevented container from being placed in a container it contains");
         return;
       }
@@ -360,7 +360,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} item
    */
   async _removeItemFromContainer(item) {
-    if (item.inContainer && item.containedIn){
+    if (item.inContainer && item.containedIn) {
       const containedIn = item.containedIn;
       const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
       item.containedIn = undefined;
@@ -1013,24 +1013,19 @@ export class OSRICActorSheet extends ActorSheet {
     const header = event.currentTarget;
     // Get the type of item to create.
     const type = header.dataset.type;
-    // Grab any data associated with this control.
-    const data = duplicate(header.dataset);
     // Initialize a default name.
     const name = `New ${type.capitalize()
       }`;
     //const bNPC = (this.actor.data.type === 'npc');
 
-    // debug.log("actor-sheet.js _onItemCreate event", [header, type, data]);
+    debug.log("actor-sheet.js _onItemCreate event", { header, type });
 
     //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
     const itemData = {
       name: name,
       type: type,
-      data: data
     };
-    // Remove the type from the dataset since it's in the itemData.type prop.
-    delete itemData.data["type"];
     // console.log("actor-sheet.js _onItemCreate itemData", itemData);
     const items = await this.actor.createEmbeddedDocuments("Item", [itemData]);
     // open up the item when it's made
