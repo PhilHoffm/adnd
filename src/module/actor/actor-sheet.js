@@ -289,12 +289,14 @@ export class OSRICActorSheet extends ActorSheet {
     const targetId = dropTarget ? dropTarget.dataset.itemId : null;
     const target = siblings.find(s => s.data._id === targetId);
 
+    debug.log("actor-sheet.js _onSortItem ", { dropTarget, targetId, target });
+
     // Ensure we are only sorting like-types
     // if (target && (source.data.type !== target.data.type)) return;
 
     if (!target) {
       // drag/drop outside of container removes item
-      this._removeItemFromContainer(source);
+      return this._removeItemFromContainer(source);
     } else if (target.type === 'container') {
       if (source.containedIn != null && source.containedIn.id == target.id) {
         debug.log("tried to drag item to container it was already in")
@@ -338,10 +340,25 @@ export class OSRICActorSheet extends ActorSheet {
       });
       await target.update({ 'data.itemList': bundle });
 
-    } else {
-      // Perform the sort
+    } else if ((source.inContainer && target.inContainer != source.inContainer)) {
+      // dropped on item that isnt in same container as source, remove us from this container
+      this._removeItemFromContainer(source);
+    }
+
+    // else {
+    //   // Perform the sort
+    //   const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
+    //   const updateData = sortUpdates.map(u => {
+    //     const update = u.update;
+    //     update._id = u.target.data._id;
+    //     return update;
+    //   });
+    //   // Perform the update
+    //   return this.actor.updateEmbeddedDocuments("Item", updateData);
+    // }
+
+    if (target) {
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
-      // debug.log("actor-sheet.js _onSortItem ", { sortUpdates });
       const updateData = sortUpdates.map(u => {
         const update = u.update;
         update._id = u.target.data._id;
@@ -350,7 +367,6 @@ export class OSRICActorSheet extends ActorSheet {
       // Perform the update
       return this.actor.updateEmbeddedDocuments("Item", updateData);
     }
-
     // end _onSortItem
   }
 
@@ -363,10 +379,10 @@ export class OSRICActorSheet extends ActorSheet {
     if (item.inContainer && item.containedIn) {
       const containedIn = item.containedIn;
       const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
-      item.containedIn = undefined;
-      await item.update({
-        'containedIn': undefined,
-      })
+      delete item.containedIn;
+      // await item.update({
+      //   'containedIn': null,
+      // })
       await containedIn.update({ 'data.itemList': newBundle });
     }
   }
