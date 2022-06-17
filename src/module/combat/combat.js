@@ -104,10 +104,17 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
                 // we also include the action entry from the weapon, incase special settings are used for this attack
                 const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
-                const actionProperties = sourceAction ? Object.values(sourceAction.properties) : [];
-                const itemProperties = sourceItem ? Object.values(sourceItem.data.data.attributes.properties) : [];
-                const magicPotency = actionPotency >= itemPotency ? actionPotency : itemPotency;
-                const propertiesList = itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
+                const actionProperties =
+                    sourceAction ? Object.values(sourceAction.properties) : [];
+                const itemProperties =
+                    sourceItem ? Object.values(sourceItem.data.data.attributes.properties) : [];
+
+                let magicPotency = sourceActor.effectiveMagicPotency;
+                if (actionPotency > magicPotency) magicPotency = actionPotency;
+                if (itemPotency > magicPotency) magicPotency = itemPotency;
+
+                const propertiesList =
+                    itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
 
                 const metals = targetActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
                 if (metals && metals.length && propertiesList && propertiesList.length) {

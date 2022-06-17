@@ -1663,5 +1663,80 @@ export class OSRICActor extends Actor {
     return spellsByLevel;
   } // end spellsByLevel
 
+
+  /**
+ * getter effective HD level of the NPC
+ * 
+ * @returns 
+ */
+  get effectiveLevel() {
+    if (this.type === 'npc') {
+      let [hdValue, modValue] = this.getHitDice;
+      const bonusHD = ((modValue - (modValue % 4)) / 4);
+      if (modValue > 0) {
+        hdValue += bonusHD;
+      } else {
+        hdValue -= bonusHD;
+      }
+      // debug.log("actor.js getEffectiveLevel", { hdValue, modValue })
+      return hdValue;
+    } else {
+      return this.getMaxLevel();
+    }
+  }
+  //getter to return effective HD like 4+4 is 5/etc.
+  get effectiveHD() {
+    return this.effectiveLevel;
+  }
+  //getter to return HD, HDMOD
+  get getHitDice() {
+    if (this.type === 'npc') {
+      const hitDice = this.data.data.hitdice;
+      const [match, ...remain] = hitDice.match(/^(\d+)(([+\-])(\d+))?/);
+      let hdValue = 0;
+      if (remain.length) {
+        hdValue = remain[0];
+        let modType = remain[2] || '';
+        let modValue = remain[3] || 0;
+        if (hdValue) hdValue = parseInt(hdValue);
+        if (modValue) modValue = parseInt(`${modType}${modValue}`) || 0;
+        // debug.log("actor.js getHitDice", { hdValue, modValue })
+        return ([hdValue, modValue]);
+      }
+    } else {
+      return [this.getMaxLevel(), 0];
+    }
+    return [0, 0];
+  }
+
+  /**
+   * Table 48: Hit Dice Vs. Immunity
+   * Hit Dice             Hits creatures requiring
+   * 4+1 or more          +1 weapon
+   * 6+2 or more          +2 weapon
+   * 8+3 or more          +3 weapon
+   * 10+4 or more         +4 weapon
+   * 
+   * return nMod 
+   */
+  get effectiveMagicPotency() {
+    let nMod = 0;
+    if (this.type === 'npc') {
+      const [hd, hdmod] = this.getHitDice;
+      const effectiveHD = this.getEffectiveHD;
+      //TODO: Manage the variant type settings here
+      if (effectiveHD > 10 || (hd >= 10 && hdmod >= 4)) {
+        nMod = 4;
+      } else if (effectiveHD > 9 || (hd >= 8 && hdmod >= 3)) {
+        nMod = 3;
+      } else if (effectiveHD > 7 || (hd >= 6 && hdmod >= 2)) {
+        nMod = 2;
+      } else if (effectiveHD > 5 || (hd >= 4 && hdmod >= 1)) {
+        nMod = 1;
+      }
+    }
+    return nMod;
+  }
+
 } // end export
 

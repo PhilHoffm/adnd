@@ -76,7 +76,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         debug.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
         const osricVariant = game.settings.get("osric", "osricVariant");
         const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
-        const hdValue = this.getEffectiveLevel();
+        const hdValue = this.actor.effectiveHD;
         if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
             const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
             for (let [key, cSaveType] of Object.entries(saveBundle)) {
@@ -88,43 +88,6 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         }
 
     }
-
-    /**
-     * Get the effect HD level of the NPC
-     * 
-     * @returns 
-     */
-    getEffectiveLevel() {
-        const hitDice = this.actor.data.data.hitdice;
-        // debug.log("actor-sheet-npc.js getEffectiveLevel", { hitDice })
-        const [match, ...remain] = hitDice.match(/^(\d+)(([+\-])(\d+))?/);
-        let hdValue = 0;
-        if (remain.length) {
-            hdValue = remain[0];
-            let modType = remain[2] || '';
-            let modValue = remain[3] || 0;
-            if (hdValue) hdValue = parseInt(hdValue);
-            if (modValue) modValue = parseInt(modValue);
-            // calculate bonusHD, +1 for every 4. +6 would be bonus hd 1, +8 would be bonus 2 and so on.
-            const bonusHD = ((modValue - (modValue % 4)) / 4);
-            debug.log("actor-sheet-npc.js getEffectiveLevel", bonusHD, (modValue % 4), (modValue - (modValue % 4)), ((modValue - (modValue % 4)) / 4));
-            if (bonusHD) {
-                switch (modType) {
-                    case '+':
-                        hdValue += bonusHD;
-                        break;
-                    case '-':
-                        hdValue -= bonusHD;
-                        break;
-                }
-            }
-            if (hdValue > 21) hdValue = 21;
-            if (hdValue < 1) hdValue = 0;
-        }
-
-        return hdValue;
-    }
-
 
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
