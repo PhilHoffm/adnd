@@ -109,7 +109,7 @@ export class OSRICItem extends Item {
   get name() {
     if (game.user.isGM)
       return super.name;
-    if (!this.isIdentified) {
+    if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
       return `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
     }
     return super.name;
