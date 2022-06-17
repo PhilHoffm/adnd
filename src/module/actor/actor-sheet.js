@@ -380,9 +380,6 @@ export class OSRICActorSheet extends ActorSheet {
       const containedIn = item.containedIn;
       const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
       delete item.containedIn;
-      // await item.update({
-      //   'containedIn': null,
-      // })
       await containedIn.update({ 'data.itemList': newBundle });
     }
   }

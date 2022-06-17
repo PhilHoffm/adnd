@@ -680,8 +680,10 @@ export class OSRICActor extends Actor {
 
     data.skills = this.data.items.filter(function (item) { return (item.type === 'skill') });
 
-    data.spells = this.data.items.filter(function (item) { return item.type === 'spell' });
+    // spells but not type scroll
+    data.spells = this.data.items.filter(function (item) { return item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() !== 'scroll' });
 
+    // spells but type set to scroll
     data.scrolls = this.data.items.filter(function (item) {
       return item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll'
     });

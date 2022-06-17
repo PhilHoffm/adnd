@@ -176,11 +176,11 @@ export default function () {
     Hooks.on("ready", async () => {
         // debug.log("hooks.js Hook:ready");
 
-        if (!game.osric.ui?.itembrowser) {
-            game.osric.ui = {
-                itembrowser: new OSRICItemBrowser()
-            }
-        }
+        // if (!game.osric.ui?.itembrowser) {
+        //     game.osric.ui = {
+        //         itembrowser: new OSRICItemBrowser()
+        //     }
+        // }
         // generate some data used in various places
         await initLibrary.default();
 

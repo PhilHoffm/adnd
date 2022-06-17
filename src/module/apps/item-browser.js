@@ -14,6 +14,9 @@ export function addBrowserButton(app, html) {
 
         browserButton.click(function (env) {
             debug.log("item-browser.js browserButton", { env })
+            if (!game.osric.ui.itembrowser) {
+                game.osric.ui.itembrowser = new OSRICItemBrowser()
+            }
             game.osric.ui.itembrowser.render(true);
         });
 
@@ -195,7 +198,8 @@ export class OSRICItemBrowser extends Application {
             if (this.filters[tag]) {
                 const specialFilters = this.filters[tag];
                 for (const filter of Object.keys(specialFilters)) {
-                    html.find(`.filter-field-${filter}`).change((event) => this._performSearch(event));
+                    const nodotsFilter = filter.replace(/\./g, '_');
+                    html.find(`.filter-field-${nodotsFilter}`).change((event) => this._performSearch(event));
                 }
             }
 
@@ -263,7 +267,7 @@ export class OSRICItemBrowser extends Application {
      * @param {*} event 
      */
     _performSearch(event) {
-        // debug.log("item-browser.js _performSearch", { event }, this)
+        debug.log("item-browser.js _performSearch", { event }, this)
         event.preventDefault();
         const element = event.currentTarget;
         const filterFields = element.closest('.filter-fields');
