@@ -300,7 +300,7 @@ export class OSRICActorSheet extends ActorSheet {
         debug.log("tried to drag item to container it was already in")
         return;
       }
-      
+
       // TODO: Should find a better place for this method to live.
       function containsItem(currentItem, targetItem){
         if (targetItem == null || currentItem == null){
@@ -339,7 +339,6 @@ export class OSRICActorSheet extends ActorSheet {
       await target.update({ 'data.itemList': bundle });
 
     } else {
-      this._removeItemFromContainer(source);
       // Perform the sort
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
       // debug.log("actor-sheet.js _onSortItem ", { sortUpdates });
