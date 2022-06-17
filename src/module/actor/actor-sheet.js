@@ -265,12 +265,12 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**@override */
   /**
-   * 
+   *
    * This handles item move/sorting as well as placing items in containers
-   * 
-   * @param {*} event 
-   * @param {*} itemData 
-   * @returns 
+   *
+   * @param {*} event
+   * @param {*} itemData
+   * @returns
    */
   //TODO revisit this and split out container management?
   async _onSortItem(event, itemData) {
@@ -292,43 +292,54 @@ export class OSRICActorSheet extends ActorSheet {
     // Ensure we are only sorting like-types
     // if (target && (source.data.type !== target.data.type)) return;
 
-    // drag/drop outside of container removes item
-    if ((!target || target.type !== 'container') && source.inContainer) {
-      this._removedItemFromContainer(source);
-    }
-    if (!target) return;
+    if (!target){
+      // drag/drop outside of container removes item
+      this._removeItemFromContainer(source);
+    } else if (target.type === 'container') {
+      if (source.containedIn != null && source.containedIn.id == target.id){
+        debug.log("tried to drag item to container it was already in")
+        return;
+      }
+      
+      // TODO: Should find a better place for this method to live.
+      function containsItem(currentItem, targetItem){
+        if (targetItem == null || currentItem == null){
+          return false;
+        }
 
-    if (target.type === 'container') {
-      // debug.log("actor-sheet.js _onSortItem 2", { target });
+        if (targetItem.id === currentItem.id){
+          return true;
+        }
+
+        if (currentItem.contains != null){
+          return currentItem.contains.some(function(item){
+            return containsItem(item, targetItem);
+          });
+        }
+      }
+
+      // Don't allow someone to drop a container inside a container it contains
+      if (containsItem(source, target)){
+        debug.log("prevented container from being placed in a container it contains");
+        return;
+      }
+
+      this._removeItemFromContainer(source);
+
       const bundle = foundry.utils.deepClone(target.data.data.itemList) || [];
-      // does this source already exist in target list of items?
-      if (!(bundle.find((entry) => { return (entry.id === source.id) }))) {
-        bundle.push(utilitiesManager.makeItemListRecord(source));
-        source.containedIn = undefined;
-        // any items we're holding get moved into container also
-        source.contains.forEach(sub => {
-          sub.containedIn = target;
-          bundle.push(utilitiesManager.makeItemListRecord(sub));
-        });
-        // now set to empty
-        source.contains = undefined;
-        // if it was a container, it's empty. if equipped, now carried
-        await source.update({
-          'data.itemList': [],
-          'data.location.state': source.isEquipped ? 'carried' : source.data.data.location.state
-        });
-        await target.update({ 'data.itemList': bundle });
-      } else {
-        // item was already in container, do nothing
-        return null;
-      }
+      debug.log("bundle", bundle);
+
+      bundle.push(utilitiesManager.makeItemListRecord(source));
+      source.containedIn = target;
+
+      await source.update({
+        'containedIn': target,
+        'data.location.state': source.isEquipped ? 'carried' : source.data.data.location.state
+      });
+      await target.update({ 'data.itemList': bundle });
+
     } else {
-      // if source in container and target is not container, remove from container
-      if ((source.inContainer && source.containedIn.id)) {
-        // debug.log("actor-sheet.js _onSortItem source.inContainer", source.inContainer);
-        this._removedItemFromContainer(source);
-        // let reorders happen now
-      }
+      this._removeItemFromContainer(source);
       // Perform the sort
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
       // debug.log("actor-sheet.js _onSortItem ", { sortUpdates });
@@ -346,15 +357,19 @@ export class OSRICActorSheet extends ActorSheet {
 
   /**
    * Remove a contained item from container
-   * 
-   * @param {*} item 
+   *
+   * @param {*} item
    */
-  async _removedItemFromContainer(item) {
-    const containedIn = item.containedIn;
-    const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
-    item.containedIn = undefined;
-    item.contains = undefined; // shouldn't need this but, to be safe
-    await containedIn.update({ 'data.itemList': newBundle });
+  async _removeItemFromContainer(item) {
+    if (item.inContainer && item.containedIn){
+      const containedIn = item.containedIn;
+      const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
+      item.containedIn = undefined;
+      await item.update({
+        'containedIn': undefined,
+      })
+      await containedIn.update({ 'data.itemList': newBundle });
+    }
   }
 
   //for  lootable sheet 
