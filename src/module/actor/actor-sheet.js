@@ -785,6 +785,8 @@ export class OSRICActorSheet extends ActorSheet {
           loot: loot,
           actorId: this.actor.id,
           actorUuid: this.actor.uuid,
+          tokenId: this.actor?.token?.id,
+          sceneId: this.actor?.token?.parent.documentName === 'Scene' ? this.actor.token.parent.id : '',
           data: droppedItem,
           itemUuid: itemSource.uuid,
           itemId: itemSource.id,
@@ -797,6 +799,8 @@ export class OSRICActorSheet extends ActorSheet {
           loot: loot,
           actorId: this.actor.id,
           actorUuid: this.actor.uuid,
+          tokenId: this.actor?.token?.id,
+          sceneId: this.actor?.token?.parent?.documentName === 'Scene' ? this.actor.token.parent.id : '',
           currencyCount: currencyCount,
           currencyType: currencyType,
         }));
@@ -1137,7 +1141,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async onItemImageClicked(event, html) {
     let parentData = event.currentTarget.parentElement.dataset;
-    if (parentData.type == "container"){
+    if (parentData.type == "container") {
       html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
     }
   }
