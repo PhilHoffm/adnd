@@ -1164,7 +1164,12 @@ export class OSRICActorSheet extends ActorSheet {
   async onItemImageClicked(event, html) {
     let parentData = event.currentTarget.parentElement.dataset;
     if (parentData.type == "container") {
-      html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
+      const itemContainer = this.actor.getEmbeddedDocument("Item", parentData.id);
+      const hiddenState = itemContainer.getFlag("osric", 'display.collapsedState') || 'block';
+      const newState = hiddenState === 'none' ? 'block' : 'none';
+      itemContainer.setFlag("osric", 'display.collapsedState', newState);
+      // html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
+      // debug.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
     }
   }
 

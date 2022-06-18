@@ -18,7 +18,7 @@
     </div>
 </li>
 {{#if item.contains}}
-    <div class="in-container" data-container-id="{{item.id}}">
+    <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.data.flags.osric.display.collapsedState}}">
         {{#each item.contains as |subItem subId|}}
             {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
         {{/each}}
