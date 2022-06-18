@@ -31,6 +31,7 @@
         "initiative": "Initiative",
         "init": "INIT",
         "itemattributes": "Item Attributes",
+        "learned": "Learned",
         "missed":"Missed",
         "notes": "Notes",
         "proficiencies": "Proficiencies",

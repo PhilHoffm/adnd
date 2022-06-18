@@ -1,8 +1,15 @@
 <header class="sheet-header item">
     <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
-    <div class="header-fields">
+    <div style="flex-grow: 3;" class="header-fields">
         <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
     </div>
+    {{#if item.isOwned}}
+        {{#if (eq item.data.type 'spell')}}
+        <div>
+            <div style="flex-shrink: 1;" class="item-check-label"><input type="checkbox" name="data.learned" {{ checked data.learned }} />{{localize "OSRIC.learned"}}</div>
+        </div>
+        {{/if}}
+    {{/if}}
 </header>
 
 {{log "item-header.hbs" item}}

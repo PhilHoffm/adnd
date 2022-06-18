@@ -42,7 +42,6 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/item/item-description-block.hbs",
         "systems/osric/templates/parts/item/item-nav.hbs",
         "systems/osric/templates/parts/item/actions-block-list.hbs",
-        "systems/osric/templates/parts/item/item-attributes-block.hbs",
         "systems/osric/templates/parts/item/subitem-ability-block.hbs",
         "systems/osric/templates/parts/item/contents-block.hbs",
         "systems/osric/templates/parts/item/item-attributes.hbs",

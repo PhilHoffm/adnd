@@ -510,6 +510,7 @@
          ],
          "type":"Arcane",
          "level":1,
+         "learned": false,
          "school":"",
          "sphere":"",
          "range":"",

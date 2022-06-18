@@ -1597,9 +1597,11 @@ export class OSRICActor extends Actor {
         //TODO check if the spell is "known" ?
         if (spellType && spellType === typeOfSpell) {
           const spellLevel = spell.data.data.level;
+          const spellLearned = spell.data.data?.learned;
           const spellId = spell.id;
-          if (actor.data.data.spellInfo.slots[spellType].value[spellLevel]) {
-            _insertSpellByLevel(spellsByLevel, spell, spellType);
+          if ((actor.data.data.spellInfo.slots[spellType].value[spellLevel])) {
+            if ((spellType === 'arcane' && spellLearned) || (spellType === 'divine'))
+              _insertSpellByLevel(spellsByLevel, spell, spellType);
           }
         }
       });
@@ -1626,7 +1628,7 @@ export class OSRICActor extends Actor {
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
 
-    debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    // debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
     if (minorFocusFilters || majorFocusFilters) {
 
       let minorSpells;
