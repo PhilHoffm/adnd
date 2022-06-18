@@ -46,6 +46,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     background-color: $item-background-alt-color;
   }
 
+  .item-container-collapsed {
+    flex: 0 0 8px;
+    height: 8px;
+    background-size: 8px;
+    border: none;
+    margin-right: 1px;
+    flex-shrink: 1;
+  }
 
   // items in a container specifics. 
   .in-container {
@@ -136,6 +144,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
  
+    
     .item-image {
       flex: 0 0 24px;
       height: 24px;

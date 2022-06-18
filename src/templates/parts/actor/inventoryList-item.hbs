@@ -2,6 +2,11 @@
     data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
         <div class="flexrow">
+            {{#if item.contains}}
+                {{#if (eq item.data.flags.osric.display.collapsedState 'none')}}
+                    <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
+                {{/if}}
+            {{/if}}
             <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
             <div class="item-location">
                 <div class="item-location-controls">
