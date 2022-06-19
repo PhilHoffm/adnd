@@ -389,9 +389,17 @@ export class OSRICItem extends Item {
    * @param {*} actor 
    */
   runMacro(actor, type, macroData) {
+    debug.log("actor-sheet.js runMacro", { actor, type, macroData }, this);
     if (type === 'skill') {
       //TODO migrate to OSRICDicer style
-      // diceManager.rollSkillCheck(actor, this);
+      const dd = OSRICDicer.create(
+        {
+          sourceActor: actor,
+          sourceItem: this,
+        },
+        {
+        });
+      diceManager.rollSkillCheck(dd);
     } else {
       // weapon
       let data = {

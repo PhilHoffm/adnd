@@ -43,7 +43,7 @@ export async function createOSRICMacro(data, slot) {
         if (!("data" in data)) return ui.notifications.warn("You can only create macro buttons for owned Items");
         const item = data.data;
         // console.log("macros.js createOSRICMacro Item", { item })
-        if (item.type === 'weapon' || item.type === 'skill') {
+        if (['weapon', 'skill', 'potion'].includes(item.type)) {
             // Create the macro command
             // newMacro.id = item.id;
             newMacro.name = item.name;

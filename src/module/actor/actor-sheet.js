@@ -791,7 +791,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    debug.log("actor-sheet.js _onDragItemStart", [itemId, itemUuid, type, owned]);
+    debug.log("actor-sheet.js _onDragItemStart", { itemId, itemUuid, type, owned });
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
@@ -812,7 +812,7 @@ export class OSRICActorSheet extends ActorSheet {
       }));
 
     } else {
-
+      debug.log("actor-sheet.js _onDragItemStart", { itemId });
       if (itemId) {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
         const droppedItem = itemSource.toObject();

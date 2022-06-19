@@ -185,30 +185,33 @@ export default function () {
         }
         // generate some data used in various places
 
-        if (!game.user.isGM) return;
 
-        migrationChecks();
+        if (!game.user.isGM) return;
 
         game.socket.on('system.osric', (data) => {
             // debug.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
         });
 
-        // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-        Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
-
+        migrationChecks();
 
         // last thing we do is initiallize the party-tracker bits
         game.party.initializePartyTracker();
 
     });
 
+    // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
+    Hooks.on("hotbarDrop", (bar, data, slot) => {
+        // debug.log("hooks.js hotbarDrop", { bar, data, slot });
+        macrosManager.createOSRICMacro(data, slot)
+    });
+
     /**
-     * 
-     * A hook event that fires whenever the contents of a Compendium pack were modified.
-     * This hook fires for all connected clients after the update has been processed.
-     * 
-     */
+      * 
+      * A hook event that fires whenever the contents of a Compendium pack were modified.
+      * This hook fires for all connected clients after the update has been processed.
+      * 
+      */
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
         // debug.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
 

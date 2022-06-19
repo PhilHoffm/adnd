@@ -866,7 +866,7 @@ export async function rollSkillCheck(dd) {
 
     // debug.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
     dd.options.targetNumber = nTarget;
-    dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+    dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
     return osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
 }
