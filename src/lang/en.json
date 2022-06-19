@@ -603,5 +603,25 @@
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
         
     },
+
+    "ACTOR.TypeCharacter": "Player Character",
+    "ACTOR.TypeNpc": "Non-Player Character",
+    "ACTOR.TypeLootable": "Lootable",
+
+    "ITEM.TypeItem": "Item",
+    "ITEM.TypeAbility": "Ability",
+    "ITEM.TypeArmor": "Armor",
+    "ITEM.TypeBackground": "Background",
+    "ITEM.TypeBundle": "Bundle",
+    "ITEM.TypeContainer": "Container",
+    "ITEM.TypeClass": "Class",
+    "ITEM.TypeEncounter": "Encounter",
+    "ITEM.TypePotion": "Potion",
+    "ITEM.TypeProficiency": "Proficiency",
+    "ITEM.TypeRace": "Race",
+    "ITEM.TypeSpell": "Spell",
+    "ITEM.TypeSkill": "Skill",
+    "ITEM.TypeWeapon": "Weapon",
+
     "PERMISSION.HintFolder" : "Configure access for all Documents and sub-folders within this Folder."
 }

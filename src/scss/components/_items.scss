@@ -128,7 +128,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
       flex: 2;
       margin: 0;
       overflow: hidden;
-      font-size: 13px;
+      font-size: 1.01em;
       text-align: left;
       align-items: center;  
     }  
@@ -217,7 +217,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     flex: 2;
     margin: 0;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 1.01em;
     text-align: left;
     align-items: center;
   }    
@@ -236,7 +236,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   flex-basis: 25px;
   flex-grow: 0;
   text-align: center;
-  font-size: 10px;
+  font-size: 0.99em;
   &.quantity {
     display: flex;
     input {
@@ -253,7 +253,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 }
 
 .item-spell {
-  font-size: 13px;
+  font-size: 1.01em;
 
   // .spell-details-label {
 
@@ -276,7 +276,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   }
 
   .spell-component {
-    font-size: 10px;
+    font-size: 0.99em;
     margin: auto;
     width: 15px;height: 15px;
     text-align: center;

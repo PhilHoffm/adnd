@@ -12,16 +12,16 @@ $action-background-color: rgb(233, 229, 208);
 // }
 
 .action-buttons-menu {
-    bottom: 150px;
-    display: flex;
-    flex-direction: row;
-    flex-flow: wrap-reverse;
-    max-width: 55%;
-    font-weight: 600;
-    margin-left: 0px;
-    padding: 0px 0.5rem;
-    position: absolute;
-  
+  bottom: 150px;
+  display: flex;
+  flex-direction: row;
+  flex-flow: wrap-reverse;
+  max-width: 55%;
+  font-weight: 600;
+  margin-left: 0px;
+  padding: 0px 0.5rem;
+  position: absolute;
+
   .mini-actions-buttons {
     display: flex;
     flex-wrap:wrap;
@@ -44,6 +44,9 @@ $action-background-color: rgb(233, 229, 208);
     height:100%;
     width:100%;
     word-wrap: break-word;
+    // white-space: nowrap ;
+    // overflow: hidden ;
+    // text-overflow: ellipsis ;
   }
 
   li.mini-action {
@@ -72,7 +75,7 @@ $action-background-color: rgb(233, 229, 208);
     .action-name {
       border: 1px groove;
       text-align: center;
-      font-size: 0.9em;
+      font-size: 0.8em;
       // font-weight: bold;
       &:hover,
       &:focus {
@@ -117,7 +120,7 @@ $action-background-color: rgb(233, 229, 208);
   .actionEntry {
     border-width: 0.5px;
     border-style: groove hidden hidden hidden;
-    font-size: 13px; 
+    font-size: 1.01em; 
     justify-content: center;
     text-align: center;
     align-items: center;
@@ -189,7 +192,7 @@ $action-background-color: rgb(233, 229, 208);
         flex: 2;
         margin: 0;
         overflow: hidden;
-        font-size: 13px;
+        font-size: 1.01em;
         text-align: left;
         align-items: center;  
       }  

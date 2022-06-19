@@ -1,5 +1,5 @@
 .memorization-slot {
-  font-size: 12px;
+  font-size: 1em;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -123,7 +123,7 @@
         flex: 2;
         margin: 0;
         overflow: hidden;
-        font-size: 13px;
+        font-size: 1.01em;
         text-align: left;
         align-items: center;  
         font-weight: 600;
@@ -136,7 +136,7 @@
     flex-basis: 24px;
     flex-grow: 0;
     text-align: center;
-    font-size: 15px;
+    font-size: 1.02em;
   }
 
   .actor-lootable-portrait {

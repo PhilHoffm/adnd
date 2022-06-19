@@ -109,10 +109,10 @@
             border-bottom: 1px solid;
         }
         label.ability-score {
-            font-size: 16px;
+            font-size: 1.01em;
         }
         label {
-            font-size: 11px;
+            font-size: 0.99em;
             font-weight: 600;
         }
         select {
@@ -210,7 +210,7 @@
 
             .hp-value, .ac-value, .movement-value, .thaco-value {
                 align-self: center;
-                font-size: 20px;
+                font-size: 1.05em;
                 font-weight: 600;
             }
             .variant, .hp-value, .ac-value, .movement-value, .thaco-value {
@@ -233,7 +233,7 @@
             .combat-label {
                 padding: 4px;
                 border-right: 1px solid black;
-                font-size: 10px;
+                font-size: 0.98em;
                 font-weight: 600;
             }
         }
@@ -245,7 +245,7 @@
 
         .combat-bar {
             margin-left: auto;
-            font-size: 12px;
+            font-size: 0.99em;
 
             .combat-value {
                 text-align: center;
@@ -277,7 +277,7 @@
                 .roll-initiative {
                     flex-basis: 30px;
                     flex-grow: 0;
-                    font-size: 20px;
+                    font-size: 1.09em;
                     &:hover,
                     &:focus {
                       text-shadow: 0 0 8px red;
@@ -353,7 +353,7 @@
               }            
             .class-controls {
                 flex: 0 0 50px;
-                font-size: 10px;
+                font-size: 0.99em;
             }
         }
     }
