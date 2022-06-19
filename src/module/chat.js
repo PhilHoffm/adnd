@@ -66,41 +66,63 @@ export const setVisibilityChatActionButtons = function (message, html, data) {
  * @param {*} html 
  */
 export function updateForNPCIdentification(message, html) {
-    // ChatMessage X.data.speaker.token
-    const _hideSafeNames = () => {
-        const safeNames = html.find(".safe-name");
-        safeNames.each((i, safe) => {
-            safe.style.display = "none";
-        });
-    };
-    const _hideRealNames = () => {
-        const realNames = html.find(".real-name");
-        realNames.each((i, real) => {
-            real.style.display = "none";
-        });
-    };
-
     const sceneId = message.data.speaker.scene;
     const tokenId = message.data.speaker.token;
-    // debug.log("chat.js setVisibilityChatActionButtons", { sceneId, tokenId })
-    if (sceneId && tokenId) {
-        const scene = game.scenes.get(sceneId)
-        const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
-        if (token) {
-            if (['npc', 'lootable'].includes(token.actor.type)) {
-                if (!game.user.isGM && !token.actor.isIdentified) {
-                    // show safe names only
-                    return _hideRealNames();
-                } else {
-                    // show real names only
-                    return _hideSafeNames();
-                }
-            }
+    const scene = sceneId ? game.scenes.get(sceneId) : null;
+    const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
+
+    const secureNames = html.find(".secure-name");
+    // debug.log("chat.js _showSecureName", { secureNames })
+    secureNames.each((i, secureName) => {
+        const msgTokenId = secureName.dataset.id;
+        // debug.log("chat.js _showSecureName", { msgTokenId })
+        if (!msgTokenId && !game.user.isGM && !msgSourceToken.actor.isIdentified && msgSourceToken.data.disposition !== 1) {
+            secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+        } else if (msgTokenId) {
+            const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
+            secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
+        } else {
+            // do nothing, leave it as whatever had been set
         }
-    }
-    // otherwise we hide safenames and assume all is good.
-    return _hideSafeNames();
+    });
+
+    // // ChatMessage X.data.speaker.token
+    // const _hideSafeNames = () => {
+    //     const safeNames = html.find(".safe-name");
+    //     safeNames.each((i, safe) => {
+    //         safe.style.display = "none";
+    //     });
+    // };
+    // const _hideRealNames = () => {
+    //     const realNames = html.find(".real-name");
+    //     realNames.each((i, real) => {
+    //         real.style.display = "none";
+    //     });
+    // };
+
+
+    // // debug.log("chat.js setVisibilityChatActionButtons", { sceneId, tokenId })
+    // if (sceneId && tokenId) {
+    //     const scene = game.scenes.get(sceneId)
+    //     const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
+    //     // debug.log("chat.js setVisibilityChatActionButtons", { scene, token })
+    //     if (token) {
+    //         if (['npc', 'lootable'].includes(token.actor.type)) {
+    //             if (!game.user.isGM && !token.actor.isIdentified && token.data.disposition !== 1) {
+    //                 // show safe names only
+    //                 return _hideRealNames();
+    //             } else {
+    //                 // show real names only
+    //                 return _hideSafeNames();
+    //             }
+    //         }
+    //     }
+    // }
+    // // otherwise we hide safenames and assume all is good.
+    // return _hideSafeNames();
 }
+
+
 // we dont use this but I was testing it out to see how it worked out
 //
 // /**

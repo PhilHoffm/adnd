@@ -687,6 +687,17 @@ export class OSRICActorSheet extends ActorSheet {
         item.sheet.render(true);
       });
 
+      // item-view, used for pack items in memorization-slots
+      html.find('.item-view').click(async (ev) => {
+        const li = $(ev.currentTarget).parents(".item");
+        const item = await utilitiesManager.getItem(li.data("id"));
+        if (!item) {
+          ui.notifications.error(`Item cannot be found in world inventory.`)
+          return;
+        }
+        item.sheet.render(true);
+      });
+
       html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
       // Rollable abilities.
@@ -913,7 +924,7 @@ export class OSRICActorSheet extends ActorSheet {
     let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
-    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: !campaignItem };
+    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: item.isOwned };
 
     await this.actor.update({ "data.spellInfo.memorization": memSlots })
   }

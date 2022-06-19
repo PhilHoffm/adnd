@@ -8,7 +8,15 @@
             <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
         </div>
         <div class="spellCard-name">
-            {{item.name}}
+            {{#if item.pack}}
+                @Compendium[{{item.pack}}.{{item.id}}]
+            {{else}}
+                {{#if item.isOwned}}
+                    {{item.name}}
+                {{else}}
+                    @Item[{{item.id}}]
+                {{/if}}
+            {{/if}}
         </div>
         <div class="spellCard-description">
             {{{ item.data.data.description }}}

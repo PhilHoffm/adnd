@@ -501,7 +501,7 @@ async function osricAttackRoll(dd, targetToken) {
         if (targetToken) {
             dd.options.label +=
                 ` against ` +
-                `<div class=real-name>${sNameTarget}</div><div class=safe-name>${game.i18n.localize("OSRIC.unknownActor")}</div>`;
+                `<div data-id="${targetToken.id}" class="secure-name">${targetToken.name}</div>`;
             if (bSuccess) {
 
                 //TODO add in checks for displacement here.

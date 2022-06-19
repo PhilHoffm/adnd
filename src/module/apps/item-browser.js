@@ -15,7 +15,8 @@ export function addBrowserButton(app, html) {
         browserButton.click(function (env) {
             debug.log("item-browser.js browserButton", { env })
             if (!game.osric.ui.itembrowser) {
-                game.osric.ui.itembrowser = new OSRICItemBrowser()
+                ui.notifications.warn(`Item browser is loading data...please wait.`);
+                // game.osric.ui.itembrowser = new OSRICItemBrowser()
             }
             game.osric.ui.itembrowser.render(true);
         });

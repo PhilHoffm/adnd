@@ -48,8 +48,6 @@ export default async function () {
         }
     }
 
-    game.osric.ui = {};
-
     buildPackItemList();
 
     // refreshWorldSpellsList();

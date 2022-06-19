@@ -404,7 +404,7 @@ export class PartySidebar extends SidebarTab {
             type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
         };
         //use user current setting? game.settings.get("core", "rollMode") 
-        ChatMessage.applyRollMode(chatData, 'selfroll')
+        // ChatMessage.applyRollMode(chatData, 'selfroll')
         ChatMessage.create(chatData);
     }
     /**
