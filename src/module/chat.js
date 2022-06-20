@@ -157,7 +157,7 @@ export function updateForNPCIdentification(message, html) {
 
 export function chatListeners(html) {
     // html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    html.on('click', ".chatCard-description", _onToggleCardDescription);
+    html.on('click', ".chatCard-expand-view", _onToggleCardDescription);
     // html.find('.spellCard-description').click(event => _onToggleSpellDescription(event, html));
     html.on('click', '.card-buttons button', chatAction);
 }
@@ -165,14 +165,12 @@ export function chatListeners(html) {
 
 // toggle between long/short spell description
 function _onToggleCardDescription(event) {
-    const shortdesc = event.currentTarget.getElementsByClassName('chatCard-description-short');
-    $.each(shortdesc, function (index, value) {
-        $(value).toggle();
-    });
-    const longDesc = event.currentTarget.getElementsByClassName('chatCard-description-full');
-    $.each(longDesc, function (index, value) {
-        $(value).toggle();
-    });
+    const element = event.currentTarget;
+    const desc = $(element).parents(".chatCard-description");
+    const shortDesc = desc.find(".chatCard-description-short");
+    const fullDesc = desc.find(".chatCard-description-full");
+    shortDesc.toggle();
+    fullDesc.toggle();
 }
 
 
