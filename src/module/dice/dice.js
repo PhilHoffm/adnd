@@ -141,7 +141,12 @@ async function processSave(dd) {
             // ------- end effect save modifers 
 
             let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.getRollData(), `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.formula, nTarget, true));
+                resolve(
+                    // we skip situational rolls on multi-target rolls.
+                    osricRoll(targetActor, targetActor.getRollData(),
+                        `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
+                        dd.formula, nTarget, true, true)
+                );
             });
 
             promise.then(
@@ -723,13 +728,13 @@ export function rollSave(event) {
  * @param {Number} nTarget   Target of roll
  * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
  */
-export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true) {
+export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true, skipSituational = false) {
 
 
     // console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     // as for situational modifier
-    const situational = await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
+    const situational = skipSituational ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
     const mod = situational.mod;
     // if "undefined" they clicked close
     if (isNaN(mod)) return null;
