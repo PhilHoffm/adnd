@@ -73,18 +73,24 @@ export function updateForNPCIdentification(message, html) {
 
     const secureNames = html.find(".secure-name");
     // debug.log("chat.js _showSecureName", { secureNames })
-    secureNames.each((i, secureName) => {
-        const msgTokenId = secureName.dataset.id;
-        // debug.log("chat.js _showSecureName", { msgTokenId })
-        if (!msgTokenId && !game.user.isGM && !msgSourceToken.actor.isIdentified && msgSourceToken.data.disposition !== 1) {
-            secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
-        } else if (msgTokenId) {
-            const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
-            secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
-        } else {
-            // do nothing, leave it as whatever had been set
-        }
-    });
+    if (secureNames)
+        secureNames.each((i, secureName) => {
+            const msgTokenId = secureName.dataset.id;
+            // debug.log("chat.js _showSecureName", { msgTokenId })
+            if (!msgTokenId && !game.user.isGM && !msgSourceToken.actor.isIdentified && msgSourceToken.data.disposition !== 1) {
+                secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+            } else if (msgTokenId) {
+                const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
+                if (token) {
+                    secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
+                } else if (!game.user.isGM && !msgSourceToken.actor.isIdentified && msgSourceToken.data.disposition !== 1) {
+                    secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+                }
+
+            } else {
+                // do nothing, leave it as whatever had been set
+            }
+        });
 
     // // ChatMessage X.data.speaker.token
     // const _hideSafeNames = () => {

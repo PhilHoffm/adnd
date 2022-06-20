@@ -321,14 +321,14 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 
         //TODO this needs to be made more understandable !!
         sFlavor =
-            `<div data-id="${targetToken.id}" class="secure-name">${sNameTarget}</div>` +
+            `<div data-id="${targetToken?.id}" class="secure-name">${sNameTarget}</div>` +
             (bDamage ? " took " : " recieved ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") +
             (bDamage ? "" : ` from <div data-id="${sourceActor.id}" class="secure-name">${sourceName}</div>`) +
             ".";
 
     } else {
         sFlavor =
-            `<div data-id="${targetToken.id}" class="secure-name">${sourceName}</div>` +
+            `<div data-id="${targetToken?.id}" class="secure-name">${sourceName}</div>` +
             (bDamage ? " does " : " does ") + damageTotalDone + (bDamage ? " " + damageTypeString + " damage" : " healing") + (damageFlavor ? ` ${damageFlavor}` : "") + "."
     }
 

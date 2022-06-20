@@ -26,7 +26,11 @@
 
     {{!-- movement speeds --}}
      <div class="bar">
-        <div class="combat-value">{{actor.data.data.attributes.movement.value}}</div>
+        {{#if (eq actor.type 'npc')}}
+            <div class="combat-value">{{actor.data.data.movement}}</div>
+        {{else}}
+            <div class="combat-value">{{actor.data.data.attributes.movement.value}}</div>
+        {{/if}}
         <div class="combat-label">{{ localize "OSRIC.move" }}</div>
     </div>
 
