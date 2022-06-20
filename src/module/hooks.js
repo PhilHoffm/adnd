@@ -8,7 +8,6 @@ import { OSRICItem } from "./item/item.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
-import * as chat from "./chat.js";
 import * as effectManager from "./effect/effects.js";
 import * as combatManager from "./combat/combat.js";
 import * as dialogManager from "./dialog.js";
@@ -131,8 +130,12 @@ export default function () {
     /**
      * hooks to add listeners for chat
      */
-    Hooks.on("renderChatLog", (app, html, data) => OSRICItem.chatListeners(html));
-    Hooks.on("renderChatPopout", (app, html, data) => OSRICItem.chatListeners(html));
+    Hooks.on("renderChatLog", (app, html, data) => {
+        chatManager.chatListeners(html);
+    });
+    Hooks.on("renderChatPopout", (app, html, data) => {
+        chatManager.chatListeners(html);
+    });
 
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on("renderChatMessage", (app, html, data) => {
@@ -305,7 +308,7 @@ export default function () {
     /**
      * Hook to capture the drop item on actor sheet
      * 
-
+    
      */
     // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
     // debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });

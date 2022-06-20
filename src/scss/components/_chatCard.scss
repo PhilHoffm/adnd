@@ -102,3 +102,50 @@
         }
     }
 }
+
+.chat-message {
+    .message-content {
+
+        .chatCard-description {
+            margin-bottom :2px;              
+          }
+          .chatCard-description-short {
+            height: 90px;
+            overflow: hidden ;
+            text-overflow: ellipsis ;  
+          }     
+          .chatCard-description-full {
+            white-space: wrap ;
+          }  
+
+        .spell-card {
+            .grid-container {
+                display: inline-grid;
+                grid-template-columns: auto auto auto;
+                border: 1px groove;
+                // background-color: #2196F3;
+                background-color: rgba(255, 255, 255, 0.8);
+                padding: 1px;
+                width: 100%;
+              }     
+
+              .grid-item {
+                // background-color: rgba(255, 255, 255, 0.8);
+                // border: 0.5px solid rgba(0, 0, 0, 0.8);
+                padding: 1px;
+                width: 100px;
+                text-align: center;
+                white-space: nowrap ;
+                overflow: hidden ;
+                text-overflow: ellipsis ;                
+              }                
+   
+              .spell-title {
+                font-weight: bold;
+                font-size: 1.3em;
+                color:red;
+                text-align: center;
+              }
+        }
+    }
+}

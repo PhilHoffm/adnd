@@ -4,22 +4,49 @@
     {{log "chatCard-spell.hbs item-->" item}} --}}
 
     <div class="action-card spell-card item">
-        <div class="spell-image">
-            <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
-        </div>
-        <div class="spellCard-name">
-            {{#if item.pack}}
-                @Compendium[{{item.pack}}.{{item.id}}]
-            {{else}}
-                {{#if item.isOwned}}
-                    {{item.name}}
+        <div class="spell-title">{{item.name}}</div>
+        <div class="grid-container">
+            <div class="grid-item" title="{{item.data.data.range}}">{{item.data.data.range}}</div>
+            
+            <div class="grid-item"></div>
+
+            <div class="grid-item">
+                {{#if item.data.data.components.verbal}}V{{/if}}
+                {{#if item.data.data.components.somatic}}S{{/if}}
+                {{#if item.data.data.components.material}}M{{/if}}
+            </div>  
+
+            <div class="grid-item" title="{{item.data.data.durationText}}">{{item.data.data.durationText}}</div>
+
+            <div class="grid-item">
+                <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+            </div>
+
+            <div class="grid-item" title="{{item.data.data.castingTime}}">{{item.data.data.castingTime}}</div>  
+
+            <div class="grid-item" title="{{item.data.data.areaOfEffect}}">{{item.data.data.areaOfEffect}}</div>
+
+            <div class="grid-item">
+                {{#if item.pack}}
+                    @Compendium[{{item.pack}}.{{item.id}}]
                 {{else}}
-                    @Item[{{item.id}}]
+                    {{#if item.isOwned}}
+                    {{else}}
+                        @Item[{{item.id}}]
+                    {{/if}}
                 {{/if}}
-            {{/if}}
-        </div>
-        <div class="spellCard-description">
-            {{{ item.data.data.description }}}
+            </div>
+
+            <div class="grid-item" title="{{item.data.data.save}}">{{item.data.data.save}}</div>  
+
+        </div>        
+        <div class="chatCard-description">
+            <div style="display: block" class="chatCard-description-short">
+                {{{ item.data.data.description }}}
+            </div>
+            <div style="display: none" class="chatCard-description-full">
+                {{{ item.data.data.description }}}
+            </div>        
         </div>
         <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
             {{> "systems/osric/templates/parts/chat/chatCard-actions-block.hbs" }}
