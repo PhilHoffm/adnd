@@ -170,3 +170,21 @@ export class OSRICJournalDirectory extends JournalDirectory {
         return opts;
     }
 }
+
+export class OSRICRollTableDirectory extends RollTableDirectory {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        const opts = super.defaultOptions;
+        opts.resizable = true;
+        return opts;
+    }
+}
+
+export class OSRICItemDirectory extends ItemDirectory {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        const opts = super.defaultOptions;
+        opts.resizable = true;
+        return opts;
+    }
+}
