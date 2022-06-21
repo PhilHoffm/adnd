@@ -300,7 +300,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
 }
 
 export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', title = 'Make Attack', options = {}) {
-    debug.log("dialog.js getAttack", { title })
+    // debug.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const attackDice = await game.user.getFlag("osric", 'getAttack') || [];
@@ -324,7 +324,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag("osric", 'getAttack', attackDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
-        debug.log("dialog.js getAttack", { result })
+        // debug.log("dialog.js getAttack", { result })
         return result;
     }
 

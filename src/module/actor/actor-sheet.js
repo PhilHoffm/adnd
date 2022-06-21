@@ -1261,7 +1261,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
-    debug.log("actor-sheet.js _itemChatRoll", event);
+    // debug.log("actor-sheet.js _itemChatRoll", event);
 
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
@@ -1306,7 +1306,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    console.log("actor-sheet.js _itemChatRoll", { item });
+    // console.log("actor-sheet.js _itemChatRoll", { item });
     if (item.type === 'weapon') {
       // dialog for weapon use
       const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');

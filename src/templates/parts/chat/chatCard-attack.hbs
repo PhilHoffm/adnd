@@ -67,7 +67,7 @@
             </div>
         </div>
     </div>
-    {{#if weapon}}
+    {{#if (eq weapon.type 'weapon')}}
         {{> "systems/osric/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
     {{/if}}
 </div>
