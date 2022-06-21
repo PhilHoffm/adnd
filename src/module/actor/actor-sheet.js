@@ -1309,7 +1309,7 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _itemChatRoll", { item });
     if (item.type === 'weapon') {
       // dialog for weapon use
-      const attackDetails = await dialogManager.getAttack();
+      const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
       if (attackDetails) {
         const dd = OSRICDicer.create(
           {
