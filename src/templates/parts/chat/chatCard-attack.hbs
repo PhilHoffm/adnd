@@ -1,72 +1,58 @@
 
 {{ log "chat/chatCard-attack.hbs this" this }}
-{{ log "chat/chatCard-attack.hbs roll" roll }}
-{{ log "chat/chatCard-attack.hbs weapon" weapon }}
-{{ log "chat/chatCard-attack.hbs fumble" fumble }}
-{{ log "chat/chatCard-attack.hbs critical" critical }}
-{{log "chat/chatCard-attack.hbs message-->" message}}
+
 
 <div class="sheet-card">
-    <div class="attack-card dice-roll">
-        <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
-            {{!-- {{#if weapon}}
-            <div class="spell-image">
-                <img class="actionImage" src="{{weapon.img}}" title="{{weapon.name}}" width="60" height="60" />
+    <div class="attack-card attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
+        {{!-- {{#if weapon}}
+        <div class="spell-image">
+            <img class="actionImage" src="{{weapon.img}}" title="{{weapon.name}}" width="60" height="60" />
+        </div>
+        {{/if}} --}}
+        <div style="text-align: center;">
+            {{#if flavor}}
+            <div  style="text-align: center;" class="dice-flavor attack-flavor">
+                {{{flavor}}}
             </div>
-            {{/if}} --}}
-            <div style="text-align: center;">
-                {{#if flavor}}
-                <div  style="text-align: center;" class="dice-flavor attack-flavor">
-                    {{{flavor}}}
-                </div>
-                {{/if}}
-                <div class="attack-text">
-                    {{#if config.settings.autohitfail}}
-                        {{#if succeded}}
-                            {{#if critical}}
-                                <b>{{ localize "OSRIC.critical" }}</b> {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
-                            {{else}}
-                                {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
-                            {{/if}}
+            {{/if}}
+            <div class="attack-text">
+                {{#if config.settings.autohitfail}}
+                    {{#if succeded}}
+                        {{#if critical}}
+                            <b>{{ localize "OSRIC.critical" }}</b> {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
                         {{else}}
-                            {{#if fumble}}
-                                <b>{{localize "OSRIC.fumbled"}}</b>
-                            {{else}}
-                                {{localize "OSRIC.missed"}}
-                            {{/if}}
+                            {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
                         {{/if}}
                     {{else}}
-                        {{#if succeded}}
-                            {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
+                        {{#if fumble}}
+                            <b>{{localize "OSRIC.fumbled"}}</b>
                         {{else}}
                             {{localize "OSRIC.missed"}}
                         {{/if}}
                     {{/if}}
-                </div>
-                {{#if isGM}}
-                <div class="attack-hit-details">
-                    {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} 
+                {{else}}
                     {{#if succeded}}
-                        {{localize "OSRIC.hit"}}
+                        {{localize "OSRIC.hit"}} {{localize "OSRIC.armorclassabbr"}} {{hitnumber}}
                     {{else}}
                         {{localize "OSRIC.missed"}}
-                    {{/if}} by {{difference}}
-                </div>
+                    {{/if}}
                 {{/if}}
             </div>
-        </div>
-        <div class="dice-result">
-            <div class="attack-formula rolledText dice-formula">
-                <input type="text" name="formula" value="{{roll.formula}}" title="{{ roll.rawformula }}" disabled/>        
+            {{#if isGM}}
+            <div class="attack-hit-details">
+                {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} 
+                {{#if succeded}}
+                    {{localize "OSRIC.hit"}}
+                {{else}}
+                    {{localize "OSRIC.missed"}}
+                {{/if}} by {{difference}}
             </div>
-            <div class="attack-result rolledText dice-tooltip">
-                <input type="text" name="result" value="{{roll.result}}" disabled/>        
-            </div>
-            <div class="attack-total rolledText rolledTotal dice-total">
-                <input class="rolledTotal" type="text" name="total" value="{{roll.total}}" disabled/>        
-            </div>
+            {{/if}}
         </div>
     </div>
+    
+    {{> "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
+
     {{#if (eq weapon.type 'weapon')}}
         {{> "systems/osric/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
     {{/if}}

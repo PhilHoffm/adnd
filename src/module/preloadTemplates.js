@@ -63,6 +63,7 @@ export const preloadHandlebarsTemplates = async function () {
         "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs",
         "systems/osric/templates/parts/chat/chat-message.hbs",
         "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
+        "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs",
         // dialogs
         "systems/osric/templates/dialogs/dialog-quantity.hbs",
         "systems/osric/templates/dialogs/dialog-get-attack.hbs",

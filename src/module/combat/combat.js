@@ -289,6 +289,10 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     const rawFormulasString = rolled.rawformulas.join(" + ");
     const resultsString = rolled.results.join(" + ");
     const totalsString = rolled.totals.join(" + ");
+    const diceHTMLToolTips = await Promise.all(rolled.rolls.map(async (roll) => {
+        return await roll.getTooltip()
+    }));
+    // debug.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })
 
     let sFlavor = undefined;
     let nHPAdjustment = Math.max(damageTotalDone, 0);
@@ -337,6 +341,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         formula: formulasString,
         rawformula: rawFormulasString,
         result: resultsString,
+        diceToolTip: diceHTMLToolTips.join(''),
         total: rolled.totalValues,
     }
     let cardData = {
@@ -475,6 +480,7 @@ export async function getRolledDamage(dd) {
         formulas: [],
         results: [],
         totals: [],
+        rolls: [],
         totalValues: 0,
     };
 
@@ -489,6 +495,7 @@ export async function getRolledDamage(dd) {
         rolled.results.push(roll.result);
         rolled.totals.push(roll.total);
         rolled.totalValues += parseInt(roll.total);
+        rolled.rolls.push(roll);
 
         let rolledTotal = roll.total;
         if (dd.dmgAdj === 'half') {
@@ -507,10 +514,13 @@ export async function getRolledDamage(dd) {
             rolledTotal *= multiplier;
         }
 
+        debug.log("combat.js getRolledDamage1", { roll })
+        debug.log("combat.js getRolledDamage2", await roll.getTooltip())
         dmgDone.push({
             dmg: rolledTotal,
             type: damageType,
-            roll: roll, sendHealthAdjustChatCard
+            // roll: roll, sendHealthAdjustChatCard
+            roll: roll
         });
     } // end for damageFormulas
 

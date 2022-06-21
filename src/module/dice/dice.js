@@ -602,6 +602,8 @@ async function osricAttackRoll(dd, targetToken) {
             //sLabel += ", hit AC:" + nACHit;
         }
 
+        roll.diceToolTip = await roll.getTooltip();
+
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
         let cardData = {
@@ -793,6 +795,8 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             bSuccess = roll.total <= nTarget;
         }
 
+        roll.diceToolTip = await roll.getTooltip();
+
         // Create a Chat Message
         const sourceSpeaker = ChatMessage.getSpeaker({ actor: source });
         let cardData = {
@@ -839,7 +843,8 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @returns 
  */
 export async function rollSkillCheck(dd) {
-    // debug.log("dice.js rollSkillCheck ", [dd]);
+    debug.log("dice.js rollSkillCheck ", { dd });
+    const abilityCheck = dd.item.data.data.features.ability !== 'none';
 
     dd.options.rollAscending = (dd.item.data.data.features.type === 'ascending');
     const targetType = dd.options.rollAscending ? "above" : "below";
@@ -848,7 +853,7 @@ export async function rollSkillCheck(dd) {
     let nTarget, checkName, slugifyCheckName;
 
     // this is an ability check type.
-    if (dd.item.data.data.features.ability !== 'none') {
+    if (abilityCheck) {
         nTarget = dd.source.data.data.abilities[dd.item.data.data.features.ability].value;
         checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.data.data.features.ability}`);
     } else {
@@ -874,14 +879,22 @@ export async function rollSkillCheck(dd) {
     // not sure what use the formula will be in future but here it is.
 
     const modFormula = dd.item.data.data.features.modifiers.formula ? dd.item.data.data.features.modifiers.formula : 0;
-    const modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+    let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+    // if (!abilityCheck) modFormula = (-modFormula);
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (dd.options.rollAscending) {
         nTarget -= mod;
     } else {
         nTarget += mod;
     }
-    if (modRoll) dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
+
+    if (abilityCheck) {
+        dd.options.formula += (dd.options.formula ? '+' : '') + `${(-modRoll)}`;
+    } else {
+        dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
+    }
+
+
 
     // debug.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
     dd.options.targetNumber = nTarget;
