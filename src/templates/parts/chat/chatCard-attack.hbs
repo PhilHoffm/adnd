@@ -1,10 +1,10 @@
 
-{{!-- {{ log "chat/chatCard-attack.hbs" roll }}
-{{ log "chat/chatCard-attack.hbs" weapon }}
-{{ log "chat/chatCard-attack.hbs" fumble }}
-{{ log "chat/chatCard-attack.hbs" critical }}
-{{ log "chat/chatCard-attack.hbs" config.settings.autohitfail }} 
-{{log "chat/chatCard-attack.hbs message-->" message}} --}}
+{{ log "chat/chatCard-attack.hbs this" this }}
+{{ log "chat/chatCard-attack.hbs roll" roll }}
+{{ log "chat/chatCard-attack.hbs weapon" weapon }}
+{{ log "chat/chatCard-attack.hbs fumble" fumble }}
+{{ log "chat/chatCard-attack.hbs critical" critical }}
+{{log "chat/chatCard-attack.hbs message-->" message}}
 
 <div class="sheet-card">
     <div class="attack-card dice-roll">
@@ -67,4 +67,7 @@
             </div>
         </div>
     </div>
+    {{#if weapon}}
+        {{> "systems/osric/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
+    {{/if}}
 </div>

@@ -1,0 +1,36 @@
+{{log "dialog-get-attack.hbs" this}}
+<form>
+
+  <div class="flexrow">
+    <div>{{localize "OSRIC.askattackmod"}}</div>
+    <div>
+      <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" data-dtype="Number" />
+    </div>
+  </div>
+
+  <div class="flexrow">
+    <div>{{localize "OSRIC.combatSelections.acLocation"}}</div>
+    <div>
+      <select name="acLocation">
+          {{selectOptions CONFIG.OSRIC.attackLocations selected=ac-location localize=true}}
+      </select>      
+    </div>
+  </div>
+
+  
+
+  <div class="flexrow">
+    <h3>Dice Visibility</h3>
+    <div>
+      <select class="roll-type-select" name="rollMode">
+        <optgroup label="{{localize 'CHAT.RollDefault'}}">
+          {{#select rollMode}}
+            {{#each CONFIG.Dice.rollModes as |name rt|}}
+              <option value="{{rt}}">{{localize name}}</option>
+            {{/each}}
+          {{/select}}
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</form>

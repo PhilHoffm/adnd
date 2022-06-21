@@ -363,8 +363,20 @@ export async function rollAttack(dd) {
             //TODO add processCheck entry here
         }
     } else {
-        return osricAttackRoll(dd, null);
+        osricAttackRoll(dd, null);
     }
+
+    // if this was a weapon item we popup the damage chatCard after attack
+    // if (dd.item) {
+    //     if (dd.item.type === 'weapon') {
+    //         dd.item._chatRoll({
+    //             item: dd.item,
+    //             sourceActor: dd.source,
+    //             sourceToken: dd.source.token,
+    //         });
+    //     }
+    // }
+
 }
 
 /**
@@ -466,7 +478,9 @@ async function osricAttackRoll(dd, targetToken) {
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
-    dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
+    debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational)
+    if (!dd.options.situational)
+        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
     if (isNaN(dd.situational.mod)) return null;
 
     const _roll = async () => {

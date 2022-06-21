@@ -1,0 +1,92 @@
+<div class="sheet-card" style="background: rgb(240, 239, 209);">
+
+    {{!-- {{log "chatCard-weapon.hbs THIS-->" this}}
+    {{log "chatCard-weapon.hbs ITEM-->" item}}
+    {{log "chatCard-weapon.hbs SOURCE-->" sourceToken}}
+    {{log "chatCard-weapon.hbs actor-->" sourceActor}} --}}
+    <div class="weapon-card item">
+
+        <div class="flexrow">
+            <div class="a25-image" style="">
+                <img src="{{item.img}}" title="{{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}" width="24" height="24" />
+            </div>            
+            <div class="action-title">
+                <div class="weapon-name">
+                    {{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}
+                </div>
+            </div>
+        </div>
+
+        {{!-- <div class="weaponCard-name">
+            {{#if item.img}}
+            <div class="a25-image">
+                <img class="actionImage" src="{{item.img}}" title="{{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}" width="60" height="60" />
+            </div>
+            {{/if}}
+            <div class="weapon-name">
+                {{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "OSRIC.unknown") (concat " " item.type)}}{{/if}}
+            </div>
+            <div class="weapon-description">
+                {{#if item.isIdentifiedRaw}}
+                {{{ item.data.data.description }}}
+                {{/if}}
+            </div>
+        </div> --}}
+
+        {{!-- <div class="weapon-description">
+            {{#if item.isIdentifiedRaw}}
+            {{{ item.data.data.description }}}
+            {{/if}}
+        </div> --}}
+
+        {{#if item.data.data.description}}
+        <div class="chatCard-description">
+            <div style="display: block" class="chatCard-description-short">
+                {{#if item.isIdentifiedRaw}}
+                {{{ item.data.data.description }}}
+                {{/if}}
+            </div>
+            <div style="display: none" class="chatCard-description-full">
+                {{#if item.isIdentifiedRaw}}
+                {{{ item.data.data.description }}}
+                {{/if}}
+            </div>
+            <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
+        </div>
+        {{/if}}
+
+        <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
+            data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
+
+            <button data-action="attack-roll">
+                <div class="flexrow" >
+                    {{#if (eq item.data.data.attack.type 'ranged') }}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.ranged}}" /></div>
+                    {{else if (eq item.data.data.attack.type "thrown")}}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.thrown}}" /></div>
+                    {{else}}
+                        <div class="action-icon"><img src="{{localize config.icons.general.combat.melee}}" /></div>
+                    {{/if}}
+                    <div class="center-text">{{localize "OSRIC.chat.attack"}}</div>
+                </div>
+            </button>
+
+
+            <button data-action="healthchange-roll">
+                <div class="flexrow">
+                    <div class="action-icon"><img src="{{localize config.icons.general.combat.damage}}" /></div>
+                    <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
+                item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})</div>
+                </div>
+
+                {{!-- {{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
+                item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}}) --}}
+            </button>
+            
+            {{> "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs"}}
+
+        </div>
+
+        
+    </div>
+</div>

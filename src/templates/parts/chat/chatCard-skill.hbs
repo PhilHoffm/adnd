@@ -4,14 +4,24 @@
     {{log "chatCard-skill.hbs item-->" item}} --}}
 
     <div class="skill-card item">
-        <div class="item-image">
-            <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="60" height="60" />
+
+        <div class="flexrow">
+            <div class="a25-image" style="">
+                <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+            </div>            
+            <div class="action-title">
+                {{item.name}}
+            </div>
         </div>
-        <div class="skillCard-name">
-            {{item.name}}
-        </div>
-        <div class="skillCard-description">
-            {{{ item.data.data.description }}}
+
+        <div class="chatCard-description">
+            <div style="display: block" class="chatCard-description-short">
+                {{{ item.data.data.description }}}
+            </div>
+            <div style="display: none" class="chatCard-description-full">
+                {{{ item.data.data.description }}}
+            </div>
+            <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
         </div>
 
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"

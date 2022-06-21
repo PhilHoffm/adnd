@@ -5,6 +5,7 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/e
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
+import { OSRICDicer } from "../dice/dicer.js";
 import * as debug from "../debug.js"
 
 /**
@@ -1260,15 +1261,18 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
-    // debug.log("actor-sheet.js _itemChatRoll", event);
+    debug.log("actor-sheet.js _itemChatRoll", event);
+
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
     let slotIndex, slotType, slotLevel = undefined;
+
     if (event.currentTarget.closest(".memorization-slot")) {
       slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index || undefined;
       slotType = event.currentTarget.closest(".memorization-slot").dataset.type || undefined;
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
     }
+
     let data = undefined;
     let item = this.actor.items.get(itemID);
 
@@ -1302,8 +1306,29 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    // console.log("actor-sheet.js", "_itemChatRoll", "item=================>", item);
-    item._chatRoll(data);
+    console.log("actor-sheet.js _itemChatRoll", { item });
+    if (item.type === 'weapon') {
+      // dialog for weapon use
+      const attackDetails = await dialogManager.getAttack();
+      if (attackDetails) {
+        const dd = OSRICDicer.create(
+          {
+            sourceActor: this.actor,
+            sourceToken: this.token,
+            sourceItem: item,
+          },
+          {
+            isCastSpell: false,
+            acLocation: attackDetails.acLocation,
+            situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
+          });
+        diceManager.rollAttack(dd);
+      }
+    } else {
+      // chatCard for actions/etc
+      item._chatRoll(data);
+    }
+
   }
 
   /**

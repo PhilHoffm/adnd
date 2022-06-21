@@ -298,3 +298,51 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
         }, options).render(true);
     });
 }
+
+export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', title = 'Make Attack', options = {}) {
+    debug.log("dialog.js getAttack", { title })
+    let defmod = 0;
+    // we set a flag on this user that stores this situational value and reuse it if it exists
+    const attackDice = await game.user.getFlag("osric", 'getAttack') || [];
+    if (attackDice[title.slugify({ strict: true })]) {
+        const mod = parseInt(attackDice[title.slugify({ strict: true })].value) || 0;
+        if (mod) defmod = mod;
+    }
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-attack.hbs", {
+        defmod,
+        CONFIG,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        let modifier = 0;
+        modifier = parseInt(form.modifier.value);
+        if (isNaN(modifier)) modifier = 0;
+        const acLocation = form.acLocation.value;
+
+        attackDice[title.slugify({ strict: true })] = { value: modifier };
+        game.user.setFlag("osric", 'getAttack', attackDice);
+        const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
+        debug.log("dialog.js getAttack", { result })
+        return result;
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: attackLable,
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: cancelLabel,
+                    callback: html => resolve(undefined)
+                }
+            },
+            close: () => resolve(undefined)
+        }, options).render(true);
+    });
+}

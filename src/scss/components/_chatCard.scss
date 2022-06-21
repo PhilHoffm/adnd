@@ -103,11 +103,19 @@
 .chat-message {
     .message-content {
 
+        .action-title {
+            font-weight: bold;
+            font-size: 1.3em;
+            color:red;
+            text-align: center;
+        }
+
         .chatCard-description {
             margin-bottom :2px;              
           }
           .chatCard-description-short {
-            height: 90px;
+            min-height: 5px;
+            max-height: 90px;
             overflow: hidden ;
             text-overflow: ellipsis ;  
           }     
