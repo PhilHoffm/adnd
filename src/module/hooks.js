@@ -325,8 +325,8 @@ export default function () {
 
             case 'Item':
                 // const item = game.items.get(object.id);
-                const item = utilitiesManager.getItem(object.id);
-                // debug.log("Hooks:dropCanvasData", { item });
+                const item = await utilitiesManager.getItem(object.id);
+                debug.log("Hooks:dropCanvasData", { item });
                 if (item) {
                     switch (item.type) {
                         case 'encounter':
