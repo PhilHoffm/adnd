@@ -461,7 +461,7 @@ export async function getRolledDamage(dd) {
         let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         try {
             roll = new Roll(localFormula, dd.source.getRollData(), { rollMode: dd.rollMode });
-            debug.log("getRolledDamage 1", { roll })
+            // debug.log("getRolledDamage 1", { roll })
             if (dd.dmgAdj === 'double') roll.alter(2, 0);
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
@@ -514,8 +514,6 @@ export async function getRolledDamage(dd) {
             rolledTotal *= multiplier;
         }
 
-        debug.log("combat.js getRolledDamage1", { roll })
-        debug.log("combat.js getRolledDamage2", await roll.getTooltip())
         dmgDone.push({
             dmg: rolledTotal,
             type: damageType,
