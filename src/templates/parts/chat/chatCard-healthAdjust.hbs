@@ -1,23 +1,22 @@
-<div class="chatCard-hpadjustment">
-
-    {{log "chatCard-healthAdjust.hbs this" this}}
-    <div class="hpadjustment {{#if isDamage}}hpdamage{{else}}hpheal{{/if}}">
-        {{#if flavor}}
+{{log "chatCard-healthAdjust.hbs this" this}}
+<fieldset class="border-top">
+    <legend>{{#if isDamage}}{{localize "OSRIC.chat.damage" }}{{else}}{{localize "OSRIC.chat.heal" }}{{/if}}</legend>    
+    <div class="chatCard-hpadjustment">
+        <div class="hpadjustment {{#if isDamage}}hpdamage{{else}}hpheal{{/if}}">
+            {{#if flavor}}
             <div class="dice-flavor" style="text-align: center;">
                 {{{flavor}}}
             </div>
-        {{/if}}
-    </div>
+            {{/if}}
+        </div>
 
-    {{> "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
+        {{> "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
 
-    {{#if targetToken}}
-        {{!-- {{#if game.user.isGM}} --}}
+        {{#if targetToken}}
             <div class="card-buttons undoButton" data-source-actor-id="{{sourceActorId}}" data-target-token-id="{{targetToken.id}}"
                 data-hp-adjustment="{{adjustment}}" data-is-damage={{isDamage}}>
-                
                 <button class="undo-healthadjust" data-action="undo-healthadjust">{{localize "OSRIC.chat.undo"}}</button>
             </div>
-        {{!-- {{/if}} --}}
-    {{/if}}
-</div>
+        {{/if}}
+    </div>
+</fieldset>

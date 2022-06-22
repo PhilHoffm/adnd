@@ -2,7 +2,7 @@ OSRIC Foundry Ruleset
 
 See Documentation @ https://gitlab.com/foundryprojects/systems/osric/-/wikis/home
 
-As of 1.0.93+ the OSRIC content (class/race/items) will no longer be included but can be used through a module found here.
+The OSRIC content (class/race/items/actors/etc...) is included through a module found here.
 
 https://github.com/CelestianGC/osric-compendium
 

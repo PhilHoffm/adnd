@@ -2,64 +2,67 @@
     {{!-- {{log "chatCard-spell.hbs THIS-->" this}}
     {{log "chatCard-spell.hbs actions-->" actions}}
     {{log "chatCard-spell.hbs item-->" item}} --}}
-
-    <div class="action-card spell-card item">
-        <div class="flexrow">
-            <div class="a25-image" style="">
-                <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-            </div>            
-            <div class="spell-title">
-                {{#if item.pack}}
-                    @Compendium[{{item.pack}}.{{item.id}}]
-                {{else}}
-                    {{#if item.isOwned}}
-                        {{item.name}}
+    <fieldset class="border-top">
+        <legend>{{localize "OSRIC.spell" }}</legend>
+        <div class="action-card spell-card item">
+            <div class="flexrow">
+                <div class="a25-image" style="">
+                    <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                </div>            
+                <div class="spell-title">
+                    {{#if item.pack}}
+                        @Compendium[{{item.pack}}.{{item.id}}]
                     {{else}}
-                        @Item[{{item.id}}]
+                        {{#if item.isOwned}}
+                            {{item.name}}
+                        {{else}}
+                            @Item[{{item.id}}]
+                        {{/if}}
                     {{/if}}
-                {{/if}}
+                </div>
             </div>
-        </div>
-        
-        <div class="grid-container">
-            <div class="grid-item" title="{{item.data.data.range}}">Rng {{item.data.data.range}}</div>
             
-            {{!-- <div class="grid-item">2</div> --}}
+            <div class="grid-container">
+                <div class="grid-item" title="{{item.data.data.range}}">Rng {{item.data.data.range}}</div>
+                
+                {{!-- <div class="grid-item">2</div> --}}
 
-            <div class="grid-item">
-                Comp 
-                {{#if item.data.data.components.verbal}}V{{/if}}
-                {{#if item.data.data.components.somatic}}S{{/if}}
-                {{#if item.data.data.components.material}}M{{/if}}
-            </div>  
+                <div class="grid-item">
+                    Comp 
+                    {{#if item.data.data.components.verbal}}V{{/if}}
+                    {{#if item.data.data.components.somatic}}S{{/if}}
+                    {{#if item.data.data.components.material}}M{{/if}}
+                </div>  
 
-            <div class="grid-item" title="{{item.data.data.durationText}}">Dur {{item.data.data.durationText}}</div>
+                <div class="grid-item" title="{{item.data.data.durationText}}">Dur {{item.data.data.durationText}}</div>
 
-            {{!-- <div class="grid-item">5
-                <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-            </div> --}}
+                {{!-- <div class="grid-item">5
+                    <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                </div> --}}
 
-            <div class="grid-item" title="{{item.data.data.castingTime}}">Cast {{item.data.data.castingTime}}</div>  
+                <div class="grid-item" title="{{item.data.data.castingTime}}">Cast {{item.data.data.castingTime}}</div>  
 
-            <div class="grid-item" title="{{item.data.data.areaOfEffect}}">AE {{item.data.data.areaOfEffect}}</div>
+                <div class="grid-item" title="{{item.data.data.areaOfEffect}}">AE {{item.data.data.areaOfEffect}}</div>
 
-            {{!-- <div class="grid-item">8</div> --}}
+                {{!-- <div class="grid-item">8</div> --}}
 
-            <div class="grid-item" title="{{item.data.data.save}}">Save {{item.data.data.save}}</div>  
+                <div class="grid-item" title="{{item.data.data.save}}">Save {{item.data.data.save}}</div>  
 
-        </div>        
-        <div class="chatCard-description">
-            <div style="display: block" class="chatCard-description-short">
-                {{{ item.data.data.description }}}
+            </div>        
+            <div class="chatCard-description">
+                <div style="display: block" class="chatCard-description-short">
+                    {{{ item.data.data.description }}}
+                </div>
+                <div style="display: none" class="chatCard-description-full">
+                    {{{ item.data.data.description }}}
+                </div>
+                <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
             </div>
-            <div style="display: none" class="chatCard-description-full">
-                {{{ item.data.data.description }}}
+            
+            <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
+                {{> "systems/osric/templates/parts/chat/chatCard-actions-block.hbs" }}
             </div>
-            <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
         </div>
-        
-        <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
-            {{> "systems/osric/templates/parts/chat/chatCard-actions-block.hbs" }}
-        </div>
-    </div>
+    </fieldset>
+
 </div>
