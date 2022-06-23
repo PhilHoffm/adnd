@@ -884,7 +884,7 @@ export async function rollSkillCheck(dd) {
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
     if (dd.options.rollAscending) {
         nTarget -= mod;
-    } else {getRolledDamage2 
+    } else {
         nTarget += mod;
     }
 
