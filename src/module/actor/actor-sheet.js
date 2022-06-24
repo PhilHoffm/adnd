@@ -1128,6 +1128,19 @@ export class OSRICActorSheet extends ActorSheet {
     li.slideUp(200, () => this.render(false));
   }
 
+  async setItemLocationState(item, newState){
+    const locationState = game.osric.library.const.location;
+
+    // If the item is a container, we need to set the state for everything under it too.
+    if (item.contains){
+      // "Contained" items can't be equipped, so if that's the target state, make them carried instead.
+      var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;  
+      Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
+    }
+    
+    await item.update({ 'data.location.state': newState });
+  }
+
 
   /**
    * 
@@ -1146,6 +1159,7 @@ export class OSRICActorSheet extends ActorSheet {
     const locationState = game.osric.library.const.location;
     let newState = locationState.NOCARRIED;
 
+    let containedItems = [];
     switch (carriedState) {
 
       case locationState.NOCARRIED:
@@ -1160,10 +1174,9 @@ export class OSRICActorSheet extends ActorSheet {
           newState = locationState.EQUIPPED;
         }
         break;
-
     }
 
-    await item.update({ 'data.location.state': newState });
+    await this.setItemLocationState(item, newState);
     Hooks.call("updateItemLocationState", this.actor, item);
   }
 
