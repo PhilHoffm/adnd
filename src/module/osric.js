@@ -1,7 +1,7 @@
 // Import Modules
 import { OSRIC } from './config.js';
 import { registerSystemSettings } from "./settings.js";
-import { preloadHandlebarsTemplates } from "./preloadTemplates.js";
+import { preloadTemplates } from "./preloadTemplates.js";
 
 // Overrides
 import { OSRICActor } from "./actor/actor.js";
@@ -171,7 +171,7 @@ Hooks.once('init', async function () {
 
   initHandlebars.default();
 
-  await preloadHandlebarsTemplates();
+  await preloadTemplates();
 });
 
 initHooks.default();

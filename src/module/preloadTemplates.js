@@ -1,4 +1,4 @@
-export const preloadHandlebarsTemplates = async function () {
+export const preloadTemplates = async function () {
     const templatePaths = [
         //Character Sheets
 
