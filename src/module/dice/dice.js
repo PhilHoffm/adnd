@@ -17,40 +17,33 @@ async function processAbilityCheck(dd) {
     const abilityType = dd.action.abilityCheck.type;
     const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
-    if (dd.targets > 0 && bAbilityCheck) {
-        dd.targets.forEach(token => {
+    if (dd.targets.size > 0 && bAbilityCheck) {
+        for (const token of dd.targets) {
             const targetActor = token.actor;
             const nTarget = targetActor.data.data.abilities[abilityType].value;
 
-            let promise = new Promise(function (resolve, reject) {
-                resolve(osricRoll(targetActor, targetActor.getRollData(),
-                    game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
-                    sFormula, nTarget, false));
-            });
+            const roll = await osricRoll(targetActor, targetActor.getRollData(),
+                game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
+                dd.formula, nTarget, false, true);
 
-            promise.then(
-                roll => {
-                    dd.data.roll = roll;
-                    if (roll.bSuccess) {
-                        //TODO add sound for success
-                        switch (dd.action.successAction) {
+            dd.data.roll = roll;
+            if (roll.bSuccess) {
+                //TODO add sound for success
+                switch (dd.action.successAction) {
 
-                            case "remove":
-                                game.user.targets.delete(token);
-                                game.user.updateTokenTargets([]);
-                                break;
-                        }
-
-                    } else {
-                        //TODO add sound for failure
-                        // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
-                    }
+                    case "remove":
+                        game.user.targets.delete(token);
+                        game.user.updateTokenTargets([]);
+                        break;
                 }
-            );
 
-            // Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+            } else {
+                //TODO add sound for failure
+                // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
+            }
 
-        });
+            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+        }
 
 
     } else {
@@ -65,7 +58,7 @@ async function processAbilityCheck(dd) {
  * 
  * @param {*} sdd 
  */
-export async function rollCastAbility(sdd) {
+export async function rollCastAbility(dd) {
     // console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
     dd.options.formula = "d20" + (dd.action.abilityCheck.formula ? `+ ${dd.source.abilityCheck.formula}` : '');
 
@@ -344,6 +337,7 @@ export async function rollAttack(dd) {
             dd.data.targetToken = target;
 
             let roll = await osricAttackRoll(dd, target);
+            dd.data.roll = roll;
 
             const autoDamage = game.settings.get("osric", "autoDamage");
             const autoCheck = game.settings.get("osric", "autoCheck");
@@ -361,7 +355,7 @@ export async function rollAttack(dd) {
             }
             //TODO add processCheck entry here
 
-            // Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
+            Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
 
         }
     } else {
@@ -391,6 +385,7 @@ export async function rollAttack(dd) {
  */
 async function osricAttackRoll(dd, targetToken) {
     const nTHACO = dd.source.data.data.attributes.thaco.value;
+    debug.log("dice.js osricAttackRoll", { dd, targetToken })
     // let bHasTarget = false;
     let targetActor;
     let nTargetAC = 10;
@@ -904,7 +899,7 @@ export async function rollSkillCheck(dd) {
 
     const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
 
-    // Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
+    Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
     return rolled;
 }
 
