@@ -88,7 +88,7 @@ async function processSave(dd) {
     const saveType = dd.action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
-    // console.log("dice.js processSave", { sourceActor, sourceItem, action, sFormula });
+    console.log("dice.js processSave", { dd });
 
     if (dd.targets.size > 0 && bSaveCheck) {
         for (let token of dd.targets) {
@@ -143,7 +143,7 @@ async function processSave(dd) {
             if (sEffectMods.length) sFormula += `+${sEffectMods}`;
             // ------- end effect save modifers 
 
-            let promise = new Promise(function (resolve, reject) {
+            let promise = await new Promise(function (resolve, reject) {
                 resolve(
                     // we skip situational rolls on multi-target rolls.
                     osricRoll(targetActor, targetActor.getRollData(),
@@ -180,7 +180,8 @@ async function processSave(dd) {
                     }
                 });
 
-            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+            // debug.log("processSave", duplicate(dd))
+            // Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
 
         }// end for token
 
