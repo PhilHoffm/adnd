@@ -47,6 +47,9 @@ async function processAbilityCheck(dd) {
                     }
                 }
             );
+
+            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+
         });
 
 
@@ -176,12 +179,16 @@ async function processSave(dd) {
                         // console.log("dice.js processSave FAILED SAVE!", token);
                     }
                 });
+
+            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+
         }// end for token
 
 
     } else {
         // we really need a target to cast on...
         ui.notifications.error(`A target is required to force a save check.`);
+        return;
     }
 }
 
@@ -361,6 +368,9 @@ export async function rollAttack(dd) {
                 processAbilityCheck(dd);
             }
             //TODO add processCheck entry here
+
+            Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
+
         }
     } else {
         osricAttackRoll(dd, null);
@@ -900,7 +910,10 @@ export async function rollSkillCheck(dd) {
     dd.options.targetNumber = nTarget;
     dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
-    return osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
+    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
+
+    Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
+    return rolled;
 }
 
 /**

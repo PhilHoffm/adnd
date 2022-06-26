@@ -446,5 +446,22 @@ export default function () {
         }
     }
 
+    //TODO add sounds for each of these
+    Hooks.on("postRollAbility", (target, success, type, sourceActor) => {
+        debug.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
+    });
+
+    Hooks.on("postRollSave", (target, success, type, sourceActor) => {
+        debug.log("hooks.js postSaveRoll", { target, success, type, sourceActor });
+    });
+
+    Hooks.on("postRollAttack", (target, success, sourceActor, sourceItem, sourceAction) => {
+        debug.log("hooks.js postAttackRoll", { target, success, sourceActor, sourceItem, sourceAction });
+    });
+
+    Hooks.on("postRollSkill", (target, success, type) => {
+        debug.log("hooks.js postSkillRoll", { target, success, type });
+    });
+
 } // end hooks initializations
 
