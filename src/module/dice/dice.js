@@ -48,7 +48,7 @@ async function processAbilityCheck(dd) {
                 }
             );
 
-            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+            // Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
 
         });
 
@@ -143,45 +143,36 @@ async function processSave(dd) {
             if (sEffectMods.length) sFormula += `+${sEffectMods}`;
             // ------- end effect save modifers 
 
-            let promise = await new Promise(function (resolve, reject) {
-                resolve(
-                    // we skip situational rolls on multi-target rolls.
-                    osricRoll(targetActor, targetActor.getRollData(),
-                        `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
-                        dd.formula, nTarget, true, true)
-                );
-            });
+            const roll = await osricRoll(targetActor, targetActor.getRollData(),
+                `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
+                dd.formula, nTarget, true, true);
 
-            promise.then(
-                roll => {
-                    dd.data.roll = roll;
-                    if (roll.bSuccess) {
-                        //TODO add sound for success
-                        switch (dd.action.successAction) {
+            dd.data.roll = roll;
 
-                            case "halve":
-                                // console.log("dice.js processSave SAVED", token);
-                                utilitiesManager.setSaveCache(dd.source, token);
-                                break;
+            if (roll.bSuccess) {
+                //TODO add sound for success
+                switch (dd.action.successAction) {
 
-                            case "remove":
-                                // console.log("dice.js processSave removing target:", { token });
-                                game.user.targets.forEach((saved) => {
-                                    if (saved.id === token.id) {
-                                        saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
-                                    }
-                                });
-                                break;
-                        }
+                    case "halve":
+                        // console.log("dice.js processSave SAVED", token);
+                        utilitiesManager.setSaveCache(dd.source, token);
+                        break;
 
-                    } else {
-                        //TODO add sound for failure
-                        // console.log("dice.js processSave FAILED SAVE!", token);
-                    }
-                });
+                    case "remove":
+                        // console.log("dice.js processSave removing target:", { token });
+                        game.user.targets.forEach((saved) => {
+                            if (saved.id === token.id) {
+                                saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
+                            }
+                        });
+                        break;
+                }
 
-            // debug.log("processSave", duplicate(dd))
-            // Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+            } else {
+                //TODO add sound for failure
+                // console.log("dice.js processSave FAILED SAVE!", token);
+            }
+            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
 
         }// end for token
 
@@ -370,7 +361,7 @@ export async function rollAttack(dd) {
             }
             //TODO add processCheck entry here
 
-            Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
+            // Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
 
         }
     } else {
@@ -913,7 +904,7 @@ export async function rollSkillCheck(dd) {
 
     const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
 
-    Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
+    // Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
     return rolled;
 }
 
