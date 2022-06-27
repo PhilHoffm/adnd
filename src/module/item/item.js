@@ -187,35 +187,42 @@ export class OSRICItem extends Item {
   * @param {*} actor 
   */
   runMacro(actor, type, macroData) {
-    debug.log("actor-sheet.js runMacro", { actor, type, macroData }, this);
-    if (type === 'skill') {
-      //TODO migrate to OSRICDicer style
-      const dd = OSRICDicer.create(
-        {
-          sourceActor: actor,
-          sourceItem: this,
-        },
-        {
-        });
-      diceManager.rollSkillCheck(dd);
-    } else {
-      // weapon
-      let data = {
-        item: this,
-        sourceActor: actor,
-        actions: this.data.data.actions,
-      }
+    debug.log("item.js runMacro", { actor, type, macroData }, this);
 
-      if (type === 'memorization') {
+    const data = {
+      item: this,
+      sourceActor: actor,
+      actions: this.data.data.actions
+    }
+
+    switch (type) {
+      case 'skill':
+        const dd = OSRICDicer.create(
+          {
+            sourceActor: actor,
+            sourceItem: this,
+          },
+          {
+          });
+        diceManager.rollSkillCheck(dd);
+        break;
+
+      case 'weapon':
+        actor._makeAttackWithItem(this);
+        break;
+
+      case 'memorization':
         data.slotIndex = macroData.index;
         data.slotLevel = macroData.level;
         data.slotType = macroData.type;
-      }
+        this._chatRoll(data);
+        break;
 
-      // console.log("actor-sheet.js", "runMacro", "item=================>", this);
-      this._chatRoll(data);
-
+      default:
+        ui.notifications.error(`Unknown macro type ${type}`)
+        break;
     }
+
   }
 
   /**

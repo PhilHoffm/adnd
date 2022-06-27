@@ -1128,16 +1128,16 @@ export class OSRICActorSheet extends ActorSheet {
     li.slideUp(200, () => this.render(false));
   }
 
-  async setItemLocationState(item, newState){
+  async setItemLocationState(item, newState) {
     const locationState = game.osric.library.const.location;
 
     // If the item is a container, we need to set the state for everything under it too.
-    if (item.contains){
+    if (item.contains) {
       // "Contained" items can't be equipped, so if that's the target state, make them carried instead.
-      var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;  
+      var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;
       Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
     }
-    
+
     await item.update({ 'data.location.state': newState });
   }
 
@@ -1322,21 +1322,23 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _itemChatRoll", { item });
     if (item.type === 'weapon') {
       // dialog for weapon use
-      const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
-      if (attackDetails) {
-        const dd = OSRICDicer.create(
-          {
-            sourceActor: this.actor,
-            sourceToken: this.token,
-            sourceItem: item,
-          },
-          {
-            isCastSpell: false,
-            acLocation: attackDetails.acLocation,
-            situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
-          });
-        diceManager.rollAttack(dd);
-      }
+      this.actor._makeAttackWithItem(item);
+
+      // const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
+      // if (attackDetails) {
+      //   const dd = OSRICDicer.create(
+      //     {
+      //       sourceActor: this.actor,
+      //       sourceToken: this.token,
+      //       sourceItem: item,
+      //     },
+      //     {
+      //       isCastSpell: false,
+      //       acLocation: attackDetails.acLocation,
+      //       situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
+      //     });
+      //   diceManager.rollAttack(dd);
+      // }
     } else {
       // chatCard for actions/etc
       item._chatRoll(data);

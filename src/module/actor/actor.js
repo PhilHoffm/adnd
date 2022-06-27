@@ -1,4 +1,6 @@
 import { OSRIC } from '../config.js';
+import { OSRICDicer } from "../dice/dicer.js";
+import * as diceManager from "../dice/dice.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
@@ -1747,5 +1749,29 @@ export class OSRICActor extends Actor {
     return nMod;
   }
 
+
+  /**
+   * 
+   * Use a item to initiate a attack
+   * 
+   * @param {*} item 
+   */
+  async _makeAttackWithItem(item) {
+    const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
+    if (attackDetails) {
+      const dd = OSRICDicer.create(
+        {
+          sourceActor: this,
+          sourceItem: item,
+        },
+        {
+          isCastSpell: false,
+          acLocation: attackDetails.acLocation,
+          situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
+        });
+      diceManager.rollAttack(dd);
+    }
+
+  }
 } // end export
 
