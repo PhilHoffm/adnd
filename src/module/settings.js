@@ -146,6 +146,19 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const automateVisonLighting = game.settings.get("osric", "automateVisonLighting");
+  game.settings.register("osric", "automateVisonLighting", {
+    name: "SETTINGS.automateVisonLighting",
+    hint: "SETTINGS.automateVisonLightingTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: automateVisonLighting => {
+      CONFIG.OSRIC.settings.automateVisonLighting = automateVisonLighting
+    }
+  });
 
   //const ctShowOnlyVisible = game.settings.get("osric", "ctShowOnlyVisible");
   game.settings.register("osric", "ctShowOnlyVisible", {

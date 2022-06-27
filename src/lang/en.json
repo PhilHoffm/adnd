@@ -603,6 +603,9 @@
             "2": "Variant 2"
         },
 
+        "automateVisonLighting": "Auto: Vision/Lighting",
+        "automateVisonLightingTT": "If this option is disabled the vision and lighting effects will not be used",
+
         "OsricNPCNumberedName": "NPC: Number Tokens",
         "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
         

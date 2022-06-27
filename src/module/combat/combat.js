@@ -254,7 +254,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         }
 
         if (clearSaveCache) { // we used up the save for 1/2, clear flag
-            deleteSaveCache(targetToken);
+            utilitiesManager.deleteSaveCache(targetToken);
             clearSaveCache = false;
         }
         console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);

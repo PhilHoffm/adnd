@@ -131,10 +131,12 @@ Hooks.once('init', async function () {
   CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
+    automateVisonLighting: game.settings.get("osric", "automateVisonLighting"),
     npcLootable: game.settings.get("osric", "npcLootable"),
     osricVariant: game.settings.get("osric", "osricVariant"),
     debugMode: game.settings.get("osric", "debugMode"),
     ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
+
   }
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;

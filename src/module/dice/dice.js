@@ -17,35 +17,35 @@ async function processAbilityCheck(dd) {
     const abilityType = dd.action.abilityCheck.type;
     const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
-    if (dd.targets.size > 0 && bAbilityCheck) {
-        for (const token of dd.targets) {
-            const targetActor = token.actor;
-            const nTarget = targetActor.data.data.abilities[abilityType].value;
+    async function _processAbilityCheck(token) {
+        const targetActor = token.actor;
+        const nTarget = targetActor.data.data.abilities[abilityType].value;
 
-            const roll = await osricRoll(targetActor, targetActor.getRollData(),
-                game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
-                dd.formula, nTarget, false, true);
+        const roll = await osricRoll(targetActor, targetActor.getRollData(),
+            game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
+            dd.formula, nTarget, false, true);
 
-            dd.data.roll = roll;
-            if (roll.bSuccess) {
-                //TODO add sound for success
-                switch (dd.action.successAction) {
+        dd.data.roll = roll;
+        if (roll.bSuccess) {
+            //TODO add sound for success
+            switch (dd.action.successAction) {
 
-                    case "remove":
-                        game.user.targets.delete(token);
-                        game.user.updateTokenTargets([]);
-                        break;
-                }
-
-            } else {
-                //TODO add sound for failure
-                // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
+                case "remove":
+                    game.user.targets.delete(token);
+                    game.user.updateTokenTargets([]);
+                    break;
             }
 
-            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+        } else {
+            //TODO add sound for failure
+            // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
         }
 
+        Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+    }
 
+    if (dd.targets.size > 0 && bAbilityCheck) {
+        dd.targets.forEach(token => _processAbilityCheck(token));
     } else {
         // we really need a target to cast on...
         ui.notifications.error(`A target is required to force a ability check.`);
@@ -81,93 +81,95 @@ async function processSave(dd) {
     const saveType = dd.action.saveCheck.type;
     const bSaveCheck = saveType !== 'none';
 
-    console.log("dice.js processSave", { dd });
+    async function _processSave(token) {
 
-    if (dd.targets.size > 0 && bSaveCheck) {
-        for (let token of dd.targets) {
-            // console.log("dice.js processSave token", { token });
-            utilitiesManager.deleteSaveCache(token);
+        // console.log("dice.js processSave token", { token });
+        utilitiesManager.deleteSaveCache(token);
 
-            const targetActor = token.actor;
-            const nTarget = targetActor.data.data.saves[saveType].value;
+        const targetActor = token.actor;
+        const nTarget = targetActor.data.data.saves[saveType].value;
 
-            /**
-             * 
-             * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
-             * 
-             */
-            let sEffectMods = "";
-            const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-            for (const effect of targetActor.data.effects) {
-                // console.log("dice.js processSave save effect mods ", effect)
-                if (!effect.data.disabled && !effect.isSuppressed) {
-                    let nModifier = 0;
-                    for (const change of effect.data.changes) {
-                        // console.log("dice.js processSave save effect mods ", change)
-                        if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
-                            const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-                            // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
-                            if (!remaining) { // this is a simple single value, no properties
-                                nModifier += parseInt(amount);
-                            } else if (amount && remaining) { // has amount and property(s)
-                                if (dd.action && dd.action.properties.length) {
-                                    const actionProperties = dd.action.properties.split(",").map(function (entry) {
-                                        return entry.trim().toLowerCase();
-                                    });
-                                    const effectProperties = remaining.split(",").map(function (entry) {
-                                        return entry.trim().toLowerCase();
-                                    });
-                                    // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
-                                    for (const actionProperty of actionProperties) {
-                                        if (effectProperties.includes(actionProperty.toLowerCase())) {
-                                            nModifier += parseInt(amount);
-                                            break;
-                                        }
+        /**
+         * 
+         * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
+         * 
+         */
+        let sEffectMods = "";
+        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        for (const effect of targetActor.data.effects) {
+            // console.log("dice.js processSave save effect mods ", effect)
+            if (!effect.data.disabled && !effect.isSuppressed) {
+                let nModifier = 0;
+                for (const change of effect.data.changes) {
+                    // console.log("dice.js processSave save effect mods ", change)
+                    if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+                        const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
+                        // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
+                        if (!remaining) { // this is a simple single value, no properties
+                            nModifier += parseInt(amount);
+                        } else if (amount && remaining) { // has amount and property(s)
+                            if (dd.action && dd.action.properties.length) {
+                                const actionProperties = dd.action.properties.split(",").map(function (entry) {
+                                    return entry.trim().toLowerCase();
+                                });
+                                const effectProperties = remaining.split(",").map(function (entry) {
+                                    return entry.trim().toLowerCase();
+                                });
+                                // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
+                                for (const actionProperty of actionProperties) {
+                                    if (effectProperties.includes(actionProperty.toLowerCase())) {
+                                        nModifier += parseInt(amount);
+                                        break;
                                     }
                                 }
                             }
                         }
                     }
-                    if (nModifier) {
-                        sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
-                    }
+                }
+                if (nModifier) {
+                    sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
                 }
             }
-            if (sEffectMods.length) sFormula += `+${sEffectMods}`;
-            // ------- end effect save modifers 
+        }
+        if (sEffectMods.length) sFormula += `+${sEffectMods}`;
+        // ------- end effect save modifers 
 
-            const roll = await osricRoll(targetActor, targetActor.getRollData(),
-                `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
-                dd.formula, nTarget, true, true);
+        const roll = await osricRoll(targetActor, targetActor.getRollData(),
+            `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
+            dd.formula, nTarget, true, true);
 
-            dd.data.roll = roll;
+        dd.data.roll = roll;
 
-            if (roll.bSuccess) {
-                //TODO add sound for success
-                switch (dd.action.successAction) {
+        if (roll.bSuccess) {
+            //TODO add sound for success
+            switch (dd.action.successAction) {
 
-                    case "halve":
-                        // console.log("dice.js processSave SAVED", token);
-                        utilitiesManager.setSaveCache(dd.source, token);
-                        break;
+                case "halve":
+                    // console.log("dice.js processSave SAVED", token);
+                    utilitiesManager.setSaveCache(dd.source, token);
+                    break;
 
-                    case "remove":
-                        // console.log("dice.js processSave removing target:", { token });
-                        game.user.targets.forEach((saved) => {
-                            if (saved.id === token.id) {
-                                saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
-                            }
-                        });
-                        break;
-                }
-
-            } else {
-                //TODO add sound for failure
-                // console.log("dice.js processSave FAILED SAVE!", token);
+                case "remove":
+                    // console.log("dice.js processSave removing target:", { token });
+                    game.user.targets.forEach((saved) => {
+                        if (saved.id === token.id) {
+                            saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
+                        }
+                    });
+                    break;
             }
-            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
 
-        }// end for token
+        } else {
+            //TODO add sound for failure
+            // console.log("dice.js processSave FAILED SAVE!", token);
+        }
+        Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+    }
+
+    console.log("dice.js processSave", { dd });
+
+    if (dd.targets.size > 0 && bSaveCheck) {
+        dd.targets.forEach(token => _processSave(token));
 
 
     } else {
@@ -265,27 +267,29 @@ export async function rollDamage(dd, targetToken = null) {
     dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
-    if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
-        for (let target of dd.targets) {
-            const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
+    async function _processRollDamage(target) {
+        const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
 
-            const meleeDmg = await combatManager.getDamageFormulas(target, dd);
-            if (!meleeDmg) return null;
+        const meleeDmg = await combatManager.getDamageFormulas(target, dd);
+        if (!meleeDmg) return null;
 
-            dd.options.flavor = meleeDmg.damageFlavor;
-            const damageFormulas = meleeDmg.damageFormulas;
-            const largeDamageFormulas = meleeDmg.largeDamageFormulas;
+        dd.options.flavor = meleeDmg.damageFlavor;
+        const damageFormulas = meleeDmg.damageFormulas;
+        const largeDamageFormulas = meleeDmg.largeDamageFormulas;
 
-            if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
+        if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
 
-            if (dd.isDamage && dd.item && bLargeDMG) {
-                dd.data.dmgFormulas = largeDamageFormulas;
-                await adjustHPRoll(dd, target);
-            } else {
-                dd.data.dmgFormulas = damageFormulas;
-                await adjustHPRoll(dd, target);
-            }
+        if (dd.isDamage && dd.item && bLargeDMG) {
+            dd.data.dmgFormulas = largeDamageFormulas;
+            await adjustHPRoll(dd, target);
+        } else {
+            dd.data.dmgFormulas = damageFormulas;
+            await adjustHPRoll(dd, target);
         }
+    }
+
+    if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
+        dd.targets.forEach(target => _processRollDamage(target));
     } else {
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(null, dd);
@@ -313,6 +317,33 @@ export async function rollAttack(dd) {
         `(Action) ${dd.action.name}`);
     dd.options.isDamage = true;
 
+
+    async function _processRollAttack(target) {
+        dd.data.targetToken = target;
+
+        let roll = await osricAttackRoll(dd, target);
+        dd.data.roll = roll;
+
+        const autoDamage = game.settings.get("osric", "autoDamage");
+        const autoCheck = game.settings.get("osric", "autoCheck");
+        if (roll.bSuccess && dd.item && autoDamage) {
+            rollDamage(dd, target)
+        } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
+            rollDamage(dd, target)
+        }
+        else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
+            dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+            processSave(dd);
+        } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+            dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+            processAbilityCheck(dd);
+        }
+        //TODO add processCheck entry here
+
+        Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
+
+
+    }
     // if this is a weapon with ammo, use it
     if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
@@ -333,31 +364,7 @@ export async function rollAttack(dd) {
     }
 
     if (dd.targets.size > 0) {
-        for (let target of dd.targets) {
-            dd.data.targetToken = target;
-
-            let roll = await osricAttackRoll(dd, target);
-            dd.data.roll = roll;
-
-            const autoDamage = game.settings.get("osric", "autoDamage");
-            const autoCheck = game.settings.get("osric", "autoCheck");
-            if (roll.bSuccess && dd.item && autoDamage) {
-                rollDamage(dd, target)
-            } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
-                rollDamage(dd, target)
-            }
-            else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
-                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
-                processSave(dd);
-            } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
-                processAbilityCheck(dd);
-            }
-            //TODO add processCheck entry here
-
-            Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
-
-        }
+        dd.targets.forEach(target => _processRollAttack(target));
     } else {
         osricAttackRoll(dd, null);
     }

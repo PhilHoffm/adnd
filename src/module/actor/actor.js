@@ -1436,6 +1436,11 @@ export class OSRICActor extends Actor {
     * 
     */
   updateTokenLightVision() {
+    if (!game.osric.config.settings.automateVisonLighting) {
+      debug.log("actor.js updateTokenLightVision automateVisonLighting disabled");
+      return;
+    }
+
     debug.log("actor.js updateTokenLightVision", this);
     let lightFound = false;
     let sightFound = false;
