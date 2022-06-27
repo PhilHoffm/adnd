@@ -6,7 +6,7 @@
 {{!-- <li class="combatant actor directory-item flexrow {{#if (eq combat.turn index)}}active{{else}}{{#if turn.isDefeated}}defeated{{/if}}{{#if turn.hidden}}hidden{{/if}}{{/if}}" data-combatant-id="{{turn.id}}"> --}}
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>
     <div class="token-name flexcol" >
-        <h4 style="white-space: normal; overflow: visible;">{{turn.name}}</h4>
+        <h4 style="white-space: normal; overflow: visible;color:{{#if (eq cturn.token.data.disposition 1)}}greenyellow{{else if (eq cturn.token.data.disposition -1)}}orange{{else}}white{{/if}}">{{turn.name}}</h4>
         <div class="combatant-controls flexrow">
             {{#if @root.user.isGM}}
             <a class="combatant-control {{#if turn.hidden}}active{{/if}}" title="{{localize 'COMBAT.ToggleVis'}}" data-control="toggleHidden">
@@ -37,7 +37,7 @@
             {{#if turn.owner}}
             <span class="initiative">{{turn.initiative}}</span>
             {{else}}
-            <span class="initiative">?</span>
+            <span class="initiative"><i class="fas fa-question"></i></span>
             {{/if}}
         {{else if turn.owner}}
             <a class="combatant-control roll" title="{{localize 'COMBAT.InitiativeRoll'}}" data-control="rollInitiative"></a>
