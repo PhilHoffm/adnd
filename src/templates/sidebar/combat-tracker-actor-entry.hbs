@@ -3,7 +3,6 @@
 {{log "combat-tracker-actor-entry.hbs turn" turn}}
 {{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
 <li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}">
-{{!-- <li class="combatant actor directory-item flexrow {{#if (eq combat.turn index)}}active{{else}}{{#if turn.isDefeated}}defeated{{/if}}{{#if turn.hidden}}hidden{{/if}}{{/if}}" data-combatant-id="{{turn.id}}"> --}}
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>
     <div class="token-name flexcol" >
         <h4 style="white-space: normal; overflow: visible;color:{{#if (eq cturn.token.data.disposition 1)}}greenyellow{{else if (eq cturn.token.data.disposition -1)}}orange{{else}}white{{/if}}">{{turn.name}}</h4>

@@ -417,7 +417,6 @@ OSRIC.locationStates.fasicons = {
 
 
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
-OSRIC.strengthTableMax = 6; // do this for now
 OSRIC.strengthTable = {
     0: ["OSRIC.abilityFields.str.hit", "OSRIC.abilityFields.str.dmg", "OSRIC.abilityFields.str.allow", "OSRIC.abilityFields.str.press", "OSRIC.abilityFields.str.open", "OSRIC.abilityFields.str.bendbars", "OSRIC.abilityFields.str.encumbrance.light", "OSRIC.abilityFields.str.encumbrance.moderate", "OSRIC.abilityFields.str.encumbrance.heavy", "OSRIC.abilityFields.str.encumbrance.severe", "OSRIC.abilityFields.str.encumbrance.max"],
     1: [-5, -4, 1, 3, "1(0)", 0, 2, 3, 4, 5, 7],
@@ -454,7 +453,6 @@ OSRIC.strengthTable = {
 };
 
 // Dexterity[abilityScore]={reaction, missile, defensive}
-OSRIC.dexterityTableMax = 3;
 OSRIC.dexterityTable = {
     0: ["OSRIC.abilityFields.dex.reaction", "OSRIC.abilityFields.dex.missile", "OSRIC.abilityFields.dex.defensive"],
     1: [-6, -6, 5],
@@ -514,7 +512,6 @@ OSRIC.wisdomBonusSlots = {
     25: [0, 4, 3, 3, 3, 3, 3, 1],
 };
 // Wisdom[abilityScore]={magic adj, spell bonuses, spell failure, spell imm., MAC base, PSP bonus }
-OSRIC.wisdomTableMax = 4;
 OSRIC.wisdomTable = {
     0: ["OSRIC.abilityFields.wis.magic", "OSRIC.abilityFields.wis.bonus", "OSRIC.abilityFields.wis.failure", "OSRIC.abilityFields.wis.imm"],
     1: [-6, "None", 80, "None", 10, 0],
@@ -555,7 +552,6 @@ OSRIC.wisdomTable = {
 };
 
 // Constitution[abilityScore]={hp, system shock, resurrection survivial, poison save, regeneration, psp bonus}
-OSRIC.constitutionTableMax = 5;
 OSRIC.constitutionTable = {
     0: ["OSRIC.abilityFields.con.hp", "OSRIC.abilityFields.con.shock", "OSRIC.abilityFields.con.survival", "OSRIC.abilityFields.con.poison", "OSRIC.abilityFields.con.regen"],
     1: [[-3], 25, 30, -2, "None", 0],
@@ -586,7 +582,6 @@ OSRIC.constitutionTable = {
 };
 
 // Charisma[abilityScore]={max hench,loyalty base, reaction adj}
-OSRIC.charismaTableMax = 3;
 OSRIC.charismaTable = {
     0: ["OSRIC.abilityFields.cha.max", "OSRIC.abilityFields.cha.loyalty", "OSRIC.abilityFields.cha.reaction"],
     1: [0, -8, -7],
@@ -617,7 +612,6 @@ OSRIC.charismaTable = {
 };
 
 // Intelligence[abilityScore]={# languages, spelllevel, learn spell, max spells, illusion immunity, MAC mod, PSP Bonus,MTHACO bonus}
-OSRIC.intelligenceTableMax = 5;
 OSRIC.intelligenceTable = {
     0: ["OSRIC.abilityFields.int.languages", "OSRIC.abilityFields.int.level", "OSRIC.abilityFields.int.chance", "OSRIC.abilityFields.int.max", "OSRIC.abilityFields.int.imm"],
     1: [0, 0, 0, 0, "None", 0, 0, 0],

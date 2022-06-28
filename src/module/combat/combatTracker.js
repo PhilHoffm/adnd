@@ -26,6 +26,9 @@ export class OSRICCombatTracker extends CombatTracker {
         const data = await super.getData(options);
 
         data.game = game;
+        // data.turn.css = `${data.turn.css}`
+        // debug.log("combatTracker.js getData", { data }, this);
+        // data.turns.for(turn => { debug.log("combatTracker.js getData", { turn }) })
         return data;
     }
     // /**@override */
