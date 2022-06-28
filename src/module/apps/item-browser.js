@@ -172,6 +172,7 @@ export class OSRICItemBrowser extends Application {
                         return (dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig')));
                     });
                 }
+                
             }
         }
         // end special filters
