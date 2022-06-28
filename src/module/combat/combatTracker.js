@@ -79,7 +79,7 @@ export class OSRICCombatTracker extends CombatTracker {
                     ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
                     return;
                 }
-                const init = await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative');
+                const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative');
                 if (isNaN(init.mod)) return null;
                 const formula = init.mod != 0 ? `${c._getInitiativeFormula()} +${init.mod} ` : null;
                 await combat.rollInitiative([c.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });

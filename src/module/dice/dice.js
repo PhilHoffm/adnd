@@ -23,7 +23,7 @@ async function processAbilityCheck(dd) {
 
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
-            dd.formula, nTarget, false, true);
+            dd.formula, nTarget, true, false);
 
         dd.data.roll = roll;
         if (roll.bSuccess) {
@@ -482,9 +482,9 @@ async function osricAttackRoll(dd, targetToken) {
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
-    debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational)
+    debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
     if (!dd.options.situational)
-        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
+        dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
     if (isNaN(dd.situational.mod)) return null;
 
     const _roll = async () => {
@@ -702,7 +702,7 @@ export function rollAbility(event) {
 
         //TODO add @mods.check.*
 
-        return osricRoll(source, source.getRollData(), label, sFormula, nTarget, false);
+        return osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey);
     }
     return null;
 }
@@ -730,7 +730,7 @@ export function rollSave(event) {
         let label = `Saving versus ${dataset.label}`;
         // console.log("dice.js rollSave", { sFormula });
 
-        return osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, true);
+        return osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
     }
 
     return null;
@@ -746,15 +746,16 @@ export function rollSave(event) {
  * @param {String} sLabel   Flavor label for roll
  * @param {String} sFormula  Dice formula
  * @param {Number} nTarget   Target of roll
+ * @param {Boolean} skipSituational  skip situational modifier dialog
  * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
  */
-export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, bAscendingCheck = true, skipSituational = false) {
+export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true) {
 
 
     // console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
     // as for situational modifier
-    const situational = skipSituational ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
+    const situational = (skipSituational) ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
     const mod = situational.mod;
     // if "undefined" they clicked close
     if (isNaN(mod)) return null;
@@ -904,7 +905,7 @@ export async function rollSkillCheck(dd) {
     dd.options.targetNumber = nTarget;
     dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
-    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.options.rollAscending);
+    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event.ctrlKey, dd.options.rollAscending);
 
     Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
     return rolled;

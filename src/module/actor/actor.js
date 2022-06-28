@@ -1756,18 +1756,19 @@ export class OSRICActor extends Actor {
    * 
    * @param {*} item 
    */
-  async _makeAttackWithItem(item) {
-    const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
-    if (attackDetails) {
+  async _makeAttackWithItem(event, item) {
+    const attackDetails = event.ctrlKey ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
+    if (attackDetails || event.ctrlKey) {
       const dd = OSRICDicer.create(
         {
+          event: event,
           sourceActor: this,
           sourceItem: item,
         },
         {
           isCastSpell: false,
-          acLocation: attackDetails.acLocation,
-          situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
+          acLocation: attackDetails ? attackDetails.acLocation : 'normal',
+          situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
         });
       diceManager.rollAttack(dd);
     }

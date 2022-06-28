@@ -151,7 +151,7 @@ export class OSRICItem extends Item {
    * @param {*} data 
    */
   async _chatRoll(data = {}) {
-    // console.log("item.js _chatRoll");
+    console.log("item.js _chatRoll");
     let chatData = {
       user: game.user.id,
       speaker: ChatMessage.getSpeaker()

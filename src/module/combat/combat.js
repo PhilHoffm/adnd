@@ -608,7 +608,7 @@ export async function getDamageFormulas(targetToken, dd) {
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
-        dd.options.situational = await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Damage`)
+        dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Damage`)
         if (isNaN(dd.situational.mod)) return null;
 
         const formulaTail =
