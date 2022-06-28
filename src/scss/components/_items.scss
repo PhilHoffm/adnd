@@ -16,6 +16,18 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 .sheet.item {
   min-width: 500px;
   min-height: 470px;
+
+  .general-properties-column {
+    float: left;
+    width: 33.33%;
+    padding: 5px;
+  }
+  .general-properties-row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }        
+
 }
 
 .icon-row {
@@ -198,6 +210,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 
   }
 }
+
 .inventory {
 
   .item-location {
@@ -533,3 +546,4 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   margin-right: 2px;
   margin-left: 2px;  
 }
+

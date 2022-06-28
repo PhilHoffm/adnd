@@ -10,7 +10,30 @@
     {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
 {{/if}} --}}
 
+{{!-- {{log "item-description-block.hbs data" data}} --}}
 {{#if item.isIdentified}}
+
+    {{!-- properties --}}
+    <div class="item item-titles" style="text-align: center;">
+        <div class="item-header">
+            <label>Properties</label>
+            <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+        </div>
+    </div>
+
+    <div class="general-properties-row">
+        {{#each data.attributes.properties as |property index|}}
+            <div class="general-properties-column">
+                <li class="flexrow" data-index={{index}}>
+                    <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" />
+                    <div class="short-field">
+                        <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                    </div>
+                </li>
+            </div>
+        {{/each}}
+    </div>
+
     {{#includes item.type 'item||weapon||armor||container||potion||spell'}}
         {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
     {{/includes}}

@@ -2,129 +2,109 @@
     
     <div class="item-spell">
 
-    {{> "systems/osric/templates/parts/item/item-header.hbs"}}
+        {{> "systems/osric/templates/parts/item/item-header.hbs"}}
 
-    <ul class="spell-details flexrow flex2">
+        <ul class="spell-details flexrow flex2">
+            <ul class="flexrow">
+                <ol class="spell-details-block">
+                    <div class="spell-left-side flexrow">
+                        <div class="">
+                            <div class="flexrow">
+                                {{#ifeq data.type 'arcane'}}
+                                    <div class="spell-details-label">School</div>
+                                    <div class="spell-school spell-details-input" >
+                                        <input name="data.school" type="text" value="{{data.school}}" />
+                                    </div>
+                                {{/ifeq}}
+                                {{#ifeq data.type 'divine'}}
+                                    <div class="spell-details-label">Sphere</div>
+                                    <div class="spell-sphere spell-details-input"  style="flex-grow: 2;">
+                                        <input name="data.sphere" type="text" value="{{data.sphere}}" />
+                                    </div>
+                                {{/ifeq}}
+                            </div>
 
-       {{!-- <ol>
-            <div class="spell-start">School</div>
-            <div class="spell-class">
-                <input name="data.school" type="text" value="{{data.school}}" />
-            </div>
-            <div class="spell-start">Sphere</div>
-            <div class="spell-class">
-                <input name="data.sphere" type="text" value="{{data.sphere}}" />
-            </div>
-        </ol>
-         --}}
-
-         <ul class="flexrow">
-            <ol class="spell-details-block">
-                <div class="spell-left-side flexrow">
-                    <div class="">
-                        <div class="flexrow">
-                            {{#ifeq data.type 'arcane'}}
-                                <div class="spell-details-label">School</div>
-                                <div class="spell-school spell-details-input" >
-                                    <input name="data.school" type="text" value="{{data.school}}" />
+                            <div class="flexrow">
+                                <div class="spell-details-label">Level</div>
+                                <div class="spell-details-input">
+                                    <input name="data.level" type="number" value="{{data.level}}" data-dtype="Number" />
                                 </div>
-                            {{/ifeq}}
-                            {{#ifeq data.type 'divine'}}
-                                <div class="spell-details-label">Sphere</div>
-                                <div class="spell-sphere spell-details-input"  style="flex-grow: 2;">
-                                    <input name="data.sphere" type="text" value="{{data.sphere}}" />
+                            </div>
+                    
+                            <div class="flexrow">
+                                <div class="spell-details-label">Range</div>
+                                <div class="spell-details-input">
+                                    <input name="data.range" type="text" value="{{data.range}}" />
                                 </div>
-                            {{/ifeq}}
-                        </div>
-
-                        <div class="flexrow">
-                            <div class="spell-details-label">Level</div>
-                            <div class="spell-details-input">
-                                <input name="data.level" type="number" value="{{data.level}}" data-dtype="Number" />
                             </div>
-                        </div>
-                
-                        <div class="flexrow">
-                            <div class="spell-details-label">Range</div>
-                            <div class="spell-details-input">
-                                <input name="data.range" type="text" value="{{data.range}}" />
+                    
+                            <div class="flexrow">
+                                <div class="spell-details-label">Duration</div>
+                                <div class="spell-details-input">
+                                    <input name="data.durationText" type="text" value="{{data.durationText}}" />
+                                </div>
                             </div>
-                        </div>
-                
-                        <div class="flexrow">
-                            <div class="spell-details-label">Duration</div>
-                            <div class="spell-details-input">
-                                <input name="data.durationText" type="text" value="{{data.durationText}}" />
-                            </div>
-                        </div>
-                
-                        <div class="flexrow">
-                            <div class="spell-start">AoE</div>
-                            <div class="spell-details-input ">
-                                <input name="data.areaOfEffect" type="text" value="{{data.areaOfEffect}}" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </ol>
-
-            <ol class="spell-details-block">
-                <div class="spell-right-side flexrow">
-                    <div>
-                        <div class="flexrow">
-                            <div class="spell-details-label">Type</div>
-                            <div class="spell-details-input">
-                                <input name="data.type" type="text" value="{{data.type}}" />
-                            </div>
-                        </div>
-                        <div class="flexrow">
-                            <div class="spell-details-label">Cast Time</div>
-                            <div class="spell-details-input">
-                                <input name="data.castingTime" type="text" value="{{data.castingTime}}" />
-                            </div>
-                        </div>
-                        <div class="flexrow">
-                            <div class="spell-details-label">Save</div>
-                            <div class="spell-details-input">
-                                <input name="data.save" type="text" value="{{data.save}}" />
-                            </div>
-                        </div>
-                        
-                        <div class="flexrow">
-                            <div class="spell-details-label">Components</div>
-                            <div class="spell-details-input">
-                                <div class="spell-component-grid" style="width: 40px;">
-                                    <div class="spell-component">V</div>
-                                    <div class="spell-component">S</div>
-                                    <div class="spell-component">M</div>
-                                    <input class="spell-component" name="data.components.verbal" type="checkbox" {{checked data.components.verbal}}/>
-                                    <input class="spell-component" name="data.components.somatic"  type="checkbox" {{checked data.components.somatic}}/>
-                                    <input class="spell-component" name="data.components.material" type="checkbox" {{checked data.components.material}}/>
+                    
+                            <div class="flexrow">
+                                <div class="spell-start">AoE</div>
+                                <div class="spell-details-input ">
+                                    <input name="data.areaOfEffect" type="text" value="{{data.areaOfEffect}}" />
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </ol>        
+                </ol>
+
+                <ol class="spell-details-block">
+                    <div class="spell-right-side flexrow">
+                        <div>
+                            <div class="flexrow">
+                                <div class="spell-details-label">Type</div>
+                                <div class="spell-details-input">
+                                    <input name="data.type" type="text" value="{{data.type}}" />
+                                </div>
+                            </div>
+                            <div class="flexrow">
+                                <div class="spell-details-label">Cast Time</div>
+                                <div class="spell-details-input">
+                                    <input name="data.castingTime" type="text" value="{{data.castingTime}}" />
+                                </div>
+                            </div>
+                            <div class="flexrow">
+                                <div class="spell-details-label">Save</div>
+                                <div class="spell-details-input">
+                                    <input name="data.save" type="text" value="{{data.save}}" />
+                                </div>
+                            </div>
+                            
+                            <div class="flexrow">
+                                <div class="spell-details-label">Components</div>
+                                <div class="spell-details-input">
+                                    <div class="spell-component-grid" style="width: 40px;">
+                                        <div class="spell-component">V</div>
+                                        <div class="spell-component">S</div>
+                                        <div class="spell-component">M</div>
+                                        <input class="spell-component" name="data.components.verbal" type="checkbox" {{checked data.components.verbal}}/>
+                                        <input class="spell-component" name="data.components.somatic"  type="checkbox" {{checked data.components.somatic}}/>
+                                        <input class="spell-component" name="data.components.material" type="checkbox" {{checked data.components.material}}/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ol>        
+            </ul>
         </ul>
-    </ul>
 
-    {{!-- Actions Tab --}}
-    <div class="actions">
-            {{> "systems/osric/templates/parts/item/actions-block-list.hbs"}}
-    </div>
+        {{!-- Actions Tab --}}
+        <div class="actions">
+                {{> "systems/osric/templates/parts/item/actions-block-list.hbs"}}
+        </div>
 
-    {{!-- Description --}}
-    <ul class="spells-header">
-        <li class="spell-header">
-            <h4 align="center">Description</h4>
-        </li>
-    </ul>
-    <ul>
-        <li>
+        {{!-- Description --}}
+        <div class="spell-description">
             {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
-        </li>
-    </ul>
+        </div>
 
 
     </div>
