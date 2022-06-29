@@ -15,7 +15,7 @@
         <div class="grouping-border">
             {{#each config.lootableItemTypes as |category id|}}
                 {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
-                <ul>
+                <div>
                     <div class="category inventory">
                         <div class="actor-titles item-titles" >
                             <div class="flexrow actor-header item-header">
@@ -61,7 +61,7 @@
                         </div>
                         {{/if}}
                     </div>
-                </ul>
+                </div>
                 {{/if}}
             {{/each}}
         </div>

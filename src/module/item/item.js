@@ -108,7 +108,7 @@ export class OSRICItem extends Item {
   /** @override */
   get name() {
     if (game.user.isGM)
-      return `${super.name}${!this.isIdentifiedRaw ? ' *' : ''}`;
+      return `${super.name}${!this.isIdentifiedRaw ? ` [${game.i18n.localize("OSRIC.unidentified")}]` : ''}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
       let unknownName = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
       const [match, ...rest] = super.name.match(/^([\w\p]+)/);
@@ -212,7 +212,7 @@ export class OSRICItem extends Item {
 
     switch (type) {
       case 'skill':
-        const dd = await OSRICDicer.create(
+        const dd = OSRICDicer.create(
           {
             sourceActor: actor,
             sourceItem: this,
@@ -279,6 +279,27 @@ export class OSRICItem extends Item {
     this.update(updates);
   }
 
-}
+  /**
+   * 
+   * Return ammo
+   * 
+   * @param {Boolean} (optional) If set, only return ammo if it's a valid weapon type
+   * 
+   * @returns Item
+   */
+  async getAmmo(ammoIsWeapon = false) {
+    let ammo = null;
+    if (this.isOwned && this.actor && this.type === 'weapon') {
+      const ammoId = this.data.data?.resource?.itemId;
+      if (ammoId) {
+        ammo = await this.actor.getEmbeddedDocument("Item", ammoId);
+        // only return ammo if it's a weapon if ammoIsWeapon
+        if (ammo.type !== 'weapon' && ammoIsWeapon) ammo = null;
+      }
+    }
+    return ammo;
+  }
+
+}//
 
 

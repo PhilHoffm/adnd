@@ -14,8 +14,8 @@
 
 {{log "item-header.hbs" item}}
 
-    <ol>
-        <li class="item">
+    <div>
+        <div class="item">
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
                 <div class="item-header-titles flexrow">
                     <div class="item-quantity short-number">
@@ -69,16 +69,16 @@
                     {{/if}}
                 </div>
             {{/includes}}
-        </li>
+        </div>
         {{#if isGM}}
         {{#includes item.data.type 'class||ability||skill||spell'}}
         {{else}}
-            <li class="item-magic-checks">
+            <div class="item-magic-checks">
                 <div class="item-check-label"><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} />Magic</div>
                 <div class="item-check-label"><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>
-            </li>
+            </div>
         {{/includes}}
         {{/if}}
 
-    </ol>    
+    </div>    
 

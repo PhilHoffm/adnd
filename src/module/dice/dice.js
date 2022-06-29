@@ -410,8 +410,10 @@ async function osricAttackRoll(dd, targetToken) {
         if (dd.item.isIdentified && dd.item.data.data.attack.magicBonus) {
             bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
         }
-        if (dd.ammo && dd.ammo.isIdentified && dd.ammo.data.data?.attack?.magicBonus)
-            bonusFormula.push(`${dd.ammo.data.data.attack.magicBonus}`);
+        const ammo = await dd.item.getAmmo(true);
+        debug.log("dice.js osricAttackRoll", { ammo })
+        if (ammo && ammo.isIdentified && ammo.data.data?.attack?.magicBonus)
+            bonusFormula.push(`${ammo.data.data.attack.magicBonus}`);
 
         // get the modifiers for hit from proficiencies
         let proficientWithWeapon = false;
@@ -667,12 +669,13 @@ async function adjustHPRoll(dd, targetToken = null) {
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
     if (targetToken) dd.data.targets = new Set().add(targetToken);
+    const ammo = await dd.item.getAmmo(true);
     if (!dd.targets.size > 0) {
-        const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, dd.ammo);
+        const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
         await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
     } else {
         for (let target of dd.targets) {
-            const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, dd.ammo);
+            const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
             await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
         } // end for targetToken
     }

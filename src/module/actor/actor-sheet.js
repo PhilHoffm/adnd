@@ -1329,7 +1329,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       // const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
       // if (attackDetails) {
-      //   const dd = await OSRICDicer.create(
+      //   const dd = OSRICDicer.create(
       //     {
       //       sourceActor: this.actor,
       //       sourceToken: this.token,

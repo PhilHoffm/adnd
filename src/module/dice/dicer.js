@@ -18,14 +18,13 @@ export class OSRICDicer {
      * @param {*} param1 
      * @returns 
      */
-    static async create(
+    static create(
         {
             event = null,
             sourceActor = null,
             sourceToken = null,
             targetToken = null,
             sourceItem = null,
-            sourceAmmo = null,
             sourceAction = null,
 
             dmgFormulas = [],
@@ -89,7 +88,6 @@ export class OSRICDicer {
             targetToken: targetToken,
 
             sourceItem: sourceItem,
-            sourceAmmo: sourceAmmo,
             sourceAction: sourceAction,
 
             targets: game.user.targets || undefined,
@@ -99,18 +97,6 @@ export class OSRICDicer {
             dmgDone: dmgDone,
             roll: roll,
         };
-        // set ammo item if exists
-        if (!dd.data.sourceAmmo && sourceActor && sourceItem) {
-            if (sourceItem.type === 'weapon') {
-                const weaponType = sourceItem.data.data?.attack.type;
-                const ammoId = sourceItem.data.data?.resource?.itemId;
-                if (ammoId) {
-                    const ammo = await sourceActor.getEmbeddedDocument("Item", ammoId);
-                    if (ammo) dd.data.sourceAmmo = ammo;
-                }
-
-            }
-        }
 
         return dd;
     } // create
@@ -174,9 +160,6 @@ export class OSRICDicer {
     }
     get item() {
         return this.data.sourceItem;
-    }
-    get ammo() {
-        return this.data.sourceAmmo;
     }
     get action() {
         return this.data.sourceAction;

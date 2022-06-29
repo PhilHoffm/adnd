@@ -1,10 +1,10 @@
-<ol>
+<div>
     <div class="action-properties-section">
         <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}
             <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
         </div>
     </div>
-    <ol class="general-properties flexrow">
+    <div class="general-properties flexrow">
         {{#each action.properties as |property|}}
             <li class="general-properties flexrow" data-index={{@index}}>
                 <div class="flexrow">
@@ -17,5 +17,5 @@
                 </div>
             </li>
         {{/each}}
-    </ol>        
-</ol>            
+    </div>        
+</div>            
