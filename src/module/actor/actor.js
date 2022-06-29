@@ -1759,7 +1759,7 @@ export class OSRICActor extends Actor {
   async _makeAttackWithItem(event, item) {
     const attackDetails = event.ctrlKey ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
     if (attackDetails || event.ctrlKey) {
-      const dd = OSRICDicer.create(
+      const dd = await OSRICDicer.create(
         {
           event: event,
           sourceActor: this,

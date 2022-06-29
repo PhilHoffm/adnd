@@ -108,9 +108,12 @@ export class OSRICItem extends Item {
   /** @override */
   get name() {
     if (game.user.isGM)
-      return super.name;
+      return `${super.name}${!this.isIdentifiedRaw ? ' *' : ''}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-      return `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+      let unknownName = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+      const [match, ...rest] = super.name.match(/^([\w\p]+)/);
+      if (rest[0]) unknownName = rest[0];
+      return unknownName;
     }
     return super.name;
   }
@@ -125,6 +128,18 @@ export class OSRICItem extends Item {
       return true;
 
     return false;
+  }
+
+  //getter to return if this is ammo
+  get isAmmo() {
+    if (['ammunition'].includes(this.data.data?.attributes?.type.toLowerCase()) ||
+      ['ammunition'].includes(this.data.data?.attributes?.subtype.toLowerCase())) {
+      return true;
+    }
+    return false;
+  }
+  get notAmmo() {
+    return !this.isAmmo;
   }
 
   /**
@@ -186,7 +201,7 @@ export class OSRICItem extends Item {
   * 
   * @param {*} actor 
   */
-  runMacro(actor, type, macroData) {
+  async runMacro(actor, type, macroData) {
     debug.log("item.js runMacro", { actor, type, macroData }, this);
 
     const data = {
@@ -197,7 +212,7 @@ export class OSRICItem extends Item {
 
     switch (type) {
       case 'skill':
-        const dd = OSRICDicer.create(
+        const dd = await OSRICDicer.create(
           {
             sourceActor: actor,
             sourceItem: this,

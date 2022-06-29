@@ -101,7 +101,15 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             if ((sourceItem && sourceItem.type === 'weapon')) {
                 let specialMetal = false; // Need to know if we found special metal in item
                 const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
-                const itemPotency = sourceItem && sourceItem.type === 'weapon' ? sourceItem.data.data.attack.magicPotency : 0;
+                let itemPotency = 0;
+                if (sourceItem && sourceItem.type === 'weapon') {
+                    itemPotency = sourceItem.data.data.attack.magicPotency;
+                }
+                // include ammo if it exists
+                if (dd.ammo && dd.ammo.data.data?.attack?.magicPotency) {
+                    itemPotency += dd.ammo.data.data?.attack?.magicPotency;
+                }
+
                 // we also include the action entry from the weapon, incase special settings are used for this attack
                 const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
                 const actionProperties =
@@ -562,11 +570,18 @@ export async function getDamageFormulas(targetToken, dd) {
 
         // addin bonus magic damage if the weapon is identified
         const formulaDamage = weaponFormulaDamage +
-            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+            ((weaponFormulaBonusDamage && sourceItem.isIdentified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
         const largeFormulaDamage = largeWeaponFormulaDamage +
-            ((weaponFormulaBonusDamage && sourceItem.data.data.attributes.identified) ? ` + ${weaponFormulaBonusDamage}` : "");
+            ((weaponFormulaBonusDamage && sourceItem.isIdentified) ? ` + ${weaponFormulaBonusDamage}` : "");
 
+        // include ammo
+        let ammoFormulaDmg = dd.ammo ? dd.ammo.data.data.damage.normal +
+            ((dd.ammo.data.data.damage.magicBonus && dd.ammo.isIdentified) ? `+ ${dd.ammo.data.data.damage.magicBonus}` : "") : '';
+        if (weaponFormulaBonusDamage && ammoFormulaDmg) ammoFormulaDmg = `${ammoFormulaDmg} + ${weaponFormulaBonusDamage}`;
+        let ammoLargeFormulaDmg = dd.ammo ? dd.ammo.data.data.damage.large +
+            ((dd.ammo.data.data.damage.magicBonus && dd.ammo.isIdentified) ? `+ ${dd.ammo.data.data.damage.magicBonus}` : "") : '';
+        if (weaponFormulaBonusDamage && ammoLargeFormulaDmg) ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
 
         // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
@@ -623,8 +638,10 @@ export async function getDamageFormulas(targetToken, dd) {
             (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
             (targeted ? `+@targeted` : '');
 
-        let formulaCalcs = formulaDamage + formulaTail;
-        let largeFormulaCalcs = largeFormulaDamage + formulaTail;
+        let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + formulaTail;
+        let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + formulaTail;
+
+        // debug.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
         damageFormulas = [{
             formula: formulaCalcs,

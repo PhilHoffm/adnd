@@ -1325,12 +1325,11 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _itemChatRoll", { item });
     if (item.type === 'weapon') {
       // dialog for weapon use
-      debug.log("actor-sheet.js _itemChatRoll2", event);
       this.actor._makeAttackWithItem(event, item);
 
       // const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
       // if (attackDetails) {
-      //   const dd = OSRICDicer.create(
+      //   const dd = await OSRICDicer.create(
       //     {
       //       sourceActor: this.actor,
       //       sourceToken: this.token,
@@ -1345,7 +1344,6 @@ export class OSRICActorSheet extends ActorSheet {
       // }
     } else {
       // chatCard for actions/etc
-      debug.log("actor-sheet.js _itemChatRoll3", event);
       item._chatRoll(data);
     }
 

@@ -311,6 +311,8 @@ export async function rollDamage(dd, targetToken = null) {
 export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
+    debug.log("dice.js rollAttack", { dd });
+
     // only show weapon in flavor if it's truely identified (even if DM)
     (dd.options.label = dd.item ?
         (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
@@ -405,9 +407,11 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
     if (dd.item) {
         // add in modifier to hit from identified magic items
-        if (dd.item.data.data.attributes.identified && dd.item.data.data.attack.magicBonus) {
+        if (dd.item.isIdentified && dd.item.data.data.attack.magicBonus) {
             bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
         }
+        if (dd.ammo && dd.ammo.isIdentified && dd.ammo.data.data?.attack?.magicBonus)
+            bonusFormula.push(`${dd.ammo.data.data.attack.magicBonus}`);
 
         // get the modifiers for hit from proficiencies
         let proficientWithWeapon = false;
@@ -482,7 +486,7 @@ async function osricAttackRoll(dd, targetToken) {
     const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
-    debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
+    // debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
     if (!dd.options.situational)
         dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`)
     if (isNaN(dd.situational.mod)) return null;

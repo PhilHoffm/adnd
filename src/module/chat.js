@@ -254,7 +254,7 @@ async function chatAction(event) {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    const dd = OSRICDicer.create(
+    const dd = await OSRICDicer.create(
         {
             event: event,
             sourceActor: sourceActor,
