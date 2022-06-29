@@ -1,6 +1,6 @@
 <section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
     {{!-- <header id="party-sheet">Party Tracker</header> --}}
-    <ol class="party-tracker directory-list">
+    <div class="party-tracker directory-list">
         <nav class="party-commands">
             <div class="flexrow">
                 <a class="boxed party-longrest" title="Long rest for party"><i class="fas fa-campground"></i></a>
@@ -11,7 +11,7 @@
                 <div class="boxed time-custom" title="Advance time..."><i class="fas fa-clock"></i></div>
             </div>                
         </nav>
-        <ol class="party-members">
+        <div class="party-members">
             <nav class="flexrow">
                 <h2>Members</h2>
             </nav>
@@ -25,10 +25,10 @@
                     </li>
                 {{/each}}                    
             </nav>
-        </ol>
+        </div>
         <br>
 
-        <ol class="party-awards">
+        <div class="party-awards">
             <nav class="flexrow">
                 <h2>Awards</h2>
                 <div class="control">
@@ -73,9 +73,9 @@
                     </li>
                 {{/each}}
             </nav>
-        </ol>
+        </div>
 
-        <ol class="party-logs">
+        <div class="party-logs">
             <nav class="flexrow">
                 <h3>Logs</h3>
                 <div class="control">
@@ -89,9 +89,9 @@
                     </span>
                 {{/each}}
             </nav>
-        </ol>
+        </div>
 
-    </ol>
+    </div>
 
     <footer class="directory-footer"></footer>
 </section>

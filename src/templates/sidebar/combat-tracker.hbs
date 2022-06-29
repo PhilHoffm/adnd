@@ -59,7 +59,7 @@
         </nav>
     </header>
 
-    <ol id="combat-tracker" class="directory-list">
+    <div id="combat-tracker" class="directory-list">
         {{#each combat.turns}}
         {{!-- {{log "combat-tracker.hbs this" this}}
         {{log "combat-tracker.hbs index" @index}} --}}
@@ -80,7 +80,7 @@
                 {{/if}}
             {{/if}}
         {{/each}}
-    </ol>
+    </div>
 
     <nav id="combat-controls" class="directory-footer flexrow">
     {{#if hasCombat}}

@@ -2,7 +2,7 @@
     {{#if actor.data.data.weapons.length}}
         {{!-- <div class="grouping-border"> --}}
             <div class="hud-actions">
-                <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.weapons.length}};">
+                <div class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.weapons.length}};">
                     {{#each actor.data.data.weapons as |item id|}}
                         {{#if item.notAmmo}}
                             <li class="mini-action item flexrow weapon-card with-background-image" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}" title="{{item.name}}" style="background-image: url('{{item.img}}')">
@@ -12,7 +12,7 @@
                             </li>
                         {{/if}}
                     {{/each}}
-                </ol>
+                </div>
             </div>
         {{!-- </div> --}}
     {{/if}}

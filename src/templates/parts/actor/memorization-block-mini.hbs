@@ -6,7 +6,7 @@
     {{#if actor.hasSpellSlots}}
     {{!-- <div class="grouping-border"> --}}
         <div class="spells-list">
-            {{!-- <ol class="mini-actions-buttons"> --}}
+            {{!-- <div class="mini-actions-buttons"> --}}
                 {{#each data.memorizations as |slotData spellType|}}
                 {{!-- {{log "memorization-block-mini.hbs slotData" slotData}} 
                 {{log "memorization-block-mini.hbs spellType" spellType}} --}}
@@ -14,7 +14,7 @@
                         <div class="item-header memorization-titles" style="background-color:white; text-align:center;height:50px">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
                     </div> --}}
                     <div class="hud-actions">
-                        <ol class="mini-actions-buttons" style="--action-button-size: {{slotData.totalSlots}};">
+                        <div class="mini-actions-buttons" style="--action-button-size: {{slotData.totalSlots}};">
                             {{#each slotData.spellslots.value as |slotCount level| }}
                                 {{#if slotCount}}
                                     {{!-- {{log "memorization-block-mini.hbs slotCount" slotCount}} --}}
@@ -35,10 +35,10 @@
                                         {{/each}}
                                 {{/if}}
                             {{/each}}
-                        </ol>
+                        </div>
                     </div>
                 {{/each}}
-            {{!-- </ol> --}}
+            {{!-- </div> --}}
         </div>    
     {{!-- </div> --}}
     {{/if}}

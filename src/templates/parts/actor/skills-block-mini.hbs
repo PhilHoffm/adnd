@@ -3,7 +3,7 @@
     {{#if actor.data.data.skills.length}}
         {{!-- <div class="grouping-border"> --}}
             <div class="hud-actions">
-                <ol class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.skills.length}};">
+                <div class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.skills.length}};">
                     {{#each actor.data.data.skills as |item id|}}
                         <li class="mini-action item with-background-image" data-id="{{item.id}}" data-type="{{item.type}}" title="{{item.name}}" style="background-image: url('{{item.img}}')">
                             <div class="mini-action-button action-name rollable chatCard-roll" >
@@ -11,7 +11,7 @@
                             </div>                
                         </li>
                     {{/each}}
-                </ol>
+                </div>
             </div>
         {{!-- </div> --}}
     {{/if}}

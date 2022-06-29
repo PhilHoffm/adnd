@@ -1,13 +1,13 @@
 
 <div class="hud-actions">
     {{#if actions.length}}
-        <ol class="mini-actions-buttons" style="--action-button-size: {{actionCount}};">
+        <div class="mini-actions-buttons" style="--action-button-size: {{actionCount}};">
             {{#each actionList as |actionGroup actionGroupName|}}
                 <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" title="{{actionGroupName}}">
                     <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
                 </li>
             {{/each}}
-        </ol>
+        </div>
     {{/if}}
 </div>
 

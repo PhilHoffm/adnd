@@ -6,7 +6,7 @@
         <div class="category inventory">
 
             {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
-            <ol class="item item-list">
+            <div class="item item-list">
                 {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                     <li class="item item-entry flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
@@ -17,7 +17,7 @@
                         </div>
                     </li>
                 {{/each}}
-            </ol>
+            </div>
             {{/if}}
         </div>
         {{!-- {{/if}} --}}

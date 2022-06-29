@@ -8,7 +8,7 @@
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
             <div class="actionGroup" >
-                <ul class="action-header">
+                <div class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
                         <div class="action-groupname rollable actionCard-roll">{{capfirst ../item.type}}:{{actionGroupName}}</div>
                         {{#if ../item}}
@@ -20,7 +20,7 @@
                             <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
                         </div>
                     </li>
-                </ul>
+                </div>
 
                 {{#each actionGroup.actions as |action gindex|}}
                 {{!-- {{log "actions-block.hbs action===>" action}} --}}

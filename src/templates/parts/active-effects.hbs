@@ -1,4 +1,4 @@
-<ol class="items-list effects-list">
+<div class="items-list effects-list">
     {{#each effects as |section sid|}}
     {{!-- <div {{#if section.effects.length}}class="effect-list-types"{{/if}}> --}}
 
@@ -11,7 +11,7 @@
             </div>
         </li>
 
-        <ol class="item-list">
+        <div class="item-list">
             {{#each section.effects as |effect|}}
             
             {{#if effect.isVisible}}
@@ -39,7 +39,7 @@
             </li>
             {{/if}}
             {{/each}}
-        </ol>
+        </div>
     {{!-- </div> --}}
     {{/each}}
-</ol>
+</div>
