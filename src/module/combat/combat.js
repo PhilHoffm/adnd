@@ -12,9 +12,10 @@ import * as debug from "../debug.js";
  * @param {*} sourceAction 
  * @param {*} bDamage 
  * @param {*} dmgDone 
+ * @param {*} ammo
  * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
  */
-export async function applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone) {
+export async function applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
     // console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
     let targetActor = targetToken ? targetToken.actor : undefined;
@@ -106,8 +107,8 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                     itemPotency = sourceItem.data.data.attack.magicPotency;
                 }
                 // include ammo if it exists
-                if (dd.ammo && dd.ammo.data.data?.attack?.magicPotency) {
-                    itemPotency += dd.ammo.data.data?.attack?.magicPotency;
+                if (ammo && ammo.data.data?.attack?.magicPotency) {
+                    itemPotency += ammo.data.data?.attack?.magicPotency;
                 }
 
                 // we also include the action entry from the weapon, incase special settings are used for this attack
