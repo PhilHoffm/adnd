@@ -407,13 +407,14 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
     if (dd.item) {
         // add in modifier to hit from identified magic items
-        if (dd.item.isIdentified && dd.item.data.data.attack.magicBonus) {
+        const ammo = await dd.item.getAmmo(true);
+        if (ammo && ammo.data.data?.attack?.magicBonus)
+            bonusFormula.push(`${ammo.data.data.attack.magicBonus}`);
+
+        if (((!ammo) || (ammo && dd.item.data.data.attack.type === 'ranged'))
+            && dd.item.data.data.attack.magicBonus) {
             bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
         }
-        const ammo = await dd.item.getAmmo(true);
-        debug.log("dice.js osricAttackRoll", { ammo })
-        if (ammo && ammo.isIdentified && ammo.data.data?.attack?.magicBonus)
-            bonusFormula.push(`${ammo.data.data.attack.magicBonus}`);
 
         // get the modifiers for hit from proficiencies
         let proficientWithWeapon = false;

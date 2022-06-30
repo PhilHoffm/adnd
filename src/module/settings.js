@@ -146,6 +146,20 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const encumbranceIncludeCoin = game.settings.get("osric", "encumbranceIncludeCoin");
+  game.settings.register("osric", "encumbranceIncludeCoin", {
+    name: "SETTINGS.encumbranceIncludeCoin",
+    hint: "SETTINGS.encumbranceIncludeCoinTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: encumbranceIncludeCoin => {
+      CONFIG.OSRIC.settings.encumbranceIncludeCoin = encumbranceIncludeCoin
+    }
+  });
+
   //const automateVisonLighting = game.settings.get("osric", "automateVisonLighting");
   game.settings.register("osric", "automateVisonLighting", {
     name: "SETTINGS.automateVisonLighting",

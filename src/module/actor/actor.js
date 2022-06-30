@@ -672,7 +672,7 @@ export class OSRICActor extends Actor {
    * @return {undefined}
    */
   _prepareCharacterItems(data) {
-    // console.log("actor.js", "_prepareCharacterItems", "data-->", data);
+    // debug.log("actor.js _prepareCharacterItems data-->", data);
 
     data.weapons = this.data.items.filter(function (item) { return item.type === 'weapon' });
 
@@ -726,7 +726,7 @@ export class OSRICActor extends Actor {
     });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
 
-    // calculate weight carried
+    // calculate weight carried/encumbrance
     const weightItems = this.items.filter((item) => {
       return ['equipped', 'carried'].includes(item.data?.data?.location?.state);
     });
@@ -737,6 +737,19 @@ export class OSRICActor extends Actor {
       carriedWeight += (count * weight);
     });
     //TODO: add coin weight carried 
+    if (game.osric.config.settings.encumbranceIncludeCoin) {
+      const coinWeight = (1 / OSRIC.currencyWeight[game.osric.config.settings.osricVariant]);
+      let coinCount = 0;
+      for (const coin in data.currency) {
+        if (!isNaN(data.currency[coin]))
+          coinCount += parseInt(data.currency[coin]) || 0;
+      }
+      if (coinCount) {
+        const coinTotalWeight = (coinCount * coinWeight);
+        carriedWeight += coinTotalWeight;
+      }
+    }
+
     this.carriedweight = Number(carriedWeight).toFixed(2);
     //
 

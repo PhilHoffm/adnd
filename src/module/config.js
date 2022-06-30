@@ -768,6 +768,11 @@ OSRIC.npcSaveTable = {
 //     }
 // }
 
+OSRIC.currencyWeight = {
+    "0": 10,
+    "1": 10,
+    "2": 50,
+}
 OSRIC.itemTypes = [
     "Alchemical",
     "Ammunition",

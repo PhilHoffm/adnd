@@ -78,10 +78,10 @@ export async function actionsHUD(token, selected) {
     // add a actorID tag so we can compare. If they click from one token to another display doesnt change
     let actionButtonText = `<div class="action-buttons-menu" data-id="${token.id}" >`;
     const actionHTMLText = actionButtonText.concat(
-        `<li>`, skillsDisplay, `</li>`,
-        `<li>`, weaponsDisplay, `</li>`,
-        `<li>`, spellsDisplay, `</li>`,
-        `<li>`, actionsDisplay, `</li>`,
+        `<div>`, skillsDisplay, `</div>`,
+        `<div>`, weaponsDisplay, `</div>`,
+        `<div>`, spellsDisplay, `</div>`,
+        `<div>`, actionsDisplay, `</div>`,
         `</div>`)
     const allActionsHTML = footer.insertAdjacentHTML('afterbegin', actionHTMLText);
 
