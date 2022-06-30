@@ -1804,7 +1804,7 @@ export class OSRICActor extends Actor {
       return ['equipped'].includes(item.data?.data?.location?.state);
     });
     const specialItems = this.items.filter((item) => {
-      return ['race'].includes(item.type);
+      return ['race', 'background', 'ability'].includes(item.type);
     });
     const itemList = equippedItems.concat(specialItems);
 

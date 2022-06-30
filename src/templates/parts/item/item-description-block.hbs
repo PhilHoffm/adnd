@@ -12,33 +12,6 @@
 
 {{!-- {{log "item-description-block.hbs data" data}} --}}
 {{#if item.isIdentified}}
-
-    {{!-- properties --}}
-    <fieldset>
-        <legend>{{ localize "OSRIC.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
-        <div class="general-properties-row">
-            {{#if data.attributes.properties }}
-                {{#each data.attributes.properties as |property index|}}
-                    <div class="general-properties-column">
-                        <li class="flexrow" data-index={{index}}>
-                            <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" placeholder="{{localize "OSRIC.placeholder"}}" />
-                            <div class="short-field">
-                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </li>
-                    </div>
-                {{/each}}
-            {{else}}
-                <div style="text-align:center;">{{localize "OSRIC.none"}}</div>
-            {{/if}}
-        </div>
-    </fieldset>
-    
-    {{>"systems/osric/templates/parts/item/item-skillmods-block.hbs"}}
-
-    {{#includes item.type 'item||weapon||armor||container||potion||spell'}}
-        {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
-    {{/includes}}
     <fieldset>
         <legend>{{ localize "OSRIC.description" }}</legend>
             {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}

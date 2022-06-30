@@ -1,51 +1,80 @@
+
 <div class="item-attributes">
+    {{#if item.isIdentified}}
 
-    <fieldset>
-        <legend>{{ localize "OSRIC.itemattributes" }}</legend>
-        <div class="item-header-titles flexrow">
-            <div class="item-type">
-                <label class="resource-label">{{localize "OSRIC.type"}}</label>
+    {{!-- properties --}}
+        <fieldset>
+            <legend>{{ localize "OSRIC.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+            <div class="general-properties-row">
+                {{#if data.attributes.properties }}
+                    {{#each data.attributes.properties as |property index|}}
+                        <div class="general-properties-column">
+                            <li class="flexrow" data-index={{index}}>
+                                <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" placeholder="{{localize "OSRIC.placeholder"}}" />
+                                <div class="short-field">
+                                    <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </li>
+                        </div>
+                    {{/each}}
+                {{else}}
+                    <div style="text-align:center;">{{localize "OSRIC.none"}}</div>
+                {{/if}}
             </div>
-            <div class="item-subtype">
-                <label class="resource-label">{{localize "OSRIC.subtype"}}</label>
-            </div>
-            <div class="item-rarity">
-                <label class="resource-label">{{localize "OSRIC.rarity"}}</label>
-            </div>
-        </div>
+        </fieldset>
 
-        <div class="flexrow">
-            <div class="item-type">
-                <select name="data.attributes.type">
-                    {{#select data.attributes.type}}
-                        <option value="">{{localize "OSRIC.none"}}</option>
-                        {{#each config.itemTypes as |name type|}}
-                            <option value="{{name}}">{{name}}</option>
-                        {{/each}}
-                    {{/select}}
-                </select>
-            </div>
-            <div class="item-subtype">
-                <select name="data.attributes.subtype">
-                    {{#select data.attributes.subtype}}
-                        <option value="">{{localize "OSRIC.none"}}</option>
-                        {{#each config.itemTypes as |name type|}}
-                            <option value="{{name}}">{{name}}</option>
-                        {{/each}}
-                    {{/select}}
-                </select>
-            </div>
-            <div class="item-rarity">
-                <select name="data.attributes.rarity">
-                    {{#select data.attributes.rarity}}
-                        <option value="">{{localize "OSRIC.none"}}</option>
-                        {{#each config.itemRarityTypes as |name type|}}
-                            <option value="{{name}}">{{name}}</option>
-                        {{/each}}
-                    {{/select}}
-                </select>
-            </div>
-        </div>
-    </fieldset>
+        {{!-- skill mods --}}
+        {{>"systems/osric/templates/parts/item/item-skillmods-block.hbs"}}
 
+        {{#includes item.type "race||class||proficiency||bundle||skill||encounter||ability||background"}}
+        {{else}}
+            <fieldset>
+                <legend>{{ localize "OSRIC.itemattributes" }}</legend>
+                <div class="item-header-titles flexrow">
+                    <div class="item-type">
+                        <label class="resource-label">{{localize "OSRIC.type"}}</label>
+                    </div>
+                    <div class="item-subtype">
+                        <label class="resource-label">{{localize "OSRIC.subtype"}}</label>
+                    </div>
+                    <div class="item-rarity">
+                        <label class="resource-label">{{localize "OSRIC.rarity"}}</label>
+                    </div>
+                </div>
+
+                <div class="flexrow">
+                    <div class="item-type">
+                        <select name="data.attributes.type">
+                            {{#select data.attributes.type}}
+                                <option value="">{{localize "OSRIC.none"}}</option>
+                                {{#each config.itemTypes as |name type|}}
+                                    <option value="{{name}}">{{name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+                    </div>
+                    <div class="item-subtype">
+                        <select name="data.attributes.subtype">
+                            {{#select data.attributes.subtype}}
+                                <option value="">{{localize "OSRIC.none"}}</option>
+                                {{#each config.itemTypes as |name type|}}
+                                    <option value="{{name}}">{{name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+                    </div>
+                    <div class="item-rarity">
+                        <select name="data.attributes.rarity">
+                            {{#select data.attributes.rarity}}
+                                <option value="">{{localize "OSRIC.none"}}</option>
+                                {{#each config.itemRarityTypes as |name type|}}
+                                    <option value="{{name}}">{{name}}</option>
+                                {{/each}}
+                            {{/select}}
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        {{/includes}}
+    {{/if}}
 </div>

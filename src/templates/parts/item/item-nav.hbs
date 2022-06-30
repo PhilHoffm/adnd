@@ -5,10 +5,11 @@
 <nav class="sheet-tabs" data-group="primary">
     <div class="tabs flexrow">
         <a class="item" data-tab="description">Description</a>
-        {{#includes item.data.type 'item||weapon||armor||skill||ability||potion'}}
-        <a class="item" data-tab="actions">Actions</a>
+        {{#includes item.data.type 'item||weapon||armor||skill||ability||potion||spell'}}
+            <a class="item" data-tab="actions">Actions</a>
         {{/includes}}
-        {{!-- <a class="item" data-tab="attributes">Attributes</a> --}}
+        
+        <a class="item" data-tab="attributes">Attributes</a>
         
         {{#if (eq item.data.type 'container')}}
             <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
@@ -21,6 +22,9 @@
             {{/if}}
         {{/if}}
 
-        <a class="item" data-tab="effects">Effects</a>
+        {{#if (eq item.data.type 'spell')}}
+        {{else}}
+            <a class="item" data-tab="effects">Effects</a>
+        {{/if}}
     </div>
 </nav>
