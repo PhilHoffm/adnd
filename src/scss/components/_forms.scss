@@ -145,6 +145,15 @@
     text-align: right;
   }
 
+  .rollable {
+    &:hover,
+    &:focus {
+      cursor: pointer;
+      text-shadow: 0 0 8px red;
+    }
+  }
+
+
   .filter-search {
     flex-basis: 25px;
     flex-grow: 0;

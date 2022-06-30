@@ -216,13 +216,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   .item-location {
     flex-basis: 25px;
     flex-grow: 0;
-    // text-align: center;
-    // font-size: 10px;
-    // flex-grow: 2;
-    // margin: 0;
-    // overflow: hidden;
-    // font-size: 13px;
-    // text-align: right;
+    text-align: center;
     align-items: center;
   }    
 
@@ -234,6 +228,12 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     text-align: left;
     align-items: center;
   }    
+  .magic {
+    color:darkblue;
+  }
+  .gm-unidentified {
+    color:red;
+  }
 }
 
 // .item-name {

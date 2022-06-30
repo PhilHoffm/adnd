@@ -78,7 +78,7 @@
             
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
             
-            <div class="filter-name" title="Source, {{#if item.pack}}Compendium: {{item.pack}}{{else}}World{{/if}}">{{item.name}}</div>
+            <div class="filter-name item-edit rollable" title="Source, {{#if item.pack}}Compendium: {{item.pack}}{{else}}World{{/if}}">{{item.name}}</div>
 
             {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                 <div class="item-filter-value item-filter-{{removedots field}}">

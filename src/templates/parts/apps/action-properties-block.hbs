@@ -1,5 +1,5 @@
 <div>
-    <div class="action-properties-section">
+    {{!-- <div class="action-properties-section">
         <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}
             <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
         </div>
@@ -17,5 +17,25 @@
                 </div>
             </li>
         {{/each}}
-    </div>        
+    </div>         --}}
+
+    <fieldset>
+        <legend>{{ localize "OSRIC.actions.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+        <div class="general-properties-row">
+            {{#if action.properties.length }}
+                {{#each action.properties as |property|}}
+                    <div class="general-properties-column">
+                        <li class="flexrow" data-index={{@index}}>
+                            <input type="text" name="properties.{{@index}}" value="{{property}}" />
+                            <div class="short-field">
+                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                            </div>
+                        </li>
+                    </div>
+                {{/each}}
+            {{else}}
+                <div style="text-align:center;">{{localize "OSRIC.none"}}</div>
+            {{/if}}
+        </div>
+    </fieldset>    
 </div>            

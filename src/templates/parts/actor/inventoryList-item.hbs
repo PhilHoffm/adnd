@@ -1,3 +1,4 @@
+{{!-- {{log "inventoryList-item.hbs" this}} --}}
 <li class="item item-entry flexrow reveal-hidden "
     data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
@@ -7,7 +8,15 @@
                     <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
                 {{/if}}
             {{/if}}
-            <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
+            <div class="item-name text-trunc {{item.css}}">
+                <h4>
+                    {{item.name}}
+                    {{!-- {{#if isGM}}{{#if item.isIdentifiedRaw}}{{else}}
+                            [{{localize "OSRIC.unidentified"}}]
+                        {{/if}}
+                    {{/if}} --}}
+                </h4>
+            </div>
             <div class="item-location">
                 <div class="item-location-controls">
                     <i class="fas fa-{{lookup config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
@@ -25,7 +34,7 @@
 {{#if item.contains}}
     <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.data.flags.osric.display.collapsedState}}">
         {{#each item.contains as |subItem subId|}}
-            {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=subItem config=@root.config}}
+            {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" isGM=@root.isGM item=subItem config=@root.config}}
         {{/each}}
     </div>
 {{/if}}

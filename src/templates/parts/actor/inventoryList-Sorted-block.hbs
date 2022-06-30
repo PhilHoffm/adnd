@@ -1,5 +1,5 @@
 {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
-{{log "inventoryList-Sorted-block.hbs this" this}}
+{{!-- {{log "inventoryList-Sorted-block.hbs this" this}} --}}
 <fieldset class="border-top">
     <legend>{{ localize "OSRIC.equipment" }}<a class="item-control item-create" title="Create item" data-type="item"><i class="fas fa-plus"></i></a></legend>
     <div class="category inventory">
@@ -23,7 +23,7 @@
             {{#each actor.inventoryItems as |item id|}}
                 {{#if item.containedIn}}
                 {{else}}
-                    {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" item=item config=@root.config}}
+                    {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" isGM=@root.isGM item=item config=@root.config}}
                 {{/if}}
             {{/each}}
         </div>

@@ -105,14 +105,21 @@ export class OSRICItem extends Item {
     const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
     return identified;
   }
+
+  get isMagic() {
+    return this.data?.data?.attributes ? this.data.data.attributes.magic : false;
+  }
+  get notMagic() {
+    return this.data?.data?.attributes ? !this.data.data.attributes.magic : true;
+  }
   /** @override */
   get name() {
     if (game.user.isGM)
-      return `${super.name}${!this.isIdentifiedRaw ? ` [${game.i18n.localize("OSRIC.unidentified")}]` : ''}`;
+      return `${super.name}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
       let unknownName = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
       const [match, ...rest] = super.name.match(/^([\w\p]+)/);
-      if (rest[0]) unknownName = rest[0];
+      if (rest[0] && this.type !== 'spell') unknownName = rest[0];
       return unknownName;
     }
     return super.name;
@@ -120,6 +127,7 @@ export class OSRICItem extends Item {
   get nameRaw() {
     return super.name;
   }
+
   /**
    * inContainer getter
    */
@@ -142,6 +150,13 @@ export class OSRICItem extends Item {
     return !this.isAmmo;
   }
 
+  //getter for css used for items
+  get css() {
+    return [
+      !this.isIdentifiedRaw && game.user.isGM ? "gm-unidentified" : '',
+      this.isMagic && this.isIdentified ? "magic" : '',
+    ].filterJoin(" ");
+  }
   /**
    * is this item equpped?
    */
