@@ -25,6 +25,9 @@
     <section class="sheet-body">
 
         <div class="tab" data-group="primary" data-tab="main">
+            {{!-- skill mods --}}
+            {{>"systems/osric/templates/parts/item/item-skillmods-block.hbs"}}
+            
             {{!-- Description --}}
             <div class="race-description">
                 {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}

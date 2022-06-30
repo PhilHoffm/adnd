@@ -889,6 +889,9 @@ export async function rollSkillCheck(dd) {
 
         mod += parseInt(dd.item.data.data.features.modifiers[modType]);
     });
+    // apply mods from items like armor/race/etc for this skill
+    mod += dd.source.getEquipmentSkillMods(dd.item.name);
+
     // not sure what use the formula will be in future but here it is.
 
     const modFormula = dd.item.data.data.features.modifiers.formula ? dd.item.data.data.features.modifiers.formula : 0;

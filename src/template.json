@@ -306,6 +306,7 @@
                "subtype":"",
                "magic":false,
                "properties": [],
+               "skillmods": [],
                "identified":true
             },
             "charges":{
@@ -605,7 +606,8 @@
       },
       "race":{
          "templates":[
-            "itemDescription"
+            "itemDescription",
+            "itemDetails"
          ],
          "abilityList": [
 

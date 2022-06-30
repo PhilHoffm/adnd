@@ -22,6 +22,10 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     width: 33.33%;
     padding: 5px;
   }
+  .item-skill-modifier-column.li {
+    border: 1px groove black;
+  }
+  
   .general-properties-row:after {
     content: "";
     display: table;
@@ -32,6 +36,18 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     margin-top: auto;
     margin-bottom: auto;
   }
+  .skill-mod-field {
+    flex-basis: 60px;
+    flex-grow: 0;
+    text-align: center;
+    font-size: 0.99em;
+    input {
+      margin: 3px 0;
+      border-bottom: none;
+    }
+  }
+
+
 }
 
 .icon-row {

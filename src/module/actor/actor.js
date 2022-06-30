@@ -1787,5 +1787,37 @@ export class OSRICActor extends Actor {
     }
 
   }
+
+
+  /**
+   * 
+   * Get any modifiers applied for name from equipped items
+   * and some specials like race
+   * 
+   * @param {String} name 
+   * @returns Integer
+   */
+  getEquipmentSkillMods(name) {
+    let mod = 0;
+    // get list of equipped items
+    const equippedItems = this.items.filter((item) => {
+      return ['equipped'].includes(item.data?.data?.location?.state);
+    });
+    const specialItems = this.items.filter((item) => {
+      return ['race'].includes(item.type);
+    });
+    const itemList = equippedItems.concat(specialItems);
+
+    itemList.forEach(item => {
+      if (item.data.data.attributes.skillmods)
+        for (const skillmod of Object.values(item.data.data.attributes.skillmods)) {
+          if (name.toLowerCase() === skillmod.name.toLowerCase()) {
+            mod += skillmod.value;
+          }
+        }
+    });
+    return mod;
+  }
+
 } // end export
 

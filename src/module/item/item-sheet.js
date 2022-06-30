@@ -279,6 +279,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     html.find('.general-properties-controls').click(this._manageProperties.bind(this));
 
+    html.find('.item-skill-modifier-controls').click(this._manageSkillModifiers.bind(this));
+
+
     // html.find('.class-subitem-level').change(this._classSubItemLevel.bind(this));
     html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
     html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
@@ -512,6 +515,38 @@ export class OSRICItemSheet extends ItemSheet {
     this.object.update({ 'data.npcList': bundle });
   }
 
+
+  /**
+   * 
+   * Add/remove skill mods properties on items
+   * 
+   * @param {*} event 
+   */
+  async _manageSkillModifiers(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const index = li?.dataset?.index || undefined;
+    const action = dataset.action;
+
+    const bundle = foundry.utils.deepClone(Object.values(this.object.data.data?.attributes?.skillmods)) || [];
+    switch (action) {
+      case 'create':
+        // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
+        bundle.push({ name: '', value: 0 });
+        await this.object.update({ 'data.attributes.skillmods': bundle });
+        break;
+
+      case 'remove':
+        if (index) {
+          bundle.splice(index, 1);
+          await this.object.update({ 'data.attributes.skillmods': bundle });
+        }
+        break;
+    }
+
+  }
   /**
    * 
    * Add/remove properties fields
