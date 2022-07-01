@@ -314,7 +314,7 @@ export class OSRICItem extends Item {
       if (ammoId) {
         ammo = await this.actor.getEmbeddedDocument("Item", ammoId);
         // only return ammo if it's a weapon if ammoIsWeapon
-        if (ammo.type !== 'weapon' && ammoIsWeapon) ammo = null;
+        if (ammo && ammo.type !== 'weapon' && ammoIsWeapon) ammo = null;
       }
     }
     return ammo;
