@@ -346,3 +346,60 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', 
         }, options).render(true);
     });
 }
+
+/**
+ * 
+ * 
+ * 
+ * @param {*} damageLabel 
+ * @param {*} cancelLabel 
+ * @param {*} title 
+ * @param {*} options 
+ * @returns 
+ */
+export async function getDamage(damageLabel = 'Damage', cancelLabel = 'Cancel', title = 'Apply Damage', options = {}) {
+    // debug.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
+    let defmod = 0;
+    // we set a flag on this user that stores this situational value and reuse it if it exists
+    const damageDice = await game.user.getFlag("osric", 'getDamage') || [];
+    if (damageDice[title.slugify({ strict: true })]) {
+        const mod = parseInt(damageDice[title.slugify({ strict: true })].value) || 0;
+        if (mod) defmod = mod;
+    }
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-damage.hbs", {
+        defmod,
+        CONFIG,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        let modifier = 0;
+        modifier = parseInt(form.modifier.value);
+        if (isNaN(modifier)) modifier = 0;
+        const dmgAdjustment = form.dmgAdjustment.value;
+
+        damageDice[title.slugify({ strict: true })] = { value: modifier };
+        game.user.setFlag("osric", 'getDamage', damageDice);
+        const result = { mod: modifier, rollMode: form.rollMode.value, dmgAdjustment: dmgAdjustment };
+        return result;
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: damageLabel,
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: cancelLabel,
+                    callback: html => resolve(undefined)
+                }
+            },
+            close: () => resolve(undefined)
+        }, options).render(true);
+    });
+}

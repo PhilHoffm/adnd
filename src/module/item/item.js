@@ -38,7 +38,7 @@ export class OSRICItem extends Item {
     new Promise((resolve, reject) => {
       super.prepareDerivedData();
       resolve();
-    }).then(() => {
+    }).then(async () => {
 
       // for v10
       // this.nameRaw = this.name;
@@ -58,7 +58,9 @@ export class OSRICItem extends Item {
 
         itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
       }
-
+      if (this.isOwned) {
+        this.ammo = await this.getAmmo();
+      }
       // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
       // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
 
@@ -114,6 +116,9 @@ export class OSRICItem extends Item {
   }
   /** @override */
   get name() {
+    if (!game.osric.config.settings.identificationItem)
+      return super.name();
+
     if (game.user.isGM)
       return `${super.name}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {

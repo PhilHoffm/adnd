@@ -259,9 +259,10 @@ export async function rollCast(dd) {
  * 
  * @param {*} dd 
  * @param {*} targetToken This is only used if we're using auto roll damage from an attack 
+ * @param {Boolean} skipSituational
  * @returns 
  */
-export async function rollDamage(dd, targetToken = null) {
+export async function rollDamage(dd, targetToken = null, skipSituational = false) {
 
     // we do this because weapons only hit one.
     dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
@@ -286,6 +287,15 @@ export async function rollDamage(dd, targetToken = null) {
             dd.data.dmgFormulas = damageFormulas;
             await adjustHPRoll(dd, target);
         }
+    }
+
+    if (!skipSituational && !dd.data.event.ctrlKey) {
+        const situational = await dialogManager.getDamage();
+        if (isNaN(situational.mod)) return;
+        dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
+        dd.options.situational = situational;
+    } else {
+        dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
     }
 
     if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
@@ -670,7 +680,7 @@ async function adjustHPRoll(dd, targetToken = null) {
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
     if (targetToken) dd.data.targets = new Set().add(targetToken);
-    const ammo = await dd.item.getAmmo(true);
+    const ammo = await dd.item?.getAmmo(true);
     if (!dd.targets.size > 0) {
         const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
         await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);

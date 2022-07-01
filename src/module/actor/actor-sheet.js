@@ -1326,22 +1326,6 @@ export class OSRICActorSheet extends ActorSheet {
     if (item.type === 'weapon') {
       // dialog for weapon use
       this.actor._makeAttackWithItem(event, item);
-
-      // const attackDetails = await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
-      // if (attackDetails) {
-      //   const dd = OSRICDicer.create(
-      //     {
-      //       sourceActor: this.actor,
-      //       sourceToken: this.token,
-      //       sourceItem: item,
-      //     },
-      //     {
-      //       isCastSpell: false,
-      //       acLocation: attackDetails.acLocation,
-      //       situational: { mod: attackDetails.mod, rollMode: attackDetails.rollMode },
-      //     });
-      //   diceManager.rollAttack(dd);
-      // }
     } else {
       // chatCard for actions/etc
       item._chatRoll(data);

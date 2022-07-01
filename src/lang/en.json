@@ -6,6 +6,7 @@
         "add" : "Add",
         "areyousure":"Are you sure you want to delete this?",
         "askattackmod": "Attack Modifier",
+        "askdamagemod": "Damage Modifier",
         "cancel":"Cancel",
         "CharacterName" : "Character Name",
         "confirm": "Confirmation Required",
@@ -603,6 +604,11 @@
 
         "ctShowOnlyVisible": "Combat-Tracker: Show only Visible",
         "ctShowOnlyVisibleTT": "Player can only see tokens in the CT that they can see with their character in the scene",
+
+        "identificationActor":"Identification: Actor",
+        "identificationActorTT":"Use identification settings for actors (if enabled, unidentified actor's name will be masked)",
+        "identificationItem":"Identification: Item",
+        "identificationItemTT":"Use identification settings for items (if enabled, unidentified item's name will be masked)",
 
         "osricVariantLabel": "Variant",
         "osricVariantTT": "OSRIC Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",

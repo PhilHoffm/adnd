@@ -37,13 +37,14 @@
                 <button data-action="healthchange-roll">
                     <div class="flexrow">
                         <div class="action-icon"><img src="{{localize config.icons.general.combat.damage}}" /></div>
-                        <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if
-                    item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})</div>
+                        {{#if item.ammo}}
+                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.ammo.data.data.damage.normal}}{{#if item.ammo.data.data.damage.large}}/{{item.ammo.data.data.damage.large}}{{/if}})</div>
+                        {{else}}
+                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})</div>
+                        {{/if}}
                     </div>
                 </button>
                 
-                {{> "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs"}}
-
             </div>
 
             

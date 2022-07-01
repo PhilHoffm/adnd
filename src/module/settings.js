@@ -188,6 +188,32 @@ export const registerSystemSettings = function () {
     }
   });
 
+  //const identificationActor = game.settings.get("osric", "identificationActor");
+  game.settings.register("osric", "identificationActor", {
+    name: "SETTINGS.identificationActor",
+    hint: "SETTINGS.identificationActorTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: identificationActor => {
+      CONFIG.OSRIC.settings.identificationActor = identificationActor
+    }
+  });
+
+  //const identificationItem = game.settings.get("osric", "identificationItem");
+  game.settings.register("osric", "identificationItem", {
+    name: "SETTINGS.identificationItem",
+    hint: "SETTINGS.identificationItemTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+    onChange: identificationItem => {
+      CONFIG.OSRIC.settings.identificationItem = identificationItem
+    }
+  });
+
   //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
   game.settings.register("osric", "npcNumberedNames", {
     name: "SETTINGS.OsricNPCNumberedName",

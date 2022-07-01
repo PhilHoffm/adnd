@@ -60,14 +60,13 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs",
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
-        "systems/osric/templates/parts/chat/chatCard-combatSelection-block.hbs",
-        "systems/osric/templates/parts/chat/chatCard-combatSelectionWeapon-block.hbs",
         "systems/osric/templates/parts/chat/chat-message.hbs",
         "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
         "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs",
         // dialogs
         "systems/osric/templates/dialogs/dialog-quantity.hbs",
         "systems/osric/templates/dialogs/dialog-get-attack.hbs",
+        "systems/osric/templates/dialogs/dialog-get-damage.hbs",
 
         //apps
         "systems/osric/templates/apps/item-browser.hbs",

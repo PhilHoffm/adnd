@@ -470,8 +470,16 @@ export async function getRolledDamage(dd) {
         let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         try {
             roll = new Roll(localFormula, dd.source.getRollData(), { rollMode: dd.rollMode });
+            // debug.log("getRolledDamage==>1", duplicate(roll))
             // debug.log("getRolledDamage 1", { roll })
             if (dd.dmgAdj === 'double') roll.alter(2, 0);
+            // if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
+            //     let match = dd.dmgAdj.match(/^x(\d+)/i);
+            //     if (match && match[1]) {
+            //         const multiplier = parseInt(match[1]);
+            //         rolledTotal *= multiplier;
+            //     }
+            // }            
             await roll.roll(rollOptions);
             if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
@@ -480,6 +488,7 @@ export async function getRolledDamage(dd) {
             return null;
         }
 
+        // debug.log("getRolledDamage==>1", duplicate(roll))
         return roll;
     };
 
@@ -627,8 +636,8 @@ export async function getDamageFormulas(targetToken, dd) {
             // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         }
         // debug.log("combat.js getDamageFormulas", dd.dmgSituational)
-        dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Damage`)
-        if (isNaN(dd.situational.mod)) return null;
+        // dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Damage`)
+        // if (isNaN(dd.situational.mod)) return null;
 
         const formulaTail =
             (profDamage ? `+${profDamage}` : '') +
@@ -708,9 +717,14 @@ export async function getDamageFormulas(targetToken, dd) {
         } else {
             formulaCalcs = formulaDamage;
         }
+
+        const rawformula = `${formulaCalcs}` +
+            (dd.situational.mod != 0 ? ` + @situational` : '');
+        formulaCalcs = `${formulaCalcs}` +
+            (dd.situational.mod != 0 ? ` + ${dd.situational.mod}` : '');
         damageFormulas = [{
             formula: formulaCalcs,
-            rawformula: formulaCalcs,
+            rawformula: rawformula,
             type: sourceAction.damagetype
         }];
 

@@ -17,6 +17,9 @@ export class OSRICActor extends Actor {
   }
   /** @override */
   get name() {
+    if (!game.osric.config.settings.identificationActor)
+      return super.name();
+
     if (['npc', 'lootable'].includes(this.type)) {
       if (!game.user.isGM && !this.isIdentified) {
         return game.i18n.localize("OSRIC.unknownActor");

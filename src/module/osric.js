@@ -137,7 +137,8 @@ Hooks.once('init', async function () {
     debugMode: game.settings.get("osric", "debugMode"),
     ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
     encumbranceIncludeCoin: game.settings.get("osric", "encumbranceIncludeCoin"),
-
+    identificationActor: game.settings.get("osric", "identificationActor"),
+    identificationItem: game.settings.get("osric", "identificationItem"),
   }
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;

@@ -187,7 +187,7 @@ async function chatAction(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
+    // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
@@ -265,7 +265,6 @@ async function chatAction(event) {
         },
         {
             isCastSpell: bCastSpell,
-            acLocation: acLocation,
             dmgAdjustment: dmgAdjustment,
 
             slotIndex: slotIndex,
