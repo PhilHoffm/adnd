@@ -1,7 +1,7 @@
 {{log "chat-message.hbs" this}}
 <li class="chat-message message flexcol {{cssClass}}" data-message-id="{{message._id}}" {{#if borderColor}}style="border-color:{{borderColor}}"{{/if}}>
     <header class="message-header flexrow">
-        <h4 class="message-sender"><div class="secure-name">{{alias}}</div></h4>
+        <h4 class="message-sender"><div data-id="{{message.speaker.token}}" class="secure-name">{{alias}}</div></h4>
         <span class="message-metadata">
             <time class="message-timestamp">{{timeSince message.timestamp}}</time>
             {{#if canDelete}}

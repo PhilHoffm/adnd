@@ -121,7 +121,7 @@ export async function rollItemMacro(rollParameters) {
         item = await actor.getEmbeddedDocument("Item", id);
     }
     if (item) {
-        // console.log("macros.js rollItemMacro", { item })
+        console.log("macros.js rollItemMacro", { item, type, macroData })
         // Trigger the item roll
         return item.runMacro(actor, type, macroData);
     } else {

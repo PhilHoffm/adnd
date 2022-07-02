@@ -243,7 +243,7 @@ export class OSRICItem extends Item {
         break;
 
       case 'weapon':
-        actor._makeAttackWithItem(this);
+        actor._makeAttackWithItem(null, this);
         break;
 
       case 'memorization':

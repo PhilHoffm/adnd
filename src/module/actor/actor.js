@@ -1773,13 +1773,15 @@ export class OSRICActor extends Actor {
    * @param {*} item 
    */
   async _makeAttackWithItem(event, item) {
-    const attackDetails = event.ctrlKey ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
-    if (attackDetails || event.ctrlKey) {
+    const byPass = event?.ctrlKey;
+    const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details');
+    if (attackDetails || byPass) {
       const dd = OSRICDicer.create(
         {
           event: event,
           sourceActor: this,
           sourceItem: item,
+          sourceAction: null,
         },
         {
           isCastSpell: false,
@@ -1812,7 +1814,7 @@ export class OSRICActor extends Actor {
     const itemList = equippedItems.concat(specialItems);
 
     itemList.forEach(item => {
-      if (item.data.data.attributes.skillmods)
+      if (item.data.data.attributes?.skillmods)
         for (const skillmod of Object.values(item.data.data.attributes.skillmods)) {
           if (name.toLowerCase() === skillmod.name.toLowerCase()) {
             mod += skillmod.value;

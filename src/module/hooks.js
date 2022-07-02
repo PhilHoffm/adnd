@@ -185,7 +185,7 @@ export default function () {
             game.osric.ui = {
                 itembrowser: new OSRICItemBrowser()
             }
-            game.osric.ui.itembrowser.render(false);
+            // game.osric.ui.itembrowser.render();
         }
         // generate some data used in various places
 

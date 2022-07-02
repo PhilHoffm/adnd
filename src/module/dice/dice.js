@@ -290,7 +290,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     }
 
     if (!skipSituational && !dd.data.event.ctrlKey) {
-        const situational = await dialogManager.getDamage();
+        const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal');
         if (isNaN(situational.mod)) return;
         dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
         dd.options.situational = situational;
@@ -326,7 +326,7 @@ export async function rollAttack(dd) {
     // only show weapon in flavor if it's truely identified (even if DM)
     (dd.options.label = dd.item ?
         (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
-        `(Action) ${dd.action.name}`);
+        `(Action) ${dd.action?.name}`);
     dd.options.isDamage = true;
 
 

@@ -64,7 +64,6 @@
             {{/includes}}
         </div>
 
-        {{#if isGM}}
         {{#includes item.data.type 'class||ability||skill||proficiency||bundle||encounter'}}
         {{else}}
             <div class="item-magic-checks">
@@ -74,13 +73,14 @@
                         <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
                     {{/if}}
                 {{/if}}
-                <div ><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} /></div>
-                <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
-                <div ><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} /></div>
-                <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
+                {{#if isGM}}
+                    <div ><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} /></div>
+                    <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
+                    <div ><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} /></div>
+                    <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
+                {{/if}}
             </div>
         {{/includes}}
-        {{/if}}
 
     </div>    
 
