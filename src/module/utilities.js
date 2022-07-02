@@ -173,6 +173,7 @@ async function runGMCommand(data) {
             break;
 
         case 'actorUpdate':
+            console.log("utilities.js processGMCommand data/data.render", { data }, data.render);
             if (targetActor && data.update) {
                 await targetActor.update(data.update);
             } else if (targetToken && data.update) {

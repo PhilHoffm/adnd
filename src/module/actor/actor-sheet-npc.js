@@ -94,8 +94,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         // debug.log("actor-sheet-npc.js render", { force, options }, this)
         // when pc openes the loot window, set opened flag
         await utilitiesManager.cleanStaleSheetLocks(this);
-        if (force && !game.user.isGM &&
-            (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
+        if (force && !game.user.isGM && !this.object.data.data.opened) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-npc.js render',
                 operation: 'actorUpdate',
@@ -105,8 +104,13 @@ export class OSRICNPCSheet extends OSRICActorSheet {
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.data.img);
             super.render(force, options);
-        } else if (game.user.isGM) {
+        } else if (game.user.id === this.object.data.data.opened) {
             super.render(force, options);
+        }
+        else if (game.user.isGM) {
+            super.render(force, options);
+        } else if (this.object.data.data?.opened && game.user.id !== this.object.data.data.opened) {
+            ui.notifications.error(`${this.object.token.name} is already being looted.`)
         }
     }
 

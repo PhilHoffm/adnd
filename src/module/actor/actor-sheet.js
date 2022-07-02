@@ -146,12 +146,19 @@ export class OSRICActorSheet extends ActorSheet {
       const currencyType = data.currencyType;
       const cointLabel =
         game.i18n.localize(game.osric.config.currency[currencyType])
-      const lootCount = currencyCount == 1 ? 1 :
-        await dialogManager.dialogQuantity(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
+      let lootCount = 0;
+      if (currencyCount == 1) {
+        lootCount = 1;
+      } else {
+        lootCount = await dialogManager.dialogQuantity(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
+      }
+
+      debug.log("actor-sheet.js _onDropCoin", { currencyCount, lootCount })
+
       if (lootCount) {
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
-        // debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
+        debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
 
         // remove count from loot source
         const sourceCountRemaining = sourceActor.data.data.currency[currencyType] - lootCount;
