@@ -453,7 +453,7 @@ async function osricAttackRoll(dd, targetToken) {
                 break
             case "ranged":
                 bonusFormula.push("@abilities.dex.missile");
-                bonusFormula.push("@mods.attack.range");
+                bonusFormula.push("@mods.attack.ranged");
                 bonusFormula.push("@mods.attack.value");
                 break
             default:
@@ -483,7 +483,7 @@ async function osricAttackRoll(dd, targetToken) {
                 if (dd.action.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
-                bonusFormula.push("@mods.attack.range");
+                bonusFormula.push("@mods.attack.ranged");
                 bonusFormula.push("@mods.attack.value");
                 break;
 

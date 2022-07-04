@@ -622,7 +622,7 @@ export async function getDamageFormulas(targetToken, dd) {
                 bonusFormula.push("@mods.damage.value");
                 break
             case "ranged":
-                bonusFormula.push("@mods.damage.range");
+                bonusFormula.push("@mods.damage.ranged");
                 bonusFormula.push("@mods.damage.value");
                 break
             default:
@@ -698,7 +698,7 @@ export async function getDamageFormulas(targetToken, dd) {
                     bonusFormula.push("@mods.damage.value");
                     break;
                 case "dex":
-                    bonusFormula.push("@mods.damage.range");
+                    bonusFormula.push("@mods.damage.ranged");
                     bonusFormula.push("@mods.damage.value");
                     break;
 
