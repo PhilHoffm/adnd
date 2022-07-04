@@ -523,13 +523,23 @@ export async function getRolledDamage(dd) {
             if (match && match[1]) {
                 const multiplier = parseInt(match[1]);
                 rolledTotal *= multiplier;
+                if (rolledTotal < 0) rolledTotal = 1;
             }
         }
         // damage multipliers from mods.*'
         //TODO add flavor for this
-        if (dd.source.data.data.mods?.damage?.multiplier) {
-            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier);
+        // multiplier general/all
+        if (dd.source.data.data.mods?.damage?.multiplier?.value) {
+            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier.value);
             rolledTotal *= multiplier;
+            if (rolledTotal < 0) rolledTotal = 1;
+        }
+
+        // multiplier by ranged/melee/thrown
+        if (dd.source.data.data.mods?.damage?.multiplier?.[dd.item.data.data.attack.type]) {
+            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier[dd.item.data.data.attack.type]);
+            rolledTotal *= multiplier;
+            if (rolledTotal < 0) rolledTotal = 1;
         }
 
         dmgDone.push({
