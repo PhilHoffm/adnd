@@ -432,6 +432,17 @@
             "hitroll": "ROLL",
             "hitrolltip": "Attack roll required to hit target armorclass"
         },
+        "party" : {
+            "awards": "Awards",
+            "cancel": "Cancel",
+            "description": "Description",
+            "destination": "Destination",
+            "logs": "Logs",
+            "members": "Members",
+            "nonewmembers": "No Other Characters",
+            "party":"Party",
+            "addcharacter": "Add"
+        },
         "weapon":"Weapon",
         "weapons":"Weapons",
         "weaponType": "Weapon Type",
@@ -440,7 +451,6 @@
             "ranged":"Ranged",
             "thrown":"Thrown"
         },
-        
         "spells": "Spells",
         "slotsperlevel": "Spell-Slots-Per-Level",
         "spellTypes" : {

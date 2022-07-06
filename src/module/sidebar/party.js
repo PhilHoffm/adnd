@@ -202,13 +202,7 @@ export class PartySidebar extends SidebarTab {
                 let dupe = (this.getMembers().filter((mem) => { return mem.id === data.id }).length > 0);
                 if (!dupe && data.id !== this.sourcePartyID) {
                     const actor = game.actors.get(data.id);
-                    // debug.log("party.js _onDrop actor", actor);
-                    const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
-                    membersBundle.push({ id: data.id, name: actor.name, img: actor.img });
-                    membersBundle.sort(utilitiesManager.sortByRecordName)
-                    await this.setMembers(membersBundle)
-                    await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
-                    // debug.log("party.js _onDrop this", this);
+                    await this._addMember(actor);
                 } else {
                     debug.log("party.js _onDrop duplicate", data.id);
                 }
@@ -275,6 +269,9 @@ export class PartySidebar extends SidebarTab {
         html.find('.time-hour1').click(ev => this._onTimeAdvance('hour', 1));
         html.find('.time-day1').click(ev => this._onTimeAdvance('day', 1));
         html.find('.time-custom').click(ev => this._onTimeAdvanceCustom(ev));
+
+        html.find('.member-add').click(ev => this._addPartyMember(ev));
+
     }
 
     /** @override */
@@ -480,6 +477,22 @@ export class PartySidebar extends SidebarTab {
         // debug.log("party.js _onAwardCreate", { env }, this);
         this.addAward('New award', 1);
     }
+
+    /**
+     * 
+     * Add member
+     * 
+     * @param {*} actor 
+     */
+    async _addMember(actor) {
+        debug.log("party.js _addMember", { actor });
+        const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
+        membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
+        membersBundle.sort(utilitiesManager.sortByRecordName);
+        await this.setMembers(membersBundle);
+        await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
+    }
+
 
     /**
      * 
@@ -761,5 +774,67 @@ export class PartySidebar extends SidebarTab {
                 close: () => resolve(undefined)
             }, options).render(true);
         });
+    }
+
+    /**
+     * 
+     * Dialog to get all character actors list for selection
+     * 
+     * @param {*} event 
+     * @param {*} text 
+     * @param {*} title 
+     * @param {*} options 
+     * @returns 
+     */
+    async _getCharacter(text = 'Select Character Actor', title = 'Character Select', options = {}) {
+        const _onDialogSubmit = (html) => {
+            const form = html[0].querySelector("form");
+            const memberId = form.memberAddSelect.value || undefined;
+            return memberId;
+        }
+
+        const currentMembers = this.getMembers().map(p => p.id)
+        debug.log("party.js _getCharacter", { currentMembers })
+        const characterList = game.actors.filter(act => act.type === 'character' && !currentMembers.includes(act.id));
+        debug.log("party.js _getCharacter", { characterList })
+
+        const content = await renderTemplate("systems/osric/templates/sidebar/party-dialog-addmember.hbs", {
+            text,
+            title,
+            characterList,
+            CONFIG
+        });
+
+        return new Promise(resolve => {
+            new Dialog({
+                title,
+                content,
+                buttons: {
+                    submit: {
+                        label: game.i18n.localize("OSRIC.party.addcharacter"),
+                        callback: html => resolve(characterList.length ? _onDialogSubmit(html) : undefined)
+                    },
+                    cancel: {
+                        label: game.i18n.localize("OSRIC.party.cancel"),
+                        callback: html => resolve(undefined)
+                    }
+
+                },
+                close: () => resolve(undefined)
+            }, options).render(true);
+        });
+    }
+
+    /**
+     * 
+     * Prompt dialog to add member from dialog list of actors not in party
+     * 
+     * @param {*} event 
+     */
+    async _addPartyMember(event) {
+        event.preventDefault()
+        const newMemberId = await this._getCharacter();
+        if (newMemberId)
+            this._addMember(game.actors.get(newMemberId));
     }
 } // end Sidebar

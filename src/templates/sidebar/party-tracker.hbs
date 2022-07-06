@@ -13,7 +13,7 @@
         </nav>
         <div class="party-members">
             <nav class="flexrow">
-                <h2>Members</h2>
+                <h2>{{localize "OSRIC.party.members"}} <a class="member-add" title="Add member to party"><i class="fas fa-plus"></i></a></h2>
             </nav>
             <nav class="list flexcol">
                 {{#each members as |member index|}}
@@ -30,7 +30,7 @@
 
         <div class="party-awards">
             <nav class="flexrow">
-                <h2>Awards</h2>
+                <h2>{{localize "OSRIC.party.awards"}}</h2>
                 <div class="control">
                     <a class="award-create" title="Add party experience award"><i class="fas fa-plus"></i></a>
                 </div>
@@ -43,8 +43,8 @@
                 <div class="award-titles">
                     <li class="flexrow">
                         <div class="award-xp">XP</div>
-                        <div>Description</div>
-                        <div>Destination</div>
+                        <div>{{localize "OSRIC.party.description"}}</div>
+                        <div>{{localize "OSRIC.party.destination"}}</div>
                         <div class="control"></div>
                     </li>
                 </div>
@@ -60,7 +60,7 @@
                         <div>
                             <select class="award-destination">
                                 {{#select targetId}}
-                                    <option value="">Party</option>
+                                    <option value="">{{localize "OSRIC.party.party"}}</option>
                                     {{#each ../members as |member index|}}
                                         <option value="{{member.id}}">{{member.name}}</option>
                                     {{/each}}
@@ -77,7 +77,7 @@
 
         <div class="party-logs">
             <nav class="flexrow">
-                <h3>Logs</h3>
+                <h3>{{localize "OSRIC.party.logs"}}</h3>
                 <div class="control">
                     <a class="logs-purge" title="Purge all log entries"><i class="fas fa-trash"></i></a>
                 </div>

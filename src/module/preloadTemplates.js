@@ -58,6 +58,7 @@ export const preloadTemplates = async function () {
         //sidebar
         "systems/osric/templates/sidebar/party-tracker.hbs",
         "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs",
+        "systems/osric/templates/sidebar/party-dialog-addmember.hbs",
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
         "systems/osric/templates/parts/chat/chat-message.hbs",

@@ -204,19 +204,6 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
         CONFIG,
     });
 
-    // const content = `
-    // <h3>${text}</h3>
-    // <div class="flexcol">
-    //     {{#each ${itemList} as |item index| }}
-    //         <div class="flexrow">
-    //             <div style="flex: 0 0 24px;height:14px;margin-right: 5px; background-image: url('{{item.img}}')" aria-label="{{item.name}}"></div>
-    //             <div >{{item.type}}</div>
-    //             <div style="flex-grow:2;" >{{item.name}}</div>
-    //         </div>
-    //     {{/each}}
-    // </div>
-    // `;
-
     return new Promise(resolve => {
         new Dialog({
             title,
