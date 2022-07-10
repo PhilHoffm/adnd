@@ -133,12 +133,13 @@ Hooks.once('init', async function () {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
     automateVisonLighting: game.settings.get("osric", "automateVisonLighting"),
     npcLootable: game.settings.get("osric", "npcLootable"),
-    osricVariant: game.settings.get("osric", "osricVariant"),
     debugMode: game.settings.get("osric", "debugMode"),
     ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
     encumbranceIncludeCoin: game.settings.get("osric", "encumbranceIncludeCoin"),
     identificationActor: game.settings.get("osric", "identificationActor"),
     identificationItem: game.settings.get("osric", "identificationItem"),
+    osricVariant: game.settings.get("osric", "osricVariant"),
+    variant2ArmorDamage: game.settings.get("osric", "variant2ArmorDamage"),
   }
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;

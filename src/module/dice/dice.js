@@ -291,7 +291,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
 
     if (!skipSituational && !dd.data.event.ctrlKey) {
         const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal');
-        if (isNaN(situational.mod)) return;
+        if (!situational || isNaN(situational.mod)) return;
         dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
         dd.options.situational = situational;
     } else {

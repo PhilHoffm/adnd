@@ -100,6 +100,19 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const variant2ArmorDamage = game.settings.get("osric", "variant2ArmorDamage");
+  game.settings.register("osric", "variant2ArmorDamage", {
+    name: "SETTINGS.variant2ArmorDamage",
+    hint: "SETTINGS.variant2ArmorDamageTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: variant2ArmorDamage => CONFIG.OSRIC.settings.variant2ArmorDamage = variant2ArmorDamage
+  });
+
+
   //const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
   game.settings.register("osric", "rollInitEachRound", {
     name: "SETTINGS.OsricrollInitEachRound",
@@ -122,6 +135,7 @@ export const registerSystemSettings = function () {
     type: Boolean,
     onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
   });
+
 
   // *** disabling this for now.
   //const autoDamage = game.settings.get("osric", "autoDamage");

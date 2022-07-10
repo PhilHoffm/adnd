@@ -322,6 +322,7 @@ export class OSRICActor extends Actor {
   _prepareArmorClass(data) {
     // console.log("actor.js _prepareArmorClass start", duplicate(data));
 
+    const useAD = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
     data.armorClass = {};
 
     let bestArmor = data.attributes.ac.value;
@@ -346,6 +347,11 @@ export class OSRICActor extends Actor {
     let bestWornCloak = 0;
 
     for (const item of data.armors) {
+
+      //if using armor damage and the protection points are 0, dont coint it.
+      if (useAD && parseInt(item.data.data.protection.points.value) < 1)
+        continue;
+
       // debug.log("actor.js _prepareArmorClass", item)
       if (item.data.data.location.state === 'equipped') {
         switch (item.data.data.protection.type) {

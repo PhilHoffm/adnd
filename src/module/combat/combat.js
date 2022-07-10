@@ -763,14 +763,21 @@ export async function getDamageFormulas(targetToken, dd) {
  */
 export function armorDamage(target, dd) {
     // system variant 2 uses armor damage system, 1 armor damage per die of damage
-    if (game.osric.config.settings.osricVariant == '2') {
+    if (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage) {
         let armorDamageTotal = 0;
         dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
         debug.log("dice.js armor damage", { target, armorDamageTotal });
         if (target?.actor.data.data?.armors && armorDamageTotal) {
             target.actor.data.data.armors.forEach(armor => {
                 // .data.data.protection.points
-                armor.update({ 'data.protection.points.value': Math.max(armor.data.data.protection.points.min, (armor.data.data.protection.points.value - armorDamageTotal)) })
+                if (armor.data.data.protection.points.value > 0) {
+                    const newAP = (armor.data.data.protection.points.value - armorDamageTotal);
+                    armor.update({ 'data.protection.points.value': Math.max(0, newAP) })
+                    if (newAP < 1) {
+                        dialogManager.dialogNotification(`Your <b>${armor.name}</b> is no longer functional.`, 'OK', 'Protection Broken')
+                        // utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Protection Broken', `Your ${armor.name} is no longer functional.`)
+                    }
+                }
             })
         }
     }
