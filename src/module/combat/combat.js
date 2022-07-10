@@ -494,6 +494,7 @@ export async function getRolledDamage(dd) {
 
     // calculate damage and result damage resists
     const rolled = {
+        armorDamage: [],
         rawformulas: [],
         formulas: [],
         results: [],
@@ -507,7 +508,12 @@ export async function getRolledDamage(dd) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         const roll = await _roll(diceRoll);
+        debug.log("combat.js getRolledDamage", { roll })
+        //TODO variant 2, 1 armor damage per die rolled
+        const armorDamage = roll.dice[0].results.length;
+        debug.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
 
+        rolled.armorDamage.push(armorDamage);
         rolled.formulas.push(roll.formula);
         rolled.rawformulas.push(dmg.rawformula);
         rolled.results.push(roll.result);
@@ -550,14 +556,8 @@ export async function getRolledDamage(dd) {
         });
     } // end for damageFormulas
 
-    const returnData = {
-        rolled: rolled,
-        dmgDone: dmgDone,
-    }
-
     dd.data.dmgDone = dmgDone;
     dd.data.rolled = rolled;
-    // return returnData;
 }
 
 /**
@@ -752,4 +752,27 @@ export async function getDamageFormulas(targetToken, dd) {
     const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
     // debug.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
     return returnData;
+}
+
+/**
+ * 
+ * system variant 2 uses armor damage system, 1 armor damage per die of damage
+ * 
+ * @param {*} target 
+ * @param {*} dd 
+ */
+export function armorDamage(target, dd) {
+    // system variant 2 uses armor damage system, 1 armor damage per die of damage
+    if (game.osric.config.settings.osricVariant == '2') {
+        let armorDamageTotal = 0;
+        dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
+        debug.log("dice.js armor damage", { target, armorDamageTotal });
+        if (target?.actor.data.data?.armors && armorDamageTotal) {
+            target.actor.data.data.armors.forEach(armor => {
+                // .data.data.protection.points
+                armor.update({ 'data.protection.points.value': Math.max(armor.data.data.protection.points.min, (armor.data.data.protection.points.value - armorDamageTotal)) })
+            })
+        }
+    }
+
 }

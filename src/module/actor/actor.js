@@ -154,7 +154,7 @@ export class OSRICActor extends Actor {
   _prepareMemorizationSlotData(data) {
     // console.log("actor.js _prepareMemorizationSlotData data", this, data)
 
-    //TODO add in @mods.spells.{arcane|divine}.slots.# around here?
+    //TODO add in @mods.spells.{arcane|divine}.slots[#].# around here?
     // data.spellInfo.slots.arcane.1 ADD #
     data.memorizations = {};
     let hasSpellSlots = false;

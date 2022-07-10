@@ -688,6 +688,10 @@ async function adjustHPRoll(dd, targetToken = null) {
         for (let target of dd.targets) {
             const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
             await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
+
+            // system variant 2 uses armor damage system, 1 armor damage per die of damage
+            combatManager.armorDamage(target, dd);
+
         } // end for targetToken
     }
 }

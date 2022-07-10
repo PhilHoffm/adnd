@@ -74,7 +74,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
      */
     async _recalculateSaves(event) {
         debug.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
-        const osricVariant = game.settings.get("osric", "osricVariant");
+        const osricVariant = game.osric.config.settings.osricVariant;
         const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
         const hdValue = this.actor.effectiveHD;
         if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
