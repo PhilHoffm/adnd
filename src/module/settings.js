@@ -61,15 +61,19 @@ export const registerSystemSettings = function () {
       switch (osricVariant) {
         case '0':
           game.settings.set("osric", "initiativeFormula", "1d6");
+          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
         case '1':
           game.settings.set("osric", "initiativeFormula", "1d6");
+          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
         case '2':
           game.settings.set("osric", "initiativeFormula", "1d10");
+          game.settings.settings.get("osric.variant2ArmorDamage").config = true;
           break;
         default:
           game.settings.set("osric", "initiativeFormula", "1d6");
+          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
       }
 
@@ -105,7 +109,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.variant2ArmorDamage",
     hint: "SETTINGS.variant2ArmorDamageTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     restricted: true,
     type: Boolean,

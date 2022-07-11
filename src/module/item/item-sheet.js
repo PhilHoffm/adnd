@@ -658,7 +658,7 @@ export class OSRICItemSheet extends ItemSheet {
     const dataset = element.dataset;
     const li = element.closest("li");
     const actionToPerform = dataset.action;
-    const index = li.dataset.index;
+    const index = li?.dataset?.index || null;
 
     // console.log("action-sheet.js", "onManage_ClassRanks", "item", item);
     // console.log("action-sheet.js", "onManage_ClassRanks", "event", event);

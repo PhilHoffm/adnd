@@ -141,6 +141,9 @@ Hooks.once('init', async function () {
     osricVariant: game.settings.get("osric", "osricVariant"),
     variant2ArmorDamage: game.settings.get("osric", "variant2ArmorDamage"),
   }
+  // set this setting dependant on variant type
+  game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.OSRIC.settings.osricVariant == '2';
+
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;
   const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });

@@ -1,5 +1,13 @@
 .character, .npc {
 
+    select {
+        width:100%;
+        padding-top: 1px;
+        padding-bottom: 1px;
+        margin-left: 2px;
+        margin-right: 2px;
+      }
+      
     .rollable {
         &:hover,
         &:focus {
