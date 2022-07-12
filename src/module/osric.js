@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory } from "./overrides.js";
+import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -55,6 +55,7 @@ Hooks.once('init', async function () {
       OSRICJournalDirectory,
       OSRICRollTableDirectory,
       OSRICItemDirectory,
+      OSRICPlaylistDirectory,
       OSRICItemBrowser,
     },
     OSRICActor,
@@ -115,6 +116,7 @@ Hooks.once('init', async function () {
   CONFIG.ui.journal = OSRICJournalDirectory;
   CONFIG.ui.items = OSRICItemDirectory;
   CONFIG.ui.tables = OSRICRollTableDirectory;
+  CONFIG.ui.playlists = OSRICPlaylistDirectory;
   CONFIG.ui.party = PartySidebar;
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.

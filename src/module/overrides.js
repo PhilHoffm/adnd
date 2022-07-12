@@ -188,3 +188,12 @@ export class OSRICItemDirectory extends ItemDirectory {
         return opts;
     }
 }
+
+export class OSRICPlaylistDirectory extends PlaylistDirectory {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        const opts = super.defaultOptions;
+        opts.resizable = true;
+        return opts;
+    }
+}
