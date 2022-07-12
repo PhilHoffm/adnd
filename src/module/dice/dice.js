@@ -263,13 +263,16 @@ export async function rollCast(dd) {
  * @returns 
  */
 export async function rollDamage(dd, targetToken = null, skipSituational = false) {
+    debug.log("dice.js rollDamage", { dd, targetToken, skipSituational });
 
     // we do this because weapons only hit one.
     dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
     async function _processRollDamage(target) {
-        const bLargeDMG = !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size);
+        const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size));
+
+        debug.log("dice.js rollDamage", { bLargeDMG });
 
         const meleeDmg = await combatManager.getDamageFormulas(target, dd);
         if (!meleeDmg) return null;
@@ -304,7 +307,8 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;
-        dd.data.dmgFormulas = meleeDmg.damageFormulas;
+        debug.log("dice.js rollDamage", dd.options.forceLarge);
+        dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
 
         // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
         return await adjustHPRoll(dd);

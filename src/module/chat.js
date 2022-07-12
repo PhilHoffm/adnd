@@ -187,7 +187,7 @@ async function chatAction(event) {
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
-
+    console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
@@ -197,6 +197,8 @@ async function chatAction(event) {
     // what command are we doing?
     const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
+
+    console.log("chat.js chatAction", { parentDataset });
 
     // options specific to buttons
     const closest = event.currentTarget.closest(".card-buttons");
@@ -214,6 +216,8 @@ async function chatAction(event) {
     const effectId = parentDataset.effectId;
     // item (weapon or spell) record id
     const itemId = parentDataset.itemId;
+    // this is for modders that want to force large damage roll
+    const forceLarge = dataset.forcelarge === 'true';
 
     let sourceActor, sourceToken, targetToken, targetActor;
 
@@ -267,6 +271,7 @@ async function chatAction(event) {
         {
             isCastSpell: bCastSpell,
             dmgAdjustment: dmgAdjustment,
+            forceLarge: forceLarge,
 
             slotIndex: slotIndex,
             slotType: slotType,

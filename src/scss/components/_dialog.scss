@@ -2,6 +2,14 @@
 .dialog {
     .dialog-content {
 
+        select {
+            width:98%;
+            padding-top: 1px;
+            padding-bottom: 1px;
+            margin-left: 2px;
+            margin-right: 2px;
+        }
+
         .dialog-icon {
             flex-basis: 25px;
             flex-grow: 0;

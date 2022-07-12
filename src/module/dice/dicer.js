@@ -35,6 +35,7 @@ export class OSRICDicer {
         {
             isDamage = true,
             isCastSpell = false,
+            forceLarge = false,
 
             acLocation = 'normal',
             dmgAdjustment = 'normal',
@@ -59,6 +60,7 @@ export class OSRICDicer {
         dd.options = {
             isDamage: isDamage,
             isCastSpell: isCastSpell,
+            forceLarge: forceLarge,
 
             acLocation: acLocation,
             dmgAdjustment: dmgAdjustment,
