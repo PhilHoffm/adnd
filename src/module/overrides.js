@@ -197,3 +197,12 @@ export class OSRICPlaylistDirectory extends PlaylistDirectory {
         return opts;
     }
 }
+//BUG: this doesn't actually let us resize the compendium popout for some reason
+export class OSRICCompendiumDirectory extends CompendiumDirectory {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        const opts = super.defaultOptions;
+        opts.resizable = true;
+        return opts;
+    }
+}
