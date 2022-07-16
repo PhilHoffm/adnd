@@ -1,6 +1,7 @@
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
+import * as combatFunctions from "./combat.js";
 
 //TODO add filter to hide/show npcs that this player cannot see from the CT view? 
 // trigger ui.combat.render() when updateToken triggered? (triggered when x/y position changes)
@@ -224,6 +225,115 @@ export class OSRICCombat extends Combat {
         // return this.update({ turn: (this.turn ?? this.turns.length) - 1 }, { advanceTime });
         return this.update({ turn: (this.turn ?? this.turns.length) - 1 });
     }
+
+    /**
+     * 
+     * Run "new round" processes.
+     * 
+     * @param {*} combat 
+     */
+    processNewRound() {
+        // debug.log("combatTracker.js newRound", { combat });
+        this.combatants.forEach(entry => {
+            // clear saveCache
+            this.processSaveCache(entry);
+
+            //TODO this would be better on the turn start but the way
+            // updateCombat/preUpdateCombat work with initiative rerolling
+            // each round it's a mess and I couldn't get it working right.
+            this.processOngoingHealthAdjustments(entry);
+        });
+    }
+
+    /**
+     * 
+     * ReRoll initative at the start of a round.
+     * 
+     * @param {*} combat 
+     */
+    async reRollInitiative() {
+        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+        if (rollInitEachRound) {
+            await this.resetAll();
+            await this.rollNPC();
+            await this.update({ turn: 0 });
+        }
+    }
+
+    /**
+     * 
+     * Process various changes/updates for start of new round
+     * 
+     * @param {*} tokenDocument 
+     */
+    processSaveCache(tokenDocument) {
+        // console.log("processStartRound tokenDocument", tokenDocument);
+        // flush saveCache
+        tokenDocument.unsetFlag("osric", "saveCache");
+    }
+
+    /**
+     * 
+     * Adjust health for regeneration on new round
+     * 
+     * @param {*} token 
+     */
+
+    processOngoingHealthAdjustments(combatant) {
+        // console.log("processOngoingHealthAdjustments token", combatant);
+        const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
+        // console.log("processRegen regenValue", regenValue);
+        if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
+        if (!combatant.isDefeated) this.processOngoingDamage(combatant);
+    }
+
+    processOngoingDamage(tokenDocument) {
+        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        // console.log("combatTracker.js processOngoingDamage", tokenDocument);
+        // combat.combatant.id;
+        for (const effect of tokenDocument.actor.data.effects) {
+            if (!effect.data.disabled && !effect.isSuppressed) {
+                for (const change of effect.data.changes) {
+                    if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
+                        // console.log("combatTracker.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
+                        let match = change.key.match(/[\w\.]+\s(.*)$/i);
+                        if (match && match[1]) {
+                            const dmgFormula = match[1].trim();
+                            const dmgType = change.value.trim();
+                            // console.log("combatTracker.js processOngoingDamage", { dmgFormula, dmgType });
+                            const roll = new Roll(dmgFormula, tokenDocument.actor.getRollData()).roll({ async: true })
+                                .then(async (roll) => {
+                                    if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+                                    // calculate damage and result damage resists
+                                    const rolled = {
+                                        rawformulas: [roll.formula],
+                                        formulas: [roll.formula],
+                                        results: [roll.result],
+                                        totals: [roll.total],
+                                        totalValues: roll.total,
+                                        rolls: [roll],
+                                    };
+                                    let dmgDone = [];
+                                    dmgDone.push({
+                                        dmg: roll.total,
+                                        type: dmgType,
+                                        roll: roll,
+                                    });
+                                    const targetToken = await canvas.tokens.get(tokenDocument.token.id);
+
+                                    const rdmg = await combatFunctions.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                    // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
+                                    const card = await combatFunctions.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+                                    utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+                                });
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
 }
 
 
@@ -260,8 +370,8 @@ export async function _updateCombat(combat, updateData, options, userId) {
     if (roundUpdate) {
         // start of the new round
         if (game.user.isGM) {
-            await reRollInitiative(combat);
-            newRound(combat);
+            await combat.reRollInitiative();
+            combat.processNewRound();
         }
     } else if (turnUpdate) {
         // const turnCount = getProperty(updateData, "turn");
@@ -271,119 +381,4 @@ export async function _updateCombat(combat, updateData, options, userId) {
     }
 
     // debug.log("combatTracker.js _updateCombat");
-}
-
-/**
- * 
- * Run "new round" processes.
- * 
- * @param {*} combat 
- */
-function newRound(combat) {
-    // debug.log("combatTracker.js newRound", { combat });
-    combat.combatants.forEach(entry => {
-        // clear saveCache
-        processSaveCache(entry);
-
-        //TODO this would be better on the turn start but the way
-        // updateCombat/preUpdateCombat work with initiative rerolling
-        // each round it's a mess and I couldn't get it working right.
-        processOngoingHealthAdjustments(entry);
-    });
-}
-
-/**
- * 
- * ReRoll initative at the start of a round.
- * 
- * @param {*} combat 
- */
-async function reRollInitiative(combat) {
-    // console.log("combatTracker.js reRollInitiative", { combat });
-    const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
-    if (rollInitEachRound) {
-        await combat.resetAll();
-        await combat.rollNPC();
-        await combat.update({ turn: 0 });
-    }
-}
-
-
-/**
- * 
- * Function usually related to combat
- * 
- */
-
-/**
- * 
- * Process various changes/updates for start of new round
- * 
- * @param {*} tokenDocument 
- */
-function processSaveCache(tokenDocument) {
-    // console.log("processStartRound tokenDocument", tokenDocument);
-    // flush saveCache
-    tokenDocument.unsetFlag("osric", "saveCache");
-}
-
-/**
- * 
- * Adjust health for regeneration on new round
- * 
- * @param {*} token 
- */
-
-function processOngoingHealthAdjustments(combatant) {
-    // console.log("processOngoingHealthAdjustments token", combatant);
-    const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
-    // console.log("processRegen regenValue", regenValue);
-    if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
-    if (!combatant.isDefeated) processOngoingDamage(combatant);
-}
-
-function processOngoingDamage(tokenDocument) {
-    const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    // console.log("combatTracker.js processOngoingDamage", tokenDocument);
-    // combat.combatant.id;
-    for (const effect of tokenDocument.actor.data.effects) {
-        if (!effect.data.disabled && !effect.isSuppressed) {
-            for (const change of effect.data.changes) {
-                if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
-                    // console.log("combatTracker.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
-                    let match = change.key.match(/[\w\.]+\s(.*)$/i);
-                    if (match && match[1]) {
-                        const dmgFormula = match[1].trim();
-                        const dmgType = change.value.trim();
-                        // console.log("combatTracker.js processOngoingDamage", { dmgFormula, dmgType });
-                        const roll = new Roll(dmgFormula, tokenDocument.actor.getRollData()).roll({ async: true })
-                            .then(async (roll) => {
-                                if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-                                // calculate damage and result damage resists
-                                const rolled = {
-                                    rawformulas: [roll.formula],
-                                    formulas: [roll.formula],
-                                    results: [roll.result],
-                                    totals: [roll.total],
-                                    totalValues: roll.total,
-                                };
-                                let dmgDone = [];
-                                dmgDone.push({
-                                    dmg: roll.total,
-                                    type: dmgType,
-                                    roll: roll,
-                                });
-                                const targetToken = await canvas.tokens.get(tokenDocument.token.id);
-
-                                const rdmg = await applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                                const card = await sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
-                                utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
-                            });
-                    }
-                }
-            }
-        }
-    }
-
 }
