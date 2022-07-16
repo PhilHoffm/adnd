@@ -45,10 +45,10 @@ export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Tak
                 },
                 cancel: {
                     label: cancelLabel,
-                    callback: html => resolve(null)
+                    callback: html => resolve(0)
                 }
             },
-            close: () => resolve(null)
+            close: () => resolve(0)
         }, options).render(true);
     });
 }

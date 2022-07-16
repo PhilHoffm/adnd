@@ -172,7 +172,7 @@ export class OSRICItemBrowser extends Application {
                         return (dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig')));
                     });
                 }
-                
+
             }
         }
         // end special filters
@@ -334,26 +334,32 @@ export class OSRICItemBrowser extends Application {
         if (item) {
             const actor = this._getTargetOfItem();
             if (actor) {
-                const count = await dialogManager.dialogQuantity(1, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel');
-                if (purchase) {
-                    //TODO: apply margin value? discount/overcharge?
-                    const price = (item.data.data.cost.value * count);
-                    const currency = item.data.data.cost.currency;
-                    const purse = parseInt(actor.data.data.currency[currency]);
-                    if (purse < price) {
-                        ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
-                        return;
-                    } else {
-                        const newPurse = purse - price;
-                        await actor.update({ [`data.currency.${currency}`]: newPurse });
+                const count = await dialogManager.dialogQuantity(0, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel');
+                if (count && count > 0) {
+                    if (purchase) {
+
+                        debug.log("item-browser.js _aquireItem", { count })
+
+                        //TODO: apply margin value? discount/overcharge?
+                        const price = (item.data.data.cost.value * count);
+                        const currency = item.data.data.cost.currency;
+                        const purse = parseInt(actor.data.data.currency[currency]);
+                        if (purse < price) {
+                            ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
+                            return;
+                        } else {
+                            const newPurse = purse - price;
+                            await actor.update({ [`data.currency.${currency}`]: newPurse });
+                        }
                     }
+                    const itemData = item.toObject();
+                    itemData.data.quantity = count;
+                    const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
+                    debug.log("item-browser.js _aquireItem", { itemAquired })
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}.`, itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
+                    ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
                 }
-                const itemData = item.toObject();
-                itemData.data.quantity = count;
-                const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
-                debug.log("item-browser.js _aquireItem", { itemAquired })
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}.`, itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
-                ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
+
             } else {
                 ui.notifications.error(`Must control an actor to take items.`);
             }
