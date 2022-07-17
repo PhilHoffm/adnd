@@ -823,22 +823,22 @@ export class OSRICActorSheet extends ActorSheet {
       debug.log("actor-sheet.js _onDragItemStart", { itemId });
       if (itemId) {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
-        const droppedItem = itemSource.toObject();
-        debug.log("actor-sheet.js droppedItem", { droppedItem })
-
-        event.dataTransfer.setData("text/plain", JSON.stringify({
-          type: "Item",
-          loot: loot,
-          actorId: this.actor.id,
-          actorUuid: this.actor.uuid,
-          tokenId: this.actor?.token?.id,
-          sceneId: this.actor?.token?.parent.documentName === 'Scene' ? this.actor.token.parent.id : '',
-          data: droppedItem,
-          itemUuid: itemSource.uuid,
-          itemId: itemSource.id,
-          root: rootAttr
-        }));
-
+        if (droppedItem) {
+          const droppedItem = itemSource.toObject();
+          debug.log("actor-sheet.js droppedItem", { droppedItem })
+          event.dataTransfer.setData("text/plain", JSON.stringify({
+            type: "Item",
+            loot: loot,
+            actorId: this.actor.id,
+            actorUuid: this.actor.uuid,
+            tokenId: this.actor?.token?.id,
+            sceneId: this.actor?.token?.parent.documentName === 'Scene' ? this.actor.token.parent.id : '',
+            data: droppedItem,
+            itemUuid: itemSource.uuid,
+            itemId: itemSource.id,
+            root: rootAttr
+          }));
+        }
       } else if (currencyType && currencyCount) {
         event.dataTransfer.setData("text/plain", JSON.stringify({
           type: "Coin",
