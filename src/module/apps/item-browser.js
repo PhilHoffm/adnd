@@ -231,7 +231,8 @@ export class OSRICItemBrowser extends Application {
     async _render(force = false, options = {}) {
 
         let worldItems = [];
-        const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+        // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+        const packItems = game.osric.library.packs.items;
         // debug.log("item-browser.js _render", { packItems });
 
         if (game.user.isGM) {

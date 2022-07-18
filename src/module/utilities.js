@@ -828,10 +828,12 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
  * @returns 
  */
 export async function getPackItems(objectType = 'Item', isGM = false) {
+    debug.log("utilities.js getPackItems", { objectType, isGM })
     const allItemPacks = game.packs.filter(i => i.metadata.type === objectType);
     let gmPackItems = [];
     let packItems = [];
     for (const pack of allItemPacks) {
+        debug.log("utilities.js getPackItems", { pack })
         for (const entry of pack.index) {
             const item = await game.packs.get(pack.collection).getDocument(entry._id);
             if (item) {
@@ -842,6 +844,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                     }
                 }
             }
+            debug.log("utilities.js getPackItems", { entry })
         };
     };
 

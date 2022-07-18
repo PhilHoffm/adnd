@@ -22,6 +22,7 @@ import * as debug from "./debug.js";
 // }
 
 export async function buildPackItemList() {
+    debug.log("Building pack items list for game.osric.library.packs.items", { game });
     const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
     game.osric.library['packs'] = { items: packItems };
     debug.log("Pack items list built as game.osric.library.packs.items", { game });
