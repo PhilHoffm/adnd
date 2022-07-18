@@ -232,6 +232,10 @@ export class OSRICItemBrowser extends Application {
 
         let worldItems = [];
         // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
+        if (!game?.osric?.library?.packs?.items) {
+            ui.notifications.warn(`Item browser is loading data...please wait.`);
+            return;
+        }
         const packItems = game.osric.library.packs.items;
         // debug.log("item-browser.js _render", { packItems });
 
