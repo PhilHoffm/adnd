@@ -111,7 +111,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
             super.render(force, options);
         } else if (this.object.data.data?.opened && game.user.id !== this.object.data.data.opened) {
             const userLooting = game.users.get(this.object.data.data.opened);
-            ui.notifications.error(`${this.object.token.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected]'}.`)
+            ui.notifications.error(`${this.object.token.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`)
         }
     }
 

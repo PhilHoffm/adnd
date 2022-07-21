@@ -1,18 +1,25 @@
 // CSS for Journal entries
 
 .journal-sheet {
-    .editor-content {
-        h1 {
-            background-color: cornflowerblue;
-        }
-        h2 {
-            background-color: rgb(127, 137, 156) ;
-        }
-        h3 {
-            background-color: rgb(207, 219, 241) ;
-        }
-        h4 {
-            background-color: rgb(209, 228, 233) ;
-        }
+}
+.editor-content {
+    img {
+        border: 5px groove;
+    }
+    h1 {
+        border-bottom: 3px ridge black;
+        color: rgb(204, 3, 3);
+    }
+    h2 {
+        border-bottom: 3px ridge black;
+        color: rgb(146, 3, 3);
+    }
+    h3 {
+        border-bottom: 3px ridge black;
+        color: rgb(90, 2, 2);
+    }
+    h4 {
+        border-bottom: 3px ridge black;
+        color: rgb(97, 27, 27);
     }
 }
