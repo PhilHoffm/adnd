@@ -3,23 +3,26 @@
 .journal-sheet {
 }
 .editor-content {
+// 	background: url(ui/textured_paper.png) repeat;
+    background: white;
+    
     img {
         border: 5px groove;
     }
     h1 {
-        border-bottom: 3px ridge black;
+        border-bottom: 3px double black;
         color: rgb(204, 3, 3);
     }
     h2 {
-        border-bottom: 3px ridge black;
+        border-bottom: 3px double black;
         color: rgb(146, 3, 3);
     }
     h3 {
-        border-bottom: 3px ridge black;
-        color: rgb(90, 2, 2);
+        color: rgb(138, 7, 245);
+        float: left;
     }
     h4 {
-        border-bottom: 3px ridge black;
-        color: rgb(97, 27, 27);
+        color: rgb(104, 1, 145);
+        float: left;
     }
 }
