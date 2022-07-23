@@ -254,8 +254,9 @@ export class OSRICCombat extends Combat {
     async reRollInitiative() {
         const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
         if (rollInitEachRound) {
+            //TODO add sound and/or chat message new round?
             await this.resetAll();
-            await this.rollNPC();
+            await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
             await this.update({ turn: 0 });
         }
     }
@@ -334,7 +335,8 @@ export class OSRICCombat extends Combat {
 
     }
 
-}
+
+} // end Class OSRICCombat
 
 
 /**

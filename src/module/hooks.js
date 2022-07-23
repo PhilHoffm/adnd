@@ -408,10 +408,10 @@ export default function () {
         }
     });
 
-    // updateSetting comendium setting
+    // updateSetting compendium setting
     Hooks.on('updateSetting', async (setting, value, diff, id) => {
         // debug.log("hooks.js updateSetting", { setting, value, diff, id })
-        initLibrary.buildPackItemList();
+        // initLibrary.buildPackItemList();
     });
 
     // Hooks.on('renderOSRICLootableSheet ', async (lootable, html, data) => {

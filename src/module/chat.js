@@ -55,8 +55,20 @@ export function setVisibilityChatActionButtons(message, html, data) {
 
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
+
+    updateForBlindRolls(message, html);
 }
 
+// hide blind roll chat (even tho they can't see the roll) from players to remove
+// the ability to see that a npc rolled initiative
+function updateForBlindRolls(message, html) {
+    // debug.log("chat.js updateForBlindRolls", { message, html })
+    // if blind roll and not GM then hide the message
+    if (!message.isContentVisible && !message.isAuthor && !game.user.isGM) {
+        //chat-message message flexcol whisper blind
+        html.css("display", "none");
+    }
+}
 /**
  * 
  * show safe names to pcs or real names if identified
@@ -79,7 +91,7 @@ export function updateForNPCIdentification(message, html) {
             const msgTokenId = secureName.dataset.id;
             // debug.log("chat.js _showSecureName", { msgTokenId })
             if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
-                debug.log("chat.js _showSecureName 1", { secureName })
+                // debug.log("chat.js _showSecureName 1", { secureName })
                 secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
             } else if (msgTokenId) {
                 const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
