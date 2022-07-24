@@ -345,7 +345,7 @@ export default function () {
                             const actor = dropTarget?.actor;
                             if (actor && object.type === "Item") {
                                 if (["character", "npc", "lootable"].includes(actor.type) && actor.sheet) {
-                                    actor.sheet._onDrop(null, object);
+                                    actor.sheet._onDropItem({}, object);
                                 }
                                 return false;
                             }
