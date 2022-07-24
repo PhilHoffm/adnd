@@ -35,8 +35,7 @@
                         {{/if}}
                     {{/if}}
                 </div>
-                {{#if isGM}}
-                <div class="attack-hit-details">
+                <div class="gm-only-view attack-hit-details">
                     {{localize "OSRIC.target"}} {{localize "OSRIC.armorclassabbr"}} {{targetnumber}} 
                     {{#if succeded}}
                         {{localize "OSRIC.hit"}}
@@ -44,7 +43,6 @@
                         {{localize "OSRIC.missed"}}
                     {{/if}} by {{difference}}
                 </div>
-                {{/if}}
             </div>
         </div>
     </fieldset>

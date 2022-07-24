@@ -510,8 +510,8 @@ export async function getRolledDamage(dd) {
         const roll = await _roll(diceRoll);
         debug.log("combat.js getRolledDamage", { roll })
         //TODO variant 2, 1 armor damage per die rolled
-        const armorDamage = roll.dice[0].results.length;
-        debug.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
+        const armorDamage = dd.isDamage ? roll.dice[0]?.results?.length || 0 : 0;
+        // debug.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
 
         rolled.armorDamage.push(armorDamage);
         rolled.formulas.push(roll.formula);

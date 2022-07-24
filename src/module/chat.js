@@ -56,9 +56,27 @@ export function setVisibilityChatActionButtons(message, html, data) {
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
 
+    // hide gm-view-only class chat fields from non-gm
+    updateForGMOnlyViews(message, html);
+
+    // hide blind rolls from chat if not owner or GM
     updateForBlindRolls(message, html);
 }
 
+/**
+ * 
+ * Hide any chat entries block entries that are marked gm-only-view if not GM
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+function updateForGMOnlyViews(message, html) {
+    // gm-only-view
+    html.find('.gm-only-view').each((i, onlyGM) => {
+        if (!game.user.isGM)
+            onlyGM.setAttribute("style", "display:none;");
+    });
+}
 // hide blind roll chat (even tho they can't see the roll) from players to remove
 // the ability to see that a npc rolled initiative
 function updateForBlindRolls(message, html) {
