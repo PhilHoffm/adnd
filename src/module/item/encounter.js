@@ -47,6 +47,7 @@ export async function encounterDrop(item, dropData) {
                 await new Promise(async (resolve, reject) => {
                     // console.log("encounter.js encounterDrop td x/y", dropData.x, dropData.y);
                     for (let i = 0; i < countFor; i++) {
+                        //TODO fix these so they are placed smartly, not like this
                         toggle = !toggle
                         // const posChange = (Math.round(i * newPos));
                         // lastX = toggle ? lastX + posChange : dropData.x - posChange;
@@ -76,6 +77,7 @@ export async function encounterDrop(item, dropData) {
                         // console.log("encounter.js encounterDrop last x/y", { selastX, selastY, nwlastX, nwlastY });
                         // console.log("encounter.js encounterDrop new x/y", { newX, newY });
                         // token position placement, dont use snapping
+
                         td.update({
                             x: newX - (td.width * canvas.grid.w / 2),
                             y: newY - (td.height * canvas.grid.h / 2)

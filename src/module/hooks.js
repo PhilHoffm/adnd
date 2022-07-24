@@ -333,12 +333,31 @@ export default function () {
                         case 'encounter':
                             encounterManager.encounterDrop(item, object);
                             break;
+
+                        // this is everything else and we try and drop whatever it is onto an actor if the dropTarget is an actor
+                        default:
+                            const dropTarget = canvas.tokens.placeables.find((token) => {
+                                const maximumX = token.x + (token.hitArea?.right ?? 0);
+                                const maximumY = token.y + (token.hitArea?.bottom ?? 0);
+                                return object.x >= token.x && object.y >= token.y && object.x <= maximumX && object.y <= maximumY;
+                            });
+
+                            const actor = dropTarget?.actor;
+                            if (actor && object.type === "Item") {
+                                if (["character", "npc", "lootable"].includes(actor.type) && actor.sheet) {
+                                    actor.sheet._onDrop(null, object);
+                                }
+                                return false;
+                            }
+
+                            break;
                     }
                 }
                 break;
 
         }
 
+        return true;
     });
 
     // dont use this but I tested it out.
