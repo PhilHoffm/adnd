@@ -37,7 +37,13 @@ export class OSRICActiveEffect extends ActiveEffect {
      */
     get isSuppressed() {
         const originItem = this.originItem;
-        if (originItem) {
+        const parent = this.parent;
+        // check to see if parent npc and if so we dont suppress for un-identified items
+        // debug.log("overrides.js OSRICActiveEffect isSuppressed", { parent }, parent.type)
+        if (parent && ['npc'].includes(parent?.type)) {
+            return super.isSuppressed;
+            // if the effect comes from a item then we check item identification and supress if not id'd
+        } else if (originItem) {
             // these types of items dont need to be equipped to work
             if (['ability', 'background', 'class', 'race', 'proficiency', 'skill'].includes(originItem.type)) {
                 return super.isSuppressed;
