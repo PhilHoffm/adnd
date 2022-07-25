@@ -85,14 +85,14 @@
                 <div class="item-header-weapon flexrow">
                     <label>Normal</label>
                     <label>Large</label>
-                    <label>Mod</label>
+                    {{!-- <label>Mod</label> --}}
                     <label>Type</label>
                 </div>
             </div>
                 <div class="item-input flexrow">
                     <input name="data.damage.normal" type="text" value="{{data.damage.normal}}" />
                     <input name="data.damage.large" type="text" value="{{data.damage.large}}" />
-                    <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}" data-dtype="Number" />
+                    {{!-- <input name="data.damage.modifier" type="text" value="{{data.damage.modifier}}" data-dtype="Number" /> --}}
                     <select class="selector" name="data.damage.type">
                         {{#select data.damage.type}}
                             {{#each config.weaponDamageTypes as |name type|}}
