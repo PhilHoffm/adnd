@@ -365,17 +365,27 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  * @param {*} userId 
  */
 export async function _updateCombat(combat, updateData, options, userId) {
-    // debug.log("combatTracker.js _updateCombat", { combat, updateData, options, userId });
+    debug.log("combatTracker.js _updateCombat", { combat, updateData, options, userId });
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
+        //TODO add round start sound trigger here?
+        debug.log("combatTracker.js _updateCombat", { roundUpdate }, getProperty(updateData, 'round'));
         // start of the new round
         if (game.user.isGM) {
             await combat.reRollInitiative();
             combat.processNewRound();
         }
     } else if (turnUpdate) {
+        //TODO add your turn sound trigger here?
+        const token = combat.combatant.token;
+        debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
+        const panOnInitiative = game.settings.get("osric", "panOnInitiative");
+        if (panOnInitiative && token.isOwner) {
+            canvas.animatePan({ x: token.data.x, y: token.data.y, scale: 0.5, duration: 1000 });
+            // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
+        }
         // const turnCount = getProperty(updateData, "turn");
         // next Combatants Turn
     } else {

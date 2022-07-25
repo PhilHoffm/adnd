@@ -29,6 +29,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
+import * as combatManager from "./combat/combat.js";
 import * as dialogManager from "./dialog.js";
 import { migrationChecks } from "./system/migration.js";
 import * as initHooks from "./hooks.js"
@@ -72,6 +73,7 @@ Hooks.once('init', async function () {
     actionManager: actionManager,
     utilitiesManager: utilitiesManager,
     dialogManager: dialogManager,
+    combatManager: combatManager,
     migrationChecks: migrationChecks,
     library: {},
     //    chat: chat,

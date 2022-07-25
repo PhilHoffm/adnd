@@ -3,11 +3,16 @@
         <img class="actor-lootable-portrait" src="{{actor.img}}" data-edit="img" height="64" width="64" />
         {{#if game.user.isGM}}
             <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>
-            <input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable
         {{else}}
             <div class="actorname">{{actor.name}}</div>
         {{/if}}
     </div>
+    {{#if game.user.isGM}}
+    <div class="flexrow">
+            <div title="Is this item lootable by players"><input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable</div>
+            <div title="If not identified the players will not see the NPC name"><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>    
+    </div>
+    {{/if}}
 
     <div class="npc-body">
         {{!-- start --}}

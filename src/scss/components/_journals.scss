@@ -2,27 +2,35 @@
 
 .journal-sheet {
 }
-.editor-content {
-// 	background: url(ui/textured_paper.png) repeat;
+.editor {
     background: white;
+
+    .editor-content {
+    // 	background: url(ui/textured_paper.png) repeat;
+        
+        margin-left:auto;
+        margin-right:auto;
+        width:94%;
     
-    img {
-        border: 5px groove;
+        img {
+            border: 5px groove;
+        }
+        h1 {
+            border-bottom: 3px double black;
+            color: rgb(204, 3, 3);
+        }
+        h2 {
+            border-bottom: 3px double black;
+            color: rgb(146, 3, 3);
+        }
+        h3 {
+            color: rgb(138, 7, 245);
+            float: left;
+        }
+        h4 {
+            color: rgb(104, 1, 145);
+            float: left;
+        }
     }
-    h1 {
-        border-bottom: 3px double black;
-        color: rgb(204, 3, 3);
-    }
-    h2 {
-        border-bottom: 3px double black;
-        color: rgb(146, 3, 3);
-    }
-    h3 {
-        color: rgb(138, 7, 245);
-        float: left;
-    }
-    h4 {
-        color: rgb(104, 1, 145);
-        float: left;
-    }
+    
 }

@@ -104,6 +104,18 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const panOnInitiative = game.settings.get("osric", "panOnInitiative");
+  game.settings.register("osric", "panOnInitiative", {
+    name: "SETTINGS.panOnInitiative",
+    hint: "SETTINGS.panOnInitiativeTT",
+    scope: "client",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+  });
+
+
   //const variant2ArmorDamage = game.settings.get("osric", "variant2ArmorDamage");
   game.settings.register("osric", "variant2ArmorDamage", {
     name: "SETTINGS.variant2ArmorDamage",

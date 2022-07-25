@@ -74,10 +74,10 @@ export class OSRICLootableSheet extends OSRICActorSheet {
                 sourceFunction: 'actor-sheet-lootable.js render',
                 operation: 'actorUpdate',
                 user: game.user.id,
-                targetTokenId: this.object.token.id,
+                targetTokenId: this.object?.token?.id,
                 update: { 'data.opened': game.user.id },
             });
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.data.img);
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object?.token?.name}`, this.object?.token?.data?.img);
             super.render(force, options);
         } else if (game.user.isGM) {
             super.render(force, options);

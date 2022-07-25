@@ -585,11 +585,14 @@
     },    
 
     "SETTINGS" :{
-        "OsricinitiativeFormula": "Initiative dice formula",
+        "OsricinitiativeFormula": "Initiative: Dice formula",
         "OsricinitiativeFormulaTT": "Formula of the dice rolls for initative.",
 
-        "OsricInitiativeAscending": "Ascending initiative",
+        "OsricInitiativeAscending": "Initiative: Ascending",
         "OsricInitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
+
+        "panOnInitiative":"Initiative: Pan on Turn",
+        "panOnInitiativeTT":"When it's your turn, pan to your token in the scene",
 
         "OsricautoDamage": "Auto: Damage on success",
         "OsricautoDamageTT": "Should damage be automatically rolled if a hit is scored?",
