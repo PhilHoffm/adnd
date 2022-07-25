@@ -342,6 +342,7 @@ export async function rollAttack(dd) {
 
         const autoDamage = game.settings.get("osric", "autoDamage");
         const autoCheck = game.settings.get("osric", "autoCheck");
+
         if (roll.bSuccess && dd.item && autoDamage) {
             rollDamage(dd, target)
         } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
@@ -357,9 +358,8 @@ export async function rollAttack(dd) {
         //TODO add processCheck entry here
 
         Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
-
-
     }
+
     // if this is a weapon with ammo, use it
     if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
@@ -422,11 +422,16 @@ async function osricAttackRoll(dd, targetToken) {
     if (dd.item) {
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
+        if (ammo && ammo.data.data?.attack?.modifier) {
+            bonusFormula.push(`${ammo.data.data.attack.modifier}`);
+        } else if (!ammo && dd.item.data.data?.attack?.modifier) {
+            bonusFormula.push(`${dd.item.data.data.attack.modifier}`);
+        }
+
         if (ammo && ammo.data.data?.attack?.magicBonus)
             bonusFormula.push(`${ammo.data.data.attack.magicBonus}`);
 
-        if (((!ammo) || (ammo && dd.item.data.data.attack.type === 'ranged'))
-            && dd.item.data.data.attack.magicBonus) {
+        if (((!ammo) || (ammo && dd.item.data.data.attack.type === 'ranged')) && dd.item.data.data.attack.magicBonus) {
             bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
         }
 
