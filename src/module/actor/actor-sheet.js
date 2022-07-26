@@ -180,6 +180,17 @@ export class OSRICActorSheet extends ActorSheet {
     return null;
   }
 
+  async _onDropActor(event, data){
+    if (data.type === 'Actor'){
+      const actor = game.actors.get(data.id);
+      if (actor.type === 'lootable'){
+        await this.handleDroppedLootable(actor);
+      }
+    }
+
+    return await super._onDropActor(event, data);
+  }
+
   /** @override */
   /**
    * 
@@ -241,28 +252,8 @@ export class OSRICActorSheet extends ActorSheet {
       // const item = game.items.get(data.id);
       const item = await utilitiesManager.getItem(data.id);
       if (item && item.type === 'bundle') {
-        Object.keys(item.data.data.currency).forEach(coin => {
-          if (item.data.data.currency[coin] > 0) {
-            this.actor.update({ [`data.currency.${coin}`]: (parseInt(this.actor.data.data.currency[coin]) + parseInt(item.data.data.currency[coin])) });
-          }
-        })
-        const createSubItems = [];
-        if (item.data.data.itemList.length) {
-          for (const subItem of item.data.data.itemList) {
-            // const newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : game.items.get(subItem.id);
-            const newSubItem = await utilitiesManager.getItem(subItem.id);
-            if (newSubItem) {
-              const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-              // set the number of items
-              newItemData.data.quantity = parseInt(subItem.count);
-              if (newItemData) createSubItems.push(newItemData);
-            }
-          }
-          if (createSubItems.length) {
-            await this.actor.createEmbeddedDocuments("Item", createSubItems);
-            return null;
-          }
-        }
+        await this.handleDroppedBundle(item);
+        return null;
       }
     }
 
@@ -1832,6 +1823,58 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     await this.actor.update({ "data.spellInfo": dataBundle });
+  }
+
+  async handleDroppedBundle(bundle){
+    await this.handleCurrencyCopy(bundle.data.data.currency);
+    let itemList = bundle.data.data.itemList;
+    if (itemList.length){
+      let itemsData = await Promise.all(itemList.map(async (i) => { 
+        return {
+          item: await utilitiesManager.getItem(i.id), 
+          quantity: i.count 
+        }
+      }));
+      itemsData = itemsData.filter(i => i.item); // remove undefined/null
+      await this.handleItemsCopy(itemsData);
+    }
+  }
+
+  async handleDroppedLootable(lootable){
+    await this.handleCurrencyCopy(lootable.data.data.currency);
+    let itemsData = lootable.data.data.inventory.map(i => { return {
+      item: i,
+      quantity: i.data.data.quantity
+    }});
+    await this.handleItemsCopy(itemsData);
+  }
+
+  async handleItemsCopy(itemsData){
+    const createSubItems = [];
+    if (itemsData.length) {
+      itemsData.map(i => {
+          const newItemData = foundry.utils.deepClone(i.item.toObject());
+          // set the number of items
+          newItemData.data.quantity = parseInt(i.quantity);
+          if (newItemData) createSubItems.push(newItemData);
+      });
+
+      if (createSubItems.length) {
+        await this.actor.createEmbeddedDocuments("Item", createSubItems);
+      }
+    }
+  }
+
+  async handleCurrencyCopy(currency){
+    Object.keys(currency).forEach(coin => {
+      if (currency[coin] > 0) {
+        let currentCoin = parseInt(this.actor.data.data.currency[coin]);
+        if (isNaN(currentCoin)) {
+          currentCoin = 0;
+        }
+        this.actor.update({ [`data.currency.${coin}`]: (currentCoin + parseInt(currency[coin])) });
+      }
+    });
   }
 
 } // end actor-sheet
