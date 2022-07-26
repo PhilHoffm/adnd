@@ -63,13 +63,12 @@ export class OSRICLootableSheet extends OSRICActorSheet {
 
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
-        // debug.log("actor-sheet-lootable.js render", { force, options }, this)
+        debug.log("actor-sheet-lootable.js render", { force, options }, this, this.object.data.data.opened, game.user.id)
         // when pc openes the loot window, set opened flag
 
         utilitiesManager.cleanStaleSheetLocks(this);
         // debug.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.data.data.opened, game.user.id);
-        if (force && !game.user.isGM &&
-            (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
+        if (force && !game.user.isGM && (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-lootable.js render',
                 operation: 'actorUpdate',
@@ -79,8 +78,11 @@ export class OSRICLootableSheet extends OSRICActorSheet {
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object?.token?.name}`, this.object?.token?.data?.img);
             super.render(force, options);
-        } else if (game.user.isGM) {
+        } else if ((this.object.data.data.opened === game.user.id) || game.user.isGM) {
             super.render(force, options);
+        } else {
+            const lootingUser = game.users.get(this.object.data.data.opened)
+            ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
         }
 
     }
