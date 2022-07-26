@@ -1829,25 +1829,34 @@ export class OSRICActorSheet extends ActorSheet {
     await this.handleCurrencyCopy(bundle.data.data.currency);
     let itemList = bundle.data.data.itemList;
     if (itemList.length){
-      let items = await Promise.all(itemList.map(i => utilitiesManager.getItem(i.id)));
-      items = items.filter(i => i); // remove undefined/null
-      return await this.handleItemsCopy(items);
+      let itemsData = await Promise.all(itemList.map(async (i) => { 
+        return {
+          item: await utilitiesManager.getItem(i.id), 
+          quantity: i.count 
+        }
+      }));
+      itemsData = itemsData.filter(i => i.item); // remove undefined/null
+      return await this.handleItemsCopy(itemsData);
     }
     return false;
   }
 
   async handleDroppedLootable(lootable){
     await this.handleCurrencyCopy(lootable.data.data.currency);
-    return await this.handleItemsCopy(lootable.data.data.inventory);
+    let itemsData = lootable.data.data.inventory.map(i => { return {
+      item: i,
+      quantity: i.data.data.quantity
+    }});
+    return await this.handleItemsCopy(itemsData);
   }
 
-  async handleItemsCopy(items){
+  async handleItemsCopy(itemsData){
     const createSubItems = [];
-    if (items.length) {
-      items.map(item => {
-          const newItemData = foundry.utils.deepClone(item.toObject());
+    if (itemsData.length) {
+      itemsData.map(i => {
+          const newItemData = foundry.utils.deepClone(i.item.toObject());
           // set the number of items
-          newItemData.data.quantity = parseInt(item.count);
+          newItemData.data.quantity = parseInt(i.quantity);
           if (newItemData) createSubItems.push(newItemData);
       });
 
