@@ -252,8 +252,8 @@ export class OSRICActorSheet extends ActorSheet {
       // const item = game.items.get(data.id);
       const item = await utilitiesManager.getItem(data.id);
       if (item && item.type === 'bundle') {
-        let hadItemsToCopy = await this.handleDroppedBundle(item);
-        if (hadItemsToCopy) return null;
+        await this.handleDroppedBundle(item);
+        return null;
       }
     }
 
@@ -1836,9 +1836,8 @@ export class OSRICActorSheet extends ActorSheet {
         }
       }));
       itemsData = itemsData.filter(i => i.item); // remove undefined/null
-      return await this.handleItemsCopy(itemsData);
+      await this.handleItemsCopy(itemsData);
     }
-    return false;
   }
 
   async handleDroppedLootable(lootable){
@@ -1847,7 +1846,7 @@ export class OSRICActorSheet extends ActorSheet {
       item: i,
       quantity: i.data.data.quantity
     }});
-    return await this.handleItemsCopy(itemsData);
+    await this.handleItemsCopy(itemsData);
   }
 
   async handleItemsCopy(itemsData){
@@ -1862,10 +1861,8 @@ export class OSRICActorSheet extends ActorSheet {
 
       if (createSubItems.length) {
         await this.actor.createEmbeddedDocuments("Item", createSubItems);
-        return true;
       }
     }
-    return false;    
   }
 
   async handleCurrencyCopy(currency){
