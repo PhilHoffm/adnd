@@ -823,7 +823,7 @@ export class OSRICActorSheet extends ActorSheet {
       debug.log("actor-sheet.js _onDragItemStart", { itemId });
       if (itemId) {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
-        if (droppedItem) {
+        if (itemSource) {
           const droppedItem = itemSource.toObject();
           debug.log("actor-sheet.js droppedItem", { droppedItem })
           event.dataTransfer.setData("text/plain", JSON.stringify({
