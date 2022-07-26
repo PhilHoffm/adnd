@@ -60,7 +60,7 @@ export class OSRICActor extends Actor {
     
     const defaultActorIcon = CONFIG.OSRIC.icons.general.actors[data.type];
     if (defaultActorIcon){
-      this.update({img: defaultActorIcon});
+      await this.update({img: defaultActorIcon});
     }
   }
 
