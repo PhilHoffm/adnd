@@ -49,6 +49,9 @@ OSRIC.icons = {
                 "defeated": "systems/osric/icons/general/rip.png",
             }
         },
+        "actors": {
+            "lootable": "icons/svg/chest.svg"
+        }
     }
 }
 
