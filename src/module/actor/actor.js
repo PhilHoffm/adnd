@@ -50,6 +50,20 @@ export class OSRICActor extends Actor {
     await this._createTokenPrototype(data);
   }
 
+  async _onCreate(data, options, userId) {
+    await super._onCreate(data, options, userId);
+    await this._postCreate(data, options, userId);
+  }
+
+  async _postCreate(data, options, userId){
+    if (!CONFIG.OSRIC.icons?.general?.actors) return;
+    
+    const defaultActorIcon = CONFIG.OSRIC.icons.general.actors[data.type];
+    if (defaultActorIcon){
+      await this.update({img: defaultActorIcon});
+    }
+  }
+
   async _preUpdate(changed, options, user) {
     // do stuff to changed, options, etc
     // console.log("actor.js", "_preUpdate", { changed, options, user })
