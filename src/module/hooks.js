@@ -322,36 +322,47 @@ export default function () {
     Hooks.on("dropCanvasData", async function (canvas, object) {
         debug.log("Hooks:dropCanvasData", { canvas, object });
 
-        switch (object.type) {
+        /**
+         * 
+         * Handle item/coin drag/drops on tokens
+         * Handle encounter drops on map
+         * 
+         */
 
+        function _processActorDrop(obj) {
+            const dropTarget = canvas.tokens.placeables.find((token) => {
+                const maximumX = token.x + (token.hitArea?.right ?? 0);
+                const maximumY = token.y + (token.hitArea?.bottom ?? 0);
+                return obj.x >= token.x && obj.y >= token.y && obj.x <= maximumX && obj.y <= maximumY;
+            });
+
+            const actor = dropTarget?.actor;
+            if (actor) {
+                if (["character", "npc", "lootable"].includes(actor.type) && actor.sheet) {
+                    actor.sheet._handleOnDrop({}, obj);
+                }
+            }
+        }
+
+        switch (object.type) {
             case 'Item':
-                // const item = game.items.get(object.id);
-                switch (object.type) {
-                    case 'encounter':
+                if (object.hasOwnProperty('data')) {
+                    debug.log("Hooks:dropCanvasData", { item });
+                    if ((object?.data?.type === 'encounter')) {
                         const item = await utilitiesManager.getItem(object.id);
                         encounterManager.encounterDrop(item, object);
-                        break;
-
-                    // this is everything else and we try and drop whatever it is onto an actor if the dropTarget is an actor
-                    default:
-                        const dropTarget = canvas.tokens.placeables.find((token) => {
-                            const maximumX = token.x + (token.hitArea?.right ?? 0);
-                            const maximumY = token.y + (token.hitArea?.bottom ?? 0);
-                            return object.x >= token.x && object.y >= token.y && object.x <= maximumX && object.y <= maximumY;
-                        });
-
-                        const actor = dropTarget?.actor;
-                        if (actor && object.type === "Item") {
-                            if (["character", "npc", "lootable"].includes(actor.type) && actor.sheet) {
-                                actor.sheet._onDropItem({}, object);
-                            }
-                            return false;
-                        }
-
-                        break;
+                    } else {
+                        _processActorDrop(object);
+                        return false;
+                    }
                 }
                 break;
 
+            case 'Coin':
+                debug.log("Hooks:dropCanvasData 2", { object });
+                _processActorDrop(object);
+                return false;
+                break;
         }
 
         return true;

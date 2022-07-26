@@ -99,7 +99,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
   /** @override so we can drop coins */
-  async _onDrop(event) {
+  _onDrop(event) {
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;
 
@@ -116,7 +116,26 @@ export class OSRICActorSheet extends ActorSheet {
     const allowed = Hooks.call("dropActorSheetData", actor, this, data);
     if (allowed === false) return;
 
+    return this._handleOnDrop(event, data);
+    // // Handle different data types
+    // switch (data.type) {
+    //   case "ActiveEffect":
+    //     return this._onDropActiveEffect(event, data);
+    //   case "Actor":
+    //     return this._onDropActor(event, data);
+    //   case "Item":
+    //     return this._onDropItem(event, data);
+    //   case "Folder":
+    //     return this._onDropFolder(event, data);
+    //   case "Coin":
+    //     return this._onDropCoin(event, data);
+    // }
+  }
+
+  // handle the ondrop w/data
+  _handleOnDrop(event, data) {
     // Handle different data types
+    debug.log("actor-sheet.js _handleOnDrop", { event, data })
     switch (data.type) {
       case "ActiveEffect":
         return this._onDropActiveEffect(event, data);
