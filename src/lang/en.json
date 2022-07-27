@@ -1,5 +1,6 @@
 {
     "OSRIC": {
+        "apply": "Apply",
         "ActorName" : "Character Name",
         "aoe": "AOE",
         "areaofeffect": "Area of Effect",
@@ -80,6 +81,7 @@
             "delay": "Delay actor turn to end of round"
         },
         "currency": {
+            "split": "Split all coins with party",
             "pp": "Platinum Pieces",
             "ep": "Electrum Pieces",
             "gp": "Gold Pieces",

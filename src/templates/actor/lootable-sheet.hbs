@@ -74,10 +74,6 @@
         <div class="grouping-border">
             <div class="item-titles flexrow">
                 <div class="item-header" style="text-align: center;flex-grow:6">Coins</div>
-                {{#if @root.game.user.isGM}}
-                {{else}}
-                    <div class="share-looted-coins" title="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div>
-                {{/if}}
             </div>
             <div class="currency flexrow">
                 {{#each data.currency as |value currency|}}
@@ -94,6 +90,12 @@
                 </div>
                 {{/each}}
             </div>
+            {{#if @root.game.user.isGM}}
+            {{else}}
+                <button class="share-looted-coins" title="Share all remaining coins with party">{{localize "OSRIC.currency.split" }} <i class="fas fa-balance-scale"></i></button>
+                {{!-- <div class="share-looted-coins" title="Share all remaining coins with party">{{localize "OSRIC.currency.split" }} <i class="fas fa-balance-scale"></i></div> --}}
+            {{/if}}
+
         </div>
         {{!-- end --}}
 

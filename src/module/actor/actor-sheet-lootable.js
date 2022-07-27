@@ -81,8 +81,9 @@ export class OSRICLootableSheet extends OSRICActorSheet {
         } else if ((this.object.data.data.opened === game.user.id) || game.user.isGM) {
             super.render(force, options);
         } else {
-            const lootingUser = game.users.get(this.object.data.data.opened)
-            ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
+            const lootingUser = game.users.get(this.object?.data?.data?.opened)
+            if (lootingUser)
+                ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
         }
 
     }

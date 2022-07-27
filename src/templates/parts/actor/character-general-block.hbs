@@ -45,14 +45,15 @@
         <legend>{{ localize "OSRIC.exp" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-xp">Total Earned</label>
-            <label class="general-xpearned">To Apply <a class="apply-experience" title="Apply awarded experience"><i class="fas fa-trophy"></i></a></label>
+            <label class="general-xpearned">To Apply</label>
         </div>
         <div class="general-config flexrow">
             <div>
                 <input type="number" name="data.xp" value="{{data.xp}}" {{#unless isGM}}readonly{{/unless}} />
             </div>
-            <div>
+            <div class="flexrow">
                 <input type="number" name="data.applyxp" value="{{data.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
+                <button style="line-height:normal;" class="apply-experience" title="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "OSRIC.apply"}}</label></button>
             </div>
         </div>
     </fieldset>

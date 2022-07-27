@@ -117,19 +117,6 @@ export class OSRICActorSheet extends ActorSheet {
     if (allowed === false) return;
 
     return this._handleOnDrop(event, data);
-    // // Handle different data types
-    // switch (data.type) {
-    //   case "ActiveEffect":
-    //     return this._onDropActiveEffect(event, data);
-    //   case "Actor":
-    //     return this._onDropActor(event, data);
-    //   case "Item":
-    //     return this._onDropItem(event, data);
-    //   case "Folder":
-    //     return this._onDropFolder(event, data);
-    //   case "Coin":
-    //     return this._onDropCoin(event, data);
-    // }
   }
 
   // handle the ondrop w/data
@@ -199,10 +186,10 @@ export class OSRICActorSheet extends ActorSheet {
     return null;
   }
 
-  async _onDropActor(event, data){
-    if (data.type === 'Actor'){
+  async _onDropActor(event, data) {
+    if (data.type === 'Actor') {
       const actor = game.actors.get(data.id);
-      if (actor.type === 'lootable'){
+      if (actor.type === 'lootable') {
         await this.handleDroppedLootable(actor);
       }
     }
@@ -656,7 +643,8 @@ export class OSRICActorSheet extends ActorSheet {
       li.addEventListener("dragstart", _dragHandler, false);
     });
 
-    html.find(".lootable .share-looted-coins").click(async (event) => {
+    html.find("button.share-looted-coins").on("click", (async (event) => {
+      debug.log("actor-sheet.js activateListeners button.share-looted-coins");
       if (await dialogManager.dialogConfirm()) {
         utilitiesManager.runAsGM({
           operation: 'partyShareLootedCoins',
@@ -666,8 +654,19 @@ export class OSRICActorSheet extends ActorSheet {
       } else {
         debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
       }
-      // game.party.shareLootedCoins(this.actor);
-    });
+    }));
+    // html.find(".share-looted-coins").click(async (event) => {
+    //   if (await dialogManager.dialogConfirm()) {
+    //     utilitiesManager.runAsGM({
+    //       operation: 'partyShareLootedCoins',
+    //       user: game.user.id,
+    //       sourceTokenId: this.actor.token.id,
+    //     });
+    //   } else {
+    //     debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
+    //   }
+    //   // game.party.shareLootedCoins(this.actor);
+    // });
 
     // implement this for collapsable lists?
     // html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
@@ -683,7 +682,7 @@ export class OSRICActorSheet extends ActorSheet {
       // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
       html.find(".item .item-name").click((event) => this._onItemSummary(event));
 
-      html.find('.apply-experience').click(this._applyExperience.bind(this));
+      html.find('button.apply-experience').on("click", this._applyExperience.bind(this));
 
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
@@ -1844,14 +1843,14 @@ export class OSRICActorSheet extends ActorSheet {
     await this.actor.update({ "data.spellInfo": dataBundle });
   }
 
-  async handleDroppedBundle(bundle){
+  async handleDroppedBundle(bundle) {
     await this.handleCurrencyCopy(bundle.data.data.currency);
     let itemList = bundle.data.data.itemList;
-    if (itemList.length){
-      let itemsData = await Promise.all(itemList.map(async (i) => { 
+    if (itemList.length) {
+      let itemsData = await Promise.all(itemList.map(async (i) => {
         return {
-          item: await utilitiesManager.getItem(i.id), 
-          quantity: i.count 
+          item: await utilitiesManager.getItem(i.id),
+          quantity: i.count
         }
       }));
       itemsData = itemsData.filter(i => i.item); // remove undefined/null
@@ -1859,23 +1858,25 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
-  async handleDroppedLootable(lootable){
+  async handleDroppedLootable(lootable) {
     await this.handleCurrencyCopy(lootable.data.data.currency);
-    let itemsData = lootable.data.data.inventory.map(i => { return {
-      item: i,
-      quantity: i.data.data.quantity
-    }});
+    let itemsData = lootable.data.data.inventory.map(i => {
+      return {
+        item: i,
+        quantity: i.data.data.quantity
+      }
+    });
     await this.handleItemsCopy(itemsData);
   }
 
-  async handleItemsCopy(itemsData){
+  async handleItemsCopy(itemsData) {
     const createSubItems = [];
     if (itemsData.length) {
       itemsData.map(i => {
-          const newItemData = foundry.utils.deepClone(i.item.toObject());
-          // set the number of items
-          newItemData.data.quantity = parseInt(i.quantity);
-          if (newItemData) createSubItems.push(newItemData);
+        const newItemData = foundry.utils.deepClone(i.item.toObject());
+        // set the number of items
+        newItemData.data.quantity = parseInt(i.quantity);
+        if (newItemData) createSubItems.push(newItemData);
       });
 
       if (createSubItems.length) {
@@ -1884,7 +1885,7 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
-  async handleCurrencyCopy(currency){
+  async handleCurrencyCopy(currency) {
     Object.keys(currency).forEach(coin => {
       if (currency[coin] > 0) {
         let currentCoin = parseInt(this.actor.data.data.currency[coin]);
