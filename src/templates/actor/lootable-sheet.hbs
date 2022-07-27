@@ -92,8 +92,9 @@
             </div>
             {{#if @root.game.user.isGM}}
             {{else}}
-                <button class="share-looted-coins" title="Share all remaining coins with party">{{localize "OSRIC.currency.split" }} <i class="fas fa-balance-scale"></i></button>
-                {{!-- <div class="share-looted-coins" title="Share all remaining coins with party">{{localize "OSRIC.currency.split" }} <i class="fas fa-balance-scale"></i></div> --}}
+            {{log "lootable-sheet.hbs this" this}}
+                {{!-- <button class="share-looted-coins" title="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</button> --}}
+                <div class="button-box share-looted-coins rollable" title="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
             {{/if}}
 
         </div>

@@ -1,8 +1,10 @@
-import { OSRICActorSheet } from "./actor-sheet.js";
+// import { OSRICActorSheet } from "./actor-sheet.js";
+import { OSRICNPCSheet } from "./actor-sheet-npc.js";
 import * as diceManager from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 /**
@@ -11,7 +13,7 @@ import * as debug from "../debug.js"
  * This class will be used as chests, bags/etc
  * 
  */
-export class OSRICLootableSheet extends OSRICActorSheet {
+export class OSRICLootableSheet extends OSRICNPCSheet {
 
     /** @override */
     static get defaultOptions() {
@@ -61,6 +63,16 @@ export class OSRICLootableSheet extends OSRICActorSheet {
         return Math.max(super.permission, 1);
     }
 
+    // /** @override */
+    // async getData() {
+    //     const data = await super.getData();
+    //     debug.log("actor-sheet-lootable.js getData", { data })
+    //     data.cssClass = this.canLoot ? "editable" : "locked";
+    //     data.owner = this.canLoot;
+    //     data.editable = this.canLoot;
+    //     return data;
+    // }
+
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
         debug.log("actor-sheet-lootable.js render", { force, options }, this, this.object.data.data.opened, game.user.id)
@@ -86,6 +98,11 @@ export class OSRICLootableSheet extends OSRICActorSheet {
                 ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
         }
 
+    }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
     }
 
 }

@@ -347,7 +347,6 @@ export default function () {
         switch (object.type) {
             case 'Item':
                 if (object.hasOwnProperty('data')) {
-                    debug.log("Hooks:dropCanvasData", { item });
                     if ((object?.data?.type === 'encounter')) {
                         const item = await utilitiesManager.getItem(object.id);
                         encounterManager.encounterDrop(item, object);
@@ -359,7 +358,6 @@ export default function () {
                 break;
 
             case 'Coin':
-                debug.log("Hooks:dropCanvasData 2", { object });
                 _processActorDrop(object);
                 return false;
                 break;

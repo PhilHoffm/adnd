@@ -643,18 +643,19 @@ export class OSRICActorSheet extends ActorSheet {
       li.addEventListener("dragstart", _dragHandler, false);
     });
 
-    html.find("button.share-looted-coins").on("click", (async (event) => {
-      debug.log("actor-sheet.js activateListeners button.share-looted-coins");
-      if (await dialogManager.dialogConfirm()) {
-        utilitiesManager.runAsGM({
-          operation: 'partyShareLootedCoins',
-          user: game.user.id,
-          sourceTokenId: this.actor.token.id,
-        });
-      } else {
-        debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
-      }
-    }));
+    //moved to actor-sheet-lootable.js 
+    // html.find("button.share-looted-coins").on("click", (async (event) => {
+    //   debug.log("actor-sheet.js activateListeners button.share-looted-coins");
+    //   if (await dialogManager.dialogConfirm()) {
+    //     utilitiesManager.runAsGM({
+    //       operation: 'partyShareLootedCoins',
+    //       user: game.user.id,
+    //       sourceTokenId: this.actor.token.id,
+    //     });
+    //   } else {
+    //     debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
+    //   }
+    // }));
     // html.find(".share-looted-coins").click(async (event) => {
     //   if (await dialogManager.dialogConfirm()) {
     //     utilitiesManager.runAsGM({
