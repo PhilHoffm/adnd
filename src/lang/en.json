@@ -1,6 +1,7 @@
 {
     "OSRIC": {
         "apply": "Apply",
+        "alias": "Alias",
         "ActorName" : "Character Name",
         "aoe": "AOE",
         "areaofeffect": "Area of Effect",

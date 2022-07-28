@@ -9,6 +9,32 @@
 
     <div>
         <div class="item">
+
+            {{#includes item.data.type 'class||ability||skill||proficiency||bundle||encounter'}}
+            {{else}}
+                <div class="item-magic-checks">
+                    {{#if item.isOwned}}
+                        {{#if (eq item.data.type 'spell')}}
+                            <div><input type="checkbox" name="data.learned" {{ checked data.learned }} /></div>
+                            <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
+                        {{/if}}
+                    {{/if}}
+                    {{#if isGM}}
+                        {{#if data.attributes.identified}}
+                        {{else}}
+                        <div class="flexrow" title="Alias used when item not identified">
+                            <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="data.alias" type="text" value="{{data.alias}}" placeholder="Item Alias Name"/>
+                        </div>
+                        {{/if}}
+                        <div ><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} /></div>
+                        <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
+                        <div ><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} /></div>
+                        <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
+                    {{/if}}
+                </div>
+            {{/includes}}
+
+
             {{#includes item.data.type 'item||container||armor||weapon||potion'}}
                 <div class="item-header-titles flexrow">
                     <div class="item-quantity short-number">
@@ -63,24 +89,6 @@
                 </div>
             {{/includes}}
         </div>
-
-        {{#includes item.data.type 'class||ability||skill||proficiency||bundle||encounter'}}
-        {{else}}
-            <div class="item-magic-checks">
-                {{#if item.isOwned}}
-                    {{#if (eq item.data.type 'spell')}}
-                        <div><input type="checkbox" name="data.learned" {{ checked data.learned }} /></div>
-                        <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
-                    {{/if}}
-                {{/if}}
-                {{#if isGM}}
-                    <div ><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} /></div>
-                    <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
-                    <div ><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} /></div>
-                    <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
-                {{/if}}
-            </div>
-        {{/includes}}
 
     </div>    
 

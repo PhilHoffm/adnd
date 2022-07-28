@@ -15,7 +15,7 @@ export class OSRICTokenDocument extends TokenDocument {
     get name() {
         if (['npc', 'lootable'].includes(this.actor.type)) {
             if (!game.user.isGM && !this.actor.isIdentified) {
-                return game.i18n.localize("OSRIC.unknownActor");
+                return this.actor.alias ? this.actor.alias : game.i18n.localize("OSRIC.unknownActor");
             }
         }
 

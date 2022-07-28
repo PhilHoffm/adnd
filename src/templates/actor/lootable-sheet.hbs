@@ -9,8 +9,14 @@
     </div>
     {{#if game.user.isGM}}
     <div class="flexrow">
-            <div title="Is this item lootable by players"><input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable</div>
-            <div title="If not identified the players will not see the NPC name"><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />Identified</div>    
+        {{#if data.attributes.identified}}
+        {{else}}
+          <div class="flexrow" title="Alias used when Actor not identified">
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="data.alias" type="text" value="{{data.alias}}" placeholder="Alias Name"/>
+          </div>
+        {{/if}}             
+        <div title="Show Alias when not identified"><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />{{localize "OSRIC.identified"}}</div>  
+        <div title="Is this item lootable by players"><input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable</div>
     </div>
     {{/if}}
 

@@ -94,6 +94,11 @@ export class OSRICItem extends Item {
     this.contains = contains;
   }
 
+  //getting to return item alias
+  get alias() {
+    return this.data.data.alias;
+  }
+
   /**getter to determine if item is identified  */
   get isIdentified() {
     if (game.user.isGM) {
@@ -122,10 +127,7 @@ export class OSRICItem extends Item {
     if (game.user.isGM)
       return `${super.name}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-      let unknownName = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
-      const [match, ...rest] = super.name.match(/^([\w\p]+)/);
-      if (rest[0] && this.type !== 'spell') unknownName = rest[0];
-      return unknownName;
+      return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
     }
     return super.name;
   }

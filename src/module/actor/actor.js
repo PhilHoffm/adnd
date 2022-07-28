@@ -15,6 +15,12 @@ export class OSRICActor extends Actor {
   chatTemplate = {
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
   }
+
+  //getting to return actor alias
+  get alias() {
+    return this.data.data.alias;
+  }
+
   /** @override */
   get name() {
     if (!game.osric.config.settings.identificationActor)
@@ -22,7 +28,7 @@ export class OSRICActor extends Actor {
 
     if (['npc', 'lootable'].includes(this.type)) {
       if (!game.user.isGM && !this.isIdentified) {
-        return game.i18n.localize("OSRIC.unknownActor");
+        return this.alias ? this.alias : game.i18n.localize("OSRIC.unknownActor");
       }
     }
 
@@ -55,12 +61,12 @@ export class OSRICActor extends Actor {
     await this._postCreate(data, options, userId);
   }
 
-  async _postCreate(data, options, userId){
+  async _postCreate(data, options, userId) {
     if (!CONFIG.OSRIC.icons?.general?.actors) return;
-    
+
     const defaultActorIcon = CONFIG.OSRIC.icons.general.actors[data.type];
-    if (defaultActorIcon){
-      await this.update({img: defaultActorIcon});
+    if (defaultActorIcon) {
+      await this.update({ img: defaultActorIcon });
     }
   }
 

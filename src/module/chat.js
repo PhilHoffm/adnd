@@ -110,7 +110,7 @@ export function updateForNPCIdentification(message, html) {
             // debug.log("chat.js _showSecureName", { msgTokenId })
             if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
                 // debug.log("chat.js _showSecureName 1", { secureName })
-                secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+                secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
             } else if (msgTokenId) {
                 const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                 if (token) {

@@ -60,9 +60,9 @@
     </header>
 
     <div id="combat-tracker" class="directory-list">
+        {{!-- {{log "combat-tracker.hbs this" this}} --}}
         {{#each combat.turns}}
-        {{!-- {{log "combat-tracker.hbs this" this}}
-        {{log "combat-tracker.hbs index" @index}} --}}
+        {{!-- {{log "combat-tracker.hbs index" @index}}  --}}
         {{!-- {{log "combat-tracker.hbs lookup (lookup @root.turns @index) owner" lookup (lookup @root.turns @index) owner}} --}}
             {{#if @root.user.isGM}}
                 {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=(lookup @root.turns @index) user=user combat=combat index=@index cturn=this }}
