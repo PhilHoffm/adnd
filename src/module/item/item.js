@@ -112,7 +112,9 @@ export class OSRICItem extends Item {
     const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
     return identified;
   }
-
+  get notIdentified() {
+    return !this.isIdentified;
+  }
   get isMagic() {
     return this.data?.data?.attributes ? this.data.data.attributes.magic : false;
   }

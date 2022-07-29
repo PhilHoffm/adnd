@@ -168,6 +168,19 @@ export class OSRICPermissionControl extends PermissionControl {
     }
 }
 
+export class OSRICFormApplication extends FormApplication {
+
+    _disableFields(form) {
+        debug.log("overrides.js _disableFields", { form })
+        const inputs = ["INPUT", "SELECT", "TEXTAREA", "BUTTON"];
+        for (let i of inputs) {
+            for (let el of form.getElementsByTagName(i)) {
+                debug.log("overrides.js _disableFields for", { el })
+                el.setAttribute("disabled", "");
+            }
+        }
+    }
+}
 export class OSRICJournalDirectory extends JournalDirectory {
     /** @inheritdoc */
     static get defaultOptions() {

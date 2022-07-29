@@ -50,7 +50,7 @@ OSRIC.icons = {
             }
         },
         "actors": {
-            "lootable": "icons/svg/chest.svg"
+            "lootable": "icons/containers/chest/chest-reinforced-steel-brown.webp"
         }
     }
 }

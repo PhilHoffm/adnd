@@ -339,7 +339,10 @@ export class OSRICItemBrowser extends Application {
         if (item) {
             const actor = this._getTargetOfItem();
             if (actor) {
-                const count = await dialogManager.dialogQuantity(0, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel');
+
+                const count = ['item', 'container', 'potion', 'spell', 'weapon'].includes(item.type) ?
+                    await dialogManager.dialogQuantity(0, 10000, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel')
+                    : 1;
                 if (count && count > 0) {
                     if (purchase) {
 
