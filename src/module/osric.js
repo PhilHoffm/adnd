@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFormApplication } from "./overrides.js";
+import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory } from "./overrides.js";
 
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -59,13 +59,11 @@ Hooks.once('init', async function () {
       OSRICPlaylistDirectory,
       OSRICCompendiumDirectory,
       OSRICItemBrowser,
-      // OSRICFormApplication,
     },
     OSRICActor,
     OSRICItem,
     OSRICActorSheet,
     OSRICTokenDocument,
-    // OSRICFormApplication,
     config: OSRIC,
     const: CONST,
     diceManager: diceManager,

@@ -2,15 +2,15 @@
     <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
     <div style="flex-grow: 3;" class="header-fields">
         <h1 class="itemname">
-            {{!-- {{#if item.isIdentified}} --}}
+            {{#if item.isIdentified}}
                 <input name="name" type="text" value="{{item.name}}" placeholder="Name"/>
-            {{!-- {{else}}
+            {{else}}
                 {{#if item.isOwner}}
                     {{#if item.notIdentified}}
-                        <input class="item-edit-unidentified-alias" name="data.alias" type="text" value="{{item.alias}}" placeholder="{{localize "OSRIC.unknownItem"}}"/>
+                        <input class="item-edit-alias allow-owner-edit" name="data.alias" type="text" value="{{item.alias}}" placeholder="{{localize "OSRIC.unknownItem"}}"/>
                     {{/if}}
                 {{/if}}
-            {{/if}} --}}
+            {{/if}}
         </h1>
     </div>
 </header>

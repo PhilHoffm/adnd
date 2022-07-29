@@ -48,6 +48,19 @@ export class OSRICItemSheet extends ItemSheet {
     });
   }
 
+
+  /**@override */
+  _disableFields(form) {
+    debug.log("item-sheet.js _disableFields", { form })
+    const inputs = ["INPUT", "SELECT", "TEXTAREA", "BUTTON"];
+    for (let i of inputs) {
+      for (let el of form.getElementsByTagName(i)) {
+        if (!el?.classList.contains('allow-owner-edit'))
+          el.setAttribute("disabled", "");
+      }
+    }
+  }
+
   /** @override */
   get template() {
     const path = "systems/osric/templates/item";
@@ -169,6 +182,18 @@ export class OSRICItemSheet extends ItemSheet {
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
+
+    // certain values can be edited by owner directly when not identified
+    if (this.item.isOwner) {
+      html.find('.item-edit-alias').change((event) => {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const aliasName = element?.value;
+        if (aliasName)
+          this.item.update({ 'data.alias': aliasName });
+      });
+    }
+
 
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
