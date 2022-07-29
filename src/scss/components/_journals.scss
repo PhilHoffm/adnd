@@ -5,6 +5,13 @@
 .editor {
     background: white;
 
+    box-sizing: content-box;
+    border-width: 5px;
+    border-style: inset;
+    border-image: linear-gradient(to right, #ad9a64d0, #f3c64b52);
+    border-image-slice: 1;
+    padding-top: 10px;
+    padding-bottom: 10px;
     .editor-content {
     // 	background: url(ui/textured_paper.png) repeat;
         
