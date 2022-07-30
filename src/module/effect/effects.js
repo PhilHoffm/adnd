@@ -335,7 +335,7 @@ export async function undoEffect(targetToken, effectId) {
  */
 export async function manageEffectExpirations(worldTime) {
 
-    // console.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
+    debug.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
 
     /**
      * 
@@ -345,14 +345,17 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _expireEffects(actor) {
         if (actor) {
-            // console.log("effects.js manageEffectExpirations _expireEffects", { actor });
+            // debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
-                // console.log("effects.js manageEffectExpirations _expireEffects", { effect });
+                // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
                 if (!effect.data.disabled && !effect.isSuppressed) {
+                    // debug.log("effects.js manageEffectExpirations _expireEffects !effect.data.disabled && !effect.isSuppressed");
                     if (effect.data.duration?.seconds) {
+                        // debug.log("effects.js manageEffectExpirations _expireEffects effect.data.duration?.seconds");
                         if (!effect.data.duration?.startTime) {
+                            // debug.log("effects.js manageEffectExpirations _expireEffects !effect.data.duration?.startTime");
                             // set a startTime to game.time.worldTime?
                             effect.update({
                                 'duration.startTime': worldTime
@@ -394,6 +397,7 @@ export async function manageEffectExpirations(worldTime) {
             }
             if (expiredEffects.length) {
                 actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
+                console.log("effects.js manageEffectExpirations _expireEffects expired ------->", { actor })
             }
         }
     }
