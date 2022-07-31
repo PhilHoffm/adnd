@@ -346,13 +346,15 @@ export default function () {
 
         switch (object.type) {
             case 'Item':
-                const item = await utilitiesManager.getItem(object.id);
-                if (item.hasOwnProperty('data')) {
+                // items from lootables have data
+                if (object.hasOwnProperty('data')) {
+                    _processActorDrop(object);
+                    return false;
+                } else {
+                    // items from the world/compendium do not have .data, just itemid
+                    const item = await utilitiesManager.getItem(object.id);
                     if ((item?.data?.type === 'encounter')) {
                         encounterManager.encounterDrop(item, object);
-                    } else {
-                        _processActorDrop(object);
-                        return false;
                     }
                 }
                 break;
