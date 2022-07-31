@@ -64,8 +64,12 @@ export class OSRICActor extends Actor {
   async _postCreate(data, options, userId) {
     if (!CONFIG.OSRIC.icons?.general?.actors) return;
 
+    const normalDefaultIcon = 'icons/svg/mystery-man.svg';
+
     const defaultActorIcon = CONFIG.OSRIC.icons.general.actors[data.type];
-    if (defaultActorIcon) {
+    if (defaultActorIcon && this.img === normalDefaultIcon) {
+      // We have to check if the current image is the normal "mystery man" icon because otherwise this replaces
+      // icons during duplication. It's a hack but I don't see a way to detect duplication.
       await this.update({ img: defaultActorIcon });
     }
   }
