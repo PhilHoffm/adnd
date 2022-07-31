@@ -53,6 +53,7 @@ export function setVisibilityChatActionButtons(message, html, data) {
         }
     });
 
+    debug.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
 
@@ -110,7 +111,8 @@ export function updateForNPCIdentification(message, html) {
             // debug.log("chat.js _showSecureName", { msgTokenId })
             if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
                 // debug.log("chat.js _showSecureName 1", { secureName })
-                secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
+                // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
+                secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
             } else if (msgTokenId) {
                 const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                 if (token) {

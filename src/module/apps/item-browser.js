@@ -307,13 +307,17 @@ export class OSRICItemBrowser extends Application {
         event.preventDefault();
         const itemId = event.currentTarget.closest(".item").dataset.id;
         const pack = event.currentTarget.closest(".item").dataset.pack;
-        // debug.log("item-browser.js _itemAquire", { pack, itemId })
+        debug.log("item-browser.js _itemAquire", { pack, itemId })
         let item;
         if (pack) {
+            debug.log("item-browser.js _itemAquire 1", { pack, itemId })
             item = await game.packs.get(pack).get(itemId);
         } else {
+            debug.log("item-browser.js _itemAquire 2", { pack, itemId })
             item = game.items.get(itemId);
         }
+
+        debug.log("item-browser.js _itemAquire 3", { item, buy })
         if (item) this._aquireItem(item, buy);
     }
 
