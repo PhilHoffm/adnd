@@ -1,6 +1,7 @@
 import * as effectManager from "../effect/effects.js";
 import * as chatManager from "../chat.js";
 import * as utilitiesManager from "../utilities.js";
+import * as debug from "../debug.js";
 import * as macrosManager from "../macros.js";
 import * as actionManager from "../apps/action.js";
 
@@ -15,12 +16,9 @@ import * as actionManager from "../apps/action.js";
 export async function encounterDrop(item, dropData) {
     console.log("encounter.js encounterDrop", { item, dropData });
     if (item) {
-        const newPos = 1;
-        let selastX = dropData.x;
-        let selastY = dropData.y;
-        let nwlastX = dropData.x;
-        let nwlastY = dropData.y;
-        let toggle = false;
+        let newPos = 1;
+        let lastX = dropData.x;
+        let lastY = dropData.y;
         for await (const npcr of item.data.data.npcList) {
             // console.log("encounter.js encounterDrop", { npcr });
             // let actor = await Actor.implementation.fromDropData({ id: npcr.id, type: 'Actor', pack: npcr.pack });
@@ -47,58 +45,41 @@ export async function encounterDrop(item, dropData) {
                 await new Promise(async (resolve, reject) => {
                     // console.log("encounter.js encounterDrop td x/y", dropData.x, dropData.y);
                     for (let i = 0; i < countFor; i++) {
-                        //TODO fix these so they are placed smartly, not like this
-                        toggle = !toggle
-                        // const posChange = (Math.round(i * newPos));
-                        // lastX = toggle ? lastX + posChange : dropData.x - posChange;
-                        // lastY = !toggle ? lastY + posChange : dropData.y - posChange;
-
                         // Prepare the Token data
+                        // const td = await actor.getTokenData({ x: dropData.x, y: dropData.y });
                         const td = await actor.getTokenData({ x: dropData.x, y: dropData.y });
+
+                        //TODO fix these so they are placed smartly, not like this
                         const widthPos = (td.width * canvas.grid.w / 2);
                         const heightPos = (td.height * canvas.grid.h / 2);
-                        // console.log("encounter.js encounterDrop td x/y", td.width, td.height);
 
-                        // lastX = (toggle ? dropData.x + (dropData.x - lastX) : dropData.x - (dropData.x + lastX)) + (td.width * canvas.grid.w);
-                        // lastY = (!toggle ? dropData.y + (dropData.y - lastY) : dropData.y - (dropData.y + lastY)) + (td.height * canvas.grid.h);
-
-
-                        if (toggle) {
-                            selastX = selastX + widthPos;
-                            selastY = selastY + heightPos;
-                        } else {
-                            nwlastX = nwlastX + widthPos;
-                            nwlastY = nwlastY + heightPos;
-                        }
-
-                        const newX = toggle ? selastX : nwlastX;
-                        const newY = !toggle ? selastY : nwlastY;
-
-                        // console.log("encounter.js encounterDrop last x/y", { selastX, selastY, nwlastX, nwlastY });
-                        // console.log("encounter.js encounterDrop new x/y", { newX, newY });
-                        // token position placement, dont use snapping
-
+                        //
                         td.update({
-                            x: newX - (td.width * canvas.grid.w / 2),
-                            y: newY - (td.height * canvas.grid.h / 2)
+                            x: lastX - (widthPos),
+                            y: lastY - (heightPos)
                         });
 
-                        // if snap is used, tokens end up stacked on each other.
+                        // snap to near grid slot
                         //
-                        // const hw = canvas.grid.w / 2;
-                        // const hh = canvas.grid.h / 2;
-                        // td.update(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
+                        const hw = canvas.grid.w / 2;
+                        const hh = canvas.grid.h / 2;
+                        td.update(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
 
                         // Validate the final position
                         if (canvas.dimensions.rect.contains(td.x, td.y)) {
                             // Submit the Token creation request and activate the Tokens layer (if not already active)
-                            canvas.scene.activate();
+                            // canvas.scene.activate();
+                            //
                             const cls = getDocumentClass("Token");
-                            cls.create(td, { parent: canvas.scene });
+                            await cls.create(td, { parent: canvas.scene });
+                            debug.log("encounter.js encounterDrop", { td, cls });
+                            lastX = td.x;
+                            lastY = td.y;
                         } else {
                             console.log("encounter.js encounterDrop invalid placement ", { newX, newY });
                             ui.notifications.error('Could not drop token due to invalid placement.');
                         }
+                        newPos++;
                     }
                     resolve();
                 }).then(() => {

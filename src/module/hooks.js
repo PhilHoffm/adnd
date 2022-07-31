@@ -355,6 +355,7 @@ export default function () {
                     const item = await utilitiesManager.getItem(object.id);
                     if ((item?.data?.type === 'encounter')) {
                         encounterManager.encounterDrop(item, object);
+                        return false;
                     }
                 }
                 break;
