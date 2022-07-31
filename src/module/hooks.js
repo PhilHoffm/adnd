@@ -346,9 +346,9 @@ export default function () {
 
         switch (object.type) {
             case 'Item':
-                if (object.hasOwnProperty('data')) {
-                    if ((object?.data?.type === 'encounter')) {
-                        const item = await utilitiesManager.getItem(object.id);
+                const item = await utilitiesManager.getItem(object.id);
+                if (item.hasOwnProperty('data')) {
+                    if ((item?.data?.type === 'encounter')) {
                         encounterManager.encounterDrop(item, object);
                     } else {
                         _processActorDrop(object);
