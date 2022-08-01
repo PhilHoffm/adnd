@@ -55,6 +55,11 @@ OSRIC.icons = {
     }
 }
 
+OSRIC.sounds = {
+    'initiativeStart': 'systems/osric/sounds/combat/roll.ogg',
+    'initiativeTurn': 'systems/osric/sounds/combat/alert2.wav',
+};
+
 OSRIC.chargedActions = [
     'cast',
     'castmelee',
