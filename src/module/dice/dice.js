@@ -939,7 +939,7 @@ export async function rollSkillCheck(dd) {
     dd.options.targetNumber = nTarget;
     dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
-    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event.ctrlKey, dd.options.rollAscending);
+    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
 
     Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
     return rolled;

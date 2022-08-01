@@ -18,7 +18,12 @@ export function addBrowserButton(app, html) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
                 // game.osric.ui.itembrowser = new OSRICItemBrowser()
             }
-            game.osric.ui.itembrowser.render(true);
+            if (game.osric.ui.itembrowser._getTargetOfItem()) {
+                game.osric.ui.itembrowser.render(true);
+            } else {
+                ui.notifications.error(`Must control an actor or select token to aquire items.`);
+            }
+
         });
 
         html.find(".header-actions").append(browserButton);
@@ -318,14 +323,19 @@ export class OSRICItemBrowser extends Application {
         }
 
         debug.log("item-browser.js _itemAquire 3", { item, buy })
-        if (item) this._aquireItem(item, buy);
+        if (item) {
+            this._aquireItem(item, buy);
+        } else {
+            ui.notifications.error(`Unable to find item ${pack ? pack : ''} ${itemId}`);
+        }
     }
 
     //** get actor to place item on */
     _getTargetOfItem() {
         const token = canvas.tokens.controlled?.[0];
         let actor = game.user.character;
-        if (game.user.isGM && token) {
+        // debug.log("item-browser.js _getTargetOfItem", { token, actor })
+        if (token && token.isOwner) {
             actor = token.actor;
         }
         return actor;
@@ -374,7 +384,7 @@ export class OSRICItemBrowser extends Application {
                 }
 
             } else {
-                ui.notifications.error(`Must control an actor to take items.`);
+                ui.notifications.error(`Must control an actor or select token to aquire items.`);
             }
         }
     }
