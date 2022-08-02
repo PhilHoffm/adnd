@@ -1,3 +1,4 @@
+import { OSRIC } from './config.js';
 import * as debug from "./debug.js"
 export const registerSystemSettings = function () {
 
@@ -137,6 +138,60 @@ export const registerSystemSettings = function () {
     config: true,
     default: true,
     restricted: true,
+    type: Boolean,
+  });
+
+  //const initRoundSound = game.settings.get("osric", "initRoundSound");
+  game.settings.register("osric", "initRoundSound", {
+    name: "SETTINGS.initRoundSound",
+    hint: "SETTINGS.initRoundSoundTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.initiativeStart,
+    type: String,
+  });
+
+  //const initTurnSound = game.settings.get("osric", "initTurnSound");
+  game.settings.register("osric", "initTurnSound", {
+    name: "SETTINGS.initTurnSound",
+    hint: "SETTINGS.initTurnSoundTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.initiativeTurn,
+    type: String,
+  });
+
+  //const initVolumeSound = game.settings.get("osric", "initVolumeSound");
+  game.settings.register("osric", "initVolumeSound", {
+    name: "SETTINGS.initVolumeSound",
+    hint: "SETTINGS.initVolumeSoundTT",
+    scope: "client",
+    config: true,
+    range: {
+      min: 0,
+      max: 100,
+      step: 5,
+    },
+    default: 20,
+    type: Number,
+  });
+
+  //const playTurnSound = game.settings.get("osric", "playTurnSound");
+  game.settings.register("osric", "playTurnSound", {
+    name: "SETTINGS.initTurnSound",
+    hint: "SETTINGS.initTurnSoundTT",
+    scope: "client",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+  //const playRoundSound = game.settings.get("osric", "playRoundSound");
+  game.settings.register("osric", "playRoundSound", {
+    name: "SETTINGS.initRoundSound",
+    hint: "SETTINGS.initRoundSoundTT",
+    scope: "client",
+    config: true,
+    default: true,
     type: Boolean,
   });
 

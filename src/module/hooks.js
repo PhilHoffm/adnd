@@ -492,5 +492,40 @@ export default function () {
         debug.log("hooks.js postSkillRoll", { target, success, type });
     });
 
+
+    Hooks.on("renderSettingsConfig", (app, html, data) => {
+        let btn = $('<button>')
+            .addClass('file-picker')
+            .attr('type', 'button')
+            .attr('data-type', "imagevideo")
+            .attr('data-target', "img")
+            .attr('title', "Browse Files")
+            .attr('tabindex', "-1")
+            .html('<i class="fas fa-file-import fa-fw"></i>')
+            .click(function (event) {
+                const fp = new FilePicker({
+                    type: "audio",
+                    wildcard: true,
+                    current: $(event.currentTarget).prev().val(),
+                    callback: path => {
+                        $(event.currentTarget).prev().val(path);
+                    }
+                });
+                return fp.browse();
+            });
+
+        let parent = $('input[name="osric.initRoundSound"]', html).closest('.form-group');
+        $('input[name="osric.initRoundSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playRoundSound"]', html));
+        parent.remove();
+
+        btn.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
+
+        parent = $('input[name="osric.initTurnSound"]', html).closest('.form-group');
+        $('input[name="osric.initTurnSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playTurnSound"]', html));
+        parent.remove();
+
+        btn.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
+    });
+
 } // end hooks initializations
 

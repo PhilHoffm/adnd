@@ -1,8 +1,8 @@
-import { OSRIC } from '../config.js';
+// import { OSRIC } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
-import * as combatFunctions from "./combat.js";
+import * as combatManager from "./combat.js";
 
 //TODO add filter to hide/show npcs that this player cannot see from the CT view? 
 // trigger ui.combat.render() when updateToken triggered? (triggered when x/y position changes)
@@ -323,9 +323,9 @@ export class OSRICCombat extends Combat {
                                     });
                                     const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
-                                    const rdmg = await combatFunctions.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                    const rdmg = await combatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
                                     // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                                    const card = await combatFunctions.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+                                    const card = await combatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
                                     utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                                 });
                         }
@@ -367,13 +367,17 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  */
 export async function _updateCombat(combat, updateData, options, userId) {
     debug.log("combatTracker.js _updateCombat 1", { combat, updateData, options, userId });
+    const initVolumeSound = game.settings.get("osric", "initVolumeSound");
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     debug.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         //TODO add round start sound trigger here?
-        AudioHelper.play({ src: OSRIC.sounds.initiativeStart });
+        const initRoundSound = game.settings.get("osric", "initRoundSound");
+        const playRoundSound = game.settings.get("osric", "playRoundSound");
+        if (playRoundSound)
+            AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
         // start of the new round
         if (game.user.isGM) {
             await combat.reRollInitiative();
@@ -384,8 +388,11 @@ export async function _updateCombat(combat, updateData, options, userId) {
         debug.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
         debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
-        if (token.isOwner)
-            AudioHelper.play({ src: OSRIC.sounds.initiativeTurn });
+        const playTurnSound = game.settings.get("osric", "playTurnSound");
+        if (token.isOwner && playTurnSound) {
+            const initTurnSound = game.settings.get("osric", "initTurnSound");
+            AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
+        }
 
         const panOnInitiative = game.settings.get("osric", "panOnInitiative");
         if (panOnInitiative && token.isOwner) {
