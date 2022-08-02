@@ -13,14 +13,14 @@ import { OSRICDicer } from "./dice/dicer.js";
  * @param {*} html 
  * @param {*} data 
  */
-export function setVisibilityChatActionButtons(message, html, data) {
-    // console.log("chat.js", "-------------------setVisibilityChatActionButtons-----------------------", { message, html, data });
+export function renderChatMessages(message, html, data) {
+    // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
     const chatCard = html.find(".card-buttons");
 
     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
 
     // if (chatCard.length > 0) {
-    // console.log("chat.js", "setVisibilityChatActionButtons", "data.message.speaker.actor", data.message.speaker.actor);
+    // console.log("chat.js", "renderChatMessages", "data.message.speaker.actor", data.message.speaker.actor);
     let actor = game.actors.get(message.data.speaker.actor);
 
     const isOwner = (actor && actor.isOwner);
@@ -41,7 +41,7 @@ export function setVisibilityChatActionButtons(message, html, data) {
                 if (!isGM && !isOwner) {
                     btn.style.display = "none";
                 }
-                // console.log("chat.js setVisibilityChatActionButtons", { isGM, isOwner })
+                // console.log("chat.js renderChatMessages", { isGM, isOwner })
                 break;
         }
     });
@@ -62,6 +62,10 @@ export function setVisibilityChatActionButtons(message, html, data) {
 
     // hide blind rolls from chat if not owner or GM
     updateForBlindRolls(message, html);
+
+    //TODO add data.sound to specials for this to trigger
+    if (message.data.sound)
+        AudioHelper.play({ src: message.data.sound });
 }
 
 /**

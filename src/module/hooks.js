@@ -140,7 +140,7 @@ export default function () {
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on("renderChatMessage", (app, html, data) => {
         // debug.log("hooks.js renderChatMessage", { app, html, data });
-        chatManager.setVisibilityChatActionButtons(app, html, data);
+        chatManager.renderChatMessages(app, html, data);
 
     });
 
