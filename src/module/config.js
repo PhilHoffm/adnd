@@ -71,6 +71,7 @@ OSRIC.sounds = {
         'missile-hit': 'systems/osric/sounds/combat/arrow-hit.wav',
         'missile-miss': 'systems/osric/sounds/combat/arrow-miss.WAV',
         'missile-hit-crit': 'systems/osric/sounds/combat/sword-hit-crit.wav',
+        'death': 'systems/osric/sounds/combat/death-wilhelm.wav',
     }
 };
 

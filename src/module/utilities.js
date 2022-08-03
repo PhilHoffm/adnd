@@ -230,6 +230,7 @@ export async function setActorHealth(targetActor, value) {
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
 }
+
 /**
  * 
  * If the actor hp is at min or lower, mark them defeated
@@ -245,9 +246,6 @@ async function setHealthStatusMarkers(targetActor) {
     if (thisActorsToken) {
         const defeated = targetActor.data.data.attributes.hp.value <= targetActor.data.data.attributes.hp.min;
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-        if (game.party?.getMembers().length && !alreadyDown && defeated) {
-            game.party.addDefeatedAward(thisActorsToken);
-        }
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
         debug.log("OSRIC", CONFIG.controlIcons.defeated)
         // const defeatedIcon = OSRIC.icons.general.combat.effects.defeated;
