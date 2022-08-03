@@ -8,26 +8,36 @@ import * as debug from "../debug.js";
 // export { default as DamageRoll } from "./damage.js";
 
 // play success/failure sound with delay so dice have finished rolling
-function playAudioCheck(success = true) {
-    const _waitforit = setTimeout(async () =>
-        AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }), game.dice3d ? 2500 : 0
-    );
+// non-public rolls wont play sounds for players but will for GM
+function playAudioCheck(success = true, rollMode = "publicroll") {
+    debug.log("dice.js playAudioCheck", { success, rollMode })
+    if (rollMode === 'publicroll' || game.user.isGM) {
+        const _waitforit = setTimeout(async () =>
+            AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }), game.dice3d ? 2500 : 0
+        );
+    }
 }
-function playAudioMelee(success = true, crit = false) {
-    const _waitforit = setTimeout(async () =>
-        AudioHelper.play(
-            {
-                src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss']
-            }), game.dice3d ? 2500 : 0
-    );
+function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
+    debug.log("dice.js playAudioMelee", { success, rollMode, crit })
+    if (rollMode === 'publicroll' || game.user.isGM) {
+        const _waitforit = setTimeout(async () =>
+            AudioHelper.play(
+                {
+                    src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss']
+                }), game.dice3d ? 2500 : 0
+        );
+    }
 }
-function playAudioMissile(success = true, crit = false) {
-    const _waitforit = setTimeout(async () =>
-        AudioHelper.play(
-            {
-                src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss']
-            }), game.dice3d ? 2500 : 0
-    );
+function playAudioMissile(success = true, rollMode = "publicroll", crit = false) {
+    debug.log("dice.js playAudioMissile", { success, rollMode, crit })
+    if (rollMode === 'publicroll' || game.user.isGM) {
+        const _waitforit = setTimeout(async () =>
+            AudioHelper.play(
+                {
+                    src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss']
+                }), game.dice3d ? 2500 : 0
+        );
+    }
 }
 /**
  * 
@@ -49,7 +59,7 @@ async function processAbilityCheck(dd) {
             dd.formula, nTarget, true, false);
 
         dd.data.roll = roll;
-        playAudioCheck(roll.bSuccess);
+        playAudioCheck(roll.bSuccess, roll.rollMode);
         if (roll.bSuccess) {
             switch (dd.action.successAction) {
 
@@ -161,7 +171,7 @@ async function processSave(dd) {
             dd.formula, nTarget, true, true);
 
         dd.data.roll = roll;
-        playAudioCheck(roll.bSuccess);
+        playAudioCheck(roll.bSuccess, roll.rollMode);
 
         if (roll.bSuccess) {
             switch (dd.action.successAction) {
@@ -367,11 +377,11 @@ export async function rollAttack(dd) {
         if (dd.item?.data?.data?.attack?.type) {
             switch (dd.item.data.data.attack.type) {
                 case 'melee':
-                    playAudioMelee(roll.bSuccess, roll.criticaled);
+                    playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
                     break;
 
                 default:
-                    playAudioMissile(roll.bSuccess, roll.criticaled);
+                    playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
                     break;
             }
         }
@@ -660,6 +670,7 @@ async function osricAttackRoll(dd, targetToken) {
                 bSuccess = true;
             }
 
+            roll.rollMode = dd.options.situational.rollMode;
             roll.bSuccess = bSuccess;
             roll.criticaled = criticaled;
             roll.fumbled = fumbled;
@@ -769,7 +780,7 @@ export async function rollAbility(event) {
         //TODO add @mods.check.*
 
         const roll = await osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey);
-        playAudioCheck(roll.bSuccess);
+        playAudioCheck(roll.bSuccess, roll.rollMode);
 
     }
     return null;
@@ -799,7 +810,7 @@ export async function rollSave(event) {
         // console.log("dice.js rollSave", { sFormula });
 
         const roll = await osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
-        playAudioCheck(roll.bSuccess);
+        playAudioCheck(roll.bSuccess, roll.rollMode);
 
     }
 
@@ -870,6 +881,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             bSuccess = roll.total <= nTarget;
         }
 
+        roll.rollMode = situational.rollMode;
         roll.diceToolTip = await roll.getTooltip();
 
         // Create a Chat Message
@@ -978,10 +990,11 @@ export async function rollSkillCheck(dd) {
     dd.options.targetNumber = nTarget;
     dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
-    const rolled = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
+    const roll = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
 
-    Hooks.call("postRollSkill", dd.source, rolled.bSuccess, checkName);
-    return rolled;
+    playAudioCheck(roll.bSuccess, roll.rollMode);
+    Hooks.call("postRollSkill", dd.source, roll.bSuccess, checkName);
+    return roll;
 }
 
 /**
