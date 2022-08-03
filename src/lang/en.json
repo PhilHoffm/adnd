@@ -635,10 +635,10 @@
         },
 
         "initRoundSound":"Initiative: Round Sound",
-        "initRoundSoundTT":"Play sound when new round starts",
+        "initRoundSoundTT":"Play sound to all players when a new round starts",
         "initTurnSound": "Initiative: Turn Sound",
         "initTurnSoundTT":"Play sound to player when it is their turn",
-        "initVolumeSound": "Initiative: Sound Volume",
+        "initVolumeSound": "Initiative: Volume",
         "initVolumeSoundTT":"Volume used for sounds played during initiative triggers",
 
         "automateVisonLighting": "Auto: Vision/Lighting",

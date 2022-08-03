@@ -64,8 +64,8 @@ export function renderChatMessages(message, html, data) {
     updateForBlindRolls(message, html);
 
     //TODO add data.sound to specials for this to trigger
-    if (message.data.sound)
-        AudioHelper.play({ src: message.data.sound });
+    // if (message.data.sound)
+    //     AudioHelper.play({ src: message.data.sound });
 }
 
 /**

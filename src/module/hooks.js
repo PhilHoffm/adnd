@@ -494,7 +494,8 @@ export default function () {
 
 
     Hooks.on("renderSettingsConfig", (app, html, data) => {
-        let btn = $('<button>')
+
+        let getAudioButton = $('<button>')
             .addClass('file-picker')
             .attr('type', 'button')
             .attr('data-type', "imagevideo")
@@ -518,13 +519,13 @@ export default function () {
         $('input[name="osric.initRoundSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playRoundSound"]', html));
         parent.remove();
 
-        btn.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
+        getAudioButton.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
 
         parent = $('input[name="osric.initTurnSound"]', html).closest('.form-group');
         $('input[name="osric.initTurnSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playTurnSound"]', html));
         parent.remove();
 
-        btn.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
+        getAudioButton.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
     });
 
 } // end hooks initializations

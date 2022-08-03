@@ -1,3 +1,4 @@
+import { OSRIC } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
 import * as combatManager from "../combat/combat.js";
@@ -5,6 +6,13 @@ import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 
 // export { default as DamageRoll } from "./damage.js";
+
+// play success/failure sound with delay so dice have finished rolling
+function playAudioCheck(success = true) {
+    const _waitforit = setTimeout(async () =>
+        AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }), game.dice3d ? 2500 : 0
+    );
+}
 
 /**
  * 
@@ -26,8 +34,8 @@ async function processAbilityCheck(dd) {
             dd.formula, nTarget, true, false);
 
         dd.data.roll = roll;
+        playAudioCheck(roll.bSuccess);
         if (roll.bSuccess) {
-            //TODO add sound for success
             switch (dd.action.successAction) {
 
                 case "remove":
@@ -37,7 +45,6 @@ async function processAbilityCheck(dd) {
             }
 
         } else {
-            //TODO add sound for failure
             // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
         }
 
@@ -139,9 +146,9 @@ async function processSave(dd) {
             dd.formula, nTarget, true, true);
 
         dd.data.roll = roll;
+        playAudioCheck(roll.bSuccess);
 
         if (roll.bSuccess) {
-            //TODO add sound for success
             switch (dd.action.successAction) {
 
                 case "halve":
@@ -160,7 +167,6 @@ async function processSave(dd) {
             }
 
         } else {
-            //TODO add sound for failure
             // console.log("dice.js processSave FAILED SAVE!", token);
         }
         Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
@@ -710,7 +716,7 @@ async function adjustHPRoll(dd, targetToken = null) {
  * 
  * @param {*} event 
  */
-export function rollAbility(event) {
+export async function rollAbility(event) {
 
     // console.log("dice.js rollAbility");
 
@@ -733,7 +739,9 @@ export function rollAbility(event) {
 
         //TODO add @mods.check.*
 
-        return osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey);
+        const roll = await osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey);
+        playAudioCheck(roll.bSuccess);
+
     }
     return null;
 }
@@ -742,7 +750,7 @@ export function rollAbility(event) {
  * 
  * @param {*} event 
  */
-export function rollSave(event) {
+export async function rollSave(event) {
 
     // console.log("dice.js rollSave", event);
 
@@ -761,7 +769,9 @@ export function rollSave(event) {
         let label = `Saving versus ${dataset.label}`;
         // console.log("dice.js rollSave", { sFormula });
 
-        return osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
+        const roll = await osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
+        playAudioCheck(roll.bSuccess);
+
     }
 
     return null;
@@ -859,9 +869,9 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             roll: roll,
             rollMode: situational.rollMode,
             type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
+            // sound: (bSuccess ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure),
         };
         ChatMessage.create(chatData);
-
         roll.bSuccess = bSuccess;
         // await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
     }

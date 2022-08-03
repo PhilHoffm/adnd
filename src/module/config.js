@@ -56,8 +56,14 @@ OSRIC.icons = {
 }
 
 OSRIC.sounds = {
-    'initiativeStart': 'systems/osric/sounds/combat/roll.ogg',
-    'initiativeTurn': 'systems/osric/sounds/combat/alert2.wav',
+    initiative: {
+        'start': 'systems/osric/sounds/combat/roll.ogg',
+        'turn': 'systems/osric/sounds/combat/alert2.wav',
+    },
+    save: {
+        'success': 'systems/osric/sounds/checks/success-fanfare-trumpets.mp3',
+        'failure': 'systems/osric/sounds/checks/failure_slide.mp3',
+    }
 };
 
 OSRIC.chargedActions = [

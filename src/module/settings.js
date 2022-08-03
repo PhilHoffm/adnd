@@ -147,7 +147,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.initRoundSoundTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.initiativeStart,
+    default: OSRIC.sounds.initiative.start,
     type: String,
   });
 
@@ -157,7 +157,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.initTurnSoundTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.initiativeTurn,
+    default: OSRIC.sounds.initiative.turn,
     type: String,
   });
 

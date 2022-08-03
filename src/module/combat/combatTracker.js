@@ -376,8 +376,10 @@ export async function _updateCombat(combat, updateData, options, userId) {
         //TODO add round start sound trigger here?
         const initRoundSound = game.settings.get("osric", "initRoundSound");
         const playRoundSound = game.settings.get("osric", "playRoundSound");
-        if (playRoundSound)
+        if (playRoundSound) {
+            debug.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
             AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
+        }
         // start of the new round
         if (game.user.isGM) {
             await combat.reRollInitiative();
@@ -390,6 +392,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
         debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get("osric", "playTurnSound");
         if (token.isOwner && playTurnSound) {
+            debug.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
             const initTurnSound = game.settings.get("osric", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
         }
