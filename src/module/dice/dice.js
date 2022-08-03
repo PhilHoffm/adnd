@@ -13,7 +13,22 @@ function playAudioCheck(success = true) {
         AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }), game.dice3d ? 2500 : 0
     );
 }
-
+function playAudioMelee(success = true, crit = false) {
+    const _waitforit = setTimeout(async () =>
+        AudioHelper.play(
+            {
+                src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss']
+            }), game.dice3d ? 2500 : 0
+    );
+}
+function playAudioMissile(success = true, crit = false) {
+    const _waitforit = setTimeout(async () =>
+        AudioHelper.play(
+            {
+                src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss']
+            }), game.dice3d ? 2500 : 0
+    );
+}
 /**
  * 
  * Process the ability check
@@ -349,6 +364,18 @@ export async function rollAttack(dd) {
         const autoDamage = game.settings.get("osric", "autoDamage");
         const autoCheck = game.settings.get("osric", "autoCheck");
 
+        if (dd.item?.data?.data?.attack?.type) {
+            switch (dd.item.data.data.attack.type) {
+                case 'melee':
+                    playAudioMelee(roll.bSuccess, roll.criticaled);
+                    break;
+
+                default:
+                    playAudioMissile(roll.bSuccess, roll.criticaled);
+                    break;
+            }
+        }
+
         if (roll.bSuccess && dd.item && autoDamage) {
             rollDamage(dd, target)
         } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
@@ -548,8 +575,8 @@ async function osricAttackRoll(dd, targetToken) {
         const nACHit = (nTHACO - roll.total);
         const naturalRoll = roll.dice[0].total;
         // console.log("dice.js attack roll natural roll = ", naturalRoll);
-        const bFumbled = naturalRoll == 1;
-        const bCriticaled = naturalRoll == 20;
+        const fumbled = naturalRoll == 1;
+        const criticaled = naturalRoll == 20;
         let bSuccess = nACHit <= nTargetAC;
 
         const itemName = dd.options.label;
@@ -627,13 +654,15 @@ async function osricAttackRoll(dd, targetToken) {
 
             // console.log("config", game.osric.config)
             // check auto-hit/miss for dice
-            if (game.osric.config.settings.autohitfail && bFumbled) {
+            if (game.osric.config.settings.autohitfail && fumbled) {
                 bSuccess = false;
-            } else if (game.osric.config.settings.autohitfail && bCriticaled) {
+            } else if (game.osric.config.settings.autohitfail && criticaled) {
                 bSuccess = true;
             }
 
             roll.bSuccess = bSuccess;
+            roll.criticaled = criticaled;
+            roll.fumbled = fumbled;
         } else {
             //sLabel += ", hit AC:" + nACHit;
         }
@@ -652,8 +681,8 @@ async function osricAttackRoll(dd, targetToken) {
             hitnumber: nACHit,
             rolledcheck: roll.total,
             difference: Math.abs((nTargetAC - nACHit)),
-            fumble: bFumbled,
-            critical: bCriticaled,
+            fumble: fumbled,
+            critical: criticaled,
             tooltip: await roll.getTooltip(),
             "roll": roll,
             "source": dd.source,
@@ -833,8 +862,8 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         let bSuccess = false;
         const naturalRoll = roll.dice[0].total;
         // if (game.osric.config.settings.useAutoHitFailDice)
-        const bFumbled = naturalRoll == 1;
-        const bCriticaled = naturalRoll == 20;
+        const fumbled = naturalRoll == 1;
+        const criticaled = naturalRoll == 20;
         if (bAscendingCheck) {
             bSuccess = roll.total >= nTarget;
         } else {
@@ -853,8 +882,8 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
             targetnumber: nTarget,
             rolledcheck: roll.total,
             difference: bAscendingCheck ? Math.abs((roll.total - nTarget)) : Math.abs((nTarget - roll.total)),
-            fumble: bFumbled,
-            critical: bCriticaled,
+            fumble: fumbled,
+            critical: criticaled,
             tooltip: await roll.getTooltip(),
             "roll": roll,
             "source": source,

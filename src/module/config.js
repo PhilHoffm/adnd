@@ -57,12 +57,20 @@ OSRIC.icons = {
 
 OSRIC.sounds = {
     initiative: {
-        'start': 'systems/osric/sounds/combat/roll.ogg',
-        'turn': 'systems/osric/sounds/combat/alert2.wav',
+        'start': 'systems/osric/sounds/init/roll.ogg',
+        'turn': 'systems/osric/sounds/init/alert2.wav',
     },
     save: {
         'success': 'systems/osric/sounds/checks/success-fanfare-trumpets.mp3',
         'failure': 'systems/osric/sounds/checks/failure_slide.mp3',
+    },
+    combat: {
+        'melee-hit': 'systems/osric/sounds/combat/sword-hit.wav',
+        'melee-miss': 'systems/osric/sounds/combat/sword-miss.mp3',
+        'melee-hit-crit': 'systems/osric/sounds/combat/sword-hit-crit.wav',
+        'missile-hit': 'systems/osric/sounds/combat/arrow-hit.wav',
+        'missile-miss': 'systems/osric/sounds/combat/arrow-miss.WAV',
+        'missile-hit-crit': 'systems/osric/sounds/combat/sword-hit-crit.wav',
     }
 };
 
