@@ -124,7 +124,7 @@ export default function () {
         }
     }
     Hooks.on("updateToken", (token, data, options, tokenId) => {
-        console.log("hooks.js updateToken----------------------->", { token, data, options, tokenId });
+        // console.log("hooks.js updateToken----------------------->", { token, data, options, tokenId });
         if (!game.user.isGM) {
             if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
                 // refresh ct for vision changes since x/y changed?
@@ -139,7 +139,6 @@ export default function () {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
             const defeated = (data.actorData.data.attributes.hp.value <= 0);
             if (!alreadyDown && defeated) {
-                debug.log("Hooks:updateToken===========>", { alreadyDown, defeated });
                 playAudioDeath();
                 if (game.party?.getMembers().length && !alreadyDown && defeated) {
                     game.party.addDefeatedAward(token);
