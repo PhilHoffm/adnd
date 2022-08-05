@@ -324,7 +324,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     }
 
     if (!skipSituational && !dd.data.event.ctrlKey) {
-        let situationalFlavor = dd.item ? dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
+        let situationalFlavor = dd.item ? await dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
         const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal', 'Cancel', 'Apply Health Adjustment', situationalFlavor);
         if (!situational || isNaN(situational.mod)) return;
         dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
@@ -553,7 +553,7 @@ async function osricAttackRoll(dd, targetToken) {
 
     let formula = 'd20';
     // debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
-    let situationalFlavor = dd.item ? dd.item.getStatBlock() : dd.action.name;
+    let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
     // should only see this situation dialog if it's an action, not item
     if (!dd.options.situational)
         dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)

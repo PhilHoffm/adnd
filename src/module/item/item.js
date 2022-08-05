@@ -330,14 +330,17 @@ export class OSRICItem extends Item {
    * 
    * @returns 
    */
-  getStatBlock() {
+  async getStatBlock() {
+    //TODO make this look pretty, add image?
     let statblock = `${this.name}`;
-    if (this?.data?.data?.attack?.type && this.isIdentified) {
-      statblock += ` #ATK <b>${this.data.data.attack.perRound}</b> SPEED <b>${this.data.data.attack.speed}</b>`
+    const ammo = await this.getAmmo(true);
+    const item = ammo ? ammo : this;
+    if (item?.data?.data?.attack?.type && item.isIdentified) {
+      statblock += ` #ATK <b>${item.data.data.attack.perRound}</b> SPEED <b>${this.data.data.attack.speed}</b>`
 
-      switch (this.data.data.attack.type) {
+      switch (item.data.data.attack.type) {
         case 'ranged':
-          statblock += ` RNG <b>${this.data.data.attack.range.short}/${this.data.data.attack.range.medium}/${this.data.data.attack.range.long}</b>`;
+          statblock += ` RNG <b>${item.data.data.attack.range.short}/${item.data.data.attack.range.medium}/${item.data.data.attack.range.long}</b>`;
           break;
 
         default:

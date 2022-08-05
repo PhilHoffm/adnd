@@ -1805,7 +1805,7 @@ export class OSRICActor extends Actor {
   async _makeAttackWithItem(event, item) {
     const byPass = event?.ctrlKey;
 
-    let situationalFlavor = item ? item.getStatBlock() : 'Attacking ...';
+    let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
     const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
     if (attackDetails || byPass) {
       const dd = OSRICDicer.create(
