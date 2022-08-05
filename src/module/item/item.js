@@ -324,6 +324,32 @@ export class OSRICItem extends Item {
     return ammo;
   }
 
+  /**
+   * 
+   * Creates a small text block (html) for this item, typically weapons
+   * 
+   * @returns 
+   */
+  getStatBlock() {
+    let statblock = `${this.name}`;
+    if (this?.data?.data?.attack?.type && this.isIdentified) {
+      statblock += ` #ATK <b>${this.data.data.attack.perRound}</b> SPEED <b>${this.data.data.attack.speed}</b>`
+
+      switch (this.data.data.attack.type) {
+        case 'ranged':
+          statblock += ` RNG <b>${this.data.data.attack.range.short}/${this.data.data.attack.range.medium}/${this.data.data.attack.range.long}</b>`;
+          break;
+
+        default:
+          break;
+      }
+    }
+
+    return statblock;
+  }
+
+
+
 }//
 
 

@@ -1805,19 +1805,7 @@ export class OSRICActor extends Actor {
   async _makeAttackWithItem(event, item) {
     const byPass = event?.ctrlKey;
 
-    let situationalFlavor = item ? `${item.name}` : 'Attacking ...';
-    if (item && item?.data?.data?.attack?.type && item.isIdentified) {
-      situationalFlavor += ` #ATK <b>${item.data.data.attack.perRound}</b> SPEED <b>${item.data.data.attack.speed}</b>`
-
-      switch (item.data.data.attack.type) {
-        case 'ranged':
-          situationalFlavor += ` RNG <b>${item.data.data.attack.range.short}/${item.data.data.attack.range.medium}/${item.data.data.attack.range.long}</b>`;
-          break;
-
-        default:
-          break;
-      }
-    }
+    let situationalFlavor = item ? item.getStatBlock() : 'Attacking ...';
     const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
     if (attackDetails || byPass) {
       const dd = OSRICDicer.create(

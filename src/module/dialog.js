@@ -87,7 +87,7 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @returns Number
  */
 export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
-    debug.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
+    // debug.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];

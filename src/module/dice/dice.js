@@ -324,19 +324,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     }
 
     if (!skipSituational && !dd.data.event.ctrlKey) {
-        let situationalFlavor = dd.item ? `${dd.item.name}` : (dd.action ? `${dd.action.name}` : 'Damaging ...');
-        if (dd.item && dd.item?.data?.data?.attack?.type && dd.item.isIdentified) {
-            situationalFlavor += ` #ATK <b>${dd.item.data.data.attack.perRound}</b> SPEED <b>${dd.item.data.data.attack.speed}</b>`
-
-            switch (dd.item.data.data.attack.type) {
-                case 'ranged':
-                    situationalFlavor += ` RNG <b>${dd.item.data.data.attack.range.short}/${dd.item.data.data.attack.range.medium}/${dd.item.data.data.attack.range.long}</b>`;
-                    break;
-
-                default:
-                    break;
-            }
-        }
+        let situationalFlavor = dd.item ? dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
         const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal', 'Cancel', 'Apply Health Adjustment', situationalFlavor);
         if (!situational || isNaN(situational.mod)) return;
         dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
@@ -565,19 +553,7 @@ async function osricAttackRoll(dd, targetToken) {
 
     let formula = 'd20';
     // debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
-    let situationalFlavor = dd.item ? `${dd.item.name}` : dd.action.name;
-    if (dd.item && dd.item?.data?.data?.attack?.type && dd.item.isIdentified) {
-        situationalFlavor += ` #ATK <b>${dd.item.data.data.attack.perRound}</b> SPEED <b>${dd.item.data.data.attack.speed}</b>`
-
-        switch (dd.item.data.data.attack.type) {
-            case 'ranged':
-                situationalFlavor += ` RNG <b>${dd.item.data.data.attack.range.short}/${dd.item.data.data.attack.range.medium}/${dd.item.data.data.attack.range.long}</b>`;
-                break;
-
-            default:
-                break;
-        }
-    }
+    let situationalFlavor = dd.item ? dd.item.getStatBlock() : dd.action.name;
     // should only see this situation dialog if it's an action, not item
     if (!dd.options.situational)
         dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
