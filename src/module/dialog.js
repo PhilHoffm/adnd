@@ -82,10 +82,12 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @param {*} defmod Default modifier value
  * @param {*} question 
  * @param {*} title 
+ * @param {*} flavor
  * @param {*} options 
  * @returns Number
  */
-export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', options = {}) {
+export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
+    debug.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
@@ -95,6 +97,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
         if (mod) defmod = mod;
     }
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
+        flavor,
         question,
         min,
         max,
@@ -286,7 +289,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
     });
 }
 
-export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', title = 'Make Attack', options = {}) {
+export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', title = 'Make Attack', flavor = '', options = {}) {
     // debug.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
@@ -297,6 +300,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', 
     }
 
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-attack.hbs", {
+        flavor,
         defmod,
         CONFIG,
     });
@@ -344,7 +348,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', 
  * @param {*} options 
  * @returns 
  */
-export async function getDamage(damageLabel = 'Damage', cancelLabel = 'Cancel', title = 'Apply Damage', options = {}) {
+export async function getDamage(damageLabel = 'Damage', cancelLabel = 'Cancel', title = 'Apply Damage', flavor = '', options = {}) {
     // debug.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
@@ -355,6 +359,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = 'Cancel', 
     }
 
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-damage.hbs", {
+        flavor,
         defmod,
         CONFIG,
     });
