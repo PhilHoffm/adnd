@@ -57,6 +57,8 @@ export function renderChatMessages(message, html, data) {
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
 
+    updateForItemIdentification(message, html);
+
     // hide gm-view-only class chat fields from non-gm
     updateForGMOnlyViews(message, html);
 
@@ -66,6 +68,43 @@ export function renderChatMessages(message, html, data) {
     //TODO add data.sound to specials for this to trigger
     // if (message.data.sound)
     //     AudioHelper.play({ src: message.data.sound });
+}
+
+/**
+ * 
+ * Replace secure-name class items with proper name if not identified
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+function updateForItemIdentification(message, html) {
+    const secureNames = html.find(".secure-name");
+    // debug.log("updateForItemIdentification", { secureNames })
+    if (secureNames) {
+        secureNames.each(async (i, secureName) => {
+            // debug.log("updateForItemIdentification", { secureName }, secureName.parentNode.dataset);
+            const itemId = secureName.parentNode.dataset?.id;
+            const itemType = secureName.parentNode.dataset?.type;
+            // debug.log("updateForItemIdentification", secureName.innerHTML);
+            if (itemType === 'item' && itemId) {
+                const sceneId = message.data.speaker.scene;
+                const tokenId = message.data.speaker.token;
+                const scene = sceneId ? game.scenes.get(sceneId) : null;
+                const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
+                const item = await token.actor.getEmbeddedDocument("Item", itemId);
+                // debug.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
+                // we do all this to ensure that we show the item name instead if the item is not identified.
+                // otherwise we leave it as is (probably actionGroup)
+                if (item) {
+                    if (item.isIdentified) {
+                        // leave it alone
+                    } else {
+                        secureName.innerHTML = `${item.name}`;
+                    }
+                }
+            }
+        });
+    }
 }
 
 /**
@@ -112,21 +151,25 @@ export function updateForNPCIdentification(message, html) {
     if (secureNames)
         secureNames.each((i, secureName) => {
             const msgTokenId = secureName.dataset.id;
-            // debug.log("chat.js _showSecureName", { msgTokenId })
-            if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
-                // debug.log("chat.js _showSecureName 1", { secureName })
-                // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
-                secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
-            } else if (msgTokenId) {
-                const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
-                if (token) {
-                    secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
-                } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
-                    secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
-                }
+            // itemType only exists for items, so if there is entry skip this one
+            const itemType = secureName.parentNode.dataset?.type;
+            if (itemType !== 'item') {
+                // debug.log("chat.js _showSecureName", { msgTokenId })
+                if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
+                    // debug.log("chat.js _showSecureName 1", { secureName })
+                    // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
+                    secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
+                } else if (msgTokenId) {
+                    const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
+                    if (token) {
+                        secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
+                    } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
+                        secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+                    }
 
-            } else {
-                // do nothing, leave it as whatever had been set
+                } else {
+                    // do nothing, leave it as whatever had been set
+                }
             }
         });
 }
