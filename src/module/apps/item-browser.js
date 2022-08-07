@@ -16,7 +16,7 @@ export function addBrowserButton(app, html) {
             debug.log("item-browser.js browserButton", { env })
             if (!game.osric.ui.itembrowser) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
-                // game.osric.ui.itembrowser = new OSRICItemBrowser()
+                return;
             }
             if (game.osric.ui.itembrowser._getTargetOfItem()) {
                 game.osric.ui.itembrowser.render(true);
@@ -316,7 +316,9 @@ export class OSRICItemBrowser extends Application {
         let item;
         if (pack) {
             debug.log("item-browser.js _itemAquire 1", { pack, itemId })
-            item = await game.packs.get(pack).get(itemId);
+            // item = await game.packs.get(pack).get(itemId);
+            // after some period of time the "loaded" packs for remote users don't show any longer, this forces it.
+            item = await game.packs.get(pack).getDocument(itemId);
         } else {
             debug.log("item-browser.js _itemAquire 2", { pack, itemId })
             item = game.items.get(itemId);
