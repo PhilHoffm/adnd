@@ -13,7 +13,7 @@ function playAudioCheck(success = true, rollMode = "publicroll") {
     debug.log("dice.js playAudioCheck", { success, rollMode })
     if (rollMode === 'publicroll' || game.user.isGM) {
         const _waitforit = setTimeout(async () =>
-            AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }), game.dice3d ? 2500 : 0
+            AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure }, true), game.dice3d ? 2500 : 0
         );
     }
 }
@@ -24,7 +24,7 @@ function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
             AudioHelper.play(
                 {
                     src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss']
-                }), game.dice3d ? 2500 : 0
+                }, true), game.dice3d ? 2500 : 0
         );
     }
 }
@@ -35,7 +35,7 @@ function playAudioMissile(success = true, rollMode = "publicroll", crit = false)
             AudioHelper.play(
                 {
                     src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss']
-                }), game.dice3d ? 2500 : 0
+                }, true), game.dice3d ? 2500 : 0
         );
     }
 }
@@ -776,13 +776,9 @@ export async function rollAbility(event) {
 
         let label = `Checking ${dataset.label}`;
 
-        // if (nTarget) {
-        //     label += " target " + nTarget;
-        // }
-
         //TODO add @mods.check.*
 
-        const roll = await osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey);
+        const roll = await osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey, false);
         playAudioCheck(roll.bSuccess, roll.rollMode);
 
     }

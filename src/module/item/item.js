@@ -332,7 +332,7 @@ export class OSRICItem extends Item {
    */
   async getStatBlock() {
     //TODO make this look pretty, add image?
-    let statblock = `${this.name}`;
+    let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
     const ammo = await this.getAmmo(true);
     const item = ammo ? ammo : this;
     if (item?.data?.data?.attack?.type && item.isIdentified) {
@@ -348,6 +348,7 @@ export class OSRICItem extends Item {
       }
     }
 
+    statblock += '</div>';
     return statblock;
   }
 

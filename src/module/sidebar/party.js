@@ -525,14 +525,16 @@ export class PartySidebar extends SidebarTab {
      * @param {*} token 
      */
     async addDefeatedAward(token) {
-        debug.log("party.js addDefeatedAward", { token });
-        if (token.actor.type === 'npc') {
-            const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
-            if (!dupe) {
-                const xp = token.actor.data.data.xp.value || 0;
-                this.addAward(`${token.name} defeated`, xp, token.id);
-            } else {
-                debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+        if (game.user.isGM) {
+            debug.log("party.js addDefeatedAward", { token });
+            if (token.actor.type === 'npc') {
+                const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
+                if (!dupe) {
+                    const xp = token.actor.data.data.xp.value || 0;
+                    this.addAward(`${token.name} defeated`, xp, token.id);
+                } else {
+                    debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+                }
             }
         }
     }

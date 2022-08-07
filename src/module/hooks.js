@@ -120,7 +120,7 @@ export default function () {
             AudioHelper.play(
                 {
                     src: OSRIC.sounds.combat['death']
-                });
+                }, true);
         }
     }
     Hooks.on("updateToken", (token, data, options, tokenId) => {
@@ -134,14 +134,14 @@ export default function () {
                     ui.combat.render();
                 }
             }
-        }
-        if (data?.actorData?.data?.attributes?.hp) {
-            const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-            const defeated = (data.actorData.data.attributes.hp.value <= 0);
-            if (!alreadyDown && defeated) {
-                playAudioDeath();
-                if (game.party?.getMembers().length && !alreadyDown && defeated) {
-                    game.party.addDefeatedAward(token);
+            if (data?.actorData?.data?.attributes?.hp) {
+                const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
+                const defeated = (data.actorData.data.attributes.hp.value <= 0);
+                if (!alreadyDown && defeated) {
+                    playAudioDeath();
+                    if (game.party?.getMembers().length && !alreadyDown && defeated) {
+                        game.party.addDefeatedAward(token);
+                    }
                 }
             }
         }
