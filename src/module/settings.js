@@ -195,6 +195,31 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
+  game.settings.register("osric", "audioPlayTriggers", {
+    name: "SETTINGS.audioPlayTriggers",
+    hint: "SETTINGS.audioPlayTriggersTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+
+  //const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+  game.settings.register("osric", "audioTriggersVolume", {
+    name: "SETTINGS.audioTriggersVolume",
+    hint: "SETTINGS.audioTriggersVolumeTT",
+    scope: "client",
+    config: true,
+    range: {
+      min: 0,
+      max: 100,
+      step: 1,
+    },
+    default: 20,
+    type: Number,
+  });
+
   //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
   game.settings.register("osric", "useAutoHitFailDice", {
     name: "SETTINGS.OsricAutoHitFailDice",

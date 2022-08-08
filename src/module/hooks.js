@@ -115,12 +115,14 @@ export default function () {
     });
 
     function playAudioDeath(rollMode = "publicroll") {
-        debug.log("dice.js playAudioMelee", { rollMode })
-        if (rollMode === 'publicroll' || game.user.isGM) {
+        const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+        debug.log("dice.js playAudioMelee", { rollMode, audioPlayTriggers, audioTriggersVolume })
+        if (audioPlayTriggers) {
             AudioHelper.play(
                 {
-                    src: OSRIC.sounds.combat['death']
-                }, true);
+                    src: OSRIC.sounds.combat['death'], volume: audioTriggersVolume
+                }, rollMode === 'publicroll');
         }
     }
     Hooks.on("updateToken", (token, data, options, tokenId) => {
