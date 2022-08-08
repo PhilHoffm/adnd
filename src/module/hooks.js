@@ -378,6 +378,10 @@ export default function () {
                     if ((item?.data?.type === 'encounter')) {
                         encounterManager.encounterDrop(item, object);
                         return false;
+                    } else {
+                        // no a encounter item, we allow rest to fall through as normal drops to actor sheet
+                        _processActorDrop(object);
+                        return false;
                     }
                 }
                 break;

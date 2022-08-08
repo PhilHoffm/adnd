@@ -1280,6 +1280,7 @@ export class OSRICActor extends Actor {
               // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                // debug.log("actor.js createEmbeddedDocuments", { newItemData });
                 if (newItemData) {
                   createSubItems.push(newItemData);
                 }
@@ -1300,6 +1301,8 @@ export class OSRICActor extends Actor {
             // debug.log("actor.js createEmbeddedDocuments newList", { newList });
           }
         }
+        // save the original origin/source item id to the item
+        source.data.sourceId = source._id;
       }
     }
     let item;

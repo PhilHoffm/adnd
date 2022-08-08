@@ -627,6 +627,19 @@ export class OSRICActorSheet extends ActorSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
+    // allow drag/drop of token from npc-sheet to link
+    let _dragLinkHandler = event => {
+      event.dataTransfer.setData("text/plain", JSON.stringify({
+        type: 'Actor',
+        pack: this.actor.pack,
+        id: this.actor.id,
+      }));
+    };
+    html.find('#drag-link').each((i, draglink) => {
+      draglink.setAttribute("draggable", true);
+      draglink.addEventListener("dragstart", _dragLinkHandler, false);
+    });
+
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable && !this.actor.isLootable) return;
 
@@ -838,6 +851,7 @@ export class OSRICActorSheet extends ActorSheet {
           debug.log("actor-sheet.js droppedItem", { droppedItem })
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
+            id: itemSource.id,
             loot: loot,
             actorId: this.actor.id,
             actorUuid: this.actor.uuid,

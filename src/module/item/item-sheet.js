@@ -183,6 +183,22 @@ export class OSRICItemSheet extends ItemSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
+
+    // this only works for compendium/world items
+    if (!this.item.isOwned) {
+      let _dragLinkHandler = event => {
+        event.dataTransfer.setData("text/plain", JSON.stringify({
+          type: 'Item',
+          pack: this.item.pack,
+          id: this.item.id,
+        }));
+      };
+      html.find('#drag-link').each((i, draglink) => {
+        draglink.setAttribute("draggable", true);
+        draglink.addEventListener("dragstart", _dragLinkHandler, false);
+      });
+    }
+
     // certain values can be edited by owner directly when not identified
     if (this.item.isOwner) {
       html.find('.item-edit-alias').change((event) => {
