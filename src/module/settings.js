@@ -129,6 +129,42 @@ export const registerSystemSettings = function () {
     onChange: variant2ArmorDamage => CONFIG.OSRIC.settings.variant2ArmorDamage = variant2ArmorDamage
   });
 
+  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
+  game.settings.register("osric", "useAutoHitFailDice", {
+    name: "SETTINGS.OsricAutoHitFailDice",
+    hint: "SETTINGS.OsricAutoHitFailDiceTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
+  });
+
+
+  // *** disabling this for now.
+  //const autoDamage = game.settings.get("osric", "autoDamage");
+  game.settings.register("osric", "autoDamage", {
+    name: "SETTINGS.OsricautoDamage",
+    hint: "SETTINGS.OsricautoDamageTT",
+    scope: "world",
+    config: false,
+    default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
+  //const autoCheck = game.settings.get("osric", "autoCheck");
+  game.settings.register("osric", "autoCheck", {
+    name: "SETTINGS.OsricautoCheck",
+    hint: "SETTINGS.OsricautoCheckTT",
+    scope: "world",
+    config: true,
+    default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
 
   //const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
   game.settings.register("osric", "rollInitEachRound", {
@@ -139,6 +175,21 @@ export const registerSystemSettings = function () {
     default: true,
     restricted: true,
     type: Boolean,
+  });
+
+
+  //const automateVisonLighting = game.settings.get("osric", "automateVisonLighting");
+  game.settings.register("osric", "automateVisonLighting", {
+    name: "SETTINGS.automateVisonLighting",
+    hint: "SETTINGS.automateVisonLightingTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: automateVisonLighting => {
+      CONFIG.OSRIC.settings.automateVisonLighting = automateVisonLighting
+    }
   });
 
   //const initRoundSound = game.settings.get("osric", "initRoundSound");
@@ -220,40 +271,100 @@ export const registerSystemSettings = function () {
     type: Number,
   });
 
-  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
-  game.settings.register("osric", "useAutoHitFailDice", {
-    name: "SETTINGS.OsricAutoHitFailDice",
-    hint: "SETTINGS.OsricAutoHitFailDiceTT",
+  //const audioTriggerCheckSuccess = game.settings.get("osric", "audioTriggerCheckSuccess");
+  game.settings.register("osric", "audioTriggerCheckSuccess", {
+    name: "SETTINGS.audioTriggerCheckSuccess",
+    hint: "SETTINGS.audioTriggerCheckSuccessTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.save.success,
+    type: String,
+  });
+  //const audioTriggerCheckFail = game.settings.get("osric", "audioTriggerCheckFail");
+  game.settings.register("osric", "audioTriggerCheckFail", {
+    name: "SETTINGS.audioTriggerCheckFail",
+    hint: "SETTINGS.audioTriggerCheckFailTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.save.failure,
+    type: String,
+  });
+  //const audioTriggerMeleeHit = game.settings.get("osric", "audioTriggerMeleeHit");
+  game.settings.register("osric", "audioTriggerMeleeHit", {
+    name: "SETTINGS.audioTriggerMeleeHit",
+    hint: "SETTINGS.audioTriggerMeleeHitTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['melee-hit'],
+    type: String,
+  });
+  //const audioTriggerMeleeMiss = game.settings.get("osric", "audioTriggerMeleeMiss");
+  game.settings.register("osric", "audioTriggerMeleeMiss", {
+    name: "SETTINGS.audioTriggerMeleeMiss",
+    hint: "SETTINGS.audioTriggerMeleeMissTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['melee-miss'],
+    type: String,
+  });
+  //const audioTriggerMeleeCrit = game.settings.get("osric", "audioTriggerMeleeCrit");
+  game.settings.register("osric", "audioTriggerMeleeCrit", {
+    name: "SETTINGS.audioTriggerMeleeCrit",
+    hint: "SETTINGS.audioTriggerMeleeCritTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['melee-hit-crit'],
+    type: String,
+  });
+  //const audioTriggerRangeHit = game.settings.get("osric", "audioTriggerRangeHit");
+  game.settings.register("osric", "audioTriggerRangeHit", {
+    name: "SETTINGS.audioTriggerRangeHit",
+    hint: "SETTINGS.audioTriggerRangeHitTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['missile-hit'],
+    type: String,
+  });
+  //const audioTriggerRangeMiss = game.settings.get("osric", "audioTriggerRangeMiss");
+  game.settings.register("osric", "audioTriggerRangeMiss", {
+    name: "SETTINGS.audioTriggerRangeMiss",
+    hint: "SETTINGS.audioTriggerRangeMissTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['missile-miss'],
+    type: String,
+  });
+  //const audioTriggerRangeCrit = game.settings.get("osric", "audioTriggerRangeCrit");
+  game.settings.register("osric", "audioTriggerRangeCrit", {
+    name: "SETTINGS.audioTriggerRangeCrit",
+    hint: "SETTINGS.audioTriggerRangeCritTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat['missile-hit-crit'],
+    type: String,
+  });
+  //const audioTriggerDeath = game.settings.get("osric", "audioTriggerDeath");
+  game.settings.register("osric", "audioTriggerDeath", {
+    name: "SETTINGS.audioTriggerDeath",
+    hint: "SETTINGS.audioTriggerDeathTT",
+    scope: "world",
+    config: true,
+    default: OSRIC.sounds.combat.death,
+    type: String,
+  });
+
+  //const ctShowOnlyVisible = game.settings.get("osric", "ctShowOnlyVisible");
+  game.settings.register("osric", "ctShowOnlyVisible", {
+    name: "SETTINGS.ctShowOnlyVisible",
+    hint: "SETTINGS.ctShowOnlyVisibleTT",
     scope: "world",
     config: true,
     default: true,
-    restricted: true,
     type: Boolean,
-    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
-  });
-
-
-  // *** disabling this for now.
-  //const autoDamage = game.settings.get("osric", "autoDamage");
-  game.settings.register("osric", "autoDamage", {
-    name: "SETTINGS.OsricautoDamage",
-    hint: "SETTINGS.OsricautoDamageTT",
-    scope: "world",
-    config: false,
-    default: false,
-    restricted: true,
-    type: Boolean,
-  });
-
-  //const autoCheck = game.settings.get("osric", "autoCheck");
-  game.settings.register("osric", "autoCheck", {
-    name: "SETTINGS.OsricautoCheck",
-    hint: "SETTINGS.OsricautoCheckTT",
-    scope: "world",
-    config: true,
-    default: false,
-    restricted: true,
-    type: Boolean,
+    onChange: ctShowOnlyVisible => {
+      CONFIG.OSRIC.settings.ctShowOnlyVisible = ctShowOnlyVisible
+      ui.combat.render();
+    }
   });
 
   //const encumbranceIncludeCoin = game.settings.get("osric", "encumbranceIncludeCoin");
@@ -270,33 +381,6 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const automateVisonLighting = game.settings.get("osric", "automateVisonLighting");
-  game.settings.register("osric", "automateVisonLighting", {
-    name: "SETTINGS.automateVisonLighting",
-    hint: "SETTINGS.automateVisonLightingTT",
-    scope: "world",
-    config: true,
-    default: true,
-    restricted: true,
-    type: Boolean,
-    onChange: automateVisonLighting => {
-      CONFIG.OSRIC.settings.automateVisonLighting = automateVisonLighting
-    }
-  });
-
-  //const ctShowOnlyVisible = game.settings.get("osric", "ctShowOnlyVisible");
-  game.settings.register("osric", "ctShowOnlyVisible", {
-    name: "SETTINGS.ctShowOnlyVisible",
-    hint: "SETTINGS.ctShowOnlyVisibleTT",
-    scope: "world",
-    config: true,
-    default: true,
-    type: Boolean,
-    onChange: ctShowOnlyVisible => {
-      CONFIG.OSRIC.settings.ctShowOnlyVisible = ctShowOnlyVisible
-      ui.combat.render();
-    }
-  });
 
   //const identificationActor = game.settings.get("osric", "identificationActor");
   game.settings.register("osric", "identificationActor", {
@@ -345,6 +429,7 @@ export const registerSystemSettings = function () {
     type: Boolean,
     onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
   });
+
 
   //const debugMode = game.settings.get("osric", "debugMode");
   game.settings.register("osric", "debugMode", {

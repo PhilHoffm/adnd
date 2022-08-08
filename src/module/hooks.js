@@ -519,6 +519,12 @@ export default function () {
     });
 
 
+    /**
+     * hook for rendering settins config
+     * 
+     * we add some browser/selection options for a few things
+     * 
+     */
     Hooks.on("renderSettingsConfig", (app, html, data) => {
 
         let getAudioButton = $('<button>')
@@ -552,6 +558,11 @@ export default function () {
         parent.remove();
 
         getAudioButton.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
+
+        //replace the string entries with audio file browser options for these
+        ['audioTriggerCheckSuccess', 'audioTriggerCheckFail', 'audioTriggerMeleeHit', 'audioTriggerMeleeMiss', 'audioTriggerMeleeCrit', 'audioTriggerRangeHit', 'audioTriggerRangeMiss', 'audioTriggerRangeCrit', 'audioTriggerDeath'].forEach(settingValue => {
+            getAudioButton.clone(true).insertAfter($(`input[name="osric.${settingValue}"]`, html));
+        })
     });
 
 } // end hooks initializations
