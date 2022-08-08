@@ -336,7 +336,7 @@ export class OSRICItem extends Item {
     const ammo = await this.getAmmo(true);
     const item = ammo ? ammo : this;
     if (item?.data?.data?.attack?.type && item.isIdentified) {
-      statblock += ` #ATK <b>${item.data.data.attack.perRound}</b> SPEED <b>${this.data.data.attack.speed}</b>`
+      statblock += ` #ATK <b>${item.data.data.attack.perRound}</b> SPD <b>${this.data.data.attack.speed}</b>`
 
       switch (item.data.data.attack.type) {
         case 'ranged':
