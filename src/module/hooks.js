@@ -117,7 +117,7 @@ export default function () {
     function playAudioDeath(rollMode = "publicroll") {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        debug.log("dice.js playAudioMelee", { rollMode, audioPlayTriggers, audioTriggersVolume })
+        debug.log("dice.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
             AudioHelper.play(
                 {
@@ -136,17 +136,19 @@ export default function () {
                     ui.combat.render();
                 }
             }
-            if (data?.actorData?.data?.attributes?.hp) {
-                const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-                const defeated = (data.actorData.data.attributes.hp.value <= 0);
-                if (!alreadyDown && defeated) {
-                    playAudioDeath();
-                    if (game.party?.getMembers().length && !alreadyDown && defeated) {
-                        game.party.addDefeatedAward(token);
-                    }
+        } else {
+        }
+        if (data?.actorData?.data?.attributes?.hp) {
+            const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
+            const defeated = (data.actorData.data.attributes.hp.value <= 0);
+            if (!alreadyDown && defeated) {
+                playAudioDeath();
+                if (game.party?.getMembers().length && !alreadyDown && defeated) {
+                    game.party.addDefeatedAward(token);
                 }
             }
         }
+
     });
 
     /**
