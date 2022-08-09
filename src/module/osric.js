@@ -16,6 +16,7 @@ import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICLootableSheet } from "./actor/actor-sheet-lootable.js";
 import { OSRICNPCSheet } from "./actor/actor-sheet-npc.js";
 import { OSRICCharacterSheet } from "./actor/actor-sheet-character.js";
+import { OSRICJournalSheet } from "./journal/journal-sheet.js";
 import { OSRICItemSheet } from "./item/item-sheet.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
@@ -53,6 +54,7 @@ Hooks.once('init', async function () {
       OSRICNPCSheet,
       OSRICLootableSheet,
       OSRICPermissionControl,
+      OSRICJournalSheet,
       OSRICJournalDirectory,
       OSRICRollTableDirectory,
       OSRICItemDirectory,
@@ -63,6 +65,7 @@ Hooks.once('init', async function () {
     OSRICActor,
     OSRICItem,
     OSRICActorSheet,
+    OSRICJournalSheet,
     OSRICTokenDocument,
     config: OSRIC,
     const: CONST,
@@ -178,9 +181,9 @@ Hooks.once('init', async function () {
   });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
-  // Items.unregisterSheet("core", ActiveEffectConfig);
-  // Items.registerSheet("osric", OSRICActiveEffectConfig, { makeDefault: true });
 
+  DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
+  DocumentSheetConfig.registerSheet(JournalEntry, "osric", OSRICJournalSheet, { makeDefault: true });
 
   // set some global consts to be used
 
