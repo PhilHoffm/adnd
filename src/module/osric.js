@@ -103,6 +103,7 @@ Hooks.once('init', async function () {
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.documentClass = OSRICTokenDocument;
   // CONFIG.Token.documentClass = OSRICFormApplication;
+
   /**
    * Configuration for the ChatMessage document
    * 
@@ -129,11 +130,6 @@ Hooks.once('init', async function () {
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.
   PermissionControl = OSRICPermissionControl;
-
-  // CONFIG.Dice.DamageRoll = diceManager.DamageRoll;
-  // console.log("osric.js CONFIG", CONFIG);
-  // use my custom edit config
-  // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
 
   // Register System Settings
   registerSystemSettings();

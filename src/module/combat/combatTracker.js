@@ -84,7 +84,7 @@ export class OSRICCombatTracker extends CombatTracker {
                 const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);
                 if (isNaN(init.mod)) return null;
                 const formula = init.mod != 0 ? `${c._getInitiativeFormula()} +${init.mod} ` : null;
-                await combat.rollInitiative([c.id], { formula: formula, messageOptions: { rollMode: init.rollMode } });
+                await combat.rollInitiative([c.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
                 return await combat.update({ turn: 0 });
 
             // delay turn to end of turn order +1
@@ -391,7 +391,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
         const token = combat.combatant.token;
         debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get("osric", "playTurnSound");
-        if (token.isOwner && playTurnSound) {
+        if (token.isOwner && playTurnSound && combat.turn !== 0) {
             debug.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
             const initTurnSound = game.settings.get("osric", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });

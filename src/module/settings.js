@@ -278,6 +278,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.save.success,
+    onChange: audioTriggerCheckSuccess => {
+      CONFIG.OSRIC.sounds.save.success = audioTriggerCheckSuccess
+    },
     type: String,
   });
   //const audioTriggerCheckFail = game.settings.get("osric", "audioTriggerCheckFail");
@@ -287,6 +290,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.save.failure,
+    onChange: audioTriggerCheckFail => {
+      CONFIG.OSRIC.sounds.save.failure = audioTriggerCheckFail
+    },
     type: String,
   });
   //const audioTriggerMeleeHit = game.settings.get("osric", "audioTriggerMeleeHit");
@@ -296,6 +302,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['melee-hit'],
+    onChange: audioTriggerMeleeHit => {
+      CONFIG.OSRIC.sounds.combat['melee-hit'] = audioTriggerMeleeHit
+    },
     type: String,
   });
   //const audioTriggerMeleeMiss = game.settings.get("osric", "audioTriggerMeleeMiss");
@@ -305,6 +314,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['melee-miss'],
+    onChange: audioTriggerMeleeMiss => {
+      CONFIG.OSRIC.sounds.combat['melee-miss'] = audioTriggerMeleeMiss
+    },
     type: String,
   });
   //const audioTriggerMeleeCrit = game.settings.get("osric", "audioTriggerMeleeCrit");
@@ -314,6 +326,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['melee-hit-crit'],
+    onChange: audioTriggerMeleeCrit => {
+      CONFIG.OSRIC.sounds.combat['melee-hit-crit'] = audioTriggerMeleeCrit
+    },
     type: String,
   });
   //const audioTriggerRangeHit = game.settings.get("osric", "audioTriggerRangeHit");
@@ -323,6 +338,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['missile-hit'],
+    onChange: audioTriggerRangeHit => {
+      CONFIG.OSRIC.sounds.combat['missile-hit'] = audioTriggerRangeHit
+    },
     type: String,
   });
   //const audioTriggerRangeMiss = game.settings.get("osric", "audioTriggerRangeMiss");
@@ -332,6 +350,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['missile-miss'],
+    onChange: audioTriggerRangeMiss => {
+      CONFIG.OSRIC.sounds.combat['missile-miss'] = audioTriggerRangeMiss
+    },
     type: String,
   });
   //const audioTriggerRangeCrit = game.settings.get("osric", "audioTriggerRangeCrit");
@@ -341,6 +362,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat['missile-hit-crit'],
+    onChange: audioTriggerRangeCrit => {
+      CONFIG.OSRIC.sounds.combat['missile-hit-crit'] = audioTriggerRangeCrit
+    },
     type: String,
   });
   //const audioTriggerDeath = game.settings.get("osric", "audioTriggerDeath");
@@ -350,6 +374,9 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: true,
     default: OSRIC.sounds.combat.death,
+    onChange: audioTriggerDeath => {
+      CONFIG.OSRIC.sounds.combat.death = audioTriggerDeath
+    },
     type: String,
   });
 
