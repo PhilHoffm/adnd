@@ -21,6 +21,7 @@ import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks } from "./system/migration.js";
+import { DragHandler } from "./dragHandler.js";
 
 export default function () {
     /**
@@ -564,6 +565,43 @@ export default function () {
             getAudioButton.clone(true).insertAfter($(`input[name="osric.${settingValue}"]`, html));
         })
     });
+
+    // TODO: The below hooks probably shouldn't be hooks, but should be in the render methods of the sheets
+    // They're also pretty much identical and should be commonized.
+
+    Hooks.on('renderActorSheet', (sheet, html, data) => {
+        let entity = sheet.document.documentName;
+        if (["Actor", "Item", "JournalEntry"].includes(entity)) {
+            sheet.dragHandler = new DragHandler(entity, sheet, html);
+        }
+    });
+
+    Hooks.on('closeActorSheet', (sheet) => {
+        sheet.dragHandler?.dispose();
+    });
+
+    Hooks.on('renderItemSheet', (sheet, html, data) => {
+        let entity = sheet.document.documentName;
+        if (["Actor", "Item", "JournalEntry"].includes(entity)) {
+            sheet.dragHandler = new DragHandler(entity, sheet, html);
+        }     
+    });
+
+    Hooks.on('closeItemSheet', (sheet) => {
+        sheet.dragHandler?.dispose();
+    });
+
+    Hooks.on('renderJournalSheet', (sheet, html, data) => {
+        let entity = sheet.document.documentName;
+        if (["Actor", "Item", "JournalEntry"].includes(entity)) {
+            sheet.dragHandler = new DragHandler(entity, sheet, html);
+        } 
+    });
+
+    Hooks.on('closeJournalSheet', (sheet) => {
+        sheet.dragHandler?.dispose();
+    });
+
 
 } // end hooks initializations
 
