@@ -1241,7 +1241,7 @@ export class OSRICActor extends Actor {
             if (deleteItem) itemIdList.push(entry.id);
           }
           if (itemIdList.length) {
-            await dialogManager.dialogShowItems(this, itemIdList, `Removing Items`, `Items Removed`);
+            await dialogManager.dialogShowItems(this, itemIdList, `Contained Items Deleted`, `Items Removed`);
             this.deleteEmbeddedDocuments("Item", itemIdList);
           }
         }

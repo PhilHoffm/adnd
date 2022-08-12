@@ -67,7 +67,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         }
         // clicking share coins button, can't use actual button because of ownership
         html.find(".share-looted-coins").click(async (event) => {
-            if (await dialogManager.dialogConfirm()) {
+            if (await dialogManager.dialogConfirm('Split coins with party?', 'Share Coins')) {
                 utilitiesManager.runAsGM({
                     operation: 'partyShareLootedCoins',
                     user: game.user.id,

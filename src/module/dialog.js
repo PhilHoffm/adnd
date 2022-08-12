@@ -213,7 +213,7 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
             content,
             buttons: {
                 submit: {
-                    label: 'OK',
+                    label: game.i18n.localize('OSRIC.close'),
                     callback: html => resolve(undefined)
                 },
             },
@@ -276,11 +276,11 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
             content,
             buttons: {
                 submit: {
-                    label: 'Submit',
+                    label: game.i18n.localize('OSRIC.submit'),
                     callback: html => resolve(_onDialogSubmit(html))
                 },
                 cancel: {
-                    label: 'Cancel',
+                    label: game.i18n.localize('OSRIC.cancel'),
                     callback: html => resolve('')
                 }
             },
@@ -289,7 +289,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
     });
 }
 
-export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', title = 'Make Attack', flavor = '', options = {}) {
+export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Make Attack', flavor = '', options = {}) {
     // debug.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
@@ -348,7 +348,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = 'Cancel', 
  * @param {*} options 
  * @returns 
  */
-export async function getDamage(damageLabel = 'Damage', cancelLabel = 'Cancel', title = 'Apply Damage', flavor = '', options = {}) {
+export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Apply Damage', flavor = '', options = {}) {
     // debug.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
