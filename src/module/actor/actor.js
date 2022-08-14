@@ -1859,5 +1859,67 @@ export class OSRICActor extends Actor {
     return mod;
   }
 
+  /**
+   * 
+   * This finds modifiers from effects and creates a formula that is returned.
+   * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
+   * or a formula
+   * 
+   * @param {String} saveType 
+   * @param {*} action 
+   * @returns String
+   */
+  getSaveModifiersFromEffects(saveType, action) {
+    let sEffectMods = "";
+    const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+    // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
+    for (const effect of this.effects) {
+      // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
+      if (!effect.data.disabled && !effect.isSuppressed) {
+        let nModifier = 0;
+        for (const change of effect.data.changes) {
+          // console.log("dice.js getSaveModifiersFromEffects change", { change })
+          if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+            if (change.value.match(/^(\d+)( (.*))?/)) {
+              const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
+              // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
+              if (!remaining) { // this is a simple single value, no properties
+                // nModifier += parseInt(utilitiesManager.evaluateFormulaValue(amount, this.getRollData()));
+                nModifier += parseInt(amount);
+              } else if (amount && remaining) { // has amount and property(s)
+                if (action && action.properties.length) {
+                  const actionProperties = action.properties.split(",").map(function (entry) {
+                    return entry.trim().toLowerCase();
+                  });
+                  const effectProperties = remaining.split(",").map(function (entry) {
+                    return entry.trim().toLowerCase();
+                  });
+                  // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
+                  for (const actionProperty of actionProperties) {
+                    if (effectProperties.includes(actionProperty.toLowerCase())) {
+                      nModifier += parseInt(amount);
+                      break;
+                    }
+                  }
+                } // end action parts
+              }
+              // otherwise we assume formula and push it.
+            } else if (change.value) {
+              sEffectMods += `+${change.value}`;
+            }
+          }
+
+
+        }
+        if (nModifier) {
+          sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
+        }
+      }
+    }
+    // if (sEffectMods.length) sFormula += `+${sEffectMods}`;
+    // ------- end effect save modifers   
+    // console.log("actor.js getSaveModifiersFromEffects ===>", { sEffectMods })
+    return sEffectMods;
+  }
 } // end export
 

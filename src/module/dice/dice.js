@@ -127,51 +127,53 @@ async function processSave(dd) {
 
         const targetActor = token.actor;
         const nTarget = targetActor.data.data.saves[saveType].value;
+        dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
 
-        /**
-         * 
-         * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
-         * 
-         */
-        let sEffectMods = "";
-        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-        for (const effect of targetActor.data.effects) {
-            // console.log("dice.js processSave save effect mods ", effect)
-            if (!effect.data.disabled && !effect.isSuppressed) {
-                let nModifier = 0;
-                for (const change of effect.data.changes) {
-                    // console.log("dice.js processSave save effect mods ", change)
-                    if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
-                        const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-                        // console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
-                        if (!remaining) { // this is a simple single value, no properties
-                            nModifier += parseInt(amount);
-                        } else if (amount && remaining) { // has amount and property(s)
-                            if (dd.action && dd.action.properties.length) {
-                                const actionProperties = dd.action.properties.split(",").map(function (entry) {
-                                    return entry.trim().toLowerCase();
-                                });
-                                const effectProperties = remaining.split(",").map(function (entry) {
-                                    return entry.trim().toLowerCase();
-                                });
-                                // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
-                                for (const actionProperty of actionProperties) {
-                                    if (effectProperties.includes(actionProperty.toLowerCase())) {
-                                        nModifier += parseInt(amount);
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                if (nModifier) {
-                    sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
-                }
-            }
-        }
-        if (sEffectMods.length) sFormula += `+${sEffectMods}`;
-        // ------- end effect save modifers 
+        // /**
+        //  * 
+        //  * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
+        //  * 
+        //  */
+        // let sEffectMods = "";
+        // const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        // console.log("dice.js processSave save effect mods ===>", { modes })
+        // for (const effect of targetActor.data.effects) {
+        //     // console.log("dice.js processSave save effect mods ", effect)
+        //     if (!effect.data.disabled && !effect.isSuppressed) {
+        //         let nModifier = 0;
+        //         for (const change of effect.data.changes) {
+        //             // console.log("dice.js processSave save effect mods ", change)
+        //             if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+        //                 const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
+        //                 console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
+        //                 if (!remaining) { // this is a simple single value, no properties
+        //                     nModifier += parseInt(amount);
+        //                 } else if (amount && remaining) { // has amount and property(s)
+        //                     if (dd.action && dd.action.properties.length) {
+        //                         const actionProperties = dd.action.properties.split(",").map(function (entry) {
+        //                             return entry.trim().toLowerCase();
+        //                         });
+        //                         const effectProperties = remaining.split(",").map(function (entry) {
+        //                             return entry.trim().toLowerCase();
+        //                         });
+        //                         // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
+        //                         for (const actionProperty of actionProperties) {
+        //                             if (effectProperties.includes(actionProperty.toLowerCase())) {
+        //                                 nModifier += parseInt(amount);
+        //                                 break;
+        //                             }
+        //                         }
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //         if (nModifier) {
+        //             sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
+        //         }
+        //     }
+        // }
+        // if (sEffectMods.length) sFormula += `+${sEffectMods}`;
+        // // ------- end effect save modifers 
 
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
@@ -811,7 +813,8 @@ export async function rollSave(event) {
         let sourceActor = this.actor;
         const nTarget = dataset.target;
 
-        const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
+        // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
+        const sFormula = 'd20' + sourceActor.getSaveModifiersFromEffects(saveType);
         let label = `Saving versus ${dataset.label}`;
         // console.log("dice.js rollSave", { sFormula });
 

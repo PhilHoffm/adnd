@@ -45,6 +45,10 @@ Hooks.once('init', async function () {
   // DEBUG hooks
   // CONFIG.debug.hooks = true;
   // 
+
+  // Hide the v10 compatibility warnings
+  // CONFIG.compatibility.mode = CONST.COMPATIBILITY_MODES.SILENT
+
   game.osric = {
     // Variable we use to make sure we don't run the same request if we have multiple GMs.
     runAsGMRequestIds: [],

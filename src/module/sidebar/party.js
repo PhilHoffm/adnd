@@ -312,7 +312,7 @@ export class PartySidebar extends SidebarTab {
     async _onPurgeLogs(event) {
         event.preventDefault();
         if (await dialogManager.dialogConfirm(`Purge all party logs?`)) {
-            this.setLogs([]);
+            await this.setLogs([]);
             this._reRender(true);
         }
     }
