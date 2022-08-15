@@ -378,6 +378,10 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     };
     ChatMessage.applyRollMode(chatData, rollMode);
     ChatMessage.create(chatData);
+
+    if (bDamage && targetToken.combatant && targetToken.getFlag("osric", "initCasting")) {
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.data.img, rollMode);
+    }
 } // end makeHealthAdjustChatCard
 
 /**

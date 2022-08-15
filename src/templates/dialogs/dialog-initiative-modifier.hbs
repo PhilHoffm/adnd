@@ -1,0 +1,29 @@
+<form>
+  {{#if flavor}}<h3>{{{flavor}}}</h3>{{/if}}
+  <div class="flexrow">
+      <h3>{{question}}</h3>
+      <div >
+        <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" data-dtype="Number" />
+      </div>
+  </div>
+  <div class="flexrow">
+    <h3>Casting Spell</h3>
+    <div>
+      <input name="casting" type="checkbox" {{ checked casting }} />
+    </div>
+  </div>
+  <div class="flexrow">
+    <h3>Dice Visibility</h3>
+    <div>
+      <select class="roll-type-select" name="rollMode">
+        <optgroup label="{{localize 'CHAT.RollDefault'}}">
+          {{#select rollMode}}
+            {{#each CONFIG.Dice.rollModes as |name rt|}}
+              <option value="{{rt}}">{{localize name}}</option>
+            {{/each}}
+          {{/select}}
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</form>

@@ -129,52 +129,6 @@ async function processSave(dd) {
         const nTarget = targetActor.data.data.saves[saveType].value;
         dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
 
-        // /**
-        //  * 
-        //  * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
-        //  * 
-        //  */
-        // let sEffectMods = "";
-        // const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-        // console.log("dice.js processSave save effect mods ===>", { modes })
-        // for (const effect of targetActor.data.effects) {
-        //     // console.log("dice.js processSave save effect mods ", effect)
-        //     if (!effect.data.disabled && !effect.isSuppressed) {
-        //         let nModifier = 0;
-        //         for (const change of effect.data.changes) {
-        //             // console.log("dice.js processSave save effect mods ", change)
-        //             if (change.mode == modes.CUSTOM && (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
-        //                 const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-        //                 console.log("dice.js processSave save effect mods ===>", { change, match, amount, remaining })
-        //                 if (!remaining) { // this is a simple single value, no properties
-        //                     nModifier += parseInt(amount);
-        //                 } else if (amount && remaining) { // has amount and property(s)
-        //                     if (dd.action && dd.action.properties.length) {
-        //                         const actionProperties = dd.action.properties.split(",").map(function (entry) {
-        //                             return entry.trim().toLowerCase();
-        //                         });
-        //                         const effectProperties = remaining.split(",").map(function (entry) {
-        //                             return entry.trim().toLowerCase();
-        //                         });
-        //                         // console.log("dice.js processSave save effect mods ", { actionProperties, effectProperties })
-        //                         for (const actionProperty of actionProperties) {
-        //                             if (effectProperties.includes(actionProperty.toLowerCase())) {
-        //                                 nModifier += parseInt(amount);
-        //                                 break;
-        //                             }
-        //                         }
-        //                     }
-        //                 }
-        //             }
-        //         }
-        //         if (nModifier) {
-        //             sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
-        //         }
-        //     }
-        // }
-        // if (sEffectMods.length) sFormula += `+${sEffectMods}`;
-        // // ------- end effect save modifers 
-
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
             dd.formula, nTarget, true, true);
@@ -202,7 +156,12 @@ async function processSave(dd) {
 
         } else {
             // console.log("dice.js processSave FAILED SAVE!", token);
+            // if you fail a save you also get interrupted if casting
+            if (token.document.combatant && token.document.getFlag("osric", "initCasting")) {
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.data.img);
+            }
         }
+
         Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
     }
 
@@ -820,6 +779,13 @@ export async function rollSave(event) {
 
         const roll = await osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
         playAudioCheck(roll.bSuccess, roll.rollMode);
+        if (!roll.bSuccess) {
+            // if you fail a save you also get interrupted if casting
+            // console.log("dice.js rollSave", { sourceActor }, this);
+            if (this.token?.combatant && this.token.getFlag("osric", "initCasting")) {
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: sourceActor }), 'Casting Interrupted', `${sourceActor.name} has casting interrupted`, sourceActor.img);
+            }
+        }
 
     }
 

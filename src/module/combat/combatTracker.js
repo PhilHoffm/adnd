@@ -60,7 +60,7 @@ export class OSRICCombatTracker extends CombatTracker {
         const combat = this.viewed;
         const c = combat.combatants.get(li.dataset.combatantId);
 
-        // console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
+        console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
 
         // Switch control action
         switch (btn.dataset.control) {
@@ -81,8 +81,13 @@ export class OSRICCombatTracker extends CombatTracker {
                     ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
                     return;
                 }
-                const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);
+                // const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);
+                const init = event.ctrlKey ? { mod: 0 } : await dialogManager.getInitiative()
+                // console.log("_onCombatantControl", { init });
                 if (isNaN(init.mod)) return null;
+                if (init.casting) {
+                    c.token.setFlag("osric", "initCasting", true);
+                }
                 const formula = init.mod != 0 ? `${c._getInitiativeFormula()} +${init.mod} ` : null;
                 await combat.rollInitiative([c.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
                 return await combat.update({ turn: 0 });
@@ -237,7 +242,7 @@ export class OSRICCombat extends Combat {
         // debug.log("combatTracker.js newRound", { combat });
         this.combatants.forEach(entry => {
             // clear saveCache
-            this.processSaveCache(entry);
+            this.processOneRoundFlags(entry);
 
             //TODO this would be better on the turn start but the way
             // updateCombat/preUpdateCombat work with initiative rerolling
@@ -268,10 +273,13 @@ export class OSRICCombat extends Combat {
      * 
      * @param {*} tokenDocument 
      */
-    processSaveCache(tokenDocument) {
-        // console.log("processStartRound tokenDocument", tokenDocument);
+    processOneRoundFlags(tokenDocument) {
+        console.log("processOneRoundFlags tokenDocument", { tokenDocument });
         // flush saveCache
-        tokenDocument.unsetFlag("osric", "saveCache");
+        // tokenDocument.unsetFlag("osric", "saveCache");
+        tokenDocument.token.unsetFlag("osric", "saveCache");
+        //flush is Casting flag
+        tokenDocument.token.unsetFlag("osric", "initCasting");
     }
 
     /**

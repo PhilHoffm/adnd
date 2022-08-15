@@ -395,3 +395,65 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
         }, options).render(true);
     });
 }
+
+/**
+ * 
+ * @param {*} question 
+ * @param {*} title 
+ * @param {*} flavor 
+ * @param {*} options 
+ * @returns 
+ */
+export async function getInitiative(question = 'Modifier', title = 'Initiative', flavor = 'Rolling Initiative', options = {}) {
+    // debug.log("dialog.js getInitiative", { question, title, flavor })
+    let defmod = 0;
+    let casting = false;
+
+    // we set a flag on this user that stores this situational value and reuse it if it exists
+    const situationalDice = await game.user.getFlag("osric", 'situationalInitiative') || [];
+    debug.log("dialog.js dialogGetSituational", situationalDice)
+    if (situationalDice[title.slugify({ strict: true })]) {
+        const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
+        if (mod) defmod = mod;
+        casting = situationalDice[title.slugify({ strict: true })].casting;
+    }
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-initiative-modifier.hbs", {
+        flavor,
+        question,
+        defmod,
+        casting,
+        CONFIG,
+    });
+
+    const _onDialogSubmit = (html) => {
+        const form = html[0].querySelector("form");
+        let modifier = 0;
+        let casting = false;
+        modifier = parseInt(form.modifier.value);
+        casting = form.casting.checked;
+        debug.log("dialog.js getInitiative casting", { casting }, form.casting)
+        if (isNaN(modifier)) modifier = 0;
+
+        situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
+        game.user.setFlag("osric", 'situationalInitiative', situationalDice);
+        return { mod: modifier, casting: casting, rollMode: form.rollMode.value };
+    }
+
+    return new Promise(resolve => {
+        new Dialog({
+            title,
+            content,
+            buttons: {
+                submit: {
+                    label: 'Apply',
+                    callback: html => resolve(_onDialogSubmit(html))
+                },
+                cancel: {
+                    label: 'None',
+                    callback: html => resolve(_onDialogSubmit(html))
+                }
+            },
+            close: () => resolve({ mod: undefined, rollMode: undefined })
+        }, options).render(true);
+    });
+}
