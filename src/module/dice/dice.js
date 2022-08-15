@@ -157,7 +157,7 @@ async function processSave(dd) {
         } else {
             // console.log("dice.js processSave FAILED SAVE!", token);
             // if you fail a save you also get interrupted if casting
-            if (token.document.combatant && token.document.getFlag("osric", "initCasting")) {
+            if (token.document.combatant && token.document.combatant.getFlag("osric", "initCasting")) {
                 utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.data.img);
             }
         }
@@ -782,7 +782,7 @@ export async function rollSave(event) {
         if (!roll.bSuccess) {
             // if you fail a save you also get interrupted if casting
             // console.log("dice.js rollSave", { sourceActor }, this);
-            if (this.token?.combatant && this.token.getFlag("osric", "initCasting")) {
+            if (this.token?.combatant && this.token.combatant.getFlag("osric", "initCasting")) {
                 utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: sourceActor }), 'Casting Interrupted', `${sourceActor.name} has casting interrupted`, sourceActor.img);
             }
         }

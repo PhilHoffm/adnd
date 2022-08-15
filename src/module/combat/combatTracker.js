@@ -73,6 +73,13 @@ export class OSRICCombatTracker extends CombatTracker {
             case "toggleDefeated":
                 return this._onToggleDefeatedStatus(c);
 
+            // toggle casting state
+            case "toggleCasting":
+                await c.setFlag("osric", "initCasting", !c.getFlag("osric", "initCasting"));
+                // await c.token.setFlag("osric", "initCasting", !c.token.getFlag("osric", "initCasting"));
+                // this.render();
+                break;
+
             // Roll combatant initiative
             case "rollInitiative":
                 // we do this because we reset the turn to 0 which is the 
@@ -86,7 +93,7 @@ export class OSRICCombatTracker extends CombatTracker {
                 // console.log("_onCombatantControl", { init });
                 if (isNaN(init.mod)) return null;
                 if (init.casting) {
-                    c.token.setFlag("osric", "initCasting", true);
+                    c.setFlag("osric", "initCasting", true);
                 }
                 const formula = init.mod != 0 ? `${c._getInitiativeFormula()} +${init.mod} ` : null;
                 await combat.rollInitiative([c.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
@@ -279,7 +286,7 @@ export class OSRICCombat extends Combat {
         // tokenDocument.unsetFlag("osric", "saveCache");
         tokenDocument.token.unsetFlag("osric", "saveCache");
         //flush is Casting flag
-        tokenDocument.token.unsetFlag("osric", "initCasting");
+        tokenDocument.token?.combatant.unsetFlag("osric", "initCasting");
     }
 
     /**

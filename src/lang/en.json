@@ -81,7 +81,8 @@
         "unknown":"Unknown",
         
         "COMBAT": {
-            "delay": "Delay actor turn to end of round"
+            "delay": "Delay actor turn to end of round",
+            "casting": "Casting State"
         },
         "currency": {
             "split": "Split all coins with party",

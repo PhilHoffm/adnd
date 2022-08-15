@@ -411,7 +411,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalInitiative') || [];
-    debug.log("dialog.js dialogGetSituational", situationalDice)
+    // debug.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -431,7 +431,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         let casting = false;
         modifier = parseInt(form.modifier.value);
         casting = form.casting.checked;
-        debug.log("dialog.js getInitiative casting", { casting }, form.casting)
+        // debug.log("dialog.js getInitiative casting", { casting }, form.casting)
         if (isNaN(modifier)) modifier = 0;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
