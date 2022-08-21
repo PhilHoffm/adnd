@@ -690,6 +690,12 @@ export class OSRICActorSheet extends ActorSheet {
     // owner specific listeners
     if (this.actor.isOwner) {
 
+      html.find(".actor-longrest").click(async (event) => {
+        if (await dialogManager.dialogConfirm('Perform long rest?', 'Rest')) {
+          this.actor.longRest();
+        }
+      });
+
       html.find(".roll-initiative").click((event) => this._initiativeRoll(event));
 
       //TODO switch to a non-jquery for all the event listeners at some point

@@ -56,14 +56,6 @@ export class OSRICNPCSheet extends OSRICActorSheet {
 
         if (this.actor.isOwner) {
             html.find(".saves-recalculate").click((event) => this._recalculateSaves(event));
-            html.find(".actor-npc-longrest").click(async (event) => {
-                if (await dialogManager.dialogConfirm('Perform long rest?', 'Rest')) {
-                    this.actor.longRest();
-                } else {
-                    debug.log("actor-sheet-nps.js OSRICNPCSheet FALSE CONFIRM");
-                }
-            });
-
         }
         // clicking share coins button, can't use actual button because of ownership
         html.find(".share-looted-coins").click(async (event) => {
