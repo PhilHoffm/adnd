@@ -122,11 +122,11 @@ export default function () {
             AudioHelper.play(
                 {
                     src: OSRIC.sounds.combat['death'], volume: audioTriggersVolume
-                }, rollMode === 'publicroll');
+                }, false);
         }
     }
     Hooks.on("updateToken", (token, data, options, tokenId) => {
-        // console.log("hooks.js updateToken----------------------->", { token, data, options, tokenId });
+        console.log("hooks.js updateToken----------------------->", { token, data, options, tokenId });
         if (!game.user.isGM) {
             if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
                 // refresh ct for vision changes since x/y changed?

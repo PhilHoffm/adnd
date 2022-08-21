@@ -1302,7 +1302,7 @@ export class OSRICActor extends Actor {
           }
         }
         // save the original origin/source item id to the item
-        source.data.sourceId = source._id;
+        if (source.data) source.data.sourceId = source._id;
       }
     }
     let item;

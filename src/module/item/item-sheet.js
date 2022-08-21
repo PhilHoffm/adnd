@@ -265,12 +265,17 @@ export class OSRICItemSheet extends ItemSheet {
       const packName = li.data("pack");
       let npc;
       if (packName) {
-        const pack = await game.packs.get(packName);
-        npc = await pack.getDocument(npcId);
+        // const pack = await game.packs.get(packName);
+        // npc = await pack.getDocument(npcId);
+        npc = await game.packs.get(packName).getDocument(npcId);
       } else {
         npc = game.actors.get(npcId);
       }
-      if (npc) npc.sheet.render(true);
+      if (npc) {
+        npc.sheet.render(true);
+      } else {
+        ui.notifications.error(`Unable to find NPC record ${packName ? packName + '.' : ''}${npcId}`)
+      }
     });
     html.find('.npc-refresh').click(async (ev) => {
       const li = $(ev.currentTarget).parents(".npc");

@@ -15,9 +15,11 @@ function playAudioCheck(success = true, rollMode = "publicroll") {
     debug.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
 
     if (audioPlayTriggers) {
-        const _waitforit = setTimeout(async () =>
-            AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-        );
+        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+            const _waitforit = setTimeout(async () =>
+                AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+            );
+        }
     }
 }
 function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
@@ -25,12 +27,14 @@ function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
     const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
     debug.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
     if (audioPlayTriggers) {
-        const _waitforit = setTimeout(async () =>
-            AudioHelper.play(
-                {
-                    src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss'], volume: audioTriggersVolume
-                }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-        );
+        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+            const _waitforit = setTimeout(async () =>
+                AudioHelper.play(
+                    {
+                        src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss'], volume: audioTriggersVolume
+                    }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+            );
+        }
     }
 }
 function playAudioMissile(success = true, rollMode = "publicroll", crit = false) {
@@ -38,12 +42,14 @@ function playAudioMissile(success = true, rollMode = "publicroll", crit = false)
     const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
     debug.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
     if (audioPlayTriggers) {
-        const _waitforit = setTimeout(async () =>
-            AudioHelper.play(
-                {
-                    src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss'], volume: audioTriggersVolume
-                }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-        );
+        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+            const _waitforit = setTimeout(async () =>
+                AudioHelper.play(
+                    {
+                        src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss'], volume: audioTriggersVolume
+                    }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+            );
+        }
     }
 }
 /**
