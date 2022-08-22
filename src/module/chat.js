@@ -65,9 +65,36 @@ export function renderChatMessages(message, html, data) {
     // hide blind rolls from chat if not owner or GM
     updateForBlindRolls(message, html);
 
+    // hide secure values
+    updateForSecureValues(message, html);
+
     //TODO add data.sound to specials for this to trigger
     // if (message.data.sound)
     //     AudioHelper.play({ src: message.data.sound });
+}
+
+
+/**
+ * 
+ * Only show secure values to GM
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+function updateForSecureValues(message, html) {
+    const secureValues = html.find(".secure-value");
+    // debug.log("updateForSecureValues", { secureValues })
+    if (secureValues) {
+        secureValues.each(async (i, secureValue) => {
+            // debug.log("updateForSecureValues", { secureValue }, secureValue.dataset);
+            const value = secureValue.dataset?.value;
+            // debug.log("updateForSecureValues", secureValue.innerHTML);
+            if (!game.user.isGM && value) {
+                // if not GM we show the value in data-value=''
+                secureValue.innerHTML = `${value}`;
+            }
+        });
+    }
 }
 
 /**
