@@ -656,37 +656,6 @@ export class OSRICActorSheet extends ActorSheet {
       li.addEventListener("dragstart", _dragHandler, false);
     });
 
-    //moved to actor-sheet-lootable.js 
-    // html.find("button.share-looted-coins").on("click", (async (event) => {
-    //   debug.log("actor-sheet.js activateListeners button.share-looted-coins");
-    //   if (await dialogManager.dialogConfirm()) {
-    //     utilitiesManager.runAsGM({
-    //       operation: 'partyShareLootedCoins',
-    //       user: game.user.id,
-    //       sourceTokenId: this.actor.token.id,
-    //     });
-    //   } else {
-    //     debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
-    //   }
-    // }));
-    // html.find(".share-looted-coins").click(async (event) => {
-    //   if (await dialogManager.dialogConfirm()) {
-    //     utilitiesManager.runAsGM({
-    //       operation: 'partyShareLootedCoins',
-    //       user: game.user.id,
-    //       sourceTokenId: this.actor.token.id,
-    //     });
-    //   } else {
-    //     debug.log("actor-sheet.js activateListeners FALSE CONFIRM");
-    //   }
-    //   // game.party.shareLootedCoins(this.actor);
-    // });
-
-    // implement this for collapsable lists?
-    // html.find(".category .item-titles .item-caret").click((event) => this._onCategory(event));
-
-    // html.find(".spell-block .memspell-select").click((event) => this._onMemorizationSelect(event));
-
     // owner specific listeners
     if (this.actor.isOwner) {
 

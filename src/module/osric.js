@@ -154,6 +154,23 @@ Hooks.once('init', async function () {
   // set this setting dependant on variant type
   game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.OSRIC.settings.osricVariant == '2';
 
+  // CONFIG.statusEffects.push(
+  //   {
+  //     id: "protevil",
+  //     label: "EFFECT.StatusDegen",
+  //     icon: "icons/svg/degen.svg",
+  //     changes: [
+  //       {
+  //         key: 'somekey',
+  //         mode: 0,
+  //         priority: undefined,
+  //         value: 'Protection!'
+  //       },
+  //     ],
+
+  //   },
+  // );
+
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;
   const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });

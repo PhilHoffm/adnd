@@ -63,6 +63,8 @@ async function processAbilityCheck(dd) {
     const abilityType = dd.action.abilityCheck.type;
     const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
+    console.log("dice.js processAbilityCheck", { dd, abilityType, bAbilityCheck });
+
     async function _processAbilityCheck(token) {
         const targetActor = token.actor;
         const nTarget = targetActor.data.data.abilities[abilityType].value;
@@ -128,7 +130,7 @@ async function processSave(dd) {
 
     async function _processSave(token) {
 
-        // console.log("dice.js processSave token", { token });
+        console.log("dice.js processSave _processSave", { token });
         utilitiesManager.deleteSaveCache(token);
 
         const targetActor = token.actor;
@@ -175,8 +177,6 @@ async function processSave(dd) {
 
     if (dd.targets.size > 0 && bSaveCheck) {
         dd.targets.forEach(token => _processSave(token));
-
-
     } else {
         // we really need a target to cast on...
         ui.notifications.error(`A target is required to force a save check.`);
@@ -771,7 +771,7 @@ export async function rollSave(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
 
-    // console.log("dice.js rollSave", { element, dataset });
+    console.log("dice.js rollSave", { element, dataset });
 
     if (dataset.saveType) {
         const saveType = dataset.saveType;
@@ -781,7 +781,7 @@ export async function rollSave(event) {
         // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
         const sFormula = 'd20' + sourceActor.getSaveModifiersFromEffects(saveType);
         let label = `Saving versus ${dataset.label}`;
-        // console.log("dice.js rollSave", { sFormula });
+        console.log("dice.js rollSave", { sFormula });
 
         const roll = await osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
         playAudioCheck(roll.bSuccess, roll.rollMode);
