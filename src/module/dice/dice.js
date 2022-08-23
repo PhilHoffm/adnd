@@ -464,7 +464,12 @@ async function osricAttackRoll(dd, targetToken) {
                 }
             }
         } // end profs check
-        if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
+
+        //TODO: use mergeObject for the getRollData() and include @profs and @effMods and @situational?
+
+        // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
+        if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data.attributes.proficiencies.weapon.penalty);
+
 
         //TODO: prototype mods records?
         //const rMods = dd.sourceActor.getModifiers(targetToken.actor)
@@ -537,24 +542,37 @@ async function osricAttackRoll(dd, targetToken) {
     if (isNaN(dd.situational.mod)) return null;
 
     const _roll = async () => {
-        const lastFormula = formula +
-            (profHit ? `+ ${profHit}` : '') +
-            (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
-            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
-            (targeted ? `+ ${targeted}` : '');
+        if (profHit) bonusFormula.push("@profs");
+        if (dd.situational.mod != 0) bonusFormula.push("@situational");
+        if (targeted) bonusFormula.push("@targeted");
+        // const lastFormula = formula +
+        //     (profHit ? `+ ${profHit}` : '') +
+        //     (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
+        //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
+        //     (targeted ? `+ ${targeted}` : '');
+        const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
         let roll;
+        const rollData = mergeObject(dd.source.getRollData(), {
+            profs: profHit,
+            situational: dd?.situational?.mod,
+            targeted: targeted
+        });
+
         try {
-            roll = await new Roll(lastFormula, dd.source.getRollData(), { rollMode: dd.situational.rollMode }).roll({ async: true });
+            roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
             return null;
         }
+        // roll.rawformula = formula +
+        //     (profHit ? `+ @proficiency` : '') +
+        //     (dd.situational.mod != 0 ? `+ @situational` : '') +
+        //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
+        //     (targeted ? `+ @targeted` : '');
         roll.rawformula = formula +
-            (profHit ? `+ @proficiency` : '') +
-            (dd.situational.mod != 0 ? `+ @situational` : '') +
-            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
-            (targeted ? `+ @targeted` : '');
+            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
+
         return roll;
     };
 

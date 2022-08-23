@@ -1919,8 +1919,8 @@ export class OSRICActor extends Actor {
           if (actor.data.data.details.alignment === triggerValue) {
             switch (result) {
               case 'attack.melee':
-                modifiers[direction].
-                  break;
+                // modifiers[direction].
+                break;
               case 'attack.ranged':
                 break;
               case 'attack':
@@ -1942,6 +1942,12 @@ export class OSRICActor extends Actor {
           if (actor.data.data.attributes.size === triggerValue) {
 
           }
+          break;
+
+        case 'distance':
+          break;
+
+        case 'hitdice':
           break;
 
         default:
