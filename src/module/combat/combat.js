@@ -338,6 +338,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
             `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
     } else {
         // no target
+        // dont think I need secure-value here cause it should always show flat value w/o target
         sFlavor =
             `<div data-id="${targetToken?.id}" class="secure-name">${sourceName}</div>` +
             `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
