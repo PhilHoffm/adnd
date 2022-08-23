@@ -1859,40 +1859,112 @@ export class OSRICActor extends Actor {
     return mod;
   }
 
-  //TODO: get functions for effect mods for standard and complex things like protection from evil
   /**
    * 
-   * @param {*} sourceActor Source Actor that triggered save
-   * @param {*} saveType 
-   * @param {*} action 
    * @returns 
    */
-  getSaveModsPrefab(sourceActor, saveType, action) {
-    return undefined;
+  getActiveEffects() {
+    const activeEffects = [];
+    // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
+    for (const effect of this.effects) {
+      // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
+      if (!effect.data.disabled && !effect.isSuppressed) {
+        activeEffects.push(effect);
+      }
+    }
+    return activeEffects;
   }
-  /**
-   * 
-   * @param {*} sourceActor Source actor that triggered AC check (attacker)
-   * @returns 
-   */
-  getAcModsPrefab(sourceActor) {
-    return undefined;
+
+  getModifiers(actor) {
+    const modifiers = {
+      incoming: {
+      },
+      outgoing: {
+        attack: {
+          melee: 0,
+          ranged: 0,
+        },
+        damage: {
+          melee: 0,
+          ranged: 0,
+        },
+        save: {
+          all: 0,
+          "paralyzation": 0,
+          "poison": 0,
+          "death": 0,
+          "rod": 0,
+          "staff": 0,
+          "wand": 0,
+          "petrification": 0,
+          "polymorph": 0,
+          "breath": 0,
+          "spell": 0,
+
+        }
+      }
+    };
+    function _processEffectChange(direction, change) {
+      //outbound.alignment.le:data.mods.attack.value
+      let formula = '';
+      const keys = change.key.toLowerCase().split(':');
+      const result = keys[1];
+      //outbound, alignment, le
+      const triggers = keys[0].split(".");
+      const triggerType = triggers[1];
+      const triggerValue = triggers[2];
+      switch (triggerType) {
+
+        case 'alignment':
+          if (actor.data.data.details.alignment === triggerValue) {
+            switch (result) {
+              case 'attack.melee':
+                modifiers[direction].
+                  break;
+              case 'attack.ranged':
+                break;
+              case 'attack':
+                break;
+              default:
+                break;
+            }
+          }
+          break;
+
+        case 'type':
+          const types = actor.data.data.details.type.toLowerCase().split(',')
+          if (types.includes(triggerValue)) {
+
+          }
+          break;
+
+        case 'size':
+          if (actor.data.data.attributes.size === triggerValue) {
+
+          }
+          break;
+
+        default:
+          break;
+      }
+
+      return formula;
+    }
+
+    for (const effect of this.getActiveEffects()) {
+      for (const change of effect.data.changes) {
+        if (change?.key && change.key.startsWith("outbound.")) {
+          //outbound.alignment.le:data.mods.attack.value
+          // const formula = _processEffectChange(change);
+        } else
+          if (change.key.startsWith("inbound.")) {
+            //inbound.alignment.le:data.mods.attack.value
+          }
+      }
+    }
+    return modifiers;
   }
-  /**
-   * 
-   * @param {*} targetActor The target actor for hit check
-   * @returns 
-   */
-  getHitModsPrefab(targetActor) {
-    return undefined;
-  }
-  /**
-   * 
-   * @param {*} targetActor The target actor for damage check
-   */
-  getDamageModsPrefab(targetActor) {
-    return undefined;
-  }
+
   /**
    * 
    * This finds modifiers from effects and creates a formula that is returned.
@@ -1904,49 +1976,44 @@ export class OSRICActor extends Actor {
    * @returns String
    */
   getSaveModifiersFromEffects(saveType, action) {
-    const effectMods = [];
+    const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
     // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
-    for (const effect of this.effects) {
-      // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
-      if (!effect.data.disabled && !effect.isSuppressed) {
-        // let nModifier = 0;
-        for (const change of effect.data.changes) {
-          // console.log("dice.js getSaveModifiersFromEffects change", { change })
-          if (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`) {
-            if (change.value.match(/^(\d+)( (.*))?/)) {
-              const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-              // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
-              if (!remaining) { // this is a simple single value, no properties
-                effectMods.push(amount);
-              } else if (amount && remaining) { // has amount and property(s)
-                if (action && action.properties.length) {
-                  const actionProperties = action.properties.split(",").map(function (entry) {
-                    return entry.trim().toLowerCase();
-                  });
-                  const effectProperties = remaining.split(",").map(function (entry) {
-                    return entry.trim().toLowerCase();
-                  });
-                  // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
-                  // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
-                  for (const actionProperty of actionProperties) {
-                    if (effectProperties.includes(actionProperty.toLowerCase())) {
-                      effectMods.push(amount);
-                      break;
-                    }
+    // for (const effect of this.effects) {
+    for (const effect of this.getActiveEffects()) {
+      for (const change of effect.data.changes) {
+        // console.log("dice.js getSaveModifiersFromEffects change", { change })
+        if (change.mode == modes.CUSTOM &&
+          (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+          if (change.value.match(/^(\d+)( (.*))?/)) {
+            const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
+            // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
+            if (!remaining) { // this is a simple single value, no properties
+              effectMods.push(amount);
+            } else if (amount && remaining) { // has amount and property(s)
+              if (action && action.properties.length) {
+                const actionProperties = action.properties.split(",").map(function (entry) {
+                  return entry.trim().toLowerCase();
+                });
+                const effectProperties = remaining.split(",").map(function (entry) {
+                  return entry.trim().toLowerCase();
+                });
+                // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
+                // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
+                for (const actionProperty of actionProperties) {
+                  if (effectProperties.includes(actionProperty.toLowerCase())) {
+                    effectMods.push(amount);
+                    break;
                   }
-                } // end action parts
-              }
-              // otherwise we assume formula and push it.
-            } else if (change.value) {
-              effectMods.push(change.value);
+                }
+              } // end action parts
             }
+            // otherwise we assume formula and push it.
+          } else if (change.value) {
+            effectMods.push(change.value);
           }
-
         }
-        // if (nModifier) {
-        //   sEffectMods += (sEffectMods.length ? '+' : '') + `${nModifier}`
-        // }
+
       }
     }
     const sEffectMods = effectMods.length ? `+${effectMods.join('+')}` : '';

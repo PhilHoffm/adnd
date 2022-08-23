@@ -466,6 +466,9 @@ async function osricAttackRoll(dd, targetToken) {
         } // end profs check
         if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
 
+        //TODO: prototype mods records?
+        //const rMods = dd.sourceActor.getModifiers(targetToken.actor)
+
         switch (dd.item.data.data.attack.type) {
             case "melee":
                 bonusFormula.push("@abilities.str.hit");
