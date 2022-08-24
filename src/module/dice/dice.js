@@ -552,6 +552,8 @@ async function osricAttackRoll(dd, targetToken) {
         //     (targeted ? `+ ${targeted}` : '');
         const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
         let roll;
+
+        // build rollData for @formulas with temp data we need to reference
         const rollData = mergeObject(dd.source.getRollData(), {
             profs: profHit,
             situational: dd?.situational?.mod,

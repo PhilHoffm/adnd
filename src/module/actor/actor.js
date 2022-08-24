@@ -1863,109 +1863,140 @@ export class OSRICActor extends Actor {
    * 
    * @returns 
    */
-  getActiveEffects() {
+  getActiveEffects(sourceItem = undefined) {
     const activeEffects = [];
     // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     for (const effect of this.effects) {
       // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
-      if (!effect.data.disabled && !effect.isSuppressed) {
+      if (!effect.data.disabled && !effect.isSuppressed
+        // TODO: consider this?
+        // itemSource effect or effect directly on actor
+        // && ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
+      ) {
         activeEffects.push(effect);
       }
     }
     return activeEffects;
   }
 
-  getModifiers(actor) {
+  /**
+  * 
+  * 
+  * 
+  * @param {*} actor 
+  * @param {*} sourceItem 
+  * @returns 
+  */
+  getModifiers(actor, sourceItem) {
     const modifiers = {
       incoming: {
       },
       outgoing: {
         attack: {
-          melee: 0,
-          ranged: 0,
+          melee: [],
+          ranged: [],
+          value: [],
         },
         damage: {
-          melee: 0,
-          ranged: 0,
+          melee: [],
+          ranged: [],
+          value: [],
         },
         save: {
-          all: 0,
-          "paralyzation": 0,
-          "poison": 0,
-          "death": 0,
-          "rod": 0,
-          "staff": 0,
-          "wand": 0,
-          "petrification": 0,
-          "polymorph": 0,
-          "breath": 0,
-          "spell": 0,
+          all: [],
+          "paralyzation": [],
+          "poison": [],
+          "death": [],
+          "rod": [],
+          "staff": [],
+          "wand": [],
+          "petrification": [],
+          "polymorph": [],
+          "breath": [],
+          "spell": [],
 
         }
       }
     };
-    function _processEffectChange(direction, change) {
+
+    function _applyModifierFormula(direction, resultAction, change) {
+      switch (resultAction) {
+        case 'attack.melee':
+          modifiers[direction].attack.melee.push(change.value);
+          break;
+        case 'attack.ranged':
+          modifiers[direction].attack.ranged.push(change.value);
+          break;
+        case 'attack.value':
+          modifiers[direction].attack.value.push(change.value);
+          break;
+        case 'damage.melee':
+          modifiers[direction].damage.melee.push(change.value);
+          break;
+        case 'damage.ranged':
+          modifiers[direction].damage.ranged.push(change.value);
+          break;
+        case 'damage.value':
+          modifiers[direction].damage.value.push(change.value);
+          break;
+        default:
+          ui.notifications.warn(`actor.js getModifiers() unknown resultActor ${resultAction}`);
+          debug.log("actor.js getModifiers", { resultAction })
+          break;
+      }
+    }
+    function _processEffectTests(change) {
       //outbound.alignment.le:data.mods.attack.value
-      let formula = '';
       const keys = change.key.toLowerCase().split(':');
-      const result = keys[1];
-      //outbound, alignment, le
+      const resultAction = keys[1];
+      // outbound.alignment.le
       const triggers = keys[0].split(".");
-      const triggerType = triggers[1];
-      const triggerValue = triggers[2];
+      //outbound, alignment, le
+      const [direction, triggerType, triggerValue] = triggers;
       switch (triggerType) {
 
         case 'alignment':
           if (actor.data.data.details.alignment === triggerValue) {
-            switch (result) {
-              case 'attack.melee':
-                // modifiers[direction].
-                break;
-              case 'attack.ranged':
-                break;
-              case 'attack':
-                break;
-              default:
-                break;
-            }
+            _applyModifierFormula(direction, resultAction, change)
           }
           break;
 
         case 'type':
           const types = actor.data.data.details.type.toLowerCase().split(',')
           if (types.includes(triggerValue)) {
-
+            _applyModifierFormula(direction, resultAction, change)
           }
           break;
 
         case 'size':
           if (actor.data.data.attributes.size === triggerValue) {
-
+            _applyModifierFormula(direction, resultAction, change)
           }
           break;
 
         case 'distance':
+          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
         case 'hitdice':
+          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
         default:
           break;
       }
-
-      return formula;
     }
 
     for (const effect of this.getActiveEffects()) {
+      // TODO: consider this?
+      // itemSource effect or effect directly on actor
+      // if ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
       for (const change of effect.data.changes) {
-        if (change?.key && change.key.startsWith("outbound.")) {
+        if (change?.key &&
+          (change.key.toLowerCase().startsWith("outbound.") || change.key.toLowerCase().startsWith("inbound."))) {
           //outbound.alignment.le:data.mods.attack.value
-          // const formula = _processEffectChange(change);
-        } else
-          if (change.key.startsWith("inbound.")) {
-            //inbound.alignment.le:data.mods.attack.value
-          }
+          _processEffectTests(change);
+        }
       }
     }
     return modifiers;
