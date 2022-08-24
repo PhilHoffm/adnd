@@ -437,6 +437,13 @@ async function osricAttackRoll(dd, targetToken) {
     }
     let bonusFormula = [];
     let profHit = 0;
+
+    //TODO: prototype mods records?
+    const effSourceMods = await dd.source.getAttackMods(targetToken.actor, dd.item);
+    const effTargetMods = await targetToken.actor.getAttackMods(dd.source, dd.item);
+    debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
+    debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
+
     if (dd.item) {
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
@@ -469,10 +476,6 @@ async function osricAttackRoll(dd, targetToken) {
 
         // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
         if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data.attributes.proficiencies.weapon.penalty);
-
-
-        //TODO: prototype mods records?
-        //const rMods = dd.sourceActor.getModifiers(targetToken.actor)
 
         switch (dd.item.data.data.attack.type) {
             case "melee":
@@ -557,9 +560,12 @@ async function osricAttackRoll(dd, targetToken) {
         const rollData = mergeObject(dd.source.getRollData(), {
             profs: profHit,
             situational: dd?.situational?.mod,
-            targeted: targeted
+            targeted: targeted,
+            effSourceMods: effSourceMods,
+            effTargetMods: effTargetMods,
         });
 
+        debug.log("dice.js osricAttackRoll rollData", { rollData })
         try {
             roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
         } catch (err) {

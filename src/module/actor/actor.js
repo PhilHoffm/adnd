@@ -1887,19 +1887,34 @@ export class OSRICActor extends Actor {
   * @param {*} sourceItem 
   * @returns 
   */
-  getModifiers(actor, sourceItem) {
+  getModifiers(actor, sourceItem = undefined) {
+
     const modifiers = {
-      incoming: {
-      },
-      outgoing: {
+      inbound: {
         attack: {
           melee: [],
           ranged: [],
+          thrown: [],
           value: [],
         },
         damage: {
           melee: [],
           ranged: [],
+          thrown: [],
+          value: [],
+        },
+      },
+      outbound: {
+        attack: {
+          melee: [],
+          ranged: [],
+          thrown: [],
+          value: [],
+        },
+        damage: {
+          melee: [],
+          ranged: [],
+          thrown: [],
           value: [],
         },
         save: {
@@ -2002,6 +2017,50 @@ export class OSRICActor extends Actor {
     return modifiers;
   }
 
+  /**
+   * 
+   * @param {*} actor Actor targeted for this attack
+   * @param {*} itemSource 
+   * @returns 
+   */
+  async getAttackMods(actor, itemSource) {
+    //TODO: prototype mods records?
+    const EffectMods = this.getModifiers(actor, itemSource);
+    debug.log("actor.js getAttackMods", { EffectMods })
+    const atkMods = {
+      melee: 0,
+      thrown: 0,
+      ranged: 0,
+    };
+
+    async function _updateEffModsHelper(thisActor, modsArray, type) {
+      debug.log("actor.js _updateEffModsHelper", { thisActor, modsArray, type })
+      if (modsArray && modsArray.length) {
+        for (const formula of modsArray) {
+          debug.log("actor.js _updateEffModsHelper", { formula })
+          const mod = parseInt(await utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
+          debug.log("actor.js _updateEffModsHelper", { mod })
+          atkMods[type] += mod;
+        }
+      }
+    };
+
+    for (const direction of ['outbound', 'inbound']) {
+      // attack.value goes to everything
+      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'melee');
+      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'thrown');
+      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'ranged');
+
+      // melee
+      await _updateEffModsHelper(this, EffectMods[direction].attack.melee, 'melee');
+      //thrown
+      await _updateEffModsHelper(this, EffectMods[direction].attack.thrown, 'thrown');
+      //ranged
+      await _updateEffModsHelper(this, EffectMods[direction].attack.ranged, 'ranged');
+    };
+
+    return atkMods;
+  }
   /**
    * 
    * This finds modifiers from effects and creates a formula that is returned.
