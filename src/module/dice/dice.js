@@ -313,7 +313,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;
-        debug.log("dice.js rollDamage", dd.options.forceLarge);
+        // debug.log("dice.js rollDamage", dd.options.forceLarge);
         dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
 
         // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
@@ -426,7 +426,7 @@ export async function rollAttack(dd) {
  */
 async function osricAttackRoll(dd, targetToken) {
     const nTHACO = dd.source.data.data.attributes.thaco.value;
-    debug.log("dice.js osricAttackRoll", { dd, targetToken })
+    // debug.log("dice.js osricAttackRoll", { dd, targetToken })
     // let bHasTarget = false;
     let targetActor;
     let nTargetAC = 10;
@@ -439,8 +439,8 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
 
     // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getAttackMods(targetToken.actor, dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken.actor.getAttackMods(dd.source, dd.item) : undefined;
+    const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken.actor, 'attack', dd.item) : undefined;
+    const effTargetMods = dd.item ? await targetToken.actor.getCombatMods(dd.source, 'attack', dd.item) : undefined;
     // debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
     // debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
     let selfEffects = 0;
@@ -604,7 +604,7 @@ async function osricAttackRoll(dd, targetToken) {
             targetEffects: targetEffects,
         });
 
-        debug.log("dice.js osricAttackRoll rollData", { rollData })
+        // debug.log("dice.js osricAttackRoll rollData", { rollData })
         try {
             roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
         } catch (err) {

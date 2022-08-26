@@ -1990,7 +1990,7 @@ export class OSRICActor extends Actor {
       const triggers = keys[0].split(".");
       //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
-      debug.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
+      // debug.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
 
       //TODO: maybe check for comma in resultAction and if so split and run this per entry 
       // so you can configure something like "target.alignment.ne,ce,le:attack" ?
@@ -2049,13 +2049,11 @@ export class OSRICActor extends Actor {
   /**
    * 
    * @param {*} actor Actor targeted for this attack
+   * @param {*} type 'attack|damage' combat mods
    * @param {*} itemSource 
    * @returns 
    */
-  async getAttackMods(actor, itemSource) {
-    //TODO: prototype mods records?
-    const EffectMods = this.getModifiers(actor, itemSource);
-    debug.log("actor.js getAttackMods", { EffectMods })
+  async getCombatMods(actor, type = 'attack', itemSource) {
     const atkMods = {
       value: 0,
       melee: 0,
@@ -2063,23 +2061,29 @@ export class OSRICActor extends Actor {
       ranged: 0,
     };
 
-    async function _updateEffModsHelper(thisActor, modsArray, type) {
-      debug.log("actor.js _updateEffModsHelper", { thisActor, modsArray, type })
+    if (!actor) return atkMods;
+
+    //TODO: prototype mods records?
+    const EffectMods = this.getModifiers(actor, itemSource);
+    // debug.log("actor.js getAttackMods", { EffectMods })
+
+    async function _updateEffModsHelper(thisActor, modsArray, iType) {
+      // debug.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType })
       if (modsArray && modsArray.length) {
         for (const formula of modsArray) {
-          debug.log("actor.js _updateEffModsHelper", { formula })
+          // debug.log("actor.js _updateEffModsHelper", { formula })
           const mod = parseInt(await utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
-          debug.log("actor.js _updateEffModsHelper", { mod })
-          atkMods[type] += mod;
+          // debug.log("actor.js _updateEffModsHelper", { mod })
+          atkMods[iType] += mod;
         }
       }
     };
 
     for (const direction of ['target', 'attacker']) {
-      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'value');
-      await _updateEffModsHelper(this, EffectMods[direction].attack.melee, 'melee');
-      await _updateEffModsHelper(this, EffectMods[direction].attack.thrown, 'thrown');
-      await _updateEffModsHelper(this, EffectMods[direction].attack.ranged, 'ranged');
+      await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
+      await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
+      await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
+      await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
     };
 
     return atkMods;
