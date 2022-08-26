@@ -1867,8 +1867,8 @@ export class OSRICActor extends Actor {
    * @returns {Array}
    */
   getActiveEffects(sourceItem = undefined) {
-    const activeEffects = [];
-    // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
+    let activeEffects = [];
+    // console.log("actor.js getActiveEffects", { sourceItem })
     for (const effect of this.effects) {
       // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
       if (!effect.data.disabled && !effect.isSuppressed
@@ -1879,6 +1879,14 @@ export class OSRICActor extends Actor {
         activeEffects.push(effect);
       }
     }
+
+    // check for effects that are on the item only used in combat
+    if (sourceItem) {
+      const inCombatOnly = sourceItem.getItemUseOnlyEffects();
+      if (inCombatOnly.length)
+        activeEffects = activeEffects.concat(inCombatOnly);
+    }
+
     return activeEffects;
   }
 
@@ -2023,7 +2031,7 @@ export class OSRICActor extends Actor {
       }
     }
 
-    for (const effect of this.getActiveEffects()) {
+    for (const effect of this.getActiveEffects(sourceItem)) {
       // TODO: consider this?
       // itemSource effect or effect directly on actor
       // if ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)

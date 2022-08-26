@@ -438,26 +438,34 @@ async function osricAttackRoll(dd, targetToken) {
     let bonusFormula = [];
     let profHit = 0;
 
-    //TODO: prototype mods records?
-    const effSourceMods = await dd.source.getAttackMods(targetToken.actor, dd.item);
-    const effTargetMods = await targetToken.actor.getAttackMods(dd.source, dd.item);
-    debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
-    debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
+    // this is to track various effect mods for final formula rolls
+    const effSourceMods = dd.item ? await dd.source.getAttackMods(targetToken.actor, dd.item) : undefined;
+    const effTargetMods = dd.item ? await targetToken.actor.getAttackMods(dd.source, dd.item) : undefined;
+    // debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
+    // debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
+    let selfEffects = 0;
+    let targetEffects = 0;
+    let weaponFormulas = [];
 
     if (dd.item) {
+        selfEffects = effSourceMods.value;
+        targetEffects = effTargetMods.value;
+
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
         if (ammo && ammo.data.data?.attack?.modifier) {
-            bonusFormula.push(`${ammo.data.data.attack.modifier}`);
+            if (ammo.data.data.attack.modifier !== '0')
+                weaponFormulas.push(`${ammo.data.data.attack.modifier}`);
         } else if (!ammo && dd.item.data.data?.attack?.modifier) {
-            bonusFormula.push(`${dd.item.data.data.attack.modifier}`);
+            if (dd.item.data.data.attack.modifier !== '0')
+                weaponFormulas.push(`${dd.item.data.data.attack.modifier}`);
         }
 
         if (ammo && ammo.data.data?.attack?.magicBonus)
-            bonusFormula.push(`${ammo.data.data.attack.magicBonus}`);
+            weaponFormulas.push(`${ammo.data.data.attack.magicBonus}`);
 
         if (((!ammo) || (ammo && dd.item.data.data.attack.type === 'ranged')) && dd.item.data.data.attack.magicBonus) {
-            bonusFormula.push(`${dd.item.data.data.attack.magicBonus}`);
+            weaponFormulas.push(`${dd.item.data.data.attack.magicBonus}`);
         }
 
         // get the modifiers for hit from proficiencies
@@ -477,22 +485,45 @@ async function osricAttackRoll(dd, targetToken) {
         // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
         if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data.attributes.proficiencies.weapon.penalty);
 
+
         switch (dd.item.data.data.attack.type) {
             case "melee":
-                bonusFormula.push("@abilities.str.hit");
-                bonusFormula.push("@mods.attack.melee");
-                bonusFormula.push("@mods.attack.value");
+                if (dd.source.data.data.abilities.str.hit)
+                    bonusFormula.push("@abilities.str.hit");
+                if (dd.source.data.data?.mods?.attack?.melee)
+                    bonusFormula.push("@mods.attack.melee");
+                if (dd.source.data.data?.mods?.attack?.value)
+                    bonusFormula.push("@mods.attack.value");
+                if (effSourceMods.melee)
+                    selfEffects += effSourceMods.melee;
+                if (effTargetMods.melee)
+                    targetEffects += effTargetMods.melee;
                 break
             case "thrown":
-                bonusFormula.push("@abilities.str.hit");
-                bonusFormula.push("@abilities.dex.missile");
-                bonusFormula.push("@mods.attack.thrown");
-                bonusFormula.push("@mods.attack.value");
+                if (dd.source.data.data.abilities.str.hit)
+                    bonusFormula.push("@abilities.str.hit");
+                if (dd.source.data.data.abilities.dex.missile)
+                    bonusFormula.push("@abilities.dex.missile");
+                if (dd.source.data.data?.mods?.attack?.thrown)
+                    bonusFormula.push("@mods.attack.thrown");
+                if (dd.source.data.data?.mods?.attack?.value)
+                    bonusFormula.push("@mods.attack.value");
+                if (effSourceMods.thrown)
+                    selfEffects += effSourceMods.thrown;
+                if (effTargetMods.thrown)
+                    targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
-                bonusFormula.push("@abilities.dex.missile");
-                bonusFormula.push("@mods.attack.ranged");
-                bonusFormula.push("@mods.attack.value");
+                if (dd.source.data.data.abilities.dex.missile)
+                    bonusFormula.push("@abilities.dex.missile");
+                if (dd.source.data.data?.mods?.attack?.ranged)
+                    bonusFormula.push("@mods.attack.ranged");
+                if (dd.source.data.data?.mods?.attack?.value)
+                    bonusFormula.push("@mods.attack.value");
+                if (effSourceMods.ranged)
+                    selfEffects += effSourceMods.ranged;
+                if (effTargetMods.ranged)
+                    targetEffects += effTargetMods.ranged;
                 break
             default:
                 break
@@ -532,9 +563,9 @@ async function osricAttackRoll(dd, targetToken) {
     }
 
     // get targeted modifiers if exist
-    let targetedFormulas = [];
-    if (targetToken) targetedFormulas = await combatManager.getTargedEffectModifiers(dd.source, targetToken.actor, dd.item);
-    const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
+    // let targetedFormulas = [];
+    // if (targetToken) targetedFormulas = await combatManager.getTargedEffectModifiers(dd.source, targetToken.actor, dd.item);
+    // const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
     // debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
@@ -544,25 +575,33 @@ async function osricAttackRoll(dd, targetToken) {
         dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
     if (isNaN(dd.situational.mod)) return null;
 
+
     const _roll = async () => {
-        if (profHit) bonusFormula.push("@profs");
+        let weaponMod = 0;
+
+        if (profHit) bonusFormula.push("@proficiency");
+        if (weaponFormulas.length) {
+            bonusFormula.push("@weaponMod");
+            // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
+            // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
+            // that this method doesn't show the rolls for these
+            weaponMod = await utilitiesManager.evaluateFormulaValue(weaponFormulas.join("+"), dd.source.getRollData());
+        }
         if (dd.situational.mod != 0) bonusFormula.push("@situational");
-        if (targeted) bonusFormula.push("@targeted");
-        // const lastFormula = formula +
-        //     (profHit ? `+ ${profHit}` : '') +
-        //     (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
-        //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
-        //     (targeted ? `+ ${targeted}` : '');
+        if (selfEffects) bonusFormula.push("@selfEffects");
+        if (targetEffects) bonusFormula.push("@targetEffects");
+        // if (targeted) bonusFormula.push("@targeted");
         const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
         let roll;
 
         // build rollData for @formulas with temp data we need to reference
         const rollData = mergeObject(dd.source.getRollData(), {
-            profs: profHit,
+            weaponMod: weaponMod,
+            proficiency: profHit,
             situational: dd?.situational?.mod,
-            targeted: targeted,
-            effSourceMods: effSourceMods,
-            effTargetMods: effTargetMods,
+            // targeted: targeted,
+            selfEffects: selfEffects,
+            targetEffects: targetEffects,
         });
 
         debug.log("dice.js osricAttackRoll rollData", { rollData })

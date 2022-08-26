@@ -1,5 +1,12 @@
 import * as debug from "../debug.js"
 /**
+ * 
+ * This was for testing when I was trying to add additional field to changes.* (inCombatOnly) but with how
+ * things are currently in Foundry I cannot do that.
+ * 
+ */
+
+/**
  * A form designed for creating and editing an Active Effect on an Actor or Item entity.
  * @implements {FormApplication}
  *
@@ -56,15 +63,18 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
         const element = event.currentTarget;
         const li = element.closest("li");
         debug.log("active-effect-config.js _toggleCombatOnly", this, { event }, li.dataset, li.dataset.id, li.dataset.index)
-        // const changeBundle = foundry.utils.deepClone(this.object.data.changes);
-        debug.log("active-effect-config.js _toggleCombatOnly 1", this.object.data.changes[li.dataset.index].value)
-        this.object.data.changes[li.dataset.index].inCombatOnly = !this.object.data.changes[li.dataset.index].inCombatOnly;
-        this.object.data.changes[li.dataset.index].value = "THIS-WORKS-CHANGES";
+        const changeBundle = foundry.utils.deepClone(this.object.data.changes);
+        changeBundle[li.dataset.index].value = "THIS-WORKS-CHANGES";
+        // debug.log("active-effect-config.js _toggleCombatOnly 1", this.object.data.changes[li.dataset.index].value)
+        // this.object.data.changes[li.dataset.index].inCombatOnly = !this.object.data.changes[li.dataset.index].inCombatOnly;
+        // this.object.data.changes[li.dataset.index].value = "THIS-WORKS-CHANGES";
         // const currentFlag = this.object.getFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly");
         // await this.object.setFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly", !currentFlag);
-        await this.object.update({ [`data.changes.${li.dataset.index}.value`]: "THIS-CHANGED" });
-        await this.object.update({ [`data.changes.${li.dataset.index}.inCombatOnly`]: !this.object.data.changes[li.dataset.index].inCombatOnly });
+        // await this.object.update({ [`data.changes.${li.dataset.index}.value`]: "THIS-CHANGED" });
+        // await this.object.update({ [`data.changes.${li.dataset.index}.inCombatOnly`]: !this.object.data.changes[li.dataset.index].inCombatOnly });
         debug.log("active-effect-config.js _toggleCombatOnly===========>", this.object.data)
+        debug.log("active-effect-config.js _toggleCombatOnly", { changeBundle })
+        await this.object.update({ 'changes': changeBundle });
         return true;
     }
 }

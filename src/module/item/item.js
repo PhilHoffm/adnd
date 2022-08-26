@@ -352,7 +352,32 @@ export class OSRICItem extends Item {
     return statblock;
   }
 
-
+  /**
+   * 
+   * Returns enables/!suppressed but NOT transfered effects
+   * 
+   * We ONLY want effects that are marked "!transfer to actor" meaning
+   * they only work when the weapon is used during an attack/damage roll
+   * 
+   * @param {*} sourceItem Item this is from? (or not)
+   * @returns {Array}
+   */
+  getItemUseOnlyEffects() {
+    const activeEffects = [];
+    console.log("item.js getItemUseOnlyEffects", this)
+    for (const effect of this.effects) {
+      console.log("item.js getItemUseOnlyEffects", { effect })
+      if (!effect.data.disabled && !effect.isSuppressed && !effect.data.transfer
+        // && ((effect.data.origin === this.uuid) || effect.data.origin === this.uuid)
+        // TODO: consider this?
+        // itemSource effect or effect directly on actor
+        // && ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
+      ) {
+        activeEffects.push(effect);
+      }
+    }
+    return activeEffects;
+  }
 
 }//
 
