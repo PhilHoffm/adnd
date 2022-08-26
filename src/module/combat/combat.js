@@ -591,8 +591,8 @@ export async function getDamageFormulas(targetToken, dd) {
     const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken?.actor, 'damage', dd.item) : undefined;
     const effTargetMods = dd.item ? await targetToken?.actor.getCombatMods(dd.source, 'damage', dd.item) : undefined;
     // debug.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
-    let selfEffects = effSourceMods.value;
-    let targetEffects = effTargetMods.value;
+    let selfEffects = effSourceMods?.value ?? 0;
+    let targetEffects = effTargetMods?.value ?? 0;
     let weaponFormulas = [];
     let ammoFormulas = [];
 
@@ -647,9 +647,9 @@ export async function getDamageFormulas(targetToken, dd) {
                     bonusFormula.push("@mods.damage.melee");
                 if (dd.source.data.data?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
-                if (effSourceMods.melee)
+                if (effSourceMods?.melee)
                     selfEffects += effSourceMods.melee;
-                if (effTargetMods.melee)
+                if (effTargetMods?.melee)
                     targetEffects += effTargetMods.melee;
 
                 break
@@ -660,9 +660,9 @@ export async function getDamageFormulas(targetToken, dd) {
                     bonusFormula.push("@mods.damage.thrown");
                 if (dd.source.data.data?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
-                if (effSourceMods.thrown)
+                if (effSourceMods?.thrown)
                     selfEffects += effSourceMods.thrown;
-                if (effTargetMods.thrown)
+                if (effTargetMods?.thrown)
                     targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
@@ -670,9 +670,9 @@ export async function getDamageFormulas(targetToken, dd) {
                     bonusFormula.push("@mods.damage.ranged");
                 if (dd.source.data.data?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
-                if (effSourceMods.ranged)
+                if (effSourceMods?.ranged)
                     selfEffects += effSourceMods.ranged;
-                if (effTargetMods.ranged)
+                if (effTargetMods?.ranged)
                     targetEffects += effTargetMods.ranged;
                 break
             default:

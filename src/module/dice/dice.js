@@ -439,8 +439,8 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
 
     // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken.actor, 'attack', dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken.actor.getCombatMods(dd.source, 'attack', dd.item) : undefined;
+    const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken?.actor, 'attack', dd.item) : undefined;
+    const effTargetMods = dd.item ? await targetToken?.actor.getCombatMods(dd.source, 'attack', dd.item) : undefined;
     // debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
     // debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
     let selfEffects = 0;
@@ -448,8 +448,8 @@ async function osricAttackRoll(dd, targetToken) {
     let weaponFormulas = [];
 
     if (dd.item) {
-        selfEffects = effSourceMods.value;
-        targetEffects = effTargetMods.value;
+        selfEffects = effSourceMods?.value ?? 0;
+        targetEffects = effTargetMods?.value ?? 0;
 
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
@@ -494,9 +494,9 @@ async function osricAttackRoll(dd, targetToken) {
                     bonusFormula.push("@mods.attack.melee");
                 if (dd.source.data.data?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
-                if (effSourceMods.melee)
+                if (effSourceMods?.melee)
                     selfEffects += effSourceMods.melee;
-                if (effTargetMods.melee)
+                if (effTargetMods?.melee)
                     targetEffects += effTargetMods.melee;
                 break
             case "thrown":
@@ -508,9 +508,9 @@ async function osricAttackRoll(dd, targetToken) {
                     bonusFormula.push("@mods.attack.thrown");
                 if (dd.source.data.data?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
-                if (effSourceMods.thrown)
+                if (effSourceMods?.thrown)
                     selfEffects += effSourceMods.thrown;
-                if (effTargetMods.thrown)
+                if (effTargetMods?.thrown)
                     targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
@@ -520,9 +520,9 @@ async function osricAttackRoll(dd, targetToken) {
                     bonusFormula.push("@mods.attack.ranged");
                 if (dd.source.data.data?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
-                if (effSourceMods.ranged)
+                if (effSourceMods?.ranged)
                     selfEffects += effSourceMods.ranged;
-                if (effTargetMods.ranged)
+                if (effTargetMods?.ranged)
                     targetEffects += effTargetMods.ranged;
                 break
             default:
