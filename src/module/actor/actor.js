@@ -1942,7 +1942,7 @@ export class OSRICActor extends Actor {
         case 'attack.ranged':
           modifiers[direction].attack.ranged.push(change.value);
           break;
-        case 'attack.value':
+        case 'attack':
           modifiers[direction].attack.value.push(change.value);
           break;
         case 'damage.melee':
@@ -1951,7 +1951,7 @@ export class OSRICActor extends Actor {
         case 'damage.ranged':
           modifiers[direction].damage.ranged.push(change.value);
           break;
-        case 'damage.value':
+        case 'damage':
           modifiers[direction].damage.value.push(change.value);
           break;
         default:
@@ -1961,13 +1961,14 @@ export class OSRICActor extends Actor {
       }
     }
     function _processEffectTests(change) {
-      //outbound.alignment.le:data.mods.attack.value
+      //outbound.alignment.le:attack
       const keys = change.key.toLowerCase().split(':');
       const resultAction = keys[1];
       // outbound.alignment.le
       const triggers = keys[0].split(".");
       //outbound, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
+      debug.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
       switch (triggerType) {
 
         case 'alignment':
@@ -2009,7 +2010,7 @@ export class OSRICActor extends Actor {
       for (const change of effect.data.changes) {
         if (change?.key &&
           (change.key.toLowerCase().startsWith("outbound.") || change.key.toLowerCase().startsWith("inbound."))) {
-          //outbound.alignment.le:data.mods.attack.value
+          //outbound.alignment.le:data.mods.attack
           _processEffectTests(change);
         }
       }
@@ -2028,6 +2029,7 @@ export class OSRICActor extends Actor {
     const EffectMods = this.getModifiers(actor, itemSource);
     debug.log("actor.js getAttackMods", { EffectMods })
     const atkMods = {
+      value: 0,
       melee: 0,
       thrown: 0,
       ranged: 0,
@@ -2046,16 +2048,9 @@ export class OSRICActor extends Actor {
     };
 
     for (const direction of ['outbound', 'inbound']) {
-      // attack.value goes to everything
-      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'melee');
-      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'thrown');
-      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'ranged');
-
-      // melee
+      await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'value');
       await _updateEffModsHelper(this, EffectMods[direction].attack.melee, 'melee');
-      //thrown
       await _updateEffModsHelper(this, EffectMods[direction].attack.thrown, 'thrown');
-      //ranged
       await _updateEffModsHelper(this, EffectMods[direction].attack.ranged, 'ranged');
     };
 
