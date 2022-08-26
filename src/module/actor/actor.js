@@ -1861,7 +1861,10 @@ export class OSRICActor extends Actor {
 
   /**
    * 
-   * @returns 
+   * Returns enabled/active effects
+   * 
+   * @param {*} sourceItem Item this is from? (or not)
+   * @returns {Array}
    */
   getActiveEffects(sourceItem = undefined) {
     const activeEffects = [];
@@ -1890,7 +1893,7 @@ export class OSRICActor extends Actor {
   getModifiers(actor, sourceItem = undefined) {
 
     const modifiers = {
-      inbound: {
+      attacker: {
         attack: {
           melee: [],
           ranged: [],
@@ -1904,7 +1907,7 @@ export class OSRICActor extends Actor {
           value: [],
         },
       },
-      outbound: {
+      target: {
         attack: {
           melee: [],
           ranged: [],
@@ -1936,14 +1939,21 @@ export class OSRICActor extends Actor {
 
     function _applyModifierFormula(direction, resultAction, change) {
       switch (resultAction) {
+        case 'attack':
+          modifiers[direction].attack.value.push(change.value);
+          break;
         case 'attack.melee':
           modifiers[direction].attack.melee.push(change.value);
           break;
         case 'attack.ranged':
           modifiers[direction].attack.ranged.push(change.value);
           break;
-        case 'attack':
-          modifiers[direction].attack.value.push(change.value);
+        case 'attack.thrown':
+          modifiers[direction].attack.thrown.push(change.value);
+          break;
+
+        case 'damage':
+          modifiers[direction].damage.value.push(change.value);
           break;
         case 'damage.melee':
           modifiers[direction].damage.melee.push(change.value);
@@ -1951,9 +1961,11 @@ export class OSRICActor extends Actor {
         case 'damage.ranged':
           modifiers[direction].damage.ranged.push(change.value);
           break;
-        case 'damage':
-          modifiers[direction].damage.value.push(change.value);
+        case 'damage.thrown':
+          modifiers[direction].damage.thrown.push(change.value);
           break;
+
+
         default:
           ui.notifications.warn(`actor.js getModifiers() unknown resultActor ${resultAction}`);
           debug.log("actor.js getModifiers", { resultAction })
@@ -1961,14 +1973,20 @@ export class OSRICActor extends Actor {
       }
     }
     function _processEffectTests(change) {
-      //outbound.alignment.le:attack
+      //trigger.string:action to apply
+      //direction.type.value:resultAction
+      //target.alignment.le:attack
       const keys = change.key.toLowerCase().split(':');
       const resultAction = keys[1];
-      // outbound.alignment.le
+      // target.alignment.le
       const triggers = keys[0].split(".");
-      //outbound, alignment, le
+      //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
       debug.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
+
+      //TODO: maybe check for comma in resultAction and if so split and run this per entry 
+      // so you can configure something like "target.alignment.ne,ce,le:attack" ?
+
       switch (triggerType) {
 
         case 'alignment':
@@ -1999,6 +2017,8 @@ export class OSRICActor extends Actor {
           break;
 
         default:
+          ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)
+          debug.log("actor.js _processEffectTests() unknown triggerType", { triggerType })
           break;
       }
     }
@@ -2009,8 +2029,8 @@ export class OSRICActor extends Actor {
       // if ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
       for (const change of effect.data.changes) {
         if (change?.key &&
-          (change.key.toLowerCase().startsWith("outbound.") || change.key.toLowerCase().startsWith("inbound."))) {
-          //outbound.alignment.le:data.mods.attack
+          //if sourceItem check for change.combatOnly?
+          (change.key.toLowerCase().startsWith("target.") || change.key.toLowerCase().startsWith("attacker."))) {
           _processEffectTests(change);
         }
       }
@@ -2047,7 +2067,7 @@ export class OSRICActor extends Actor {
       }
     };
 
-    for (const direction of ['outbound', 'inbound']) {
+    for (const direction of ['target', 'attacker']) {
       await _updateEffModsHelper(this, EffectMods[direction].attack.value, 'value');
       await _updateEffModsHelper(this, EffectMods[direction].attack.melee, 'melee');
       await _updateEffModsHelper(this, EffectMods[direction].attack.thrown, 'thrown');

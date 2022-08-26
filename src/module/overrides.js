@@ -1,4 +1,5 @@
 import { OSRICActor } from "./actor/actor.js";
+import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
 /**
@@ -17,7 +18,13 @@ import * as utilitiesManager from "./utilities.js";
  * 
  */
 export class OSRICActiveEffect extends ActiveEffect {
-
+    // constructor(...args) {
+    //     super(...args);
+    //     // for use later 
+    //     sheetClasses = {
+    //         base: OSRICActiveEffectConfig,
+    //     }
+    // }
     get originItem() {
         if (!this.parent instanceof OSRICActor) {
             return null;

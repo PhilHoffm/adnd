@@ -1,4 +1,4 @@
-
+import * as debug from "../debug.js"
 /**
  * A form designed for creating and editing an Active Effect on an Actor or Item entity.
  * @implements {FormApplication}
@@ -24,10 +24,35 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
     }
 
     getData() {
-        const sheetData = super.getData();
+        const sheetData = mergeObject(super.getData(), {
+            config: CONFIG.OSRIC
+        });
 
-        sheetData.config = CONFIG.OSRIC;
+        debug.log("active-effect-config.js getData", { sheetData })
 
         return sheetData;
+    }
+
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+        html.find(".effect-change-toggleCombatOnly").click(this._toggleCombatOnly.bind(this));
+    }
+
+    async _toggleCombatOnly(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const li = element.closest("li");
+
+        const context = event.currentTarget;
+        debug.log("active-effect-config.js _toggleCombatOnly", this, { event }, li.dataset, li.dataset.id, li.dataset.index)
+        const changeBundle = foundry.utils.deepClone(this.document.data.changes);
+        debug.log("active-effect-config.js _toggleCombatOnly", { changeBundle })
+        changeBundle[li.dataset.index].inCombatOnly = !changeBundle[li.dataset.index].inCombatOnly;
+        // const currentFlag = this.document.getFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly");
+        // await this.document.setFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly", !currentFlag);
+        await this.document.update({ 'data.changes': changeBundle });
+        debug.log("active-effect-config.js _toggleCombatOnly===========>", this)
     }
 }

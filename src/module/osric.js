@@ -10,7 +10,7 @@ import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
 import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory } from "./overrides.js";
-
+import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
 import { OSRICLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -58,6 +58,7 @@ Hooks.once('init', async function () {
       OSRICNPCSheet,
       OSRICLootableSheet,
       OSRICPermissionControl,
+      OSRICActiveEffectConfig,
       OSRICJournalSheet,
       OSRICJournalDirectory,
       OSRICRollTableDirectory,
@@ -123,6 +124,7 @@ Hooks.once('init', async function () {
 
   console.log("CONFIG===============", CONFIG)
   // CONFIG.Token.objectClass = OSRICToken;
+  CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
   CONFIG.ui.journal = OSRICJournalDirectory;
