@@ -24,7 +24,7 @@ export class OSRICActor extends Actor {
   /** @override */
   get name() {
     if (!game.osric.config.settings.identificationActor)
-      return super.name();
+      return super.name;
 
     if (['npc', 'lootable'].includes(this.type)) {
       if (!game.user.isGM && !this.isIdentified) {
@@ -1898,7 +1898,7 @@ export class OSRICActor extends Actor {
   * @param {*} sourceItem 
   * @returns 
   */
-  getModifiers(actor, sourceItem = undefined) {
+  getModifiers(actor, processDirection = undefined, sourceItem = undefined) {
 
     const modifiers = {
       attacker: {
@@ -1980,7 +1980,7 @@ export class OSRICActor extends Actor {
           break;
       }
     }
-    function _processEffectTests(change) {
+    function _processEffectTests(change, weapon) {
       //trigger.string:action to apply
       //direction.type.value:resultAction
       //target.alignment.le:attack
@@ -2024,6 +2024,10 @@ export class OSRICActor extends Actor {
           debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
+        case 'weapontype':
+          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          break;
+
         default:
           ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)
           debug.log("actor.js _processEffectTests() unknown triggerType", { triggerType })
@@ -2031,15 +2035,12 @@ export class OSRICActor extends Actor {
       }
     }
 
-    for (const effect of this.getActiveEffects(sourceItem)) {
-      // TODO: consider this?
-      // itemSource effect or effect directly on actor
-      // if ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
+    // we only want inCombatOnly item effects when we're processing for "target" not "attacker"
+    for (const effect of this.getActiveEffects((processDirection === 'target' ? sourceItem : undefined))) {
       for (const change of effect.data.changes) {
         if (change?.key &&
-          //if sourceItem check for change.combatOnly?
           (change.key.toLowerCase().startsWith("target.") || change.key.toLowerCase().startsWith("attacker."))) {
-          _processEffectTests(change);
+          _processEffectTests(change, sourceItem);
         }
       }
     }
@@ -2047,13 +2048,34 @@ export class OSRICActor extends Actor {
   }
 
   /**
+   * Helper to set direction field for getCombatMods()
    * 
    * @param {*} actor Actor targeted for this attack
    * @param {*} type 'attack|damage' combat mods
    * @param {*} itemSource 
    * @returns 
    */
-  async getCombatMods(actor, type = 'attack', itemSource) {
+  async getTargetCombatMods(actor, type = 'attack', itemSource) {
+    return this.getCombatMods(actor, type, 'target', itemSource)
+  }
+  /**
+   * 
+   * @param {*} actor Actor targeted for this attack
+   * @param {*} type 'attack|damage' combat mods
+   * @param {*} itemSource 
+   * @returns 
+   */
+  async getAttackerCombatMods(actor, type = 'attack', itemSource) {
+    return this.getCombatMods(actor, type, 'attacker', itemSource)
+  }
+  /**
+   * 
+   * @param {*} actor Actor targeted for this attack
+   * @param {*} type 'attack|damage' combat mods
+   * @param {*} itemSource 
+   * @returns 
+   */
+  async getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
     const atkMods = {
       value: 0,
       melee: 0,
@@ -2063,8 +2085,7 @@ export class OSRICActor extends Actor {
 
     if (!actor) return atkMods;
 
-    //TODO: prototype mods records?
-    const EffectMods = this.getModifiers(actor, itemSource);
+    const EffectMods = this.getModifiers(actor, direction, itemSource);
     // debug.log("actor.js getAttackMods", { EffectMods })
 
     async function _updateEffModsHelper(thisActor, modsArray, iType) {
@@ -2079,12 +2100,12 @@ export class OSRICActor extends Actor {
       }
     };
 
-    for (const direction of ['target', 'attacker']) {
-      await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
-      await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
-      await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
-      await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
-    };
+    // for (const direction of ['target', 'attacker']) {
+    await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
+    await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
+    await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
+    await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+    // };
 
     return atkMods;
   }

@@ -8,7 +8,7 @@ import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
-import { OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
+import { OSRICToken, OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
 import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory } from "./overrides.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // Applications
@@ -107,6 +107,7 @@ Hooks.once('init', async function () {
   CONFIG.Combat.documentClass = OSRICCombat;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.documentClass = OSRICTokenDocument;
+  CONFIG.Token.objectClass = OSRICToken;
   // CONFIG.Token.documentClass = OSRICFormApplication;
 
   /**

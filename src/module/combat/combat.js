@@ -72,7 +72,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
 
     const saveCache = targetToken ? await targetToken.document.getFlag("osric", "saveCache") : undefined;
     const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-    let checkedTargeted = false;
+    // let checkedTargeted = false;
     // loop through each damage formula rolled
     for (let entry of dmgDone) {
         let rollTotal = entry.dmg;
@@ -87,12 +87,12 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
 
             // Targeted damage is applied to the first damage done using it's damage type/etc
             //TODO figure out a way to add flavor that includes targeted damage applications
-            if (!checkedTargeted) {
-                checkedTargeted = true;
-                const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetActor, sourceItem);
-                const targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
-                if (targeted) rollTotal += targeted;
-            }
+            // if (!checkedTargeted) {
+            //     checkedTargeted = true;
+            //     const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetActor, sourceItem);
+            //     const targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
+            //     if (targeted) rollTotal += targeted;
+            // }
 
             // did they previously save and now damage is being sent
             // half damage if so.
@@ -403,63 +403,63 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
                 appliedFor: `target alignement ${field}`,
             }]
 */
-export async function getTargedEffectModifiers(sourceActor, targetActor, sourceItem = undefined) {
-    let targeted = [];
-    const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    for (const effect of sourceActor.data.effects) {
-        // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
-        if (!effect.data.disabled && !effect.isSuppressed &&
-            ((sourceItem && effect.data.origin === sourceItem.uuid) ||
-                effect.data.origin === sourceActor.uuid)) {
-            for (const change of effect.data.changes) {
-                // find alignments
-                if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
-                    const targetSplit = change.key.split('.');
-                    if (targetSplit.length == 4) {
-                        const sourceAlignment = targetActor.data.data.details.alignment;
-                        const targetAlignment = targetSplit[3];
-                        // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
-                        if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
-                            const field = targetSplit[2];
-                            const formula = change.value.trim();
-                            const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
-                            targeted.push({
-                                formula: formula,
-                                modifier: addMod,
-                                applyToField: field,
-                                appliedFor: `target alignement ${field}`,
-                            })
-                        }
-                    }
-                } // end alignment
+// export async function getTargedEffectModifiers(sourceActor, targetActor, sourceItem = undefined) {
+//     let targeted = [];
+//     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+//     for (const effect of sourceActor.data.effects) {
+//         // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
+//         if (!effect.data.disabled && !effect.isSuppressed &&
+//             ((sourceItem && effect.data.origin === sourceItem.uuid) ||
+//                 effect.data.origin === sourceActor.uuid)) {
+//             for (const change of effect.data.changes) {
+//                 // find alignments
+//                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
+//                     const targetSplit = change.key.split('.');
+//                     if (targetSplit.length == 4) {
+//                         const sourceAlignment = targetActor.data.data.details.alignment;
+//                         const targetAlignment = targetSplit[3];
+//                         // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
+//                         if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
+//                             const field = targetSplit[2];
+//                             const formula = change.value.trim();
+//                             const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
+//                             targeted.push({
+//                                 formula: formula,
+//                                 modifier: addMod,
+//                                 applyToField: field,
+//                                 appliedFor: `target alignement ${field}`,
+//                             })
+//                         }
+//                     }
+//                 } // end alignment
 
-                // find creature types
-                if (change.mode == modes.CUSTOM && (change.key.startsWith('target.type.'))) {
-                    const targetSplit = change.key.split('.');
-                    if (typeSplit.length == 4) {
-                        const targetType = targetActor.data.data.details.type;
-                        const findTypes = targetSplit[3].trim().toLowerCase();
-                        if (findTypes.includes(targetType)) {
-                            if (targetType === findType.trim().toLowerCase()) {
-                                const field = targetSplit[2];
-                                const formula = change.value.trim();
-                                const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
-                                targeted.push({
-                                    formula: formula,
-                                    modifier: addMod,
-                                    applyToField: field,
-                                    appliedFor: `target type ${field}`,
-                                });
-                            }
-                        }
-                    }
-                }// end target type
+//                 // find creature types
+//                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.type.'))) {
+//                     const targetSplit = change.key.split('.');
+//                     if (typeSplit.length == 4) {
+//                         const targetType = targetActor.data.data.details.type;
+//                         const findTypes = targetSplit[3].trim().toLowerCase();
+//                         if (findTypes.includes(targetType)) {
+//                             if (targetType === findType.trim().toLowerCase()) {
+//                                 const field = targetSplit[2];
+//                                 const formula = change.value.trim();
+//                                 const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
+//                                 targeted.push({
+//                                     formula: formula,
+//                                     modifier: addMod,
+//                                     applyToField: field,
+//                                     appliedFor: `target type ${field}`,
+//                                 });
+//                             }
+//                         }
+//                     }
+//                 }// end target type
 
-            }
-        }
-    }
-    return targeted;
-}
+//             }
+//         }
+//     }
+//     return targeted;
+// }
 
 /**
  * 
@@ -588,8 +588,8 @@ export async function getDamageFormulas(targetToken, dd) {
 
     // debug.log("dice.js getDamageFormulas", { targetToken, dd })
     // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken?.actor, 'damage', dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken?.actor.getCombatMods(dd.source, 'damage', dd.item) : undefined;
+    const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item) : undefined;
+    const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item) : undefined;
     // debug.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
     let selfEffects = effSourceMods?.value ?? 0;
     let targetEffects = effTargetMods?.value ?? 0;

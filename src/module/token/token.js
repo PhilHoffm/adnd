@@ -1,6 +1,21 @@
 import * as debug from "../debug.js"
 import * as utilitiesManager from "../utilities.js";
 
+
+/**
+ * Token is a PlaceableObject and we need to manipulate certain views of things for it.
+ */
+export class OSRICToken extends Token {
+
+    /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
+    _drawNameplate() {
+        const style = this._getTextStyle();
+        const name = new PreciseText(this.document.name, style);
+        name.anchor.set(0.5, 0);
+        name.position.set(this.w / 2, this.h + 2);
+        return name;
+    }
+}
 /**
  * 
  * Extending tokenDocument so that we can filter the TokenConfig
@@ -13,9 +28,11 @@ export class OSRICTokenDocument extends TokenDocument {
 
     /** @override */
     get name() {
+
         if (['npc', 'lootable'].includes(this.actor.type)) {
-            if (!game.user.isGM && !this.actor.isIdentified) {
-                return this.actor.alias ? this.actor.alias : game.i18n.localize("OSRIC.unknownActor");
+            if (!game.user.isGM) {
+                // actor already does all the revelvant checks/points to alias
+                return this.actor.name
             }
         }
 

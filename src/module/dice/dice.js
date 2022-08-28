@@ -439,8 +439,8 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
 
     // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getCombatMods(targetToken?.actor, 'attack', dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken?.actor.getCombatMods(dd.source, 'attack', dd.item) : undefined;
+    const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item) : undefined;
+    const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined;
     // debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
     // debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
     let selfEffects = 0;
