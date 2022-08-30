@@ -419,8 +419,11 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js _prepareAbilityAndSaveLabels", "data", data)
     // ability labels
     for (let [key, abil] of Object.entries(data.data.abilities)) {
-      abil.label = game.i18n.localize(data.config.abilitiesShort[key])
-      abil.labelExtended = game.i18n.localize(data.config.abilities[key])
+      // added sanity check on off chance someone adds additional ability like oh, ".dexvalue" by mistake/on purpose ;)
+      if (data.config?.abilitiesShort?.[key]) {
+        abil.label = game.i18n.localize(data.config.abilitiesShort[key])
+        abil.labelExtended = game.i18n.localize(data.config.abilities[key])
+      }
     }
 
     // save labels

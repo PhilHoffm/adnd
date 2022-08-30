@@ -220,10 +220,10 @@ export const registerSystemSettings = function () {
     config: true,
     range: {
       min: 0,
-      max: 100,
-      step: 5,
+      max: 1,
+      step: 0.1,
     },
-    default: 20,
+    default: 0.5,
     type: Number,
   });
 
@@ -264,10 +264,10 @@ export const registerSystemSettings = function () {
     config: true,
     range: {
       min: 0,
-      max: 100,
-      step: 1,
+      max: 1,
+      step: 0.1,
     },
-    default: 20,
+    default: 0.5,
     type: Number,
   });
 
