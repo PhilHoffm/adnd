@@ -74,28 +74,28 @@ export default function () {
      */
     Hooks.on("updateItemLocationState", (actor, item) => {
         debug.log("hooks.js updateItemLocationState", { actor, item });
-        actor.updateTokenLightVision();
+        actor.updateTokenLight();
     });
 
     Hooks.on("updateActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js updateActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLightVision();
+            effect.parent.updateTokenLight();
         }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLightVision();
+            effect.parent.updateTokenLight();
         }
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         debug.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLightVision();
+            effect.parent.updateTokenLight();
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {

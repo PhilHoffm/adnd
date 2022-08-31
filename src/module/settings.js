@@ -178,17 +178,17 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const automateVisonLighting = game.settings.get("osric", "automateVisonLighting");
-  game.settings.register("osric", "automateVisonLighting", {
-    name: "SETTINGS.automateVisonLighting",
-    hint: "SETTINGS.automateVisonLightingTT",
+  //const automateLighting = game.settings.get("osric", "automateLighting");
+  game.settings.register("osric", "automateLighting", {
+    name: "SETTINGS.automateLighting",
+    hint: "SETTINGS.automateLightingTT",
     scope: "world",
     config: true,
     default: true,
     restricted: true,
     type: Boolean,
-    onChange: automateVisonLighting => {
-      CONFIG.OSRIC.settings.automateVisonLighting = automateVisonLighting
+    onChange: automateLighting => {
+      CONFIG.OSRIC.settings.automateLighting = automateLighting
     }
   });
 

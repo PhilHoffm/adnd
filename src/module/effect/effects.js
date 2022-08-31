@@ -393,7 +393,7 @@ export async function manageEffectExpirations(worldTime) {
                         'disabled': true
                     });
                 }
-                // if (!expiredEffects.length) actor.updateTokenLightVision();
+                // if (!expiredEffects.length) actor.updateTokenLight();
             }
             if (expiredEffects.length) {
                 actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });

@@ -1483,57 +1483,60 @@ export class OSRICActor extends Actor {
 
   /**
     * 
-    * Prepare token with vision/light effects, or default for npc/pc
+    * Prepare token with light effects, or default for npc/pc
+    * 
+    * I've commented out the sight manipulation
     * 
     */
-  updateTokenLightVision() {
-    if (!game.osric.config.settings.automateVisonLighting) {
-      debug.log("actor.js updateTokenLightVision automateVisonLighting disabled");
+  updateTokenLight() {
+    if (!game.osric.config.settings.automateLighting) {
+      debug.log("actor.js updateTokenLight automateLighting disabled");
       return;
     }
 
-    debug.log("actor.js updateTokenLightVision", this);
+    debug.log("actor.js updateTokenLight", this);
     let lightFound = false;
     let sightFound = false;
     const token = this.getToken();
     if (token) {
-      // debug.log("actor.js updateTokenLightVision", token);
+      // debug.log("actor.js updateTokenLight", token);
       for (const effect of this.effects) {
-        // debug.log("actor.js updateTokenLightVision1 ", { effect }, effect.isSuppressed)
+        // debug.log("actor.js updateTokenLight ", { effect }, effect.isSuppressed)
         if (!effect.data.disabled && !effect.isSuppressed) {
-          // debug.log("actor.js updateTokenLightVision2 ", { effect })
+          // debug.log("actor.js updateTokenLight ", { effect })
           for (const change of effect.data.changes) {
-            if (change.key === "VISION" && change.value.length) {
-              try {
-                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-                if (remain.length) {
-                  const dimSight = parseInt(remain[0])
-                  const brightSight = parseInt(remain[2]) || dim;
-                  const sightAngle = parseInt(remain[3]) || 360;
-                  token.update({
-                    'dimSight': dimSight,
-                    'brightSight': brightSight,
-                    'sightAngle': sightAngle,
-                    'vision': true,
-                  });
-                  sightFound = true;
-                }
+            // if (change.key === "VISION" && change.value.length) {
+            //   try {
+            //     const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
+            //     if (remain.length) {
+            //       const dimSight = parseInt(remain[0])
+            //       const brightSight = parseInt(remain[2]) || dim;
+            //       const sightAngle = parseInt(remain[3]) || 360;
+            //       token.update({
+            //         'dimSight': dimSight,
+            //         'brightSight': brightSight,
+            //         'sightAngle': sightAngle,
+            //         'vision': true,
+            //       });
+            //       sightFound = true;
+            //     }
 
-              } catch (err) {
-                ui.notifications.error(`VISION data field "${change.value}" is formated incorrected. It must be at least "sightRange#"`);
-              }
+            //   } catch (err) {
+            //     ui.notifications.error(`VISION data field "${change.value}" is formated incorrected. It must be at least "sightRange#"`);
+            //   }
 
-            } else if (change.key === "LIGHT" && change.value.length) {
+            // } else 
+            if (change.key === "LIGHT" && change.value.length) {
               try {
                 const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-                // debug.log("actor.js updateTokenLightVision", { match, remain })
+                // debug.log("actor.js updateTokenLight", { match, remain })
                 if (remain.length) {
                   const color = remain[0];
                   const dim = parseInt(remain[2]) || 0;
                   const bright = parseInt(remain[3]) || dim;
                   const angle = parseInt(remain[4]) || 360;
                   const animationType = remain[5] || null;
-                  // debug.log("actor.js updateTokenLightVision", { color, dim, bright, angle, animationType })
+                  // debug.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
                   token.update({
                     'light.dim': dim,
                     'light.bright': bright,
@@ -1550,43 +1553,43 @@ export class OSRICActor extends Actor {
           }
         }
       }
-      if (!sightFound) {
-        // debug.log("actor.js updateTokenLightVision no sightFound")
-        let visionRange = 0;
-        if (this.type === 'npc') {
-          const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
-          const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-          visionRange = match ? parseInt(remain[0]) : 0;
-        } else {
-          // pcs are assumed to have a race applied and race will have effects
-          // to manage their own vision
-          // visionRange = parseInt(this.data.data.attributes.vision?.value);
-        }
-        if (visionRange) {
-          token.update({
-            'dimSight': visionRange,
-            'brightSight': visionRange,
-            'vision': true,
-          });
-        } else {
-          if (this.type === 'character') {
-            // pcs have vision, just no range w/o light by default
-            token.update({
-              'dimSight': 0,
-              'brightSight': 0,
-              'vision': true,
-            });
-          } else {
-            // npcs with no vision settings can see forever, useful for GM
-            token.update({
-              'vision': false,
-            });
+      // if (!sightFound) {
+      //   // debug.log("actor.js updateTokenLight no sightFound")
+      //   let visionRange = 0;
+      //   if (this.type === 'npc') {
+      //     const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
+      //     const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+      //     visionRange = match ? parseInt(remain[0]) : 0;
+      //   } else {
+      //     // pcs are assumed to have a race applied and race will have effects
+      //     // to manage their own vision
+      //     // visionRange = parseInt(this.data.data.attributes.vision?.value);
+      //   }
+      //   if (visionRange) {
+      //     token.update({
+      //       'dimSight': visionRange,
+      //       'brightSight': visionRange,
+      //       'vision': true,
+      //     });
+      //   } else {
+      //     if (this.type === 'character') {
+      //       // pcs have vision, just no range w/o light by default
+      //       token.update({
+      //         'dimSight': 0,
+      //         'brightSight': 0,
+      //         'vision': true,
+      //       });
+      //     } else {
+      //       // npcs with no vision settings can see forever, useful for GM
+      //       token.update({
+      //         'vision': false,
+      //       });
 
-          }
-        }
-      }
+      //     }
+      //   }
+      // }
       if (!lightFound) {
-        // debug.log("actor.js updateTokenLightVision no lightFound")
+        // debug.log("actor.js updateTokenLight no lightFound")
         token.update({
           'light.dim': 0,
           'light.bright': 0,
@@ -1595,10 +1598,10 @@ export class OSRICActor extends Actor {
         });
       }
     } else {
-      debug.log("actor.js updateTokenLightVision no token?", this)
+      debug.log("actor.js updateTokenLight no token?", this)
     }
 
-    // debug.log("actor.js updateTokenLightVision", { lightFound, sightFound });
+    // debug.log("actor.js updateTokenLight", { lightFound, sightFound });
 
   }
 

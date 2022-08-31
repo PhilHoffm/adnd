@@ -144,7 +144,7 @@ Hooks.once('init', async function () {
   CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
-    automateVisonLighting: game.settings.get("osric", "automateVisonLighting"),
+    automateLighting: game.settings.get("osric", "automateLighting"),
     npcLootable: game.settings.get("osric", "npcLootable"),
     debugMode: game.settings.get("osric", "debugMode"),
     ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
