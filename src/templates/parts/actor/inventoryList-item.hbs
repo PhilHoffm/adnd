@@ -19,12 +19,12 @@
             </div>
             <div class="item-location">
                 <div class="item-location-controls">
-                    <i class="fas fa-{{lookup config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
+                    <i class="fas fa-{{lookup config.locationStates.fasicons item.system.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.system.location.state)}}"></i>
                 </div>
             </div>
         </div>
         
-    <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
+    <div class="short-field">{{#if item.system.quantity}}{{item.system.quantity}}{{/if}}</div>
     <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
     <div class="item-controls">
         <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>

@@ -73,7 +73,7 @@
         </div>
 
         {{#each items as |item idx|}}
-        {{!-- {{log "item-browser.hbs" (getproperty item.data.data 'attributes.magic')}} --}}
+        {{!-- {{log "item-browser.hbs" (getproperty item.system 'attributes.magic')}} --}}
         <li class="item item-entries flexrow" data-id="{{item.id}}" data-pack="{{item.pack}}">
             
             <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
@@ -82,21 +82,21 @@
 
             {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                 <div class="item-filter-value item-filter-{{removedots field}}">
-                    <div>{{getproperty item.data.data field}}</div>
+                    <div>{{getproperty item.system field}}</div>
                 </div>
             {{/each}}
 
             {{#includes item.type 'skill||spell'}}
             {{else}}
                 <div class="item-wt" title="{{localize "OSRIC.weight"}}">
-                    {{item.data.data.weight}}
+                    {{item.system.weight}}
                 </div>
             {{/includes}}
 
             {{#if (eq @root.filters.type 'skill')}}
             {{else}}
             <div class="item-cost" title="{{localize "OSRIC.cost"}}">
-                {{item.data.data.cost.value}} {{item.data.data.cost.currency}} 
+                {{item.system.cost.value}} {{item.system.cost.currency}} 
             </div>
             {{/if}}
             <div class="item-list-controls flexrow">

@@ -259,8 +259,8 @@ export default function () {
      */
     // Hooks.on("hoverToken", async function(tokenData,onControl) {
     //   // debug.log("Hooks:hoverToken",{tokenData, onControl});
-    //   // token.actor.data.data.attributes.hp.value = 15;
-    //   // token.actor.data.data.attributes.hp.max = 15;
+    //   // token.actor.system.attributes.hp.value = 15;
+    //   // token.actor.system.attributes.hp.max = 15;
 
     //   debug.log("hoverToken:token",{tokenData});
     // })
@@ -498,7 +498,7 @@ export default function () {
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
-                update: { 'data.opened': null },
+                update: { 'system.opened': null },
             });
         }
     }

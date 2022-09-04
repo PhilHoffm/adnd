@@ -53,7 +53,7 @@ export class ActionSheet extends FormApplication {
         data.config = CONFIG.OSRIC;
         data.const = CONST;
         const actionId = this.options.actionId;
-        const action = foundry.utils.deepClone(item.data.data.actions[actionId]);
+        const action = foundry.utils.deepClone(item.system.actions[actionId]);
 
         // Prepare Active Effects
         // for (let action of item.data.actions) {
@@ -84,7 +84,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         const item = this.object;
 
-        let dataUpdate = foundry.utils.deepClone(item.data.data.actions);
+        let dataUpdate = foundry.utils.deepClone(item.system.actions);
 
         for (const [key, value] of Object.entries(formData)) {
             setProperty(dataUpdate[actionId], key, value);
@@ -234,7 +234,7 @@ export class ActionSheet extends FormApplication {
     //     const element = event.currentTarget;
     //     const dataset = element.dataset;
     //     const li = element.closest("li");
-    //     const effect = li.dataset.effectId ? item.data.data.actions[actionId].effects.get(li.dataset.effectId) : null;
+    //     const effect = li.dataset.effectId ? item.system.actions[actionId].effects.get(li.dataset.effectId) : null;
     //     const effectType = li.dataset.effectType;
 
     //     const actionId = this.options.actionId;
@@ -248,7 +248,7 @@ export class ActionSheet extends FormApplication {
     //     console.log("action-sheet.js", "onManage_ActionEffects", "effectType", effectType);
     //     console.log("action-sheet.js", "onManage_ActionEffects", "effect", effect);
 
-    //     onManageAction_ActiveEffect(dataset.action, effectType, item, item.data.data.actions, effect, actionId);
+    //     onManageAction_ActiveEffect(dataset.action, effectType, item, item.system.actions, effect, actionId);
     // }
 
     /* ----------------------------------------- */
@@ -267,7 +267,7 @@ export class ActionSheet extends FormApplication {
         const actionId = this.options.actionId;
         switch (element.dataset.action) {
             case "add":
-                const actions = foundry.utils.deepClone(this.object.data.data.actions);
+                const actions = foundry.utils.deepClone(this.object.system.actions);
                 actions[actionId].effect.changes.push({ mode: 0, key: "", value: "", })
                 await this.object.update({ "data.actions": actions });
                 // console.log("action-sheet.js", "_addEffectChange this.object", this.object);
@@ -300,7 +300,7 @@ export class ActionSheet extends FormApplication {
 
         // console.log("action-sheet.js _manageProperties", this.object);
 
-        const actions = foundry.utils.deepClone(this.object.data.data.actions);
+        const actions = foundry.utils.deepClone(this.object.system.actions);
         actions[actionId].properties = Object.values(actions[actionId].properties);
         switch (actionCommand) {
             case 'create':

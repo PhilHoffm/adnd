@@ -56,7 +56,7 @@
                         <select name="data.appliedto.{{index}}.id">
                             {{#select value.id}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
-                                {{#each ../actor.data.data.weapons as |item idx|}}
+                                {{#each ../actor.system.weapons as |item idx|}}
                                     <option value="{{item.id}}">{{item.name}}</option>
                                 {{/each}}
                             {{/select}}

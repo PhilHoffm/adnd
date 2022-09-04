@@ -13,17 +13,17 @@
                     {{!-- <div class="item-controls"><a class="item-control item-create" title="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div> --}}
                 </div>
             </div>
-            {{#each actor.data.data.skills as |item id|}}
+            {{#each actor.system.skills as |item id|}}
             
                 <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}" style="height: 25px;">
                     <div class="item-name rollable flexrow chatCard-roll" style="height: 25px;">
                         <div class="item-image" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                         <div class="item-name text-trunc" style="height: 25px;"><h4>{{item.name}}</h4></div>
                     </div>                
-                    <div class="item-details text-trunc">{{item.data.data.features.formula}}</div>
+                    <div class="item-details text-trunc">{{item.system.features.formula}}</div>
                     <div class="text-trunc">
-                        {{#if (eq item.data.data.features.ability 'none')}}{{item.data.data.features.target}}
-                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.data.data.features.ability)}} ({{lookup (lookup @root.data.abilities item.data.data.features.ability) 'value'}})
+                        {{#if (eq item.system.features.ability 'none')}}{{item.system.features.target}}
+                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.system.features.ability)}} ({{lookup (lookup @root.data.abilities item.system.features.ability) 'value'}})
                         {{/if}}
                     </div>
                     <div class="item-controls">

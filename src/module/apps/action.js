@@ -21,15 +21,15 @@ import { ActionSheet } from "../apps/action-sheet.js";
  */
 export function prepareDerivedData(object) {
     //TODO messing about with mapping objects
-    // if (object.data.data?.actions) {
-    //     object.data.data.actionMap = object.data.data.actionMap ? object.data.data.actionMap : new Map();
-    //     object.data.data?.actions.forEach((action) => {
-    //         object.data.data.actionMap.set(action.id, action);
+    // if (object.system?.actions) {
+    //     object.system.actionMap = object.system.actionMap ? object.system.actionMap : new Map();
+    //     object.system?.actions.forEach((action) => {
+    //         object.system.actionMap.set(action.id, action);
     //     });
     // }
     //--end
     new Promise((resolve, reject) => {
-        buildActionGroups(object, object.data.data.actionList = {})
+        buildActionGroups(object, object.system.actionList = {})
         resolve()
     }).then(() => {
         // this counts how many inventory actions we have across all items for
@@ -38,17 +38,17 @@ export function prepareDerivedData(object) {
             const inventoryActions = (items) => {
                 let itemCount = 0;
                 items.forEach((item) => {
-                    itemCount += item.data.data.actionCount;
+                    itemCount += item.system.actionCount;
                 });
                 return (itemCount);
             };
-            object.data.data.itemActionCount = inventoryActions(object.items);
+            object.system.itemActionCount = inventoryActions(object.items);
         }
     }
     )
 
     // debug.log("action.js prepareDerivedData", { object })
-    // debug.log("action.js prepareDerivedData", object.data.data.actionList)
+    // debug.log("action.js prepareDerivedData", object.system.actionList)
 }
 
 /**
@@ -65,13 +65,13 @@ export function prepareDerivedData(object) {
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
     if (!game.user.isGM && object.documentName === 'Item' && !object.isIdentified) {
-        object.data.data.actionCount = 0;
+        object.system.actionCount = 0;
         return data;
     }
 
     const groupList = new Array();
-    if (object.data.data.actions?.length) {
-        object.data.data.actions.forEach((action) => {
+    if (object.system.actions?.length) {
+        object.system.actions.forEach((action) => {
             if (!groupList[action.name]) {
                 groupList[action.name] = {
                     name: action.name,
@@ -90,14 +90,14 @@ export function buildActionGroups(object, data) {
 
         Object.values(groupList).forEach((entry) => {
             data[entry.name] = {
-                actions: object.data.data.actions.filter((action) => { return action.name === entry.name }),
+                actions: object.system.actions.filter((action) => { return action.name === entry.name }),
                 data: entry,
             }
         });
     }
 
     // debug.log("action.js buildActionGroups", groupList, Object.values(groupList).length)
-    object.data.data.actionCount = Object.values(groupList).length;
+    object.system.actionCount = Object.values(groupList).length;
     return data;
 }
 

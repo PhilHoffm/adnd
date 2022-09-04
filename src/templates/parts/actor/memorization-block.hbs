@@ -33,9 +33,9 @@
                                     
                                     <div class="short-spell-field text-trunc">{{memslot.level}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
-                                    <div class="short-spell-field text-trunc">{{#if memslot.spellItem.data.data.components.verbal}}V{{/if}}{{#if memslot.spellItem.data.data.components.somatic}}S{{/if}}{{#if memslot.spellItem.data.data.components.material}}M{{/if}}</div>
-                                    <div class="long-spell-field text-trunc" title="{{memslot.spellItem.data.data.range}}">{{memslot.spellItem.data.data.range}}</div>
-                                    <div class="text-trunc" title="{{memslot.spellItem.data.data.areaOfEffect}}">{{memslot.spellItem.data.data.areaOfEffect}}</div>
+                                    <div class="short-spell-field text-trunc">{{#if memslot.spellItem.system.components.verbal}}V{{/if}}{{#if memslot.spellItem.system.components.somatic}}S{{/if}}{{#if memslot.spellItem.system.components.material}}M{{/if}}</div>
+                                    <div class="long-spell-field text-trunc" title="{{memslot.spellItem.system.range}}">{{memslot.spellItem.system.range}}</div>
+                                    <div class="text-trunc" title="{{memslot.spellItem.system.areaOfEffect}}">{{memslot.spellItem.system.areaOfEffect}}</div>
                                     <div class="memorization-controls">
                                         {{#if memslot.owned}}
                                             <a class="item-control hidden item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>

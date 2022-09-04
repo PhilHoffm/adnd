@@ -1,11 +1,11 @@
 {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
     {{#each config.inventoryTypes as |category id|}}
-        {{!-- {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}} --}}
+        {{!-- {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}} --}}
         <fieldset class="border-top">
             <legend>{{ localize (concat "OSRIC.inventoryTypes." category) }}<a class="item-control item-create" title="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
             <div class="category inventory">
 
-                {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+                {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
                 <div class="item-list inventory">
                     <div class="actor-titles">
                         <div class="flexrow">
@@ -25,7 +25,7 @@
                             <div class="item-controls" ></div>
                         </div>
                     </div>
-                    {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                    {{#each (lookup ../actor.system (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                         {{#if item.inContainer}} 
                         {{else}}
                             <li 
@@ -41,14 +41,14 @@
                                         <div class="text-trunc" >{{item.name}}</div>
                                     </div>
                                     <div class="item-name item-damage text-trunc">
-                                        {{item.data.data.damage.normal~}}
-                                        {{~#if item.data.data.damage.large~}}
-                                            /{{item.data.data.damage.large~}}
+                                        {{item.system.damage.normal~}}
+                                        {{~#if item.system.damage.large~}}
+                                            /{{item.system.damage.large~}}
                                         {{~/if~}}
                                     </div>
                                     <div class="item-name item-damage text-trunc">
-                                        {{item.data.data.damage.type~}}
-                                        {{~#each item.data.data.damage.otherdmg as |dmg|}}
+                                        {{item.system.damage.type~}}
+                                        {{~#each item.system.damage.otherdmg as |dmg|}}
                                             /{{dmg.type~}}
                                         {{~/each~}}
                                     </div>
@@ -59,7 +59,7 @@
                                         {{#ifeq category 'item'}}
                                             <div class="item-location">
                                                 <div class="item-location-controls">
-                                                    <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.data.data.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.data.data.location.state)}}"></i>
+                                                    <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.system.location.state}}" title="{{localize (concat "OSRIC.locationStates." item.system.location.state)}}"></i>
                                                 </div>
                                             </div>
                                         {{/ifeq}}
@@ -67,34 +67,34 @@
                                     
                                 {{/if}}
                                 {{#if (eq category 'armor') }}
-                                    {{#includes item.data.data.protection.type 'armor||warding'}}
+                                    {{#includes item.system.protection.type 'armor||warding'}}
                                         <div class="item-name item-ac">
-                                            {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
-                                            {{#if item.data.data.protection.modifier}}
-                                                +{{~item.data.data.protection.modifier~}}
+                                            {{localize "OSRIC.armorclassabbr"}} {{item.system.protection.ac~}}
+                                            {{#if item.system.protection.modifier}}
+                                                +{{~item.system.protection.modifier~}}
                                             {{/if}}
                                         </div>
                                     {{/includes}}
-                                    {{#if (eq item.data.data.protection.type 'shield')}}
-                                        {{#if item.data.data.protection.ac}}
+                                    {{#if (eq item.system.protection.type 'shield')}}
+                                        {{#if item.system.protection.ac}}
                                             <div class="item-name item-shield">
-                                                {{localize "OSRIC.armorclassabbr"}} {{item.data.data.protection.ac~}}
-                                                {{#if item.data.data.protection.modifier}}
-                                                    +{{~item.data.data.protection.modifier~}}
+                                                {{localize "OSRIC.armorclassabbr"}} {{item.system.protection.ac~}}
+                                                {{#if item.system.protection.modifier}}
+                                                    +{{~item.system.protection.modifier~}}
                                                 {{/if}}
                                             </div>
                                         {{/if}}
                                     {{/if}}
-                                    {{#includes item.data.data.protection.type 'ring||cloak||other'}}
-                                        {{#if item.data.data.protection.modifier}}
+                                    {{#includes item.system.protection.type 'ring||cloak||other'}}
+                                        {{#if item.system.protection.modifier}}
                                             <div class="item-name item-mod">
-                                                {{~localize "OSRIC.mod"}} +{{item.data.data.protection.modifier~}}
+                                                {{~localize "OSRIC.mod"}} +{{item.system.protection.modifier~}}
                                             </div>
                                         {{/if}}
                                     {{/includes}}
                                 {{/if}}
-                                <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
-                                {{!-- <div class="short-field">{{#if item.data.data.weight}}{{item.data.data.weight}}{{/if}}</div> --}}
+                                <div class="short-field">{{#if item.system.quantity}}{{item.system.quantity}}{{/if}}</div>
+                                {{!-- <div class="short-field">{{#if item.system.weight}}{{item.system.weight}}{{/if}}</div> --}}
                                 <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
                                 <div class="item-controls">
                                     <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>

@@ -52,7 +52,7 @@ export class OSRICActorSheet extends ActorSheet {
       token: this.token,
       effects: this.actor.effects,
       items: this.actor.items,
-      data: this.actor.data.data,
+      data: this.actor.system,
     };
 
     if (this.actor.isOwner) {
@@ -88,7 +88,7 @@ export class OSRICActorSheet extends ActorSheet {
     await Promise.allSettled(ps);
     // sourceName correction
 
-    await actionManager.populateFormulaEvals(this.actor, this.actor.data.data.actions);
+    await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
     await this._prepareActionItems();
 
     // await this._prepareContainers();
@@ -167,7 +167,7 @@ export class OSRICActorSheet extends ActorSheet {
         debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
 
         // remove count from loot source
-        const sourceCountRemaining = sourceActor.data.data.currency[currencyType] - lootCount;
+        const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
         await utilitiesManager.runAsGM({
           sourceFunction: '_onDropCoin',
           operation: 'actorUpdate',
@@ -176,7 +176,7 @@ export class OSRICActorSheet extends ActorSheet {
           update: { [`data.currency.${currencyType}`]: sourceCountRemaining },
         });
         // add looted coins to actor
-        const newTargetCount = parseInt(this.actor.data.data.currency[currencyType]) + parseInt(lootCount);
+        const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
         this.actor.update({ [`data.currency.${currencyType}`]: newTargetCount });
 
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp')
@@ -210,13 +210,13 @@ export class OSRICActorSheet extends ActorSheet {
     debug.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
-      let count = data.data.data.quantity;
+      let count = data.system.quantity;
       // ask how many to take
       const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,
         `Loot how many (0-${count})?`, `Looting ${data.data.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
-        data.data.data.quantity = lootCount;
+        data.system.quantity = lootCount;
         // get actor/owner of item looted
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
@@ -224,7 +224,7 @@ export class OSRICActorSheet extends ActorSheet {
         if (sourceActor) {
           // get the original item
           const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
-          let sourceItemCount = parseInt(item.data.data.quantity)
+          let sourceItemCount = parseInt(item.system.quantity)
           let remainingQuantity = (sourceItemCount - lootCount)
           if (lootCount && sourceItemCount) {
             if (remainingQuantity <= 0) {
@@ -241,14 +241,14 @@ export class OSRICActorSheet extends ActorSheet {
                 user: game.user.id,
                 targetTokenId: sourceToken.id,
                 targetItemId: data.itemId,
-                update: { 'data.quantity': remainingQuantity },
+                update: { 'system.quantity': remainingQuantity },
               });
             }
           }
         }
         // we let the default methods of putting the item on the actor from here
         // since we dont have the item yet we have to check if it's ID'd.
-        const itemName = data.data.data.attributes.identified ?
+        const itemName = data.system.attributes.identified ?
           data.data.name : `${game.i18n.localize("OSRIC.unknown")} ${data.data.type}`;
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
 
@@ -333,7 +333,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       this._removeItemFromContainer(source);
 
-      const bundle = foundry.utils.deepClone(target.data.data.itemList) || [];
+      const bundle = foundry.utils.deepClone(target.system.itemList) || [];
       debug.log("bundle", bundle);
 
       bundle.push(utilitiesManager.makeItemListRecord(source));
@@ -341,9 +341,9 @@ export class OSRICActorSheet extends ActorSheet {
 
       await source.update({
         'containedIn': target,
-        'data.location.state': source.isEquipped ? 'carried' : source.data.data.location.state
+        'system.location.state': source.isEquipped ? 'carried' : source.system.location.state
       });
-      await target.update({ 'data.itemList': bundle });
+      await target.update({ 'system.itemList': bundle });
 
     } else if ((source.inContainer && target.inContainer != source.inContainer)) {
       // dropped on item that isnt in same container as source, remove us from this container
@@ -383,9 +383,9 @@ export class OSRICActorSheet extends ActorSheet {
   async _removeItemFromContainer(item) {
     if (item.inContainer && item.containedIn) {
       const containedIn = item.containedIn;
-      const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
+      const newBundle = containedIn.system.itemList.filter((sub) => { return sub.id != item.id });
       delete item.containedIn;
-      await containedIn.update({ 'data.itemList': newBundle });
+      await containedIn.update({ 'system.itemList': newBundle });
     }
   }
 
@@ -442,34 +442,34 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _prepareClassData(data) {
     // console.log("actor-sheet.js _prepareClassData data", data)
-    const activeClassCount = Object.values(data.actor.data.data.activeClasses).length;
+    const activeClassCount = Object.values(data.actor.system.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       // let className = "";
       // let levelName = "";
       const hpMaxOrig = data.data.attributes.hp.max;
 
       data.data.attributes.hp.max = data.data.attributes.hp.base || 0;
-      data.actor.data.data.classes.forEach((classEntry) => {
+      data.actor.system.classes.forEach((classEntry) => {
         // className += (className.length ? `/${classEntry.name}` : classEntry.name);
         // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
-        // const maxLevel = classEntry.data.data.advancement.length ? classEntry.data.data.advancement[classEntry.data.data.advancement.length - 1].level : 0;
+        // const maxLevel = classEntry.system.advancement.length ? classEntry.system.advancement[classEntry.system.advancement.length - 1].level : 0;
         // levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
-        Object.values(classEntry.data.data.advancement).forEach((entry, index) => {
+        Object.values(classEntry.system.advancement).forEach((entry, index) => {
           // console.log("actor-sheet.js _prepareClassData entry", entry);
           classEntry.classDetails = {
             "level": index + 1,
             "xp": classEntry.xp || 0,
-            "neededxp": classEntry.data.data.ranks[index]?.xp || 0
+            "neededxp": classEntry.system.ranks[index]?.xp || 0
           }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
 
           // calculate con bonus
           const conScore = data.data.abilities.con.value;
-          const lastHDLevel = classEntry.data.data.features.lasthitdice;
+          const lastHDLevel = classEntry.system.features.lasthitdice;
           const conBonus = game.osric.config.constitutionTable[conScore][0][0];
           let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
           if (!conBonusWarrior) conBonusWarrior = conBonus;
-          const hpBonus = classEntry.data.data.features.bonuscon ? conBonusWarrior : conBonus
+          const hpBonus = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus
           // console.log("actor-sheet.js _prepareClassData entry", { conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus });
           data.data.attributes.hp.max += (addHP + (Math.ceil(hpBonus / activeClassCount)));
         });
@@ -491,11 +491,11 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
 
-    data.data.backgroundname = this.actor.data.data.backgrounds.map(c => c.name).join("/");
-    data.data.racename = this.actor.data.data.races.map(c => c.name).join("/");
+    data.data.backgroundname = this.actor.system.backgrounds.map(c => c.name).join("/");
+    data.data.racename = this.actor.system.races.map(c => c.name).join("/");
     // set "class #level" name
-    data.data.classname = this.actor.data.data.classes.map(c => {
-      return [c.name, c.data.data.advancement.length].filterJoin(" ");
+    data.data.classname = this.actor.system.classes.map(c => {
+      return [c.name, c.system.advancement.length].filterJoin(" ");
     }).join("/");
   }
 
@@ -526,16 +526,16 @@ export class OSRICActorSheet extends ActorSheet {
 
     let profWeapons = {};
     for (const profItem of data.data.proficiencies) {
-      for (const weapon of Object.values(profItem.data.data.appliedto)) {
+      for (const weapon of Object.values(profItem.system.appliedto)) {
         profWeapons[weapon.id] = weapon.id;
       }
     } // end profs check
     for (const weap of data.data.weapons) {
       let prof = false;
       if (profWeapons[weap.id]) {
-        weap.data.data.proficient = true;
+        weap.system.proficient = true;
       }
-      weap.update({ 'data.proficient': prof });
+      weap.update({ 'system.proficient': prof });
     }
 
     // debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
@@ -546,7 +546,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _prepareActionItems() {
     for (const item of this.actor.items) {
-      await actionManager.populateFormulaEvals(item, item.data.data.actions);
+      await actionManager.populateFormulaEvals(item, item.system.actions);
     }
   }
 
@@ -606,7 +606,7 @@ export class OSRICActorSheet extends ActorSheet {
     // event.preventDefault();
     // let li = $(event.currentTarget).parents(".item");
     // let item = this.actor.items.get(li.data("id"));
-    // let description = TextEditor.enrichHTML(item.data.data.description);
+    // let description = TextEditor.enrichHTML(item.system.description);
 
     // console.log("actor-sheet.js _onItemSummary", { event, li, item, description })
     // // Toggle summary
@@ -863,19 +863,19 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _applyExperience(event) {
-    const xpToApply = this.actor.data.data.applyxp;
-    const xp = this.actor.data.data.xp;
+    const xpToApply = this.actor.system.applyxp;
+    const xp = this.actor.system.xp;
     const classCount = this.actor.getActiveClassCount();
     if (xpToApply > 0 && classCount > 0) {
       const xpPerClass = Math.round(xpToApply / classCount);
-      this.actor.data.data.classes.forEach((classEntry) => {
+      this.actor.system.classes.forEach((classEntry) => {
         // const classSource = this.items.get(classEntry.id);
-        if (classEntry.data.data.active) {
-          const xpBonus = classEntry.data.data.xpbonus;
+        if (classEntry.system.active) {
+          const xpBonus = classEntry.system.xpbonus;
           // calculate for bonus/penalty xp for this class
           const xpModifiedPerClass = xpBonus ? xpPerClass + Math.round(xpPerClass * (xpBonus * .01)) : xpPerClass;
-          const newXPTotal = classEntry.data.data.xp + xpModifiedPerClass;
-          classEntry.update({ 'data.xp': newXPTotal });
+          const newXPTotal = classEntry.system.xp + xpModifiedPerClass;
+          classEntry.update({ 'system.xp': newXPTotal });
           let chatData = {
             content: `
                 <div><h2>Applied Experience</h2></div>    
@@ -890,7 +890,7 @@ export class OSRICActorSheet extends ActorSheet {
         }
       });
       // applyxp used, reset to 0
-      this.actor.update({ 'data.applyxp': 0 });
+      this.actor.update({ 'system.applyxp': 0 });
     }
   }
 
@@ -931,7 +931,7 @@ export class OSRICActorSheet extends ActorSheet {
     }
     // console.log("actor-sheet.js _onSelectedSpell", { item });
 
-    let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
+    let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
     memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: item.isOwned };
@@ -962,7 +962,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (actionToPerform) {
       if (await dialogManager.dialogConfirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
-        let memSlots = foundry.utils.deepClone(this.actor.data.data.spellInfo.memorization);
+        let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);
         switch (actionToPerform) {
           case "remove":
             memSlots[type][level][index] = {
@@ -1019,7 +1019,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     const spellType = item.data.type.toLowerCase();
     if (item && parseInt(level) === item.data.level && spellType === type) {
-      let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
+      let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
       memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
       await this.actor.update({ "data.spellInfo.memorization": memSlots })
@@ -1104,7 +1104,7 @@ export class OSRICActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_confirmItemDelete");
     const li = $(event.currentTarget).parents(".item");
     const item = this.actor.getEmbeddedDocument("Item", li.data("id"))
-    if (await dialogManager.dialogConfirm(`<b>Delete ${item.name} ${item?.data?.data?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`, 'Confirm Delete')) {
+    if (await dialogManager.dialogConfirm(`<b>Delete ${item.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`, 'Confirm Delete')) {
       this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     }
 
@@ -1151,7 +1151,7 @@ export class OSRICActorSheet extends ActorSheet {
       Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
     }
 
-    await item.update({ 'data.location.state': newState });
+    await item.update({ 'system.location.state': newState });
   }
 
 
@@ -1168,7 +1168,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     const item = this.actor.getEmbeddedDocument("Item", itemId)
 
-    const carriedState = item.data.data.location.state;
+    const carriedState = item.system.location.state;
     const locationState = game.osric.library.const.location;
     let newState = locationState.NOCARRIED;
 
@@ -1223,21 +1223,21 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = element.dataset;
     const action = dataset.action;
 
-    const metalBundle = foundry.utils.deepClone(Object.values(this.actor.data.data.resistances.weapon.metals) || []);
+    const metalBundle = foundry.utils.deepClone(Object.values(this.actor.system.resistances.weapon.metals) || []);
     switch (action) {
       case 'create':
         metalBundle.push({
           type: 'Silver',
           protection: 'full',
         });
-        await this.actor.update({ 'data.resistances.weapon.metals': metalBundle });
+        await this.actor.update({ 'system.resistances.weapon.metals': metalBundle });
         break;
 
       case 'remove':
         const li = element.closest("li");
         const index = li.dataset.index;
         metalBundle.splice(index, 1);
-        await this.actor.update({ 'data.resistances.weapon.metals': metalBundle });
+        await this.actor.update({ 'system.resistances.weapon.metals': metalBundle });
         break;
     }
 
@@ -1322,7 +1322,7 @@ export class OSRICActorSheet extends ActorSheet {
           item: item,
           sourceActor: this.actor,
           sourceToken: this.token,
-          actions: item.data.data.actions
+          actions: item.system.actions
         }
       }
     } else {
@@ -1331,7 +1331,7 @@ export class OSRICActorSheet extends ActorSheet {
         item: item,
         sourceActor: this.actor,
         sourceToken: this.token,
-        actions: this.actor.data.data.actions
+        actions: this.actor.system.actions
       }
     }
 
@@ -1448,14 +1448,14 @@ export class OSRICActorSheet extends ActorSheet {
 
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
     // the advancement records from all level ups
-    let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.data.data.advancement));
+    let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
     // the record we store on the class item to track what happened in this level
     let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
     const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
     const levelIndex = level - 1;
     advancement.level = level;
 
-    const maxLevel = Object.values(sourceClass.data.data.ranks).length;
+    const maxLevel = Object.values(sourceClass.system.ranks).length;
     const currentLevel = advancementBundle.length;
 
     if (levelup && (currentLevel >= maxLevel)) {
@@ -1518,11 +1518,11 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
-    const currentRanks = Object.values(sourceClass.data.data.ranks);
+    const currentRanks = Object.values(sourceClass.system.ranks);
     if (levelup) {
       // advancement.level = advancementBundle.length + 1;
-      let activeClassCount = Object.values(this.actor.data.data.activeClasses).length;
-      const deactiveClassCount = Object.values(this.actor.data.data.deactiveClasses).length;
+      let activeClassCount = Object.values(this.actor.system.activeClasses).length;
+      const deactiveClassCount = Object.values(this.actor.system.deactiveClasses).length;
 
       // console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
 
@@ -1563,15 +1563,15 @@ export class OSRICActorSheet extends ActorSheet {
     } else {
       if (advancementBundle.length) {
         const previousHP = advancementBundle[advancementBundle.length - 1].hp;
-        let newMaxHP = this.actor.data.data.attributes.hp.max -= previousHP;
-        let newValueHP = this.actor.data.data.attributes.hp.value;
+        let newMaxHP = this.actor.system.attributes.hp.max -= previousHP;
+        let newValueHP = this.actor.system.attributes.hp.value;
         // dataBundle.attributes.hp.max -= previousHP;
-        if (this.actor.data.data.attributes.hp.value > newMaxHP) {
+        if (this.actor.system.attributes.hp.value > newMaxHP) {
           newValueHP = newMaxHP;
         }
         const updates = {
-          'data.attributes.hp.max': newMaxHP,
-          'data.attributes.hp.value': newValueHP,
+          'system.attributes.hp.max': newMaxHP,
+          'system.attributes.hp.value': newValueHP,
         }
         this.actor.update(updates);
       }
@@ -1594,7 +1594,7 @@ export class OSRICActorSheet extends ActorSheet {
   //  */
   // async _reconfigureMulticlassHealth(sourceClass, dataBundle) {
   //   console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { sourceClass, dataBundle });
-  //   const currentRanks = Object.values(sourceClass.data.data.ranks);
+  //   const currentRanks = Object.values(sourceClass.system.ranks);
   //   const activeClassCount = Object.values(this.actor.data.classes).length + 1; // we're adding a class, so add 1
   //   // reset health to zero, multi-classing (more than 1 class, and level 1)
   //   dataBundle.attributes.hp.max = 0;
@@ -1604,7 +1604,7 @@ export class OSRICActorSheet extends ActorSheet {
   //   this.actor.data.classes.forEach(async (classEntry) => {
   //     if (classEntry.id !== sourceClass.id) {
   //       const otherClassSource = this.actor.items.get(classEntry.id);
-  //       let thisAdvancementBundle = Object.values(duplicate(otherClassSource.data.data.advancement));
+  //       let thisAdvancementBundle = Object.values(duplicate(otherClassSource.system.advancement));
   //       // console.log("actor-sheet.js", "_reconfigureMulticlassHealth --2", duplicate(thisAdvancementBundle[0].hp));
   //       const previousHP = thisAdvancementBundle[0].hp || 1;
   //       let addHP = Math.ceil(previousHP / activeClassCount);
@@ -1662,9 +1662,9 @@ export class OSRICActorSheet extends ActorSheet {
     };
 
     // check all active classes for save values for this level
-    this.actor.data.data.classes.forEach((classEntry) => {
+    this.actor.system.classes.forEach((classEntry) => {
       for (let [key, saveType] of Object.entries(saves)) {
-        const currentRanks = Object.values(classEntry.data.data.ranks);
+        const currentRanks = Object.values(classEntry.system.ranks);
         if (levelIndex <= currentRanks.length - 1) {
           const classSaveValue = currentRanks[levelIndex][key];
           if (saveType.value > classSaveValue) {
@@ -1675,16 +1675,16 @@ export class OSRICActorSheet extends ActorSheet {
     });
 
     // set new save values on character
-    const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
+    const saveBundle = foundry.utils.deepClone(this.actor.system.saves);
     for (let [key, cSaveType] of Object.entries(saveBundle)) {
       saveBundle[key].value = saves[key].value;
     };
-    this.actor.update({ 'data.saves': saveBundle });
+    this.actor.update({ 'system.saves': saveBundle });
   }
 
   /**
    * 
-   * Add/remove abilities/skills (class.data.data.itemList items) on this class for this level
+   * Add/remove abilities/skills (class.system.itemList items) on this class for this level
    * 
    * Supports adding and removing if the levels change.
    * 
@@ -1701,7 +1701,7 @@ export class OSRICActorSheet extends ActorSheet {
     const addAbilitiesIds = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
-    for (const subItem of source.data.data.itemList) {
+    for (const subItem of source.system.itemList) {
       // debug.log("actor-sheet.js _reconfigureAcademics", { subItem })
       let abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
       // debug.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
@@ -1750,11 +1750,11 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _reconfigureRacialsAndBackground(level) {
 
-    for (const background of this.actor.data.data.backgrounds) {
+    for (const background of this.actor.system.backgrounds) {
       this._reconfigureAcademics(background, level);
     }
 
-    for (const race of this.actor.data.data.races) {
+    for (const race of this.actor.system.races) {
       this._reconfigureAcademics(race, level);
     }
   }
@@ -1772,9 +1772,9 @@ export class OSRICActorSheet extends ActorSheet {
     let move = 0;
     let thaco = 20;
 
-    this.actor.data.data.classes.forEach((classEntry) => {
-      const currentRanks = Object.values(classEntry.data.data.ranks);
-      const maxLevelIndex = classEntry.data.data.advancement.length - 1;
+    this.actor.system.classes.forEach((classEntry) => {
+      const currentRanks = Object.values(classEntry.system.ranks);
+      const maxLevelIndex = classEntry.system.advancement.length - 1;
       if (maxLevelIndex >= 0) {
         if (currentRanks[maxLevelIndex].baseAC < ac) ac = currentRanks[maxLevelIndex].baseAC;
         if (currentRanks[maxLevelIndex].thaco < thaco) thaco = currentRanks[maxLevelIndex].thaco;
@@ -1787,9 +1787,9 @@ export class OSRICActorSheet extends ActorSheet {
     // dataBundle.attributes.movement.value = move;
 
     const updates = {
-      'data.attributes.ac.value': ac,
-      'data.attributes.thaco.value': thaco,
-      'data.attributes.movement.value': move,
+      'system.attributes.ac.value': ac,
+      'system.attributes.thaco.value': thaco,
+      'system.attributes.movement.value': move,
     }
 
     await this.actor.update(updates);
@@ -1801,7 +1801,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureSpellInfo() {
     // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
-    let dataBundle = foundry.utils.deepClone(this.actor.data.data.spellInfo);
+    let dataBundle = foundry.utils.deepClone(this.actor.system.spellInfo);
     for (const spellType of ['arcane', 'divine']) {
       // set spell cast level to 0
       dataBundle.level[spellType].value = 0;
@@ -1814,9 +1814,9 @@ export class OSRICActorSheet extends ActorSheet {
 
     // go through each class and add in spell slots for levelIndex
     // this.actor.data.classes.forEach((classEntry) => {
-    for (const classEntry of this.actor.data.data.classes) {
-      const currentRanks = Object.values(classEntry.data.data.ranks);
-      const maxLevelIndex = classEntry.data.data.advancement.length - 1;
+    for (const classEntry of this.actor.system.classes) {
+      const currentRanks = Object.values(classEntry.system.ranks);
+      const maxLevelIndex = classEntry.system.advancement.length - 1;
       // if (levelIndex <= currentRanks.length - 1) {
       if (maxLevelIndex >= 0) {
         for (const spellType of ['arcane', 'divine']) {
@@ -1841,8 +1841,8 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   async handleDroppedBundle(bundle) {
-    await this.handleCurrencyCopy(bundle.data.data.currency);
-    let itemList = bundle.data.data.itemList;
+    await this.handleCurrencyCopy(bundle.system.currency);
+    let itemList = bundle.system.itemList;
     if (itemList.length) {
       let itemsData = await Promise.all(itemList.map(async (i) => {
         return {
@@ -1856,11 +1856,11 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   async handleDroppedLootable(lootable) {
-    await this.handleCurrencyCopy(lootable.data.data.currency);
-    let itemsData = lootable.data.data.inventory.map(i => {
+    await this.handleCurrencyCopy(lootable.system.currency);
+    let itemsData = lootable.system.inventory.map(i => {
       return {
         item: i,
-        quantity: i.data.data.quantity
+        quantity: i.system.quantity
       }
     });
     await this.handleItemsCopy(itemsData);
@@ -1885,7 +1885,7 @@ export class OSRICActorSheet extends ActorSheet {
   async handleCurrencyCopy(currency) {
     Object.keys(currency).forEach(coin => {
       if (currency[coin] > 0) {
-        let currentCoin = parseInt(this.actor.data.data.currency[coin]);
+        let currentCoin = parseInt(this.actor.system.currency[coin]);
         if (isNaN(currentCoin)) {
           currentCoin = 0;
         }

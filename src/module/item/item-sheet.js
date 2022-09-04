@@ -89,7 +89,7 @@ export class OSRICItemSheet extends ItemSheet {
       owner: this.item.isOwner,
       editable: this.isEditable,
       item: baseData.item,
-      data: baseData.item.data.data,
+      data: baseData.item.system,
       config: CONFIG.OSRIC,
       const: CONST,
       actor: this.item.actor,
@@ -105,7 +105,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     await this._prepareSubItems(sheetData);
 
-    await actionManager.populateFormulaEvals(this.item, this.item.data.data.actions);
+    await actionManager.populateFormulaEvals(this.item, this.item.system.actions);
 
     return sheetData;
   }
@@ -206,7 +206,7 @@ export class OSRICItemSheet extends ItemSheet {
         const element = event.currentTarget;
         const aliasName = element?.value;
         if (aliasName)
-          this.item.update({ 'data.alias': aliasName });
+          this.item.update({ 'system.alias': aliasName });
       });
     }
 
@@ -243,19 +243,19 @@ export class OSRICItemSheet extends ItemSheet {
         return;
       }
       const containedIn = item.containedIn;
-      const newBundle = containedIn.data.data.itemList.filter((sub) => { return sub.id != item.id });
+      const newBundle = containedIn.system.itemList.filter((sub) => { return sub.id != item.id });
       item.containedIn = undefined;
       item.contains = undefined; // shouldn't need this but, to be safe
-      await containedIn.update({ 'data.itemList': newBundle });
+      await containedIn.update({ 'system.itemList': newBundle });
     });
 
 
     html.find('.npc-delete').click(event => {
       const li = $(event.currentTarget).parents(".npc");
       const index = li.data("index")
-      const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+      const bundle = foundry.utils.deepClone(this.object.system.npcList || []);
       bundle.splice(index, 1);
-      this.object.update({ 'data.npcList': bundle });
+      this.object.update({ 'system.npcList': bundle });
     });
     // Update sub-items on items
     html.find('.npc-edit').click(async (ev) => {
@@ -289,11 +289,11 @@ export class OSRICItemSheet extends ItemSheet {
       // } else {
       //   npc = game.actors.get(npcId);
       // }
-      const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
-      bundle[index].xp = parseInt(npc.data.data.xp.value);
+      const bundle = foundry.utils.deepClone(this.object.system.npcList || []);
+      bundle[index].xp = parseInt(npc.system.xp.value);
       bundle[index].name = npc.name;
       bundle[index].img = npc.img;
-      this.object.update({ 'data.npcList': bundle });
+      this.object.update({ 'system.npcList': bundle });
     });
     html.find('.action-controls').click(this._onManage_action.bind(this));
 
@@ -367,11 +367,11 @@ export class OSRICItemSheet extends ItemSheet {
     //Create item and add it to a list of "owned" item ids on this item.
     const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
     // console.log("item-sheet.js _onItemCreate", { created });
-    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
 
     bundle.push({ id: created.id, uuid: created.uuid });
 
-    this.object.update({ 'data.itemList': bundle });
+    this.object.update({ 'system.itemList': bundle });
   }
 
 
@@ -401,17 +401,17 @@ export class OSRICItemSheet extends ItemSheet {
     console.log("item-sheet.js _onDrop ", { data });
 
     if (data.type === 'Item') {
-      if (!this.object.data.data.itemList.find(entry => { entry.id === data.id })) {
-        const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+      if (!this.object.system.itemList.find(entry => { entry.id === data.id })) {
+        const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
         bundle.push({ id: data.id, sourceuuid: this.object.uuid });
         console.log("item-sheet.js _onDrop bundle", bundle, data);
-        this.object.update({ 'data.itemList': bundle });
+        this.object.update({ 'system.itemList': bundle });
       } else {
         console.log("item-sheet.js _onDrop already there ", { data });
       }
 
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {
-      const npcBundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+      const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
 
       let npc = duplicate(game.system.template.Item['npclist']);
       if (npc.templates instanceof Array) {
@@ -430,11 +430,11 @@ export class OSRICItemSheet extends ItemSheet {
       npc.id = data.id;
       npc.img = npcRecord.img;
       npc.count = 1;
-      npc.xp = npcRecord.data.data.xp.value;
+      npc.xp = npcRecord.system.xp.value;
       npc.pack = data.pack;
       npcBundle.push(npc);
 
-      this.object.update({ 'data.npcList': npcBundle });
+      this.object.update({ 'system.npcList': npcBundle });
 
     } else {
       // console.log("item-sheet.js _onDrop", data.type)
@@ -488,7 +488,7 @@ export class OSRICItemSheet extends ItemSheet {
 
 
     if (element.classList.contains("add-damage")) {
-      let otherdmg = foundry.utils.deepClone(this.item.data.data.damage.otherdmg);
+      let otherdmg = foundry.utils.deepClone(this.item.system.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
 
       // console.log("_onDamageOtherControl", "add-damage otherdmg", otherdmg);
@@ -508,7 +508,7 @@ export class OSRICItemSheet extends ItemSheet {
       let index = Number(dataset.index);
       // console.log("_onDamageOtherControl", "index", index);
 
-      let otherdmg = foundry.utils.deepClone(this.item.data.data.damage.otherdmg);
+      let otherdmg = foundry.utils.deepClone(this.item.system.damage.otherdmg);
       otherdmg = Object.values(otherdmg);
 
       // console.log("_onDamageOtherControl", "delete-damage otherdmg", otherdmg);
@@ -533,9 +533,9 @@ export class OSRICItemSheet extends ItemSheet {
   _classSubItemLevel(event) {
     const index = $(event.currentTarget).closest('li').data("index");
     const value = event.target.value;
-    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
     bundle[index].level = value;
-    this.object.update({ 'data.itemList': bundle });
+    this.object.update({ 'system.itemList': bundle });
   }
   /**
    * 
@@ -547,18 +547,18 @@ export class OSRICItemSheet extends ItemSheet {
     const index = $(event.currentTarget).closest('li').data("index");
     const type = $(event.currentTarget).closest('li').data("type")
     const value = event.target.value;
-    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
     bundle[index][type] = value;
-    this.object.update({ 'data.itemList': bundle });
+    this.object.update({ 'system.itemList': bundle });
   }
 
   _npcListAdjustment(event) {
     const index = $(event.currentTarget).closest('li').data("index");
     const type = $(event.currentTarget).closest('li').data("type")
     const value = event.target.value;
-    const bundle = foundry.utils.deepClone(this.object.data.data.npcList || []);
+    const bundle = foundry.utils.deepClone(this.object.system.npcList || []);
     bundle[index][type] = value;
-    this.object.update({ 'data.npcList': bundle });
+    this.object.update({ 'system.npcList': bundle });
   }
 
 
@@ -576,18 +576,18 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    const bundle = foundry.utils.deepClone(Object.values(this.object.data.data?.attributes?.skillmods)) || [];
+    const bundle = foundry.utils.deepClone(Object.values(this.object.system?.attributes?.skillmods)) || [];
     switch (action) {
       case 'create':
         // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
         bundle.push({ name: '', value: 0 });
-        await this.object.update({ 'data.attributes.skillmods': bundle });
+        await this.object.update({ 'system.attributes.skillmods': bundle });
         break;
 
       case 'remove':
         if (index) {
           bundle.splice(index, 1);
-          await this.object.update({ 'data.attributes.skillmods': bundle });
+          await this.object.update({ 'system.attributes.skillmods': bundle });
         }
         break;
     }
@@ -607,18 +607,18 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.data.data.attributes.properties) || []);
+    const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.system.attributes.properties) || []);
     switch (action) {
       case 'create':
         // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
         propertiesBundle.push('');
-        await this.object.update({ 'data.attributes.properties': propertiesBundle });
+        await this.object.update({ 'system.attributes.properties': propertiesBundle });
         break;
 
       case 'remove':
         if (index) {
           propertiesBundle.splice(index, 1);
-          await this.object.update({ 'data.attributes.properties': propertiesBundle });
+          await this.object.update({ 'system.attributes.properties': propertiesBundle });
         }
         break;
     }
@@ -641,7 +641,7 @@ export class OSRICItemSheet extends ItemSheet {
 
     switch (actionToPerform) {
       case "add":
-        if (item.data.data.features.group) {
+        if (item.system.features.group) {
           let featureBundle = getProperty(item, "data.data.features");
           featureBundle.groups.push(featureBundle.group);
           featureBundle.group = "";
@@ -813,9 +813,9 @@ export class OSRICItemSheet extends ItemSheet {
   _onItemDelete(event) {
     const li = $(event.currentTarget).parents(".item");
     const index = li.data("index")
-    const bundle = foundry.utils.deepClone(this.object.data.data.itemList || []);
+    const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
     bundle.splice(index, 1);
-    this.object.update({ 'data.itemList': bundle });
+    this.object.update({ 'system.itemList': bundle });
     // li.slideUp(200, () => this.render(false));
   }
 
@@ -838,7 +838,7 @@ export class OSRICItemSheet extends ItemSheet {
           item: this.item,
           sourceActor: this.actor,
           sourceToken: this.actor.data.token,
-          actions: this.item.data.data.actions,
+          actions: this.item.system.actions,
           owner: this.actor.id,
           actionGroup: actionGroup,
           type: 'action'

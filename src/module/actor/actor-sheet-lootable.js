@@ -75,25 +75,25 @@ export class OSRICLootableSheet extends OSRICNPCSheet {
 
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
-        debug.log("actor-sheet-lootable.js render", { force, options }, this, this.object.data.data.opened, game.user.id)
+        debug.log("actor-sheet-lootable.js render", { force, options }, this, this.object.system.opened, game.user.id)
         // when pc openes the loot window, set opened flag
 
         utilitiesManager.cleanStaleSheetLocks(this);
-        // debug.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.data.data.opened, game.user.id);
-        if (force && !game.user.isGM && (!this.object.data.data.opened || this.object.data.data.opened === game.user.id)) {
+        // debug.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.system.opened, game.user.id);
+        if (force && !game.user.isGM && (!this.object.system.opened || this.object.system.opened === game.user.id)) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-lootable.js render',
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: this.object?.token?.id,
-                update: { 'data.opened': game.user.id },
+                update: { 'system.opened': game.user.id },
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object?.token?.name}`, this.object?.token?.data?.img);
             super.render(force, options);
-        } else if ((this.object.data.data.opened === game.user.id) || game.user.isGM) {
+        } else if ((this.object.system.opened === game.user.id) || game.user.isGM) {
             super.render(force, options);
         } else {
-            const lootingUser = game.users.get(this.object?.data?.data?.opened)
+            const lootingUser = game.users.get(this.object?.system?.opened)
             if (lootingUser)
                 ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
         }

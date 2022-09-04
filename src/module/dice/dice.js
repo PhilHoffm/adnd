@@ -67,7 +67,7 @@ async function processAbilityCheck(dd) {
 
     async function _processAbilityCheck(token) {
         const targetActor = token.actor;
-        const nTarget = targetActor.data.data.abilities[abilityType].value;
+        const nTarget = targetActor.system.abilities[abilityType].value;
 
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
@@ -134,7 +134,7 @@ async function processSave(dd) {
         utilitiesManager.deleteSaveCache(token);
 
         const targetActor = token.actor;
-        const nTarget = targetActor.data.data.saves[saveType].value;
+        const nTarget = targetActor.system.saves[saveType].value;
         dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
 
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
@@ -275,7 +275,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
     async function _processRollDamage(target) {
-        const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.data.data.attributes.size));
+        const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
 
         debug.log("dice.js rollDamage", { bLargeDMG });
 
@@ -349,8 +349,8 @@ export async function rollAttack(dd) {
         const autoDamage = game.settings.get("osric", "autoDamage");
         const autoCheck = game.settings.get("osric", "autoCheck");
 
-        if (dd.item?.data?.data?.attack?.type) {
-            switch (dd.item.data.data.attack.type) {
+        if (dd.item?.system?.attack?.type) {
+            switch (dd.item.system.attack.type) {
                 case 'melee':
                     playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
                     break;
@@ -379,7 +379,7 @@ export async function rollAttack(dd) {
     }
 
     // if this is a weapon with ammo, use it
-    if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.data.data.attack.type)) {
+    if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
             debug.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
@@ -425,14 +425,14 @@ export async function rollAttack(dd) {
  * @returns 
  */
 async function osricAttackRoll(dd, targetToken) {
-    const nTHACO = dd.source.data.data.attributes.thaco.value;
+    const nTHACO = dd.source.system.attributes.thaco.value;
     // debug.log("dice.js osricAttackRoll", { dd, targetToken })
     // let bHasTarget = false;
     let targetActor;
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
     if (targetToken) {
-        nTargetAC = targetToken.actor.data.data.armorClass[dd.ac];
+        nTargetAC = targetToken.actor.system.armorClass[dd.ac];
         sNameTarget = targetToken.data.name || targetToken.actor.name;
     }
     let bonusFormula = [];
@@ -453,27 +453,27 @@ async function osricAttackRoll(dd, targetToken) {
 
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
-        if (ammo && ammo.data.data?.attack?.modifier) {
-            if (ammo.data.data.attack.modifier !== '0')
-                weaponFormulas.push(`${ammo.data.data.attack.modifier}`);
-        } else if (!ammo && dd.item.data.data?.attack?.modifier) {
-            if (dd.item.data.data.attack.modifier !== '0')
-                weaponFormulas.push(`${dd.item.data.data.attack.modifier}`);
+        if (ammo && ammo.system?.attack?.modifier) {
+            if (ammo.system.attack.modifier !== '0')
+                weaponFormulas.push(`${ammo.system.attack.modifier}`);
+        } else if (!ammo && dd.item.system?.attack?.modifier) {
+            if (dd.item.system.attack.modifier !== '0')
+                weaponFormulas.push(`${dd.item.system.attack.modifier}`);
         }
 
-        if (ammo && ammo.data.data?.attack?.magicBonus)
-            weaponFormulas.push(`${ammo.data.data.attack.magicBonus}`);
+        if (ammo && ammo.system?.attack?.magicBonus)
+            weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
 
-        if (((!ammo) || (ammo && dd.item.data.data.attack.type === 'ranged')) && dd.item.data.data.attack.magicBonus) {
-            weaponFormulas.push(`${dd.item.data.data.attack.magicBonus}`);
+        if (((!ammo) || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
+            weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
         }
 
         // get the modifiers for hit from proficiencies
         let proficientWithWeapon = false;
-        for (const profItem of dd.source.data.data.proficiencies) {
-            for (const weapon of Object.values(profItem.data.data.appliedto)) {
+        for (const profItem of dd.source.system.proficiencies) {
+            for (const weapon of Object.values(profItem.system.appliedto)) {
                 if (weapon.id === dd.item.id) {
-                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.hit, dd.source.getRollData());
+                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
                     profHit += weaponHitMod;
                     proficientWithWeapon = true;
                 }
@@ -483,16 +483,16 @@ async function osricAttackRoll(dd, targetToken) {
         //TODO: use mergeObject for the getRollData() and include @profs and @effMods and @situational?
 
         // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
-        if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data?.attributes?.proficiencies?.weapon?.penalty) || 0;
+        if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
 
 
-        switch (dd.item.data.data.attack.type) {
+        switch (dd.item.system.attack.type) {
             case "melee":
-                if (dd.source.data.data.abilities.str.hit)
+                if (dd.source.system.abilities.str.hit)
                     bonusFormula.push("@abilities.str.hit");
-                if (dd.source.data.data?.mods?.attack?.melee)
+                if (dd.source.systemods?.attack?.melee)
                     bonusFormula.push("@mods.attack.melee");
-                if (dd.source.data.data?.mods?.attack?.value)
+                if (dd.source.system?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
                 if (effSourceMods?.melee)
                     selfEffects += effSourceMods.melee;
@@ -500,13 +500,13 @@ async function osricAttackRoll(dd, targetToken) {
                     targetEffects += effTargetMods.melee;
                 break
             case "thrown":
-                if (dd.source.data.data.abilities.str.hit)
+                if (dd.source.system.abilities.str.hit)
                     bonusFormula.push("@abilities.str.hit");
-                if (dd.source.data.data.abilities.dex.missile)
+                if (dd.source.system.abilities.dex.missile)
                     bonusFormula.push("@abilities.dex.missile");
-                if (dd.source.data.data?.mods?.attack?.thrown)
+                if (dd.source.system?.mods?.attack?.thrown)
                     bonusFormula.push("@mods.attack.thrown");
-                if (dd.source.data.data?.mods?.attack?.value)
+                if (dd.source.system?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
                 if (effSourceMods?.thrown)
                     selfEffects += effSourceMods.thrown;
@@ -514,11 +514,11 @@ async function osricAttackRoll(dd, targetToken) {
                     targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
-                if (dd.source.data.data.abilities.dex.missile)
+                if (dd.source.system.abilities.dex.missile)
                     bonusFormula.push("@abilities.dex.missile");
-                if (dd.source.data.data?.mods?.attack?.ranged)
+                if (dd.source.system?.mods?.attack?.ranged)
                     bonusFormula.push("@mods.attack.ranged");
-                if (dd.source.data.data?.mods?.attack?.value)
+                if (dd.source.system?.mods?.attack?.value)
                     bonusFormula.push("@mods.attack.value");
                 if (effSourceMods?.ranged)
                     selfEffects += effSourceMods.ranged;
@@ -980,23 +980,23 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  */
 export async function rollSkillCheck(dd) {
     debug.log("dice.js rollSkillCheck ", { dd });
-    const abilityCheck = dd.item.data.data.features.ability !== 'none';
+    const abilityCheck = dd.item.system.features.ability !== 'none';
 
-    dd.options.rollAscending = (dd.item.data.data.features.type === 'ascending');
+    dd.options.rollAscending = (dd.item.system.features.type === 'ascending');
     const targetType = dd.options.rollAscending ? "above" : "below";
-    dd.options.formula = dd.item.data.data.features.formula;
+    dd.options.formula = dd.item.system.features.formula;
 
     let nTarget, checkName, slugifyCheckName;
 
     // this is an ability check type.
     if (abilityCheck) {
-        nTarget = dd.source.data.data.abilities[dd.item.data.data.features.ability].value;
-        checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.data.data.features.ability}`);
+        nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
+        checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.system.features.ability}`);
     } else {
         // this is a skill check, general type
         checkName = dd.item.name;
         slugifyCheckName = checkName.slugify({ strict: true });
-        nTarget = dd.item.data.data.features.target;
+        nTarget = dd.item.system.features.target;
     }
     const targetFormula = slugifyCheckName ? `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
     nTarget = await utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
@@ -1008,16 +1008,16 @@ export async function rollSkillCheck(dd) {
     ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
 
         // console.log("dice.js rollSkillCheck", { modType });
-        // console.log("dice.js rollSkillCheck skillItem.data.data.features.modifiers[modType]", skillItem.data.data.features.modifiers[modType]);
+        // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
 
-        mod += parseInt(dd.item.data.data.features.modifiers[modType]);
+        mod += parseInt(dd.item.system.features.modifiers[modType]);
     });
     // apply mods from items like armor/race/etc for this skill
     mod += dd.source.getEquipmentSkillMods(dd.item.name);
 
     // not sure what use the formula will be in future but here it is.
 
-    const modFormula = dd.item.data.data.features.modifiers.formula ? dd.item.data.data.features.modifiers.formula : 0;
+    const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
     let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
     // if (!abilityCheck) modFormula = (-modFormula);
     // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)

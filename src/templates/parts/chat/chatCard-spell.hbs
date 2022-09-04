@@ -23,38 +23,38 @@
             </div>
             
             <div class="grid-container">
-                <div class="grid-item" title="{{item.data.data.range}}">Rng {{item.data.data.range}}</div>
+                <div class="grid-item" title="{{item.system.range}}">Rng {{item.system.range}}</div>
                 
                 {{!-- <div class="grid-item">2</div> --}}
 
                 <div class="grid-item">
                     Comp 
-                    {{#if item.data.data.components.verbal}}V{{/if}}
-                    {{#if item.data.data.components.somatic}}S{{/if}}
-                    {{#if item.data.data.components.material}}M{{/if}}
+                    {{#if item.system.components.verbal}}V{{/if}}
+                    {{#if item.system.components.somatic}}S{{/if}}
+                    {{#if item.system.components.material}}M{{/if}}
                 </div>  
 
-                <div class="grid-item" title="{{item.data.data.durationText}}">Dur {{item.data.data.durationText}}</div>
+                <div class="grid-item" title="{{item.system.durationText}}">Dur {{item.system.durationText}}</div>
 
                 {{!-- <div class="grid-item">5
                     <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
                 </div> --}}
 
-                <div class="grid-item" title="{{item.data.data.castingTime}}">Cast {{item.data.data.castingTime}}</div>  
+                <div class="grid-item" title="{{item.system.castingTime}}">Cast {{item.system.castingTime}}</div>  
 
-                <div class="grid-item" title="{{item.data.data.areaOfEffect}}">AE {{item.data.data.areaOfEffect}}</div>
+                <div class="grid-item" title="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}</div>
 
                 {{!-- <div class="grid-item">8</div> --}}
 
-                <div class="grid-item" title="{{item.data.data.save}}">Save {{item.data.data.save}}</div>  
+                <div class="grid-item" title="{{item.system.save}}">Save {{item.system.save}}</div>  
 
             </div>        
             <div class="chatCard-description">
                 <div style="display: block" class="chatCard-description-short">
-                    {{{ item.data.data.description }}}
+                    {{{ item.system.description }}}
                 </div>
                 <div style="display: none" class="chatCard-description-full">
-                    {{{ item.data.data.description }}}
+                    {{{ item.system.description }}}
                 </div>
                 <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
             </div>

@@ -25,7 +25,7 @@
 
         <div class="grouping-border">
             {{#each config.lootableItemTypes as |category id|}}
-                {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+                {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
                 <div>
                     <div class="category inventory">
                         <div class="actor-titles item-titles" >
@@ -33,7 +33,7 @@
                                 <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
                             </div>
                         </div>
-                        {{#if (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category))}}
+                        {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
                         <div class="item item-list inventory">
                             <div class="actor-titles">
                                 <div class="item flexrow">
@@ -50,7 +50,7 @@
                                     <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
                                 </div>
                             </div>
-                            {{#each (lookup ../actor.data.data (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                            {{#each (lookup ../actor.system (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                                 <li 
                                     class="item item-entry flexrow reveal-hidden"
                                     data-id="{{item.id}}" data-loot="true" data-type="{{item.type}}" data-uuid="{{item.uuid}}">
@@ -65,7 +65,7 @@
                                             <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
                                         </div>
                                     {{/if}}
-                                    <div class="short-field">{{#if item.data.data.quantity}}{{item.data.data.quantity}}{{/if}}</div>
+                                    <div class="short-field">{{#if item.system.quantity}}{{item.system.quantity}}{{/if}}</div>
                                     <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
                                 </li>
                             {{/each}}

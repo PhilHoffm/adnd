@@ -46,7 +46,7 @@
                 </div>
             </div>
             <div class="class-advancement-header">
-                {{#each item.data.data.advancement as |advance index| }}
+                {{#each item.system.advancement as |advance index| }}
                     <li class="flexrow" data-index={{index}}>
                         <div class="class-level flex-text-center">
                             <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>                            
@@ -174,7 +174,7 @@
             </div>
         </div>
         <div class="class-rank-header">
-            {{#each item.data.data.ranks as |rank index| }}
+            {{#each item.system.ranks as |rank index| }}
                 <li class="flexrow" data-index={{index}}>
                     <div class="class-level">
                         <input name="data.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
@@ -226,7 +226,7 @@
             </div>
         </div>
         <div class="class-rank-header">
-            {{#each item.data.data.ranks as |rank index| }}
+            {{#each item.system.ranks as |rank index| }}
                 <li class="flexrow" data-index={{index}}>
                     <div class="class-level">
                         <label>{{rank.level}}</label>
@@ -285,7 +285,7 @@
             </div>
         </div>
         <div class="class-rank-header">
-            {{#each item.data.data.ranks as |rank index| }}
+            {{#each item.system.ranks as |rank index| }}
                 <li class="flexrow">
                     <div class="class-level">
                         <label>{{rank.level}}</label>
@@ -323,7 +323,7 @@
             </div>
         </div>
         <div class="class-rank-header">
-            {{#each item.data.data.ranks as |rank index| }}
+            {{#each item.system.ranks as |rank index| }}
                 <li class="flexrow">
                     <div class="class-level">
                         <label>{{rank.level}}</label>

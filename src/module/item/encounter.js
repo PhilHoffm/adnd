@@ -19,7 +19,7 @@ export async function encounterDrop(item, dropData) {
         let newPos = 1;
         let lastX = dropData.x;
         let lastY = dropData.y;
-        for await (const npcr of item.data.data.npcList) {
+        for await (const npcr of item.system.npcList) {
             // console.log("encounter.js encounterDrop", { npcr });
             // let actor = await Actor.implementation.fromDropData({ id: npcr.id, type: 'Actor', pack: npcr.pack });
             let actor = await game.actors.get(npcr.id);

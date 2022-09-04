@@ -31,7 +31,7 @@
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
-                    data-dtype="Number" {{#unless isGM}}readonly{{else}}{{#if actor.data.data.classes}}readonly{{/if}}{{/unless}} />
+                    data-dtype="Number" {{#unless isGM}}readonly{{else}}{{#if actor.system.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />

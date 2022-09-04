@@ -5,11 +5,11 @@
   <div class="flexrow">
     <h3>{{title}}</h3>
     <div>
-    {{#if actor.data.data.inventory}}
+    {{#if actor.system.inventory}}
       <select class="onuse-item-select" name="inventorySelect">
         {{!-- <optgroup label="{{localize 'CHAT.RollDefault'}}"> --}}
           {{#select inventorySelect}}
-            {{#each actor.data.data.inventory as |item idx|}}
+            {{#each actor.system.inventory as |item idx|}}
                 <option value="{{item.id}}">{{item.name}}</option>
             {{/each}}
           {{/select}}

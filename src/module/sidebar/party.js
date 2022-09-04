@@ -384,12 +384,12 @@ export class PartySidebar extends SidebarTab {
     async awardExperienceToActor(actor, xpPerMember) {
         // xp is running total of xp ever received
         // applyXP is newly received XP that is due to be applied to class(s)
-        const applyXP = (actor.data.data.applyxp || 0) + xpPerMember;
-        const xp = (actor.data.data.xp || 0) + xpPerMember;
+        const applyXP = (actor.system.applyxp || 0) + xpPerMember;
+        const xp = (actor.system.xp || 0) + xpPerMember;
         // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
         await actor.update({
-            'data.applyxp': applyXP,
-            'data.xp': xp
+            'system.applyxp': applyXP,
+            'system.xp': xp
         });
         let chatData = {
             content: `
@@ -530,7 +530,7 @@ export class PartySidebar extends SidebarTab {
             if (token.actor.type === 'npc') {
                 const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
                 if (!dupe) {
-                    const xp = token.actor.data.data.xp.value || 0;
+                    const xp = token.actor.system.xp.value || 0;
                     this.addAward(`${token.name} defeated`, xp, token.id);
                 } else {
                     debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
@@ -641,8 +641,8 @@ export class PartySidebar extends SidebarTab {
         const memberCount = this.getMembers().length;
         if (memberCount) {
             let coinDetails = []
-            for (const coin in lootedActor.data.data.currency) {
-                const count = parseInt(lootedActor.data.data.currency[coin]);
+            for (const coin in lootedActor.system.currency) {
+                const count = parseInt(lootedActor.system.currency[coin]);
                 const coinPer = Math.round(count / memberCount);
                 if (count > 0 && coinPer > 0) {
                     await this.memberSplit(coinPer, coin);
@@ -676,7 +676,7 @@ export class PartySidebar extends SidebarTab {
         for (const member of this.getMembers()) {
             const actor = game.actors.get(member.id);
             if (actor) {
-                const current = parseInt(actor.data.data.currency[coinType]) || 0;
+                const current = parseInt(actor.system.currency[coinType]) || 0;
                 actor.update({ [`data.currency.${coinType}`]: current + coinPer })
                 debug.log("party.js memberSplit", { actor, coinPer, current })
                 // utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)

@@ -15,16 +15,16 @@
                 </div>
             </div>
 
-            {{#if item.data.data.description}}
+            {{#if item.system.description}}
             <div class="chatCard-description">
                 <div style="display: block" class="chatCard-description-short">
                     {{#if item.isIdentifiedRaw}}
-                    {{{ item.data.data.description }}}
+                    {{{ item.system.description }}}
                     {{/if}}
                 </div>
                 <div style="display: none" class="chatCard-description-full">
                     {{#if item.isIdentifiedRaw}}
-                    {{{ item.data.data.description }}}
+                    {{{ item.system.description }}}
                     {{/if}}
                 </div>
                 <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
@@ -38,9 +38,9 @@
                     <div class="flexrow">
                         <div class="action-icon"><img src="{{localize config.icons.general.combat.damage}}" /></div>
                         {{#if item.ammo}}
-                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.ammo.data.data.damage.normal}}{{#if item.ammo.data.data.damage.large}}/{{item.ammo.data.data.damage.large}}{{/if}})</div>
+                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.ammo.system.damage.normal}}{{#if item.ammo.system.damage.large}}/{{item.ammo.system.damage.large}}{{/if}})</div>
                         {{else}}
-                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.data.data.damage.normal}}{{#if item.data.data.damage.large}}/{{item.data.data.damage.large}}{{/if}})</div>
+                            <div class="center-text">{{localize "OSRIC.chat.damage"}} ({{item.system.damage.normal}}{{#if item.system.damage.large}}/{{item.system.damage.large}}{{/if}})</div>
                         {{/if}}
                     </div>
                 </button>

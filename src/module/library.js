@@ -11,9 +11,9 @@ import * as debug from "./debug.js";
 //         // debug.log("game.osric.library spellType", spellType)
 //         worldSpells.forEach(spell => {
 //             // debug.log("game.osric.library spell", spell)
-//             if (spellType && spell.data.data.type.toLowerCase() === spellType) { // get divine or arcane
-//                 if (!spellListByLevel[spellType][spell.data.data.level]) spellListByLevel[spellType][spell.data.data.level] = {};
-//                 spellListByLevel[spellType][spell.data.data.level][spell.id] = spell.name;
+//             if (spellType && spell.system.type.toLowerCase() === spellType) { // get divine or arcane
+//                 if (!spellListByLevel[spellType][spell.system.level]) spellListByLevel[spellType][spell.system.level] = {};
+//                 spellListByLevel[spellType][spell.system.level][spell.id] = spell.name;
 //             } else if (!spellType) { // no type
 //             }
 //         });
@@ -100,7 +100,7 @@ export default async function () {
     //     // create a list of spells
     //     const _spellCombine = (spellType) => {
     //         const _createPackElement = (element) => { return { img: element.img, id: element._id, level: element.data.level, name: element.name, spellType: element.data.type.toLowerCase(), pack: element.pack } };
-    //         const _createWorldElement = (element) => { return { img: element.img, id: element.id, level: element.data.data.level, name: element.name, spellType: element.data.data.type.toLowerCase() } };
+    //         const _createWorldElement = (element) => { return { img: element.img, id: element.id, level: element.system.level, name: element.name, spellType: element.system.type.toLowerCase() } };
     //         let spellList = [];
 
     //         compendiumSpells.forEach(element => {
@@ -114,7 +114,7 @@ export default async function () {
     //         });
 
     //         worldSpells.forEach(element => {
-    //             if (spellType && element.data.data.type.toLowerCase() === spellType) { // get divine or arcane
+    //             if (spellType && element.system.type.toLowerCase() === spellType) { // get divine or arcane
     //                 if (!spellListByLevel[spellType][element.data.level]) spellListByLevel[spellType][element.data.level] = {};
     //                 spellListByLevel[spellType][element.data.level][element.id] = element.name;
     //                 spellList.push(_createWorldElement(element));

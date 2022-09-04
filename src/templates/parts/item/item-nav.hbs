@@ -14,7 +14,7 @@
         {{#if (eq item.data.type 'container')}}
             <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
         {{else}}
-            {{#if item.data.data.itemList.length}}
+            {{#if item.system.itemList.length}}
                 {{#includes item.data.type 'class||race||background'}}
                 {{else}}
                     <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>

@@ -61,7 +61,7 @@
                         {{/if}}
                     </div>
                     {{#if isGM}}
-                    {{#if item.data.data.attributes.magic}}
+                    {{#if item.system.attributes.magic}}
                         <div class="item-xp">
                             <label class="resource-label">XP</label>
                         </div>
@@ -90,7 +90,7 @@
                         {{/if}}        
                     </div>
                     {{#if isGM}}
-                    {{#if item.data.data.attributes.magic}}
+                    {{#if item.system.attributes.magic}}
                     <div class="item-xp">
                         <input type="text" name="data.xp" value="{{data.xp}}" />
                     </div>

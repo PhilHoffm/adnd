@@ -101,14 +101,14 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             // check weapon for magic to hit potency and metal type that works
             if ((sourceItem && sourceItem.type === 'weapon')) {
                 let specialMetal = false; // Need to know if we found special metal in item
-                const targetMagicPotency = targetActor ? (targetActor.data.data.resistances ? targetActor.data.data.resistances.weapon.magicpotency : 0) : 0;
+                const targetMagicPotency = targetActor ? (targetActor.system.resistances ? targetActor.system.resistances.weapon.magicpotency : 0) : 0;
                 let itemPotency = 0;
                 if (sourceItem && sourceItem.type === 'weapon') {
-                    itemPotency = sourceItem.data.data.attack.magicPotency;
+                    itemPotency = sourceItem.system.attack.magicPotency;
                 }
                 // include ammo if it exists
-                if (ammo && ammo.data.data?.attack?.magicPotency) {
-                    itemPotency += ammo.data.data?.attack?.magicPotency;
+                if (ammo && ammo.system?.attack?.magicPotency) {
+                    itemPotency += ammo.system?.attack?.magicPotency;
                 }
 
                 // we also include the action entry from the weapon, incase special settings are used for this attack
@@ -116,7 +116,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 const actionProperties =
                     sourceAction ? Object.values(sourceAction.properties) : [];
                 const itemProperties =
-                    sourceItem ? Object.values(sourceItem.data.data.attributes.properties) : [];
+                    sourceItem ? Object.values(sourceItem.system.attributes.properties) : [];
 
                 let magicPotency = sourceActor.effectiveMagicPotency;
                 if (actionPotency > magicPotency) magicPotency = actionPotency;
@@ -125,7 +125,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 const propertiesList =
                     itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
 
-                const metals = targetActor.type === 'npc' ? Object.values(targetActor.data.data.resistances?.weapon?.metals) : undefined;
+                const metals = targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
                 if (metals && metals.length && propertiesList && propertiesList.length) {
                     for (const metal of metals) {
                         if (propertiesList.includes(metal.type.toLowerCase().trim())) {
@@ -154,10 +154,10 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
 
             // calculate the total "perdiceValue"
             let resistPerdiceValue;
-            if (targetActor.data.data.mods.resists?.perdice?.[damageType]) {
-                resistPerdiceValue = targetActor.data.data.mods.resists?.perdice?.[damageType]
-            } else if (targetActor.data.data.mods.resists?.perdice?.all) {
-                resistPerdiceValue = targetActor.data.data.mods.resists.perdice.all
+            if (targetActor.system.mods.resists?.perdice?.[damageType]) {
+                resistPerdiceValue = targetActor.system.mods.resists?.perdice?.[damageType]
+            } else if (targetActor.system.mods.resists?.perdice?.all) {
+                resistPerdiceValue = targetActor.system.mods.resists.perdice.all
             }
             let resistsPerdice = parseInt(resistPerdiceValue || 0);
             // process perdice modifications first!
@@ -180,7 +180,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             // resists by amount 50%/100%/-100%/whatever entered reduced damage
             let resist;
             try {
-                resist = targetActor.data.data.mods.resists[damageType];
+                resist = targetActor.system.mods.resists[damageType];
             } catch { }
             if (resist && Number.isNumeric(resist)) {
                 const amount = parseInt(resist);
@@ -308,7 +308,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     let nHPDiff = nHPAdjustment;
     if (targetToken) {
         const sNameTarget = targetToken.name;
-        let hpPath = targetToken.actor.data.data.attributes.hp;
+        let hpPath = targetToken.actor.system.attributes.hp;
         const nTargetHPOriginalValue = hpPath.value;
         let nTargetHPResult = nTargetHPOriginalValue;
 
@@ -416,7 +416,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 //                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
 //                     const targetSplit = change.key.split('.');
 //                     if (targetSplit.length == 4) {
-//                         const sourceAlignment = targetActor.data.data.details.alignment;
+//                         const sourceAlignment = targetActor.system.details.alignment;
 //                         const targetAlignment = targetSplit[3];
 //                         // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
 //                         if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
@@ -437,7 +437,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 //                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.type.'))) {
 //                     const targetSplit = change.key.split('.');
 //                     if (typeSplit.length == 4) {
-//                         const targetType = targetActor.data.data.details.type;
+//                         const targetType = targetActor.system.details.type;
 //                         const findTypes = targetSplit[3].trim().toLowerCase();
 //                         if (findTypes.includes(targetType)) {
 //                             if (targetType === findType.trim().toLowerCase()) {
@@ -540,15 +540,15 @@ export async function getRolledDamage(dd) {
         // damage multipliers from mods.*'
         //TODO add flavor for this
         // multiplier general/all
-        if (dd.source.data.data.mods?.damage?.multiplier?.value) {
-            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier.value);
+        if (dd.source.system.s?.damage?.multiplier?.value) {
+            const multiplier = parseInt(dd.source.system.mods.damage.multiplier.value);
             rolledTotal *= multiplier;
             if (rolledTotal < 0) rolledTotal = 1;
         }
 
         // multiplier by ranged/melee/thrown
-        if (dd.source.data.data.mods?.damage?.multiplier?.[dd.item.data.data.attack.type]) {
-            const multiplier = parseInt(dd.source.data.data.mods.damage.multiplier[dd.item.data.data.attack.type]);
+        if (dd.source.system.mods?.damage?.multiplier?.[dd.item.system.attack.type]) {
+            const multiplier = parseInt(dd.source.system.mods.damage.multiplier[dd.item.system.attack.type]);
             rolledTotal *= multiplier;
             if (rolledTotal < 0) rolledTotal = 1;
         }
@@ -598,10 +598,10 @@ export async function getDamageFormulas(targetToken, dd) {
 
     if (sourceItem && sourceItem.type === 'weapon') {
         // add in magic bonus damage
-        const weaponFormulaDamage = sourceItem.data.data.damage.normal;
-        const weaponFormulaBonusDamage = sourceItem.data.data.damage.magicBonus;
+        const weaponFormulaDamage = sourceItem.system.damage.normal;
+        const weaponFormulaBonusDamage = sourceItem.system.damage.magicBonus;
 
-        const largeWeaponFormulaDamage = sourceItem.data.data.damage.large || weaponFormulaDamage;
+        const largeWeaponFormulaDamage = sourceItem.system.damage.large || weaponFormulaDamage;
 
         // addin bonus magic damage if the weapon is identified
         const formulaDamage = weaponFormulaDamage +
@@ -612,25 +612,25 @@ export async function getDamageFormulas(targetToken, dd) {
 
         // include ammo
         const ammo = await dd.item.getAmmo(true);
-        let ammoFormulaDmg = ammo ? ammo.data.data.damage.normal +
-            ((ammo.data.data.damage.magicBonus) ? `+ ${ammo.data.data.damage.magicBonus}` : "") : '';
+        let ammoFormulaDmg = ammo ? ammo.system.damage.normal +
+            ((ammo.system.damage.magicBonus) ? `+ ${ammo.system.damage.magicBonus}` : "") : '';
 
         // if item is ranged weapon also apply it's bonus
-        if (weaponFormulaBonusDamage && ammoFormulaDmg && dd.item.data.data.attack.type === 'ranged') ammoFormulaDmg = `${ammoFormulaDmg} + ${weaponFormulaBonusDamage}`;
-        let ammoLargeFormulaDmg = ammo ? ammo.data.data.damage.large +
-            ((ammo.data.data.damage.magicBonus) ? `+ ${ammo.data.data.damage.magicBonus}` : "") : '';
+        if (weaponFormulaBonusDamage && ammoFormulaDmg && dd.item.system.attack.type === 'ranged') ammoFormulaDmg = `${ammoFormulaDmg} + ${weaponFormulaBonusDamage}`;
+        let ammoLargeFormulaDmg = ammo ? ammo.system.damage.large +
+            ((ammo.system.damage.magicBonus) ? `+ ${ammo.system.damage.magicBonus}` : "") : '';
         // if item is ranged weapon also apply it's bonus
-        if (weaponFormulaBonusDamage && ammoLargeFormulaDmg && dd.item.data.data.attack.type === 'ranged') ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
+        if (weaponFormulaBonusDamage && ammoLargeFormulaDmg && dd.item.system.attack.type === 'ranged') ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
 
         // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
         let bonusFormula = [];
         let profDamage = 0;
         // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.data.data.proficiencies) {
-            for (const weapon of Object.values(profItem.data.data.appliedto)) {
+        for (const profItem of sourceActor.system.proficiencies) {
+            for (const weapon of Object.values(profItem.system.appliedto)) {
                 if (weapon.id === sourceItem.id) {
-                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.data.data.damage, sourceActor.getRollData());
+                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
                     profDamage += weaponDamageMod;
                 }
             }
@@ -639,13 +639,13 @@ export async function getDamageFormulas(targetToken, dd) {
         if (profDamage) bonusFormula.push("@profs");
         if (dd.situational.mod) bonusFormula.push("@situational");
 
-        switch (sourceItem.data.data.attack.type) {
+        switch (sourceItem.system.attack.type) {
             case "melee":
-                if (dd.source.data.data.abilities.str.dmg)
+                if (dd.source.system.abilities.str.dmg)
                     bonusFormula.push("@abilities.str.dmg");
-                if (dd.source.data.data?.mods?.damage?.melee)
+                if (dd.source.system?.mods?.damage?.melee)
                     bonusFormula.push("@mods.damage.melee");
-                if (dd.source.data.data?.mods?.damage?.value)
+                if (dd.source.system?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
                 if (effSourceMods?.melee)
                     selfEffects += effSourceMods.melee;
@@ -654,11 +654,11 @@ export async function getDamageFormulas(targetToken, dd) {
 
                 break
             case "thrown":
-                if (dd.source.data.data.abilities.str.dmg)
+                if (dd.source.system.abilities.str.dmg)
                     bonusFormula.push("@abilities.str.dmg");
-                if (dd.source.data.data?.mods?.damage?.thrown)
+                if (dd.source.system?.mods?.damage?.thrown)
                     bonusFormula.push("@mods.damage.thrown");
-                if (dd.source.data.data?.mods?.damage?.value)
+                if (dd.source.system?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
                 if (effSourceMods?.thrown)
                     selfEffects += effSourceMods.thrown;
@@ -666,9 +666,9 @@ export async function getDamageFormulas(targetToken, dd) {
                     targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
-                if (dd.source.data.data?.mods?.damage?.ranged)
+                if (dd.source.system?.mods?.damage?.ranged)
                     bonusFormula.push("@mods.damage.ranged");
-                if (dd.source.data.data?.mods?.damage?.value)
+                if (dd.source.system?.mods?.damage?.value)
                     bonusFormula.push("@mods.damage.value");
                 if (effSourceMods?.ranged)
                     selfEffects += effSourceMods.ranged;
@@ -716,18 +716,18 @@ export async function getDamageFormulas(targetToken, dd) {
             formula: formulaCalcs,
             // rawformula: `${formulaDamage}${rawFormulaTail}`,
             rawformula: `${formulaCalcs}`,
-            type: ammo ? ammo.data.data.damage.type : sourceItem.data.data.damage.type,
+            type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
             rollData: rollData,
         }];
         largeDamageFormulas = [{
             formula: largeFormulaCalcs,
             // rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
             rawformula: `${largeFormulaCalcs}`,
-            type: ammo ? ammo.data.data.damage.type : sourceItem.data.data.damage.type,
+            type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
             rollData: rollData,
         }];
 
-        const otherdmg = Object.values(ammo ? ammo.data.data.damage.otherdmg : sourceItem.data.data.damage.otherdmg);
+        const otherdmg = Object.values(ammo ? ammo.system.damage.otherdmg : sourceItem.system.damage.otherdmg);
         if (otherdmg.length) {
             otherdmg.forEach(partFormula => {
                 damageFormulas.push({
@@ -817,12 +817,12 @@ export function armorDamage(target, dd) {
         let armorDamageTotal = 0;
         dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
         debug.log("dice.js armor damage", { target, armorDamageTotal });
-        if (target?.actor.data.data?.armors && armorDamageTotal) {
-            target.actor.data.data.armors.forEach(armor => {
-                // .data.data.protection.points
-                if (armor.data.data.protection.points.value > 0) {
-                    const newAP = (armor.data.data.protection.points.value - armorDamageTotal);
-                    armor.update({ 'data.protection.points.value': Math.max(0, newAP) })
+        if (target?.actor.system?.armors && armorDamageTotal) {
+            target.actor.system.armors.forEach(armor => {
+                // .system.protection.points
+                if (armor.system.protection.points.value > 0) {
+                    const newAP = (armor.system.protection.points.value - armorDamageTotal);
+                    armor.update({ 'system.protection.points.value': Math.max(0, newAP) })
                     if (newAP < 1) {
                         dialogManager.dialogNotification(`Your <b>${armor.name}</b> is no longer functional.`, 'OK', 'Protection Broken')
                         // utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Protection Broken', `Your ${armor.name} is no longer functional.`)

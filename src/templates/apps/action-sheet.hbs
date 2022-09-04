@@ -136,19 +136,19 @@
                             </div>
                             {{#if (eq action.resource.type 'item')}}
                                 <div class="action-resource-item">
-                                    {{!-- {{#if @root.actor.data.data.inventory}}
+                                    {{!-- {{#if @root.actor.system.inventory}}
                                         <select name="resource.itemId">
-                                            {{selectOptions @root.actor.data.data.inventory selected=action.resource.itemId localize=false}}
+                                            {{selectOptions @root.actor.system.inventory selected=action.resource.itemId localize=false}}
                                         </select>
                                     {{else}}
                                         <label>{{localize "OSRIC.noinventory"}}</label>
                                     {{/if}} --}}
 
-                                    {{#if @root.actor.data.data.inventory}}
+                                    {{#if @root.actor.system.inventory}}
                                         <select name="resource.itemId">
                                             {{#select action.resource.itemId}}
                                                 <option value="">{{localize "OSRIC.none"}}</option>
-                                                {{#each @root.actor.data.data.inventory as |item idx|}}
+                                                {{#each @root.actor.system.inventory as |item idx|}}
                                                     <option value="{{item.id}}">{{item.name}}</option>
                                                 {{/each}}
                                             {{/select}}

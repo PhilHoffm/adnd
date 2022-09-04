@@ -26,7 +26,7 @@
                             <label>Mod</label>
                             {{#ifnoteq data.attack.type 'melee'}}
                                 <label>Range</label>
-                                {{#if item.actor.data.data.inventory}}
+                                {{#if item.actor.system.inventory}}
                                     <label>Ammo</label>
                                 {{else}}
                                     {{#if item.actor}}
@@ -60,11 +60,11 @@
                             </div>
                         </div>
                         {{#includes data.attack.type 'ranged||thrown'}}
-                            {{#if item.actor.data.data.inventory}}
+                            {{#if item.actor.system.inventory}}
                                 <select name="data.resource.itemId">
                                     {{#select data.resource.itemId}}
                                         <option value="">{{localize "OSRIC.none"}}</option>
-                                        {{#each item.actor.data.data.inventory as |item idx|}}
+                                        {{#each item.actor.system.inventory as |item idx|}}
                                             <option value="{{item.id}}">{{item.name}}</option>
                                         {{/each}}
                                     {{/select}}

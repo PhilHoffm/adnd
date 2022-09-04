@@ -2,34 +2,34 @@
 {{!-- combat bar buttons --}}
 <div class="combat-bar flexrow">
     <div class="bar">
-        <div class="combat-value">{{actor.data.data.armorClass.normal}}</div>
+        <div class="combat-value">{{actor.system.armorClass.normal}}</div>
         <div class="combat-label">{{ localize "OSRIC.armorclassabbr" }}</div>
     </div>
     {{!-- <div class="bar">
-        <div class="combat-value">{{actor.data.data.armorClass.shieldless}}</div>
+        <div class="combat-value">{{actor.system.armorClass.shieldless}}</div>
         <div class="combat-label">{{ localize "OSRIC.defensestyle.shieldless" }}</div>
     </div>
     <div class="bar">
-        <div class="combat-value">{{actor.data.data.armorClass.rear}}</div>
+        <div class="combat-value">{{actor.system.armorClass.rear}}</div>
         <div class="combat-label">{{ localize "OSRIC.defensestyle.rear" }}</div>
     </div> --}}
 
      <div class="bar">
-        <div class="combat-value">{{actor.data.data.attributes.hp.value}}</div>
+        <div class="combat-value">{{actor.system.attributes.hp.value}}</div>
         <div class="combat-label">{{ localize "OSRIC.hp" }}</div>
     </div>
 
     {{!-- <div class="bar">
-        <div class="combat-value">{{actor.data.data.attributes.hp.max}}</div>
+        <div class="combat-value">{{actor.system.attributes.hp.max}}</div>
         <div class="combat-label">{{ localize "OSRIC.max" }}</div>
     </div> --}}
 
     {{!-- movement speeds --}}
      <div class="bar">
         {{#if (eq actor.type 'npc')}}
-            <div class="combat-value">{{actor.data.data.movement}}</div>
+            <div class="combat-value">{{actor.system.movement}}</div>
         {{else}}
-            <div class="combat-value">{{actor.data.data.attributes.movement.value}}</div>
+            <div class="combat-value">{{actor.system.attributes.movement.value}}</div>
         {{/if}}
         <div class="combat-label">{{ localize "OSRIC.move" }}</div>
     </div>
@@ -48,7 +48,7 @@
         <div class="combat-label">{{ localize "OSRIC.initiative" }}</div>
     </div>
     <div class="initiative-block">
-        <div style="{{#if actor.data.data.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" title="Roll initiative">
+        <div style="{{#if actor.system.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" title="Roll initiative">
             <i class="fas fa-dice-d20"></i>
         </div> 
     </div>
@@ -60,7 +60,7 @@
 <fieldset class="border-top">
     <legend>{{localize "OSRIC.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
-        {{#each actor.data.data.matrix as |matrix index|}}
+        {{#each actor.system.matrix as |matrix index|}}
             <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
                 <div class="ac">{{matrix.ac}}</div>
                 <div class="hit">{{matrix.hit}}</div>
@@ -74,7 +74,7 @@
 </fieldset>
 
 {{!-- weapons --}}
-{{#if actor.data.data.weapons}}
+{{#if actor.system.weapons}}
     <div class="weapon-block">
         {{> "systems/osric/templates/parts/actor/weaponlist-block.hbs"}}
     </div>
@@ -91,7 +91,7 @@
 {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
 
 {{!-- skills --}}
-{{#if actor.data.data.skills}}
+{{#if actor.system.skills}}
     <div class="skill-block">
         {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
     </div>

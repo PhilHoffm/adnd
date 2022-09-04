@@ -30,7 +30,7 @@ export class OSRICItem extends Item {
   prepareData() {
     super.prepareData();
     // console.log("item.js prepareData ITEM ====> this", this);
-    const data = this.data;
+    // const data = this.data;
   }
 
   /** @override */
@@ -41,41 +41,35 @@ export class OSRICItem extends Item {
     }).then(async () => {
 
       // for v10
-      // this.nameRaw = this.name;
-      // if (!this.isIdentified) {
-      //   this.name = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
-      // }
       this.name = this.getName();
-      
-      // console.log("item.js prepareDerivedData this", duplicate(this));
-      const itemData = this.data;
 
       // console.log("item.js prepareDerivedData itemData", itemData);
       action.prepareDerivedData(this);
 
-      if (this.isOwned && itemData.data.quantity > 0 &&
+      if (this.isOwned && this.system.quantity > 0 &&
         !game.osric.config.nonInventoryTypes.includes(this.type) &&
-        (itemData.data.location.state === 'equipped' || itemData.data.location.state === 'carried')) {
+        (this.system.location.state === 'equipped' || this.system.location.state === 'carried')) {
 
-        itemData.carriedweight = parseFloat((itemData.data.quantity * itemData.data.weight).toFixed(2));
+        this.system.carriedweight = parseFloat((this.system.quantity * this.system.weight).toFixed(2));
       }
       if (this.isOwned) {
         this.ammo = await this.getAmmo();
       }
       // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
-      // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.data.data.actions);
+      // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.system.actions);
 
-      this._prepareContains(this.data);
+      this._prepareContains();
     })
   }
 
   /**
    * prepare contans list for contained items
    */
-  async _prepareContains(data) {
+  async _prepareContains() {
+    console.log("item.js _prepareContains", this);
     let contains = [];
-    if (data.data.itemList.length) {
-      for (const carried of data.data.itemList) {
+    if (this.system.itemList.length) {
+      for (const carried of this.system.itemList) {
         try {
           // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
           const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
@@ -97,7 +91,7 @@ export class OSRICItem extends Item {
 
   //getting to return item alias
   get alias() {
-    return this.data.data.alias;
+    return this.system.alias;
   }
 
   /**getter to determine if item is identified  */
@@ -105,22 +99,22 @@ export class OSRICItem extends Item {
     if (game.user.isGM) {
       return true;
     } else {
-      const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
+      const identified = this.system?.attributes ? this.system.attributes.identified : true;
       return identified;
     }
   }
   get isIdentifiedRaw() {
-    const identified = this.data?.data?.attributes ? this.data.data.attributes.identified : true;
+    const identified = this.system?.attributes ? this.system.attributes.identified : true;
     return identified;
   }
   get notIdentified() {
     return !this.isIdentified;
   }
   get isMagic() {
-    return this.data?.data?.attributes ? this.data.data.attributes.magic : false;
+    return this.system?.attributes ? this.system.attributes.magic : false;
   }
   get notMagic() {
-    return this.data?.data?.attributes ? !this.data.data.attributes.magic : true;
+    return this.system?.attributes ? !this.system.attributes.magic : true;
   }
   // /** @override */
   // get name() {
@@ -143,18 +137,18 @@ export class OSRICItem extends Item {
    */
   getName() {
     if (!game.osric.config.settings.identificationItem)
-      return super.name;
+      return this.name;
 
     if (game.user.isGM)
-      return `${super.name}`;
+      return `${this.name}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
       return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
     }
-    return super.name;
+    return this.name;
   }
 
   get nameRaw() {
-    return super.name;
+    return this.name;
   }
 
   /**
@@ -169,8 +163,8 @@ export class OSRICItem extends Item {
 
   //getter to return if this is ammo
   get isAmmo() {
-    if (['ammunition'].includes(this.data.data?.attributes?.type.toLowerCase()) ||
-      ['ammunition'].includes(this.data.data?.attributes?.subtype.toLowerCase())) {
+    if (['ammunition'].includes(this.system?.attributes?.type.toLowerCase()) ||
+      ['ammunition'].includes(this.system?.attributes?.subtype.toLowerCase())) {
       return true;
     }
     return false;
@@ -190,7 +184,7 @@ export class OSRICItem extends Item {
    * is this item equpped?
    */
   get isEquipped() {
-    return (this.isOwned && this.data.data.location?.state === 'equipped');
+    return (this.isOwned && this.system.location?.state === 'equipped');
   }
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
@@ -220,7 +214,7 @@ export class OSRICItem extends Item {
 
     await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
 
-    const rAG = this.data.data.actionList[this.data.data.actions[0]?.name];
+    const rAG = this.system.actionList[this.system.actions[0]?.name];
     let cardData = {
       config: OSRIC,
       ...this.data,
@@ -251,7 +245,7 @@ export class OSRICItem extends Item {
     const data = {
       item: this,
       sourceActor: actor,
-      actions: this.data.data.actions
+      actions: this.system.actions
     }
 
     switch (type) {
@@ -295,18 +289,18 @@ export class OSRICItem extends Item {
     if (this.isOwned) {
       // set quantity to 1 if it's set to 0
       // console.log("item.js postCreateItem", this);
-      if (!this.data.data.quantity) {
-        updates['data.quantity'] = 1;
+      if (!this.system.quantity) {
+        updates['system.quantity'] = 1;
       }
       // look for inventory items, set default equip state
       if (!game.osric.config.nonInventoryTypes.includes(this.data.type)) {
         switch (this.data.type) {
           case 'armor':
           case 'weapon':
-            updates['data.location.state'] = game.osric.library.const.location.EQUIPPED;
+            updates['system.location.state'] = game.osric.library.const.location.EQUIPPED;
             break;
           default:
-            updates['data.location.state'] = game.osric.library.const.location.CARRIED;
+            updates['system.location.state'] = game.osric.library.const.location.CARRIED;
             break;
         }
       }
@@ -334,7 +328,7 @@ export class OSRICItem extends Item {
   async getAmmo(ammoIsWeapon = false) {
     let ammo = null;
     if (this.isOwned && this.actor && this.type === 'weapon') {
-      const ammoId = this.data.data?.resource?.itemId;
+      const ammoId = this.system?.resource?.itemId;
       if (ammoId) {
         ammo = await this.actor.getEmbeddedDocument("Item", ammoId);
         // only return ammo if it's a weapon if ammoIsWeapon
@@ -355,12 +349,12 @@ export class OSRICItem extends Item {
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
     const ammo = await this.getAmmo(true);
     const item = ammo ? ammo : this;
-    if (item?.data?.data?.attack?.type && item.isIdentified) {
-      statblock += ` #ATK <b>${item.data.data.attack.perRound}</b> SPD <b>${this.data.data.attack.speed}</b>`
+    if (item?.system?.attack?.type && item.isIdentified) {
+      statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
 
-      switch (item.data.data.attack.type) {
+      switch (item.system.attack.type) {
         case 'ranged':
-          statblock += ` RNG <b>${item.data.data.attack.range.short}/${item.data.data.attack.range.medium}/${item.data.data.attack.range.long}</b>`;
+          statblock += ` RNG <b>${item.system.attack.range.short}/${item.system.attack.range.medium}/${item.system.attack.range.long}</b>`;
           break;
 
         default:

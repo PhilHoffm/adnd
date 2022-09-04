@@ -1,11 +1,11 @@
-{{!-- {{log "actions-block-inventory-mini.hbs actionInventory" actor.data.data.actionInventory}} --}}
+{{!-- {{log "actions-block-inventory-mini.hbs actionInventory" actor.system.actionInventory}} --}}
 
-{{#if actor.data.data.itemActionCount}}
+{{#if actor.system.itemActionCount}}
   <div class="hud-actions">
-    <div class="mini-actions-buttons" style="--action-button-size: {{actor.data.data.itemActionCount}};">
-      {{#each actor.data.data.actionInventory as |item id|}}
-        {{#if item.data.data.actionCount}}
-          {{#each item.data.data.actionList as |actionGroup actionGroupName|}}
+    <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.itemActionCount}};">
+      {{#each actor.system.actionInventory as |item id|}}
+        {{#if item.system.actionCount}}
+          {{#each item.system.actionList as |actionGroup actionGroupName|}}
               <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}" title="{{actionGroupName}}">
                   <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{actionGroupName}}</div>
               </li>

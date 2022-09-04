@@ -173,7 +173,7 @@ export class OSRICItemBrowser extends Application {
                 // debug.log("item-browser.js getData", { filter, value })
                 if (value) {
                     data.items = data.items.filter(i => {
-                        const dataValue = getProperty(i.data.data, filter);
+                        const dataValue = getProperty(i.system, filter);
                         return (dataValue && String(dataValue)?.match(new RegExp(`${value}`, 'ig')));
                     });
                 }
@@ -366,9 +366,9 @@ export class OSRICItemBrowser extends Application {
                         debug.log("item-browser.js _aquireItem", { count })
 
                         //TODO: apply margin value? discount/overcharge?
-                        const price = (item.data.data.cost.value * count);
-                        const currency = item.data.data.cost.currency;
-                        const purse = parseInt(actor.data.data.currency[currency]);
+                        const price = (item.system.cost.value * count);
+                        const currency = item.system.cost.currency;
+                        const purse = parseInt(actor.system.currency[currency]);
                         if (purse < price) {
                             ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
                             return;

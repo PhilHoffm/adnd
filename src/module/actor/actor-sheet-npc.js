@@ -84,11 +84,11 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
         const hdValue = this.actor.effectiveHD;
         if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
-            const saveBundle = foundry.utils.deepClone(this.actor.data.data.saves);
+            const saveBundle = foundry.utils.deepClone(this.actor.system.saves);
             for (let [key, cSaveType] of Object.entries(saveBundle)) {
                 saveBundle[key].value = systemSaveTable[hdValue][OSRIC.saveArrayMap[key]];
             };
-            this.actor.update({ 'data.saves': saveBundle });
+            this.actor.update({ 'system.saves': saveBundle });
         } else {
             debug.log("actor-sheet-nps.js _recalculateSaves FALSE CONFIRM");
         }
@@ -102,20 +102,20 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         utilitiesManager.cleanStaleSheetLocks(this);
         if (game.user.isGM) {
             super.render(force, options);
-        } else if (force && !game.user.isGM && !game.paused && !this.object.data.data.opened) {
+        } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-npc.js render',
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: this.object.token.id,
-                update: { 'data.opened': game.user.id },
+                update: { 'system.opened': game.user.id },
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.data.img);
             super.render(force, options);
-        } else if (!game.paused && game.user.id === this.object.data.data.opened) {
+        } else if (!game.paused && game.user.id === this.object.system.opened) {
             super.render(force, options);
-        } else if (!game.paused && this.object.data.data?.opened && game.user.id !== this.object.data.data.opened) {
-            const userLooting = game.users.get(this.object.data.data.opened);
+        } else if (!game.paused && this.object.system?.opened && game.user.id !== this.object.system.opened) {
+            const userLooting = game.users.get(this.object.system.opened);
             ui.notifications.error(`${this.object.token.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`)
         } else if (game.paused) {
             ui.notifications.error(`${this.object.token.name} cannot be looted while game is paused.`)

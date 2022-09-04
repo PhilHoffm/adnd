@@ -298,7 +298,7 @@ export class OSRICCombat extends Combat {
 
     processOngoingHealthAdjustments(combatant) {
         // console.log("processOngoingHealthAdjustments token", combatant);
-        const regenValue = combatant.actor.data.data?.mods?.heal?.regen ?? 0;
+        const regenValue = combatant.actor.system?.mods?.heal?.regen ?? 0;
         // console.log("processRegen regenValue", regenValue);
         if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
         if (!combatant.isDefeated) this.processOngoingDamage(combatant);

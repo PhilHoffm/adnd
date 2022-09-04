@@ -208,9 +208,9 @@ async function runGMCommand(data) {
 export function adjustActorHealth(actor, adjustment) {
     // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
 
-    const nCurrent = parseInt(actor.data.data.attributes.hp.value);
-    const nMax = parseInt(actor.data.data.attributes.hp.max);
-    const nMin = parseInt(actor.data.data.attributes.hp.min);
+    const nCurrent = parseInt(actor.system.attributes.hp.value);
+    const nMax = parseInt(actor.system.attributes.hp.max);
+    const nMin = parseInt(actor.system.attributes.hp.min);
 
     let nNew = nCurrent + parseInt(adjustment);
     if (nNew > nMax) nNew = nMax;
@@ -244,7 +244,7 @@ async function setHealthStatusMarkers(targetActor) {
     const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
 
     if (thisActorsToken) {
-        const defeated = targetActor.data.data.attributes.hp.value <= targetActor.data.data.attributes.hp.min;
+        const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
@@ -266,7 +266,7 @@ async function setHealthStatusMarkers(targetActor) {
  * @param {Boolean} bValue  Set true or false
  */
 export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
-    let memSlots = foundry.utils.deepClone(actor.data.data.spellInfo.memorization);
+    let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
     memSlots[slotType][slotLevel][slotIndex].cast = bValue;
     await actor.update({ "data.spellInfo.memorization": memSlots })
 }
@@ -279,7 +279,7 @@ export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValu
  */
 export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
     // console.log("utilitis.js  isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
-    const spellUsed = actor.data.data.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
+    const spellUsed = actor.system.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
     return spellUsed;
 }
 
@@ -294,17 +294,17 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
  */
 export async function useWeaponAmmo(actor, weapon) {
     // console.log("utilities.js useWeaponAmmo", { actor, weapon })
-    let itemId = weapon.data.data.resource.itemId;
+    let itemId = weapon.system.resource.itemId;
     if (!itemId) {
         itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
-        await weapon.update({ 'data.resource.itemId': itemId });
+        await weapon.update({ 'system.resource.itemId': itemId });
     }
     if (itemId) {
         let item = actor.items.get(itemId);
         if (item) {
-            let itemCount = item.data.data.quantity;
+            let itemCount = item.system.quantity;
             if (itemCount - 1 >= 0) {
-                await item.update({ 'data.quantity': (itemCount - 1) });
+                await item.update({ 'system.quantity': (itemCount - 1) });
                 return true;
             }
         }
@@ -322,7 +322,7 @@ export async function useWeaponAmmo(actor, weapon) {
  */
 export async function useActionCharge(actor, itemSource, action) {
     // console.log("utilities.js useActionCharge", { actor, action })
-    let actionBundle = itemSource ? foundry.utils.deepClone(itemSource.data.data.actions) : foundry.utils.deepClone(actor.data.data.actions);
+    let actionBundle = itemSource ? foundry.utils.deepClone(itemSource.system.actions) : foundry.utils.deepClone(actor.system.actions);
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;
@@ -362,11 +362,11 @@ export async function useActionCharge(actor, itemSource, action) {
             let item = await actor.getEmbeddedDocument("Item", itemId);
             // console.log("utilities.js useActionCharge item", item)
             if (item) {
-                let itemCount = item.data.data.quantity;
+                let itemCount = item.system.quantity;
                 // console.log("utilities.js useActionCharge itemCount", itemCount)
                 if ((itemCount - cost) >= 0) {
                     // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
-                    await item.update({ 'data.quantity': (itemCount - cost) });
+                    await item.update({ 'system.quantity': (itemCount - cost) });
                     return true;
                 } else {
                     return false;
@@ -408,10 +408,10 @@ export async function evaluateFormulaValue(formula, data = {}) {
  */
 export async function postNPCTokenCreate(token) {
     // wont run this if the npc token already has a .max value
-    // if (!token.actor.data.data.attributes.hp.max) {
-    const hitdice = String(token.actor.data.data.hitdice);
-    const hpCalc = String(token.actor.data.data.hpCalculation);
-    const hpStatic = parseInt(token.actor.data.data.attributes.hp.value);
+    // if (!token.actor.system.attributes.hp.max) {
+    const hitdice = String(token.actor.system.hitdice);
+    const hpCalc = String(token.actor.system.hpCalculation);
+    const hpStatic = parseInt(token.actor.system.attributes.hp.value);
     let formula = "";
 
     let hp = 0;
@@ -468,12 +468,12 @@ export async function postNPCTokenCreate(token) {
     }
 
     // if we have a list of damage entries and nothing in actions, create some
-    const damageList = token.actor.data.data.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
+    const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
 
     console.log("Error in _postNPCTokenCreate: ", { damageList, token })
 
     if (damageList?.length) {
-        if (!token.actor.data.data.actions || token.actor.data.data.actions?.length < 1) {
+        if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
             actionManager.createActionForNPCToken(token, damageList);
         }
     }
@@ -490,8 +490,8 @@ export async function postNPCTokenCreate(token) {
     };
 
     // generate coin formulas when spawning npc
-    for (const coin in token.actor.data.data.currency) {
-        const formula = token.actor.data.data.currency[coin];
+    for (const coin in token.actor.system.currency) {
+        const formula = token.actor.system.currency[coin];
         if (formula) {
             const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
             actorUpdates[`data.currency.${coin}`] = coinValue;
@@ -860,7 +860,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
  * @param {*} sheet 
  */
 export async function cleanStaleSheetLocks(sheet) {
-    const lockId = sheet.object.data.data.opened;
+    const lockId = sheet.object.system.opened;
     if (lockId) {
         // debug.log("utilities.js cleanStaleSheetLocks", { lockId });
         const lockedBy = game.users.get(lockId);
@@ -871,7 +871,7 @@ export async function cleanStaleSheetLocks(sheet) {
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
-                update: { 'data.opened': null },
+                update: { 'system.opened': null },
             });
         }
     }

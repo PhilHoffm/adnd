@@ -50,29 +50,29 @@ export async function actionsHUD(token, selected) {
     const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
         {
             actor: actor,
-            data: actor.data.data,
+            data: actor.system,
         })
     const skillsDisplay = await renderTemplate('systems/osric/templates/parts/actor/skills-block-mini.hbs',
         {
             actor: actor,
-            data: actor.data.data,
+            data: actor.system,
         })
 
     // add spell memorization section
     const spellsDisplay = await renderTemplate('systems/osric/templates/parts/actor/memorization-block-mini.hbs',
         {
             actor: actor,
-            data: actor.data.data,
+            data: actor.system,
         })
 
     // add a action based selection to TokenHUD when clicked for quick access
     const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
         {
             actor: actor,
-            data: actor.data.data,
-            actions: actor.data.data.actions,
-            actionList: actor.data.data.actionList,
-            actionCount: Object.keys(actor.data.data.actionList).length
+            data: actor.system,
+            actions: actor.system.actions,
+            actionList: actor.system.actionList,
+            actionCount: Object.keys(actor.system.actionList).length
         })
 
     // add a actorID tag so we can compare. If they click from one token to another display doesnt change

@@ -189,7 +189,7 @@ export default function () {
         return options.inverse(this);
     });
 
-    /** (getproperty item.data.data 'protection.ac') */
+    /** (getproperty item.system. 'protection.ac') */
     Handlebars.registerHelper('getproperty', function (data, varpath) {
         if (data && varpath) {
             try {

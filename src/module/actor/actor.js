@@ -16,24 +16,10 @@ export class OSRICActor extends Actor {
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
   }
 
-  //getting to return actor alias
+  //getter to return actor alias
   get alias() {
-    return this.data.data.alias;
+    return this.system.alias;
   }
-
-  // /** @override */
-  // get name() {
-  //   if (!game.osric.config.settings.identificationActor)
-  //     return super.name;
-
-  //   if (['npc', 'lootable'].includes(this.type)) {
-  //     if (!game.user.isGM && !this.isIdentified) {
-  //       return this.alias ? this.alias : game.i18n.localize("OSRIC.unknownActor");
-  //     }
-  //   }
-
-  //   return super.name;
-  // }
 
   /**
    * 
@@ -43,7 +29,7 @@ export class OSRICActor extends Actor {
    */
   getName() {
     if (!game.osric.config.settings.identificationActor)
-      return super.name;
+      return this.name;
 
     if (['npc', 'lootable'].includes(this.type)) {
       if (!game.user.isGM && !this.isIdentified) {
@@ -51,15 +37,15 @@ export class OSRICActor extends Actor {
       }
     }
 
-    return super.name;
+    return this.name;
   }
 
   get nameRaw() {
-    return super.name;
+    return this.name;
   }
   /** getting for identified */
   get isIdentified() {
-    return this.data.data.attributes.identified;
+    return this.system.attributes.identified;
   }
   /**
    * 
@@ -105,10 +91,10 @@ export class OSRICActor extends Actor {
    */
   prepareData() {
     // console.trace("prepareData", this)
-    this.data.data.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
+    this.system.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
 
-    const data = this.data.data;
+    const data = this.system;
     data.config = OSRIC;
 
     this._prepareCharacterData(data);
@@ -137,7 +123,7 @@ export class OSRICActor extends Actor {
     // }
 
 
-    const data = this.data.data;
+    const data = this.system;
     const isPC = (this.type === "character");
 
     // @data.abilities.*, ability fields like opendoors, spell failure
@@ -170,7 +156,7 @@ export class OSRICActor extends Actor {
     // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
 
-    // actionManager.populateFormulaEvals(this, this.data.data.actions);
+    // actionManager.populateFormulaEvals(this, this.system.actions);
 
     // this is a backhanded way to make sure the party-tracker entry
     // is current.
@@ -283,13 +269,13 @@ export class OSRICActor extends Actor {
     data.rank.levels.divine = parseInt(data.spellInfo.level.divine.value + parseInt(data.mods?.levels?.divine || 0));
 
     // Go through classes on character and get levels so we can reference as @rank.levels.fighter @rank.levels.paladin etc...
-    this.data.data.classes.forEach(classEntry => {
+    this.system.classes.forEach(classEntry => {
       // const match = classEntry.name.match(/^(\w+)/);
       // const className = match ? match[1].toLowerCase() : '';
       const className = classEntry.name.slugify({ strict: true });
       if (className) {
         // get advancement records for this class to find level
-        const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
+        const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
         const level = this.getClassLevel(classEntry);
         if (level) {
           data.rank.levels[className] =
@@ -317,14 +303,14 @@ export class OSRICActor extends Actor {
     let skillStart = 0;
 
     // find the best weapon/non-weapon prof slot count starting and earned per level
-    this.data.data.classes.forEach(classEntry => {
-      if (classEntry.data.data.proficiencies.weapon.earnLevel < weaponEarn) weaponEarn = classEntry.data.data.proficiencies.weapon.earnLevel;
-      if (classEntry.data.data.proficiencies.skill.earnLevel < skillEarn) skillEarn = classEntry.data.data.proficiencies.skill.earnLevel;
+    this.system.classes.forEach(classEntry => {
+      if (classEntry.system.proficiencies.weapon.earnLevel < weaponEarn) weaponEarn = classEntry.system.proficiencies.weapon.earnLevel;
+      if (classEntry.system.proficiencies.skill.earnLevel < skillEarn) skillEarn = classEntry.system.proficiencies.skill.earnLevel;
 
-      if (classEntry.data.data.proficiencies.weapon.starting > weaponStart) weaponStart = classEntry.data.data.proficiencies.weapon.starting;
-      if (classEntry.data.data.proficiencies.skill.starting > skillStart) skillStart = classEntry.data.data.proficiencies.skill.starting;
+      if (classEntry.system.proficiencies.weapon.starting > weaponStart) weaponStart = classEntry.system.proficiencies.weapon.starting;
+      if (classEntry.system.proficiencies.skill.starting > skillStart) skillStart = classEntry.system.proficiencies.skill.starting;
 
-      if (classEntry.data.data.proficiencies.penalty > nonProfPenalty) nonProfPenalty = classEntry.data.data.proficiencies.penalty;
+      if (classEntry.system.proficiencies.penalty > nonProfPenalty) nonProfPenalty = classEntry.system.proficiencies.penalty;
     });
 
     weaponProfs += weaponStart;
@@ -345,10 +331,10 @@ export class OSRICActor extends Actor {
     let spentWeapon = 0;
     let spentNonWeapon = 0;
     for (const profItem of data.proficiencies) {
-      spentWeapon += parseInt(profItem.data.data.cost);
+      spentWeapon += parseInt(profItem.system.cost);
     }
     for (const skillItem of data.skills) {
-      spentNonWeapon += parseInt(skillItem.data.data.features.cost);
+      spentNonWeapon += parseInt(skillItem.system.features.cost);
     }
 
     data.attributes.proficiencies.weapon.used = spentWeapon;
@@ -395,51 +381,51 @@ export class OSRICActor extends Actor {
     for (const item of data.armors) {
 
       //if using armor damage and the protection points are 0, dont coint it.
-      if (useAD && parseInt(item.data.data.protection.points.value) < 1)
+      if (useAD && parseInt(item.system.protection.points.value) < 1)
         continue;
 
       // debug.log("actor.js _prepareArmorClass", item)
-      if (item.data.data.location.state === 'equipped') {
-        switch (item.data.data.protection.type) {
+      if (item.system.location.state === 'equipped') {
+        switch (item.system.protection.type) {
           case "armor":
           case 'warding':
-            if (item.data.data.protection.ac < bestArmor) {
+            if (item.system.protection.ac < bestArmor) {
 
               // warding isn't "armor"
-              if (item.data.data.protection.type === 'armor') {
-                if (item.data.data.attributes.magic && !wornMagicArmor) wornMagicArmor = true;
+              if (item.system.protection.type === 'armor') {
+                if (item.system.attributes.magic && !wornMagicArmor) wornMagicArmor = true;
                 if (!wornArmor) wornArmor = true;
                 if (!wornLeatherArmor && item.name.toLowerCase().includes('leather')) wornLeatherArmor = true;
               } else {
                 if (!wornWarding) wornWarding = true;
               }
 
-              bestArmor = parseInt(item.data.data.protection.ac);
-              bestArmorMod = parseInt(item.data.data.protection.modifier);
+              bestArmor = parseInt(item.system.protection.ac);
+              bestArmorMod = parseInt(item.system.protection.modifier);
             }
             break;
 
           case "shield":
-            shieldArmor += parseInt(item.data.data.protection.ac) + parseInt(item.data.data.protection.modifier);
-            if (item.data.data.attributes.magic && !wornMagicShield) wornMagicShield = true;
+            shieldArmor += parseInt(item.system.protection.ac) + parseInt(item.system.protection.modifier);
+            if (item.system.attributes.magic && !wornMagicShield) wornMagicShield = true;
             if (!wornShield) wornShield = true;
 
             break;
 
           case "ring":
-            ringArmor = parseInt(item.data.data.protection.modifier);
+            ringArmor = parseInt(item.system.protection.modifier);
             if (!wornRing) wornRing = true;
             if (ringArmor > bestWornRing) bestWornRing = ringArmor;
             break;
 
           case "cloak":
-            cloakArmor = parseInt(item.data.data.protection.modifier);
+            cloakArmor = parseInt(item.system.protection.modifier);
             if (!wornCloak) wornRing = true;
             if (cloakArmor > bestWornCloak) bestWornRing = cloakArmor;
             break;
 
           default:
-            otherArmor += parseInt(item.data.data.protection.modifier);
+            otherArmor += parseInt(item.system.protection.modifier);
             break;
         }
       } // is equipped?
@@ -484,7 +470,7 @@ export class OSRICActor extends Actor {
      * data.mods.ac.front.ranged
      * data.mods.ac.front.melee
      * 
-     * let armorFront = parseInt(data.data.mods.ac.front.value || 0);
+     * let armorFront = parseInt(system.mods.ac.front.value || 0);
      * let armorRear  = parseInt(data.mods.ac.rear.value || 0);
      * 
      * let armorMeleeFront = parseInt(data.mods.ac.front.melee || 0);
@@ -729,43 +715,43 @@ export class OSRICActor extends Actor {
   _prepareCharacterItems(data) {
     // debug.log("actor.js _prepareCharacterItems data-->", data);
 
-    data.weapons = this.data.items.filter(function (item) { return item.type === 'weapon' });
+    data.weapons = this.items.filter(function (item) { return item.type === 'weapon' });
 
-    data.potions = this.data.items.filter(function (item) { return item.type === 'potion' });
+    data.potions = this.items.filter(function (item) { return item.type === 'potion' });
 
-    data.proficiencies = this.data.items.filter(function (item) { return item.type === 'proficiency' });
+    data.proficiencies = this.items.filter(function (item) { return item.type === 'proficiency' });
 
-    data.skills = this.data.items.filter(function (item) { return (item.type === 'skill') });
+    data.skills = this.items.filter(function (item) { return (item.type === 'skill') });
 
     // spells but not type scroll
-    data.spells = this.data.items.filter(function (item) { return item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() !== 'scroll' });
+    data.spells = this.items.filter(function (item) { return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() !== 'scroll' });
 
     // spells but type set to scroll
-    data.scrolls = this.data.items.filter(function (item) {
-      return item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll'
+    data.scrolls = this.items.filter(function (item) {
+      return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() === 'scroll'
     });
 
-    data.armors = this.data.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
+    data.armors = this.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
 
-    data.containers = this.data.items.filter(function (item) { return item.type === 'container' });
+    data.containers = this.items.filter(function (item) { return item.type === 'container' });
 
-    data.backgrounds = this.data.items.filter(function (item) { return item.type === 'background' });
+    data.backgrounds = this.items.filter(function (item) { return item.type === 'background' });
 
-    data.classes = this.data.items.filter(function (item) { return item.type === 'class' });
+    data.classes = this.items.filter(function (item) { return item.type === 'class' });
 
-    data.abilityList = this.data.items.filter(function (item) { return item.type === 'ability' });
+    data.abilityList = this.items.filter(function (item) { return item.type === 'ability' });
 
-    data.activeClasses = this.data.items.filter(function (item) { return item.type === 'class' && item.data.data.active });
-    data.deactiveClasses = this.data.items.filter(function (item) { return item.type === 'class' && !item.data.data.active });
+    data.activeClasses = this.items.filter(function (item) { return item.type === 'class' && item.system.active });
+    data.deactiveClasses = this.items.filter(function (item) { return item.type === 'class' && !item.system.active });
 
-    // data.gear = this.data.items.filter(function (item) { return item.type === 'item' });
-    data.gear = this.data.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
+    // data.gear = this.items.filter(function (item) { return item.type === 'item' });
+    data.gear = this.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
-    data.races = this.data.items.filter(function (item) { return item.type === 'race' });
+    data.races = this.items.filter(function (item) { return item.type === 'race' });
     data.details.race = data.races[0];
 
-    data.inventory = this.data.items.filter(function (item) {
+    data.inventory = this.items.filter(function (item) {
       return !game.osric.config.nonInventoryTypes.includes(item.type)
     });
 
@@ -773,9 +759,9 @@ export class OSRICActor extends Actor {
 
     // for now we're excluding spells, we'll need to sort out how to do scrolls if we want to use them like that
     // TODO How to deal with this for scrolls?
-    data.actionInventory = this.data.items.filter(function (item) {
+    data.actionInventory = this.items.filter(function (item) {
       if (!item.isIdentified) return false;
-      if ((item.type === 'spell' && item.data.data?.attributes?.type.toLowerCase() === 'scroll'))
+      if ((item.type === 'spell' && item.system?.attributes?.type.toLowerCase() === 'scroll'))
         return true;
       if (item.type !== 'spell') return true;
     });
@@ -783,12 +769,12 @@ export class OSRICActor extends Actor {
 
     // calculate weight carried/encumbrance
     const weightItems = this.items.filter((item) => {
-      return ['equipped', 'carried'].includes(item.data?.data?.location?.state);
+      return ['equipped', 'carried'].includes(item.system?.location?.state);
     });
     let carriedWeight = 0;
     weightItems.forEach(item => {
-      const count = parseFloat(item.data?.data?.quantity) || 0;
-      const weight = parseFloat(item.data?.data?.weight) || 0;
+      const count = parseFloat(item.system?.quantity) || 0;
+      const weight = parseFloat(item.system?.weight) || 0;
       carriedWeight += (count * weight);
     });
     //TODO: add coin weight carried 
@@ -1057,8 +1043,8 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js _chatRoll token===================", { token });
     // debug.log("actor.js _chatRoll", { data, actionSource });
 
-    const actions = actionSource.data.data.actionList[data.actionGroup].actions;
-    const rAG = actionSource.data.data.actionList[data.actionGroup];
+    const actions = actionSource.system.actionList[data.actionGroup].actions;
+    const rAG = actionSource.system.actionList[data.actionGroup];
 
     let cardData = {
       ...this.data,
@@ -1086,7 +1072,7 @@ export class OSRICActor extends Actor {
    */
   getClassLevel(classEntry) {
     let level = 0;
-    const advancement = classEntry.data.data?.advancement ? Object.values(classEntry.data.data.advancement) : undefined;
+    const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
     if (advancement && advancement.length) {
       level = advancement[advancement.length - 1].level;
     }
@@ -1100,9 +1086,9 @@ export class OSRICActor extends Actor {
    */
   getMaxLevel() {
     let maxLevel = 1;
-    this.data.data.classes.forEach((classEntry) => {
+    this.system.classes.forEach((classEntry) => {
       const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
+      const advBundle = Object.values(classSource.system.advancement);
       if (advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
 
@@ -1114,9 +1100,9 @@ export class OSRICActor extends Actor {
     */
   getMaxActiveLevel() {
     let maxLevel = 1;
-    this.data.data.classes.forEach((classEntry) => {
+    this.system.classes.forEach((classEntry) => {
       const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
+      const advBundle = Object.values(classSource.system.advancement);
       if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
 
@@ -1131,8 +1117,8 @@ export class OSRICActor extends Actor {
    */
   getActiveClassCount() {
     let classCount = 0;
-    this.data.data.classes.forEach((classEntry) => {
-      if (classEntry.data.data.active) classCount++;
+    this.system.classes.forEach((classEntry) => {
+      if (classEntry.system.active) classCount++;
     });
 
     return classCount;
@@ -1144,9 +1130,9 @@ export class OSRICActor extends Actor {
    */
   getMaxDeactiveLevel() {
     let maxLevel = 1;
-    this.data.data.classes.forEach((classEntry) => {
+    this.system.classes.forEach((classEntry) => {
       const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.data.data.advancement);
+      const advBundle = Object.values(classSource.system.advancement);
       if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
     });
 
@@ -1161,6 +1147,7 @@ export class OSRICActor extends Actor {
    * @param {*} data 
    */
   async _createTokenPrototype(data) {
+    console.log("actor.js __createTokenPrototype", { data });
     let createData = {}
 
     if (!data.token) {
@@ -1258,9 +1245,9 @@ export class OSRICActor extends Actor {
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
         const source = this.items.get(itemId);
-        if (source && source.data.data?.itemList && source.data.data.itemList.length) {
+        if (source && source.system?.itemList && source.system.itemList.length) {
           let itemIdList = [];
-          for (const entry of source.data.data.itemList) {
+          for (const entry of source.system.itemList) {
             const deleteItem = this.getEmbeddedDocument("Item", entry.id);
             if (deleteItem) itemIdList.push(entry.id);
           }
@@ -1287,7 +1274,7 @@ export class OSRICActor extends Actor {
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
-        // console.log("actor.js createEmbeddedDocuments source", source);
+        console.log("actor.js createEmbeddedDocuments source", { source });
 
         // check for sub-items and add them
         if (source && source.data?.itemList && source.data.itemList.length) {
@@ -1350,8 +1337,8 @@ export class OSRICActor extends Actor {
    */
   canCastSpells() {
     let hasSlots = false;
-    for (const spellType in this.data.data.spellInfo.slots) {
-      Object.values(this.data.data.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
+    for (const spellType in this.system.spellInfo.slots) {
+      Object.values(this.system.spellInfo.slots[spellType].value).forEach((slotCount, index) => {
         if (slotCount > 0) {
           hasSlots = true;
         }
@@ -1393,13 +1380,13 @@ export class OSRICActor extends Actor {
   // is this npc dead?
   get isDead() {
     if (this.type === 'character') return false;
-    // debug.log("actor.js isDead", this.data.data.attributes.hp)
-    return (this.data.data.attributes.hp.max !== 0 && this.data.data.attributes.hp.value === 0);
+    // debug.log("actor.js isDead", this.system.attributes.hp)
+    return (this.system.attributes.hp.max !== 0 && this.system.attributes.hp.value === 0);
   }
 
   get isLootable() {
 
-    // debug.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.data.data.lootable)
+    // debug.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.system.lootable)
 
     switch (this.type) {
       case 'npc':
@@ -1408,7 +1395,7 @@ export class OSRICActor extends Actor {
         break;
 
       case 'lootable':
-        const lootable = this.data.data.lootable;
+        const lootable = this.system.lootable;
         // if this is loot actor and it's a token
         if (lootable && this.isToken) return true;
         break;
@@ -1467,7 +1454,7 @@ export class OSRICActor extends Actor {
     debug.log("actor.js longRest:", this.name)
     let updates = [];
     // reset all spell memorizations
-    const memBundle = foundry.utils.deepClone(this.data.data.spellInfo.memorization);
+    const memBundle = foundry.utils.deepClone(this.system.spellInfo.memorization);
     for (const spellType of ['arcane', 'divine']) {
       for (let level = 0; level < memBundle[spellType].length; level++) {
         for (let slot = 0; slot < Object.values(memBundle[spellType][level]).length; slot++) {
@@ -1478,20 +1465,20 @@ export class OSRICActor extends Actor {
     //
 
     // reset daily actions on actor directly
-    const actionBundle = foundry.utils.deepClone(this.data.data.actons) || [];
+    const actionBundle = foundry.utils.deepClone(this.system.actons) || [];
     for (let act = 0; act < actionBundle.length; act++) {
       if (actionBundle[act].resource.type === 'daily') {
         actionBundle[act].resource.value = 0;
       }
     }
     this.update({
-      'data.spellInfo.memorization': memBundle,
-      'data.actions': actionBundle
+      'system.spellInfo.memorization': memBundle,
+      'system.actions': actionBundle
     });
 
     // scan inventory of actor for items with daily resets
     for (const item of this.items) {
-      const itemActionBundle = foundry.utils.deepClone(item.data.data.actions) || [];
+      const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
       for (let act = 0; act < itemActionBundle.length; act++) {
         if (itemActionBundle[act].resource.type === 'charged'
           && itemActionBundle[act].resource.reusetime === 'daily') {
@@ -1499,7 +1486,7 @@ export class OSRICActor extends Actor {
         }
       }
       item.update({
-        'data.actions': itemActionBundle
+        'system.actions': itemActionBundle
       });
     }
     //  
@@ -1525,7 +1512,7 @@ export class OSRICActor extends Actor {
     if (token) {
       // debug.log("actor.js updateTokenLight", token);
       for (const effect of this.effects) {
-        // debug.log("actor.js updateTokenLight ", { effect }, effect.isSuppressed)
+        debug.log("actor.js updateTokenLight ", { effect })
         if (!effect.data.disabled && !effect.isSuppressed) {
           // debug.log("actor.js updateTokenLight ", { effect })
           for (const change of effect.data.changes) {
@@ -1581,13 +1568,13 @@ export class OSRICActor extends Actor {
       //   // debug.log("actor.js updateTokenLight no sightFound")
       //   let visionRange = 0;
       //   if (this.type === 'npc') {
-      //     const visionCheck = (this.data.data?.specialDefenses + this.data.data?.specialAttacks) || '';
+      //     const visionCheck = (this.system?.specialDefenses + this.system?.specialAttacks) || '';
       //     const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
       //     visionRange = match ? parseInt(remain[0]) : 0;
       //   } else {
       //     // pcs are assumed to have a race applied and race will have effects
       //     // to manage their own vision
-      //     // visionRange = parseInt(this.data.data.attributes.vision?.value);
+      //     // visionRange = parseInt(this.system.attributes.vision?.value);
       //   }
       //   if (visionRange) {
       //     token.update({
@@ -1637,7 +1624,7 @@ export class OSRICActor extends Actor {
     // debug.log("actor.js _prepareSpellsByLevel", actor.name);
 
     const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
-      const spellLevel = spell.data.data.level;
+      const spellLevel = spell.system.level;
       const spellId = spell.id;
       if (!spellsByLevel[spellType][spellLevel]) spellsByLevel[spellType][spellLevel] = {};
       spellsByLevel[spellType][spellLevel][spellId] = spell.name;
@@ -1646,20 +1633,20 @@ export class OSRICActor extends Actor {
 
     const arcaneSpellList = game.collections.get('Item').filter(i =>
       i.type === 'spell' &&
-      i.data.data.type.toLowerCase() === 'arcane');
+      i.system.type.toLowerCase() === 'arcane');
     const divineSpellList = game.collections.get('Item').filter(i =>
       i.type === 'spell' &&
-      i.data.data.type.toLowerCase() === 'divine');
+      i.system.type.toLowerCase() === 'divine');
 
     const packItems = game.osric.library.packs?.items;
 
     // debug.log("actor.js _prepareSpellsByLevel", { packItems });
     const arcanePackList = packItems?.filter(i =>
       i.type === 'spell' &&
-      i.data.data.type.toLowerCase() === 'arcane');
+      i.system.type.toLowerCase() === 'arcane');
     const divinePackList = packItems?.filter(i =>
       i.type === 'spell' &&
-      i.data.data.type.toLowerCase() === 'divine');
+      i.system.type.toLowerCase() === 'divine');
 
     // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
 
@@ -1675,14 +1662,14 @@ export class OSRICActor extends Actor {
     // arcane and local divine spells
     for (const typeOfSpell of ['arcane', 'divine']) {
       // check inventory for arcane spells for everyone
-      actor.data.data.spells.forEach(spell => {
-        const spellType = spell.data.data.type.toLowerCase();
+      actor.system.spells.forEach(spell => {
+        const spellType = spell.system.type.toLowerCase();
         //TODO check if the spell is "known" ?
         if (spellType && spellType === typeOfSpell) {
-          const spellLevel = spell.data.data.level;
-          const spellLearned = spell.data.data?.learned;
+          const spellLevel = spell.system.level;
+          const spellLearned = spell.system?.learned;
           const spellId = spell.id;
-          if ((actor.data.data.spellInfo.slots[spellType].value[spellLevel])) {
+          if ((actor.system.spellInfo.slots[spellType].value[spellLevel])) {
             if ((spellType === 'arcane' && spellLearned) || (spellType === 'divine'))
               _insertSpellByLevel(spellsByLevel, spell, spellType);
           }
@@ -1702,11 +1689,11 @@ export class OSRICActor extends Actor {
     let majorFocusFilters = '';
     let majorFilter = [];
     let minorFilter = [];
-    actor.data.data.classes.forEach(c => {
-      if (c.data.data.features.focus.minor)
-        minorFilter.push(c.data.data.features.focus.minor)
-      if (c.data.data.features.focus.major)
-        majorFilter.push(c.data.data.features.focus.major)
+    actor.system.classes.forEach(c => {
+      if (c.system.features.focus.minor)
+        minorFilter.push(c.system.features.focus.minor)
+      if (c.system.features.focus.major)
+        majorFilter.push(c.system.features.focus.major)
     });
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
@@ -1720,8 +1707,8 @@ export class OSRICActor extends Actor {
         //level 1-3
         minorSpells = divineSpells.filter(i => {
           return (
-            (parseInt(i.data.data.level) || 0) <= 3 &&
-            String(i.data.data.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
+            (parseInt(i.system.level) || 0) <= 3 &&
+            String(i.system.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
         });
         if (minorSpells) {
           minorSpells.forEach(spell => {
@@ -1732,7 +1719,7 @@ export class OSRICActor extends Actor {
       if (majorFocusFilters) {
         //level 1-max
         majorSpells = divineSpells.filter(i => {
-          return (String(i.data.data.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
+          return (String(i.system.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
         });
 
         majorSpells.forEach(spell => {
@@ -1778,7 +1765,7 @@ export class OSRICActor extends Actor {
   //getter to return HD, HDMOD
   get getHitDice() {
     if (this.type === 'npc') {
-      const hitDice = this.data.data.hitdice;
+      const hitDice = this.system.hitdice;
       const [match, ...remain] = hitDice.match(/^(\d+)(([+\-])(\d+))?/);
       let hdValue = 0;
       if (remain.length) {
@@ -1868,7 +1855,7 @@ export class OSRICActor extends Actor {
     let mod = 0;
     // get list of equipped items
     const equippedItems = this.items.filter((item) => {
-      return ['equipped'].includes(item.data?.data?.location?.state);
+      return ['equipped'].includes(item.system?.location?.state);
     });
     const specialItems = this.items.filter((item) => {
       return ['race', 'background', 'ability'].includes(item.type);
@@ -1876,8 +1863,8 @@ export class OSRICActor extends Actor {
     const itemList = equippedItems.concat(specialItems);
 
     itemList.forEach(item => {
-      if (item.data.data.attributes?.skillmods)
-        for (const skillmod of Object.values(item.data.data.attributes.skillmods)) {
+      if (item.system.attributes?.skillmods)
+        for (const skillmod of Object.values(item.system.attributes.skillmods)) {
           if (name.toLowerCase() === skillmod.name.toLowerCase()) {
             mod += skillmod.value;
           }
@@ -2025,20 +2012,20 @@ export class OSRICActor extends Actor {
       switch (triggerType) {
 
         case 'alignment':
-          if (actor.data.data.details.alignment === triggerValue) {
+          if (actor.system.details.alignment === triggerValue) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
 
         case 'type':
-          const types = actor.data.data.details.type.toLowerCase().split(',')
+          const types = actor.system.details.type.toLowerCase().split(',')
           if (types.includes(triggerValue)) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
 
         case 'size':
-          if (actor.data.data.attributes.size === triggerValue) {
+          if (actor.system.attributes.size === triggerValue) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
