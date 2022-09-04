@@ -26,36 +26,38 @@ export class OSRICToken extends Token {
  */
 export class OSRICTokenDocument extends TokenDocument {
 
-    /** @override */
-    get name() {
+    // /** @override */
+    // get name() {
 
+    //     if (['npc', 'lootable'].includes(this.actor.type)) {
+    //         if (!game.user.isGM) {
+    //             // actor already does all the revelvant checks/points to alias
+    //             return this.actor.name
+    //         }
+    //     }
+
+    //     return super.name;
+    // }
+    get nameRaw() {
+        return this.name;
+    }
+
+    getName() {
         if (['npc', 'lootable'].includes(this.actor.type)) {
             if (!game.user.isGM) {
                 // actor already does all the revelvant checks/points to alias
-                return this.actor.name
+                return this.actor.getName();
             }
         }
-
-        return super.name;
-    }
-    get nameRaw() {
-        return super.name;
+        return this.name;
     }
 
-    // prepareDerivedData() {
-    //     // for v10 requirements
-    //     // debug.log("token.js prepareDerivedData", this)
-    //     // super.prepareDerivedData();
-
-    //     // this.nameRaw = this.name;
-    //     // if (['npc', 'lootable'].includes(this.actor?.type)) {
-    //     //     if (!game.user.isGM) {
-    //     //         if (!this.actor.isIdentified) {
-    //     //             this.name = game.i18n.localize("OSRIC.unknownActor");
-    //     //         }
-    //     //     }
-    //     // }
-    // }
+    prepareDerivedData() {
+        //     // for v10 requirements
+        //     // debug.log("token.js prepareDerivedData", this)
+        super.prepareDerivedData();
+        this.name = this.getName();
+    }
 
     /**@override */
     static getTrackedAttributes(data, _path = []) {

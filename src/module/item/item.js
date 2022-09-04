@@ -45,7 +45,8 @@ export class OSRICItem extends Item {
       // if (!this.isIdentified) {
       //   this.name = `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
       // }
-
+      this.name = this.getName();
+      
       // console.log("item.js prepareDerivedData this", duplicate(this));
       const itemData = this.data;
 

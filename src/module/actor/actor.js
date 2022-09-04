@@ -126,6 +126,8 @@ export class OSRICActor extends Actor {
     super.prepareDerivedData();
 
     // for v10
+    this.name = this.getName();
+
     // this.nameRaw = this.name;
     // // pcs don't get to see name
     // if (['npc', 'lootable'].includes(this.type)) {
@@ -1236,7 +1238,8 @@ export class OSRICActor extends Actor {
         // unknown actor type
       }
       // this will need to change to updateSource() for v10
-      await this.data.update(createData);
+      // await this.data.update(createData);
+      await this.updateSource(createData);
     }
   }
 
