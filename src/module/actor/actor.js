@@ -21,8 +21,27 @@ export class OSRICActor extends Actor {
     return this.data.data.alias;
   }
 
-  /** @override */
-  get name() {
+  // /** @override */
+  // get name() {
+  //   if (!game.osric.config.settings.identificationActor)
+  //     return super.name;
+
+  //   if (['npc', 'lootable'].includes(this.type)) {
+  //     if (!game.user.isGM && !this.isIdentified) {
+  //       return this.alias ? this.alias : game.i18n.localize("OSRIC.unknownActor");
+  //     }
+  //   }
+
+  //   return super.name;
+  // }
+
+  /**
+   * 
+   * Returns name, wrapper for old "getter name" for v10
+   * 
+   * @returns 
+   */
+  getName() {
     if (!game.osric.config.settings.identificationActor)
       return super.name;
 
@@ -34,6 +53,7 @@ export class OSRICActor extends Actor {
 
     return super.name;
   }
+
   get nameRaw() {
     return super.name;
   }

@@ -37,6 +37,8 @@ export class OSRICActorSheet extends ActorSheet {
     const sheetData = super.getData();
     // console.log("actor-sheet.js getData", { baseData })
 
+    this.actor.name = this.actor.getName();
+    
     const data = {
       isGM: game.user.isGM,
       isNPC: this.actor.type === "npc",

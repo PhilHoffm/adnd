@@ -121,10 +121,28 @@ export class OSRICItem extends Item {
   get notMagic() {
     return this.data?.data?.attributes ? !this.data.data.attributes.magic : true;
   }
-  /** @override */
-  get name() {
+  // /** @override */
+  // get name() {
+  //   if (!game.osric.config.settings.identificationItem)
+  //     return super.name();
+
+  //   if (game.user.isGM)
+  //     return `${super.name}`;
+  //   if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
+  //     return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+  //   }
+  //   return super.name;
+  // }
+
+  /**
+   * 
+   * Wrapper for old getting for item.name
+   * 
+   * @returns 
+   */
+  getName() {
     if (!game.osric.config.settings.identificationItem)
-      return super.name();
+      return super.name;
 
     if (game.user.isGM)
       return `${super.name}`;
@@ -133,6 +151,7 @@ export class OSRICItem extends Item {
     }
     return super.name;
   }
+
   get nameRaw() {
     return super.name;
   }

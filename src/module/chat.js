@@ -21,7 +21,7 @@ export function renderChatMessages(message, html, data) {
 
     // if (chatCard.length > 0) {
     // console.log("chat.js", "renderChatMessages", "data.message.speaker.actor", data.message.speaker.actor);
-    let actor = game.actors.get(message.data.speaker.actor);
+    let actor = game.actors.get(message.speaker.actor);
 
     const isOwner = (actor && actor.isOwner);
     // const isAuthor = (actor && (actor.id == data.author.id));
@@ -114,8 +114,8 @@ function updateForItemIdentification(message, html) {
             const itemType = secureName.parentNode.dataset?.type;
             // debug.log("updateForItemIdentification", secureName.innerHTML);
             if (itemType === 'item' && itemId) {
-                const sceneId = message.data.speaker.scene;
-                const tokenId = message.data.speaker.token;
+                const sceneId = message.speaker.scene;
+                const tokenId = message.speaker.token;
                 const scene = sceneId ? game.scenes.get(sceneId) : null;
                 const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
                 const item = await token.actor.getEmbeddedDocument("Item", itemId);
@@ -168,8 +168,8 @@ function updateForBlindRolls(message, html) {
  * @param {*} html 
  */
 export function updateForNPCIdentification(message, html) {
-    const sceneId = message.data.speaker.scene;
-    const tokenId = message.data.speaker.token;
+    const sceneId = message.speaker.scene;
+    const tokenId = message.speaker.token;
     const scene = sceneId ? game.scenes.get(sceneId) : null;
     const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
 
@@ -182,7 +182,7 @@ export function updateForNPCIdentification(message, html) {
             const itemType = secureName.parentNode.dataset?.type;
             if (itemType !== 'item') {
                 // debug.log("chat.js _showSecureName", { msgTokenId })
-                if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
+                if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
                     // debug.log("chat.js _showSecureName 1", { secureName })
                     // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
                     secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
@@ -190,7 +190,7 @@ export function updateForNPCIdentification(message, html) {
                     const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                     if (token) {
                         secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
-                    } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.data.disposition !== 1) {
+                    } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
                         secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
                     }
 
@@ -421,7 +421,7 @@ async function chatAction(event) {
             if (game.user.isGM) {
                 const bDamage = (parentDataset.isDamage === 'true');
                 const adjustment = parseInt(parentDataset.hpAdjustment);
-                let hpPath = targetActor.data.data.attributes.hp;
+                let hpPath = targetActor.system.attributes.hp;
 
                 // console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
 

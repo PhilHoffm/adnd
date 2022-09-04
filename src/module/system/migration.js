@@ -7,16 +7,16 @@ import * as debug from "../debug.js";
 
 export function migrationChecks() {
     const currentVersion = game.settings.get("osric", "systemMigrationVersion");
-    debug.log("migration.js migrationChecks", { currentVersion }, game.system.data.version);
+    debug.log("migration.js migrationChecks", { currentVersion }, game.system.version);
 
     if (!currentVersion) {
-        return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
+        return game.settings.set("osric", "systemMigrationVersion", game.system.version);
     }
 
     const needsMigration = !currentVersion || isNewerVersion('1.0.76', currentVersion);
     if (!needsMigration) {
-        if (game.system.data.version != currentVersion)
-            return game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
+        if (game.system.version != currentVersion)
+            return game.settings.set("osric", "systemMigrationVersion", game.system.version);
         return;
     }
 
@@ -30,7 +30,7 @@ export function migrationChecks() {
  * 
  */
 export async function migrateWorld() {
-    ui.notifications.info(`Applying System Migration for version ${game.system.data.version}. Please be patient and do not close your game or shut down your server.`, { permanent: true });
+    ui.notifications.info(`Applying System Migration for version ${game.system.version}. Please be patient and do not close your game or shut down your server.`, { permanent: true });
 
     // const migrationData = await getMigrationData();
     let migrationData;
@@ -103,8 +103,8 @@ export async function migrateWorld() {
 
     // Set the migration as complete
     debug.log("migration.js migrationChecks UPDATING COMPLETE");
-    game.settings.set("osric", "systemMigrationVersion", game.system.data.version);
-    ui.notifications.info(`System Migration to version ${game.system.data.version} completed!`, { permanent: true });
+    game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    ui.notifications.info(`System Migration to version ${game.system.version} completed!`, { permanent: true });
 }
 
 /**
@@ -225,14 +225,14 @@ export const migrateItemData = function (item, migrationData) {
 function _migrateCost(item, updateData) {
     debug.log("migration.js _migrateCost", { item, updateData })
     if (['item', 'weapon', 'armor', 'potion'].includes(item.type)) {
-        const originalCost = item.data.cost;
+        const originalCost = item.cost;
         if (originalCost) {
             if (originalCost.match(/\d+ \w+/)) {
                 const [itemCost, itemCurrency] = originalCost.split(" ");
                 const newCost = { value: parseInt(itemCost) || 0, currency: itemCurrency };
-                updateData["data.cost"] = newCost;
+                updateData["cost"] = newCost;
             } else {
-                updateData["data.-=cost"] = null;
+                updateData["-=cost"] = null;
             }
         }
     }
