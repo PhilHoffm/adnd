@@ -1215,6 +1215,7 @@ export class OSRICActor extends Actor {
       } else {
         // unknown actor type
       }
+      // this will need to change to updateSource() for v10
       await this.data.update(createData);
     }
   }

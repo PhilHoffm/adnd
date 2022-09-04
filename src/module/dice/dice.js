@@ -483,7 +483,7 @@ async function osricAttackRoll(dd, targetToken) {
         //TODO: use mergeObject for the getRollData() and include @profs and @effMods and @situational?
 
         // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
-        if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data.attributes.proficiencies.weapon.penalty);
+        if (!proficientWithWeapon) profHit += parseInt(dd.source.data.data?.attributes?.proficiencies?.weapon?.penalty) || 0;
 
 
         switch (dd.item.data.data.attack.type) {
