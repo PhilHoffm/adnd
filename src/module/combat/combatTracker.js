@@ -29,7 +29,7 @@ export class OSRICCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        // debug.log("combatTracker.js getData", { data }, this);
+        debug.log("combatTracker.js getData", { data }, this);
         // data.turns.for(turn => { debug.log("combatTracker.js getData", { turn }) })
         return data;
     }
@@ -195,7 +195,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextRound() {
-        let turn = this.data.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
+        let turn = this.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
         if (this.settings.skipDefeated && (turn !== null)) {
             turn = this.turns.findIndex(t => !t.isDefeated);
             if (turn === -1) {
@@ -203,7 +203,7 @@ export class OSRICCombat extends Combat {
                 turn = 0;
             }
         }
-        // let advanceTime = Math.max(this.turns.length - (this.data.turn || 0), 0) * CONFIG.time.turnTime;
+        // let advanceTime = Math.max(this.turns.length - (this.turn || 0), 0) * CONFIG.time.turnTime;
         // advanceTime += CONFIG.time.roundTime;
         // OSR systems advance time by round counter, not turns, per round.
         const advanceTime = CONFIG.time.roundTime;
@@ -217,10 +217,10 @@ export class OSRICCombat extends Combat {
      */
     async previousRound() {
         let turn = (this.round === 0) ? 0 : Math.max(this.turns.length - 1, 0);
-        if (this.data.turn === null) turn = null;
+        if (this.turn === null) turn = null;
         const round = Math.max(this.round - 1, 0);
-        // let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.turnTime;
-        // let advanceTime = -1 * (this.data.turn || 0) * CONFIG.time.roundTime;
+        // let advanceTime = -1 * (this.turn || 0) * CONFIG.time.turnTime;
+        // let advanceTime = -1 * (this.turn || 0) * CONFIG.time.roundTime;
         const advanceTime = round > 0 ? -CONFIG.time.roundTime : 0;
         return this.update({ round, turn }, { advanceTime });
     }

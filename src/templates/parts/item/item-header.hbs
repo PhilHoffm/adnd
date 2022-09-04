@@ -20,11 +20,11 @@
     <div>
         <div class="item">
 
-            {{#includes item.data.type 'class||ability||skill||proficiency||bundle||encounter'}}
+            {{#includes item.type 'class||ability||skill||proficiency||bundle||encounter'}}
             {{else}}
                 <div class="item-magic-checks">
                     {{#if item.isOwned}}
-                        {{#if (eq item.data.type 'spell')}}
+                        {{#if (eq item.type 'spell')}}
                             <div><input type="checkbox" name="data.learned" {{ checked data.learned }} /></div>
                             <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
                         {{/if}}
@@ -45,7 +45,7 @@
             {{/includes}}
 
 
-            {{#includes item.data.type 'item||container||armor||weapon||potion'}}
+            {{#includes item.type 'item||container||armor||weapon||potion'}}
                 <div class="item-header-titles flexrow">
                     <div class="item-quantity short-number">
                         <label class="resource-label">Quantity</label>

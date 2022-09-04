@@ -1281,7 +1281,7 @@ export class OSRICActor extends Actor {
           const createSubItems = [];
           const addedSubItemIds = [];
           for (const subItem of source.data.itemList) {
-            // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
+            console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
             if (source.type !== 'class' && subItem.id !== source._id) {
@@ -2142,7 +2142,7 @@ export class OSRICActor extends Actor {
       for (const change of effect.data.changes) {
         // console.log("dice.js getSaveModifiersFromEffects change", { change })
         if (change.mode == modes.CUSTOM &&
-          (change.key === `data.mods.saves.${saveType}` || change.key === `data.mods.saves.all`)) {
+          (change.key === `system.mods.saves.${saveType}` || change.key === `system.mods.saves.all`)) {
           if (change.value.match(/^(\d+)( (.*))?/)) {
             const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
             // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })

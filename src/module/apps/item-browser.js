@@ -374,7 +374,7 @@ export class OSRICItemBrowser extends Application {
                             return;
                         } else {
                             const newPurse = purse - price;
-                            await actor.update({ [`data.currency.${currency}`]: newPurse });
+                            await actor.update({ [`system.currency.${currency}`]: newPurse });
                         }
                     }
                     const itemData = item.toObject();

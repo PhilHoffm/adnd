@@ -100,12 +100,12 @@ export async function rollItemMacro(rollParameters) {
 
     if (type === 'memorization') {
         // console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
-        const macro = game.macros.find(m => (parseInt(getProperty(m, "data.flags.osric.memorization.level")) === slevel &&
-            parseInt(getProperty(m, "data.flags.osric.memorization.index")) === sindex &&
-            getProperty(m, "data.flags.osric.memorization.type") === stype));
+        const macro = game.macros.find(m => (parseInt(getProperty(m, "flags.osric.memorization.level")) === slevel &&
+            parseInt(getProperty(m, "flags.osric.memorization.index")) === sindex &&
+            getProperty(m, "flags.osric.memorization.type") === stype));
         // console.log("macros.js", "rollItemMacro", { macro })
         if (macro) {
-            const memSlots = getProperty(actor, "data.data.spellInfo.memorization");
+            const memSlots = getProperty(actor, "system.spellInfo.memorization");
             const memSlot = memSlots[stype][slevel][sindex];
             // console.log("macros.js rollItemMacro", { memSlots, memSlot })
             item = await actor.getEmbeddedDocument("Item", memSlot.id);

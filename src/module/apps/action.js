@@ -109,7 +109,7 @@ export function buildActionGroups(object, data) {
  */
 export function getActions(object) {
     // console.log("action.js getActions", { object });
-    let actionBundle = foundry.utils.deepClone(getProperty(object, "data.data.actions") || []);
+    let actionBundle = foundry.utils.deepClone(getProperty(object, "system.actions") || []);
     return Object.values(actionBundle);
 }
 
@@ -133,7 +133,7 @@ export function getAction(object, actionId) {
  */
 export async function setActions(object, actionBundle) {
     // console.log("action.js setActions", { object, actionBundle });
-    return await object.update({ "data.actions": actionBundle });
+    return await object.update({ "system.actions": actionBundle });
 }
 
 /**
@@ -267,7 +267,7 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         // console.log("createActionForNPCToken:START");
-        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, "data.data.actions") || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, "system.actions") || []));
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
@@ -285,11 +285,11 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
 export async function createActionForActor(actor, damageList, actionName = "Attack") {
     // console.log("createActionForActor", { actor, damageList, actionName });
     if (damageList && damageList.length) {
-        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(actor, "data.actions") || []));
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(actor, "system.actions") || []));
 
         createActionFromDamage(actor, damageList, actionBundle, actionName);
 
-        await actor.update({ "data.actions": actionBundle });
+        await actor.update({ "system.actions": actionBundle });
     }
 }
 

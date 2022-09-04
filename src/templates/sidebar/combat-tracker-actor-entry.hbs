@@ -5,17 +5,21 @@
 <li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}">
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>
     <div class="token-name flexcol" >
-        <h4 style="white-space: normal; overflow: visible;color:{{#if (eq cturn.token.data.disposition 1)}}greenyellow{{else if (eq cturn.token.data.disposition -1)}}orange{{else}}white{{/if}}">{{turn.name}}</h4>
+        <h4 style="white-space: normal; overflow: visible;color:{{#if (eq cturn.token.disposition 1)}}greenyellow{{else if (eq cturn.token.disposition -1)}}orange{{else}}white{{/if}}">{{turn.name}}</h4>
         <div class="combatant-controls flexrow">
             
             {{#if @root.user.isGM}}
-                <a class="combatant-control {{#if turn.hidden}}active{{/if}}" title="{{localize 'COMBAT.ToggleVis'}}" data-control="toggleHidden"><i class="fas fa-eye-slash"></i></a>
+                <a class="combatant-control {{#if turn.hidden}}active{{/if}}" data-tooltip="COMBAT.ToggleVis" data-control="toggleHidden"><i class="fas fa-eye-slash"></i></a>
                 
-                <a class="combatant-control {{#if turn.defeated}}active{{/if}}" title="{{localize 'COMBAT.ToggleDead'}}" data-control="toggleDefeated"><i class="fas fa-skull"></i></a>
+                <a class="combatant-control {{#if turn.defeated}}active{{/if}}" data-tooltip="COMBAT.ToggleDead" data-control="toggleDefeated"><i class="fas fa-skull"></i></a>
             {{/if}}
-
+            {{#if this.canPing}}
+                <a class="combatant-control" data-tooltip="COMBAT.PingCombatant" data-control="pingCombatant">
+                    <i class="fa-solid fa-bullseye-arrow"></i>
+                </a>
+            {{/if}}
             {{#if turn.owner}}
-                <a class="combatant-control {{#if cturn.data.flags.osric.initCasting}}active{{/if}}" title="{{localize 'OSRIC.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"{{/if}} ><i class="fas fa-magic"></i></a>
+                <a class="combatant-control {{#if cturn.flags.osric.initCasting}}active{{/if}}" title="{{localize 'OSRIC.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"{{/if}} ><i class="fas fa-magic"></i></a>
                 {{#if turn.active}}
                     <a class="combatant-control" title="{{localize 'OSRIC.COMBAT.delay'}}" data-control="delayTurn">
                     <i class="fas fa-hourglass-end" style="color: white;"></i></a>
@@ -45,7 +49,7 @@
             <span class="initiative"><i class="fas fa-question"></i></span>
             {{/if}}
         {{else if turn.owner}}
-            <a class="combatant-control roll" title="{{localize 'COMBAT.InitiativeRoll'}}" data-control="rollInitiative"></a>
+            <a class="combatant-control roll" data-tooltip="COMBAT.InitiativeRoll" data-control="rollInitiative"></a>
         {{/if}}
     </div>
 </li>

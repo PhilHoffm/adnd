@@ -68,10 +68,10 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
         // debug.log("active-effect-config.js _toggleCombatOnly 1", this.object.data.changes[li.dataset.index].value)
         // this.object.data.changes[li.dataset.index].inCombatOnly = !this.object.data.changes[li.dataset.index].inCombatOnly;
         // this.object.data.changes[li.dataset.index].value = "THIS-WORKS-CHANGES";
-        // const currentFlag = this.object.getFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly");
-        // await this.object.setFlag(`data.changes.${li.dataset.index}`, "osric", "inCombatOnly", !currentFlag);
-        // await this.object.update({ [`data.changes.${li.dataset.index}.value`]: "THIS-CHANGED" });
-        // await this.object.update({ [`data.changes.${li.dataset.index}.inCombatOnly`]: !this.object.data.changes[li.dataset.index].inCombatOnly });
+        // const currentFlag = this.object.getFlag(`system.changes.${li.dataset.index}`, "osric", "inCombatOnly");
+        // await this.object.setFlag(`system.changes.${li.dataset.index}`, "osric", "inCombatOnly", !currentFlag);
+        // await this.object.update({ [`system.changes.${li.dataset.index}.value`]: "THIS-CHANGED" });
+        // await this.object.update({ [`system.changes.${li.dataset.index}.inCombatOnly`]: !this.object.data.changes[li.dataset.index].inCombatOnly });
         debug.log("active-effect-config.js _toggleCombatOnly===========>", this.object.data)
         debug.log("active-effect-config.js _toggleCombatOnly", { changeBundle })
         await this.object.update({ 'changes': changeBundle });

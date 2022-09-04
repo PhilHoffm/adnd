@@ -91,8 +91,8 @@ export class ActionSheet extends FormApplication {
         }
 
         // now set all the changes just made on the item.
-        // const applied = await item.update({ "data.actions": dataUpdate });
-        await item.update({ "data.actions": dataUpdate });
+        // const applied = await item.update({ "system.actions": dataUpdate });
+        await item.update({ "system.actions": dataUpdate });
 
         // console.log('action-sheet.js _updateObject', { applied });
         // console.log('action-sheet.js _updateObject item', foundry.utils.deepClone(item));
@@ -116,7 +116,7 @@ export class ActionSheet extends FormApplication {
         const index = Number(dataset.index);
 
 
-        let actionBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
+        let actionBundle = foundry.utils.deepClone(getProperty(item, "system.actions") || []);
         actionBundle = Object.values(actionBundle);
 
 
@@ -133,7 +133,7 @@ export class ActionSheet extends FormApplication {
             actionBundle[actionId].otherdmg.splice(index, 1);
         }
 
-        await item.update({ "data.actions": actionBundle });
+        await item.update({ "system.actions": actionBundle });
         this.render();
 
     }
@@ -177,24 +177,24 @@ export class ActionSheet extends FormApplication {
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "newActionEffect", newActionEffect);
 
-                // let actionBundle = duplicate(getProperty(item, "data.data.actionEffects") || []);
-                let actionBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
+                // let actionBundle = duplicate(getProperty(item, "system.actionEffects") || []);
+                let actionBundle = foundry.utils.deepClone(getProperty(item, "system.actions") || []);
                 actionBundle = Object.values(actionBundle);
                 actionBundle[actionId].effectList.push(newActionEffect);
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "actionBundle[newActionEffect.id]", actionBundle[newActionEffect.id]);
 
 
-                await item.update({ "data.actions": actionBundle });
+                await item.update({ "system.actions": actionBundle });
 
                 // console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
                 this.render();
                 break
 
             case 'delete':
-                let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.actions") || []);
+                let deleteBundle = foundry.utils.deepClone(getProperty(item, "system.actions") || []);
                 deleteBundle[actionId].effectList.splice(effectId, 1);
-                await item.update({ "data.actions": deleteBundle });
+                await item.update({ "system.actions": deleteBundle });
                 this.render();
                 break
 
@@ -269,14 +269,14 @@ export class ActionSheet extends FormApplication {
             case "add":
                 const actions = foundry.utils.deepClone(this.object.system.actions);
                 actions[actionId].effect.changes.push({ mode: 0, key: "", value: "", })
-                await this.object.update({ "data.actions": actions });
+                await this.object.update({ "system.actions": actions });
                 // console.log("action-sheet.js", "_addEffectChange this.object", this.object);
                 break;
             case "delete":
                 const index = element.closest("li").dataset.index;
                 let actionBundle = actionManager.getActions(this.object);
                 actionBundle[actionId].effect.changes.splice(index, 1);
-                await this.object.update({ "data.actions": actionBundle });
+                await this.object.update({ "system.actions": actionBundle });
                 break;
         }
         this.render();
@@ -306,14 +306,14 @@ export class ActionSheet extends FormApplication {
             case 'create':
                 await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
                 actions[actionId].properties.push('');
-                await this.object.update({ "data.actions": actions });
+                await this.object.update({ "system.actions": actions });
                 break;
 
             case 'remove':
                 if (index) {
                     await this._onSubmit(event);
                     actions[actionId].properties.splice(index, 1);
-                    await this.object.update({ "data.actions": actions });
+                    await this.object.update({ "system.actions": actions });
                 }
                 break;
         }

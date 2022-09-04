@@ -226,7 +226,7 @@ export function adjustActorHealth(actor, adjustment) {
  */
 export async function setActorHealth(targetActor, value) {
     // console.log("utilities.js setActorHealth", { targetActor, value });
-    await targetActor.update({ "data.attributes.hp.value": value });
+    await targetActor.update({ "system.attributes.hp.value": value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
 }
@@ -268,7 +268,7 @@ async function setHealthStatusMarkers(targetActor) {
 export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
     let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
     memSlots[slotType][slotLevel][slotIndex].cast = bValue;
-    await actor.update({ "data.spellInfo.memorization": memSlots })
+    await actor.update({ "system.spellInfo.memorization": memSlots })
 }
 
 /**
@@ -338,8 +338,8 @@ export async function useActionCharge(actor, itemSource, action) {
                 // console.log("utilities.js useActionCharge itemCount - (used + cost)", (used + cost))
                 // console.log("utilities.js useActionCharge itemCount - max", max)
                 actionBundle[action.index].resource.count.value = (used + cost);
-                itemSource ? await itemSource.update({ "data.actions": actionBundle }) :
-                    await actor.update({ "data.actions": actionBundle })
+                itemSource ? await itemSource.update({ "system.actions": actionBundle }) :
+                    await actor.update({ "system.actions": actionBundle })
                 // console.log("utilities.js useActionCharge TRUE")
                 return true;
             } else {
@@ -353,9 +353,9 @@ export async function useActionCharge(actor, itemSource, action) {
                 itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {
-                    await itemSource.update({ "data.actions": actionBundle })
+                    await itemSource.update({ "system.actions": actionBundle })
                 } else {
-                    await actor.update({ "data.actions": actionBundle });
+                    await actor.update({ "system.actions": actionBundle });
                 }
             }
             // let item = actor.items.get(itemId);
@@ -480,9 +480,9 @@ export async function postNPCTokenCreate(token) {
 
     // set values for updates
     const actorUpdates = {
-        "data.attributes.hp.value": hp,
-        "data.attributes.hp.max": hp,
-        "data.attributes.hp.min": 0,
+        "system.attributes.hp.value": hp,
+        "system.attributes.hp.max": hp,
+        "system.attributes.hp.min": 0,
         "name": newName,
     };
     const tokenUpdates = {
@@ -494,7 +494,7 @@ export async function postNPCTokenCreate(token) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
             const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
-            actorUpdates[`data.currency.${coin}`] = coinValue;
+            actorUpdates[`system.currency.${coin}`] = coinValue;
         }
 
     }

@@ -53,6 +53,7 @@ export class OSRICActorSheet extends ActorSheet {
       effects: this.actor.effects,
       items: this.actor.items,
       data: this.actor.system,
+      system: this.actor.system,
     };
 
     if (this.actor.isOwner) {
@@ -173,11 +174,11 @@ export class OSRICActorSheet extends ActorSheet {
           operation: 'actorUpdate',
           user: game.user.id,
           targetTokenId: sourceToken.id,
-          update: { [`data.currency.${currencyType}`]: sourceCountRemaining },
+          update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
         });
         // add looted coins to actor
         const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
-        this.actor.update({ [`data.currency.${currencyType}`]: newTargetCount });
+        this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
 
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp')
       }
@@ -936,7 +937,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: item.isOwned };
 
-    await this.actor.update({ "data.spellInfo.memorization": memSlots })
+    await this.actor.update({ "system.spellInfo.memorization": memSlots })
   }
   /**
    * 
@@ -978,7 +979,7 @@ export class OSRICActorSheet extends ActorSheet {
             memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
             break;
         }
-        await this.actor.update({ "data.spellInfo.memorization": memSlots })
+        await this.actor.update({ "system.spellInfo.memorization": memSlots })
       }
     }
   }
@@ -1022,7 +1023,7 @@ export class OSRICActorSheet extends ActorSheet {
       let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
       if (!memSlots[type][level]) memSlots[type][level] = new Array();
       memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item._id };
-      await this.actor.update({ "data.spellInfo.memorization": memSlots })
+      await this.actor.update({ "system.spellInfo.memorization": memSlots })
     } else if (item) {
       if (parseInt(level) != item.data.level) ui.notifications.error(`Level ${item.data.level} is not a valid spell level for this slot.`);
       if (spellType !== type) ui.notifications.error(`${spellType} is not a valid type for this slot.`);
@@ -1479,7 +1480,7 @@ export class OSRICActorSheet extends ActorSheet {
         advancementBundle.push(advancement);
       }
       //this needs to be updated before updateFromClasses is run
-      await sourceClass.update({ "data.advancement": advancementBundle });
+      await sourceClass.update({ "system.advancement": advancementBundle });
 
       // update for classes data
       await this._updateFromClasses(level, levelIndex, sourceClass);
@@ -1614,7 +1615,7 @@ export class OSRICActorSheet extends ActorSheet {
   //       // set new hp
   //       thisAdvancementBundle[0].hp = addHP;
   //       console.log("actor-sheet.js", "_reconfigureMulticlassHealth", { classEntry, thisAdvancementBundle });
-  //       await otherClassSource.update({ "data.advancement": thisAdvancementBundle });
+  //       await otherClassSource.update({ "system.advancement": thisAdvancementBundle });
   //     }
   //   });
   //   return dataBundle;
@@ -1837,7 +1838,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     }
 
-    await this.actor.update({ "data.spellInfo": dataBundle });
+    await this.actor.update({ "system.spellInfo": dataBundle });
   }
 
   async handleDroppedBundle(bundle) {
@@ -1889,7 +1890,7 @@ export class OSRICActorSheet extends ActorSheet {
         if (isNaN(currentCoin)) {
           currentCoin = 0;
         }
-        this.actor.update({ [`data.currency.${coin}`]: (currentCoin + parseInt(currency[coin])) });
+        this.actor.update({ [`system.currency.${coin}`]: (currentCoin + parseInt(currency[coin])) });
       }
     });
   }

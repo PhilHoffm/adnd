@@ -135,7 +135,7 @@ export class OSRICTokenLayer extends TokenLayer {
         }
 
         // Prepare the Token data
-        const td = await actor.getTokenData({ x: data.x, y: data.y, hidden: event.altKey });
+        const td = await actor.getTokenDocument({ x: data.x, y: data.y, hidden: event.altKey });
 
         // Bypass snapping
         if (event.shiftKey) td.update({
@@ -143,20 +143,20 @@ export class OSRICTokenLayer extends TokenLayer {
             y: td.y - (td.height * canvas.grid.h / 2)
         });
 
-        // Otherwise snap to nearest vertex, adjusting for large tokens
+        // Otherwise, snap to the nearest vertex, adjusting for large tokens
         else {
             const hw = canvas.grid.w / 2;
             const hh = canvas.grid.h / 2;
-            td.update(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
+            td.updateSource(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
         }
-
         // Validate the final position
         if (!canvas.dimensions.rect.contains(td.x, td.y)) return false;
 
         // Submit the Token creation request and activate the Tokens layer (if not already active)
         this.activate();
-        const cls = getDocumentClass("Token");
-        return cls.create(td, { parent: canvas.scene });
+        // const cls = getDocumentClass("Token");
+        // return cls.create(td, { parent: canvas.scene });
+        return td.constructor.create(td, { parent: canvas.scene });
     }
 }
 

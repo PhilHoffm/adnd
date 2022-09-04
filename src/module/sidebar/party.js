@@ -295,7 +295,7 @@ export class PartySidebar extends SidebarTab {
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
             const img = li.querySelector("img");
-            const td = actor.data.token;
+            const td = actor.token;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
             const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
             const preview = DragDrop.createDragImage(img, w, h);
@@ -646,7 +646,7 @@ export class PartySidebar extends SidebarTab {
                 const coinPer = Math.round(count / memberCount);
                 if (count > 0 && coinPer > 0) {
                     await this.memberSplit(coinPer, coin);
-                    lootedActor.update({ [`data.currency.${coin}`]: 0 });
+                    lootedActor.update({ [`system.currency.${coin}`]: 0 });
                     coinDetails.push(`${coinPer} ${coin}`)
                 }
             }
@@ -677,7 +677,7 @@ export class PartySidebar extends SidebarTab {
             const actor = game.actors.get(member.id);
             if (actor) {
                 const current = parseInt(actor.system.currency[coinType]) || 0;
-                actor.update({ [`data.currency.${coinType}`]: current + coinPer })
+                actor.update({ [`system.currency.${coinType}`]: current + coinPer })
                 debug.log("party.js memberSplit", { actor, coinPer, current })
                 // utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)
                 // await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);

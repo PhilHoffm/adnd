@@ -336,7 +336,7 @@
             {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}
         {{/includes}}
         {{#if (eq action.type 'damage')}}
-            {{#if (eq this.item.data.type 'weapon')}}
+            {{#if (eq this.item.type 'weapon')}}
                 <div>
                     <div class="action-potency-section flexrow">
                         <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>

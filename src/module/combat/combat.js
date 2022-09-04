@@ -35,13 +35,13 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
      * @returns 
      */
     const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
-        // console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+        console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
         let newTotal = rollTotal;
         findOneMatch:
         for (const effect of targetActor.data.effects) {
             if (!effect.data.disabled && !effect.isSuppressed) {
                 for (const change of effect.data.changes) {
-                    if (change.key === `data.mods.${resistanceType}`) {
+                    if (change.key === `system.mods.${resistanceType}`) {
                         const resists = change.value.split(",").map(function (entry) {
                             return entry.trim().toLowerCase();
                         });
@@ -198,6 +198,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
 
             // Abbsorb damage
             // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
+            console.log("combat.js processDamageModifications ", { targetToken });
             let effectsBundle = duplicate(targetToken.actor.data.effects);
             let absorbed = 0;
             let depletedEffect = []

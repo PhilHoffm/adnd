@@ -4,7 +4,7 @@
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
         <div class="flexrow">
             {{#if item.contains}}
-                {{#if (eq item.data.flags.osric.display.collapsedState 'none')}}
+                {{#if (eq item.flags.osric.display.collapsedState 'none')}}
                     <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
                 {{/if}}
             {{/if}}
@@ -25,14 +25,14 @@
         </div>
         
     <div class="short-field">{{#if item.system.quantity}}{{item.system.quantity}}{{/if}}</div>
-    <div class="short-field">{{#if item.data.carriedweight}}{{item.data.carriedweight}}{{/if}}</div>
+    <div class="short-field">{{#if item.system.carriedweight}}{{item.system.carriedweight}}{{/if}}</div>
     <div class="item-controls">
         <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
         <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
     </div>
 </li>
 {{#if item.contains}}
-    <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.data.flags.osric.display.collapsedState}}">
+    <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.flags.osric.display.collapsedState}}">
         {{#each item.contains as |subItem subId|}}
             {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" isGM=@root.isGM item=subItem config=@root.config}}
         {{/each}}

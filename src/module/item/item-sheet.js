@@ -90,6 +90,7 @@ export class OSRICItemSheet extends ItemSheet {
       editable: this.isEditable,
       item: baseData.item,
       data: baseData.item.system,
+      system: baseData.item.system,
       config: CONFIG.OSRIC,
       const: CONST,
       actor: this.item.actor,
@@ -499,7 +500,7 @@ export class OSRICItemSheet extends ItemSheet {
       otherdmg.push(newDMG);
 
       this.item.update({
-        "data.damage.otherdmg": otherdmg
+        "system.damage.otherdmg": otherdmg
       });
 
     }
@@ -516,7 +517,7 @@ export class OSRICItemSheet extends ItemSheet {
 
       otherdmg.splice(index, 1);
       this.item.update({
-        "data.damage.otherdmg": otherdmg,
+        "system.damage.otherdmg": otherdmg,
       });
 
     }
@@ -642,17 +643,17 @@ export class OSRICItemSheet extends ItemSheet {
     switch (actionToPerform) {
       case "add":
         if (item.system.features.group) {
-          let featureBundle = getProperty(item, "data.data.features");
+          let featureBundle = getProperty(item, "system.features");
           featureBundle.groups.push(featureBundle.group);
           featureBundle.group = "";
-          await item.update({ "data.features": featureBundle });
+          await item.update({ "system.features": featureBundle });
         }
         break
 
       case "remove":
-        let deleteBundle = getProperty(item, "data.data.features");
+        let deleteBundle = getProperty(item, "system.features");
         deleteBundle.groups.splice(index, 1);
-        await item.update({ "data.features": deleteBundle });
+        await item.update({ "system.features": deleteBundle });
         this.render();
         break
 
@@ -675,18 +676,18 @@ export class OSRICItemSheet extends ItemSheet {
 
     switch (actionToPerform) {
       case "create":
-        let appliedBundle = foundry.utils.deepClone(getProperty(item, "data.data.appliedto") || []);
+        let appliedBundle = foundry.utils.deepClone(getProperty(item, "system.appliedto") || []);
         appliedBundle = Object.values(appliedBundle);
         appliedBundle.push({ id: '' })
-        await item.update({ "data.appliedto": appliedBundle });
+        await item.update({ "system.appliedto": appliedBundle });
         break;
 
       case "remove":
         if (index) {
-          let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.appliedto") || []);
+          let deleteBundle = foundry.utils.deepClone(getProperty(item, "system.appliedto") || []);
           deleteBundle = Object.values(deleteBundle);
           deleteBundle.splice(index, 1);
-          await item.update({ "data.appliedto": deleteBundle });
+          await item.update({ "system.appliedto": deleteBundle });
         }
         break
 
@@ -717,7 +718,7 @@ export class OSRICItemSheet extends ItemSheet {
     switch (actionToPerform) {
       case "create":
         await this._onSubmit(event);
-        let rankBundle = foundry.utils.deepClone(getProperty(item, "data.data.ranks") || []);
+        let rankBundle = foundry.utils.deepClone(getProperty(item, "system.ranks") || []);
         rankBundle = Object.values(rankBundle);
 
         let newRank = undefined;
@@ -746,14 +747,14 @@ export class OSRICItemSheet extends ItemSheet {
 
         rankBundle.push(newRank);
         // console.log("action-sheet.js", "onManage_ActionEffects", "rankBundle", rankBundle);
-        await item.update({ "data.ranks": rankBundle });
+        await item.update({ "system.ranks": rankBundle });
         break
 
       case "remove":
-        let deleteBundle = foundry.utils.deepClone(getProperty(item, "data.data.ranks") || []);
+        let deleteBundle = foundry.utils.deepClone(getProperty(item, "system.ranks") || []);
         deleteBundle = Object.values(deleteBundle);
         deleteBundle.splice(index, 1);
-        await item.update({ "data.ranks": deleteBundle });
+        await item.update({ "system.ranks": deleteBundle });
         break
 
       default:
