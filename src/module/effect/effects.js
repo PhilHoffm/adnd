@@ -189,6 +189,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const _evalKeys = async (changes) => {
         // changes.forEach(async (value, index) => {
         for (let index = 0; index < changes.length; index++) {
+            // manage "dice rolls" within the key/value
             const regEx = new RegExp("(\\[.*\\])", "ig");
             if (changes[index].key.match(regEx)) {
                 // changes[index].key = await changes[index].key.replace(regEx, _evaluateFormulaValue)
@@ -198,11 +199,21 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
                 // changes[index].value = await changes[index].value.replace(regEx, _evaluateFormulaValue)
                 changes[index].value = await replaceAsync(changes[index].value, regEx, _evaluateFormulaValue);
             }
+
         }
         return changes;
     };
 
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
+
+    //look for a status "effect" entry (will only use last one, not multiple)
+    let statusId = '';
+    action.effect.changes.forEach(async (change, index) => {
+        debug.log("effects.js applyActionEffect", { change, index })
+        if (change.key.toLowerCase() === 'status' && change.value) {
+            statusId = change.value.toLowerCase();
+        }
+    });
 
     // console.log("effects.js", "applyActionEffect", { ef });
     // let durationRollResult;
@@ -216,6 +227,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
+        flags: statusId ? { core: { statusId } } : {},
         label: action.name,
         icon: action.img,
         // id: randomID(16),
