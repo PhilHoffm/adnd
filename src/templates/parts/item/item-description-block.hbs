@@ -14,12 +14,12 @@
 {{#if item.isIdentified}}
     <fieldset>
         <legend>{{ localize "OSRIC.description" }}</legend>
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+            {{editor enrichedBiography target="system.description" button=true editable=editable}}
     </fieldset>
 {{/if}}
 {{#if isGM}}
     <fieldset>
         <legend>{{ localize "OSRIC.dmdescription" }}</legend>
-            {{editor content=data.dmonlytext target="data.dmonlytext" button=true owner=owner editable=editable}}
+            {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable}}
     </fieldset>
 {{/if}}

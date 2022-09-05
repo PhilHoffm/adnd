@@ -166,7 +166,7 @@ async function processSave(dd) {
             // console.log("dice.js processSave FAILED SAVE!", token);
             // if you fail a save you also get interrupted if casting
             if (token.document.combatant && token.document.combatant.getFlag("osric", "initCasting")) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.data.img);
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.img);
             }
         }
 
@@ -644,7 +644,7 @@ async function osricAttackRoll(dd, targetToken) {
                 //TODO add in checks for displacement here.
 
                 // Mirror image/Stoneskin tests
-                let effectsBundle = duplicate(targetToken.actor.data.effects);
+                let effectsBundle = duplicate(targetToken.actor.effects);
                 // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
                 let depletedEffect = [];
                 let updatedEffects = false;

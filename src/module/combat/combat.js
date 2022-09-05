@@ -199,7 +199,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             // Abbsorb damage
             // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
             console.log("combat.js processDamageModifications ", { targetToken });
-            let effectsBundle = duplicate(targetToken.actor.data.effects);
+            let effectsBundle = duplicate(targetToken.actor.effects);
             let absorbed = 0;
             let depletedEffect = []
             let updatedEffects = false;
@@ -380,7 +380,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     ChatMessage.create(chatData);
 
     if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("osric", "initCasting")) {
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.data.img, rollMode);
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, rollMode);
     }
 } // end makeHealthAdjustChatCard
 

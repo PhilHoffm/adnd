@@ -64,12 +64,12 @@ export class OSRICItemSheet extends ItemSheet {
   /** @override */
   get template() {
     const path = "systems/osric/templates/item";
-    return `${path}/${this.item.data.type}-sheet.hbs`;
+    return `${path}/${this.item.type}-sheet.hbs`;
   }
 
   /** @inheritdoc */
   get title() {
-    return `${utilitiesManager.capitalize(this.item.data.type)}: ${this.document.name}`;
+    return `${utilitiesManager.capitalize(this.item.type)}: ${this.document.name}`;
   }
   /* -------------------------------------------- */
 
@@ -82,7 +82,7 @@ export class OSRICItemSheet extends ItemSheet {
   }
   /** @override */
   async getData() {
-    const baseData = super.getData();
+    const baseData = await super.getData();
 
     const sheetData = {
       isGM: game.user.isGM,
@@ -93,6 +93,8 @@ export class OSRICItemSheet extends ItemSheet {
       system: baseData.item.system,
       config: CONFIG.OSRIC,
       const: CONST,
+      enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }),
+      enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }),
       actor: this.item.actor,
     };
 
@@ -124,9 +126,9 @@ export class OSRICItemSheet extends ItemSheet {
 
     // console.log("item.js _prepareSubItems", { data });
 
-    if (data.data.itemList) {
-      // data.data.itemList.forEach((entry) => {
-      for (const entry of data.data.itemList) {
+    if (data.system.itemList) {
+      // data.system.itemList.forEach((entry) => {
+      for (const entry of data.system.itemList) {
         // console.log("item.js _prepareSubItems===>", { entry });
         // const item = game.items.get(entry.id);
         // const item = await utilitiesManager.getItem(entry.id);
@@ -156,15 +158,15 @@ export class OSRICItemSheet extends ItemSheet {
 
         } else {
           // console.log("item.js _prepareSubItems===>", { item });
-          const spliceIndex = data.data.itemList.findIndex((itm => { return itm.id === entry.id }));
-          data.data.itemList.splice(spliceIndex, 1);
+          const spliceIndex = data.system.itemList.findIndex((itm => { return itm.id === entry.id }));
+          data.system.itemList.splice(spliceIndex, 1);
         }
       }
     }
 
     // console.log("item.js _prepareSubItems===> 2", { data });
 
-    data.data.itemList?.sort(utilitiesManager.sortByLevel);
+    data.system.itemList?.sort(utilitiesManager.sortByLevel);
   }
 
   /* -------------------------------------------- */
@@ -838,7 +840,7 @@ export class OSRICItemSheet extends ItemSheet {
         data = {
           item: this.item,
           sourceActor: this.actor,
-          sourceToken: this.actor.data.token,
+          sourceToken: this.actor.token,
           actions: this.item.system.actions,
           owner: this.actor.id,
           actionGroup: actionGroup,

@@ -131,7 +131,7 @@ export class OSRICActiveEffect extends ActiveEffect {
  * this will check for children in folder and if exist also set permissions in those
  * 
  */
-export class OSRICPermissionControl extends PermissionControl {
+export class OSRICPermissionControl extends DocumentOwnershipConfig {
 
     async _updateObject(event, formData) {
         console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
@@ -152,7 +152,7 @@ export class OSRICPermissionControl extends PermissionControl {
             // console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
             const cls = getDocumentClass(folderDoc.type);
             const updates = folderDoc.content.map(e => {
-                const p = foundry.utils.deepClone(e.data.permission);
+                const p = foundry.utils.deepClone(e.ownership);
                 for (let [k, v] of Object.entries(perms)) {
                     if (v === -2) delete p[k];
                     else p[k] = v;

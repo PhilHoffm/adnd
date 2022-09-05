@@ -308,7 +308,7 @@ export class OSRICCombat extends Combat {
         const modes = game.osric.const.ACTIVE_EFFECT_MODES;
         // console.log("combatTracker.js processOngoingDamage", tokenDocument);
         // combat.combatant.id;
-        for (const effect of tokenDocument.actor.data.effects) {
+        for (const effect of tokenDocument.actor.effects) {
             if (!effect.data.disabled && !effect.isSuppressed) {
                 for (const change of effect.data.changes) {
                     if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
@@ -414,7 +414,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
 
         const panOnInitiative = game.settings.get("osric", "panOnInitiative");
         if (panOnInitiative && token.isOwner) {
-            canvas.animatePan({ x: token.data.x, y: token.data.y, scale: 1, duration: 1000 });
+            canvas.animatePan({ x: token.x, y: token.y, scale: 1, duration: 1000 });
             // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
         }
 

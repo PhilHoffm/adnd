@@ -140,8 +140,8 @@ export class OSRICItemBrowser extends Application {
     }
 
     /** @override */
-    getData() {
-        const data = super.getData();
+    async getData() {
+        const data = await super.getData();
 
         data.this = this;
         data.filters = this.filters;

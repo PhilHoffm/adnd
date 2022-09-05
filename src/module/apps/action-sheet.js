@@ -45,11 +45,11 @@ export class ActionSheet extends FormApplication {
     }
 
     /** @override */
-    getData() {
+    async getData() {
         // console.log('action-sheet.js getData', this);
         // console.log('action-sheet.js', "getData", "this.object", this.object);
         const item = this.object;
-        const data = item.data;
+        const data = item;
         data.config = CONFIG.OSRIC;
         data.const = CONST;
         const actionId = this.options.actionId;
@@ -66,6 +66,7 @@ export class ActionSheet extends FormApplication {
             actor: item.actor,
             editable: this.isEditable,
             isEditable: this.isEditable,
+            enrichedBiography: await TextEditor.enrichHTML(action.description, { async: true }),
             item: this.object,
             config: data.config,
             action: action,
