@@ -534,8 +534,8 @@ export function sortByRecordName(a, b) {
  * @returns 
  */
 export function sortBySort(a, b) {
-    const nameA = a.data.sort;
-    const nameB = b.data.sort;
+    const nameA = a.sort;
+    const nameB = b.sort;
     if (nameA < nameB) {
         return -1;
     }

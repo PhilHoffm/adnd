@@ -72,7 +72,7 @@ export class OSRICActiveEffect extends ActiveEffect {
         // console.log("osric.js _applyUpgrade", { actor, change });
         let { key, value, mode } = change;
         // console.log("osric.js _applyUpgrade key, value, mode", { key, value, mode });
-        const current = foundry.utils.getProperty(actor.data, key);
+        const current = foundry.utils.getProperty(actor, key);
         // console.log("osric.js _applyUpgrade current", { current });
         // if ((typeof (current) !== "number") || !Number.isNumeric(value)) return null;
         if (current && (typeof (current) !== "number")) return null;
@@ -81,7 +81,7 @@ export class OSRICActiveEffect extends ActiveEffect {
         // console.log("osric.js _applyUpgrade value 1", { value });
         if (current && (mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE) && (current >= value)) return null;
         if (current && (mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE) && (current <= value)) return null;
-        foundry.utils.setProperty(actor.data, key, value);
+        foundry.utils.setProperty(actor, key, value);
         // console.log("osric.js _applyUpgrade value 2", { value });
         return value;
     }
