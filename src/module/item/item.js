@@ -66,7 +66,7 @@ export class OSRICItem extends Item {
    * prepare contans list for contained items
    */
   async _prepareContains() {
-    console.log("item.js _prepareContains", this);
+    // console.log("item.js _prepareContains", this);
     let contains = [];
     if (this.system.itemList.length) {
       for (const carried of this.system.itemList) {

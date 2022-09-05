@@ -151,7 +151,7 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
         const allFolders = (folderDoc) => {
             // console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
             const cls = getDocumentClass(folderDoc.type);
-            const updates = folderDoc.content.map(e => {
+            const updates = folderDoc.contents.map(e => {
                 const p = foundry.utils.deepClone(e.ownership);
                 for (let [k, v] of Object.entries(perms)) {
                     if (v === -2) delete p[k];
@@ -175,47 +175,49 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
     }
 }
 
-export class OSRICJournalDirectory extends JournalDirectory {
-    /** @inheritdoc */
-    static get defaultOptions() {
-        const opts = super.defaultOptions;
-        opts.resizable = true;
-        return opts;
-    }
-}
+// export class OSRICJournalDirectory extends JournalDirectory {
+//     /** @inheritdoc */
+//     static get defaultOptions() {
+//         const opts = super.defaultOptions;
+//         opts.resizable = true;
+//         return opts;
+//     }
+// }
 
-export class OSRICRollTableDirectory extends RollTableDirectory {
-    /** @inheritdoc */
-    static get defaultOptions() {
-        const opts = super.defaultOptions;
-        opts.resizable = true;
-        return opts;
-    }
-}
+// export class OSRICRollTableDirectory extends RollTableDirectory {
+//     /** @inheritdoc */
+//     static get defaultOptions() {
+//         const opts = super.defaultOptions;
+//         opts.resizable = true;
+//         return opts;
+//     }
+// }
 
-export class OSRICItemDirectory extends ItemDirectory {
-    /** @inheritdoc */
-    static get defaultOptions() {
-        const opts = super.defaultOptions;
-        opts.resizable = true;
-        return opts;
-    }
-}
+// export class OSRICItemDirectory extends ItemDirectory {
+//     /** @inheritdoc */
+//     static get defaultOptions() {
+//         const opts = super.defaultOptions;
+//         opts.resizable = true;
+//         return opts;
+//     }
+// }
 
-export class OSRICPlaylistDirectory extends PlaylistDirectory {
-    /** @inheritdoc */
-    static get defaultOptions() {
-        const opts = super.defaultOptions;
-        opts.resizable = true;
-        return opts;
-    }
-}
-//BUG: this doesn't actually let us resize the compendium popout for some reason
-export class OSRICCompendiumDirectory extends CompendiumDirectory {
-    /** @inheritdoc */
-    static get defaultOptions() {
-        const opts = super.defaultOptions;
-        opts.resizable = true;
-        return opts;
-    }
-}
+// export class OSRICPlaylistDirectory extends PlaylistDirectory {
+//     /** @inheritdoc */
+//     static get defaultOptions() {
+//         const opts = super.defaultOptions;
+//         opts.resizable = true;
+//         return opts;
+//     }
+// }
+// //BUG: this doesn't actually let us resize the compendium popout for some reason
+// export class OSRICCompendiumDirectory extends CompendiumDirectory {
+//     /** @inheritdoc */
+//     static get defaultOptions() {
+//         const opts = super.defaultOptions;
+//         opts.resizable = true;
+//         return opts;
+//     }
+// }
+
+

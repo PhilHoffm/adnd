@@ -416,20 +416,15 @@ export async function postNPCTokenCreate(token) {
 
     let hp = 0;
     if (hpStatic > 0) {
-        // console.log("_postNPCTokenCreate:createToken:hpStatic", { hpStatic });
         hp = hpStatic;
     } else if (hpCalc.length > 0) {
         formula = hpCalc;
-        // console.log("_postNPCTokenCreate:createToken:hpCalc", { formula });
     } else if (hitdice.length > 0) {
         const aHitDice = hitdice.match(/^(\d+)(.*)/);
         const sHitDice = aHitDice[1]
         const sRemaining = aHitDice[2];
         formula = sHitDice + "d8" + sRemaining;
-        // console.log("_postNPCTokenCreate:createToken:hitdice", { aHitDice, sHitDice, sRemaining, formula });
     }
-
-    // console.log("_postNPCTokenCreate:createToken:formula", { formula });
 
     if (!hpStatic) {
         const roll = new Roll(formula).roll({ async: false });
@@ -469,9 +464,6 @@ export async function postNPCTokenCreate(token) {
 
     // if we have a list of damage entries and nothing in actions, create some
     const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
-
-    console.log("Error in _postNPCTokenCreate: ", { damageList, token })
-
     if (damageList?.length) {
         if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
             actionManager.createActionForNPCToken(token, damageList);

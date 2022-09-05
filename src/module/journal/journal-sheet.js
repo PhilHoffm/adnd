@@ -3,6 +3,8 @@ import * as debug from "../debug.js"
 
 /**
  * 
+ * DISABLED for now, v10 issues, rumor has it they are adding drag/drop from header :)
+ * 
  * We extend this so we can manipulate the template and add the drag-link
  * 
  */
