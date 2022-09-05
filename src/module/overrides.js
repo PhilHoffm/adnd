@@ -29,8 +29,8 @@ export class OSRICActiveEffect extends ActiveEffect {
         if (!this.parent instanceof OSRICActor) {
             return null;
         }
-        if (this.data?.origin) {
-            const itemId = this.data.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
+        if (this?.origin) {
+            const itemId = this.origin.match(/Item\.([a-zA-Z0-9]+$)/i)?.[1];
             if (itemId) {
                 const item = this.parent.items?.get(itemId) || null;
                 return item;
@@ -99,7 +99,7 @@ export class OSRICActiveEffect extends ActiveEffect {
      */
     _applyAdd(actor, change) {
         const { key, value } = change;
-        const current = foundry.utils.getProperty(actor.data, key) ?? null;
+        const current = foundry.utils.getProperty(actor, key) ?? null;
         const ct = foundry.utils.getType(current);
         let update = null;
 
@@ -118,7 +118,7 @@ export class OSRICActiveEffect extends ActiveEffect {
                 const at = foundry.utils.getType(current[0]);
                 if (!current.length || (foundry.utils.getType(value) === at)) update = current.concat([value]);
         }
-        if (update !== null) foundry.utils.setProperty(actor.data, key, update);
+        if (update !== null) foundry.utils.setProperty(actor, key, update);
         return update;
     }
 }

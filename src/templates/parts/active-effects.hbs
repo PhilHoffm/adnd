@@ -20,14 +20,14 @@
 
             <li class="item effect flexrow" data-effect-id="{{effect.id}}">
                 <div class="item-name effect-name flexrow">
-                    <img class="item-image" src="{{effect.data.icon}}" />
-                    <div class="text-trunc">{{effect.data.label}}</div>
+                    <img class="item-image" src="{{effect.icon}}" />
+                    <div class="text-trunc">{{effect.label}}</div>
                 </div>
                 <div class="effect-source text-trunc">{{effect.sourceName}}</div>
                 <div class="effect-source text-trunc">{{effect.duration.label}}</div>
                 <div class="item-controls effect-controls flexrow">
                     <a class="effect-control" data-action="toggle" title='Toggle'>
-                        <i style="margin-right:5px;" class="fas {{#if effect.data.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+                        <i style="margin-right:5px;" class="fas {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
                     </a>
                     <a class="effect-control" data-action="edit" title='Edit'>
                         <i class="fas fa-edit"></i>

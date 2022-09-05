@@ -62,9 +62,9 @@ export default function () {
 
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
             // if the duration.seconds has a value and startTIme is 0, set it.
-            if (!effectData.effect.data.disabled && !effectData.effect.isSuppressed &&
-                effectData.effect.data.duration.seconds &&
-                !effectData.effect.data.duration.startTime) {
+            if (!effectData.effect.disabled && !effectData.effect.isSuppressed &&
+                effectData.effect.duration.seconds &&
+                !effectData.effect.duration.startTime) {
                 effectData.effect.update({ 'duration.startTime': game.time.worldTime });
             }
         }

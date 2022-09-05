@@ -309,8 +309,8 @@ export class OSRICCombat extends Combat {
         // console.log("combatTracker.js processOngoingDamage", tokenDocument);
         // combat.combatant.id;
         for (const effect of tokenDocument.actor.effects) {
-            if (!effect.data.disabled && !effect.isSuppressed) {
-                for (const change of effect.data.changes) {
+            if (!effect.disabled && !effect.isSuppressed) {
+                for (const change of effect.changes) {
                     if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
                         // console.log("combatTracker.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
                         let match = change.key.match(/[\w\.]+\s(.*)$/i);

@@ -39,8 +39,8 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         let newTotal = rollTotal;
         findOneMatch:
         for (const effect of targetActor.data.effects) {
-            if (!effect.data.disabled && !effect.isSuppressed) {
-                for (const change of effect.data.changes) {
+            if (!effect.disabled && !effect.isSuppressed) {
+                for (const change of effect.changes) {
                     if (change.key === `system.mods.${resistanceType}`) {
                         const resists = change.value.split(",").map(function (entry) {
                             return entry.trim().toLowerCase();
@@ -407,12 +407,12 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 // export async function getTargedEffectModifiers(sourceActor, targetActor, sourceItem = undefined) {
 //     let targeted = [];
 //     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-//     for (const effect of sourceActor.data.effects) {
+//     for (const effect of sourceActor.effects) {
 //         // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
-//         if (!effect.data.disabled && !effect.isSuppressed &&
-//             ((sourceItem && effect.data.origin === sourceItem.uuid) ||
-//                 effect.data.origin === sourceActor.uuid)) {
-//             for (const change of effect.data.changes) {
+//         if (!effect.disabled && !effect.isSuppressed &&
+//             ((sourceItem && effect.origin === sourceItem.uuid) ||
+//                 effect.origin === sourceActor.uuid)) {
+//             for (const change of effect.changes) {
 //                 // find alignments
 //                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
 //                     const targetSplit = change.key.split('.');

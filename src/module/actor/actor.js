@@ -1513,9 +1513,9 @@ export class OSRICActor extends Actor {
       // debug.log("actor.js updateTokenLight", token);
       for (const effect of this.effects) {
         debug.log("actor.js updateTokenLight ", { effect })
-        if (!effect.data.disabled && !effect.isSuppressed) {
+        if (!effect.disabled && !effect.isSuppressed) {
           // debug.log("actor.js updateTokenLight ", { effect })
-          for (const change of effect.data.changes) {
+          for (const change of effect.changes) {
             // if (change.key === "VISION" && change.value.length) {
             //   try {
             //     const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
@@ -1885,10 +1885,10 @@ export class OSRICActor extends Actor {
     // console.log("actor.js getActiveEffects", { sourceItem })
     for (const effect of this.effects) {
       // console.log("dice.js getSaveModifiersFromEffects save effect mods ", effect)
-      if (!effect.data.disabled && !effect.isSuppressed
+      if (!effect.disabled && !effect.isSuppressed
         // TODO: consider this?
         // itemSource effect or effect directly on actor
-        // && ((sourceItem && effect.data.origin === sourceItem.uuid) || effect.data.origin === this.uuid)
+        // && ((sourceItem && effect.origin === sourceItem.uuid) || effect.origin === this.uuid)
       ) {
         activeEffects.push(effect);
       }
@@ -2051,7 +2051,7 @@ export class OSRICActor extends Actor {
 
     // we only want inCombatOnly item effects when we're processing for "target" not "attacker"
     for (const effect of this.getActiveEffects((processDirection === 'target' ? sourceItem : undefined))) {
-      for (const change of effect.data.changes) {
+      for (const change of effect.changes) {
         if (change?.key &&
           (change.key.toLowerCase().startsWith("target.") || change.key.toLowerCase().startsWith("attacker."))) {
           _processEffectTests(change, sourceItem);
@@ -2139,7 +2139,7 @@ export class OSRICActor extends Actor {
     // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     // for (const effect of this.effects) {
     for (const effect of this.getActiveEffects()) {
-      for (const change of effect.data.changes) {
+      for (const change of effect.changes) {
         // console.log("dice.js getSaveModifiersFromEffects change", { change })
         if (change.mode == modes.CUSTOM &&
           (change.key === `system.mods.saves.${saveType}` || change.key === `system.mods.saves.all`)) {

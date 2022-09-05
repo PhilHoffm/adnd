@@ -15,7 +15,7 @@ export async function onManageActiveEffect(event, owner) {
     const li = a.closest("li");
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
 
-    // console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
+    console.log("effects.js onManageActiveEffect", { event, owner, a, li, effect });
 
     switch (a.dataset.action) {
         case "create":
@@ -31,12 +31,12 @@ export async function onManageActiveEffect(event, owner) {
             return effect.sheet.render(true);
             break;
         case "delete":
-            if (await dialogManager.dialogConfirm(`Delete <b>${effect.data.label}</b> effect?`, 'Delete Effect')) {
+            if (await dialogManager.dialogConfirm(`Delete <b>${effect.label}</b> effect?`, 'Delete Effect')) {
                 return effect.delete();
             }
             break;
         case "toggle":
-            return effect.update({ disabled: !effect.data.disabled });
+            return effect.update({ disabled: !effect.disabled });
             break;
     }
 }
@@ -82,7 +82,7 @@ export function prepareActiveEffectCategories(effects) {
     for (let e of effects) {
         e._getSourceName(); // Trigger a lookup for the source name
         if (e.isSuppressed) categories.suppressed.effects.push(e);
-        else if (e.data.disabled) categories.inactive.effects.push(e);
+        else if (e.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
         else categories.passive.effects.push(e);
     }
@@ -100,7 +100,7 @@ export function prepareActiveEffectCategories(effects) {
    */
 export function getEffectsByChangesKey(keymatch, effects) {
     // console.log("effects.js", "getEffectsByChangesKey", { keymatch, effects });
-    return effects.filter((e) => e.data.changes?.find((ee) => ee.key === keymatch));
+    return effects.filter((e) => e.changes?.find((ee) => ee.key === keymatch));
 }
 
 // /**
@@ -114,9 +114,9 @@ export function getEffectsByChangesKey(keymatch, effects) {
 // export function getEffectKeyWithUses(keymatch, effects) {
 //     const filtered = effects.filter((effect) => {
 //         if (!effect.disabled && !effect.isSuppressed) {
-//             for (let step = 0; step < effect.data.changes.length; step++) {
-//                 const nCount = parseInt(effect.data.changes[step].value || 0)
-//                 return (nCount && effect.data.changes[step].key === keymatch);
+//             for (let step = 0; step < effect.changes.length; step++) {
+//                 const nCount = parseInt(effect.changes[step].value || 0)
+//                 return (nCount && effect.changes[step].key === keymatch);
 //             }
 //         }
 //     });
@@ -320,7 +320,7 @@ export async function undoEffect(targetToken, effectId) {
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {
-        ui.notifications.info(`Removed effect ${deleted[0].data.label} on ${targetToken.name}.`);
+        ui.notifications.info(`Removed effect ${deleted[0].label} on ${targetToken.name}.`);
     }
 }
 
@@ -350,19 +350,19 @@ export async function manageEffectExpirations(worldTime) {
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.effects) {
                 // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
-                if (!effect.data.disabled && !effect.isSuppressed) {
-                    // debug.log("effects.js manageEffectExpirations _expireEffects !effect.data.disabled && !effect.isSuppressed");
-                    if (effect.data.duration?.seconds) {
-                        // debug.log("effects.js manageEffectExpirations _expireEffects effect.data.duration?.seconds");
-                        if (!effect.data.duration?.startTime) {
-                            // debug.log("effects.js manageEffectExpirations _expireEffects !effect.data.duration?.startTime");
+                if (!effect.disabled && !effect.isSuppressed) {
+                    // debug.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
+                    if (effect.duration?.seconds) {
+                        // debug.log("effects.js manageEffectExpirations _expireEffects effect.duration?.seconds");
+                        if (!effect.duration?.startTime) {
+                            // debug.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
                             // set a startTime to game.time.worldTime?
                             effect.update({
                                 'duration.startTime': worldTime
                             })
                         } else {
-                            const startTime = effect.data.duration.startTime;
-                            const duration = effect.data.duration.seconds;
+                            const startTime = effect.duration.startTime;
+                            const duration = effect.duration.seconds;
                             const timePassed = (worldTime - startTime);
                             // const roundRemainder = timePassed % CONFIG.time.roundTime;
                             // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
@@ -371,7 +371,7 @@ export async function manageEffectExpirations(worldTime) {
                             // console.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
                             if (timePassed >= duration) {
                                 // if this is a from a item that the pc owns then we dont delete the effect
-                                if (effect.data.origin.startsWith(`Actor.${actor.id}.Item.`)) {
+                                if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
                                     console.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
                                     disableEffects.push(effect.id);
                                 } else {
@@ -387,7 +387,7 @@ export async function manageEffectExpirations(worldTime) {
             if (disableEffects.length) {
                 for (const effectId of disableEffects) {
                     const effect = await actor.getEmbeddedDocument("ActiveEffect", effectId);
-                    console.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect.data._source.duration.seconds);
+                    console.log("effects.js manageEffectExpirations _expireEffects disableEffects", { effect }, effect._source.duration.seconds);
                     effect.update({
                         'duration.startTime': 0,
                         'disabled': true
