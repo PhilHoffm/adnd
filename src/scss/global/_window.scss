@@ -24,12 +24,6 @@
 .sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs{
   background-color: $default-background-color !important;
   color: $tab-text-color;
-  padding: 2px;
-  margin: 2px;
-  height: 39px;
-  // border: none;
-  // border-top: none;
-  // border-bottom: none;
 
   .tab-items, .tabs {
     text-align: center;
@@ -42,6 +36,8 @@
     border: 1px groove $tab-border-color;
     // border-radius: 5px;
     align-content: center;
+    padding: 2px;
+    margin: 2px;
 
     &:hover,
     &:focus {
