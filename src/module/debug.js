@@ -9,6 +9,7 @@
 export function log(...args) {
     // console.log("debug.js log", game.osric.config.settings.debugMode);
     if (game.osric?.config.settings.debugMode) {
-        console.log(`DEBUG|`, ...args);
+        const caller_line = (new Error).stack.split("\n");
+        console.log(`DEBUG|${caller_line[2]}`, ...args);
     }
 }
