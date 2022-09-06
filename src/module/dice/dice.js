@@ -433,7 +433,7 @@ async function osricAttackRoll(dd, targetToken) {
     let sNameTarget = "Unknown";
     if (targetToken) {
         nTargetAC = targetToken.actor.system.armorClass[dd.ac];
-        sNameTarget = targetToken.data.name || targetToken.actor.name;
+        sNameTarget = targetToken.name || targetToken.actor.name;
     }
     let bonusFormula = [];
     let profHit = 0;

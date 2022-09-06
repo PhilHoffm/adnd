@@ -429,7 +429,7 @@ async function chatAction(event) {
                 const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
                 const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
 
-                // console.log("item.js", "", "undo-healthadjust", { newValue, nTargetHPResult });
+                console.log("item.js undo-healthadjust", { newValue, nTargetHPResult });
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
                 if (targetToken.hasActiveHUD) canvas.tokens.hud.render();

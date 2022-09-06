@@ -35,7 +35,7 @@ export class OSRICActorSheet extends ActorSheet {
   async getData() {
 
     const sheetData = await super.getData();
-    // console.log("actor-sheet.js getData", { baseData })
+    console.log("actor-sheet.js getData", { sheetData }, duplicate(sheetData))
 
     const data = {
       isGM: game.user.isGM,
@@ -72,7 +72,7 @@ export class OSRICActorSheet extends ActorSheet {
       // this._prepareMemorizationSlotData(data);
 
       // prep dynamic data for class details
-      this._prepareClassData(data);
+      await this._prepareClassData(data);
 
       this._prepareWeaponProficiencyIndicator(data);
 
@@ -80,6 +80,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       this._prepareMemorization(data)
 
+      console.log("actor-sheet.js getData2 ", duplicate(sheetData))
     }
 
     // hack suggested by Mana to force sourceName initialization
@@ -430,28 +431,32 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * @param {*} data 
    */
-  _prepareClassData(data) {
-    // console.log("actor-sheet.js _prepareClassData data", data)
+  async _prepareClassData(data) {
+    console.log("actor-sheet.js _prepareClassData", { data })
     const activeClassCount = Object.values(data.actor.system.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       // let className = "";
       // let levelName = "";
       const hpMaxOrig = data.system.attributes.hp.max;
 
-      data.system.attributes.hp.max = data.system.attributes.hp.base || 0;
+      // data.system.attributes.hp.max = data.system.attributes.hp.base || 0;
+      let maxHP = data.system.attributes.hp.base || 0;
+      let currentHP = data.system.attributes.hp.value || 0;
+
       data.actor.system.classes.forEach((classEntry) => {
         // className += (className.length ? `/${classEntry.name}` : classEntry.name);
-        // console.log("actor-sheet.js _prepareClassData", "classEntry", classEntry);
+        console.log("actor-sheet.js _prepareClassData classEntry", { classEntry });
         // const maxLevel = classEntry.system.advancement.length ? classEntry.system.advancement[classEntry.system.advancement.length - 1].level : 0;
         // levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
-          // console.log("actor-sheet.js _prepareClassData entry", entry);
+          console.log("actor-sheet.js _prepareClassData entry", { entry });
           classEntry.classDetails = {
             "level": index + 1,
             "xp": classEntry.xp || 0,
             "neededxp": classEntry.system.ranks[index]?.xp || 0
           }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+
 
           // calculate con bonus
           const conScore = data.system.abilities.con.value;
@@ -460,22 +465,33 @@ export class OSRICActorSheet extends ActorSheet {
           let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
           if (!conBonusWarrior) conBonusWarrior = conBonus;
           const hpBonus = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus
-          // console.log("actor-sheet.js _prepareClassData entry", { conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus });
-          data.system.attributes.hp.max += (addHP + (Math.ceil(hpBonus / activeClassCount)));
+          const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
+          console.log("actor-sheet.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
+          // data.system.attributes.hp.max += finalHp;
+          maxHP += finalHp;
         });
       });
 
       // if hp.max changed adjust value for that change
-      if (data.system.attributes.hp.max > hpMaxOrig) {
-        const diff = data.system.attributes.hp.max - hpMaxOrig;
+      // if (data.system.attributes.hp.max > hpMaxOrig) {
+      if (maxHP > hpMaxOrig) {
+        const diff = maxHP - hpMaxOrig;
         if (diff != 0) {
-          data.system.attributes.hp.value += diff;
+          // data.system.attributes.hp.value += diff;
+          currentHP += diff;
         }
       }
       // if current hp is greater than max now, adjust to current max.
-      if (data.system.attributes.hp.value > data.system.attributes.hp.max) {
-        data.system.attributes.hp.value = data.system.attributes.hp.max;
+      if (currentHP > maxHP) {
+        currentHP = maxHP;
       }
+
+      data.system.attributes.hp.max = maxHP;
+      data.system.attributes.hp.value = currentHP;
+      await this.actor.update({
+        'system.attributes.hp.mx': maxHP,
+        'system.attributes.hp.value': currentHP,
+      })
 
       // data.system.classname = `${className} ${levelName}`;
     }

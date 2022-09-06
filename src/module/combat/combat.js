@@ -313,7 +313,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         const nTargetHPOriginalValue = hpPath.value;
         let nTargetHPResult = nTargetHPOriginalValue;
 
-        // console.log("dice.js applyDamageAndChat applyDamageAndChat nTargetHPOriginalValue nTargetHPResult", { nTargetHPOriginalValue, nTargetHPResult });
+        console.log("dice.js applyDamageAndChat applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
 
         if (bDamage) {
             nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment), hpPath.min, hpPath.max);
@@ -323,7 +323,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
 
         nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
 
-        // console.log("dice.js applyDamageAndChat nTargetHPOriginalValue", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
+        console.log("dice.js applyDamageAndChat nTargetHPOriginalValue ", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
         utilitiesManager.runAsGM({
             sourceFunction: 'sendHealthAdjustChatCard',
             operation: 'adjustTargetHealth',

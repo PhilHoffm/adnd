@@ -25,19 +25,6 @@ export class OSRICToken extends Token {
  * 
  */
 export class OSRICTokenDocument extends TokenDocument {
-
-    // /** @override */
-    // get name() {
-
-    //     if (['npc', 'lootable'].includes(this.actor.type)) {
-    //         if (!game.user.isGM) {
-    //             // actor already does all the revelvant checks/points to alias
-    //             return this.actor.name
-    //         }
-    //     }
-
-    //     return super.name;
-    // }
     get nameRaw() {
         return this.name;
     }
