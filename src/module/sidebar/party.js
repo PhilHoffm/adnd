@@ -106,7 +106,7 @@ export class PartySidebar extends SidebarTab {
             title: "Party",
             scrollY: [".directory-list"],
             height: 500,
-            resizable: true,
+            resizable: false,
         });
     }
 
@@ -114,6 +114,7 @@ export class PartySidebar extends SidebarTab {
     createPopout() {
         const pop = super.createPopout();
         pop.initialize({ party: this.viewed, render: true });
+        pop.options.resizable = true;
         return pop;
     }
 
