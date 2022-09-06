@@ -38,7 +38,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
         let newTotal = rollTotal;
         findOneMatch:
-        for (const effect of targetActor.data.effects) {
+        for (const effect of targetActor.effects) {
             if (!effect.disabled && !effect.isSuppressed) {
                 for (const change of effect.changes) {
                     if (change.key === `system.mods.${resistanceType}`) {
@@ -374,7 +374,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         user: game.user.id,
         speaker: ChatMessage.getSpeaker(),
         rollMode: rollMode,
-        roll: roll,
+        // roll: roll,
     };
     ChatMessage.applyRollMode(chatData, rollMode);
     ChatMessage.create(chatData);

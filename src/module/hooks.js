@@ -99,14 +99,14 @@ export default function () {
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        // debug.log("Hooks:preCreateToken", { token, tokenData, options });
+        debug.log("Hooks:preCreateToken", { token, tokenData, options });
     });
     /**
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        if (!game.user.isGM) return;
         debug.log("Hooks:createToken", { token, options, id });
+        if (!game.user.isGM) return;
 
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
@@ -140,7 +140,7 @@ export default function () {
         }
         if (data?.actorData?.data?.attributes?.hp) {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-            const defeated = (data.actorData.data.attributes.hp.value <= 0);
+            const defeated = (data.actorData.system.attributes.hp.value <= 0);
             if (!alreadyDown && defeated) {
                 playAudioDeath();
                 if (game.party?.getMembers().length && !alreadyDown && defeated) {
@@ -171,8 +171,8 @@ export default function () {
     Hooks.on("updateActor", (actor, data, diff, id) => {
         debug.log("hooks.js updateActor", { actor, data, diff, id });
 
-        if (actor.type === 'npc' && data.data?.attributes) {
-            if (data.data.attributes.identified || data.data.attributes.identified == false) {
+        if (actor.type === 'npc' && data.system?.attributes) {
+            if (data.system.attributes.identified || data.system.attributes.identified == false) {
 
                 // refresh the combat-tracker with new display modes
                 ui.combat.render();

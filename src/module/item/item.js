@@ -217,7 +217,7 @@ export class OSRICItem extends Item {
     const rAG = this.system.actionList[this.system.actions[0]?.name];
     let cardData = {
       config: OSRIC,
-      ...this.data,
+      ...this,
       item: data.item,
       sourceActor: data.sourceActor,
       sourceToken: data.sourceToken,
@@ -293,8 +293,8 @@ export class OSRICItem extends Item {
         updates['system.quantity'] = 1;
       }
       // look for inventory items, set default equip state
-      if (!game.osric.config.nonInventoryTypes.includes(this.data.type)) {
-        switch (this.data.type) {
+      if (!game.osric.config.nonInventoryTypes.includes(this.type)) {
+        switch (this.type) {
           case 'armor':
           case 'weapon':
             updates['system.location.state'] = game.osric.library.const.location.EQUIPPED;
@@ -305,14 +305,14 @@ export class OSRICItem extends Item {
         }
       }
 
-      if (['background', 'race'].includes(this.data.type)) {
+      if (['background', 'race'].includes(this.type)) {
         this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel());
       }
       console.log(`${this.actor.name} added ${this.name} to inventory.`);
     }
 
     // set a defailt icon when first made
-    if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.data.type];
+    if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.type];
     // console.log("item.js postCreateItem ", { updates });
     this.update(updates);
   }

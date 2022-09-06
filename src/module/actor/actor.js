@@ -1047,7 +1047,7 @@ export class OSRICActor extends Actor {
     const rAG = actionSource.system.actionList[data.actionGroup];
 
     let cardData = {
-      ...this.data,
+      ...this,
       item: data.item,
       sourceActor: this,
       sourceToken: token,
@@ -1147,87 +1147,92 @@ export class OSRICActor extends Actor {
    * @param {*} data 
    */
   async _createTokenPrototype(data) {
-    console.log("actor.js __createTokenPrototype", { data });
+    console.log("actor.js __createTokenPrototype", { data }, duplicate(data));
     let createData = {}
 
-    if (!data.token) {
-      if (data.type === "character") {
-        // console.log("actor.js _preCreate createData:PC");
-        mergeObject(createData,
-          {
-            // "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-            "token.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-            "token.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-            "token.name": data.name,                                  // Set token name to actor name
-          });
-        // Default characters to HasVision = true and Link Data = true
-        createData.token.vision = true;
-        createData.token.actorLink = true;
-      } else if (data.type === 'npc') {
-        // NPC settings
-        // console.log("actor.js _preCreate createData:NPC");
-        let visionRange = 0;
-        let sizeSetting = 1;
-        if (data.data) {
-          const visionCheck = data.data?.specialDefenses + data.data?.specialAttacks;
-          const match = visionCheck?.match(/vision (\d+)/i);
-          if (match && match[1]) visionRange = parseInt(match[1]);
-          switch (data.data.attributes.size) {
-            case 'tiny':
-              sizeSetting = 0.25;
-              break;
-            case 'small':
-              sizeSetting = 0.5;
-              break;
-            case 'medium':
-              sizeSetting = 1;
-              break;
-            case 'large':
-              sizeSetting = 1;
-              break;
-            case 'huge':
-              sizeSetting = 2;
-              break;
-            case 'gargantuan':
-              sizeSetting = 3;
-              break;
-          }
-
+    // if (!data.prototypeToken) {
+    if (data.type === "character") {
+      console.log("actor.js _preCreate createData:PC");
+      mergeObject(createData,
+        {
+          // "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
+          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
+          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
+          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
+          "prototypeToken.name": data.name,                                  // Set token name to actor name
+          "prototypeToken.vision": true,
+          "prototypeToken.actorLink": true,
+        });
+      // Default characters to HasVision = true and Link Data = true
+      // createData.token.vision = true;
+      // createData.token.actorLink = true;
+    } else if (data.type === 'npc') {
+      // NPC settings
+      console.log("actor.js _preCreate createData:NPC");
+      let visionRange = 0;
+      let sizeSetting = 1;
+      if (data.data) {
+        const visionCheck = data.system?.specialDefenses + data.system?.specialAttacks;
+        const match = visionCheck?.match(/vision (\d+)/i);
+        if (match && match[1]) visionRange = parseInt(match[1]);
+        switch (data.system.attributes.size) {
+          case 'tiny':
+            sizeSetting = 0.25;
+            break;
+          case 'small':
+            sizeSetting = 0.5;
+            break;
+          case 'medium':
+            sizeSetting = 1;
+            break;
+          case 'large':
+            sizeSetting = 1;
+            break;
+          case 'huge':
+            sizeSetting = 2;
+            break;
+          case 'gargantuan':
+            sizeSetting = 3;
+            break;
         }
-        mergeObject(createData,
-          {
-            "token.vision": visionRange ? true : false,
-            "token.brightSight": visionRange,
-            "token.dimSight": visionRange,
-            "token.width": sizeSetting,
-            "token.height": sizeSetting,
-            // "token.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-            "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
-            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-            "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-            "token.name": data.name                                         // Set token name to actor name
-          }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
-      } else if (data.type === 'lootable') {
 
-        mergeObject(createData,
-          {
-            "token.vision": false,
-            "token.brightSight": 0,                                         // default vision range is 0 w/o light
-            "token.dimSight": 0,
-            "token.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
-            "token.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE,           // Default display bars to be on always for owner
-            "token.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-            "token.name": data.name                                         // Set token name to actor name
-          }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
-
-      } else {
-        // unknown actor type
       }
-      // this will need to change to updateSource() for v10
-      // await this.data.update(createData);
-      await this.updateSource(createData);
+      mergeObject(createData,
+        {
+          "prototypeToken.vision": visionRange ? true : false,
+          "prototypeToken.brightSight": visionRange,
+          "prototypeToken.dimSight": visionRange,
+          "prototypeToken.width": sizeSetting,
+          "prototypeToken.height": sizeSetting,
+          // "prototypeToken.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
+          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
+          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
+          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+          "prototypeToken.name": data.name                                         // Set token name to actor name
+        }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+    } else if (data.type === 'lootable') {
+
+      mergeObject(createData,
+        {
+          "prototypeToken.vision": false,
+          "prototypeToken.brightSight": 0,                                         // default vision range is 0 w/o light
+          "prototypeToken.dimSight": 0,
+          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
+          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE,           // Default display bars to be on always for owner
+          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
+          "prototypeToken.name": data.name                                         // Set token name to actor name
+        }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+
+    } else {
+      // unknown actor type
     }
+
+    console.log("actor.js _createTokenPrototype", { createData });
+    // this will need to change to updateSource() for v10
+    // await this.data.update(createData);
+    // await this.update(createData);
+    await this.updateSource(createData);
+    // }
   }
 
 
@@ -1277,10 +1282,10 @@ export class OSRICActor extends Actor {
         console.log("actor.js createEmbeddedDocuments source", { source });
 
         // check for sub-items and add them
-        if (source && source.data?.itemList && source.data.itemList.length) {
+        if (source && source.system?.itemList && source.system.itemList.length) {
           const createSubItems = [];
           const addedSubItemIds = [];
-          for (const subItem of source.data.itemList) {
+          for (const subItem of source.system.itemList) {
             console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
@@ -1302,10 +1307,10 @@ export class OSRICActor extends Actor {
             const newList = await this.createEmbeddedDocuments("Item", createSubItems);
             // rebuild itemList
             if (newList.length) {
-              source.data.itemList = [];
+              source.system.itemList = [];
               for (const itm of newList) {
                 addedSubItemIds.push(itm.id);
-                source.data.itemList.push(utilitiesManager.makeItemListRecord(itm));
+                source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
               }
               await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
             }
@@ -1313,7 +1318,7 @@ export class OSRICActor extends Actor {
           }
         }
         // save the original origin/source item id to the item
-        if (source.data) source.data.sourceId = source._id;
+        if (source.system) source.system.sourceId = source._id;
       }
     }
     let item;

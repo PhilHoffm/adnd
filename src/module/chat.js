@@ -423,7 +423,7 @@ async function chatAction(event) {
                 const adjustment = parseInt(parentDataset.hpAdjustment);
                 let hpPath = targetActor.system.attributes.hp;
 
-                // console.log("item.js", "", "undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
+                console.log("item.js undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
 
                 // if it was damage, then we heal, if it was heal, we damage
                 const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;

@@ -352,18 +352,6 @@ export class OSRICActorSheet extends ActorSheet {
       this._removeItemFromContainer(source);
     }
 
-    // else {
-    //   // Perform the sort
-    //   const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
-    //   const updateData = sortUpdates.map(u => {
-    //     const update = u.update;
-    //     update._id = u.target._id;
-    //     return update;
-    //   });
-    //   // Perform the update
-    //   return this.actor.updateEmbeddedDocuments("Item", updateData);
-    // }
-
     if (target) {
       const sortUpdates = SortingHelpers.performIntegerSort(source, { target: target, siblings });
       const updateData = sortUpdates.map(u => {
@@ -1758,7 +1746,7 @@ export class OSRICActorSheet extends ActorSheet {
       itemsData.map(i => {
         const newItemData = foundry.utils.deepClone(i.item.toObject());
         // set the number of items
-        newItemData.data.quantity = parseInt(i.quantity);
+        newItemData.system.quantity = parseInt(i.quantity);
         if (newItemData) createSubItems.push(newItemData);
       });
 

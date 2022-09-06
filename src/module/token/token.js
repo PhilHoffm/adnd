@@ -44,7 +44,7 @@ export class OSRICTokenDocument extends TokenDocument {
 
     getName() {
         // debug.log("getName() OSRICTokenDocument", this)
-        if (['npc', 'lootable'].includes(this.actor.type)) {
+        if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM) {
                 // actor already does all the revelvant checks/points to alias
                 return this.actor.getName();
