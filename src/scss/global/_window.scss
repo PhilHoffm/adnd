@@ -20,7 +20,9 @@
   // background-size: cover;
 }
 
-
+// #outerContainer #mainContainer {
+//   height:100% !important;
+// }
 .sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs{
   background-color: $default-background-color !important;
   color: $tab-text-color;

@@ -1171,7 +1171,7 @@ export class OSRICActor extends Actor {
       console.log("actor.js _preCreate createData:NPC");
       let visionRange = 0;
       let sizeSetting = 1;
-      if (data.data) {
+      if (data.system) {
         const visionCheck = data.system?.specialDefenses + data.system?.specialAttacks;
         const match = visionCheck?.match(/vision (\d+)/i);
         if (match && match[1]) visionRange = parseInt(match[1]);
