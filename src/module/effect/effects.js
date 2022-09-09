@@ -424,7 +424,7 @@ export async function manageEffectExpirations(worldTime) {
             }
         }
     }
-    // flip through all PCs in combat tracker
+    // flip through all PCs in party tracker
     const partyMembers = game.party.getMembers();
     for (const member of partyMembers) {
         const actor = game.actors.get(member.id);

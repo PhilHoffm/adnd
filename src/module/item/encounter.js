@@ -22,7 +22,7 @@ export async function encounterDrop(item, dropData) {
         for await (const npcr of item.system.npcList) {
             // console.log("encounter.js encounterDrop", { npcr });
             // let actor = await Actor.implementation.fromDropData({ id: npcr.id, type: 'Actor', pack: npcr.pack });
-            let actor = await game.actors.get(npcr.id);
+            let actor = npcr.uuid ? await fromUuid(npcr.uuid) : await game.actors.get(npcr.id);
             if (!actor && npcr.pack) {
                 actor = await game.packs.get(npcr.pack).getDocument(npcr.id);
             }
@@ -47,14 +47,18 @@ export async function encounterDrop(item, dropData) {
                     for (let i = 0; i < countFor; i++) {
                         // Prepare the Token data
                         // const td = await actor.getTokenData({ x: dropData.x, y: dropData.y });
-                        const td = await actor.getTokenData({ x: dropData.x, y: dropData.y });
+                        // console.log("encounter.js encounterDrop resolve", { actor });
+                        const td = await actor.getTokenDocument({ x: dropData.x, y: dropData.y });
+                        // const td = await actor.getTokenDocument({ x: dropData.x, y: dropData.y });
+
+                        // console.log("encounter.js encounterDrop resolve", { td });
 
                         //TODO fix these so they are placed smartly, not like this
                         const widthPos = (td.width * canvas.grid.w / 2);
                         const heightPos = (td.height * canvas.grid.h / 2);
 
                         //
-                        td.update({
+                        td.updateSource({
                             x: lastX - (widthPos),
                             y: lastY - (heightPos)
                         });
@@ -63,16 +67,17 @@ export async function encounterDrop(item, dropData) {
                         //
                         const hw = canvas.grid.w / 2;
                         const hh = canvas.grid.h / 2;
-                        td.update(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
+                        td.updateSource(canvas.grid.getSnappedPosition(td.x - (td.width * hw), td.y - (td.height * hh)));
 
                         // Validate the final position
                         if (canvas.dimensions.rect.contains(td.x, td.y)) {
                             // Submit the Token creation request and activate the Tokens layer (if not already active)
                             // canvas.scene.activate();
                             //
-                            const cls = getDocumentClass("Token");
-                            await cls.create(td, { parent: canvas.scene });
-                            debug.log("encounter.js encounterDrop", { td, cls });
+                            // const cls = getDocumentClass("Token");
+                            // await cls.create(td, { parent: canvas.scene });
+                            td.constructor.create(td, { parent: canvas.scene });
+                            // debug.log("encounter.js encounterDrop", { td });
                             lastX = td.x;
                             lastY = td.y;
                         } else {

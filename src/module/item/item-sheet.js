@@ -31,10 +31,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   /** @override */
   static get defaultOptions() {
-    // const superOoptions = super.defaultOptions;
-    // console.log("item-sheet.js defaultOptions superOoptions", superOoptions);
     // console.log("item-sheet.js defaultOptions this", this);
-    // console.log("item-sheet.js defaultOptions this.object", this.object);
     return mergeObject(super.defaultOptions, {
       classes: ["osric", "sheet", "item"],
       closeOnSubmit: false,
@@ -51,7 +48,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   /**@override */
   _disableFields(form) {
-    debug.log("item-sheet.js _disableFields", { form })
+    // debug.log("item-sheet.js _disableFields", { form })
     const inputs = ["INPUT", "SELECT", "TEXTAREA", "BUTTON"];
     for (let i of inputs) {
       for (let el of form.getElementsByTagName(i)) {
@@ -422,19 +419,20 @@ export class OSRICItemSheet extends ItemSheet {
           npc = mergeObject(npc, game.system.template.Item.templates[t]);
         });
       }
-      let npcRecord;
+      let npcRecord = {};
       if (data.pack) {
         npcRecord = await game.packs.get(data.pack).getDocument(data.id);
       } else {
-        npcRecord = game.actors.get(data.id);
+        npcRecord = data.id ? game.actors.get(data.id) : await fromUuid(data.uuid);
       }
 
       npc.name = npcRecord.name;
-      npc.id = data.id;
+      npc.id = npcRecord.id;
+      npc.uuid = npcRecord.uuid;
       npc.img = npcRecord.img;
       npc.count = 1;
       npc.xp = npcRecord.system.xp.value;
-      npc.pack = data.pack;
+      npc.pack = npcRecord.pack;
       npcBundle.push(npc);
 
       this.object.update({ 'system.npcList': npcBundle });

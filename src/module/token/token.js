@@ -125,7 +125,7 @@ export class OSRICTokenLayer extends TokenLayer {
         const td = await actor.getTokenDocument({ x: data.x, y: data.y, hidden: event.altKey });
 
         // Bypass snapping
-        if (event.shiftKey) td.update({
+        if (event.shiftKey) td.updateSource({
             x: td.x - (td.width * canvas.grid.w / 2),
             y: td.y - (td.height * canvas.grid.h / 2)
         });

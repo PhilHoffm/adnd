@@ -83,8 +83,8 @@ export default async function () {
     //                 _id: item._id,
     //                 pack: pack,
     //                 data: {
-    //                     level: parseInt(item.data?.level || 0),
-    //                     type: item.data?.type || '',
+    //                     level: parseInt(item.level || 0),
+    //                     type: item.type || '',
     //                 }
     //             }
     //             debug.log("game.osric.library.allItems.push libEntry", libEntry)

@@ -138,7 +138,7 @@ export default function () {
             }
         } else {
         }
-        if (data?.actorData?.data?.attributes?.hp) {
+        if (data?.actorData?.system?.attributes?.hp) {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
             const defeated = (data.actorData.system.attributes.hp.value <= 0);
             if (!alreadyDown && defeated) {
@@ -376,8 +376,9 @@ export default function () {
                     return false;
                 } else {
                     // items from the world/compendium do not have .data, just itemid
-                    const item = await utilitiesManager.getItem(object.id);
-                    if ((item?.data?.type === 'encounter')) {
+                    // const item = await utilitiesManager.getItem(object.id);
+                    const item = await fromUuid(object.uuid);
+                    if ((item?.type === 'encounter')) {
                         encounterManager.encounterDrop(item, object);
                         return false;
                     } else {
