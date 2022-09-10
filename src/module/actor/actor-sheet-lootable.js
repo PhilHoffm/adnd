@@ -88,7 +88,7 @@ export class OSRICLootableSheet extends OSRICNPCSheet {
                 targetTokenId: this.object?.token?.id,
                 update: { 'system.opened': game.user.id },
             });
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.charname} is looting ${this.object?.token?.name}`, this.object?.token?.img);
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`, this.object?.token?.img);
             super.render(force, options);
         } else if ((this.object.system.opened === game.user.id) || game.user.isGM) {
             super.render(force, options);

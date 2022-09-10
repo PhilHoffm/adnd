@@ -110,7 +110,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
                 targetTokenId: this.object.token.id,
                 update: { 'system.opened': game.user.id },
             });
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.charname} is looting ${this.object.token.name}`, this.object.token.img);
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.character?.name ?? game.user.name} is looting ${this.object.token.name}`, this.object.token.img);
             super.render(force, options);
         } else if (!game.paused && game.user.id === this.object.system.opened) {
             super.render(force, options);

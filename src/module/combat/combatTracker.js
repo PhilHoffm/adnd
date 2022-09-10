@@ -4,9 +4,6 @@ import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 import * as combatManager from "./combat.js";
 
-//TODO add filter to hide/show npcs that this player cannot see from the CT view? 
-// trigger ui.combat.render() when updateToken triggered? (triggered when x/y position changes)
-
 export class OSRICCombatTracker extends CombatTracker {
 
     /** @inheritdoc */
@@ -267,7 +264,6 @@ export class OSRICCombat extends Combat {
     async reRollInitiative() {
         const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
         if (rollInitEachRound) {
-            //TODO add sound and/or chat message new round?
             await this.resetAll();
             await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
             await this.update({ turn: 0 });
@@ -388,7 +384,6 @@ export async function _updateCombat(combat, updateData, options, userId) {
     debug.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
-        //TODO add round start sound trigger here?
         const initRoundSound = game.settings.get("osric", "initRoundSound");
         const playRoundSound = game.settings.get("osric", "playRoundSound");
         if (playRoundSound) {
@@ -401,7 +396,6 @@ export async function _updateCombat(combat, updateData, options, userId) {
             combat.processNewRound();
         }
     } else if (turnUpdate) {
-        //TODO add your turn sound trigger here?
         debug.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
         debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));

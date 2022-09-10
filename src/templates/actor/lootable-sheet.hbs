@@ -24,7 +24,8 @@
         {{!-- start --}}
 
         <div class="grouping-border">
-            {{#each config.lootableItemTypes as |category id|}}
+              {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs" looting=true}}
+            {{!-- {{#each config.lootableItemTypes as |category id|}}
                 {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
                 <div>
                     <div class="category inventory">
@@ -74,7 +75,7 @@
                     </div>
                 </div>
                 {{/if}}
-            {{/each}}
+            {{/each}} --}}
         </div>
 
         <div class="grouping-border">

@@ -27,7 +27,9 @@ export class OSRICActorSheet extends ActorSheet {
       width: 550,
       height: 900,
       // height: "auto",
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
+      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }],
+      // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
+      // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: null }],
     });
   }
 
@@ -102,7 +104,9 @@ export class OSRICActorSheet extends ActorSheet {
 
 
   /** @override so we can drop coins */
-  _onDrop(event) {
+  async _onDrop(event) {
+    debug.log("actor-sheet.js _onDrop", { event })
+
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;
 
@@ -213,18 +217,22 @@ export class OSRICActorSheet extends ActorSheet {
     debug.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
-      let count = data.system.quantity;
+      let count = data.data.system.quantity;
       // ask how many to take
       const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,
         `Loot how many (0-${count})?`, `Looting ${data.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
-        data.system.quantity = lootCount;
+        data.data.system.quantity = lootCount;
         // get actor/owner of item looted
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
+
         // item coming from actor
         if (sourceActor) {
+          // drag/dropping item on same actor they are looting, nope
+          if (sourceActor == this.actor)
+            return;
           // get the original item
           const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
           let sourceItemCount = parseInt(item.system.quantity)
@@ -251,15 +259,14 @@ export class OSRICActorSheet extends ActorSheet {
         }
         // we let the default methods of putting the item on the actor from here
         // since we dont have the item yet we have to check if it's ID'd.
-        const itemName = data.system.attributes.identified ?
+        const itemName = data.data.system.attributes.identified ?
           data.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.system.img)
-
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
       }
     } // look for "bundle" items dropped on someone and place contents of item only
     else if (data.type === 'Item') {
       // const item = game.items.get(data.id);
-      const item = await utilitiesManager.getItem(data.id);
+      const item = data.uuid ? await fromUuid(data.uuid) : await utilitiesManager.getItem(data.id);
       if (item && item.type === 'bundle') {
         await this.handleDroppedBundle(item);
         return null;
@@ -267,6 +274,10 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // debug.log("actor-sheet.js _onDropItem _isFromSameActor", (await this._isFromSameActor(data)));
+
+    // if data.data exists it will be used to create the item and wont have a parent.
+    if (data.hasOwnProperty('data') && data.hasOwnProperty('uuid'))
+      delete data.data;
 
     return super._onDropItem(event, data);
   }
@@ -810,6 +821,7 @@ export class OSRICActorSheet extends ActorSheet {
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
             id: itemSource.id,
+            uuid: itemSource.uuid,
             loot: loot,
             actorId: this.actor.id,
             actorUuid: this.actor.uuid,

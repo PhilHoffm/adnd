@@ -1,6 +1,8 @@
 {{!-- {{log "inventoryList-item.hbs" this}} --}}
+{{!-- {{log "inventoryList-item.hbs looting" looting}} --}}
+
 <li class="item item-entry flexrow reveal-hidden "
-    data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}">
+    data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}" data-loot="{{looting}}" data-uuid="{{item.uuid}}">
         <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
         <div class="flexrow">
             {{#if item.contains}}
@@ -34,7 +36,7 @@
 {{#if item.contains}}
     <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.flags.osric.display.collapsedState}}">
         {{#each item.contains as |subItem subId|}}
-            {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" isGM=@root.isGM item=subItem config=@root.config}}
+            {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
         {{/each}}
     </div>
 {{/if}}
