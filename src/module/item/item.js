@@ -377,19 +377,8 @@ export class OSRICItem extends Item {
    * @returns {Array}
    */
   getItemUseOnlyEffects() {
-    const activeEffects = [];
-    console.log("item.js getItemUseOnlyEffects", this)
-    for (const effect of this.effects) {
-      console.log("item.js getItemUseOnlyEffects", { effect })
-      if (!effect.disabled && !effect.isSuppressed && !effect.transfer
-        // && ((effect.origin === this.uuid) || effect.origin === this.uuid)
-        // TODO: consider this?
-        // itemSource effect or effect directly on actor
-        // && ((sourceItem && effect.origin === sourceItem.uuid) || effect.origin === this.uuid)
-      ) {
-        activeEffects.push(effect);
-      }
-    }
+    // console.log("item.js getItemUseOnlyEffects", this)
+    const activeEffects = this.effects.filter(effect => !effect.disabled && !effect.isSuppressed && !effect.transfer);
     return activeEffects;
   }
 

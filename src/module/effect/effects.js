@@ -357,39 +357,37 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _expireEffects(actor) {
         if (actor) {
+            let reRender = false;
             // debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
-            for (const effect of actor.effects) {
-                // debug.log("effects.js manageEffectExpirations _expireEffects", { effect });
-                if (!effect.disabled && !effect.isSuppressed) {
-                    // debug.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
-                    if (effect.duration?.seconds) {
-                        // debug.log("effects.js manageEffectExpirations _expireEffects effect.duration?.seconds");
-                        if (!effect.duration?.startTime) {
-                            // debug.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
-                            // set a startTime to game.time.worldTime?
-                            effect.update({
-                                'duration.startTime': worldTime
-                            })
-                        } else {
-                            const startTime = effect.duration.startTime;
-                            const duration = effect.duration.seconds;
-                            const timePassed = (worldTime - startTime);
-                            // const roundRemainder = timePassed % CONFIG.time.roundTime;
-                            // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
-                            // console.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
-                            // expired?
-                            // console.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
-                            if (timePassed >= duration) {
-                                // if this is a from a item that the pc owns then we dont delete the effect
-                                if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
-                                    console.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
-                                    disableEffects.push(effect.id);
-                                } else {
-                                    console.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
-                                    expiredEffects.push(effect.id);
-                                }
+            for (const effect of actor.getActiveEffects()) {
+                // debug.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
+                if (effect.duration?.seconds) {
+                    // debug.log("effects.js manageEffectExpirations _expireEffects effect.duration?.seconds");
+                    if (!effect.duration?.startTime) {
+                        // debug.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
+                        // set a startTime to game.time.worldTime?
+                        effect.update({
+                            'duration.startTime': worldTime
+                        })
+                    } else {
+                        const startTime = effect.duration.startTime;
+                        const duration = effect.duration.seconds;
+                        const timePassed = (worldTime - startTime);
+                        // const roundRemainder = timePassed % CONFIG.time.roundTime;
+                        // const timePassedInRounds = ((timePassed - roundRemainder) / CONFIG.time.roundTime);
+                        // console.log("effects.js manageEffectExpirations _expireEffects", { timePassed, roundRemainder, timePassedInRounds });
+                        // expired?
+                        // console.log("effects.js manageEffectExpirations _expireEffects", (worldTime - startTime));
+                        if (timePassed >= duration) {
+                            // if this is a from a item that the pc owns then we dont delete the effect
+                            if (effect.origin.startsWith(`Actor.${actor.id}.Item.`)) {
+                                console.log("effects.js manageEffectExpirations _expireEffects disabled", { effect });
+                                disableEffects.push(effect.id);
+                            } else {
+                                console.log("effects.js manageEffectExpirations _expireEffects expired", { effect });
+                                expiredEffects.push(effect.id);
                             }
                         }
                     }
@@ -406,18 +404,20 @@ export async function manageEffectExpirations(worldTime) {
                     });
                 }
                 // if (!expiredEffects.length) actor.updateTokenLight();
+                reRender = true;
             }
             if (expiredEffects.length) {
                 actor.deleteEmbeddedDocuments("ActiveEffect", expiredEffects, { "expiry-reason": 'expired duration' });
                 console.log("effects.js manageEffectExpirations _expireEffects expired ------->", { actor })
+                reRender = true;
             }
+            if (reRender) actor.sheet.render();
         }
     }
 
-    // flip through all NPCs in combat tracker
-    for (const combat of game.combats.combats) {
-        for (const combatant of combat.combatants) {
-            const actor = combatant.token.actor;
+    if (game.combat?.active) {
+        // flip through all NPCs in combat tracker
+        for (const actor of game.combat.combatants.map(co => co.actor)) {
             // check everything in CT but PCs
             if (actor.type !== 'character') {
                 _expireEffects(actor);
@@ -430,6 +430,7 @@ export async function manageEffectExpirations(worldTime) {
         const actor = game.actors.get(member.id);
         _expireEffects(actor);
     }
+
 
     console.log("effects.js manageEffectExpirations _expireEffects DONE");
 }

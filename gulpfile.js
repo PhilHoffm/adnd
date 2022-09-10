@@ -167,30 +167,30 @@ function buildSASS() {
  * Copy static files
  */
 async function copyFiles() {
-  const statics = [
-    "lang",
-    "fonts",
-    "icons",
-    "assets",
-    "templates",
-    "module",
-    "packs",
-    "sounds",
-    "ui",
-    "module.json",
-    "system.json",
-    "template.json"
-  ];
-  try {
-    for (const file of statics) {
-      if (fs.existsSync(path.join("src", file))) {
-        await fs.copy(path.join("src", file), path.join("dist", file));
-      }
-    }
-    return Promise.resolve();
-  } catch (err) {
-    Promise.reject(err);
-  }
+  // const statics = [
+  //   "lang",
+  //   "fonts",
+  //   "icons",
+  //   "assets",
+  //   "templates",
+  //   "module",
+  //   "packs",
+  //   "sounds",
+  //   "ui",
+  //   "module.json",
+  //   "system.json",
+  //   "template.json"
+  // ];
+  // try {
+  //   for (const file of statics) {
+  //     if (fs.existsSync(path.join("src", file))) {
+  //       await fs.copy(path.join("src", file), path.join("dist", file));
+  //     }
+  //   }
+  //   return Promise.resolve();
+  // } catch (err) {
+  //   Promise.reject(err);
+  // }
 }
 
 /**

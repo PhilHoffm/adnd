@@ -288,6 +288,8 @@ export class PartySidebar extends SidebarTab {
         // Parent directory drag start handling
         super._onDragStart(event);
 
+        event.stopPropagation(); // Dragging from image doesn't work without this for some reason.
+
         // dragData of actor
         const dragData = { type: actor.documentName, id: actor.id };
         event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
@@ -296,7 +298,8 @@ export class PartySidebar extends SidebarTab {
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
             const img = li.querySelector("img");
-            const td = actor.token;
+            // debug.log("party.js _onDragStart", { actor, img })
+            const td = actor.prototypeToken;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
             const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
             const preview = DragDrop.createDragImage(img, w, h);
@@ -329,9 +332,9 @@ export class PartySidebar extends SidebarTab {
             const memberCount = this.getMembers().length;
             const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
             const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
-            // debug.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
+            debug.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
             if (memberCount > 0 && (partyAwards.length > 0 || individualAwards.length > 0)) {
-                // debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
+                debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
                 let xpTotal = 0;
                 let xpPerMember = 0;
                 for (const awd of partyAwards) {
@@ -340,15 +343,16 @@ export class PartySidebar extends SidebarTab {
                 xpPerMember = Math.round(xpTotal / memberCount);
                 for (const member of this.getMembers()) {
                     const actor = game.actors.get(member.id);
+                    debug.log("party.js _onApplyAwards processing :", actor.name);
                     if (actor) {
                         if (xpPerMember > 0) {
                             this.awardExperienceToActor(actor, xpPerMember);
                             await this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
                         }
                         const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
-                        debug.log("party.js _onApplyAwards", { personalAwards });
+                        debug.log("party.js _onApplyAwards", actor.name, { personalAwards });
                         if (personalAwards.length) {
-                            this._awardIndividualAward(actor, personalAwards);
+                            await this._awardIndividualAward(actor, personalAwards);
                         }
                     }
                 }
