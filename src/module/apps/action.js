@@ -47,8 +47,8 @@ export function prepareDerivedData(object) {
     }
     )
 
-    // debug.log("action.js prepareDerivedData", { object })
-    // debug.log("action.js prepareDerivedData", object.system.actionList)
+    // console.log("action.js prepareDerivedData", { object })
+    // console.log("action.js prepareDerivedData", object.system.actionList)
 }
 
 /**
@@ -96,7 +96,7 @@ export function buildActionGroups(object, data) {
         });
     }
 
-    // debug.log("action.js buildActionGroups", groupList, Object.values(groupList).length)
+    // console.log("action.js buildActionGroups", groupList, Object.values(groupList).length)
     object.system.actionCount = Object.values(groupList).length;
     return data;
 }
@@ -158,7 +158,7 @@ export function reIndexActions(actionBundle) {
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
 export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    debug.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
+    console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
 
     let updatedActions = false;
     if (actionToPerform === 'edit') {
@@ -385,7 +385,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
  * @param {*} actions 
  */
 export async function populateFormulaEvals(object, actions) {
-    // debug.log("action.js populateFormulaEvals", { object, actions }, object.documentName);
+    // console.log("action.js populateFormulaEvals", { object, actions }, object.documentName);
     if (actions) {
         let rollData = object.getRollData();
         if (object.documentName === 'Item' && object.isOwned) {
@@ -396,7 +396,7 @@ export async function populateFormulaEvals(object, actions) {
                 try {
                     let roll = new Roll(action.formula, rollData);
                     await roll.evaluate({ async: true });
-                    // debug.log("action.js populateFormulaEvals", { roll });
+                    // console.log("action.js populateFormulaEvals", { roll });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
                     action.formulaEvaluated = action.formula;

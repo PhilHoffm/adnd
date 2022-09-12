@@ -24,12 +24,12 @@ export class OSRICNPCSheet extends OSRICActorSheet {
     get template() {
         if (!this.actor.isOwner || !game.user.isGM) {
             if (this.canLoot) {
-                debug.log("actor-sheet.js template using npc-loot-sheet")
+                console.log("actor-sheet.js template using npc-loot-sheet")
                 this.position.width = 500;
                 this.position.height = 500;
                 return `systems/osric/templates/actor/npc-loot-sheet.hbs`;
             } else {
-                debug.log("actor-sheet.js template using npc-limited-sheet")
+                console.log("actor-sheet.js template using npc-limited-sheet")
                 return `systems/osric/templates/actor/npc-limited-sheet.hbs`;
             }
         }
@@ -66,7 +66,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
                     sourceTokenId: this.actor.token.id,
                 });
             } else {
-                debug.log("actor-sheet-lootable.js activateListeners FALSE CONFIRM");
+                console.log("actor-sheet-lootable.js activateListeners FALSE CONFIRM");
             }
             // game.party.shareLootedCoins(this.actor);
         });
@@ -79,7 +79,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
      * @param {*} event 
      */
     async _recalculateSaves(event) {
-        debug.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
+        console.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
         const osricVariant = game.osric.config.settings.osricVariant;
         const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
         const hdValue = this.actor.effectiveHD;
@@ -90,14 +90,14 @@ export class OSRICNPCSheet extends OSRICActorSheet {
             };
             this.actor.update({ 'system.saves': saveBundle });
         } else {
-            debug.log("actor-sheet-nps.js _recalculateSaves FALSE CONFIRM");
+            console.log("actor-sheet-nps.js _recalculateSaves FALSE CONFIRM");
         }
 
     }
 
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
-        // debug.log("actor-sheet-npc.js render", { force, options }, this)
+        // console.log("actor-sheet-npc.js render", { force, options }, this)
         // when pc openes the loot window, set opened flag
         utilitiesManager.cleanStaleSheetLocks(this);
         if (game.user.isGM) {

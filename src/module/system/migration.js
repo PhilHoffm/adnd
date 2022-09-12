@@ -7,7 +7,7 @@ import * as debug from "../debug.js";
 
 export function migrationChecks() {
     const currentVersion = game.settings.get("osric", "systemMigrationVersion");
-    debug.log("migration.js migrationChecks", { currentVersion }, game.system.version);
+    console.log("migration.js migrationChecks", { currentVersion }, game.system.version);
 
     if (!currentVersion) {
         return game.settings.set("osric", "systemMigrationVersion", game.system.version);
@@ -20,7 +20,7 @@ export function migrationChecks() {
         return;
     }
 
-    debug.log("migration.js migrationChecks UPDATING");
+    console.log("migration.js migrationChecks UPDATING");
     migrateWorld();
 }
 
@@ -102,7 +102,7 @@ export async function migrateWorld() {
     }
 
     // Set the migration as complete
-    debug.log("migration.js migrationChecks UPDATING COMPLETE");
+    console.log("migration.js migrationChecks UPDATING COMPLETE");
     game.settings.set("osric", "systemMigrationVersion", game.system.version);
     ui.notifications.info(`System Migration to version ${game.system.version} completed!`, { permanent: true });
 }
@@ -223,7 +223,7 @@ export const migrateItemData = function (item, migrationData) {
  * @returns 
  */
 function _migrateCost(item, updateData) {
-    debug.log("migration.js _migrateCost", { item, updateData })
+    console.log("migration.js _migrateCost", { item, updateData })
     if (['item', 'weapon', 'armor', 'potion'].includes(item.type)) {
         const originalCost = item.cost;
         if (originalCost) {

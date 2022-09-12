@@ -109,7 +109,7 @@ export async function processGMCommand(data = {}) {
  */
 async function runGMCommand(data) {
 
-    debug.log("utilitis.js runGMCommand", { data })
+    console.log("utilitis.js runGMCommand", { data })
 
     const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
     const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
@@ -250,7 +250,7 @@ async function setHealthStatusMarkers(targetActor) {
         const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === CONFIG.Combat.defeatedStatusId);
-        debug.log("OSRIC", CONFIG.controlIcons.defeated)
+        console.log("OSRIC", CONFIG.controlIcons.defeated)
         // const defeatedIcon = OSRIC.icons.general.combat.effects.defeated;
         const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
@@ -332,7 +332,7 @@ export async function useActionCharge(actor, itemSource, action) {
     let used = action.resource.count.value;
     let itemId = action.resource.itemId;
 
-    debug.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
+    console.log("utilities.js useActionCharge", { type, cost, max, used, itemId })
 
     switch (type) {
         case 'charged':
@@ -517,7 +517,7 @@ export async function postNPCTokenCreate(token) {
         }
 
     }
-    // debug.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
+    // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
 
     const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
     // without this I sometimes will see (50%) errors with hud.*
@@ -621,7 +621,7 @@ export async function getItemByName(name) {
 export async function getPackItem(itemId) {
     let item;
     const allItemPacks = game.packs.filter(i => i.metadata.type === 'Item');
-    // debug.log("utilities.js getPackItem", { allItemPacks });
+    // console.log("utilities.js getPackItem", { allItemPacks });
     for (const pack of allItemPacks) {
         const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
         if (foundItem) {
@@ -813,7 +813,7 @@ export function makeItemListRecord(itm) {
  * @returns Integer (seconds)
  */
 export function convertTimeToSeconds(count = 1, type = 'round') {
-    // debug.log("utilities.js convertTimeToSeconds", { count, type })
+    // console.log("utilities.js convertTimeToSeconds", { count, type })
     let timeMultiplier = 60;
     switch (type) {
         // turn is 10 rounds
@@ -835,7 +835,7 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
             break;
     }
 
-    // debug.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
+    // console.log("utilities.js convertTimeToSeconds count * timeMultiplier", count * timeMultiplier)
     return count * timeMultiplier;
 }
 
@@ -846,12 +846,12 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
  * @returns 
  */
 export async function getPackItems(objectType = 'Item', isGM = false) {
-    // debug.log("utilities.js getPackItems", { objectType, isGM })
+    // console.log("utilities.js getPackItems", { objectType, isGM })
     const allItemPacks = game.packs.filter(i => i.metadata.type === objectType);
     let gmPackItems = [];
     let packItems = [];
     for (const pack of allItemPacks) {
-        // debug.log("utilities.js getPackItems", { pack })
+        // console.log("utilities.js getPackItems", { pack })
         for (const entry of pack.index) {
             const item = await game.packs.get(pack.collection).getDocument(entry._id);
             if (item) {
@@ -862,7 +862,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                     }
                 }
             }
-            // debug.log("utilities.js getPackItems", { entry })
+            // console.log("utilities.js getPackItems", { entry })
         };
     };
 
@@ -881,9 +881,9 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
 export async function cleanStaleSheetLocks(sheet) {
     const lockId = sheet.object.system.opened;
     if (lockId) {
-        // debug.log("utilities.js cleanStaleSheetLocks", { lockId });
+        // console.log("utilities.js cleanStaleSheetLocks", { lockId });
         const lockedBy = game.users.get(lockId);
-        // debug.log("utilities.js cleanStaleSheetLocks", { lockedBy });
+        // console.log("utilities.js cleanStaleSheetLocks", { lockedBy });
         if (!lockedBy || !lockedBy?.active) {
             await runAsGM({
                 sourceFunction: 'cleanSheetLocks',
@@ -894,6 +894,6 @@ export async function cleanStaleSheetLocks(sheet) {
             });
         }
     }
-    debug.log("utilities.js cleanStaleSheetLocks end");
+    console.log("utilities.js cleanStaleSheetLocks end");
 
 }

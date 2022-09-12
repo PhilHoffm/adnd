@@ -129,7 +129,7 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async getData(options) {
-        // debug.log("party.js getData", { options }, this.initialized);
+        // console.log("party.js getData", { options }, this.initialized);
         // Prepare rendering data
         let data;
         if (this.initialized || options.popOut) {
@@ -150,14 +150,14 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async _render(force, options) {
-        // debug.log("party.js _render", force, options);
+        // console.log("party.js _render", force, options);
         if (!game.user.isGM) return;
         return super._render(force, options);
     }
 
     /** @override */
     _handleDroppedDocument(target, data) {
-        debug.log("party.js _handleDroppedDocument", [target, data]);
+        console.log("party.js _handleDroppedDocument", [target, data]);
     }
 
     get party() {
@@ -193,10 +193,10 @@ export class PartySidebar extends SidebarTab {
      * @returns 
      */
     async _onDrop(event) {
-        // debug.log("party.js _onDrop", [event]);
+        // console.log("party.js _onDrop", [event]);
         event.preventDefault();
         const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-        // debug.log("party.js _onDrop", [data], data.type, data.id);
+        // console.log("party.js _onDrop", [data], data.type, data.id);
         if (!data.type) return;
         switch (data.type) {
             case 'Actor':
@@ -205,7 +205,7 @@ export class PartySidebar extends SidebarTab {
                     const actor = game.actors.get(data.id);
                     await this._addMember(actor);
                 } else {
-                    debug.log("party.js _onDrop duplicate", data.id);
+                    console.log("party.js _onDrop duplicate", data.id);
                 }
                 break;
             default:
@@ -277,7 +277,7 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     _onDragStart(event) {
-        // debug.log("party.js _onDragStart", { event })
+        // console.log("party.js _onDragStart", { event })
         const li = event.currentTarget.closest(".entry");
         let actor = null;
         if (li.dataset.id) {
@@ -298,7 +298,7 @@ export class PartySidebar extends SidebarTab {
         // Create the drag preview for the Token
         if (actor && canvas.ready) {
             const img = li.querySelector("img");
-            // debug.log("party.js _onDragStart", { actor, img })
+            // console.log("party.js _onDragStart", { actor, img })
             const td = actor.prototypeToken;
             const w = td.width * canvas.dimensions.size * td.scale * canvas.stage.scale.x;
             const h = td.height * canvas.dimensions.size * td.scale * canvas.stage.scale.y;
@@ -332,9 +332,9 @@ export class PartySidebar extends SidebarTab {
             const memberCount = this.getMembers().length;
             const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
             const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
-            debug.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
+            console.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
             if (memberCount > 0 && (partyAwards.length > 0 || individualAwards.length > 0)) {
-                debug.log("party.js _onApplyAwards", { partyAwards, individualAwards });
+                console.log("party.js _onApplyAwards", { partyAwards, individualAwards });
                 let xpTotal = 0;
                 let xpPerMember = 0;
                 for (const awd of partyAwards) {
@@ -343,14 +343,14 @@ export class PartySidebar extends SidebarTab {
                 xpPerMember = Math.round(xpTotal / memberCount);
                 for (const member of this.getMembers()) {
                     const actor = game.actors.get(member.id);
-                    debug.log("party.js _onApplyAwards processing :", actor.name);
+                    console.log("party.js _onApplyAwards processing :", actor.name);
                     if (actor) {
                         if (xpPerMember > 0) {
                             this.awardExperienceToActor(actor, xpPerMember);
                             await this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
                         }
                         const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
-                        debug.log("party.js _onApplyAwards", actor.name, { personalAwards });
+                        console.log("party.js _onApplyAwards", actor.name, { personalAwards });
                         if (personalAwards.length) {
                             await this._awardIndividualAward(actor, personalAwards);
                         }
@@ -391,7 +391,7 @@ export class PartySidebar extends SidebarTab {
         // applyXP is newly received XP that is due to be applied to class(s)
         const applyXP = (actor.system.applyxp || 0) + xpPerMember;
         const xp = (actor.system.xp || 0) + xpPerMember;
-        // debug.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
+        // console.log("party.js _onApplyAwards", actor.name, { applyXP, xp });
         await actor.update({
             'system.applyxp': applyXP,
             'system.xp': xp
@@ -479,7 +479,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onAwardCreate(env) {
         env.preventDefault();
-        // debug.log("party.js _onAwardCreate", { env }, this);
+        // console.log("party.js _onAwardCreate", { env }, this);
         this.addAward('New award', 1);
     }
 
@@ -490,7 +490,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} actor 
      */
     async _addMember(actor) {
-        debug.log("party.js _addMember", { actor });
+        console.log("party.js _addMember", { actor });
         const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
         membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
         membersBundle.sort(utilitiesManager.sortByRecordName);
@@ -531,14 +531,14 @@ export class PartySidebar extends SidebarTab {
      */
     async addDefeatedAward(token) {
         if (game.user.isGM) {
-            debug.log("party.js addDefeatedAward", { token });
+            console.log("party.js addDefeatedAward", { token });
             if (token.actor.type === 'npc') {
                 const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
                 if (!dupe) {
                     const xp = token.actor.system.xp.value || 0;
                     this.addAward(`${token.name} defeated`, xp, token.id);
                 } else {
-                    debug.log("party.js addDefeatedAward same defeated token already exists for ", { token });
+                    console.log("party.js addDefeatedAward same defeated token already exists for ", { token });
                 }
             }
         }
@@ -553,7 +553,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} sourceId (optional)
      */
     async addAward(description, xp, sourceId = null, targetId = null) {
-        // debug.log("party.js addAward", { description, xp, sourceId });
+        // console.log("party.js addAward", { description, xp, sourceId });
         const awardsBundle = foundry.utils.deepClone(Object.values(this.getAwards())) || [];
         awardsBundle.push({ date: new Date().toString(), text: description, xp: xp, sourceId: sourceId, targetId: targetId });
         await this.setAwards(awardsBundle);
@@ -602,7 +602,7 @@ export class PartySidebar extends SidebarTab {
      * @param {*} actor 
      */
     async longRest(actor) {
-        debug.log("party.js longRest:", actor.name)
+        console.log("party.js longRest:", actor.name)
         actor.longRest();
         await this.addLogEntry(`${actor.name} took a long rest.`);
     }
@@ -683,7 +683,7 @@ export class PartySidebar extends SidebarTab {
             if (actor) {
                 const current = parseInt(actor.system.currency[coinType]) || 0;
                 actor.update({ [`system.currency.${coinType}`]: current + coinPer })
-                debug.log("party.js memberSplit", { actor, coinPer, current })
+                console.log("party.js memberSplit", { actor, coinPer, current })
                 // utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinPer} ${coinType}.`)
                 // await this.addLogEntry(`${actor.name} received ${coinPer} ${coinType} from party split.`);
             }
@@ -716,17 +716,17 @@ export class PartySidebar extends SidebarTab {
                     advance = (60 * 60 * 24) * finalAmount;
                     break;
             }
-            debug.log("party.js _onTimeAdvance", { type, advance })
+            console.log("party.js _onTimeAdvance", { type, advance })
             game.time.advance(advance);
         }
     }
 
     async _onTimeAdvanceCustom(event) {
-        // debug.log("party.js _onTimeAdvanceCustom", { event });
+        // console.log("party.js _onTimeAdvanceCustom", { event });
         const timePassage = await this.getTimePassage(`Passage of TIme`);
         if (timePassage) {
             for (const key in timePassage) {
-                // debug.log("party.js _onTimeAdvanceCustom", { key }, timePassage[key])
+                // console.log("party.js _onTimeAdvanceCustom", { key }, timePassage[key])
                 this._onTimeAdvance(key, timePassage[key], true);
             }
         }
@@ -801,9 +801,9 @@ export class PartySidebar extends SidebarTab {
         }
 
         const currentMembers = this.getMembers().map(p => p.id)
-        debug.log("party.js _getCharacter", { currentMembers })
+        console.log("party.js _getCharacter", { currentMembers })
         const characterList = game.actors.filter(act => act.type === 'character' && !currentMembers.includes(act.id));
-        debug.log("party.js _getCharacter", { characterList })
+        console.log("party.js _getCharacter", { characterList })
 
         const content = await renderTemplate("systems/osric/templates/sidebar/party-dialog-addmember.hbs", {
             text,

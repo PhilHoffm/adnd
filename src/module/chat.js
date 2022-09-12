@@ -53,7 +53,7 @@ export function renderChatMessages(message, html, data) {
         }
     });
 
-    debug.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
+    console.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
 
@@ -83,12 +83,12 @@ export function renderChatMessages(message, html, data) {
  */
 function updateForSecureValues(message, html) {
     const secureValues = html.find(".secure-value");
-    // debug.log("updateForSecureValues", { secureValues })
+    // console.log("updateForSecureValues", { secureValues })
     if (secureValues) {
         secureValues.each(async (i, secureValue) => {
-            // debug.log("updateForSecureValues", { secureValue }, secureValue.dataset);
+            // console.log("updateForSecureValues", { secureValue }, secureValue.dataset);
             const value = secureValue.dataset?.value;
-            // debug.log("updateForSecureValues", secureValue.innerHTML);
+            // console.log("updateForSecureValues", secureValue.innerHTML);
             if (!game.user.isGM && value) {
                 // if not GM we show the value in data-value=''
                 secureValue.innerHTML = `${value}`;
@@ -106,20 +106,20 @@ function updateForSecureValues(message, html) {
  */
 function updateForItemIdentification(message, html) {
     const secureNames = html.find(".secure-name");
-    // debug.log("updateForItemIdentification", { secureNames })
+    // console.log("updateForItemIdentification", { secureNames })
     if (secureNames) {
         secureNames.each(async (i, secureName) => {
-            // debug.log("updateForItemIdentification", { secureName }, secureName.parentNode.dataset);
+            // console.log("updateForItemIdentification", { secureName }, secureName.parentNode.dataset);
             const itemId = secureName.parentNode.dataset?.id;
             const itemType = secureName.parentNode.dataset?.type;
-            // debug.log("updateForItemIdentification", secureName.innerHTML);
+            // console.log("updateForItemIdentification", secureName.innerHTML);
             if (itemType === 'item' && itemId) {
                 const sceneId = message.speaker.scene;
                 const tokenId = message.speaker.token;
                 const scene = sceneId ? game.scenes.get(sceneId) : null;
                 const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
                 const item = await token.actor.getEmbeddedDocument("Item", itemId);
-                // debug.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
+                // console.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
                 // we do all this to ensure that we show the item name instead if the item is not identified.
                 // otherwise we leave it as is (probably actionGroup)
                 if (item) {
@@ -151,7 +151,7 @@ function updateForGMOnlyViews(message, html) {
 // hide blind roll chat (even tho they can't see the roll) from players to remove
 // the ability to see that a npc rolled initiative
 function updateForBlindRolls(message, html) {
-    // debug.log("chat.js updateForBlindRolls", { message, html })
+    // console.log("chat.js updateForBlindRolls", { message, html })
     // if blind roll and not GM then hide the message
     if (!message.isContentVisible && !message.isAuthor && !game.user.isGM) {
         //chat-message message flexcol whisper blind
@@ -174,16 +174,16 @@ export function updateForNPCIdentification(message, html) {
     const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
 
     const secureNames = html.find(".secure-name");
-    // debug.log("chat.js _showSecureName", { secureNames })
+    // console.log("chat.js _showSecureName", { secureNames })
     if (secureNames)
         secureNames.each((i, secureName) => {
             const msgTokenId = secureName.dataset.id;
             // itemType only exists for items, so if there is entry skip this one
             const itemType = secureName.parentNode.dataset?.type;
             if (itemType !== 'item') {
-                // debug.log("chat.js _showSecureName", { msgTokenId })
+                // console.log("chat.js _showSecureName", { msgTokenId })
                 if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
-                    // debug.log("chat.js _showSecureName 1", { secureName })
+                    // console.log("chat.js _showSecureName 1", { secureName })
                     // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
                     secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
                 } else if (msgTokenId) {
@@ -216,7 +216,7 @@ export function updateForNPCIdentification(message, html) {
 // export const addChatMessageContextOptions = function (html, options) {
 //     let canApply = li => {
 //         const message = game.messages.get(li.data("messageId"));
-//         // debug.log("chat.js addChatMessageContextOptions", { message })
+//         // console.log("chat.js addChatMessageContextOptions", { message })
 //         return message?.isRoll && message?.isContentVisible && game.user.targets.size;
 //     };
 //     options.push(
@@ -384,7 +384,7 @@ async function chatAction(event) {
             slotLevel: slotLevel
         });
 
-    debug.log("item.js OSRICDicer", { dd, performAction })
+    console.log("item.js OSRICDicer", { dd, performAction })
     switch (performAction) {
 
         case "action-attack-roll":
@@ -473,7 +473,7 @@ async function chatAction(event) {
             break;
 
         default:
-            debug.log("item.js chatAction unknown performAction", { performAction })
+            console.log("item.js chatAction unknown performAction", { performAction })
             break;
     }
 }

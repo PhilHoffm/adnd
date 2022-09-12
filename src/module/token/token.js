@@ -30,7 +30,7 @@ export class OSRICTokenDocument extends TokenDocument {
     }
 
     getName() {
-        // debug.log("getName() OSRICTokenDocument", this)
+        // console.log("getName() OSRICTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM) {
                 // actor already does all the revelvant checks/points to alias
@@ -42,7 +42,7 @@ export class OSRICTokenDocument extends TokenDocument {
 
     prepareDerivedData() {
         //     // for v10 requirements
-        //     // debug.log("token.js prepareDerivedData", this)
+        //     // console.log("token.js prepareDerivedData", this)
         super.prepareDerivedData();
         this.name = this.getName();
     }

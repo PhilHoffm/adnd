@@ -54,19 +54,19 @@ export class OSRICLootableSheet extends OSRICNPCSheet {
 
     // give pcs limited view if lootable
     get permission() {
-        debug.log("actor-sheet-lootable.js 1")
+        console.log("actor-sheet-lootable.js 1")
         if (game.user.isGM || !this.actor.isLootable) {
-            debug.log("actor-sheet-lootable.js 2")
+            console.log("actor-sheet-lootable.js 2")
             return super.permission;
         }
-        debug.log("actor-sheet-lootable.js 3")
+        console.log("actor-sheet-lootable.js 3")
         return Math.max(super.permission, 1);
     }
 
     // /** @override */
     // async getData() {
     //     const data = await super.getData();
-    //     debug.log("actor-sheet-lootable.js getData", { data })
+    //     console.log("actor-sheet-lootable.js getData", { data })
     //     data.cssClass = this.canLoot ? "editable" : "locked";
     //     data.owner = this.canLoot;
     //     data.editable = this.canLoot;
@@ -75,11 +75,11 @@ export class OSRICLootableSheet extends OSRICNPCSheet {
 
     /** @override to apply/manage locking lootable npc */
     async render(force, options) {
-        debug.log("actor-sheet-lootable.js render", { force, options }, this, this.object.system.opened, game.user.id)
+        console.log("actor-sheet-lootable.js render", { force, options }, this, this.object.system.opened, game.user.id)
         // when pc openes the loot window, set opened flag
 
         utilitiesManager.cleanStaleSheetLocks(this);
-        // debug.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.system.opened, game.user.id);
+        // console.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.system.opened, game.user.id);
         if (force && !game.user.isGM && (!this.object.system.opened || this.object.system.opened === game.user.id)) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-lootable.js render',

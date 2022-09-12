@@ -5,7 +5,7 @@ import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 export function addBrowserButton(app, html) {
-    // debug.log("item-browser.js addBrowserButton", { app, html })
+    // console.log("item-browser.js addBrowserButton", { app, html })
     if (app.options.id == "compendium" || app.options.id == "items") {
         const browserButton = $(`<button class='item-browser' title='Browse Items'> ` +
             `<i class='fas fa-shopping-basket'></i>` +
@@ -13,7 +13,7 @@ export function addBrowserButton(app, html) {
             `</button>`);
 
         browserButton.click(function (env) {
-            debug.log("item-browser.js browserButton", { env })
+            console.log("item-browser.js browserButton", { env })
             if (!game.osric.ui.itembrowser) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
                 return;
@@ -170,7 +170,7 @@ export class OSRICItemBrowser extends Application {
             const specialFilters = this.filters[this.filters.type];
             for (const filter of Object.keys(specialFilters)) {
                 const value = String(specialFilters[filter].value);
-                // debug.log("item-browser.js getData", { filter, value })
+                // console.log("item-browser.js getData", { filter, value })
                 if (value) {
                     data.items = data.items.filter(i => {
                         const dataValue = getProperty(i.system, filter);
@@ -185,7 +185,7 @@ export class OSRICItemBrowser extends Application {
         const sourceList = ['All', 'World'];
         const sources = this.items.filter(i => i.pack).forEach(m => { if (!sourceList.includes(m.pack)) sourceList.push(m.pack) });
         data.sourceList = sourceList;
-        // debug.log("item-browser.js getData", { data })
+        // console.log("item-browser.js getData", { data })
         return data;
     }
 
@@ -242,7 +242,7 @@ export class OSRICItemBrowser extends Application {
             return;
         }
         const packItems = game.osric.library.packs.items;
-        // debug.log("item-browser.js _render", { packItems });
+        // console.log("item-browser.js _render", { packItems });
 
         if (game.user.isGM) {
             worldItems = game.items.contents;
@@ -255,7 +255,7 @@ export class OSRICItemBrowser extends Application {
     }
 
     _searchGeneral(event) {
-        // debug.log("item-browser.js _searchGeneral", { event }, this)
+        // console.log("item-browser.js _searchGeneral", { event }, this)
         event.preventDefault();
         const element = event.currentTarget;
         const filterFields = element.closest('.filter-fields');
@@ -279,7 +279,7 @@ export class OSRICItemBrowser extends Application {
      * @param {*} event 
      */
     _performSearch(event) {
-        debug.log("item-browser.js _performSearch", { event }, this)
+        console.log("item-browser.js _performSearch", { event }, this)
         event.preventDefault();
         const element = event.currentTarget;
         const filterFields = element.closest('.filter-fields');
@@ -291,7 +291,7 @@ export class OSRICItemBrowser extends Application {
                 const value = filterFields.querySelector(`input[name="filter-field-${nodotsFilter}"]`)?.value;
                 this.filters[this.filters.type][filter].value = value;
             }
-            // debug.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
+            // console.log("item-browser.js _performSearch ==>", this.filters[this.filters.type])
         }
         //
 
@@ -300,31 +300,31 @@ export class OSRICItemBrowser extends Application {
 
     //** take a item */
     _itemTake(event) {
-        // debug.log("item-browser.js _itemTake", { event }, this)
+        // console.log("item-browser.js _itemTake", { event }, this)
         this._itemAquire(false, event)
     }
     //** buy a item */
     _itemBuy(event) {
-        // debug.log("item-browser.js _itemBuy", { event }, this)
+        // console.log("item-browser.js _itemBuy", { event }, this)
         this._itemAquire(true, event)
     }
     async _itemAquire(buy, event) {
         event.preventDefault();
         const itemId = event.currentTarget.closest(".item").dataset.id;
         const pack = event.currentTarget.closest(".item").dataset.pack;
-        debug.log("item-browser.js _itemAquire", { pack, itemId })
+        console.log("item-browser.js _itemAquire", { pack, itemId })
         let item;
         if (pack) {
-            debug.log("item-browser.js _itemAquire 1", { pack, itemId })
+            console.log("item-browser.js _itemAquire 1", { pack, itemId })
             // item = await game.packs.get(pack).get(itemId);
             // after some period of time the "loaded" packs for remote users don't show any longer, this forces it.
             item = await game.packs.get(pack).getDocument(itemId);
         } else {
-            debug.log("item-browser.js _itemAquire 2", { pack, itemId })
+            console.log("item-browser.js _itemAquire 2", { pack, itemId })
             item = game.items.get(itemId);
         }
 
-        debug.log("item-browser.js _itemAquire 3", { item, buy })
+        console.log("item-browser.js _itemAquire 3", { item, buy })
         if (item) {
             this._aquireItem(item, buy);
         } else {
@@ -336,7 +336,7 @@ export class OSRICItemBrowser extends Application {
     _getTargetOfItem() {
         const token = canvas.tokens.controlled?.[0];
         let actor = game.user.character;
-        // debug.log("item-browser.js _getTargetOfItem", { token, actor })
+        // console.log("item-browser.js _getTargetOfItem", { token, actor })
         if (token && token.isOwner) {
             actor = token.actor;
         }
@@ -351,7 +351,7 @@ export class OSRICItemBrowser extends Application {
      * @returns 
      */
     async _aquireItem(item, purchase) {
-        debug.log("item-browser.js _aquireItem", { item, purchase })
+        console.log("item-browser.js _aquireItem", { item, purchase })
         if (item) {
             const actor = this._getTargetOfItem();
             if (actor) {
@@ -363,7 +363,7 @@ export class OSRICItemBrowser extends Application {
                 if (count && count > 0) {
                     if (purchase) {
 
-                        debug.log("item-browser.js _aquireItem", { count })
+                        console.log("item-browser.js _aquireItem", { count })
 
                         //TODO: apply margin value? discount/overcharge?
                         const price = (item.system.cost.value * count);
@@ -380,7 +380,7 @@ export class OSRICItemBrowser extends Application {
                     const itemData = item.toObject();
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
-                    debug.log("item-browser.js _aquireItem", { itemAquired })
+                    console.log("item-browser.js _aquireItem", { itemAquired })
                     utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}.`, itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
                     ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
                 }

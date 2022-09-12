@@ -302,7 +302,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     const diceHTMLToolTips = await Promise.all(rolled.rolls.map(async (roll) => {
         return await roll.getTooltip()
     }));
-    // debug.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })
+    // console.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })
 
     let sFlavor = undefined;
     let nHPAdjustment = Math.max(damageTotalDone, 0);
@@ -473,11 +473,11 @@ export async function getRolledDamage(dd) {
         let roll;
         let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
         const rollData = additionalRollData ? mergeObject(dd.source.getRollData(), additionalRollData) : dd.source.getRollData();
-        // debug.log("combat.js getRolledDamage _roll", { localFormula, rollData });
+        // console.log("combat.js getRolledDamage _roll", { localFormula, rollData });
         try {
             roll = new Roll(localFormula, rollData, { rollMode: dd.rollMode });
-            // debug.log("getRolledDamage==>1", duplicate(roll))
-            // debug.log("getRolledDamage 1", { roll })
+            // console.log("getRolledDamage==>1", duplicate(roll))
+            // console.log("getRolledDamage 1", { roll })
             if (dd.dmgAdj === 'double') roll.alter(2, 0);
             // if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
             //     let match = dd.dmgAdj.match(/^x(\d+)/i);
@@ -494,7 +494,7 @@ export async function getRolledDamage(dd) {
             return null;
         }
 
-        // debug.log("getRolledDamage==>1", duplicate(roll))
+        // console.log("getRolledDamage==>1", duplicate(roll))
         return roll;
     };
 
@@ -514,10 +514,10 @@ export async function getRolledDamage(dd) {
         const diceRoll = dmg.formula;
         const damageType = dmg.type;
         const roll = await _roll(diceRoll, dmg.rollData);
-        debug.log("combat.js getRolledDamage", { roll })
+        console.log("combat.js getRolledDamage", { roll })
         //TODO variant 2, 1 armor damage per die rolled
         const armorDamage = dd.isDamage ? roll.dice[0]?.results?.length || 0 : 0;
-        // debug.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
+        // console.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
 
         rolled.armorDamage.push(armorDamage);
         rolled.formulas.push(roll.formula);
@@ -587,11 +587,11 @@ export async function getDamageFormulas(targetToken, dd) {
         damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
     }
 
-    // debug.log("dice.js getDamageFormulas", { targetToken, dd })
+    // console.log("dice.js getDamageFormulas", { targetToken, dd })
     // this is to track various effect mods for final formula rolls
     const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item) : undefined;
     const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item) : undefined;
-    // debug.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
+    // console.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
     let selfEffects = effSourceMods?.value ?? 0;
     let targetEffects = effTargetMods?.value ?? 0;
     let weaponFormulas = [];
@@ -684,7 +684,7 @@ export async function getDamageFormulas(targetToken, dd) {
         // if (targetToken) {
         //     const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetToken.actor, sourceItem);
         //     targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
-        //     // debug.log("dice.js getDamageFormulas===========>", { targetedFormulas })
+        //     // console.log("dice.js getDamageFormulas===========>", { targetedFormulas })
         // }
 
         // const formulaTail =
@@ -705,7 +705,7 @@ export async function getDamageFormulas(targetToken, dd) {
         let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + formulaTail;
         let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + formulaTail;
 
-        // debug.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
+        // console.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
         const rollData = {
             profs: profDamage,
@@ -746,7 +746,7 @@ export async function getDamageFormulas(targetToken, dd) {
 
     }
     else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
-        // debug.log("getDamageFormulas", { sourceAction })
+        // console.log("getDamageFormulas", { sourceAction })
         let formulaDamage = sourceAction.formula;
         let bonusFormula = [];
         if (sourceAction.type !== 'damage') {
@@ -801,7 +801,7 @@ export async function getDamageFormulas(targetToken, dd) {
     }
 
     const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
-    // debug.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
+    // console.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
     return returnData;
 }
 
@@ -817,7 +817,7 @@ export function armorDamage(target, dd) {
     if (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage) {
         let armorDamageTotal = 0;
         dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
-        debug.log("dice.js armor damage", { target, armorDamageTotal });
+        console.log("dice.js armor damage", { target, armorDamageTotal });
         if (target?.actor.system?.armors && armorDamageTotal) {
             target.actor.system.armors.forEach(armor => {
                 // .system.protection.points

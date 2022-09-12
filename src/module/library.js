@@ -4,13 +4,13 @@ import * as utilitiesManager from "./utilities.js";
 import * as debug from "./debug.js";
 
 // export function refreshWorldSpellsList() {
-//     debug.log("library.js refreshWorldSpellsList()")
+//     console.log("library.js refreshWorldSpellsList()")
 //     const worldSpells = game.items.filter(it => { return it.type === 'spell' });
 //     const spellListByLevel = { arcane: [], divine: [] };
 //     ['arcane', 'divine'].forEach(spellType => {
-//         // debug.log("game.osric.library spellType", spellType)
+//         // console.log("game.osric.library spellType", spellType)
 //         worldSpells.forEach(spell => {
-//             // debug.log("game.osric.library spell", spell)
+//             // console.log("game.osric.library spell", spell)
 //             if (spellType && spell.system.type.toLowerCase() === spellType) { // get divine or arcane
 //                 if (!spellListByLevel[spellType][spell.system.level]) spellListByLevel[spellType][spell.system.level] = {};
 //                 spellListByLevel[spellType][spell.system.level][spell.id] = spell.name;
@@ -22,10 +22,10 @@ import * as debug from "./debug.js";
 // }
 
 export async function buildPackItemList() {
-    debug.log("Building pack items list for game.osric.library.packs.items", { game });
+    console.log("Building pack items list for game.osric.library.packs.items", { game });
     const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
     game.osric.library['packs'] = { items: packItems };
-    debug.log("Pack items list built as game.osric.library.packs.items", { game });
+    console.log("Pack items list built as game.osric.library.packs.items", { game });
 }
 /**
  * 
@@ -53,7 +53,7 @@ export default async function () {
 
     // refreshWorldSpellsList();
 
-    // debug.log("game.osric.library spellListByLevel", game.osric.library.spellListByLevel)
+    // console.log("game.osric.library spellListByLevel", game.osric.library.spellListByLevel)
 
     // /**
     //  * This scans compendiums and world spells and places them into game.osric.library.spells.*
@@ -69,7 +69,7 @@ export default async function () {
     //     game.osric.library.allItems = [];
     //     for (const pack of allItemPacks) {
     //         const items = await pack.getIndex({ fields: ['data'] });
-    //         debug.log("game.osric.library.allItems.push items", items)
+    //         console.log("game.osric.library.allItems.push items", items)
     //         // const items = [];
     //         // console.log("library.js items=>", { items })
     //         // insert the pack it's from
@@ -87,9 +87,9 @@ export default async function () {
     //                     type: item.type || '',
     //                 }
     //             }
-    //             debug.log("game.osric.library.allItems.push libEntry", libEntry)
+    //             console.log("game.osric.library.allItems.push libEntry", libEntry)
     //             game.osric.library.allItems.push(libEntry);
-    //             debug.log("game.osric.library.allItems.push libEntry", game.osric.library.allItems)
+    //             console.log("game.osric.library.allItems.push libEntry", game.osric.library.allItems)
     //         }
     //         await pack.getIndex();  // reindex and remove fields from above otherwise it messes up compendium display (images vanish)
     //     }

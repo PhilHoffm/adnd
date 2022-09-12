@@ -209,7 +209,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     //look for a status "effect" entry (will only use last one, not multiple)
     let statusId = '';
     action.effect.changes.forEach(async (change, index) => {
-        debug.log("effects.js applyActionEffect", { change, index })
+        console.log("effects.js applyActionEffect", { change, index })
         if (change.key.toLowerCase() === 'status' && change.value) {
             statusId = change.value.toLowerCase();
         }
@@ -347,7 +347,7 @@ export async function undoEffect(targetToken, effectId) {
  */
 export async function manageEffectExpirations(worldTime) {
 
-    debug.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
+    console.log("effects.js manageEffectExpirations CONFIG.time.roundTime", CONFIG.time.roundTime);
 
     /**
      * 
@@ -358,15 +358,15 @@ export async function manageEffectExpirations(worldTime) {
     async function _expireEffects(actor) {
         if (actor) {
             let reRender = false;
-            // debug.log("effects.js manageEffectExpirations _expireEffects", { actor });
+            // console.log("effects.js manageEffectExpirations _expireEffects", { actor });
             const expiredEffects = [];
             const disableEffects = []; //TODO add option to disable only expired effect?
             for (const effect of actor.getActiveEffects()) {
-                // debug.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
+                // console.log("effects.js manageEffectExpirations _expireEffects !effect.disabled && !effect.isSuppressed");
                 if (effect.duration?.seconds) {
-                    // debug.log("effects.js manageEffectExpirations _expireEffects effect.duration?.seconds");
+                    // console.log("effects.js manageEffectExpirations _expireEffects effect.duration?.seconds");
                     if (!effect.duration?.startTime) {
-                        // debug.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
+                        // console.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
                         // set a startTime to game.time.worldTime?
                         effect.update({
                             'duration.startTime': worldTime

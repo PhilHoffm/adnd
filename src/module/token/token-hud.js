@@ -9,7 +9,7 @@ import * as debug from "../debug.js";
  * @returns 
  */
 export async function actionsHUD(token, selected) {
-    // debug.log("hooks.js actionsHUD START", { token, selected },)
+    // console.log("hooks.js actionsHUD START", { token, selected },)
 
     // location where we place action buttons
     const footer = document.querySelector('#ui-bottom');
@@ -22,7 +22,7 @@ export async function actionsHUD(token, selected) {
         });
     };
     const previousActions = footer.querySelector('.action-buttons-menu');
-    // debug.log("hooks.js actionsHUD ===>", { document, footer, previousActions })
+    // console.log("hooks.js actionsHUD ===>", { document, footer, previousActions })
 
     // not selected token, see if the action hud is for them and if so remove it
     if (!selected) {

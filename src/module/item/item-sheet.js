@@ -26,7 +26,7 @@ export class OSRICItemSheet extends ItemSheet {
         this._tabs[0].active = "main";
         break;
     }
-    debug.log("item-sheet.js OSRICItemSheet", this)
+    console.log("item-sheet.js OSRICItemSheet", this)
   }
 
   /** @override */
@@ -48,7 +48,7 @@ export class OSRICItemSheet extends ItemSheet {
 
   /**@override */
   _disableFields(form) {
-    // debug.log("item-sheet.js _disableFields", { form })
+    // console.log("item-sheet.js _disableFields", { form })
     const inputs = ["INPUT", "SELECT", "TEXTAREA", "BUTTON"];
     for (let i of inputs) {
       for (let el of form.getElementsByTagName(i)) {
@@ -348,7 +348,7 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _onDropAction(event) {
     event.preventDefault();
-    // debug.log("actor-sheet.js _onDropAction", { event })
+    // console.log("actor-sheet.js _onDropAction", { event })
 
     const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
 
@@ -409,7 +409,7 @@ export class OSRICItemSheet extends ItemSheet {
     event.preventDefault();
     event.stopPropagation();
 
-    // debug.log("item-sheet.js _onDrop event", event);
+    // console.log("item-sheet.js _onDrop event", event);
     console.log("item-sheet.js _onDrop this", this);
     let data;
     try {
@@ -854,7 +854,7 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _actionChatRoll(event) {
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
-    // debug.log("item-sheet.js _actionChatRoll", { event, actionGroup });
+    // console.log("item-sheet.js _actionChatRoll", { event, actionGroup });
     // console.log("item-sheet.js _actionChatRoll", this);
 
     if (this.item.isOwned) { // items need to be owned to trigger an action on them

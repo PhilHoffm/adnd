@@ -1,13 +1,13 @@
 <form>
-  {{#if flavor}}<h3>{{{flavor}}}</h3>{{/if}}
+  {{#if flavor}}<b>{{{flavor}}}</b>{{/if}}
   <div class="flexrow">
-      <h3>{{question}}</h3>
+      <b>{{question}}</b>
       <div >
         <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" min="{{min}}" max="{{max}}" data-dtype="Number" />
       </div>
   </div>
   <div class="flexrow">
-    <h3>Dice Visibility</h3>
+    <b>Dice Visibility</hb3>
     <div>
       <select class="roll-type-select" name="rollMode">
         <optgroup label="{{localize 'CHAT.RollDefault'}}">

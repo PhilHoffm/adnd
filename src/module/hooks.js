@@ -27,7 +27,7 @@ export default function () {
      * Hook to set default values for new actors
      */
 
-    debug.log("hooks.js DEFAULT()");
+    console.log("hooks.js DEFAULT()");
 
     /**
      * 
@@ -38,7 +38,7 @@ export default function () {
      */
     Hooks.on("createItem", async (item, options, userId) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js createItem", { item, options, userId });
+        console.log("hooks.js createItem", { item, options, userId });
         // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
         item.postCreateItem();
     });
@@ -47,18 +47,18 @@ export default function () {
      * 
      */
     Hooks.on("preCreateItem", async (createData, options, userId) => {
-        // debug.log("hooks.js preCreateItem", { createData, options, userId });
+        // console.log("hooks.js preCreateItem", { createData, options, userId });
     });
 
     /**
      * This is for ActiveEffects
      */
     Hooks.on("preCreateActiveEffect", (effect, effectData, options, userId) => {
-        // debug.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
+        // console.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
     });
     Hooks.on("applyActiveEffect", (actor, effectData) => {
         if (!game.user.isGM) return;
-        // debug.log("hooks.js applyActiveEffect", { actor, effectData });
+        // console.log("hooks.js applyActiveEffect", { actor, effectData });
 
         if (['character', 'npc'].includes(effectData.effect.parent.type)) {
             // if the duration.seconds has a value and startTIme is 0, set it.
@@ -73,51 +73,51 @@ export default function () {
      * when a update is triggered for an effect we check vision/light on token settings
      */
     Hooks.on("updateItemLocationState", (actor, item) => {
-        debug.log("hooks.js updateItemLocationState", { actor, item });
+        console.log("hooks.js updateItemLocationState", { actor, item });
         actor.updateTokenLight();
     });
 
     Hooks.on("updateActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js updateActiveEffect", { effect, options, id });
+        console.log("hooks.js updateActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.updateTokenLight();
         }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js createActiveEffect", { effect, options, id });
+        console.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.updateTokenLight();
         }
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
-        debug.log("hooks.js deleteActiveEffect", { effect, options, id });
+        console.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.updateTokenLight();
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
-        debug.log("Hooks:preCreateToken", { token, tokenData, options });
+        console.log("Hooks:preCreateToken", { token, tokenData, options });
     });
     /**
      * Hook to run when a token is created
      */
     Hooks.on("createToken", async function (token, options, id) {
-        debug.log("Hooks:createToken", { token, options, id });
+        console.log("Hooks:createToken", { token, options, id });
         if (!game.user.isGM) return;
 
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
         }
-        // debug.log("Hooks:createToken END", { token });
+        // console.log("Hooks:createToken END", { token });
     });
 
     function playAudioDeath(rollMode = "publicroll") {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        debug.log("dice.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
+        console.log("dice.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
             AudioHelper.play(
                 {
@@ -131,7 +131,7 @@ export default function () {
             if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
                 // refresh ct for vision changes since x/y changed?
                 // this is for when other tokens move
-                // debug.log("hooks.js updateToken data", { data });
+                // console.log("hooks.js updateToken data", { data });
                 if (game.osric.config.settings.ctShowOnlyVisible) {
                     ui.combat.render();
                 }
@@ -163,13 +163,13 @@ export default function () {
 
     // intercept messages and show/hide buttons based on owner/isGM
     Hooks.on("renderChatMessage", (app, html, data) => {
-        // debug.log("hooks.js renderChatMessage", { app, html, data });
+        // console.log("hooks.js renderChatMessage", { app, html, data });
         chatManager.renderChatMessages(app, html, data);
 
     });
 
     Hooks.on("updateActor", (actor, data, diff, id) => {
-        debug.log("hooks.js updateActor", { actor, data, diff, id });
+        console.log("hooks.js updateActor", { actor, data, diff, id });
 
         if (actor.type === 'npc' && data.system?.attributes) {
             if (data.system.attributes.identified || data.system.attributes.identified == false) {
@@ -201,7 +201,7 @@ export default function () {
      * 
      */
     Hooks.on("ready", async () => {
-        // debug.log("hooks.js Hook:ready");
+        // console.log("hooks.js Hook:ready");
         await initLibrary.default();
         // pre-create the browser so it doesn't take long time to load
         // when they click it later.
@@ -217,7 +217,7 @@ export default function () {
         if (!game.user.isGM) return;
 
         game.socket.on('system.osric', (data) => {
-            // debug.log("hooks.js game.socket.on", { data });
+            // console.log("hooks.js game.socket.on", { data });
             utilitiesManager.processGMCommand(data);
         });
 
@@ -230,7 +230,7 @@ export default function () {
 
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
     Hooks.on("hotbarDrop", (bar, data, slot) => {
-        // debug.log("hooks.js hotbarDrop", { bar, data, slot });
+        // console.log("hooks.js hotbarDrop", { bar, data, slot });
         macrosManager.createOSRICMacro(data, slot)
     });
 
@@ -241,7 +241,7 @@ export default function () {
       * 
       */
     Hooks.on("updateCompendium", (object, documents, options, userId) => {
-        // debug.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
+        // console.log("hooks.js Hook:updateCompendium", { object, documents, options, userId });
 
         // we've disabled the compendium cache method
         // initLibrary.default();
@@ -258,11 +258,11 @@ export default function () {
      *  Hover over token hook
      */
     // Hooks.on("hoverToken", async function(tokenData,onControl) {
-    //   // debug.log("Hooks:hoverToken",{tokenData, onControl});
+    //   // console.log("Hooks:hoverToken",{tokenData, onControl});
     //   // token.actor.system.attributes.hp.value = 15;
     //   // token.actor.system.attributes.hp.max = 15;
 
-    //   debug.log("hoverToken:token",{tokenData});
+    //   console.log("hoverToken:token",{tokenData});
     // })
 
     // /**
@@ -278,36 +278,36 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateCombat", (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
+        // console.log("hooks.js Hook: preUpdateCombat", { combat, updateData, options, userId });
         combatTracker._preUpdateCombat(combat, updateData, options, userId);
     });
     Hooks.on("createCombat", async (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
+        // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        // console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatTracker._updateCombat(combat, updateData, options, userId);
     });
     Hooks.on("preDeleteCombat", async (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
+        // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("deleteCombat", async (combat, updateData, options, userId) => {
-        // debug.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
+        // console.log("hooks.js Hook: deleteCombat START ", { combat, updateData, options, userId });
     });
 
     //triggers when adding combatant to combat tracker. also preCreateCombatant 
     Hooks.on("createCombatant", async (combat, options, id) => {
-        // debug.log("hooks.js Hook: createCombatant", { combat, options, id });
+        // console.log("hooks.js Hook: createCombatant", { combat, options, id });
     });
     Hooks.on("updateCombatant", async (combat, options, id) => {
-        // debug.log("hooks.js Hook: updateCombatant", { combat, options, id });
+        // console.log("hooks.js Hook: updateCombatant", { combat, options, id });
     });
     Hooks.on("deleteCombatant", async (combat, options, id) => {
-        // debug.log("hooks.js Hook: deleteCombatant", { combat, options, id });
+        // console.log("hooks.js Hook: deleteCombatant", { combat, options, id });
     });
 
     Hooks.on("updateWorldTime", async (worldTime, advanceTime) => {
-        debug.log("hooks.js Hook: updateWorldTime", { worldTime, advanceTime });
+        console.log("hooks.js Hook: updateWorldTime", { worldTime, advanceTime });
         if (game.user.isGM) {
             effectManager.manageEffectExpirations(worldTime);
         }
@@ -319,15 +319,15 @@ export default function () {
      * 
      */
     Hooks.on("preUpdateActor", (actor, updatedData) => {
-        // debug.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
+        // console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
 
         // if (updatedData.data.spellInfo) {
-        //   debug.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+        //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
         //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
         //   updatedData.data.spellInfo = slotBundle;
         // }
 
-        // debug.log("hooks.js", "Hook: preUpdateActor __END");
+        // console.log("hooks.js", "Hook: preUpdateActor __END");
     });
 
     /**
@@ -336,7 +336,7 @@ export default function () {
     
      */
     // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
-    // debug.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
+    // console.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });
     // return true; // let super continue
     // });
 
@@ -344,7 +344,7 @@ export default function () {
      * When something dropped on canvas
      */
     Hooks.on("dropCanvasData", async function (canvas, object) {
-        debug.log("Hooks:dropCanvasData", { canvas, object });
+        console.log("Hooks:dropCanvasData", { canvas, object });
 
         /**
          * 
@@ -409,7 +409,7 @@ export default function () {
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
-        // debug.log("hooks.js controlToken", { token, selected })
+        // console.log("hooks.js controlToken", { token, selected })
 
         // only GM can see the quick buttons
         if (game.user.isGM)
@@ -417,13 +417,13 @@ export default function () {
     });
 
     Hooks.on("renderSidebar", async (app, html) => {
-        // debug.log("hooks.js renderSidebar", { app, html })
+        // console.log("hooks.js renderSidebar", { app, html })
         // add the partyTab
         addPartyTab(app, html);
     });
 
     Hooks.on("renderSidebarTab", async (app, html) => {
-        // debug.log("hooks.js renderSidebarTab", { app, html })
+        // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
     });
 
@@ -449,11 +449,11 @@ export default function () {
     // hook tags for token vision updates to use for updating CT views.
     // lightingRefreshm, sightRefresh 
     Hooks.on('sightRefresh', async (sightLayer) => {
-        // debug.log("hooks.js sightRefresh", { sightLayer })
+        // console.log("hooks.js sightRefresh", { sightLayer })
 
         // dont need this, siteRefresh only triggers for the user, not everyone
         // sightLayer.sources.forEach((tokenObject) => {
-        //     debug.log("hooks.js sightRefresh", { tokenObject }, tokenObject.object.actor.id, game.user.data.character)
+        //     console.log("hooks.js sightRefresh", { tokenObject }, tokenObject.object.actor.id, game.user.data.character)
         //     if (game.user.data.character === tokenObject.object.actor.id) {
         //         ui.combat.render();
         //     }
@@ -467,25 +467,25 @@ export default function () {
 
     // updateSetting compendium setting
     Hooks.on('updateSetting', async (setting, value, diff, id) => {
-        // debug.log("hooks.js updateSetting", { setting, value, diff, id })
+        // console.log("hooks.js updateSetting", { setting, value, diff, id })
         // initLibrary.buildPackItemList();
     });
 
     // Hooks.on('renderOSRICLootableSheet ', async (lootable, html, data) => {
-    //     debug.log("hooks.js openOSRICLootableSheet", { lootable, html })
+    //     console.log("hooks.js openOSRICLootableSheet", { lootable, html })
     // });
 
 
     //hooks for when lootable sheets close for lock flags
     Hooks.on('closeOSRICLootableSheet', async (lootable, html) => {
-        // debug.log("hooks.js closeOSRICLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+        // console.log("hooks.js closeOSRICLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {
             _unlockSheet(lootable);
         }
     });
     Hooks.on('closeOSRICNPCSheet', async (lootable, html) => {
-        // debug.log("hooks.js closeOSRICNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+        // console.log("hooks.js closeOSRICNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {
             _unlockSheet(lootable);
@@ -506,19 +506,19 @@ export default function () {
 
     //TODO add sounds for each of these
     Hooks.on("postRollAbility", (target, success, type, sourceActor) => {
-        debug.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
+        console.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
     });
 
     Hooks.on("postRollSave", (target, success, type, sourceActor) => {
-        debug.log("hooks.js postSaveRoll", { target, success, type, sourceActor });
+        console.log("hooks.js postSaveRoll", { target, success, type, sourceActor });
     });
 
     Hooks.on("postRollAttack", (target, success, sourceActor, sourceItem, sourceAction) => {
-        debug.log("hooks.js postAttackRoll", { target, success, sourceActor, sourceItem, sourceAction });
+        console.log("hooks.js postAttackRoll", { target, success, sourceActor, sourceItem, sourceAction });
     });
 
     Hooks.on("postRollSkill", (target, success, type) => {
-        debug.log("hooks.js postSkillRoll", { target, success, type });
+        console.log("hooks.js postSkillRoll", { target, success, type });
     });
 
 

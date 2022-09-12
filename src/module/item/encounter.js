@@ -77,7 +77,7 @@ export async function encounterDrop(item, dropData) {
                             // const cls = getDocumentClass("Token");
                             // await cls.create(td, { parent: canvas.scene });
                             td.constructor.create(td, { parent: canvas.scene });
-                            // debug.log("encounter.js encounterDrop", { td });
+                            // console.log("encounter.js encounterDrop", { td });
                             lastX = td.x;
                             lastY = td.y;
                         } else {

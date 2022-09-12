@@ -169,7 +169,7 @@ export class OSRICActor extends Actor {
       // })
     }
 
-    // debug.log("actor.js prepareDerivedData", this);
+    // console.log("actor.js prepareDerivedData", this);
   }
 
 
@@ -384,7 +384,7 @@ export class OSRICActor extends Actor {
       if (useAD && parseInt(item.system.protection.points.value) < 1)
         continue;
 
-      // debug.log("actor.js _prepareArmorClass", item)
+      // console.log("actor.js _prepareArmorClass", item)
       if (item.system.location.state === 'equipped') {
         switch (item.system.protection.type) {
           case "armor":
@@ -512,7 +512,7 @@ export class OSRICActor extends Actor {
     let armorRangedFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
     let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
-    // debug.log("actor.js _prepareArmorClass data.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
+    // console.log("actor.js _prepareArmorClass data.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
 
     // complete AC with everything
     data.armorClass.normal =
@@ -713,7 +713,7 @@ export class OSRICActor extends Actor {
    * @return {undefined}
    */
   _prepareCharacterItems(data) {
-    // debug.log("actor.js _prepareCharacterItems data-->", data);
+    // console.log("actor.js _prepareCharacterItems data-->", data);
 
     data.weapons = this.items.filter(function (item) { return item.type === 'weapon' });
 
@@ -1015,7 +1015,7 @@ export class OSRICActor extends Actor {
    * return the tokenid for this actor 
    */
   getTokenId() {
-    // debug.log("actor.js getTokenId", this)
+    // console.log("actor.js getTokenId", this)
     if (this.token) {
       return this.getToken()?.id;
     } else {
@@ -1039,9 +1039,9 @@ export class OSRICActor extends Actor {
 
     const token = this.getToken();
 
-    // debug.log("actor.js _chatRoll this ", this);
-    // debug.log("actor.js _chatRoll token===================", { token });
-    // debug.log("actor.js _chatRoll", { data, actionSource });
+    // console.log("actor.js _chatRoll this ", this);
+    // console.log("actor.js _chatRoll token===================", { token });
+    // console.log("actor.js _chatRoll", { data, actionSource });
 
     const actions = actionSource.system.actionList[data.actionGroup].actions;
     const rAG = actionSource.system.actionList[data.actionGroup];
@@ -1245,7 +1245,7 @@ export class OSRICActor extends Actor {
   * @returns 
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
-    // debug.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
+    // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
         const source = this.items.get(itemId);
@@ -1274,7 +1274,7 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    // debug.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
+    // console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
@@ -1295,7 +1295,7 @@ export class OSRICActor extends Actor {
               // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
               if (newSubItem) {
                 const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                // debug.log("actor.js createEmbeddedDocuments", { newItemData });
+                // console.log("actor.js createEmbeddedDocuments", { newItemData });
                 if (newItemData) {
                   createSubItems.push(newItemData);
                 }
@@ -1313,7 +1313,7 @@ export class OSRICActor extends Actor {
               }
               await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
             }
-            // debug.log("actor.js createEmbeddedDocuments newList", { newList });
+            // console.log("actor.js createEmbeddedDocuments newList", { newList });
           }
         }
         // save the original origin/source item id to the item
@@ -1384,13 +1384,13 @@ export class OSRICActor extends Actor {
   // is this npc dead?
   get isDead() {
     if (this.type === 'character') return false;
-    // debug.log("actor.js isDead", this.system.attributes.hp)
+    // console.log("actor.js isDead", this.system.attributes.hp)
     return (this.system.attributes.hp.max !== 0 && this.system.attributes.hp.value === 0);
   }
 
   get isLootable() {
 
-    // debug.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.system.lootable)
+    // console.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.system.lootable)
 
     switch (this.type) {
       case 'npc':
@@ -1410,7 +1410,7 @@ export class OSRICActor extends Actor {
 
   // give pcs limited view if the npc is lootable
   get permission() {
-    // debug.log("actor.js permission", super.permission, Math.max(super.permission, 1), this.isLootable)
+    // console.log("actor.js permission", super.permission, Math.max(super.permission, 1), this.isLootable)
     if (game.user.isGM || !this.isLootable) {
       return super.permission;
     }
@@ -1427,7 +1427,7 @@ export class OSRICActor extends Actor {
    * @returns 
    */
   testUserPermission(user, permission, options) {
-    // debug.log("actor.js testUserPermission", [user, permission, options])
+    // console.log("actor.js testUserPermission", [user, permission, options])
     if (game.user.isGM || !this.isLootable) {
       return super.testUserPermission(user, permission, options);
     }
@@ -1455,7 +1455,7 @@ export class OSRICActor extends Actor {
    * 
    */
   longRest() {
-    debug.log("actor.js longRest:", this.name)
+    console.log("actor.js longRest:", this.name)
     let updates = [];
     // reset all spell memorizations
     const memBundle = foundry.utils.deepClone(this.system.spellInfo.memorization);
@@ -1505,20 +1505,20 @@ export class OSRICActor extends Actor {
     */
   updateTokenLight() {
     if (!game.osric.config.settings.automateLighting) {
-      debug.log("actor.js updateTokenLight automateLighting disabled");
+      console.log("actor.js updateTokenLight automateLighting disabled");
       return;
     }
 
-    debug.log("actor.js updateTokenLight", this);
+    console.log("actor.js updateTokenLight", this);
     let lightFound = false;
     let sightFound = false;
     const token = this.getToken();
     if (token) {
-      // debug.log("actor.js updateTokenLight", token);
+      // console.log("actor.js updateTokenLight", token);
       for (const effect of this.effects) {
-        debug.log("actor.js updateTokenLight ", { effect })
+        console.log("actor.js updateTokenLight ", { effect })
         if (!effect.disabled && !effect.isSuppressed) {
-          // debug.log("actor.js updateTokenLight ", { effect })
+          // console.log("actor.js updateTokenLight ", { effect })
           for (const change of effect.changes) {
             // if (change.key === "VISION" && change.value.length) {
             //   try {
@@ -1544,14 +1544,14 @@ export class OSRICActor extends Actor {
             if (change.key === "LIGHT" && change.value.length) {
               try {
                 const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-                // debug.log("actor.js updateTokenLight", { match, remain })
+                // console.log("actor.js updateTokenLight", { match, remain })
                 if (remain.length) {
                   const color = remain[0];
                   const dim = parseInt(remain[2]) || 0;
                   const bright = parseInt(remain[3]) || dim;
                   const angle = parseInt(remain[4]) || 360;
                   const animationType = remain[5] || null;
-                  // debug.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
+                  // console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
                   token.update({
                     'light.dim': dim,
                     'light.bright': bright,
@@ -1569,7 +1569,7 @@ export class OSRICActor extends Actor {
         }
       }
       // if (!sightFound) {
-      //   // debug.log("actor.js updateTokenLight no sightFound")
+      //   // console.log("actor.js updateTokenLight no sightFound")
       //   let visionRange = 0;
       //   if (this.type === 'npc') {
       //     const visionCheck = (this.system?.specialDefenses + this.system?.specialAttacks) || '';
@@ -1604,7 +1604,7 @@ export class OSRICActor extends Actor {
       //   }
       // }
       if (!lightFound) {
-        // debug.log("actor.js updateTokenLight no lightFound")
+        // console.log("actor.js updateTokenLight no lightFound")
         token.update({
           'light.dim': 0,
           'light.bright': 0,
@@ -1613,10 +1613,10 @@ export class OSRICActor extends Actor {
         });
       }
     } else {
-      debug.log("actor.js updateTokenLight no token?", this)
+      console.log("actor.js updateTokenLight no token?", this)
     }
 
-    // debug.log("actor.js updateTokenLight", { lightFound, sightFound });
+    // console.log("actor.js updateTokenLight", { lightFound, sightFound });
 
   }
 
@@ -1625,7 +1625,7 @@ export class OSRICActor extends Actor {
    */
   get spellsByLevel() {
     const actor = this;
-    // debug.log("actor.js _prepareSpellsByLevel", actor.name);
+    // console.log("actor.js _prepareSpellsByLevel", actor.name);
 
     const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
       const spellLevel = spell.system.level;
@@ -1644,7 +1644,7 @@ export class OSRICActor extends Actor {
 
     const packItems = game.osric.library.packs?.items;
 
-    // debug.log("actor.js _prepareSpellsByLevel", { packItems });
+    // console.log("actor.js _prepareSpellsByLevel", { packItems });
     const arcanePackList = packItems?.filter(i =>
       i.type === 'spell' &&
       i.system.type.toLowerCase() === 'arcane');
@@ -1652,7 +1652,7 @@ export class OSRICActor extends Actor {
       i.type === 'spell' &&
       i.system.type.toLowerCase() === 'divine');
 
-    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
+    // console.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
 
     const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
     const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
@@ -1660,7 +1660,7 @@ export class OSRICActor extends Actor {
     arcaneSpells.sort(utilitiesManager.sortByRecordName);
     divineSpells.sort(utilitiesManager.sortByRecordName);
 
-    // debug.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
+    // console.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
     const spellsByLevel = { arcane: {}, divine: {} };
 
     // arcane and local divine spells
@@ -1702,7 +1702,7 @@ export class OSRICActor extends Actor {
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
 
-    // debug.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    // console.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
     if (minorFocusFilters || majorFocusFilters) {
 
       let minorSpells;
@@ -1730,14 +1730,14 @@ export class OSRICActor extends Actor {
           _insertSpellByLevel(spellsByLevel, spell, 'divine');
         });
       }
-      // debug.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
+      // console.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
     } else {
       //no major/minor, they get everything
       divineSpells.forEach(spell => {
         _insertSpellByLevel(spellsByLevel, spell, 'divine');
       });
     }
-    // debug.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
+    // console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
     return spellsByLevel;
   } // end spellsByLevel
 
@@ -1756,7 +1756,7 @@ export class OSRICActor extends Actor {
       } else {
         hdValue -= bonusHD;
       }
-      // debug.log("actor.js getEffectiveLevel", { hdValue, modValue })
+      // console.log("actor.js getEffectiveLevel", { hdValue, modValue })
       return hdValue;
     } else {
       return this.getMaxLevel();
@@ -1778,7 +1778,7 @@ export class OSRICActor extends Actor {
         let modValue = remain[3] || 0;
         if (hdValue) hdValue = parseInt(hdValue);
         if (modValue) modValue = parseInt(`${modType}${modValue}`) || 0;
-        // debug.log("actor.js getHitDice", { hdValue, modValue })
+        // console.log("actor.js getHitDice", { hdValue, modValue })
         return ([hdValue, modValue]);
       }
     } else {
@@ -1986,7 +1986,7 @@ export class OSRICActor extends Actor {
 
         default:
           ui.notifications.warn(`actor.js getModifiers() unknown resultActor ${resultAction}`);
-          debug.log("actor.js getModifiers", { resultAction })
+          console.log("actor.js getModifiers", { resultAction })
           break;
       }
     }
@@ -2000,7 +2000,7 @@ export class OSRICActor extends Actor {
       const triggers = keys[0].split(".");
       //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
-      // debug.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
+      // console.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
 
       //TODO: maybe check for comma in resultAction and if so split and run this per entry 
       // so you can configure something like "target.alignment.ne,ce,le:attack" ?
@@ -2027,20 +2027,20 @@ export class OSRICActor extends Actor {
           break;
 
         case 'distance':
-          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
         case 'hitdice':
-          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
         case 'weapontype':
-          debug.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
 
         default:
           ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)
-          debug.log("actor.js _processEffectTests() unknown triggerType", { triggerType })
+          console.log("actor.js _processEffectTests() unknown triggerType", { triggerType })
           break;
       }
     }
@@ -2096,15 +2096,15 @@ export class OSRICActor extends Actor {
     if (!actor) return atkMods;
 
     const EffectMods = this.getModifiers(actor, direction, itemSource);
-    // debug.log("actor.js getAttackMods", { EffectMods })
+    // console.log("actor.js getAttackMods", { EffectMods })
 
     async function _updateEffModsHelper(thisActor, modsArray, iType) {
-      // debug.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType })
+      // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType })
       if (modsArray && modsArray.length) {
         for (const formula of modsArray) {
-          // debug.log("actor.js _updateEffModsHelper", { formula })
+          // console.log("actor.js _updateEffModsHelper", { formula })
           const mod = parseInt(await utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
-          // debug.log("actor.js _updateEffModsHelper", { mod })
+          // console.log("actor.js _updateEffModsHelper", { mod })
           atkMods[iType] += mod;
         }
       }

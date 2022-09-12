@@ -73,7 +73,7 @@ export class OSRICItem extends Item {
         try {
           // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
           const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
-          // debug.log("item.js _prepareContainers", carried.id, { subItem })
+          // console.log("item.js _prepareContainers", carried.id, { subItem })
           if (subItem) {
             contains.push(subItem);
             subItem.containedIn = this;
@@ -210,7 +210,7 @@ export class OSRICItem extends Item {
       speaker: ChatMessage.getSpeaker()
     };
 
-    // debug.log("item.js _chatRoll", { data });
+    // console.log("item.js _chatRoll", { data });
 
     await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
 
@@ -240,7 +240,7 @@ export class OSRICItem extends Item {
   * @param {*} actor 
   */
   async runMacro(actor, type, macroData) {
-    debug.log("item.js runMacro", { actor, type, macroData }, this);
+    console.log("item.js runMacro", { actor, type, macroData }, this);
 
     const data = {
       item: this,
@@ -285,7 +285,7 @@ export class OSRICItem extends Item {
    */
   postCreateItem() {
     let updates = {};
-    debug.log("item.js postCreateItem")
+    console.log("item.js postCreateItem")
     if (this.isOwned) {
       // set quantity to 1 if it's set to 0
       // console.log("item.js postCreateItem", this);

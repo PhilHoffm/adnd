@@ -16,7 +16,7 @@ import * as debug from "./debug.js";
  */
 export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
 
-    debug.log("utilities.js dialogQuantity", { mincount, maxcount });
+    console.log("utilities.js dialogQuantity", { mincount, maxcount });
 
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-quantity.hbs", {
         question,
@@ -63,7 +63,7 @@ export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Tak
  * @returns 
  */
 export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
-    // debug.log("utilities.js dialogConfirm", { title, question });
+    // console.log("utilities.js dialogConfirm", { title, question });
     return Dialog.confirm({
         title: title,
         content: question,
@@ -87,11 +87,11 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @returns Number
  */
 export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
-    // debug.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
+    // console.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
-    // debug.log("dialog.js dialogGetSituational", situationalDice)
+    // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -197,10 +197,10 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
         } else {
             item = await utilitiesManager.getItem(itemId);
         }
-        debug.log("dialog.js dialogShowItems item", { item })
+        console.log("dialog.js dialogShowItems item", { item })
         if (item) items.push(item);
     }
-    debug.log("dialog.js dialogShowItems", { text, itemList, items })
+    console.log("dialog.js dialogShowItems", { text, itemList, items })
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-show-items.hbs", {
         text,
         items,
@@ -290,7 +290,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
 }
 
 export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Make Attack', flavor = '', options = {}) {
-    // debug.log("dialog.js getAttack", { attackLable,cancelLabel,title })
+    // console.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const attackDice = await game.user.getFlag("osric", 'getAttack') || [];
@@ -315,7 +315,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
         attackDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag("osric", 'getAttack', attackDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
-        // debug.log("dialog.js getAttack", { result })
+        // console.log("dialog.js getAttack", { result })
         return result;
     }
 
@@ -349,7 +349,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
  * @returns 
  */
 export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Apply Damage', flavor = '', options = {}) {
-    // debug.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
+    // console.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const damageDice = await game.user.getFlag("osric", 'getDamage') || [];
@@ -405,13 +405,13 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
  * @returns 
  */
 export async function getInitiative(question = 'Modifier', title = 'Initiative', flavor = 'Rolling Initiative', options = {}) {
-    // debug.log("dialog.js getInitiative", { question, title, flavor })
+    // console.log("dialog.js getInitiative", { question, title, flavor })
     let defmod = 0;
     let casting = false;
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalInitiative') || [];
-    // debug.log("dialog.js dialogGetSituational", situationalDice)
+    // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -431,7 +431,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         let casting = false;
         modifier = parseInt(form.modifier.value);
         casting = form.casting.checked;
-        // debug.log("dialog.js getInitiative casting", { casting }, form.casting)
+        // console.log("dialog.js getInitiative casting", { casting }, form.casting)
         if (isNaN(modifier)) modifier = 0;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };

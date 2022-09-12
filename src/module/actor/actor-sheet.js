@@ -98,18 +98,18 @@ export class OSRICActorSheet extends ActorSheet {
 
     // await this._prepareContainers();
 
-    debug.log("actor-sheet.js getData", this)
+    console.log("actor-sheet.js getData", this)
     return data;
   }
 
   /** @override so we can drop coins */
   async _onDrop(event) {
-    debug.log("actor-sheet.js _onDrop", { event })
+    console.log("actor-sheet.js _onDrop", { event })
 
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;
 
-    debug.log("actor-sheet.js _onDrop", { event, data })
+    console.log("actor-sheet.js _onDrop", { event, data })
 
     /**
      * A hook event that fires when some useful data is dropped onto an ActorSheet.
@@ -128,7 +128,7 @@ export class OSRICActorSheet extends ActorSheet {
   // handle the ondrop w/data
   _handleOnDrop(event, data) {
     // Handle different data types
-    debug.log("actor-sheet.js _handleOnDrop", { event, data })
+    console.log("actor-sheet.js _handleOnDrop", { event, data })
     switch (data.type) {
       case "ActiveEffect":
         return this._onDropActiveEffect(event, data);
@@ -151,7 +151,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} data 
    */
   async _onDropCoin(event, data) {
-    debug.log("actor-sheet.js _onDropCoin", { event, data })
+    console.log("actor-sheet.js _onDropCoin", { event, data })
 
     if (data.loot) {
       const currencyCount = parseInt(data.currencyCount);
@@ -165,12 +165,12 @@ export class OSRICActorSheet extends ActorSheet {
         lootCount = await dialogManager.dialogQuantity(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
       }
 
-      debug.log("actor-sheet.js _onDropCoin", { currencyCount, lootCount })
+      console.log("actor-sheet.js _onDropCoin", { currencyCount, lootCount })
 
       if (lootCount) {
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
-        debug.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
+        console.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
 
         // remove count from loot source
         const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
@@ -213,7 +213,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @returns 
    */
   async _onDropItem(event, data) {
-    debug.log("actor-sheet.js _onDropItem", { event, data });
+    console.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
       let count = data.data.system.quantity;
@@ -272,7 +272,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    // debug.log("actor-sheet.js _onDropItem _isFromSameActor", (await this._isFromSameActor(data)));
+    // console.log("actor-sheet.js _onDropItem _isFromSameActor", (await this._isFromSameActor(data)));
 
     // if data.data exists it will be used to create the item and wont have a parent.
     if (data.hasOwnProperty('data') && data.hasOwnProperty('uuid'))
@@ -292,7 +292,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   //TODO revisit this and split out container management?
   async _onSortItem(event, itemData) {
-    debug.log("actor-sheet.js _onSortItem ", { event, itemData });
+    console.log("actor-sheet.js _onSortItem ", { event, itemData });
 
     // Get the drag source and its siblings
     const source = this.actor.items.get(itemData._id);
@@ -307,7 +307,7 @@ export class OSRICActorSheet extends ActorSheet {
     const targetId = dropTarget ? dropTarget.dataset.itemId : null;
     const target = siblings.find(s => s._id === targetId);
 
-    debug.log("actor-sheet.js _onSortItem ", { dropTarget, targetId, target });
+    console.log("actor-sheet.js _onSortItem ", { dropTarget, targetId, target });
 
     // Ensure we are only sorting like-types
     // if (target && (source.type !== target.type)) return;
@@ -317,7 +317,7 @@ export class OSRICActorSheet extends ActorSheet {
       return this._removeItemFromContainer(source);
     } else if (target.type === 'container') {
       if (source.containedIn != null && source.containedIn.id == target.id) {
-        debug.log("tried to drag item to container it was already in")
+        console.log("tried to drag item to container it was already in")
         return;
       }
 
@@ -340,14 +340,14 @@ export class OSRICActorSheet extends ActorSheet {
 
       // Don't allow someone to drop a container inside a container it contains
       if (containsItem(source, target)) {
-        debug.log("prevented container from being placed in a container it contains");
+        console.log("prevented container from being placed in a container it contains");
         return;
       }
 
       this._removeItemFromContainer(source);
 
       const bundle = foundry.utils.deepClone(target.system.itemList) || [];
-      debug.log("bundle", bundle);
+      console.log("bundle", bundle);
 
       bundle.push(utilitiesManager.makeItemListRecord(source));
       source.containedIn = target;
@@ -523,13 +523,13 @@ export class OSRICActorSheet extends ActorSheet {
    */
   _prepareMatrix(data) {
     const thaco = parseInt(data.system.attributes.thaco.value);
-    // debug.log("_prepareMatrix", { data, thaco })
+    // console.log("_prepareMatrix", { data, thaco })
     const hits = [];
     for (let i = 10; i > -11; i--) {
       hits.push({ ac: i, hit: thaco - i });
     }
     data.system.matrix = hits;
-    // debug.log("_prepareMatrix", { hits })
+    // console.log("_prepareMatrix", { hits })
   }
 
   /**
@@ -554,7 +554,7 @@ export class OSRICActorSheet extends ActorSheet {
       weap.update({ 'system.proficient': prof });
     }
 
-    // debug.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
+    // console.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])
   }
 
   /**
@@ -666,12 +666,12 @@ export class OSRICActorSheet extends ActorSheet {
     // Item Dragging
     let _dragHandler = ev => this._onDragItemStart(ev);
     html.find('li.item').each((i, li) => {
-      // debug.log("actor-sheet.js _dragHandler", [li])
+      // console.log("actor-sheet.js _dragHandler", [li])
       li.setAttribute("draggable", true);
       li.addEventListener("dragstart", _dragHandler, false);
     });
     html.find('li.coin-loot').each((i, li) => {
-      // debug.log("actor-sheet.js _dragHandler", [li])
+      // console.log("actor-sheet.js _dragHandler", [li])
       li.setAttribute("draggable", true);
       li.addEventListener("dragstart", _dragHandler, false);
     });
@@ -780,7 +780,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _onDropAction(event) {
     event.preventDefault();
-    // debug.log("actor-sheet.js _onDropAction", { event })
+    // console.log("actor-sheet.js _onDropAction", { event })
 
     const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
 
@@ -799,7 +799,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _onDragItemStart(event) {
-    debug.log("actor-sheet.js _onDragItemStart", [event]);
+    console.log("actor-sheet.js _onDragItemStart", [event]);
     const rootAttr = event.currentTarget.getAttribute("root");
     const element = event.currentTarget;
     const li = element.closest("li");
@@ -816,7 +816,7 @@ export class OSRICActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level;
 
-    debug.log("actor-sheet.js _onDragItemStart", { itemId, itemUuid, type, owned });
+    console.log("actor-sheet.js _onDragItemStart", { itemId, itemUuid, type, owned });
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
@@ -837,12 +837,12 @@ export class OSRICActorSheet extends ActorSheet {
       }));
 
     } else {
-      debug.log("actor-sheet.js _onDragItemStart", { itemId });
+      console.log("actor-sheet.js _onDragItemStart", { itemId });
       if (itemId) {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
         if (itemSource) {
           const droppedItem = itemSource.toObject();
-          debug.log("actor-sheet.js droppedItem", { droppedItem })
+          console.log("actor-sheet.js droppedItem", { droppedItem })
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
             id: itemSource.id,
@@ -925,7 +925,7 @@ export class OSRICActorSheet extends ActorSheet {
     const dataset = li.dataset;
     const actor = this.actor;
     const spellId = element.value;
-    debug.log("actor-sheet.js _onSelectedSpell", { event, element, dataset, spellId });
+    console.log("actor-sheet.js _onSelectedSpell", { event, element, dataset, spellId });
 
     const type = dataset.type;
     const level = dataset.level;
@@ -1019,7 +1019,7 @@ export class OSRICActorSheet extends ActorSheet {
       }`;
     //const bNPC = (this.actor.type === 'npc');
 
-    debug.log("actor-sheet.js _onItemCreate event", { header, type });
+    console.log("actor-sheet.js _onItemCreate event", { header, type });
 
     //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
@@ -1174,7 +1174,7 @@ export class OSRICActorSheet extends ActorSheet {
       const newState = hiddenState === 'none' ? 'block' : 'none';
       itemContainer.setFlag("osric", 'display.collapsedState', newState);
       // html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
-      // debug.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
+      // console.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
     }
   }
 
@@ -1217,14 +1217,14 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _actionChatRoll(event) {
-    debug.log("actor-sheet.js _actionChatRoll", { event });
+    console.log("actor-sheet.js _actionChatRoll", { event });
 
-    // debug.log("actor-sheet.js _actionChatRoll this", this)
+    // console.log("actor-sheet.js _actionChatRoll this", this)
     const actionGroup = event.currentTarget.closest("li.action-header").dataset.actionGroup;
     const li = event.currentTarget.closest("li");
     const itemId = li.dataset.sourceitemId;
 
-    // debug.log("actor-sheet.js _actionChatRoll", { li, actionGroup }, li.dataset);
+    // console.log("actor-sheet.js _actionChatRoll", { li, actionGroup }, li.dataset);
 
     let item;
     if (itemId) {
@@ -1255,7 +1255,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @private
    */
   async _itemChatRoll(event) {
-    debug.log("actor-sheet.js _itemChatRoll", event);
+    console.log("actor-sheet.js _itemChatRoll", event);
 
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
@@ -1365,7 +1365,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _classControl(event) {
-    // debug.log("actor-sheet.js _classControl", { event })
+    // console.log("actor-sheet.js _classControl", { event })
     event.preventDefault();
 
     const element = event.currentTarget;
@@ -1380,7 +1380,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     if (await dialogManager.dialogConfirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
-      debug.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
+      console.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
       switch (actionToPerform) {
 
         case "addlevel":
@@ -1393,13 +1393,13 @@ export class OSRICActorSheet extends ActorSheet {
 
         default:
           ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`)
-          debug.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform, element, dataset })
+          console.log("actor-sheet.js _classControl INVALID ACTION", { actionToPerform, element, dataset })
           break;
 
       }
 
     } else {
-      debug.log("actor-sheet.js _classControl FALSE CONFIRM");
+      console.log("actor-sheet.js _classControl FALSE CONFIRM");
     }
   }
 
@@ -1622,16 +1622,16 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _reconfigureAcademics(source, level) {
     const actor = this.actor;
-    debug.log("actor-sheet.js _reconfigureAcademics", { source, level, actor })
+    console.log("actor-sheet.js _reconfigureAcademics", { source, level, actor })
     // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
     const addAbilitiesIds = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
     for (const subItem of source.system.itemList) {
-      // debug.log("actor-sheet.js _reconfigureAcademics", { subItem })
+      // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
       let abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
-      // debug.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
+      // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
       // we have ability and yet we're to low for it now
       if (abilityItem && subItem.level > level) {
         removeAbilityIds.push(subItem.id);
@@ -1647,7 +1647,7 @@ export class OSRICActorSheet extends ActorSheet {
         // class items do not have their sub-items added until proper level.
         // if (!newAbility && source.type === 'class') newAbility = await utilitiesManager.getItem(subItem.id);
 
-        // debug.log("actor-sheet.js _reconfigureAcademics", { newAbility })
+        // console.log("actor-sheet.js _reconfigureAcademics", { newAbility })
         if (newAbility) {
           const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
           addAbilities.push(newAbilityData);
@@ -1656,7 +1656,7 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
-    // debug.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
+    // console.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) {
       this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });

@@ -12,7 +12,7 @@ import * as debug from "../debug.js";
 function playAudioCheck(success = true, rollMode = "publicroll") {
     const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
     const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    debug.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
+    console.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
 
     if (audioPlayTriggers) {
         if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
@@ -25,7 +25,7 @@ function playAudioCheck(success = true, rollMode = "publicroll") {
 function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
     const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
     const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    debug.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
+    console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
     if (audioPlayTriggers) {
         if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
             const _waitforit = setTimeout(async () =>
@@ -40,7 +40,7 @@ function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
 function playAudioMissile(success = true, rollMode = "publicroll", crit = false) {
     const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
     const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    debug.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
+    console.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
     if (audioPlayTriggers) {
         if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
             const _waitforit = setTimeout(async () =>
@@ -268,7 +268,7 @@ export async function rollCast(dd) {
  * @returns 
  */
 export async function rollDamage(dd, targetToken = null, skipSituational = false) {
-    debug.log("dice.js rollDamage", { dd, targetToken, skipSituational });
+    console.log("dice.js rollDamage", { dd, targetToken, skipSituational });
 
     // we do this because weapons only hit one.
     dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
@@ -277,7 +277,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     async function _processRollDamage(target) {
         const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
 
-        debug.log("dice.js rollDamage", { bLargeDMG });
+        console.log("dice.js rollDamage", { bLargeDMG });
 
         const meleeDmg = await combatManager.getDamageFormulas(target, dd);
         if (!meleeDmg) return null;
@@ -313,7 +313,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;
-        // debug.log("dice.js rollDamage", dd.options.forceLarge);
+        // console.log("dice.js rollDamage", dd.options.forceLarge);
         dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
 
         // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
@@ -331,7 +331,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
 export async function rollAttack(dd) {
     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
-    debug.log("dice.js rollAttack", { dd });
+    console.log("dice.js rollAttack", { dd });
 
     // only show weapon in flavor if it's truely identified (even if DM)
     (dd.options.label = dd.item ?
@@ -382,7 +382,7 @@ export async function rollAttack(dd) {
     if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
-            debug.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
+            console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
@@ -391,7 +391,7 @@ export async function rollAttack(dd) {
     else if (dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
         if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
-            debug.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
             ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
             if (!game.user.isGM) return;
         }
@@ -426,7 +426,7 @@ export async function rollAttack(dd) {
  */
 async function osricAttackRoll(dd, targetToken) {
     const nTHACO = dd.source.system.attributes.thaco.value;
-    // debug.log("dice.js osricAttackRoll", { dd, targetToken })
+    // console.log("dice.js osricAttackRoll", { dd, targetToken })
     // let bHasTarget = false;
     let targetActor;
     let nTargetAC = 10;
@@ -441,8 +441,8 @@ async function osricAttackRoll(dd, targetToken) {
     // this is to track various effect mods for final formula rolls
     const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item) : undefined;
     const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined;
-    // debug.log("dice.js osricAttackRoll effMods", { effSourceMods })
-    // debug.log("dice.js osricAttackRoll effMods", { effTargetMods })
+    // console.log("dice.js osricAttackRoll effMods", { effSourceMods })
+    // console.log("dice.js osricAttackRoll effMods", { effTargetMods })
     let selfEffects = 0;
     let targetEffects = 0;
     let weaponFormulas = [];
@@ -568,7 +568,7 @@ async function osricAttackRoll(dd, targetToken) {
     // const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
-    // debug.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
+    // console.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
     let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
     // should only see this situation dialog if it's an action, not item
     if (!dd.options.situational)
@@ -604,7 +604,7 @@ async function osricAttackRoll(dd, targetToken) {
             targetEffects: targetEffects,
         });
 
-        // debug.log("dice.js osricAttackRoll rollData", { rollData })
+        // console.log("dice.js osricAttackRoll rollData", { rollData })
         try {
             roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
         } catch (err) {
@@ -979,7 +979,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
  * @returns 
  */
 export async function rollSkillCheck(dd) {
-    debug.log("dice.js rollSkillCheck ", { dd });
+    console.log("dice.js rollSkillCheck ", { dd });
     const abilityCheck = dd.item.system.features.ability !== 'none';
 
     dd.options.rollAscending = (dd.item.system.features.type === 'ascending');
@@ -1035,7 +1035,7 @@ export async function rollSkillCheck(dd) {
 
 
 
-    // debug.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
+    // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
     dd.options.targetNumber = nTarget;
     dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 

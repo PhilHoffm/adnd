@@ -26,8 +26,8 @@ export class OSRICCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        debug.log("combatTracker.js getData", { data }, this);
-        // data.turns.for(turn => { debug.log("combatTracker.js getData", { turn }) })
+        console.log("combatTracker.js getData", { data }, this);
+        // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
         return data;
     }
     // /**@override */
@@ -157,7 +157,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        // debug.log("combatTracker.js nextTurn START", this);
+        // console.log("combatTracker.js nextTurn START", this);
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -243,7 +243,7 @@ export class OSRICCombat extends Combat {
      * @param {*} combat 
      */
     processNewRound() {
-        // debug.log("combatTracker.js newRound", { combat });
+        // console.log("combatTracker.js newRound", { combat });
         this.combatants.forEach(entry => {
             // clear saveCache
             this.processOneRoundFlags(entry);
@@ -377,17 +377,17 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  * @param {*} userId 
  */
 export async function _updateCombat(combat, updateData, options, userId) {
-    debug.log("combatTracker.js _updateCombat 1", { combat, updateData, options, userId });
+    console.log("combatTracker.js _updateCombat 1", { combat, updateData, options, userId });
     const initVolumeSound = game.settings.get("osric", "initVolumeSound");
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    debug.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, duplicate(combat));
+    console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         const initRoundSound = game.settings.get("osric", "initRoundSound");
         const playRoundSound = game.settings.get("osric", "playRoundSound");
         if (playRoundSound) {
-            debug.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
+            console.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
             AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
         }
         // start of the new round
@@ -396,12 +396,12 @@ export async function _updateCombat(combat, updateData, options, userId) {
             combat.processNewRound();
         }
     } else if (turnUpdate) {
-        debug.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
+        console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
-        debug.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
+        console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get("osric", "playTurnSound");
         if (token.isOwner && playTurnSound && combat.turn !== 0) {
-            debug.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
+            console.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
             const initTurnSound = game.settings.get("osric", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
         }
@@ -418,5 +418,5 @@ export async function _updateCombat(combat, updateData, options, userId) {
         // console.log("combatTracker.js _updateCombat");
     }
 
-    // debug.log("combatTracker.js _updateCombat");
+    // console.log("combatTracker.js _updateCombat");
 }
