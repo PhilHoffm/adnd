@@ -1222,7 +1222,6 @@ export class OSRICActor extends Actor {
           "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
           "prototypeToken.name": data.name                                         // Set token name to actor name
         }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
-
     } else {
       // unknown actor type
     }

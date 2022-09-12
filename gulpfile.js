@@ -203,7 +203,7 @@ function buildWatch() {
   gulp.watch(
     ["src/fonts", "src/templates", "src/*.json", "src/**/*.js"],
     { ignoreInitial: false },
-    copyFiles
+    // copyFiles
   );
 }
 
