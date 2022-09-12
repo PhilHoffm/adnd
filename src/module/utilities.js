@@ -472,6 +472,29 @@ export async function postNPCTokenCreate(token) {
         }
     }
 
+    // calculate size when dropped.
+    let sizeSetting = 1;
+    switch (token.actor.system.attributes.size) {
+        case 'tiny':
+            sizeSetting = 0.25;
+            break;
+        case 'small':
+            sizeSetting = 0.5;
+            break;
+        case 'medium':
+            sizeSetting = 1;
+            break;
+        case 'large':
+            sizeSetting = 1;
+            break;
+        case 'huge':
+            sizeSetting = 2;
+            break;
+        case 'gargantuan':
+            sizeSetting = 3;
+            break;
+    }
+
     // set values for updates
     const actorUpdates = {
         "system.attributes.hp.value": hp,
@@ -481,6 +504,8 @@ export async function postNPCTokenCreate(token) {
     };
     const tokenUpdates = {
         'name': newName,
+        "width": sizeSetting,
+        "height": sizeSetting,
     };
 
     // generate coin formulas when spawning npc

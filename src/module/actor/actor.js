@@ -1205,7 +1205,7 @@ export class OSRICActor extends Actor {
           "prototypeToken.width": sizeSetting,
           "prototypeToken.height": sizeSetting,
           // "prototypeToken.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
+          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER,     // Default display name to be on always for owner
           "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
           "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
           "prototypeToken.name": data.name                                         // Set token name to actor name
