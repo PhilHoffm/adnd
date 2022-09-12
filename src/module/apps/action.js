@@ -142,7 +142,7 @@ export async function setActions(object, actionBundle) {
  * 
  * @param {*} actionBundle 
  */
-function reIndexActions(actionBundle) {
+export function reIndexActions(actionBundle) {
     let index = 0;
     actionBundle.forEach((action) => {
         action.index = index;
@@ -403,5 +403,23 @@ export async function populateFormulaEvals(object, actions) {
                 }
             }
         }
+    }
+}
+
+/**
+ * 
+ * Copy and append actions from one object onto another.
+ * 
+ * @param {*} object Target to get copied actions
+ * @param {*} sourceObject Source object that has actions to copy
+ */
+export async function copyActionsToObject(object, sourceObject) {
+    if (sourceObject.system.actions) {
+        const actionBundle = getActions(object);
+        sourceObject.system.actions.forEach((action) => {
+            actionBundle.push(action);
+        });
+        reIndexActions(actionBundle);
+        await setActions(object, actionBundle);
     }
 }

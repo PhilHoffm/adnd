@@ -191,6 +191,7 @@ export class OSRICItemSheet extends ItemSheet {
           type: 'Item',
           pack: this.item.pack,
           id: this.item.id,
+          uuid: this.item.uuid,
         }));
       };
       html.find('#drag-link').each((i, draglink) => {
@@ -214,6 +215,8 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
+
+    html.find('.tab, .actions, .active').on("drop", this._onDropAction.bind(this));
 
     // Update sub-items on items
     html.find('.item-delete').click(event => this._confirmItemDelete(event));
@@ -334,6 +337,28 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
+  }
+
+  /**
+   * 
+   * Fires when someone drops a spell onto the combat tab.
+   * We copy the actions from the spell to the actor directly
+   * 
+   * @param {*} event 
+   */
+  async _onDropAction(event) {
+    event.preventDefault();
+    // debug.log("actor-sheet.js _onDropAction", { event })
+
+    const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+
+    if (data && data.type === 'Item') {
+      const item = await fromUuid(data.uuid);
+      if (item && item.type === 'spell') {
+        event.stopPropagation();
+        actionManager.copyActionsToObject(this.object, item);
+      }
+    }
   }
 
   /**

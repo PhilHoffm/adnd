@@ -29,7 +29,7 @@ export class OSRICActorSheet extends ActorSheet {
       // height: "auto",
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }],
       // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
-      // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: null }],
+      // dragDrop: [{ dropSelector: 'action-block' }],
     });
   }
 
@@ -101,7 +101,6 @@ export class OSRICActorSheet extends ActorSheet {
     debug.log("actor-sheet.js getData", this)
     return data;
   }
-
 
   /** @override so we can drop coins */
   async _onDrop(event) {
@@ -653,6 +652,7 @@ export class OSRICActorSheet extends ActorSheet {
         type: 'Actor',
         pack: this.actor.pack,
         id: this.actor.id,
+        uuid: this.actor.uuid,
       }));
     };
     html.find('#drag-link').each((i, draglink) => {
@@ -749,6 +749,9 @@ export class OSRICActorSheet extends ActorSheet {
       // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
 
+      // html.find('.action-block').on("drop", this._onDropAction.bind(this));
+      html.find('.tab, .combat, .active').on("drop", this._onDropAction.bind(this));
+
       // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
 
@@ -767,6 +770,28 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   /* -------------------------------------------- */
+
+  /**
+   * 
+   * Fires when someone drops a spell onto the combat tab.
+   * We copy the actions from the spell to the actor directly
+   * 
+   * @param {*} event 
+   */
+  async _onDropAction(event) {
+    event.preventDefault();
+    // debug.log("actor-sheet.js _onDropAction", { event })
+
+    const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
+
+    if (data && data.type === 'Item') {
+      const item = await fromUuid(data.uuid);
+      if (item && item.type === 'spell') {
+        event.stopPropagation();
+        actionManager.copyActionsToObject(this.actor, item);
+      }
+    }
+  }
 
   /**
    * When an item is dragged we populate data for the transfer
