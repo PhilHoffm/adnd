@@ -160,7 +160,8 @@ function buildSASS() {
   return gulp
     .src("src/scss/*.scss")
     .pipe(sass().on("error", sass.logError))
-    .pipe(gulp.dest("dist"));
+    .pipe(gulp.dest("dist"))
+    .pipe(gulp.dest("src"));
 }
 
 /**
@@ -203,7 +204,7 @@ function buildWatch() {
   gulp.watch(
     ["src/fonts", "src/templates", "src/*.json", "src/**/*.js"],
     { ignoreInitial: false },
-    // copyFiles
+    copyFiles
   );
 }
 
