@@ -788,7 +788,7 @@ export class OSRICActorSheet extends ActorSheet {
       const item = await fromUuid(data.uuid);
       if (item && item.type === 'spell') {
         event.stopPropagation();
-        actionManager.copyActionsToObject(this.actor, item);
+        actionManager.copyActionsToObject(this.object, item);
       }
     }
   }

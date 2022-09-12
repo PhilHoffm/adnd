@@ -341,8 +341,8 @@ export class OSRICItemSheet extends ItemSheet {
 
   /**
    * 
-   * Fires when someone drops a spell onto the combat tab.
-   * We copy the actions from the spell to the actor directly
+   * Fires when someone drops a spell onto the actions tab.
+   * We copy the actions from the spell to the item directly
    * 
    * @param {*} event 
    */
