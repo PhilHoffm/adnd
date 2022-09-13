@@ -128,15 +128,15 @@ async function runGMCommand(data) {
 
         case 'deleteEmbeddedDocuments':
             if (targetActor && targetItemId) {
-                targetActor.deleteEmbeddedDocuments("Item", [targetItemId]);
+                targetActor.deleteEmbeddedDocuments("Item", [targetItemId], { hideChanges: true });
             } else if (targetToken && targetItemId) {
-                targetToken.actor.deleteEmbeddedDocuments("Item", [targetItemId]);
+                targetToken.actor.deleteEmbeddedDocuments("Item", [targetItemId], { hideChanges: true });
             }
             break;
 
         case 'createEmbeddedDocuments':
             if (targetActor && data.itemData) {
-                await targetActor.createEmbeddedDocuments("Item", [data.itemData]);
+                await targetActor.createEmbeddedDocuments("Item", [data.itemData], { hideChanges: true });
             }
             break;
 

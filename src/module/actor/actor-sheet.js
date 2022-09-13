@@ -216,10 +216,12 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
-      let count = data.data.system.quantity;
+      const item = await fromUuid(data.uuid);
+      // let count = data.data.system.quantity;
+      let count = item.system.quantity;
       // ask how many to take
       const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,
-        `Loot how many (0-${count})?`, `Looting ${data.system.name}`);
+        `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
         data.data.system.quantity = lootCount;
@@ -227,34 +229,37 @@ export class OSRICActorSheet extends ActorSheet {
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
 
+        await super._onDropItem(event, data);
+
         // item coming from actor
         if (sourceActor) {
           // drag/dropping item on same actor they are looting, nope
           if (sourceActor == this.actor)
             return;
           // get the original item
-          const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
+          // const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
+          // const item = await fromUuid(data.uuid);
           let sourceItemCount = parseInt(item.system.quantity)
           let remainingQuantity = (sourceItemCount - lootCount)
-          if (lootCount && sourceItemCount) {
-            if (remainingQuantity <= 0) {
-              utilitiesManager.runAsGM({
-                operation: 'deleteEmbeddedDocuments',
-                user: game.user.id,
-                targetTokenId: sourceToken.id,
-                targetItemId: data.itemId,
-              });
-            } else {
-              // update the removed quantity
-              utilitiesManager.runAsGM({
-                operation: 'itemUpdate',
-                user: game.user.id,
-                targetTokenId: sourceToken.id,
-                targetItemId: data.itemId,
-                update: { 'system.quantity': remainingQuantity },
-              });
-            }
+          // if (lootCount && sourceItemCount) {
+          if (remainingQuantity <= 0) {
+            utilitiesManager.runAsGM({
+              operation: 'deleteEmbeddedDocuments',
+              user: game.user.id,
+              targetTokenId: sourceToken.id,
+              targetItemId: data.itemId,
+            });
+          } else {
+            // update the removed quantity
+            utilitiesManager.runAsGM({
+              operation: 'itemUpdate',
+              user: game.user.id,
+              targetTokenId: sourceToken.id,
+              targetItemId: data.itemId,
+              update: { 'system.quantity': remainingQuantity },
+            });
           }
+          // }
         }
         // we let the default methods of putting the item on the actor from here
         // since we dont have the item yet we have to check if it's ID'd.
@@ -262,6 +267,7 @@ export class OSRICActorSheet extends ActorSheet {
           data.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
       }
+      return;
     } // look for "bundle" items dropped on someone and place contents of item only
     else if (data.type === 'Item') {
       // const item = game.items.get(data.id);
@@ -780,7 +786,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _onDropAction(event) {
     event.preventDefault();
-    // console.log("actor-sheet.js _onDropAction", { event })
+    console.log("actor-sheet.js _onDropAction", { event })
 
     const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
 
@@ -842,7 +848,7 @@ export class OSRICActorSheet extends ActorSheet {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
         if (itemSource) {
           const droppedItem = itemSource.toObject();
-          console.log("actor-sheet.js droppedItem", { droppedItem })
+          console.log("actor-sheet.js droppedItem", { droppedItem, loot })
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
             id: itemSource.id,

@@ -1246,6 +1246,7 @@ export class OSRICActor extends Actor {
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
     // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
+    // console.trace();
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
         const source = this.items.get(itemId);
@@ -1256,8 +1257,9 @@ export class OSRICActor extends Actor {
             if (deleteItem) itemIdList.push(entry.id);
           }
           if (itemIdList.length) {
-            await dialogManager.dialogShowItems(this, itemIdList, `Contained Items Deleted`, `Items Removed`);
-            this.deleteEmbeddedDocuments("Item", itemIdList);
+            if (!contextopt?.hideChanges)
+              await dialogManager.dialogShowItems(this, itemIdList, `Contained Items Deleted`, `Items Removed`);
+            await this.deleteEmbeddedDocuments("Item", itemIdList, contextopt);
           }
         }
       }
@@ -1275,22 +1277,23 @@ export class OSRICActor extends Actor {
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
     // console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
+    // console.trace();
     if (embeddedName === 'Item') {
       // console.log("actor.js createEmbeddedDocuments checking for sub-items");
       for (const source of data) {
-        console.log("actor.js createEmbeddedDocuments source", { source });
+        // console.log("actor.js createEmbeddedDocuments source", { source });
 
         // check for sub-items and add them
         if (source && source.system?.itemList && source.system.itemList.length) {
           const createSubItems = [];
           const addedSubItemIds = [];
           for (const subItem of source.system.itemList) {
-            console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
+            // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
             // we manage 'class' subitems as characters level up
             // so if it's a class item we skip it and if the id is same as us we skip it
             if (source.type !== 'class' && subItem.id !== source._id) {
               // let newSubItem = game.items.get(subItem.id);
-              let newSubItem = await utilitiesManager.getItem(subItem.id);
+              let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
               // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
               // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
               if (newSubItem) {
@@ -1303,7 +1306,7 @@ export class OSRICActor extends Actor {
             }
           }
           if (createSubItems.length) {
-            const newList = await this.createEmbeddedDocuments("Item", createSubItems);
+            const newList = await this.createEmbeddedDocuments("Item", createSubItems, contextopt);
             // rebuild itemList
             if (newList.length) {
               source.system.itemList = [];
@@ -1311,7 +1314,8 @@ export class OSRICActor extends Actor {
                 addedSubItemIds.push(itm.id);
                 source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
               }
-              await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
+              if (!contextopt?.hideChanges)
+                await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
             }
             // console.log("actor.js createEmbeddedDocuments newList", { newList });
           }
