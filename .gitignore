@@ -68,6 +68,7 @@ dist
 foundryconfig.json
 .vscode/
 src/osric.css
+src/osric.lock
 
 .VSCodeCounter/
 .gitignore

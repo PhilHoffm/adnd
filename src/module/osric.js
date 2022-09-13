@@ -136,7 +136,7 @@ Hooks.once('init', async function () {
   CONFIG.ui.party = PartySidebar;
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.
-  PermissionControl = OSRICPermissionControl;
+  DocumentOwnershipConfig = OSRICPermissionControl;
 
   // Register System Settings
   registerSystemSettings();
@@ -178,8 +178,6 @@ Hooks.once('init', async function () {
   CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;
   const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });
   if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = OSRIC.icons.general.combat.effects.defeated;
-
-  // CONFIG.Dice.rolls.push(diceManager.DamageRoll);
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);

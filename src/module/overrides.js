@@ -161,7 +161,10 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
             });
             cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
             const children = folderDoc?.children;
-            if (children) children.forEach(e => allFolders(e));
+            if (children) children.forEach(e => {
+                if (e instanceof Folder)
+                    allFolders(e);
+            });
         };
 
 

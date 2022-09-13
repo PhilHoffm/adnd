@@ -131,7 +131,7 @@ export class OSRICActor extends Actor {
     const data = this.system;
     const isPC = (this.type === "character");
 
-    // @data.abilities.*, ability fields like opendoors, spell failure
+    // @system.abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
     // @mods.* values
@@ -1578,14 +1578,6 @@ export class OSRICActor extends Actor {
       }
 
       // console.log("actor.js updateTokenLight========>", { token, light })
-      // token.update({
-      //   'light.dim': light.dim,
-      //   'light.bright': light.bright,
-      //   'light.angle': light.angle,
-      //   'light.color': light.color,
-      //   'light.animation.type': light.animation.type
-      // });
-
       token.update({ light })
     } else {
       console.log("actor.js updateTokenLight no token?", this)
@@ -1649,37 +1641,13 @@ export class OSRICActor extends Actor {
               sight.dimSight = dimSight;
               sight.brightSight = brightSight;
             }
-          } else {
-            // pcs are assumed to have a race applied and race will have effects
-            // to manage their own vision
-            // visionRange = parseInt(this.system.attributes.vision?.value);
           }
-          if (visionRange) {
-            // token.update({
-            //   'dimSight': visionRange,
-            //   'brightSight': visionRange,
-            //   'vision': true,
-            // });
-          } else {
-            if (this.type === 'character') {
-              // pcs have vision, just no range w/o light by default
-              sight.vision = true;
-              // token.update({
-              //   'dimSight': 0,
-              //   'brightSight': 0,
-              //   'vision': true,
-              // });
-            } else {
-              // npcs with no vision settings can see forever, useful for GM
-              // token.update({
-              //   'vision': false,
-              // });
-
-            }
+          if (!visionRange && this.type === 'character') {
+            // pcs have vision, just no range w/o light by default
+            sight.vision = true;
           }
         }
       }
-
       token.update(sight);
     } else {
       console.log("actor.js updateTokenVision no token?", this)

@@ -38,31 +38,29 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
         let newTotal = rollTotal;
         findOneMatch:
-        for (const effect of targetActor.effects) {
-            if (!effect.disabled && !effect.isSuppressed) {
-                for (const change of effect.changes) {
-                    if (change.key === `system.mods.${resistanceType}`) {
-                        const resists = change.value.split(",").map(function (entry) {
-                            return entry.trim().toLowerCase();
-                        });
-                        if (resists.includes(dmgType.toLowerCase())) {
-                            switch (resistanceType) {
-                                case 'immune':
-                                    newTotal = 0;
-                                    break;
+        for (const effect of targetActor.getActiveEffects()) {
+            for (const change of effect.changes) {
+                if (change.key === `system.mods.${resistanceType}`) {
+                    const resists = change.value.split(",").map(function (entry) {
+                        return entry.trim().toLowerCase();
+                    });
+                    if (resists.includes(dmgType.toLowerCase())) {
+                        switch (resistanceType) {
+                            case 'immune':
+                                newTotal = 0;
+                                break;
 
-                                case 'resist':
-                                    newTotal = (Math.round(rollTotal * 0.5));
-                                    break;
+                            case 'resist':
+                                newTotal = (Math.round(rollTotal * 0.5));
+                                break;
 
-                                case 'vuln':
-                                    newTotal = (Math.round(rollTotal * 2));
-                                    break;
+                            case 'vuln':
+                                newTotal = (Math.round(rollTotal * 2));
+                                break;
 
-                            }
-                            // we only match one
-                            break findOneMatch;
                         }
+                        // we only match one
+                        break findOneMatch;
                     }
                 }
             }
