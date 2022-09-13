@@ -1638,8 +1638,8 @@ export class OSRICActor extends Actor {
             visionRange = match ? parseInt(remain[0]) : 0;
             if (visionRange) {
               sight.vision = true;
-              sight.dimSight = dimSight;
-              sight.brightSight = brightSight;
+              sight.dimSight = visionRange;
+              sight.brightSight = visionRange;
             }
           }
           if (!visionRange && this.type === 'character') {
