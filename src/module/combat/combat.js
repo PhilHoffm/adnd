@@ -116,7 +116,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
                 const actionProperties =
                     sourceAction ? Object.values(sourceAction.properties) : [];
                 const itemProperties =
-                    sourceItem ? Object.values(sourceItem.system.attributes.properties) : [];
+                    sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
 
                 let magicPotency = sourceActor.effectiveMagicPotency;
                 if (actionPotency > magicPotency) magicPotency = actionPotency;

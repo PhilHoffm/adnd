@@ -403,7 +403,6 @@ export async function manageEffectExpirations(worldTime) {
                         'disabled': true
                     });
                 }
-                // if (!expiredEffects.length) actor.updateTokenLight();
                 reRender = true;
             }
             if (expiredEffects.length) {

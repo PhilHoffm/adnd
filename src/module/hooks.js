@@ -74,29 +74,29 @@ export default function () {
      */
     Hooks.on("updateItemLocationState", (actor, item) => {
         console.log("hooks.js updateItemLocationState", { actor, item });
-        actor.updateTokenLight();
+        // actor.updateTokenLight();
     });
 
     Hooks.on("updateActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-        }
+        // if (['character', 'npc'].includes(effect.parent.type)) {
+        //     effect.parent.updateTokenLight();
+        // }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-        }
+        // if (['character', 'npc'].includes(effect.parent.type)) {
+        //     effect.parent.updateTokenLight();
+        // }
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-        }
+        // if (['character', 'npc'].includes(effect.parent.type)) {
+        //     effect.parent.updateTokenLight();
+        // }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         console.log("Hooks:preCreateToken", { token, tokenData, options });
@@ -111,6 +111,8 @@ export default function () {
         if (token.actor.type === 'npc') {
             utilitiesManager.postNPCTokenCreate(token);
         }
+        token.actor.updateTokenLight();
+        token.actor.updateTokenVision();
         // console.log("Hooks:createToken END", { token });
     });
 

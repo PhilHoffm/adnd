@@ -216,6 +216,7 @@ export class OSRICActorSheet extends ActorSheet {
     console.log("actor-sheet.js _onDropItem", { event, data });
 
     if (data.type === 'Item' && data.loot) {
+      this.actor.isLooting = true;
       const item = await fromUuid(data.uuid);
       // let count = data.data.system.quantity;
       let count = item.system.quantity;
@@ -234,8 +235,10 @@ export class OSRICActorSheet extends ActorSheet {
         // item coming from actor
         if (sourceActor) {
           // drag/dropping item on same actor they are looting, nope
-          if (sourceActor == this.actor)
+          if (sourceActor == this.actor) {
+            this.actor.isLooting = false;
             return;
+          }
           // get the original item
           // const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
           // const item = await fromUuid(data.uuid);
@@ -267,6 +270,7 @@ export class OSRICActorSheet extends ActorSheet {
           item.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
       }
+      this.actor.isLooting = false;
       return;
     } // look for "bundle" items dropped on someone and place contents of item only
     else if (data.type === 'Item') {

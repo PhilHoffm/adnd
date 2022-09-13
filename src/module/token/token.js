@@ -15,7 +15,8 @@ export class OSRICToken extends Token {
         name.position.set(this.w / 2, this.h + 2);
         return name;
     }
-}
+}// end Token
+
 /**
  * 
  * Extending tokenDocument so that we can filter the TokenConfig
@@ -44,7 +45,7 @@ export class OSRICTokenDocument extends TokenDocument {
         //     // for v10 requirements
         //     // console.log("token.js prepareDerivedData", this)
         super.prepareDerivedData();
-        this.name = this.getName();
+        this.name = this.getName();        
     }
 
     /**@override */
@@ -76,7 +77,9 @@ export class OSRICTokenDocument extends TokenDocument {
         // cleaned up data, now send to the super.
         return super.getTrackedAttributes(reducedData, _path);
     }
-}
+
+
+}// end TokenDocument
 
 export class OSRICTokenLayer extends TokenLayer {
     /**
