@@ -1589,10 +1589,10 @@ export class OSRICActor extends Actor {
    * Update token vision based on effects applied
    */
   updateTokenVision() {
-    // if (!game.osric.config.settings.automateVision) {
-    //   console.log("actor.js updateTokenVision automateLighting disabled");
-    //   return;
-    // }
+    if (!game.osric.config.settings.automateVision) {
+      console.log("actor.js updateTokenVision automateVision disabled");
+      return;
+    }
 
     console.log("actor.js updateTokenVision", this);
     const token = this.getToken();

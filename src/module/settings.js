@@ -192,6 +192,20 @@ export const registerSystemSettings = function () {
     }
   });
 
+  //const automateVision = game.settings.get("osric", "automateVision");
+  game.settings.register("osric", "automateVision", {
+    name: "SETTINGS.automateVision",
+    hint: "SETTINGS.automateVisionTT",
+    scope: "world",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+    onChange: automateVision => {
+      CONFIG.OSRIC.settings.automateVision = automateVision
+    }
+  });
+  
   //const initRoundSound = game.settings.get("osric", "initRoundSound");
   game.settings.register("osric", "initRoundSound", {
     name: "SETTINGS.initRoundSound",

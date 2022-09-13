@@ -650,7 +650,10 @@
         "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
 
         "automateLighting": "Auto: Lighting",
-        "automateLightingTT": "If this option is disabled the vision and lighting ActiveEffects will not be used",
+        "automateLightingTT": "If this option is disabled the lighting ActiveEffects will be ignored",
+
+        "automateVision": "Auto: Vision",
+        "automateVisionTT": "If this option is disabled the vision ActiveEffects will be ignored",
 
         "audioTriggerCheckSuccess": "Audio: Trigger, Check Success",
         "audioTriggerCheckSuccessTT":"",

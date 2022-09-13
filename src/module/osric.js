@@ -145,6 +145,7 @@ Hooks.once('init', async function () {
   CONFIG.OSRIC.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
     automateLighting: game.settings.get("osric", "automateLighting"),
+    automateVision: game.settings.get("osric", "automateVision"),
     npcLootable: game.settings.get("osric", "npcLootable"),
     debugMode: game.settings.get("osric", "debugMode"),
     ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
