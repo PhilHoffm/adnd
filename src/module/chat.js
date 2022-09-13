@@ -118,7 +118,7 @@ function updateForItemIdentification(message, html) {
                 const tokenId = message.speaker.token;
                 const scene = sceneId ? game.scenes.get(sceneId) : null;
                 const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
-                const item = await token.actor.getEmbeddedDocument("Item", itemId);
+                const item = await token?.actor.getEmbeddedDocument("Item", itemId);
                 // console.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
                 // we do all this to ensure that we show the item name instead if the item is not identified.
                 // otherwise we leave it as is (probably actionGroup)

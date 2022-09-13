@@ -105,6 +105,7 @@ export class OSRICActor extends Actor {
    */
   _prepareCharacterData(data) {
 
+    this._prepareClassData();
     // make sure lighting/vision is set if this has a token
     this.updateTokenLight();
     this.updateTokenVision();
@@ -1577,14 +1578,15 @@ export class OSRICActor extends Actor {
       }
 
       // console.log("actor.js updateTokenLight========>", { token, light })
-      token.update({
-        'light.dim': light.dim,
-        'light.bright': light.bright,
-        'light.angle': light.angle,
-        'light.color': light.color,
-        'light.animation.type': light.animation.type
-      });
+      // token.update({
+      //   'light.dim': light.dim,
+      //   'light.bright': light.bright,
+      //   'light.angle': light.angle,
+      //   'light.color': light.color,
+      //   'light.animation.type': light.animation.type
+      // });
 
+      token.update({ light })
     } else {
       console.log("actor.js updateTokenLight no token?", this)
     }
@@ -2238,5 +2240,86 @@ export class OSRICActor extends Actor {
     // console.log("actor.js getSaveModifiersFromEffects", { sEffectMods, effectMods })
     return sEffectMods;
   }
+
+
+  /**
+   * Calculate max hp from class(s)
+   * 
+   * Set class name/level 
+   * 
+   */
+  async _prepareClassData() {
+    const activeClassCount = Object.values(this.system.activeClasses).length;
+    if (activeClassCount) { // unless n/pc has a class we dont mess with this
+      // let className = "";
+      // let levelName = "";
+      const hpMaxOrig = this.system.attributes.hp.max;
+
+      // data.system.attributes.hp.max = data.system.attributes.hp.base || 0;
+      let maxHP = this.system.attributes.hp.base || 0;
+      let currentHP = this.system.attributes.hp.value || 0;
+
+      this.system.classes.forEach((classEntry) => {
+        // console.log("actor.js _prepareClassData classEntry", { classEntry });
+        Object.values(classEntry.system.advancement).forEach((entry, index) => {
+          // console.log("actor.js _prepareClassData entry", { entry });
+          classEntry.classDetails = {
+            "level": index + 1,
+            "xp": classEntry.xp || 0,
+            "neededxp": classEntry.system.ranks[index]?.xp || 0
+          }
+          const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+
+
+          // calculate con bonus
+          const conScore = this.system.abilities.con.value;
+          const lastHDLevel = classEntry.system.features.lasthitdice;
+          const conBonus = game.osric.config.constitutionTable[conScore][0][0];
+          let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
+          if (!conBonusWarrior) conBonusWarrior = conBonus;
+          const hpBonus = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus
+          const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
+          // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
+          maxHP += finalHp;
+        });
+      });
+
+      // if hp.max changed adjust value for that change
+      // if (data.system.attributes.hp.max > hpMaxOrig) {
+      if (maxHP > hpMaxOrig) {
+        const diff = maxHP - hpMaxOrig;
+        if (diff != 0) {
+          // data.system.attributes.hp.value += diff;
+          currentHP += diff;
+        }
+      }
+      // if current hp is greater than max now, adjust to current max.
+      if (currentHP > maxHP) {
+        currentHP = maxHP;
+      }
+
+
+      const backgroundname = this.system.backgrounds.map(c => c.name).join("/");
+      const racename = this.system.races.map(c => c.name).join("/");
+      // set "class #level" name
+      const classname = this.system.classes.map(c => {
+        return [c.name, Object.values(c.system.advancement).length].filterJoin(" ");
+      }).join("/");
+
+
+      // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
+
+      await this.update({
+        'system.attributes.hp.max': maxHP,
+        'system.attributes.hp.value': currentHP,
+        'system.racename': racename,
+        'system.backgroundname': backgroundname,
+        'system.classname': classname,
+      })
+
+      // data.system.classname = `${className} ${levelName}`;
+    }
+  }
+
 } // end export
 
