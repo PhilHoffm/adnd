@@ -263,8 +263,8 @@ export class OSRICActorSheet extends ActorSheet {
         }
         // we let the default methods of putting the item on the actor from here
         // since we dont have the item yet we have to check if it's ID'd.
-        const itemName = data.data.system.attributes.identified ?
-          data.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
+        const itemName = item.system.attributes.identified ?
+          item.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
       }
       return;
