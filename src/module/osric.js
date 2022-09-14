@@ -85,7 +85,7 @@ Hooks.once('init', async function () {
     migrationChecks: migrationChecks,
     library: {},
     //    chat: chat,
-    rollItemMacro: macrosManager.rollItemMacro,
+    // rollItemMacro: macrosManager.rollItemMacro,
   };
 
   // osric config

@@ -838,7 +838,10 @@ export class OSRICActorSheet extends ActorSheet {
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: "Memorization",
         actorId: this.actor.id,
-        data: {
+        actorUuid: this.actor.uuid,
+        id: itemId,
+        uuid: itemUuid,
+        macroData: {
           type: type,
           index: index,
           level: level,
@@ -963,7 +966,15 @@ export class OSRICActorSheet extends ActorSheet {
     let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
     if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
-    memSlots[type][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, owned: item.isOwned };
+    memSlots[type][level][index] = {
+      name: item.name,
+      level: level,
+      img: item.img,
+      cast: false,
+      id: item.id,
+      uuid: item.uuid,
+      owned: item.isOwned
+    };
 
     await this.actor.update({ "system.spellInfo.memorization": memSlots })
   }
@@ -998,6 +1009,7 @@ export class OSRICActorSheet extends ActorSheet {
               name: null,
               img: null,
               id: null,
+              uuid: null,
               cast: false,
               level: level
             };

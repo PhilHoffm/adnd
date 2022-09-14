@@ -89,7 +89,8 @@
         {{/if}}
 
         {{#if (eq action.type 'effect')}}
-            <button class="chatCard-button" data-action="action-effect-roll" title="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}" >
+        {{log "action.effect.tooltip" action}}
+            <button class="chatCard-button" data-action="action-effect-roll" data-tooltip="{{action.effect.toolTip}}" >
                 <div class="flexrow">
                     <div class="short-field" >
                         <img class="" src="{{action.img}}" title="{{action.name}}" />

@@ -44,6 +44,13 @@ export function prepareDerivedData(object) {
             };
             object.system.itemActionCount = inventoryActions(object.items);
         }
+
+        // add in a escaped tooltip to display
+        object.system?.actions?.forEach((action) => {
+            if (action?.effect?.changes) {
+                action.effect.toolTip = encodeURIComponent(action.effect.changes.map(change => `[${change.key}/${change.value}]`).join(', '));
+            }
+        });
     }
     )
 

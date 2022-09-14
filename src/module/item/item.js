@@ -239,16 +239,12 @@ export class OSRICItem extends Item {
   * 
   * @param {*} actor 
   */
-  async runMacro(actor, type, macroData) {
-    console.log("item.js runMacro", { actor, type, macroData }, this);
+  async runMacro(macroData = {}) {
+    const actor = this.actor;
 
-    const data = {
-      item: this,
-      sourceActor: actor,
-      actions: this.system.actions
-    }
+    console.log("item.js runMacro", { actor, macroData }, this);
 
-    switch (type) {
+    switch (this.type) {
       case 'skill':
         const dd = OSRICDicer.create(
           {
@@ -264,15 +260,27 @@ export class OSRICItem extends Item {
         actor._makeAttackWithItem(null, this);
         break;
 
+      case 'spell':
       case 'memorization':
-        data.slotIndex = macroData.index;
-        data.slotLevel = macroData.level;
-        data.slotType = macroData.type;
+        // actor might not exist for a spell since it can use 
+        // spells from World or Compendium directly
+        // so it has to exist in the macroData
+        const data = {
+          item: this,
+          sourceActor: macroData.actor,
+          actions: this.system.actions,
+          slotIndex: macroData.index,
+          slotLevel: macroData.level,
+          slotType: macroData.type,
+        }
+        // data.slotIndex = macroData.index;
+        // data.slotLevel = macroData.level;
+        // data.slotType = macroData.type;
         this._chatRoll(data);
         break;
 
       default:
-        ui.notifications.error(`Unknown macro type ${type}`)
+        ui.notifications.error(`Unknown macro type ${this.type}`)
         break;
     }
 
