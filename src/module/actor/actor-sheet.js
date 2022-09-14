@@ -444,7 +444,7 @@ export class OSRICActorSheet extends ActorSheet {
       sav.label = game.i18n.localize(data.config.saves[key])
     }
   }
- 
+
   // MOVED to actor.js
   // /**
   //  * 1# Set dynamic data for level/xp/xpneeded for display
@@ -854,7 +854,7 @@ export class OSRICActorSheet extends ActorSheet {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
         if (itemSource) {
           const droppedItem = itemSource.toObject();
-          console.log("actor-sheet.js droppedItem", { droppedItem, loot })
+          console.log("actor-sheet.js _onDragItemStart", { droppedItem, loot })
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
             id: itemSource.id,

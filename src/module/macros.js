@@ -13,7 +13,7 @@ import * as utilitiesManager from "./utilities.js";
  * @returns {Promise}
  */
 export async function createOSRICMacro(data, slot) {
-    console.log("macros.js createOSRICMacro", { data, slot })
+    // console.log("macros.js createOSRICMacro", { data, slot })
     const macroData = { type: "script", scope: "actor" };
     switch (data.type) {
         case 'Memorization':
@@ -47,9 +47,11 @@ export async function createOSRICMacro(data, slot) {
             break;
     }
 
+    // console.log("macros.js createOSRICMacro", { slot, macroData })
+
     const macro = game.macros.find(m => (m.name === macroData.name) && (m.command === macroData.command)
         && m.author.isSelf) || await Macro.create(macroData);
-    console.log("macros.js createOSRICMacro", { slot, macro })
+    // console.log("macros.js createOSRICMacro", duplicate(macro))
     game.user.assignHotbarMacro(macro, slot);
 }
 
