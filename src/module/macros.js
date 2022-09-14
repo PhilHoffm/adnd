@@ -81,15 +81,15 @@ export async function rollItemMacro(rollParameters) {
     if (speaker.token) actor = game.actors.tokens[speaker.token];
     if (!actor) actor = game.actors.get(speaker.actor);
     let item, macroData;
-    console.log("macros.js", "rollItemMacro=====================", { params, type, uuid, name, speaker, actor })
+    // console.log("macros.js", "rollItemMacro=====================", { params, type, uuid, name, speaker, actor })
     if (!actor) return ui.notifications.warn(`You have no controlled actor`);
 
     if (type === 'memorization') {
-        console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
+        // console.log("macros.js", "rollItemMacro", { slevel, sindex, stype, name })
         const macro = game.macros.find(m => (parseInt(getProperty(m, "flags.osric.memorization.level")) === slevel &&
             parseInt(getProperty(m, "flags.osric.memorization.index")) === sindex &&
             getProperty(m, "flags.osric.memorization.type") === stype));
-        console.log("macros.js", "rollItemMacro", { macro })
+        // console.log("macros.js", "rollItemMacro", { macro })
         if (macro) {
             const memSlots = getProperty(actor, "system.spellInfo.memorization");
             const memSlot = memSlots[stype][slevel][sindex];
@@ -103,12 +103,10 @@ export async function rollItemMacro(rollParameters) {
             }
         }
     } else {
-        // item = actor ? actor.items.find(i => i.id === id) : null;
-        // item = await actor.getEmbeddedDocument("Item", id);
         item = await fromUuid(uuid);
     }
     if (item) {
-        console.log("macros.js rollItemMacro", { item, type, macroData })
+        // console.log("macros.js rollItemMacro", { item, type, macroData })
         // Trigger the item roll
         return item.runMacro(actor, type, macroData);
     } else {
