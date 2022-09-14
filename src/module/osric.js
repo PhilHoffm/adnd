@@ -43,7 +43,7 @@ Hooks.once('init', async function () {
   // console.log("OSRIC: game.system.template", game.system.template);
 
   // DEBUG hooks
-  CONFIG.debug.hooks = true;
+  // CONFIG.debug.hooks = true;
   // 
 
   // Hide the v10 compatibility warnings
