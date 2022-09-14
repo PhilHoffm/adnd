@@ -63,11 +63,13 @@ export class OSRICActor extends Actor {
   }
 
   async _onCreate(data, options, userId) {
+    // console.log("actor.js _onCreate", { data, options, userId })
     await super._onCreate(data, options, userId);
     await this._postCreate(data, options, userId);
   }
 
   async _postCreate(data, options, userId) {
+    // console.log("actor.js _postCreate", { data, options, userId })
     if (!CONFIG.OSRIC.icons?.general?.actors) return;
 
     const normalDefaultIcon = 'icons/svg/mystery-man.svg';
@@ -82,7 +84,7 @@ export class OSRICActor extends Actor {
 
   async _preUpdate(changed, options, user) {
     // do stuff to changed, options, etc
-    console.log("actor.js _preUpdate", { changed, options, user })
+    // console.log("actor.js _preUpdate", { changed, options, user })
     await super._preUpdate(changed, options, user);
   }
 
@@ -106,9 +108,6 @@ export class OSRICActor extends Actor {
   _prepareCharacterData(data) {
 
     this._prepareClassData();
-    // make sure lighting/vision is set if this has a token
-    this.updateTokenLight();
-    this.updateTokenVision();
   }
 
   /** @override */
@@ -118,15 +117,6 @@ export class OSRICActor extends Actor {
 
     // for v10
     this.name = this.getName();
-
-    // this.nameRaw = this.name;
-    // // pcs don't get to see name
-    // if (['npc', 'lootable'].includes(this.type)) {
-    //   if (!game.user.isGM && !this.isIdentified) {
-    //     this.name = game.i18n.localize("OSRIC.unknownActor");
-    //   }
-    // }
-
 
     const data = this.system;
     const isPC = (this.type === "character");
@@ -163,16 +153,16 @@ export class OSRICActor extends Actor {
 
     // actionManager.populateFormulaEvals(this, this.system.actions);
 
-    // this is a backhanded way to make sure the party-tracker entry
-    // is current.
-    if (game.user.isGM && isPC && game.party?.getMembers().length) {
-      game.party.updateMember();
-      // utilitiesManager.runAsGM({
-      //   operation: 'game.party.updateMember',
-      //   user: game.user.id,
-      //   sourceActorId: this.id
-      // })
+    if (game.user.isGM) {
+      // this is a backhanded way to make sure the party-tracker entry
+      // is current.
+      if (isPC && game.party?.getMembers().length) {
+        game.party.updateMember();
+      }
     }
+    // make sure lighting/vision is set if this has a token
+    this.updateTokenLight();
+    this.updateTokenVision();
 
     // console.log("actor.js prepareDerivedData", this);
   }
@@ -1531,126 +1521,132 @@ export class OSRICActor extends Actor {
     * 
     */
   updateTokenLight() {
-    if (!game.osric.config.settings.automateLighting) {
-      console.log("actor.js updateTokenLight automateLighting disabled");
-      return;
-    }
+    if (game.user.isGM) {
+      if (!game.osric.config.settings.automateLighting) {
+        console.log("actor.js updateTokenLight automateLighting disabled");
+        return;
+      }
 
-    console.log("actor.js updateTokenLight", this);
-    const token = this.getToken();
-    if (token) {
-      const light = {
-        dim: 0,
-        bright: 0,
-        angle: 360,
-        color: null,
-        animation: {
-          type: 0,
-        }
-      };
-      // console.log("actor.js updateTokenLight", token);
-      for (const effect of this.getActiveEffects()) {
-        for (const change of effect.changes) {
-          if (change.key === "LIGHT" && change.value.length) {
-            try {
-              const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-              // console.log("actor.js updateTokenLight", { match, remain })
-              if (remain.length) {
-                const color = remain[0];
-                const dim = parseInt(remain[2]) || 0;
-                const bright = parseInt(remain[3]) || dim;
-                const angle = parseInt(remain[4]) || 360;
-                const animationType = remain[5] || null;
-                // console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
-                if (light.dim < dim) {
-                  light.dim = dim;
-                  light.bright = bright;
-                  light.angle = angle;
-                  light.color = color;
-                  light.animation.type = animationType;
+      // console.log("actor.js updateTokenLight", this);
+      const token = this.getToken();
+      if (token) {
+        const light = {
+          dim: 0,
+          bright: 0,
+          angle: 360,
+          color: null,
+          animation: {
+            type: 0,
+          }
+        };
+        // console.log("actor.js updateTokenLight", token);
+        for (const effect of this.getActiveEffects()) {
+          for (const change of effect.changes) {
+            if (change.key === "LIGHT" && change.value.length) {
+              try {
+                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
+                // console.log("actor.js updateTokenLight", { match, remain })
+                if (remain.length) {
+                  const color = remain[0];
+                  const dim = parseInt(remain[2]) || 0;
+                  const bright = parseInt(remain[3]) || dim;
+                  const angle = parseInt(remain[4]) || 360;
+                  const animationType = remain[5] || null;
+                  // console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
+                  if (light.dim < dim) {
+                    light.dim = dim;
+                    light.bright = bright;
+                    light.angle = angle;
+                    light.color = color;
+                    light.animation.type = animationType;
+                  }
                 }
+              } catch (err) {
+                ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formated incorrectly. It must be at least "#htmlcolor lightrange"`);
               }
-            } catch (err) {
-              ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formated incorrectly. It must be at least "#htmlcolor lightrange"`);
             }
           }
         }
-      }
 
-      // console.log("actor.js updateTokenLight========>", { token, light })
-      token.update({ light })
-    } else {
-      console.log("actor.js updateTokenLight no token?", this)
+        // console.log("actor.js updateTokenLight========>", { token, light })
+        // token.update({ light })
+        const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
+      } else {
+        // console.log("actor.js updateTokenLight no token?", this)
+      }
+      // console.log("actor.js updateTokenLight", { lightFound, sightFound });
     }
-    // console.log("actor.js updateTokenLight", { lightFound, sightFound });
   }
 
   /**
    * Update token vision based on effects applied
    */
   updateTokenVision() {
-    if (!game.osric.config.settings.automateVision) {
-      console.log("actor.js updateTokenVision automateVision disabled");
-      return;
-    }
-
-    console.log("actor.js updateTokenVision", this);
-    const token = this.getToken();
-
-    if (token) {
-
-      const sight = {
-        vision: false,
-        dimSight: 0,
-        brightSight: 0,
-        sightAngle: 360,
-      };
-
-      // console.log("actor.js updateTokenVision", token);
-      for (const effect of this.getActiveEffects()) {
-        // console.log("actor.js updateTokenVision ", { effect })
-        for (const change of effect.changes) {
-          if (change.key === "VISION" && change.value.length) {
-            try {
-              const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-              if (remain.length) {
-                const dimSight = parseInt(remain[0])
-                const brightSight = parseInt(remain[2]) || dim;
-                const sightAngle = parseInt(remain[3]) || 360;
-                if (sight.dimSight < dimSight) {
-                  sight.vision = true;
-                  sight.dimSight = dimSight;
-                  sight.brightSight = brightSight;
-                  sight.sightAngle = sightAngle;
-                }
-              }
-            } catch (err) {
-              ui.notifications.error(`VISION data field "${change.value}" is formated incorrectly. It must be at least "sightRange#"`);
-            }
-          }
-        }
-        if (!sight.vision) {
-          // console.log("actor.js updateTokenVision no sightFound")
-          let visionRange = 0;
-          if (this.type === 'npc') {
-            const visionCheck = (this.system?.specialDefenses + this.system?.specialAttacks) || '';
-            const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-            visionRange = match ? parseInt(remain[0]) : 0;
-            if (visionRange) {
-              sight.vision = true;
-              sight.dimSight = visionRange;
-              sight.brightSight = visionRange;
-            }
-          }
-          if (!visionRange && this.type === 'character') {
-            // pcs have vision, just no range w/o light by default
-            sight.vision = true;
-          }
-        }
+    if (game.user.isGM) {
+      if (!game.osric.config.settings.automateVision) {
+        console.log("actor.js updateTokenVision automateVision disabled");
+        return;
       }
-      token.update(sight);
-    } else {
-      console.log("actor.js updateTokenVision no token?", this)
+
+      // console.log("actor.js updateTokenVision", this);
+      const token = this.getToken();
+
+      if (token) {
+
+        const sight = {
+          vision: false,
+          dimSight: 0,
+          brightSight: 0,
+          sightAngle: 360,
+        };
+
+        // console.log("actor.js updateTokenVision", token);
+        for (const effect of this.getActiveEffects()) {
+          // console.log("actor.js updateTokenVision ", { effect })
+          for (const change of effect.changes) {
+            if (change.key === "VISION" && change.value.length) {
+              try {
+                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
+                if (remain.length) {
+                  const dimSight = parseInt(remain[0])
+                  const brightSight = parseInt(remain[2]) || dim;
+                  const sightAngle = parseInt(remain[3]) || 360;
+                  if (sight.dimSight < dimSight) {
+                    sight.vision = true;
+                    sight.dimSight = dimSight;
+                    sight.brightSight = brightSight;
+                    sight.sightAngle = sightAngle;
+                  }
+                }
+              } catch (err) {
+                ui.notifications.error(`VISION data field "${change.value}" is formated incorrectly. It must be at least "sightRange#"`);
+              }
+            }
+          }
+          if (!sight.vision) {
+            // console.log("actor.js updateTokenVision no sightFound")
+            let visionRange = 0;
+            if (this.type === 'npc') {
+              const visionCheck = (this.system?.specialDefenses + this.system?.specialAttacks) || '';
+              const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+              visionRange = match ? parseInt(remain[0]) : 0;
+              if (visionRange) {
+                sight.vision = true;
+                sight.dimSight = visionRange;
+                sight.brightSight = visionRange;
+              }
+            }
+            if (!visionRange && this.type === 'character') {
+              // pcs have vision, just no range w/o light by default
+              sight.vision = true;
+            }
+          }
+        }
+        // token.update(sight);
+        const _timeout1 = setTimeout(async () => await token.update(sight), 300);
+      } else {
+        // console.log("actor.js updateTokenVision no token?", this)
+      }
     }
   }
 
