@@ -132,38 +132,44 @@ export class OSRICActiveEffect extends ActiveEffect {
  * 
  */
 export class OSRICPermissionControl extends DocumentOwnershipConfig {
-
     async _updateObject(event, formData) {
-        console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
-        console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
+        // console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
+        // console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
         event.preventDefault();
         if (!game.user.isGM) throw new Error("You do not have the ability to configure permissions.");
         // Collect user permissions
-        const perms = {};
+        const metaLevels = CONST.DOCUMENT_META_OWNERSHIP_LEVELS;
+        const isFolder = this.document instanceof Folder;
+        const omit = isFolder ? metaLevels.NOCHANGE : metaLevels.DEFAULT;
+
+        const ownershipLevels = {};
         for (let [user, level] of Object.entries(formData)) {
-            if (level === -1) {
-                delete perms[user];
+            if (level === omit) {
+                delete ownershipLevels[user];
                 continue;
             }
-            perms[user] = level;
+            ownershipLevels[user] = level;
         }
 
         const allFolders = (folderDoc) => {
-            // console.log("overrides.js OSRICPermissionControl allFolders", { folderDoc });
-            const cls = getDocumentClass(folderDoc.type);
+            console.log("overrides.js OSRICPermissionControl", folderDoc.name, { folderDoc });
             const updates = folderDoc.contents.map(e => {
-                const p = foundry.utils.deepClone(e.ownership);
-                for (let [k, v] of Object.entries(perms)) {
-                    if (v === -2) delete p[k];
-                    else p[k] = v;
+                const ownership = foundry.utils.deepClone(e.ownership);
+                for (let [k, v] of Object.entries(ownershipLevels)) {
+                    if (v === metaLevels.DEFAULT) delete ownership[k];
+                    else ownership[k] = v;
+                    // if (v === -2) delete p[k];
+                    // else p[k] = v;
                 }
-                return { _id: e.id, permission: p }
+                // return { _id: e.id, permission: p }
+                return { _id: e.id, ownership };
             });
+            const cls = getDocumentClass(folderDoc.type);
             cls.updateDocuments(updates, { diff: false, recursive: false, noHook: true });
             const children = folderDoc?.children;
             if (children) children.forEach(e => {
-                if (e instanceof Folder)
-                    allFolders(e);
+                if (e?.folder instanceof Folder)
+                    allFolders(e.folder);
             });
         };
 

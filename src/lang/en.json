@@ -701,5 +701,5 @@
     "ITEM.TypeSkill": "Skill",
     "ITEM.TypeWeapon": "Weapon",
 
-    "PERMISSION.HintFolder" : "Configure access for all Documents and sub-folders within this Folder."
+    "OWNERSHIP.HintFolder" :  "Configure access for all Documents and sub-folders within this Folder."
 }
