@@ -57,7 +57,7 @@ OSRIC.icons = {
 
 OSRIC.sounds = {
     initiative: {
-        'start': 'systems/osric/sounds/init/roll.ogg',
+        'start': 'systems/osric/sounds/init/alert1.wav',
         'turn': 'systems/osric/sounds/init/alert2.wav',
     },
     save: {
