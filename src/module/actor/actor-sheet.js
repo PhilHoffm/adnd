@@ -37,7 +37,7 @@ export class OSRICActorSheet extends ActorSheet {
   async getData() {
 
     const sheetData = await super.getData();
-    console.log("actor-sheet.js getData", { sheetData }, duplicate(sheetData))
+    // console.log("actor-sheet.js getData", { sheetData })
 
     const data = {
       isGM: game.user.isGM,
@@ -82,7 +82,7 @@ export class OSRICActorSheet extends ActorSheet {
 
       this._prepareMemorization(data)
 
-      console.log("actor-sheet.js getData2 ", duplicate(sheetData))
+      // console.log("actor-sheet.js getData ", {sheetData})
     }
 
     // hack suggested by Mana to force sourceName initialization
@@ -104,7 +104,7 @@ export class OSRICActorSheet extends ActorSheet {
 
   /** @override so we can drop coins */
   async _onDrop(event) {
-    console.log("actor-sheet.js _onDrop", { event })
+    // console.log("actor-sheet.js _onDrop", { event })
 
     const data = TextEditor.getDragEventData(event);
     const actor = this.actor;

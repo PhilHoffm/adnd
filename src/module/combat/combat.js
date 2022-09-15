@@ -592,6 +592,7 @@ export async function getDamageFormulas(targetToken, dd) {
     // console.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
     let selfEffects = effSourceMods?.value ?? 0;
     let targetEffects = effTargetMods?.value ?? 0;
+    //TODO: add statusEffects for things like blind for source and target
     let weaponFormulas = [];
     let ammoFormulas = [];
 

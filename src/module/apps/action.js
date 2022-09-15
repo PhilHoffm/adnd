@@ -172,7 +172,7 @@ export function reIndexActions(actionBundle) {
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
 export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
+    // console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
 
     let updatedActions = false;
     if (actionToPerform === 'edit') {

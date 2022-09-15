@@ -307,7 +307,7 @@
                     {{!-- {{log "action.effect.changes " action.effect.changes }} --}}
                     {{#each action.effect.changes as |change i|}}
                         <li class="effect-change flexrow" data-index="{{i}}">
-                            <div class="key">
+                            <div style="flex-grow: 2;" class="key">
                                 <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" />
                             </div>
                             <div class="mode">
@@ -319,7 +319,7 @@
                                     {{/select}}
                                 </select>
                             </div>
-                            <div class="value">
+                            <div style="flex-grow: 2;" class="value">
                                 <input type="text" name="effect.changes.{{i}}.value" value="{{change.value}}" />
                             </div>
                             <div class="effect-controls">

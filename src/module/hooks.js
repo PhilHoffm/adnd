@@ -38,7 +38,7 @@ export default function () {
      */
     Hooks.on("createItem", async (item, options, userId) => {
         if (!game.user.isGM) return;
-        console.log("hooks.js createItem", { item, options, userId });
+        // console.log("hooks.js createItem", { item, options, userId });
         // if (item.type === 'spell') initLibrary.refreshWorldSpellsList();
         item.postCreateItem();
     });
@@ -171,7 +171,7 @@ export default function () {
     });
 
     Hooks.on("updateActor", (actor, data, diff, id) => {
-        console.log("hooks.js updateActor", { actor, data, diff, id });
+        // console.log("hooks.js updateActor", { actor, data, diff, id });
 
         if (actor.type === 'npc' && data.system?.attributes) {
             if (data.system.attributes.identified || data.system.attributes.identified == false) {

@@ -1642,8 +1642,13 @@ export class OSRICActor extends Actor {
             }
           }
         }
-        // token.update(sight);
-        const _timeout1 = setTimeout(async () => await token.update(sight), 300);
+        // if the actor has blind status we dont touch vision settings. Foundry will handle that
+        const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
+        // console.log("actor.js updateTokenVision blind", { blind })
+        if (!blind) {
+          const _timeout1 = setTimeout(async () => await token.update(sight), 300);
+        }
+
       } else {
         // console.log("actor.js updateTokenVision no token?", this)
       }

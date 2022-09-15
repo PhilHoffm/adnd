@@ -26,10 +26,11 @@ export class OSRICCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        console.log("combatTracker.js getData", { data }, this);
+        // console.log("combatTracker.js getData", { data }, this);
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
         return data;
     }
+
     // /**@override */
     // async getData(options) {
     //     const data = await super.getData(options)
@@ -43,6 +44,7 @@ export class OSRICCombatTracker extends CombatTracker {
 
     //     return data;
     // }
+
     /**
      * Handle a Combatant control toggle
      * @private

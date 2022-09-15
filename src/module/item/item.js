@@ -293,7 +293,7 @@ export class OSRICItem extends Item {
    */
   postCreateItem() {
     let updates = {};
-    console.log("item.js postCreateItem")
+    // console.log("item.js postCreateItem")
     if (this.isOwned) {
       // set quantity to 1 if it's set to 0
       // console.log("item.js postCreateItem", this);

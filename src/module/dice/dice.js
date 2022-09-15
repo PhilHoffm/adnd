@@ -445,6 +445,7 @@ async function osricAttackRoll(dd, targetToken) {
     // console.log("dice.js osricAttackRoll effMods", { effTargetMods })
     let selfEffects = 0;
     let targetEffects = 0;
+    //TODO: add statusEffects for things like blind for source and target
     let weaponFormulas = [];
 
     if (dd.item) {
