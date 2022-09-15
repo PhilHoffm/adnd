@@ -127,10 +127,10 @@ export default function () {
                 }, false);
         }
     }
-    Hooks.on("updateToken", (token, data, options, tokenId) => {
-        console.log("hooks.js updateToken----------------------->", { token, data, options, tokenId });
+    Hooks.on("updateToken", (token, hookData, options, tokenId) => {
+        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
         if (!game.user.isGM) {
-            if (data.hasOwnProperty('x') || data.hasOwnProperty('y') || data.hasOwnProperty('hidden')) {
+            if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
                 // refresh ct for vision changes since x/y changed?
                 // this is for when other tokens move
                 // console.log("hooks.js updateToken data", { data });
@@ -140,9 +140,9 @@ export default function () {
             }
         } else {
         }
-        if (data?.actorData?.system?.attributes?.hp) {
-            const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === CONFIG.Combat.defeatedStatusId));
-            const defeated = (data.actorData.system.attributes.hp.value <= 0);
+        if (hookData?.actorData?.system?.attributes?.hp) {
+            const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
+            const defeated = (hookData.actorData.system.attributes.hp.value <= 0);
             if (!alreadyDown && defeated) {
                 playAudioDeath();
                 if (game.party?.getMembers().length && !alreadyDown && defeated) {
