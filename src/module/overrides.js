@@ -180,7 +180,8 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
         }
 
         // Update a single Document
-        return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
+        // return this.document.update({ permission: perms }, { diff: false, recursive: false, noHook: true });
+        return this.document.update({ ownership: ownershipLevels }, { diff: false, recursive: false, noHook: true });
     }
 }
 
