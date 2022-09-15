@@ -48,7 +48,14 @@ export function prepareDerivedData(object) {
         // add in a escaped tooltip to display
         object.system?.actions?.forEach((action) => {
             if (action?.effect?.changes) {
-                action.effect.toolTip = encodeURIComponent(action.effect.changes.map(change => `[${change.key}/${change.value}]`).join(', '));
+                // action.effect.toolTip = encodeURIComponent(action.effect.changes.map(change => `[${change.key}/${change.value}]`).join(', '));
+                let tooltip = action.effect.changes.map(change => `(${change.key}/${change.value})`).join(', ');
+                if (tooltip) {
+                    // these cause foundry to try and parse our a dice roll so we stop it
+                    tooltip = tooltip.replace(/(\[\[)/, '[');
+                    tooltip = tooltip.replace(/(\]\])/, ']');
+                }
+                action.effect.toolTip = tooltip;
             }
         });
     }
