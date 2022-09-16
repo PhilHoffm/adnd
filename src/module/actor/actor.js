@@ -92,7 +92,7 @@ export class OSRICActor extends Actor {
    * Augment the basic actor data with additional dynamic data.
    */
   prepareData() {
-    console.log("actor.js prepareData", this, this.overrides)
+    // console.log("actor.js prepareData", this, this.overrides)
 
     this.system.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();
@@ -113,7 +113,7 @@ export class OSRICActor extends Actor {
 
   /** @override */
   prepareDerivedData() {
-    console.log("actor.js prepareDerivedData", this, this.overrides)
+    // console.log("actor.js prepareDerivedData", this, this.overrides)
     super.prepareDerivedData();
 
     // for v10
