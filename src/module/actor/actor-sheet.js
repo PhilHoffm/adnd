@@ -13,10 +13,10 @@ import * as debug from "../debug.js"
  * @extends {ActorSheet}
  */
 export class OSRICActorSheet extends ActorSheet {
-  constructor(...args) {
-    super(...args);
-    // for use later 
-  }
+  // constructor(...args) {
+  //   super(...args);
+  //   // for use later 
+  // }
 
   /** @override */
   static get defaultOptions() {
@@ -36,10 +36,10 @@ export class OSRICActorSheet extends ActorSheet {
   /** @override */
   async getData() {
 
-    const sheetData = await super.getData();
+    const sheetData = super.getData();
     // console.log("actor-sheet.js getData", { sheetData })
 
-    const data = {
+    const dataBundle = {
       isGM: game.user.isGM,
       isNPC: this.actor.type === "npc",
       isPC: this.actor.type === "character",
@@ -60,27 +60,16 @@ export class OSRICActorSheet extends ActorSheet {
     };
 
     if (this.actor.isOwner) {
-      // console.log("actor-sheet.js getData", { data })
-
       // Prepare active effects
-      data.effects = prepareActiveEffectCategories(this.actor.effects);
+      dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
 
-      // this.actor._prepareSpellSlots();
+      this._prepareAbilityAndSaveLabels(dataBundle);
 
-      this._prepareAbilityAndSaveLabels(data);
+      this._prepareWeaponProficiencyIndicator(dataBundle);
 
-      // build object for dropdown list in mem-slot/actions
-      // this._prepareSpellsByLevel(data);
-      // this._prepareMemorizationSlotData(data);
+      this._prepareMatrix(dataBundle);
 
-      // prep dynamic data for class details
-      // await this._prepareClassData(data);
-
-      this._prepareWeaponProficiencyIndicator(data);
-
-      this._prepareMatrix(data);
-
-      this._prepareMemorization(data)
+      await this._prepareMemorization(dataBundle)
 
       // console.log("actor-sheet.js getData ", {sheetData})
     }
@@ -99,7 +88,7 @@ export class OSRICActorSheet extends ActorSheet {
     // await this._prepareContainers();
 
     console.log("actor-sheet.js getData", this)
-    return data;
+    return dataBundle;
   }
 
   /** @override so we can drop coins */
@@ -445,88 +434,6 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
-  // MOVED to actor.js
-  // /**
-  //  * 1# Set dynamic data for level/xp/xpneeded for display
-  //  * 
-  //  * 2# Calculate max hp from class(s)
-  //  * 
-  //  * @param {*} data 
-  //  */
-  // async _prepareClassData(data) {
-  //   console.log("actor-sheet.js _prepareClassData", { data })
-  //   const activeClassCount = Object.values(data.actor.system.activeClasses).length;
-  //   if (activeClassCount) { // unless n/pc has a class we dont mess with this
-  //     // let className = "";
-  //     // let levelName = "";
-  //     const hpMaxOrig = data.system.attributes.hp.max;
-
-  //     // data.system.attributes.hp.max = data.system.attributes.hp.base || 0;
-  //     let maxHP = data.system.attributes.hp.base || 0;
-  //     let currentHP = data.system.attributes.hp.value || 0;
-
-  //     data.actor.system.classes.forEach((classEntry) => {
-  //       // className += (className.length ? `/${classEntry.name}` : classEntry.name);
-  //       console.log("actor-sheet.js _prepareClassData classEntry", { classEntry });
-  //       // const maxLevel = classEntry.system.advancement.length ? classEntry.system.advancement[classEntry.system.advancement.length - 1].level : 0;
-  //       // levelName += (levelName.length ? `/${maxLevel}` : maxLevel);
-  //       Object.values(classEntry.system.advancement).forEach((entry, index) => {
-  //         console.log("actor-sheet.js _prepareClassData entry", { entry });
-  //         classEntry.classDetails = {
-  //           "level": index + 1,
-  //           "xp": classEntry.xp || 0,
-  //           "neededxp": classEntry.system.ranks[index]?.xp || 0
-  //         }
-  //         const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-
-
-  //         // calculate con bonus
-  //         const conScore = data.system.abilities.con.value;
-  //         const lastHDLevel = classEntry.system.features.lasthitdice;
-  //         const conBonus = game.osric.config.constitutionTable[conScore][0][0];
-  //         let conBonusWarrior = game.osric.config.constitutionTable[conScore][0][1];
-  //         if (!conBonusWarrior) conBonusWarrior = conBonus;
-  //         const hpBonus = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus
-  //         const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
-  //         console.log("actor-sheet.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
-  //         // data.system.attributes.hp.max += finalHp;
-  //         maxHP += finalHp;
-  //       });
-  //     });
-
-  //     // if hp.max changed adjust value for that change
-  //     // if (data.system.attributes.hp.max > hpMaxOrig) {
-  //     if (maxHP > hpMaxOrig) {
-  //       const diff = maxHP - hpMaxOrig;
-  //       if (diff != 0) {
-  //         // data.system.attributes.hp.value += diff;
-  //         currentHP += diff;
-  //       }
-  //     }
-  //     // if current hp is greater than max now, adjust to current max.
-  //     if (currentHP > maxHP) {
-  //       currentHP = maxHP;
-  //     }
-
-  //     data.system.attributes.hp.max = maxHP;
-  //     data.system.attributes.hp.value = currentHP;
-  //     await this.actor.update({
-  //       'system.attributes.hp.max': maxHP,
-  //       'system.attributes.hp.value': currentHP,
-  //     })
-
-  //     // data.system.classname = `${className} ${levelName}`;
-  //   }
-
-
-  //   data.system.backgroundname = this.actor.system.backgrounds.map(c => c.name).join("/");
-  //   data.system.racename = this.actor.system.races.map(c => c.name).join("/");
-  //   // set "class #level" name
-  //   data.system.classname = this.actor.system.classes.map(c => {
-  //     return [c.name, c.system.advancement.length].filterJoin(" ");
-  //   }).join("/");
-  // }
-
   /**
    * 
    * Create a "matrix" array for display in the actor-sheet
@@ -563,7 +470,7 @@ export class OSRICActorSheet extends ActorSheet {
       if (profWeapons[weap.id]) {
         weap.system.proficient = true;
       }
-      weap.update({ 'system.proficient': prof });
+      // weap.update({ 'system.proficient': prof });
     }
 
     // console.log("actor-sheet.js _prepareWeaponProficiencyIndicator", [profWeapons, data])

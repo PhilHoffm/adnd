@@ -68,59 +68,59 @@ export class OSRICActiveEffect extends ActiveEffect {
         return !this.isSuppressed;
     }
 
-    _applyUpgrade(actor, change) {
-        // console.log("osric.js _applyUpgrade", { actor, change });
-        let { key, value, mode } = change;
-        // console.log("osric.js _applyUpgrade key, value, mode", { key, value, mode });
-        const current = foundry.utils.getProperty(actor, key);
-        // console.log("osric.js _applyUpgrade current", { current });
-        // if ((typeof (current) !== "number") || !Number.isNumeric(value)) return null;
-        if (current && (typeof (current) !== "number")) return null;
-        if (!Number.isNumeric(value)) return null;
-        value = Number(value);
-        // console.log("osric.js _applyUpgrade value 1", { value });
-        if (current && (mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE) && (current >= value)) return null;
-        if (current && (mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE) && (current <= value)) return null;
-        foundry.utils.setProperty(actor, key, value);
-        // console.log("osric.js _applyUpgrade value 2", { value });
-        return value;
-    }
-    /**
-     * 
-     * Overriding this until patched (current 0.9). 
-     * 
-     * Still not working in 9.245
-     * 
-     * If "current" is null it will set the update to String even if the value is number.
-     * This fixed it:
-     * 
-     * update = Number.isNumeric(value) ? Number(value) : value;
-     * 
-     */
-    _applyAdd(actor, change) {
-        const { key, value } = change;
-        const current = foundry.utils.getProperty(actor, key) ?? null;
-        const ct = foundry.utils.getType(current);
-        let update = null;
+    // _applyUpgrade(actor, change) {
+    //     // console.log("osric.js _applyUpgrade", { actor, change });
+    //     let { key, value, mode } = change;
+    //     // console.log("osric.js _applyUpgrade key, value, mode", { key, value, mode });
+    //     const current = foundry.utils.getProperty(actor, key);
+    //     // console.log("osric.js _applyUpgrade current", { current });
+    //     // if ((typeof (current) !== "number") || !Number.isNumeric(value)) return null;
+    //     if (current && (typeof (current) !== "number")) return null;
+    //     if (!Number.isNumeric(value)) return null;
+    //     value = Number(value);
+    //     // console.log("osric.js _applyUpgrade value 1", { value });
+    //     if (current && (mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE) && (current >= value)) return null;
+    //     if (current && (mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE) && (current <= value)) return null;
+    //     foundry.utils.setProperty(actor, key, value);
+    //     // console.log("osric.js _applyUpgrade value 2", { value });
+    //     return value;
+    // }
+    // /**
+    //  * 
+    //  * Overriding this until patched (current 0.9). 
+    //  * 
+    //  * Still not working in 9.245
+    //  * 
+    //  * If "current" is null it will set the update to String even if the value is number.
+    //  * This fixed it:
+    //  * 
+    //  * update = Number.isNumeric(value) ? Number(value) : value;
+    //  * 
+    //  */
+    // _applyAdd(actor, change) {
+    //     const { key, value } = change;
+    //     const current = foundry.utils.getProperty(actor, key) ?? null;
+    //     const ct = foundry.utils.getType(current);
+    //     let update = null;
 
-        // Handle different types of the current data
-        switch (ct) {
-            case "null":
-                update = Number.isNumeric(value) ? Number(value) : value;
-                break;
-            case "string":
-                update = current + String(value);
-                break;
-            case "number":
-                if (Number.isNumeric(value)) update = current + Number(value);
-                break;
-            case "Array":
-                const at = foundry.utils.getType(current[0]);
-                if (!current.length || (foundry.utils.getType(value) === at)) update = current.concat([value]);
-        }
-        if (update !== null) foundry.utils.setProperty(actor, key, update);
-        return update;
-    }
+    //     // Handle different types of the current data
+    //     switch (ct) {
+    //         case "null":
+    //             update = Number.isNumeric(value) ? Number(value) : value;
+    //             break;
+    //         case "string":
+    //             update = current + String(value);
+    //             break;
+    //         case "number":
+    //             if (Number.isNumeric(value)) update = current + Number(value);
+    //             break;
+    //         case "Array":
+    //             const at = foundry.utils.getType(current[0]);
+    //             if (!current.length || (foundry.utils.getType(value) === at)) update = current.concat([value]);
+    //     }
+    //     if (update !== null) foundry.utils.setProperty(actor, key, update);
+    //     return update;
+    // }
 }
 
 

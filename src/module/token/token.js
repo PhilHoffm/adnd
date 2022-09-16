@@ -45,7 +45,7 @@ export class OSRICTokenDocument extends TokenDocument {
         //     // for v10 requirements
         //     // console.log("token.js prepareDerivedData", this)
         super.prepareDerivedData();
-        this.name = this.getName();        
+        this.name = this.getName();
     }
 
     /**@override */
