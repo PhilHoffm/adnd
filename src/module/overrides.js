@@ -18,13 +18,7 @@ import * as utilitiesManager from "./utilities.js";
  * 
  */
 export class OSRICActiveEffect extends ActiveEffect {
-    // constructor(...args) {
-    //     super(...args);
-    //     // for use later 
-    //     sheetClasses = {
-    //         base: OSRICActiveEffectConfig,
-    //     }
-    // }
+
     get originItem() {
         if (!this.parent instanceof OSRICActor) {
             return null;
@@ -39,6 +33,7 @@ export class OSRICActiveEffect extends ActiveEffect {
 
         return null;
     }
+    
     /**
      * getter override to determine if the item is equipped/identified, if not, supress.
      */

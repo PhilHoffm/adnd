@@ -7,7 +7,7 @@
             {{else}}
                 {{#if item.isOwner}}
                     {{#if item.notIdentified}}
-                        <input class="item-edit-alias allow-owner-edit" name="data.alias" type="text" value="{{item.alias}}" placeholder="{{localize "OSRIC.unknownItem"}}"/>
+                        <input class="item-edit-alias allow-owner-edit" name="system.alias" type="text" value="{{item.alias}}" placeholder="{{localize "OSRIC.unknownItem"}}"/>
                     {{/if}}
                 {{/if}}
             {{/if}}
@@ -25,20 +25,20 @@
                 <div class="item-magic-checks">
                     {{#if item.isOwned}}
                         {{#if (eq item.type 'spell')}}
-                            <div><input type="checkbox" name="data.learned" {{ checked data.learned }} /></div>
+                            <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
                             <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
                         {{/if}}
                     {{/if}}
                     {{#if isGM}}
-                        {{#if data.attributes.identified}}
+                        {{#if system.attributes.identified}}
                         {{else}}
                         <div class="flexrow" title="Alias used when item not identified">
-                            <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="data.alias" type="text" value="{{data.alias}}" placeholder="Item Alias Name"/>
+                            <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Item Alias Name"/>
                         </div>
                         {{/if}}
-                        <div ><input type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} /></div>
+                        <div ><input type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} /></div>
                         <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
-                        <div ><input type="checkbox" name="data.attributes.magic" {{ checked data.attributes.magic }} /></div>
+                        <div ><input type="checkbox" name="system.attributes.magic" {{ checked system.attributes.magic }} /></div>
                         <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
                     {{/if}}
                 </div>
@@ -70,16 +70,16 @@
                 </div>
                 <div class="item-header-input flexrow">
                     <div class="item-quantity short-number">
-                        <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
+                        <input type="text" name="system.quantity" value="{{system.quantity}}" data-dtype="Number" />
                     </div>
                     <div class="item-weight short-number">
-                        <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number" />
+                        <input type="text" name="system.weight" value="{{system.weight}}" data-dtype="Number" />
                     </div>
                     <div class="flexrow item-cost longer-number">
                         {{#if item.isIdentified}}
-                        <input class="longer-number" type="number" name="data.cost.value" value="{{data.cost.value}}" data-dtype="Number" />
-                        <select class="selector short-text" name="data.cost.currency">
-                            {{#select data.cost.currency}}
+                        <input class="longer-number" type="number" name="system.cost.value" value="{{system.cost.value}}" data-dtype="Number" />
+                        <select class="selector short-text" name="system.cost.currency">
+                            {{#select system.cost.currency}}
                                 {{#each config.currencyAbbrv as |name type|}}
                                     <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
@@ -92,7 +92,7 @@
                     {{#if isGM}}
                     {{#if item.system.attributes.magic}}
                     <div class="item-xp">
-                        <input type="text" name="data.xp" value="{{data.xp}}" />
+                        <input type="text" name="system.xp" value="{{system.xp}}" />
                     </div>
                     {{/if}}
                     {{/if}}

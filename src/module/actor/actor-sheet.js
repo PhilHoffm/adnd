@@ -55,7 +55,7 @@ export class OSRICActorSheet extends ActorSheet {
       token: this.token,
       effects: this.actor.effects,
       items: this.actor.items,
-      data: this.actor.system,
+      // data: this.actor.system,
       system: this.actor.system,
     };
 

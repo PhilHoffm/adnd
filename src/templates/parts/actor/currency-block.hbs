@@ -1,12 +1,12 @@
 <fieldset class="border-top">
     <legend>{{ localize "OSRIC.coins" }} </legend>
     <div class="currency flexrow">
-        {{#each data.currency as |value index|}}
+        {{#each system.currency as |value index|}}
             <fieldset class="no-border">
                 <legend>{{ localize (concat "OSRIC.currency.short." index) }}</legend>
                 <div class="flexrow">
                     <div class="coin-value" style="flex-grow: 3;">
-                        <input class="coins" name="data.currency.{{index}}" type="text" value="{{value}}" />
+                        <input class="coins" name="system.currency.{{index}}" type="text" value="{{value}}" />
                     </div>
                 </div>
             </fieldset>

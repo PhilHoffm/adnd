@@ -23,7 +23,7 @@
                     <div class="item-image"></div>
                     <div class="item-name">Name</div>
                 </div>
-                {{#each ../data.itemList as |subitem index|}}
+                {{#each ../system.itemList as |subitem index|}}
                     {{#if (eq subitem.type type) }}
                         <li class="item flexrow" data-type="level" data-id="{{subitem.id}}" data-index="{{index}}">
                             <div class="short-field"><input class="class-subitem-level" type="number" value="{{subitem.level}}" data-dtype="Number" /></div>

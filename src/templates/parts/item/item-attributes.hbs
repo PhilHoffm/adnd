@@ -6,11 +6,11 @@
         <fieldset>
             <legend>{{ localize "OSRIC.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
             <div class="general-properties-row">
-                {{#if data.attributes.properties }}
-                    {{#each data.attributes.properties as |property index|}}
+                {{#if system.attributes.properties }}
+                    {{#each system.attributes.properties as |property index|}}
                         <div class="general-properties-column">
                             <li class="flexrow" data-index={{index}}>
-                                <input type="text" name="data.attributes.properties.{{index}}" value="{{property}}" placeholder="{{localize "OSRIC.placeholder"}}" />
+                                <input type="text" name="system.attributes.properties.{{index}}" value="{{property}}" placeholder="{{localize "OSRIC.placeholder"}}" />
                                 <div class="short-field">
                                     <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                                 </div>
@@ -44,8 +44,8 @@
 
                 <div class="flexrow">
                     <div class="item-type">
-                        <select name="data.attributes.type">
-                            {{#select data.attributes.type}}
+                        <select name="system.attributes.type">
+                            {{#select system.attributes.type}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
                                 {{#each config.itemTypes as |name type|}}
                                     <option value="{{name}}">{{name}}</option>
@@ -54,8 +54,8 @@
                         </select>
                     </div>
                     <div class="item-subtype">
-                        <select name="data.attributes.subtype">
-                            {{#select data.attributes.subtype}}
+                        <select name="system.attributes.subtype">
+                            {{#select system.attributes.subtype}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
                                 {{#each config.itemTypes as |name type|}}
                                     <option value="{{name}}">{{name}}</option>
@@ -64,8 +64,8 @@
                         </select>
                     </div>
                     <div class="item-rarity">
-                        <select name="data.attributes.rarity">
-                            {{#select data.attributes.rarity}}
+                        <select name="system.attributes.rarity">
+                            {{#select system.attributes.rarity}}
                                 <option value="">{{localize "OSRIC.none"}}</option>
                                 {{#each config.itemRarityTypes as |name type|}}
                                     <option value="{{name}}">{{name}}</option>

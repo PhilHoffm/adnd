@@ -63,7 +63,7 @@
             {{!-- <div class="button-box share-looted-coins" title="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div> --}}
         </div>
         <div class="currency flexrow">
-            {{#each data.currency as |value currency|}}
+            {{#each system.currency as |value currency|}}
             <div class="grouping-border">
                 <li class="coin-loot flexrow" data-loot="true" data-source="{{actor.id}}" data-count="{{value}}" data-currency="{{currency}}">
                     <div class="coin-value" style="flex-grow: 3;">{{value}}</div>

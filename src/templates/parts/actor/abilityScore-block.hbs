@@ -2,16 +2,16 @@
 <fieldset class="border-top ability-tables">
     <legend>{{ localize "OSRIC.abilities" }}</legend>
     <table>
-        {{#each data.abilities as |ability key|}}
+        {{#each system.abilities as |ability key|}}
         <tr>
             <td>
                 <div class="ability-label" >
-                    <label for="data.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
+                    <label for="system.abilities.{{key}}.value" class="ability-score rollable ability-check" data-roll="d20" data-target="{{ability.value}}"
                         data-label="{{ability.labelExtended}}">{{ability.label}}</label>
                 </div>
 
                 <div class="ability-score">
-                    <input type="text" name="data.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+                    <input type="text" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
                 </div>
             </td>
             
@@ -30,7 +30,7 @@
                     </tr>
                     <tr>
                         <td class="percent">
-                            <input class="percent" type="text" name="data.abilities.{{key}}.percent" value="{{ability.percent}}" data-dtype="Number" />
+                            <input class="percent" type="text" name="system.abilities.{{key}}.percent" value="{{ability.percent}}" data-dtype="Number" />
                         </td>
 
                         {{#each ability.fields as | field fkey|}}

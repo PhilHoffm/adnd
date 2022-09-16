@@ -1,27 +1,27 @@
 <div class="flexcol">
     <div class="flexrow">
         <div><label>{{ localize "OSRIC.classname" }}</label></div>
-        <div class="resource">{{#if data.classname}}{{data.classname}}{{else}}No Class{{/if}}</div>
+        <div class="resource">{{#if system.classname}}{{system.classname}}{{else}}No Class{{/if}}</div>
         <div><label>{{ localize "OSRIC.race" }}</label></div>
-        <div class="resource">{{#if data.racename}}{{data.racename}}{{else}}No Race{{/if}}</div>
+        <div class="resource">{{#if system.racename}}{{system.racename}}{{else}}No Race{{/if}}</div>
     </div>
     <div class="flexrow">
         <div><label>{{ localize "OSRIC.alignment" }}</label></div>
-        <select class="resource selector" name="data.details.alignment">
-            {{#select data.details.alignment}}
+        <select class="resource selector" name="system.details.alignment">
+            {{#select system.details.alignment}}
                 {{#each config.alignmentTypes as |name type|}}
                     <option value="{{type}}">{{localize name}}</option>
                 {{/each}}
             {{/select}}
         </select>
         <div><label>{{ localize "OSRIC.background" }}</label></div>
-        <div class="resource">{{#if data.backgroundname}}{{data.backgroundname}}{{else}}No Background{{/if}}</div>
+        <div class="resource">{{#if system.backgroundname}}{{system.backgroundname}}{{else}}No Background{{/if}}</div>
     </div>
 
     <div class="flexrow">
         <div><label>{{ localize "OSRIC.size" }}</label></div>
-        <select class="resource selector" name="data.attributes.size">
-            {{#select data.attributes.size}}
+        <select class="resource selector" name="system.attributes.size">
+            {{#select system.attributes.size}}
                 {{#each config.sizeTypes as |name type|}}
                     <option value="{{type}}">{{localize name}}</option>
                 {{/each}}

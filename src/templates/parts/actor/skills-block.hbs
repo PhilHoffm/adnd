@@ -23,7 +23,7 @@
                     <div class="item-details text-trunc">{{item.system.features.formula}}</div>
                     <div class="text-trunc">
                         {{#if (eq item.system.features.ability 'none')}}{{item.system.features.target}}
-                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.system.features.ability)}} ({{lookup (lookup @root.data.abilities item.system.features.ability) 'value'}})
+                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.system.features.ability)}} ({{lookup (lookup @root.system.abilities item.system.features.ability) 'value'}})
                         {{/if}}
                     </div>
                     <div class="item-controls">

@@ -11,7 +11,7 @@
         <div class="item-image"></div>
         <div class="item-name">Name</div>
     </div>
-    {{!-- {{#each data.itemList as |subitem index|}} --}}
+    {{!-- {{#each system.itemList as |subitem index|}} --}}
     {{#each item.contains as |subitem index|}}
         <li class="item flexrow" data-type="level" data-id="{{subitem.id}}" data-index="{{index}}">
             <div class="item-image"><img src="{{subitem.img}}" title="{{subitem.name}}" width="24" height="24" />

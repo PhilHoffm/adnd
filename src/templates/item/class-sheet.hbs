@@ -31,9 +31,9 @@
                 </div>
             </div>
             <div class="flexrow">
-                <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="data.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked data.active }} />
-                <div style="flex: 0 0 100px;" class="flex-text-center" title="Bonus percent XP earned when experience applied"><input  name="data.xpbonus" type="number" value="{{data.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
-                <div style="flex-grow: 2;" class="flex-text-center"><input  name="data.xp" type="number" value="{{data.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+                <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked system.active }} />
+                <div style="flex: 0 0 100px;" class="flex-text-center" title="Bonus percent XP earned when experience applied"><input  name="system.xpbonus" type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+                <div style="flex-grow: 2;" class="flex-text-center"><input  name="system.xp" type="number" value="{{system.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
             </div>
 
             <div class="item-titles">
@@ -49,10 +49,10 @@
                 {{#each item.system.advancement as |advance index| }}
                     <li class="flexrow" data-index={{index}}>
                         <div class="class-level flex-text-center">
-                            <input name="data.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>                            
+                            <input name="system.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>                            
                         </div>
                         <div class="class-hprolled flex-text-center">
-                            <input name="data.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
+                            <input name="system.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
                         </div>
                     </li>
                 {{/each}}
@@ -71,16 +71,16 @@
         </div>
             <li class="flexrow">
                 <div class="class-weaponprofs-start">
-                    <input name="data.proficiencies.penalty" type="text"
-                        value="{{data.proficiencies.penalty}}" data-dtype="Number" />
+                    <input name="system.proficiencies.penalty" type="text"
+                        value="{{system.proficiencies.penalty}}" data-dtype="Number" />
                 </div>
                 <div class="class-weaponprofs-start">
-                    <input name="data.proficiencies.weapon.starting" type="text"
-                        value="{{data.proficiencies.weapon.starting}}" data-dtype="Number" />
+                    <input name="system.proficiencies.weapon.starting" type="text"
+                        value="{{system.proficiencies.weapon.starting}}" data-dtype="Number" />
                 </div>
                 <div class="class-weaponprofs-start">
-                    <input name="data.proficiencies.weapon.earnLevel" type="text"
-                        value="{{data.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
+                    <input name="system.proficiencies.weapon.earnLevel" type="text"
+                        value="{{system.proficiencies.weapon.earnLevel}}" data-dtype="Number" />
                 </div>
             </li>
 
@@ -93,12 +93,12 @@
         </div>
             <li class="flexrow">
                 <div class="class-weaponprofs-start">
-                    <input name="data.proficiencies.skill.starting" type="text"
-                        value="{{data.proficiencies.skill.starting}}" data-dtype="Number" />
+                    <input name="system.proficiencies.skill.starting" type="text"
+                        value="{{system.proficiencies.skill.starting}}" data-dtype="Number" />
                 </div>
                 <div class="class-weaponprofs-start">
-                    <input name="data.proficiencies.skill.earnLevel" type="text"
-                        value="{{data.proficiencies.skill.earnLevel}}" data-dtype="Number" />
+                    <input name="system.proficiencies.skill.earnLevel" type="text"
+                        value="{{system.proficiencies.skill.earnLevel}}" data-dtype="Number" />
                 </div>
             </li>
 
@@ -116,17 +116,17 @@
         <div class="class-rank-header">
             <li class="flexrow ">
                 <div class="class-features-dex">
-                    <input name="data.features.acDexFormula" type="text" value="{{data.features.acDexFormula}}" />
+                    <input name="system.features.acDexFormula" type="text" value="{{system.features.acDexFormula}}" />
                 </div>
                 <div class="class-features-con">
-                    <input name="data.features.hpConFormula" type="text" value="{{data.features.hpConFormula}}" />
+                    <input name="system.features.hpConFormula" type="text" value="{{system.features.hpConFormula}}" />
                 </div>
                 <div class="class-features-lasthd">
-                    <input name="data.features.lasthitdice" type="text" value="{{data.features.lasthitdice}}"
+                    <input name="system.features.lasthitdice" type="text" value="{{system.features.lasthitdice}}"
                         data-dtype="Number" />
                 </div>
                 <div class="class-features-bonuscon" style="text-align: center;">
-                    <input type="checkbox" name="data.features.bonuscon" {{ checked data.features.bonuscon }} />
+                    <input type="checkbox" name="system.features.bonuscon" {{ checked system.features.bonuscon }} />
                 </div>
             </li>
         </div>
@@ -143,10 +143,10 @@
         <div class="class-rank-header">
             <li class="flexrow ">
                 <div class="class-features-major">
-                    <input name="data.features.focus.major" type="text" value="{{data.features.focus.major}}" />
+                    <input name="system.features.focus.major" type="text" value="{{system.features.focus.major}}" />
                 </div>
                 <div class="class-features-minor">
-                    <input name="data.features.focus.minor" type="text" value="{{data.features.focus.minor}}" />
+                    <input name="system.features.focus.minor" type="text" value="{{system.features.focus.minor}}" />
                 </div>
             </li>
         </div>
@@ -177,28 +177,28 @@
             {{#each item.system.ranks as |rank index| }}
                 <li class="flexrow" data-index={{index}}>
                     <div class="class-level">
-                        <input name="data.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.level" type="text" value="{{rank.level}}" data-dtype="Number" />
                     </div>
                     <div class="class-thaco">
-                        <input name="data.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.thaco" type="text" value="{{rank.thaco}}" data-dtype="Number" />
                     </div>
                     <div class="class-xp">
-                        <input name="data.ranks.{{index}}.xp" type="text" value="{{rank.xp}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.xp" type="text" value="{{rank.xp}}" data-dtype="Number" />
                     </div>
                     <div class="class-hdformula">
-                        <input name="data.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
+                        <input name="system.ranks.{{index}}.hdformula" type="text" value="{{rank.hdformula}}" />
                     </div>
                     <div class="class-move">
-                        <input name="data.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.move" type="text" value="{{rank.move}}" data-dtype="Number" />
                     </div>
                     <div class="class-ac">
-                        <input name="data.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.ac" type="text" value="{{rank.ac}}" data-dtype="Number" />
                     </div>
                     <div class="class-turn">
-                        <input name="data.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.turnLevel" type="text" value="{{rank.turnLevel}}" data-dtype="Number" />
                     </div>
                     <div class="class-title">
-                        <input name="data.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
+                        <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                     </div>
                     <div class="class-rank-remove short-field">
                         <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
@@ -232,34 +232,34 @@
                         <label>{{rank.level}}</label>
                     </div>
                     <div class="class-paralyzation">
-                        <input name="data.ranks.{{index}}.paralyzation" type="text" value="{{rank.paralyzation}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.paralyzation" type="text" value="{{rank.paralyzation}}" data-dtype="Number" />
                     </div>
                     <div class="class-poison">
-                        <input name="data.ranks.{{index}}.poison" type="text" value="{{rank.poison}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.poison" type="text" value="{{rank.poison}}" data-dtype="Number" />
                     </div>
                     <div class="class-death">
-                        <input name="data.ranks.{{index}}.death" type="text" value="{{rank.death}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.death" type="text" value="{{rank.death}}" data-dtype="Number" />
                     </div>
                     <div class="class-rod">
-                        <input name="data.ranks.{{index}}.rod" type="text" value="{{rank.rod}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.rod" type="text" value="{{rank.rod}}" data-dtype="Number" />
                     </div>
                     <div class="class-staff">
-                        <input name="data.ranks.{{index}}.staff" type="text" value="{{rank.staff}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.staff" type="text" value="{{rank.staff}}" data-dtype="Number" />
                     </div>
                     <div class="class-wand">
-                        <input name="data.ranks.{{index}}.wand" type="text" value="{{rank.wand}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.wand" type="text" value="{{rank.wand}}" data-dtype="Number" />
                     </div>
                     <div class="class-petrification">
-                        <input name="data.ranks.{{index}}.petrification" type="text" value="{{rank.petrification}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.petrification" type="text" value="{{rank.petrification}}" data-dtype="Number" />
                     </div>
                     <div class="class-polymorph">
-                        <input name="data.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.polymorph" type="text" value="{{rank.polymorph}}" data-dtype="Number" />
                     </div>
                     <div class="class-breath">
-                        <input name="data.ranks.{{index}}.breath" type="text" value="{{rank.breath}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.breath" type="text" value="{{rank.breath}}" data-dtype="Number" />
                     </div>
                     <div class="class-spell">
-                        <input name="data.ranks.{{index}}.spell" type="text" value="{{rank.spell}}" data-dtype="Number" />
+                        <input name="system.ranks.{{index}}.spell" type="text" value="{{rank.spell}}" data-dtype="Number" />
                     </div>
                 </li>
             {{/each}}
@@ -292,12 +292,12 @@
                     </div>
 
                     <div class="class-spell-casterlevel-arcane">
-                        <input name="data.ranks.{{index}}.casterlevel.arcane" type="text" value="{{rank.casterlevel.arcane}}"
+                        <input name="system.ranks.{{index}}.casterlevel.arcane" type="text" value="{{rank.casterlevel.arcane}}"
                             data-dtype="Number" />
                     </div>
                     {{#each rank.arcane as |arcaneRank aindex|}}
                         <div class="class-spell-levelx">
-                            <input name="data.ranks.{{index}}.arcane.{{aindex}}" type="text" value="{{arcaneRank}}"
+                            <input name="system.ranks.{{index}}.arcane.{{aindex}}" type="text" value="{{arcaneRank}}"
                                 data-dtype="Number" />
                         </div>
                     {{/each}}
@@ -329,12 +329,12 @@
                         <label>{{rank.level}}</label>
                     </div>
                     <div class="class-spell-casterlevel-divine">
-                        <input name="data.ranks.{{index}}.casterlevel.divine" type="text" value="{{rank.casterlevel.divine}}"
+                        <input name="system.ranks.{{index}}.casterlevel.divine" type="text" value="{{rank.casterlevel.divine}}"
                             data-dtype="Number" />
                     </div>
                     {{#each rank.divine as |divineRank aindex|}}
                         <div class="class-spell-levelx">
-                            <input name="data.ranks.{{index}}.divine.{{aindex}}" type="text" value="{{divineRank}}"
+                            <input name="system.ranks.{{index}}.divine.{{aindex}}" type="text" value="{{divineRank}}"
                                 data-dtype="Number" />
                         </div>
                     {{/each}}

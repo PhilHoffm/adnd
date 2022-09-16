@@ -285,7 +285,7 @@ export async function createActionForNPCToken(token, damageList, actionName = "A
 
         createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
-        token.update({ "actorData.data.actions": actionBundle });
+        token.update({ "actorData.system.actions": actionBundle });
     }
 }
 /**

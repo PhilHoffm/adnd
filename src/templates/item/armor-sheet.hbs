@@ -27,8 +27,8 @@
             <div class="armors-list">
                 <li class="armors-list-data flexrow">
                     <div class="type-type">
-                        <select class="selector" name="data.protection.type">
-                            {{#select data.protection.type}}
+                        <select class="selector" name="system.protection.type">
+                            {{#select system.protection.type}}
                                 {{#each config.armorTypes as |name type|}}
                                     <option value="{{type}}">{{localize name}}</option>
                                 {{/each}}
@@ -37,21 +37,21 @@
 
                     </div>
                     <div class="type-ac">
-                        <input name="data.protection.ac" type="text" value="{{data.protection.ac}}"
+                        <input name="system.protection.ac" type="text" value="{{system.protection.ac}}"
                             data-dtype="Number" />
                     </div>
                     <div class="type-mod">
-                        <input name="data.protection.modifier" type="text" value="{{data.protection.modifier}}"
+                        <input name="system.protection.modifier" type="text" value="{{system.protection.modifier}}"
                             data-dtype="Number" />
                     </div>
                     <div class="type-bulk">
-                        <input name="data.protection.bulk" type="text" value="{{data.protection.bulk}}" />
+                        <input name="system.protection.bulk" type="text" value="{{system.protection.bulk}}" />
                     </div>
                     <div class="type-dmgpoints-max">
-                        <input name="data.protection.points.max" type="text" value="{{data.protection.points.max}}" data-dtype="Number" />
+                        <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}" data-dtype="Number" />
                     </div>
                     <div class="type-dmgpoints-value">
-                        <input name="data.protection.points.value" type="text" value="{{data.protection.points.value}}" data-dtype="Number" />
+                        <input name="system.protection.points.value" type="text" value="{{system.protection.points.value}}" data-dtype="Number" />
                     </div>
                 </li>
             </div>

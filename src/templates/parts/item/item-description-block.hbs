@@ -1,13 +1,13 @@
 {{!-- {{#if item.system.attributes }}
     {{#if item.system.attributes.identified }}
-        {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+        {{editor content=system.description target="system.description" button=true owner=owner editable=editable}}
     {{else}}
         {{#if isGM}}
-            {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+            {{editor content=system.description target="system.description" button=true owner=owner editable=editable}}
         {{/if}}
     {{/if}}
 {{else}}
-    {{editor content=data.description target="data.description" button=true owner=owner editable=editable}}
+    {{editor content=system.description target="system.description" button=true owner=owner editable=editable}}
 {{/if}} --}}
 
 {{!-- {{log "item-description-block.hbs data" data}} --}}

@@ -161,7 +161,7 @@ export default function () {
     /**
      * Concat handlebars helper
      * 
-     * {{#each data.abilities as |ability key|}}
+     * {{#each system.abilities as |ability key|}}
      * <label>{{localize (concat "systemName.abilities." key)}}</label>
      * {{/each}}
      * 

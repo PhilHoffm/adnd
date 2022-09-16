@@ -86,7 +86,7 @@ export class OSRICItemSheet extends ItemSheet {
       owner: this.item.isOwner,
       editable: this.isEditable,
       item: baseData.item,
-      data: baseData.item.system,
+      // data: baseData.item.system,
       system: baseData.item.system,
       config: CONFIG.OSRIC,
       const: CONST,

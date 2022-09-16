@@ -2,7 +2,7 @@
 <div class="disabled-grouping-border">
     <div class="spells-list">
         
-        {{#each data.memorizations as |slotData spellType|}}
+        {{#each system.memorizations as |slotData spellType|}}
         <fieldset class="border-top">
             <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>
             <div class="item-list">

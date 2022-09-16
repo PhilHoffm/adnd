@@ -10,13 +10,13 @@
         </div>
     </header>
     <div class="flexrow">
-        {{#if data.attributes.identified}}
+        {{#if system.attributes.identified}}
         {{else}}
           <div class="flexrow" title="Alias used when Actor not identified">
-              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="data.alias" type="text" value="{{data.alias}}" placeholder="Alias Name"/>
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}
-        <div><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />{{localize "OSRIC.identified"}}</div>    
+        <div><input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}</div>    
     </div>
     
     <nav class="sheet-tabs" data-group="primary">

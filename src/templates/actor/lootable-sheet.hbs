@@ -9,14 +9,14 @@
     </div>
     {{#if game.user.isGM}}
     <div class="flexrow">
-        {{#if data.attributes.identified}}
+        {{#if system.attributes.identified}}
         {{else}}
           <div class="flexrow" title="Alias used when Actor not identified">
-              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="data.alias" type="text" value="{{data.alias}}" placeholder="Alias Name"/>
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}             
-        <div title="Show Alias when not identified"><input class="npc-identification" type="checkbox" name="data.attributes.identified" {{ checked data.attributes.identified }} />{{localize "OSRIC.identified"}}</div>  
-        <div title="Is this item lootable by players"><input type="checkbox" name="data.lootable" {{ checked data.lootable }} />Lootable</div>
+        <div title="Show Alias when not identified"><input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}</div>  
+        <div title="Is this item lootable by players"><input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable</div>
     </div>
     {{/if}}
 
@@ -83,11 +83,11 @@
                 <div class="item-header" style="text-align: center;flex-grow:6">Coins</div>
             </div>
             <div class="currency flexrow">
-                {{#each data.currency as |value currency|}}
+                {{#each system.currency as |value currency|}}
                 <div class="grouping-border">
                     <li class="flexrow {{#if @root.game.user.isGM}}{{else}} coin-loot{{/if}}" data-loot="true" data-source="{{actor.id}}" data-count="{{value}}" data-currency="{{currency}}">
                         {{#if @root.game.user.isGM}}
-                            <input class="coin-value" name="data.currency.{{currency}}" type="text" value="{{value}}" type="number" data-dtype="number" />
+                            <input class="coin-value" name="system.currency.{{currency}}" type="text" value="{{value}}" type="number" data-dtype="number" />
                         {{else}}
                             <div class="coin-value">{{value}}</div>
                         {{/if}}

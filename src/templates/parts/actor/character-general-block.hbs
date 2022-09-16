@@ -15,29 +15,29 @@
         </div>
         <div class="general-config flexrow">
             {{!-- <div>
-                <input type="number" name="data.details.xp" value={{data.details.xp}} {{#unless isGM}}readonly{{/unless}}/>
+                <input type="number" name="system.details.xp" value={{system.details.xp}} {{#unless isGM}}readonly{{/unless}}/>
             </div> --}}
             <div>
-                <input class="resource" type="number" name="data.attributes.ac.value"
-                    value="{{data.attributes.ac.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+                <input class="resource" type="number" name="system.attributes.ac.value"
+                    value="{{system.attributes.ac.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.base"
-                    value="{{data.attributes.hp.base}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+                <input class="resource" type="number" name="system.attributes.hp.base"
+                    value="{{system.attributes.hp.base}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.value"
-                    value="{{data.attributes.hp.value}}" data-dtype="Number" />
+                <input class="resource" type="number" name="system.attributes.hp.value"
+                    value="{{system.attributes.hp.value}}" data-dtype="Number" />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}"
+                <input class="resource" type="number" name="system.attributes.hp.max" value="{{system.attributes.hp.max}}"
                     data-dtype="Number" {{#unless isGM}}readonly{{else}}{{#if actor.system.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.thaco.value" value="{{data.attributes.thaco.value}}" data-dtype="Number" />
+                <input class="resource" type="number" name="system.attributes.thaco.value" value="{{system.attributes.thaco.value}}" data-dtype="Number" />
             </div>
             <div>
-                <input class="resource" type="number" name="data.attributes.movement.value" value="{{data.attributes.movement.value}}" data-dtype="Number" />
+                <input class="resource" type="number" name="system.attributes.movement.value" value="{{system.attributes.movement.value}}" data-dtype="Number" />
             </div>
         </div>
     </fieldset>
@@ -49,11 +49,11 @@
         </div>
         <div class="general-config flexrow">
             <div>
-                <input type="number" name="data.xp" value="{{data.xp}}" {{#unless isGM}}readonly{{/unless}} />
+                <input type="number" name="system.xp" value="{{system.xp}}" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div class="flexrow">
-                <input type="number" name="data.applyxp" value="{{data.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
-                {{#if data.applyxp}}
+                <input type="number" name="system.applyxp" value="{{system.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
+                {{#if system.applyxp}}
                 <button style="line-height:normal;" class="apply-experience" title="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "OSRIC.apply"}}</label></button>
                 {{/if}}
             </div>
@@ -70,19 +70,19 @@
         </div>
         <div class="general-config flexrow">
             <div>
-                <label>{{data.attributes.proficiencies.weapon.penalty}}</label>
+                <label>{{system.attributes.proficiencies.weapon.penalty}}</label>
             </div>
             <div>
-                <label>{{data.attributes.proficiencies.weapon.value}}</label>
+                <label>{{system.attributes.proficiencies.weapon.value}}</label>
             </div>
             <div>
-                <label>{{data.attributes.proficiencies.weapon.used}}</label>
+                <label>{{system.attributes.proficiencies.weapon.used}}</label>
             </div>
             <div>
-                <label>{{data.attributes.proficiencies.skill.value}}</label>
+                <label>{{system.attributes.proficiencies.skill.value}}</label>
             </div>
             <div>
-                <label>{{data.attributes.proficiencies.skill.used}}</label>
+                <label>{{system.attributes.proficiencies.skill.used}}</label>
             </div>
         </div>
     </fieldset>
@@ -98,19 +98,19 @@
         </div>
         <div class="general-config flexrow">
             <div>
-                <input class="resource" type="number" name="data.attributes.hp.max" value="{{data.attributes.hp.max}}" data-dtype="Number" {{#if data.classes}}readonly{{/if}} />
+                <input class="resource" type="number" name="system.attributes.hp.max" value="{{system.attributes.hp.max}}" data-dtype="Number" {{#if system.classes}}readonly{{/if}} />
             </div>
             <div>
-                <input class="resource" type="number" name="data.resistances.weapon.magicpotency" value="{{data.resistances.weapon.magicpotency}}" data-dtype="Number"/>
+                <input class="resource" type="number" name="system.resistances.weapon.magicpotency" value="{{system.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </div>
         <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
-        {{#each data.resistances.weapon.metals as |metal index|}}
+        {{#each system.resistances.weapon.metals as |metal index|}}
             <li class="weapon-metal-protection" data-index={{index}}>
                 <div class="flexrow">
-                    <input type="text" name="data.resistances.weapon.metals.{{index}}.type" value="{{metal.type}}" />
+                    <input type="text" name="system.resistances.weapon.metals.{{index}}.type" value="{{metal.type}}" />
                     <div class="npc-resistance-metal">
-                        <select name="data.resistances.weapon.metals.{{index}}.protection">
+                        <select name="system.resistances.weapon.metals.{{index}}.protection">
                             {{#select metal.protection}}
                                 {{#each ../config.metalprotections as |name type|}}
                                     <option value="{{type}}">{{localize name}}</option>
@@ -134,7 +134,7 @@
             <div style="flex-grow: 2;" class="class-spelltype" title="Spell class type">Type</div>
             <div class="class-casterlevel" title="Caster Level">Level</div>
             <div class="class-null"></div>
-            {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
+            {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
                 <div class="class-spell-levelX">{{index}}</div>
             {{/each}}
         </div>
@@ -142,24 +142,24 @@
             <div class="flexrow">
                 <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.arcane"}}</div>
                 <div class="class-spell-level-arcane">
-                    <input name="data.spellInfo.level.arcane.value" type="text" value="{{data.spellInfo.level.arcane.value}}" data-dtype="Number" />
+                    <input name="system.spellInfo.level.arcane.value" type="text" value="{{system.spellInfo.level.arcane.value}}" data-dtype="Number" />
                 </div>
                 <div></div>
-                {{#each data.spellInfo.slots.arcane.value as |lvl index| }}
+                {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
                     <div class="class-spell-levelX">
-                        <input class="spell_slots" name="data.spellInfo.slots.arcane.value.{{index}}" type="text" value="{{lvl}}" data-dtype="Number" />
+                        <input class="spell_slots" name="system.spellInfo.slots.arcane.value.{{index}}" type="text" value="{{lvl}}" data-dtype="Number" />
                     </div>
                 {{/each}}
             </div>
             <div class="flexrow">
                 <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.divine"}}</div>
                 <div class="class-spell-divinelevel">
-                    <input name="data.spellInfo.level.divine.value" type="text" value="{{data.spellInfo.level.divine.value}}" data-dtype="Number" />
+                    <input name="system.spellInfo.level.divine.value" type="text" value="{{system.spellInfo.level.divine.value}}" data-dtype="Number" />
                 </div>
                 <div></div>
-                {{#each data.spellInfo.slots.divine.value as |lvl index| }}
+                {{#each system.spellInfo.slots.divine.value as |lvl index| }}
                     <div class="class-spell-levelX">
-                        <input class="spell_slots" name="data.spellInfo.slots.divine.value.{{index}}" type="text" value="{{lvl}}" data-dtype="Number" />
+                        <input class="spell_slots" name="system.spellInfo.slots.divine.value.{{index}}" type="text" value="{{lvl}}" data-dtype="Number" />
                     </div>
                 {{/each}}
                 <div class="class-spell-levelX-empty"></div>

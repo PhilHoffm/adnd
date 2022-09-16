@@ -225,7 +225,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult : 0), action.effect.duration.type);
 
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
-    // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@data.abilities.str.value/2] sorta things.
+    // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         flags: statusId ? { core: { statusId } } : {},
         label: action.name,

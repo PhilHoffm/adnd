@@ -103,36 +103,6 @@ export class OSRICActor extends Actor {
     this._prepareCharacterData(data);
   }
 
-
-  applyActiveEffects() {
-    console.log("actor.js applyActiveEffects", this, this.overrides)
-    const overrides = {};
-
-    // Organize non-disabled effects by their application priority
-    const changes = this.effects.reduce((changes, e) => {
-      if (e.disabled || e.isSuppressed) return changes;
-      return changes.concat(e.changes.map(c => {
-        c = foundry.utils.duplicate(c);
-        c.effect = e;
-        c.priority = c.priority ?? (c.mode * 10);
-        return c;
-      }));
-    }, []);
-    changes.sort((a, b) => a.priority - b.priority);
-
-    console.log("actor.js applyActiveEffects", { changes })
-    // Apply all changes
-    for (let change of changes) {
-      if (!change.key) continue;
-      const changes = change.effect.apply(this, change);
-      Object.assign(overrides, changes);
-    }
-
-    // Expand the set of final overrides
-    this.overrides = foundry.utils.expandObject(overrides);
-    console.log("actor.js applyActiveEffects", { overrides })
-  }
-
   /**
    * Prepare Character type specific data
    */

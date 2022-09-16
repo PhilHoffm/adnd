@@ -5,7 +5,7 @@
     <legend>{{ localize "OSRIC.actions.actionsTitle" }}<a class="item-control action-controls action-create" title="{{ localize "OSRIC.actions.create" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
     <div class="action-block">
         <div class="actions item-titles">
-            {{> "systems/osric/templates/parts/actions-block.hbs" actor=actor actions=data.actions actionList=data.actionList showActionHeader=true }}
+            {{> "systems/osric/templates/parts/actions-block.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }}
             {{> "systems/osric/templates/parts/actor/actions-block-inventory.hbs"}}
         </div>
     </div>
