@@ -171,7 +171,7 @@ export default function () {
     });
 
     Hooks.on("updateActor", (actor, data, diff, id) => {
-        // console.log("hooks.js updateActor", { actor, data, diff, id });
+        console.log("hooks.js updateActor", { actor, data, diff, id });
 
         if (actor.type === 'npc' && data.system?.attributes) {
             if (data.system.attributes.identified || data.system.attributes.identified == false) {

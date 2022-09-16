@@ -160,9 +160,9 @@ export class OSRICActor extends Actor {
         game.party.updateMember();
       }
     }
-    // make sure lighting/vision is set if this has a token
-    this.updateTokenLight();
-    this.updateTokenVision();
+    // // make sure lighting/vision is set if this has a token
+    // this.updateTokenLight();
+    // this.updateTokenVision();
 
     // console.log("actor.js prepareDerivedData", this);
   }

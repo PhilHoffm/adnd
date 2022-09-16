@@ -122,9 +122,9 @@ export class OSRICItem extends Item {
   //     return super.name();
 
   //   if (game.user.isGM)
-  //     return `${super.name}`;
+  //     return `${ super.name } `;
   //   if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-  //     return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+  //     return this.alias ? this.alias : `${ game.i18n.localize("OSRIC.unknown") } ${ this.type } `;
   //   }
   //   return super.name;
   // }
@@ -140,9 +140,9 @@ export class OSRICItem extends Item {
       return this.name;
 
     if (game.user.isGM)
-      return `${this.name}`;
+      return `${this.name} `;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-      return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+      return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type} `;
     }
     return this.name;
   }
@@ -280,7 +280,8 @@ export class OSRICItem extends Item {
         break;
 
       default:
-        ui.notifications.error(`Unknown macro type ${this.type}`)
+        ui.notifications.error(`Unknown macro type ${this.type
+          }`)
         break;
     }
 
@@ -354,15 +355,15 @@ export class OSRICItem extends Item {
    */
   async getStatBlock() {
     //TODO make this look pretty, add image?
-    let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
+    let statblock = `< div style = "text-align:center;border: 2px groove grey" > <b>${this.name}</b>`;
     const ammo = await this.getAmmo(true);
     const item = ammo ? ammo : this;
     if (item?.system?.attack?.type && item.isIdentified) {
-      statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
+      statblock += ` #ATK < b > ${item.system.attack.perRound}</b > SPD < b > ${this.system.attack.speed}</b > `
 
       switch (item.system.attack.type) {
         case 'ranged':
-          statblock += ` RNG <b>${item.system.attack.range.short}/${item.system.attack.range.medium}/${item.system.attack.range.long}</b>`;
+          statblock += ` RNG < b > ${item.system.attack.range.short} / ${item.system.attack.range.medium} / ${item.system.attack.range.long}</b > `;
           break;
 
         default:
