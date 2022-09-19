@@ -1,6 +1,6 @@
-{{log "contents-block.hbs item" item}}
+{{!-- {{log "contents-block.hbs item" item}}
 {{log "contents-block.hbs this" this}}
-{{log "contents-block.hbs system" system}}
+{{log "contents-block.hbs system" system}} --}}
 <div class="item-list">
     <div class="item-titles">
         <div class="item-header">
@@ -8,13 +8,16 @@
         </div>
     </div>
     <div class="item flexrow item-header">
+        <div class="short-field"style="font-size: 1.01em;" title="Quantity">#</div>
         <div class="item-image"></div>
         <div class="item-name">Name</div>
     </div>
     {{!-- {{#each system.itemList as |subitem index|}} --}}
-    {{#each item.contains as |subitem index|}}
-{{log "contents-block.hbs==============?" subitem}}    
-        <li class="item flexrow" data-type="level" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
+    {{!-- {{#each item.contains as |subitem index|}} --}}
+    {{#each system.itemList as |subitem index|}}
+{{!-- {{log "contents-block.hbs==============?" subitem}}     --}}
+        <li class="item flexrow" data-type="quantity" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
+            <div class="short-field"><input class="item-subitem-quantity" type="number" value="{{subitem.quantity}}" data-dtype="Number" placeholder="1" /></div>
             <div class="item-image"><img src="{{subitem.img}}" title="{{subitem.name}}" width="24" height="24" />
             </div>
             <div class="text-trunc">{{subitem.name}}</div>

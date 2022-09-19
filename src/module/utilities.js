@@ -794,11 +794,11 @@ export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message
  * Return a itemList record from a item
  * 
  * @param {*} itm Item Record
- * @returns { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type }
+ * @returns { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type, quantity: itm.system.quantity }
  */
 export function makeItemListRecord(itm) {
     if (itm) {
-        return { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type };
+        return { id: itm.id, uuid: itm.uuid, img: itm.img, name: itm.name, type: itm.type, quantity: itm.system.quantity };
     }
 }
 

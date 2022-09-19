@@ -121,19 +121,20 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _prepareSubItems(data) {
 
-    console.log("item.js _prepareSubItems", duplicate(data));
+    // console.log("item.js _prepareSubItems", duplicate(data));
 
     if (data.system.itemList) {
       // data.system.itemList.forEach((entry) => {
       for (const entry of data.system.itemList) {
-        console.log("item.js _prepareSubItems===>", { entry });
+        // console.log("item.js _prepareSubItems===>", { entry });
         // const item = game.items.get(entry.id);
         // const item = await utilitiesManager.getItem(entry.id);
         // console.log("item.js _prepareSubItems ", { data });
         // const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
         // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
         if (!data.item.actor && !entry.uuid) {
-          return ui.notifications.error(`${entry.name} does not have a actor and also missing a uuid.`);
+          ui.notifications.warn(`Item ${data.name} contains ${entry.name} and it does not have actor/owner and is missing uuid.`);
+          continue;
         }
 
         const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
@@ -169,7 +170,7 @@ export class OSRICItemSheet extends ItemSheet {
       }
     }
 
-    console.log("item.js _prepareSubItems===> 2", { data });
+    // console.log("item.js _prepareSubItems===> 2", { data });
 
     data.system.itemList?.sort(utilitiesManager.sortByLevel);
   }
@@ -343,6 +344,7 @@ export class OSRICItemSheet extends ItemSheet {
     html.find('.class-subitem-level').change(this._subItemAdjustment.bind(this));
     html.find('.bundle-subitem-count').change(this._subItemAdjustment.bind(this));
     html.find('.encounter-npc-count').change(this._npcListAdjustment.bind(this));
+    html.find('.item-subitem-quantity').change(this._subItemAdjustment.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
   }

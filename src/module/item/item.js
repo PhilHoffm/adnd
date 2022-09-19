@@ -73,7 +73,12 @@ export class OSRICItem extends Item {
         try {
           // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
           // const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
-          const subItem = this.actor ? this.actor.items.get(carried.id) : await fromUuid(carried.uuid);
+          if (!this.actor && !carried.uuid) {
+            // ui.notifications.warn(`Item ${this.name} contains ${carried.name} and it does not have actor/owner and is missing uuid.`);
+            console.log(`Item ${this.name} contains ${carried.name} and it does not have actor/owner and is missing uuid.`)
+          }
+
+          const subItem = this.actor ? this.actor.items.get(carried.id) : (carried.uuid ? await fromUuid(carried.uuid) : game.items.get(carried.id));
           // console.log("item.js _prepareContainers", carried.id, { subItem })
           if (subItem) {
             contains.push(subItem);
