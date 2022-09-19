@@ -1624,23 +1624,23 @@ export class OSRICActor extends Actor {
               }
             }
           }
-          if (!sight.vision) {
-            // console.log("actor.js updateTokenVision no sightFound")
-            let visionRange = 0;
-            if (this.type === 'npc') {
-              const visionCheck = (this.system?.specialDefenses + this.system?.specialAttacks) || '';
-              const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-              visionRange = match ? parseInt(remain[0]) : 0;
-              if (visionRange) {
-                sight.vision = true;
-                sight.dimSight = visionRange;
-                sight.brightSight = visionRange;
-              }
-            }
-            if (!visionRange && this.type === 'character') {
-              // pcs have vision, just no range w/o light by default
+        }
+        if (!sight.vision) {
+          // console.log("actor.js updateTokenVision no sightFound")
+          let visionRange = 0;
+          if (this.type === 'npc') {
+            const visionCheck = `${this.system?.specialDefenses} ${this.system?.specialAttacks}`;
+            const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+            visionRange = match ? parseInt(remain[0]) : 0;
+            if (visionRange) {
               sight.vision = true;
+              sight.dimSight = visionRange;
+              sight.brightSight = visionRange;
             }
+          }
+          if (!visionRange && this.type === 'character') {
+            // pcs have vision, just no range w/o light by default
+            sight.vision = true;
           }
         }
         // if the actor has blind status we dont touch vision settings. Foundry will handle that
