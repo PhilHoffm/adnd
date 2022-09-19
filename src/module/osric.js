@@ -97,6 +97,9 @@ Hooks.once('init', async function () {
     decimals: 2
   };
 
+  //TODO: this should be a configurable setting
+  CONFIG.Combat.skipDefeated = true;
+
   // round/turn time (in seconds)
   CONFIG.time.roundTime = 60;
   CONFIG.time.turnTime = 600;

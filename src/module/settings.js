@@ -2,6 +2,7 @@ import { OSRIC } from './config.js';
 import * as debug from "./debug.js"
 export const registerSystemSettings = function () {
 
+
   /**
      * Register initiative dice setting
      */
@@ -205,7 +206,7 @@ export const registerSystemSettings = function () {
       CONFIG.OSRIC.settings.automateVision = automateVision
     }
   });
-  
+
   //const initRoundSound = game.settings.get("osric", "initRoundSound");
   game.settings.register("osric", "initRoundSound", {
     name: "SETTINGS.initRoundSound",

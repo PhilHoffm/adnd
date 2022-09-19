@@ -669,7 +669,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
       // html.find('.action-block').on("drop", this._onDropAction.bind(this));
-      html.find('.tab, .combat, .active').on("drop", this._onDropAction.bind(this));
+      html.find('div.tab.combat').on("drop", this._onDropAction.bind(this));
 
       // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
