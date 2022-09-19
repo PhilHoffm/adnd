@@ -50,26 +50,26 @@ export async function actionsHUD(token, selected) {
     const weaponsDisplay = await renderTemplate('systems/osric/templates/parts/actor/weaponlist-block-mini.hbs',
         {
             actor: actor,
-            data: actor.system,
+            system: actor.system,
         })
     const skillsDisplay = await renderTemplate('systems/osric/templates/parts/actor/skills-block-mini.hbs',
         {
             actor: actor,
-            data: actor.system,
+            system: actor.system,
         })
 
     // add spell memorization section
     const spellsDisplay = await renderTemplate('systems/osric/templates/parts/actor/memorization-block-mini.hbs',
         {
             actor: actor,
-            data: actor.system,
+            system: actor.system,
         })
 
     // add a action based selection to TokenHUD when clicked for quick access
     const actionsDisplay = await renderTemplate('systems/osric/templates/parts/actor/actions-block-list-mini.hbs',
         {
             actor: actor,
-            data: actor.system,
+            system: actor.system,
             actions: actor.system.actions,
             actionList: actor.system.actionList,
             actionCount: Object.keys(actor.system.actionList).length
@@ -108,4 +108,7 @@ export async function actionsHUD(token, selected) {
             actor.sheet._actionChatRoll.bind(actor.sheet)(event)
         });
     });
+
+    // console.log("hooks.js actionsHUD START", { allActionsHTML, charCardRoll, spellCardRoll, actionCardRoll })
+
 }
