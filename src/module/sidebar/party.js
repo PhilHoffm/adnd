@@ -291,7 +291,7 @@ export class PartySidebar extends SidebarTab {
         event.stopPropagation(); // Dragging from image doesn't work without this for some reason.
 
         // dragData of actor
-        const dragData = { type: actor.documentName, id: actor.id };
+        const dragData = { type: actor.documentName, id: actor.id, uuid: actor.uuid };
         event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
 
 
@@ -492,7 +492,7 @@ export class PartySidebar extends SidebarTab {
     async _addMember(actor) {
         console.log("party.js _addMember", { actor });
         const membersBundle = foundry.utils.deepClone(Object.values(this.getMembers()));
-        membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
+        membersBundle.push({ id: actor.id, uuid: actor.uuid, name: actor.name, img: actor.img });
         membersBundle.sort(utilitiesManager.sortByRecordName);
         await this.setMembers(membersBundle);
         await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
@@ -625,7 +625,7 @@ export class PartySidebar extends SidebarTab {
                 // remove current entry
                 membersBundle.splice(i, 1);
                 // update
-                membersBundle.push({ id: actor.id, name: actor.name, img: actor.img });
+                membersBundle.push({ id: actor.id, uuid: actor.uuid, name: actor.name, img: actor.img });
                 membersBundle.sort(utilitiesManager.sortByRecordName)
                 // apply
                 await this.setMembers(membersBundle);

@@ -1,6 +1,6 @@
-{{!-- {{log "contents-block.hbs item" item}}
+{{log "contents-block.hbs item" item}}
 {{log "contents-block.hbs this" this}}
-{{log "contents-block.hbs data" data}} --}}
+{{log "contents-block.hbs system" system}}
 <div class="item-list">
     <div class="item-titles">
         <div class="item-header">
@@ -13,7 +13,8 @@
     </div>
     {{!-- {{#each system.itemList as |subitem index|}} --}}
     {{#each item.contains as |subitem index|}}
-        <li class="item flexrow" data-type="level" data-id="{{subitem.id}}" data-index="{{index}}">
+{{log "contents-block.hbs==============?" subitem}}    
+        <li class="item flexrow" data-type="level" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
             <div class="item-image"><img src="{{subitem.img}}" title="{{subitem.name}}" width="24" height="24" />
             </div>
             <div class="text-trunc">{{subitem.name}}</div>

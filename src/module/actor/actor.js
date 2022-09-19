@@ -208,7 +208,7 @@ export class OSRICActor extends Actor {
           slotsCount[spellType] += parseInt(slotCount);
         }
 
-        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id };
+        // memSlots[spellType][level][index] = { name: item.name, level: level, img: item.img, cast: false, id: item.id, uuid: item.uuid, };
         // populate prepSlots that don't exist so we have blanks to fill in character sheet
 
         if (slotCount < 1 || !data.spellInfo.memorization[spellType][index]) {

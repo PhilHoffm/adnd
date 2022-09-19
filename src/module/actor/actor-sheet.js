@@ -1699,6 +1699,7 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
   async handleDroppedBundle(bundle) {
+    console.log("actor-sheet.js handleDroppedBundle", { bundle })
     await this.handleCurrencyCopy(bundle.system.currency);
     let itemList = bundle.system.itemList;
     if (itemList.length) {

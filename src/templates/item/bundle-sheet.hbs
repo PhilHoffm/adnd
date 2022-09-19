@@ -38,7 +38,8 @@
                             </div>
                         </div>
                         {{#each system.itemList as |subitem index|}}
-                            <li class="item flexrow" data-type="count" data-id="{{subitem.id}}" data-index="{{index}}">
+{{log "bundle-sheet.hbs==============?" subitem}}
+                            <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
                                 <div class="short-field"><input class="bundle-subitem-count" type="number" value="{{subitem.count}}" data-dtype="Number" /></div>
                                 <div class="item-image"><img class="item-image" src="{{subitem.img}}" title="{{subitem.name}}" width="24" height="24" /></div>
                                 <h4 class="item-name text-trunc">{{subitem.name}}</h4>

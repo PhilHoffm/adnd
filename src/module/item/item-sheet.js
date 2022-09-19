@@ -121,17 +121,22 @@ export class OSRICItemSheet extends ItemSheet {
    */
   async _prepareSubItems(data) {
 
-    // console.log("item.js _prepareSubItems", { data });
+    console.log("item.js _prepareSubItems", duplicate(data));
 
     if (data.system.itemList) {
       // data.system.itemList.forEach((entry) => {
       for (const entry of data.system.itemList) {
-        // console.log("item.js _prepareSubItems===>", { entry });
+        console.log("item.js _prepareSubItems===>", { entry });
         // const item = game.items.get(entry.id);
         // const item = await utilitiesManager.getItem(entry.id);
         // console.log("item.js _prepareSubItems ", { data });
         // const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
-        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+        // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+        if (!data.item.actor && !entry.uuid) {
+          return ui.notifications.error(`${entry.name} does not have a actor and also missing a uuid.`);
+        }
+
+        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
         // console.log("item.js _prepareSubItems===> 1", { item });
         if (item) {
           if (!entry.type || entry.type !== item.type) {
@@ -145,6 +150,9 @@ export class OSRICItemSheet extends ItemSheet {
           }
           if (!entry.uuid) {
             entry.uuid = item.uuid;
+          }
+          if (!entry.id) {
+            entry.id = item.id;
           }
           if (entry.type === 'class' && !entry.level) {
             entry.level = 0;
@@ -161,7 +169,7 @@ export class OSRICItemSheet extends ItemSheet {
       }
     }
 
-    // console.log("item.js _prepareSubItems===> 2", { data });
+    console.log("item.js _prepareSubItems===> 2", { data });
 
     data.system.itemList?.sort(utilitiesManager.sortByLevel);
   }
@@ -428,7 +436,7 @@ export class OSRICItemSheet extends ItemSheet {
     if (data.type === 'Item') {
       if (!this.object.system.itemList.find(entry => { entry.id === data.id })) {
         const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
-        bundle.push({ id: data.id, sourceuuid: this.object.uuid });
+        bundle.push({ id: data.id, uuid: data.uuid, sourceuuid: this.object.uuid });
         console.log("item-sheet.js _onDrop bundle", bundle, data);
         this.object.update({ 'system.itemList': bundle });
       } else {

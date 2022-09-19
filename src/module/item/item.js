@@ -72,7 +72,8 @@ export class OSRICItem extends Item {
       for (const carried of this.system.itemList) {
         try {
           // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
-          const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
+          // const subItem = this.actor ? this.actor.items.get(carried.id) : await utilitiesManager.getItem(carried.id);
+          const subItem = this.actor ? this.actor.items.get(carried.id) : await fromUuid(carried.uuid);
           // console.log("item.js _prepareContainers", carried.id, { subItem })
           if (subItem) {
             contains.push(subItem);

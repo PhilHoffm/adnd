@@ -25,6 +25,7 @@ export class OSRICJournalSheet extends JournalSheet {
                 type: this.object.documentName,
                 pack: this.object.pack,
                 id: this.object.id,
+                uuid: this.object.uuid,
             }));
         };
         html.find('#drag-link').each((i, draglink) => {
