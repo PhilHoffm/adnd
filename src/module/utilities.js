@@ -241,21 +241,20 @@ export async function setActorHealth(targetActor, value) {
  */
 async function setHealthStatusMarkers(targetActor) {
     console.log("utilities.js setDefeatedStatus", { targetActor });
-    let myTokenId = targetActor.token?.id;
-    if (!myTokenId) myTokenId = targetActor.getActiveTokens(true)[0]?.id || undefined;
-    const thisActorsToken = myTokenId ? canvas?.tokens.get(myTokenId) : undefined;
-
-    if (thisActorsToken) {
+    // need token object, not token document
+    const token = targetActor.token.object;
+    if (token) {
+        console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
-        const alreadyDown = (thisActorsToken.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
+        const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === 'dead');
         // const defeatedIcon = OSRIC.icons.general.combat.effects.defeated;
-        const effect = thisActorsToken.actor && status ? status : CONFIG.controlIcons.defeated;
+        const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
-        if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
-            await thisActorsToken.toggleEffect(effect, { overlay: true, active: defeated });
-        }
+        // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
+        await token.toggleEffect(effect, { overlay: defeated, active: defeated });
+        // }
     }
 }
 
