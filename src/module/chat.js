@@ -53,7 +53,7 @@ export function renderChatMessages(message, html, data) {
         }
     });
 
-    console.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
+    // console.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
     // check for identified npcs and hide/show names for such
     updateForNPCIdentification(message, html);
 
@@ -289,11 +289,11 @@ function _onToggleCardDescription(event) {
   * @param {*} event 
   */
 async function chatAction(event) {
-    console.log("chat.js chatAction - START", { event }, this);
+    // console.log("chat.js chatAction - START", { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
-    console.log("chat.js chatAction", { element, dataset });
+    // console.log("chat.js chatAction", { element, dataset });
     // const acLocation = element.closest('.card-buttons').querySelector('select[name="ac-location"]')?.value;
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
@@ -304,7 +304,7 @@ async function chatAction(event) {
     const performAction = dataset.action;
     const parentDataset = element.parentNode.dataset;
 
-    console.log("chat.js chatAction", { parentDataset });
+    // console.log("chat.js chatAction", { parentDataset });
 
     // options specific to buttons
     const closest = event.currentTarget.closest(".card-buttons");

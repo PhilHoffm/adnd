@@ -567,10 +567,12 @@ export class OSRICActorSheet extends ActorSheet {
 
     // allow drag/drop of token from npc-sheet to link
     let _dragLinkHandler = event => {
+      console.log("actor-sheet.js _dragLinkHandler", { event }, this)
       event.dataTransfer.setData("text/plain", JSON.stringify({
         type: 'Actor',
         pack: this.actor.pack,
         id: this.actor.id,
+        // data: this.actor.toObject(),
         uuid: this.actor.uuid,
       }));
     };

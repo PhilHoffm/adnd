@@ -2291,5 +2291,61 @@ export class OSRICActor extends Actor {
     }
   }
 
+  /**
+   * 
+   * @param {String} statusName such as "dead" "blind" "deaf" "sleep"
+   * @returns Boolean
+   * 
+   */
+  hasStatusEffect(statusName = '') {
+    const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
+    return status;
+  }
+
+
+
+  /**
+   * 
+   * //TODO: do we want to have pre-configured mods for specific statusEffects
+   * 
+   * return statusEffectMods for this actor's modifiers 
+   * 
+   * @returns statusEffect
+   */
+  statusEffectMods() {
+
+    const statusEffect = {
+      attack: {
+        value: 0,
+        melee: 0,
+        ranged: 0,
+        thrown: 0,
+      },
+      save: {
+        all: 0
+      },
+      ac: {
+        base: undefined,
+        mod: 0,
+      }
+    };
+
+    if (this.hasStatusEffect('blind')) {
+      // TODO: check for blind fighting?
+      statusEffect.attack.value += -4;
+      statusEffect.ac.mod += 4;
+      statusEffect.save.all += -2;
+    }
+
+    //TODO cover?
+    // if (this.hasStatusEffect('cover')) {
+    // }
+    // if (this.hasStatusEffect('concealment')) {
+    // }
+
+    return statusEffect;
+  }
+
+
 } // end export
 

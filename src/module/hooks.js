@@ -128,7 +128,7 @@ export default function () {
         }
     }
     Hooks.on("updateToken", (token, hookData, options, tokenId) => {
-        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
         if (!game.user.isGM) {
             if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
                 // refresh ct for vision changes since x/y changed?
