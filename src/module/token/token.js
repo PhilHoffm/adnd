@@ -120,27 +120,21 @@ export class OSRICTokenDocument extends TokenDocument {
         // const tokenSpace = (tokenDisplacement * gridSize);
 
         const ray = new Ray({ x: sourceCenter[0], y: sourceCenter[1] }, { x: targetCenter[0], y: targetCenter[1] });
-        const ray2 = new Ray(sourceToken.position, targetToken.position);
+        // const ray = new Ray(sourceToken.position, targetToken.position);
 
-        let nx = Math.abs(Math.ceil(ray2.dx / gridSize));
-        let ny = Math.abs(Math.ceil(ray2.dy / gridSize));
+        let nx = Math.abs(Math.ceil(ray.dx / gridSize));
+        let ny = Math.abs(Math.ceil(ray.dy / gridSize));
 
         // Determine the number of straight and diagonal moves
         let nd = Math.min(nx, ny);
         let ns = Math.abs(ny - nx);
-        // const distance3 = ((nd + ns - tokenDisplacement) * gridDistance);
-        const distance3 = ((nd + ns) * gridDistance);
-        const distance4 = ((nd + ns) * gridDistance) - (tokenDisplacement * gridDistance);
+        const distance = ((nd + ns - tokenDisplacement) * gridDistance);
 
         // (ray.distance / gridSize) * gridDistance
 
-        // calculate distance between the objects minus the token size
-        const distance = ray.distance - tokenDisplacement;
-        const distance2 = ((ray2.distance / gridSize) * gridDistance);
-        // distance converted to grid units
-        const between = parseInt(Number((distance / gridSize) * gridDistance).toFixed(0));
+        const between = Math.ceil(distance);
 
-        console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`, { ray, ray2, sourceCenter, targetCenter, sourceDisplacement, targetDisplacement, tokenDisplacement, distance, distance2 }, ray.dx, ray.dy);
+        console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
 
         return ({ distance: between, units: gridUnits })
     }
