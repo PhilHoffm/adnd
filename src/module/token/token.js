@@ -101,29 +101,46 @@ export class OSRICTokenDocument extends TokenDocument {
         const targetToken = tokenDocument.object;
 
         // gridsize (5/10/etc)
-        const gridSize = canvas.scene.dimensions.distance;
+        const gridDistance = canvas.scene.grid.distance;
         // pixels per grid (50/100/200/etc)
-        const gridPixs = canvas.scene.dimensions.size;
+        const gridSize = canvas.scene.grid.size;
         // types of grid unit, (ft/mile/yard/etc)
         const gridUnits = canvas.scene.grid.units;
 
         // get the "center" of the token
-        const sourceCenter = [sourceToken.position.x + (this.width * gridPixs / 2), sourceToken.position.y + (this.height * gridPixs / 2)];
-        const targetCenter = [targetToken.position.x + (tokenDocument.width * gridPixs / 2), targetToken.position.y + (tokenDocument.height * gridPixs / 2)];
+        const sourceCenter = [sourceToken.position.x + (this.width * gridSize / 2), sourceToken.position.y + (this.height * gridSize / 2)];
+        const targetCenter = [targetToken.position.x + (tokenDocument.width * gridSize / 2), targetToken.position.y + (tokenDocument.height * gridSize / 2)];
 
         // figure out the size of the token so we can account for it's space
-        const sourceDisplacement = (gridPixs * (this.height / 2));
-        const targetDisplacement = (gridPixs * (tokenDocument.height / 2));
+        // const sourceDisplacement = (gridSize * (this.height / 2));
+        // const targetDisplacement = (gridSize * (tokenDocument.height / 2));
+        const sourceDisplacement = ((this.height / 2));
+        const targetDisplacement = ((tokenDocument.height / 2));
         const tokenDisplacement = (sourceDisplacement + targetDisplacement);
-
+        // const tokenSpace = (tokenDisplacement * gridSize);
 
         const ray = new Ray({ x: sourceCenter[0], y: sourceCenter[1] }, { x: targetCenter[0], y: targetCenter[1] });
+        const ray2 = new Ray(sourceToken.position, targetToken.position);
+
+        let nx = Math.abs(Math.ceil(ray2.dx / gridSize));
+        let ny = Math.abs(Math.ceil(ray2.dy / gridSize));
+
+        // Determine the number of straight and diagonal moves
+        let nd = Math.min(nx, ny);
+        let ns = Math.abs(ny - nx);
+        // const distance3 = ((nd + ns - tokenDisplacement) * gridDistance);
+        const distance3 = ((nd + ns) * gridDistance);
+        const distance4 = ((nd + ns) * gridDistance) - (tokenDisplacement * gridDistance);
+
+        // (ray.distance / gridSize) * gridDistance
+
         // calculate distance between the objects minus the token size
         const distance = ray.distance - tokenDisplacement;
+        const distance2 = ((ray2.distance / gridSize) * gridDistance);
         // distance converted to grid units
-        const between = parseInt(Number((distance / gridPixs) * gridSize).toFixed(0));
+        const between = parseInt(Number((distance / gridSize) * gridDistance).toFixed(0));
 
-        console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`, { sourceDisplacement, targetDisplacement, tokenDisplacement }, ray.dx, ray.dy);
+        console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`, { ray, ray2, sourceCenter, targetCenter, sourceDisplacement, targetDisplacement, tokenDisplacement, distance, distance2 }, ray.dx, ray.dy);
 
         return ({ distance: between, units: gridUnits })
     }
