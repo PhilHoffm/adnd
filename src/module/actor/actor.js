@@ -1940,11 +1940,12 @@ export class OSRICActor extends Actor {
   * 
   * 
   * 
-  * @param {*} actor 
+  * @param {*} actor (target)
+  * @param {*} thisActor (this)
   * @param {*} sourceItem 
   * @returns 
   */
-  getModifiers(actor, processDirection = undefined, sourceItem = undefined) {
+  getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
 
     const modifiers = {
       attacker: {
@@ -2063,7 +2064,14 @@ export class OSRICActor extends Actor {
           break;
 
         case 'distance':
-          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          // console.log("actor.js getModifiers TODO", { triggerType, resultAction, triggerValue })
+          const minValue = parseInt(triggerValue.split(',')[0] || 0);
+          const maxValue = parseInt(triggerValue.split(',')[1] || 1);
+          const distance = thisActor.getToken().getDistance(actor.token).distance;
+          // console.log("actor.js getModifiers TODO", { minValue, maxValue, distance })
+          if (distance <= maxValue && distance >= minValue) {
+            _applyModifierFormula(direction, resultAction, change)
+          }
           break;
 
         case 'hitdice':
@@ -2131,7 +2139,7 @@ export class OSRICActor extends Actor {
 
     if (!actor) return atkMods;
 
-    const EffectMods = this.getModifiers(actor, direction, itemSource);
+    const EffectMods = this.getModifiers(actor, this, direction, itemSource);
     // console.log("actor.js getAttackMods", { EffectMods })
 
     async function _updateEffModsHelper(thisActor, modsArray, iType) {
