@@ -114,10 +114,10 @@ export class OSRICTokenDocument extends TokenDocument {
         // figure out the size of the token so we can account for it's space
         // const sourceDisplacement = (gridSize * (this.height / 2));
         // const targetDisplacement = (gridSize * (tokenDocument.height / 2));
-        const sourceDisplacement = ((this.height / 2));
-        const targetDisplacement = ((tokenDocument.height / 2));
+        const sourceDisplacement = (this.height * gridSize) / 2;
+        const targetDisplacement = (tokenDocument.height * gridSize) / 2;
         const tokenDisplacement = (sourceDisplacement + targetDisplacement);
-        // const tokenSpace = (tokenDisplacement * gridSize);
+        const tokenSpace = (tokenDisplacement / gridDistance);
 
         const ray = new Ray({ x: sourceCenter[0], y: sourceCenter[1] }, { x: targetCenter[0], y: targetCenter[1] });
         // const ray = new Ray(sourceToken.position, targetToken.position);
@@ -128,7 +128,7 @@ export class OSRICTokenDocument extends TokenDocument {
         // Determine the number of straight and diagonal moves
         let nd = Math.min(nx, ny);
         let ns = Math.abs(ny - nx);
-        const distance = ((nd + ns - tokenDisplacement) * gridDistance);
+        const distance = ((nd + ns) * gridDistance) - tokenSpace;
 
         // (ray.distance / gridSize) * gridDistance
 
