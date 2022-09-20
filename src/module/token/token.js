@@ -78,6 +78,30 @@ export class OSRICTokenDocument extends TokenDocument {
         return super.getTrackedAttributes(reducedData, _path);
     }
 
+    /**
+     * //TODO distance between tokens
+     * 
+     * Get the distance to a token
+     * 
+     * @param {TokenDocument} tokenDocument 
+     * @returns { distance: between, units: gridUnits }
+     * 
+     */
+    distanceToTarget(tokenDocument = undefined) {
+        const sourceToken = this.object;
+        const targetToken = tokenDocument.object;
+
+        const gridSize = canvas.scene.dimensions.distance;
+        const gridPixs = canvas.scene.dimensions.size;
+        const gridUnits = canvas.scene.grid.units;
+
+        const ray = new Ray(targetToken.position, sourceToken.position);
+
+        const between = Number((ray.distance / gridPixs) * gridSize).toFixed(2);
+
+        console.log(`Distance between ${sourceToken.name} and ${token.name} is ${between} ${gridUnits}`, { between }, ray.dx, ray.dy);
+        return ({ distance: between, units: gridUnits })
+    }
 
 }// end TokenDocument
 
