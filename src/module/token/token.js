@@ -83,12 +83,14 @@ export class OSRICTokenDocument extends TokenDocument {
     }
 
     /**
-     * //TODO distance between tokens
+     * //BUG:
+     * This doesn't work perfectly with tokens that are not scale/size 1:1. Anything above/below and it skews
+     * some distances but I'm not sure why.
      * 
      * Get the distance to a token
      * 
      * @param {TokenDocument} tokenDocument 
-     * @returns { distance: between, units: gridUnits }
+     * @returns {Number} The distance between the tokens
      * 
      */
     getDistance(tokenDocument = undefined) {
@@ -130,13 +132,9 @@ export class OSRICTokenDocument extends TokenDocument {
         let ns = Math.abs(ny - nx);
         const distance = ((nd + ns) * gridDistance) - tokenSpace;
 
-        // (ray.distance / gridSize) * gridDistance
-
         const between = Math.ceil(distance);
-
         console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
-
-        return ({ distance: between, units: gridUnits })
+        return between;
     }
 
 }// end TokenDocument

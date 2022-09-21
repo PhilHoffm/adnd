@@ -427,30 +427,38 @@ export async function rollAttack(dd) {
 async function osricAttackRoll(dd, targetToken) {
     const nTHACO = dd.source.system.attributes.thaco.value;
     // console.log("dice.js osricAttackRoll", { dd, targetToken })
-    // let bHasTarget = false;
-    let targetActor;
-    let nTargetAC = 10;
-    let sNameTarget = "Unknown";
-    if (targetToken) {
-        nTargetAC = targetToken.actor.system.armorClass[dd.ac];
-        sNameTarget = targetToken.name || targetToken.actor.name;
-    }
     let bonusFormula = [];
     let profHit = 0;
 
-    // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined;
-    // console.log("dice.js osricAttackRoll effMods", { effSourceMods })
-    // console.log("dice.js osricAttackRoll effMods", { effTargetMods })
-    let selfEffects = 0;
-    let targetEffects = 0;
+    const statusEffects = {
+        self: dd.source.statusEffectMods(),
+        target: targetToken?.actor.statusEffectMods()
+    };
+    const attackMods = {
+        effects: {
+            self: await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
+            target: await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item),
+        },
+        status: {
+            self: statusEffects.self.attack,
+            target: statusEffects.target.attacked
+        }
+    }
+    let nTargetAC = 10;
+    let sNameTarget = "Unknown";
+    if (targetToken) {
+        nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+        sNameTarget = targetToken.name || targetToken.actor.name;
+    }
+
     //TODO: add statusEffects for things like blind for source and target
     let weaponFormulas = [];
 
     if (dd.item) {
-        selfEffects = effSourceMods?.value ?? 0;
-        targetEffects = effTargetMods?.value ?? 0;
+        // selfEffects = effSourceMods?.value ?? 0;
+        // targetEffects = effTargetMods?.value ?? 0;
+        // selfStatus = statusEffects.self.attack.value ?? 0
+        // targetStatus = statusEffects.target.attack.value ?? 0
 
         // add in modifier to hit from identified magic items
         const ammo = await dd.item.getAmmo(true);
@@ -491,40 +499,16 @@ async function osricAttackRoll(dd, targetToken) {
             case "melee":
                 if (dd.source.system.abilities.str.hit)
                     bonusFormula.push("@abilities.str.hit");
-                if (dd.source.systemods?.attack?.melee)
-                    bonusFormula.push("@mods.attack.melee");
-                if (dd.source.system?.mods?.attack?.value)
-                    bonusFormula.push("@mods.attack.value");
-                if (effSourceMods?.melee)
-                    selfEffects += effSourceMods.melee;
-                if (effTargetMods?.melee)
-                    targetEffects += effTargetMods.melee;
                 break
             case "thrown":
                 if (dd.source.system.abilities.str.hit)
                     bonusFormula.push("@abilities.str.hit");
                 if (dd.source.system.abilities.dex.missile)
                     bonusFormula.push("@abilities.dex.missile");
-                if (dd.source.system?.mods?.attack?.thrown)
-                    bonusFormula.push("@mods.attack.thrown");
-                if (dd.source.system?.mods?.attack?.value)
-                    bonusFormula.push("@mods.attack.value");
-                if (effSourceMods?.thrown)
-                    selfEffects += effSourceMods.thrown;
-                if (effTargetMods?.thrown)
-                    targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
                 if (dd.source.system.abilities.dex.missile)
                     bonusFormula.push("@abilities.dex.missile");
-                if (dd.source.system?.mods?.attack?.ranged)
-                    bonusFormula.push("@mods.attack.ranged");
-                if (dd.source.system?.mods?.attack?.value)
-                    bonusFormula.push("@mods.attack.value");
-                if (effSourceMods?.ranged)
-                    selfEffects += effSourceMods.ranged;
-                if (effTargetMods?.ranged)
-                    targetEffects += effTargetMods.ranged;
                 break
             default:
                 break
@@ -536,8 +520,6 @@ async function osricAttackRoll(dd, targetToken) {
                 if (dd.action.ability === 'str') {
                     bonusFormula.push("@abilities.str.hit");
                 }
-                bonusFormula.push("@mods.attack.melee");
-                bonusFormula.push("@mods.attack.value");
                 break;
             case "thrown":
                 if (dd.action.ability === 'str') {
@@ -546,15 +528,11 @@ async function osricAttackRoll(dd, targetToken) {
                 if (dd.action.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
-                bonusFormula.push("@mods.attack.thrown");
-                bonusFormula.push("@mods.attack.value");
                 break;
             case "ranged":
                 if (dd.action.ability === 'dex') {
                     bonusFormula.push("@abilities.dex.missile");
                 }
-                bonusFormula.push("@mods.attack.ranged");
-                bonusFormula.push("@mods.attack.value");
                 break;
 
             default:
@@ -562,11 +540,6 @@ async function osricAttackRoll(dd, targetToken) {
         }
 
     }
-
-    // get targeted modifiers if exist
-    // let targetedFormulas = [];
-    // if (targetToken) targetedFormulas = await combatManager.getTargedEffectModifiers(dd.source, targetToken.actor, dd.item);
-    // const targeted = targetedFormulas.filter(c => c.applyToField === 'attack').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
 
     let formula = 'd20';
     // console.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
@@ -588,12 +561,34 @@ async function osricAttackRoll(dd, targetToken) {
             // that this method doesn't show the rolls for these
             weaponMod = await utilitiesManager.evaluateFormulaValue(weaponFormulas.join("+"), dd.source.getRollData());
         }
+
         if (dd.situational.mod != 0) bonusFormula.push("@situational");
+
+        // melee/thrown/ranged
+        const attackType = (dd.item ? dd.item.system.attack.type : dd.action.type);
+
+        // insert @mods
+        if (dd.source.system?.mods?.attack?.value)
+            bonusFormula.push("@mods.attack.value");
+        if (dd.source.system?.mods?.attack?.[attackType])
+            bonusFormula.push(`@mods.attack.${attackType}`);
+
+        // insert attack mods for effects
+        const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
+        const targetEffects = attackMods.effects.target.value + attackMods.effects.target[attackType];
         if (selfEffects) bonusFormula.push("@selfEffects");
         if (targetEffects) bonusFormula.push("@targetEffects");
-        // if (targeted) bonusFormula.push("@targeted");
+
+        // insert attack mods for status effects
+        const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
+        const targetStatus = attackMods.status.target.value + attackMods.status.target[attackType];
+        if (selfStatus) bonusFormula.push("@selfStatus");
+        if (targetStatus) bonusFormula.push("@targetStatus");
+
         const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
         let roll;
+
+        // console.log("dice.js osricAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
 
         // build rollData for @formulas with temp data we need to reference
         const rollData = mergeObject(dd.source.getRollData(), {
@@ -603,6 +598,8 @@ async function osricAttackRoll(dd, targetToken) {
             // targeted: targeted,
             selfEffects: selfEffects,
             targetEffects: targetEffects,
+            selfStatus: selfStatus,
+            targetStatus: targetStatus,
         });
 
         // console.log("dice.js osricAttackRoll rollData", { rollData })

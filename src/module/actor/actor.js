@@ -2064,11 +2064,10 @@ export class OSRICActor extends Actor {
           break;
 
         case 'distance':
-          // console.log("actor.js getModifiers TODO", { triggerType, resultAction, triggerValue })
+          console.log("actor.js getModifiers TODO", { thisActor, actor, triggerType, resultAction, triggerValue })
           const minValue = parseInt(triggerValue.split(',')[0] || 0);
           const maxValue = parseInt(triggerValue.split(',')[1] || 1);
-          const distance = thisActor.getToken().getDistance(actor.token).distance;
-          // console.log("actor.js getModifiers TODO", { minValue, maxValue, distance })
+          const distance = thisActor.getToken().getDistance(actor.getToken());
           if (distance <= maxValue && distance >= minValue) {
             _applyModifierFormula(direction, resultAction, change)
           }
@@ -2329,20 +2328,30 @@ export class OSRICActor extends Actor {
         ranged: 0,
         thrown: 0,
       },
+      attacked: {
+        value: 0,
+        melee: 0,
+        ranged: 0,
+        thrown: 0,
+      },
       save: {
         all: 0
       },
       ac: {
         base: undefined,
         mod: 0,
-      }
+      },
+      statusList: [],
     };
 
     if (this.hasStatusEffect('blind')) {
       // TODO: check for blind fighting?
       statusEffect.attack.value += -4;
+      statusEffect.attacked.value += 0;
       statusEffect.ac.mod += 4;
       statusEffect.save.all += -2;
+      if (!statusEffect.statusList.includes('blind'))
+        statusEffect.statusList.push('blind');
     }
 
     //TODO cover?
