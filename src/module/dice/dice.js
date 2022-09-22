@@ -275,6 +275,8 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     //const aTargets =canvas.tokens.controlled; // these are "selected"
 
     async function _processRollDamage(target) {
+        console.log("dice.js rollDamage _processRollDamage", { target });
+
         const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
 
         console.log("dice.js rollDamage", { bLargeDMG });
@@ -310,6 +312,8 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
     if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
         dd.targets.forEach(target => _processRollDamage(target));
     } else {
+        console.log("dice.js rollDamage NO TARGET", dd.targets);
+
         // Cast spell or no targets.
         const meleeDmg = await combatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;

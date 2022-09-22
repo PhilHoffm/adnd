@@ -242,7 +242,7 @@ export async function setActorHealth(targetActor, value) {
 async function setHealthStatusMarkers(targetActor) {
     console.log("utilities.js setDefeatedStatus", { targetActor });
     // need token object, not token document
-    const token = targetActor.token.object;
+    const token = targetActor.getToken().object;
     if (token) {
         console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;

@@ -572,29 +572,71 @@ export async function getRolledDamage(dd) {
  * @returns 
  */
 export async function getDamageFormulas(targetToken, dd) {
-
     const sourceActor = dd.source;
     const sourceItem = dd.item;
     const sourceAction = dd.action;
     const damageStyle = dd.dmgAdj;
+    let bonusFormula = [];
+
+    //TODO: effects/status dont work on actions for damage, because they do aoe/etc we dont have a target, revisit this someday
+    function _bonusFormulaHelper(profDamage = 0) {
+        // melee/thrown/ranged
+        const attackType = (dd.item ? dd.item.system.attack.type : dd.action.type);
+
+        // insert @mods
+        if (dd.source.system?.mods?.damage?.value)
+            bonusFormula.push("@mods.damage.value");
+        // actions dont have a type of damage, just "damage"
+        if (dd.item && dd.source.system?.mods?.damage?.[attackType])
+            bonusFormula.push(`@mods.damage.${attackType}`);
+
+        // insert attack mods for effects
+        const selfEffects = attackMods.effects.self.value + (dd.item ? attackMods.effects.self?.[attackType] : 0);
+        // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
+        const targetEffects = dd.item ? (attackMods.effects.target.value + attackMods.effects.target?.[attackType]) : 0;
+
+        if (selfEffects) bonusFormula.push("@selfEffects");
+        if (targetEffects) bonusFormula.push("@targetEffects");
+
+        // insert attack mods for status effects
+        const selfStatus = attackMods.status.self.value + (dd.item ? attackMods.status.self?.[attackType] : 0);
+        // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
+        const targetStatus = dd.item ? (attackMods.status.target.value + attackMods.status.target?.[attackType]) : 0;
+        if (selfStatus) bonusFormula.push("@selfStatus");
+        if (targetStatus) bonusFormula.push("@targetStatus");
+
+        const rollData = {
+            profs: profDamage,
+            situational: dd?.situational?.mod,
+            selfEffects: selfEffects,
+            targetEffects: targetEffects,
+            selfStatus: selfStatus,
+            targetStatus: targetStatus,
+        }
+
+        return rollData;
+    }
 
     let damageFormulas, largeDamageFormulas;
-
     let damageFlavor = "";
     if (damageStyle !== 'normal') {
         damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
     }
 
-    // console.log("dice.js getDamageFormulas", { targetToken, dd })
-    // this is to track various effect mods for final formula rolls
-    const effSourceMods = dd.item ? await dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item) : undefined;
-    const effTargetMods = dd.item ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item) : undefined;
-    // console.log("dice.js getDamageFormulas", { effSourceMods, effTargetMods })
-    let selfEffects = effSourceMods?.value ?? 0;
-    let targetEffects = effTargetMods?.value ?? 0;
-    //TODO: add statusEffects for things like blind for source and target
-    let weaponFormulas = [];
-    let ammoFormulas = [];
+    const statusEffects = {
+        self: dd.source.statusEffectMods(),
+        target: targetToken?.actor.statusEffectMods()
+    };
+    const attackMods = {
+        effects: {
+            self: await dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item),
+            target: await targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item),
+        },
+        status: {
+            self: statusEffects.self.damage,
+            target: statusEffects.target?.damage,
+        }
+    }
 
     if (sourceItem && sourceItem.type === 'weapon') {
         // add in magic bonus damage
@@ -624,7 +666,6 @@ export async function getDamageFormulas(targetToken, dd) {
 
         // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
-        let bonusFormula = [];
         let profDamage = 0;
         // get the modifiers for hit from proficiencies
         for (const profItem of sourceActor.system.proficiencies) {
@@ -643,75 +684,27 @@ export async function getDamageFormulas(targetToken, dd) {
             case "melee":
                 if (dd.source.system.abilities.str.dmg)
                     bonusFormula.push("@abilities.str.dmg");
-                if (dd.source.system?.mods?.damage?.melee)
-                    bonusFormula.push("@mods.damage.melee");
-                if (dd.source.system?.mods?.damage?.value)
-                    bonusFormula.push("@mods.damage.value");
-                if (effSourceMods?.melee)
-                    selfEffects += effSourceMods.melee;
-                if (effTargetMods?.melee)
-                    targetEffects += effTargetMods.melee;
-
                 break
             case "thrown":
                 if (dd.source.system.abilities.str.dmg)
                     bonusFormula.push("@abilities.str.dmg");
-                if (dd.source.system?.mods?.damage?.thrown)
-                    bonusFormula.push("@mods.damage.thrown");
-                if (dd.source.system?.mods?.damage?.value)
-                    bonusFormula.push("@mods.damage.value");
-                if (effSourceMods?.thrown)
-                    selfEffects += effSourceMods.thrown;
-                if (effTargetMods?.thrown)
-                    targetEffects += effTargetMods.thrown;
                 break
             case "ranged":
-                if (dd.source.system?.mods?.damage?.ranged)
-                    bonusFormula.push("@mods.damage.ranged");
-                if (dd.source.system?.mods?.damage?.value)
-                    bonusFormula.push("@mods.damage.value");
-                if (effSourceMods?.ranged)
-                    selfEffects += effSourceMods.ranged;
-                if (effTargetMods?.ranged)
-                    targetEffects += effTargetMods.ranged;
                 break
             default:
                 break
         }
 
-        // let targeted;
-        // if (targetToken) {
-        //     const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetToken.actor, sourceItem);
-        //     targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
-        //     // console.log("dice.js getDamageFormulas===========>", { targetedFormulas })
-        // }
+        const rollData = _bonusFormulaHelper(profDamage);
+        console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
-        // const formulaTail =
-        //     (profDamage ? `+${profDamage}` : '') +
-        //     (dd.situational.mod != 0 ? `+ ${dd.situational.mod}` : '') +
-        //     (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
-        //     (targeted ? `+${targeted}` : '');
-        if (selfEffects) bonusFormula.push("@selfEffects");
-        if (targetEffects) bonusFormula.push("@targetEffects");
         const formulaTail = (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
-
-        // const rawFormulaTail =
-        //     (profDamage ? `+@proficiency` : '') +
-        //     (dd.situational.mod != 0 ? `+ @situational` : '') +
-        //     (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '') +
-        //     (targeted ? `+@targeted` : '');
 
         let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + formulaTail;
         let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + formulaTail;
 
         // console.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
-        const rollData = {
-            profs: profDamage,
-            situational: dd?.situational?.mod,
-            selfEffects: selfEffects,
-            targetEffects: targetEffects,
-        }
         damageFormulas = [{
             formula: formulaCalcs,
             // rawformula: `${formulaDamage}${rawFormulaTail}`,
@@ -747,19 +740,17 @@ export async function getDamageFormulas(targetToken, dd) {
     else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
         // console.log("getDamageFormulas", { sourceAction })
         let formulaDamage = sourceAction.formula;
-        let bonusFormula = [];
+        // let bonusFormula = [];
+        if (dd.situational.mod) bonusFormula.push("@situational");
         if (sourceAction.type !== 'damage') {
-            bonusFormula.push("@mods.heal.value");
+            if (dd.source.system?.mods?.heal?.value)
+                bonusFormula.push("@mods.heal.value");
         } else {
             switch (sourceAction.ability) {
                 case "str":
                     bonusFormula.push("@abilities.str.dmg");
-                    bonusFormula.push("@mods.damage.melee");
-                    bonusFormula.push("@mods.damage.value");
                     break;
                 case "dex":
-                    bonusFormula.push("@mods.damage.ranged");
-                    bonusFormula.push("@mods.damage.value");
                     break;
 
                 case "none":
@@ -771,6 +762,10 @@ export async function getDamageFormulas(targetToken, dd) {
         }
         const otherdmg = Object.values(sourceAction.otherdmg);
         // Need to see if the bonusFormula exists and append if so
+
+        const rollData = _bonusFormulaHelper(0);
+        console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
+
         let formulaCalcs;
         if (bonusFormula.length) {
             formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
@@ -778,14 +773,14 @@ export async function getDamageFormulas(targetToken, dd) {
             formulaCalcs = formulaDamage;
         }
 
-        const rawformula = `${formulaCalcs}` +
-            (dd.situational.mod != 0 ? ` + @situational` : '');
-        formulaCalcs = `${formulaCalcs}` +
-            (dd.situational.mod != 0 ? ` + ${dd.situational.mod}` : '');
+        const rawformula = `${formulaCalcs}`;
+        // const rawformula = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + @situational` : '');
+        // formulaCalcs = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + ${dd.situational.mod}` : '');
         damageFormulas = [{
             formula: formulaCalcs,
             rawformula: rawformula,
-            type: sourceAction.damagetype
+            type: sourceAction.damagetype,
+            rollData: rollData,
         }];
 
         if (otherdmg.length) {
@@ -798,6 +793,7 @@ export async function getDamageFormulas(targetToken, dd) {
             });
         }
     }
+
 
     const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
     // console.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })

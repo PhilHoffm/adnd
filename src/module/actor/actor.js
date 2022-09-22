@@ -2334,6 +2334,12 @@ export class OSRICActor extends Actor {
         ranged: 0,
         thrown: 0,
       },
+      damage: {
+        value: 0,
+        melee: 0,
+        ranged: 0,
+        thrown: 0,
+      },
       save: {
         all: 0
       },
@@ -2347,7 +2353,6 @@ export class OSRICActor extends Actor {
     if (this.hasStatusEffect('blind')) {
       // TODO: check for blind fighting?
       statusEffect.attack.value += -4;
-      statusEffect.attacked.value += 0;
       statusEffect.ac.mod += 4;
       statusEffect.save.all += -2;
       if (!statusEffect.statusList.includes('blind'))

@@ -126,12 +126,6 @@ export class OSRICItemSheet extends ItemSheet {
     if (data.system.itemList) {
       // data.system.itemList.forEach((entry) => {
       for (const entry of data.system.itemList) {
-        // console.log("item.js _prepareSubItems===>", { entry });
-        // const item = game.items.get(entry.id);
-        // const item = await utilitiesManager.getItem(entry.id);
-        // console.log("item.js _prepareSubItems ", { data });
-        // const item = data.item.actor ? data.item.actor.items.get(entry.id) : game.items.get(entry.id);
-        // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
         if (!data.item.actor && !entry.uuid) {
           console.log("item-sheet.js _prepareSubItems", `Item ${data.item.name} contains ${entry.name} and it does not have actor/owner and is missing uuid.`, { data, entry });
           continue;
