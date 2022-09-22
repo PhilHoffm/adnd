@@ -1,3 +1,4 @@
+{{log "party-tracker.hbs" this}}
 <section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
     {{!-- <header id="party-sheet">Party Tracker</header> --}}
     <div class="party-tracker directory-list">
@@ -16,7 +17,9 @@
                 <h2>{{localize "OSRIC.party.members"}} <a class="member-add" title="Add member to party"><i class="fas fa-plus"></i></a></h2>
             </nav>
             <nav class="list flexcol">
-                {{#each members as |member index|}}
+                {{!-- {{#each members as |member index|}} --}}
+                {{#each members as |member| }}
+{{log "party-tracker.hbs member" member}}                
                     <li class="entry actor flexrow" data-index="{{index}}" data-id="{{member.id}}">
                         <img class="token-image" src="{{member.img}}" title="{{member.name}}" />
                         <span class="member">{{member.name}}</span>

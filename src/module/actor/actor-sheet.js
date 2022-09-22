@@ -804,9 +804,11 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _applyExperience(event) {
+    console.log("actor-sheet.js _applyExperience", { event })
     const xpToApply = this.actor.system.applyxp;
     const xp = this.actor.system.xp;
     const classCount = this.actor.getActiveClassCount();
+    if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
     if (xpToApply > 0 && classCount > 0) {
       const xpPerClass = Math.round(xpToApply / classCount);
       this.actor.system.classes.forEach((classEntry) => {
