@@ -205,21 +205,18 @@ export class PartySidebar extends SidebarTab {
      * @returns 
      */
     async _onDrop(event) {
-        // console.log("party.js _onDrop", [event]);
+        // console.log("party.js _onDrop", {event});
         event.preventDefault();
         const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
-        // console.log("party.js _onDrop", [data], data.type, data.id);
+        // console.log("party.js _onDrop", { data }, data.type, data.id);
         if (!data.type) return;
         switch (data.type) {
             case 'Actor':
-                // let dupe = (this.getMembers().filter((mem) => { return mem.id === data.id }).length > 0);
-                // if (!dupe && data.id !== this.sourcePartyID) {
-                let dupe = (game.party.members.get(data.id));
-                if (!dupe) {
-                    const actor = game.actors.get(data.id);
+                const actor = await fromUuid(data.uuid);
+                if (!game.party.members.has(actor.id)) {
                     await this._addMember(actor);
                 } else {
-                    console.log("party.js _onDrop duplicate", data.id);
+                    console.log("party.js _onDrop duplicate", { actor });
                 }
                 break;
             default:
