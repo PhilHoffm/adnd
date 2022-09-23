@@ -109,18 +109,13 @@ export class OSRICTokenDocument extends TokenDocument {
         // types of grid unit, (ft/mile/yard/etc)
         const gridUnits = canvas.scene.grid.units;
 
-        // get the "center" of the token
-        const sourceCenter = [sourceToken.position.x + (this.width * gridSize / 2), sourceToken.position.y + (this.height * gridSize / 2)];
-        const targetCenter = [targetToken.position.x + (tokenDocument.width * gridSize / 2), targetToken.position.y + (tokenDocument.height * gridSize / 2)];
-
-        // figure out the size of the tokens so we can account for it's space
+        // // figure out the size of the tokens so we can account for it's space
         const sourceDisplacement = this.height / 2;
         const targetDisplacement = tokenDocument.height / 2;
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
         const tokenSpace = tokenDisplacement * gridDistance;
 
-        const ray = new Ray({ x: sourceCenter[0], y: sourceCenter[1] }, { x: targetCenter[0], y: targetCenter[1] });
-        // const ray = new Ray(sourceToken.position, targetToken.position);
+        const ray = new Ray(sourceToken.center, targetToken.center);
 
         let nx = Math.abs(Math.ceil(ray.dx / gridSize));
         let ny = Math.abs(Math.ceil(ray.dy / gridSize));
