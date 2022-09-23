@@ -2,7 +2,8 @@
 
 .journal-sheet {
 }
-.editor {
+
+article.journal-entry-page, .editor {
     background: white;
 
     box-sizing: content-box;
@@ -10,10 +11,14 @@
     border-style: inset;
     border-image: linear-gradient(to right, #ad9a64d0, #f3c64b52);
     border-image-slice: 1;
-    padding: 15px;
+    // padding: 15px;
+    // margin-left: 115px;
+    // margin-right: 15px;
+    // margin: 20px;
 
-    .editor-content {
+    section.journal-page-content, .editor-content {
     // 	background: url(ui/textured_paper.png) repeat;
+    margin: 20px;
 
     
         img {
