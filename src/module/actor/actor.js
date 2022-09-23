@@ -376,8 +376,8 @@ export class OSRICActor extends Actor {
 
     for (const item of data.armors) {
 
-      //if using armor damage and the protection points are 0, dont coint it.
-      if (useAD && parseInt(item.system.protection.points.value) < 1)
+      //if using armor damage and the protection points are 0 and max protection points > 0 dont coint it.
+      if (useAD && parseInt(item.system.protection.points.value) < 1 && parseInt(item.system.protection.points.max) > 0)
         continue;
 
       // console.log("actor.js _prepareArmorClass", item)
