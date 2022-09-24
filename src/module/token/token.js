@@ -124,23 +124,17 @@ export class OSRICTokenDocument extends TokenDocument {
         const ray = new Ray(sourceToken.center, targetToken.center);
         // const ray = new Ray(sourceCenter, targetCenter);
 
-        let nx = Math.abs(Math.ceil(ray.dx / gridSize));
-        let ny = Math.abs(Math.ceil(ray.dy / gridSize));
+        // let nx = Math.abs(Math.ceil(ray.dx / gridSize));
+        // let ny = Math.abs(Math.ceil(ray.dy / gridSize));
 
-        // Determine the number of straight and diagonal moves
-        let nd = Math.min(nx, ny);
-        let ns = Math.abs(ny - nx);
-        const lineDistance = (nd + ns);
-        // // const rayDistance = ray.distance / gridSize;
+        // // Determine the number of straight and diagonal moves
+        // let nd = Math.min(nx, ny);
+        // let ns = Math.abs(ny - nx);
+        // const lineDistance = (nd + ns);
 
-        // const rayDistance = ray.distance;
-        // const distance = (rayDistance - tokenSpace)
-        // const space = (distance / gridSize)
-        // const between = space >= 1 ? Math.floor(space * gridDistance) : 0;
-
-        const range = ((lineDistance - tokenDisplacement))
-        // const space = (range * gridSize) / gridDistance
-        const between = range * gridDistance;
+        const rayDistance = Math.abs(ray.dx);
+        const range = rayDistance - tokenSpace;
+        const between = Math.floor((range / gridSize) * gridDistance);
         console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }
