@@ -111,9 +111,6 @@ export class OSRICTokenDocument extends TokenDocument {
         // types of grid unit, (ft/mile/yard/etc)
         const gridUnits = canvas.scene.grid.units;
 
-        const sourceCenter = { x: sourceToken.x + (sourceToken.h / 2), y: sourceToken.y + (sourceToken.w / 2) };
-        const targetCenter = { x: targetToken.x + (targetToken.h / 2), y: targetToken.y + (targetToken.w / 2) };
-
         // // figure out the size of the tokens so we can account for it's space
         const sourceDisplacement = (this.height / 2);
         const targetDisplacement = (tokenDocument.height / 2);
