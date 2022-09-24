@@ -101,7 +101,7 @@ export class OSRICTokenDocument extends TokenDocument {
             return {}
         }
 
-        const sourceToken = this.object;
+        const sourceToken = sourceDocument.object;
         const targetToken = tokenDocument.object;
 
         // gridsize (5/10/etc)
@@ -112,8 +112,8 @@ export class OSRICTokenDocument extends TokenDocument {
         const gridUnits = canvas.scene.grid.units;
 
         // // figure out the size of the tokens so we can account for it's space
-        const sourceDisplacement = (this.height / 2);
-        const targetDisplacement = (tokenDocument.height / 2);
+        const sourceDisplacement = (Math.max(sourceDocument.height, sourceDocument.width) / 2);
+        const targetDisplacement = (Math.max(tokenDocument.height, tokenDocument.width) / 2);
 
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
         const tokenSpace = tokenDisplacement * gridSize;
