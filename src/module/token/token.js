@@ -94,6 +94,8 @@ export class OSRICTokenDocument extends TokenDocument {
      * 
      */
     getDistance(tokenDocument = undefined) {
+        const sourceDocument = this;
+        console.log("token.js getDistance", { sourceDocument, tokenDocument })
         if (!tokenDocument) {
             ui.notifications.error(`token.js getDistance() requires tokenDocument target [${tokenDocument}]`)
             return {}
@@ -109,13 +111,18 @@ export class OSRICTokenDocument extends TokenDocument {
         // types of grid unit, (ft/mile/yard/etc)
         const gridUnits = canvas.scene.grid.units;
 
+        const sourceCenter = { x: sourceToken.x + (sourceToken.h / 2), y: sourceToken.y + (sourceToken.w / 2) };
+        const targetCenter = { x: targetToken.x + (targetToken.h / 2), y: targetToken.y + (targetToken.w / 2) };
+
         // // figure out the size of the tokens so we can account for it's space
-        const sourceDisplacement = this.height / 2;
-        const targetDisplacement = tokenDocument.height / 2;
+        const sourceDisplacement = (this.height / 2);
+        const targetDisplacement = (tokenDocument.height / 2);
+
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
-        const tokenSpace = tokenDisplacement * gridDistance;
+        const tokenSpace = tokenDisplacement * gridSize;
 
         const ray = new Ray(sourceToken.center, targetToken.center);
+        // const ray = new Ray(sourceCenter, targetCenter);
 
         let nx = Math.abs(Math.ceil(ray.dx / gridSize));
         let ny = Math.abs(Math.ceil(ray.dy / gridSize));
@@ -123,12 +130,17 @@ export class OSRICTokenDocument extends TokenDocument {
         // Determine the number of straight and diagonal moves
         let nd = Math.min(nx, ny);
         let ns = Math.abs(ny - nx);
-        const lineDistance = (nd + ns) * gridDistance
-        const rayDistance = Math.floor(ray.distance / gridSize);
-        // const distance = lineDistance > gridDistance ? (lineDistance - tokenSpace) : 0;
-        const distance = (lineDistance - tokenSpace)
+        const lineDistance = (nd + ns);
+        // // const rayDistance = ray.distance / gridSize;
 
-        const between = Math.ceil(distance);
+        // const rayDistance = ray.distance;
+        // const distance = (rayDistance - tokenSpace)
+        // const space = (distance / gridSize)
+        // const between = space >= 1 ? Math.floor(space * gridDistance) : 0;
+
+        const range = ((lineDistance - tokenDisplacement))
+        // const space = (range * gridSize) / gridDistance
+        const between = range * gridDistance;
         console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }
