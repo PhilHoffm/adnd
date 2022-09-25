@@ -233,9 +233,9 @@ export class OSRICActor extends Actor {
 
       if (bTypeHasSlots) {
         data.memorizations[spellType] = {
-          'memslots': data.spellInfo.memorization[spellType],
+          'memslots': foundry.utils.deepClone(data.spellInfo.memorization[spellType]),
           'totalSlots': slotsCount[spellType],
-          'spellslots': data.spellInfo.slots[spellType],
+          'spellslots': foundry.utils.deepClone(data.spellInfo.slots[spellType]),
           // 'spellsByLevel': data.spellsByLevel[spellType],
         }
       }

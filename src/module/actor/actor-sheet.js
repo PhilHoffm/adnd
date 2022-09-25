@@ -55,7 +55,6 @@ export class OSRICActorSheet extends ActorSheet {
       token: this.token,
       effects: this.actor.effects,
       items: this.actor.items,
-      // data: this.actor.system,
       system: this.actor.system,
     };
 
@@ -502,6 +501,7 @@ export class OSRICActorSheet extends ActorSheet {
               let spellItem = this.actor.getEmbeddedDocument("Item", spellId)
               // if (!spellItem) spellItem = game.items.get(spellId);
               if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
+
               if (spellItem) data.system.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
             }
           }
@@ -869,6 +869,7 @@ export class OSRICActorSheet extends ActorSheet {
 
 
     if (!item) {
+      spellInfogetData
       ui.notifications.error(`Unable to find spell item.`);
       return;
     }
@@ -930,6 +931,7 @@ export class OSRICActorSheet extends ActorSheet {
             memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
             break;
         }
+
         await this.actor.update({ "system.spellInfo.memorization": memSlots })
       }
     }
@@ -1664,6 +1666,7 @@ export class OSRICActorSheet extends ActorSheet {
   async _reconfigureSpellInfo() {
     // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
     let dataBundle = foundry.utils.deepClone(this.actor.system.spellInfo);
+
     for (const spellType of ['arcane', 'divine']) {
       // set spell cast level to 0
       dataBundle.level[spellType].value = 0;
@@ -1756,5 +1759,33 @@ export class OSRICActorSheet extends ActorSheet {
       }
     });
   }
+
+  // /**
+  //  * //figure out how this value is getting put in spellInfo, 
+  //  * it should only be in system.memorizations, not system.spellInfo.*
+  //  * I literally can't figure out how this .spellItem is getting
+  //  * inserted here and .update() can't handle it because of the nested
+  //  * data in it, so we remove it.
+  //  * 
+  //  * @param {*} memSlots 
+  //  * @returns 
+  //  */
+  // _fixMemSlots(memSlots) {
+  //   for (const spellType in memSlots) {
+  //     // console.log("actor-sheet.js _onSelectedSpell", { spellType })
+  //     Object.values(memSlots[spellType]).forEach((value, level) => {
+  //       // console.log("actor-sheet.js _onSelectedSpell", { level, value })
+  //       Object.values(memSlots[spellType][level]).forEach((value, slot) => {
+  //         // console.log("actor-sheet.js _onSelectedSpell", { slot })
+  //         // const spellSlot = memSlots[spellType][level][slot];
+  //         if (memSlots[spellType][level][slot]?.spellItem)
+  //           delete memSlots[spellType][level][slot].spellItem;
+  //         // console.log("actor-sheet.js _onSelectedSpell", { spellSlot })
+  //       });
+  //     });
+  //   }
+
+  //   return memSlots
+  // }
 
 } // end actor-sheet
