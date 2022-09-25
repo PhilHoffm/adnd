@@ -1760,32 +1760,4 @@ export class OSRICActorSheet extends ActorSheet {
     });
   }
 
-  // /**
-  //  * //figure out how this value is getting put in spellInfo, 
-  //  * it should only be in system.memorizations, not system.spellInfo.*
-  //  * I literally can't figure out how this .spellItem is getting
-  //  * inserted here and .update() can't handle it because of the nested
-  //  * data in it, so we remove it.
-  //  * 
-  //  * @param {*} memSlots 
-  //  * @returns 
-  //  */
-  // _fixMemSlots(memSlots) {
-  //   for (const spellType in memSlots) {
-  //     // console.log("actor-sheet.js _onSelectedSpell", { spellType })
-  //     Object.values(memSlots[spellType]).forEach((value, level) => {
-  //       // console.log("actor-sheet.js _onSelectedSpell", { level, value })
-  //       Object.values(memSlots[spellType][level]).forEach((value, slot) => {
-  //         // console.log("actor-sheet.js _onSelectedSpell", { slot })
-  //         // const spellSlot = memSlots[spellType][level][slot];
-  //         if (memSlots[spellType][level][slot]?.spellItem)
-  //           delete memSlots[spellType][level][slot].spellItem;
-  //         // console.log("actor-sheet.js _onSelectedSpell", { spellSlot })
-  //       });
-  //     });
-  //   }
-
-  //   return memSlots
-  // }
-
 } // end actor-sheet
