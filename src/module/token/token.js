@@ -116,22 +116,31 @@ export class OSRICTokenDocument extends TokenDocument {
         const targetDisplacement = (Math.max(tokenDocument.height, tokenDocument.width) / 2);
 
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
-        const tokenSpace = tokenDisplacement * gridSize;
+        let tokenSpace = tokenDisplacement * gridSize;
 
         const ray = new Ray(sourceToken.center, targetToken.center);
         // const ray = new Ray(sourceCenter, targetCenter);
 
-        // let nx = Math.abs(Math.ceil(ray.dx / gridSize));
-        // let ny = Math.abs(Math.ceil(ray.dy / gridSize));
+        let nx = Math.abs(ray.dx);
+        let ny = Math.abs(ray.dy);
 
-        // // Determine the number of straight and diagonal moves
-        // let nd = Math.min(nx, ny);
-        // let ns = Math.abs(ny - nx);
-        // const lineDistance = (nd + ns);
+        // Determine the number of straight and diagonal moves
+        let nd = Math.min(nx, ny);
+        let ns = Math.abs(ny - nx);
+        // let lineDistance = (nd + ns);
+        let rayDistance = Math.abs(ray.dx);
+        // let rayDistance = (nd + ns);
+        let range = rayDistance > 0 ? rayDistance - tokenSpace : 0;
+        let tokenReduction = tokenSpace;
+        // angles are slightly different, so if nx is < than ny, we adjust
+        if (nd < ny) {
+            ns = Math.abs(ny - nd);
+            tokenReduction = tokenSpace - nx;
+            range = ns - tokenReduction;
+        }
 
-        const rayDistance = Math.abs(ray.dx);
-        const range = rayDistance - tokenSpace;
-        const between = Math.floor((range / gridSize) * gridDistance);
+        // const rayDistance = Math.abs(ray.dx);
+        const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
         console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }

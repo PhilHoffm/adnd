@@ -1012,7 +1012,7 @@ export async function rollSkillCheck(dd) {
         // console.log("dice.js rollSkillCheck", { modType });
         // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
 
-        mod += parseInt(dd.item.system.features.modifiers[modType]);
+        mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
     });
     // apply mods from items like armor/race/etc for this skill
     mod += dd.source.getEquipmentSkillMods(dd.item.name);
