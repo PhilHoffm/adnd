@@ -2175,16 +2175,16 @@ export class OSRICActor extends Actor {
   getSaveModifiersFromEffects(saveType, action) {
     const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
+    // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     // for (const effect of this.effects) {
     for (const effect of this.getActiveEffects()) {
       for (const change of effect.changes) {
-        console.log("dice.js getSaveModifiersFromEffects change", { change })
+        // console.log("dice.js getSaveModifiersFromEffects change", { change })
         if (change.mode == modes.CUSTOM &&
           (change.key === `system.mods.saves.${saveType}` || change.key === `system.mods.saves.all`)) {
           if (change.value.match(/^(\d+)( (.*))?/)) {
             const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-            console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
+            // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
             if (!remaining) { // this is a simple single value, no properties
               effectMods.push(amount);
             } else if (amount && remaining) { // has amount and property(s)

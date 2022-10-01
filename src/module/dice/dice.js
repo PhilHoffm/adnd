@@ -441,11 +441,11 @@ async function osricAttackRoll(dd, targetToken) {
     const attackMods = {
         effects: {
             self: await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
-            target: await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item),
+            target: targetToken ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined,
         },
         status: {
             self: statusEffects.self.attack,
-            target: statusEffects.target.attacked
+            target: targetToken ? statusEffects.target.attacked : undefined,
         }
     }
     let nTargetAC = 10;
@@ -579,13 +579,13 @@ async function osricAttackRoll(dd, targetToken) {
 
         // insert attack mods for effects
         const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
-        const targetEffects = attackMods.effects.target.value + attackMods.effects.target[attackType];
+        const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
         if (selfEffects) bonusFormula.push("@selfEffects");
         if (targetEffects) bonusFormula.push("@targetEffects");
 
         // insert attack mods for status effects
         const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
-        const targetStatus = attackMods.status.target.value + attackMods.status.target[attackType];
+        const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
         if (selfStatus) bonusFormula.push("@selfStatus");
         if (targetStatus) bonusFormula.push("@targetStatus");
 

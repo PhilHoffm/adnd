@@ -593,7 +593,7 @@ export async function getDamageFormulas(targetToken, dd) {
         // insert attack mods for effects
         const selfEffects = attackMods.effects.self.value + (dd.item ? attackMods.effects.self?.[attackType] : 0);
         // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
-        const targetEffects = dd.item ? (attackMods.effects.target.value + attackMods.effects.target?.[attackType]) : 0;
+        const targetEffects = dd.item ? (targetToken ? attackMods.effects.target.value + attackMods.effects.target?.[attackType] : 0) : 0;
 
         if (selfEffects) bonusFormula.push("@selfEffects");
         if (targetEffects) bonusFormula.push("@targetEffects");
@@ -601,7 +601,7 @@ export async function getDamageFormulas(targetToken, dd) {
         // insert attack mods for status effects
         const selfStatus = attackMods.status.self.value + (dd.item ? attackMods.status.self?.[attackType] : 0);
         // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
-        const targetStatus = dd.item ? (attackMods.status.target.value + attackMods.status.target?.[attackType]) : 0;
+        const targetStatus = dd.item ? (targetToken ? attackMods.status.target.value + attackMods.status.target?.[attackType] : 0) : 0;
         if (selfStatus) bonusFormula.push("@selfStatus");
         if (targetStatus) bonusFormula.push("@targetStatus");
 
