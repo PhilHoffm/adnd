@@ -37,6 +37,7 @@ export const registerSystemSettings = function () {
   });
   game.settings.register("osric", "partyLogs", {
     name: "System Party Tracker - Logs",
+    requiresReload: false,
     scope: "world",
     config: false,
     type: Array,
@@ -49,6 +50,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.osricVariantLabel",
     hint: "SETTINGS.osricVariantTT",
     scope: "world",
+    requiresReload: true,
     config: true,
     type: String,
     choices: {
@@ -63,19 +65,19 @@ export const registerSystemSettings = function () {
       switch (osricVariant) {
         case '0':
           game.settings.set("osric", "initiativeFormula", "1d6");
-          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
         case '1':
           game.settings.set("osric", "initiativeFormula", "1d6");
-          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
         case '2':
           game.settings.set("osric", "initiativeFormula", "1d10");
-          game.settings.settings.get("osric.variant2ArmorDamage").config = true;
+          // game.settings.settings.get("osric.variant2ArmorDamage").config = true;
           break;
         default:
           game.settings.set("osric", "initiativeFormula", "1d6");
-          game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
           break;
       }
 
@@ -124,7 +126,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.variant2ArmorDamageTT",
     scope: "world",
     config: false,
-    default: true,
+    default: false,
     restricted: true,
     type: Boolean,
     onChange: variant2ArmorDamage => CONFIG.OSRIC.settings.variant2ArmorDamage = variant2ArmorDamage
