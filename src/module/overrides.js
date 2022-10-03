@@ -202,4 +202,72 @@ export class OSRICCompendiumDirectory extends CompendiumDirectory {
 
 }
 
+/**
+ * Override this so we can so nested folder exports. If you have folders in folders the export 
+ * will only get the first top level contents. This will fix that and drop them ALL into a single
+ * compendium in a lump.
+ */
+export class OSRICFolder extends Folder {
+
+
+    /**
+     * Provide a dialog form that allows for exporting the contents of a Folder into an eligible Compendium pack.
+     * @param {string} pack       A pack ID to set as the default choice in the select input
+     * @param {object} options    Additional options passed to the Dialog.prompt method
+     * @returns {Promise<void>}   A Promise which resolves or rejects once the dialog has been submitted or closed
+     */
+    async exportDialog(pack, options = {}) {
+
+        console.log("overrides.js exportDialog", { pack, options })
+        // Get eligible pack destinations
+        const packs = game.packs.filter(p => (p.documentName === this.type) && !p.locked);
+        if (!packs.length) {
+            return ui.notifications.warn(game.i18n.format("FOLDER.ExportWarningNone", { type: this.type }));
+        }
+
+        // Render the HTML form
+        const html = await renderTemplate("templates/sidebar/apps/folder-export.html", {
+            packs: packs.reduce((obj, p) => {
+                obj[p.collection] = p.title;
+                return obj;
+            }, {}),
+            pack: options.pack ?? null,
+            merge: options.merge ?? true,
+            keepId: options.keepId ?? true
+        });
+
+        // Display it as a dialog prompt
+        return Dialog.prompt({
+            title: `${game.i18n.localize("FOLDER.ExportTitle")}: ${this.name}`,
+            content: html,
+            label: game.i18n.localize("FOLDER.ExportTitle"),
+            callback: html => {
+                const form = html[0].querySelector("form");
+                const pack = game.packs.get(form.pack.value);
+                // this.exportToCompendium(pack, {
+                //     updateByName: form.merge.checked,
+                //     keepId: form.keepId.checked
+                // });
+                function exportContent(aFolder) {
+                    aFolder.exportToCompendium(pack, {
+                        updateByName: form.merge.checked,
+                        keepId: form.keepId.checked
+                    });
+                }
+                function nestedFolder(folder) {
+                    for (const f of folder.getSubfolders(true)) {
+                        if (f.contents.length) exportContent(f);
+                    }
+                }
+                exportContent(this);
+                nestedFolder(this);
+            },
+            rejectClose: false,
+            options
+        });
+    }
+
+
+}
+
 
