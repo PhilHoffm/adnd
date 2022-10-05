@@ -3,7 +3,7 @@
   "id": "osric",
   "title": "OSRIC Advanced Roleplaying System",
   "description": "OSRIC OGL Advanced Roleplaying system for FoundryVTT!",
-  "version": "2022.09.32",
+  "version": "2022.09.33",
   "compatibility": {
     "minimum": "10",
     "verified": "10.285"
@@ -35,6 +35,6 @@
   "initiative": "1d10",
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v2022.09.32.zip",
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v2022.09.33.zip",
   "license": "LICENSE.md"
 }
