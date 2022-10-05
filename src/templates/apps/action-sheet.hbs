@@ -220,20 +220,20 @@
 
         {{#if (eq action.type 'damage')}}
             <div class="action-damageother-header resource-title">
-                <li class="action-damageother-header">
+                <div class="action-damageother-header">
                     <div class="action-damageother-title">
                         <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i align="right" class="fas fa-plus"></i></a></h4>
                     </div>
-                </li>
+                </div>
             </div>
             <div class="action-damageother">
                 {{#checklength action.otherdmg 0}}
                 <div class="action-titles">
-                    <li class="action-header flexrow">
+                    <div class="action-header flexrow">
                         <div class="action-damageother-type">Type</div>
                         <div class="action-damageother-formula">Formula</div>
                         <div class="action-damageother-remove"></div>
-                    </li>
+                    </div>
                 </div>
                     {{#each action.otherdmg as |dmg index| }}
                         <div class="actions-damageother">

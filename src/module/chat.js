@@ -388,19 +388,27 @@ async function chatAction(event) {
     switch (performAction) {
 
         case "action-attack-roll":
+            dd.options.isWeapon = false;
+            dd.options.isAction = true;
             diceManager.rollAttack(dd);
             break;
 
         case "action-damage-roll":
+            dd.options.isWeapon = false;
+            dd.options.isAction = true;
             diceManager.rollDamage(dd);
             break;
 
         case "action-heal-roll":
             dd.options.isDamage = false;
+            dd.options.isWeapon = false;
+            dd.options.isAction = true;
             diceManager.rollDamage(dd);
             break;
 
         case "action-effect-roll":
+            dd.options.isWeapon = false;
+            dd.options.isAction = true;
             if (sourceActor) {
                 effectManager.applyEffect(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
             } else {
@@ -409,6 +417,8 @@ async function chatAction(event) {
             break;
 
         case "undo-action-effect":
+            dd.options.isWeapon = false;
+            dd.options.isAction = true;
             if (targetActor) {
                 effectManager.undoEffect(targetActor, effectId);
                 game.messages.get(cmId).delete();
@@ -440,10 +450,14 @@ async function chatAction(event) {
             break;
 
         case "attack-roll":
+            dd.options.isWeapon = true;
+            dd.options.isAction = false;
             diceManager.rollAttack(dd);
             break;
 
         case "healthchange-roll":
+            dd.options.isWeapon = true;
+            dd.options.isAction = false;
             diceManager.rollDamage(dd);
             break;
 

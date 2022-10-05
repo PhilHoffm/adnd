@@ -36,6 +36,8 @@ export class OSRICDicer {
             isDamage = true,
             isCastSpell = false,
             forceLarge = false,
+            isWeapon = false,
+            isAction = false,
 
             acLocation = 'normal',
             dmgAdjustment = 'normal',
@@ -59,6 +61,8 @@ export class OSRICDicer {
 
         dd.options = {
             isDamage: isDamage,
+            isWeapon: isWeapon,
+            isAction: isAction,
             isCastSpell: isCastSpell,
             forceLarge: forceLarge,
 

@@ -1877,6 +1877,8 @@ export class OSRICActor extends Actor {
         },
         {
           isCastSpell: false,
+          isWeapon: true,
+          isAction: false,
           acLocation: attackDetails ? attackDetails.acLocation : 'normal',
           situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
         });

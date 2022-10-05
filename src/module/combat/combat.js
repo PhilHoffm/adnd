@@ -587,7 +587,8 @@ export async function getDamageFormulas(targetToken, dd) {
         if (dd.source.system?.mods?.damage?.value)
             bonusFormula.push("@mods.damage.value");
         // actions dont have a type of damage, just "damage"
-        if (dd.item && dd.source.system?.mods?.damage?.[attackType])
+        // if (dd.item && dd.options.isWeapon && dd.source.system?.mods?.damage?.[attackType])
+        if (dd.source.system?.mods?.damage?.[attackType])
             bonusFormula.push(`@mods.damage.${attackType}`);
 
         // insert attack mods for effects

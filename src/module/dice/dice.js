@@ -383,7 +383,7 @@ export async function rollAttack(dd) {
     }
 
     // if this is a weapon with ammo, use it
-    if (dd.item && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
+    if (dd.item && dd.options.isWeapon && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
         if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
             console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
@@ -392,7 +392,7 @@ export async function rollAttack(dd) {
         }
     }
     // if this is an action with a "charged" use track it
-    else if (dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
+    else if (dd.action && dd.options.isAction && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
         if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
             const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
             console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
@@ -436,7 +436,7 @@ async function osricAttackRoll(dd, targetToken) {
 
     const statusEffects = {
         self: dd.source.statusEffectMods(),
-        target: targetToken?.actor.statusEffectMods()
+        target: targetToken ? targetToken?.actor.statusEffectMods() : undefined,
     };
     const attackMods = {
         effects: {
@@ -458,7 +458,7 @@ async function osricAttackRoll(dd, targetToken) {
     //TODO: add statusEffects for things like blind for source and target
     let weaponFormulas = [];
 
-    if (dd.item) {
+    if (dd.item && dd.options.isWeapon) {
         // selfEffects = effSourceMods?.value ?? 0;
         // targetEffects = effTargetMods?.value ?? 0;
         // selfStatus = statusEffects.self.attack.value ?? 0
@@ -517,7 +517,7 @@ async function osricAttackRoll(dd, targetToken) {
             default:
                 break
         }
-    } else if (dd.action) {
+    } else if (dd.action && dd.options.isAction) {
         if (dd.action.formula) bonusFormula.push(dd.action.formula);
         switch (dd.action.type) {
             case "melee":
