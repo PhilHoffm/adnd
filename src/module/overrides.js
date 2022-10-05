@@ -206,6 +206,7 @@ export class OSRICCompendiumDirectory extends CompendiumDirectory {
  * Override this so we can so nested folder exports. If you have folders in folders the export 
  * will only get the first top level contents. This will fix that and drop them ALL into a single
  * compendium in a lump.
+ * 
  */
 export class OSRICFolder extends Folder {
 
