@@ -348,10 +348,13 @@ export class OSRICActorSheet extends ActorSheet {
       console.log("bundle", bundle);
 
       bundle.push(utilitiesManager.makeItemListRecord(source));
-      source.containedIn = target;
 
+
+      // source.containedIn = target;
+      // change the equipped state since it's going into a container
       await source.update({
-        'containedIn': target,
+        // had to remove the containedIn piece, if we do that we get "expandedObject errors" because of depth 
+        // 'containedIn': target,
         'system.location.state': source.isEquipped ? 'carried' : source.system.location.state
       });
       await target.update({ 'system.itemList': bundle });
