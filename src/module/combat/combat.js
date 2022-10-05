@@ -578,10 +578,12 @@ export async function getDamageFormulas(targetToken, dd) {
     const damageStyle = dd.dmgAdj;
     let bonusFormula = [];
 
+    console.log("combat.js getDamageFormulas", { targetToken, dd });
+
     //TODO: effects/status dont work on actions for damage, because they do aoe/etc we dont have a target, revisit this someday
     function _bonusFormulaHelper(profDamage = 0) {
         // melee/thrown/ranged
-        const attackType = (dd.item ? dd.item.system.attack.type : dd.action.type);
+        const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
 
         // insert @mods
         if (dd.source.system?.mods?.damage?.value)
@@ -639,6 +641,20 @@ export async function getDamageFormulas(targetToken, dd) {
         }
     }
 
+    let profDamage = 0;
+    if (sourceItem?.type === 'weapon') {
+        // get the modifiers for damage from proficiencies
+        for (const profItem of sourceActor.system.proficiencies) {
+            for (const weapon of Object.values(profItem.system.appliedto)) {
+                if (weapon.id === sourceItem.id) {
+                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
+                    profDamage += weaponDamageMod;
+                }
+            }
+        } // end profs check
+    }
+
+
     if (sourceItem && sourceItem.type === 'weapon') {
         // add in magic bonus damage
         const weaponFormulaDamage = sourceItem.system.damage.normal;
@@ -667,17 +683,6 @@ export async function getDamageFormulas(targetToken, dd) {
 
         // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
-        let profDamage = 0;
-        // get the modifiers for hit from proficiencies
-        for (const profItem of sourceActor.system.proficiencies) {
-            for (const weapon of Object.values(profItem.system.appliedto)) {
-                if (weapon.id === sourceItem.id) {
-                    const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
-                    profDamage += weaponDamageMod;
-                }
-            }
-        } // end profs check
-
         if (profDamage) bonusFormula.push("@profs");
         if (dd.situational.mod) bonusFormula.push("@situational");
 
@@ -697,7 +702,7 @@ export async function getDamageFormulas(targetToken, dd) {
         }
 
         const rollData = _bonusFormulaHelper(profDamage);
-        console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
+        // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
         const formulaTail = (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
 
@@ -741,8 +746,10 @@ export async function getDamageFormulas(targetToken, dd) {
     else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
         // console.log("getDamageFormulas", { sourceAction })
         let formulaDamage = sourceAction.formula;
-        // let bonusFormula = [];
+
         if (dd.situational.mod) bonusFormula.push("@situational");
+        if (profDamage) bonusFormula.push("@profs");
+
         if (sourceAction.type !== 'damage') {
             if (dd.source.system?.mods?.heal?.value)
                 bonusFormula.push("@mods.heal.value");
@@ -764,8 +771,8 @@ export async function getDamageFormulas(targetToken, dd) {
         const otherdmg = Object.values(sourceAction.otherdmg);
         // Need to see if the bonusFormula exists and append if so
 
-        const rollData = _bonusFormulaHelper(0);
-        console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
+        const rollData = _bonusFormulaHelper(profDamage);
+        // console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
 
         let formulaCalcs;
         if (bonusFormula.length) {

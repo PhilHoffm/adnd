@@ -353,16 +353,17 @@ export async function rollAttack(dd) {
         const autoDamage = game.settings.get("osric", "autoDamage");
         const autoCheck = game.settings.get("osric", "autoCheck");
 
-        if (dd.item?.system?.attack?.type) {
-            switch (dd.item.system.attack.type) {
-                case 'melee':
-                    playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
-                    break;
+        // melee/thrown/ranged
+        const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
 
-                default:
-                    playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
-                    break;
-            }
+        switch (attackType) {
+            case 'melee':
+                playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
+                break;
+
+            default:
+                playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
+                break;
         }
 
         if (roll.bSuccess && dd.item && autoDamage) {
@@ -432,6 +433,7 @@ async function osricAttackRoll(dd, targetToken) {
     const nTHACO = dd.source.system.attributes.thaco.value;
     // console.log("dice.js osricAttackRoll", { dd, targetToken })
     let bonusFormula = [];
+    let proficientWithWeapon = false;
     let profHit = 0;
 
     const statusEffects = {
@@ -455,9 +457,22 @@ async function osricAttackRoll(dd, targetToken) {
         sNameTarget = targetToken.name || targetToken.actor.name;
     }
 
-    //TODO: add statusEffects for things like blind for source and target
-    let weaponFormulas = [];
+    // if this is a weapon, apply tohit mods to both actions and weapon use
+    if (dd.item && dd.item.type === 'weapon') {
+        // get the modifiers for hit from proficiencies
+        for (const profItem of dd.source.system.proficiencies) {
+            for (const weapon of Object.values(profItem.system.appliedto)) {
+                if (weapon.id === dd.item.id) {
+                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
+                    profHit += weaponHitMod;
+                    proficientWithWeapon = true;
+                }
+            }
+        } // end profs check
+        if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
+    }
 
+    let weaponFormulas = [];
     if (dd.item && dd.options.isWeapon) {
         // selfEffects = effSourceMods?.value ?? 0;
         // targetEffects = effTargetMods?.value ?? 0;
@@ -480,24 +495,6 @@ async function osricAttackRoll(dd, targetToken) {
         if (((!ammo) || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
             weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
         }
-
-        // get the modifiers for hit from proficiencies
-        let proficientWithWeapon = false;
-        for (const profItem of dd.source.system.proficiencies) {
-            for (const weapon of Object.values(profItem.system.appliedto)) {
-                if (weapon.id === dd.item.id) {
-                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
-                    profHit += weaponHitMod;
-                    proficientWithWeapon = true;
-                }
-            }
-        } // end profs check
-
-        //TODO: use mergeObject for the getRollData() and include @profs and @effMods and @situational?
-
-        // if (!proficientWithWeapon) bonusFormula.push("@attributes.proficiencies.weapon.penalty");
-        if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
-
 
         switch (dd.item.system.attack.type) {
             case "melee":
