@@ -289,7 +289,7 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
     console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
     let damageTypesLocalized = []
     damageTypes.forEach((dmgType) => {
-        damageTypesLocalized.push(game.i18n.localize("OSRIC.damageTypes." + dmgType));
+        damageTypesLocalized.push(bDamage ? game.i18n.localize("OSRIC.damageTypes." + dmgType) : '');
     });
 
     const damageTypeString = damageTypesLocalized.join();
@@ -334,7 +334,8 @@ export async function sendHealthAdjustChatCard(sourceActor, targetToken, bDamage
         //TODO this needs to be made more understandable !!
         sFlavor =
             `<div data-id="${targetToken?.id}" class="secure-name">${sNameTarget}</div>` +
-            `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
+            `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ` +
+            `${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
     } else {
         // no target
         // dont think I need secure-value here cause it should always show flat value w/o target
@@ -623,7 +624,8 @@ export async function getDamageFormulas(targetToken, dd) {
     let damageFormulas, largeDamageFormulas;
     let damageFlavor = "";
     if (damageStyle !== 'normal') {
-        damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
+        // damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
+        damageFlavor = `<b>${damageStyle}</b>`;
     }
 
     const statusEffects = {
@@ -723,7 +725,6 @@ export async function getDamageFormulas(targetToken, dd) {
             // rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
             rawformula: `${largeFormulaCalcs}`,
             type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
-            rollData: rollData,
         }];
 
         const otherdmg = Object.values(ammo ? ammo.system.damage.otherdmg : sourceItem.system.damage.otherdmg);
@@ -796,7 +797,7 @@ export async function getDamageFormulas(targetToken, dd) {
                 damageFormulas.push({
                     formula: partFormula.formula,
                     rawformula: partFormula.formula,
-                    type: partFormula.type
+                    type: partFormula.type,
                 });
             });
         }
@@ -804,7 +805,7 @@ export async function getDamageFormulas(targetToken, dd) {
 
 
     const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
-    // console.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
+    console.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
     return returnData;
 }
 
