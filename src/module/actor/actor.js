@@ -1574,7 +1574,7 @@ export class OSRICActor extends Actor {
 
         // console.log("actor.js updateTokenLight========>", { token, light })
         // token.update({ light })
-        Hooks.call("osricUpdateTokenLight", this, token, { light });
+        Hooks.call("osricUpdateToken", this, token, { light });
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
@@ -1651,7 +1651,7 @@ export class OSRICActor extends Actor {
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
         if (!blind) {
-          Hooks.call("osricUpdateTokenVision", this, token, sight);
+          Hooks.call("osricUpdateToken", this, token, sight);
           // const _timeout1 = setTimeout(async () => await token.update(sight), 300);
         }
 

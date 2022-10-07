@@ -317,20 +317,12 @@ export default function () {
     });
 
     /**
-     * osricUpdateTokenLight hook from actor.js
+     * osricUpdateToken hook from actor.js
      */
-    Hooks.on("osricUpdateTokenLight", (actor, token, light) => {
-        console.log("hooks.js Hook: osricUpdateTokenLight", { actor, token, light });
-        token.update(light);
+    Hooks.on("osricUpdateToken", (actor, token, data) => {
+        console.log("hooks.js Hook: osricUpdateToken", { actor, token, data });
+        token.update(data);
     });
-    /**
-     * osricUpdateTokenVision hook from actor.js
-     */
-    Hooks.on("osricUpdateTokenVision", (actor, token, sight) => {
-        console.log("hooks.js Hook: osricUpdateTokenVision", { actor, token, sight });
-        token.update(sight);
-    });
-
     /**
      * 
      * If needed you can manipulate data in updatedData before it's
