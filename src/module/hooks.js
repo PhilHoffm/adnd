@@ -315,6 +315,22 @@ export default function () {
             effectManager.manageEffectExpirations(worldTime);
         }
     });
+
+    /**
+     * osricUpdateTokenLight hook from actor.js
+     */
+    Hooks.on("osricUpdateTokenLight", (actor, token, light) => {
+        console.log("hooks.js Hook: osricUpdateTokenLight", { actor, token, light });
+        token.update(light);
+    });
+    /**
+     * osricUpdateTokenVision hook from actor.js
+     */
+    Hooks.on("osricUpdateTokenVision", (actor, token, sight) => {
+        console.log("hooks.js Hook: osricUpdateTokenVision", { actor, token, sight });
+        token.update(sight);
+    });
+
     /**
      * 
      * If needed you can manipulate data in updatedData before it's

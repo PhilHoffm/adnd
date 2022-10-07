@@ -41,9 +41,7 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
         for (const effect of targetActor.getActiveEffects()) {
             for (const change of effect.changes) {
                 if (change.key === `system.mods.${resistanceType}`) {
-                    const resists = change.value.split(",").map(function (entry) {
-                        return entry.trim().toLowerCase();
-                    });
+                    const resists = change.value.toLowerCase().split(",").map(text => text.trim());
                     if (resists.includes(dmgType.toLowerCase())) {
                         switch (resistanceType) {
                             case 'immune':

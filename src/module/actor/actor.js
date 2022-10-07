@@ -1574,7 +1574,8 @@ export class OSRICActor extends Actor {
 
         // console.log("actor.js updateTokenLight========>", { token, light })
         // token.update({ light })
-        const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
+        Hooks.call("osricUpdateTokenLight", this, token, { light });
+        // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
       }
@@ -1650,7 +1651,8 @@ export class OSRICActor extends Actor {
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
         if (!blind) {
-          const _timeout1 = setTimeout(async () => await token.update(sight), 300);
+          Hooks.call("osricUpdateTokenVision", this, token, sight);
+          // const _timeout1 = setTimeout(async () => await token.update(sight), 300);
         }
 
       } else {
@@ -2036,10 +2038,10 @@ export class OSRICActor extends Actor {
       //trigger.string:action to apply
       //direction.type.value:resultAction
       //target.alignment.le:attack
-      const keys = change.key.toLowerCase().split(':');
+      const keys = change.key.toLowerCase().split(':').map(text => text.trim());
       const resultAction = keys[1];
       // target.alignment.le
-      const triggers = keys[0].split(".");
+      const triggers = keys[0].split(".").map(text => text.trim());
       //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
       // console.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
@@ -2056,7 +2058,7 @@ export class OSRICActor extends Actor {
           break;
 
         case 'type':
-          const types = actor.system.details.type.toLowerCase().split(',')
+          const types = actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
           if (types.includes(triggerValue)) {
             _applyModifierFormula(direction, resultAction, change)
           }
@@ -2070,8 +2072,9 @@ export class OSRICActor extends Actor {
 
         case 'distance':
           console.log("actor.js getModifiers TODO", { thisActor, actor, triggerType, resultAction, triggerValue })
-          const minValue = parseInt(triggerValue.split(',')[0] || 0);
-          const maxValue = parseInt(triggerValue.split(',')[1] || 1);
+          const distances = triggerValue.split(',').map(text => text.trim());
+          const minValue = parseInt(distances[0] || 0);
+          const maxValue = parseInt(distances[1] || 1);
           const distance = thisActor.getToken().getDistance(actor.getToken());
           if (distance <= maxValue && distance >= minValue) {
             _applyModifierFormula(direction, resultAction, change)
@@ -2193,13 +2196,9 @@ export class OSRICActor extends Actor {
             if (!remaining) { // this is a simple single value, no properties
               effectMods.push(amount);
             } else if (amount && remaining) { // has amount and property(s)
-              if (action && action.properties.length) {
-                const actionProperties = action.properties.split(",").map(function (entry) {
-                  return entry.trim().toLowerCase();
-                });
-                const effectProperties = remaining.split(",").map(function (entry) {
-                  return entry.trim().toLowerCase();
-                });
+              if (action && action.system.attributes.properties.length) {
+                const actionProperties = action.system.attributes.properties.map(text => text.toLowerCase().trim());
+                const effectProperties = remaining.toLowerCase().split(",").map(text => text.trim());
                 // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
                 // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
                 for (const actionProperty of actionProperties) {
