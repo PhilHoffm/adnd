@@ -516,10 +516,13 @@ export async function postNPCTokenCreate(token) {
 
     }
     // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
+    // use this for token update instead?
+    Hooks.call("osricUpdateToken", this, token, tokenUpdates);
+    // const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
 
-    const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
+    Hooks.call("osricUpdateActor", token.actor, actorUpdates);
     // without this I sometimes will see (50%) errors with hud.*
-    const _timeout2 = setTimeout(async () => await token.actor.update(actorUpdates), 300);
+    // const _timeout2 = setTimeout(async () => await token.actor.update(actorUpdates), 300);
 }
 
 /**
