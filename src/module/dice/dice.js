@@ -566,7 +566,7 @@ async function osricAttackRoll(dd, targetToken) {
         if (dd.situational.mod != 0) bonusFormula.push("@situational");
 
         // melee/thrown/ranged
-        const attackType = (dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type);
+        const attackType = (dd.item && dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type);
 
         // insert @mods
         if (dd.source.system?.mods?.attack?.value)
