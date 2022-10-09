@@ -329,8 +329,11 @@ async function chatAction(event) {
 
     if (sourceTokenId) {
         sourceToken = canvas.tokens.get(sourceTokenId) || null;
-        sourceActor = sourceToken.actor;
-    } else if (sourceActorId) {
+        if (sourceToken) {
+            sourceActor = sourceToken.actor;
+        }
+    }
+    if (!sourceActor && sourceActorId) {
         sourceActor = game.actors.get(sourceActorId) || null;
     }
 
@@ -345,6 +348,7 @@ async function chatAction(event) {
 
 
     if (!sourceActor) {
+        ui.notifications.error(`Unable to find originating chat cards token/actor. [${sourceTokenId}/${sourceActorId}]`)
         return;
     }
 
