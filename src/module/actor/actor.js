@@ -2181,7 +2181,12 @@ export class OSRICActor extends Actor {
    * @returns String
    */
   getSaveModifiersFromEffects(saveType, action) {
-    const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
+    // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
+    const effectMods = [];
+    if (this.system?.mods?.saves?.all)
+      effectMods.push('@mods.saves.all');
+    if (this.system?.mods?.saves?.[`${saveType}`])
+      effectMods.push(`@mods.saves.${saveType}`);
     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
     // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     // for (const effect of this.effects) {
@@ -2196,8 +2201,8 @@ export class OSRICActor extends Actor {
             if (!remaining) { // this is a simple single value, no properties
               effectMods.push(amount);
             } else if (amount && remaining) { // has amount and property(s)
-              if (action && action.system.attributes.properties.length) {
-                const actionProperties = action.system.attributes.properties.map(text => text.toLowerCase().trim());
+              if (action && action.properties.length) {
+                const actionProperties = action.properties.map(text => text.toLowerCase().trim());
                 const effectProperties = remaining.toLowerCase().split(",").map(text => text.trim());
                 // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
                 // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
