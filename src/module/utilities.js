@@ -462,9 +462,10 @@ export async function postNPCTokenCreate(token) {
         newName = token.name;
     }
 
-    // if we have a list of damage entries and nothing in actions, create some
+    // if we have a list of damage entries and nothing in actions or no weapons, create some
     const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
-    if (damageList?.length) {
+    // token.actor.system.weapons
+    if (damageList?.length && token.actor.system?.weapons?.length < 1) {
         if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
             actionManager.createActionForNPCToken(token, damageList);
         }

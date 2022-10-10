@@ -399,12 +399,12 @@ OSRIC.actions.types = {
     "damage": "OSRIC.actions.type.damage",
     "heal": "OSRIC.actions.type.heal",
     "effect": "OSRIC.actions.type.effect",
-    "castmelee": "OSRIC.actions.type.castmelee",
-    "castranged": "OSRIC.actions.type.castranged",
-    "ranged": "OSRIC.actions.type.ranged",
+    "use": "OSRIC.actions.type.use",
+    // "castmelee": "OSRIC.actions.type.castmelee",
+    // "castranged": "OSRIC.actions.type.castranged",
     "melee": "OSRIC.actions.type.melee",
     "thrown": "OSRIC.actions.type.thrown",
-    "use": "OSRIC.actions.type.use",
+    "ranged": "OSRIC.actions.type.ranged",
 };
 OSRIC.actions.durationTypes = {
     "round": "OSRIC.actions.duration.type.round",

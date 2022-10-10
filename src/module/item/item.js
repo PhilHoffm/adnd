@@ -362,7 +362,8 @@ export class OSRICItem extends Item {
     //TODO make this look pretty, add image?
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
     const ammo = await this.getAmmo(true);
-    const item = ammo ? ammo : this;
+    // OSRIC has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
+    const item = game.osric.config.settings.osricVariant != '0' ? (ammo ? ammo : this) : this;
     if (item?.system?.attack?.type && item.isIdentified) {
       statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
 

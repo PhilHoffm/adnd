@@ -137,6 +137,8 @@ async function processSave(dd) {
         const nTarget = targetActor.system.saves[saveType].value;
         dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
 
+        //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
+        
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
             dd.formula, nTarget, true, true);
