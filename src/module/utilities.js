@@ -383,17 +383,21 @@ export async function useActionCharge(actor, itemSource, action) {
  * @param {String} formula 
  */
 export async function evaluateFormulaValue(formula, data = {}) {
+    console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
         let fRoll;
         try {
             // fRoll = new Roll(String(formula), data).roll({ async: false });
             fRoll = await new Roll(String(formula), data).roll({ async: true });
-            // console.log("utilities.js evaluateFormulaValue", { fRoll });
-        } catch {
+            console.log("utilities.js evaluateFormulaValue", { formula, data, fRoll });
+        } catch (err) {
+            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`)
+            console.log("utilities.js evaluateFormulaValue formula process error", { err });
             return 0
         }
         return Math.round(fRoll.total); // round it off
     } else {
+        console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
         return 0;
     }
 }

@@ -183,7 +183,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(/[\[\[\]\]]/g, '');
-        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, targetToken.actor.getRollData());
+        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, {system : targetToken.actor.getRollData() });
+        console.log("effects.js _evaluateFormulaValue ", { formulaResult });
         return formulaResult;
     }
     const _evalKeys = async (changes) => {

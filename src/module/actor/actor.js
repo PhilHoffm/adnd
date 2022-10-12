@@ -504,10 +504,10 @@ export class OSRICActor extends Actor {
     let armorFront = data.mods?.ac?.front?.value ? parseInt(data.mods.ac.front.value || 0) : 0;
     let armorRear = data.mods?.ac?.rear?.value ? parseInt(data.mods.ac.rear.value) : 0;
 
-    let armorMeleeFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
-    let armorMeleeRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
+    // let armorMeleeFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
+    // let armorMeleeRear = data.mods?.ac?.rear?.melee ? parseInt(data.mods.ac.rear.melee) : 0;
 
-    let armorRangedFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
+    let armorRangedFront = data.mods?.ac?.front?.ranged ? parseInt(data.mods.ac.front.ranged) : 0;
     let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
     // console.log("actor.js _prepareArmorClass data.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
@@ -520,7 +520,7 @@ export class OSRICActor extends Actor {
       data.armorClass.cloak +
       data.armorClass.modEffects +
       data.armorClass.other +
-      armorFront + armorRear +
+      armorFront +
       data.armorClass.dex;
 
     // remove shield
@@ -559,11 +559,11 @@ export class OSRICActor extends Actor {
       data.armorClass.ring +
       data.armorClass.cloak +
       data.armorClass.modEffects +
-      armorFront + armorRear +
+      armorFront +
       data.armorClass.other;
 
     // ranged specific AC
-    data.armorClass.acranged = parseInt(
+    data.armorClass.ranged = parseInt(
       armorRangedBase +
       armorRangedMod +
       data.armorClass.shield +
@@ -571,21 +571,10 @@ export class OSRICActor extends Actor {
       data.armorClass.cloak +
       data.armorClass.modEffects +
       data.armorClass.other +
-      armorRangedFront + armorRangedRear +
+      armorRangedFront +
       data.armorClass.dex);
 
-    data.armorClass.acrangedfront = parseInt(
-      armorRangedBase +
-      armorRangedMod +
-      data.armorClass.shield +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorRangedFront + armorRangedRear +
-      data.armorClass.dex);
-
-    data.armorClass.acrangedrear = parseInt(
+    data.armorClass.rangedrear = parseInt(
       armorRangedBase +
       armorRangedMod +
       data.armorClass.ring +
@@ -595,37 +584,26 @@ export class OSRICActor extends Actor {
       armorRangedRear);
 
     // melee specific AC
-    data.armorClass.armormelee = parseInt(
-      armorMeleeBase +
-      armorMeleeMod +
-      data.armorClass.shield +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorMeleeFront + armorMeleeRear +
-      data.armorClass.dex);
+    // data.armorClass.melee = parseInt(
+    //   armorMeleeBase +
+    //   armorMeleeMod +
+    //   data.armorClass.shield +
+    //   data.armorClass.ring +
+    //   data.armorClass.cloak +
+    //   data.armorClass.modEffects +
+    //   data.armorClass.other +
+    //   armorMeleeFront +
+    //   data.armorClass.dex);
 
-    data.armorClass.armormeleefront = parseInt(
-      armorMeleeBase +
-      armorMeleeMod +
-      data.armorClass.shield +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorMeleeFront +
-      data.armorClass.dex);
-
-    data.armorClass.armormeleerear = parseInt(
-      armorMeleeBase +
-      armorMeleeMod +
-      data.armorClass.shield +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorMeleeRear);
+    // data.armorClass.meleerear = parseInt(
+    //   armorMeleeBase +
+    //   armorMeleeMod +
+    //   data.armorClass.shield +
+    //   data.armorClass.ring +
+    //   data.armorClass.cloak +
+    //   data.armorClass.modEffects +
+    //   data.armorClass.other +
+    //   armorMeleeRear);
     // data.armorClass.dex;
   }
 

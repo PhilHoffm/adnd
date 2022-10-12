@@ -138,7 +138,7 @@ async function processSave(dd) {
         dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
 
         //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
-        
+
         const roll = await osricRoll(targetActor, targetActor.getRollData(),
             `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
             dd.formula, nTarget, true, true);
@@ -452,10 +452,38 @@ async function osricAttackRoll(dd, targetToken) {
             target: targetToken ? statusEffects.target.attacked : undefined,
         }
     }
+
+    const attackType = (dd.item && dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+
     let nTargetAC = 10;
     let sNameTarget = "Unknown";
+    // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${dd.ac}` : attackType;
     if (targetToken) {
-        nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+        // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+        // default AC is front/melee
+        nTargetAC = targetToken.actor.system.armorClass[dd.ac];
+        if (attackType) {
+            switch (dd.ac) {
+                // case 'shieldless':
+                //     nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+                //     break;
+                case 'rear':
+                    if (['ranged', 'thrown'].includes(attackType)) {
+                        nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`];
+                    } else {
+                        nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
+                    }
+                    break;
+
+                default: // normal
+                    if (['ranged', 'thrown'].includes(attackType)) {
+                        nTargetAC = targetToken.actor.system.armorClass['ranged'];
+                    }
+                    break;
+
+            }
+        }
+        nTargetAC += parseInt(statusEffects.target.ac.mod);
         sNameTarget = targetToken.name || targetToken.actor.name;
     }
 
@@ -475,6 +503,7 @@ async function osricAttackRoll(dd, targetToken) {
     }
 
     let weaponFormulas = [];
+
     if (dd.item && dd.options.isWeapon) {
         // selfEffects = effSourceMods?.value ?? 0;
         // targetEffects = effTargetMods?.value ?? 0;
@@ -498,7 +527,7 @@ async function osricAttackRoll(dd, targetToken) {
             weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
         }
 
-        switch (dd.item.system.attack.type) {
+        switch (attackType) {
             case "melee":
                 if (dd.source.system.abilities.str.hit)
                     bonusFormula.push("@abilities.str.hit");
