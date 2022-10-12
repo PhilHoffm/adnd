@@ -552,6 +552,14 @@ export class OSRICActor extends Actor {
       data.armorClass.other +
       data.armorClass.dex - bestArmorMod;
 
+    // ignore armor base ac but keep mods minus dex/shield from rear
+    data.armorClass.touchrear =
+      data.attributes.ac.value +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      data.armorClass.modEffects +
+      data.armorClass.other - bestArmorMod;
+
     // ignore dex
     data.armorClass.nodex =
       data.armorClass.armor +

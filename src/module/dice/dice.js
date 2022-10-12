@@ -471,7 +471,8 @@ async function osricAttackRoll(dd, targetToken) {
                     if (['ranged', 'thrown'].includes(attackType)) {
                         nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`];
                     } else {
-                        nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
+                        // melee is default rear ac
+                        // nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
                     }
                     break;
 
@@ -485,6 +486,8 @@ async function osricAttackRoll(dd, targetToken) {
         }
         nTargetAC += parseInt(statusEffects.target.ac.mod);
         sNameTarget = targetToken.name || targetToken.actor.name;
+
+        // console.log("dice.js osricAttackRoll", { nTargetAC })
     }
 
     // if this is a weapon, apply tohit mods to both actions and weapon use
