@@ -59,6 +59,37 @@ export class OSRICActiveEffect extends ActiveEffect {
         if (game.user.isGM) return true;
         return !this.isSuppressed;
     }
+
+
+
+    /**
+     * Apply an ActiveEffect that uses an UPGRADE, or DOWNGRADE application mode.
+     * Changes which UPGRADE or DOWNGRADE must be numeric to allow for comparison.
+     * @param {Actor} actor                   The Actor to whom this effect should be applied
+     * @param {EffectChangeData} change       The change data being applied
+     * @param {*} current                     The current value being modified
+     * @param {*} delta                       The parsed value of the change object
+     * @param {object} changes                An object which accumulates changes to be applied
+     * @private
+     */
+    _applyUpgrade(actor, change, current, delta, changes) {
+        console.log("overrides.js _applyUpgrade isSuppressed", { actor, change, current, delta, changes })
+        let update;
+        const ct = foundry.utils.getType(current);
+        switch (ct) {
+            case "boolean":
+            case "number":
+                if ((change.mode === CONST.ACTIVE_EFFECT_MODES.UPGRADE) && (delta > current)) update = delta;
+                else if ((change.mode === CONST.ACTIVE_EFFECT_MODES.DOWNGRADE) && (delta < current)) update = delta;
+                break;
+            // fix to set a value if there is nothing there
+            default:
+                update = delta;
+                break
+        }
+        changes[change.key] = update;
+    }
+
 }
 
 

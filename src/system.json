@@ -33,6 +33,17 @@
   "primaryTokenAttribute": "attributes.hp",
   "secondaryTokenAttribute": "attributes.ac",
   "initiative": "1d10",
+  "packs": [
+    {
+      "name": "ruleset-documentation",
+      "label": "Ruleset Documentation",
+      "system": "osric",
+      "path": "packs/ruleset-documentation.db",
+      "type": "JournalEntry",
+      "private": false,
+      "flags": {}
+    }
+  ],
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/src/system.json",
   "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v2022.10.06.zip",
