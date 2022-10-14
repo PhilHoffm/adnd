@@ -30,7 +30,7 @@
             <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                 <div class="flexrow">
                     <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}){{/if}}</div>
+                    <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}</div>
                 </div>
             </button>
         {{/if}}
@@ -55,7 +55,7 @@
                 <button data-action="save-roll">
                     <div class="flexrow">
                         <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                        <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}}</div>
+                        <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}</div>
                     </div>
 
                 </button>

@@ -130,18 +130,65 @@ async function processSave(dd) {
 
     async function _processSave(token) {
 
-        console.log("dice.js processSave _processSave", { token });
+        // console.log("dice.js processSave _processSave", { token });
         utilitiesManager.deleteSaveCache(token);
 
         const targetActor = token.actor;
+
+        const statusEffects = {
+            // self: dd.source.statusEffectMods(),
+            target: token?.actor.statusEffectMods()
+        };
+        const saveMods = {
+            effects: {
+                // self: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
+                target: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
+                // attacker: await token?.actor.getAttackerCombatMods(dd.source, 'save', dd.item),
+            },
+            status: {
+                // self: statusEffects.self.save,
+                target: statusEffects.target?.save,
+            }
+        }
+
+        // console.log("dice.js processSave _processSave", { saveMods, statusEffects });
+
+        let bonusFormula = [];
+        let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
+        if (saveMods.effects.target?.save?.[`${saveType}`])
+            modsTargetEffects += saveMods.effects.target.save[`${saveType}`]
+
+        let modsStatusEffects = saveMods.status.target?.all || 0;
+        if (saveMods.status.target?.[`${saveType}`])
+            modsStatusEffects += saveMods.status.target[`${saveType}`]
+
         const nTarget = targetActor.system.saves[saveType].value;
-        dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
+        // dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
+        let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
+        if (modsSelfEffects) {
+            bonusFormula.push('@selfEffects');
+        }
+        if (modsTargetEffects) {
+            bonusFormula.push('@targetedEffects');
+        }
+        if (modsStatusEffects) {
+            bonusFormula.push('@targetStatus');
+        }
 
+        // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
         //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
+        const rollData = mergeObject(targetActor.getRollData(), {
+            targetedEffects: modsTargetEffects,
+            selfEffects: modsSelfEffects,
+            targetStatus: modsStatusEffects,
+        });
+        const formula = dd.formula + (bonusFormula.length ? ' ' + bonusFormula.join('+') : '');
 
-        const roll = await osricRoll(targetActor, targetActor.getRollData(),
+        // console.log("dice.js processSave _processSave", { rollData, formula });
+
+        const roll = await osricRoll(targetActor, rollData,
             `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
-            dd.formula, nTarget, true, true);
+            formula, nTarget, true, true);
 
         dd.data.roll = roll;
         playAudioCheck(roll.bSuccess, roll.rollMode);

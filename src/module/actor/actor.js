@@ -1989,7 +1989,7 @@ export class OSRICActor extends Actor {
   * @returns 
   */
   getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
-
+    console.log("actor.js getModifiers", { actor, thisActor, processDirection, sourceItem })
     const modifiers = {
       attacker: {
         attack: {
@@ -2004,6 +2004,20 @@ export class OSRICActor extends Actor {
           thrown: [],
           value: [],
         },
+        save: {
+          all: [],
+          "paralyzation": [],
+          "poison": [],
+          "death": [],
+          "rod": [],
+          "staff": [],
+          "wand": [],
+          "petrification": [],
+          "polymorph": [],
+          "breath": [],
+          "spell": [],
+
+        }
       },
       target: {
         attack: {
@@ -2063,9 +2077,14 @@ export class OSRICActor extends Actor {
           modifiers[direction].damage.thrown.push(change.value);
           break;
 
+        //TODO: manage save.poison,spell,death for now its just "save" for all
+
+        case 'save':
+          modifiers[direction][resultAction]['all'].push(change.value);
+          break;
 
         default:
-          ui.notifications.warn(`actor.js getModifiers() unknown resultActor ${resultAction}`);
+          ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
           console.log("actor.js getModifiers", { resultAction })
           break;
       }
@@ -2088,7 +2107,7 @@ export class OSRICActor extends Actor {
       switch (triggerType) {
 
         case 'alignment':
-          if (actor.system.details.alignment === triggerValue) {
+          if (triggerValue === 'all' || (actor.system.details.alignment === triggerValue)) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
@@ -2173,11 +2192,26 @@ export class OSRICActor extends Actor {
    * @returns 
    */
   async getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
+    console.log("actor.js getCombatMods", { actor, type, direction, itemSource })
     const atkMods = {
       value: 0,
       melee: 0,
       thrown: 0,
       ranged: 0,
+      save: {
+        all: 0,
+        "paralyzation": 0,
+        "poison": 0,
+        "death": 0,
+        "rod": 0,
+        "staff": 0,
+        "wand": 0,
+        "petrification": 0,
+        "polymorph": 0,
+        "breath": 0,
+        "spell": 0,
+
+      }
     };
 
     if (!actor) return atkMods;
@@ -2185,25 +2219,45 @@ export class OSRICActor extends Actor {
     const EffectMods = this.getModifiers(actor, this, direction, itemSource);
     // console.log("actor.js getAttackMods", { EffectMods })
 
-    async function _updateEffModsHelper(thisActor, modsArray, iType) {
-      // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType })
+    async function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
+      // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
       if (modsArray && modsArray.length) {
         for (const formula of modsArray) {
           // console.log("actor.js _updateEffModsHelper", { formula })
           const mod = parseInt(await utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
           // console.log("actor.js _updateEffModsHelper", { mod })
-          atkMods[iType] += mod;
+          if (nested) {
+            atkMods[nested][iType] += mod;
+          } else {
+            atkMods[iType] += mod;
+          }
         }
       }
     };
 
+    // console.log("actor.js _updateEffModsHelper", this, { EffectMods, direction, type }, EffectMods[direction][type])
     // for (const direction of ['target', 'attacker']) {
-    await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
-    await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
-    await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
-    await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+    switch (type) {
+
+      case 'save':
+        for (const saveType in EffectMods[direction][type]) {
+          // console.log("actor.js _updateEffModsHelper", { saveType })
+          if (EffectMods[direction][type][saveType].length)
+            await _updateEffModsHelper(this, EffectMods[direction][type][saveType], saveType, 'save');
+        }
+        break;
+
+      default:
+        await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
+        await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
+        await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
+        await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+        break;
+
+    }
     // };
 
+    // console.log("actor.js _updateEffModsHelper END", { atkMods })
     return atkMods;
   }
   /**
@@ -2387,7 +2441,17 @@ export class OSRICActor extends Actor {
         thrown: 0,
       },
       save: {
-        all: 0
+        all: 0,
+        "paralyzation": 0,
+        "poison": 0,
+        "death": 0,
+        "rod": 0,
+        "staff": 0,
+        "wand": 0,
+        "petrification": 0,
+        "polymorph": 0,
+        "breath": 0,
+        "spell": 0,
       },
       ac: {
         base: undefined,
