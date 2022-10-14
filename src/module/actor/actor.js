@@ -2050,43 +2050,65 @@ export class OSRICActor extends Actor {
     };
 
     function _applyModifierFormula(direction, resultAction, change) {
-      switch (resultAction) {
-        case 'attack':
-          modifiers[direction].attack.value.push(change.value);
-          break;
-        case 'attack.melee':
-          modifiers[direction].attack.melee.push(change.value);
-          break;
-        case 'attack.ranged':
-          modifiers[direction].attack.ranged.push(change.value);
-          break;
-        case 'attack.thrown':
-          modifiers[direction].attack.thrown.push(change.value);
-          break;
 
-        case 'damage':
-          modifiers[direction].damage.value.push(change.value);
-          break;
-        case 'damage.melee':
-          modifiers[direction].damage.melee.push(change.value);
-          break;
-        case 'damage.ranged':
-          modifiers[direction].damage.ranged.push(change.value);
-          break;
-        case 'damage.thrown':
-          modifiers[direction].damage.thrown.push(change.value);
-          break;
+      if (resultAction.startsWith('attack')) {
+        switch (resultAction) {
+          case 'attack':
+            modifiers[direction].attack.value.push(change.value);
+            break;
+          case 'attack.melee':
+            modifiers[direction].attack.melee.push(change.value);
+            break;
+          case 'attack.ranged':
+            modifiers[direction].attack.ranged.push(change.value);
+            break;
+          case 'attack.thrown':
+            modifiers[direction].attack.thrown.push(change.value);
+            break;
+          default:
+            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
+            console.log("actor.js getModifiers", { resultAction })
+            break;
+        }
 
-        //TODO: manage save.poison,spell,death for now its just "save" for all
+      } else if (resultAction.startsWith('damage')) {
+        switch (resultAction) {
 
-        case 'save':
-          modifiers[direction][resultAction]['all'].push(change.value);
-          break;
+          case 'damage':
+            modifiers[direction].damage.value.push(change.value);
+            break;
+          case 'damage.melee':
+            modifiers[direction].damage.melee.push(change.value);
+            break;
+          case 'damage.ranged':
+            modifiers[direction].damage.ranged.push(change.value);
+            break;
+          case 'damage.thrown':
+            modifiers[direction].damage.thrown.push(change.value);
+            break;
 
-        default:
-          ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
-          console.log("actor.js getModifiers", { resultAction })
-          break;
+          default:
+            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
+            console.log("actor.js getModifiers", { resultAction })
+            break;
+        }
+
+      } else if (resultAction.startsWith('save')) {
+
+        // split save,poison,spell,rod
+        const saveTypes = resultAction.toLowerCase().split(',').map(text => text.trim());
+        saveTypes.splice(0, 1);
+
+        if (saveTypes.length) {
+          for (const sType of saveTypes) {
+            modifiers[direction]['save'][sType].push(change.value);
+          }
+        } else {
+          modifiers[direction]['save']['all'].push(change.value);
+        }
+      } else {
+        ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
+        console.log("actor.js getModifiers", { resultAction })
       }
     }
     function _processEffectTests(change, weapon) {
@@ -2107,7 +2129,8 @@ export class OSRICActor extends Actor {
       switch (triggerType) {
 
         case 'alignment':
-          if (triggerValue === 'all' || (actor.system.details.alignment === triggerValue)) {
+          const alignments = triggerValue.toLowerCase().split(',').map(text => text.trim());
+          if (alignments.includes(actor.system.details.alignment)) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
@@ -2120,7 +2143,8 @@ export class OSRICActor extends Actor {
           break;
 
         case 'size':
-          if (actor.system.attributes.size === triggerValue) {
+          const sizes = triggerValue.toLowerCase().split(',').map(text => text.trim());
+          if (sizes.includes(actor.system.attributes.size)) {
             _applyModifierFormula(direction, resultAction, change)
           }
           break;
