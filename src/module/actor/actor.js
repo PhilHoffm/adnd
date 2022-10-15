@@ -2439,30 +2439,33 @@ export class OSRICActor extends Actor {
    * 
    * //TODO: do we want to have pre-configured mods for specific statusEffects
    * 
-   * return statusEffectMods for this actor's modifiers 
+   * return statusModifiers for this actor's modifiers 
    * 
    * @returns statusEffect
    */
-  statusEffectMods() {
-
+  statusModifiers() {
+    const variantStandard = (game.osric.config.settings.osricVariant == '0');
     const statusEffect = {
       attack: {
         value: 0,
         melee: 0,
         ranged: 0,
         thrown: 0,
+        tags: [],
       },
       attacked: {
         value: 0,
         melee: 0,
         ranged: 0,
         thrown: 0,
+        tags: [],
       },
       damage: {
         value: 0,
         melee: 0,
         ranged: 0,
         thrown: 0,
+        tags: [],
       },
       save: {
         all: 0,
@@ -2476,10 +2479,12 @@ export class OSRICActor extends Actor {
         "polymorph": 0,
         "breath": 0,
         "spell": 0,
+        tags: [],
       },
       ac: {
         base: undefined,
         mod: 0,
+        tags: [],
       },
       statusList: [],
     };
@@ -2487,10 +2492,42 @@ export class OSRICActor extends Actor {
     if (this.hasStatusEffect('blind')) {
       // TODO: check for blind fighting?
       statusEffect.attack.value += -4;
+      // statusEffect.attacked.value += -4;
       statusEffect.ac.mod += 4;
       statusEffect.save.all += -4;
       if (!statusEffect.statusList.includes('blind'))
         statusEffect.statusList.push('blind');
+    }
+    if (this.hasStatusEffect('stun')) {
+      statusEffect.attacked.value += 4;
+      if (!statusEffect.statusList.includes('stun'))
+        statusEffect.statusList.push('stun');
+    }
+    if (this.hasStatusEffect('paralysis')) {
+      statusEffect.attacked.value += 4;
+      if (!statusEffect.statusList.includes('paralysis'))
+        statusEffect.statusList.push('paralysis');
+    }
+    if (this.hasStatusEffect('prone')) {
+      statusEffect.attacked.melee += 4;
+      statusEffect.attacked.ranged += -2;
+      statusEffect.attacked.thrown += -2;
+      if (!statusEffect.statusList.includes('prone'))
+        statusEffect.statusList.push('prone');
+    }
+    if (this.hasStatusEffect('restrain')) {
+      statusEffect.attacked.value += 2;
+      if (!statusEffect.statusList.includes('restrain'))
+        statusEffect.statusList.push('restrain');
+    }
+    //TODO: Need to add this status to the list
+    if (this.hasStatusEffect('charge')) {
+      statusEffect.attack.value += 2;
+      statusEffect.ac.mod += 2;
+      //negate dex?!?!?
+      statusEffect.ac.tags.push('nodex');
+      if (!statusEffect.statusList.includes('charge'))
+        statusEffect.statusList.push('charge');
     }
 
     //TODO cover?

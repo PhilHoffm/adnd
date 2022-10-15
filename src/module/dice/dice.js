@@ -136,8 +136,8 @@ async function processSave(dd) {
         const targetActor = token.actor;
 
         const statusEffects = {
-            // self: dd.source.statusEffectMods(),
-            target: token?.actor.statusEffectMods()
+            // self: dd.source.statusModifiers(),
+            target: token?.actor.statusModifiers()
         };
         const saveMods = {
             effects: {
@@ -486,8 +486,8 @@ async function osricAttackRoll(dd, targetToken) {
     let profHit = 0;
 
     const statusEffects = {
-        self: dd.source.statusEffectMods(),
-        target: targetToken ? targetToken?.actor.statusEffectMods() : undefined,
+        self: dd.source.statusModifiers(),
+        target: targetToken ? targetToken?.actor.statusModifiers() : undefined,
     };
     const attackMods = {
         effects: {
@@ -509,6 +509,10 @@ async function osricAttackRoll(dd, targetToken) {
         // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
         // default AC is front/melee
         nTargetAC = targetToken.actor.system.armorClass[dd.ac];
+        // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
+        if (dd.ac === 'normal' && statusEffects.target.ac.tags.length) {
+            nTargetAC = targetToken.actor.system.armorClass[statusEffects.target.ac.tags[0]];
+        }
         if (attackType) {
             switch (dd.ac) {
                 // case 'shieldless':
@@ -531,6 +535,7 @@ async function osricAttackRoll(dd, targetToken) {
 
             }
         }
+        //apply modifiers to AC if status mods exist for it
         nTargetAC += parseInt(statusEffects.target.ac.mod);
         sNameTarget = targetToken.name || targetToken.actor.name;
 

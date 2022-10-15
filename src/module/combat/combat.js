@@ -627,8 +627,8 @@ export async function getDamageFormulas(targetToken, dd) {
     }
 
     const statusEffects = {
-        self: dd.source.statusEffectMods(),
-        target: targetToken?.actor.statusEffectMods()
+        self: dd.source.statusModifiers(),
+        target: targetToken?.actor.statusModifiers()
     };
     const attackMods = {
         effects: {
