@@ -180,27 +180,27 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         return str.replace(regex, () => data.shift());
     }
     const _evaluateFormulaValue = async (match, p1, offset, string) => {
-        // console.log("effects.js _evaluateFormulaValue ", { match, p1, offset, string });
+        // console.log("effects.js applyActionEffect ", { match, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
         let formula = p1.replace(/[\[\[\]\]]/g, '');
-        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, {system : targetToken.actor.getRollData() });
-        console.log("effects.js _evaluateFormulaValue ", { formulaResult });
+        // const rollData = { system: targetToken.actor.getRollData() };
+        const rollData = targetToken.actor.getRollData();
+        // console.log("effects.js applyActionEffect ", { rollData, rollData2 });
+        // console.log("effects.js applyActionEffect ", { formula, rollData }, { system: targetToken.actor.getRollData() });
+        const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
+        // console.log("effects.js applyActionEffect ", { formulaResult });
         return formulaResult;
     }
     const _evalKeys = async (changes) => {
-        // changes.forEach(async (value, index) => {
         for (let index = 0; index < changes.length; index++) {
             // manage "dice rolls" within the key/value
             const regEx = new RegExp("(\\[.*\\])", "ig");
             if (changes[index].key.match(regEx)) {
-                // changes[index].key = await changes[index].key.replace(regEx, _evaluateFormulaValue)
                 changes[index].key = await replaceAsync(changes[index].key, regEx, _evaluateFormulaValue);
             }
             if (changes[index].value.match(regEx)) {
-                // changes[index].value = await changes[index].value.replace(regEx, _evaluateFormulaValue)
                 changes[index].value = await replaceAsync(changes[index].value, regEx, _evaluateFormulaValue);
             }
-
         }
         return changes;
     };

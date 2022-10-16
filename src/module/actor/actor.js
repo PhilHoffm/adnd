@@ -441,7 +441,7 @@ export class OSRICActor extends Actor {
     }
     let armorMod = 0;
     if (data.mods?.ac?.value) {
-      const modValue = parseInt(data.ac.value || 0);
+      const modValue = parseInt(data.mods.ac.value || 0);
       armorMod = -(modValue);
     }
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
@@ -2528,6 +2528,12 @@ export class OSRICActor extends Actor {
       statusEffect.ac.tags.push('nodex');
       if (!statusEffect.statusList.includes('charge'))
         statusEffect.statusList.push('charge');
+    }
+    if (this.hasStatusEffect('invisible')) {
+      statusEffect.attack.value += 2;
+      statusEffect.attacked.value += -4;
+      if (!statusEffect.statusList.includes('invisible'))
+        statusEffect.statusList.push('invisible');
     }
 
     //TODO cover?

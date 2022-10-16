@@ -496,7 +496,7 @@ export class OSRICActorSheet extends ActorSheet {
    */
   async _prepareMemorization(data) {
     for (const spellType of ['arcane', 'divine']) {
-      if (data.system.memorizations[spellType]) {
+      if (data.system?.memorizations?.[spellType]) {
         for (let level = 0; level < data.system.memorizations[spellType].memslots.length; level++) {
           for (let slot = 0; slot < Object.values(data.system.memorizations[spellType].memslots[level]).length; slot++) {
             const spellId = data.system.memorizations[spellType].memslots[level][slot].id;
