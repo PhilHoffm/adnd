@@ -72,3 +72,5 @@ src/osric.lock
 
 .VSCodeCounter/
 .gitignore
+.vs/
+.vscode/
