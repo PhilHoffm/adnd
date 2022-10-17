@@ -454,7 +454,6 @@ export class OSRICActor extends Actor {
     data.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
     data.armorClass.other = -(otherArmor);
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
-    data.armorClass.modEffects = -(parseInt(data.mods?.ac?.value || 0));
     ///
 
     /**
@@ -510,11 +509,11 @@ export class OSRICActor extends Actor {
     }
 
     let armorRangedBaseRear = armorRangedBase;
-    let armorRangedModRear = armorRangedMod;
     if (data.mods?.ac?.ranged?.rear?.base) {
       const modValue = parseInt(data.mods.ac.ranged.rear.base || bestArmor);
       if (modValue < armorRangedBaseRear) armorRangedBaseRear = modValue;
     }
+    let armorRangedModRear = (armorRangedMod);
     if (data.mods?.ac?.ranged?.rear?.value) {
       const modValue = parseInt(data.ac.ranged.rear.value || 0);
       armorRangedModRear = -(modValue);
@@ -531,10 +530,16 @@ export class OSRICActor extends Actor {
       const modValue = parseInt(data.mods.ac.front.base || bestArmor);
       if (modValue < armorBaseFront) armorBaseFront = modValue;
     }
-    let armorFrontMod = armorMod;
+    let armorFrontMod = (armorMod);
     if (data.mods?.ac?.front?.value) {
       const modValue = parseInt(data.ac.front.value || 0);
       armorFrontMod = -(modValue);
+    }
+
+    let armorRearMod = (armorMod);
+    if (data.mods?.ac?.rear?.value) {
+      const modValue = parseInt(data.ac.rear.value || 0);
+      armorRearMod = -(modValue);
     }
 
     //----------------
@@ -545,7 +550,7 @@ export class OSRICActor extends Actor {
     // }
 
     // let armorFront = data.mods?.ac?.front?.value ? parseInt(data.mods.ac.front.value || 0) : 0;
-    let armorRear = data.mods?.ac?.rear?.value ? parseInt(data.mods.ac.rear.value) : 0;
+    // let armorRear = data.mods?.ac?.rear?.value ? parseInt(data.mods.ac.rear.value) : 0;
 
     // let armorMeleeFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
     // let armorMeleeRear = data.mods?.ac?.rear?.melee ? parseInt(data.mods.ac.rear.melee) : 0;
@@ -553,93 +558,103 @@ export class OSRICActor extends Actor {
     let armorRangedFront = data.mods?.ac?.front?.ranged ? parseInt(data.mods.ac.front.ranged) : 0;
     let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
-    // console.log("actor.js _prepareArmorClass data.armorClass", { armorFront, armorRear, armorMeleeFront, armorMeleeRear, armorRangedFront, armorRangedRear })
+    console.log("actor.js _prepareArmorClass", { armorBaseFront, armorFrontMod, armorBaseRear, armorRearMod, armorRangedFront, armorRangedRear, })
 
     // complete AC with everything
-    data.armorClass.normal =
+    data.armorClass.normal = Math.min(10,
       // data.armorClass.armor +
       armorBaseFront +
       armorFrontMod +
       data.armorClass.shield +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
+      // data.armorClass.modEffects +
       data.armorClass.other +
-      data.armorClass.dex;
+      data.armorClass.dex
+    );
 
     // remove shield
-    data.armorClass.shieldless =
+    data.armorClass.shieldless = Math.min(10,
       // data.armorClass.armor +
       armorBaseFront +
       armorFrontMod +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
+      // data.armorClass.modEffects +
       data.armorClass.other +
-      data.armorClass.dex;
+      data.armorClass.dex
+    )
 
     // remove dex/shield
-    data.armorClass.rear =
+    data.armorClass.rear = Math.min(10,
       // data.armorClass.armor +
       armorBaseRear +
-      armorRear +
+      armorRearMod +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other;
+      // data.armorClass.modEffects +
+      data.armorClass.other
+    )
 
     // ignore armor base AC but keep mods
-    data.armorClass.touch =
+    data.armorClass.touch = Math.min(10,
       data.attributes.ac.value +
       data.armorClass.shield +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
+      // data.armorClass.modEffects +
       data.armorClass.other +
-      data.armorClass.dex - bestArmorMod;
+      data.armorClass.dex - bestArmorMod
+    )
 
     // ignore armor base ac but keep mods minus dex/shield from rear
-    data.armorClass.touchrear =
+    data.armorClass.touchrear = Math.min(10,
       data.attributes.ac.value +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other - bestArmorMod;
+      // data.armorClass.modEffects +
+      data.armorClass.other - bestArmorMod
+    )
 
     // ignore dex
-    data.armorClass.nodex =
+    data.armorClass.nodex = Math.min(10,
       data.armorClass.armor +
       data.armorClass.shield +
       data.armorClass.ring +
       data.armorClass.cloak +
-      data.armorClass.modEffects +
+      // data.armorClass.modEffects +
       armorFrontMod +
-      data.armorClass.other;
+      data.armorClass.other
+    )
 
     // ranged specific AC
-    data.armorClass.ranged = parseInt(
-      // armorRangedBase +
-      // armorRangedMod +
-      armorRangedBaseFront +
-      armorRangedModFront +
-      data.armorClass.shield +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorRangedFront +
-      data.armorClass.dex);
+    data.armorClass.ranged = Math.min(10,
+      parseInt(
+        // armorRangedBase +
+        // armorRangedMod +
+        armorRangedBaseFront +
+        armorRangedModFront +
+        data.armorClass.shield +
+        data.armorClass.ring +
+        data.armorClass.cloak +
+        // data.armorClass.modEffects +
+        data.armorClass.other +
+        armorRangedFront +
+        data.armorClass.dex)
+    )
 
-    data.armorClass.rangedrear = parseInt(
-      // armorRangedBase +
-      // armorRangedMod +
-      armorRangedBaseRear +
-      armorRangedModRear +
-      data.armorClass.ring +
-      data.armorClass.cloak +
-      data.armorClass.modEffects +
-      data.armorClass.other +
-      armorRangedRear);
+    data.armorClass.rangedrear = Math.min(10,
+      parseInt(
+        // armorRangedBase +
+        // armorRangedMod +
+        armorRangedBaseRear +
+        armorRangedModRear +
+        data.armorClass.ring +
+        data.armorClass.cloak +
+        // data.armorClass.modEffects +
+        data.armorClass.other +
+        armorRangedRear)
+    )
 
     // melee specific AC
     // data.armorClass.melee = parseInt(

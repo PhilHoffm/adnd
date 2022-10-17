@@ -9,7 +9,7 @@ import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICToken, OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder } from "./overrides.js";
+import { OSRICRollTable, OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder } from "./overrides.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -73,6 +73,7 @@ Hooks.once('init', async function () {
     OSRICActorSheet,
     // OSRICJournalSheet,
     OSRICTokenDocument,
+    OSRICRollTable,
     config: OSRIC,
     const: CONST,
     diceManager: diceManager,
@@ -110,9 +111,11 @@ Hooks.once('init', async function () {
   CONFIG.Actor.documentClass = OSRICActor;
   CONFIG.Item.documentClass = OSRICItem;
   CONFIG.Combat.documentClass = OSRICCombat;
+  CONFIG.RollTable.documentClass = OSRICRollTable;
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.documentClass = OSRICTokenDocument;
   CONFIG.Token.objectClass = OSRICToken;
+
   // CONFIG.Token.documentClass = OSRICFormApplication;
 
   /**
