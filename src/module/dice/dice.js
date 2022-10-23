@@ -358,7 +358,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
         dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
     }
 
-    if (dd.targets.size > 0 && (dd.item && dd.item.type === 'weapon')) {
+    if (dd.targets.size > 0 && (dd.item && dd.options.isWeapon)) {
         dd.targets.forEach(target => _processRollDamage(target));
     } else {
         console.log("dice.js rollDamage NO TARGET", dd.targets);

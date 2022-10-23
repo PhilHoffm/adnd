@@ -1093,7 +1093,7 @@ export class OSRICActor extends Actor {
     // console.log("actor.js _chatRoll token===================", { token });
     // console.log("actor.js _chatRoll", { data, actionSource });
 
-    const actions = actionSource.system.actionList[data.actionGroup].actions;
+    const actions = data.actionGroup ? actionSource.system.actionList[data.actionGroup].actions : actionSource.system.actionList;
     const rAG = actionSource.system.actionList[data.actionGroup];
 
     let cardData = {
@@ -1104,6 +1104,7 @@ export class OSRICActor extends Actor {
       owner: this.id,
       actions: actions,
       actionGroupData: rAG,
+      actionGroups: actionSource.system.actionList,
       ...data
     };
 

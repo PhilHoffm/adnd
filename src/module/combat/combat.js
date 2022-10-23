@@ -538,15 +538,16 @@ export async function getRolledDamage(dd) {
         // damage multipliers from mods.*'
         //TODO add flavor for this
         // multiplier general/all
-        if (dd.source.system.s?.damage?.multiplier?.value) {
+        if (dd.source.system.mods?.damage?.multiplier?.value) {
             const multiplier = parseInt(dd.source.system.mods.damage.multiplier.value);
             rolledTotal *= multiplier;
             if (rolledTotal < 0) rolledTotal = 1;
         }
 
         // multiplier by ranged/melee/thrown
-        if (dd.source.system.mods?.damage?.multiplier?.[dd.item.system.attack.type]) {
-            const multiplier = parseInt(dd.source.system.mods.damage.multiplier[dd.item.system.attack.type]);
+        const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+        if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
+            const multiplier = parseInt(dd.source.system.mods.damage.multiplier[attackType]);
             rolledTotal *= multiplier;
             if (rolledTotal < 0) rolledTotal = 1;
         }
@@ -655,7 +656,7 @@ export async function getDamageFormulas(targetToken, dd) {
     }
 
 
-    if (sourceItem && sourceItem.type === 'weapon') {
+    if (dd.options.isWeapon && sourceItem && sourceItem.type === 'weapon') {
         // add in magic bonus damage
         const weaponFormulaDamage = sourceItem.system.damage.normal;
         const weaponFormulaBonusDamage = sourceItem.system.damage.magicBonus;

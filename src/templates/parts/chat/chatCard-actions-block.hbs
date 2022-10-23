@@ -1,122 +1,130 @@
-{{!-- {{log "chatCard-actions-block.hbs config" config}}
+{{!-- {{log "chatCard-actions-block.hbs this" this}}
+{{log "chatCard-actions-block.hbs config" config}}
 {{log "chatCard-actions-block.hbs data" data}}
 {{log "chatCard-actions-block.hbs actions" actions}}
 {{log "chatCard-actions-block.hbs sourceToken" sourceToken}}
 {{log "chatCard-actions-block.hbs sourceActor" sourceActor}} 
 {{log "chatCard-actions-block.hbs message-->" message}}
-{{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}} --}}
+{{log "chatCard-actions-block.hbs actionGroups-->" actionGroups}} --}}
+{{!-- {{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}} --}}
 
-{{#each actions as |action index|}}
-    
-    {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
-
-    <div class="actionChat-list" data-owner-id="{{../owner}}" data-source-actor-id="{{../sourceActor.id}}"
-        data-source-token-id="{{../sourceToken.id}}" data-item-id="{{../item.id}}" data-action-id="{{action.index}}">
-
-        {{!-- <div class="action-image">
-            <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="60" height="60" />
-        </div> --}}
-
-        {{#if (eq action.type 'use')}}
-            <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
-                <div class="flexrow">
-                    <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.use"}}</div>
-                </div>
-            </button>
-        {{/if}}
-
-        {{#if (eq action.type 'cast')}}
-            <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
-                <div class="flexrow">
-                    <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}</div>
-                </div>
-            </button>
-        {{/if}}
-
-        {{#includes action.type 'melee||ranged'}}
-            <button class="chatCard-button" data-action="action-attack-roll">
-                <div class="flexrow">
-                    {{!-- <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="24"height="24" /> --}}
-                    <div class="action-icon" >
-                        <img src="{{action.img}}" title="{{action.name}}" />
-                    </div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.attack"}}</div>
-                </div>
-            </button>
-        {{/includes}}
-
-        {{!-- {{#includes action.type 'cast||castmelee||castranged||melee||range'}} --}}
-        {{#includes action.type 'cast||melee||ranged'}}
-            {{#if (eq action.saveCheck.type 'none')}}
-                {{!-- Do nothing --}}
-            {{else}}
-                <button data-action="save-roll">
-                    <div class="flexrow">
-                        <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
-                        <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}</div>
-                    </div>
-
-                </button>
-            {{/if}}
-        {{/includes}}
-
-        {{#if (eq action.type 'damage')}}
-            <button class="chatCard-button" data-action="action-damage-roll">
-                <div class="flexrow">
-                    <div class="short-field" >
-                        <img class="" src="{{action.img}}" title="{{action.name}}" />
-                    </div>
-                    <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
-                        {{localize "OSRIC.chat.damage"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
-                    </div>
-                </div>
-            </button>
-
-        {{/if}}
-
-        {{#if (eq action.type 'heal')}}
-            <button class="chatCard-button" data-action="action-heal-roll">
-                <div class="flexrow">
-                    <div class="action-icon" >
-                        <img class="" src="{{action.img}}" title="{{action.name}}" />
-                    </div>
-                    <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
-                </div>
-                
-            </button>
-        {{/if}}
-
-        {{#if (eq action.type 'effect')}}
-        {{log "action.effect.tooltip" action}}
-            <button class="chatCard-button" data-action="action-effect-roll" data-tooltip="{{action.effect.toolTip}}" >
-                <div class="flexrow">
-                    <div class="short-field" >
-                        <img class="" src="{{action.img}}" title="{{action.name}}" />
-                    </div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.effect"}} ({{action.effect.changes.0.key}})</div>
-                </div>
+{{#each actionGroups as |actionGroup index|}}
+    <fieldset>
+        <legend>{{ actionGroup.data.name }}</legend>
+        {{#each actionGroup.actions as |action index|}}
             
+            {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
 
-            </button>
-        {{/if}}
+            <div class="actionChat-list" data-owner-id="{{../../owner}}" data-source-actor-id="{{../../sourceActor.id}}"
+                data-source-token-id="{{../../sourceToken.id}}" data-item-id="{{../../item.id}}" data-action-id="{{action.index}}">
 
-        {{#includes action.type 'cast||melee||ranged'}}
-            {{#if (eq action.abilityCheck.type 'none')}}
-                {{!-- Do nothing --}}
-            {{else}}
-                <button class="chatCard-button" data-action="ability-roll">
-                <div class="flexrow">
-                    <div class="action-icon" >
-                        <img src="{{action.img}}" title="{{action.name}}" />
-                    </div>
-                    <div class="center-text text-trunc">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
-                </div>
-                </button>
-            {{/if}}
-        {{/includes}}
-    </div>
+                {{!-- <div class="action-image">
+                    <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="60" height="60" />
+                </div> --}}
+
+                {{#if (eq action.type 'use')}}
+                    <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
+                        <div class="flexrow">
+                            <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
+                            <div class="center-text text-trunc">{{localize "OSRIC.chat.use"}}</div>
+                        </div>
+                    </button>
+                {{/if}}
+
+                {{#if (eq action.type 'cast')}}
+                    <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
+                        <div class="flexrow">
+                            <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
+                            <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}</div>
+                        </div>
+                    </button>
+                {{/if}}
+
+                {{#includes action.type 'melee||ranged'}}
+                    <button class="chatCard-button" data-action="action-attack-roll">
+                        <div class="flexrow">
+                            {{!-- <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="24"height="24" /> --}}
+                            <div class="action-icon" >
+                                <img src="{{action.img}}" title="{{action.name}}" />
+                            </div>
+                            <div class="center-text text-trunc">{{localize "OSRIC.chat.attack"}}</div>
+                        </div>
+                    </button>
+                {{/includes}}
+
+                {{!-- {{#includes action.type 'cast||castmelee||castranged||melee||range'}} --}}
+                {{#includes action.type 'cast||melee||ranged'}}
+                    {{#if (eq action.saveCheck.type 'none')}}
+                        {{!-- Do nothing --}}
+                    {{else}}
+                        <button data-action="save-roll">
+                            <div class="flexrow">
+                                <div class="action-icon"><img src="{{action.img}}" title="{{action.name}}" /></div>
+                                <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}</div>
+                            </div>
+
+                        </button>
+                    {{/if}}
+                {{/includes}}
+
+                {{#if (eq action.type 'damage')}}
+                    <button class="chatCard-button" data-action="action-damage-roll">
+                        <div class="flexrow">
+                            <div class="short-field" >
+                                <img class="" src="{{action.img}}" title="{{action.name}}" />
+                            </div>
+                            <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
+                                {{localize "OSRIC.chat.damage"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
+                            </div>
+                        </div>
+                    </button>
+
+                {{/if}}
+
+                {{#if (eq action.type 'heal')}}
+                    <button class="chatCard-button" data-action="action-heal-roll">
+                        <div class="flexrow">
+                            <div class="action-icon" >
+                                <img class="" src="{{action.img}}" title="{{action.name}}" />
+                            </div>
+                            <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
+                        </div>
+                        
+                    </button>
+                {{/if}}
+
+                {{#if (eq action.type 'effect')}}
+                {{log "action.effect.tooltip" action}}
+                    <button class="chatCard-button" data-action="action-effect-roll" data-tooltip="{{action.effect.toolTip}}" >
+                        <div class="flexrow">
+                            <div class="short-field" >
+                                <img class="" src="{{action.img}}" title="{{action.name}}" />
+                            </div>
+                            <div class="center-text text-trunc">{{localize "OSRIC.chat.effect"}} ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
+                        </div>
+                    
+
+                    </button>
+                {{/if}}
+
+                {{#includes action.type 'cast||melee||ranged'}}
+                    {{#if (eq action.abilityCheck.type 'none')}}
+                        {{!-- Do nothing --}}
+                    {{else}}
+                        <button class="chatCard-button" data-action="ability-roll">
+                        <div class="flexrow">
+                            <div class="action-icon" >
+                                <img src="{{action.img}}" title="{{action.name}}" />
+                            </div>
+                            <div class="center-text text-trunc">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
+                        </div>
+                        </button>
+                    {{/if}}
+                {{/includes}}
+            </div>
+        {{/each}}
+
+    </fieldset>
 {{/each}}
 
 

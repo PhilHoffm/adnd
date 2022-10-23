@@ -52,8 +52,9 @@ export function prepareDerivedData(object) {
                 let tooltip = action.effect.changes.map(change => `(${change.key}/${change.value})`).join(', ');
                 if (tooltip) {
                     // these cause foundry to try and parse our a dice roll so we stop it
-                    tooltip = tooltip.replace(/(\[\[)/, '[');
-                    tooltip = tooltip.replace(/(\]\])/, ']');
+                    // tooltip = tooltip.replace(/(\[\[)/, '[');
+                    // tooltip = tooltip.replace(/(\]\])/, ']');
+                    tooltip = tooltip.replace(/[\[\[\]\]]/g, '');
                 }
                 action.effect.toolTip = tooltip;
             }
@@ -410,9 +411,9 @@ export async function populateFormulaEvals(object, actions) {
                 try {
                     let roll = new Roll(action.formula, rollData);
                     await roll.evaluate({ async: true });
-                    // console.log("action.js populateFormulaEvals", { roll });
                     action.formulaEvaluated = roll.formula;
                 } catch (err) {
+                    console.log(`action.js populateFormulaEvals error ${err}`, { object, actions, rollData });
                     action.formulaEvaluated = action.formula;
                 }
             }

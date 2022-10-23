@@ -230,6 +230,7 @@ export class OSRICItem extends Item {
       owner: data.sourceActor.id,
       actions: data.actions,
       actionGroupData: rAG,
+      actionGroups: this.system.actionList,
       ...data
     };
 

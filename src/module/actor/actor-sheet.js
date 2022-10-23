@@ -1171,13 +1171,10 @@ export class OSRICActorSheet extends ActorSheet {
       item = this.actor.getEmbeddedDocument("Item", itemId);
     }
 
-    let data = undefined;
-    if (actionGroup) {
-      data = {
-        actionGroup: actionGroup,
-        type: 'action',
-        item: item,
-      }
+    const data = {
+      actionGroup: actionGroup,
+      type: 'action',
+      item: item,
     }
 
     const actionSource = item ? item : this.actor;
