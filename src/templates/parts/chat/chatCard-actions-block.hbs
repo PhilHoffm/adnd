@@ -68,13 +68,34 @@
                 {{/includes}}
 
                 {{#if (eq action.type 'damage')}}
-                    <button class="chatCard-button" data-action="action-damage-roll">
-                        <div class="flexrow">
+                    <button class="chatCard-button" data-action="action-damage-roll" data-tooltip="
+                                    {{#if action.formulaEvaluated}}
+                                      {{ action.formulaEvaluated }}
+                                    {{else}}
+                                      {{action.formula}}
+                                    {{/if}}
+                                    {{#if (eq action.damagetype 'none')}}
+                                      {{else}}/{{ action.damagetype }}
+                                    {{/if}}">
+                        <div style="min-width:0;flex-shrink:0;" class="flexrow">
                             <div class="short-field" >
                                 <img class="" src="{{action.img}}" title="{{action.name}}" />
                             </div>
-                            <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">
-                                {{localize "OSRIC.chat.damage"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}}{{#if (eq action.damagetype 'none')}}{{else}}/{{ action.damagetype }}{{/if}})
+                            <div class="center-text text-trunc">
+                                {{localize "OSRIC.chat.damage"}} (
+                                    {{#if action.misc}}
+                                      {{{action.misc}}}
+                                    {{else}}
+                                     {{#if action.formulaEvaluated}}
+                                       {{ action.formulaEvaluated }}
+                                     {{else}}
+                                       {{action.formula}}
+                                     {{/if}}
+                                     {{#if (eq action.damagetype 'none')}}
+                                       {{else}}/{{ action.damagetype }}
+                                     {{/if}}
+                                    {{/if}}
+                                    )
                             </div>
                         </div>
                     </button>
@@ -94,7 +115,7 @@
                 {{/if}}
 
                 {{#if (eq action.type 'effect')}}
-                {{log "action.effect.tooltip" action}}
+                {{!-- {{log "action.effect.tooltip" action}} --}}
                     <button class="chatCard-button" data-action="action-effect-roll" data-tooltip="{{action.effect.toolTip}}" >
                         <div class="flexrow">
                             <div class="short-field" >
