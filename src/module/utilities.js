@@ -539,13 +539,15 @@ export async function postNPCTokenCreate(token) {
  * @returns 
  */
 export function sortByRecordName(a, b) {
-    const nameA = a.name.toLowerCase();
-    const nameB = b.name.toLowerCase();
-    if (nameA < nameB) {
-        return -1;
-    }
-    if (nameA > nameB) {
-        return 1;
+    if (a?.name && b?.name) {
+        const nameA = a.name.toLowerCase();
+        const nameB = b.name.toLowerCase();
+        if (nameA < nameB) {
+            return -1;
+        }
+        if (nameA > nameB) {
+            return 1;
+        }
     }
     return 0;
 }

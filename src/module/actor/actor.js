@@ -764,16 +764,16 @@ export class OSRICActor extends Actor {
   _prepareCharacterItems(data) {
     // console.log("actor.js _prepareCharacterItems data-->", data);
 
-    data.weapons = this.items.filter(function (item) { return item.type === 'weapon' });
+    data.weapons = this.items.filter(function (item) { return item.type === 'weapon' }).sort(utilitiesManager.sortByRecordName);
 
     data.potions = this.items.filter(function (item) { return item.type === 'potion' });
 
-    data.proficiencies = this.items.filter(function (item) { return item.type === 'proficiency' });
+    data.proficiencies = this.items.filter(function (item) { return item.type === 'proficiency' }).sort(utilitiesManager.sortByRecordName);
 
-    data.skills = this.items.filter(function (item) { return (item.type === 'skill') });
+    data.skills = this.items.filter(function (item) { return (item.type === 'skill') }).sort(utilitiesManager.sortByRecordName);
 
     // spells but not type scroll
-    data.spells = this.items.filter(function (item) { return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() !== 'scroll' });
+    data.spells = this.items.filter(function (item) { return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() !== 'scroll' }).sort(utilitiesManager.sortByRecordName);
 
     // spells but type set to scroll
     data.scrolls = this.items.filter(function (item) {
