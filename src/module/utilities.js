@@ -498,6 +498,21 @@ export async function postNPCTokenCreate(token) {
             break;
     }
 
+    /**
+     * do this so we can calculate xp at drop time with current hp for older systems 
+     * 
+     * 15+(@system.attributes.hp.max*100) would be 15+maxHP*100 and when killed granted to party xp
+     * 
+     */
+    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, mergeObject(token.actor.getRollData(),
+        {
+            system: {
+                attributes: {
+                    hp: { max: hp }
+                }
+            }
+        }) || 0);
+
     // set values for updates
     const actorUpdates = {
         "system.attributes.hp.value": hp,
@@ -509,6 +524,7 @@ export async function postNPCTokenCreate(token) {
         'name': newName,
         "width": sizeSetting,
         "height": sizeSetting,
+        "xp.value": xpTotal,
     };
 
     // generate coin formulas when spawning npc
