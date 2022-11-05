@@ -504,27 +504,31 @@ export async function postNPCTokenCreate(token) {
      * 15+(@system.attributes.hp.max*100) would be 15+maxHP*100 and when killed granted to party xp
      * 
      */
-    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, mergeObject(token.actor.getRollData(),
+    const rollData = mergeObject(token.actor.getRollData(),
         {
             system: {
                 attributes: {
                     hp: { max: hp }
                 }
             }
-        }) || 0);
+        }) || 0;
+
+    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, rollData);
+
+    console.log("utilities.js postNPCTokenCreate", { rollData, xpTotal })
 
     // set values for updates
     const actorUpdates = {
         "system.attributes.hp.value": hp,
         "system.attributes.hp.max": hp,
         "system.attributes.hp.min": 0,
+        "system.xp.value": xpTotal,
         "name": newName,
     };
     const tokenUpdates = {
         'name': newName,
         "width": sizeSetting,
         "height": sizeSetting,
-        "xp.value": xpTotal,
     };
 
     // generate coin formulas when spawning npc
