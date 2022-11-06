@@ -1730,9 +1730,11 @@ export class OSRICActor extends Actor {
 
     const arcaneSpellList = game.collections.get('Item').filter(i =>
       i.type === 'spell' &&
+      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
       i.system.type.toLowerCase() === 'arcane');
     const divineSpellList = game.collections.get('Item').filter(i =>
       i.type === 'spell' &&
+      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
       i.system.type.toLowerCase() === 'divine');
 
     const packItems = game.osric.library.packs?.items;
@@ -1740,9 +1742,11 @@ export class OSRICActor extends Actor {
     // console.log("actor.js _prepareSpellsByLevel", { packItems });
     const arcanePackList = packItems?.filter(i =>
       i.type === 'spell' &&
+      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
       i.system.type.toLowerCase() === 'arcane');
     const divinePackList = packItems?.filter(i =>
       i.type === 'spell' &&
+      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
       i.system.type.toLowerCase() === 'divine');
 
     // console.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
