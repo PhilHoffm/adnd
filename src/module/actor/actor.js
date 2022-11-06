@@ -2180,6 +2180,11 @@ export class OSRICActor extends Actor {
           }
           break;
 
+        case 'always':
+          console.log("actor.js getModifiers always", { triggerType, resultAction });
+          _applyModifierFormula(direction, resultAction, change);
+          break;
+
         case 'hitdice':
           console.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
@@ -2187,6 +2192,7 @@ export class OSRICActor extends Actor {
         case 'weapontype':
           console.log("actor.js getModifiers TODO", { triggerType, resultAction })
           break;
+
 
         default:
           ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)
@@ -2263,6 +2269,8 @@ export class OSRICActor extends Actor {
     const EffectMods = this.getModifiers(actor, this, direction, itemSource);
     // console.log("actor.js getAttackMods", { EffectMods })
 
+    //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
+    // to get the rollData from target/attacker when applied to other side?
     async function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
       // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
       if (modsArray && modsArray.length) {

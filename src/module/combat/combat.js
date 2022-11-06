@@ -703,7 +703,7 @@ export async function getDamageFormulas(targetToken, dd) {
         }
 
         const rollData = _bonusFormulaHelper(profDamage);
-        // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
+        console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
         const formulaTail = (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
 
@@ -772,7 +772,7 @@ export async function getDamageFormulas(targetToken, dd) {
         // Need to see if the bonusFormula exists and append if so
 
         const rollData = _bonusFormulaHelper(profDamage);
-        // console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
+        console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
 
         let formulaCalcs;
         if (bonusFormula.length) {

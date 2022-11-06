@@ -383,6 +383,7 @@ export async function useActionCharge(actor, itemSource, action) {
  * @param {String} formula 
  */
 export async function evaluateFormulaValue(formula, data = {}) {
+
     console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
         let fRoll;
