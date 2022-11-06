@@ -547,7 +547,7 @@ export class PartySidebar extends SidebarTab {
             if (token.actor.type === 'npc') {
                 const dupe = (this.getAwards().filter((awrd) => { return awrd.sourceId === token.id }).length > 0);
                 if (!dupe) {
-                    const xp = token.actor.system.xp.value || 0;
+                    const xp = parseInt(token.actor.system.xp.value) || 0;
                     this.addAward(`${token.name} defeated`, xp, token.id);
                 } else {
                     console.log("party.js addDefeatedAward same defeated token already exists for ", { token });
