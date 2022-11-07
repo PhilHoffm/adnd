@@ -163,16 +163,18 @@ async function processSave(dd) {
             modsStatusEffects += saveMods.status.target[`${saveType}`]
 
         const nTarget = targetActor.system.saves[saveType].value;
-        // dd.options.formula += targetActor.getSaveModifiersFromEffects(saveType, dd.action);
         let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
         if (modsSelfEffects) {
-            bonusFormula.push('@selfEffects');
+            // bonusFormula.push('@selfEffects');
+            bonusFormula.push(`${modsSelfEffects}`);
         }
         if (modsTargetEffects) {
-            bonusFormula.push('@targetedEffects');
+            // bonusFormula.push('@targetedEffects');
+            bonusFormula.push(`${modsTargetEffects}`);
         }
         if (modsStatusEffects) {
-            bonusFormula.push('@targetStatus');
+            // bonusFormula.push('@targetStatus');
+            bonusFormula.push(`${modsStatusEffects}`);
         }
 
         // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
@@ -182,7 +184,7 @@ async function processSave(dd) {
             selfEffects: modsSelfEffects,
             targetStatus: modsStatusEffects,
         });
-        const formula = dd.formula + (bonusFormula.length ? ' ' + bonusFormula.join('+') : '');
+        const formula = dd.formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
 
         // console.log("dice.js processSave _processSave", { rollData, formula });
 
@@ -663,14 +665,18 @@ async function osricAttackRoll(dd, targetToken) {
         // insert attack mods for effects
         const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
         const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
-        if (selfEffects) bonusFormula.push("@selfEffects");
-        if (targetEffects) bonusFormula.push("@targetEffects");
+        // if (selfEffects) bonusFormula.push("@selfEffects");
+        // if (targetEffects) bonusFormula.push("@targetEffects");
+        if (selfEffects) bonusFormula.push(`${selfEffects}`);
+        if (targetEffects) bonusFormula.push(`${targetEffects}`);
 
         // insert attack mods for status effects
         const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
         const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
-        if (selfStatus) bonusFormula.push("@selfStatus");
-        if (targetStatus) bonusFormula.push("@targetStatus");
+        // if (selfStatus) bonusFormula.push("@selfStatus");
+        // if (targetStatus) bonusFormula.push("@targetStatus");
+        if (selfStatus) bonusFormula.push(`${selfStatus}`);
+        if (targetStatus) bonusFormula.push(`${targetStatus}`);
 
         const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
         let roll;
@@ -932,7 +938,7 @@ export async function rollSave(event) {
         const nTarget = dataset.target;
 
         // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
-        const sFormula = 'd20' + sourceActor.getSaveModifiersFromEffects(saveType);
+        const sFormula = 'd20+' + sourceActor.getSaveModifiersFromEffects(saveType);
         let label = `Saving versus ${dataset.label}`;
         console.log("dice.js rollSave", { sFormula });
 
@@ -988,6 +994,7 @@ export async function osricRoll(source = null, data = null, sLabel = "Rolling ",
         let roll;
         try {
             roll = await new Roll(sFormula, data, { rollMode: situational.rollMode }).roll({ async: true });
+            console.log("dice.js osricRoll", { roll, data });
             // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         } catch (err) {
             console.error(err);

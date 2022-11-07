@@ -2141,7 +2141,8 @@ export class OSRICActor extends Actor {
       const triggers = keys[0].split(".").map(text => text.trim());
       //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
-      // console.log("actor.js getModifiers _processEffectTests", { keys, resultAction, triggers, direction, triggerType, triggerValue })
+
+      console.log("actor.js getModifiers _processEffectTests", { actor, keys, resultAction, triggers, direction, triggerType, triggerValue })
 
       //TODO: maybe check for comma in resultAction and if so split and run this per entry 
       // so you can configure something like "target.alignment.ne,ce,le:attack" ?
@@ -2156,7 +2157,9 @@ export class OSRICActor extends Actor {
           break;
 
         case 'type':
-          const types = actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
+          const types = actor.type === 'character' ?
+            [actor.system.details.race.name.toLowerCase().trim()] :
+            actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
           if (types.includes(triggerValue)) {
             _applyModifierFormula(direction, resultAction, change)
           }
@@ -2364,8 +2367,8 @@ export class OSRICActor extends Actor {
 
       }
     }
-    const sEffectMods = effectMods.length ? `+${effectMods.join('+')}` : '';
-    // console.log("actor.js getSaveModifiersFromEffects", { sEffectMods, effectMods })
+    const sEffectMods = effectMods.length ? `${effectMods.join('+')}` : '';
+    console.log("actor.js getSaveModifiersFromEffects", { sEffectMods, effectMods })
     return sEffectMods;
   }
 
