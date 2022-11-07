@@ -26,7 +26,17 @@ export class OSRICCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        // console.log("combatTracker.js getData", { data }, this);
+        console.log("combatTracker.js getData", { data }, this);
+
+        for (let [i, combatant] of data.combat.turns.entries()) {
+            data.combat.turns[i].index = i;
+            const turnsIndex = data.turns.findIndex(entry => { return entry.id === data.combat.turns[i].id });
+            if (data.turns[turnsIndex]) {
+                data.turns[turnsIndex].index = i;
+                data.turns[turnsIndex].combatant = data.combat.turns[i];
+            }
+        }
+
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
         return data;
     }

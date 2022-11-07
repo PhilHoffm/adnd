@@ -1,7 +1,7 @@
-{{!-- {{log "combat-tracker-actor-entry.hbs" this}}
-{{log "combat-tracker-actor-entry.hbs combat" combat}}
+{{log "combat-tracker-actor-entry.hbs" this}}
+{{log "combat-tracker-actor-entry.hbs user" user}}
 {{log "combat-tracker-actor-entry.hbs turn" turn}}
-{{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
+{{log "combat-tracker-actor-entry.hbs cturn" cturn}}
 
 <li class="combatant actor directory-item flexrow {{turn.css}}" data-combatant-id="{{turn.id}}">
     <img class="token-image" data-src="{{turn.img}}" title="{{turn.name}}"/>
@@ -19,9 +19,9 @@
                     <i class="fa-solid fa-bullseye-arrow"></i>
                 </a>
             {{/if}}
-            {{#if turn.owner}}
+            {{#if this.owner}}
                 <a class="combatant-control {{#if cturn.flags.osric.initCasting}}active{{/if}}" title="{{localize 'OSRIC.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"{{/if}} ><i class="fas fa-magic"></i></a>
-                {{#if turn.active}}
+                {{#if this.active}}
                     <a class="combatant-control" title="{{localize 'OSRIC.COMBAT.delay'}}" data-control="delayTurn">
                     <i class="fas fa-hourglass-end" style="color: white;"></i></a>
                 {{/if}}
@@ -29,7 +29,7 @@
 
 
             <div class="token-effects">
-                {{#each turn.effects}}
+                {{#each this.effects}}
                     <img class="token-effect" src="{{this}}"/>
                 {{/each}}
             </div>
@@ -43,13 +43,13 @@
     {{/if}}
 
     <div class="token-initiative">
-        {{#if turn.hasRolled}}
-            {{#if turn.owner}}
-            <span class="initiative">{{turn.initiative}}</span>
+        {{#if this.hasRolled}}
+            {{#if this.owner}}
+            <span class="initiative">{{this.initiative}}</span>
             {{else}}
             <span class="initiative"><i class="fas fa-question"></i></span>
             {{/if}}
-        {{else if turn.owner}}
+        {{else if this.owner}}
             <a class="combatant-control roll" data-tooltip="COMBAT.InitiativeRoll" data-control="rollInitiative"></a>
         {{/if}}
     </div>
