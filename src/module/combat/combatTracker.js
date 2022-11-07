@@ -19,7 +19,11 @@ export class OSRICCombatTracker extends CombatTracker {
     }
 
     /** @override
-     * we do this so we can inject "game" to check system settings
+     * we do this so we can inject "game" and a few other things into the combat.turns and turns
+     * 
+     * turns[x].index gets added so we can look up the correct index even if the turns list has hidden entries
+     * turns[x].combatant is added so we can look at token.object.isVisible (so we can hide things their token can't see) and a few other things.
+     * 
      */
     async getData(options) {
         const data = await super.getData(options);
