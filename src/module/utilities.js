@@ -530,6 +530,7 @@ export async function postNPCTokenCreate(token) {
         'name': newName,
         "width": sizeSetting,
         "height": sizeSetting,
+        "xp.value": xpTotal,
     };
 
     // generate coin formulas when spawning npc
