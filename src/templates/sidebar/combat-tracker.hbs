@@ -60,38 +60,38 @@
 
     <ol id="combat-tracker" class="directory-list">
 
-        {{log "combat-tracker.hbs ===========this" this}} 
+        {{!-- {{log "combat-tracker.hbs ===========this" this}} 
         {{log "combat-tracker.hbs ===========turns" turns}} 
-        {{log "combat-tracker.hbs ===========combat" combat}} 
+        {{log "combat-tracker.hbs ===========combat" combat}}  --}}
 
         {{!-- {{#each combat.turns}} --}}
         {{#each turns}}
-            {{log "combat-tracker.hbs AAA this" this}} 
+            {{!-- {{log "combat-tracker.hbs AAA this" this}} 
             {{log "combat-tracker.hbs AAA index" @index}} 
-            {{log "combat-tracker.hbs AAA lookup (this.combatant) owner" this.combatant }}
+            {{log "combat-tracker.hbs AAA lookup (this.combatant) owner" this.combatant }} --}}
 
             {{#if @root.user.isGM}}
-                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user cturn=this.combatant }}
+                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs"}}
             {{else}}
                 {{#if @root.game.osric.config.settings.ctShowOnlyVisible}}
                     {{!-- this check ensures a owner can always seem themselves --}}
                     {{!-- {{#if (lookup (lookup @root.turns @index) owner) }} --}}
                     {{#if this.owner}}
                         {{log "combat-tracker.hbs show only visible, is OWNER"}} 
-                        {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user cturn=this.combatant }}
+                        {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                     {{else}}
                         {{log "combat-tracker.hbs show only visible, NOT THE OWNER"}} 
                         {{#if this.hidden}}
                         {{else}}
                             {{#if this.combatant.token.object.isVisible}}
                             {{log "combat-tracker.hbs show only visible, this.token.object.isVisible" this.combatant.token.object.isVisible}} 
-                                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user cturn=this.combatant }}
+                                {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                             {{/if}}
                         {{/if}}
                     {{/if}}
                 {{else}}
                     {{log "combat-tracker.hbs show only visible, NOT ctShowOnlyVisible"}} 
-                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs" turn=this user=user cturn=this.combatant }}
+                    {{> "systems/osric/templates/sidebar/combat-tracker-actor-entry.hbs"}}
                 {{/if}}
             {{/if}}
             {{log "combat-tracker.hbs -----------------------------------"}} 

@@ -28,14 +28,15 @@ export class OSRICCombatTracker extends CombatTracker {
         // data.turn.css = `${data.turn.css}`
         console.log("combatTracker.js getData", { data }, this);
 
-        for (let [i, combatant] of data.combat.turns.entries()) {
-            data.combat.turns[i].index = i;
-            const turnsIndex = data.turns.findIndex(entry => { return entry.id === data.combat.turns[i].id });
-            if (data.turns[turnsIndex]) {
-                data.turns[turnsIndex].index = i;
-                data.turns[turnsIndex].combatant = data.combat.turns[i];
+        if (data.combat?.turns)
+            for (let [i, combatant] of data.combat.turns.entries()) {
+                data.combat.turns[i].index = i;
+                const turnsIndex = data.turns.findIndex(entry => { return entry.id === data.combat.turns[i].id });
+                if (data.turns[turnsIndex]) {
+                    data.turns[turnsIndex].index = i;
+                    data.turns[turnsIndex].combatant = data.combat.turns[i];
+                }
             }
-        }
 
         // data.turns.for(turn => { console.log("combatTracker.js getData", { turn }) })
         return data;
@@ -88,6 +89,10 @@ export class OSRICCombatTracker extends CombatTracker {
                 // await c.token.setFlag("osric", "initCasting", !c.token.getFlag("osric", "initCasting"));
                 // this.render();
                 break;
+
+            // Actively ping the Combatant
+            case "pingCombatant":
+                return this._onPingCombatant(c);
 
             // Roll combatant initiative
             case "rollInitiative":
