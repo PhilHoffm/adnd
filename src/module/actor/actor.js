@@ -2167,8 +2167,11 @@ export class OSRICActor extends Actor {
           const types = actor.type === 'character' ?
             [actor.system.details.race.name.toLowerCase().trim()] :
             actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
-          if (types.includes(triggerValue)) {
-            _applyModifierFormula(direction, resultAction, change)
+          const triggerTypes = triggerValue.toLowerCase().split(',').map(text => text.trim());
+          for (const typeTrigger of triggerTypes) {
+            if (types.includes(typeTrigger)) {
+              _applyModifierFormula(direction, resultAction, change)
+            }
           }
           break;
 
