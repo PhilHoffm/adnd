@@ -97,7 +97,15 @@ export async function applyDamageAdjustments(sourceActor, targetToken, sourceIte
             // check weapon for magic to hit potency and metal type that works
             if ((sourceItem && sourceItem.type === 'weapon')) {
                 let specialMetal = false; // Need to know if we found special metal in item
-                const targetMagicPotency = targetActor ? (targetActor.system.resistances ? targetActor.system.resistances.weapon.magicpotency : 0) : 0;
+
+                // look for magic potency (require +1/+2/+3... magic items to hit), check if mods is better
+                const magicPotencyMod = targetActor ?
+                    parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
+                let targetMagicPotency = targetActor ?
+                    (targetActor.system.resistances ? targetActor.system.resistances.weapon.magicpotency : 0) : 0;
+                if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
+                //
+
                 let itemPotency = 0;
                 if (sourceItem && sourceItem.type === 'weapon') {
                     itemPotency = sourceItem.system.attack.magicPotency;

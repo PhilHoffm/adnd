@@ -1892,6 +1892,8 @@ export class OSRICActor extends Actor {
    * 8+3 or more          +3 weapon
    * 10+4 or more         +4 weapon
    * 
+   * if system.mods.magicpotency use it if it's higher
+   * 
    * return nMod 
    */
   get effectiveMagicPotency() {
@@ -1910,6 +1912,11 @@ export class OSRICActor extends Actor {
         nMod = 1;
       }
     }
+
+    const modsPotency = parseInt(this.system.mods.magicpotency) || 0;
+    if (!nMod || nMod < modsPotency)
+      nMod = modsPotency;
+
     return nMod;
   }
 
@@ -2318,7 +2325,7 @@ export class OSRICActor extends Actor {
   /**
    * 
    * This finds modifiers from effects and creates a formula that is returned.
-   * Special save modifiers, look for data.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
+   * Special save modifiers, look for system.mods.saves.{type} with value \d+ (fire,cold,acid property optional)
    * or a formula
    * 
    * @param {String} saveType 
