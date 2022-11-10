@@ -20,17 +20,17 @@
                     <li class="item flexrow weapon-card reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                             <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
-                            <div class="" >{{item.name}}</div>
+                            <div class="text-trunc" >{{item.name}}</div>
                         </div>
-                        <div class="item-proficient short-field">{{#if @root.isPC}}{{#if item.system.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}</div>
+                        <div class="item-proficient short-field  text-trunc">{{#if @root.isPC}}{{#if item.system.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}</div>
                         <div class="item-speed short-field">{{item.system.attack.speed}}</div>
-                        <div class="item-damage">
+                        <div class="item-damage text-trunc">
                             {{item.system.damage.normal~}}
                             {{~#if item.system.damage.large~}}
                                 /{{item.system.damage.large~}}
                             {{~/if~}}
                         </div>
-                        <div class="item-type">
+                        <div class="item-type text-trunc">
                             {{item.system.damage.type~}}
                             {{~#each item.system.damage.otherdmg as |dmg|}}
                                 /{{dmg.type~}}
