@@ -1913,7 +1913,7 @@ export class OSRICActor extends Actor {
       }
     }
 
-    const modsPotency = parseInt(this.system.mods.magicpotency) || 0;
+    const modsPotency = parseInt(this.system.mods?.magicpotency) || 0;
     if (!nMod || nMod < modsPotency)
       nMod = modsPotency;
 
