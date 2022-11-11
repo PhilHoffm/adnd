@@ -353,8 +353,8 @@ export class OSRICItem extends Item {
     return ammo;
   }
 
+
   /**
-   * 
    * Creates a small text block (html) for this item, typically weapons
    * 
    * @returns 
@@ -370,7 +370,16 @@ export class OSRICItem extends Item {
 
       switch (item.system.attack.type) {
         case 'ranged':
-          statblock += ` RNG <b>${item.system.attack.range.short}/${item.system.attack.range.medium}/${item.system.attack.range.long}</b>`;
+          // juggle things around to allow ammo w/o range mods to default to weapon range mods
+          const ranged = {
+            short: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.short ?
+              this.system.attack.range.short : ammo.system.attack.range.short,
+            medium: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.medium ?
+              this.system.attack.range.medium : ammo.system.attack.range.medium,
+            long: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.long ?
+              this.system.attack.range.long : ammo.system.attack.range.long,
+          }
+          statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;
           break;
 
         default:
@@ -399,5 +408,6 @@ export class OSRICItem extends Item {
   }
 
 }//
+
 
 
