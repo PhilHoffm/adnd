@@ -489,7 +489,19 @@ OSRIC.strengthTable["0"] = {
 };
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 OSRIC.strengthTable["1"] = {
-    0: ["OSRIC.abilityFields.str.hit", "OSRIC.abilityFields.str.dmg", "OSRIC.abilityFields.str.allow", "OSRIC.abilityFields.str.press", "OSRIC.abilityFields.str.open", "OSRIC.abilityFields.str.bendbars", "OSRIC.abilityFields.str.encumbrance.light", "OSRIC.abilityFields.str.encumbrance.moderate", "OSRIC.abilityFields.str.encumbrance.heavy", "OSRIC.abilityFields.str.encumbrance.severe", "OSRIC.abilityFields.str.encumbrance.max"],
+    0: [
+        "OSRIC.abilityFields.str.hit",
+        "OSRIC.abilityFields.str.dmg",
+        "OSRIC.abilityFields.str.allow",
+        "OSRIC.abilityFields.str.press",
+        "OSRIC.abilityFields.str.open",
+        "OSRIC.abilityFields.str.bendbars",
+        "OSRIC.abilityFields.str.encumbrance.light",
+        "OSRIC.abilityFields.str.encumbrance.moderate",
+        "OSRIC.abilityFields.str.encumbrance.heavy",
+        "OSRIC.abilityFields.str.encumbrance.severe",
+        "OSRIC.abilityFields.str.encumbrance.max"],
+
     1: [-5, -4, 1, 3, "1(0)", 0, 2, 3, 4, 5, 7],
     2: [-3, -2, 1, 5, "1(0)", 0, 2, 3, 4, 5, 7],
     3: [-3, -1, 5, 10, "2(0)", 0, 2, 3, 4, 5, 7],
@@ -584,14 +596,14 @@ OSRIC.dexterityTable["0"] = {
     15: [0, 0, -1],
     16: [1, 1, -2],
     17: [2, 2, -3],
-    18: [2, 2, -4],
+    18: [3, 3, -4],
     19: [3, 3, -4],
     20: [3, 3, -4],
-    21: [4, 4, -5],
-    22: [4, 4, -5],
-    23: [4, 4, -5],
-    24: [5, 5, -6],
-    25: [5, 5, -6]
+    21: [3, 3, -4],
+    22: [3, 3, -4],
+    23: [3, 3, -4],
+    24: [3, 3, -4],
+    25: [3, 3, -4]
 };
 OSRIC.dexterityTable["1"] = {
     0: ["OSRIC.abilityFields.dex.reaction", "OSRIC.abilityFields.dex.missile", "OSRIC.abilityFields.dex.defensive"],
@@ -674,12 +686,12 @@ OSRIC.wisdomBonusSlots["0"] = {
     17: [0, 2, 2, 1, 0, 0, 0, 0],
     18: [0, 2, 2, 1, 1, 0, 0, 0],
     19: [0, 3, 2, 1, 1, 0, 0, 0],
-    20: [0, 3, 3, 2, 2, 0, 0, 0],
-    21: [0, 3, 3, 3, 2, 1, 0, 0],
-    22: [0, 3, 3, 3, 3, 2, 0, 0],
-    23: [0, 4, 3, 3, 3, 2, 1, 0],
-    24: [0, 4, 3, 3, 3, 3, 2, 0],
-    25: [0, 4, 3, 3, 3, 3, 3, 1],
+    20: [0, 3, 2, 1, 1, 0, 0, 0],
+    21: [0, 3, 2, 1, 1, 0, 0, 0],
+    22: [0, 3, 2, 1, 1, 0, 0, 0],
+    23: [0, 3, 2, 1, 1, 0, 0, 0],
+    24: [0, 3, 2, 1, 1, 0, 0, 0],
+    25: [0, 3, 2, 1, 1, 0, 0, 0],
 };
 // ability score (1-25) : 0,1,2,3,4,5,6,7 (level/slots)
 OSRIC.wisdomBonusSlots["1"] = {
@@ -828,8 +840,8 @@ OSRIC.wisdomTable["2"] = {
         "OSRIC.abilityFields.wis.bonus",
         "OSRIC.abilityFields.wis.failure",
         "OSRIC.abilityFields.wis.imm",
-        //unused?,
-        //unused?,
+        //MAC base?,
+        //PSP bonus?,
     ],
     1: [-6, "None", 80, "None", 10, 0],
     2: [-4, "None", 60, "None", 10, 0],
@@ -892,35 +904,6 @@ OSRIC.constitutionTable["0"] = {
     13: [[0], 85, 90, 0, "None", 0],
     14: [[0], 88, 92, 0, "None", 0],
     15: [[1], 91, 94, 0, "None", 0],
-    16: [[2], 95, 96, 0, "None", 1],
-    17: [[2, 3], 97, 98, 0, "None", 2],
-    18: [[2, 4], 99, 100, 0, "None", 3],
-    19: [[2, 5], 99, 100, 1, "None", 4],
-    20: [[2, 5], 99, 100, 1, "1/6 turns", 5],
-    21: [[2, 6], 99, 100, 2, "1/5 turns", 6],
-    22: [[2, 6], 99, 100, 2, "1/4 turns", 7],
-    23: [[2, 6], 99, 100, 3, "1/3 turns", 8],
-    24: [[2, 7], 99, 100, 3, "1/2", 9],
-    25: [[2, 7], 100, 100, 4, "1 turn", 10]
-};
-// Constitution[abilityScore]={hp, system shock, resurrection survivial, poison save, regeneration, psp bonus}
-OSRIC.constitutionTable["0"] = {
-    0: ["OSRIC.abilityFields.con.hp", "OSRIC.abilityFields.con.shock", "OSRIC.abilityFields.con.survival", "OSRIC.abilityFields.con.poison", "OSRIC.abilityFields.con.regen"],
-    1: [[-3], 25, 30, -2, "None", 0],
-    2: [[-2], 30, 35, -1, "None", 0],
-    3: [[-2], 35, 40, 0, "None", 0],
-    4: [[-1], 40, 45, 0, "None", 0],
-    5: [[-1], 45, 50, 0, "None", 0],
-    6: [[-1], 50, 55, 0, "None", 0],
-    7: [[0], 55, 60, 0, "None", 0],
-    8: [[0], 60, 65, 0, "None", 0],
-    9: [[0], 65, 70, 0, "None", 0],
-    10: [[0], 70, 75, 0, "None", 0],
-    11: [[0], 75, 80, 0, "None", 0],
-    12: [[0], 80, 85, 0, "None", 0],
-    13: [[0], 85, 90, 0, "None", 0],
-    14: [[0], 88, 92, 0, "None", 0],
-    15: [[1], 90, 94, 0, "None", 0],
     16: [[2], 95, 96, 0, "None", 1],
     17: [[2, 3], 97, 98, 0, "None", 2],
     18: [[2, 4], 99, 100, 0, "None", 3],
