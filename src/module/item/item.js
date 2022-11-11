@@ -364,7 +364,7 @@ export class OSRICItem extends Item {
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
     const ammo = await this.getAmmo(true);
     // OSRIC has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
-    const item = game.osric.config.settings.osricVariant != '0' ? (ammo ? ammo : this) : this;
+    const item = ammo ? ammo : this;
     if (item?.system?.attack?.type && item.isIdentified) {
       statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
 
@@ -372,11 +372,11 @@ export class OSRICItem extends Item {
         case 'ranged':
           // juggle things around to allow ammo w/o range mods to default to weapon range mods
           const ranged = {
-            short: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.short ?
+            short: ammo && !ammo.system.attack?.range?.short ?
               this.system.attack.range.short : ammo.system.attack.range.short,
-            medium: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.medium ?
+            medium: ammo && !ammo.system.attack?.range?.medium ?
               this.system.attack.range.medium : ammo.system.attack.range.medium,
-            long: game.osric.config.settings.osricVariant != '0' && ammo && !ammo.system.attack.range.long ?
+            long: ammo && !ammo.system.attack?.range?.long ?
               this.system.attack.range.long : ammo.system.attack.range.long,
           }
           statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;
