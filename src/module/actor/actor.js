@@ -282,6 +282,8 @@ export class OSRICActor extends Actor {
       }
     });
 
+    data.rank.levels.max = this.getMaxLevel();
+    data.rank.levels.min = this.getMinLevel();
     // console.log("actor.js _prepareCasterLevels====== data 2", data)
   }
 
@@ -1144,6 +1146,16 @@ export class OSRICActor extends Actor {
     });
 
     return maxLevel;
+  }
+  getMinLevel() {
+    let minlevel = 1;
+    this.system.classes.forEach((classEntry) => {
+      const classSource = this.items.get(classEntry.id);
+      const advBundle = Object.values(classSource.system.advancement);
+      if (advBundle.length < minlevel) minlevel = advBundle.length;
+    });
+
+    return minlevel;
   }
   /**
     * 
