@@ -1613,13 +1613,14 @@ export class OSRICActor extends Actor {
             if (change.key === "LIGHT" && change.value.length) {
               try {
                 const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
+                const params = change.value.split(' ');
                 // console.log("actor.js updateTokenLight", { match, remain })
-                if (remain.length) {
-                  const color = remain[0];
-                  const dim = parseInt(remain[2]) || 0;
-                  const bright = parseInt(remain[3]) || dim;
-                  const angle = parseInt(remain[4]) || 360;
-                  const animationType = remain[5] || null;
+                if (params.length) {
+                  const color = params[0];
+                  const dim = parseInt(params[1]) || 0;
+                  const bright = parseInt(params[2]) || dim;
+                  const angle = parseInt(params[3]) || 360;
+                  const animationType = params[4] || null;
                   // console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
                   if (light.dim < dim) {
                     light.dim = dim;
@@ -1676,12 +1677,13 @@ export class OSRICActor extends Actor {
           for (const change of effect.changes) {
             if (change.key === "VISION" && change.value.length) {
               try {
-                const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-                if (remain.length) {
-                  const range = parseInt(remain[0])
-                  const brightSight = parseInt(remain[2]) || range;
-                  const sightAngle = parseInt(remain[3]) || 360;
-                  const visionMode = parseInt(remain[4]) || 'basic';
+                // const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
+                const params = change.value.split(' ');
+                if (params.length) {
+                  const range = parseInt(params[0])
+                  // const brightSight = parseInt(params[1]) || range;
+                  const sightAngle = parseInt(params[1]) || 360;
+                  const visionMode = params[2] || 'basic';
                   if (sight.range < range) {
                     sight.enabled = true;
                     sight.range = range;
@@ -1696,7 +1698,7 @@ export class OSRICActor extends Actor {
           }
         }
         if (!sight.enabled) {
-          function setSightDefaults(actor) {
+          function setSight(actor) {
             sight.enabled = actor.prototypeToken.sight.enabled;
             sight.range = actor.prototypeToken.sight.range;
             sight.sightAngle = actor.prototypeToken.sight.angle;
@@ -1712,14 +1714,15 @@ export class OSRICActor extends Actor {
               sight.enabled = true;
               sight.range = visionRange;
             } else {
-              setSightDefaults(this);
+              setSight(this)
             }
           } else if (this.type === 'character') {
-            setSightDefaults(this);
+            setSight(this)
           }
         }
 
 
+        console.log("actor.js updateTokenVision sight", { sight })
         // if the actor has blind status we dont touch vision settings. Foundry will handle that
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
