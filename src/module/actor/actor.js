@@ -1667,6 +1667,7 @@ export class OSRICActor extends Actor {
           enabled: false,
           range: 0,
           sightAngle: 360,
+          visionMode: 'basic',
         };
 
         // console.log("actor.js updateTokenVision", token);
@@ -1680,10 +1681,12 @@ export class OSRICActor extends Actor {
                   const range = parseInt(remain[0])
                   const brightSight = parseInt(remain[2]) || range;
                   const sightAngle = parseInt(remain[3]) || 360;
+                  const visionMode = parseInt(remain[4]) || 'basic';
                   if (sight.range < range) {
                     sight.enabled = true;
                     sight.range = range;
                     sight.sightAngle = sightAngle;
+                    sight.visionMode = visionMode;
                   }
                 }
               } catch (err) {
@@ -1693,6 +1696,12 @@ export class OSRICActor extends Actor {
           }
         }
         if (!sight.enabled) {
+          function setSightDefaults(actor) {
+            sight.enabled = actor.prototypeToken.sight.enabled;
+            sight.range = actor.prototypeToken.sight.range;
+            sight.sightAngle = actor.prototypeToken.sight.angle;
+            sight.visionMode = actor.prototypeToken.sight.visionMode;
+          }
           // console.log("actor.js updateTokenVision no sightFound")
           let visionRange = 0;
           if (this.type === 'npc') {
@@ -1703,17 +1712,10 @@ export class OSRICActor extends Actor {
               sight.enabled = true;
               sight.range = visionRange;
             } else {
-              sight.enabled = this.prototypeToken.sight.enabled;
-              sight.range = this.prototypeToken.sight.range;
-              sight.sightAngle = this.prototypeToken.sight.angle;
-              sight.visionMode = this.prototypeToken.sight.visionMode;
+              setSightDefaults(this);
             }
           } else if (this.type === 'character') {
-            // pcs have vision, just no range w/o light by default
-            sight.enabled = this.prototypeToken.sight.enabled;
-            sight.range = this.prototypeToken.sight.range;
-            sight.sightAngle = this.prototypeToken.sight.angle;
-            sight.visionMode = this.prototypeToken.sight.visionMode;
+            setSightDefaults(this);
           }
         }
 
