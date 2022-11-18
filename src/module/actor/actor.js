@@ -1638,8 +1638,9 @@ export class OSRICActor extends Actor {
 
         // console.log("actor.js updateTokenLight========>", { token, light })
         // token.update({ light })
-        Hooks.call("osricUpdateToken", this, token, { light }, 600);
+        // Hooks.call("osricUpdateToken", this, token, { light }, 600);
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
+        token.update({ light });
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
       }
@@ -1701,6 +1702,11 @@ export class OSRICActor extends Actor {
             if (visionRange) {
               sight.enabled = true;
               sight.range = visionRange;
+            } else {
+              sight.enabled = this.prototypeToken.sight.enabled;
+              sight.range = this.prototypeToken.sight.range;
+              sight.sightAngle = this.prototypeToken.sight.angle;
+              sight.visionMode = this.prototypeToken.sight.visionMode;
             }
           } else if (this.type === 'character') {
             // pcs have vision, just no range w/o light by default
@@ -1716,8 +1722,9 @@ export class OSRICActor extends Actor {
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
         if (!blind) {
-          Hooks.call("osricUpdateToken", this, token, { sight }, 300);
+          // Hooks.call("osricUpdateToken", this, token, { sight }, 300);
           // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
+          token.update({ sight });
         }
 
       } else {
