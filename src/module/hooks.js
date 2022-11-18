@@ -319,9 +319,9 @@ export default function () {
     /**
      * osricUpdateToken hook from actor.js
      */
-    Hooks.on("osricUpdateToken", (actor, token, data) => {
+    Hooks.on("osricUpdateToken", (actor, token, data, delay = 300) => {
         console.log("hooks.js Hook: osricUpdateToken", { actor, token, data });
-        const _timeout1 = setTimeout(async () => await token.update(data), 300);
+        const _timeout1 = setTimeout(async () => await token.update(data), delay);
     });
     /**
      * hook to apply actor updates via hook

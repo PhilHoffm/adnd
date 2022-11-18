@@ -1638,7 +1638,7 @@ export class OSRICActor extends Actor {
 
         // console.log("actor.js updateTokenLight========>", { token, light })
         // token.update({ light })
-        Hooks.call("osricUpdateToken", this, token, { light });
+        Hooks.call("osricUpdateToken", this, token, { light }, 600);
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
@@ -1657,15 +1657,14 @@ export class OSRICActor extends Actor {
         return;
       }
 
-      // console.log("actor.js updateTokenVision", this);
+      console.log("actor.js updateTokenVision", this);
       const token = this.getToken();
 
       if (token) {
 
         const sight = {
-          vision: false,
-          dimSight: 0,
-          brightSight: 0,
+          enabled: false,
+          range: 0,
           sightAngle: 360,
         };
 
@@ -1677,13 +1676,12 @@ export class OSRICActor extends Actor {
               try {
                 const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
                 if (remain.length) {
-                  const dimSight = parseInt(remain[0])
-                  const brightSight = parseInt(remain[2]) || dim;
+                  const range = parseInt(remain[0])
+                  const brightSight = parseInt(remain[2]) || range;
                   const sightAngle = parseInt(remain[3]) || 360;
-                  if (sight.dimSight < dimSight) {
-                    sight.vision = true;
-                    sight.dimSight = dimSight;
-                    sight.brightSight = brightSight;
+                  if (sight.range < range) {
+                    sight.enabled = true;
+                    sight.range = range;
                     sight.sightAngle = sightAngle;
                   }
                 }
@@ -1693,7 +1691,7 @@ export class OSRICActor extends Actor {
             }
           }
         }
-        if (!sight.vision) {
+        if (!sight.enabled) {
           // console.log("actor.js updateTokenVision no sightFound")
           let visionRange = 0;
           if (this.type === 'npc') {
@@ -1701,22 +1699,25 @@ export class OSRICActor extends Actor {
             const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
             visionRange = match ? parseInt(remain[0]) : 0;
             if (visionRange) {
-              sight.vision = true;
-              sight.dimSight = visionRange;
-              sight.brightSight = visionRange;
+              sight.enabled = true;
+              sight.range = visionRange;
             }
-          }
-          if (!visionRange && this.type === 'character') {
+          } else if (this.type === 'character') {
             // pcs have vision, just no range w/o light by default
-            sight.vision = true;
+            sight.enabled = this.prototypeToken.sight.enabled;
+            sight.range = this.prototypeToken.sight.range;
+            sight.sightAngle = this.prototypeToken.sight.angle;
+            sight.visionMode = this.prototypeToken.sight.visionMode;
           }
         }
+
+
         // if the actor has blind status we dont touch vision settings. Foundry will handle that
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
         if (!blind) {
-          Hooks.call("osricUpdateToken", this, token, sight);
-          // const _timeout1 = setTimeout(async () => await token.update(sight), 300);
+          Hooks.call("osricUpdateToken", this, token, { sight }, 300);
+          // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
         }
 
       } else {

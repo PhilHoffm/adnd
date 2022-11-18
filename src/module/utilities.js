@@ -544,7 +544,7 @@ export async function postNPCTokenCreate(token) {
     }
     // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
     // use this for token update instead?
-    Hooks.call("osricUpdateToken", this, token, tokenUpdates);
+    Hooks.call("osricUpdateToken", this, token, tokenUpdates, 300);
     // const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
 
     Hooks.call("osricUpdateActor", token.actor, actorUpdates);
