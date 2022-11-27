@@ -16,6 +16,7 @@
     <nav class="sheet-tabs" data-group="primary">
         <div class="tab-items flexrow">
             <a class="item" data-tab="main">Main</a>
+            <a class="item" data-tab="conditionals">Conditionals</a>
             <a class="item" data-tab="effects">Effects</a>
             <a class="item" data-tab="description">Description</a>
         </div>
@@ -29,11 +30,11 @@
                 <div class="item-titles">
                     <div class="item-header">
                         <div class="flexrow">
-                            <div class="short-field">$</div>
+                            <div class="short-field" data-tooltip="Proficiency Cost">$</div>
                             <div class="">Hit</div>
                             <div class="">Damage</div>
-                            <div class="">Speed</div>
-                            <div class="">Attacks</div>
+                            <div class="" data-tooltip="Speedfactor">Speed</div>
+                            <div class="" data-tooltip="Number of attacks"># Attacks</div>
                         </div>
                     </div>
                     <div class="flexrow">
@@ -47,7 +48,7 @@
                 <div class="item-titles">
                     <div class="item-header">
                         <div class="flexrow">
-                            <div class="">Applied To
+                            <div class="" data-tooltip="Select weapons this proficiency applies to">Applied To
                                 <a class="proficiency-controls create-proficiency" title="{{ localize "OSRIC.class.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
                         </div>
                     </div>
@@ -68,6 +69,13 @@
                     {{/each}}           
                 </div>
             </div>
+        </div>
+
+        {{!-- Conditionals Tab --}}
+        <div class="tab" data-group="primary" data-tab="conditionals">
+            <div class="grouping-border">
+                {{> "systems/osric/templates/parts/item/proficiency-conditionals.hbs"}}
+            </div>             
         </div>
 
         {{!-- Effects Tab --}}
