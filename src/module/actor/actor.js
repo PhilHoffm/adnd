@@ -439,6 +439,7 @@ export class OSRICActor extends Actor {
       */
     if (data.mods?.ac?.base) {
       const modBase = parseInt(data.mods.ac?.base);
+      console.log("actor.js _prepareArmorClass", { modBase });
       if (modBase < bestArmor) bestArmor = modBase;
     }
     let armorMod = 0;
@@ -446,6 +447,8 @@ export class OSRICActor extends Actor {
       const modValue = parseInt(data.mods.ac.value || 0);
       armorMod = -(modValue);
     }
+    // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
+
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
     // so things like shield +1 with AC: 1 make sense to people
     data.armorClass.armor = bestArmor - bestArmorMod;
@@ -1992,6 +1995,7 @@ export class OSRICActor extends Actor {
     const equippedItems = this.items.filter((item) => {
       return ['equipped'].includes(item.system?.location?.state);
     });
+    // get items that are not "equipped" like skills/race/etc
     const specialItems = this.items.filter((item) => {
       return ['race', 'background', 'ability'].includes(item.type);
     });
@@ -2415,6 +2419,7 @@ export class OSRICActor extends Actor {
    * 
    */
   async _prepareClassData() {
+    const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
@@ -2465,27 +2470,44 @@ export class OSRICActor extends Actor {
         currentHP = maxHP;
       }
 
-
-      const backgroundname = this.system.backgrounds.map(c => c.name).join("/");
-      const racename = this.system.races.map(c => c.name).join("/");
-      // set "class #level" name
       const classname = this.system.classes.map(c => {
         return [c.name, Object.values(c.system.advancement).length].filterJoin(" ");
       }).join("/");
 
-
       // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
+      updates['system.attributes.hp.max'] = maxHP;
+      updates['system.attributes.hp.value'] = currentHP;
+      updates['system.classname'] = classname;
 
-      await this.update({
-        'system.attributes.hp.max': maxHP,
-        'system.attributes.hp.value': currentHP,
-        'system.racename': racename,
-        'system.backgroundname': backgroundname,
-        'system.classname': classname,
-      })
-
+      // await this.update({
+      //   'system.attributes.hp.max': maxHP,
+      //   'system.attributes.hp.value': currentHP,
+      //   'system.racename': racename,
+      //   'system.backgroundname': backgroundname,
+      //   'system.classname': classname,
+      // })
       // data.system.classname = `${className} ${levelName}`;
+    } else {
+      // no classes
+
+      updates['system.attributes.hp.max'] = 0;
+      updates['system.attributes.hp.value'] = 0;
+      updates['system.classname'] = 'No Class';
     }
+
+    const backgroundname = this.system.backgrounds.length ? this.system.backgrounds.map(c => c.name).join("/") : null;
+    const racename = this.system.races.length ? this.system.races.map(c => c.name).join("/") : null;
+    // set "class #level" name
+
+    if (racename)
+      updates['system.racename'] = racename;
+    if (backgroundname)
+      updates['system.backgroundname'] = backgroundname;
+
+    const propOwn = Object.getOwnPropertyNames(updates);
+    // console.log("actor.js _prepareClassData", { updates, propOwn });
+    if (propOwn.length > 1)
+      await this.update(updates)
   }
 
   /**

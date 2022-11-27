@@ -630,7 +630,7 @@ export class PartySidebar extends SidebarTab {
      */
     async updateMember(actorId) {
         // if (!game.party?.getMembers().length) return;
-        if (!game.party?.members.size) return;
+        if (!game.party?.members?.size) return;
 
         this._reRender(true);
     }
