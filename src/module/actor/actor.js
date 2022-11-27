@@ -2489,10 +2489,11 @@ export class OSRICActor extends Actor {
       // data.system.classname = `${className} ${levelName}`;
     } else {
       // no classes
-
-      updates['system.attributes.hp.max'] = 0;
-      updates['system.attributes.hp.value'] = 0;
-      updates['system.classname'] = 'No Class';
+      if (this.type === 'character') {
+        updates['system.attributes.hp.max'] = 0;
+        updates['system.attributes.hp.value'] = 0;
+        updates['system.classname'] = 'No Class';
+      }
     }
 
     const backgroundname = this.system.backgrounds.length ? this.system.backgrounds.map(c => c.name).join("/") : null;

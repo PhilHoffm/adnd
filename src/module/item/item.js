@@ -362,22 +362,29 @@ export class OSRICItem extends Item {
   async getStatBlock() {
     //TODO make this look pretty, add image?
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
-    const ammo = await this.getAmmo(true);
     // OSRIC has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
-    const item = ammo ? ammo : this;
+    const ammo = game.osric.config.settings.osricVariant == '0' ? this : await this.getAmmo(true);
+    const item = game.osric.config.settings.osricVariant == '0' ? this : (ammo ? ammo : this);
     if (item?.system?.attack?.type && item.isIdentified) {
       statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
 
       switch (item.system.attack.type) {
         case 'ranged':
           // juggle things around to allow ammo w/o range mods to default to weapon range mods
-          const ranged = {
-            short: ammo && !ammo.system.attack?.range?.short ?
-              this.system.attack.range.short : ammo.system.attack.range.short,
-            medium: ammo && !ammo.system.attack?.range?.medium ?
-              this.system.attack.range.medium : ammo.system.attack.range.medium,
-            long: ammo && !ammo.system.attack?.range?.long ?
-              this.system.attack.range.long : ammo.system.attack.range.long,
+          let ranged = {
+            short: this.system.attack.range.short,
+            medium: this.system.attack.range.medium,
+            long: this.system.attack.range.long,
+          }
+          if (ammo) {
+            ranged = {
+              short: !ammo.system.attack?.range?.short ?
+                this.system.attack.range.short : ammo.system.attack.range.short,
+              medium: !ammo.system.attack?.range?.medium ?
+                this.system.attack.range.medium : ammo.system.attack.range.medium,
+              long: !ammo.system.attack?.range?.long ?
+                this.system.attack.range.long : ammo.system.attack.range.long,
+            }
           }
           statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;
           break;
