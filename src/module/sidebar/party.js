@@ -650,9 +650,10 @@ export class PartySidebar extends SidebarTab {
             for (const coin in lootedActor.system.currency) {
                 const count = parseInt(lootedActor.system.currency[coin]);
                 const coinPer = Math.floor(count / memberCount);
+                const coinRemainder = (count % memberCount);
                 if (count > 0 && coinPer > 0) {
                     await this.memberSplit(coinPer, coin);
-                    lootedActor.update({ [`system.currency.${coin}`]: 0 });
+                    lootedActor.update({ [`system.currency.${coin}`]: coinRemainder });
                     coinDetails.push(`${coinPer} ${coin}`)
                 }
             }
