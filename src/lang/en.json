@@ -405,6 +405,7 @@
         },
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
+        "conditionals": "Conditionals",
         "shielddefense": "SHLD",
         "classname":"Class",
         "combatname":"Combat",

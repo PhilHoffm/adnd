@@ -46,7 +46,7 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/parts/item/contents-block.hbs",
         "systems/osric/templates/parts/item/item-attributes.hbs",
         "systems/osric/templates/parts/item/item-skillmods-block.hbs",
-        "systems/osric/templates/parts/item/proficiency-conditionals.hbs",
+        "systems/osric/templates/parts/item/conditionals-block.hbs",
 
 
         // Actions
