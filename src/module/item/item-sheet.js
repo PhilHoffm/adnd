@@ -593,6 +593,12 @@ export class OSRICItemSheet extends ItemSheet {
     this.object.update({ 'system.npcList': bundle });
   }
 
+  /**
+   * 
+   * Add/remove conditionals on items
+   * 
+   * @param {*} event 
+   */
   async _manageConditionals(event) {
     console.log("", { event })
     const element = event.currentTarget;
@@ -601,7 +607,7 @@ export class OSRICItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    console.log("", { element, dataset, li, index, action })
+    // console.log("", { element, dataset, li, index, action })
 
     const conditionals = this.object.system?.attributes?.conditionals || [];
 

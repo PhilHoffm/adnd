@@ -309,6 +309,7 @@
                "magic":false,
                "properties": [],
                "skillmods": [],
+               "conditionals": [],
                "identified":true
             },
             "charges":{

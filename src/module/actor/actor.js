@@ -2035,6 +2035,7 @@ export class OSRICActor extends Actor {
     return activeEffects;
   }
 
+
   /**
   * 
   * 
@@ -2178,10 +2179,7 @@ export class OSRICActor extends Actor {
       //target, alignment, le
       const [direction, triggerType, triggerValue] = triggers;
 
-      console.log("actor.js getModifiers _processEffectTests", { actor, keys, resultAction, triggers, direction, triggerType, triggerValue })
-
-      //TODO: maybe check for comma in resultAction and if so split and run this per entry 
-      // so you can configure something like "target.alignment.ne,ce,le:attack" ?
+      console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, keys, resultAction, triggers, direction, triggerType, triggerValue })
 
       switch (triggerType) {
 
@@ -2252,6 +2250,16 @@ export class OSRICActor extends Actor {
         }
       }
     }
+
+    //TODO: check for item conditionals
+    const itemConditionals = sourceItem ? sourceItem.conditionals : [];
+    // console.log("actor.js getModifiers itemConditionals", { itemConditionals })
+    for (const cond of itemConditionals) {
+      // console.log("actor.js getModifiers cond", { cond })
+      _processEffectTests(cond, sourceItem);
+    }
+
+
     return modifiers;
   }
 

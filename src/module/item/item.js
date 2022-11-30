@@ -95,9 +95,46 @@ export class OSRICItem extends Item {
     this.contains = contains;
   }
 
-  //getting to return item alias
+  //getter to return item alias
   get alias() {
     return this.system.alias;
+  }
+
+  /** getter to get profs that are applied to this item */
+  get appliedProfs() {
+    let profs = [];
+    if (this.isOwned) {
+      // get the modifiers for hit from proficiencies
+      for (const profItem of this.parent.system?.proficiencies) {
+        for (const weapon of Object.values(profItem.system.appliedto)) {
+          if (weapon.id === this.id) {
+            profs.push(profItem);
+          }
+        }
+      } // end profs check
+    } else {
+      profs = null;
+    }
+
+    // console.log("item.js getter appliedProfs", { profs })
+    return profs;
+  }
+  /** Getter of conditionals from item */
+  get conditionals() {
+    let conditionals = this?.system?.conditionals || [];
+    // console.log("item.js getter conditionals", { conditionals })
+    // TODO: append conditionals from profs applied to this item (weapons)
+    const profs = this.appliedProfs;
+    if (profs.length) {
+      for (const prof of profs) {
+        for (const cond of Object.values(prof.system.attributes?.conditionals)) {
+          conditionals.push(cond);
+        }
+      }
+    }
+
+    // console.log("item.js getter conditionals", { conditionals })
+    return conditionals;
   }
 
   /**getter to determine if item is identified  */
@@ -413,6 +450,8 @@ export class OSRICItem extends Item {
     const activeEffects = this.effects.filter(effect => !effect.disabled && !effect.isSuppressed && !effect.transfer);
     return activeEffects;
   }
+
+
 
 }//
 
