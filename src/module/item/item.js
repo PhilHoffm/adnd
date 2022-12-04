@@ -127,9 +127,10 @@ export class OSRICItem extends Item {
     const profs = this.appliedProfs;
     if (profs.length) {
       for (const prof of profs) {
-        for (const cond of Object.values(prof.system.attributes?.conditionals)) {
-          conditionals.push(cond);
-        }
+        if (prof.system?.attributes?.conditionals)
+          for (const cond of Object.values(prof.system.attributes.conditionals)) {
+            conditionals.push(cond);
+          }
       }
     }
 
