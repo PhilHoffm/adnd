@@ -46,20 +46,6 @@ export class OSRICCombatTracker extends CombatTracker {
         return data;
     }
 
-    // /**@override */
-    // async getData(options) {
-    //     const data = await super.getData(options)
-
-    //     // add a flag to for turn for active initiative
-    //     data.turns.map(t => {
-    //         t.hasInitiative = false
-    //     });
-    //     // current turn is the actor with active initiative
-    //     data.turns[data.turn].hasInitiative = true;
-
-    //     return data;
-    // }
-
     /**
      * Handle a Combatant control toggle
      * @private
@@ -102,8 +88,9 @@ export class OSRICCombatTracker extends CombatTracker {
             case "rollInitiative":
                 // we do this because we reset the turn to 0 which is the 
                 // "new" person with first initiative
-                if (!game.user.isGM && combat.turn !== 0) {
-                    ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
+                if (!game.user.isGM && c.initiative !== null) {
+                    // ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
+                    ui.notifications.warn(`You cannot roll initiative more than once.`);
                     return;
                 }
                 // const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);

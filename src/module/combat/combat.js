@@ -492,7 +492,7 @@ export async function getRolledDamage(dd) {
             //     }
             // }            
             await roll.roll(rollOptions);
-            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+            if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
         } catch (err) {
             console.error(err);
             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
