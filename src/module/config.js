@@ -1338,3 +1338,9 @@ OSRIC.itemRarityTypes = [
     "Unique",
     "Other"
 ]
+// Modifiers to be applied when distance is > medium/long
+OSRIC.rangeModifiers = {
+    "short": 0,
+    "medium": -2,
+    "long": -5
+}

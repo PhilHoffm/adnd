@@ -486,6 +486,7 @@ async function osricAttackRoll(dd, targetToken) {
     let bonusFormula = [];
     let proficientWithWeapon = false;
     let profHit = 0;
+    let rangeModifier = 0;
 
     const statusEffects = {
         self: dd.source.statusModifiers(),
@@ -598,6 +599,23 @@ async function osricAttackRoll(dd, targetToken) {
             case "ranged":
                 if (dd.source.system.abilities.dex.missile)
                     bonusFormula.push("@abilities.dex.missile");
+
+                //check range and apply @range 
+                const distance = dd.source.getToken().getDistance(targetToken.document);
+                if (distance) {
+                    const range = await dd.item.getRange();
+                    // OSRIC.rangeModifiers.short/medium/long
+                    if (distance >= 0 && distance <= range.short) {
+                        rangeModifier = OSRIC.rangeModifiers.short;
+                    } else if (distance >= range.short && distance <= range.medium) {
+                        rangeModifier = OSRIC.rangeModifiers.medium;
+                    } else if (distance >= range.medium && distance <= range.long) {
+                        rangeModifier = OSRIC.rangeModifiers.long;
+                    }
+                    if (rangeModifier)
+                        bonusFormula.push("@range");
+                }
+
                 break
             default:
                 break
@@ -688,6 +706,7 @@ async function osricAttackRoll(dd, targetToken) {
             weaponMod: weaponMod,
             proficiency: profHit,
             situational: dd?.situational?.mod,
+            range: rangeModifier,
             // targeted: targeted,
             selfEffects: selfEffects,
             targetEffects: targetEffects,

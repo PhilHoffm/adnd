@@ -408,22 +408,7 @@ export class OSRICItem extends Item {
 
       switch (item.system.attack.type) {
         case 'ranged':
-          // juggle things around to allow ammo w/o range mods to default to weapon range mods
-          let ranged = {
-            short: this.system.attack.range.short,
-            medium: this.system.attack.range.medium,
-            long: this.system.attack.range.long,
-          }
-          if (ammo) {
-            ranged = {
-              short: !ammo.system.attack?.range?.short ?
-                this.system.attack.range.short : ammo.system.attack.range.short,
-              medium: !ammo.system.attack?.range?.medium ?
-                this.system.attack.range.medium : ammo.system.attack.range.medium,
-              long: !ammo.system.attack?.range?.long ?
-                this.system.attack.range.long : ammo.system.attack.range.long,
-            }
-          }
+          const ranged = await this.getRange();
           statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;
           break;
 
@@ -434,6 +419,46 @@ export class OSRICItem extends Item {
 
     statblock += '</div>';
     return statblock;
+  }
+
+  /**
+   * IF this is a ranged weapon return it's range.
+   * 
+   */
+  async getRange() {
+    const ammo = await this.getAmmo(true);
+    let ranged = null;
+    switch (this.system?.attack?.type) {
+      case 'ranged':
+        // juggle things around to allow ammo w/o range mods to default to weapon range mods
+        ranged = {
+          short: this.system?.attack?.range?.short || 0,
+          medium: this.system?.attack?.range?.medium || 0,
+          long: this.system?.attack?.range?.long || 0,
+        }
+        if (ammo) {
+          // set things to ammo's if they exist, otherwise use the weapon range
+          ranged = {
+            short: !ammo.system?.attack?.range?.short ?
+              ranged.short : ammo.system.attack.range.short,
+            medium: !ammo.system?.attack?.range?.medium ?
+              ranged.medium : ammo.system.attack.range.medium,
+            long: !ammo.system?.attack?.range?.long ?
+              ranged.long : ammo.system.attack.range.long,
+          }
+        }
+        // sanity checks
+        ranged.short = parseInt(ranged.short);
+        ranged.medium = parseInt(ranged.medium);
+        ranged.long = parseInt(ranged.long);
+        break;
+
+      default:
+        break;
+    }
+
+    console.log("item.js getRange", { ranged })
+    return ranged;
   }
 
   /**

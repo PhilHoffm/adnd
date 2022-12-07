@@ -187,9 +187,9 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         let formula = p1.replace(regexCleanup, '');
         console.log("effects.js applyActionEffect ", { formula });
         // const rollData = { system: targetToken.actor.getRollData() };
-        //TODO: be able to formulate source or target actor using {{}} for source and [[]] for target?
+        //be able to formulate source or target actor using {{}} for source and [[]] for target
         // const rollData = useSource? sourceActor.getRollData(): targetToken.actor.getRollData();
-        const rollData = formulaActor.getRollData();
+        const rollData = formulaActor ? formulaActor.getRollData() : null;
         const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         // console.log("effects.js applyActionEffect ", { formulaResult });
         return formulaResult;
@@ -198,7 +198,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         for (let index = 0; index < changes.length; index++) {
             // manage "dice rolls" within the key/value
             // const regEx = new RegExp("(\\[.*\\])", "ig");
-            //TODO: be able to formulate source or target actor using {{}} for source and [[]] for target?
+            //be able to formulate source or target actor using {{}} for source and [[]] for target
             const regExSource = new RegExp("({{.*}})", "ig");
             const regExSourceCleanup = /[\{\}]/g;
 
