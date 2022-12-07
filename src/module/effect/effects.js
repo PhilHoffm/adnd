@@ -170,23 +170,26 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
      * @param {*} asyncFn 
      * @returns 
      */
-    async function replaceAsync(str, regex, asyncFn) {
+    async function replaceAsync(str, formulaActor, regex, regexCleanup, asyncFn) {
         const promises = [];
         str.replace(regex, (match, ...args) => {
-            const promise = asyncFn(match, ...args);
+            const promise = asyncFn(match, formulaActor, regexCleanup, ...args);
             promises.push(promise);
         });
         const data = await Promise.all(promises);
         return str.replace(regex, () => data.shift());
     }
-    const _evaluateFormulaValue = async (match, p1, offset, string) => {
-        // console.log("effects.js applyActionEffect ", { match, p1, offset, string });
+    const _evaluateFormulaValue = async (match, formulaActor, regexCleanup, p1, offset, string) => {
+        console.log("effects.js applyActionEffect ", { match, formulaActor, regexCleanup, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
-        let formula = p1.replace(/[\[\[\]\]]/g, '');
+        // let formula = p1.replace(/[\{}]/g, '');
+        // let formula = p1.replace(/[\[\[\]\]]/g, '');
+        let formula = p1.replace(regexCleanup, '');
+        console.log("effects.js applyActionEffect ", { formula });
         // const rollData = { system: targetToken.actor.getRollData() };
-        const rollData = targetToken.actor.getRollData();
-        // console.log("effects.js applyActionEffect ", { rollData, rollData2 });
-        // console.log("effects.js applyActionEffect ", { formula, rollData }, { system: targetToken.actor.getRollData() });
+        //TODO: be able to formulate source or target actor using {{}} for source and [[]] for target?
+        // const rollData = useSource? sourceActor.getRollData(): targetToken.actor.getRollData();
+        const rollData = formulaActor.getRollData();
         const formulaResult = await utilitiesManager.evaluateFormulaValue(formula, rollData);
         // console.log("effects.js applyActionEffect ", { formulaResult });
         return formulaResult;
@@ -194,12 +197,28 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const _evalKeys = async (changes) => {
         for (let index = 0; index < changes.length; index++) {
             // manage "dice rolls" within the key/value
-            const regEx = new RegExp("(\\[.*\\])", "ig");
-            if (changes[index].key.match(regEx)) {
-                changes[index].key = await replaceAsync(changes[index].key, regEx, _evaluateFormulaValue);
+            // const regEx = new RegExp("(\\[.*\\])", "ig");
+            //TODO: be able to formulate source or target actor using {{}} for source and [[]] for target?
+            const regExSource = new RegExp("({{.*}})", "ig");
+            const regExSourceCleanup = /[\{\}]/g;
+
+            const regExTarget = new RegExp("(\\[\\[.*\\]\\])", "ig");
+            const regExTargetCleanup = /[\[\]]/g;
+
+            // check for source formula
+            if (changes[index].key.match(regExSource)) {
+                changes[index].key = await replaceAsync(changes[index].key, sourceActor, regExSource, regExSourceCleanup, _evaluateFormulaValue);
             }
-            if (changes[index].value.match(regEx)) {
-                changes[index].value = await replaceAsync(changes[index].value, regEx, _evaluateFormulaValue);
+            if (changes[index].value.match(regExSource)) {
+                changes[index].value = await replaceAsync(changes[index].value, sourceActor, regExSource, regExSourceCleanup, _evaluateFormulaValue);
+            }
+
+            // check for target formula 
+            if (changes[index].key.match(regExTarget)) {
+                changes[index].key = await replaceAsync(changes[index].key, targetToken.actor, regExTarget, regExTargetCleanup, _evaluateFormulaValue);
+            }
+            if (changes[index].value.match(regExTarget)) {
+                changes[index].value = await replaceAsync(changes[index].value, targetToken.actor, regExTarget, regExTargetCleanup, _evaluateFormulaValue);
             }
         }
         return changes;
