@@ -602,7 +602,7 @@ async function osricAttackRoll(dd, targetToken) {
 
                 //check range and apply @range 
                 const distance = dd.source.getToken().getDistance(targetToken.document);
-                if (distance) {
+                if (distance && targetToken?.document) {
                     const range = await dd.item.getRange();
                     // OSRIC.rangeModifiers.short/medium/long
                     if (distance >= 0 && distance <= range.short) {
@@ -610,6 +610,8 @@ async function osricAttackRoll(dd, targetToken) {
                     } else if (distance >= range.short && distance <= range.medium) {
                         rangeModifier = OSRIC.rangeModifiers.medium;
                     } else if (distance >= range.medium && distance <= range.long) {
+                        rangeModifier = OSRIC.rangeModifiers.long;
+                    } else if (distance > range.long) {
                         rangeModifier = OSRIC.rangeModifiers.long;
                     }
                     if (rangeModifier)
