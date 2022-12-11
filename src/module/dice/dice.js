@@ -601,21 +601,23 @@ async function osricAttackRoll(dd, targetToken) {
                     bonusFormula.push("@abilities.dex.missile");
 
                 //check range and apply @range 
-                const distance = dd.source.getToken().getDistance(targetToken.document);
-                if (distance && targetToken?.document) {
-                    const range = await dd.item.getRange();
-                    // OSRIC.rangeModifiers.short/medium/long
-                    if (distance >= 0 && distance <= range.short) {
-                        rangeModifier = OSRIC.rangeModifiers.short;
-                    } else if (distance >= range.short && distance <= range.medium) {
-                        rangeModifier = OSRIC.rangeModifiers.medium;
-                    } else if (distance >= range.medium && distance <= range.long) {
-                        rangeModifier = OSRIC.rangeModifiers.long;
-                    } else if (distance > range.long) {
-                        rangeModifier = OSRIC.rangeModifiers.long;
+                if (targetToken?.document) {
+                    const distance = dd.source.getToken().getDistance(targetToken.document);
+                    if (distance) {
+                        const range = await dd.item.getRange();
+                        // OSRIC.rangeModifiers.short/medium/long
+                        if (distance >= 0 && distance <= range.short) {
+                            rangeModifier = OSRIC.rangeModifiers.short;
+                        } else if (distance >= range.short && distance <= range.medium) {
+                            rangeModifier = OSRIC.rangeModifiers.medium;
+                        } else if (distance >= range.medium && distance <= range.long) {
+                            rangeModifier = OSRIC.rangeModifiers.long;
+                        } else if (distance > range.long) {
+                            rangeModifier = OSRIC.rangeModifiers.long;
+                        }
+                        if (rangeModifier)
+                            bonusFormula.push("@range");
                     }
-                    if (rangeModifier)
-                        bonusFormula.push("@range");
                 }
 
                 break
