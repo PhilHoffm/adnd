@@ -150,7 +150,7 @@ export class OSRICActorSheet extends ActorSheet {
       if (currencyCount == 1) {
         lootCount = 1;
       } else {
-        lootCount = await dialogManager.dialogQuantity(0, currencyCount, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
+        lootCount = await dialogManager.dialogQuantity(0, currencyCount, 0, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
       }
 
       console.log("actor-sheet.js _onDropCoin", { currencyCount, lootCount })

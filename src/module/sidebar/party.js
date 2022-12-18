@@ -701,7 +701,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onTimeAdvance(type, amount, skipDialog = false) {
         amount = Math.round(amount);
-        const finalAmount = skipDialog ? amount : await dialogManager.dialogQuantity(-100000, 100000, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
+        const finalAmount = skipDialog ? amount : await dialogManager.dialogQuantity(-100000, 100000, 1, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
         if (finalAmount) {
             let advance = finalAmount;
             switch (type) {

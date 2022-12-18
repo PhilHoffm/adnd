@@ -14,14 +14,17 @@ import * as debug from "./debug.js";
  * @param {*} options 
  * @returns 
  */
-export async function dialogQuantity(mincount = 0, maxcount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
+export async function dialogQuantity(mincount = 0, maxcount = 1, default_amount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
 
-    console.log("utilities.js dialogQuantity", { mincount, maxcount });
+    console.log("utilities.js dialogQuantity", { mincount, maxcount, default_amount });
+    // if default set to 0 we set it to maxcount (for loot mode)
+    if (!default_amount) default_amount = maxcount;
 
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-quantity.hbs", {
         question,
         mincount,
         maxcount,
+        default_amount
     });
 
     const _onDialogSubmit = (html) => {
