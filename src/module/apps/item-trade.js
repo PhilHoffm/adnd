@@ -5,29 +5,27 @@ import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
 export function addTradeButton(app, html) {
-    // console.log("item-trade.js addBrowserButton", { app, html })
-    if (app.options.id == "compendium" || app.options.id == "items") {
-        const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
-            `<i class='fas fa-shopping-basket'></i>` +
-            `Item Trade` +
-            `</button>`);
+    console.log("item-trade.js addTradeButton", { app, html })
+    const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
+        `<i class='	fas fa-retweet'></i>` +
+        `Trade with other Player` +
+        `</button>`);
 
-        tradeButton.click(function (env) {
-            console.log("item-trade.js tradeButton", { env })
-            if (!game.osric.ui.itemtrade) {
-                ui.notifications.warn(`Item trade is loading data...please wait.`);
-                return;
-            }
-            if (game.osric.ui.itemtrade._getSourceOfTrade()) {
-                game.osric.ui.itemtrade.render(true);
-            } else {
-                ui.notifications.error(`Must control an actor or select token to trade items.`);
-            }
+    tradeButton.click(function (env) {
+        console.log("item-trade.js tradeButton", { env })
+        if (!game.osric.ui.itemtrade) {
+            ui.notifications.warn(`Player trading offline...`);
+            return;
+        }
+        if (game.osric.ui.itemtrade._getSourceOfTrade()) {
+            game.osric.ui.itemtrade.render(true);
+        } else {
+            ui.notifications.error(`Must control an actor or select token to trade items.`);
+        }
 
-        });
+    });
 
-        html.find(".header-actions").append(tradeButton);
-    }
+    html.find("ol#player-list").append(tradeButton);
 }
 export class OSRICItemTrade extends Application {
     constructor(app) {

@@ -19,6 +19,7 @@ import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
+import { addTradeButton } from "./apps/item-trade.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks } from "./system/migration.js";
 
@@ -446,6 +447,11 @@ export default function () {
     Hooks.on("renderSidebarTab", async (app, html) => {
         // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
+    });
+
+    Hooks.on("renderPlayerList", async (app, html) => {
+        console.log("hooks.js renderPlayerList", { app, html })
+        addTradeButton(app, html);
     });
 
 
