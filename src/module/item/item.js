@@ -125,7 +125,7 @@ export class OSRICItem extends Item {
     // console.log("item.js getter conditionals", { conditionals })
     // TODO: append conditionals from profs applied to this item (weapons)
     const profs = this.appliedProfs;
-    if (profs.length) {
+    if (profs && profs.length) {
       for (const prof of profs) {
         if (prof.system?.attributes?.conditionals)
           for (const cond of Object.values(prof.system.attributes.conditionals)) {
