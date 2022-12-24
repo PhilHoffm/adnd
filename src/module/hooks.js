@@ -451,7 +451,7 @@ export default function () {
 
     Hooks.on("renderPlayerList", async (app, html) => {
         console.log("hooks.js renderPlayerList", { app, html })
-        // addTradeButton(app, html);
+        addTradeButton(app, html);
     });
 
 
