@@ -108,6 +108,14 @@ $action-background-color: rgb(233, 229, 208);
     margin-right: auto;
 }
 
+div.action-resource-trunc > select {
+    width: 100px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
 .actionGroup {
     border: 1px groove;
     border-radius: 5px;

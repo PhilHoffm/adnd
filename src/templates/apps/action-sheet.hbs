@@ -108,15 +108,15 @@
             <div class="action-list">
                 <li class="action-header flexrow">
                     <div class="resource-title-name">Resource</div>
-                    <div class="action-resource-type">Type</div>
+                    <div style="flex: 0 0 100px" class="action-resource-type">Type</div>
                     {{#if (eq action.resource.type 'none') }}
                     {{else}}
                         {{#if (eq action.resource.type 'charged') }}
-                            <div class="action-resource-reuse">Reuse</div>
+                            <div style="flex: 0 0 100px" class="action-resource-reuse">Reuse</div>
                         {{/if}}
                         <div class="action-resource-cost">Cost</div>
                         {{#if (eq action.resource.type 'item') }}
-                            <div class="action-resource-item">Item</div>
+                            <div style="flex: 0 0 100px" class="action-resource-item">Item</div>
                         {{/if}}
                         {{#if (eq action.resource.type 'charged') }}
                             <div class="action-resource-value">Count</div>
@@ -127,7 +127,7 @@
                 <div class="actions-list">
                     <li class="actions-list-data flexrow">
                         <div class="action-resource-title-resource"></div>
-                        <div class="action-resource-type">
+                        <div class="action-resource-trunc">
                             <select name="resource.type">
                                 {{selectOptions config.resources selected=action.resource.type localize=true}}
                             </select>
@@ -135,7 +135,7 @@
                         {{#if (eq action.resource.type 'none')}}
                         {{else}}
                             {{#if (eq action.resource.type 'charged')}}
-                                <div class="action-resource-reusetime">
+                                <div class="action-resource-trunc">
                                     <select name="resource.reusetime">
                                         {{selectOptions config.reusetime selected=action.resource.reusetime localize=true}}
                                     </select>
@@ -145,15 +145,7 @@
                                 <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
                             </div>
                             {{#if (eq action.resource.type 'item')}}
-                                <div class="action-resource-item">
-                                    {{!-- {{#if @root.actor.system.inventory}}
-                                        <select name="resource.itemId">
-                                            {{selectOptions @root.actor.system.inventory selected=action.resource.itemId localize=false}}
-                                        </select>
-                                    {{else}}
-                                        <label>{{localize "OSRIC.noinventory"}}</label>
-                                    {{/if}} --}}
-
+                                <div class="action-resource-trunc">
                                     {{#if @root.actor.system.inventory}}
                                         <select name="resource.itemId">
                                             {{#select action.resource.itemId}}
