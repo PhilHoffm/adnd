@@ -2515,7 +2515,8 @@ export class OSRICActor extends Actor {
 
     const propOwn = Object.getOwnPropertyNames(updates);
     // console.log("actor.js _prepareClassData", { updates, propOwn });
-    if (propOwn.length > 1)
+    // check ._id as it doesnt exist at initial creation
+    if (this._id && propOwn.length > 1)
       await this.update(updates)
   }
 
