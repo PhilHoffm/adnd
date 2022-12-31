@@ -438,7 +438,7 @@ export class OSRICActor extends Actor {
       * data.mods.ac.base (use lowest)
       */
     if (data.mods?.ac?.base) {
-      const modBase = parseInt(data.mods.ac?.base);
+      const modBase = parseInt(data.mods.ac.base);
       console.log("actor.js _prepareArmorClass", { modBase });
       if (modBase < bestArmor) bestArmor = modBase;
     }
@@ -497,7 +497,7 @@ export class OSRICActor extends Actor {
     }
 
     if (data.mods?.ac?.ranged?.value) {
-      const modValue = parseInt(data.ac.ranged.value || 0);
+      const modValue = parseInt(data.mods.ac.ranged.value || 0);
       armorRangedMod = -(modValue);
     }
 
@@ -509,7 +509,7 @@ export class OSRICActor extends Actor {
       if (modValue < armorRangedBaseFront) armorRangedBaseFront = modValue;
     }
     if (data.mods?.ac?.ranged?.front?.value) {
-      const modValue = parseInt(data.ac.ranged.front.value || 0);
+      const modValue = parseInt(data.mods.ac.ranged.front.value || 0);
       armorRangedModFront = -(modValue);
     }
 
@@ -520,7 +520,7 @@ export class OSRICActor extends Actor {
     }
     let armorRangedModRear = (armorRangedMod);
     if (data.mods?.ac?.ranged?.rear?.value) {
-      const modValue = parseInt(data.ac.ranged.rear.value || 0);
+      const modValue = parseInt(data.mods.ac.ranged.rear.value || 0);
       armorRangedModRear = -(modValue);
     }
 
@@ -537,13 +537,13 @@ export class OSRICActor extends Actor {
     }
     let armorFrontMod = (armorMod);
     if (data.mods?.ac?.front?.value) {
-      const modValue = parseInt(data.ac.front.value || 0);
+      const modValue = parseInt(data.mods.ac.front.value || 0);
       armorFrontMod = -(modValue);
     }
 
     let armorRearMod = (armorMod);
     if (data.mods?.ac?.rear?.value) {
-      const modValue = parseInt(data.ac.rear.value || 0);
+      const modValue = parseInt(data.mods.ac.rear.value || 0);
       armorRearMod = -(modValue);
     }
 
