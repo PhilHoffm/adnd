@@ -458,6 +458,7 @@ export class OSRICActor extends Actor {
     // can't wear non-leather armor, or magic armor of anytype or any shield
     data.armorClass.cloak = -(!wornLeatherArmor || wornShield || wornMagicArmor ? 0 : bestWornCloak);
     data.armorClass.other = -(otherArmor);
+    // get dex mod
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
     ///
 
