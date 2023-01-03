@@ -12,70 +12,29 @@
         {{#if system.attributes.identified}}
         {{else}}
           <div class="flexrow" title="Alias used when Actor not identified">
-              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label>
+              <input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}             
-        <div title="Show Alias when not identified"><input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}</div>  
-        <div title="Is this item lootable by players"><input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable</div>
+        <div title="Show Alias when not identified">
+            <input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}
+        </div>  
+        <div title="Is this item lootable by players">
+            <input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable
+        </div>
     </div>
     {{/if}}
 
     <div class="npc-body">
         {{!-- start --}}
 
+        {{!-- actions for self and all items --}}
+        <div class="grouping-border">
+            {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+        </div>
+
         <div class="grouping-border">
               {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs" looting=true}}
-            {{!-- {{#each config.lootableItemTypes as |category id|}}
-                {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
-                <div>
-                    <div class="category inventory">
-                        <div class="actor-titles item-titles" >
-                            <div class="flexrow actor-header item-header">
-                                <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
-                            </div>
-                        </div>
-                        {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
-                        <div class="item item-list inventory">
-                            <div class="actor-titles">
-                                <div class="item flexrow">
-                                    <div class="item-image"></div>
-                                    <div class="item-name-details flexrow">
-                                        <div>
-                                            <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
-                                        </div>
-                                    </div>
-                                    {{#if @root.game.user.isGM}}
-                                        <div class="item-controls"></div>
-                                    {{/if}}
-                                    <div class="short-field"><i class="fas fa-hashtag"></i></div>
-                                    <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
-                                </div>
-                            </div>
-                            {{#each (lookup ../actor.system (lookup ../config.inventoryTypeMaps category)) as |item id|}}
-                                <li 
-                                    class="item item-entry flexrow reveal-hidden"
-                                    data-id="{{item.id}}" data-loot="true" data-type="{{item.type}}" data-uuid="{{item.uuid}}">
-                                    <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
-                                    <div class="item-name-details flexrow">
-                                        <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
-                                    </div>
-                                    
-                                    {{#if @root.game.user.isGM}}
-                                        <div class="item-controls">
-                                            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                                            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
-                                        </div>
-                                    {{/if}}
-                                    <div class="short-field">{{#if item.system.quantity}}{{item.system.quantity}}{{/if}}</div>
-                                    <div class="short-field">{{#if item.system.carriedweight}}{{item.system.carriedweight}}{{/if}}</div>
-                                </li>
-                            {{/each}}
-                        </div>
-                        {{/if}}
-                    </div>
-                </div>
-                {{/if}}
-            {{/each}} --}}
         </div>
 
         <div class="grouping-border">
