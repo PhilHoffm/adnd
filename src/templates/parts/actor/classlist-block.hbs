@@ -14,7 +14,7 @@
                     <div class="item-controls"></div>
                 </div>
                 {{#each actor.system.classes as |item id|}}
-                    {{log "actor/classlist-block.hbs item----------->" item}}
+                    {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
                     <li  style="align-items:center;text-align: center;" class="class item flexrow" data-id="{{item.id}}">
 
                         <div class="short-field"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>

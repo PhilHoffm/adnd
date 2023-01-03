@@ -768,18 +768,18 @@ export class OSRICActorSheet extends ActorSheet {
       if (itemId) {
         const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
         if (itemSource) {
-          const droppedItem = itemSource.toObject();
-          console.log("actor-sheet.js _onDragItemStart", { droppedItem, loot })
+          const droppedItem = itemSource.toObject()
+          console.log("actor-sheet.js _onDragItemStart", { itemSource, droppedItem, loot }, this.actor.id)
           event.dataTransfer.setData("text/plain", JSON.stringify({
             type: "Item",
             id: itemSource.id,
             uuid: itemSource.uuid,
             loot: loot,
-            actorId: this.actor.id,
-            actorUuid: this.actor.uuid,
+            actorId: itemSource.parent?.id,
+            actorUuid: itemSource.parent?.uuid,
             tokenId: this.actor?.token?.id,
             sceneId: this.actor?.token?.parent.documentName === 'Scene' ? this.actor.token.parent.id : '',
-            data: droppedItem,
+            // data: droppedItem,
             itemUuid: itemSource.uuid,
             itemId: itemSource.id,
             root: rootAttr
