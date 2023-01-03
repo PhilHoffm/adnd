@@ -379,8 +379,10 @@ export async function useActionCharge(actor, itemSource, action) {
 }
 
 /**
- * Evaluate a formula to it's total number value
+ * Evaluate a formula to it's total number value, async
  * @param {String} formula 
+ * @param {*} data 
+ * @returns 
  */
 export async function evaluateFormulaValue(formula, data = {}) {
 
@@ -400,6 +402,34 @@ export async function evaluateFormulaValue(formula, data = {}) {
         return Math.round(fRoll.total); // round it off
     } else {
         console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
+        return 0;
+    }
+}
+
+/**
+ * 
+ * Eval a formula w/o async
+ * 
+ * @param {*} formula 
+ * @param {*} data 
+ * @returns 
+ */
+export function evaluateFormulaValueNoAsync(formula, data = {}) {
+
+    console.log("utilities.js evaluateFormulaValue 1", { formula, data });
+    if (formula) {
+        let fRoll;
+        try {
+            fRoll = new Roll(String(formula), data).roll({ async: false });
+            console.log("utilities.js evaluateFormulaValueNoAsync 2", { formula, data, fRoll });
+        } catch (err) {
+            ui.notifications.error(`utilities.js evaluateFormulaValueNoAsync() formula process error: ${err}`)
+            console.log("utilities.js evaluateFormulaValueNoAsync formula process error", { err });
+            return 0
+        }
+        return fRoll.total;
+    } else {
+        console.log("utilities.js evaluateFormulaValueNoAsync NOT FORMULA PASSED");
         return 0;
     }
 }

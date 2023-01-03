@@ -460,7 +460,18 @@ export class OSRICActor extends Actor {
     data.armorClass.other = -(otherArmor);
     // get dex mod
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
-    ///
+
+    //TODO: this doesnt work due to async/promise in actor.js in _prepareClassData()
+    // if (Object.values(this.system.activeClasses).length) {
+    //   let acDexMod = 0;
+    //   this.system.classes.forEach((classEntry) => {
+    //     const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
+    //     if (acDexMod > newAcDex) acDexMod = newAcDex;
+    //   });
+    //   if (acDexMod)
+    //     data.armorClass.dex = acDexMod;
+    // }
+
 
     /**
      * ActiveEffect
@@ -1131,7 +1142,8 @@ export class OSRICActor extends Actor {
     let level = 0;
     const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
     if (advancement && advancement.length) {
-      level = advancement[advancement.length - 1].level;
+      // level = advancement[advancement.length - 1].level;
+      level = advancement.length;
     }
     return level;
   }
@@ -1645,7 +1657,8 @@ export class OSRICActor extends Actor {
         // token.update({ light })
         // Hooks.call("osricUpdateToken", this, token, { light }, 600);
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
-        token.update({ light });
+        if (token?.target)
+          token.update({ light });
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
       }
@@ -1733,7 +1746,8 @@ export class OSRICActor extends Actor {
         if (!blind) {
           // Hooks.call("osricUpdateToken", this, token, { sight }, 300);
           // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
-          token.update({ sight });
+          if (token?.target)
+            token.update({ sight });
         }
 
       } else {
@@ -2428,6 +2442,7 @@ export class OSRICActor extends Actor {
    * 
    */
   async _prepareClassData() {
+    const rollData = this.getRollData();
     const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
@@ -2440,15 +2455,26 @@ export class OSRICActor extends Actor {
       let maxHP = this.system.attributes.hp.base || 0;
       let currentHP = this.system.attributes.hp.value || 0;
 
-      this.system.classes.forEach((classEntry) => {
-        // console.log("actor.js _prepareClassData classEntry", { classEntry });
+      // this.system.classes.forEach((classEntry) => {
+      for (let classEntry of this.system.classes) {
+        console.log("actor.js _prepareClassData classEntry", { classEntry });
+        const maxLevel = Object.keys(classEntry.system.advancement).length;
+        console.log("actor.js _prepareClassData", { classEntry, maxLevel }, classEntry.system.ranks[maxLevel]?.xp);
+        classEntry.classDetails = {
+          "level": maxLevel,
+          "xp": classEntry.xp || 0,
+          "neededxp": classEntry.system.ranks[maxLevel]?.xp || 0,
+          //BUG: this doesnt work, needs to be async but then hp calcs break below
+          "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
+        }
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
-          // console.log("actor.js _prepareClassData entry", { entry });
-          classEntry.classDetails = {
-            "level": index + 1,
-            "xp": classEntry.xp || 0,
-            "neededxp": classEntry.system.ranks[index]?.xp || 0
-          }
+          console.log("actor.js _prepareClassData entry", { entry });
+          // classEntry.classDetails = {
+          //   "level": index + 1,
+          //   "xp": classEntry.xp || 0,
+          //   "neededxp": classEntry.system.ranks[index]?.xp || 0,
+          //   "acDex": utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.acDexFormula, rollData),
+          // }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
 
 
@@ -2463,7 +2489,7 @@ export class OSRICActor extends Actor {
           // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
           maxHP += finalHp;
         });
-      });
+      };
 
       // if hp.max changed adjust value for that change
       // if (data.system.attributes.hp.max > hpMaxOrig) {

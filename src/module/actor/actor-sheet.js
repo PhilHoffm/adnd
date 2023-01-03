@@ -1340,12 +1340,12 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
-  async _addLevel(sourceClass) {
+  _addLevel(sourceClass) {
     // console.log("actor-sheet.js _addLevel", sourceClass);
     this._updateForLevelChange(sourceClass, true);
   }
 
-  async _removeLevel(sourceClass) {
+  _removeLevel(sourceClass) {
     // console.log("actor-sheet.js _removeLevel", sourceClass);
     this._updateForLevelChange(sourceClass, false);
   }
@@ -1353,9 +1353,11 @@ export class OSRICActorSheet extends ActorSheet {
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
     // the advancement records from all level ups
     let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
+    console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
     // the record we store on the class item to track what happened in this level
     let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
-    const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
+    // const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
+    const level = levelup ? advancementBundle.length + 1 : (advancementBundle.length || 1);
     const levelIndex = level - 1;
     advancement.level = level;
 
@@ -1372,10 +1374,6 @@ export class OSRICActorSheet extends ActorSheet {
       await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
       // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
 
-      // set level to the new level or previous level depending on levelup
-      // const level = levelup ? advancement.level : (advancementBundle[advancementBundle.length - 2].level || 1);
-      // const levelIndex = level - 1;
-
       // pop last entry in advancement records if removing level
       if (!levelup) {
         advancementBundle.pop();
@@ -1383,6 +1381,7 @@ export class OSRICActorSheet extends ActorSheet {
         advancementBundle.push(advancement);
       }
       //this needs to be updated before updateFromClasses is run
+      console.log("actor-sheet.js _updateForLevelChange 2", { advancementBundle });
       await sourceClass.update({ "system.advancement": advancementBundle });
 
       // update for classes data
@@ -1394,12 +1393,11 @@ export class OSRICActorSheet extends ActorSheet {
    * 
    * Update various features/attributes for class/level change
    * 
+   * @param {*} level 
    * @param {*} levelIndex 
    * @param {*} sourceClass 
-   * @param {*} dataBundle 
-   * @param {*} advancement 
    */
-  async _updateFromClasses(level, levelIndex, sourceClass, dataBundle) {
+  async _updateFromClasses(level, levelIndex, sourceClass) {
 
     this._reconfigureAcademics(sourceClass, level);
     this._reconfigureRacialsAndBackground(sourceClass, level);
@@ -1424,7 +1422,6 @@ export class OSRICActorSheet extends ActorSheet {
   async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
     const currentRanks = Object.values(sourceClass.system.ranks);
     if (levelup) {
-      // advancement.level = advancementBundle.length + 1;
       let activeClassCount = Object.values(this.actor.system.activeClasses).length;
       const deactiveClassCount = Object.values(this.actor.system.deactiveClasses).length;
 
@@ -1439,18 +1436,12 @@ export class OSRICActorSheet extends ActorSheet {
         // so they do not get HD rolled
         advancement.hp = 0;
       } else {
-        // if 1st level and more than 1 active class, and no deactive classes,
-        // we must recalculate hit points for multiclassing
-        // if (advancement.level === 1 && activeClassCount > 1 && !deactiveClassCount) {
-        //   this._reconfigureMulticlassHealth(sourceClass, dataBundle);
-        // }
         const levelIndex = advancement.level - 1;
 
         const hpFormula = currentRanks[levelIndex].hdformula;
         const roll = await new Roll(String(hpFormula), this.actor.getRollData()).roll({ async: true });
         let speaker = ChatMessage.getSpeaker({ actor: this.actor });
         // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
-        // const addHP = activeClassCount > 0 ? Math.ceil(roll.total / activeClassCount) : roll.total;
         const addHP = roll.total;
         // console.log("actor-sheet.js", "_configureHealth addHp=--", { addHP });
 
@@ -1458,9 +1449,6 @@ export class OSRICActorSheet extends ActorSheet {
         roll.toMessage({ speaker: speaker, flavor: label }, {});
 
         // calculate hp on character in _prepareClassData 
-        // dataBundle.attributes.hp.max += addHP;
-        // dataBundle.attributes.hp.value = dataBundle.attributes.hp.max;
-
         // update item advancement records
         advancement.hp = addHP;
       }

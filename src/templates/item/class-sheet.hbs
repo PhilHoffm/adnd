@@ -49,7 +49,7 @@
                     {{#each item.system.advancement as |advance index| }}
                         <li class="flexrow" data-index={{index}}>
                             <div class="class-level flex-text-center">
-                                <input name="system.advancement.{{index}}.level" type="number" value="{{advance.level}}" readonly/>                            
+                                <input name="system.advancement.{{index}}.level" type="number" value="{{advance.level}}" {{#unless ../isGM}}readonly{{/unless}}/>
                             </div>
                             <div class="class-hprolled flex-text-center">
                                 <input name="system.advancement.{{index}}.hp" type="number" value="{{advance.hp}}" {{#unless ../isGM}}readonly{{/unless}}/>
@@ -118,10 +118,10 @@
             <div class="class-rank-header">
                 <li class="flexrow ">
                     <div class="class-features-dex">
-                        <input name="system.features.acDexFormula" type="text" value="{{system.features.acDexFormula}}" readonly />
+                        <input name="system.features.acDexFormula" data-tooltip="Not implemented" type="text" value="{{system.features.acDexFormula}}" readonly />
                     </div>
                     <div class="class-features-con">
-                        <input name="system.features.hpConFormula" type="text" value="{{system.features.hpConFormula}}" readonly />
+                        <input name="system.features.hpConFormula" data-tooltip="Not implemented" type="text" value="{{system.features.hpConFormula}}" readonly />
                     </div>
                     <div class="class-features-lasthd">
                         <input name="system.features.lasthitdice" type="text" value="{{system.features.lasthitdice}}"
