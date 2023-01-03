@@ -1,6 +1,6 @@
 import * as debug from "./debug.js"
 import * as actionManager from "./apps/action.js";
-import * as diceManager from "./dice/dice.js";
+import { DiceManager } from "./dice/dice.js";
 import * as effectManager from "./effect/effects.js";
 import * as utilitiesManager from "./utilities.js";
 import { OSRICDicer } from "./dice/dicer.js";
@@ -394,20 +394,20 @@ async function chatAction(event) {
         case "action-attack-roll":
             dd.options.isWeapon = false;
             dd.options.isAction = true;
-            diceManager.rollAttack(dd);
+            DiceManager.rollAttack(dd);
             break;
 
         case "action-damage-roll":
             dd.options.isWeapon = false;
             dd.options.isAction = true;
-            diceManager.rollDamage(dd);
+            DiceManager.rollDamage(dd);
             break;
 
         case "action-heal-roll":
             dd.options.isDamage = false;
             dd.options.isWeapon = false;
             dd.options.isAction = true;
-            diceManager.rollDamage(dd);
+            DiceManager.rollDamage(dd);
             break;
 
         case "action-effect-roll":
@@ -456,29 +456,29 @@ async function chatAction(event) {
         case "attack-roll":
             dd.options.isWeapon = true;
             dd.options.isAction = false;
-            diceManager.rollAttack(dd);
+            DiceManager.rollAttack(dd);
             break;
 
         case "healthchange-roll":
             dd.options.isWeapon = true;
             dd.options.isAction = false;
-            diceManager.rollDamage(dd);
+            DiceManager.rollDamage(dd);
             break;
 
         case "cast-roll":
-            diceManager.rollCast(dd);
+            DiceManager.rollCast(dd);
             break;
 
         case "save-roll":
-            diceManager.rollCastSave(dd);
+            DiceManager.rollCastSave(dd);
             break;
 
         case "ability-roll":
-            diceManager.rollCastAbility(dd);
+            DiceManager.rollCastAbility(dd);
             break;
 
         case "skill-roll":
-            diceManager.rollSkillCheck(dd);
+            DiceManager.rollSkillCheck(dd);
             break;
 
         case "use-roll":

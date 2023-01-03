@@ -123,7 +123,7 @@ export default function () {
     function playAudioDeath(rollMode = "publicroll") {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        console.log("dice.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
+        console.log("hooks.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
             AudioHelper.play(
                 {

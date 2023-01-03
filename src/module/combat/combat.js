@@ -265,7 +265,7 @@ export class CombatManager {
                     });
 
                 absorbedTotal += absorbed;
-                console.log("dice.js absorbed total =", absorbed);
+                console.log("combat.js absorbed total =", absorbed);
                 // end absorb section
             }
 
@@ -273,7 +273,7 @@ export class CombatManager {
                 utilitiesManager.deleteSaveCache(targetToken);
                 clearSaveCache = false;
             }
-            console.log("dice.js  applyDamageAndChat Adjusted total = ", rollTotal);
+            console.log("combat.js  applyDamageAndChat Adjusted total = ", rollTotal);
             damageTotalDone += rollTotal;
             if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
         } // end for dmg
@@ -319,7 +319,7 @@ export class CombatManager {
             const nTargetHPOriginalValue = hpPath.value;
             let nTargetHPResult = nTargetHPOriginalValue;
 
-            console.log("dice.js applyDamageAndChat applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
+            console.log("combat.js applyDamageAndChat applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
 
             if (bDamage) {
                 nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment), hpPath.min, hpPath.max);
@@ -329,7 +329,7 @@ export class CombatManager {
 
             nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
 
-            console.log("dice.js applyDamageAndChat nTargetHPOriginalValue ", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
+            console.log("combat.js applyDamageAndChat nTargetHPOriginalValue ", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
             utilitiesManager.runAsGM({
                 sourceFunction: 'sendHealthAdjustChatCard',
                 operation: 'adjustTargetHealth',
@@ -692,7 +692,7 @@ export class CombatManager {
             // if item is ranged weapon also apply it's bonus
             if (weaponFormulaBonusDamage && ammoLargeFormulaDmg && dd.item.system.attack.type === 'ranged') ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
 
-            // console.log("dice.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
+            // console.log("combat.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
             if (profDamage) bonusFormula.push("@profs");
             if (dd.situational.mod) bonusFormula.push("@situational");
@@ -830,7 +830,7 @@ export class CombatManager {
         if (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage) {
             let armorDamageTotal = 0;
             dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
-            console.log("dice.js armor damage", { target, armorDamageTotal });
+            console.log("combat.js armor damage", { target, armorDamageTotal });
             if (target?.actor.system?.armors && armorDamageTotal) {
                 target.actor.system.armors.forEach(armor => {
                     // .system.protection.points

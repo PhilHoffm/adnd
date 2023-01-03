@@ -25,7 +25,7 @@ import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as debug from "./debug.js"
-import * as diceManager from "./dice/dice.js";
+import { DiceManager } from "./dice/dice.js";
 import * as effectManager from "./effect/effects.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
@@ -76,7 +76,7 @@ Hooks.once('init', async function () {
     OSRICRollTable,
     config: OSRIC,
     const: CONST,
-    diceManager: diceManager,
+    diceManager: DiceManager,
     macrosManager: macrosManager,
     chatManager: chatManager,
     effectManager: effectManager,
