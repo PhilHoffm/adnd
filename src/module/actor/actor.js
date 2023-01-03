@@ -1306,7 +1306,6 @@ export class OSRICActor extends Actor {
     }
 
     console.log("actor.js _createTokenPrototype", { createData });
-    // this will need to change to updateSource() for v10
     // await this.data.update(createData);
     // await this.update(createData);
     await this.updateSource(createData);

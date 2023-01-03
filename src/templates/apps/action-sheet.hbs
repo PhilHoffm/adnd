@@ -298,9 +298,9 @@
             </div>
             <div class="action-titles action-changes-list">
                 <div class="action-header flexrow">
-                    <div class="key">{{ localize "EFFECT.ChangeKey" }}</div>
-                    <div class="mode">{{ localize "EFFECT.ChangeMode" }}</div>
-                    <div class="value">{{ localize "EFFECT.ChangeValue" }}</div>
+                    <div style="flex-grow: 2;" class="key">{{ localize "OSRIC.key" }}</div>
+                    <div style="flex: 0 0 100px" class="mode">{{ localize "OSRIC.mode" }}</div>
+                    <div style="flex-grow: 2;" class="value">{{ localize "OSRIC.value" }}</div>
                     <div class="effect-controls">
                         <a class="effect-control" data-action="add"><i class="far fa-plus-square"></i></a>
                     </div>
@@ -312,7 +312,7 @@
                             <div style="flex-grow: 2;" class="key">
                                 <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" />
                             </div>
-                            <div class="mode">
+                            <div class="action-resource-trunc mode">
                                 <select name="effect.changes.{{i}}.mode" data-dtype="Number">
                                     {{#select change.mode}}
                                         {{#each ../config.actions.effect_modes as |name type|}}

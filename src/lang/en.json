@@ -40,6 +40,8 @@
         "itemattributes": "Item Attributes",
         "learned": "Learned",
         "location": "Location",
+        "key": "Key",
+        "mode": "Mode",
         "missed":"Missed",
         "magic": "Magic",
         "notes": "Notes",
@@ -79,6 +81,7 @@
         "unknownActor":"Unknown Actor",
         "unknownItem":"Unknown Item",
         "unknown":"Unknown",
+        "value": "Value",
         
         "COMBAT": {
             "delay": "Delay actor turn to end of round",
