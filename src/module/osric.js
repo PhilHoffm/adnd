@@ -7,6 +7,7 @@ import { preloadTemplates } from "./preloadTemplates.js";
 import { OSRICActor } from "./actor/actor.js";
 import { OSRICItem } from "./item/item.js";
 import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
+import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICToken, OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
 import { OSRICRollTable, OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder } from "./overrides.js";
@@ -30,7 +31,6 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
-import * as combatManager from "./combat/combat.js";
 import * as dialogManager from "./dialog.js";
 import { migrationChecks } from "./system/migration.js";
 import * as initHooks from "./hooks.js"
@@ -83,7 +83,7 @@ Hooks.once('init', async function () {
     actionManager: actionManager,
     utilitiesManager: utilitiesManager,
     dialogManager: dialogManager,
-    combatManager: combatManager,
+    combatManager: CombatManager,
     migrationChecks: migrationChecks,
     library: {},
     //    chat: chat,

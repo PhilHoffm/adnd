@@ -1,7 +1,7 @@
 import { OSRIC } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
-import * as combatManager from "../combat/combat.js";
+import { CombatManager } from "../combat/combat.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 
@@ -332,7 +332,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
 
         console.log("dice.js rollDamage", { bLargeDMG });
 
-        const meleeDmg = await combatManager.getDamageFormulas(target, dd);
+        const meleeDmg = await CombatManager.getDamageFormulas(target, dd);
         if (!meleeDmg) return null;
 
         dd.options.flavor = meleeDmg.damageFlavor;
@@ -366,7 +366,7 @@ export async function rollDamage(dd, targetToken = null, skipSituational = false
         console.log("dice.js rollDamage NO TARGET", dd.targets);
 
         // Cast spell or no targets.
-        const meleeDmg = await combatManager.getDamageFormulas(null, dd);
+        const meleeDmg = await CombatManager.getDamageFormulas(null, dd);
         dd.options.flavor = meleeDmg.damageFlavor;
         // console.log("dice.js rollDamage", dd.options.forceLarge);
         dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
@@ -889,22 +889,22 @@ async function adjustHPRoll(dd, targetToken = null) {
     // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
     // this does all the rolls.
-    await combatManager.getRolledDamage(dd);
+    await CombatManager.getRolledDamage(dd);
     // let aTargets = game.user.targets;
     // if someone is using a weapon, flush and set to only that one target
     // since they roll damage for each target individually
     if (targetToken) dd.data.targets = new Set().add(targetToken);
     const ammo = await dd.item?.getAmmo(true);
     if (!dd.targets.size > 0) {
-        const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
-        await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
+        const rdmg = await CombatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
+        await CombatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
     } else {
         for (let target of dd.targets) {
-            const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
-            await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
+            const rdmg = await CombatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
+            await CombatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
 
             // system variant 2 uses armor damage system, 1 armor damage per die of damage
-            combatManager.armorDamage(target, dd);
+            CombatManager.armorDamage(target, dd);
 
         } // end for targetToken
     }
