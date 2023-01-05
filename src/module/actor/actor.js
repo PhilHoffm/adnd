@@ -68,6 +68,16 @@ export class OSRICActor extends Actor {
     await this._postCreate(data, options, userId);
   }
 
+  /**@override */
+  // async _onUpdate(data, options, userId) {
+  //   console.log("actor.js _onUpdate", { data, options, userId })
+  //   await super._onUpdate(data, options, userId);
+
+  //   //TODO: use for things we need to adjust on update? 
+  //   // await this.actor.update(newData????)
+
+  // }
+
   async _postCreate(data, options, userId) {
     // console.log("actor.js _postCreate", { data, options, userId })
     if (!CONFIG.OSRIC.icons?.general?.actors) return;
@@ -84,14 +94,14 @@ export class OSRICActor extends Actor {
 
   async _preUpdate(changed, options, user) {
     // do stuff to changed, options, etc
-    // console.log("actor.js _preUpdate", { changed, options, user })
+    console.log("actor.js _preUpdate", { changed, options, user })
     await super._preUpdate(changed, options, user);
   }
 
   /**
    * Augment the basic actor data with additional dynamic data.
    */
-  prepareData() {
+  async prepareData() {
     // console.log("actor.js prepareData", this, this.overrides)
 
     this.system.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
@@ -100,26 +110,7 @@ export class OSRICActor extends Actor {
     const data = this.system;
     data.config = OSRIC;
 
-    this._prepareCharacterData(data);
-  }
-
-  /**
-   * Prepare Character type specific data
-   */
-  _prepareCharacterData(data) {
-
-    this._prepareClassData();
-  }
-
-  /** @override */
-  prepareDerivedData() {
-    // console.log("actor.js prepareDerivedData", this, this.overrides)
-    super.prepareDerivedData();
-
-    // for v10
-    this.name = this.getName();
-
-    const data = this.system;
+    //
     const isPC = (this.type === "character");
 
     // @system.abilities.*, ability fields like opendoors, spell failure
@@ -143,6 +134,7 @@ export class OSRICActor extends Actor {
     // @rank.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(data);
 
+    await this._prepareCharacterData(data);
 
     //-- build selection lists for 
 
@@ -151,6 +143,59 @@ export class OSRICActor extends Actor {
 
     // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
+
+    //
+
+  }
+
+  /**
+   * Prepare Character type specific data
+   */
+  async _prepareCharacterData(data) {
+
+    await this._prepareClassData();
+  }
+
+  /** @override */
+  prepareDerivedData() {
+    // console.log("actor.js prepareDerivedData", this, this.overrides)
+    super.prepareDerivedData();
+
+    // for v10
+    this.name = this.getName();
+
+    // const data = this.system;
+    const isPC = (this.type === "character");
+
+    // // @system.abilities.*, ability fields like opendoors, spell failure
+    // this._buildAbilityFields(data);
+
+    // // @mods.* values
+    // this._prepareMods(data);
+
+    // action.prepareDerivedData(this);
+
+    // this._prepareCharacterItems(data);
+
+    // // Prepare PC specific 
+    // if (isPC) {
+    //   this._prepareClassProficiencySlots(data);
+    // } else {
+    //   // NPC specific
+    // }
+
+    // // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
+    // // @rank.levels.{arcane|divine} TOTAL (base+mods)
+    // this._prepareCasterLevels(data);
+
+
+    // //-- build selection lists for 
+
+    // // setup Armor values based on worn/etc
+    // this._prepareArmorClass(data);
+
+    // // this._prepareSpellsByLevel(data);
+    // this._prepareMemorizationSlotData(data);
 
     // actionManager.populateFormulaEvals(this, this.system.actions);
 
@@ -184,7 +229,6 @@ export class OSRICActor extends Actor {
 
     // console.log("actor.js _prepareMemorizationSlotData data", this, data)
 
-    //TODO add in @mods.spells.{arcane|divine}.slots[#].# around here?
     // data.spellInfo.slots.arcane.1 ADD #
     data.memorizations = {};
     let hasSpellSlots = false;
@@ -462,15 +506,15 @@ export class OSRICActor extends Actor {
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
 
     //TODO: this doesnt work due to async/promise in actor.js in _prepareClassData()
-    // if (Object.values(this.system.activeClasses).length) {
-    //   let acDexMod = 0;
-    //   this.system.classes.forEach((classEntry) => {
-    //     const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
-    //     if (acDexMod > newAcDex) acDexMod = newAcDex;
-    //   });
-    //   if (acDexMod)
-    //     data.armorClass.dex = acDexMod;
-    // }
+    if (Object.values(this.system.activeClasses).length) {
+      let acDexMod = 0;
+      this.system.classes.forEach((classEntry) => {
+        const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
+        if (acDexMod > newAcDex) acDexMod = newAcDex;
+      });
+      if (acDexMod)
+        data.armorClass.dex = acDexMod;
+    }
 
 
     /**
@@ -2468,14 +2512,7 @@ export class OSRICActor extends Actor {
         }
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           console.log("actor.js _prepareClassData entry", { entry });
-          // classEntry.classDetails = {
-          //   "level": index + 1,
-          //   "xp": classEntry.xp || 0,
-          //   "neededxp": classEntry.system.ranks[index]?.xp || 0,
-          //   "acDex": utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.acDexFormula, rollData),
-          // }
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-
 
           // calculate con bonus
           const conScore = this.system.abilities.con.value;
@@ -2543,7 +2580,7 @@ export class OSRICActor extends Actor {
     // console.log("actor.js _prepareClassData", { updates, propOwn });
     // check ._id as it doesnt exist at initial creation
     if (this._id && propOwn.length > 1)
-      await this.update(updates)
+      this.update(updates)
   }
 
   /**
