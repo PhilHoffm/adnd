@@ -134,6 +134,7 @@ export class OSRICActor extends Actor {
     // @rank.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(data);
 
+    //** wait for this to finish before the rest is processed */
     await this._prepareCharacterData(data);
 
     //-- build selection lists for 
@@ -152,7 +153,6 @@ export class OSRICActor extends Actor {
    * Prepare Character type specific data
    */
   async _prepareCharacterData(data) {
-
     await this._prepareClassData();
   }
 
@@ -167,38 +167,6 @@ export class OSRICActor extends Actor {
     // const data = this.system;
     const isPC = (this.type === "character");
 
-    // // @system.abilities.*, ability fields like opendoors, spell failure
-    // this._buildAbilityFields(data);
-
-    // // @mods.* values
-    // this._prepareMods(data);
-
-    // action.prepareDerivedData(this);
-
-    // this._prepareCharacterItems(data);
-
-    // // Prepare PC specific 
-    // if (isPC) {
-    //   this._prepareClassProficiencySlots(data);
-    // } else {
-    //   // NPC specific
-    // }
-
-    // // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
-    // // @rank.levels.{arcane|divine} TOTAL (base+mods)
-    // this._prepareCasterLevels(data);
-
-
-    // //-- build selection lists for 
-
-    // // setup Armor values based on worn/etc
-    // this._prepareArmorClass(data);
-
-    // // this._prepareSpellsByLevel(data);
-    // this._prepareMemorizationSlotData(data);
-
-    // actionManager.populateFormulaEvals(this, this.system.actions);
-
     if (game.user.isGM) {
       // this is a backhanded way to make sure the party-tracker entry
       // is current.
@@ -209,7 +177,6 @@ export class OSRICActor extends Actor {
     // // make sure lighting/vision is set if this has a token
     this.updateTokenLight();
     this.updateTokenVision();
-
     // console.log("actor.js prepareDerivedData", this);
   }
 
@@ -505,7 +472,7 @@ export class OSRICActor extends Actor {
     // get dex mod
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
 
-    //TODO: this doesnt work due to async/promise in actor.js in _prepareClassData()
+    // get the best class acDexmod and apply it
     if (Object.values(this.system.activeClasses).length) {
       let acDexMod = 0;
       this.system.classes.forEach((classEntry) => {
@@ -2509,6 +2476,7 @@ export class OSRICActor extends Actor {
           "neededxp": classEntry.system.ranks[maxLevel]?.xp || 0,
           //BUG: this doesnt work, needs to be async but then hp calcs break below
           "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
+          "hpBonusCon": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpBonusConFormula, rollData),
         }
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           console.log("actor.js _prepareClassData entry", { entry });
