@@ -456,22 +456,22 @@ export default function () {
 
 
     //TODO add custom command lines
-    Hooks.on('chatMessage', async (log, data, chatData) => {
-        if (data[0] !== '/') return;
+    // Hooks.on('chatMessage', async (log, data, chatData) => {
+    //     if (data[0] !== '/') return;
 
-        // check for valid command line
-        // if (!cfn) return;
+    //     // check for valid command line
+    //     // if (!cfn) return;
 
-        // try {
-        //     //run valid command like
-        //     cfn(args, chatData);
-        //     return false;
-        // }
-        // catch (error) {
-        //     console.error({ command, args }, error);
-        // }
+    //     // try {
+    //     //     //run valid command like
+    //     //     cfn(args, chatData);
+    //     //     return false;
+    //     // }
+    //     // catch (error) {
+    //     //     console.error({ command, args }, error);
+    //     // }
 
-    });
+    // });
 
     // hook tags for token vision updates to use for updating CT views.
     // lightingRefreshm, sightRefresh 
