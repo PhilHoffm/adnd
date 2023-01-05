@@ -409,7 +409,7 @@
          ],
          "features":{
             "acDexFormula":"@abilities.dex.defensive",
-            "hpBonusConFormula":"@abilities.con.value",
+            "hpBonusConFormula":"",
             "lasthitdice":9,
             "bonuscon": false,
             "focus": {

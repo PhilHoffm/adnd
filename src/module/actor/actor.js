@@ -110,7 +110,8 @@ export class OSRICActor extends Actor {
     const data = this.system;
     data.config = OSRIC;
 
-    //
+    // the order of the following functions matter, keep that in mind
+    
     const isPC = (this.type === "character");
 
     // @system.abilities.*, ability fields like opendoors, spell failure
