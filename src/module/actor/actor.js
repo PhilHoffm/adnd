@@ -1,6 +1,6 @@
 import { OSRIC } from '../config.js';
 import { OSRICDicer } from "../dice/dicer.js";
-import * as diceManager from "../dice/dice.js";
+import { DiceManager } from "../dice/dice.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
@@ -2001,7 +2001,7 @@ export class OSRICActor extends Actor {
           acLocation: attackDetails ? attackDetails.acLocation : 'normal',
           situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
         });
-      diceManager.rollAttack(dd);
+      DiceManager.rollAttack(dd);
     }
 
   }
