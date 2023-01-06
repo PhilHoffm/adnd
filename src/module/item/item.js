@@ -1,6 +1,6 @@
 import { OSRIC } from '../config.js';
 import * as actionManager from "../apps/action.js";
-import * as diceManager from "../dice/dice.js";
+import { DiceManager } from "../dice/dice.js";
 import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as action from "../apps/action.js";
@@ -298,7 +298,7 @@ export class OSRICItem extends Item {
           },
           {
           });
-        diceManager.rollSkillCheck(dd);
+        DiceManager.rollSkillCheck(dd);
         break;
 
       case 'weapon':

@@ -2,7 +2,7 @@
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
-import * as combatManager from "./combat.js";
+import { CombatManager } from "./combat.js";
 
 export class OSRICCombatTracker extends CombatTracker {
 
@@ -342,9 +342,9 @@ export class OSRICCombat extends Combat {
                                     });
                                     const targetToken = await canvas.tokens.get(tokenDocument.token.id);
 
-                                    const rdmg = await combatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                                    const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
                                     // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                                    const card = await combatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+                                    const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
                                     utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
                                 });
                         }

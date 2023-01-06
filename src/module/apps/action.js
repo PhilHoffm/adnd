@@ -1,5 +1,5 @@
 import { OSRIC } from '../config.js';
-import * as diceManager from "../dice/dice.js";
+import { DiceManager } from "../dice/dice.js";
 import * as debug from "../debug.js"
 
 /**
@@ -360,7 +360,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
             } catch (err) { }
 
             if (diceString) {
-                diceString = diceManager.diceFixer(diceString[0]);
+                diceString = DiceManager.diceFixer(diceString[0]);
             } else {
                 diceString = dmg;
             }

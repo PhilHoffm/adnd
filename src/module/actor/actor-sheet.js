@@ -1,5 +1,5 @@
 // import { OSRIC } from '../config.js';
-import * as diceManager from "../dice/dice.js";
+import { DiceManager } from "../dice/dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
@@ -651,8 +651,8 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-delete').click(event => this._confirmItemDelete(event));
 
       // Rollable abilities.
-      html.find('.ability-check').click(diceManager.rollAbility.bind(this));
-      html.find('.save-check').click(diceManager.rollSave.bind(this));
+      html.find('.ability-check').click(DiceManager.rollAbility.bind(this));
+      html.find('.save-check').click(DiceManager.rollSave.bind(this));
       // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
       // Roll handlers, click handlers, etc. would go here.
