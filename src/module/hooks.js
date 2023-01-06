@@ -10,7 +10,7 @@ import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
 import * as effectManager from "./effect/effects.js";
-import * as combatManager from "./combat/combat.js";
+import { CombatManager } from "./combat/combat.js";
 import * as dialogManager from "./dialog.js";
 import * as combatTracker from "./combat/combatTracker.js";
 import * as initLibrary from "./library.js"
@@ -123,7 +123,7 @@ export default function () {
     function playAudioDeath(rollMode = "publicroll") {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        console.log("dice.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
+        console.log("hooks.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
             AudioHelper.play(
                 {

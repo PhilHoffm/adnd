@@ -1,5 +1,5 @@
 import { OSRIC } from '../config.js';
-import * as diceManager from "../dice/dice.js";
+import { DiceManager } from "../dice/dice.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"

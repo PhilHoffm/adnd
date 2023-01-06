@@ -1,1199 +1,1205 @@
 import { OSRIC } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
-import * as combatManager from "../combat/combat.js";
+import { CombatManager } from "../combat/combat.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 
-// export { default as DamageRoll } from "./damage.js";
+export class DiceManager {
 
-// play success/failure sound with delay so dice have finished rolling
-// non-public rolls wont play sounds for players but will for GM
-function playAudioCheck(success = true, rollMode = "publicroll") {
-    const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
-    const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    console.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
+    // export { default as DamageRoll } from "./damage.js";
 
-    if (audioPlayTriggers) {
-        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-            const _waitforit = setTimeout(async () =>
-                AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-            );
+    // play success/failure sound with delay so dice have finished rolling
+    // non-public rolls wont play sounds for players but will for GM
+    static playAudioCheck(success = true, rollMode = "publicroll") {
+        const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+        console.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
+
+        if (audioPlayTriggers) {
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(async () =>
+                    AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+                );
+            }
         }
     }
-}
-function playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
-    const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
-    const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
-    if (audioPlayTriggers) {
-        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-            const _waitforit = setTimeout(async () =>
-                AudioHelper.play(
-                    {
-                        src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss'], volume: audioTriggersVolume
-                    }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-            );
+    static playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
+        const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
+        if (audioPlayTriggers) {
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(async () =>
+                    AudioHelper.play(
+                        {
+                            src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss'], volume: audioTriggersVolume
+                        }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+                );
+            }
         }
     }
-}
-function playAudioMissile(success = true, rollMode = "publicroll", crit = false) {
-    const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
-    const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-    console.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
-    if (audioPlayTriggers) {
-        if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
-            const _waitforit = setTimeout(async () =>
-                AudioHelper.play(
-                    {
-                        src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss'], volume: audioTriggersVolume
-                    }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
-            );
+    static playAudioMissile(success = true, rollMode = "publicroll", crit = false) {
+        const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+        console.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
+        if (audioPlayTriggers) {
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(async () =>
+                    AudioHelper.play(
+                        {
+                            src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss'], volume: audioTriggersVolume
+                        }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+                );
+            }
         }
     }
-}
-/**
- * 
- * Process the ability check
- * 
- * @param {*} dd 
- */
-async function processAbilityCheck(dd) {
-    // const aTargets = game.user.targets;         // these are "targeted"
-    const abilityType = dd.action.abilityCheck.type;
-    const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
+    /**
+     * 
+     * Process the ability check
+     * 
+     * @param {*} dd 
+     */
+    static async processAbilityCheck(dd) {
+        // const aTargets = game.user.targets;         // these are "targeted"
+        const abilityType = dd.action.abilityCheck.type;
+        const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
 
-    console.log("dice.js processAbilityCheck", { dd, abilityType, bAbilityCheck });
+        console.log("dice.js processAbilityCheck", { dd, abilityType, bAbilityCheck });
 
-    async function _processAbilityCheck(token) {
-        const targetActor = token.actor;
-        const nTarget = targetActor.system.abilities[abilityType].value;
+        async function _processAbilityCheck(token) {
+            const targetActor = token.actor;
+            const nTarget = targetActor.system.abilities[abilityType].value;
 
-        const roll = await osricRoll(targetActor, targetActor.getRollData(),
-            game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
-            dd.formula, nTarget, true, false);
+            const roll = await DiceManager.osricRoll(targetActor, targetActor.getRollData(),
+                game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
+                dd.formula, nTarget, true, false);
 
-        dd.data.roll = roll;
-        playAudioCheck(roll.bSuccess, roll.rollMode);
-        if (roll.bSuccess) {
-            switch (dd.action.successAction) {
+            dd.data.roll = roll;
+            DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+            if (roll.bSuccess) {
+                switch (dd.action.successAction) {
 
-                case "remove":
-                    game.user.targets.delete(token);
-                    game.user.updateTokenTargets([]);
+                    case "remove":
+                        game.user.targets.delete(token);
+                        game.user.updateTokenTargets([]);
+                        break;
+                }
+
+            } else {
+                // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
+            }
+
+            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+        }
+
+        if (dd.targets.size > 0 && bAbilityCheck) {
+            dd.targets.forEach(token => _processAbilityCheck(token));
+        } else {
+            // we really need a target to cast on...
+            ui.notifications.error(`A target is required to force a ability check.`);
+        }
+    }
+
+    /**
+     * 
+     * Cast and get a ability check
+     * 
+     * @param {*} sdd 
+     */
+    static async rollCastAbility(dd) {
+        // console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
+        dd.options.formula = "d20" + (dd.action.abilityCheck.formula ? `+ ${dd.source.abilityCheck.formula}` : '');
+
+        DiceManager.processAbilityCheck(dd);
+    }
+
+
+    /**
+     * 
+     * This process save checks from spell/actions issued from chat cards.
+     * 
+     * @param {*} sourceActor 
+     * @param {*} sourceItem 
+     * @param {*} action 
+     * @param {*} sFormula 
+     */
+    // async function processSave(sourceActor, sourceItem, action, sFormula) {
+    static async processSave(dd) {
+        // let aTargets = game.user.targets;         // these are "targeted"
+        const saveType = dd.action.saveCheck.type;
+        const bSaveCheck = saveType !== 'none';
+
+        async function _processSave(token) {
+
+            // console.log("dice.js processSave _processSave", { token });
+            utilitiesManager.deleteSaveCache(token);
+
+            const targetActor = token.actor;
+
+            const statusEffects = {
+                // self: dd.source.statusModifiers(),
+                target: token?.actor.statusModifiers()
+            };
+            const saveMods = {
+                effects: {
+                    // self: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
+                    target: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
+                    // attacker: await token?.actor.getAttackerCombatMods(dd.source, 'save', dd.item),
+                },
+                status: {
+                    // self: statusEffects.self.save,
+                    target: statusEffects.target?.save,
+                }
+            }
+
+            // console.log("dice.js processSave _processSave", { saveMods, statusEffects });
+
+            let bonusFormula = [];
+            let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
+            if (saveMods.effects.target?.save?.[`${saveType}`])
+                modsTargetEffects += saveMods.effects.target.save[`${saveType}`]
+
+            let modsStatusEffects = saveMods.status.target?.all || 0;
+            if (saveMods.status.target?.[`${saveType}`])
+                modsStatusEffects += saveMods.status.target[`${saveType}`]
+
+            const nTarget = targetActor.system.saves[saveType].value;
+            let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
+            if (modsSelfEffects) {
+                // bonusFormula.push('@selfEffects');
+                bonusFormula.push(`${modsSelfEffects}`);
+            }
+            if (modsTargetEffects) {
+                // bonusFormula.push('@targetedEffects');
+                bonusFormula.push(`${modsTargetEffects}`);
+            }
+            if (modsStatusEffects) {
+                // bonusFormula.push('@targetStatus');
+                bonusFormula.push(`${modsStatusEffects}`);
+            }
+
+            // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
+            //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
+            const rollData = mergeObject(targetActor.getRollData(), {
+                targetedEffects: modsTargetEffects,
+                selfEffects: modsSelfEffects,
+                targetStatus: modsStatusEffects,
+            });
+            const formula = dd.formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
+
+            // console.log("dice.js processSave _processSave", { rollData, formula });
+
+            const roll = await DiceManager.osricRoll(targetActor, rollData,
+                `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
+                formula, nTarget, true, true);
+
+            dd.data.roll = roll;
+            DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+
+            if (roll.bSuccess) {
+                switch (dd.action.successAction) {
+
+                    case "halve":
+                        // console.log("dice.js processSave SAVED", token);
+                        utilitiesManager.setSaveCache(dd.source, token);
+                        break;
+
+                    case "remove":
+                        // console.log("dice.js processSave removing target:", { token });
+                        game.user.targets.forEach((saved) => {
+                            if (saved.id === token.id) {
+                                saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
+                            }
+                        });
+                        break;
+                }
+
+            } else {
+                // console.log("dice.js processSave FAILED SAVE!", token);
+                // if you fail a save you also get interrupted if casting
+                if (token.document.combatant && token.document.combatant.getFlag("osric", "initCasting")) {
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.img);
+                }
+            }
+
+            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+        }
+
+        console.log("dice.js processSave", { dd });
+
+        if (dd.targets.size > 0 && bSaveCheck) {
+            dd.targets.forEach(token => _processSave(token));
+        } else {
+            // we really need a target to cast on...
+            ui.notifications.error(`A target is required to force a save check.`);
+            return;
+        }
+    }
+
+
+    /**
+     * 
+     * Roll a save for a cast from chatCard
+     * 
+     * @param {*} dd 
+     */
+    static async rollCastSave(dd) {
+        // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
+        dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+
+        DiceManager.processSave(dd);
+    }
+
+
+    /**
+     * 
+     * This is run when the "cast" option in a chat card is pressed
+     * 
+     */
+    // export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
+    // slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
+    static async rollCast(dd) {
+
+        // console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
+        const bSaveCheck = dd.action.saveCheck.type !== 'none';
+        const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
+
+        dd.options.formula = "d20";
+        if (dd.isCastSpell && utilitiesManager.isMemslotUsed(dd.source, dd.slotType, dd.slotLevel, dd.slotIndex)) {
+            console.log("dice.js rollCast spell slot used already!");
+            ui.notifications.error(`${dd.item.name} has no more uses left.`);
+            if (!game.user.isGM) return;
+        }
+        else if (!dd.isCastSpell && dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
+            if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
+                const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
+                console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+                ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
+                if (!game.user.isGM) return;
+            }
+        }
+
+        if (bSaveCheck) {
+            dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula}`;
+            DiceManager.processSave(dd);
+        }
+        if (bAbilityCheck) {
+            dd.options.formula = `${dd.formula} + ${dd.action.abilityCheck.formula}`;
+            DiceManager.processAbilityCheck(dd);
+        }
+
+        //TODO processCheck here?
+
+        if (dd.isCastSpell) {
+            utilitiesManager.memslotSetUse(dd.data.sourceActor, dd.slotType, dd.slotLevel, dd.slotIndex, true);
+        }
+
+        // no save or ability, at least throw up a "this was cast"
+        if (!bSaveCheck && !bAbilityCheck) {
+            ChatMessage.create({
+                speaker: { actor: dd.source, },
+                //speaker: { actor: {}, alias: 'Turn Marker' },
+                content:
+                    `<div class="flexrow" style="text-align: center;">
+                      <div><h3>Cast <b>${dd.action.name}</b></h3></div>
+                     </div>`
+
+            });
+        }
+
+        //TODO add sound triggered using spell sound if configured
+    }
+
+    /**
+     * 
+     * Build up formulas/etc to roll damage
+     * 
+     * @param {*} dd 
+     * @param {*} targetToken This is only used if we're using auto roll damage from an attack 
+     * @param {Boolean} skipSituational
+     * @returns 
+     */
+    static async rollDamage(dd, targetToken = null, skipSituational = false) {
+        console.log("dice.js rollDamage", { dd, targetToken, skipSituational });
+
+        // we do this because weapons only hit one.
+        dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
+        //const aTargets =canvas.tokens.controlled; // these are "selected"
+
+        async function _processRollDamage(target) {
+            console.log("dice.js rollDamage _processRollDamage", { target });
+
+            const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
+
+            console.log("dice.js rollDamage", { bLargeDMG });
+
+            const meleeDmg = await CombatManager.getDamageFormulas(target, dd);
+            if (!meleeDmg) return null;
+
+            dd.options.flavor = meleeDmg.damageFlavor;
+            const damageFormulas = meleeDmg.damageFormulas;
+            const largeDamageFormulas = meleeDmg.largeDamageFormulas;
+
+            if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
+
+            if (dd.isDamage && dd.item && bLargeDMG) {
+                dd.data.dmgFormulas = largeDamageFormulas;
+                await DiceManager.adjustHPRoll(dd, target);
+            } else {
+                dd.data.dmgFormulas = damageFormulas;
+                await DiceManager.adjustHPRoll(dd, target);
+            }
+        }
+
+        if (!skipSituational && !dd.data.event.ctrlKey) {
+            let situationalFlavor = dd.item ? await dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
+            const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal', 'Cancel', 'Apply Health Adjustment', situationalFlavor);
+            if (!situational || isNaN(situational.mod)) return;
+            dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
+            dd.options.situational = situational;
+        } else {
+            dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
+        }
+
+        if (dd.targets.size > 0 && (dd.item && dd.options.isWeapon)) {
+            dd.targets.forEach(target => _processRollDamage(target));
+        } else {
+            console.log("dice.js rollDamage NO TARGET", dd.targets);
+
+            // Cast spell or no targets.
+            const meleeDmg = await CombatManager.getDamageFormulas(null, dd);
+            dd.options.flavor = meleeDmg.damageFlavor;
+            // console.log("dice.js rollDamage", dd.options.forceLarge);
+            dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
+
+            // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
+            return await DiceManager.adjustHPRoll(dd);
+        }
+
+    }
+
+    /**
+     * Attack roll
+     * 
+     * @param {*} sourceActor 
+     * @param {*} sourceItem 
+     */
+    static async rollAttack(dd) {
+        // const aTargets = game.user.targets || undefined; // these are "targeted"
+
+        console.log("dice.js rollAttack", { dd });
+
+        // only show weapon in flavor if it's truely identified (even if DM)
+        (dd.options.label = dd.item ?
+            (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
+            `(Action) ${dd.action?.name}`);
+        dd.options.isDamage = true;
+
+
+        async function _processRollAttack(target) {
+            dd.data.targetToken = target;
+
+            let roll = await DiceManager.osricAttackRoll(dd, target);
+            dd.data.roll = roll;
+
+            const autoDamage = game.settings.get("osric", "autoDamage");
+            const autoCheck = game.settings.get("osric", "autoCheck");
+
+            // melee/thrown/ranged
+            const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+
+            switch (attackType) {
+                case 'melee':
+                    DiceManager.playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
+                    break;
+
+                default:
+                    DiceManager.playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
                     break;
             }
 
-        } else {
-            // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
+            if (roll.bSuccess && dd.item && autoDamage) {
+                DiceManager.rollDamage(dd, target)
+            } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
+                DiceManager.rollDamage(dd, target)
+            }
+            else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
+                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+                DiceManager.processSave(dd);
+            } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+                DiceManager.processAbilityCheck(dd);
+            }
+            //TODO add processCheck entry here
+
+            Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
         }
 
-        Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+        // if this is a weapon with ammo, use it
+        if (dd.item && dd.options.isWeapon && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
+            if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
+                const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
+                console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
+                ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
+                if (!game.user.isGM) return;
+            }
+        }
+        // if this is an action with a "charged" use track it
+        else if (dd.action && dd.options.isAction && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
+            if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
+                const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
+                console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+                ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
+                if (!game.user.isGM) return;
+            }
+        }
+
+        if (dd.targets.size > 0) {
+            dd.targets.forEach(target => _processRollAttack(target));
+        } else {
+            DiceManager.osricAttackRoll(dd, null);
+        }
+
+        // if this was a weapon item we popup the damage chatCard after attack
+        // if (dd.item) {
+        //     if (dd.item.type === 'weapon') {
+        //         dd.item._chatRoll({
+        //             item: dd.item,
+        //             sourceActor: dd.source,
+        //             sourceToken: dd.source.token,
+        //         });
+        //     }
+        // }
+
     }
 
-    if (dd.targets.size > 0 && bAbilityCheck) {
-        dd.targets.forEach(token => _processAbilityCheck(token));
-    } else {
-        // we really need a target to cast on...
-        ui.notifications.error(`A target is required to force a ability check.`);
-    }
-}
-
-/**
- * 
- * Cast and get a ability check
- * 
- * @param {*} sdd 
- */
-export async function rollCastAbility(dd) {
-    // console.log("dice.js", "rollCastAbility", "dataset", { sourceActor, sourceItem, sourceAction });
-    dd.options.formula = "d20" + (dd.action.abilityCheck.formula ? `+ ${dd.source.abilityCheck.formula}` : '');
-
-    processAbilityCheck(dd);
-}
-
-
-/**
- * 
- * This process save checks from spell/actions issued from chat cards.
- * 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- * @param {*} action 
- * @param {*} sFormula 
- */
-// async function processSave(sourceActor, sourceItem, action, sFormula) {
-async function processSave(dd) {
-    // let aTargets = game.user.targets;         // these are "targeted"
-    const saveType = dd.action.saveCheck.type;
-    const bSaveCheck = saveType !== 'none';
-
-    async function _processSave(token) {
-
-        // console.log("dice.js processSave _processSave", { token });
-        utilitiesManager.deleteSaveCache(token);
-
-        const targetActor = token.actor;
+    /**
+     * 
+     * Roll an attack
+     * 
+     * @param {*} dd DicerData
+     * @param {*} targetToken Token of this target
+     * @returns 
+     */
+    static async osricAttackRoll(dd, targetToken) {
+        const nTHACO = dd.source.system.attributes.thaco.value;
+        // console.log("dice.js osricAttackRoll", { dd, targetToken })
+        let bonusFormula = [];
+        let proficientWithWeapon = false;
+        let profHit = 0;
+        let rangeModifier = 0;
 
         const statusEffects = {
-            // self: dd.source.statusModifiers(),
-            target: token?.actor.statusModifiers()
+            self: dd.source.statusModifiers(),
+            target: targetToken ? targetToken?.actor.statusModifiers() : undefined,
         };
-        const saveMods = {
+        const attackMods = {
             effects: {
-                // self: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
-                target: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
-                // attacker: await token?.actor.getAttackerCombatMods(dd.source, 'save', dd.item),
+                self: await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
+                target: targetToken ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined,
             },
             status: {
-                // self: statusEffects.self.save,
-                target: statusEffects.target?.save,
+                self: statusEffects.self.attack,
+                target: targetToken ? statusEffects.target.attacked : undefined,
             }
         }
 
-        // console.log("dice.js processSave _processSave", { saveMods, statusEffects });
-
-        let bonusFormula = [];
-        let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
-        if (saveMods.effects.target?.save?.[`${saveType}`])
-            modsTargetEffects += saveMods.effects.target.save[`${saveType}`]
-
-        let modsStatusEffects = saveMods.status.target?.all || 0;
-        if (saveMods.status.target?.[`${saveType}`])
-            modsStatusEffects += saveMods.status.target[`${saveType}`]
-
-        const nTarget = targetActor.system.saves[saveType].value;
-        let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
-        if (modsSelfEffects) {
-            // bonusFormula.push('@selfEffects');
-            bonusFormula.push(`${modsSelfEffects}`);
-        }
-        if (modsTargetEffects) {
-            // bonusFormula.push('@targetedEffects');
-            bonusFormula.push(`${modsTargetEffects}`);
-        }
-        if (modsStatusEffects) {
-            // bonusFormula.push('@targetStatus');
-            bonusFormula.push(`${modsStatusEffects}`);
-        }
-
-        // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
-        //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
-        const rollData = mergeObject(targetActor.getRollData(), {
-            targetedEffects: modsTargetEffects,
-            selfEffects: modsSelfEffects,
-            targetStatus: modsStatusEffects,
-        });
-        const formula = dd.formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
-
-        // console.log("dice.js processSave _processSave", { rollData, formula });
-
-        const roll = await osricRoll(targetActor, rollData,
-            `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
-            formula, nTarget, true, true);
-
-        dd.data.roll = roll;
-        playAudioCheck(roll.bSuccess, roll.rollMode);
-
-        if (roll.bSuccess) {
-            switch (dd.action.successAction) {
-
-                case "halve":
-                    // console.log("dice.js processSave SAVED", token);
-                    utilitiesManager.setSaveCache(dd.source, token);
-                    break;
-
-                case "remove":
-                    // console.log("dice.js processSave removing target:", { token });
-                    game.user.targets.forEach((saved) => {
-                        if (saved.id === token.id) {
-                            saved.setTarget(false, { user: game.user, releaseOthers: false, groupSelection: true });
-                        }
-                    });
-                    break;
-            }
-
-        } else {
-            // console.log("dice.js processSave FAILED SAVE!", token);
-            // if you fail a save you also get interrupted if casting
-            if (token.document.combatant && token.document.combatant.getFlag("osric", "initCasting")) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.img);
-            }
-        }
-
-        Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
-    }
-
-    console.log("dice.js processSave", { dd });
-
-    if (dd.targets.size > 0 && bSaveCheck) {
-        dd.targets.forEach(token => _processSave(token));
-    } else {
-        // we really need a target to cast on...
-        ui.notifications.error(`A target is required to force a save check.`);
-        return;
-    }
-}
-
-
-/**
- * 
- * Roll a save for a cast from chatCard
- * 
- * @param {*} dd 
- */
-export async function rollCastSave(dd) {
-    // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
-    dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
-
-    processSave(dd);
-}
-
-
-/**
- * 
- * This is run when the "cast" option in a chat card is pressed
- * 
- */
-// export async function rollCast(sourceActor, sourceItem, bCastSpell = false,
-// slotIndex = undefined, slotType = undefined, slotLevel = undefined, sourceAction = undefined) {
-export async function rollCast(dd) {
-
-    // console.log("dice.js rollCast", { sourceActor, sourceItem, bCastSpell, slotIndex, slotType, slotLevel, sourceAction });
-    const bSaveCheck = dd.action.saveCheck.type !== 'none';
-    const bAbilityCheck = dd.action.abilityCheck.type !== 'none';
-
-    dd.options.formula = "d20";
-    if (dd.isCastSpell && utilitiesManager.isMemslotUsed(dd.source, dd.slotType, dd.slotLevel, dd.slotIndex)) {
-        console.log("dice.js rollCast spell slot used already!");
-        ui.notifications.error(`${dd.item.name} has no more uses left.`);
-        if (!game.user.isGM) return;
-    }
-    else if (!dd.isCastSpell && dd.action && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
-            const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
-            if (!game.user.isGM) return;
-        }
-    }
-
-    if (bSaveCheck) {
-        dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula}`;
-        processSave(dd);
-    }
-    if (bAbilityCheck) {
-        dd.options.formula = `${dd.formula} + ${dd.action.abilityCheck.formula}`;
-        processAbilityCheck(dd);
-    }
-
-    //TODO processCheck here?
-
-    if (dd.isCastSpell) {
-        utilitiesManager.memslotSetUse(dd.data.sourceActor, dd.slotType, dd.slotLevel, dd.slotIndex, true);
-    }
-
-    // no save or ability, at least throw up a "this was cast"
-    if (!bSaveCheck && !bAbilityCheck) {
-        ChatMessage.create({
-            speaker: { actor: dd.source, },
-            //speaker: { actor: {}, alias: 'Turn Marker' },
-            content:
-                `<div class="flexrow" style="text-align: center;">
-                  <div><h3>Cast <b>${dd.action.name}</b></h3></div>
-                 </div>`
-
-        });
-    }
-
-    //TODO add sound triggered using spell sound if configured
-}
-
-/**
- * 
- * Build up formulas/etc to roll damage
- * 
- * @param {*} dd 
- * @param {*} targetToken This is only used if we're using auto roll damage from an attack 
- * @param {Boolean} skipSituational
- * @returns 
- */
-export async function rollDamage(dd, targetToken = null, skipSituational = false) {
-    console.log("dice.js rollDamage", { dd, targetToken, skipSituational });
-
-    // we do this because weapons only hit one.
-    dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
-    //const aTargets =canvas.tokens.controlled; // these are "selected"
-
-    async function _processRollDamage(target) {
-        console.log("dice.js rollDamage _processRollDamage", { target });
-
-        const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
-
-        console.log("dice.js rollDamage", { bLargeDMG });
-
-        const meleeDmg = await combatManager.getDamageFormulas(target, dd);
-        if (!meleeDmg) return null;
-
-        dd.options.flavor = meleeDmg.damageFlavor;
-        const damageFormulas = meleeDmg.damageFormulas;
-        const largeDamageFormulas = meleeDmg.largeDamageFormulas;
-
-        if (dd.item && dd.isDamage) dd.options.flavor += bLargeDMG ? "[LARGE]" : "";
-
-        if (dd.isDamage && dd.item && bLargeDMG) {
-            dd.data.dmgFormulas = largeDamageFormulas;
-            await adjustHPRoll(dd, target);
-        } else {
-            dd.data.dmgFormulas = damageFormulas;
-            await adjustHPRoll(dd, target);
-        }
-    }
-
-    if (!skipSituational && !dd.data.event.ctrlKey) {
-        let situationalFlavor = dd.item ? await dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
-        const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal', 'Cancel', 'Apply Health Adjustment', situationalFlavor);
-        if (!situational || isNaN(situational.mod)) return;
-        dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
-        dd.options.situational = situational;
-    } else {
-        dd.options.situational = { mod: 0, dmgAdjustment: 'normal' };
-    }
-
-    if (dd.targets.size > 0 && (dd.item && dd.options.isWeapon)) {
-        dd.targets.forEach(target => _processRollDamage(target));
-    } else {
-        console.log("dice.js rollDamage NO TARGET", dd.targets);
-
-        // Cast spell or no targets.
-        const meleeDmg = await combatManager.getDamageFormulas(null, dd);
-        dd.options.flavor = meleeDmg.damageFlavor;
-        // console.log("dice.js rollDamage", dd.options.forceLarge);
-        dd.data.dmgFormulas = dd.options.forceLarge ? meleeDmg.largeDamageFormulas : meleeDmg.damageFormulas;
-
-        // return adjustHPRoll(dd.source, dd.item, dd.action, dd.options.flavor, null, dd.data.damageFormulas, dd.isDamage, dd.dmgAdj);
-        return await adjustHPRoll(dd);
-    }
-
-}
-
-/**
- * Attack roll
- * 
- * @param {*} sourceActor 
- * @param {*} sourceItem 
- */
-export async function rollAttack(dd) {
-    // const aTargets = game.user.targets || undefined; // these are "targeted"
-
-    console.log("dice.js rollAttack", { dd });
-
-    // only show weapon in flavor if it's truely identified (even if DM)
-    (dd.options.label = dd.item ?
-        (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
-        `(Action) ${dd.action?.name}`);
-    dd.options.isDamage = true;
-
-
-    async function _processRollAttack(target) {
-        dd.data.targetToken = target;
-
-        let roll = await osricAttackRoll(dd, target);
-        dd.data.roll = roll;
-
-        const autoDamage = game.settings.get("osric", "autoDamage");
-        const autoCheck = game.settings.get("osric", "autoCheck");
-
-        // melee/thrown/ranged
-        const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
-
-        switch (attackType) {
-            case 'melee':
-                playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
-                break;
-
-            default:
-                playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
-                break;
-        }
-
-        if (roll.bSuccess && dd.item && autoDamage) {
-            rollDamage(dd, target)
-        } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
-            rollDamage(dd, target)
-        }
-        else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
-            dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
-            processSave(dd);
-        } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-            dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
-            processAbilityCheck(dd);
-        }
-        //TODO add processCheck entry here
-
-        Hooks.call("postRollAttack", target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
-    }
-
-    // if this is a weapon with ammo, use it
-    if (dd.item && dd.options.isWeapon && game.osric.config.ammoAttacks.includes(dd.item.system.attack.type)) {
-        if (!await utilitiesManager.useWeaponAmmo(dd.source, dd.item)) {
-            const resourceUsed = game.i18n.localize(game.osric.config.consumed['item']);
-            console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
-            if (!game.user.isGM) return;
-        }
-    }
-    // if this is an action with a "charged" use track it
-    else if (dd.action && dd.options.isAction && game.osric.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
-        if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
-            const resourceUsed = game.i18n.localize(game.osric.config.consumed[dd.action.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
-            if (!game.user.isGM) return;
-        }
-    }
-
-    if (dd.targets.size > 0) {
-        dd.targets.forEach(target => _processRollAttack(target));
-    } else {
-        osricAttackRoll(dd, null);
-    }
-
-    // if this was a weapon item we popup the damage chatCard after attack
-    // if (dd.item) {
-    //     if (dd.item.type === 'weapon') {
-    //         dd.item._chatRoll({
-    //             item: dd.item,
-    //             sourceActor: dd.source,
-    //             sourceToken: dd.source.token,
-    //         });
-    //     }
-    // }
-
-}
-
-/**
- * 
- * Roll an attack
- * 
- * @param {*} dd DicerData
- * @param {*} targetToken Token of this target
- * @returns 
- */
-async function osricAttackRoll(dd, targetToken) {
-    const nTHACO = dd.source.system.attributes.thaco.value;
-    // console.log("dice.js osricAttackRoll", { dd, targetToken })
-    let bonusFormula = [];
-    let proficientWithWeapon = false;
-    let profHit = 0;
-    let rangeModifier = 0;
-
-    const statusEffects = {
-        self: dd.source.statusModifiers(),
-        target: targetToken ? targetToken?.actor.statusModifiers() : undefined,
-    };
-    const attackMods = {
-        effects: {
-            self: await dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
-            target: targetToken ? await targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined,
-        },
-        status: {
-            self: statusEffects.self.attack,
-            target: targetToken ? statusEffects.target.attacked : undefined,
-        }
-    }
-
-    const attackType = (dd.item && dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
-
-    let nTargetAC = 10;
-    let sNameTarget = "Unknown";
-    // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${dd.ac}` : attackType;
-    if (targetToken) {
-        // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
-        // default AC is front/melee
-        nTargetAC = targetToken.actor.system.armorClass[dd.ac];
-        // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
-        if (dd.ac === 'normal' && statusEffects.target.ac.tags.length) {
-            nTargetAC = targetToken.actor.system.armorClass[statusEffects.target.ac.tags[0]];
-        }
-        if (attackType) {
-            switch (dd.ac) {
-                // case 'shieldless':
-                //     nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
-                //     break;
-                case 'rear':
-                    if (['ranged', 'thrown'].includes(attackType)) {
-                        nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`];
-                    } else {
-                        // melee is default rear ac
-                        // nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
-                    }
-                    break;
-
-                default: // normal
-                    if (['ranged', 'thrown'].includes(attackType)) {
-                        nTargetAC = targetToken.actor.system.armorClass['ranged'];
-                    }
-                    break;
-
-            }
-        }
-        //apply modifiers to AC if status mods exist for it
-        nTargetAC += parseInt(statusEffects.target.ac.mod);
-        sNameTarget = targetToken.name || targetToken.actor.name;
-
-        // console.log("dice.js osricAttackRoll", { nTargetAC })
-    }
-
-    // if this is a weapon, apply tohit mods to both actions and weapon use
-    if (dd.item && dd.item.type === 'weapon') {
-        // get the modifiers for hit from proficiencies
-        for (const profItem of dd.source.system.proficiencies) {
-            for (const weapon of Object.values(profItem.system.appliedto)) {
-                if (weapon.id === dd.item.id) {
-                    const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
-                    profHit += weaponHitMod;
-                    proficientWithWeapon = true;
-                }
-            }
-        } // end profs check
-        if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
-    }
-
-    let weaponFormulas = [];
-
-    if (dd.item && dd.options.isWeapon) {
-        // selfEffects = effSourceMods?.value ?? 0;
-        // targetEffects = effTargetMods?.value ?? 0;
-        // selfStatus = statusEffects.self.attack.value ?? 0
-        // targetStatus = statusEffects.target.attack.value ?? 0
-
-        // add in modifier to hit from identified magic items
-        const ammo = await dd.item.getAmmo(true);
-        if (ammo && ammo.system?.attack?.modifier) {
-            if (ammo.system.attack.modifier !== '0')
-                weaponFormulas.push(`${ammo.system.attack.modifier}`);
-        } else if (!ammo && dd.item.system?.attack?.modifier) {
-            if (dd.item.system.attack.modifier !== '0')
-                weaponFormulas.push(`${dd.item.system.attack.modifier}`);
-        }
-
-        if (ammo && ammo.system?.attack?.magicBonus)
-            weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
-
-        if (((!ammo) || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
-            weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
-        }
-
-        switch (attackType) {
-            case "melee":
-                if (dd.source.system.abilities.str.hit)
-                    bonusFormula.push("@abilities.str.hit");
-                break
-            case "thrown":
-                if (dd.source.system.abilities.str.hit)
-                    bonusFormula.push("@abilities.str.hit");
-                if (dd.source.system.abilities.dex.missile)
-                    bonusFormula.push("@abilities.dex.missile");
-                break
-            case "ranged":
-                if (dd.source.system.abilities.dex.missile)
-                    bonusFormula.push("@abilities.dex.missile");
-
-                //check range and apply @range 
-                if (targetToken?.document) {
-                    const distance = dd.source.getToken().getDistance(targetToken.document);
-                    if (distance) {
-                        const range = await dd.item.getRange();
-                        // OSRIC.rangeModifiers.short/medium/long
-                        if (distance >= 0 && distance <= range.short) {
-                            rangeModifier = OSRIC.rangeModifiers.short;
-                        } else if (distance >= range.short && distance <= range.medium) {
-                            rangeModifier = OSRIC.rangeModifiers.medium;
-                        } else if (distance >= range.medium && distance <= range.long) {
-                            rangeModifier = OSRIC.rangeModifiers.long;
-                        } else if (distance > range.long) {
-                            rangeModifier = OSRIC.rangeModifiers.long;
-                        }
-                        if (rangeModifier)
-                            bonusFormula.push("@range");
-                    }
-                }
-
-                break
-            default:
-                break
-        }
-    } else if (dd.action && dd.options.isAction) {
-        if (dd.action.formula) bonusFormula.push(dd.action.formula);
-        switch (dd.action.type) {
-            case "melee":
-                if (dd.action.ability === 'str') {
-                    bonusFormula.push("@abilities.str.hit");
-                }
-                break;
-            case "thrown":
-                if (dd.action.ability === 'str') {
-                    bonusFormula.push("@abilities.str.hit");
-                }
-                if (dd.action.ability === 'dex') {
-                    bonusFormula.push("@abilities.dex.missile");
-                }
-                break;
-            case "ranged":
-                if (dd.action.ability === 'dex') {
-                    bonusFormula.push("@abilities.dex.missile");
-                }
-                break;
-
-            default:
-                break;
-        }
-
-    }
-
-    let formula = 'd20';
-    // console.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
-    let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
-    // should only see this situation dialog if it's an action, not item
-    if (!dd.options.situational)
-        dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
-    if (isNaN(dd.situational.mod)) return null;
-
-
-    const _roll = async () => {
-        let weaponMod = 0;
-
-        if (profHit) bonusFormula.push("@proficiency");
-        if (weaponFormulas.length) {
-            bonusFormula.push("@weaponMod");
-            // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
-            // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
-            // that this method doesn't show the rolls for these
-            weaponMod = await utilitiesManager.evaluateFormulaValue(weaponFormulas.join("+"), dd.source.getRollData());
-        }
-
-        if (dd.situational.mod != 0) bonusFormula.push("@situational");
-
-        // melee/thrown/ranged
-        const attackType = (dd.item && dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type);
-
-        // insert @mods
-        if (dd.source.system?.mods?.attack?.value)
-            bonusFormula.push("@mods.attack.value");
-        if (dd.source.system?.mods?.attack?.[attackType])
-            bonusFormula.push(`@mods.attack.${attackType}`);
-
-        // insert attack mods for effects
-        const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
-        const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
-        // if (selfEffects) bonusFormula.push("@selfEffects");
-        // if (targetEffects) bonusFormula.push("@targetEffects");
-        if (selfEffects) bonusFormula.push(`${selfEffects}`);
-        if (targetEffects) bonusFormula.push(`${targetEffects}`);
-
-        // insert attack mods for status effects
-        const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
-        const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
-        // if (selfStatus) bonusFormula.push("@selfStatus");
-        // if (targetStatus) bonusFormula.push("@targetStatus");
-        if (selfStatus) bonusFormula.push(`${selfStatus}`);
-        if (targetStatus) bonusFormula.push(`${targetStatus}`);
-
-        const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
-        let roll;
-
-        // console.log("dice.js osricAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
-
-        // build rollData for @formulas with temp data we need to reference
-        const rollData = mergeObject(dd.source.getRollData(), {
-            weaponMod: weaponMod,
-            proficiency: profHit,
-            situational: dd?.situational?.mod,
-            range: rangeModifier,
-            // targeted: targeted,
-            selfEffects: selfEffects,
-            targetEffects: targetEffects,
-            selfStatus: selfStatus,
-            targetStatus: targetStatus,
-        });
-
-        // console.log("dice.js osricAttackRoll rollData", { rollData })
-        try {
-            roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
-        } catch (err) {
-            console.error(err);
-            ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
-            return null;
-        }
-        // roll.rawformula = formula +
-        //     (profHit ? `+ @proficiency` : '') +
-        //     (dd.situational.mod != 0 ? `+ @situational` : '') +
-        //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
-        //     (targeted ? `+ @targeted` : '');
-        roll.rawformula = formula +
-            (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
-
-        return roll;
-    };
-
-    let roll = await _roll();
-
-    // Create a Chat Message
-    if (roll) {
-        const nACHit = (nTHACO - roll.total);
-        const naturalRoll = roll.dice[0].total;
-        // console.log("dice.js attack roll natural roll = ", naturalRoll);
-        const fumbled = naturalRoll == 1;
-        const criticaled = naturalRoll == 20;
-        let bSuccess = nACHit <= nTargetAC;
-
-        const itemName = dd.options.label;
+        const attackType = (dd.item && dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+
+        let nTargetAC = 10;
+        let sNameTarget = "Unknown";
+        // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${dd.ac}` : attackType;
         if (targetToken) {
-            dd.options.label +=
-                ` against ` +
-                `<div data-id="${targetToken.id}" class="secure-name">${targetToken.name}</div>`;
-            if (bSuccess) {
+            // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+            // default AC is front/melee
+            nTargetAC = targetToken.actor.system.armorClass[dd.ac];
+            // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
+            if (dd.ac === 'normal' && statusEffects.target.ac.tags.length) {
+                nTargetAC = targetToken.actor.system.armorClass[statusEffects.target.ac.tags[0]];
+            }
+            if (attackType) {
+                switch (dd.ac) {
+                    // case 'shieldless':
+                    //     nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+                    //     break;
+                    case 'rear':
+                        if (['ranged', 'thrown'].includes(attackType)) {
+                            nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`];
+                        } else {
+                            // melee is default rear ac
+                            // nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
+                        }
+                        break;
 
-                //TODO add in checks for displacement here.
+                    default: // normal
+                        if (['ranged', 'thrown'].includes(attackType)) {
+                            nTargetAC = targetToken.actor.system.armorClass['ranged'];
+                        }
+                        break;
 
-                // Mirror image/Stoneskin tests
-                let effectsBundle = duplicate(targetToken.actor.effects);
-                // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
-                let depletedEffect = [];
-                let updatedEffects = false;
-                effectsBundle.forEach((effect, efindex) => {
-                    if (!effect.disabled && !effect.isSuppressed && bSuccess) { // we check success incase we mirrored this already in the loop
-                        effect.changes.forEach(change => {
-                            if (change.key === 'MIRRORIMAGE' && bSuccess) {
-                                const mirrorCount = parseInt(change.value);
-                                if (mirrorCount > 0) {
-                                    // check to see if hit mirror or target
-                                    const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
-                                    // console.log("dice.js attack mirror image checkRoll!", checkRoll);
-                                    if (checkRoll == 1) {
-                                        //PC HIT
-                                    } else {
-                                        //MIRROR HIT
-                                        // console.log("dice.js attack mirror image hit", mirrorCount);
+                }
+            }
+            //apply modifiers to AC if status mods exist for it
+            nTargetAC += parseInt(statusEffects.target.ac.mod);
+            sNameTarget = targetToken.name || targetToken.actor.name;
+
+            // console.log("dice.js osricAttackRoll", { nTargetAC })
+        }
+
+        // if this is a weapon, apply tohit mods to both actions and weapon use
+        if (dd.item && dd.item.type === 'weapon') {
+            // get the modifiers for hit from proficiencies
+            for (const profItem of dd.source.system.proficiencies) {
+                for (const weapon of Object.values(profItem.system.appliedto)) {
+                    if (weapon.id === dd.item.id) {
+                        const weaponHitMod = await utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
+                        profHit += weaponHitMod;
+                        proficientWithWeapon = true;
+                    }
+                }
+            } // end profs check
+            if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
+        }
+
+        let weaponFormulas = [];
+
+        if (dd.item && dd.options.isWeapon) {
+            // selfEffects = effSourceMods?.value ?? 0;
+            // targetEffects = effTargetMods?.value ?? 0;
+            // selfStatus = statusEffects.self.attack.value ?? 0
+            // targetStatus = statusEffects.target.attack.value ?? 0
+
+            // add in modifier to hit from identified magic items
+            const ammo = await dd.item.getAmmo(true);
+            if (ammo && ammo.system?.attack?.modifier) {
+                if (ammo.system.attack.modifier !== '0')
+                    weaponFormulas.push(`${ammo.system.attack.modifier}`);
+            } else if (!ammo && dd.item.system?.attack?.modifier) {
+                if (dd.item.system.attack.modifier !== '0')
+                    weaponFormulas.push(`${dd.item.system.attack.modifier}`);
+            }
+
+            if (ammo && ammo.system?.attack?.magicBonus)
+                weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
+
+            if (((!ammo) || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
+                weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
+            }
+
+            switch (attackType) {
+                case "melee":
+                    if (dd.source.system.abilities.str.hit)
+                        bonusFormula.push("@abilities.str.hit");
+                    break
+                case "thrown":
+                    if (dd.source.system.abilities.str.hit)
+                        bonusFormula.push("@abilities.str.hit");
+                    if (dd.source.system.abilities.dex.missile)
+                        bonusFormula.push("@abilities.dex.missile");
+                    break
+                case "ranged":
+                    if (dd.source.system.abilities.dex.missile)
+                        bonusFormula.push("@abilities.dex.missile");
+
+                    //check range and apply @range 
+                    if (targetToken?.document) {
+                        const distance = dd.source.getToken().getDistance(targetToken.document);
+                        if (distance) {
+                            const range = await dd.item.getRange();
+                            // OSRIC.rangeModifiers.short/medium/long
+                            if (distance >= 0 && distance <= range.short) {
+                                rangeModifier = OSRIC.rangeModifiers.short;
+                            } else if (distance >= range.short && distance <= range.medium) {
+                                rangeModifier = OSRIC.rangeModifiers.medium;
+                            } else if (distance >= range.medium && distance <= range.long) {
+                                rangeModifier = OSRIC.rangeModifiers.long;
+                            } else if (distance > range.long) {
+                                rangeModifier = OSRIC.rangeModifiers.long;
+                            }
+                            if (rangeModifier)
+                                bonusFormula.push("@range");
+                        }
+                    }
+
+                    break
+                default:
+                    break
+            }
+        } else if (dd.action && dd.options.isAction) {
+            if (dd.action.formula) bonusFormula.push(dd.action.formula);
+            switch (dd.action.type) {
+                case "melee":
+                    if (dd.action.ability === 'str') {
+                        bonusFormula.push("@abilities.str.hit");
+                    }
+                    break;
+                case "thrown":
+                    if (dd.action.ability === 'str') {
+                        bonusFormula.push("@abilities.str.hit");
+                    }
+                    if (dd.action.ability === 'dex') {
+                        bonusFormula.push("@abilities.dex.missile");
+                    }
+                    break;
+                case "ranged":
+                    if (dd.action.ability === 'dex') {
+                        bonusFormula.push("@abilities.dex.missile");
+                    }
+                    break;
+
+                default:
+                    break;
+            }
+
+        }
+
+        let formula = 'd20';
+        // console.log("dice.js osricAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
+        let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
+        // should only see this situation dialog if it's an action, not item
+        if (!dd.options.situational)
+            dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
+        if (isNaN(dd.situational.mod)) return null;
+
+
+        const _roll = async () => {
+            let weaponMod = 0;
+
+            if (profHit) bonusFormula.push("@proficiency");
+            if (weaponFormulas.length) {
+                bonusFormula.push("@weaponMod");
+                // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
+                // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
+                // that this method doesn't show the rolls for these
+                weaponMod = await utilitiesManager.evaluateFormulaValue(weaponFormulas.join("+"), dd.source.getRollData());
+            }
+
+            if (dd.situational.mod != 0) bonusFormula.push("@situational");
+
+            // melee/thrown/ranged
+            const attackType = (dd.item && dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type);
+
+            // insert @mods
+            if (dd.source.system?.mods?.attack?.value)
+                bonusFormula.push("@mods.attack.value");
+            if (dd.source.system?.mods?.attack?.[attackType])
+                bonusFormula.push(`@mods.attack.${attackType}`);
+
+            // insert attack mods for effects
+            const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
+            const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
+            // if (selfEffects) bonusFormula.push("@selfEffects");
+            // if (targetEffects) bonusFormula.push("@targetEffects");
+            if (selfEffects) bonusFormula.push(`${selfEffects}`);
+            if (targetEffects) bonusFormula.push(`${targetEffects}`);
+
+            // insert attack mods for status effects
+            const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
+            const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
+            // if (selfStatus) bonusFormula.push("@selfStatus");
+            // if (targetStatus) bonusFormula.push("@targetStatus");
+            if (selfStatus) bonusFormula.push(`${selfStatus}`);
+            if (targetStatus) bonusFormula.push(`${targetStatus}`);
+
+            let additionalRollData = {
+                weaponMod: weaponMod,
+                proficiency: profHit,
+                situational: dd?.situational?.mod,
+                range: rangeModifier,
+                // targeted: targeted,
+                selfEffects: selfEffects,
+                targetEffects: targetEffects,
+                selfStatus: selfStatus,
+                targetStatus: targetStatus,
+            };
+            Hooks.callAll("addAttackRollBonuses", dd, targetToken, bonusFormula, additionalRollData);
+
+            const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
+            let roll;
+
+            // console.log("dice.js osricAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
+
+            // build rollData for @formulas with temp data we need to reference
+            const rollData = mergeObject(dd.source.getRollData(), additionalRollData);
+
+            // console.log("dice.js osricAttackRoll rollData", { rollData })
+            try {
+                roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
+            } catch (err) {
+                console.error(err);
+                ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
+                return null;
+            }
+            // roll.rawformula = formula +
+            //     (profHit ? `+ @proficiency` : '') +
+            //     (dd.situational.mod != 0 ? `+ @situational` : '') +
+            //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
+            //     (targeted ? `+ @targeted` : '');
+            roll.rawformula = formula +
+                (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
+
+            return roll;
+        };
+
+        let roll = await _roll();
+
+        // Create a Chat Message
+        if (roll) {
+            const nACHit = (nTHACO - roll.total);
+            const naturalRoll = roll.dice[0].total;
+            // console.log("dice.js attack roll natural roll = ", naturalRoll);
+            const fumbled = naturalRoll == 1;
+            const criticaled = naturalRoll == 20;
+            let bSuccess = nACHit <= nTargetAC;
+
+            const itemName = dd.options.label;
+            if (targetToken) {
+                dd.options.label +=
+                    ` against ` +
+                    `<div data-id="${targetToken.id}" class="secure-name">${targetToken.name}</div>`;
+                if (bSuccess) {
+
+                    //TODO add in checks for displacement here.
+
+                    // Mirror image/Stoneskin tests
+                    let effectsBundle = duplicate(targetToken.actor.effects);
+                    // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
+                    let depletedEffect = [];
+                    let updatedEffects = false;
+                    effectsBundle.forEach((effect, efindex) => {
+                        if (!effect.disabled && !effect.isSuppressed && bSuccess) { // we check success incase we mirrored this already in the loop
+                            effect.changes.forEach(change => {
+                                if (change.key === 'MIRRORIMAGE' && bSuccess) {
+                                    const mirrorCount = parseInt(change.value);
+                                    if (mirrorCount > 0) {
+                                        // check to see if hit mirror or target
+                                        const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
+                                        // console.log("dice.js attack mirror image checkRoll!", checkRoll);
+                                        if (checkRoll == 1) {
+                                            //PC HIT
+                                        } else {
+                                            //MIRROR HIT
+                                            // console.log("dice.js attack mirror image hit", mirrorCount);
+                                            // remove a mirror
+                                            change.value -= 1;
+                                            bSuccess = false;
+                                            updatedEffects = true;
+                                            dd.options.label += ' STRUCK MIRROR ';
+                                            if (change.value <= 0) depletedEffect.push(effect._id);
+                                        }
+                                    }
+                                } else if (change.key === 'STONESKIN' && bSuccess) {
+                                    const stoneCount = parseInt(change.value);
+                                    if (stoneCount > 0) {
+                                        //STONESKIN HIT
+                                        // console.log("dice.js attack STONESKIN hit", stoneCount);
                                         // remove a mirror
                                         change.value -= 1;
                                         bSuccess = false;
                                         updatedEffects = true;
-                                        dd.options.label += ' STRUCK MIRROR ';
+                                        dd.options.label += ' STRUCK STONESKIN ';
                                         if (change.value <= 0) depletedEffect.push(effect._id);
                                     }
                                 }
-                            } else if (change.key === 'STONESKIN' && bSuccess) {
-                                const stoneCount = parseInt(change.value);
-                                if (stoneCount > 0) {
-                                    //STONESKIN HIT
-                                    // console.log("dice.js attack STONESKIN hit", stoneCount);
-                                    // remove a mirror
-                                    change.value -= 1;
-                                    bSuccess = false;
-                                    updatedEffects = true;
-                                    dd.options.label += ' STRUCK STONESKIN ';
-                                    if (change.value <= 0) depletedEffect.push(effect._id);
-                                }
-                            }
+                            });
+                        }
+                    }); // end mirror/stone check
+                    if (updatedEffects) {
+                        await utilitiesManager.runAsGM({
+                            sourceFunction: 'osricAttackRoll',
+                            operation: 'actorUpdate',
+                            user: game.user.id,
+                            targetTokenId: targetToken.id,
+                            update: { 'effects': effectsBundle },
                         });
                     }
-                }); // end mirror/stone check
-                if (updatedEffects) {
-                    await utilitiesManager.runAsGM({
-                        sourceFunction: 'osricAttackRoll',
-                        operation: 'actorUpdate',
-                        user: game.user.id,
-                        targetTokenId: targetToken.id,
-                        update: { 'effects': effectsBundle },
-                    });
+                    if (depletedEffect.length)
+                        await utilitiesManager.runAsGM({
+                            operation: 'deleteActiveEffect',
+                            user: game.user.id,
+                            targetActorId: targetToken.actor.id,
+                            targetTokenId: targetToken.id,
+                            sourceActorId: dd.source.id,
+                            effectIds: depletedEffect,
+                        });
+                    // }
                 }
-                if (depletedEffect.length)
-                    await utilitiesManager.runAsGM({
-                        operation: 'deleteActiveEffect',
-                        user: game.user.id,
-                        targetActorId: targetToken.actor.id,
-                        targetTokenId: targetToken.id,
-                        sourceActorId: dd.source.id,
-                        effectIds: depletedEffect,
-                    });
-                // }
+
+                // console.log("config", game.osric.config)
+                // check auto-hit/miss for dice
+                if (game.osric.config.settings.autohitfail && fumbled) {
+                    bSuccess = false;
+                } else if (game.osric.config.settings.autohitfail && criticaled) {
+                    bSuccess = true;
+                }
+
+                roll.rollMode = dd.options.situational.rollMode;
+                roll.bSuccess = bSuccess;
+                roll.criticaled = criticaled;
+                roll.fumbled = fumbled;
+            } else {
+                //sLabel += ", hit AC:" + nACHit;
             }
 
-            // console.log("config", game.osric.config)
-            // check auto-hit/miss for dice
-            if (game.osric.config.settings.autohitfail && fumbled) {
-                bSuccess = false;
-            } else if (game.osric.config.settings.autohitfail && criticaled) {
-                bSuccess = true;
-            }
+            roll.diceToolTip = await roll.getTooltip();
 
-            roll.rollMode = dd.options.situational.rollMode;
-            roll.bSuccess = bSuccess;
-            roll.criticaled = criticaled;
-            roll.fumbled = fumbled;
-        } else {
-            //sLabel += ", hit AC:" + nACHit;
-        }
+            // Create a Chat Message
+            const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
+            let cardData = {
+                isGM: game.user.isGM,
+                config: game.osric.config,
+                speaker: sourceSpeaker,
+                flavor: dd.options.label,
+                succeded: bSuccess,
+                targetnumber: nTargetAC,
+                hitnumber: nACHit,
+                rolledcheck: roll.total,
+                difference: Math.abs((nTargetAC - nACHit)),
+                fumble: fumbled,
+                critical: criticaled,
+                tooltip: await roll.getTooltip(),
+                "roll": roll,
+                "source": dd.source,
+                "target": targetToken,
+                "targetname": sNameTarget,
+                "weapon": dd.item ? dd.item : dd.action,
+                "weaponname": itemName,
+                "action": dd.action
+            };
 
-        roll.diceToolTip = await roll.getTooltip();
+            const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);
+            let chatData = {
+                content: content,
+                user: game.user.id,
+                speaker: sourceSpeaker,
+                roll: roll,
+                rollMode: dd.situational.rollMode,
+                type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
+            };
+            ChatMessage.create(chatData);
 
-        // Create a Chat Message
-        const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
-        let cardData = {
-            isGM: game.user.isGM,
-            config: game.osric.config,
-            speaker: sourceSpeaker,
-            flavor: dd.options.label,
-            succeded: bSuccess,
-            targetnumber: nTargetAC,
-            hitnumber: nACHit,
-            rolledcheck: roll.total,
-            difference: Math.abs((nTargetAC - nACHit)),
-            fumble: fumbled,
-            critical: criticaled,
-            tooltip: await roll.getTooltip(),
-            "roll": roll,
-            "source": dd.source,
-            "target": targetToken,
-            "targetname": sNameTarget,
-            "weapon": dd.item ? dd.item : dd.action,
-            "weaponname": itemName,
-            "action": dd.action
-        };
-
-        const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-attack.hbs", cardData);
-        let chatData = {
-            content: content,
-            user: game.user.id,
-            speaker: sourceSpeaker,
-            roll: roll,
-            rollMode: dd.situational.rollMode,
-            type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
-        };
-        ChatMessage.create(chatData);
-
-        // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
-    }
-    return roll;
-}
-
-/**
- * 
- * Roll formulas and adjust health
- * 
- */
-async function adjustHPRoll(dd, targetToken = null) {
-    const sourceName = dd.action ? dd.action.name : dd.item.name;
-    // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
-
-    // this does all the rolls.
-    await combatManager.getRolledDamage(dd);
-    // let aTargets = game.user.targets;
-    // if someone is using a weapon, flush and set to only that one target
-    // since they roll damage for each target individually
-    if (targetToken) dd.data.targets = new Set().add(targetToken);
-    const ammo = await dd.item?.getAmmo(true);
-    if (!dd.targets.size > 0) {
-        const rdmg = await combatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
-        await combatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
-    } else {
-        for (let target of dd.targets) {
-            const rdmg = await combatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
-            await combatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
-
-            // system variant 2 uses armor damage system, 1 armor damage per die of damage
-            combatManager.armorDamage(target, dd);
-
-        } // end for targetToken
-    }
-}
-
-
-/**
- * 
- * @param {*} event 
- */
-export async function rollAbility(event) {
-
-    // console.log("dice.js rollAbility");
-
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    //console.log("dice.js","rollSave","data",JSON.stringify(data));
-
-    if (dataset.roll) {
-        let source = this.actor;
-        let sFormula = dataset.roll;
-        const nTarget = dataset.target;
-
-        let label = `Checking ${dataset.label}`;
-
-        //TODO add @mods.check.*
-
-        const roll = await osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey, false);
-        playAudioCheck(roll.bSuccess, roll.rollMode);
-
-    }
-    return null;
-}
-
-/**
- * 
- * @param {*} event 
- */
-export async function rollSave(event) {
-
-    // console.log("dice.js rollSave", event);
-
-    event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-
-    console.log("dice.js rollSave", { element, dataset });
-
-    if (dataset.saveType) {
-        const saveType = dataset.saveType;
-        let sourceActor = this.actor;
-        const nTarget = dataset.target;
-
-        // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
-        const sFormula = 'd20+' + sourceActor.getSaveModifiersFromEffects(saveType);
-        let label = `Saving versus ${dataset.label}`;
-        console.log("dice.js rollSave", { sFormula });
-
-        const roll = await osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
-        playAudioCheck(roll.bSuccess, roll.rollMode);
-        if (!roll.bSuccess) {
-            // if you fail a save you also get interrupted if casting
-            // console.log("dice.js rollSave", { sourceActor }, this);
-            if (this.token?.combatant && this.token.combatant.getFlag("osric", "initCasting")) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: sourceActor }), 'Casting Interrupted', `${sourceActor.name} has casting interrupted`, sourceActor.img);
-            }
-        }
-
-    }
-
-    return null;
-}
-
-/**
- * General use roll for skills or saves. 
- * Give it a target and direction to check. 
- * Ascending means roll >= to target, not ascending means roll <= target.
- * 
- * @param {Object} source   Actor or Item
- * @param {Object} data     Data path of modifiers
- * @param {String} sLabel   Flavor label for roll
- * @param {String} sFormula  Dice formula
- * @param {Number} nTarget   Target of roll
- * @param {Boolean} skipSituational  skip situational modifier dialog
- * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
- */
-export async function osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true) {
-
-
-    console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
-
-    // as for situational modifier
-    const situational = (skipSituational) ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
-    const mod = situational.mod;
-    // if "undefined" they clicked close
-    if (isNaN(mod)) return null;
-    if (mod != 0) {
-        if (bAscendingCheck) {
-            sFormula += ` + ${mod}`
-        } else {
-            // otherwise add to roll
-            nTarget = parseInt(nTarget) + mod;
-        }
-    }
-
-    const _roll = async () => {
-        // Execute the roll
-        let roll;
-        try {
-            roll = await new Roll(sFormula, data, { rollMode: situational.rollMode }).roll({ async: true });
-            console.log("dice.js osricRoll", { roll, data });
-            // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-        } catch (err) {
-            console.error(err);
-            ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
-            return null;
+            // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
         }
         return roll;
-    };
+    }
 
-    // Create the Roll instance
-    const roll = await _roll();
-    //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
+    /**
+     * 
+     * Roll formulas and adjust health
+     * 
+     */
+    static async adjustHPRoll(dd, targetToken = null) {
+        const sourceName = dd.action ? dd.action.name : dd.item.name;
+        // console.log("dice.js adjustHPRoll", { sourceActor, sourceItem, sourceAction, damageFlavor, sourceName, targetToken, damageFormulas, bDamage });
 
-
-    if (roll) {
-        roll.rawformula = sFormula;
-        let bSuccess = false;
-        const naturalRoll = roll.dice[0].total;
-        // if (game.osric.config.settings.useAutoHitFailDice)
-        const fumbled = naturalRoll == 1;
-        const criticaled = naturalRoll == 20;
-        if (bAscendingCheck) {
-            bSuccess = roll.total >= nTarget;
+        // this does all the rolls.
+        await CombatManager.getRolledDamage(dd);
+        // let aTargets = game.user.targets;
+        // if someone is using a weapon, flush and set to only that one target
+        // since they roll damage for each target individually
+        if (targetToken) dd.data.targets = new Set().add(targetToken);
+        const ammo = await dd.item?.getAmmo(true);
+        if (!dd.targets.size > 0) {
+            const rdmg = await CombatManager.applyDamageAdjustments(dd.source, null, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
+            await CombatManager.sendHealthAdjustChatCard(dd.source, null, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
         } else {
-            bSuccess = roll.total <= nTarget;
+            for (let target of dd.targets) {
+                const rdmg = await CombatManager.applyDamageAdjustments(dd.source, target, dd.item, dd.action, dd.isDamage, dd.data.dmgDone, ammo);
+                await CombatManager.sendHealthAdjustChatCard(dd.source, target, dd.isDamage, dd.data.rolled, rdmg.total, rdmg.types, dd.flavor, sourceName, dd.rollMode);
+
+                // system variant 2 uses armor damage system, 1 armor damage per die of damage
+                CombatManager.armorDamage(target, dd);
+
+            } // end for targetToken
+        }
+    }
+
+
+    /**
+     * 
+     * @param {*} event 
+     */
+    static async rollAbility(event) {
+
+        // console.log("dice.js rollAbility");
+
+        event.preventDefault();
+        const element = event.currentTarget;
+        const dataset = element.dataset;
+
+        //console.log("dice.js","rollSave","data",JSON.stringify(data));
+
+        if (dataset.roll) {
+            let source = this.actor;
+            let sFormula = dataset.roll;
+            const nTarget = dataset.target;
+
+            let label = `Checking ${dataset.label}`;
+
+            //TODO add @mods.check.*
+
+            const roll = await DiceManager.osricRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey, false);
+            DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+
+        }
+        return null;
+    }
+
+    /**
+     * 
+     * @param {*} event 
+     */
+    static async rollSave(event) {
+
+        // console.log("dice.js rollSave", event);
+
+        event.preventDefault();
+        const element = event.currentTarget;
+        const dataset = element.dataset;
+
+        console.log("dice.js rollSave", { element, dataset });
+
+        if (dataset.saveType) {
+            const saveType = dataset.saveType;
+            let sourceActor = this.actor;
+            const nTarget = dataset.target;
+
+            // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
+            const sFormula = 'd20+' + sourceActor.getSaveModifiersFromEffects(saveType);
+            let label = `Saving versus ${dataset.label}`;
+            console.log("dice.js rollSave", { sFormula });
+
+            const roll = await DiceManager.osricRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
+            DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+            if (!roll.bSuccess) {
+                // if you fail a save you also get interrupted if casting
+                // console.log("dice.js rollSave", { sourceActor }, this);
+                if (this.token?.combatant && this.token.combatant.getFlag("osric", "initCasting")) {
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: sourceActor }), 'Casting Interrupted', `${sourceActor.name} has casting interrupted`, sourceActor.img);
+                }
+            }
+
         }
 
-        roll.rollMode = situational.rollMode;
-        roll.diceToolTip = await roll.getTooltip();
+        return null;
+    }
 
-        // Create a Chat Message
-        const sourceSpeaker = ChatMessage.getSpeaker({ actor: source });
-        let cardData = {
-            isGM: game.user.isGM,
-            speaker: sourceSpeaker,
-            flavor: sLabel,
-            passedcheck: bSuccess,
-            targetnumber: nTarget,
-            rolledcheck: roll.total,
-            difference: bAscendingCheck ? Math.abs((roll.total - nTarget)) : Math.abs((nTarget - roll.total)),
-            fumble: fumbled,
-            critical: criticaled,
-            tooltip: await roll.getTooltip(),
-            "roll": roll,
-            "source": source,
-            "data": data
+    /**
+     * General use roll for skills or saves. 
+     * Give it a target and direction to check. 
+     * Ascending means roll >= to target, not ascending means roll <= target.
+     * 
+     * @param {Object} source   Actor or Item
+     * @param {Object} data     Data path of modifiers
+     * @param {String} sLabel   Flavor label for roll
+     * @param {String} sFormula  Dice formula
+     * @param {Number} nTarget   Target of roll
+     * @param {Boolean} skipSituational  skip situational modifier dialog
+     * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
+     */
+    static async osricRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true) {
+
+
+        console.log("dice.js osricRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
+
+        // as for situational modifier
+        const situational = (skipSituational) ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
+        const mod = situational.mod;
+        // if "undefined" they clicked close
+        if (isNaN(mod)) return null;
+        if (mod != 0) {
+            if (bAscendingCheck) {
+                sFormula += ` + ${mod}`
+            } else {
+                // otherwise add to roll
+                nTarget = parseInt(nTarget) + mod;
+            }
+        }
+
+        const _roll = async () => {
+            // Execute the roll
+            let roll;
+            try {
+                roll = await new Roll(sFormula, data, { rollMode: situational.rollMode }).roll({ async: true });
+                console.log("dice.js osricRoll", { roll, data });
+                // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+            } catch (err) {
+                console.error(err);
+                ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
+                return null;
+            }
+            return roll;
         };
 
-        const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-check.hbs", cardData);
-        let chatData = {
-            content: content,
-            user: game.user.id,
-            speaker: sourceSpeaker,
-            roll: roll,
-            rollMode: situational.rollMode,
-            type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
-            // sound: (bSuccess ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure),
-        };
-        ChatMessage.create(chatData);
-        roll.bSuccess = bSuccess;
-        // await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+        // Create the Roll instance
+        const roll = await _roll();
+        //await _d20RollDialog({template, title, parts, data, rollMode: messageOptions.rollMode, dialogOptions, roll: _roll});
+
+
+        if (roll) {
+            roll.rawformula = sFormula;
+            let bSuccess = false;
+            const naturalRoll = roll.dice[0].total;
+            // if (game.osric.config.settings.useAutoHitFailDice)
+            const fumbled = naturalRoll == 1;
+            const criticaled = naturalRoll == 20;
+            if (bAscendingCheck) {
+                bSuccess = roll.total >= nTarget;
+            } else {
+                bSuccess = roll.total <= nTarget;
+            }
+
+            roll.rollMode = situational.rollMode;
+            roll.diceToolTip = await roll.getTooltip();
+
+            // Create a Chat Message
+            const sourceSpeaker = ChatMessage.getSpeaker({ actor: source });
+            let cardData = {
+                isGM: game.user.isGM,
+                speaker: sourceSpeaker,
+                flavor: sLabel,
+                passedcheck: bSuccess,
+                targetnumber: nTarget,
+                rolledcheck: roll.total,
+                difference: bAscendingCheck ? Math.abs((roll.total - nTarget)) : Math.abs((nTarget - roll.total)),
+                fumble: fumbled,
+                critical: criticaled,
+                tooltip: await roll.getTooltip(),
+                "roll": roll,
+                "source": source,
+                "data": data
+            };
+
+            const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-check.hbs", cardData);
+            let chatData = {
+                content: content,
+                user: game.user.id,
+                speaker: sourceSpeaker,
+                roll: roll,
+                rollMode: situational.rollMode,
+                type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
+                // sound: (bSuccess ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure),
+            };
+            ChatMessage.create(chatData);
+            roll.bSuccess = bSuccess;
+            // await roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+        }
+
+
+        return roll;
     }
 
+    /**
+     * 
+     * Roll a skill check for actor using skillItem (item)
+     * 
+     * @param {*} actor  The actor to perform the check
+     * @param {*} skillItem  The skill item object
+     * @returns 
+     */
+    static async rollSkillCheck(dd) {
+        console.log("dice.js rollSkillCheck ", { dd });
+        const abilityCheck = dd.item.system.features.ability !== 'none';
 
-    return roll;
-}
+        dd.options.rollAscending = (dd.item.system.features.type === 'ascending');
+        const targetType = dd.options.rollAscending ? "above" : "below";
+        dd.options.formula = dd.item.system.features.formula;
 
-/**
- * 
- * Roll a skill check for actor using skillItem (item)
- * 
- * @param {*} actor  The actor to perform the check
- * @param {*} skillItem  The skill item object
- * @returns 
- */
-export async function rollSkillCheck(dd) {
-    console.log("dice.js rollSkillCheck ", { dd });
-    const abilityCheck = dd.item.system.features.ability !== 'none';
+        let nTarget, checkName, slugifyCheckName;
 
-    dd.options.rollAscending = (dd.item.system.features.type === 'ascending');
-    const targetType = dd.options.rollAscending ? "above" : "below";
-    dd.options.formula = dd.item.system.features.formula;
-
-    let nTarget, checkName, slugifyCheckName;
-
-    // this is an ability check type.
-    if (abilityCheck) {
-        nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
-        checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.system.features.ability}`);
-    } else {
-        // this is a skill check, general type
-        checkName = dd.item.name;
-        slugifyCheckName = checkName.slugify({ strict: true });
-        nTarget = dd.item.system.features.target;
-    }
-    const targetFormula = slugifyCheckName ? `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
-    nTarget = await utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
-    nTarget = parseInt(nTarget);
-
-    /// apply modifiers, set label, run roll
-    let mod = 0;
-    // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
-    ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
-
-        // console.log("dice.js rollSkillCheck", { modType });
-        // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
-
-        mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
-    });
-    // apply mods from items like armor/race/etc for this skill
-    mod += dd.source.getEquipmentSkillMods(dd.item.name);
-
-    // not sure what use the formula will be in future but here it is.
-
-    const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
-    let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
-    // if (!abilityCheck) modFormula = (-modFormula);
-    // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
-    if (dd.options.rollAscending) {
-        nTarget -= mod;
-    } else {
-        nTarget += mod;
-    }
-
-    if (abilityCheck) {
-        dd.options.formula += (dd.options.formula ? '+' : '') + `${(-modRoll)}`;
-    } else {
-        dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
-    }
-
-
-
-    // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
-    dd.options.targetNumber = nTarget;
-    dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
-
-    const roll = await osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
-
-    playAudioCheck(roll.bSuccess, roll.rollMode);
-    Hooks.call("postRollSkill", dd.source, roll.bSuccess, checkName);
-    return roll;
-}
-
-/**
- * 
- * This takes a dice string like 2-5 and figures out a way 
- * to make it a dice roll (2d3-1, 1d4+1/etc)
- * 
- * Old NPC entries have this ;(
- * 
- * @param {String} diceString 
- * @returns 
- */
-export function diceFixer(diceString) {
-    let fixedRoll = "";
-    const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
-    let nCount = rollValues[1];
-    let nSize = rollValues[2];
-    if (nCount === 1) {
-        fixedRoll = `${nCount}d${nSize}`
-    } else {
-        const nSizeAdjusted = Math.floor(nSize / nCount);
-        const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
-
-        if (nCount > nSizeAdjusted) {
-            fixedRoll = `${nSizeAdjusted}d${nCount}`;
+        // this is an ability check type.
+        if (abilityCheck) {
+            nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
+            checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.system.features.ability}`);
         } else {
-            fixedRoll = `${nCount}d${nSizeAdjusted}`;
+            // this is a skill check, general type
+            checkName = dd.item.name;
+            slugifyCheckName = checkName.slugify({ strict: true });
+            nTarget = dd.item.system.features.target;
+        }
+        const targetFormula = slugifyCheckName ? `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
+        nTarget = await utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
+        nTarget = parseInt(nTarget);
+
+        /// apply modifiers, set label, run roll
+        let mod = 0;
+        // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
+        ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
+
+            // console.log("dice.js rollSkillCheck", { modType });
+            // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
+
+            mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
+        });
+        // apply mods from items like armor/race/etc for this skill
+        mod += dd.source.getEquipmentSkillMods(dd.item.name);
+
+        // not sure what use the formula will be in future but here it is.
+
+        const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
+        let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+        // if (!abilityCheck) modFormula = (-modFormula);
+        // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
+        if (dd.options.rollAscending) {
+            nTarget -= mod;
+        } else {
+            nTarget += mod;
         }
 
-        if (nRemainder > 0) {
-            fixedRoll += `+${nRemainder}`
-        } else if (nRemainder < 0) {
-            fixedRoll += `${nRemainder}`
+        if (abilityCheck) {
+            dd.options.formula += (dd.options.formula ? '+' : '') + `${(-modRoll)}`;
+        } else {
+            dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
         }
+
+
+
+        // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
+        dd.options.targetNumber = nTarget;
+        dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+
+        const roll = await DiceManager.osricRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
+
+        DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
+        Hooks.call("postRollSkill", dd.source, roll.bSuccess, checkName);
+        return roll;
     }
 
-    return fixedRoll;
+    /**
+     * 
+     * This takes a dice string like 2-5 and figures out a way 
+     * to make it a dice roll (2d3-1, 1d4+1/etc)
+     * 
+     * Old NPC entries have this ;(
+     * 
+     * @param {String} diceString 
+     * @returns 
+     */
+    static diceFixer(diceString) {
+        let fixedRoll = "";
+        const rollValues = diceString.match(/^(\d+)[\-](\d+)$/);
+        let nCount = rollValues[1];
+        let nSize = rollValues[2];
+        if (nCount === 1) {
+            fixedRoll = `${nCount}d${nSize}`
+        } else {
+            const nSizeAdjusted = Math.floor(nSize / nCount);
+            const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
+
+            if (nCount > nSizeAdjusted) {
+                fixedRoll = `${nSizeAdjusted}d${nCount}`;
+            } else {
+                fixedRoll = `${nCount}d${nSizeAdjusted}`;
+            }
+
+            if (nRemainder > 0) {
+                fixedRoll += `+${nRemainder}`
+            } else if (nRemainder < 0) {
+                fixedRoll += `${nRemainder}`
+            }
+        }
+
+        return fixedRoll;
+    }
 }
