@@ -4,6 +4,7 @@
     <div class="category inventory">
         <div class="item-list inventory">
             <div class="actor-titles">
+                
                 <div class="flexrow">
                     <div class="short-field"></div>
                     <div class="item-name-details flexrow">
@@ -18,6 +19,7 @@
                     <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
                     <div class="item-controls" ></div>
                 </div>
+
             </div>
             {{#each actor.inventoryItems as |item id|}}
                 {{#if item.containedIn}}
@@ -27,7 +29,12 @@
             {{/each}}
         </div>
         <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
-            <div style="text-align:left;" title="Weight allowance/carry">{{localize "OSRIC.max"}} {{actor.system.abilities.str.allow}}</div><div style="text-align:right;" title="Carried weight total">{{localize "OSRIC.total"}} {{actor.carriedweight}}</div>
+            <div style="text-align:left;" data-tooltip="Weight allowance/carry">
+                {{localize "OSRIC.max"}} {{actor.system.abilities.str.allow}}
+            </div>
+            <div style="text-align:right;" data-tooltip="Carried weight total">
+                {{localize "OSRIC.total"}} {{actor.carriedweight}}
+            </div>
         </div>
     </div>
 </fieldset>

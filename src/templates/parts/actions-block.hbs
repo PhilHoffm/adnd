@@ -7,17 +7,42 @@
     <div class="action-sheet-block">
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
+{{!-- {{log "actions-block.hbs actionGroup" actionGroup}} 
+{{log "actions-block.hbs actionGroupName" actionGroupName}}  --}}
             <div class="actionGroup" >
                 <div class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
-                        <div class="action-groupname rollable actionCard-roll">{{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}}</div>
+                        <div class="action-groupname rollable actionCard-roll">
+                           {{!-- <div class="action-dice-visual" /> --}}
+                            {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}}
+                        </div>
+
+
+                        {{!-- <div class="item-name flexrow rollable chatCard-roll" data-id="{{item.id}}">
+                            <div class="item-image" role="button" title="{{item.name}}" style="width:24px;height:24px;background-size:100%;background-image: url('{{item.img}}')"></div>
+                            <div class="text-trunc" >{{item.name}}</div>
+                        </div> --}}
+
+                        {{!-- <div class="action-control-buttons short-field">
+                            <a class="action-controls action-toggle-view" data-action="toggle-view">
+                                {{#if (eq ../item.flags.osric.display.collapsedState 'none')}}
+                                    <i class="fas fa-caret-right"></i>
+                                {{/if}}
+                                <i class="fas fa-caret-down"></i>
+                            </a>
+                        </div>                             --}}
+
                         {{#if ../item}}
                             <div class="action-control-buttons short-field">
-                                    <a class="action-controls action-view-source" title="{{ localize "OSRIC.actions.viewsource" }}" data-action="view-source"><i class='fa fa-cog'></i></a>
+                                    <a class="action-controls action-view-source" title="{{ localize "OSRIC.actions.viewsource" }}" data-action="view-source">
+                                        <i class='fa fa-cog'></i>
+                                    </a>
                             </div>
                         {{/if}}
                         <div class="action-control-buttons green short-field">
-                            <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                            <a class="action-controls action-create" title="{{ localize "OSRIC.actions.group.create" }}" data-action="create">
+                                <i class="fas fa-plus"></i>
+                            </a>
                         </div>
                     </li>
                 </div>

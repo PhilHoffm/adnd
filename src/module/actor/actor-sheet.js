@@ -1118,6 +1118,7 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
+
   /**
    * 
    * Add/remove weapon-metals entries on npcs (silver/iron/cold-iron)

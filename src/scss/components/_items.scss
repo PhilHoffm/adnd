@@ -278,6 +278,9 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   flex-grow: 0;
   text-align: center;
   font-size: 0.99em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;    
   &.quantity {
     display: flex;
     input {
