@@ -106,6 +106,7 @@ export function buildActionGroups(object, data) {
         Object.values(groupList).forEach((entry) => {
             data[entry.name] = {
                 id: randomID(16),
+                tag: entry.name.slugify({ strict: true }),
                 collapsedState: 'none',
                 actions: object.system.actions.filter((action) => { return action.name === entry.name }),
                 data: entry,

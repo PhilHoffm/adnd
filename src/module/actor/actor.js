@@ -111,7 +111,7 @@ export class OSRICActor extends Actor {
     data.config = OSRIC;
 
     // the order of the following functions matter, keep that in mind
-    
+
     const isPC = (this.type === "character");
 
     // @system.abilities.*, ability fields like opendoors, spell failure
@@ -148,6 +148,9 @@ export class OSRICActor extends Actor {
 
     //
 
+    // // make sure lighting/vision is set if this has a token
+    await this.updateTokenLight();
+    await this.updateTokenVision();
   }
 
   /**
@@ -175,9 +178,6 @@ export class OSRICActor extends Actor {
         game.party.updateMember();
       }
     }
-    // // make sure lighting/vision is set if this has a token
-    this.updateTokenLight();
-    this.updateTokenVision();
     // console.log("actor.js prepareDerivedData", this);
   }
 
@@ -1615,7 +1615,7 @@ export class OSRICActor extends Actor {
     * I've commented out the sight manipulation
     * 
     */
-  updateTokenLight() {
+  async updateTokenLight() {
     if (game.user.isGM) {
       if (!game.osric.config.settings.automateLighting) {
         console.log("actor.js updateTokenLight automateLighting disabled");
@@ -1668,8 +1668,8 @@ export class OSRICActor extends Actor {
         // token.update({ light })
         // Hooks.call("osricUpdateToken", this, token, { light }, 600);
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
-        if (token?.target)
-          token.update({ light });
+        // if (token?.target)
+        await token.update({ light });
       } else {
         // console.log("actor.js updateTokenLight no token?", this)
       }
@@ -1680,7 +1680,7 @@ export class OSRICActor extends Actor {
   /**
    * Update token vision based on effects applied
    */
-  updateTokenVision() {
+  async updateTokenVision() {
     if (game.user.isGM) {
       if (!game.osric.config.settings.automateVision) {
         console.log("actor.js updateTokenVision automateVision disabled");
@@ -1757,8 +1757,8 @@ export class OSRICActor extends Actor {
         if (!blind) {
           // Hooks.call("osricUpdateToken", this, token, { sight }, 300);
           // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
-          if (token?.target)
-            token.update({ sight });
+          // if (token?.target)
+          await token.update({ sight });
         }
 
       } else {
