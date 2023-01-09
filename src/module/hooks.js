@@ -110,13 +110,13 @@ export default function () {
         if (!game.user.isGM) return;
 
         if (token.actor.type === 'npc') {
-            utilitiesManager.postNPCTokenCreate(token);
+            await utilitiesManager.postNPCTokenCreate(token);
         }
         //BUG: this seems to cause issue on brand new actors dropped on the map?
         // doesn't happen 100% of the time and the break is in foundry code. 
-        token.actor.updateTokenLight();
+        await token.actor.updateTokenLight();
         //
-        token.actor.updateTokenVision();
+        await token.actor.updateTokenVision();
         // console.log("Hooks:createToken END", { token });
     });
 

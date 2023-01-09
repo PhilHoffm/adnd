@@ -2468,19 +2468,19 @@ export class OSRICActor extends Actor {
 
       // this.system.classes.forEach((classEntry) => {
       for (let classEntry of this.system.classes) {
-        console.log("actor.js _prepareClassData classEntry", { classEntry });
+        // console.log("actor.js _prepareClassData classEntry", { classEntry });
         const maxLevel = Object.keys(classEntry.system.advancement).length;
-        console.log("actor.js _prepareClassData", { classEntry, maxLevel }, classEntry.system.ranks[maxLevel]?.xp);
+        // console.log("actor.js _prepareClassData", { classEntry, maxLevel }, classEntry.system.ranks[maxLevel]?.xp);
         classEntry.classDetails = {
           "level": maxLevel,
           "xp": classEntry.xp || 0,
-          "neededxp": classEntry.system.ranks[maxLevel]?.xp || 0,
+          "neededxp": classEntry.system.ranks[maxLevel - 1]?.xp || 0,
           //BUG: this doesnt work, needs to be async but then hp calcs break below
           "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
           "hpBonusCon": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpBonusConFormula, rollData),
         }
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
-          console.log("actor.js _prepareClassData entry", { entry });
+          // console.log("actor.js _prepareClassData entry", { entry });
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
 
           // calculate con bonus

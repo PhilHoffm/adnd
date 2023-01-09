@@ -28,10 +28,12 @@
     <div class="npc-body">
         {{!-- start --}}
 
+        {{#if @root.game.user.isGM}}
         {{!-- actions for self and all items --}}
-        <div class="grouping-border">
-            {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
-        </div>
+            <div class="grouping-border">
+                {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+            </div>
+        {{/if}}
 
         <div class="grouping-border">
               {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs" looting=true}}

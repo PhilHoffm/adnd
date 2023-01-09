@@ -213,7 +213,9 @@ export class OSRICActorSheet extends ActorSheet {
         `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
+        data.data = item.toObject();
         data.data.system.quantity = lootCount;
+
         // get actor/owner of item looted
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
