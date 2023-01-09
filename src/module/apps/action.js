@@ -103,12 +103,17 @@ export function buildActionGroups(object, data) {
             }
         });
 
+
         Object.values(groupList).forEach((entry) => {
+
+            const actionList = object.system.actions.filter((action) => { return action.name === entry.name });
+
             data[entry.name] = {
                 id: randomID(16),
                 tag: entry.name.slugify({ strict: true }),
                 collapsedState: 'none',
-                actions: object.system.actions.filter((action) => { return action.name === entry.name }),
+                actions: actionList,
+                description: actionList.filter((action) => { return action.description ? action.description : false }).map(c => c.description).join("<p/>"),
                 data: entry,
             }
         });

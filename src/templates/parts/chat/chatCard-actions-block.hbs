@@ -1,19 +1,31 @@
-{{!-- {{log "chatCard-actions-block.hbs this" this}}
+{{log "chatCard-actions-block.hbs this" this}}
 {{log "chatCard-actions-block.hbs config" config}}
 {{log "chatCard-actions-block.hbs data" data}}
 {{log "chatCard-actions-block.hbs actions" actions}}
 {{log "chatCard-actions-block.hbs sourceToken" sourceToken}}
 {{log "chatCard-actions-block.hbs sourceActor" sourceActor}} 
 {{log "chatCard-actions-block.hbs message-->" message}}
-{{log "chatCard-actions-block.hbs actionGroups-->" actionGroups}} --}}
-{{!-- {{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}} --}}
+{{log "chatCard-actions-block.hbs actionGroups-->" actionGroups}}
+{{log "chatCard-actions-block.hbs actionGroupData-->" actionGroupData}}
 
-{{#each actionGroups as |actionGroup index|}}
+{{!-- {{#each actionGroups as |actionGroup index|}} --}}
     <fieldset>
-        <legend>{{ actionGroup.data.name }}</legend>
-        {{#each actionGroup.actions as |action index|}}
-            
-            {{!-- {{log "chatCard-actions-block.hbs action" action}} --}}
+        <legend>{{ actionGroupData.data.name }}</legend>
+
+            {{#if actionGroupData.description}}
+            <div class="chatCard-description">
+                <div style="display: block" class="chatCard-description-short">
+                    {{{ actionGroupData.description }}}
+                </div>
+                <div style="display: none" class="chatCard-description-full">
+                    {{{ actionGroupData.description }}}
+                </div>
+                <div class="chatCard-expand-view"><i class="fas fa-ellipsis-h"></i></div>
+            </div>
+            {{/if}}
+
+        {{#each actionGroupData.actions as |action index|}}
+            {{log "chatCard-actions-block.hbs action" action}}
 
             <div class="actionChat-list" data-owner-id="{{../../owner}}" data-source-actor-id="{{../../sourceActor.id}}"
                 data-source-token-id="{{../../sourceToken.id}}" data-item-id="{{../../item.id}}" data-action-id="{{action.index}}">
@@ -146,6 +158,6 @@
         {{/each}}
 
     </fieldset>
-{{/each}}
+{{!-- {{/each}} --}}
 
 
