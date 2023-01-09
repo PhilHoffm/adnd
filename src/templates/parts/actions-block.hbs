@@ -7,8 +7,8 @@
     <div class="action-sheet-block">
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
-{{!-- {{log "actions-block.hbs actionGroup" actionGroup}} 
-{{log "actions-block.hbs actionGroupName" actionGroupName}}  --}}
+                {{!-- {{log "actions-block.hbs actionGroup" actionGroup}} 
+                {{log "actions-block.hbs actionGroupName" actionGroupName}}  --}}
             <div class="actionGroup" >
                 <div class="action-header">
                     <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}" >
@@ -165,6 +165,8 @@
                 {{/each}}
             </div>
             {{/each}}
+        {{else}}
+            <div align="center"><i>{{localize "OSRIC.empty"}}</i></div>
         {{/if}}
 
     </div>
