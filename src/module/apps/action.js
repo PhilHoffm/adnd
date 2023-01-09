@@ -437,11 +437,17 @@ export async function populateFormulaEvals(object, actions) {
  * @param {*} sourceObject Source object that has actions to copy
  */
 export async function copyActionsToObject(object, sourceObject) {
+    // console.log("action.js copyActionsToObject", { object, sourceObject })
     if (sourceObject.system.actions) {
         const actionBundle = getActions(object);
         sourceObject.system.actions.forEach((action) => {
             actionBundle.push(action);
         });
+        // add the description from the item to the first action in the list
+        if (actionBundle.length) {
+            actionBundle[0].description = sourceObject.system.description +
+                (actionBundle[0].description ? actionBundle[0].description : '');
+        }
         reIndexActions(actionBundle);
         await setActions(object, actionBundle);
     }

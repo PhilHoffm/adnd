@@ -273,11 +273,16 @@ export function chatListeners(html) {
 // toggle between long/short spell description
 function _onToggleCardDescription(event) {
     const element = event.currentTarget;
+    // toggle FA icon
+    $(element).find(".fas").toggleClass("fa-compress-alt fa-expand-alt");
+
     const desc = $(element).parents(".chatCard-description");
+    // desc.find(".chatCard-expand-view").toggleClass('fa-compress-alt fa-expand-alt');
     const shortDesc = desc.find(".chatCard-description-short");
     const fullDesc = desc.find(".chatCard-description-full");
     shortDesc.toggle();
     fullDesc.toggle();
+
 }
 
 
