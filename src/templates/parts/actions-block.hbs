@@ -1,15 +1,15 @@
-{{log "actions-block.hbs this" this}}
+{{!-- {{log "actions-block.hbs this" this}}
 {{log "actions-block.hbs actor" actor}}
 {{log "actions-block.hbs item" item}}
 {{log "actions-block.hbs data" data}} 
 {{log "actions-block.hbs actions" actions}} 
 {{log "actions-block.hbs actionList" actionList}}
-{{log "actions-block.hbs config" config}} 
+{{log "actions-block.hbs config" config}}  --}}
     <div class="action-sheet-block">
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
-{{log "actions-block.hbs actionGroup" actionGroup}} 
-{{log "actions-block.hbs actionGroupName" actionGroupName}} 
+{{!-- {{log "actions-block.hbs actionGroup" actionGroup}} 
+{{log "actions-block.hbs actionGroupName" actionGroupName}}  --}}
             <div class="actionGroup action-list" >
                 <div class="action">
                     <li class="flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"  data-source-uuid="{{actionGroup.source.uuid}}">
