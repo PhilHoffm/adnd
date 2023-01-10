@@ -218,6 +218,7 @@ export class OSRICItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
+    html.find('.action-toggle-view').click(actionManager.toggleActionView.bind(this));
 
     html.find('.tab, .actions, .active').on("drop", this._onDropAction.bind(this));
 

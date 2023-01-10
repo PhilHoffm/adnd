@@ -1,3 +1,4 @@
+{{log "actions-block.hbs this" this}}
 {{log "actions-block.hbs actor" actor}}
 {{log "actions-block.hbs item" item}}
 {{log "actions-block.hbs data" data}} 
@@ -10,8 +11,8 @@
 {{log "actions-block.hbs actionGroup" actionGroup}} 
 {{log "actions-block.hbs actionGroupName" actionGroupName}} 
             <div class="actionGroup" >
-                <div class="action-header action-combat-list">
-                    <li class="action-header flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"  data-source-uuid="{{actionGroup.source.uuid}}">
+                <div class="action-combat-list">
+                    <li class="flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"  data-source-uuid="{{actionGroup.source.uuid}}">
                         
                         <div class="flexrow action-groupname rollable actionCard-roll">
                            <div class="action-dice-visual" style="background-image: url('{{actionGroup.img}}')"></div>

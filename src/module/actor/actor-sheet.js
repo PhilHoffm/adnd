@@ -681,7 +681,7 @@ export class OSRICActorSheet extends ActorSheet {
       // management links for action data
       html.find('.action-controls').click(this._onManage_action.bind(this));
 
-      html.find('.action-toggle-view').click(this._toggleActionView.bind(this));
+      html.find('.action-toggle-view').click(actionManager.toggleActionView.bind(this));
 
       // management of class options
       html.find('.class-control').click(this._classControl.bind(this));
@@ -1273,21 +1273,7 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  async _toggleActionView(event) {
-    console.log("actor.js _toggleActionView", { event })
-    const element = event.currentTarget;
-    const dataset = element.dataset;
-    const li = element.closest("li");
-    const actionGroup = li.dataset.actionGroup
-    const sourceUuid = li.dataset.sourceUuid;
-    const sourceObject = await fromUuid(sourceUuid);
-    const collapsedState = sourceObject.getFlag("osric", `actions.${actionGroup}.display.collapsedState`) || 'none';
-    const newState = collapsedState === 'none' ? 'block' : 'none';
-    sourceObject.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
 
-    console.log("actor.js _toggleActionView", { element, dataset, li, sourceUuid, sourceObject, collapsedState, newState })
-
-  }
 
   /**
    * This manages the events tied to action edit/add/remove/etc
