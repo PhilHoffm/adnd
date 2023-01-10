@@ -194,6 +194,10 @@
             padding: 0px;
             margin: 0px;
             height: 78px;
+            // height: 100%;
+            // background-position: center;
+            // background-repeat: no-repeat;
+            // background-size: cover;
 
             .combat-box {
                 height: 50px;
@@ -201,7 +205,11 @@
 
             .armor-icon,.hp-icon,.movement-icon,.thaco-icon {
                 margin-right: 10px;
-                background-size: 100%;
+                height: 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                // background-size: 100%;
             }
             .armor-icon {
                 background-image: url("../../icons/svg/shield.svg");
@@ -210,7 +218,10 @@
                 background-image: url("../../icons/svg/blood.svg");
             }
             .movement-icon {
-                background-image: url("../../icons/svg/paralysis.svg");
+            // background-image: url("../../icons/svg/wing.svg");
+            background-size: 60%;
+            background-image: url("icons/general/footprint-left-white.png");
+                
             }
             .thaco-icon {
                 background-image: url("../../icons/svg/combat.svg");

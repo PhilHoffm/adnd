@@ -18,6 +18,7 @@ OSRIC.settings = {};
 
 OSRIC.icons = {
     "general": {
+        "move": "systems/osric/icons/general/footprint-left.png",
         "items": {
             "item": "icons/commodities/leather/leather-bolt-brown.webp",
             "ability": "icons/skills/social/wave-halt-stop.webp",
