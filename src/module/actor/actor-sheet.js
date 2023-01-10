@@ -1162,7 +1162,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _actionChatRoll(event) {
-    console.log("actor-sheet.js _actionChatRoll", { event });
+    // console.log("actor-sheet.js _actionChatRoll", { event });
 
     // console.log("actor-sheet.js _actionChatRoll this", this)
     const li = event.currentTarget.closest("li");

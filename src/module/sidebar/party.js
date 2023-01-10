@@ -45,7 +45,7 @@ export function addPartyTab(app, html) {
 
     // Add icon for tab
     const icon = document.createElement("i");
-    icon.setAttribute("class", `fas fa-user-cog`);
+    icon.setAttribute("class", `fas fa-users`);
     tab.append(icon);
 
     // Add Party tab to sidebar before compendiums if it's not already there

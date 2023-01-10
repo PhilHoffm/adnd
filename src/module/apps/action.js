@@ -465,7 +465,7 @@ export async function copyActionsToObject(object, sourceObject) {
  * @param {*} event 
  */
 export async function toggleActionView(event) {
-    console.log("action.js toggleActionView", { event })
+    // console.log("action.js toggleActionView", { event })
 
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -474,10 +474,12 @@ export async function toggleActionView(event) {
     const sourceUuid = li.dataset.sourceUuid;
     const sourceObject = await fromUuid(sourceUuid);
 
-    const collapsedState = sourceObject.getFlag("osric", `actions.${actionGroup}.display.collapsedState`) || 'none';
-    const newState = collapsedState === 'none' ? 'block' : 'none';
-    sourceObject.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
+    const source = (sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject);
 
-    console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, collapsedState, newState })
+    const collapsedState = source.getFlag("osric", `actions.${actionGroup}.display.collapsedState`) || 'none';
+    const newState = collapsedState === 'none' ? 'block' : 'none';
+    source.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
+
+    // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 
 }
