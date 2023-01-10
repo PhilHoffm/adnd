@@ -364,7 +364,7 @@ export class OSRICActor extends Actor {
    * @param {*} data 
    */
   _prepareArmorClass(data) {
-    console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
+    // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
     const useAD = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
     data.armorClass = {};
@@ -451,7 +451,6 @@ export class OSRICActor extends Actor {
       */
     if (data.mods?.ac?.base) {
       const modBase = parseInt(data.mods.ac.base);
-      console.log("actor.js _prepareArmorClass", { modBase });
       if (modBase < bestArmor) bestArmor = modBase;
     }
     let armorMod = 0;
@@ -587,7 +586,7 @@ export class OSRICActor extends Actor {
     let armorRangedFront = data.mods?.ac?.front?.ranged ? parseInt(data.mods.ac.front.ranged) : 0;
     let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
-    console.log("actor.js _prepareArmorClass", { armorBaseFront, armorFrontMod, armorBaseRear, armorRearMod, armorRangedFront, armorRangedRear, })
+    // console.log("actor.js _prepareArmorClass", { armorBaseFront, armorFrontMod, armorBaseRear, armorRearMod, armorRangedFront, armorRangedRear, })
 
     // complete AC with everything
     data.armorClass.normal = Math.min(10,
