@@ -449,12 +449,21 @@ export async function copyActionsToObject(object, sourceObject) {
         if (actionBundle.length) {
             actionBundle[0].description = sourceObject.system.description +
                 (actionBundle[0].description ? actionBundle[0].description : '');
+            actionBundle[0].img = sourceObject.img || '';
         }
         reIndexActions(actionBundle);
         await setActions(object, actionBundle);
     }
 }
 
+/**
+ * 
+ * Toggle action group view state collapsed or full
+ * 
+ * The is a set/getFlag setting stored on the object with actions and as map it to the name of the action group
+ * 
+ * @param {*} event 
+ */
 export async function toggleActionView(event) {
     console.log("action.js toggleActionView", { event })
 
@@ -469,6 +478,6 @@ export async function toggleActionView(event) {
     const newState = collapsedState === 'none' ? 'block' : 'none';
     sourceObject.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
 
-    console.log("actor.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, collapsedState, newState })
+    console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, collapsedState, newState })
 
 }

@@ -10,13 +10,15 @@
             {{#each actionList as |actionGroup actionGroupName|}}
 {{log "actions-block.hbs actionGroup" actionGroup}} 
 {{log "actions-block.hbs actionGroupName" actionGroupName}} 
-            <div class="actionGroup" >
-                <div class="action-combat-list">
+            <div class="actionGroup action-list" >
+                <div class="action">
                     <li class="flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"  data-source-uuid="{{actionGroup.source.uuid}}">
                         
-                        <div class="flexrow action-groupname rollable actionCard-roll">
-                           <div class="action-dice-visual" style="background-image: url('{{actionGroup.img}}')"></div>
-                           <div class="action-group-name">
+                        <div class="flexrow action-groupname rollable actionCard-roll action-name">
+                           <div class="action-image" style="background-image: url('{{actionGroup.img}}')">
+                                {{!-- <img src="{{actionGroup.img}}" title="{{actionGroupName}}" width="24" height="24" /> --}}
+                           </div>
+                           <div class="action-name">
                                 {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}}
                            </div>
                         </div>
