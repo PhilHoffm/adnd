@@ -26,10 +26,11 @@
             {{/if}}
 
         {{#each actionGroupData.actions as |action index|}}
-            {{log "chatCard-actions-block.hbs action" action}}
+            {{!-- {{log "chatCard-actions-block.hbs action" action}}
+            {{log "chatCard-actions-block.hbs ../sourceActor.id" ../sourceActor.id}} --}}
 
-            <div class="actionChat-list" data-owner-id="{{../../owner}}" data-source-actor-id="{{../../sourceActor.id}}"
-                data-source-token-id="{{../../sourceToken.id}}" data-item-id="{{../../item.id}}" data-action-id="{{action.index}}">
+            <div class="actionChat-list" data-owner-id="{{../owner}}" data-source-actor-id="{{../sourceActor.id}}"
+                data-source-token-id="{{../sourceToken.id}}" data-item-id="{{../item.id}}" data-action-id="{{action.index}}">
 
                 {{!-- <div class="action-image">
                     <img class="actionImage" src="{{action.img}}" title="{{action.name}}" width="60" height="60" />

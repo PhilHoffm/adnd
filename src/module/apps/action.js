@@ -457,12 +457,14 @@ export async function copyActionsToObject(object, sourceObject) {
 
 export async function toggleActionView(event) {
     console.log("action.js toggleActionView", { event })
+
     const element = event.currentTarget;
     const dataset = element.dataset;
     const li = element.closest("li");
     const actionGroup = li.dataset.actionGroup
     const sourceUuid = li.dataset.sourceUuid;
     const sourceObject = await fromUuid(sourceUuid);
+
     const collapsedState = sourceObject.getFlag("osric", `actions.${actionGroup}.display.collapsedState`) || 'none';
     const newState = collapsedState === 'none' ? 'block' : 'none';
     sourceObject.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
