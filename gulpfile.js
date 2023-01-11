@@ -231,7 +231,8 @@ async function clean() {
       `${name}.js`,
       "module.json",
       "system.json",
-      "template.json"
+      "template.json",
+      "LICENSE.OSRIC.txt"
     );
   }
 
