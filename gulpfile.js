@@ -180,7 +180,8 @@ async function copyFiles() {
     "ui",
     "module.json",
     "system.json",
-    "template.json"
+    "template.json",
+    "LICENSE.OSRIC.txt"
   ];
   try {
     for (const file of statics) {
