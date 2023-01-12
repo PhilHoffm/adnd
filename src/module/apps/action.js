@@ -442,15 +442,15 @@ export async function copyActionsToObject(object, sourceObject) {
     // console.log("action.js copyActionsToObject", { object, sourceObject })
     if (sourceObject.system.actions) {
         const actionBundle = getActions(object);
-        sourceObject.system.actions.forEach((action) => {
+        sourceObject.system.actions.forEach((action, index) => {
+            // if this is the first action we want to add somethings from the source object for completeness.
+            if (index == 0) {
+                action.description = sourceObject.system.description +
+                    (action.description ? action.description : '');
+                action.img = sourceObject.img || '';
+            }
             actionBundle.push(action);
         });
-        // add the description from the item to the first action in the list
-        if (actionBundle.length) {
-            actionBundle[0].description = sourceObject.system.description +
-                (actionBundle[0].description ? actionBundle[0].description : '');
-            actionBundle[0].img = sourceObject.img || '';
-        }
         reIndexActions(actionBundle);
         await setActions(object, actionBundle);
     }
