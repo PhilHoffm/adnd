@@ -51,7 +51,6 @@ export const preloadTemplates = async function () {
 
         // Actions
         "systems/osric/templates/parts/apps/action-properties-block.hbs",
-
         // Effects
         "systems/osric/templates/parts/active-effects.hbs",
         "systems/osric/templates/parts/actions-block.hbs",
@@ -73,6 +72,8 @@ export const preloadTemplates = async function () {
 
         //apps
         "systems/osric/templates/apps/item-browser.hbs",
+        "systems/osric/templates/apps/changelog-view.hbs",
+
 
     ];
     return loadTemplates(templatePaths);

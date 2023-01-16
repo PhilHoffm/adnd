@@ -157,7 +157,8 @@ export class OSRICActor extends Actor {
    * Prepare Character type specific data
    */
   async _prepareCharacterData(data) {
-    await this._prepareClassData();
+    if (this.isOwner)
+      await this._prepareClassData();
   }
 
   /** @override */
@@ -1114,12 +1115,11 @@ export class OSRICActor extends Actor {
       speaker: ChatMessage.getSpeaker()
     };
 
-
     const token = this.getToken();
 
     // console.log("actor.js _chatRoll this ", this);
     // console.log("actor.js _chatRoll token===================", { token });
-    // console.log("actor.js _chatRoll", { data, actionSource });
+    console.log("actor.js _chatRoll", { data, actionSource });
 
     const actions = data.actionGroup ? actionSource.system.actionList[data.actionGroup].actions : actionSource.system.actionList;
     const rAG = actionSource.system.actionList[data.actionGroup];
@@ -2545,7 +2545,7 @@ export class OSRICActor extends Actor {
       updates['system.backgroundname'] = backgroundname;
 
     const propOwn = Object.getOwnPropertyNames(updates);
-    // console.log("actor.js _prepareClassData", { updates, propOwn });
+    console.log("actor.js _prepareClassData", { updates, propOwn }, this);
     // check ._id as it doesnt exist at initial creation
     if (this._id && propOwn.length > 1)
       this.update(updates)

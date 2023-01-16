@@ -7,7 +7,7 @@ export const registerSystemSettings = function () {
      * Register initiative dice setting
      */
 
-  // Internal System Migration Version
+  // Internal System Migration Version tracking
   game.settings.register("osric", "systemMigrationVersion", {
     name: "System Migration Version",
     scope: "world",
@@ -15,6 +15,16 @@ export const registerSystemSettings = function () {
     type: String,
     default: ""
   });
+
+  // Internal System Changelog Version tracking
+  game.settings.register("osric", "systemChangeLogVersion", {
+    name: "System Changelog Version",
+    scope: "world",
+    config: false,
+    type: String,
+    default: ""
+  });
+
 
   /**
    * 

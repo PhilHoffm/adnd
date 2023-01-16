@@ -5,6 +5,51 @@
  */
 import * as debug from "../debug.js";
 
+class OSRICChangeLogView extends Application {
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: "changelog-view-sheet",
+            classes: ["osric", "changelog-view"],
+            title: "Change Log View",
+            template: "systems/osric/templates/apps/changelog-view.hbs",
+            width: 700,
+            height: 500,
+            // scrollY: [".filter-list", ".item-list"],
+        });
+    }
+
+    async getData() {
+        const data = await super.getData();
+
+        data.gameSystem = game.system;
+
+        return data;
+    }
+
+}
+
+export function changeLogChecks() {
+    const logVersion = game.settings.get("osric", "systemChangeLogVersion");
+    const needsReview = !logVersion || isNewerVersion('2023.01.01', logVersion);
+
+    console.log("migration.js changeLogChecks", { logVersion, needsReview }, game.system.version);
+
+    if (needsReview) {
+        console.log("migration.js changeLogChecks REVIEW!");
+        game.settings.set("osric", "systemChangeLogVersion", game.system.version);
+        if (game.user.isGM) {
+            if (!game.osric.ui?.changelogView) {
+                game.osric.ui = {
+                    changelogView: new OSRICChangeLogView()
+                }
+            }
+            game.osric.ui.changelogView.render(true);
+        }
+    }
+}
+
 export function migrationChecks() {
     const currentVersion = game.settings.get("osric", "systemMigrationVersion");
     console.log("migration.js migrationChecks", { currentVersion }, game.system.version);
@@ -13,7 +58,7 @@ export function migrationChecks() {
         return game.settings.set("osric", "systemMigrationVersion", game.system.version);
     }
 
-    const needsMigration = !currentVersion || isNewerVersion('1.0.76', currentVersion);
+    const needsMigration = !currentVersion || isNewerVersion('2023.01.01', currentVersion);
     if (!needsMigration) {
         if (game.system.version != currentVersion)
             return game.settings.set("osric", "systemMigrationVersion", game.system.version);

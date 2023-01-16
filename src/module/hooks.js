@@ -21,7 +21,7 @@ import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
 import { addTradeButton } from "./apps/item-trade.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
-import { migrationChecks } from "./system/migration.js";
+import { migrationChecks, changeLogChecks } from "./system/migration.js";
 
 export default function () {
     /**
@@ -232,6 +232,7 @@ export default function () {
         // last thing we do is initiallize the party-tracker bits
         game.party.initializePartyTracker();
 
+        changeLogChecks();
     });
 
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
