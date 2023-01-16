@@ -137,9 +137,12 @@ export class OSRICCombat extends Combat {
         const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
         let ci = ascendingInitiative ? ia - ib : ib - ia;
         if (ci !== 0) return ci;
-        let [an, bn] = [a.token?.nameRaw || "", b.token?.nameRaw || ""];
-        let cn = an.localeCompare(bn);
-        if (cn !== 0) return cn;
+        // dont sort this
+        // let [an, bn] = [a.token?.nameRaw || "", b.token?.nameRaw || ""];
+        // let cn = an.localeCompare(bn);
+        // if (cn !== 0) return cn;
+
+        // lastly...
         return a.tokenId - b.tokenId;
     }
 
