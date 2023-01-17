@@ -1625,14 +1625,14 @@ export class OSRICActor extends Actor {
       const token = this.getToken();
       if (token) {
         const light = {
-          dim: token.light.dim,
-          bright: token.light.bright,
-          angle: token.light.angle,
-          alpha: token.light.alpha,
+          dim: 0,
+          bright: 0,
+          angle: 0,
+          // alpha: token.light.alpha,
           luminosity: token.light.luminosity,
-          color: token.light.color,
+          // color: 0,
           animation: {
-            type: token.light.animation.type,
+            type: 0,
           }
         };
         // console.log("actor.js updateTokenLight", token);

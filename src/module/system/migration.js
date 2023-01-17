@@ -32,7 +32,7 @@ class OSRICChangeLogView extends Application {
 
 export function changeLogChecks() {
     const logVersion = game.settings.get("osric", "systemChangeLogVersion");
-    const needsReview = !logVersion || isNewerVersion('2023.01.01', logVersion);
+    const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);
 
     console.log("migration.js changeLogChecks", { logVersion, needsReview }, game.system.version);
 
