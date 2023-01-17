@@ -15,7 +15,7 @@ class OSRICChangeLogView extends Application {
             title: "Change Log View",
             template: "systems/osric/templates/apps/changelog-view.hbs",
             width: 700,
-            height: 500,
+            height: 600,
             // scrollY: [".filter-list", ".item-list"],
         });
     }
