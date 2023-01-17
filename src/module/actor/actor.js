@@ -1625,12 +1625,14 @@ export class OSRICActor extends Actor {
       const token = this.getToken();
       if (token) {
         const light = {
-          dim: 0,
-          bright: 0,
-          angle: 360,
-          color: null,
+          dim: token.light.dim,
+          bright: token.light.bright,
+          angle: token.light.angle,
+          alpha: token.light.alpha,
+          luminosity: token.light.luminosity,
+          color: token.light.color,
           animation: {
-            type: 0,
+            type: token.light.animation.type,
           }
         };
         // console.log("actor.js updateTokenLight", token);
@@ -1647,13 +1649,15 @@ export class OSRICActor extends Actor {
                   const bright = parseInt(params[2]) || dim;
                   const angle = parseInt(params[3]) || 360;
                   const animationType = params[4] || null;
-                  // console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType })
-                  if (light.dim < dim) {
+                  const alpha = parseFloat(params[5]) || null;
+                  console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType, alpha })
+                  if (light.dim < dim || light.dim === 0 && dim) {
                     light.dim = dim;
                     light.bright = bright;
                     light.angle = angle;
                     light.color = color;
                     light.animation.type = animationType;
+                    light.alpha = alpha;
                   }
                 }
               } catch (err) {

@@ -60,7 +60,7 @@ export class OSRICCombatTracker extends CombatTracker {
         const combat = this.viewed;
         const c = combat.combatants.get(li.dataset.combatantId);
 
-        console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
+        // console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
 
         // Switch control action
         switch (btn.dataset.control) {
