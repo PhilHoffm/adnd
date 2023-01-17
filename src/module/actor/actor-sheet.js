@@ -1309,7 +1309,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} event 
    */
   async _classControl(event) {
-    // console.log("actor-sheet.js _classControl", { event })
+    // console.log("actor-sheet.js _classControl", { event }, this)
     event.preventDefault();
 
     const element = event.currentTarget;

@@ -88,9 +88,11 @@ export class OSRICCombatTracker extends CombatTracker {
             case "rollInitiative":
                 // we do this because we reset the turn to 0 which is the 
                 // "new" person with first initiative
-                if (!game.user.isGM && c.initiative !== null) {
-                    // ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
-                    ui.notifications.warn(`You cannot roll initiative more than once.`);
+                if (!game.user.isGM && (c.initiative !== null || combat.current.turn !== 0)) {
+                    if (combat.current.turn !== 0)
+                        ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
+                    else
+                        ui.notifications.warn(`You cannot roll initiative more than once.`);
                     return;
                 }
                 // const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);
@@ -375,7 +377,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    // console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 }
 
 /**
