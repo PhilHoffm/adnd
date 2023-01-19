@@ -52,8 +52,29 @@ export async function createOSRICMacro(dropData, slot) {
             }
             break;
 
+        case 'RollTable':
+            const tableEntry = await fromUuid(dropData.uuid);
+            if (tableEntry) {
+                const command =
+                    `// Macro to use RollTable\n` +
+                    `const rollTable = fromUuidSync('${tableEntry.uuid}');\n` +
+                    `rollTable.sheet.render(true);\n`
+
+                foundry.utils.mergeObject(macroData, {
+                    name: tableEntry.name,
+                    img: tableEntry.img,
+                    command: command,
+                    // flags: { "osric.itemMacro": true }
+                });
+            } else {
+                ui.notifications.error(`Cannot find table to create macro for "${dropData.uuid}".`);
+                return true;
+            }
+            break;
+
+        //allow copy macro to another slot
         case 'Macro':
-            const copyMacro = game.macros.find(m => m.uuid === dropData.uuid);
+            const copyMacro = await fromUuid(dropData.uuid);
             if (copyMacro) {
                 foundry.utils.mergeObject(macroData, copyMacro.toObject());
             } else {
@@ -63,7 +84,7 @@ export async function createOSRICMacro(dropData, slot) {
             break;
 
         default:
-            ui.notifications.error(`Cannot create macro for "${dropData.type}".`);
+            ui.notifications.error(`Macros for for type "${dropData.type}" are not currently supported.`);
             return true;
             break;
     }
