@@ -51,6 +51,13 @@
   .flex4 { flex: 4; }
   .flex5 { flex: 5; }
   .flex6 { flex: 6; }
+  
+  .flexshrink0 {flex-shrink:0}
+  .flexshrink1 {flex-shrink:1}
+  .flexshrink2 {flex-shrink:2}
+  .flexshrink3 {flex-shrink:3}
+  .flexshrink4 {flex-shrink:4}
+  .flexshrink5 {flex-shrink:5}
 
   .text-trunc {
     flex-shrink: 0;

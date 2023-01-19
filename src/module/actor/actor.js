@@ -216,7 +216,9 @@ export class OSRICActor extends Actor {
             if (wis > 25) wis = 25;
             if (wis < 1) wis = 1;
             const wisBonusSlots = game.osric.config.wisdomBonusSlots[osricVariant][wis][index];
-            slotCount += wisBonusSlots;
+            const disableWisBonus = this.system.classes.find(entry => entry.system.features.wisSpellBonusDisabled);
+            // is disableWisBonus then we dont include high wis spell slot bonuses
+            slotCount += disableWisBonus ? 0 : wisBonusSlots;
           }
           //TODO add optional bonus for high int here?
           //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
@@ -2478,9 +2480,12 @@ export class OSRICActor extends Actor {
           "level": maxLevel,
           "xp": classEntry.xp || 0,
           "neededxp": classEntry.system.ranks[maxLevel - 1]?.xp || 0,
-          //BUG: this doesnt work, needs to be async but then hp calcs break below
+          //store the dex ac modifier formula if anything
           "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
+          //BUG: this doesnt work, needs to be async but then hp calcs break below
           "hpBonusCon": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpBonusConFormula, rollData),
+          // disable wisdom spell bonus using toggle in class entry
+          "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           // console.log("actor.js _prepareClassData entry", { entry });

@@ -108,27 +108,31 @@
                     <div class="item-header" align="center">Calculations</div>
                 </div>
                 <div class="item-subheader flexrow flex-text-center">
-                    <div class="class-weaponprofs-start text-trunc">AC</div>
-                    <div class="class-weaponprofs-start text-trunc">HP</div>
-                    <div class="class-weaponprofs-start text-trunc" title="Last level to apply consitution bonuses in hitpoint calculations" >Last HD</div>
-                    <div class="class-weaponprofs-start text-trunc" title="Use warrior consitution bonus">Bonus HP</div>
+                    <div class="flex2 class-weaponprofs-start text-trunc">AC</div>
+                    <div class="flex2 class-weaponprofs-start text-trunc">HP</div>
+                    <div class="flexshrink1 class-weaponprofs-start text-trunc" data-tooltip="Last level to apply constitution bonuses in hitpoint calculations" >Last HD</div>
+                    <div class="flexshrink1 class-weaponprofs-start text-trunc" data-tooltip="Use warrior style constitution bonuses">Bonus HP</div>
+                    <div class="flexshrink1 class-weaponprofs-start text-trunc" data-tooltip="Disable wisdom bonus spell slots for higher wisdom">No Wisdom</div>
                 </div>
             </div>
             
             <div class="class-rank-header">
                 <li class="flexrow ">
-                    <div class="class-features-dex">
-                        <input name="system.features.acDexFormula" data-tooltip="Formula for Dex defensive application" type="text" value="{{system.features.acDexFormula}}" />
+                    <div class="flex2 class-features-dex">
+                        <input name="system.features.acDexFormula" data-tooltip="Formula for dexterity defensive application" type="text" value="{{system.features.acDexFormula}}" />
                     </div>
-                    <div class="class-features-con">
+                    <div class="flex2 class-features-con">
                         <input name="system.features.hpConFormula" data-tooltip="Not implemented yet" type="text" value="{{system.features.hpBonusConFormula}}" readonly/>
                     </div>
-                    <div class="class-features-lasthd">
+                    <div class="flexshrink1 class-features-lasthd">
                         <input name="system.features.lasthitdice" type="text" value="{{system.features.lasthitdice}}"
                             data-dtype="Number" />
                     </div>
-                    <div class="class-features-bonuscon" style="text-align: center;">
+                    <div class="flexshrink1 class-features-bonuscon" style="text-align: center;">
                         <input type="checkbox" name="system.features.bonuscon" {{ checked system.features.bonuscon }} />
+                    </div>
+                    <div class="flexshrink1 class-features-bonuswis" style="text-align: center;">
+                        <input type="checkbox" name="system.features.wisSpellBonusDisabled" {{ checked system.features.wisSpellBonusDisabled }} />
                     </div>
                 </li>
             </div>

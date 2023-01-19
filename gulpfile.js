@@ -189,6 +189,12 @@ async function copyFiles() {
         await fs.copy(path.join("src", file), path.join("dist", file));
       }
     }
+    // get docs there
+    const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+    const rulesDocPack = 'ruleset-documentation.db'
+    if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+    }
     return Promise.resolve();
   } catch (err) {
     Promise.reject(err);
