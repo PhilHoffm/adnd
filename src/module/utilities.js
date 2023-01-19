@@ -958,3 +958,29 @@ export async function cleanStaleSheetLocks(sheet) {
     console.log("utilities.js cleanStaleSheetLocks end");
 
 }
+
+/**
+ * 
+ * @param {*} combatant 
+ * @param {*} combat 
+ * @param {*} ctrlKey Boolean
+ * @returns 
+ */
+export async function rollCombatantInitiative(combatant, combat, ctrlKey = false) {
+    if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
+        if (combat.current.turn !== 0)
+            ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
+        else
+            ui.notifications.warn(`You cannot roll initiative more than once.`);
+        return;
+    }
+    const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative();
+
+    if (isNaN(init.mod)) return null;
+    if (init.casting) {
+        combatant.setFlag("osric", "initCasting", true);
+    }
+    const formula = init.mod != 0 ? `${combatant._getInitiativeFormula()} +${init.mod} ` : null;
+    await combat.rollInitiative([c.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
+    return await combat.update({ turn: 0 });
+}
