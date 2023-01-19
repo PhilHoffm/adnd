@@ -51,8 +51,20 @@ export async function createOSRICMacro(dropData, slot) {
                 });
             }
             break;
+
+        case 'Macro':
+            const copyMacro = game.macros.find(m => m.uuid === dropData.uuid);
+            if (copyMacro) {
+                foundry.utils.mergeObject(macroData, copyMacro.toObject());
+            } else {
+                ui.notifications.error(`Cannot find macro to copy for "${dropData.uuid}".`);
+                return true;
+            }
+            break;
+
         default:
-            ui.notifications.warn(`Cannot create macro for "${dropData.type}" items.`);
+            ui.notifications.error(`Cannot create macro for "${dropData.type}".`);
+            return true;
             break;
     }
 

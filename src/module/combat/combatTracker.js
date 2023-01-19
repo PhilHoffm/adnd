@@ -86,25 +86,6 @@ export class OSRICCombatTracker extends CombatTracker {
 
             // Roll combatant initiative
             case "rollInitiative":
-                // // we do this because we reset the turn to 0 which is the 
-                // // "new" person with first initiative
-                // if (!game.user.isGM && (c.initiative !== null || combat.current.turn !== 0)) {
-                //     if (combat.current.turn !== 0)
-                //         ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
-                //     else
-                //         ui.notifications.warn(`You cannot roll initiative more than once.`);
-                //     return;
-                // }
-                // // const init = event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, 'Modifier', 'Initiative', `Rolling Initiative`);
-                // const init = event.ctrlKey ? { mod: 0 } : await dialogManager.getInitiative()
-                // // console.log("_onCombatantControl", { init });
-                // if (isNaN(init.mod)) return null;
-                // if (init.casting) {
-                //     c.setFlag("osric", "initCasting", true);
-                // }
-                // const formula = init.mod != 0 ? `${c._getInitiativeFormula()} +${init.mod} ` : null;
-                // await combat.rollInitiative([c.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
-                // return await combat.update({ turn: 0 });
                 return await utilitiesManager.rollCombatantInitiative(c, combat, event.ctrlKey);
 
             // delay turn to end of turn order +1
@@ -424,6 +405,9 @@ export async function _updateCombat(combat, updateData, options, userId) {
         if (panOnInitiative && token.isOwner) {
             canvas.animatePan({ x: token.x, y: token.y, scale: 1, duration: 1000 });
             // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
+
+            // this will select the token so vision/etc is updated
+            // if you use the pan option it will instant pan, not the slow method as above
             // token?.object?.control({ releaseOthers: true, pan: panOnInitiative });
             token?.object?.control({ releaseOthers: true });
         }

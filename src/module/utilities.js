@@ -960,7 +960,7 @@ export async function cleanStaleSheetLocks(sheet) {
 }
 
 /**
- * 
+ * Roll initiative. Check turn, check values, check for situation dialog() then roll
  * @param {*} combatant 
  * @param {*} combat 
  * @param {*} ctrlKey Boolean
