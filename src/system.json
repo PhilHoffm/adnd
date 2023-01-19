@@ -2,7 +2,7 @@
   "name": "osric",
   "id": "osric",
   "title": "Advanced Roleplaying System",
-  "description": "Advanced Roleplaying system for FoundryVTT",
+  "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
   "version": "2023.01.11",
   "compatibility": {
     "minimum": "10",

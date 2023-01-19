@@ -399,7 +399,8 @@ export async function evaluateFormulaValue(formula, data = {}) {
             return 0
         }
         //TODO: this rounds everything and it changes things like reduce/enlarge not working with 0.25%
-        return Math.round(fRoll.total); // round it off
+        // return Math.round(fRoll.total); // round it off
+        return fRoll.total; // round it off
     } else {
         console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
         return 0;

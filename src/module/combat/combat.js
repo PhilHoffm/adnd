@@ -18,7 +18,7 @@ export class CombatManager {
      * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
      */
     static async applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
-        // console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+        console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
         let targetActor = targetToken ? targetToken.actor : undefined;
         let damageTotalDone = 0;
@@ -273,8 +273,10 @@ export class CombatManager {
                 utilitiesManager.deleteSaveCache(targetToken);
                 clearSaveCache = false;
             }
-            console.log("combat.js  applyDamageAndChat Adjusted total = ", rollTotal);
-            damageTotalDone += rollTotal;
+            console.log("combat.js  applyDamageAndChat Adjusted total = ", { rollTotal }, Math.round(rollTotal));
+            //TODO: apply Math.round(rollTotal) here?
+            damageTotalDone += Math.round(rollTotal);
+            // damageTotalDone += rollTotal;
             if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
         } // end for dmg
         // targetToken, damageTotalDone, bDamage, damageTypes
@@ -540,8 +542,8 @@ export class CombatManager {
             } else if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
                 let match = dd.dmgAdj.match(/^x(\d+)/i);
                 if (match && match[1]) {
-                    const multiplier = parseInt(match[1]);
-                    rolledTotal *= multiplier;
+                    const multiplier = parseFloat(match[1]);
+                    rolledTotal += rolledTotal * multiplier;
                     if (rolledTotal < 0) rolledTotal = 1;
                 }
             }
@@ -549,16 +551,16 @@ export class CombatManager {
             //TODO add flavor for this
             // multiplier general/all
             if (dd.source.system.mods?.damage?.multiplier?.value) {
-                const multiplier = parseInt(dd.source.system.mods.damage.multiplier.value);
-                rolledTotal *= multiplier;
+                const multiplier = parseFloat(dd.source.system.mods.damage.multiplier.value);
+                rolledTotal += rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
             }
 
             // multiplier by ranged/melee/thrown
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
             if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
-                const multiplier = parseInt(dd.source.system.mods.damage.multiplier[attackType]);
-                rolledTotal *= multiplier;
+                const multiplier = parseFloat(dd.source.system.mods.damage.multiplier[attackType]);
+                rolledTotal += rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
             }
 
