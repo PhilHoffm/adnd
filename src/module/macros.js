@@ -72,6 +72,25 @@ export async function createOSRICMacro(dropData, slot) {
             }
             break;
 
+        case 'Actor':
+            const actorEntry = await fromUuid(dropData.uuid);
+            if (actorEntry) {
+                const command =
+                    `// Macro to use Actor\n` +
+                    `const actorEntry = fromUuidSync('${actorEntry.uuid}');\n` +
+                    `actorEntry.sheet.render(true);\n`
+
+                foundry.utils.mergeObject(macroData, {
+                    name: actorEntry.name,
+                    img: actorEntry.img,
+                    command: command,
+                });
+            } else {
+                ui.notifications.error(`Cannot find actor to create macro for "${dropData.uuid}".`);
+                return true;
+            }
+            break;
+
         //allow copy macro to another slot
         case 'Macro':
             const copyMacro = await fromUuid(dropData.uuid);
