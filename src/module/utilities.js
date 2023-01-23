@@ -968,20 +968,28 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns 
  */
 export async function rollCombatantInitiative(combatant, combat, ctrlKey = false) {
-    if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
-        if (combat.current.turn !== 0)
-            ui.notifications.warn(`You cannot roll initiative once a combat round has begun, you will go last.`);
-        else
-            ui.notifications.warn(`You cannot roll initiative more than once.`);
+    // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
+    if (!game.user.isGM && combatant.initiative !== null) {
+        // if (combat.current.turn !== 0)
+        //     ui.notifications.warn(`The combat round has already advanced, you will go last.`);
+        // else
+        ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
     const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative();
+
+    const currentInitiative = combat._getCurrentTurnInitiative();
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
         combatant.setFlag("osric", "initCasting", true);
     }
-    const formula = init.mod != 0 ? `${combatant._getInitiativeFormula()} +${init.mod} ` : null;
+    let formula = init.mod != 0 ? `${combatant._getInitiativeFormula()} +${init.mod} ` : `${combatant._getInitiativeFormula()}`;
+    if (combat.current.turn && currentInitiative) {
+        formula += ` +${currentInitiative + 1}`;
+    }
+    // console.log("utilities.js rollCombatantInitiative", { formula });
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
-    return await combat.update({ turn: 0 });
+    //dont update turn if combat is already progressed past first person
+    return combat.current.turn ? combat : await combat.update({ turn: 0 });
 }

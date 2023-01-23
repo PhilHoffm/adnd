@@ -30,7 +30,7 @@ export class OSRICCombatTracker extends CombatTracker {
 
         data.game = game;
         // data.turn.css = `${data.turn.css}`
-        console.log("combatTracker.js getData", { data }, this);
+        // console.log("combatTracker.js getData", { data }, this);
 
         if (data.combat?.turns)
             for (let [i, combatant] of data.combat.turns.entries()) {
@@ -144,6 +144,16 @@ export class OSRICCombat extends Combat {
             if (element.initiative < firstInit) firstInit = element.initiative;
         });
         return firstInit;
+    }
+    /**
+     * Returns the current turns initiative value
+     * 
+     * @returns Number 
+     */
+    _getCurrentTurnInitiative() {
+        const thisTurn = this.current.turn;
+        const result = this.turns[thisTurn].initiative || 0;
+        return (result);
     }
     /**
      * @override to remove time passage (it's only advanced at end of round)
