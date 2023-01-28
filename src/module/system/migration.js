@@ -30,6 +30,9 @@ class OSRICChangeLogView extends Application {
 
 }
 
+/**
+ * This checks for updates and then displays details. Not really a change log but gives details if changeed.
+ */
 export function changeLogChecks() {
     const logVersion = game.settings.get("osric", "systemChangeLogVersion");
     const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);

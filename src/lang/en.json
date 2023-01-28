@@ -79,6 +79,7 @@
         "target": "Target",
         "unidentified": "Unidentified",
         "unknownActor":"Unknown Actor",
+        "unknownAction": "Takes Action",
         "unknownItem":"Unknown Item",
         "unknown":"Unknown",
         "value": "Value",

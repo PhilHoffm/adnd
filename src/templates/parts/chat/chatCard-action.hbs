@@ -9,13 +9,17 @@
     {{log "DEBUG chatCard-action.hbs actionGroupData-->" actionGroupData}} --}}
 
     <div class="action-card item">
-        <div class="action-name" data-type="item" data-id="{{item.id}}">
-            <div class="secure-name">{{actionGroup}}</div>
+        <div class="non-owner-only-view">
+            {{localize "OSRIC.unknownAction"}}
         </div>
-        <div class="card-buttons chatCard-action">
-            {{> "systems/osric/templates/parts/chat/chatCard-actions-block.hbs" config=system.config }}
+        <div class="owner-only-view">
+            <div class="action-name" data-type="item" data-id="{{item.id}}">
+                <div class="secure-name">{{actionGroup}}</div>
+            </div>
+            <div class="card-buttons chatCard-action">
+                {{> "systems/osric/templates/parts/chat/chatCard-actions-block.hbs" config=system.config }}
+            </div>
         </div>
-
     </div>
 </div>
 </div>
