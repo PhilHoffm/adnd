@@ -15,6 +15,41 @@ import { OSRICDicer } from "./dice/dicer.js";
  */
 export function renderChatMessages(message, html, data) {
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
+
+    // hide buttons for non-owners of the chatCard
+    updateForOwnerButtons(message, html);
+
+    // console.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
+    // check for identified npcs and hide/show names for such
+    updateForNPCIdentification(message, html);
+
+    updateForItemIdentification(message, html);
+
+    // hide gm-view-only class chat fields from non-gm
+    updateForGMOnlyViews(message, html);
+
+    // hide owner-view-only class from non-owners
+    updateForOwnerOnlyViews(message, html)
+
+    // hide blind rolls from chat if not owner or GM
+    updateForBlindRolls(message, html);
+
+    // hide secure values
+    updateForSecureValues(message, html);
+
+    //TODO add data.sound to specials for this to trigger
+    // if (message.data.sound)
+    //     AudioHelper.play({ src: message.data.sound });
+}
+
+/**
+ * 
+ * Hide buttons on cards for non-owners
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+function updateForOwnerButtons(message, html) {
     const chatCard = html.find(".card-buttons");
 
     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
@@ -47,32 +82,40 @@ export function renderChatMessages(message, html, data) {
     });
 
     const divs = chatCard.find("div.card-buttons");
+
     divs.each((i, dv) => {
         if (!isGM && !isOwner) {
             dv.style.display = "none";
         }
     });
 
-    // console.log("", { message }, message.isContentVisible, message.isAuthor, game.user.isGM)
-    // check for identified npcs and hide/show names for such
-    updateForNPCIdentification(message, html);
-
-    updateForItemIdentification(message, html);
-
-    // hide gm-view-only class chat fields from non-gm
-    updateForGMOnlyViews(message, html);
-
-    // hide blind rolls from chat if not owner or GM
-    updateForBlindRolls(message, html);
-
-    // hide secure values
-    updateForSecureValues(message, html);
-
-    //TODO add data.sound to specials for this to trigger
-    // if (message.data.sound)
-    //     AudioHelper.play({ src: message.data.sound });
 }
 
+
+/**
+ * Hides class "owner-only-view" from non-owners
+ * Shows class "non-owner-only-view" to non-owners
+ * 
+ * @param {*} message 
+ * @param {*} html 
+ */
+function updateForOwnerOnlyViews(message, html) {
+    const actor = game.actors.get(message.speaker.actor);
+    const isOwner = (actor && actor.isOwner);
+
+    console.log("chat.js updateForOwnerOnlyViews", { message, actor, isOwner })
+
+    // owner-only-view
+    html.find('.owner-only-view').each((i, onlyOwner) => {
+        if (!game.user.isGM && !isOwner)
+            onlyOwner.setAttribute("style", "display:none;");
+    });
+    // alternatively if non-owner-only-view and owner, hide that and let non-owners see it
+    html.find('.non-owner-only-view').each((i, onlyOwner) => {
+        if (game.user.isGM || isOwner)
+            onlyOwner.setAttribute("style", "display:none;");
+    });
+}
 
 /**
  * 
