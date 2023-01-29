@@ -209,7 +209,7 @@ export class OSRICActorSheet extends ActorSheet {
       // let count = data.data.system.quantity;
       let count = item.system.quantity;
       // ask how many to take
-      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,count,
+      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count, count,
         `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
@@ -1360,11 +1360,11 @@ export class OSRICActorSheet extends ActorSheet {
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
     // the advancement records from all level ups
     let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
-    console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
+    // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
     // the record we store on the class item to track what happened in this level
     let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
     // const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
-    const level = levelup ? advancementBundle.length + 1 : (advancementBundle.length || 1);
+    const level = levelup ? advancementBundle.length + 1 : (advancementBundle.length - 1 || 1);
     const levelIndex = level - 1;
     advancement.level = level;
 
@@ -1388,7 +1388,7 @@ export class OSRICActorSheet extends ActorSheet {
         advancementBundle.push(advancement);
       }
       //this needs to be updated before updateFromClasses is run
-      console.log("actor-sheet.js _updateForLevelChange 2", { advancementBundle });
+      // console.log("actor-sheet.js _updateForLevelChange 2", { advancementBundle });
       await sourceClass.update({ "system.advancement": advancementBundle });
 
       // update for classes data
@@ -1405,10 +1405,10 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} sourceClass 
    */
   async _updateFromClasses(level, levelIndex, sourceClass) {
-
+    console.log("actor-sheet.js _updateFromClasses", { level, levelIndex, sourceClass });
     this._reconfigureAcademics(sourceClass, level);
     this._reconfigureRacialsAndBackground(sourceClass, level);
-    this._reconfigureSaves(levelIndex);
+    this._reconfigureSaves(levelIndex, sourceClass);
     // this needs to be updated before spells are reconfigured.
     // await this.actor.update({ "data": dataBundle });
 
@@ -1486,7 +1486,7 @@ export class OSRICActorSheet extends ActorSheet {
    * @param {*} levelIndex the index of the level to configure for (level-1)
    * @returns 
    */
-  _reconfigureSaves(levelIndex) {
+  _reconfigureSaves(levelIndex, sourceClass) {
     let saves = {
       "paralyzation": {
         "value": 20
@@ -1522,10 +1522,16 @@ export class OSRICActorSheet extends ActorSheet {
 
     // check all active classes for save values for this level
     this.actor.system.classes.forEach((classEntry) => {
+      let currentLevelIndex = levelIndex;
+      if (classEntry != sourceClass) {
+        currentLevelIndex = this.actor.getClassLevel(classEntry) - 1;
+      }
+      // console.log("actor.js _reconfigureSaves", { currentLevelIndex, classEntry })
       for (let [key, saveType] of Object.entries(saves)) {
         const currentRanks = Object.values(classEntry.system.ranks);
-        if (levelIndex <= currentRanks.length - 1) {
-          const classSaveValue = currentRanks[levelIndex][key];
+        // console.log("actor.js _reconfigureSaves", { key, saveType, currentRanks })
+        if (currentLevelIndex <= currentRanks.length - 1) {
+          const classSaveValue = currentRanks[currentLevelIndex][key];
           if (saveType.value > classSaveValue) {
             saves[key].value = classSaveValue;
           }
@@ -1634,16 +1640,18 @@ export class OSRICActorSheet extends ActorSheet {
     this.actor.system.classes.forEach((classEntry) => {
       const currentRanks = Object.values(classEntry.system.ranks);
       const maxLevelIndex = classEntry.system.advancement.length - 1;
-      if (maxLevelIndex >= 0) {
-        if (currentRanks[maxLevelIndex].baseAC < ac) ac = currentRanks[maxLevelIndex].baseAC;
-        if (currentRanks[maxLevelIndex].thaco < thaco) thaco = currentRanks[maxLevelIndex].thaco;
-        if (currentRanks[maxLevelIndex].baseMove > move) move = currentRanks[maxLevelIndex].baseMove;
-      }
+      const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
+      // console.log("actor.js _reconfigureAttributes", { currentRanks, maxLevelIndex, index })
+      if (currentRanks[index].baseAC < ac) ac = currentRanks[index].baseAC;
+      if (currentRanks[index].thaco < thaco) thaco = currentRanks[index].thaco;
+      if (currentRanks[index].baseMove > move) move = currentRanks[index].baseMove;
     });
 
     // dataBundle.attributes.ac.value = ac;
     // dataBundle.attributes.thaco.value = thaco;
     // dataBundle.attributes.movement.value = move;
+
+    // console.log("actor.js _reconfigureAttributes", { ac, thaco, move })
 
     const updates = {
       'system.attributes.ac.value': ac,
