@@ -2471,7 +2471,15 @@ export class OSRICActor extends Actor {
       let maxHP = this.system.attributes.hp.base || 0;
       let currentHP = this.system.attributes.hp.value || 0;
 
-      // this.system.classes.forEach((classEntry) => {
+
+      const conScore = this.system.abilities.con.value;
+      // get normal con bonus from table
+      const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
+      // get warrior style con bonus from table
+      let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
+      if (!conBonusWarrior) conBonusWarrior = conBonus;
+      let hasWarriorConBonus = false;
+
       for (let classEntry of this.system.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
         const maxLevel = Object.keys(classEntry.system.advancement).length;
@@ -2490,19 +2498,21 @@ export class OSRICActor extends Actor {
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           // console.log("actor.js _prepareClassData entry", { entry });
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-
+          // const lastHDLevel = classEntry.system.features.lasthitdice;
           // calculate con bonus
-          const conScore = this.system.abilities.con.value;
-          const lastHDLevel = classEntry.system.features.lasthitdice;
-          const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
-          let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
-          if (!conBonusWarrior) conBonusWarrior = conBonus;
-          const hpBonus = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus
-          const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
+          // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
+          // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
           // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
-          maxHP += finalHp;
+          if (!hasWarriorConBonus && classEntry.system.features.bonuscon)
+            hasWarriorConBonus = classEntry.system.features.bonuscon;
+          maxHP += addHP;
         });
       };
+
+      // do they get warrior con bonuses or normal?
+      const hpBonus = hasWarriorConBonus ? conBonusWarrior : conBonus
+      // add in Constitution HP modifier
+      maxHP += hpBonus; //(Math.ceil(hpBonus / activeClassCount));
 
       // if hp.max changed adjust value for that change
       // if (data.system.attributes.hp.max > hpMaxOrig) {
