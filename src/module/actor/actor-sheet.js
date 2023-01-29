@@ -209,7 +209,7 @@ export class OSRICActorSheet extends ActorSheet {
       // let count = data.data.system.quantity;
       let count = item.system.quantity;
       // ask how many to take
-      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,
+      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count,count,
         `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken

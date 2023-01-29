@@ -3,14 +3,17 @@ import * as actionManager from "./apps/action.js";
 import * as utilitiesManager from "./utilities.js";
 import * as debug from "./debug.js";
 
+
+
 /**
- * 
  * prompt dialog for a quantity of something
- * 
  * @param {*} mincount 
  * @param {*} maxcount 
+ * @param {*} default_amount 
  * @param {*} question 
  * @param {*} title 
+ * @param {*} confirmLabel 
+ * @param {*} cancelLabel 
  * @param {*} options 
  * @returns 
  */

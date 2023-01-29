@@ -984,7 +984,8 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     if (init.casting) {
         combatant.setFlag("osric", "initCasting", true);
     }
-    let formula = init.mod != 0 ? `${combatant._getInitiativeFormula()} +${init.mod} ` : `${combatant._getInitiativeFormula()}`;
+    const initFormula = combatant._getInitiativeFormula();
+    let formula = init.mod != 0 ? `${initFormula} +${init.mod} ` : `${initFormula}`;
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
     }
