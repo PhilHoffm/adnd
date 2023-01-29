@@ -103,7 +103,7 @@ function updateForOwnerOnlyViews(message, html) {
     const actor = game.actors.get(message.speaker.actor);
     const isOwner = (actor && actor.isOwner);
 
-    console.log("chat.js updateForOwnerOnlyViews", { message, actor, isOwner })
+    // console.log("chat.js updateForOwnerOnlyViews", { message, actor, isOwner })
 
     // owner-only-view
     html.find('.owner-only-view').each((i, onlyOwner) => {

@@ -1642,9 +1642,9 @@ export class OSRICActorSheet extends ActorSheet {
       const maxLevelIndex = classEntry.system.advancement.length - 1;
       const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
       // console.log("actor.js _reconfigureAttributes", { currentRanks, maxLevelIndex, index })
-      if (currentRanks[index].baseAC < ac) ac = currentRanks[index].baseAC;
-      if (currentRanks[index].thaco < thaco) thaco = currentRanks[index].thaco;
-      if (currentRanks[index].baseMove > move) move = currentRanks[index].baseMove;
+      if (currentRanks[index]?.ac && currentRanks[index].ac < ac) ac = currentRanks[index].ac;
+      if (currentRanks[index]?.thaco && currentRanks[index].thaco < thaco) thaco = currentRanks[index].thaco;
+      if (currentRanks[index]?.move && currentRanks[index].move > move) move = currentRanks[index].move;
     });
 
     // dataBundle.attributes.ac.value = ac;

@@ -73,7 +73,7 @@ export class OSRICActiveEffect extends ActiveEffect {
      * @private
      */
     _applyUpgrade(actor, change, current, delta, changes) {
-        console.log("overrides.js _applyUpgrade isSuppressed", { actor, change, current, delta, changes })
+        // console.log("overrides.js _applyUpgrade isSuppressed", { actor, change, current, delta, changes })
         let update;
         const ct = foundry.utils.getType(current);
         switch (ct) {

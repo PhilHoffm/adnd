@@ -1692,7 +1692,7 @@ export class OSRICActor extends Actor {
         return;
       }
 
-      console.log("actor.js updateTokenVision", this);
+      // console.log("actor.js updateTokenVision", this);
       const token = this.getToken();
 
       if (token) {
@@ -1755,7 +1755,7 @@ export class OSRICActor extends Actor {
         }
 
 
-        console.log("actor.js updateTokenVision sight", { sight })
+        // console.log("actor.js updateTokenVision sight", { sight })
         // if the actor has blind status we dont touch vision settings. Foundry will handle that
         const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
         // console.log("actor.js updateTokenVision blind", { blind })
@@ -2478,8 +2478,7 @@ export class OSRICActor extends Actor {
       // get warrior style con bonus from table
       let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
       if (!conBonusWarrior) conBonusWarrior = conBonus;
-      let hasWarriorConBonus = false;
-
+      let conBonusTotal = 0;
       for (let classEntry of this.system.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
         const maxLevel = Object.keys(classEntry.system.advancement).length;
@@ -2503,16 +2502,15 @@ export class OSRICActor extends Actor {
           // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
           // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
           // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
-          if (!hasWarriorConBonus && classEntry.system.features.bonuscon)
-            hasWarriorConBonus = classEntry.system.features.bonuscon;
+
+          const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
+          conBonusTotal += (conBonusMod / activeClassCount);
           maxHP += addHP;
         });
       };
-
-      // do they get warrior con bonuses or normal?
-      const hpBonus = hasWarriorConBonus ? conBonusWarrior : conBonus
       // add in Constitution HP modifier
-      maxHP += hpBonus; //(Math.ceil(hpBonus / activeClassCount));
+      maxHP += (Math.ceil(conBonusTotal));
+      // console.log("actor.js _prepareClassData entry", { maxHP, conBonusTotal });
 
       // if hp.max changed adjust value for that change
       // if (data.system.attributes.hp.max > hpMaxOrig) {
@@ -2564,7 +2562,7 @@ export class OSRICActor extends Actor {
       updates['system.backgroundname'] = backgroundname;
 
     const propOwn = Object.getOwnPropertyNames(updates);
-    console.log("actor.js _prepareClassData", { updates, propOwn }, this);
+    // console.log("actor.js _prepareClassData", { updates, propOwn }, this);
     // check ._id as it doesnt exist at initial creation
     if (this._id && propOwn.length > 1)
       this.update(updates)
