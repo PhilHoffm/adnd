@@ -979,6 +979,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative();
 
     const currentInitiative = combat._getCurrentTurnInitiative();
+    const startingTurnIndex = combat.current.turn;
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
@@ -990,12 +991,11 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         formula += ` +${currentInitiative + 1}`;
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
-    await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
+    await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: !startingTurnIndex, messageOptions: { rollMode: init.rollMode } });
     //dont update turn if combat is already progressed past first person
-
-    console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", combat.current.turn, "ROLLEDTURN:", combatant.index);
-    if (combat.current.turn) {
-        if (combatant.index < combat.current.turn) {
+    console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
+    if (startingTurnIndex) {
+        if (combatant.index < startingTurnIndex) {
             console.log("utilities.js rollCombatantInitiative", "SET TO :", combatant.index);
             await combat.update({ turn: combatant.index });
         }

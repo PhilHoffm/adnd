@@ -95,6 +95,8 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
 export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
     // console.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
 
+    const defaultRollMode = game.settings.get("core", "rollMode");
+
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
@@ -109,6 +111,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
         max,
         defmod,
         CONFIG,
+        defaultRollMode,
     });
 
     const _onDialogSubmit = (html) => {
@@ -121,6 +124,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier };
         game.user.setFlag("osric", 'situationalDice', situationalDice);
+        // game.settings.get("core", "rollMode")
         return { mod: modifier, rollMode: form.rollMode.value };
     }
 
@@ -296,6 +300,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
 }
 
 export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Make Attack', flavor = '', options = {}) {
+    const defaultRollMode = game.settings.get("core", "rollMode");
     // console.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
@@ -309,6 +314,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
         flavor,
         defmod,
         CONFIG,
+        defaultRollMode,
     });
 
     const _onDialogSubmit = (html) => {
@@ -355,8 +361,10 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
  * @returns 
  */
 export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Apply Damage', flavor = '', options = {}) {
+    const defaultRollMode = game.settings.get("core", "rollMode");
     // console.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
     let defmod = 0;
+
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const damageDice = await game.user.getFlag("osric", 'getDamage') || [];
     if (damageDice[title.slugify({ strict: true })]) {
@@ -368,6 +376,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
         flavor,
         defmod,
         CONFIG,
+        defaultRollMode,
     });
 
     const _onDialogSubmit = (html) => {
@@ -415,6 +424,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
     let defmod = 0;
     let casting = false;
 
+    const defaultRollMode = game.settings.get("core", "rollMode");
     // we set a flag on this user that stores this situational value and reuse it if it exists
     const situationalDice = await game.user.getFlag("osric", 'situationalInitiative') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
@@ -429,6 +439,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         defmod,
         casting,
         CONFIG,
+        defaultRollMode,
     });
 
     const _onDialogSubmit = (html) => {

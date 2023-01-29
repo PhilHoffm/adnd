@@ -184,10 +184,13 @@ export class OSRICCombat extends Combat {
             return this.nextRound();
         }
 
-        // Update the encounter
-        // const advanceTime = CONFIG.time.turnTime;
-        // return this.update({ round: round, turn: next }, { advanceTime });
-        return this.update({ round: round, turn: next });
+        // Update the document, passing data through a hook first
+        const updateData = { round, turn: next };
+        // Classic systems update time on the round, not each turn
+        // const updateOptions = { advanceTime: CONFIG.time.turnTime, direction: 1 };
+        Hooks.callAll("combatTurn", this, updateData);
+        return this.update(updateData);
+        // return this.update({ round: round, turn: next });
     }
 
     /**

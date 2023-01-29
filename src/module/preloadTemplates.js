@@ -69,6 +69,7 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/dialogs/dialog-quantity.hbs",
         "systems/osric/templates/dialogs/dialog-get-attack.hbs",
         "systems/osric/templates/dialogs/dialog-get-damage.hbs",
+        "systems/osric/templates/dialogs/parts/dialog-rollMode-selection.hbs",
 
         //apps
         "systems/osric/templates/apps/item-browser.hbs",

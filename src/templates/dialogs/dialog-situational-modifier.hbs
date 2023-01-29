@@ -6,18 +6,5 @@
         <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" min="{{min}}" max="{{max}}" data-dtype="Number" />
       </div>
   </div>
-  <div class="flexrow">
-    <b>Dice Visibility</hb3>
-    <div>
-      <select class="roll-type-select" name="rollMode">
-        <optgroup label="{{localize 'CHAT.RollDefault'}}">
-          {{#select rollMode}}
-            {{#each CONFIG.Dice.rollModes as |name rt|}}
-              <option value="{{rt}}">{{localize name}}</option>
-            {{/each}}
-          {{/select}}
-        </optgroup>
-      </select>
-    </div>
-  </div>
+  {{> "systems/osric/templates/dialogs/parts/dialog-rollMode-selection.hbs" }}
 </form>

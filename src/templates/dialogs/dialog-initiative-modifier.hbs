@@ -12,18 +12,5 @@
       <input name="casting" type="checkbox" {{ checked casting }} />
     </div>
   </div>
-  <div class="flexrow">
-    <b>Dice Visibility</b>
-    <div>
-      <select class="roll-type-select" name="rollMode">
-        <optgroup label="{{localize 'CHAT.RollDefault'}}">
-          {{#select rollMode}}
-            {{#each CONFIG.Dice.rollModes as |name rt|}}
-              <option value="{{rt}}">{{localize name}}</option>
-            {{/each}}
-          {{/select}}
-        </optgroup>
-      </select>
-    </div>
-  </div>
+  {{> "systems/osric/templates/dialogs/parts/dialog-rollMode-selection.hbs" }}
 </form>

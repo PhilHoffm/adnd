@@ -27,23 +27,6 @@
     </div>
   </div>
 
-  
+  {{> "systems/osric/templates/dialogs/parts/dialog-rollMode-selection.hbs" }}
 
-  <div class="flexrow">
-    <div class="flexrow">
-      <div class="dialog-icon"><img src="icons/vtt.png" /></div>
-      <div>{{localize "OSRIC.dicevisibility"}}</div>
-    </div>    
-    <div>
-      <select class="roll-type-select" name="rollMode">
-        <optgroup label="{{localize 'CHAT.RollDefault'}}">
-          {{#select rollMode}}
-            {{#each CONFIG.Dice.rollModes as |name rt|}}
-              <option value="{{rt}}">{{localize name}}</option>
-            {{/each}}
-          {{/select}}
-        </optgroup>
-      </select>
-    </div>
-  </div>
 </form>
