@@ -988,8 +988,20 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
     }
-    // console.log("utilities.js rollCombatantInitiative", { formula });
+    // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: false, messageOptions: { rollMode: init.rollMode } });
     //dont update turn if combat is already progressed past first person
-    return combat.current.turn ? combat : await combat.update({ turn: 0 });
+
+    console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", combat.current.turn, "ROLLEDTURN:", combatant.index);
+    if (combat.current.turn) {
+        if (combatant.index < combat.current.turn) {
+            console.log("utilities.js rollCombatantInitiative", "SET TO :", combatant.index);
+            await combat.update({ turn: combatant.index });
+        }
+    } else {
+        console.log("utilities.js rollCombatantInitiative", "SET TO DEFAULT:", 0);
+        await combat.update({ turn: 0 })
+    }
+    // return combat.current.turn ? combat : await combat.update({ turn: 0 });
+    return combat;
 }

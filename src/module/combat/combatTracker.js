@@ -162,7 +162,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextTurn() {
-        // console.log("combatTracker.js nextTurn START", this);
+        console.log("combatTracker.js nextTurn START", this);
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -197,6 +197,7 @@ export class OSRICCombat extends Combat {
      * @return {Promise<Combat>}
      */
     async nextRound() {
+        console.log("combatTracker.js nextRound START", this);
         let turn = this.turn === null ? null : 0; // Preserve the fact that it's no-one's turn currently.
         if (this.settings.skipDefeated && (turn !== null)) {
             turn = this.turns.findIndex(t => !t.isDefeated);
@@ -386,13 +387,13 @@ export async function _updateCombat(combat, updateData, options, userId) {
     const initVolumeSound = game.settings.get("osric", "initVolumeSound");
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, duplicate(combat));
+    // console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, "COMBAT:", duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate) {
         const initRoundSound = game.settings.get("osric", "initRoundSound");
         const playRoundSound = game.settings.get("osric", "playRoundSound");
         if (playRoundSound) {
-            console.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
+            // console.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
             AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
         }
         // start of the new round
@@ -401,12 +402,12 @@ export async function _updateCombat(combat, updateData, options, userId) {
             combat.processNewRound();
         }
     } else if (turnUpdate) {
-        console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
+        // console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
-        console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
+        // console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get("osric", "playTurnSound");
         if (token.isOwner && playTurnSound && combat.turn !== 0) {
-            console.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
+            // console.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
             const initTurnSound = game.settings.get("osric", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
         }
