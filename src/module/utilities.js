@@ -1042,7 +1042,7 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
 
     // console.log("utilities.js coinConvertForAmount", { validCoinType });
     const validCoinAmount = validCoinType ? coinAmountHelper(validCoinType) : 0;
-    const update = { [`${validCoinType}`]: (currency[validCoinType] - validCoinAmount) };
+    const update = { [`system.currency.${validCoinType}`]: (currency[validCoinType] - validCoinAmount) };
     // console.log("utilities.js coinConvertForAmount", { validCoinAmount, currency });
 
     return validCoinAmount ? update : undefined;
