@@ -1280,30 +1280,33 @@ OSRIC.npcSaveTable = {
     }
 }
 
+OSRIC.currencyType = [
+    'cp', 'sp', 'ep', 'gp', 'pp'
+]
 // // game.osric.config.settings.osricVariant
-// OSRIC.currencyValue = {
-//     "0": {
-//         "cp": 1,
-//         "sp": 10,
-//         "ep": 50,
-//         "gp": 100,
-//         "pp": 500
-//     },
-//     "1": {
-//         "cp": 1,
-//         "sp": 10,
-//         "ep": 50,
-//         "gp": 100,
-//         "pp": 500
-//     },
-//     "2": {
-//         "cp": 1,
-//         "sp": 10,
-//         "ep": 50,
-//         "gp": 100,
-//         "pp": 500
-//     }
-// }
+OSRIC.currencyValue = {
+    "0": {
+        "cp": 1,
+        "sp": 10,
+        "ep": 50,
+        "gp": 100,
+        "pp": 500
+    },
+    "1": {
+        "cp": 1,
+        "sp": 10,
+        "ep": 50,
+        "gp": 100,
+        "pp": 500
+    },
+    "2": {
+        "cp": 1,
+        "sp": 10,
+        "ep": 50,
+        "gp": 100,
+        "pp": 500
+    }
+}
 
 OSRIC.currencyWeight = {
     "0": 10,

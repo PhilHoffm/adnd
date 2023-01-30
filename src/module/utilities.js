@@ -398,8 +398,6 @@ export async function evaluateFormulaValue(formula, data = {}) {
             console.log("utilities.js evaluateFormulaValue formula process error", { err });
             return 0
         }
-        //TODO: this rounds everything and it changes things like reduce/enlarge not working with 0.25%
-        // return Math.round(fRoll.total); // round it off
         return fRoll.total; // round it off
     } else {
         // console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
@@ -417,12 +415,12 @@ export async function evaluateFormulaValue(formula, data = {}) {
  */
 export function evaluateFormulaValueNoAsync(formula, data = {}) {
 
-    console.log("utilities.js evaluateFormulaValue 1", { formula, data });
+    // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
         let fRoll;
         try {
             fRoll = new Roll(String(formula), data).roll({ async: false });
-            console.log("utilities.js evaluateFormulaValueNoAsync 2", { formula, data, fRoll });
+            // console.log("utilities.js evaluateFormulaValueNoAsync 2", { formula, data, fRoll });
         } catch (err) {
             ui.notifications.error(`utilities.js evaluateFormulaValueNoAsync() formula process error: ${err}`)
             console.log("utilities.js evaluateFormulaValueNoAsync formula process error", { err });
@@ -430,7 +428,7 @@ export function evaluateFormulaValueNoAsync(formula, data = {}) {
         }
         return fRoll.total;
     } else {
-        console.log("utilities.js evaluateFormulaValueNoAsync NOT FORMULA PASSED");
+        // console.log("utilities.js evaluateFormulaValueNoAsync NOT FORMULA PASSED");
         return 0;
     }
 }
@@ -1005,4 +1003,47 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     }
     // return combat.current.turn ? combat : await combat.update({ turn: 0 });
     return combat;
+}
+
+/**
+ * 
+ * Work in progress to return currency updates of the passed amount/type are avaliable
+ * 
+ * @param {*} currency actor.system.currency
+ * @param {*} amount  Integer
+ * @param {*} type  cp/sp/gp/pp cost
+ * @returns the update('coinType': remaining) value you'll need if amount avaliable or undefined
+ */
+export function coinConvertForAmount(currency, amount, type = "gp") {
+    console.log("utilities.js coinConvertForAmount", { currency, amount, type });
+
+
+    // get the cp value of this coinage type
+    const cpConversion = OSRIC.currencyValue[0][type];
+    // convert the amount to cp value
+    const targetCPValue = cpConversion * amount;
+
+    function cpConversionHelper(cAmount, cType) {
+        return (OSRIC.currencyValue[0][cType] * cAmount);
+    }
+    function coinAmountHelper(ctype) {
+        return (targetCPValue / OSRIC.currencyValue[0][ctype])
+    }
+
+    let validCoinType = '';
+    for (const ctype of OSRIC.currencyType) {
+        const coinCPValue = cpConversionHelper(currency[ctype], ctype);
+        if (coinCPValue >= targetCPValue) {
+            validCoinType = ctype;
+            break;
+        }
+    }
+
+
+    // console.log("utilities.js coinConvertForAmount", { validCoinType });
+    const validCoinAmount = validCoinType ? coinAmountHelper(validCoinType) : 0;
+    const update = { [`${validCoinType}`]: (currency[validCoinType] - validCoinAmount) };
+    // console.log("utilities.js coinConvertForAmount", { validCoinAmount, currency });
+
+    return validCoinAmount ? update : undefined;
 }
