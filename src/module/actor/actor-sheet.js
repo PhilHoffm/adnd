@@ -50,7 +50,7 @@ export class OSRICActorSheet extends ActorSheet {
       const: CONST,
       game: game,
 
-      enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
+      enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
       actor: this.object,
       token: this.token,
       effects: this.actor.effects,

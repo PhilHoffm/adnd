@@ -1027,7 +1027,14 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
         return (OSRIC.currencyValue[0][cType] * cAmount);
     }
     function coinAmountHelper(ctype) {
-        return (targetCPValue / OSRIC.currencyValue[0][ctype])
+        // total cost in this coin type 
+        const costInCoin = targetCPValue / OSRIC.currencyValue[0][ctype];
+        // round up the coin cost for floats
+        const costInCoinRound = Math.ceil(costInCoin);
+        // remainder converted to copper 
+        const remainingCopper = (OSRIC.currencyValue[0][ctype] - targetCPValue % OSRIC.currencyValue[0][ctype])
+
+        return ([costInCoinRound, remainingCopper]);
     }
 
     let validCoinType = '';
@@ -1041,9 +1048,13 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
 
 
     // console.log("utilities.js coinConvertForAmount", { validCoinType });
-    const validCoinAmount = validCoinType ? coinAmountHelper(validCoinType) : 0;
-    const update = { [`system.currency.${validCoinType}`]: (currency[validCoinType] - validCoinAmount) };
-    // console.log("utilities.js coinConvertForAmount", { validCoinAmount, currency });
+    const [validCoinAmount, remainingCopper] = coinAmountHelper(validCoinType);
+    const update = {
+        [`system.currency.${validCoinType}`]: (currency[validCoinType] - validCoinAmount),
+    };
+    if (remainingCopper) {
+        update['system.currency.cp'] = (currency['cp'] + remainingCopper);
+    }
 
-    return validCoinAmount ? update : undefined;
+    return validCoinType ? update : undefined;
 }

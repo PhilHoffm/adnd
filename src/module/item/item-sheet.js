@@ -90,8 +90,8 @@ export class OSRICItemSheet extends ItemSheet {
       system: baseData.item.system,
       config: CONFIG.OSRIC,
       const: CONST,
-      enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }),
-      enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }),
+      enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
+      enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
       actor: this.item.actor,
     };
 

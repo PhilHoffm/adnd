@@ -66,7 +66,7 @@ export class ActionSheet extends FormApplication {
             actor: item.actor,
             editable: this.isEditable,
             isEditable: this.isEditable,
-            enrichedBiography: await TextEditor.enrichHTML(action.description, { async: true }),
+            enrichedBiography: await TextEditor.enrichHTML(action.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
             item: this.object,
             config: data.config,
             action: action,
