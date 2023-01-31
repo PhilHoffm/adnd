@@ -1011,7 +1011,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
  * 
  * @param {*} currency actor.system.currency
  * @param {*} amount  Integer
- * @param {*} type  cp/sp/gp/pp cost
+ * @param {*} type  coin type, cp or sp or gp etc... cost
  * @returns the actor.update('coinType': remaining) value you'll need if amount avaliable or undefined
  */
 export function coinConvertForAmount(currency, amount, type = "gp") {
@@ -1041,6 +1041,40 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
         return ([costInCoinRound, remainingCopper]);
     }
 
+    /**
+     * find the nearest evenly consolidated coin type other than copper?
+     * 
+     * @param {*} remainingCopperCoins 
+     * @returns 
+     */
+    function consolidateCoinHelper(remainingCopperCoins) {
+        // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { remainingCopperCoins });
+        const leftOverChange = [];
+        if (remainingCopper) {
+            let copperChange = parseInt(remainingCopper);
+            // if I dont nail the order of coin types it will sometimes go backwards?!?! not sure why
+            for (const ctype of ['pp', 'ep', 'gp', 'sp', 'cp']) {
+                const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
+                const copperToCTypeCount = (copperChange / conversionValue);
+                const convertedRemaining = (copperChange % conversionValue);
+                // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
+                if (copperToCTypeCount >= 1 || convertedRemaining == 0) {
+                    const amount =
+                        ((copperChange - (convertedRemaining)) / conversionValue)
+                    const leftOver = convertedRemaining;
+                    copperChange = leftOver;
+                    leftOverChange.push({ amount: amount, type: ctype })
+
+                    // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { leftOver, copperChange, leftOverChange });
+                }
+                if (!copperChange)
+                    break;
+            }
+        }
+        console.log("utilities.js coinConvertForAmount consolidateCoinHelper DONE", { leftOverChange });
+        return leftOverChange;
+    }
+
     let validCoinType = '';
     for (const ctype of OSRIC.currencyType) {
         const coinCPValue = cpConversionHelper(currency[ctype], ctype);
@@ -1053,13 +1087,20 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
 
     // console.log("utilities.js coinConvertForAmount", { validCoinType });
     const [validCoinAmount, remainingCopper] = coinAmountHelper(validCoinType);
-    let diffString = `spent ${validCoinAmount} ${validCoinType}` + (remainingCopper ? ` and received ${remainingCopper} cp in change` : ``);
+    let diffString = `spent ${validCoinAmount} ${validCoinType}`;
 
     let update = {
         [`system.currency.${validCoinType}`]: (parseInt(currency[validCoinType]) - validCoinAmount),
     };
-    if (remainingCopper) {
-        update['system.currency.cp'] = (parseInt(currency['cp']) + remainingCopper);
+    const change = consolidateCoinHelper(remainingCopper);
+    if (change.length) {
+        // update['system.currency.cp'] = (parseInt(currency['cp']) + remainingCopper);
+        diffString += ` and received`;
+        for (let i = 0; i < change.length; i++) {
+            update[`system.currency.${change[i].type}`] = (parseInt(currency[change[i].type]) + change[i].amount);
+            diffString += ((i > 0 ? ', ' : ' ') + `${change[i].amount} ${change[i].type}`);
+        }
+        diffString += ` in change`;
     }
 
     if (!validCoinType) {
