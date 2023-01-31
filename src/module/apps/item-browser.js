@@ -361,9 +361,10 @@ export class OSRICItemBrowser extends Application {
                         await dialogManager.dialogQuantity(0, 10000, 1, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel')
                         : 1;
                 if (count && count > 0) {
+                    let purchaseDetails = '';
                     if (purchase) {
 
-                        console.log("item-browser.js _aquireItem", { count })
+                        // console.log("item-browser.js _aquireItem", { count })
 
                         //TODO: apply margin value? discount/overcharge?
                         const price = (item.system.cost.value * count);
@@ -376,6 +377,7 @@ export class OSRICItemBrowser extends Application {
                         } else {
                             // const newPurse = purse - price;
                             // await actor.update({ [`system.currency.${currency}`]: newPurse });
+                            purchaseDetails = details;
                             ui.notifications.notify(`${actor.name} purchased ${count} ${item.name} and ${details}`);
                             console.log("item-browser.js _aquireItem", `${actor.name} purchased ${count} ${item.name} and ${details}`)
                             await actor.update(update);
@@ -385,7 +387,7 @@ export class OSRICItemBrowser extends Application {
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
                     console.log("item-browser.js _aquireItem", { itemAquired })
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${actor.name} ${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}.`, itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}` + (purchaseDetails ? ` and ${purchaseDetails}` : ``) + '.', itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
                     ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
                 }
 

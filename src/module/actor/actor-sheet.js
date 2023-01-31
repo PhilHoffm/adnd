@@ -86,7 +86,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     // await this._prepareContainers();
 
-    console.log("actor-sheet.js getData", this)
+    // console.log("actor-sheet.js getData", this)
     return dataBundle;
   }
 

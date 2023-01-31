@@ -94,7 +94,7 @@ export class OSRICActor extends Actor {
 
   async _preUpdate(changed, options, user) {
     // do stuff to changed, options, etc
-    console.log("actor.js _preUpdate", { changed, options, user })
+    // console.log("actor.js _preUpdate", { changed, options, user })
     await super._preUpdate(changed, options, user);
   }
 
