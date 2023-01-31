@@ -90,6 +90,7 @@
         },
         "currency": {
             "split": "Split all coins with party",
+            "insufficient": "Insufficient funds",
             "pp": "Platinum Pieces",
             "ep": "Electrum Pieces",
             "gp": "Gold Pieces",

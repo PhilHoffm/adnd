@@ -368,13 +368,17 @@ export class OSRICItemBrowser extends Application {
                         //TODO: apply margin value? discount/overcharge?
                         const price = (item.system.cost.value * count);
                         const currency = item.system.cost.currency;
-                        const purse = parseInt(actor.system.currency[currency]);
-                        if (purse < price) {
+                        // const purse = parseInt(actor.system.currency[currency]);
+                        const [update, details] = utilitiesManager.coinConvertForAmount(actor.system.currency, price, currency);
+                        if (!update) {
                             ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
                             return;
                         } else {
-                            const newPurse = purse - price;
-                            await actor.update({ [`system.currency.${currency}`]: newPurse });
+                            // const newPurse = purse - price;
+                            // await actor.update({ [`system.currency.${currency}`]: newPurse });
+                            ui.notifications.notify(`${actor.name} purchased ${count} ${item.name} and ${details}`);
+                            console.log("item-browser.js _aquireItem", `${actor.name} purchased ${count} ${item.name} and ${details}`)
+                            await actor.update(update);
                         }
                     }
                     const itemData = item.toObject();

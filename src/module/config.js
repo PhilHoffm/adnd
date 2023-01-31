@@ -1283,6 +1283,7 @@ OSRIC.npcSaveTable = {
 OSRIC.currencyType = [
     'cp', 'sp', 'ep', 'gp', 'pp'
 ]
+// These values are a copper base value. 
 // // game.osric.config.settings.osricVariant
 OSRIC.currencyValue = {
     "0": {
