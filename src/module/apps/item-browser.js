@@ -370,7 +370,7 @@ export class OSRICItemBrowser extends Application {
                         const price = (item.system.cost.value * count);
                         const currency = item.system.cost.currency;
                         // const purse = parseInt(actor.system.currency[currency]);
-                        const [update, details] = utilitiesManager.coinConvertForAmount(actor.system.currency, price, currency);
+                        const [update, details] = utilitiesManager.exactChangePlease(actor.system.currency, price, currency);
                         if (!update) {
                             ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
                             return;

@@ -1007,15 +1007,15 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 
 /**
  * 
- * Work in progress to return currency updates of the passed amount/type are avaliable
+ * Return currency updates of for purchase of amount/type
  * 
  * @param {*} currency actor.system.currency
  * @param {*} amount  Integer
- * @param {*} type  coin type, cp or sp or gp etc... cost
+ * @param {*} type  coin type, cp or sp or gp etc... 
  * @returns the actor.update('coinType': remaining) value you'll need if amount avaliable or undefined
  */
-export function coinConvertForAmount(currency, amount, type = "gp") {
-    console.log("utilities.js coinConvertForAmount", { currency, amount, type });
+export function exactChangePlease(currency, amount, type = "gp") {
+    console.log("utilities.js exactChangePlease", { currency, amount, type });
 
     const variant = game.osric.config.settings.osricVariant;
 
@@ -1024,31 +1024,34 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
     // convert the amount to cp value
     const targetCPValue = cpConversion * amount;
 
+    //return currency copper base value * amount
     function cpConversionHelper(cAmount, cType) {
         return (OSRIC.currencyValue[variant][cType] * parseInt(cAmount));
     }
+
+    //return cost in ctype and remaining copper
     function coinAmountHelper(ctype) {
         // total cost in this coin type 
         const costInCoin = targetCPValue / OSRIC.currencyValue[variant][ctype];
         // round up the coin cost for floats
         const costInCoinRound = Math.ceil(costInCoin);
         // remainder converted to copper 
-        // console.log("utilities.js coinConvertForAmount coinAmountHelper", targetCPValue % OSRIC.currencyValue[variant][ctype]);
+        // console.log("utilities.js exactChangePlease coinAmountHelper", targetCPValue % OSRIC.currencyValue[variant][ctype]);
         const remainingCopper = targetCPValue % OSRIC.currencyValue[variant][ctype] ? (OSRIC.currencyValue[variant][ctype] - targetCPValue % OSRIC.currencyValue[variant][ctype]) : 0;
 
-        // console.log("utilities.js coinConvertForAmount coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", OSRIC.currencyValue[variant][ctype]);
+        // console.log("utilities.js exactChangePlease coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", OSRIC.currencyValue[variant][ctype]);
 
         return ([costInCoinRound, remainingCopper]);
     }
 
     /**
-     * find the nearest evenly consolidated coin type other than copper?
+     * convert remaining copper to other (larger value) coins where possible
      * 
      * @param {*} remainingCopperCoins 
      * @returns 
      */
     function consolidateCoinHelper(remainingCopperCoins) {
-        // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { remainingCopperCoins });
+        // console.log("utilities.js exactChangePlease consolidateCoinHelper", { remainingCopperCoins });
         const leftOverChange = [];
         if (remainingCopper) {
             let copperChange = parseInt(remainingCopper);
@@ -1057,7 +1060,7 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
                 const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
                 const copperToCTypeCount = (copperChange / conversionValue);
                 const convertedRemaining = (copperChange % conversionValue);
-                // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
+                // console.log("utilities.js exactChangePlease consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
                 if (copperToCTypeCount >= 1 || convertedRemaining == 0) {
                     const amount =
                         ((copperChange - (convertedRemaining)) / conversionValue)
@@ -1065,13 +1068,13 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
                     copperChange = leftOver;
                     leftOverChange.push({ amount: amount, type: ctype })
 
-                    // console.log("utilities.js coinConvertForAmount consolidateCoinHelper", { leftOver, copperChange, leftOverChange });
+                    // console.log("utilities.js exactChangePlease consolidateCoinHelper", { leftOver, copperChange, leftOverChange });
                 }
                 if (!copperChange)
                     break;
             }
         }
-        console.log("utilities.js coinConvertForAmount consolidateCoinHelper DONE", { leftOverChange });
+        console.log("utilities.js exactChangePlease consolidateCoinHelper DONE", { leftOverChange });
         return leftOverChange;
     }
 
@@ -1085,7 +1088,7 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
     }
 
 
-    // console.log("utilities.js coinConvertForAmount", { validCoinType });
+    // console.log("utilities.js exactChangePlease", { validCoinType });
     const [validCoinAmount, remainingCopper] = coinAmountHelper(validCoinType);
     let diffString = `spent ${validCoinAmount} ${validCoinType}`;
 
@@ -1108,6 +1111,6 @@ export function coinConvertForAmount(currency, amount, type = "gp") {
         diffString = game.i18n.localize("OSRIC.currency.insufficient");
     }
 
-    console.log("utilities.js coinConvertForAmount", { update, diffString });
+    console.log("utilities.js exactChangePlease", { update, diffString });
     return [update, diffString];
 }
