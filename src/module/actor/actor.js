@@ -2692,5 +2692,25 @@ export class OSRICActor extends Actor {
   }
 
 
+  /**
+   * 
+   * get combatant record
+   * 
+   * @returns 
+   */
+  getCombatant() {
+    const token = this.getToken();
+    if (token) {
+      return token.combatant;
+    }
+    return false;
+  }
+
+  /**getter returns initiative */
+  get initiative() {
+    const combatant = this.getCombatant();
+    return combatant ? combatant.initiative : null;
+  }
+
 } // end export
 

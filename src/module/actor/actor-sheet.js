@@ -1245,12 +1245,42 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // console.log("actor-sheet.js _itemChatRoll", { item });
-    if (item.type === 'weapon') {
-      // dialog for weapon use
-      this.actor._makeAttackWithItem(event, item);
+    if (this.actor.getCombatant() && !this.actor.initiative) {
+      const combatant = this.actor.getCombatant();
+      // console.log("actor-sheet.js _itemChatRoll NEEDS INITIATIVE", { combatant });
+      let initSpeed = 0;
+      switch (item.type) {
+        case 'weapon':
+          //TODO: Apply prof mods to speeds?
+          initSpeed = parseInt(item.system.attack.speed);
+          break;
+        case 'spell':
+          initSpeed = parseInt(item.system.castingTime);
+          break;
+
+        default:
+          break;
+      }
+      await utilitiesManager.rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
+        {
+          inlineMod: initSpeed,
+          casting: (item.type === 'spell'),
+          question: 'Modifier',
+          title: 'Initiative',
+          flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
+        });
     } else {
-      // chatCard for actions/etc
-      item._chatRoll(data);
+      // if we didnt roll init then do weapon/spell bits
+
+      if (item.type === 'weapon') {
+        // dialog for weapon use
+        this.actor._makeAttackWithItem(event, item);
+      } else {
+        // chatCard for actions/etc
+        item._chatRoll(data);
+      }
+
+
     }
 
   }

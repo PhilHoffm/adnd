@@ -416,13 +416,14 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
  * @param {*} question 
  * @param {*} title 
  * @param {*} flavor 
+ * @param {*} casting 
  * @param {*} options 
  * @returns 
  */
-export async function getInitiative(question = 'Modifier', title = 'Initiative', flavor = 'Rolling Initiative', options = {}) {
-    // console.log("dialog.js getInitiative", { question, title, flavor })
+export async function getInitiative(question = 'Modifier', title = 'Initiative', flavor = 'Rolling Initiative', casting = false, options = {}) {
+    // console.log("dialog.js getInitiative", { question, title, flavor, casting })
     let defmod = 0;
-    let casting = false;
+    // let casting = false;
 
     const defaultRollMode = game.settings.get("core", "rollMode");
     // we set a flag on this user that stores this situational value and reuse it if it exists
@@ -431,7 +432,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
-        casting = situationalDice[title.slugify({ strict: true })].casting;
+        // casting = situationalDice[title.slugify({ strict: true })].casting;
     }
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-initiative-modifier.hbs", {
         flavor,

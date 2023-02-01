@@ -963,9 +963,12 @@ export async function cleanStaleSheetLocks(sheet) {
  * @param {*} combatant 
  * @param {*} combat 
  * @param {*} ctrlKey Boolean
+ * @param {*} inlineMod Integer
  * @returns 
  */
-export async function rollCombatantInitiative(combatant, combat, ctrlKey = false) {
+export async function rollCombatantInitiative(combatant, combat, ctrlKey = false,
+    initOptions = { inlineMod: 0, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative' }) {
+    console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
         // if (combat.current.turn !== 0)
@@ -974,7 +977,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative();
+    const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative(initOptions.question, initOptions.title, initOptions.flavor, initOptions.casting)
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.current.turn;
@@ -984,14 +987,17 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         combatant.setFlag("osric", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
-    let formula = init.mod != 0 ? `${initFormula} +${init.mod} ` : `${initFormula}`;
+    // let formula = init.mod != 0 ? `${initFormula} +${init.mod} ` : `${initFormula}`;
+    let formula = `${initFormula}`
+    if (initOptions.inlineMod) formula += ` + ${initOptions.inlineMod}`;
+    if (init.mod) formula += ` + ${init.mod}`
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: !startingTurnIndex, messageOptions: { rollMode: init.rollMode } });
     //dont update turn if combat is already progressed past first person
-    console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
+    // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
     if (startingTurnIndex) {
         if (combatant.index < startingTurnIndex) {
             console.log("utilities.js rollCombatantInitiative", "SET TO :", combatant.index);
