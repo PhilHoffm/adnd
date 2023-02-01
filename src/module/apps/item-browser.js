@@ -366,8 +366,8 @@ export class OSRICItemBrowser extends Application {
 
                         // console.log("item-browser.js _aquireItem", { count })
 
-                        //TODO: apply margin value? discount/overcharge?
-                        const price = (item.system.cost.value * count);
+                        // const price = (item.system.cost.value * count);
+                        const price = (item.retail * count);
                         const currency = item.system.cost.currency;
                         // const purse = parseInt(actor.system.currency[currency]);
                         const [update, details] = utilitiesManager.exactChangePlease(actor.system.currency, price, currency);

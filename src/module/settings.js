@@ -496,4 +496,24 @@ export const registerSystemSettings = function () {
     onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
   });
 
+  //const itemBrowserMargin = game.settings.get("osric", "itemBrowserMargin");
+  game.settings.register("osric", "itemBrowserMargin", {
+    name: "SETTINGS.itemBrowserMargin",
+    hint: "SETTINGS.itemBrowserMarginTT",
+    scope: "world",
+    config: true,
+    restricted: true,
+    range: {
+      min: -100,
+      max: 100,
+      step: 1,
+    },
+    default: 0,
+    type: Number,
+    onChange: itemBrowserMargin => {
+      if (game.osric.ui?.itembrowser)
+        game.osric.ui.itembrowser.render(true);
+    }
+  });
+
 }

@@ -230,6 +230,15 @@ export class OSRICItem extends Item {
   get isEquipped() {
     return (this.isOwned && this.system.location?.state === 'equipped');
   }
+
+  /** getter to return "retail" price (with margin) or item */
+  get retail() {
+    const margin = game.settings.get("osric", "itemBrowserMargin")
+    const itemAtCost = parseInt(this.system.cost.value);
+    // convert -100 to 100 to percent and get value markup/down value
+    return Math.ceil(itemAtCost + (itemAtCost * (margin * 0.01)))
+  }
+
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
     // console.log("item.js _preCreate", { data, options, user })
