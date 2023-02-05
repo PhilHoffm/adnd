@@ -1029,6 +1029,7 @@ export function exactChangePlease(currency, amount, type = "gp") {
     const cpConversion = OSRIC.currencyValue[variant][type];
     // convert the amount to cp value
     const targetCPValue = cpConversion * amount;
+    // let copperBaseNeeded = targetCPValue;
 
     //return currency copper base value * amount
     function cpConversionHelper(cAmount, cType) {
@@ -1062,6 +1063,7 @@ export function exactChangePlease(currency, amount, type = "gp") {
         if (remainingCopper) {
             let copperChange = parseInt(remainingCopper);
             // if I dont nail the order of coin types it will sometimes go backwards?!?! not sure why
+            // and we want to start with largest currency first.
             for (const ctype of ['pp', 'ep', 'gp', 'sp', 'cp']) {
                 const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
                 const copperToCTypeCount = (copperChange / conversionValue);
