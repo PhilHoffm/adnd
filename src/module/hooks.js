@@ -207,7 +207,7 @@ export default function () {
      * 
      */
     Hooks.on("ready", async () => {
-        // console.log("hooks.js Hook:ready");
+        console.log("hooks.js Hook:ready!!!!!");
         await initLibrary.default();
         // pre-create the browser so it doesn't take long time to load
         // when they click it later.

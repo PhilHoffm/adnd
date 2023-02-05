@@ -387,8 +387,8 @@ export class OSRICItemBrowser extends Application {
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
                     console.log("item-browser.js _aquireItem", { itemAquired })
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemAquired[0].name}` + (purchaseDetails ? ` and ${purchaseDetails}` : ``) + '.', itemAquired[0].img, game.user.isGM ? 'gmroll' : '');
-                    ui.notifications.info(`${actor.name} aquired ${count} ${itemAquired[0].name}.`);
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemData.name}` + (purchaseDetails ? ` and ${purchaseDetails}` : ``) + '.', itemData.img, game.user.isGM ? 'gmroll' : '');
+                    ui.notifications.info(`${actor.name} aquired ${count} ${itemData.name}.`);
                 }
 
             } else {

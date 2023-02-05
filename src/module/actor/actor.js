@@ -1367,66 +1367,89 @@ export class OSRICActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    // console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
-    // console.trace();
-    if (embeddedName === 'Item') {
-      // console.log("actor.js createEmbeddedDocuments checking for sub-items");
-      for (const source of data) {
-        // console.log("actor.js createEmbeddedDocuments source", { source });
+    console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
 
-        // check for sub-items and add them
-        if (source && source.system?.itemList && source.system.itemList.length) {
-          const createSubItems = [];
-          const addedSubItemIds = [];
-          for (const subItem of source.system.itemList) {
-            // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
-            // we manage 'class' subitems as characters level up
-            // so if it's a class item we skip it and if the id is same as us we skip it
-            if (source.type !== 'class' && subItem.id !== source._id) {
-              // let newSubItem = game.items.get(subItem.id);
-              let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
-              // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
-              // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
-              if (newSubItem) {
-                const newItemData = foundry.utils.deepClone(newSubItem.toObject());
-                // console.log("actor.js createEmbeddedDocuments", { newItemData });
-                if (newItemData) {
-                  createSubItems.push(newItemData);
+    for (const newItem of data) {
+      const itemFound = utilitiesManager.findSimilarItem(this, newItem);
+      if (itemFound) {
+        console.log("actor.js createEmbeddedDocuments create", { itemFound });
+        const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`, `Combine Items?`);
+        if (combine) {
+          const addQuantity = parseInt(newItem.system.quantity);
+          console.log("actor.js createEmbeddedDocuments create", { addQuantity });
+          await itemFound.update({ 'system.quantity': (parseInt(itemFound.system.quantity) + addQuantity) })
+          const index = data.findIndex(item => item.name === newItem.name);
+          if (index !== -1) {
+            data.splice(index, 1);
+          }
+        }
+      }
+    }
+    // if we didnt splice (dups) everything out then we continue
+    if (data.length) {
+      // console.trace();
+      if (embeddedName === 'Item') {
+        // console.log("actor.js createEmbeddedDocuments checking for sub-items");
+        for (const source of data) {
+          // console.log("actor.js createEmbeddedDocuments source", { source });
+
+          // check for sub-items and add them
+          if (source && source.system?.itemList && source.system.itemList.length) {
+            const createSubItems = [];
+            const addedSubItemIds = [];
+            for (const subItem of source.system.itemList) {
+              // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
+              // we manage 'class' subitems as characters level up
+              // so if it's a class item we skip it and if the id is same as us we skip it
+              if (source.type !== 'class' && subItem.id !== source._id) {
+                // let newSubItem = game.items.get(subItem.id);
+                let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
+                // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
+                // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
+                if (newSubItem) {
+                  const newItemData = foundry.utils.deepClone(newSubItem.toObject());
+                  // console.log("actor.js createEmbeddedDocuments", { newItemData });
+                  if (newItemData) {
+                    createSubItems.push(newItemData);
+                  }
                 }
               }
             }
-          }
-          if (createSubItems.length) {
-            const newList = await this.createEmbeddedDocuments("Item", createSubItems, contextopt);
-            // rebuild itemList
-            if (newList.length) {
-              source.system.itemList = [];
-              for (const itm of newList) {
-                addedSubItemIds.push(itm.id);
-                source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
-              }
-              if (!contextopt?.hideChanges && !this.isLooting)
-                await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
-            }
-            // console.log("actor.js createEmbeddedDocuments newList", { newList });
-          }
-        }
-        // save the original origin/source item id to the item
-        if (source.system) source.system.sourceId = source._id;
-      }
-    }
-    let item;
-    try {
-      item = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
-      if (this.sheet && ['background', 'race'].includes(item.type)) {
-        this.sheet._reconfigureAcademics(item, this.getMaxLevel());
-      }
-    } catch (error) {
-      ui.notifications.warn(`Error: ${error}.`);
-      // console.log("actor.js createEmbeddedDocuments", error);
-    }
 
-    return item;
+            if (createSubItems.length) {
+              const newList = await this.createEmbeddedDocuments("Item", createSubItems, contextopt);
+              // rebuild itemList
+              if (newList.length) {
+                source.system.itemList = [];
+                for (const itm of newList) {
+                  addedSubItemIds.push(itm.id);
+                  source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
+                }
+                if (!contextopt?.hideChanges && !this.isLooting)
+                  await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
+              }
+              // console.log("actor.js createEmbeddedDocuments newList", { newList });
+            }
+          }
+          // save the original origin/source item id to the item
+          if (source.system) source.system.sourceId = source._id;
+        }
+      }
+
+      let item;
+      try {
+        item = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
+        if (this.sheet && ['background', 'race'].includes(item.type)) {
+          this.sheet._reconfigureAcademics(item, this.getMaxLevel());
+        }
+      } catch (error) {
+        ui.notifications.warn(`Error: ${error}.`);
+        // console.log("actor.js createEmbeddedDocuments", error);
+      }
+
+      return item;
+    }
+    return undefined;
   }
 
   // //TODO: experimenting, maybe remove this if I dont use it in a few days
