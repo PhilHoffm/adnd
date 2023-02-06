@@ -1372,11 +1372,10 @@ export class OSRICActor extends Actor {
     for (const newItem of data) {
       const itemFound = utilitiesManager.findSimilarItem(this, newItem);
       if (itemFound) {
-        console.log("actor.js createEmbeddedDocuments create", { itemFound });
+        // console.log("actor.js createEmbeddedDocuments create", { itemFound });
         const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`, `Combine Items?`);
         if (combine) {
           const addQuantity = parseInt(newItem.system.quantity);
-          console.log("actor.js createEmbeddedDocuments create", { addQuantity });
           await itemFound.update({ 'system.quantity': (parseInt(itemFound.system.quantity) + addQuantity) })
           const index = data.findIndex(item => item.name === newItem.name);
           if (index !== -1) {

@@ -1128,27 +1128,25 @@ export function exactChangePlease(currency, amount, type = "gp") {
  * 
  * Find a item name/type match in current inventory of actor if it exists
  * 
+ * finds itemToMatch.name split up by space or comma to see if its in the item.name 
+ * of the actors inventory of items
+ * 
  * @param {*} targetActor 
  * @param {*} itemToMatch 
  * @returns 
  */
 export function findSimilarItem(targetActor, itemToMatch) {
-
-    console.log("utilities.js findSimilarItem", { targetActor, itemToMatch });
-
     const targetNameWords = itemToMatch.name.split(/[\s,]+/);
     const targetNameRegex = new RegExp(targetNameWords
         .filter(word => word.length >= 2)
         .join(".*?"), "i");
 
-    console.log("utilities.js findSimilarItem", { targetNameWords, targetNameRegex });
+    // console.log("utilities.js findSimilarItem", { targetNameWords, targetNameRegex });
 
     const foundItem = targetActor.items.find(item => {
         return itemToMatch.type === item.type &&
             targetNameRegex.test(item.name);
     });
-
-    console.log("utilities.js findSimilarItem", { foundItem });
 
     return foundItem;
 }
