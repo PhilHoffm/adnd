@@ -1136,6 +1136,11 @@ export function exactChangePlease(currency, amount, type = "gp") {
  * @returns 
  */
 export function findSimilarItem(targetActor, itemToMatch) {
+
+    if (itemToMatch.system.attributes.magic &&
+        !itemToMatch.system.attributes.identified)
+        return undefined;
+
     const targetNameWords = itemToMatch.name.split(/[\s,]+/);
     const targetNameRegex = new RegExp(targetNameWords
         .filter(word => word.length >= 2)
