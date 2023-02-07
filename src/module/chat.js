@@ -396,7 +396,9 @@ async function chatAction(event) {
 
 
     if (!sourceActor) {
-        ui.notifications.error(`Unable to find originating chat cards token/actor. [${sourceTokenId}/${sourceActorId}]`)
+        // author had some issues with this with his module.
+        if (!game.modules.get("roll-new-character-stats")?.active)
+            ui.notifications.error(`Unable to find originating chat cards token/actor. [${sourceTokenId}/${sourceActorId}]`)
         return;
     }
 
