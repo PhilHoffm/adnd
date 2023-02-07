@@ -1,8 +1,89 @@
 {{!-- {{log "item-trade.hbs" this}} --}}
-<div class="item-trade-sheet">
+{{!-- <div style="height: 100%;" class="item-trade-sheet"> --}}
 
     <fieldset class="trade-box">
-      This is not implemented yet.
+
+      <style>
+        /* Add styles for panels and lists */
+        .trade-panel {
+          display: inline-block;
+          width: 20%;
+          height: 100%;
+          overflow: scroll;
+          border: 1px solid black;
+          margin: 10px;
+          padding: 10px;
+        }
+        .list {
+          list-style: none;
+          padding: 0;
+        }
+        .list-item {
+          cursor: pointer;
+        }
+        .accept-trade-button {
+        padding: 10px 20px;
+        background-color: lightblue;
+        cursor: pointer;
+        margin-top: 20px;
+        text-align: center;
+      }        
+      </style>
+
+        
+      <!-- Panel 1: Character 1's inventory items -->
+      <div class="trade-panel">
+        <h3>{{actor.name}} Inventory</h3>
+        <ul id="inventory-1" class="list">
+          <!-- Add list items here -->
+          {{#each tradeable.merchant as |item index| }}
+            <li>{{item.name}}</li>
+          {{/each}}
+        </ul>
+      </div>
+      
+      <!-- Panel 2: Items offered for trade by Character 1 -->
+      <div class="trade-panel">
+        <h3>{{actor.name}} Trade Offer</h3>
+        <ul id="trade-1" class="list">
+          <!-- Add list items here -->
+          {{#each offer.merchant as |item index| }}
+            <li>{{item.name}}</li>
+          {{/each}}
+
+        </ul>
+        <div class="accept-trade-button">Accept Trade</div>
+      </div>
+      
+      <!-- Panel 3: Spacer -->
+      {{!-- <div class="trade-panel">
+      </div> --}}
+      
+      <!-- Panel 4: Items offered for trade by Character 2 -->
+      <div class="trade-panel">
+        <h3>{{customer.name}} Trade Offer</h3>
+        <ul id="trade-2" class="list">
+          <!-- Add list items here -->
+          {{#each offer.customer as |item index| }}
+            <li>{{item.name}}</li>
+          {{/each}}
+
+        </ul>
+        <div class="accept-trade-button">Accept Trade</div>
+      </div>
+      
+      <!-- Panel 5: Character 2's inventory items -->
+      <div class="trade-panel">
+        <h3>{{customer.name}} Inventory</h3>
+        <ul id="inventory-2" class="list">
+          <!-- Add list items here -->
+          {{#each tradeable.customer as |item index| }}
+            <li>{{item.name}}</li>
+          {{/each}}
+
+        </ul>
+      </div>    
+
     </fieldset>
 
-</div>
+{{!-- </div> --}}

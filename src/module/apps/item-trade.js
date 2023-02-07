@@ -39,7 +39,7 @@ export class OSRICItemTrade extends Application {
             id: "item-trade-sheet",
             classes: ["osric", "item-trade"],
             title: "Trade",
-            template: "systems/osric/templates/apps/time-trade.hbs",
+            template: "systems/osric/templates/apps/item-trade.hbs",
             width: 700,
             height: 830,
             scrollY: [".filter-list", ".item-list"],
@@ -48,12 +48,24 @@ export class OSRICItemTrade extends Application {
 
     /** @override */
     async getData() {
-        const data = await super.getData();
+        this.actor = this._getSourceOfTrade();
+        this.customer = null;
 
+        const data = await super.getData();
         data.this = this;
-        data.filters = this.filters;
+        data.actor = this.actor;
+        data.customer = this.customer;
         data.game = game;
         data.config = OSRIC;
+        // data.tradeable = this.tradeable;
+        data.tradeable = {
+            merchant: this._filterTradeableInventoryTypes(this.actor.items),
+            // customer: this._filterTradeableInventoryTypes(this.customer.items),
+        };
+        data.offer = {
+            merchant: [],
+            customer: [],
+        }
 
         // console.log("item-trade.js getData", { data })
         return data;
@@ -62,11 +74,6 @@ export class OSRICItemTrade extends Application {
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
-    }
-
-    /** @override to add item population */
-    async _render(force = false, options = {}) {
-        return super._render(force, options);
     }
 
     //** get actor to place item on */
@@ -78,6 +85,19 @@ export class OSRICItemTrade extends Application {
             actor = token.actor;
         }
         return actor;
+    }
+
+    /**
+     * 
+     * get list of items that are tradeable
+     * 
+     * @param {*} inventory 
+     * @returns 
+     */
+    _filterTradeableInventoryTypes(inventory) {
+        return inventory.filter(function (item) {
+            return OSRIC.inventoryTypes.includes(item.type);
+        });
     }
 
 }

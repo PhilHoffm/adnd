@@ -19,7 +19,7 @@ import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
-import { addTradeButton } from "./apps/item-trade.js";
+import { addTradeButton, OSRICItemTrade } from "./apps/item-trade.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
 
@@ -216,6 +216,11 @@ export default function () {
                 itembrowser: new OSRICItemBrowser()
             }
             // game.osric.ui.itembrowser.render();
+        }
+        if (!game.osric.ui?.itemtrade) {
+            game.osric.ui = {
+                itemtrade: new OSRICItemTrade()
+            }
         }
         // generate some data used in various places
 
@@ -452,7 +457,7 @@ export default function () {
 
     Hooks.on("renderPlayerList", async (app, html) => {
         console.log("hooks.js renderPlayerList", { app, html })
-        // addTradeButton(app, html);
+        addTradeButton(app, html);
     });
 
 
