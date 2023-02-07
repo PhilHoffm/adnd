@@ -1250,8 +1250,8 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
  */
 export function findSimilarItem(targetActor, itemToMatch) {
 
-    if (itemToMatch.system.attributes.magic &&
-        !itemToMatch.system.attributes.identified)
+    if (itemToMatch.system.attributes?.magic &&
+        !itemToMatch.system.attributes?.identified)
         return undefined;
 
     const targetNameWords = itemToMatch.name.split(/[\s,]+/);
