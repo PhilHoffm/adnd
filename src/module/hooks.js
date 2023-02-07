@@ -217,11 +217,11 @@ export default function () {
             }
             // game.osric.ui.itembrowser.render();
         }
-        // if (!game.osric.ui?.itemtrade) {
-        //     game.osric.ui = {
-        //         itemtrade: new OSRICItemTrade()
-        //     }
-        // }
+        if (!game.osric.ui?.itemtrade) {
+            game.osric.ui = {
+                itemtrade: new OSRICItemTrade()
+            }
+        }
         // generate some data used in various places
 
 
@@ -457,7 +457,7 @@ export default function () {
 
     Hooks.on("renderPlayerList", async (app, html) => {
         console.log("hooks.js renderPlayerList", { app, html })
-        // addTradeButton(app, html);
+        addTradeButton(app, html);
     });
 
 

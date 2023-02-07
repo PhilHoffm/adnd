@@ -1,6 +1,8 @@
 {{!-- {{log "item-trade.hbs" this}} --}}
 {{!-- <div style="height: 100%;" class="item-trade-sheet"> --}}
 
+{{log "item-trade.hbs this" this}}
+
     <fieldset class="trade-box">
 
       <style>
@@ -33,25 +35,25 @@
         
       <!-- Panel 1: Character 1's inventory items -->
       <div class="trade-panel">
-        <h3>{{actor.name}} Inventory</h3>
-        <ul id="inventory-1" class="list">
+        <h3>{{merchant.actor.name}} Inventory</h3>
+        <div id="merchant-inventory" class="list">
           <!-- Add list items here -->
-          {{#each tradeable.merchant as |item index| }}
-            <li>{{item.name}}</li>
+          {{#each merchant.inventory as |item index| }}
+            <div class="merchant-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
-        </ul>
+        </div>
       </div>
       
       <!-- Panel 2: Items offered for trade by Character 1 -->
       <div class="trade-panel">
-        <h3>{{actor.name}} Trade Offer</h3>
-        <ul id="trade-1" class="list">
+        <h3>{{merchant.actor.name}} Trade Offer</h3>
+        <div id="merchant-trade" class="list">
           <!-- Add list items here -->
-          {{#each offer.merchant as |item index| }}
-            <li>{{item.name}}</li>
+          {{#each merchant.offer as |item index| }}
+            <div class="merchant-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
 
-        </ul>
+        </div>
         <div class="accept-trade-button">Accept Trade</div>
       </div>
       
@@ -61,27 +63,27 @@
       
       <!-- Panel 4: Items offered for trade by Character 2 -->
       <div class="trade-panel">
-        <h3>{{customer.name}} Trade Offer</h3>
-        <ul id="trade-2" class="list">
+        <h3>{{customer.actor.name}} Trade Offer</h3>
+        <div id="customer-trade" class="list">
           <!-- Add list items here -->
-          {{#each offer.customer as |item index| }}
-            <li>{{item.name}}</li>
+          {{#each customer.offer as |item index| }}
+            <div class="customer-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
 
-        </ul>
+        </div>
         <div class="accept-trade-button">Accept Trade</div>
       </div>
       
       <!-- Panel 5: Character 2's inventory items -->
       <div class="trade-panel">
-        <h3>{{customer.name}} Inventory</h3>
-        <ul id="inventory-2" class="list">
+        <h3>{{customer.actor.name}} Inventory</h3>
+        <div id="customer-inventory" class="list">
           <!-- Add list items here -->
-          {{#each tradeable.customer as |item index| }}
-            <li>{{item.name}}</li>
+          {{#each customer.inventory as |item index| }}
+            <div class="customer-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
 
-        </ul>
+        </div>
       </div>    
 
     </fieldset>

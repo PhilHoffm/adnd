@@ -30,6 +30,16 @@ export function addTradeButton(app, html) {
 export class OSRICItemTrade extends Application {
     constructor(app) {
         super(app)
+        this.merchant = {
+            actor: null,
+            offer: new Map(),
+            accepted: false,
+        };
+        this.customer = {
+            actor: null,
+            offer: new Map(),
+            accepted: false,
+        };
     }
 
     static get defaultOptions() {
@@ -42,30 +52,32 @@ export class OSRICItemTrade extends Application {
             template: "systems/osric/templates/apps/item-trade.hbs",
             width: 700,
             height: 830,
-            scrollY: [".filter-list", ".item-list"],
+            scrollY: [".list"],
         });
     }
 
     /** @override */
     async getData() {
-        this.actor = this._getSourceOfTrade();
-        this.customer = null;
+        this.merchant.actor = this._getSourceOfTrade();
+        this.customer.actor = null;
 
         const data = await super.getData();
         data.this = this;
-        data.actor = this.actor;
-        data.customer = this.customer;
         data.game = game;
         data.config = OSRIC;
-        // data.tradeable = this.tradeable;
-        data.tradeable = {
-            merchant: this._filterTradeableInventoryTypes(this.actor.items),
-            // customer: this._filterTradeableInventoryTypes(this.customer.items),
+        data.merchant = {
+            actor: this.merchant.actor,
+            offer: this.merchant.offer,
+            offer: Array.from(this.merchant.offer, ([key, value]) => (value)).sort(function (a, b) { return a.name.localeCompare(b.name); }),
+            inventory: this._filterTradeableInventoryTypes(this.merchant.actor.items, this.merchant.offer),
+            accepted: this.merchant.accepted,
         };
-        data.offer = {
-            merchant: [],
-            customer: [],
-        }
+        data.customer = {
+            actor: this.customer.actor,
+            // inventory: this._filterTradeableInventoryTypes(this.customer.actor.items, this.customer.offer),
+            offer: Array.from(this.customer.offer, ([key, value]) => (value)).sort(function (a, b) { return a.name.localeCompare(b.name); }),
+            accepted: this.customer.accepted,
+        };
 
         // console.log("item-trade.js getData", { data })
         return data;
@@ -74,6 +86,12 @@ export class OSRICItemTrade extends Application {
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
+
+        html.find('.trade-panel #merchant-inventory .merchant-inventory-item').click((event) => this._selectInventory(event, 'merchant'));
+        html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
+
+        html.find('.trade-panel #merchant-trade .merchant-trade-item').click((event) => this._selectInventory(event, 'merchant'));
+        html.find('.trade-panel #customer-trade .customer-trade-item').click((event) => this._selectInventory(event, 'customer'));
     }
 
     //** get actor to place item on */
@@ -94,10 +112,42 @@ export class OSRICItemTrade extends Application {
      * @param {*} inventory 
      * @returns 
      */
-    _filterTradeableInventoryTypes(inventory) {
-        return inventory.filter(function (item) {
-            return OSRIC.inventoryTypes.includes(item.type);
-        });
+    _filterTradeableInventoryTypes(inventory, offer) {
+        return inventory
+            .filter(function (item) {
+                return !offer?.has(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
+            })
+            .sort(function (a, b) {
+                return a.name.localeCompare(b.name);
+            });
     }
 
+
+    /**
+     * toggles the item in trade offer
+     * 
+     * @param {*} event 
+     * @param {*} type 
+     */
+    async _selectInventory(event, type) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const dataset = element.dataset;
+        const itemUuid = dataset.uuid;
+
+        // console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
+
+        function toggleTradeItem(item, map) {
+            if (map.has(item.uuid)) {
+                map.delete(item.uuid);
+            } else {
+                map.set(item.uuid, item);
+            }
+        }
+
+        const tradeItem = await fromUuid(itemUuid);
+
+        toggleTradeItem(tradeItem, this[type].offer);
+        this.render();
+    }
 }
