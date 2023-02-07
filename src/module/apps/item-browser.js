@@ -362,6 +362,7 @@ export class OSRICItemBrowser extends Application {
                         : 1;
                 if (count && count > 0) {
                     let purchaseDetails = '';
+                    let changeDetails = '';
                     if (purchase) {
 
                         // console.log("item-browser.js _aquireItem", { count })
@@ -370,16 +371,34 @@ export class OSRICItemBrowser extends Application {
                         const price = (item.retail * count);
                         const currency = item.system.cost.currency;
                         // const purse = parseInt(actor.system.currency[currency]);
-                        const [update, details] = utilitiesManager.exactChangePlease(actor.system.currency, price, currency);
-                        if (!update) {
+                        // const [update, details] = utilitiesManager.exactChangePlease(actor.system.currency, price, currency);
+                        const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
+                        // console.log("item-browser.js _aquireItem", { purchase })
+                        if (!purchase) {
                             ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
                             return;
                         } else {
                             // const newPurse = purse - price;
                             // await actor.update({ [`system.currency.${currency}`]: newPurse });
-                            purchaseDetails = details;
-                            ui.notifications.notify(`${actor.name} purchased ${count} ${item.name} and ${details}`);
-                            console.log("item-browser.js _aquireItem", `${actor.name} purchased ${count} ${item.name} and ${details}`)
+                            // purchaseDetails = details;
+                            purchaseDetails = Object.entries(purchase.spent)
+                                .filter(([, value]) => value > 0)
+                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
+                                .join(', ');
+
+                            changeDetails = Object.entries(purchase.change)
+                                .filter(([, value]) => value > 0)
+                                .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
+                                .join(', ');
+
+                            let update = {};
+                            Object.entries(purchase.available)
+                                .map(([currency, value]) => update[`system.currency.${currency}`] = value);
+
+                            console.log("item-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
+
+                            ui.notifications.notify(`${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` + (changeDetails ? ` and received ${changeDetails} in change` : ''));
+                            console.log("item-browser.js _aquireItem", `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` + (changeDetails ? ` and received ${changeDetails} in change` : ''))
                             await actor.update(update);
                         }
                     }
@@ -387,7 +406,7 @@ export class OSRICItemBrowser extends Application {
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
                     console.log("item-browser.js _aquireItem", { itemAquired })
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemData.name}` + (purchaseDetails ? ` and ${purchaseDetails}` : ``) + '.', itemData.img, game.user.isGM ? 'gmroll' : '');
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemData.name}` + (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) + (changeDetails ? ` and received ${changeDetails} in change` : '') + '.', itemData.img, game.user.isGM ? 'gmroll' : '');
                     ui.notifications.info(`${actor.name} aquired ${count} ${itemData.name}.`);
                 }
 
