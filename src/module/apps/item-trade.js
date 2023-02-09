@@ -40,6 +40,7 @@ export function addTradeButton(app, html) {
         const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
         if (itemtrade) {
             itemtrade.render(true);
+            game.osric.ui.itemtrade = itemtrade;
         } else {
             ui.notifications.error(`Cannot create Trade widow...`);
         }
@@ -64,10 +65,13 @@ export class OSRICItemTrade extends Application {
         console.log("item-trade.js OSRICItemTrade constructor", { params });
         this.trader = {
             actor: params.trader,
+            userId: game.user.id,
         };
 
+        const userIds = game.users.filter(u => u.character?.id == params.customer.id);
         this.customer = {
             actor: params.customer,
+            userId: userIds[0],
         };
 
         this.trader.actor.system.tradeInfo = {
@@ -127,6 +131,8 @@ export class OSRICItemTrade extends Application {
 
         html.find('.trade-panel #trader-trade .trader-trade-item').click((event) => this._selectInventory(event, 'trader'));
         html.find('.trade-panel #customer-trade .customer-trade-item').click((event) => this._selectInventory(event, 'customer'));
+
+        html.find('.trade-panel .trade-cancel-button').click((event) => this._cancelTrade(event));
     }
 
     _filterTradeableInventoryTypes(inventory, offer) {
@@ -183,7 +189,23 @@ export class OSRICItemTrade extends Application {
         // await this['customer'].actor.update({ 'tradeInfo.accepted': false })
 
         //TODO: update DB entry that both sides see???
+        this._notifyTradeUpdate({});
+
         this.render();
+    }
+
+
+    /**
+     * 
+     * Clicked cancel trade button
+     * 
+     * @param {*} event 
+     */
+    async _cancelTrade(event) {
+        event.preventDefault();
+        if (await dialogManager.dialogConfirm(`Are you sure you want to cancel your trade?`)) {
+            this._tradeCancelled();
+        }
     }
 
     /**
@@ -204,4 +226,32 @@ export class OSRICItemTrade extends Application {
         }
         return items.sort((a, b) => { return a.name.localeCompare(b.name) });
     }
+
+    //TODO: notify over sockets that the accept trade was changed and force reload
+    async _notifyTradeUpdate(data) {
+        console.log("item-trade.js _notifyTradeUpdate", { data });
+        const dataPacket = {
+            requestId: randomID(16),
+            type: 'tradeAcceptUpdated',
+            fromUser: game.user.id,
+            targetUser: this.customer.userId,
+            ...data
+        }
+        // Emit a socket event
+        await game.socket.emit('system.osric', dataPacket);
+    }
+
+    //TODO: trade cancelled by someone
+    _tradeCancelled() {
+        ui.notifications.error(`Trade cancelled by trade partner.`);
+        this.close();
+    }
+
+    //TODO: trade the items now
+    async initiateTrade() {
+
+        ui.notifications.notify(`Trade completed.`);
+        this.close();
+    }
+
 }

@@ -225,11 +225,33 @@ export default function () {
         // generate some data used in various places
 
 
-        if (!game.user.isGM) return;
-
         game.socket.on('system.osric', (data) => {
-            // console.log("hooks.js game.socket.on", { data });
-            utilitiesManager.processGMCommand(data);
+            console.log("hooks.js game.socket.on", { data });
+            switch (data.type) {
+
+                case 'runAsGM':
+                    if (game.user.isGM)
+                        utilitiesManager.processGMCommand(data);
+                    break;
+
+                // tell other trade user trade accept status changed to refresh screen
+                case 'tradeAcceptUpdated':
+                    console.log("hooks.js game.socket.on tradeAcceptUpdated");
+                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                        game.osric.ui.itemtrade.render(true);
+                    break;
+
+                // tell other trade user to initiate item trade
+                case 'tradeAccepted':
+                    console.log("hooks.js game.socket.on tradeAccepted");
+                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                        game.osric.ui.itemtrade.initiateTrade();
+                    break;
+
+                default:
+                    console.log("hooks.js game.socket.on Unknown data.type", { data });
+                    break;
+            }
         });
 
         migrationChecks();

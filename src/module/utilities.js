@@ -44,6 +44,7 @@ export async function runAsGM(data = {}) {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
             requestId: randomID(16),
+            type: 'runAsGM',
             ...data
         }
         // Emit a socket event
@@ -468,7 +469,7 @@ export async function postNPCTokenCreate(token) {
     // at least 1 hp
     hp = Math.max(hp, 1);
 
-    // console.log("_postNPCTokenCreate:createToken:hp", { hp });
+    console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
     const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
     let newName = ""
@@ -1011,119 +1012,120 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     return combat;
 }
 
-/**
- * 
- * //TODO: Not using right now, might come back to this as results are more easily understood by players
- * 
- * Return currency updates of for purchase of amount/type
- * 
- * @param {*} currency actor.system.currency
- * @param {*} amount  Integer
- * @param {*} type  coin type, cp or sp or gp etc... 
- * @returns the actor.update('coinType': remaining) value you'll need if amount avaliable or undefined
- */
-export function exactChangePlease(currency, amount, type = "gp") {
-    console.log("utilities.js exactChangePlease", { currency, amount, type });
+// /**
+//  * 
+//  * //TODO: Not using right now, might come back to this as results are more easily understood by players
+//  * 
+//  * Return currency updates of for purchase of amount/type
+//  * 
+//  * @param {*} currency actor.system.currency
+//  * @param {*} amount  Integer
+//  * @param {*} type  coin type, cp or sp or gp etc... 
+//  * @returns the actor.update('coinType': remaining) value you'll need if amount avaliable or undefined
+//  */
+// export function exactChangePlease(currency, amount, type = "gp") {
+//     console.log("utilities.js exactChangePlease", { currency, amount, type });
 
-    const variant = game.osric.config.settings.osricVariant;
+//     const variant = game.osric.config.settings.osricVariant;
 
-    // get the cp value of this coinage type
-    const cpConversion = OSRIC.currencyValue[variant][type];
-    // convert the amount to cp value
-    const targetCPValue = cpConversion * amount;
-    // let copperBaseNeeded = targetCPValue;
+//     // get the cp value of this coinage type
+//     const cpConversion = OSRIC.currencyValue[variant][type];
+//     // convert the amount to cp value
+//     const targetCPValue = cpConversion * amount;
+//     // let copperBaseNeeded = targetCPValue;
 
-    //return currency copper base value * amount
-    function cpConversionHelper(cAmount, cType) {
-        return (OSRIC.currencyValue[variant][cType] * parseInt(cAmount));
-    }
+//     //return currency copper base value * amount
+//     function cpConversionHelper(cAmount, cType) {
+//         return (OSRIC.currencyValue[variant][cType] * parseInt(cAmount));
+//     }
 
-    //return cost in ctype and remaining copper
-    function coinAmountHelper(ctype) {
-        // total cost in this coin type 
-        const costInCoin = targetCPValue / OSRIC.currencyValue[variant][ctype];
-        // round up the coin cost for floats
-        const costInCoinRound = Math.ceil(costInCoin);
-        // remainder converted to copper 
-        // console.log("utilities.js exactChangePlease coinAmountHelper", targetCPValue % OSRIC.currencyValue[variant][ctype]);
-        const remainingCopper = targetCPValue % OSRIC.currencyValue[variant][ctype] ? (OSRIC.currencyValue[variant][ctype] - targetCPValue % OSRIC.currencyValue[variant][ctype]) : 0;
+//     //return cost in ctype and remaining copper
+//     function coinAmountHelper(ctype) {
+//         // total cost in this coin type 
+//         const costInCoin = targetCPValue / OSRIC.currencyValue[variant][ctype];
+//         // round up the coin cost for floats
+//         const costInCoinRound = Math.ceil(costInCoin);
+//         // remainder converted to copper 
+//         // console.log("utilities.js exactChangePlease coinAmountHelper", targetCPValue % OSRIC.currencyValue[variant][ctype]);
+//         const remainingCopper = targetCPValue % OSRIC.currencyValue[variant][ctype] ? (OSRIC.currencyValue[variant][ctype] - targetCPValue % OSRIC.currencyValue[variant][ctype]) : 0;
 
-        // console.log("utilities.js exactChangePlease coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", OSRIC.currencyValue[variant][ctype]);
+//         // console.log("utilities.js exactChangePlease coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", OSRIC.currencyValue[variant][ctype]);
 
-        return ([costInCoinRound, remainingCopper]);
-    }
+//         return ([costInCoinRound, remainingCopper]);
+//     }
 
-    /**
-     * convert remaining copper to other (larger value) coins where possible
-     * 
-     * @param {*} remainingCopperCoins 
-     * @returns 
-     */
-    function consolidateCoinHelper(remainingCopperCoins) {
-        // console.log("utilities.js exactChangePlease consolidateCoinHelper", { remainingCopperCoins });
-        const leftOverChange = [];
-        if (remainingCopper) {
-            let copperChange = parseInt(remainingCopper);
-            // if I dont nail the order of coin types it will sometimes go backwards?!?! not sure why
-            // and we want to start with largest currency first.
-            for (const ctype of ['pp', 'ep', 'gp', 'sp', 'cp']) {
-                const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
-                const copperToCTypeCount = (copperChange / conversionValue);
-                const convertedRemaining = (copperChange % conversionValue);
-                // console.log("utilities.js exactChangePlease consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
-                if (copperToCTypeCount >= 1 || convertedRemaining == 0) {
-                    const amount =
-                        ((copperChange - (convertedRemaining)) / conversionValue)
-                    const leftOver = convertedRemaining;
-                    copperChange = leftOver;
-                    leftOverChange.push({ amount: amount, type: ctype })
+//     /**
+//      * convert remaining copper to other (larger value) coins where possible
+//      * 
+//      * @param {*} remainingCopperCoins 
+//      * @returns 
+//      */
+//     function consolidateCoinHelper(remainingCopperCoins) {
+//         // console.log("utilities.js exactChangePlease consolidateCoinHelper", { remainingCopperCoins });
+//         const leftOverChange = [];
+//         if (remainingCopper) {
+//             let copperChange = parseInt(remainingCopper);
+//             // if I dont nail the order of coin types it will sometimes go backwards?!?! not sure why
+//             // and we want to start with largest currency first.
+//             for (const ctype of ['pp', 'ep', 'gp', 'sp', 'cp']) {
+//                 const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
+//                 const copperToCTypeCount = (copperChange / conversionValue);
+//                 const convertedRemaining = (copperChange % conversionValue);
+//                 // console.log("utilities.js exactChangePlease consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
+//                 if (copperToCTypeCount >= 1 || convertedRemaining == 0) {
+//                     const amount =
+//                         ((copperChange - (convertedRemaining)) / conversionValue)
+//                     const leftOver = convertedRemaining;
+//                     copperChange = leftOver;
+//                     leftOverChange.push({ amount: amount, type: ctype })
 
-                    // console.log("utilities.js exactChangePlease consolidateCoinHelper", { leftOver, copperChange, leftOverChange });
-                }
-                if (!copperChange)
-                    break;
-            }
-        }
-        console.log("utilities.js exactChangePlease consolidateCoinHelper DONE", { leftOverChange });
-        return leftOverChange;
-    }
+//                     // console.log("utilities.js exactChangePlease consolidateCoinHelper", { leftOver, copperChange, leftOverChange });
+//                 }
+//                 if (!copperChange)
+//                     break;
+//             }
+//         }
+//         console.log("utilities.js exactChangePlease consolidateCoinHelper DONE", { leftOverChange });
+//         return leftOverChange;
+//     }
 
-    let validCoinType = '';
-    for (const ctype of OSRIC.currencyType) {
-        const coinCPValue = cpConversionHelper(currency[ctype], ctype);
-        if (coinCPValue >= targetCPValue) {
-            validCoinType = ctype;
-            break;
-        }
-    }
+//     let validCoinType = '';
+//     for (const ctype of OSRIC.currencyType) {
+//         const coinCPValue = cpConversionHelper(currency[ctype], ctype);
+//         if (coinCPValue >= targetCPValue) {
+//             validCoinType = ctype;
+//             break;
+//         }
+//     }
 
 
-    // console.log("utilities.js exactChangePlease", { validCoinType });
-    const [validCoinAmount, remainingCopper] = coinAmountHelper(validCoinType);
-    let diffString = `spent ${validCoinAmount} ${validCoinType}`;
+//     // console.log("utilities.js exactChangePlease", { validCoinType });
+//     const [validCoinAmount, remainingCopper] = coinAmountHelper(validCoinType);
+//     let diffString = `spent ${validCoinAmount} ${validCoinType}`;
 
-    let update = {
-        [`system.currency.${validCoinType}`]: (parseInt(currency[validCoinType]) - validCoinAmount),
-    };
-    const change = consolidateCoinHelper(remainingCopper);
-    if (change.length) {
-        // update['system.currency.cp'] = (parseInt(currency['cp']) + remainingCopper);
-        diffString += ` and received`;
-        for (let i = 0; i < change.length; i++) {
-            update[`system.currency.${change[i].type}`] = (parseInt(currency[change[i].type]) + change[i].amount);
-            diffString += ((i > 0 ? ', ' : ' ') + `${change[i].amount} ${change[i].type}`);
-        }
-        diffString += ` in change`;
-    }
+//     let update = {
+//         [`system.currency.${validCoinType}`]: (parseInt(currency[validCoinType]) - validCoinAmount),
+//     };
+//     const change = consolidateCoinHelper(remainingCopper);
+//     if (change.length) {
+//         // update['system.currency.cp'] = (parseInt(currency['cp']) + remainingCopper);
+//         diffString += ` and received`;
+//         for (let i = 0; i < change.length; i++) {
+//             update[`system.currency.${change[i].type}`] = (parseInt(currency[change[i].type]) + change[i].amount);
+//             diffString += ((i > 0 ? ', ' : ' ') + `${change[i].amount} ${change[i].type}`);
+//         }
+//         diffString += ` in change`;
+//     }
 
-    if (!validCoinType) {
-        update = undefined;
-        diffString = game.i18n.localize("OSRIC.currency.insufficient");
-    }
+//     if (!validCoinType) {
+//         update = undefined;
+//         diffString = game.i18n.localize("OSRIC.currency.insufficient");
+//     }
 
-    console.log("utilities.js exactChangePlease", { update, diffString });
-    return [update, diffString];
-}
+//     console.log("utilities.js exactChangePlease", { update, diffString });
+//     return [update, diffString];
+// }
+
 
 /**
  * 
