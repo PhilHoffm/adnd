@@ -27,7 +27,7 @@ export function addTradeButton(app, html) {
         `Trade with other Player` +
         `</button>`);
 
-    tradeButton.click(function (env) {
+    tradeButton.click(async function (env) {
         console.log("item-trade.js tradeButton", { env })
         const trader = _getSourceOfTrade();
         const customer = _getTradeCustomer();
@@ -39,6 +39,7 @@ export function addTradeButton(app, html) {
         }
         const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
         if (itemtrade) {
+            await itemtrade._requestTradeWithPlayer();
             itemtrade.render(true);
             game.osric.ui.itemtrade = itemtrade;
         } else {
@@ -63,6 +64,8 @@ export class OSRICItemTrade extends Application {
     constructor(params) {
         super(params)
         console.log("item-trade.js OSRICItemTrade constructor", { params });
+        this.tradeLock = false;
+
         this.trader = {
             actor: params.trader,
             userId: game.user.id,
@@ -71,7 +74,7 @@ export class OSRICItemTrade extends Application {
         const userIds = game.users.filter(u => u.character?.id == params.customer.id);
         this.customer = {
             actor: params.customer,
-            userId: userIds[0],
+            userId: userIds[0].id,
         };
 
         this.trader.actor.system.tradeInfo = {
@@ -111,6 +114,7 @@ export class OSRICItemTrade extends Application {
             accepted: this.trader.actor.system.tradeInfo.accepted,
         };
         data.customer = {
+            actor: this.customer.actor,
             offer: await this._buildOffers(this.customer.actor.system.tradeInfo?.offer),
             accepted: this.customer.actor.system.tradeInfo?.accepted,
         };
@@ -147,13 +151,14 @@ export class OSRICItemTrade extends Application {
 
 
     async _toggleAccepted(event, type) {
-        event.preventDefault();
-        // const element = event.currentTarget;
-        // console.log("item-trade.js _toggleAccepted", { event, type });
-        // this[type].actor.tradeInfo.accepted = !this[type].actor.tradeInfo.accepted;
-        await this[type].actor.update({ 'system.tradeInfo.accepted': !this[type].actor.system.tradeInfo.accepted })
-        // console.log("item-trade.js _toggleAccepted this[type].accepted", this[type].accepted);
-        this.render();
+        if (!this.tradeLock) {
+            event.preventDefault();
+            await this[type].actor.update({ 'system.tradeInfo.accepted': !this[type].actor.system.tradeInfo.accepted })
+
+            //update DB entry that both sides see
+            this._notifyTradeUpdate({});
+            this.render();
+        }
     }
     /**
      * toggles the item in trade offer
@@ -162,36 +167,40 @@ export class OSRICItemTrade extends Application {
      * @param {*} type 
      */
     async _selectInventory(event, type) {
-        event.preventDefault();
-        const element = event.currentTarget;
-        const dataset = element.dataset;
-        const itemUuid = dataset.uuid;
+        if (!this.tradeLock) {
 
-        console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
+            event.preventDefault();
+            const element = event.currentTarget;
+            const dataset = element.dataset;
+            const itemUuid = dataset.uuid;
 
-        function toggleTradeItem(item, array) {
-            const index = array.findIndex(i => i === item.uuid);
-            if (index !== -1) {
-                array.splice(index, 1);
-            } else {
-                array.push(item.uuid);
+            console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
+
+            function toggleTradeItem(item, array) {
+                const index = array.findIndex(i => i === item.uuid);
+                if (index !== -1) {
+                    array.splice(index, 1);
+                } else {
+                    array.push(item.uuid);
+                }
             }
+
+            const tradeItem = await fromUuid(itemUuid);
+            const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer)
+            toggleTradeItem(tradeItem, offerBundle);
+            await this[type].actor.update({
+                'system.tradeInfo.offer': offerBundle,
+                'system.tradeInfo.accepted': false,
+            });
+
+            // await this['customer'].actor.update({ 'tradeInfo.accepted': false })
+
+            //update DB entry that both sides see???
+            this._notifyOfferUpdate();
+            this._notifyTradeUpdate();
+
+            this.render();
         }
-
-        const tradeItem = await fromUuid(itemUuid);
-        const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer)
-        toggleTradeItem(tradeItem, offerBundle);
-        await this[type].actor.update({
-            'system.tradeInfo.offer': offerBundle,
-            'system.tradeInfo.accepted': false,
-        });
-
-        // await this['customer'].actor.update({ 'tradeInfo.accepted': false })
-
-        //TODO: update DB entry that both sides see???
-        this._notifyTradeUpdate({});
-
-        this.render();
     }
 
 
@@ -202,9 +211,23 @@ export class OSRICItemTrade extends Application {
      * @param {*} event 
      */
     async _cancelTrade(event) {
-        event.preventDefault();
-        if (await dialogManager.dialogConfirm(`Are you sure you want to cancel your trade?`)) {
-            this._tradeCancelled();
+        if (!this.tradeLock) {
+
+            event.preventDefault();
+            if (await dialogManager.dialogConfirm(`Are you sure you want to cancel your trade?`)) {
+                //send refusal for trade request
+                const dataPacket = {
+                    requestId: randomID(16),
+                    type: 'tradeCancelled',
+
+                    fromUser: game.user.id,
+                    targetUser: this.customer.userId,
+                }
+                // Emit a socket event
+                await game.socket.emit('system.osric', dataPacket);
+
+                this.tradeCancelled(true);
+            }
         }
     }
 
@@ -227,31 +250,95 @@ export class OSRICItemTrade extends Application {
         return items.sort((a, b) => { return a.name.localeCompare(b.name) });
     }
 
-    //TODO: notify over sockets that the accept trade was changed and force reload
-    async _notifyTradeUpdate(data) {
+    //notify over sockets that the accept trade was changed and force reload
+    async _notifyTradeUpdate(data = {}) {
         console.log("item-trade.js _notifyTradeUpdate", { data });
         const dataPacket = {
             requestId: randomID(16),
             type: 'tradeAcceptUpdated',
+
             fromUser: game.user.id,
             targetUser: this.customer.userId,
+
+            fromActorId: this.trader.actor.id,
+            targetActorId: this.customer.actor.id,
+
+            ...data
+        }
+        // Emit a socket event
+        await game.socket.emit('system.osric', dataPacket);
+    }
+    //notify over sockets that the accept trade was changed
+    async _notifyOfferUpdate(data = {}) {
+        console.log("item-trade.js tradeOfferUpdated", { data });
+        const dataPacket = {
+            requestId: randomID(16),
+            type: 'tradeOfferUpdated',
+
+            fromUser: game.user.id,
+            targetUser: this.customer.userId,
+
+            fromActorId: this.trader.actor.id,
+            targetActorId: this.customer.actor.id,
+
             ...data
         }
         // Emit a socket event
         await game.socket.emit('system.osric', dataPacket);
     }
 
-    //TODO: trade cancelled by someone
-    _tradeCancelled() {
-        ui.notifications.error(`Trade cancelled by trade partner.`);
+    // tradeOfferUpdated
+
+    async _requestTradeWithPlayer() {
+        const dataPacket = {
+            requestId: randomID(16),
+            type: 'tradeAskedToTrade',
+
+            fromUser: game.user.id,
+            targetUser: this.customer.userId,
+
+            fromActorId: this.trader.actor.id,
+            targetActorId: this.customer.actor.id,
+        }
+        // Emit a socket event
+        await game.socket.emit('system.osric', dataPacket);
+    }
+
+    /**
+     * Cancel trade and close windows.
+     * 
+     * @param {*} bySelf Boolean Was this cancelled by trader?
+     */
+    tradeCancelled(bySelf = false) {
+        if (!this.tradeLock) {
+
+            ui.notifications.error(`Trade cancelled` + (bySelf ? '' : ' by trading partner') + `.`);
+            this._cleanUpData();
+        }
+    }
+
+    async _cleanUpData() {
+        this.trader.actor.system.tradeInfo = null;
+        this.customer.actor.system.tradeInfo = null;
+        await this.trader.actor.update({ 'system.tradeInfo': null });
         this.close();
     }
 
     //TODO: trade the items now
     async initiateTrade() {
-
+        this.tradeLock = true;
         ui.notifications.notify(`Trade completed.`);
-        this.close();
+
+        this._cleanUpData();
     }
 
+    /** @override to automate both sides accepted so trade */
+    async render(force, options) {
+        if (this.trader.actor.system.tradeInfo.accepted &&
+            this.customer.actor.system.tradeInfo.accepted) {
+            this.initiateTrade();
+        } else {
+            super.render(force, options);
+        }
+    }
 }

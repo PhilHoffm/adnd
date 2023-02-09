@@ -68,6 +68,14 @@
           {{/each}}
 
         </div>
+        
+        <div>
+          <hr />
+          <h3>Barter Status</h3>
+          <b>{{#if customer.accepted}}Trade Accepted!{{else}}Considering Trade...{{/if}}</b>
+        </div>
+        
+
         {{!-- <button class="customer-accept-button" >{{#if customer.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button> --}}
       </div>
       
