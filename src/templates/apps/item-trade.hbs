@@ -35,31 +35,27 @@
         
       <!-- Panel 1: Character 1's inventory items -->
       <div class="trade-panel">
-        <h3>{{merchant.actor.name}} Inventory</h3>
-        <div id="merchant-inventory" class="list">
+        <h3>{{trader.actor.name}} Inventory</h3>
+        <div id="trader-inventory" class="list">
           <!-- Add list items here -->
-          {{#each merchant.inventory as |item index| }}
-            <div class="merchant-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+          {{#each trader.inventory as |item index| }}
+            <div class="trader-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
         </div>
       </div>
       
       <!-- Panel 2: Items offered for trade by Character 1 -->
       <div class="trade-panel">
-        <h3>{{merchant.actor.name}} Trade Offer</h3>
-        <div id="merchant-trade" class="list">
+        <h3>{{trader.actor.name}} Trade Offer</h3>
+        <div id="trader-trade" class="list">
           <!-- Add list items here -->
-          {{#each merchant.offer as |item index| }}
-            <div class="merchant-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+          {{#each trader.offer as |item index| }}
+            <div class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
 
         </div>
-        <div class="accept-trade-button">Accept Trade</div>
+        <button class="trader-accept-button">{{#if trader.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button>
       </div>
-      
-      <!-- Panel 3: Spacer -->
-      {{!-- <div class="trade-panel">
-      </div> --}}
       
       <!-- Panel 4: Items offered for trade by Character 2 -->
       <div class="trade-panel">
@@ -67,15 +63,15 @@
         <div id="customer-trade" class="list">
           <!-- Add list items here -->
           {{#each customer.offer as |item index| }}
-            <div class="customer-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+            <div class="customer-trade-item-view" data-uuid="{{item.uuid}}">{{item.name}}</div>
           {{/each}}
 
         </div>
-        <div class="accept-trade-button">Accept Trade</div>
+        {{!-- <button class="customer-accept-button" >{{#if customer.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button> --}}
       </div>
       
       <!-- Panel 5: Character 2's inventory items -->
-      <div class="trade-panel">
+      {{!-- <div class="trade-panel">
         <h3>{{customer.actor.name}} Inventory</h3>
         <div id="customer-inventory" class="list">
           <!-- Add list items here -->
@@ -84,7 +80,7 @@
           {{/each}}
 
         </div>
-      </div>    
+      </div>     --}}
 
     </fieldset>
 

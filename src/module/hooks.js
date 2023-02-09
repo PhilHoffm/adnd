@@ -217,11 +217,11 @@ export default function () {
             }
             // game.osric.ui.itembrowser.render();
         }
-        if (!game.osric.ui?.itemtrade) {
-            game.osric.ui = {
-                itemtrade: new OSRICItemTrade()
-            }
-        }
+        // if (!game.osric.ui?.itemtrade) {
+        //     game.osric.ui = {
+        //         itemtrade: new OSRICItemTrade()
+        //     }
+        // }
         // generate some data used in various places
 
 

@@ -4,6 +4,22 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
+
+function _getTradeCustomer() {
+    const token = canvas.tokens.controlled?.[0];
+    return token?.actor;
+}
+//** get actor to place item on */
+function _getSourceOfTrade() {
+    // const token = canvas.tokens.controlled?.[0];
+    let actor = game.user.character;
+    // console.log("item-trade.js _getTargetOfItem", { token, actor })
+    // if (token && token.isOwner) {
+    //     actor = token.actor;
+    // }
+    return actor;
+}
+
 export function addTradeButton(app, html) {
     console.log("item-trade.js addTradeButton", { app, html })
     const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
@@ -13,33 +29,53 @@ export function addTradeButton(app, html) {
 
     tradeButton.click(function (env) {
         console.log("item-trade.js tradeButton", { env })
-        if (!game.osric.ui.itemtrade) {
-            ui.notifications.warn(`Player trading offline...`);
-            return;
+        const trader = _getSourceOfTrade();
+        const customer = _getTradeCustomer();
+        if (!trader) {
+            ui.notifications.error(`Must control an actor to trade items.`);
         }
-        if (game.osric.ui.itemtrade._getSourceOfTrade()) {
-            game.osric.ui.itemtrade.render(true);
+        if (!customer) {
+            ui.notifications.error(`Must select a token to trade with.`);
+        }
+        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
+        if (itemtrade) {
+            itemtrade.render(true);
         } else {
-            ui.notifications.error(`Must control an actor or select token to trade items.`);
+            ui.notifications.error(`Cannot create Trade widow...`);
         }
+
+        // if (!game.osric.ui.itemtrade) {
+        //     ui.notifications.warn(`Player trading offline...`);
+        //     return;
+        // }
+        // if (game.osric.ui.itemtrade._getSourceOfTrade()) {
+        //     game.osric.ui.itemtrade.render(true);
+        // } else {
+        //     ui.notifications.error(`Must control an actor or select token to trade items.`);
+        // }
 
     });
 
     html.find("ol#player-list").append(tradeButton);
 }
 export class OSRICItemTrade extends Application {
-    constructor(app) {
-        super(app)
-        this.merchant = {
-            actor: null,
-            offer: new Map(),
-            accepted: false,
+    constructor(params) {
+        super(params)
+        console.log("item-trade.js OSRICItemTrade constructor", { params });
+        this.trader = {
+            actor: params.trader,
         };
+
         this.customer = {
-            actor: null,
-            offer: new Map(),
-            accepted: false,
+            actor: params.customer,
         };
+
+        this.trader.actor.system.tradeInfo = {
+            offer: [],
+            accepted: false,
+        }
+
+        console.log("item-trade.js OSRICItemTrade this", this);
     }
 
     static get defaultOptions() {
@@ -58,25 +94,21 @@ export class OSRICItemTrade extends Application {
 
     /** @override */
     async getData() {
-        this.merchant.actor = this._getSourceOfTrade();
-        this.customer.actor = null;
+        console.log("item-trade.js getData this", this);
 
         const data = await super.getData();
         data.this = this;
         data.game = game;
         data.config = OSRIC;
-        data.merchant = {
-            actor: this.merchant.actor,
-            offer: this.merchant.offer,
-            offer: Array.from(this.merchant.offer, ([key, value]) => (value)).sort(function (a, b) { return a.name.localeCompare(b.name); }),
-            inventory: this._filterTradeableInventoryTypes(this.merchant.actor.items, this.merchant.offer),
-            accepted: this.merchant.accepted,
+        data.trader = {
+            actor: this.trader.actor,
+            offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),
+            inventory: this._filterTradeableInventoryTypes(this.trader.actor.items, this.trader.actor.system.tradeInfo.offer),
+            accepted: this.trader.actor.system.tradeInfo.accepted,
         };
         data.customer = {
-            actor: this.customer.actor,
-            // inventory: this._filterTradeableInventoryTypes(this.customer.actor.items, this.customer.offer),
-            offer: Array.from(this.customer.offer, ([key, value]) => (value)).sort(function (a, b) { return a.name.localeCompare(b.name); }),
-            accepted: this.customer.accepted,
+            offer: await this._buildOffers(this.customer.actor.system.tradeInfo?.offer),
+            accepted: this.customer.actor.system.tradeInfo?.accepted,
         };
 
         // console.log("item-trade.js getData", { data })
@@ -87,35 +119,20 @@ export class OSRICItemTrade extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        html.find('.trade-panel #merchant-inventory .merchant-inventory-item').click((event) => this._selectInventory(event, 'merchant'));
+        html.find('.trade-panel #trader-inventory .trader-inventory-item').click((event) => this._selectInventory(event, 'trader'));
         html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
 
-        html.find('.trade-panel #merchant-trade .merchant-trade-item').click((event) => this._selectInventory(event, 'merchant'));
+        html.find('.trade-panel .trader-accept-button').click((event) => this._toggleAccepted(event, 'trader'));
+        html.find('.trade-panel .customer-accept-button').click((event) => this._toggleAccepted(event, 'customer'));
+
+        html.find('.trade-panel #trader-trade .trader-trade-item').click((event) => this._selectInventory(event, 'trader'));
         html.find('.trade-panel #customer-trade .customer-trade-item').click((event) => this._selectInventory(event, 'customer'));
     }
 
-    //** get actor to place item on */
-    _getSourceOfTrade() {
-        const token = canvas.tokens.controlled?.[0];
-        let actor = game.user.character;
-        // console.log("item-trade.js _getTargetOfItem", { token, actor })
-        if (token && token.isOwner) {
-            actor = token.actor;
-        }
-        return actor;
-    }
-
-    /**
-     * 
-     * get list of items that are tradeable
-     * 
-     * @param {*} inventory 
-     * @returns 
-     */
     _filterTradeableInventoryTypes(inventory, offer) {
         return inventory
             .filter(function (item) {
-                return !offer?.has(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
+                return !offer.includes(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
             })
             .sort(function (a, b) {
                 return a.name.localeCompare(b.name);
@@ -123,6 +140,15 @@ export class OSRICItemTrade extends Application {
     }
 
 
+    async _toggleAccepted(event, type) {
+        event.preventDefault();
+        // const element = event.currentTarget;
+        // console.log("item-trade.js _toggleAccepted", { event, type });
+        // this[type].actor.tradeInfo.accepted = !this[type].actor.tradeInfo.accepted;
+        await this[type].actor.update({ 'system.tradeInfo.accepted': !this[type].actor.system.tradeInfo.accepted })
+        // console.log("item-trade.js _toggleAccepted this[type].accepted", this[type].accepted);
+        this.render();
+    }
     /**
      * toggles the item in trade offer
      * 
@@ -135,19 +161,47 @@ export class OSRICItemTrade extends Application {
         const dataset = element.dataset;
         const itemUuid = dataset.uuid;
 
-        // console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
+        console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
 
-        function toggleTradeItem(item, map) {
-            if (map.has(item.uuid)) {
-                map.delete(item.uuid);
+        function toggleTradeItem(item, array) {
+            const index = array.findIndex(i => i === item.uuid);
+            if (index !== -1) {
+                array.splice(index, 1);
             } else {
-                map.set(item.uuid, item);
+                array.push(item.uuid);
             }
         }
 
         const tradeItem = await fromUuid(itemUuid);
+        const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer)
+        toggleTradeItem(tradeItem, offerBundle);
+        await this[type].actor.update({
+            'system.tradeInfo.offer': offerBundle,
+            'system.tradeInfo.accepted': false,
+        });
 
-        toggleTradeItem(tradeItem, this[type].offer);
+        // await this['customer'].actor.update({ 'tradeInfo.accepted': false })
+
+        //TODO: update DB entry that both sides see???
         this.render();
+    }
+
+    /**
+     * Take array of uuids and create array of actual items
+     * 
+     * 
+     * @param {*} itemsArray 
+     * @returns 
+     */
+    async _buildOffers(itemsArray) {
+        const items = [];
+        if (!itemsArray)
+            return items;
+
+        for (const itemUuid of itemsArray) {
+            const item = await fromUuid(itemUuid);
+            items.push(item);
+        }
+        return items.sort((a, b) => { return a.name.localeCompare(b.name) });
     }
 }
