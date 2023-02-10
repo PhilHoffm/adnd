@@ -39,9 +39,14 @@ export function addTradeButton(app, html) {
         }
         const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
         if (itemtrade) {
-            await itemtrade._requestTradeWithPlayer();
-            itemtrade.render(true);
-            game.osric.ui.itemtrade = itemtrade;
+            if (!itemtrade.customer.userId) {
+                ui.notifications.error(`No player connected for that actor!`);
+                itemtrade._cleanUpData();
+            } else {
+                await itemtrade._requestTradeWithPlayer();
+                itemtrade.render(true);
+                game.osric.ui.itemtrade = itemtrade;
+            }
         } else {
             ui.notifications.error(`Cannot create Trade widow...`);
         }
