@@ -31,24 +31,26 @@ export function addTradeButton(app, html) {
         console.log("item-trade.js tradeButton", { env })
         const trader = _getSourceOfTrade();
         const customer = _getTradeCustomer();
-        if (!trader) {
-            ui.notifications.error(`Must control an actor to trade items.`);
-        }
-        if (!customer) {
-            ui.notifications.error(`Must select a token to trade with.`);
-        }
-        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
-        if (itemtrade) {
-            if (!itemtrade.customer.userId) {
-                ui.notifications.error(`No player connected for that actor!`);
-                itemtrade._cleanUpData();
-            } else {
-                await itemtrade._requestTradeWithPlayer();
-                itemtrade.render(true);
+        const customerIds = game.users.filter(u => u.character?.id == customer.id && u.active);
+        if (customerIds && customerIds.length) {
+            if (!trader) {
+                ui.notifications.error(`Must control an actor to trade items.`);
+            }
+            if (!customer) {
+                ui.notifications.error(`Must select a token to trade with.`);
+            }
+            const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
+            if (itemtrade) {
                 game.osric.ui.itemtrade = itemtrade;
+                await itemtrade._requestTradeWithPlayer();
+                ui.notifications.notify(`Waiting on trade request approval from ${customer.name}...`);
+                // we dont show until we get trade with customer accepted
+                // itemtrade.render(true);
+            } else {
+                ui.notifications.error(`Cannot create Trade widow...`);
             }
         } else {
-            ui.notifications.error(`Cannot create Trade widow...`);
+            ui.notifications.error(`No player connected currently controlling that actor.`);
         }
 
         // if (!game.osric.ui.itemtrade) {
@@ -76,7 +78,7 @@ export class OSRICItemTrade extends Application {
             userId: game.user.id,
         };
 
-        const userIds = game.users.filter(u => u.character?.id == params.customer.id);
+        const userIds = game.users.filter(u => u.character?.id == params.customer.id && u.active);
         this.customer = {
             actor: params.customer,
             userId: userIds[0].id,
@@ -309,6 +311,18 @@ export class OSRICItemTrade extends Application {
         await game.socket.emit('system.osric', dataPacket);
     }
 
+    _customerAcceptedTradeRequest() {
+        const dataPacket = {
+            requestId: randomID(16),
+            type: 'tradeCustomerAcceptedRequest',
+            fromUser: game.user.id,
+            targetUser: this.customer.userId,
+            // fromActorId: this.trader.actor.id,
+            // targetActorId: this.customer.actor.id,
+        }
+        // Emit a socket event
+        game.socket.emit('system.osric', dataPacket);
+    }
     /**
      * Cancel trade and close windows.
      * 
@@ -323,9 +337,9 @@ export class OSRICItemTrade extends Application {
     }
 
     async _cleanUpData() {
-        this.trader.actor.system.tradeInfo = null;
-        this.customer.actor.system.tradeInfo = null;
-        await this.trader.actor.update({ 'system.tradeInfo': null });
+        // this.trader.actor.system.tradeInfo = null;
+        // this.customer.actor.system.tradeInfo = null;
+        // await this.trader.actor.update({ 'system.tradeInfo': null });
         this.close();
     }
 

@@ -263,11 +263,13 @@ export default function () {
                         const requestedByUser = game.users.get(data.fromUser).name ?? "Unknown";
                         if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
                             const trader = game.actors.get(data.targetActorId);
+                            await trader.update({ 'system.tradeInfo.offer': [] });
                             const customer = game.actors.get(data.fromActorId);
                             const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
                             if (itemtrade) {
                                 game.osric.ui.itemtrade = itemtrade;
                                 itemtrade.render(true);
+                                itemtrade._customerAcceptedTradeRequest();
                             }
                         } else {
                             //send refusal for trade request
@@ -279,10 +281,18 @@ export default function () {
                                 targetUser: data.fromUser,
                             }
                             // Emit a socket event
-                            await game.socket.emit('system.osric', dataPacket);
+                            game.socket.emit('system.osric', dataPacket);
                         }
                     }
                     break
+
+                case 'tradeCustomerAcceptedRequest':
+                    console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
+                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
+                        await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
+                        game.osric.ui.itemtrade.render(true);
+                    }
+                    break;
 
                 case 'tradeCancelled':
                     console.log("hooks.js game.socket.on tradeCancelled", game.user.id, data.targetUser);
