@@ -110,6 +110,7 @@ function _getSourceOfTrade() {
 }
 
 export function addTradeButton(app, html) {
+    return ;
     console.log("item-trade.js addTradeButton", { app, html })
     const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
         `<i class='	fas fa-retweet'></i>` +
@@ -120,28 +121,31 @@ export function addTradeButton(app, html) {
         console.log("item-trade.js tradeButton", { env })
         const trader = _getSourceOfTrade();
         const customer = _getTradeCustomer();
-        const customerIds = game.users.filter(u => u.character?.id == customer.id && u.active);
-        if (customerIds && customerIds.length) {
-            if (!trader) {
-                ui.notifications.error(`Must control an actor to trade items.`);
-            }
-            if (!customer) {
-                ui.notifications.error(`Must select a token to trade with.`);
-            }
-            const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
-            if (itemtrade) {
-                game.osric.ui.itemtrade = itemtrade;
-                await itemtrade._requestTradeWithPlayer();
-                ui.notifications.notify(`Waiting on trade request approval from ${customer.name}...`);
-                // we dont show until we get trade with customer accepted
-                // itemtrade.render(true);
-            } else {
-                ui.notifications.error(`Cannot create Trade widow...`);
-            }
+        if (!customer) {
+            ui.notifications.error(`You must select token of target to initiate trade with.`);
         } else {
-            ui.notifications.error(`No player connected currently controlling that actor.`);
+            const customerIds = game.users.filter(u => u.character?.id == customer.id && u.active);
+            if (customerIds && customerIds.length) {
+                if (!trader) {
+                    ui.notifications.error(`Must control an actor to trade items.`);
+                }
+                if (!customer) {
+                    ui.notifications.error(`Must select a token to trade with.`);
+                }
+                const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
+                if (itemtrade) {
+                    game.osric.ui.itemtrade = itemtrade;
+                    await itemtrade._requestTradeWithPlayer();
+                    ui.notifications.notify(`Waiting on trade request approval from ${customer.name}...`);
+                    // we dont show until we get trade with customer accepted
+                    // itemtrade.render(true);
+                } else {
+                    ui.notifications.error(`Cannot create Trade widow...`);
+                }
+            } else {
+                ui.notifications.error(`No player connected currently controlling that actor.`);
+            }
         }
-
         // if (!game.osric.ui.itemtrade) {
         //     ui.notifications.warn(`Player trading offline...`);
         //     return;
