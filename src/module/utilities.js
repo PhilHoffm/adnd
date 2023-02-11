@@ -1252,8 +1252,12 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
  */
 export function findSimilarItem(targetActor, itemToMatch) {
 
-    if (itemToMatch.system.attributes?.magic &&
-        !itemToMatch.system.attributes?.identified)
+    //if this isnt a item type valid to look for others
+    if (!OSRIC.inventoryTypes.includes(itemToMatch.type))
+        return undefined;
+
+    if (itemToMatch?.system?.attributes?.magic &&
+        !itemToMatch?.system?.attributes?.identified)
         return undefined;
 
     const targetNameWords = itemToMatch.name.split(/[\s,]+/);

@@ -87,7 +87,8 @@ export class OSRICItemTrade extends Application {
         this.trader.actor.system.tradeInfo = {
             offer: [],
             accepted: false,
-        }
+        };
+        this.trader.actor.update({ 'system.tradeInfo': {} })
 
         console.log("item-trade.js OSRICItemTrade this", this);
     }
@@ -147,9 +148,18 @@ export class OSRICItemTrade extends Application {
     }
 
     _filterTradeableInventoryTypes(inventory, offer) {
+        // return inventory
+        //     .filter(function (item) {
+        //         return !offer.includes(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
+        //     })
+        //     .sort(function (a, b) {
+        //         return a.name.localeCompare(b.name);
+        //     });
         return inventory
             .filter(function (item) {
-                return !offer.includes(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
+                return !offer.some(function (offerItem) {
+                    return offerItem.uuid === item.uuid;
+                }) && OSRIC.inventoryTypes.includes(item.type);
             })
             .sort(function (a, b) {
                 return a.name.localeCompare(b.name);
@@ -184,11 +194,23 @@ export class OSRICItemTrade extends Application {
             console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
 
             function toggleTradeItem(item, array) {
-                const index = array.findIndex(i => i === item.uuid);
-                if (index !== -1) {
-                    array.splice(index, 1);
-                } else {
-                    array.push(item.uuid);
+                // const index = array.findIndex(i => i === item.uuid);
+                // if (index !== -1) {
+                //     array.splice(index, 1);
+                // } else {
+                //     array.push({ uuid: item.uuid, quantity: 1 });
+                // }
+                let itemExists = false;
+
+                for (let i = 0; i < array.length; i++) {
+                    if (array[i].uuid === item.uuid) {
+                        itemExists = true;
+                        array.splice(i, 1);
+                        break;
+                    }
+                }
+                if (!itemExists) {
+                    array.push({ uuid: item.uuid, quantity: 1 });
                 }
             }
 
@@ -250,8 +272,13 @@ export class OSRICItemTrade extends Application {
         if (!itemsArray)
             return items;
 
-        for (const itemUuid of itemsArray) {
-            const item = await fromUuid(itemUuid);
+        // for (const itemUuid of itemsArray) {
+        //     const item = await fromUuid(itemUuid);
+        //     items.push(item);
+        // }
+
+        for (let i = 0; i < itemsArray.length; i++) {
+            const item = await fromUuid(itemsArray[i].uuid);
             items.push(item);
         }
         return items.sort((a, b) => { return a.name.localeCompare(b.name) });
@@ -323,6 +350,28 @@ export class OSRICItemTrade extends Application {
         // Emit a socket event
         game.socket.emit('system.osric', dataPacket);
     }
+
+    /** 
+     * 
+     * We cannot clean up items on trader end till other side has collected them first.
+     * 
+     * notify that we've received the trade items and they can process removals of items they gave 
+     * */
+    async _notifyCompletedReceivingItems() {
+        const dataPacket = {
+            requestId: randomID(16),
+            type: 'tradeCompletedReceiving',
+
+            fromUser: game.user.id,
+            targetUser: this.customer.userId,
+
+            fromActorId: this.trader.actor.id,
+            targetActorId: this.customer.actor.id,
+        }
+        // Emit a socket event
+        await game.socket.emit('system.osric', dataPacket);
+    }
+
     /**
      * Cancel trade and close windows.
      * 
@@ -336,21 +385,62 @@ export class OSRICItemTrade extends Application {
         }
     }
 
-    async _cleanUpData() {
-        // this.trader.actor.system.tradeInfo = null;
-        // this.customer.actor.system.tradeInfo = null;
-        // await this.trader.actor.update({ 'system.tradeInfo': null });
-        this.close();
-    }
 
-    //TODO: trade the items now
+    //trade the items now
     async initiateTrade() {
         this.tradeLock = true;
-        ui.notifications.notify(`Trade completed.`);
 
+        // add items received from trade
+        const itemsListGet = this.customer.actor.system.tradeInfo.offer;
+        const itemsGet = [];
+        for (const itemData of itemsListGet) {
+            const item = await fromUuid(itemData.uuid);
+            console.log("item-trade.js initiateTrade itemsListGet", { itemData, item })
+            const itemObject = item.toObject();
+            itemObject.system.quantity = itemData.quantity;
+            itemsGet.push(itemObject);
+        }
+        await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
+        this._notifyCompletedReceivingItems();
+
+    }
+
+
+    /**
+     * We cannot clean up items on our end till other side has collected them first.
+     */
+    async resolveTraderBarteredItems() {
+        // update/delete items from your side of trade
+        const itemsListGive = this.trader.actor.system.tradeInfo.offer;
+        const deleteItemIds = [];
+        for (const itemData of itemsListGive) {
+            const item = await fromUuid(itemData.uuid);
+            console.log("item-trade.js initiateTrade itemsListGive", { itemData, item })
+            const count = (item.system.quantity - itemData.quantity);
+            if (count > 0) {
+                await item.update({ 'system.quantity': count });
+            } else {
+                deleteItemIds.push(item.id)
+            }
+        }
+        await this.trader.actor.deleteEmbeddedDocuments("Item", deleteItemIds);
+        ui.notifications.notify(`Trade completed.`);
         this._cleanUpData();
     }
 
+    /**
+     * things to do once a trade is ended
+     */
+    async _cleanUpData() {
+        this.tradeLock = false;
+        await this.trader.actor.update({
+            'system.tradeInfo.offer': [],
+            'system.tradeInfo.accepted': false,
+        })
+        this.close();
+        delete this;
+
+    }
     /** @override to automate both sides accepted so trade */
     async render(force, options) {
         if (this.trader.actor.system.tradeInfo.accepted &&

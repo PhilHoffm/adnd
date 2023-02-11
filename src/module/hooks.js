@@ -257,6 +257,12 @@ export default function () {
                         game.osric.ui.itemtrade.initiateTrade();
                     break;
 
+                // tell trader we've collected items and they can remove from their inventory
+                case 'tradeCompletedReceiving':
+                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                        game.osric.ui.itemtrade.resolveTraderBarteredItems();
+                    break;
+
                 case 'tradeAskedToTrade':
                     console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, data.targetUser);
                     if (game.user.id === data.targetUser) {
