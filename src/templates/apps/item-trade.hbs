@@ -3,25 +3,16 @@
 
 {{log "item-trade.hbs this" this}}
 
-    <fieldset class="trade-box">
+    {{!-- <fieldset class="trade-box"> --}}
 
       <style>
         /* Add styles for panels and lists */
         .trade-panel {
-          display: inline-block;
-          width: 30%;
-          height: 100%;
-          overflow: scroll;
           border: 1px solid black;
           margin: 2px;
           padding: 2px;
-        }
-        .list {
-          list-style: none;
-          padding: 0;
-        }
-        .list-item {
-          cursor: pointer;
+          width:100%;
+          overflow: scroll;
         }
         .accept-trade-button {
           padding: 10px 20px;
@@ -33,64 +24,67 @@
       </style>
 
         
-      <!-- Panel 1: Character 1's inventory items -->
-      <div class="trade-panel">
-        <h3>{{trader.actor.name}} Inventory</h3>
-        <div id="trader-inventory" class="list">
-          <!-- Add list items here -->
-          {{#each trader.inventory as |item index| }}
-            <div class="trader-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
-          {{/each}}
-        </div>
-      </div>
-      
-      <!-- Panel 2: Items offered for trade by Character 1 -->
-      <div class="trade-panel">
-        <h3>{{trader.actor.name}} Trade Offer</h3>
-        <div id="trader-trade" class="list">
-          <!-- Add list items here -->
-          {{#each trader.offer as |item index| }}
-            <div class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
-          {{/each}}
+      <div class="flexrow">
 
+        <!-- Panel 1: Character 1's inventory items -->
+        <div class="trade-panel">
+          <h3>{{trader.actor.name}} Inventory</h3>
+          <div id="trader-inventory" class="list">
+            <!-- Add list items here -->
+            {{#each trader.inventory as |item index| }}
+              <div class="trader-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+            {{/each}}
+          </div>
         </div>
-        <button class="trader-accept-button">{{#if trader.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button>
-        <button class="trade-cancel-button">Cancel Trade</button>        
-      </div>
-      
-      <!-- Panel 4: Items offered for trade by Character 2 -->
-      <div class="trade-panel">
-        <h3>{{customer.actor.name}} Trade Offer</h3>
-        <div id="customer-trade" class="list">
-          <!-- Add list items here -->
-          {{#each customer.offer as |item index| }}
-            <div class="customer-trade-item-view" data-uuid="{{item.uuid}}">{{item.name}}</div>
-          {{/each}}
 
+
+        <!-- Panel 2: Items offered for trade by Character 1 -->
+        <div class="trade-panel">
+          <h3>{{trader.actor.name}} Trade Offer</h3>
+          <div id="trader-trade" class="list">
+            <!-- Add list items here -->
+            {{#each trader.offer as |item index| }}
+              <div class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+            {{/each}}
+
+          </div>
         </div>
         
-        <div>
-          <hr />
-          <h3>Barter Status</h3>
-          <b>{{#if customer.accepted}}Trade Accepted!{{else}}Considering Trade...{{/if}}</b>
+        <!-- Panel 4: Items offered for trade by Character 2 -->
+        <div class="trade-panel">
+          <div class="flex">
+            <div>
+              <h3>{{customer.actor.name}} Trade Offer</h3>
+              <div id="customer-trade" class="list">
+                <!-- Add list items here -->
+                {{#each customer.offer as |item index| }}
+                  <div class="customer-trade-item-view" data-uuid="{{item.uuid}}">{{item.name}}</div>
+                {{/each}}
+
+              </div>
+            </div>
+          
+            <div style="flex-basis:50px;flex-grow: 0;">
+              <hr />
+              <h3>Barter Status</h3>
+              <div style="text-align:center;">
+              <b style="color:{{#if customer.accepted}}green{{else}}red{{/if}}">{{#if customer.accepted}}Trade Accepted!{{else}}Considering Trade...{{/if}}</b>
+              </div>
+            </div>
+
+            <div style="flex-basis:50px;flex-grow: 0;margin-top: 5px;">
+              <button class="trader-accept-button">{{#if trader.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button>
+              <button class="trade-cancel-button">Cancel Trade</button>        
+            </div>
+
+          </div>          
+
         </div>
+
         
-
-        {{!-- <button class="customer-accept-button" >{{#if customer.accepted}}Accepted{{else}}Accept Trade?{{/if}}</button> --}}
       </div>
-      
-      <!-- Panel 5: Character 2's inventory items -->
-      {{!-- <div class="trade-panel">
-        <h3>{{customer.actor.name}} Inventory</h3>
-        <div id="customer-inventory" class="list">
-          <!-- Add list items here -->
-          {{#each customer.inventory as |item index| }}
-            <div class="customer-inventory-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
-          {{/each}}
 
-        </div>
-      </div>     --}}
 
-    </fieldset>
+    {{!-- </fieldset> --}}
 
 {{!-- </div> --}}

@@ -496,7 +496,7 @@ export class OSRICItemTrade extends Application {
                 itemsTraderReceived.forEach(item => {
                     utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
 
-                    ui.notifications.info(`${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
+                    console.log("ITEM-TRADE:", `${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
                 });
             }
         }
