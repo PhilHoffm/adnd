@@ -4,6 +4,95 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
+export class TradeManager {
+
+    /**
+     * 
+     * Handle socketed communication for trades
+     * 
+     * @param {*} data 
+     */
+    static async socketedCommunication(data) {
+        switch (data.type) {
+            case 'tradeOfferUpdated':
+                console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
+                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
+                    game.osric.ui.itemtrade._notifyTradeUpdate({});
+                    game.osric.ui.itemtrade.render(true);
+                }
+                break;
+
+            // tell other trade user trade accept status changed to refresh screen
+            case 'tradeAcceptUpdated':
+                console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                    game.osric.ui.itemtrade.render(true);
+                break;
+
+            // tell other trade user to initiate item trade
+            case 'tradeAccepted':
+                console.log("hooks.js game.socket.on tradeAccepted", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                    game.osric.ui.itemtrade.initiateTrade();
+                break;
+
+            // tell trader we've collected items and they can remove from their inventory
+            case 'tradeCompletedReceiving':
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                    game.osric.ui.itemtrade.resolveTraderBarteredItems();
+                break;
+
+            case 'tradeAskedToTrade':
+                console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser) {
+                    const requestedByUser = game.users.get(data.fromUser).name ?? "Unknown";
+                    if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
+                        const trader = game.actors.get(data.targetActorId);
+                        await trader.update({ 'system.tradeInfo.offer': [] });
+                        const customer = game.actors.get(data.fromActorId);
+                        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
+                        if (itemtrade) {
+                            game.osric.ui.itemtrade = itemtrade;
+                            itemtrade.render(true);
+                            itemtrade._customerAcceptedTradeRequest();
+                        }
+                    } else {
+                        //send refusal for trade request
+                        const dataPacket = {
+                            requestId: randomID(16),
+                            type: 'tradeCancelled',
+
+                            fromUser: game.user.id,
+                            targetUser: data.fromUser,
+                        }
+                        // Emit a socket event
+                        game.socket.emit('system.osric', dataPacket);
+                    }
+                }
+                break
+
+            case 'tradeCustomerAcceptedRequest':
+                console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
+                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
+                    game.osric.ui.itemtrade.render(true);
+                }
+                break;
+
+            case 'tradeCancelled':
+                console.log("hooks.js game.socket.on tradeCancelled", game.user.id, data.targetUser);
+                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
+                    game.osric.ui.itemtrade.tradeCancelled();
+                break;
+
+            default:
+                console.log("item-trade.js socketedCommunication Unknown data.type", { data });
+                break;
+        }
+    }
+
+} // end TradeManager
 
 function _getTradeCustomer() {
     const token = canvas.tokens.controlled?.[0];
@@ -392,17 +481,26 @@ export class OSRICItemTrade extends Application {
 
         // add items received from trade
         const itemsListGet = this.customer.actor.system.tradeInfo.offer;
-        const itemsGet = [];
-        for (const itemData of itemsListGet) {
-            const item = await fromUuid(itemData.uuid);
-            console.log("item-trade.js initiateTrade itemsListGet", { itemData, item })
-            const itemObject = item.toObject();
-            itemObject.system.quantity = itemData.quantity;
-            itemsGet.push(itemObject);
-        }
-        await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
-        this._notifyCompletedReceivingItems();
+        if (itemsListGet.length) {
+            const itemsGet = [];
+            for (const itemData of itemsListGet) {
+                const item = await fromUuid(itemData.uuid);
+                const itemObject = item.toObject();
+                itemObject.system.quantity = itemData.quantity;
+                itemsGet.push(itemObject);
+            }
+            // get clean copy before its modified in createEmbeddedDocuments
+            const itemsTraderReceived = duplicate(itemsGet);
+            await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
+            if (itemsTraderReceived.length) {
+                itemsTraderReceived.forEach(item => {
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
 
+                    ui.notifications.info(`${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
+                });
+            }
+        }
+        this._notifyCompletedReceivingItems();
     }
 
 

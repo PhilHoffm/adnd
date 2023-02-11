@@ -832,7 +832,7 @@ export async function setSaveCache(sourceActor, targetToken) {
  * @param {*} title 
  * @param {*} message 
  */
-export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message`, message = `Forgot something...`, img = '', rollMode = null) {
+export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message`, message = `Forgot something...`, img = '', rollMode = game.settings.get("core", "rollMode")) {
     let imageHTML = '';
     if (img) {
         imageHTML = `<div class="a25-image"><img src="${img}" height="64"/></div>`;

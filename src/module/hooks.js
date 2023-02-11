@@ -19,7 +19,7 @@ import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
-import { addTradeButton, OSRICItemTrade } from "./apps/item-trade.js";
+import { addTradeButton, OSRICItemTrade, TradeManager } from "./apps/item-trade.js";
 import { OSRICItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
 
@@ -227,88 +227,11 @@ export default function () {
 
         game.socket.on('system.osric', async (data) => {
             console.log("hooks.js game.socket.on", { data });
-            switch (data.type) {
-
-                case 'runAsGM':
-                    if (game.user.isGM)
-                        utilitiesManager.processGMCommand(data);
-                    break;
-
-                case 'tradeOfferUpdated':
-                    console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
-                        await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
-                        game.osric.ui.itemtrade._notifyTradeUpdate({});
-                        game.osric.ui.itemtrade.render(true);
-                    }
-                    break;
-
-                // tell other trade user trade accept status changed to refresh screen
-                case 'tradeAcceptUpdated':
-                    console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                        game.osric.ui.itemtrade.render(true);
-                    break;
-
-                // tell other trade user to initiate item trade
-                case 'tradeAccepted':
-                    console.log("hooks.js game.socket.on tradeAccepted", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                        game.osric.ui.itemtrade.initiateTrade();
-                    break;
-
-                // tell trader we've collected items and they can remove from their inventory
-                case 'tradeCompletedReceiving':
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                        game.osric.ui.itemtrade.resolveTraderBarteredItems();
-                    break;
-
-                case 'tradeAskedToTrade':
-                    console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser) {
-                        const requestedByUser = game.users.get(data.fromUser).name ?? "Unknown";
-                        if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
-                            const trader = game.actors.get(data.targetActorId);
-                            await trader.update({ 'system.tradeInfo.offer': [] });
-                            const customer = game.actors.get(data.fromActorId);
-                            const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
-                            if (itemtrade) {
-                                game.osric.ui.itemtrade = itemtrade;
-                                itemtrade.render(true);
-                                itemtrade._customerAcceptedTradeRequest();
-                            }
-                        } else {
-                            //send refusal for trade request
-                            const dataPacket = {
-                                requestId: randomID(16),
-                                type: 'tradeCancelled',
-
-                                fromUser: game.user.id,
-                                targetUser: data.fromUser,
-                            }
-                            // Emit a socket event
-                            game.socket.emit('system.osric', dataPacket);
-                        }
-                    }
-                    break
-
-                case 'tradeCustomerAcceptedRequest':
-                    console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
-                        await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
-                        game.osric.ui.itemtrade.render(true);
-                    }
-                    break;
-
-                case 'tradeCancelled':
-                    console.log("hooks.js game.socket.on tradeCancelled", game.user.id, data.targetUser);
-                    if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                        game.osric.ui.itemtrade.tradeCancelled();
-                    break;
-
-                default:
-                    console.log("hooks.js game.socket.on Unknown data.type", { data });
-                    break;
+            if (data.type === 'runAsGM') {
+                if (game.user.isGM)
+                    utilitiesManager.processGMCommand(data);
+            } else if (data.type.startsWith('trade')) {
+                TradeManager.socketedCommunication(data);
             }
         });
 
