@@ -46,9 +46,11 @@
               <div id="trader-trade" class="list">
                 <!-- Add list items here -->
                 {{#each trader.offer as |item index| }}
-                  <div class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+                  <div class="flexrow">
+                    <div style="flex-grow:2" class="trader-trade-item" data-uuid="{{item.uuid}}">{{item.name}}</div>
+                    <div style="flex-shrink:1" class="trader-trade-item-quantity" data-tooltip="Quantity offered in trade">{{item.quantity}}</div>
+                  </div>
                 {{/each}}
-
               </div>
             </div>
 

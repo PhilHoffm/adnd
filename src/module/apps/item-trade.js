@@ -369,7 +369,7 @@ export class OSRICItemTrade extends Application {
 
             console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
 
-            function toggleTradeItem(item, array) {
+            async function toggleTradeItem(item, array) {
                 let itemExists = false;
 
                 for (let i = 0; i < array.length; i++) {
@@ -380,13 +380,23 @@ export class OSRICItemTrade extends Application {
                     }
                 }
                 if (!itemExists) {
-                    array.push({ uuid: item.uuid, quantity: 1 });
+                    const maxcount = item.system.quantity;
+                    if (maxcount > 0) {
+                        let count = 1;
+                        if (maxcount > 1) {
+                            count = await dialogManager.dialogQuantity(1, maxcount, maxcount, `How many to trade?`, `Trading ${item.name}`, `Offer`, 'Cancel');
+                        }
+                        if (count)
+                            array.push({ uuid: item.uuid, quantity: count });
+                    } else {
+                        ui.notifications.error(`${item.name} has no more left and cannot be traded.`)
+                    }
                 }
             }
 
             const tradeItem = await fromUuid(itemUuid);
             const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer)
-            toggleTradeItem(tradeItem, offerBundle);
+            await toggleTradeItem(tradeItem, offerBundle);
             await this[type].actor.update({
                 'system.tradeInfo.offer': offerBundle,
                 'system.tradeInfo.accepted': false,
@@ -444,7 +454,8 @@ export class OSRICItemTrade extends Application {
 
         for (let i = 0; i < itemsArray.length; i++) {
             const item = await fromUuid(itemsArray[i].uuid);
-            items.push(item);
+            // items.push(item);
+            items.push({ uuid: item.uuid, name: item.name, img: item.img, quantity: itemsArray[i].quantity });
         }
         return items.sort((a, b) => { return a.name.localeCompare(b.name) });
     }
