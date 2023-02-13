@@ -87,7 +87,6 @@ export class TradeManager {
                         const tokenId = customerPlayer.getFlag("osric", 'tradeAsTokenId');
                         const token = canvas.tokens.get(tokenId);
                         const actor = token?.actor;
-                        console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", { tokenId, token, actor });
                         game.osric.ui.itemtrade.setCustomerActor(actor)
                     }
                     await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
@@ -123,8 +122,6 @@ export class TradeManager {
                 buttons: {
                     accept: {
                         label: "Accept",
-                        // callback: () => resolve(true)
-
                         callback: html => {
                             if (game.user.isGM)
                                 gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
@@ -142,7 +139,6 @@ export class TradeManager {
 
         if (confirmed && game.user.isGM) {
             const user = game.user;
-            // const tokenId = canvas.tokens.controlled?.[0].id;
             const tokenId = gmSelectedTokenId;
             await game.user.setFlag("osric", 'tradeAsTokenId', tokenId);
             console.log("game.user", game.user);
@@ -167,10 +163,14 @@ export class TradeManager {
 
 async function _getTradeCustomer() {
     const possibleCustomers = game.users.filter(u => u.active && u !== game.user);
+    // only list tokens that are not owned by connected game.users
+    const tokens = canvas.scene.tokens.filter(token => {
+        return !game.users.find(user => { return user.character?.id === token?.actor?.id });
+    });
 
     const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-make-request.hbs", {
         trader: game.user,
-        tokens: canvas.scene.tokens,
+        tokens: tokens,
         customers: possibleCustomers,
     });
 
@@ -184,7 +184,8 @@ async function _getTradeCustomer() {
                     label: "Select",
                     callback: html => {
                         let selectedId = html.find('#trade-player-select')[0].value;
-                        gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
+                        if (game.user.isGM)
+                            gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
                         console.log(`Selected player ID: ${selectedId}`);
                         resolve(selectedId);
                     }
@@ -204,8 +205,6 @@ async function _getTradeCustomer() {
 async function _getSourceOfTrade() {
     let actor = game.user.character;
     if (game.user.isGM) {
-        // const token = canvas.tokens.controlled?.[0];
-        // actor = token?.actor;
         actor = await TradeManager.getActorFromPlayer(game.user);
     }
     return actor;
@@ -293,7 +292,7 @@ export class OSRICItemTrade extends Application {
 
     /** @override */
     async getData() {
-        console.log("item-trade.js getData this", this);
+        // console.log("item-trade.js getData this", this);
 
         const data = await super.getData();
         data.this = this;
@@ -332,13 +331,6 @@ export class OSRICItemTrade extends Application {
     }
 
     _filterTradeableInventoryTypes(inventory, offer) {
-        // return inventory
-        //     .filter(function (item) {
-        //         return !offer.includes(item.uuid) && OSRIC.inventoryTypes.includes(item.type);
-        //     })
-        //     .sort(function (a, b) {
-        //         return a.name.localeCompare(b.name);
-        //     });
         return inventory
             .filter(function (item) {
                 return !offer.some(function (offerItem) {
@@ -378,12 +370,6 @@ export class OSRICItemTrade extends Application {
             console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
 
             function toggleTradeItem(item, array) {
-                // const index = array.findIndex(i => i === item.uuid);
-                // if (index !== -1) {
-                //     array.splice(index, 1);
-                // } else {
-                //     array.push({ uuid: item.uuid, quantity: 1 });
-                // }
                 let itemExists = false;
 
                 for (let i = 0; i < array.length; i++) {
@@ -455,11 +441,6 @@ export class OSRICItemTrade extends Application {
         const items = [];
         if (!itemsArray)
             return items;
-
-        // for (const itemUuid of itemsArray) {
-        //     const item = await fromUuid(itemUuid);
-        //     items.push(item);
-        // }
 
         for (let i = 0; i < itemsArray.length; i++) {
             const item = await fromUuid(itemsArray[i].uuid);
