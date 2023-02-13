@@ -584,12 +584,38 @@ export class OSRICItemTrade extends Application {
             const itemsTraderReceived = duplicate(itemsGet);
             await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
             if (itemsTraderReceived.length) {
+                let content = `<div><b>Received From ${this.customer.actor.name}</b></div><div class="traded-list flex">`;
                 itemsTraderReceived.forEach(item => {
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
+                    // chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
+
+                    content += `<div class="tradeChat-list flexrow">` +
+                        `<a class="action-icon" data-tooltip="${item.system.attributes.identified ? item.name : item.alias}">` +
+                        `<img src="${item.img}"/>` +
+                        `</a>` +
+                        `<a> ` +
+                        `${item.system.quantity} ${item.system.attributes.identified ? item.name : item.alias}` +
+                        `</a>` +
+                        `</div>`;
 
                     console.log("ITEM-TRADE:", `${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
                 });
+                content += '</div>';
+
+                let chatData = {
+                    content: content,
+                    user: game.user.id,
+                    speaker: { actor: this.trader.actor },
+                    type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+                };
+                //use user current setting? game.settings.get("core", "rollMode") 
+                const rollMode = game.settings.get("core", "rollMode")
+                if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
+                ChatMessage.create(chatData);
+            } else {
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
             }
+        } else {
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
         }
         this._notifyCompletedReceivingItems();
     }

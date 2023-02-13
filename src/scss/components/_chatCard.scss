@@ -71,12 +71,27 @@
     height: 29px;
 }
 
-.action-card, .weapon-card , .actionChat-list {
+.traded-list {
+    padding: 1px 0;
+    border-bottom: 1px solid #bbb;
+
+    div:nth-of-type(odd) {
+        background-color: $item-background-color;
+    }
+    div:nth-of-type(even) {
+        background-color: $item-background-alt-color;
+    } 
+    
+    .tradeChat-list {
+            padding: 1px;
+    }
+}
+.action-card, .weapon-card , .actionChat-list, .tradeChat-list {
     .action-icon {
         flex-basis: 25px;
         flex-grow: 0;
         font-size: 0.99em;
-        
+        padding-right: 3px;
         img {
             vertical-align:middle;
         }
