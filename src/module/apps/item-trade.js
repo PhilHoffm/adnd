@@ -212,13 +212,13 @@ async function _getSourceOfTrade() {
 
 export function addTradeButton(app, html) {
     console.log("item-trade.js addTradeButton", { app, html })
-    const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
+    const tradeButton = $(`<button class='playerlist-trade-button item-trade' title='Trade Items'> ` +
         `<i class='	fas fa-retweet'></i>` +
-        `Trade with other Player` +
+        `Request Trade` +
         `</button>`);
 
     tradeButton.click(async function (env) {
-        console.log("item-trade.js tradeButton", { env })
+        // console.log("item-trade.js tradeButton", { env })
         const player = await _getTradeCustomer();
         // this needs to go after finding trade customer..
         const trader = await _getSourceOfTrade();
