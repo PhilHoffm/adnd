@@ -108,10 +108,14 @@ export class TradeManager {
 
     static async showDialogTradeConfirmation(tradeUser) {
 
+        const tokens = canvas.scene.tokens.filter(token => {
+            return !game.users.find(user => { return tradeUser.character?.id === token?.actor?.id });
+        });
+
         const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-requested.hbs", {
             tradeUser,
             customerUser: game.user,
-            tokens: canvas.scene.tokens,
+            tokens: tokens,
         });
 
         let gmSelectedTokenId = null;
