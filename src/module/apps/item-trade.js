@@ -46,13 +46,20 @@ export class TradeManager {
             case 'tradeAskedToTrade':
                 console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, data.targetUser);
                 if (game.user.id === data.targetUser) {
-                    const requestedByUser = game.users.get(data.fromUser).name ?? "Unknown";
-                    if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
-                        const trader = game.actors.get(data.targetActorId);
+                    // if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
+                    if (await TradeManager.showDialogTradeConfirmation(game.users.get(data.fromUser))) {
+                        let trader = null;
+                        if (game.user.isGM) {
+                            trader = await TradeManager.getActorFromPlayer(game.user);
+                        } else {
+                            trader = game.user.character;
+                        }
                         await trader.update({ 'system.tradeInfo.offer': [] });
-                        const customer = game.actors.get(data.fromActorId);
-                        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
+                        // const customer = game.actors.get(data.fromActorId);
+                        const customerPlayer = game.users.get(data.fromUser);
+                        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customerPlayer })
                         if (itemtrade) {
+                            itemtrade.setCustomerActor(await TradeManager.getActorFromPlayer(customerPlayer));
                             game.osric.ui.itemtrade = itemtrade;
                             itemtrade.render(true);
                             itemtrade._customerAcceptedTradeRequest();
@@ -75,6 +82,14 @@ export class TradeManager {
             case 'tradeCustomerAcceptedRequest':
                 console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
                 if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
+                    const customerPlayer = game.users.get(data.fromUser);
+                    if (customerPlayer.isGM) {
+                        const tokenId = customerPlayer.getFlag("osric", 'tradeAsTokenId');
+                        const token = canvas.tokens.get(tokenId);
+                        const actor = token?.actor;
+                        console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", { tokenId, token, actor });
+                        game.osric.ui.itemtrade.setCustomerActor(actor)
+                    }
                     await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
                     game.osric.ui.itemtrade.render(true);
                 }
@@ -92,25 +107,111 @@ export class TradeManager {
         }
     }
 
+    static async showDialogTradeConfirmation(tradeUser) {
+
+        const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-requested.hbs", {
+            tradeUser,
+            customerUser: game.user,
+            tokens: canvas.scene.tokens,
+        });
+
+        let gmSelectedTokenId = null;
+        const confirmed = await new Promise((resolve, reject) => {
+            new Dialog({
+                title: "Trade Requested",
+                content: content,
+                buttons: {
+                    accept: {
+                        label: "Accept",
+                        // callback: () => resolve(true)
+
+                        callback: html => {
+                            if (game.user.isGM)
+                                gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
+                            resolve(true);
+                        }
+
+                    },
+                    cancel: {
+                        label: "Cancel",
+                        callback: () => resolve(false)
+                    }
+                }
+            }).render(true);
+        });
+
+        if (confirmed && game.user.isGM) {
+            const user = game.user;
+            // const tokenId = canvas.tokens.controlled?.[0].id;
+            const tokenId = gmSelectedTokenId;
+            await game.user.setFlag("osric", 'tradeAsTokenId', tokenId);
+            console.log("game.user", game.user);
+        }
+
+        return (confirmed);
+    }
+
+    static async getActorFromPlayer(player) {
+        let actor = player.character;
+        if (player.isGM) {
+            const tokenId = await player.getFlag("osric", 'tradeAsTokenId');
+            const token = canvas.tokens.get(tokenId);
+            actor = token.actor;
+        }
+
+        return actor;
+    }
+
 } // end TradeManager
 
-function _getTradeCustomer() {
-    const token = canvas.tokens.controlled?.[0];
-    return token?.actor;
+
+async function _getTradeCustomer() {
+    const possibleCustomers = game.users.filter(u => u.active && u !== game.user);
+
+    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-make-request.hbs", {
+        trader: game.user,
+        tokens: canvas.scene.tokens,
+        customers: possibleCustomers,
+    });
+
+    let gmSelectedTokenId = null;
+    const playerID = await new Promise((resolve, reject) => {
+        new Dialog({
+            title: "Select a Player",
+            content: content,
+            buttons: {
+                ok: {
+                    label: "Select",
+                    callback: html => {
+                        let selectedId = html.find('#trade-player-select')[0].value;
+                        gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
+                        console.log(`Selected player ID: ${selectedId}`);
+                        resolve(selectedId);
+                    }
+                }
+            }
+        }).render(true);
+    });
+
+    if (game.user.isGM) {
+        const tokenId = gmSelectedTokenId;
+        await game.user.setFlag("osric", 'tradeAsTokenId', tokenId);
+    }
+    const player = game.users.find(u => u.active && u.id === playerID);
+    return player;
 }
 //** get actor to place item on */
-function _getSourceOfTrade() {
-    // const token = canvas.tokens.controlled?.[0];
+async function _getSourceOfTrade() {
     let actor = game.user.character;
-    // console.log("item-trade.js _getTargetOfItem", { token, actor })
-    // if (token && token.isOwner) {
-    //     actor = token.actor;
-    // }
+    if (game.user.isGM) {
+        // const token = canvas.tokens.controlled?.[0];
+        // actor = token?.actor;
+        actor = await TradeManager.getActorFromPlayer(game.user);
+    }
     return actor;
 }
 
 export function addTradeButton(app, html) {
-    return ;
     console.log("item-trade.js addTradeButton", { app, html })
     const tradeButton = $(`<button class='item-trade' title='Trade Items'> ` +
         `<i class='	fas fa-retweet'></i>` +
@@ -119,47 +220,30 @@ export function addTradeButton(app, html) {
 
     tradeButton.click(async function (env) {
         console.log("item-trade.js tradeButton", { env })
-        const trader = _getSourceOfTrade();
-        const customer = _getTradeCustomer();
-        if (!customer) {
-            ui.notifications.error(`You must select token of target to initiate trade with.`);
-        } else {
-            const customerIds = game.users.filter(u => u.character?.id == customer.id && u.active);
-            if (customerIds && customerIds.length) {
-                if (!trader) {
-                    ui.notifications.error(`Must control an actor to trade items.`);
-                }
-                if (!customer) {
-                    ui.notifications.error(`Must select a token to trade with.`);
-                }
-                const itemtrade = new OSRICItemTrade({ trader: trader, customer: customer })
-                if (itemtrade) {
-                    game.osric.ui.itemtrade = itemtrade;
-                    await itemtrade._requestTradeWithPlayer();
-                    ui.notifications.notify(`Waiting on trade request approval from ${customer.name}...`);
-                    // we dont show until we get trade with customer accepted
-                    // itemtrade.render(true);
-                } else {
-                    ui.notifications.error(`Cannot create Trade widow...`);
-                }
-            } else {
-                ui.notifications.error(`No player connected currently controlling that actor.`);
-            }
-        }
-        // if (!game.osric.ui.itemtrade) {
-        //     ui.notifications.warn(`Player trading offline...`);
-        //     return;
-        // }
-        // if (game.osric.ui.itemtrade._getSourceOfTrade()) {
-        //     game.osric.ui.itemtrade.render(true);
-        // } else {
-        //     ui.notifications.error(`Must control an actor or select token to trade items.`);
-        // }
+        const player = await _getTradeCustomer();
+        // this needs to go after finding trade customer..
+        const trader = await _getSourceOfTrade();
+        //
 
+        if (!trader) {
+            ui.notifications.error(`Must control an actor to trade items.`);
+        }
+        const itemtrade = new OSRICItemTrade({ trader: trader, customer: player })
+        if (itemtrade) {
+            game.osric.ui.itemtrade = itemtrade;
+            await itemtrade._requestTradeWithPlayer();
+            ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
+        } else {
+            ui.notifications.error(`Cannot create Trade widow...`);
+        }
     });
 
     html.find("ol#player-list").append(tradeButton);
 }
+/**
+ * Trader is an actor object
+ * Customer is a player object (gm uses setFlag for actor, players use game.user.character)
+ */
 export class OSRICItemTrade extends Application {
     constructor(params) {
         super(params)
@@ -171,11 +255,12 @@ export class OSRICItemTrade extends Application {
             userId: game.user.id,
         };
 
-        const userIds = game.users.filter(u => u.character?.id == params.customer.id && u.active);
-        this.customer = {
-            actor: params.customer,
-            userId: userIds[0].id,
-        };
+        if (params.customer) {
+            this.customer = {
+                actor: params.customer.character,
+                userId: params.customer.id,
+            };
+        }
 
         this.trader.actor.system.tradeInfo = {
             offer: [],
@@ -198,6 +283,12 @@ export class OSRICItemTrade extends Application {
             height: 830,
             scrollY: [".list"],
         });
+    }
+
+    setCustomerActor(actor) {
+        console.log("setCustomerActor", { actor })
+        this.customer.actor = actor;
+        console.log("setCustomerActor", this.customer)
     }
 
     /** @override */
@@ -425,7 +516,7 @@ export class OSRICItemTrade extends Application {
             targetUser: this.customer.userId,
 
             fromActorId: this.trader.actor.id,
-            targetActorId: this.customer.actor.id,
+            targetActorId: this.customer?.actor?.id,
         }
         // Emit a socket event
         await game.socket.emit('system.osric', dataPacket);
