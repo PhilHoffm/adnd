@@ -95,6 +95,17 @@ export const registerSystemSettings = function () {
   });
 
 
+  //const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
+  game.settings.register("osric", "initiativeUseSpeed", {
+    name: "SETTINGS.OsricinitiativeUseSpeed",
+    hint: "SETTINGS.OsricinitiativeUseSpeedTT",
+    scope: "world",
+    config: true,
+    default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
     name: "SETTINGS.OsricinitiativeFormula",

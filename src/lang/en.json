@@ -600,6 +600,9 @@
         "OsricinitiativeFormula": "Initiative: Dice formula",
         "OsricinitiativeFormulaTT": "Formula of the dice rolls for initative.",
 
+        "OsricinitiativeUseSpeed":"Initiative: Use Speed/Cast",
+        "OsricinitiativeUseSpeedTT":"Using spell or weapon will trigger initiative roll including cast time or speed.",
+
         "OsricInitiativeAscending": "Initiative: Ascending",
         "OsricInitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
 

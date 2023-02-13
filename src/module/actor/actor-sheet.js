@@ -1245,7 +1245,9 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // console.log("actor-sheet.js _itemChatRoll", { item });
-    if (this.actor.getCombatant() && !this.actor.initiative) {
+    // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
+    const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
+    if (initiativeUseSpeed && this.actor.getCombatant() && !this.actor.initiative) {
       const combatant = this.actor.getCombatant();
       // console.log("actor-sheet.js _itemChatRoll NEEDS INITIATIVE", { combatant });
       let initSpeed = 0;

@@ -230,7 +230,7 @@ export function addTradeButton(app, html) {
         const itemtrade = new OSRICItemTrade({ trader: trader, customer: player })
         if (itemtrade) {
             game.osric.ui.itemtrade = itemtrade;
-            await itemtrade._requestTradeWithPlayer();
+            itemtrade._requestTradeWithPlayer();
             ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
         } else {
             ui.notifications.error(`Cannot create Trade widow...`);
