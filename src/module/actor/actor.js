@@ -145,6 +145,7 @@ export class OSRICActor extends Actor {
 
     // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
+    await this._prepareMemorization(data);
 
     //
 
@@ -189,14 +190,12 @@ export class OSRICActor extends Actor {
      * handlebars to generate specific output in the spell/memorization
      * section
      * 
-     * Currently we only care if the value is 1 (not enough) or 2 (to full)
-     * 
      * @param {*} data 
      */
   _prepareMemorizationSlotData(data) {
     const osricVariant = OSRIC.settings.osricVariant;
 
-    // console.log("actor.js _prepareMemorizationSlotData data", this, data)
+    console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
 
     // data.spellInfo.slots.arcane.1 ADD #
     data.memorizations = {};
@@ -259,8 +258,37 @@ export class OSRICActor extends Actor {
 
     }
 
+    console.log("actor.js _prepareMemorizationSlotData 2", duplicate(data), this)
+
     this.hasSpellSlots = hasSpellSlots;
   }
+
+
+  /**
+   * 
+   * data for memslots we only need if we have a sheet populated
+   * 
+   * @param {*} data 
+   */
+  async _prepareMemorization(data) {
+    // console.log("actor.js _prepareMemorization", { data }, this)
+    for (const spellType of ['arcane', 'divine']) {
+      if (data?.memorizations?.[spellType]) {
+        for (let level = 0; level < data.memorizations[spellType].memslots.length; level++) {
+          for (let slot = 0; slot < Object.values(data.memorizations[spellType].memslots[level]).length; slot++) {
+            const spellId = data.memorizations[spellType].memslots[level][slot].id;
+            if (spellId) {
+              let spellItem = this.getEmbeddedDocument("Item", spellId)
+              if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
+
+              if (spellItem) data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+            }
+          }
+        }
+      }
+    }
+  }
+
 
   /**
   * 

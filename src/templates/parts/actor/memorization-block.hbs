@@ -1,7 +1,6 @@
 {{#if actor.hasSpellSlots}}
 <div class="disabled-grouping-border">
     <div class="spells-list">
-        
         {{#each system.memorizations as |slotData spellType|}}
         <fieldset class="border-top">
             <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>

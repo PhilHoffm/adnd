@@ -68,8 +68,6 @@ export class OSRICActorSheet extends ActorSheet {
 
       this._prepareMatrix(dataBundle);
 
-      await this._prepareMemorization(dataBundle)
-
       // console.log("actor-sheet.js getData ", {sheetData})
     }
 
@@ -489,31 +487,6 @@ export class OSRICActorSheet extends ActorSheet {
     }
   }
 
-
-  /**
-   * 
-   * data for memslots we only need if we have a sheet populated
-   * 
-   * @param {*} data 
-   */
-  async _prepareMemorization(data) {
-    for (const spellType of ['arcane', 'divine']) {
-      if (data.system?.memorizations?.[spellType]) {
-        for (let level = 0; level < data.system.memorizations[spellType].memslots.length; level++) {
-          for (let slot = 0; slot < Object.values(data.system.memorizations[spellType].memslots[level]).length; slot++) {
-            const spellId = data.system.memorizations[spellType].memslots[level][slot].id;
-            if (spellId) {
-              let spellItem = this.actor.getEmbeddedDocument("Item", spellId)
-              // if (!spellItem) spellItem = game.items.get(spellId);
-              if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
-
-              if (spellItem) data.system.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
-            }
-          }
-        }
-      }
-    }
-  }
 
   // TODO implement this...
   /**

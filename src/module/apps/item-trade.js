@@ -639,6 +639,12 @@ export class OSRICItemTrade extends Application {
                 const item = await fromUuid(itemData.uuid);
                 const itemObject = item.toObject();
                 itemObject.system.quantity = itemData.quantity;
+
+                // trade spell, remove learned flag.
+                if (itemObject.type === 'spell') {
+                    itemObject.system.learned = false;
+                }
+
                 itemsGet.push(itemObject);
             }
             // get clean copy before its modified in createEmbeddedDocuments
