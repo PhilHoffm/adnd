@@ -1,6 +1,21 @@
 .trade-box {
+
     .trade-window{
         height:100%;
+
+        .trade-icon {
+            flex-basis: 25px;
+            flex-grow: 0;
+            font-size: 0.99em;
+            padding-right: 3px;
+            img {
+                vertical-align:middle;
+            }
+        }
+
+        .currency {
+            border: 1px solid #bbb;
+        }
         .trade-panel {
             border: 1px solid black;
             margin: 2px;
@@ -18,13 +33,8 @@
         }        
     
         #trader-inventory,#trader-trade,#customer-trade.list {
-            // height: 25px;
-            // line-height: 24px;
             padding: 1px 0;
             border-bottom: 1px solid #bbb;
-            // overflow: hidden;
-            // text-overflow: ellipsis;
-            // white-space: nowrap ;
         
             div:nth-of-type(odd) {
                 background-color: $item-background-color;

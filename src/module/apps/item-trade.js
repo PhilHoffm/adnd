@@ -54,7 +54,7 @@ export class TradeManager {
                         } else {
                             trader = game.user.character;
                         }
-                        await trader.update({ 'system.tradeInfo.offer': [] });
+                        await trader.update({ 'system.tradeInfo.offer': [], 'system.tradeInfo.currency': [], });
                         // const customer = game.actors.get(data.fromActorId);
                         const customerPlayer = game.users.get(data.fromUser);
                         const itemtrade = new OSRICItemTrade({ trader: trader, customer: customerPlayer })
@@ -89,7 +89,7 @@ export class TradeManager {
                         const actor = token?.actor;
                         game.osric.ui.itemtrade.setCustomerActor(actor)
                     }
-                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [] });
+                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [], 'system.tradeInfo.currency': [], });
                     game.osric.ui.itemtrade.render(true);
                 }
                 break;
@@ -267,6 +267,7 @@ export class OSRICItemTrade extends Application {
 
         this.trader.actor.system.tradeInfo = {
             offer: [],
+            currency: [],
             accepted: false,
         };
         this.trader.actor.update({ 'system.tradeInfo': {} })
@@ -304,13 +305,16 @@ export class OSRICItemTrade extends Application {
         data.config = OSRIC;
         data.trader = {
             actor: this.trader.actor,
+            currency: this._buildCurrencyList(this.trader.actor),
             offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),
+            currencyOffer: this._buildCurrencyOffer(this.trader.actor),
             inventory: this._filterTradeableInventoryTypes(this.trader.actor.items, this.trader.actor.system.tradeInfo.offer),
             accepted: this.trader.actor.system.tradeInfo.accepted,
         };
         data.customer = {
             actor: this.customer.actor,
             offer: await this._buildOffers(this.customer.actor.system.tradeInfo?.offer),
+            currencyOffer: this._buildCurrencyOffer(this.customer.actor),
             accepted: this.customer.actor.system.tradeInfo?.accepted,
         };
 
@@ -322,14 +326,17 @@ export class OSRICItemTrade extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
+        html.find('.trade-panel #trader-currency .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
+        html.find('.trade-panel #trader-currencyOffer .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
+
         html.find('.trade-panel #trader-inventory .trader-inventory-item').click((event) => this._selectInventory(event, 'trader'));
-        html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
+        // html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
 
         html.find('.trade-panel .trader-accept-button').click((event) => this._toggleAccepted(event, 'trader'));
-        html.find('.trade-panel .customer-accept-button').click((event) => this._toggleAccepted(event, 'customer'));
+        // html.find('.trade-panel .customer-accept-button').click((event) => this._toggleAccepted(event, 'customer'));
 
         html.find('.trade-panel #trader-trade .trader-trade-item').click((event) => this._selectInventory(event, 'trader'));
-        html.find('.trade-panel #customer-trade .customer-trade-item').click((event) => this._selectInventory(event, 'customer'));
+        // html.find('.trade-panel #customer-trade .customer-trade-item').click((event) => this._selectInventory(event, 'customer'));
 
         html.find('.trade-panel .trade-cancel-button').click((event) => this._cancelTrade(event));
     }
@@ -346,6 +353,52 @@ export class OSRICItemTrade extends Application {
             });
     }
 
+    // build a list of coins that are not in trade offer
+    _buildCurrencyList(actor) {
+        const currency = Object.keys(duplicate(actor.system.currency))
+            .filter(key => !actor.system.tradeInfo?.currency[key])
+            .reverse()
+            .reduce((obj, key) => {
+                obj[key] = actor.system.currency[key];
+                return obj;
+            }, {});
+        return currency;
+    }
+
+    _buildCurrencyOffer(actor) {
+        const currencyOffer = Object.keys(actor.system.tradeInfo.currency);
+        const currency = {};
+        if (currencyOffer && currencyOffer.length) {
+            for (let i = currencyOffer.length - 1; i >= 0; i--) {
+                if (actor.system.tradeInfo.currency[currencyOffer[i]] > 0)
+                    currency[currencyOffer[i]] = actor.system.tradeInfo.currency[currencyOffer[i]];
+            }
+        }
+        return currency;
+    }
+    //When player clicks on coin to offer
+    async _selectCoin(event, type) {
+        if (!this.tradeLock) {
+
+            event.preventDefault();
+            const element = event.currentTarget;
+            const dataset = element.dataset;
+            const coinType = dataset.type;
+            const coinMax = parseInt(this[type].actor.system.currency[coinType]);
+            const coinName = game.i18n.localize(`OSRIC.currency.${coinType}`);
+            console.log("item-trade.js _selectCoin", { coinType, coinMax, coinName })
+            if (this[type].actor.system.tradeInfo.currency[coinType]) {
+                await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
+            } else {
+                const coins = await dialogManager.dialogQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
+                if (coins > 0) {
+                    await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: coins })
+                }
+            }
+            this._notifyOfferUpdate();
+            this.render();
+        }
+    }
 
     async _toggleAccepted(event, type) {
         if (!this.tradeLock) {
@@ -388,12 +441,12 @@ export class OSRICItemTrade extends Application {
                     if (maxcount > 0) {
                         let count = 1;
                         if (maxcount > 1) {
-                            count = await dialogManager.dialogQuantity(1, maxcount, maxcount, `How many to trade?`, `Trading ${item.name}`, `Offer`, 'Cancel');
+                            count = await dialogManager.dialogQuantity(1, maxcount, maxcount, `Trade how many?`, `Trading ${item.name}`, `Offer`, 'Cancel');
                         }
                         if (count)
                             array.push({ uuid: item.uuid, quantity: count });
                     } else {
-                        ui.notifications.error(`${item.name} has no more left and cannot be traded.`)
+                        ui.notifications.error(`${item.name} none left, cannot be traded.`)
                     }
                 }
             }
@@ -572,6 +625,10 @@ export class OSRICItemTrade extends Application {
 
         // add items received from trade
         const itemsListGet = this.customer.actor.system.tradeInfo.offer;
+        const coinsToGet = this.customer.actor.system.tradeInfo.currency;
+        let sendMessage = false;
+        let content = `<div><b>Received From ${this.customer.actor.name}</b></div><div class="traded-list flex">`;
+
         if (itemsListGet.length) {
             const itemsGet = [];
             for (const itemData of itemsListGet) {
@@ -584,39 +641,60 @@ export class OSRICItemTrade extends Application {
             const itemsTraderReceived = duplicate(itemsGet);
             await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
             if (itemsTraderReceived.length) {
-                let content = `<div><b>Received From ${this.customer.actor.name}</b></div><div class="traded-list flex">`;
+                sendMessage = true;
                 itemsTraderReceived.forEach(item => {
                     // chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
 
                     content += `<div class="tradeChat-list flexrow">` +
-                        `<a class="action-icon" data-tooltip="${item.system.attributes.identified ? item.name : item.alias}">` +
-                        `<img src="${item.img}"/>` +
-                        `</a>` +
-                        `<a> ` +
-                        `${item.system.quantity} ${item.system.attributes.identified ? item.name : item.alias}` +
-                        `</a>` +
+                        `<a class="action-icon" data-tooltip="${item.system.attributes.identified ? item.name : item.alias}"><img src="${item.img}"/></a>` +
+                        `<a> ${item.system.quantity} ${item.system.attributes.identified ? item.name : item.alias}</a>` +
                         `</div>`;
 
                     console.log("ITEM-TRADE:", `${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
                 });
                 content += '</div>';
 
-                let chatData = {
-                    content: content,
-                    user: game.user.id,
-                    speaker: { actor: this.trader.actor },
-                    type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
-                };
-                //use user current setting? game.settings.get("core", "rollMode") 
-                const rollMode = game.settings.get("core", "rollMode")
-                if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
-                ChatMessage.create(chatData);
             } else {
                 utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
+            }
+        } else if (coinsToGet && Object.keys(coinsToGet).length) {
+            sendMessage = true;
+            const coinType = Object.keys(coinsToGet);
+            const updates = {};
+            for (let i = 0; i < coinType.length; i++) {
+                if (coinsToGet[coinType[i]] > 0) {
+                    const coins = parseInt(this.trader.actor.system.currency[coinType[i]]) + parseInt(coinsToGet[coinType[i]]);
+                    updates[`system.currency.${coinType[i]}`] = coins;
+
+                    content += `<div class="tradeChat-list flexrow">` +
+                        `<a class="action-icon" data-tooltip="${OSRIC.currency[coinType[i]]}"><img src="${OSRIC.icons.general.currency[coinType[i]]}"/></a>` +
+                        `<a>${coinsToGet[coinType[i]]} ${coinType[i]}</a>` +
+                        `</div>`;
+
+                    console.log("ITEM-TRADE:", `${this.trader.actor.name} received ${coinsToGet[coinType[i]]} ${coinType[i]}.`);
+                }
+            }
+            console.log("item-trade.js initiateTrade", { updates });
+            if (Object.keys(updates).length) {
+                await this.trader.actor.update(updates);
             }
         } else {
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
         }
+
+        if (sendMessage) {
+            let chatData = {
+                content: content,
+                user: game.user.id,
+                speaker: { actor: this.trader.actor },
+                type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+            };
+            //use user current setting? game.settings.get("core", "rollMode") 
+            const rollMode = game.settings.get("core", "rollMode")
+            if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
+            ChatMessage.create(chatData);
+        }
+
         this._notifyCompletedReceivingItems();
     }
 
@@ -627,6 +705,24 @@ export class OSRICItemTrade extends Application {
     async resolveTraderBarteredItems() {
         // update/delete items from your side of trade
         const itemsListGive = this.trader.actor.system.tradeInfo.offer;
+        const currencySpent = this.trader.actor.system.tradeInfo.currency;
+
+        if (currencySpent && Object.keys(currencySpent).length) {
+            const coinType = Object.keys(currencySpent);
+            const updates = {};
+            for (let i = 0; i < coinType.length; i++) {
+                if (currencySpent[coinType[i]] > 0) {
+                    let spent = parseInt(this.trader.actor.system.currency[coinType[i]]) - parseInt(currencySpent[coinType[i]]);
+                    if (spent < 0)
+                        spent = 0;
+                    updates[`system.currency.${coinType[i]}`] = spent;
+                }
+            }
+            if (Object.keys(updates).length) {
+                await this.trader.actor.update(updates);
+            }
+        }
+
         const deleteItemIds = [];
         for (const itemData of itemsListGive) {
             const item = await fromUuid(itemData.uuid);
@@ -658,11 +754,11 @@ export class OSRICItemTrade extends Application {
     }
     /** @override to automate both sides accepted so trade */
     async render(force, options) {
+        super.render(force, options);
+        // if both have accepted initiate trade
         if (this.trader.actor.system.tradeInfo.accepted &&
             this.customer.actor.system.tradeInfo.accepted) {
             this.initiateTrade();
-        } else {
-            super.render(force, options);
         }
     }
 }

@@ -50,6 +50,13 @@ OSRIC.icons = {
                 "defeated": "systems/osric/icons/general/rip.png",
             }
         },
+        "currency": {
+            "cp": "icons/commodities/currency/coin-engraved-waves-copper.webp",
+            "sp": "icons/commodities/currency/coin-embossed-unicorn-silver.webp",
+            "gp": "icons/commodities/currency/coin-plain-portal-gold.webp",
+            "ep": "icons/commodities/currency/coin-engraved-oval-steel.webp",
+            "pp": "icons/commodities/currency/coin-inset-lightning-silver.webp",
+        },
         "actors": {
             "lootable": "icons/containers/chest/chest-reinforced-steel-brown.webp"
         }
