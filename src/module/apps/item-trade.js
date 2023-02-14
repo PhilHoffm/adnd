@@ -289,6 +289,7 @@ export class OSRICItemTrade extends Application {
         });
     }
 
+    /** set customer actor because they are GM  */
     setCustomerActor(actor) {
         console.log("setCustomerActor", { actor })
         this.customer.actor = actor;
@@ -341,6 +342,7 @@ export class OSRICItemTrade extends Application {
         html.find('.trade-panel .trade-cancel-button').click((event) => this._cancelTrade(event));
     }
 
+    /** filter tradeable inventory for html template view */
     _filterTradeableInventoryTypes(inventory, offer) {
         return inventory
             .filter(function (item) {
@@ -365,6 +367,7 @@ export class OSRICItemTrade extends Application {
         return currency;
     }
 
+    /** build currency object to display in html template */
     _buildCurrencyOffer(actor) {
         const currencyOffer = Object.keys(actor.system.tradeInfo.currency);
         const currency = {};
@@ -400,6 +403,7 @@ export class OSRICItemTrade extends Application {
         }
     }
 
+    /** toggle the accepted in trade for trader */
     async _toggleAccepted(event, type) {
         if (!this.tradeLock) {
             event.preventDefault();
@@ -674,7 +678,6 @@ export class OSRICItemTrade extends Application {
                     console.log("ITEM-TRADE:", `${this.trader.actor.name} received ${coinsToGet[coinType[i]]} ${coinType[i]}.`);
                 }
             }
-            console.log("item-trade.js initiateTrade", { updates });
             if (Object.keys(updates).length) {
                 await this.trader.actor.update(updates);
             }
