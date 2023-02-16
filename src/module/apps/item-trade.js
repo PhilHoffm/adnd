@@ -54,7 +54,11 @@ export class TradeManager {
                         } else {
                             trader = game.user.character;
                         }
-                        await trader.update({ 'system.tradeInfo.offer': [], 'system.tradeInfo.currency': [], });
+                        await trader.update({
+                            'system.tradeInfo.offer': [],
+                            'system.tradeInfo.currency': [],
+                            'system.tradeInfo.accepted': false,
+                        });
                         // const customer = game.actors.get(data.fromActorId);
                         const customerPlayer = game.users.get(data.fromUser);
                         const itemtrade = new OSRICItemTrade({ trader: trader, customer: customerPlayer })
@@ -89,7 +93,11 @@ export class TradeManager {
                         const actor = token?.actor;
                         game.osric.ui.itemtrade.setCustomerActor(actor)
                     }
-                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.offer': [], 'system.tradeInfo.currency': [], });
+                    await game.osric.ui.itemtrade.trader.actor.update({
+                        'system.tradeInfo.offer': [],
+                        'system.tradeInfo.currency': [],
+                        'system.tradeInfo.accepted': false,
+                    });
                     game.osric.ui.itemtrade.render(true);
                 }
                 break;
