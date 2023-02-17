@@ -1298,11 +1298,12 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inve
     }
 
 
+    /**search for every piece of item.name in every part of the object name in the list of objects     */
     function searchObjectsByName(item, objectList) {
         const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const filteredList = objectList.filter((obj) => {
             const name = obj.name.toLowerCase();
-            const nameWords = name.split(/\s+/);
+            const nameWords = name.split(/[,\s]+/);
             const queryWords = escapedQuery.toLowerCase().split(/\s+/);
 
             const found = queryWords.some((word) => { return nameWords.some((nameWord) => { return nameWord.includes(word) }) })
@@ -1316,6 +1317,6 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inve
 
     const foundItems = searchObjectsByName(itemToMatch, targetActor.items);
 
-
+    //for now we only need the first item if it's found.
     return foundItems[0] ?? null;
 }
