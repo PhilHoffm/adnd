@@ -195,7 +195,7 @@ export class OSRICActor extends Actor {
   _prepareMemorizationSlotData(data) {
     const osricVariant = OSRIC.settings.osricVariant;
 
-    console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
+    // console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
 
     // data.spellInfo.slots.arcane.1 ADD #
     data.memorizations = {};
@@ -258,7 +258,7 @@ export class OSRICActor extends Actor {
 
     }
 
-    console.log("actor.js _prepareMemorizationSlotData 2", duplicate(data), this)
+    // console.log("actor.js _prepareMemorizationSlotData 2", duplicate(data), this)
 
     this.hasSpellSlots = hasSpellSlots;
   }
@@ -1463,18 +1463,44 @@ export class OSRICActor extends Actor {
         }
       }
 
-      let item;
+      let items;
       try {
-        item = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
-        if (this.sheet && ['background', 'race'].includes(item.type)) {
-          this.sheet._reconfigureAcademics(item, this.getMaxLevel());
+        items = await super.createEmbeddedDocuments(embeddedName, data, contextopt);
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          switch (item.type) {
+
+            case 'background':
+            case 'race':
+              if (this.sheet) {
+                this.sheet._reconfigureAcademics(item, this.getMaxLevel());
+              }
+              break
+
+            case 'weapon':
+              const foundProf = utilitiesManager.findSimilarItem(this, item, ['weapon'], 'proficiency');
+              if (foundProf) {
+                const include = await dialogManager.dialogConfirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);
+                if (include) {
+                  let appliedBundle = foundry.utils.deepClone(Object.values(getProperty(foundProf, "system.appliedto")) || []);
+                  // appliedBundle = Object.values(appliedBundle);
+                  appliedBundle.push({ id: item.id })
+                  await foundProf.update({ "system.appliedto": appliedBundle });
+                }
+              }
+              break;
+
+            default:
+              break;
+          }
         }
+
       } catch (error) {
         ui.notifications.warn(`Error: ${error}.`);
         // console.log("actor.js createEmbeddedDocuments", error);
       }
 
-      return item;
+      return items;
     }
     return undefined;
   }

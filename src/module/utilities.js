@@ -1239,6 +1239,7 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
 
 
 
+
 /**
  * 
  * Find a item name/type match in current inventory of actor if it exists
@@ -1246,31 +1247,75 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
  * finds itemToMatch.name split up by space or comma to see if its in the item.name 
  * of the actors inventory of items
  * 
- * @param {*} targetActor 
- * @param {*} itemToMatch 
+ * @param {*} targetActor actor these items exist on
+ * @param {*} itemToMatch item object to find similar
+ * @param {*} itemTypes  Filter itemToMatch types out (optional)
+ * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns 
  */
-export function findSimilarItem(targetActor, itemToMatch) {
+export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inventoryTypes, matchToType = null) {
 
-    //if this isnt a item type valid to look for others
-    if (!OSRIC.inventoryTypes.includes(itemToMatch.type))
+    console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
+
+    //if this isnt a item type valid to look for, return not found
+    if (itemTypes.length &&
+        !itemTypes.includes(itemToMatch.type))
         return undefined;
 
     if (itemToMatch?.system?.attributes?.magic &&
         !itemToMatch?.system?.attributes?.identified)
         return undefined;
 
-    const targetNameWords = itemToMatch.name.split(/[\s,]+/);
-    const targetNameRegex = new RegExp(targetNameWords
-        .filter(word => word.length >= 2)
-        .join(".*?"), "i");
+    // const targetNameWords = itemToMatch.name.split(/[\s,]+/);
+    // const targetNameRegex = new RegExp(targetNameWords
+    //     .filter(word => word.length >= 2)
+    //     .join(".*?"), "i");
 
     // console.log("utilities.js findSimilarItem", { targetNameWords, targetNameRegex });
 
-    const foundItem = targetActor.items.find(item => {
-        return itemToMatch.type === item.type &&
-            targetNameRegex.test(item.name);
-    });
+    // const foundItem = targetActor.items.find(item => {
+    //     const found = targetNameRegex.test(item.name);
+    //     const matchType = matchToType ? item.type === matchToType : itemToMatch.type === item.type;
 
-    return foundItem;
+    //     console.log("utilities.js findSimilarItem", { item, found, matchType });
+
+    //     return (matchType && found);
+    // });
+
+
+    function searchObjectsByName(item, objectList) {
+        const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const filteredList = objectList.filter((obj) => {
+            const name = obj.name.toLowerCase();
+            const regex = new RegExp('\\b' + escapedQuery.toLowerCase() + '\\b', 'g');
+            const found = regex.test(name) && escapedQuery.length > 2;
+            const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
+
+            console.log("utilities.js findSimilarItem", { name, regex, found, matchType });
+            return matchType && found;
+        });
+        return filteredList;
+    }
+
+
+    function searchObjectsByName(item, objectList) {
+        const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const filteredList = objectList.filter((obj) => {
+            const name = obj.name.toLowerCase();
+            const nameWords = name.split(/\s+/);
+            const queryWords = escapedQuery.toLowerCase().split(/\s+/);
+
+            const found = queryWords.some((word) => { return nameWords.some((nameWord) => { return nameWord.includes(word) }) })
+            const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
+            const longEnough = escapedQuery.length > 2;
+
+            return longEnough && matchType && found;
+        });
+        return filteredList;
+    }
+
+    const foundItems = searchObjectsByName(itemToMatch, targetActor.items);
+
+
+    return foundItems[0] ?? null;
 }
