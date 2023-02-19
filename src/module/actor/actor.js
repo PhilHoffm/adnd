@@ -1398,16 +1398,20 @@ export class OSRICActor extends Actor {
     console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
 
     for (const newItem of data) {
-      const itemFound = utilitiesManager.findSimilarItem(this, newItem);
-      if (itemFound) {
-        // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-        const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`, `Combine Items?`);
-        if (combine) {
-          const addQuantity = parseInt(newItem.system.quantity);
-          await itemFound.update({ 'system.quantity': (parseInt(itemFound.system.quantity) + addQuantity) })
-          const index = data.findIndex(item => item.name === newItem.name);
-          if (index !== -1) {
-            data.splice(index, 1);
+      const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
+      if (itemsFound.length) {
+        for (let i = 0; i < itemsFound.length; i++) {
+          const itemFound = itemsFound[i];
+          // console.log("actor.js createEmbeddedDocuments create", { itemFound });
+          const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`, `Combine Items?`);
+          if (combine) {
+            const addQuantity = parseInt(newItem.system.quantity);
+            await itemFound.update({ 'system.quantity': (parseInt(itemFound.system.quantity) + addQuantity) })
+            const index = data.findIndex(item => item.name === newItem.name);
+            if (index !== -1) {
+              data.splice(index, 1);
+            }
+            break;
           }
         }
       }
@@ -1478,14 +1482,18 @@ export class OSRICActor extends Actor {
               break
 
             case 'weapon':
-              const foundProf = utilitiesManager.findSimilarItem(this, item, ['weapon'], 'proficiency');
-              if (foundProf) {
-                const include = await dialogManager.dialogConfirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);
-                if (include) {
-                  let appliedBundle = foundry.utils.deepClone(Object.values(getProperty(foundProf, "system.appliedto")) || []);
-                  // appliedBundle = Object.values(appliedBundle);
-                  appliedBundle.push({ id: item.id })
-                  await foundProf.update({ "system.appliedto": appliedBundle });
+              const foundProfs = utilitiesManager.findSimilarItem(this, item, ['weapon'], 'proficiency');
+              if (foundProfs.length) {
+                for (let i = 0; i < foundProfs.length; i++) {
+                  const foundProf = foundProfs[i];
+                  const include = await dialogManager.dialogConfirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);
+                  if (include) {
+                    let appliedBundle = foundry.utils.deepClone(Object.values(getProperty(foundProf, "system.appliedto")) || []);
+                    // appliedBundle = Object.values(appliedBundle);
+                    appliedBundle.push({ id: item.id })
+                    await foundProf.update({ "system.appliedto": appliedBundle });
+                    break;
+                  }
                 }
               }
               break;
