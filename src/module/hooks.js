@@ -215,15 +215,7 @@ export default function () {
             game.osric.ui = {
                 itembrowser: new OSRICItemBrowser()
             }
-            // game.osric.ui.itembrowser.render();
         }
-        // if (!game.osric.ui?.itemtrade) {
-        //     game.osric.ui = {
-        //         itemtrade: new OSRICItemTrade()
-        //     }
-        // }
-        // generate some data used in various places
-
 
         game.socket.on('system.osric', async (data) => {
             console.log("hooks.js game.socket.on", { data });

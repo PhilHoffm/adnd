@@ -1535,7 +1535,7 @@ export class OSRICActorSheet extends ActorSheet {
       for (let [key, saveType] of Object.entries(saves)) {
         const currentRanks = Object.values(classEntry.system.ranks);
         // console.log("actor.js _reconfigureSaves", { key, saveType, currentRanks })
-        if (currentLevelIndex <= currentRanks.length - 1) {
+        if (currentLevelIndex >= 0 && (currentLevelIndex <= currentRanks.length - 1)) {
           const classSaveValue = currentRanks[currentLevelIndex][key];
           if (saveType.value > classSaveValue) {
             saves[key].value = classSaveValue;

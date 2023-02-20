@@ -1399,7 +1399,7 @@ export class OSRICActor extends Actor {
 
     for (const newItem of data) {
       const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
-      if (itemsFound.length) {
+      if (itemsFound?.length) {
         for (let i = 0; i < itemsFound.length; i++) {
           const itemFound = itemsFound[i];
           // console.log("actor.js createEmbeddedDocuments create", { itemFound });
@@ -1483,7 +1483,7 @@ export class OSRICActor extends Actor {
 
             case 'weapon':
               const foundProfs = utilitiesManager.findSimilarItem(this, item, ['weapon'], 'proficiency');
-              if (foundProfs.length) {
+              if (foundProfs?.length) {
                 for (let i = 0; i < foundProfs.length; i++) {
                   const foundProf = foundProfs[i];
                   const include = await dialogManager.dialogConfirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);

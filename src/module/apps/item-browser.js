@@ -18,7 +18,7 @@ export function addBrowserButton(app, html) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
                 return;
             }
-            if (game.osric.ui.itembrowser._getTargetOfItem()) {
+            if (game.osric.ui?.itembrowser._getTargetOfItem()) {
                 game.osric.ui.itembrowser.render(true);
             } else {
                 ui.notifications.error(`Must control an actor or select token to aquire items.`);
