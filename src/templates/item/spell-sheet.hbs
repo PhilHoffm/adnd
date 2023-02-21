@@ -18,20 +18,22 @@
                         <div class="spell-details-block">
                             <div class="spell-left-side flexrow">
                                 <div class="">
+                                    {{!-- {{#ifeq system.type 'arcane'}} --}}
                                     <div class="flexrow">
-                                        {{#ifeq system.type 'arcane'}}
-                                            <div class="spell-details-label">School</div>
-                                            <div class="spell-school spell-details-input" >
-                                                <input name="system.school" type="text" value="{{system.school}}" />
-                                            </div>
-                                        {{/ifeq}}
-                                        {{#ifeq system.type 'divine'}}
+                                        <div class="spell-details-label">School</div>
+                                        <div class="spell-school spell-details-input" >
+                                            <input name="system.school" type="text" value="{{system.school}}" />
+                                        </div>
+                                    </div>
+                                    {{!-- {{/ifeq}} --}}
+                                    {{#ifeq system.type 'divine'}}
+                                    <div class="flexrow">
                                             <div class="spell-details-label">Sphere</div>
                                             <div class="spell-sphere spell-details-input"  style="flex-grow: 2;">
                                                 <input name="system.sphere" type="text" value="{{system.sphere}}" />
                                             </div>
-                                        {{/ifeq}}
                                     </div>
+                                    {{/ifeq}}
 
                                     <div class="flexrow">
                                         <div class="spell-details-label">Level</div>
