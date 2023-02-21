@@ -2578,17 +2578,18 @@ export class OSRICActor extends Actor {
           // disable wisdom spell bonus using toggle in class entry
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
+        const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           // console.log("actor.js _prepareClassData entry", { entry });
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-          // const lastHDLevel = classEntry.system.features.lasthitdice;
           // calculate con bonus
           // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
           // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
           // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
 
           const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
-          conBonusTotal += (conBonusMod / activeClassCount);
+          if (entry.level <= lastHDLevel)
+            conBonusTotal += (conBonusMod / activeClassCount);
           maxHP += addHP;
         });
       };
