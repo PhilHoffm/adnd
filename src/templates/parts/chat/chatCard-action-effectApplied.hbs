@@ -7,7 +7,7 @@
     <div class="card-buttons action-effect-card item" data-source-actor-id="{{sourceActor.id}}"
         data-target-token-id="{{targetToken.id}}" data-effect-id="{{effect.id}}">
         <div class="action-image">
-            <img src="{{action.img}}" title="{{action.name}}" width="48" height="48" />
+            <img src="{{action.img}}" data-tooltip="{{action.name}}" width="48" height="48" />
         </div>
         <div class="action-description-applied">
             {{{action.name}}} applied to <div style="display: inline" class="secure-name">{{targetToken.name}}</div> successfully.

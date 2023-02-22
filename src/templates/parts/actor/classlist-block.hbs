@@ -8,7 +8,7 @@
                     <div class="class-active">Active</div>
                     <div class="class-name">Name</div>
                     <div class="class-level">Level</div>
-                    <div class="class-xp" title="{{localize "OSRIC.exp"}}">Earned / Next</div>
+                    <div class="class-xp" data-tooltip="{{localize "OSRIC.exp"}}">Earned / Next</div>
                     {{!-- <div class="class-xp">Next</div> --}}
                     <div class="class-controls"></div>
                     <div class="item-controls"></div>
@@ -17,7 +17,7 @@
                     {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
                     <li  style="align-items:center;text-align: center;" class="class item flexrow" data-id="{{item.id}}">
 
-                        <div class="short-field"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                        <div class="short-field"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" /></div>
                         <div class="class-active">
                             {{#if item.system.active}}Yes{{else}}No{{/if}}
                         </div>
@@ -26,18 +26,18 @@
                         <div class="class-level-exp">{{item.system.xp}} / {{item.classDetails.neededxp}}</div>
                         {{!-- <div class="class-level-exp">{{item.classDetails.neededxp}}</div> --}}
                         <div class="class-controls flex-text-center flexrow">
-                            <div style="border: 1px outset;" title="{{ localize "OSRIC.class.addlevel" }}" class="class-control class-addlevel" data-action="addlevel">
+                            <div style="border: 1px outset;" data-tooltip="{{ localize "OSRIC.class.addlevel" }}" class="class-control class-addlevel" data-action="addlevel">
                                 <a  ><i
                                         class="fas fa-plus"></i></a>
                             </div>
-                            <div style="border: 1px outset;" title="{{ localize "OSRIC.class.removelevel" }}" class="class-control class-removelevel" data-action="removelevel">
+                            <div style="border: 1px outset;" data-tooltip="{{ localize "OSRIC.class.removelevel" }}" class="class-control class-removelevel" data-action="removelevel">
                                 <a  ><i
                                         class="fas fa-minus"></i></a>
                             </div>
                         </div>
                         <div class="item-controls" >
-                            <a class="item-control item-edit" title="{{ localize "OSRIC.class.edit" }}"><i class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete" title="{{ localize "OSRIC.class.delete" }}"><i class="fas fa-trash"></i></a>
+                            <a class="item-control item-edit" data-tooltip="{{ localize "OSRIC.class.edit" }}"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete" data-tooltip="{{ localize "OSRIC.class.delete" }}"><i class="fas fa-trash"></i></a>
                         </div>
                     </li>
                 {{/each}}

@@ -1,7 +1,7 @@
 {{!-- {{#includes item.type 'item||armor||weapon||race||background||ability'}} --}}
 {{!-- conditionals  --}}
 <fieldset>
-    <legend>{{ localize "OSRIC.conditionals" }} <a class="item-conditionals-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+    <legend>{{ localize "OSRIC.conditionals" }} <a class="item-conditionals-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
     <div class="item-conditionals">
         {{#if system.attributes.conditionals }}
             <div class="flexrow">
@@ -17,7 +17,7 @@
                             <input type="text" name="system.attributes.conditionals.{{index}}.value" value="{{property.value}}" placeholder="{{localize "OSRIC.placeholder"}}" />
 
                             <div class="short-field">
-                                <a class="item-conditionals-controls remove-conditional" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                                <a class="item-conditionals-controls remove-conditional" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                             </div>
                         </li>
                     </div>

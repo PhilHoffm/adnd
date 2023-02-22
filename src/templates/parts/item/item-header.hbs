@@ -1,5 +1,5 @@
 <header class="sheet-header item">
-    <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <img id="drag-link" class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
     <div style="flex-grow: 3;" class="header-fields">
         <h1 class="itemname">
             {{#if item.isIdentified}}
@@ -32,7 +32,7 @@
                     {{#if isGM}}
                         {{#if system.attributes.identified}}
                         {{else}}
-                        <div class="flexrow" title="Alias used when item not identified">
+                        <div class="flexrow" data-tooltip="Alias used when item not identified">
                             <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Item Alias Name"/>
                         </div>
                         {{/if}}

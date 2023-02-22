@@ -8,10 +8,10 @@
                     <div style="flex: 0 0 24px;height:14px;margin-right: 5px;" class="item-image"></div>
                     <div class="item-name" >Name</div>
                 </div>
-                <div class="item-proficient short-field" title="Proficiency with weapon">{{#if isPC}}PR{{/if}}</div>
-                <div class="item-speed short-field" title="Weapon speed">SP</div>
-                <div class="item-damage" title="Damage (normal/large)">DMG</div>
-                <div class="item-type" title="Damage type">Type</div>
+                <div class="item-proficient short-field" data-tooltip="Proficiency with weapon">{{#if isPC}}PR{{/if}}</div>
+                <div class="item-speed short-field" data-tooltip="Weapon speed">SP</div>
+                <div class="item-damage" data-tooltip="Damage (normal/large)">DMG</div>
+                <div class="item-type" data-tooltip="Damage type">Type</div>
                 <div class="item-controls "></div>
             </div>
             
@@ -22,7 +22,7 @@
                             <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                             <div class="text-trunc" >{{item.name}}</div>
                         </div>
-                        <div class="item-proficient short-field  text-trunc">{{#if @root.isPC}}{{#if item.system.proficient}}<i class="fas fa-thumbs-up" title="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" title="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}</div>
+                        <div class="item-proficient short-field  text-trunc">{{#if @root.isPC}}{{#if item.system.proficient}}<i class="fas fa-thumbs-up" data-tooltip="+++ Proficient with weapon">{{else}}<i class="click-prof-missing fas fa-exclamation-triangle" data-tooltip="*** NOT proficient with weapon. CLICK if you wish to add proficiency">{{/if}}</i>{{/if}}</div>
                         <div class="item-speed short-field">{{item.system.attack.speed}}</div>
                         <div class="item-damage text-trunc">
                             {{item.system.damage.normal~}}
@@ -37,8 +37,8 @@
                             {{~/each~}}
                         </div>
                         <div class="item-controls ">
-                            <a class="item-control item-edit hidden" title="Edit Item"><i class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete hidden" title="Delete Item"><i class="fas fa-trash"></i></a>
+                            <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
+                            <a class="item-control item-delete hidden" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
                         </div>
                     </li>
                 {{/if}}

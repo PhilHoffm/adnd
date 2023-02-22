@@ -31,8 +31,8 @@
                     </div>
                 </div>
                 <div class="flexrow">
-                    <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active" title="{{ localize "OSRIC.class.toggleactive" }}" {{ checked system.active }} />
-                    <div style="flex: 0 0 100px;" class="flex-text-center" title="Bonus percent XP earned when experience applied"><input  name="system.xpbonus" type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
+                    <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active" data-tooltip="{{ localize "OSRIC.class.toggleactive" }}" {{ checked system.active }} />
+                    <div style="flex: 0 0 100px;" class="flex-text-center" data-tooltip="Bonus percent XP earned when experience applied"><input  name="system.xpbonus" type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
                     <div style="flex-grow: 2;" class="flex-text-center"><input  name="system.xp" type="number" value="{{system.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
                 </div>
 
@@ -64,7 +64,7 @@
             </div>
             <div class="item-titles">
                 <div class="item-subheader flexrow flex-text-center">
-                    <div class="class-weaponprofs-start text-trunc" title="Non-proficiency penalty">Penalty</div>
+                    <div class="class-weaponprofs-start text-trunc" data-tooltip="Non-proficiency penalty">Penalty</div>
                     <div class="class-weaponprofs-start text-trunc">Initial Weapon</div>
                     <div class="class-weaponprofs-start text-trunc">Gained Weapon</div>
                 </div>
@@ -139,7 +139,7 @@
 
             <div class="item-titles">
                 <div class="class-rank-header">
-                    <div class="item-header" title="Typically used for priest and/or specialty priests" align="center">Focuses</div>
+                    <div class="item-header" data-tooltip="Typically used for priest and/or specialty priests" align="center">Focuses</div>
                 </div>
                 <div class="item-subheader flexrow flex-text-center">
                     <div class="class-focus text-trunc">Major</div>
@@ -165,7 +165,7 @@
         <div class="tab" data-group="primary" data-tab="advancement">
             <div class="item-titles">
                 <div class="item-header" align="center">Advancement
-                    <a class="rank-controls create-rank" title="{{ localize "OSRIC.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                    <a class="rank-controls create-rank" data-tooltip="{{ localize "OSRIC.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
                 </div>
                 <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
                     <div class="class-level text-trunc">Level</div>
@@ -207,7 +207,7 @@
                             <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                         </div>
                         <div class="class-rank-remove short-field">
-                            <a class="rank-controls remove-rank" title="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            <a class="rank-controls remove-rank" data-tooltip="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                         </div>
                     </li>
                 {{/each}}

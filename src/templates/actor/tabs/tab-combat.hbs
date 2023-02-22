@@ -36,7 +36,7 @@
 
     {{#if isGM}}
      <div class="bar">
-        <div class="combat-value"><a class="actor-longrest" title="Long rest for actor"><i class="fas fa-campground"></i></a></div>
+        <div class="combat-value"><a class="actor-longrest" data-tooltip="Long rest for actor"><i class="fas fa-campground"></i></a></div>
         <div class="combat-label">{{ localize "OSRIC.longrest" }}</div>
     </div>
     {{/if}}
@@ -44,11 +44,11 @@
     {{!-- initiative
     {{#if token.combatant}}
      <div class="bar-right">
-        <div class="combat-value" title="Current initiative">{{token.combatant.initiative}}</div>
+        <div class="combat-value" data-tooltip="Current initiative">{{token.combatant.initiative}}</div>
         <div class="combat-label">{{ localize "OSRIC.initiative" }}</div>
     </div>
     <div class="initiative-block">
-        <div style="{{#if actor.system.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" title="Roll initiative">
+        <div style="{{#if actor.system.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" data-tooltip="Roll initiative">
             <i class="fas fa-dice-d20"></i>
         </div> 
     </div>
@@ -67,8 +67,8 @@
             </div>
         {{/each}}
         <div class="matrix-label flexcol">
-            <div class="ac-label" title="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
-            <div class="roll-label" title="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
+            <div class="ac-label" data-tooltip="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
+            <div class="roll-label" data-tooltip="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
         </div>
     </div>
 </fieldset>

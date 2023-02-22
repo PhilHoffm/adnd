@@ -54,7 +54,7 @@
 
         {{!-- properties --}}
         <fieldset>
-            <legend>{{ localize "OSRIC.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+            <legend>{{ localize "OSRIC.properties" }} <a class="general-properties-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
             <div class="general-properties-row">
                 {{#if system.attributes.properties }}
                     {{#each system.attributes.properties as |property index|}}
@@ -62,7 +62,7 @@
                             <li class="flexrow" data-index={{index}}>
                                 <input type="text" name="system.attributes.properties.{{index}}" value="{{property}}" placeholder="{{localize "OSRIC.placeholder"}}" />
                                 <div class="short-field">
-                                    <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                                    <a class="general-properties-controls remove-property" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                                 </div>
                             </li>
                         </div>

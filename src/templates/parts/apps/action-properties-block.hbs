@@ -1,7 +1,7 @@
 <div>
     {{!-- <div class="action-properties-section">
         <div class="action-properties-title">{{ localize "OSRIC.actions.properties" }}
-            <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+            <a class="general-properties-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
         </div>
     </div>
     <div class="general-properties flexrow">
@@ -12,7 +12,7 @@
                         <input type="text" name="properties.{{@index}}" value="{{property}}" />
                     </div>
                     <div class="general-property short-field">
-                        <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        <a class="general-properties-controls remove-property" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                     </div>
                 </div>
             </li>
@@ -20,7 +20,7 @@
     </div>         --}}
 
     <fieldset>
-        <legend>{{ localize "OSRIC.actions.properties" }} <a class="general-properties-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+        <legend>{{ localize "OSRIC.actions.properties" }} <a class="general-properties-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
         <div class="general-properties-row">
             {{#if action.properties.length }}
                 {{#each action.properties as |property|}}
@@ -28,7 +28,7 @@
                         <li class="flexrow" data-index={{@index}}>
                             <input type="text" name="properties.{{@index}}" value="{{property}}" />
                             <div class="short-field">
-                                <a class="general-properties-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                                <a class="general-properties-controls remove-property" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                             </div>
                         </li>
                     </div>

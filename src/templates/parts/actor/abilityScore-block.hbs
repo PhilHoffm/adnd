@@ -35,7 +35,7 @@
 
                         {{#each ability.fields as | field fkey|}}
                             <td >
-                                <label title="{{field.tip}}" data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
+                                <label data-tooltip="{{field.tip}}" data-value="{{field.value}}" data-label="{{localize field.label}}">{{field.value}}</label>
                             </td>
                         {{/each}}
                     </tr>

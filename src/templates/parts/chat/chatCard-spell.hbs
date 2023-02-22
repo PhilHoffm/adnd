@@ -11,7 +11,7 @@
             <div class="action-card spell-card item">
                 <div class="flexrow">
                     <div class="a25-image" style="">
-                        <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                        <img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                     </div>            
                     <div class="spell-title">
                         {{#if item.pack}}
@@ -27,7 +27,7 @@
                 </div>
                 
                 <div class="grid-container">
-                    <div class="grid-item" title="{{item.system.range}}">Rng {{item.system.range}}</div>
+                    <div class="grid-item" data-tooltip="{{item.system.range}}">Rng {{item.system.range}}</div>
                     
                     {{!-- <div class="grid-item">2</div> --}}
 
@@ -38,19 +38,19 @@
                         {{#if item.system.components.material}}M{{/if}}
                     </div>  
 
-                    <div class="grid-item" title="{{item.system.durationText}}">Dur {{item.system.durationText}}</div>
+                    <div class="grid-item" data-tooltip="{{item.system.durationText}}">Dur {{item.system.durationText}}</div>
 
                     {{!-- <div class="grid-item">5
-                        <img class="actionImage" src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                        <img class="actionImage" src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                     </div> --}}
 
-                    <div class="grid-item" title="{{item.system.castingTime}}">Cast {{item.system.castingTime}}</div>  
+                    <div class="grid-item" data-tooltip="{{item.system.castingTime}}">Cast {{item.system.castingTime}}</div>  
 
-                    <div class="grid-item" title="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}</div>
+                    <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}</div>
 
                     {{!-- <div class="grid-item">8</div> --}}
 
-                    <div class="grid-item" title="{{item.system.save}}">Save {{item.system.save}}</div>  
+                    <div class="grid-item" data-tooltip="{{item.system.save}}">Save {{item.system.save}}</div>  
 
                 </div>        
                 <div class="chatCard-description">

@@ -78,6 +78,12 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
   margin: 0px;
   padding: 0px;
 
+  
+  #context-menu li.context-item {
+    background: #23221d;
+    background-color: #23221d;
+  }  
+
   li:nth-of-type(odd) {
     background-color: $item-background-color;
   }

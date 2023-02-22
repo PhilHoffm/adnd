@@ -12,7 +12,7 @@
                     </div>
                     <div class="short-spell-field text-trunc">{{localize "OSRIC.level"}}</div>
                     <div class="short-spell-field text-trunc">{{localize "OSRIC.status"}}</div>
-                    <div class="short-spell-field text-trunc" title="Components">{{localize "OSRIC.components"}}</div>
+                    <div class="short-spell-field text-trunc" data-tooltip="Components">{{localize "OSRIC.components"}}</div>
                     <div class="long-spell-field">{{localize "OSRIC.range"}}</div>
                     <div class="">{{localize "OSRIC.aoe"}}</div>
                     <div class="memorization-controls"></div>
@@ -24,7 +24,7 @@
                                 data-control-type="memorization" data-id="{{memslot.id}}" data-uuid="{{memslot.uuid}}" data-level="{{level}}"
                                 data-index="{{slotindex}}" data-type="{{spellType}}" data-owned="{{memslot.owned}}">
                                 {{#if memslot.id}}
-                                    <div title="{{memslot.name}}" class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
+                                    <div class="item-name rollable flexrow spellCard-roll" data-id="{{memslot.id}}">
                                         <div class="item-image" aria-label="{{memslot.name}}" style="background-image: url('{{memslot.img}}')"></div>
                                         <div class="item-name text-trunc" >{{memslot.name}}</div>
                                     </div>
@@ -33,16 +33,16 @@
                                     <div class="short-spell-field text-trunc">{{memslot.level}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.spellItem.system.components.verbal}}V{{/if}}{{#if memslot.spellItem.system.components.somatic}}S{{/if}}{{#if memslot.spellItem.system.components.material}}M{{/if}}</div>
-                                    <div class="long-spell-field text-trunc" title="{{memslot.spellItem.system.range}}">{{memslot.spellItem.system.range}}</div>
-                                    <div class="text-trunc" title="{{memslot.spellItem.system.areaOfEffect}}">{{memslot.spellItem.system.areaOfEffect}}</div>
+                                    <div class="long-spell-field text-trunc" data-tooltip="{{memslot.spellItem.system.range}}">{{memslot.spellItem.system.range}}</div>
+                                    <div class="text-trunc" data-tooltip="{{memslot.spellItem.system.areaOfEffect}}">{{memslot.spellItem.system.areaOfEffect}}</div>
                                     <div class="memorization-controls">
                                         {{#if memslot.owned}}
-                                            <a class="item-control hidden item-edit" title="Edit Item"><i class="fas fa-edit"></i></a>
+                                            <a class="item-control hidden item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
                                             {{else}}
-                                            <a class="item-control hidden item-view" title="View Item"><i class="fas fa-edit"></i></a>
+                                            <a class="item-control hidden item-view" data-tooltip="View Item"><i class="fas fa-edit"></i></a>
                                         {{/if}}
-                                        <a class="memorization-controls memslot-remove" data-action="remove" title="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                                        <a class="memorization-controls memslot-toggle" data-action="toggle" title="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                        <a class="memorization-controls memslot-remove" data-action="remove" data-tooltip="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
+                                        <a class="memorization-controls memslot-toggle" data-action="toggle" data-tooltip="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
                                     </div>
                                 {{else}}
                                     <div class="memorization-slot-empty">

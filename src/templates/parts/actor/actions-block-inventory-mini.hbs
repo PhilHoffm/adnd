@@ -6,8 +6,8 @@
       {{#each actor.system.actionInventory as |item id|}}
         {{#if item.system.actionCount}}
           {{#each item.system.actionList as |actionGroup actionGroupName|}}
-            {{!-- data-sourceitem-id="{{item.id}}" title="{{item.name}}" ///  --}}
-            <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}" title="{{actionGroupName}}"        >
+            {{!-- data-sourceitem-id="{{item.id}}" data-tooltip="{{item.name}}" ///  --}}
+            <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}" data-tooltip="{{actionGroupName}}"        >
                 <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{item.name}}</div>
             </li>
           {{/each}}

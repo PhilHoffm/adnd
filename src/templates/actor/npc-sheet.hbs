@@ -4,7 +4,7 @@
     {{!-- Sheet Header --}}
     <header class="npc-sheet-header flexrow">
 
-        <img id="drag-link" class="npc-profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="64" width="64" />
+        <img id="drag-link" class="npc-profile-img" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" height="64" width="64" />
         <div class="npc-header-fields">
           <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>
         </div>
@@ -12,7 +12,7 @@
     <div class="flexrow">
         {{#if system.attributes.identified}}
         {{else}}
-          <div class="flexrow" title="Alias used when Actor not identified">
+          <div class="flexrow" data-tooltip="Alias used when Actor not identified">
               <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}

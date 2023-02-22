@@ -40,7 +40,7 @@
                             <li 
                                 class="item item-entry flexrow"
                                 data-id="{{item.id}}" data-loot="true" data-type="{{item.type}}" data-uuid="{{item.uuid}}">
-                                <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" width="24" height="24" /></div>
+                                <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" /></div>
                                 <div class="item-name-details flexrow">
                                     <div class="item-name text-trunc"><h4>{{item.name}}</h4></div>
                                 </div>
@@ -60,7 +60,7 @@
     <div class="grouping-border">
         <div class="item-titles flexrow">
             <div class="item-header" style="text-align: center;">Coins</div>
-            {{!-- <div class="button-box share-looted-coins" title="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div> --}}
+            {{!-- <div class="button-box share-looted-coins" data-tooltip="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div> --}}
         </div>
         <div class="currency flexrow">
             {{#each system.currency as |value currency|}}
@@ -75,7 +75,7 @@
         </div>
             {{#if @root.game.user.isGM}}
             {{else}}
-                <div class="button-box rollable share-looted-coins" title="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
+                <div class="button-box rollable share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
             {{/if}}        
     </div>
 

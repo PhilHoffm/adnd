@@ -6,7 +6,7 @@
     {{log "proficiency-sheet, this---->" this}}  --}}
 
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+        <img class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
         <div class="header-fields">
             <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
         </div>
@@ -49,7 +49,7 @@
                     <div class="item-header">
                         <div class="flexrow">
                             <div class="" data-tooltip="Select weapons this proficiency applies to">Applied To
-                                <a class="proficiency-controls create-proficiency" title="{{ localize "OSRIC.class.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+                                <a class="proficiency-controls create-proficiency" data-tooltip="{{ localize "OSRIC.class.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
                         </div>
                     </div>
                     {{#each system.appliedto as |value index|}}
@@ -63,7 +63,7 @@
                             {{/select}}
                         </select>
                         <div class="class-rank-remove short-field">
-                            <a class="proficiency-controls remove-appliedto" title="{{ localize "OSRIC.class.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            <a class="proficiency-controls remove-appliedto" data-tooltip="{{ localize "OSRIC.class.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                         </div>
                     </li>
                     {{/each}}           

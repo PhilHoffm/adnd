@@ -54,7 +54,7 @@
             <div class="flexrow">
                 <input type="number" name="system.applyxp" value="{{system.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
                 {{#if system.applyxp}}
-                <button style="line-height:normal;" class="apply-experience" title="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "OSRIC.apply"}}</label></button>
+                <button style="line-height:normal;" class="apply-experience" data-tooltip="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "OSRIC.apply"}}</label></button>
                 {{/if}}
             </div>
         </div>
@@ -104,7 +104,7 @@
                 <input class="resource" type="number" name="system.resistances.weapon.magicpotency" value="{{system.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </div>
-        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
         {{#each system.resistances.weapon.metals as |metal index|}}
             <li class="weapon-metal-protection" data-index={{index}}>
                 <div class="flexrow">
@@ -119,7 +119,7 @@
                         </select>
                     </div>
                     <div class="npc-resistance-metal short-field">
-                        <a class="weapon-metal-controls remove-rank" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        <a class="weapon-metal-controls remove-rank" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                     </div>
                 </div>
             </li>
@@ -131,8 +131,8 @@
         <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
 
         <div class="actor-titles center flexrow">
-            <div style="flex-grow: 2;" class="class-spelltype" title="Spell class type">Type</div>
-            <div class="class-casterlevel" title="Caster Level">Level</div>
+            <div style="flex-grow: 2;" class="class-spelltype" data-tooltip="Spell class type">Type</div>
+            <div class="class-casterlevel" data-tooltip="Caster Level">Level</div>
             <div class="class-null"></div>
             {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
                 <div class="class-spell-levelX">{{index}}</div>
@@ -140,7 +140,7 @@
         </div>
         <div class="class-rank-header">
             <div class="flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.arcane"}}</div>
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "OSRIC.spellTypes.arcane"}}</div>
                 <div class="class-spell-level-arcane">
                     <input name="system.spellInfo.level.arcane.value" type="text" value="{{system.spellInfo.level.arcane.value}}" data-dtype="Number" />
                 </div>
@@ -152,7 +152,7 @@
                 {{/each}}
             </div>
             <div class="flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" title="Spell class type">{{localize "OSRIC.spellTypes.divine"}}</div>
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "OSRIC.spellTypes.divine"}}</div>
                 <div class="class-spell-divinelevel">
                     <input name="system.spellInfo.level.divine.value" type="text" value="{{system.spellInfo.level.divine.value}}" data-dtype="Number" />
                 </div>

@@ -495,33 +495,38 @@ export class OSRICActorSheet extends ActorSheet {
    * Used for added edit/delete context menu to items
    * 
    */
-  weaponCombatContext = [
+  combatItemContext = [
     {
       name: "Roll Initiative",
       icon: '<i class="actor-sheet fas fa-dice"></i>',
       callback: async (element) => {
         const item = this.actor.items.get(element[0].dataset.id);
-        await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
+        if (this.actor.initiative && !game.user.isGM) {
+          ui.notifications.notify('You have already rolled initiative for this round.')
+        } else if (!this.actor.getCombatant()) {
+          ui.notifications.notify('You are not in combat.')
+        } else {
+          await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
+        }
       }
     },
-    {
-      name: "Edit",
-      icon: '<i class="actor-sheet fas fa-edit"></i>',
-      callback: element => {
-        const item = this.actor.items.get(element[0].dataset.id);
-        item.sheet.render(true);
-      }
-    },
-    {
-      name: "Delete",
-      icon: '<i class="actor-sheet fas fa-trash"></i>',
-      callback: element => {
-        // console.log("actor-sheet.js weaponCombatContext", element)
-        this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
-      }
-    }
-  ]
-
+    // {
+    //   name: "Edit",
+    //   icon: '<i class="actor-sheet fas fa-edit"></i>',
+    //   callback: element => {
+    //     const item = this.actor.items.get(element[0].dataset.id);
+    //     item.sheet.render(true);
+    //   }
+    // },
+    // {
+    //   name: "Delete",
+    //   icon: '<i class="actor-sheet fas fa-trash"></i>',
+    //   callback: element => {
+    //     // console.log("actor-sheet.js weaponCombatContext", element)
+    //     this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
+    //   }
+    // }
+  ];
 
   _onItemSummary(event) {
     // TODO this is not implemented yet.
@@ -674,12 +679,12 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
       html.find('.item-image').click(event => this.onItemImageClicked(event, html));
 
-      //TODO: this is a context menu in the combat tab for weapons right now...
       /**
-       * perhaps I should add option to roll initiative here?
+       * This is a context menu for weapons and mem-slots to roll initiative with them
        * 
        */
-      new ContextMenu(html, ".weapon-combat", this.weaponCombatContext);
+      new ContextMenu(html, ".weapon-combat", this.combatItemContext);
+      new ContextMenu(html, ".memorization-slot", this.combatItemContext);
 
     } // end was owner
 

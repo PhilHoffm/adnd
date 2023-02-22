@@ -58,7 +58,7 @@
                 <div class="item-image"></div>
                 <div class="filter-name">NAME</div>
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
-                    <div class="item-filter-header item-filter-header-{{removedots field}}" title="{{ field }}">
+                    <div class="item-filter-header item-filter-header-{{removedots field}}" data-tooltip="{{ field }}">
                         <div>{{localize (concat "OSRIC.itembrowser." field) }}</div>
                     </div>
                 {{/each}}
@@ -77,9 +77,9 @@
         {{!-- {{log "item-browser.hbs" (getproperty item.system 'attributes.magic')}} --}}
         <li class="item item-entries flexrow" data-id="{{item.id}}" data-pack="{{item.pack}}">
             
-            <div class="item-image"><img src="{{item.img}}" title="{{item.name}}" /></div>
+            <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
             
-            <div class="filter-name item-edit rollable" title="Source, {{#if item.pack}}Compendium: {{item.pack}}{{else}}World{{/if}}">{{item.name}}</div>
+            <div class="filter-name item-edit rollable" data-tooltip="Source, {{#if item.pack}}Compendium: {{item.pack}}{{else}}World{{/if}}">{{item.name}}</div>
 
             {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                 <div class="item-filter-value item-filter-{{removedots field}}">
@@ -89,21 +89,21 @@
 
             {{#includes item.type 'skill||spell'}}
             {{else}}
-                <div class="item-wt" title="{{localize "OSRIC.weight"}}">
+                <div class="item-wt" data-tooltip="{{localize "OSRIC.weight"}}">
                     {{item.system.weight}}
                 </div>
             {{/includes}}
 
             {{#if (eq @root.filters.type 'skill')}}
             {{else}}
-            <div class="item-cost" title="{{localize "OSRIC.cost"}}">
+            <div class="item-cost" data-tooltip="{{localize "OSRIC.cost"}}">
                 {{item.retail}} {{item.system.cost.currency}} 
             </div>
             {{/if}}
             <div class="item-list-controls flexrow">
-                <a class="item-edit" title="Examine item"><i class="fas fa-edit"></i></a>
-                <a class="item-take" title="Take item"><i class='fas fa-hand-paper'></i></a>
-                <a class="item-buy" title="Buy item"><i class='fas fa-hand-holding-usd'></i></a>
+                <a class="item-edit" data-tooltip="Examine item"><i class="fas fa-edit"></i></a>
+                <a class="item-take" data-tooltip="Take item"><i class='fas fa-hand-paper'></i></a>
+                <a class="item-buy" data-tooltip="Buy item"><i class='fas fa-hand-holding-usd'></i></a>
             </div>
         </li>
         {{/each}}

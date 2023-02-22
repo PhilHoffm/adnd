@@ -124,7 +124,7 @@
             <li class="effect-change flexrow" data-id={{@root.effect._id}} data-index="{{i}}">
                 {{#if @root.isItemEffect}}
                 <div class="effect-controls">
-                    <a class="effect-change-toggleCombatOnly" title="Toggle effect to only work when the item is used to attack/damage"><i class="fas {{#if change.inCombatOnly}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+                    <a class="effect-change-toggleCombatOnly" data-tooltip="Toggle effect to only work when the item is used to attack/damage"><i class="fas {{#if change.inCombatOnly}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
                 </div>
                 {{/if}}
                 <div class="key">

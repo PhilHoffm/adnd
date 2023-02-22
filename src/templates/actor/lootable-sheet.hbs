@@ -11,15 +11,15 @@
     <div class="flexrow">
         {{#if system.attributes.identified}}
         {{else}}
-          <div class="flexrow" title="Alias used when Actor not identified">
+          <div class="flexrow" data-tooltip="Alias used when Actor not identified">
               <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label>
               <input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}             
-        <div title="Show Alias when not identified">
+        <div data-tooltip="Show Alias when not identified">
             <input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}
         </div>  
-        <div title="Is this item lootable by players">
+        <div data-tooltip="Is this item lootable by players">
             <input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable
         </div>
     </div>
@@ -61,8 +61,8 @@
             {{#if @root.game.user.isGM}}
             {{else}}
             {{log "lootable-sheet.hbs this" this}}
-                {{!-- <button class="share-looted-coins" title="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</button> --}}
-                <div class="button-box share-looted-coins rollable" title="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
+                {{!-- <button class="share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</button> --}}
+                <div class="button-box share-looted-coins rollable" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
             {{/if}}
 
         </div>

@@ -1,7 +1,7 @@
 {{#includes item.type 'item||armor||weapon||race||background||ability'}}
 {{!-- skill modifiers for race/armor --}}
 <fieldset>
-    <legend>{{ localize "OSRIC.skillmodifiers" }} <a class="item-skill-modifier-controls create-entry" title="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
+    <legend>{{ localize "OSRIC.skillmodifiers" }} <a class="item-skill-modifier-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend>
     <div class="item-skill-mods">
         {{#if system.attributes.skillmods }}
             {{#each system.attributes.skillmods as |property index|}}
@@ -10,7 +10,7 @@
                         <input type="text" name="system.attributes.skillmods.{{index}}.name" value="{{property.name}}" placeholder="{{localize "OSRIC.placeholder"}}" />
                         <input class="skill-mod-field" type="number" name="system.attributes.skillmods.{{index}}.value" value="{{property.value}}" data-dtype="Number" />
                         <div class="short-field">
-                            <a class="item-skill-modifier-controls remove-property" title="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                            <a class="item-skill-modifier-controls remove-property" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                         </div>
                     </li>
                 </div>

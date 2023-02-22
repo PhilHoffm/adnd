@@ -224,7 +224,7 @@ async function _getSourceOfTrade() {
 
 export function addTradeButton(app, html) {
     console.log("item-trade.js addTradeButton", { app, html })
-    const tradeButton = $(`<button class='playerlist-trade-button item-trade' title='Trade Items'> ` +
+    const tradeButton = $(`<button class='playerlist-trade-button item-trade' data-tooltip='Trade Items'> ` +
         `<i class='	fas fa-retweet'></i>` +
         `Request Trade` +
         `</button>`);
