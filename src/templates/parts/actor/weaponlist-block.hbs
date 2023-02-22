@@ -17,7 +17,7 @@
             
             {{#each actor.system.weapons as |item id|}}
                 {{#if item.notAmmo}}
-                    <li class="item flexrow weapon-card reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
+                    <li class="item flexrow weapon-combat reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                             <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                             <div class="text-trunc" >{{item.name}}</div>

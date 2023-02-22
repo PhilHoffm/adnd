@@ -960,6 +960,47 @@ export async function cleanStaleSheetLocks(sheet) {
 }
 
 /**
+ * 
+ * Check to see if using speed to initiative, if they've already roll, then roll initiative
+ * 
+ * @param {*} actor 
+ * @param {*} item 
+ * @returns 
+ */
+export async function rollInitiativeWithSpeed(actor, item) {
+    const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
+    if (item && initiativeUseSpeed &&
+        actor.getCombatant() &&
+        (!actor.initiative || game.user.isGM)) {
+        const combatant = actor.getCombatant();
+        let initSpeed = 0;
+        switch (item.type) {
+            case 'weapon':
+                //TODO: Apply prof mods to speeds?
+                initSpeed = parseInt(item.system.attack.speed);
+                break;
+            case 'spell':
+                initSpeed = parseInt(item.system.castingTime);
+                break;
+
+            default:
+                break;
+        }
+        await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
+            {
+                inlineMod: initSpeed,
+                casting: (item.type === 'spell'),
+                question: 'Modifier',
+                title: 'Initiative',
+                flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
+            });
+
+        return true;
+    }
+    return false;
+}
+
+/**
  * Roll initiative. Check turn, check values, check for situation dialog() then roll
  * @param {*} combatant 
  * @param {*} combat 
@@ -972,9 +1013,6 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
-        // if (combat.current.turn !== 0)
-        //     ui.notifications.warn(`The combat round has already advanced, you will go last.`);
-        // else
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
@@ -988,7 +1026,6 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         combatant.setFlag("osric", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
-    // let formula = init.mod != 0 ? `${initFormula} +${init.mod} ` : `${initFormula}`;
     let formula = `${initFormula}`
     if (initOptions.inlineMod) formula += ` + ${initOptions.inlineMod}`;
     if (init.mod) formula += ` + ${init.mod}`
@@ -1270,7 +1307,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inve
     function searchObjectsByName(item, objectList) {
         const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const filteredList = objectList.filter((obj) => {
-            const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');;
+            const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const nameWords = name.split(/[,\s]+/);
             const queryWords = escapedQuery.toLowerCase().split(/[,\s]+/);
 

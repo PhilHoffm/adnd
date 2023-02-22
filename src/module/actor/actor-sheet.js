@@ -493,10 +493,18 @@ export class OSRICActorSheet extends ActorSheet {
    * Used for added edit/delete context menu to items
    * 
    */
-  itemContextMenu = [
+  weaponCombatContext = [
+    {
+      name: "Roll Initiative",
+      icon: '<i class="actor-sheet fas fa-dice"></i>',
+      callback: async (element) => {
+        const item = this.actor.items.get(element[0].dataset.id);
+        await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
+      }
+    },
     {
       name: "Edit",
-      icon: '<i class="fas fa-edit"></i>',
+      icon: '<i class="actor-sheet fas fa-edit"></i>',
       callback: element => {
         const item = this.actor.items.get(element[0].dataset.id);
         item.sheet.render(true);
@@ -504,9 +512,9 @@ export class OSRICActorSheet extends ActorSheet {
     },
     {
       name: "Delete",
-      icon: '<i class="fas fa-trash"></i>',
+      icon: '<i class="actor-sheet fas fa-trash"></i>',
       callback: element => {
-        // console.log("actor-sheet.js itemContextMenu", element)
+        // console.log("actor-sheet.js weaponCombatContext", element)
         this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
       }
     }
@@ -664,7 +672,12 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
       html.find('.item-image').click(event => this.onItemImageClicked(event, html));
 
-      new ContextMenu(html, ".weapon-card", this.itemContextMenu);
+      //TODO: this is a context menu in the combat tab for weapons right now...
+      /**
+       * perhaps I should add option to roll initiative here?
+       * 
+       */
+      new ContextMenu(html, ".weapon-combat", this.weaponCombatContext);
 
     } // end was owner
 
@@ -1219,32 +1232,34 @@ export class OSRICActorSheet extends ActorSheet {
 
     // console.log("actor-sheet.js _itemChatRoll", { item });
     // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
-    const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
-    if (initiativeUseSpeed && this.actor.getCombatant() && !this.actor.initiative) {
-      const combatant = this.actor.getCombatant();
-      // console.log("actor-sheet.js _itemChatRoll NEEDS INITIATIVE", { combatant });
-      let initSpeed = 0;
-      switch (item.type) {
-        case 'weapon':
-          //TODO: Apply prof mods to speeds?
-          initSpeed = parseInt(item.system.attack.speed);
-          break;
-        case 'spell':
-          initSpeed = parseInt(item.system.castingTime);
-          break;
+    if (!utilitiesManager.rollInitiativeWithSpeed(this.actor, item))
+    // const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
+    // if (initiativeUseSpeed && this.actor.getCombatant() && !this.actor.initiative) {
+    //   const combatant = this.actor.getCombatant();
+    //   // console.log("actor-sheet.js _itemChatRoll NEEDS INITIATIVE", { combatant });
+    //   let initSpeed = 0;
+    //   switch (item.type) {
+    //     case 'weapon':
+    //       //TODO: Apply prof mods to speeds?
+    //       initSpeed = parseInt(item.system.attack.speed);
+    //       break;
+    //     case 'spell':
+    //       initSpeed = parseInt(item.system.castingTime);
+    //       break;
 
-        default:
-          break;
-      }
-      await utilitiesManager.rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
-        {
-          inlineMod: initSpeed,
-          casting: (item.type === 'spell'),
-          question: 'Modifier',
-          title: 'Initiative',
-          flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
-        });
-    } else {
+    //     default:
+    //       break;
+    //   }
+    //   await utilitiesManager.rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
+    //     {
+    //       inlineMod: initSpeed,
+    //       casting: (item.type === 'spell'),
+    //       question: 'Modifier',
+    //       title: 'Initiative',
+    //       flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
+    //     });
+    // } else 
+    {
       // if we didnt roll init then do weapon/spell bits
 
       if (item.type === 'weapon') {
