@@ -27,7 +27,7 @@
     {{!-- movement speeds --}}
      <div class="bar">
         {{#if (eq actor.type 'npc')}}
-            <div class="combat-value">{{actor.system.movement}}</div>
+            <div style="width:3em; white-space: nowrap ;overflow: hidden ;text-overflow: ellipsis ;" data-tooltip="{{actor.system.movement}}" class="combat-value">{{actor.system.movement}}</div>
         {{else}}
             <div class="combat-value">{{actor.system.attributes.movement.value}}</div>
         {{/if}}

@@ -7,7 +7,7 @@ import * as debug from "../debug.js"
 export function addBrowserButton(app, html) {
     // console.log("item-browser.js addBrowserButton", { app, html })
     if (app.options.id == "compendium" || app.options.id == "items") {
-        const browserButton = $(`<button class='item-browser' title='Browse Items'> ` +
+        const browserButton = $(`<button class='item-browser' data-tooltip='Browse Items'> ` +
             `<i class='fas fa-shopping-basket'></i>` +
             `Item Browser` +
             `</button>`);

@@ -1,10 +1,10 @@
-{{!-- {{log "actions-block.hbs this" this}}
+{{log "actions-block.hbs this" this}}
 {{log "actions-block.hbs actor" actor}}
 {{log "actions-block.hbs item" item}}
 {{log "actions-block.hbs data" data}} 
 {{log "actions-block.hbs actions" actions}} 
 {{log "actions-block.hbs actionList" actionList}}
-{{log "actions-block.hbs config" config}}  --}}
+{{log "actions-block.hbs config" config}} 
     <div class="action-sheet-block">
         {{#if actions.length}}
             {{#each actionList as |actionGroup actionGroupName|}}
@@ -167,7 +167,10 @@
             </div>
             {{/each}}
         {{else}}
-            <div align="center" data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own"><i>...{{localize "OSRIC.empty"}}...</i></div>
+            {{#if hasActions}}
+            {{else}}
+                <div align="center" data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own"><i>...{{localize "OSRIC.empty"}}...</i></div>
+            {{/if}}
         {{/if}}
 
     </div>

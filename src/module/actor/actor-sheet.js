@@ -56,6 +56,8 @@ export class OSRICActorSheet extends ActorSheet {
       effects: this.actor.effects,
       items: this.actor.items,
       system: this.actor.system,
+
+      hasActions: (this.actor.system?.actions?.length > 0 || this.actor.system.actionInventory.some(item => { return item.system?.actions?.length > 0 })),
     };
 
     if (this.actor.isOwner) {
