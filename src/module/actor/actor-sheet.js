@@ -495,6 +495,7 @@ export class OSRICActorSheet extends ActorSheet {
    * Used for added edit/delete context menu to items
    * 
    */
+
   combatItemContext = [
     {
       name: "Roll Initiative",

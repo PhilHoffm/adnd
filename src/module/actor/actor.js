@@ -1270,7 +1270,7 @@ export class OSRICActor extends Actor {
 
     // if (!data.prototypeToken) {
     if (data.type === "character") {
-      console.log("actor.js _preCreate createData:PC");
+      console.log("actor.js _createTokenPrototype createData:PC");
       mergeObject(createData,
         {
           // "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
