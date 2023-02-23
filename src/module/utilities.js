@@ -508,6 +508,10 @@ export async function postNPCTokenCreate(token) {
     }
 
     // calculate size when dropped.
+    const protoSizeWidth = token.actor.prototypeToken.width;
+    const protoSizeHeight = token.actor.prototypeToken.height;
+    const customSettingSize = (protoSizeHeight != 1 || protoSizeWidth != 1);
+    console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth });
     let sizeSetting = 1;
     switch (token.actor.system.attributes.size) {
         case 'tiny':
@@ -559,8 +563,8 @@ export async function postNPCTokenCreate(token) {
     };
     const tokenUpdates = {
         'name': newName,
-        "width": sizeSetting,
-        "height": sizeSetting,
+        "width": customSettingSize ? protoSizeWidth : sizeSetting,
+        "height": customSettingSize ? protoSizeHeight : sizeSetting,
         "xp.value": xpTotal,
     };
 
@@ -969,7 +973,7 @@ export async function cleanStaleSheetLocks(sheet) {
  */
 export async function rollInitiativeWithSpeed(actor, item) {
     const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
-    if (item && initiativeUseSpeed &&
+    if (initiativeUseSpeed && item &&
         actor.getCombatant() &&
         (!actor.initiative || game.user.isGM)) {
         const combatant = actor.getCombatant();
@@ -984,6 +988,7 @@ export async function rollInitiativeWithSpeed(actor, item) {
                 break;
 
             default:
+                return false;
                 break;
         }
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,

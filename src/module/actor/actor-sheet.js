@@ -1240,36 +1240,9 @@ export class OSRICActorSheet extends ActorSheet {
 
     // console.log("actor-sheet.js _itemChatRoll", { item });
     // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
-    if (!utilitiesManager.rollInitiativeWithSpeed(this.actor, item))
-    // const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
-    // if (initiativeUseSpeed && this.actor.getCombatant() && !this.actor.initiative) {
-    //   const combatant = this.actor.getCombatant();
-    //   // console.log("actor-sheet.js _itemChatRoll NEEDS INITIATIVE", { combatant });
-    //   let initSpeed = 0;
-    //   switch (item.type) {
-    //     case 'weapon':
-    //       //TODO: Apply prof mods to speeds?
-    //       initSpeed = parseInt(item.system.attack.speed);
-    //       break;
-    //     case 'spell':
-    //       initSpeed = parseInt(item.system.castingTime);
-    //       break;
-
-    //     default:
-    //       break;
-    //   }
-    //   await utilitiesManager.rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
-    //     {
-    //       inlineMod: initSpeed,
-    //       casting: (item.type === 'spell'),
-    //       question: 'Modifier',
-    //       title: 'Initiative',
-    //       flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
-    //     });
-    // } else 
-    {
+    const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
+    if (!rolledInitiative) {
       // if we didnt roll init then do weapon/spell bits
-
       if (item.type === 'weapon') {
         // dialog for weapon use
         this.actor._makeAttackWithItem(event, item);
@@ -1277,8 +1250,6 @@ export class OSRICActorSheet extends ActorSheet {
         // chatCard for actions/etc
         item._chatRoll(data);
       }
-
-
     }
 
   }
