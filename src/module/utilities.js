@@ -511,7 +511,7 @@ export async function postNPCTokenCreate(token) {
     const protoSizeWidth = token.actor.prototypeToken.width;
     const protoSizeHeight = token.actor.prototypeToken.height;
     const customSettingSize = (protoSizeHeight != 1 || protoSizeWidth != 1);
-    console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth });
+    // console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth });
     let sizeSetting = 1;
     switch (token.actor.system.attributes.size) {
         case 'tiny':
