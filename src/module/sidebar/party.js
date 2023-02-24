@@ -187,7 +187,7 @@ export class PartySidebar extends SidebarTab {
         // they got deleted but not removed from party
         if (this.members) {
             for (const [key, actor] of this.members) {
-                if (!actor)
+                if (!actor || !game.actors.get(key))
                     this.members.delete(key);
             }
             return Array.from(this.members, ([key, value]) => { return value; });

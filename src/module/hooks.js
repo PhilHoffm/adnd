@@ -174,6 +174,16 @@ export default function () {
 
     });
 
+    Hooks.on("deleteActor", (actor, data, id) => {
+        // console.log("hooks.js deleteActor", { actor, data, id });
+
+        // this makes sure if a player actor is deleted and its in the party
+        // that the display will update
+        if (game.user.isGM && game.party) {
+            game.party.render();
+        }
+    });
+
     Hooks.on("updateActor", (actor, data, diff, id) => {
         console.log("hooks.js updateActor", { actor, data, diff, id });
 
