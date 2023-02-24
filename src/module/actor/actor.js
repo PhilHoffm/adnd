@@ -2620,14 +2620,6 @@ export class OSRICActor extends Actor {
       updates['system.attributes.hp.value'] = currentHP;
       updates['system.classname'] = classname;
 
-      // await this.update({
-      //   'system.attributes.hp.max': maxHP,
-      //   'system.attributes.hp.value': currentHP,
-      //   'system.racename': racename,
-      //   'system.backgroundname': backgroundname,
-      //   'system.classname': classname,
-      // })
-      // data.system.classname = `${className} ${levelName}`;
     } else {
       // no classes
       if (this.type === 'character') {
@@ -2646,11 +2638,13 @@ export class OSRICActor extends Actor {
     if (backgroundname)
       updates['system.backgroundname'] = backgroundname;
 
-    const propOwn = Object.getOwnPropertyNames(updates);
-    // console.log("actor.js _prepareClassData", { updates, propOwn }, this);
-    // check ._id as it doesnt exist at initial creation
-    if (this._id && propOwn.length > 1)
-      this.update(updates)
+    //implement the tweaks to this
+    for (const update in updates) {
+      // console.log("actor.js _prepareClassData", { update });
+      foundry.utils.setProperty(this, update, updates[update])
+    }
+    // this.update(updates)
+
   }
 
   /**

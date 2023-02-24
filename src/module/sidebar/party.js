@@ -122,6 +122,7 @@ export class PartySidebar extends SidebarTab {
         const pop = super.createPopout();
         pop.initialize({ party: this.viewed, render: true });
         pop.options.resizable = true;
+        pop.members = this.members;
         return pop;
     }
 
@@ -136,6 +137,7 @@ export class PartySidebar extends SidebarTab {
 
     /** @override */
     async getData(options) {
+
         // console.log("party.js getData", { options }, this.initialized);
         // Prepare rendering data
         let data;
@@ -145,9 +147,7 @@ export class PartySidebar extends SidebarTab {
                 user: game.user,
                 sidebar: this,
                 // party: this.getMembers(),
-                members: Array.from(this.members, ([key, value]) => {
-                    return value;
-                }),
+                members: this.getMemberArray(),
                 awards: this.getAwards(),
                 logs: this.getLogs(),
                 game: game,
@@ -182,6 +182,18 @@ export class PartySidebar extends SidebarTab {
     getMembersBundle() {
         return Array.from(this.members, ([key, value]) => { return { id: key, uuid: value.uuid, name: value.name }; })
     }
+    getMemberArray() {
+        // clean up missing actors
+        // they got deleted but not removed from party
+        if (this.members) {
+            for (const [key, actor] of this.members) {
+                if (!actor)
+                    this.members.delete(key);
+            }
+            return Array.from(this.members, ([key, value]) => { return value; });
+        }
+        return [];
+    }
     getAwards() {
         return game.settings.get("osric", "partyAwards") || [];
     }
@@ -195,6 +207,7 @@ export class PartySidebar extends SidebarTab {
     async setLogs(logsList) {
         await game.settings.set("osric", "partyLogs", logsList);
     }
+
 
 
     /**
@@ -340,7 +353,8 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         if (await dialogManager.dialogConfirm(`Grant all experience awards to party members?`)) {
             // const memberCount = this.getMembers().length;
-            const memberCount = game.party.members.size;
+            const memberListArray = this.getMemberArray();
+            const memberCount = memberListArray.length;
             const partyAwards = this.getAwards().filter((awd) => { return !awd.targetId });
             const individualAwards = this.getAwards().filter((awd) => { return awd.targetId });
             console.log("party.js _onApplyAwards", { memberCount, partyAwards, individualAwards });
@@ -353,9 +367,9 @@ export class PartySidebar extends SidebarTab {
                 }
                 xpPerMember = Math.round(xpTotal / memberCount);
                 // for (const member of this.getMembers()) {
-                for (const [key, actor] of game.party.members) {
+                for (const actor of memberListArray) {
                     // const actor = game.actors.get(member.id);
-                    console.log("party.js _onApplyAwards processing :", { key }, actor.name);
+                    console.log("party.js _onApplyAwards processing :", actor.name);
                     // if (actor) {
                     if (xpPerMember > 0) {
                         this.awardExperienceToActor(actor, xpPerMember);
@@ -601,7 +615,7 @@ export class PartySidebar extends SidebarTab {
         event.preventDefault();
         if (await dialogManager.dialogConfirm('Longrest for all party members?')) {
             // for (const member of this.getMembers()) {
-            for (const [key, actor] of game.party.members) {
+            for (const actor of this.getMemberArray()) {
                 // const actor = game.actors.get(member.id);
                 if (actor) await this.longRest(actor);
             }
@@ -643,8 +657,7 @@ export class PartySidebar extends SidebarTab {
      */
     async shareLootedCoins(lootedToken) {
         const lootedActor = lootedToken.actor;
-        // const memberCount = this.getMembers().length;
-        const memberCount = game.party.members.size;
+        const memberCount = this.getMemberArray().length;
         if (memberCount) {
             let coinDetails = []
             for (const coin in lootedActor.system.currency) {
@@ -660,7 +673,8 @@ export class PartySidebar extends SidebarTab {
             if (coinDetails.length) {
                 const coinText = coinDetails.join(', ');
                 // for (const member of this.getMembers()) {
-                for (const [key, actor] of game.party.members) {
+                // for (const [key, actor] of game.party.members) {
+                for (const actor of this.getMemberArray()) {
                     // const actor = game.actors.get(member.id);
                     // if (actor) {
                     utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Split Coin`, `${actor.name} received ${coinText} from ${lootedActor.name}.`)
@@ -682,7 +696,8 @@ export class PartySidebar extends SidebarTab {
         // const memberCount = this.getMembers().length;
         // const coinPer = Math.round(count / memberCount);
         // for (const member of this.getMembers()) {
-        for (const [key, actor] of game.party.members) {
+        // for (const [key, actor] of game.party.members) {
+        for (const actor of this.getMemberArray()) {
             // const actor = game.actors.get(member.id);
             // if (actor) {
             const current = parseInt(actor.system.currency[coinType]) || 0;
