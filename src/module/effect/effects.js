@@ -389,8 +389,8 @@ export async function manageEffectExpirations(worldTime) {
                         // console.log("effects.js manageEffectExpirations _expireEffects !effect.duration?.startTime");
                         // set a startTime to game.time.worldTime?
                         effect.update({
-                            'duration.startTime': worldTime
-                        })
+                            'duration.startTime': worldTime,
+                        });
                     } else {
                         const startTime = effect.duration.startTime;
                         const duration = effect.duration.seconds;
@@ -412,7 +412,8 @@ export async function manageEffectExpirations(worldTime) {
                         }
                     }
                 }
-            }
+
+            } // end list of active effects
 
             if (disableEffects.length) {
                 for (const effectId of disableEffects) {
@@ -434,12 +435,116 @@ export async function manageEffectExpirations(worldTime) {
         }
     }
 
+    async function _ongoingEffects(actor) {
+        console.log("effects.js _ongoingEffects", { actor });
+        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        for (const effect of actor.getActiveEffects()) {
+            console.log("effects.js _ongoingEffects", { effect, worldTime });
+            const startTime = effect.duration.startTime;
+            for (const change of effect.changes) {
+                if (change.mode == modes.CUSTOM && change.key.startsWith('ongoing ')) {
+                    const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
+                    const lastTime = await effect.getFlag("osric", flagPath) ?? 0;
+                    const timePassed = lastTime ? (worldTime - lastTime) : (worldTime - startTime);
+
+                    /**
+                     * 
+                     * Change.Key: 
+                     * * ongoing heal every 1 round
+                     * * ongoing heal every 1 turn
+                     * * ongoing damage every 1 round
+                     * 
+                     * Change.Value:
+                     * * 1d6+1 heal
+                     * * 1d3+1 fire
+                     */
+                    //get "ongoing heal every 1 round"
+                    const keys = change.key.toLowerCase().split(/[\s]+/);
+                    const isDamage = keys.includes("damage");
+                    const isHeal = keys.includes("heal");
+                    const byRound = keys.includes("round") || keys.includes("rounds");
+                    const byTurn = keys.includes("turn") || keys.includes("turns");
+
+                    // get the the rate
+                    let match = undefined;
+                    const rate = (match = change.key.match(/\s+(\d+)\s+(round|turn)/i)) ? parseInt(match[1], 10) : undefined;
+
+                    // get "formula dmgType"
+                    const values = change.value.toLowerCase().split(/[\s]+/);
+                    const formula = values[0];
+                    const dmgType = values[1] ?? '';
+
+                    console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, formula, dmgType, timePassed, lastTime, flagPath });
+
+                    if (rate > 0) {
+
+                        // const startTime = effect.duration.startTime;
+                        // const duration = effect.duration.seconds;
+                        const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
+                        const turnsPassed = Math.floor(timePassed / CONFIG.time.turnTime);
+
+                        console.log("effects.js _ongoingEffects", { roundsPassed, turnsPassed });
+
+                        if ((byTurn && turnsPassed >= rate) || (byRound && roundsPassed >= rate)) {
+
+                            console.log("effects.js _ongoingEffects SETFLAG", { worldTime });
+                            await effect.setFlag("osric", flagPath, worldTime);
+                            console.log("effects.js _ongoingEffects", await effect.getFlag("osric", flagPath));
+                            let count = 0;
+
+                            if (byRound) {
+                                count = Math.floor(roundsPassed / rate);
+                                console.log("effects.js _ongoingEffects", { byRound, roundsPassed, count });
+
+                            } else if (byTurn) {
+                                count = Math.floor(turnsPassed / rate);
+                                console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count });
+                            }
+                        } else {
+                            // do nothing
+                        }
+                        // const dmgFormula = match[1].trim();
+                        // const dmgType = change.value.trim();
+
+
+                        // const roll = new Roll(formula, actor.getRollData()).roll({ async: true })
+                        //     .then(async (roll) => {
+                        //         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+                        //         // calculate damage and result damage resists 
+                        //         const rolled = {
+                        //             rawformulas: [roll.formula],
+                        //             formulas: [roll.formula],
+                        //             results: [roll.result],
+                        //             totals: [roll.total],
+                        //             totalValues: roll.total,
+                        //             rolls: [roll],
+                        //         };
+                        //         let dmgDone = [];
+                        //         dmgDone.push({
+                        //             dmg: roll.total,
+                        //             type: dmgType,
+                        //             roll: roll,
+                        //         });
+                        //         const targetToken = await canvas.tokens.get(tokenDocument.token.id);
+
+                        //         const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+                        //         // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
+                        //         const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+                        //         utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+                        //     });
+                    } //rate > 0
+                }
+            } // for (const change of effect.changes) 
+        }
+    } // end _ongoingEffects
+
+
     if (game.combat?.active) {
         // flip through all NPCs in combat tracker
         for (const actor of game.combat.combatants.map(co => co.actor)) {
             // check everything in CT but PCs
             if (actor.type !== 'character') {
-                _expireEffects(actor);
+                await _expireEffects(actor);
             }
         }
     }
@@ -448,7 +553,8 @@ export async function manageEffectExpirations(worldTime) {
     // for (const member of partyMembers) {
     for (const [key, actor] of game.party.members) {
         // const actor = game.actors.get(member.id);
-        _expireEffects(actor);
+        await _expireEffects(actor);
+        await _ongoingEffects(actor);
     }
 
 

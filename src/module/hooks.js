@@ -327,7 +327,7 @@ export default function () {
     Hooks.on("updateWorldTime", async (worldTime, advanceTime) => {
         console.log("hooks.js Hook: updateWorldTime", { worldTime, advanceTime });
         if (game.user.isGM) {
-            effectManager.manageEffectExpirations(worldTime);
+            await effectManager.manageEffectExpirations(worldTime);
         }
     });
 
