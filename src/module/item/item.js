@@ -234,9 +234,11 @@ export class OSRICItem extends Item {
   /** getter to return "retail" price (with margin) or item */
   get retail() {
     const margin = game.settings.get("osric", "itemBrowserMargin")
-    const itemAtCost = parseInt(this.system?.cost?.value) ?? 0;
+    let itemAtCost = parseInt(this.system?.cost?.value) ?? 0;
+    if (isNaN(itemAtCost))
+      itemAtCost = 0;
     // convert -100 to 100 to percent and get value markup/down value
-    return Math.ceil(itemAtCost + (itemAtCost * (margin * 0.01)))
+    return itemAtCost ? Math.ceil(itemAtCost + (itemAtCost * (margin * 0.01))) : 0;
   }
 
   async _preCreate(data, options, user) {
