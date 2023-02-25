@@ -266,14 +266,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const appliedEffect = Object.values(effect)[0];
     console.log("effects.js applyActionEffect", { appliedEffect });
 
-    // if (game.combat) {
-    //     effect.duration.startRound = game.combat.round;
-    //     effect.duration.startTurn = game.combat.turn;
-    //     //TODO get the "combat.id" if they are in combat and add here?
-    //     // effect.duration.combat = game.combat.id;
-    // }
-
-
     // TODO what does .priority do?
     // effect.changes.priority = 
 
@@ -481,13 +473,17 @@ export async function manageEffectExpirations(worldTime) {
     async function _ongoingEffects(actor) {
         console.log("effects.js _ongoingEffects", { actor });
         const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        // const effectsBundle = duplicate(actor.effects);
+        // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
+        // let activatedOngoing = false;
         for (const effect of actor.getActiveEffects()) {
             console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
             for (const change of effect.changes) {
-                if (change.mode == modes.CUSTOM && change.key.startsWith('ongoing ')) {
+                if (change.mode == modes.CUSTOM && change.key.toLowerCase().startsWith('ongoing ')) {
                     const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const lastTime = await effect.getFlag("osric", flagPath) ?? 0;
+                    // const lastTime = change.lastTime ?? 0;
                     const timePassed = lastTime ? (worldTime - lastTime) : (worldTime - startTime);
 
                     /**
@@ -551,13 +547,17 @@ export async function manageEffectExpirations(worldTime) {
                             // store any remaining time that wasn't exact
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
                             await effect.setFlag("osric", flagPath, lastChecked);
-
+                            // change.lastTime = lastChecked;
+                            // activatedOngoing = true;
                         } else {
                             // do nothing
                         }
                     } //rate > 0
                 }
             } // for (const change of effect.changes) 
+            // if (activatedOngoing)
+            // await actor.update({ 'effects': effectsBundle });
+
         }
     } // end _ongoingEffects
 
@@ -568,6 +568,7 @@ export async function manageEffectExpirations(worldTime) {
             // check everything in CT but PCs
             if (actor.type !== 'character') {
                 await _expireEffects(actor);
+                await _ongoingEffects(actor);
             }
         }
     }
