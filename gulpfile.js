@@ -194,6 +194,7 @@ async function copyFiles() {
     const rulesDocPack = 'ruleset-documentation.db'
     if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
       await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
     }
     return Promise.resolve();
   } catch (err) {
