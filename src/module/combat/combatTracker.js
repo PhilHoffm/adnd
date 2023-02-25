@@ -256,11 +256,6 @@ export class OSRICCombat extends Combat {
         this.combatants.forEach(entry => {
             // clear saveCache
             this.processOneRoundFlags(entry);
-
-            //TODO this would be better on the turn start but the way
-            // updateCombat/preUpdateCombat work with initiative rerolling
-            // each round it's a mess and I couldn't get it working right.
-            this.processOngoingHealthAdjustments(entry);
         });
     }
 
@@ -293,69 +288,6 @@ export class OSRICCombat extends Combat {
         //flush is Casting flag
         tokenDocument.token?.combatant.unsetFlag("osric", "initCasting");
     }
-
-    /**
-     * 
-     * Adjust health for regeneration on new round
-     * 
-     * @param {*} token 
-     */
-
-    processOngoingHealthAdjustments(combatant) {
-        // console.log("processOngoingHealthAdjustments token", combatant);
-        const regenValue = combatant.actor.system?.mods?.heal?.regen ?? 0;
-        // console.log("processRegen regenValue", regenValue);
-        if (regenValue) utilitiesManager.adjustActorHealth(combatant.actor, regenValue);
-        if (!combatant.isDefeated) this.processOngoingDamage(combatant);
-    }
-
-    processOngoingDamage(tokenDocument) {
-        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-        // console.log("combatTracker.js processOngoingDamage", tokenDocument);
-        // combat.combatant.id;
-        for (const effect of tokenDocument.actor.effects) {
-            if (!effect.disabled && !effect.isSuppressed) {
-                for (const change of effect.changes) {
-                    if (change.mode == modes.CUSTOM && change.key.startsWith(`dmg.ongoing`)) {
-                        // console.log("combatTracker.js processOngoingDamage", { tokenDocument, dmgFormula, dmgType });
-                        let match = change.key.match(/[\w\.]+\s(.*)$/i);
-                        if (match && match[1]) {
-                            const dmgFormula = match[1].trim();
-                            const dmgType = change.value.trim();
-                            // console.log("combatTracker.js processOngoingDamage", { dmgFormula, dmgType });
-                            const roll = new Roll(dmgFormula, tokenDocument.actor.getRollData()).roll({ async: true })
-                                .then(async (roll) => {
-                                    if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-                                    // calculate damage and result damage resists
-                                    const rolled = {
-                                        rawformulas: [roll.formula],
-                                        formulas: [roll.formula],
-                                        results: [roll.result],
-                                        totals: [roll.total],
-                                        totalValues: roll.total,
-                                        rolls: [roll],
-                                    };
-                                    let dmgDone = [];
-                                    dmgDone.push({
-                                        dmg: roll.total,
-                                        type: dmgType,
-                                        roll: roll,
-                                    });
-                                    const targetToken = await canvas.tokens.get(tokenDocument.token.id);
-
-                                    const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                                    // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                                    const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
-                                    utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
-                                });
-                        }
-                    }
-                }
-            }
-        }
-
-    }
-
 
 } // end Class OSRICCombat
 
