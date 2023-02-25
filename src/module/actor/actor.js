@@ -2638,12 +2638,19 @@ export class OSRICActor extends Actor {
     if (backgroundname)
       updates['system.backgroundname'] = backgroundname;
 
-    //implement the tweaks to this
-    for (const update in updates) {
-      // console.log("actor.js _prepareClassData", { update });
-      foundry.utils.setProperty(this, update, updates[update])
-    }
-    // this.update(updates)
+
+    /** this can cause problems, need to figure out how to update without using update() */
+    const propOwn = Object.getOwnPropertyNames(updates);
+    // console.log("actor.js _prepareClassData", { updates, propOwn }, this);
+    // check ._id as it doesnt exist at initial creation
+    if (this._id && propOwn.length > 1)
+      this.update(updates)
+    /** and this doesnt work tho it seems like it does. try reducing/adding hp and hp just comes back*/
+    // for (const update in updates) {
+    //   // console.log("actor.js _prepareClassData", { update });
+    //   foundry.utils.setProperty(this, update, updates[update])
+    // }
+    /** */
 
   }
 

@@ -18,7 +18,9 @@ export class CombatManager {
      * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
      */
     static async applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
-        console.log("combat.js processDamageModifications ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+        console.log("combat.js applyDamageAdjustments ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+
+        console.log("combat.js applyDamageAdjustments typeof targetToken=", typeof targetToken);
 
         let targetActor = targetToken ? targetToken.actor : undefined;
         let damageTotalDone = 0;

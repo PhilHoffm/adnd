@@ -1,5 +1,6 @@
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
+import { CombatManager } from "../combat/combat.js";
 import * as debug from "../debug.js"
 
 
@@ -435,6 +436,47 @@ export async function manageEffectExpirations(worldTime) {
         }
     }
 
+    /**
+     * 
+     * Apply Ongoing heal/damage
+     * 
+     * @param {*} actor 
+     * @param {*} formula 
+     * @param {*} isDamage 
+     * @param {*} dmgType 
+     */
+    async function applyOngoing(actor, formula, isDamage, dmgType = '') {
+        const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        // calculate damage and result damage resists 
+        const rolled = {
+            rawformulas: [roll.formula],
+            formulas: [roll.formula],
+            results: [roll.result],
+            totals: [roll.total],
+            totalValues: roll.total,
+            rolls: [roll],
+        };
+        let dmgDone = [];
+        dmgDone.push({
+            dmg: roll.total,
+            type: dmgType,
+            roll: roll,
+        });
+        const targetToken = actor.getToken().object ?? null;
+
+        const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
+        console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
+        const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+        // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
+    }
+
+    /**
+     * 
+     * Check active effects for onGoing effects and apply them
+     * 
+     * @param {*} actor 
+     */
     async function _ongoingEffects(actor) {
         console.log("effects.js _ongoingEffects", { actor });
         const modes = game.osric.const.ACTIVE_EFFECT_MODES;
@@ -477,20 +519,15 @@ export async function manageEffectExpirations(worldTime) {
                     console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, formula, dmgType, timePassed, lastTime, flagPath });
 
                     if (rate > 0) {
-
-                        // const startTime = effect.duration.startTime;
-                        // const duration = effect.duration.seconds;
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
                         const turnsPassed = Math.floor(timePassed / CONFIG.time.turnTime);
 
                         console.log("effects.js _ongoingEffects", { roundsPassed, turnsPassed });
 
                         if ((byTurn && turnsPassed >= rate) || (byRound && roundsPassed >= rate)) {
-
-                            console.log("effects.js _ongoingEffects SETFLAG", { worldTime });
-                            await effect.setFlag("osric", flagPath, worldTime);
-                            console.log("effects.js _ongoingEffects", await effect.getFlag("osric", flagPath));
                             let count = 0;
+
+                            await effect.setFlag("osric", flagPath, worldTime);
 
                             if (byRound) {
                                 count = Math.floor(roundsPassed / rate);
@@ -500,38 +537,14 @@ export async function manageEffectExpirations(worldTime) {
                                 count = Math.floor(turnsPassed / rate);
                                 console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count });
                             }
+                            // apply count many of the ongoing effects
+                            for (let i = 0; i < count; i++) {
+                                await applyOngoing(actor, formula, isDamage, dmgType);
+                            }
+
                         } else {
                             // do nothing
                         }
-                        // const dmgFormula = match[1].trim();
-                        // const dmgType = change.value.trim();
-
-
-                        // const roll = new Roll(formula, actor.getRollData()).roll({ async: true })
-                        //     .then(async (roll) => {
-                        //         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-                        //         // calculate damage and result damage resists 
-                        //         const rolled = {
-                        //             rawformulas: [roll.formula],
-                        //             formulas: [roll.formula],
-                        //             results: [roll.result],
-                        //             totals: [roll.total],
-                        //             totalValues: roll.total,
-                        //             rolls: [roll],
-                        //         };
-                        //         let dmgDone = [];
-                        //         dmgDone.push({
-                        //             dmg: roll.total,
-                        //             type: dmgType,
-                        //             roll: roll,
-                        //         });
-                        //         const targetToken = await canvas.tokens.get(tokenDocument.token.id);
-
-                        //         const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-                        //         // console.log("combatTracker.js processOngoingDamage", { targetToken, rolled, roll, dmgDone, rdmg });
-                        //         const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, true, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
-                        //         utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
-                        //     });
                     } //rate > 0
                 }
             } // for (const change of effect.changes) 
