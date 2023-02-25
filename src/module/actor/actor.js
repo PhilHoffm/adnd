@@ -92,10 +92,15 @@ export class OSRICActor extends Actor {
     }
   }
 
+  /**@override */
   async _preUpdate(changed, options, user) {
-    // do stuff to changed, options, etc
     // console.log("actor.js _preUpdate", { changed, options, user })
-    await super._preUpdate(changed, options, user);
+    // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
+    const actorSystem = foundry.utils.deepClone(this.system);
+    const hpData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
+    // apply hpData adjusting for new levels or con ability changes
+    this.updateSource(hpData);
+    return super._preUpdate(changed, options, user);
   }
 
   /**
@@ -2546,23 +2551,8 @@ export class OSRICActor extends Actor {
     const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
+
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
-      // let className = "";
-      // let levelName = "";
-      const hpMaxOrig = this.system.attributes.hp.max;
-
-      // data.system.attributes.hp.max = data.system.attributes.hp.base || 0;
-      let maxHP = this.system.attributes.hp.base || 0;
-      let currentHP = this.system.attributes.hp.value || 0;
-
-
-      const conScore = this.system.abilities.con.value;
-      // get normal con bonus from table
-      const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
-      // get warrior style con bonus from table
-      let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
-      if (!conBonusWarrior) conBonusWarrior = conBonus;
-      let conBonusTotal = 0;
       for (let classEntry of this.system.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
         const maxLevel = Object.keys(classEntry.system.advancement).length;
@@ -2578,15 +2568,54 @@ export class OSRICActor extends Actor {
           // disable wisdom spell bonus using toggle in class entry
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
+      };
+      const classname = this.system.classes.map(c => {
+        return [c.name, Object.values(c.system.advancement).length].filterJoin(" ");
+      }).join("/");
+
+      this.system.classname = classname;
+    } else {
+      // no classes
+      if (this.type === 'character') {
+        this.system.classname = 'No Class';
+      }
+    }
+
+    const backgroundname = this.system.backgrounds.length ? this.system.backgrounds.map(c => c.name).join("/") : null;
+    const racename = this.system.races.length ? this.system.races.map(c => c.name).join("/") : null;
+    // set "class #level" name
+
+    if (racename) {
+      this.system.racename = racename;
+    }
+    if (backgroundname) {
+      this.system.backgroundname = backgroundname;
+    }
+  }
+
+  /** this is used in _preUpdate() to make sure max hps is correctly set */
+  _getClassHPData(actor = this) {
+    // console.log("actor.js _getClassHPData", duplicate(actor));
+    const updates = {};
+    const osricVariant = OSRIC.settings.osricVariant;
+    const activeClassCount = Object.values(actor.system.activeClasses).length;
+    if (activeClassCount) { // unless n/pc has a class we dont mess with this
+      const hpMaxOrig = actor.system.attributes.hp.max;
+
+      let maxHP = actor.system.attributes.hp.base || 0;
+      let currentHP = actor.system.attributes.hp.value || 0;
+
+      const conScore = actor.system.abilities.con.value;
+      // get normal con bonus from table
+      const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
+      // get warrior style con bonus from table
+      let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
+      if (!conBonusWarrior) conBonusWarrior = conBonus;
+      let conBonusTotal = 0;
+      for (let classEntry of actor.system.classes) {
         const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
-          // console.log("actor.js _prepareClassData entry", { entry });
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-          // calculate con bonus
-          // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
-          // const finalHp = (addHP + (Math.ceil(hpBonus / activeClassCount)));
-          // console.log("actor.js _prepareClassData entry", { hpMaxOrig, maxHP, addHP, conScore, lastHDLevel, conBonus, conBonusWarrior, hpBonus, activeClassCount, finalHp });
-
           const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
           if (entry.level <= lastHDLevel)
             conBonusTotal += (conBonusMod / activeClassCount);
@@ -2595,7 +2624,6 @@ export class OSRICActor extends Actor {
       };
       // add in Constitution HP modifier
       maxHP += (Math.ceil(conBonusTotal));
-      // console.log("actor.js _prepareClassData entry", { maxHP, conBonusTotal });
 
       // if hp.max changed adjust value for that change
       // if (data.system.attributes.hp.max > hpMaxOrig) {
@@ -2611,48 +2639,21 @@ export class OSRICActor extends Actor {
         currentHP = maxHP;
       }
 
-      const classname = this.system.classes.map(c => {
-        return [c.name, Object.values(c.system.advancement).length].filterJoin(" ");
-      }).join("/");
-
       // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
       updates['system.attributes.hp.max'] = maxHP;
-      updates['system.attributes.hp.value'] = currentHP;
-      updates['system.classname'] = classname;
+      // updates['system.attributes.hp.value'] = currentHP;
 
     } else {
       // no classes
-      if (this.type === 'character') {
+      if (actor.type === 'character') {
         updates['system.attributes.hp.max'] = 0;
-        updates['system.attributes.hp.value'] = 0;
-        updates['system.classname'] = 'No Class';
+        // updates['system.attributes.hp.value'] = 0;
       }
     }
 
-    const backgroundname = this.system.backgrounds.length ? this.system.backgrounds.map(c => c.name).join("/") : null;
-    const racename = this.system.races.length ? this.system.races.map(c => c.name).join("/") : null;
-    // set "class #level" name
-
-    if (racename)
-      updates['system.racename'] = racename;
-    if (backgroundname)
-      updates['system.backgroundname'] = backgroundname;
-
-
-    /** this can cause problems, need to figure out how to update without using update() */
-    const propOwn = Object.getOwnPropertyNames(updates);
-    // console.log("actor.js _prepareClassData", { updates, propOwn }, this);
-    // check ._id as it doesnt exist at initial creation
-    if (this._id && propOwn.length > 1)
-      this.update(updates)
-    /** and this doesnt work tho it seems like it does. try reducing/adding hp and hp just comes back*/
-    // for (const update in updates) {
-    //   // console.log("actor.js _prepareClassData", { update });
-    //   foundry.utils.setProperty(this, update, updates[update])
-    // }
-    /** */
-
+    return updates;
   }
+
 
   /**
    * 

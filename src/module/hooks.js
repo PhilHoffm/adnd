@@ -351,17 +351,17 @@ export default function () {
      * sent to .update() and not trigger an additional derivedData() event
      * 
      */
-    Hooks.on("preUpdateActor", (actor, updatedData) => {
-        // console.log("hooks.js Hook: preUpdateActor", { actor, updatedData });
+    // Hooks.on("preUpdateActor", (actor, data, options, userId) => {
+    // console.log("hooks.js Hook: preUpdateActor", { actor, data, options, userId });
 
-        // if (updatedData.data.spellInfo) {
-        //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
-        //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
-        //   updatedData.data.spellInfo = slotBundle;
-        // }
+    // if (updatedData.data.spellInfo) {
+    //   console.log("hooks.js", "Hook: preUpdateActor spellInfo", updatedData.data.spellInfo);
+    //   const slotBundle = actor.buildSpellInfoBundle(updatedData);
+    //   updatedData.data.spellInfo = slotBundle;
+    // }
 
-        // console.log("hooks.js", "Hook: preUpdateActor __END");
-    });
+    // console.log("hooks.js", "Hook: preUpdateActor __END");
+    // });
 
     /**
      * Hook to capture the drop item on actor sheet
