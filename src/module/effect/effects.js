@@ -447,7 +447,8 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function applyOngoing(actor, formula, isDamage, dmgType = '') {
         const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d) game.dice3d.showForRoll(roll, game.user);
         // calculate damage and result damage resists 
         const rolled = {
             rawformulas: [roll.formula],
@@ -502,10 +503,13 @@ export async function manageEffectExpirations(worldTime) {
                      */
                     //get "ongoing heal every 1 round"
                     const keys = change.key.toLowerCase().split(/[\s]+/);
-                    const isDamage = keys.includes("damage");
-                    const isHeal = keys.includes("heal");
-                    const byRound = keys.includes("round") || keys.includes("rounds");
-                    const byTurn = keys.includes("turn") || keys.includes("turns");
+                    const isDamage = keys.some(item => new RegExp('damage', 'i').test(item))
+                    const isHeal = keys.some(item => new RegExp('heal', 'i').test(item))
+                    // const byRound = keys.includes("round") || keys.includes("rounds");
+                    const byRound = keys.some(item => new RegExp('round', 'i').test(item))
+                    const byTurn = keys.some(item => new RegExp('turn', 'i').test(item))
+
+
 
                     // get the the rate
                     let match = undefined;
@@ -516,7 +520,7 @@ export async function manageEffectExpirations(worldTime) {
                     const formula = values[0];
                     const dmgType = values[1] ?? '';
 
-                    console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, formula, dmgType, timePassed, lastTime, flagPath });
+                    console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
 
                     if (rate > 0) {
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
@@ -526,21 +530,27 @@ export async function manageEffectExpirations(worldTime) {
 
                         if ((byTurn && turnsPassed >= rate) || (byRound && roundsPassed >= rate)) {
                             let count = 0;
-
-                            await effect.setFlag("osric", flagPath, worldTime);
+                            let remaining = 0;
 
                             if (byRound) {
                                 count = Math.floor(roundsPassed / rate);
-                                console.log("effects.js _ongoingEffects", { byRound, roundsPassed, count });
+                                remaining = (roundsPassed % rate) * CONFIG.time.roundTime;
+                                console.log("effects.js _ongoingEffects", { byRound, roundsPassed, count, remaining });
 
                             } else if (byTurn) {
                                 count = Math.floor(turnsPassed / rate);
-                                console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count });
+                                remaining = (turnsPassed % rate) * CONFIG.time.turnTime;
+                                console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
                             }
                             // apply count many of the ongoing effects
                             for (let i = 0; i < count; i++) {
                                 await applyOngoing(actor, formula, isDamage, dmgType);
                             }
+
+                            //modify last based on remaining so we dont lose 
+                            // store any remaining time that wasn't exact
+                            const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
+                            await effect.setFlag("osric", flagPath, lastChecked);
 
                         } else {
                             // do nothing
