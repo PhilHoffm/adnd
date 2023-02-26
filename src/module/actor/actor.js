@@ -94,10 +94,11 @@ export class OSRICActor extends Actor {
 
   /**@override */
   async _preUpdate(changed, options, user) {
-    // console.log("actor.js _preUpdate", { changed, options, user })
+    console.log("actor.js _preUpdate", { changed, options, user })
     // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
     const actorSystem = foundry.utils.deepClone(this.system);
     const hpData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
+    console.log("actor.js _preUpdate", { hpData })
     // apply hpData adjusting for new levels or con ability changes
     this.updateSource(hpData);
     return super._preUpdate(changed, options, user);
@@ -1386,7 +1387,11 @@ export class OSRICActor extends Actor {
         }
       }
     }
-    return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
+    // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
+    const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
+    // we do this so when a class is deleted or items that adjust hp in some way we update them
+    await this.update(this._getClassHPData())
+    return result;
   }
 
   /**
@@ -2595,7 +2600,7 @@ export class OSRICActor extends Actor {
 
   /** this is used in _preUpdate() to make sure max hps is correctly set */
   _getClassHPData(actor = this) {
-    // console.log("actor.js _getClassHPData", duplicate(actor));
+    console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
     const activeClassCount = Object.values(actor.system.activeClasses).length;
@@ -2634,20 +2639,20 @@ export class OSRICActor extends Actor {
           currentHP += diff;
         }
       }
-      // if current hp is greater than max now, adjust to current max.
-      if (currentHP > maxHP) {
+      // if current hp is greater than max now or currentHP == 0, adjust to current max.
+      if (currentHP > maxHP || currentHP === 0) {
         currentHP = maxHP;
       }
 
       // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
       updates['system.attributes.hp.max'] = maxHP;
-      // updates['system.attributes.hp.value'] = currentHP;
+      updates['system.attributes.hp.value'] = currentHP;
 
     } else {
       // no classes
       if (actor.type === 'character') {
         updates['system.attributes.hp.max'] = 0;
-        // updates['system.attributes.hp.value'] = 0;
+        updates['system.attributes.hp.value'] = 0;
       }
     }
 

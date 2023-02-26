@@ -522,7 +522,7 @@ export const registerSystemSettings = function () {
     default: 0,
     type: Number,
     onChange: itemBrowserMargin => {
-      if (game.osric.ui?.itembrowser)
+      if (game.osric.ui?.itembrowser && game.osric.ui.itembrowser.rendered)
         game.osric.ui.itembrowser.render(true);
     }
   });
