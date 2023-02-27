@@ -68,14 +68,11 @@ export class OSRICActor extends Actor {
     await this._postCreate(data, options, userId);
   }
 
-  /**@override */
+  // /**@override */
   // async _onUpdate(data, options, userId) {
   //   console.log("actor.js _onUpdate", { data, options, userId })
   //   await super._onUpdate(data, options, userId);
-
-  //   //TODO: use for things we need to adjust on update? 
   //   // await this.actor.update(newData????)
-
   // }
 
   async _postCreate(data, options, userId) {
@@ -97,13 +94,33 @@ export class OSRICActor extends Actor {
     console.log("actor.js _preUpdate", { changed, options, user })
     // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
     const actorSystem = foundry.utils.deepClone(this.system);
-    const hpData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
+    const hpData = await this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
     console.log("actor.js _preUpdate", { hpData })
     // apply hpData adjusting for new levels or con ability changes
     this.updateSource(hpData);
     return super._preUpdate(changed, options, user);
   }
 
+
+  /**@override */
+  // _preUpdateEmbeddedDocuments(embeddedName, result, options, userId) {
+  //   console.log("actor.js _preUpdateEmbeddedDocuments", { embeddedName, result, options, userId })
+  //   super._preUpdateEmbeddedDocuments(embeddedName, result, options, userId);
+  // }
+
+
+  /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
+  _onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId) {
+    console.log("actor.js _onUpdateEmbeddedDocuments", { embeddedName, documents, result, options, userId })
+    super._onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId);
+
+    const promise = new Promise((resolve) => {
+      resolve(this._getClassHPData());
+    });
+    promise.then(async (classHPData) => {
+      await this.update(classHPData);
+    });
+  }
   /**
    * Augment the basic actor data with additional dynamic data.
    */
@@ -226,7 +243,7 @@ export class OSRICActor extends Actor {
             slotCount += disableWisBonus ? 0 : wisBonusSlots;
           }
           //TODO add optional bonus for high int here?
-          //TODO add in bonuses from mod.spells.slots[spellType][index] = value here?
+          // add in bonuses from mod.spells.slots[spellType][index] = value here?
           slotsCount[spellType] += parseInt(slotCount);
         }
 
@@ -889,7 +906,7 @@ export class OSRICActor extends Actor {
       const weight = parseFloat(item.system?.weight) || 0;
       carriedWeight += (count * weight);
     });
-    //TODO: add coin weight carried 
+    //add coin weight carried 
     if (game.osric.config.settings.encumbranceIncludeCoin) {
       const coinWeight = (1 / OSRIC.currencyWeight[game.osric.config.settings.osricVariant]);
       let coinCount = 0;
@@ -1390,7 +1407,7 @@ export class OSRICActor extends Actor {
     // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     // we do this so when a class is deleted or items that adjust hp in some way we update them
-    await this.update(this._getClassHPData())
+    await this.update(await this._getClassHPData())
     return result;
   }
 
@@ -1521,29 +1538,11 @@ export class OSRICActor extends Actor {
     return undefined;
   }
 
-  // //TODO: experimenting, maybe remove this if I dont use it in a few days
-  // _onCreateEmbeddedDocuments(type, documents, result, options, userId) {
-  //   console.log("actor.js _onCreateEmbeddedDocuments", { type, documents, result, options, userId });
-  //   super._onCreateEmbeddedDocuments(type, documents, result, options, userId);
-
-  //   // const changes = [];
-  //   // documents.forEach((item) => {
-  //   //   switch (item.type) {
-  //   //     case 'ability':
-  //   //       // for (const property in item.system.attributes?.properties) {
-  //   //       Object.values(item.system.attributes?.properties)?.forEach((entry, index) => {
-  //   //         console.log("actor.js _onCreateEmbeddedDocuments", { entry, index });
-  //   //       });
-  //   //       break;
-  //   //   }
-  //   // });
-  // }
-
   /**
-   * Does this actor have spell slots
-   * 
-   * @returns boolean
-   */
+  * Does this actor have spell slots
+  * 
+  * @returns boolean
+  */
   canCastSpells() {
     let hasSlots = false;
     for (const spellType in this.system.spellInfo.slots) {
@@ -1918,9 +1917,9 @@ export class OSRICActor extends Actor {
       // check inventory for arcane spells for everyone
       actor.system.spells.forEach(spell => {
         const spellType = spell.system.type.toLowerCase();
-        //TODO check if the spell is "known" ?
         if (spellType && spellType === typeOfSpell) {
           const spellLevel = spell.system.level;
+          //check if the spell is "known" ?
           const spellLearned = spell.system?.learned;
           const spellId = spell.id;
           if ((actor.system.spellInfo.slots[spellType].value[spellLevel])) {
@@ -2055,6 +2054,7 @@ export class OSRICActor extends Actor {
       const [hd, hdmod] = this.getHitDice;
       const effectiveHD = this.getEffectiveHD;
       //TODO: Manage the variant type settings here
+      // const osricVariant = OSRIC.settings.osricVariant;
       if (effectiveHD > 10 || (hd >= 10 && hdmod >= 4)) {
         nMod = 4;
       } else if (effectiveHD > 9 || (hd >= 8 && hdmod >= 3)) {
@@ -2376,9 +2376,8 @@ export class OSRICActor extends Actor {
       }
     }
 
-    //TODO: check for item conditionals
+    //check for item conditionals
     const itemConditionals = sourceItem ? sourceItem.conditionals : [];
-    // console.log("actor.js getModifiers itemConditionals", { itemConditionals })
     for (const cond of itemConditionals) {
       // console.log("actor.js getModifiers cond", { cond })
       _processEffectTests(cond, sourceItem);
@@ -2566,10 +2565,9 @@ export class OSRICActor extends Actor {
           "level": maxLevel,
           "xp": classEntry.xp || 0,
           "neededxp": classEntry.system.ranks[maxLevel - 1]?.xp || 0,
+          //TODO: move this to the same methods we used for hpConFormula using _preUpdatE()?
           //store the dex ac modifier formula if anything
           "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
-          //BUG: this doesnt work, needs to be async but then hp calcs break below
-          "hpBonusCon": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpBonusConFormula, rollData),
           // disable wisdom spell bonus using toggle in class entry
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
@@ -2599,7 +2597,7 @@ export class OSRICActor extends Actor {
   }
 
   /** this is used in _preUpdate() to make sure max hps is correctly set */
-  _getClassHPData(actor = this) {
+  async _getClassHPData(actor = this) {
     console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
@@ -2618,12 +2616,21 @@ export class OSRICActor extends Actor {
       if (!conBonusWarrior) conBonusWarrior = conBonus;
       let conBonusTotal = 0;
       for (let classEntry of actor.system.classes) {
+        const usehpConFormula = (classEntry.system.features.hpConFormula ? true : false);
+        const hpBonusConResult = parseInt(
+          await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula,
+            this.getRollData()
+          )) || 0;
         const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
         Object.values(classEntry.system.advancement).forEach((entry, index) => {
           const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
           const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
           if (entry.level <= lastHDLevel)
-            conBonusTotal += (conBonusMod / activeClassCount);
+            if (usehpConFormula) {
+              conBonusTotal += (hpBonusConResult / activeClassCount);
+            } else {
+              conBonusTotal += (conBonusMod / activeClassCount);
+            }
           maxHP += addHP;
         });
       };

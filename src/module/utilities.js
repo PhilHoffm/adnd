@@ -387,7 +387,7 @@ export async function useActionCharge(actor, itemSource, action) {
  */
 export async function evaluateFormulaValue(formula, data = {}) {
 
-    // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
+    console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
         let fRoll;
         try {
@@ -399,6 +399,8 @@ export async function evaluateFormulaValue(formula, data = {}) {
             console.log("utilities.js evaluateFormulaValue formula process error", { err });
             return 0
         }
+
+        console.log("utilities.js evaluateFormulaValue 1", { fRoll });
         return fRoll.total; // round it off
     } else {
         // console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
