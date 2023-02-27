@@ -490,7 +490,6 @@ export class OSRICActorSheet extends ActorSheet {
   }
 
 
-  // TODO implement this...
   /**
    * Used for added edit/delete context menu to items
    * 
@@ -680,13 +679,26 @@ export class OSRICActorSheet extends ActorSheet {
       html.find('.item-location-controls').click(this._itemLocationControls.bind(this));
       html.find('.item-image').click(event => this.onItemImageClicked(event, html));
 
+      html.find('.clone-covert-actor').click(async (event) => {
+        const newType = this.actor.type === 'character' ? 'npc' : 'character';
+        if (await dialogManager.dialogConfirm(`Are you sure you want to clone and convert ${this.actor.name} to a ${newType}?`, 'Clone Conversion')) {
+          const actorData = this.actor.toObject();
+          actorData.type = newType;
+          actorData.name = this.actor.name + ` (${newType})`;
+          actorData.folder = undefined;
+          const newActor = Actor.create({ ...actorData }, {
+            renderSheet: true
+          });
+        }
+      });
+
       /**
        * This is a context menu for weapons and mem-slots to roll initiative with them
        * 
        */
       new ContextMenu(html, ".weapon-combat", this.combatItemContext);
       new ContextMenu(html, ".memorization-slot", this.combatItemContext);
-
+      //
     } // end was owner
 
   }

@@ -1296,7 +1296,7 @@ export class OSRICActor extends Actor {
       let visionRange = 0;
       let sizeSetting = 1;
       if (data.system) {
-        const visionCheck = data.system?.specialDefenses + data.system?.specialAttacks;
+        const visionCheck = (data.system?.specialDefenses + data.system?.specialAttacks) || '';
         const match = visionCheck?.match(/vision (\d+)/i);
         if (match && match[1]) visionRange = parseInt(match[1]);
         switch (data.system.attributes.size) {

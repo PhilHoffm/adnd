@@ -1312,26 +1312,34 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inve
     function searchObjectsByName(item, objectList) {
         const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const filteredList = objectList.filter((obj) => {
-            const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const nameWords = name.split(/[,\s]+/);
-            const queryWords = escapedQuery.toLowerCase().split(/[,\s]+/);
+            if (item.id == obj.id) {
+                return false;
+            } else {
+                const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const nameWords = name.split(/[,\s]+/);
+                const queryWords = escapedQuery.toLowerCase().split(/[,\s]+/);
 
-            // match item to item type or looking for a specific type
-            const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
+                // match item to item type or looking for a specific type
+                const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
 
-            const found = queryWords.some((word) => {
-                return nameWords.some((nameWord) => {
-                    const regex = new RegExp(`${word}`, 'i');
-                    const minLength = nameWord.length > MIN_WORD_LENGTH && word.length > MIN_WORD_LENGTH;
-                    const existsInWord = regex.test(nameWord)
-                    // console.log("utilities.js findSimilarItem", { matchType, word, nameWord, minLength, existsInWord });
-                    return minLength && existsInWord;
-                });
-            })
+                const found = queryWords.some((qWord) => {
+                    return nameWords.some((nameWord) => {
+                        const qRegex = new RegExp(`${qWord}`, 'i');
+                        const nameRegex = new RegExp(`${nameWord}`, 'i');
+                        const minLength = nameWord.length > MIN_WORD_LENGTH && qWord.length > MIN_WORD_LENGTH;
+                        // see if name is in other item and if item is in name
+                        const existsInQWord = qRegex.test(nameWord)
+                        const existsInNameWord = nameRegex.test(qWord)
+                        // console.log("utilities.js findSimilarItem", { matchType, qWord, nameWord, minLength, existsInWord });
+                        return minLength && (existsInQWord || existsInNameWord);
+                    });
+                })
 
-            // console.log("utilities.js findSimilarItem", { matchType, found });
-            return matchType && found;
+                // console.log("utilities.js findSimilarItem", { matchType, found });
+                return matchType && found;
+            }
         });
+
         return filteredList;
     }
 

@@ -4,6 +4,10 @@
     {{!-- Sheet Header --}}
     <header class="npc-sheet-header flexrow">
 
+        {{#if game.user.isGM}}
+          <i data-tooltip="Clone NPC to Character" style="flex-basis: 15px;flex-grow: 0;margin-bottom:40px;" class="clone-covert-actor fas fa-clone"></i>
+        {{/if}}
+
         <img id="drag-link" class="npc-profile-img" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" height="64" width="64" />
         <div class="npc-header-fields">
           <div><input class="actorname" name="name" type="text" value="{{actor.name}}" placeholder="Name"/></div>

@@ -1,4 +1,4 @@
-{{log "character-sheet.hbs this" this}}
+{{log "character-sheet.hbs this-->" this}}
 
 <form class="{{cssClass}}" autocomplete="off">
     <div class="character">
@@ -7,6 +7,9 @@
                 <h1 class="character-name"><input name="name" type="text" value="{{actor.name}}" placeholder="Name"/></h1>
             </div>
             <img class="profile-img" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
+            {{#if game.user.isGM}}
+                <i data-tooltip="Clone Character to NPC" style="flex-basis: 15px;flex-grow: 0;margin-bottom:40px;" class="clone-covert-actor fas fa-clone"></i>
+            {{/if}}
         </header>
 
         <nav class="sheet-tabs" data-group="primary">
