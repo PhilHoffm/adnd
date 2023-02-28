@@ -1691,7 +1691,14 @@ export class OSRICActor extends Actor {
       'system.actions': actionBundle
     });
 
-    // scan inventory of actor for items with daily resets
+    // scan invenfory of actor for items with daily resets
+    for (const item of this.items) {
+      if (item.system?.charges?.reuse === 'daily') {
+        item.update({ 'system.charges.value': 0 });
+      }
+    }
+
+    // scan inventory of actor for items with daily resets actions
     for (const item of this.items) {
       const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
       for (let act = 0; act < itemActionBundle.length; act++) {
@@ -1704,6 +1711,8 @@ export class OSRICActor extends Actor {
         'system.actions': itemActionBundle
       });
     }
+
+
     //  
   }
 

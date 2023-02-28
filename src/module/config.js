@@ -269,7 +269,8 @@ OSRIC.successAction = {
 OSRIC.resources = {
     "none": "OSRIC.resources.none",
     "charged": "OSRIC.resources.charged",
-    "item": "OSRIC.resources.item"
+    "item": "OSRIC.resources.item",
+    "powered": "OSRIC.resources.powered"
 };
 OSRIC.consumed = {
     "item": "OSRIC.consumed.item",

@@ -619,6 +619,8 @@ export class PartySidebar extends SidebarTab {
                 // const actor = game.actors.get(member.id);
                 if (actor) await this.longRest(actor);
             }
+            const hours_8 = 28800;
+            game.time.advance(hours_8);
         }
     }
 

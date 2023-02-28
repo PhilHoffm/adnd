@@ -322,7 +322,7 @@ export async function useWeaponAmmo(actor, weapon) {
  * @returns 
  */
 export async function useActionCharge(actor, itemSource, action) {
-    // console.log("utilities.js useActionCharge", { actor, action })
+    console.log("utilities.js useActionCharge", { actor, action })
     let actionBundle = itemSource ? foundry.utils.deepClone(itemSource.system.actions) : foundry.utils.deepClone(actor.system.actions);
 
     const type = action.resource.type;
@@ -350,6 +350,7 @@ export async function useActionCharge(actor, itemSource, action) {
             break;
 
         case 'item':
+        case 'powered':
             if (!itemId) {
                 itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 actionBundle[action.index].resource.itemId = itemId;
@@ -363,17 +364,32 @@ export async function useActionCharge(actor, itemSource, action) {
             let item = await actor.getEmbeddedDocument("Item", itemId);
             // console.log("utilities.js useActionCharge item", item)
             if (item) {
-                let itemCount = item.system.quantity;
-                // console.log("utilities.js useActionCharge itemCount", itemCount)
-                if ((itemCount - cost) >= 0) {
-                    // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
-                    await item.update({ 'system.quantity': (itemCount - cost) });
-                    return true;
-                } else {
-                    return false;
+                if (type === 'item') {
+                    let itemCount = item.system.quantity;
+                    // console.log("utilities.js useActionCharge itemCount", itemCount)
+                    if ((itemCount - cost) >= 0) {
+                        // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
+                        await item.update({ 'system.quantity': (itemCount - cost) });
+                        return true;
+                    } else {
+                        return false;
+                    }
+                } else if (type === 'powered') {
+                    // we use charges from another item to power this action
+                    let poweredUsed = item.system.charges.value;
+                    let maxCount = item.system.charges.max;
+                    if (poweredUsed + cost <= maxCount) {
+                        const newUsed = poweredUsed + cost;
+                        await item.update({ 'system.charges.value': newUsed });
+                        return true;
+                    } else {
+                        return false;
+                    }
+
                 }
             }
             break;
+
     }
     // console.log("utilities.js useActionCharge FALSE")
     return false;
@@ -387,7 +403,7 @@ export async function useActionCharge(actor, itemSource, action) {
  */
 export async function evaluateFormulaValue(formula, data = {}) {
 
-    console.log("utilities.js evaluateFormulaValue", { formula, data });
+    // console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
         let fRoll;
         try {
@@ -400,7 +416,7 @@ export async function evaluateFormulaValue(formula, data = {}) {
             return 0
         }
 
-        console.log("utilities.js evaluateFormulaValue 1", { fRoll });
+        // console.log("utilities.js evaluateFormulaValue 1", { fRoll });
         return fRoll.total; // round it off
     } else {
         // console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");

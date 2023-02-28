@@ -115,9 +115,12 @@
                             <div style="flex: 0 0 100px" class="action-resource-reuse">Reuse</div>
                         {{/if}}
                         <div class="action-resource-cost">Cost</div>
-                        {{#if (eq action.resource.type 'item') }}
+                        {{!-- {{#if (eq action.resource.type 'item') }}
                             <div style="flex: 0 0 100px" class="action-resource-item">Item</div>
-                        {{/if}}
+                        {{/if}} --}}
+                        {{#includes action.resource.type "item||powered"}}
+                            <div style="flex: 0 0 100px" class="action-resource-item">Item</div>
+                        {{/includes}}
                         {{#if (eq action.resource.type 'charged') }}
                             <div class="action-resource-value">Count</div>
                             <div class="action-resource-max">Max</div>
@@ -144,7 +147,9 @@
                             <div class="action-resource-cost">
                                 <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
                             </div>
-                            {{#if (eq action.resource.type 'item')}}
+
+                            {{!-- {{#if (eq action.resource.type 'item')}} --}}
+                            {{#includes action.resource.type "item||powered"}}
                                 <div class="action-resource-trunc">
                                     {{#if @root.actor.system.inventory}}
                                         <select name="resource.itemId">
@@ -160,7 +165,9 @@
                                     {{/if}}
 
                                 </div>
-                            {{/if}}
+                            {{/includes}}
+                            {{!-- {{/if}} --}}
+
                             {{#if (eq action.resource.type 'charged')}}
                                 <div class="action-resource-value">
                                     <input size="4" name="resource.count.value" type="text" value="{{action.resource.count.value}}" data-dtype="Number" />

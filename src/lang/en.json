@@ -38,6 +38,7 @@
         "initiative": "Initiative",
         "init": "INIT",
         "itemattributes": "Item Attributes",
+        "itemcharges": "Charges",
         "learned": "Learned",
         "location": "Location",
         "key": "Key",
@@ -582,7 +583,12 @@
         "resources": {
             "none":"No Resource",
             "charged":"Charged",
-            "item":"Item in Inventory"
+            "item":"Item",
+            "powered": "Powered item",
+            "minimum": "Minimum",
+            "maximum": "Maximum",
+            "used": "Used",
+            "reuse": "Reuse"
         },
         "consumed": {
             "charged": "charges",

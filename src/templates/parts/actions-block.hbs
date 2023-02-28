@@ -19,7 +19,8 @@
                                 {{!-- <img src="{{actionGroup.img}}" data-tooltip="{{actionGroupName}}" width="24" height="24" /> --}}
                            </div>
                            <div class="action-name">
-                                {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}}
+                                {{!-- {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}} --}}
+                                {{#if ../item.name}}{{../item.name}}:{{/if}} {{actionGroupName}}
                            </div>
                         </div>
 
