@@ -983,10 +983,10 @@ export async function rollInitiativeWithSpeed(actor, item) {
         switch (item.type) {
             case 'weapon':
                 //TODO: Apply prof mods to speeds?
-                initSpeed = parseInt(item.system.attack.speed);
+                initSpeed = parseInt(item.system.attack.speed) || 0;
                 break;
             case 'spell':
-                initSpeed = parseInt(item.system.castingTime);
+                initSpeed = parseInt(item.system.castingTime) || 0;
                 break;
 
             default:
@@ -1001,6 +1001,8 @@ export async function rollInitiativeWithSpeed(actor, item) {
                 title: 'Initiative',
                 flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
             });
+        if (actor.sheet)
+            actor.sheet.render();
 
         return true;
     }

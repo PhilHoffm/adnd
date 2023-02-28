@@ -19,6 +19,11 @@
                 {{#if item.notAmmo}}
                     <li class="item flexrow weapon-combat reveal-hidden" data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                         <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
+                            {{#if @root.actor.needsInitiative}}
+                                <div class="initiative-roll-speed" data-tooltip="Roll initiative" role="button" aria-label="Roll initiative">
+                                    <i class="fas fa-dice"></i>
+                                </div>
+                            {{/if}}
                             <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}" style="background-image: url('{{item.img}}')"></div>
                             <div class="text-trunc" >{{item.name}}</div>
                         </div>

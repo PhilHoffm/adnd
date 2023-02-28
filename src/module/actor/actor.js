@@ -47,6 +47,15 @@ export class OSRICActor extends Actor {
   get isIdentified() {
     return this.system.attributes.identified;
   }
+
+  get needsInitiative() {
+    const combatant = this.getCombatant();
+    if (combatant) {
+      return (combatant.initiative === null);
+    }
+    return false;
+  }
+
   /**
    * 
    * called before actor created

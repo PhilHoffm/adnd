@@ -303,9 +303,16 @@ export default function () {
         // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on("updateCombat", async (combat, updateData, options, userId) => {
-        // console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
+        console.log("hooks.js Hook: updateCombat START ", { combat, updateData, options, userId });
         await combatTracker._updateCombat(combat, updateData, options, userId);
+
+        for (const actor of game.combat.combatants.map(co => co.actor)) {
+            if (actor.sheet) {
+                actor.sheet.render();
+            }
+        }// end for
     });
+
     Hooks.on("preDeleteCombat", async (combat, updateData, options, userId) => {
         // console.log("hooks.js Hook: preDeleteCombat START ", { combat, updateData, options, userId });
     });

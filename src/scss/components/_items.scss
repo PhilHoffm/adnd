@@ -101,6 +101,11 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     flex-shrink: 1;
   }
 
+  .initiative-roll-speed {
+    flex-grow: 0;
+    flex-basis: 25px;
+  }
+
   // items in a container specifics. 
   .in-container {
     margin-left: 10px;
