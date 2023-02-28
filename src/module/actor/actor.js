@@ -921,8 +921,6 @@ export class OSRICActor extends Actor {
     }
 
     this.carriedweight = Number(carriedWeight).toFixed(2);
-    //
-
   }
 
   /**
@@ -2682,7 +2680,7 @@ export class OSRICActor extends Actor {
 
   /**
    * 
-   * //TODO: do we want to have pre-configured mods for specific statusEffects
+   * some pre-configured mods for specific statusEffects
    * 
    * return statusModifiers for this actor's modifiers 
    * 
@@ -2781,10 +2779,16 @@ export class OSRICActor extends Actor {
         statusEffect.statusList.push('invisible');
     }
 
-    //TODO cover?
+    //TODO cover and encumbrance?
     // if (this.hasStatusEffect('cover')) {
     // }
     // if (this.hasStatusEffect('concealment')) {
+    // }
+    // if (this.hasStatusEffect('light-encumbrance')) {
+    // }
+    // if (this.hasStatusEffect('medium-encumbrance')) {
+    // }
+    // if (this.hasStatusEffect('heavy-encumbrance')) {
     // }
 
     return statusEffect;
