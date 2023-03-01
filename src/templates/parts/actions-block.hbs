@@ -51,7 +51,7 @@
                     {{#each actionGroup.actions as |action gindex|}}
                         {{!-- {{log "actions-block.hbs action===>" action}} --}}
                         <div class="action-header action-items">
-                            <li class="flexrow reveal-hidden actionEntry" data-id="{{action.index}}" data-sourceitem-id="{{../../item.id}}">
+                            <li class="flexrow reveal-hidden actionEntry" data-action-id="{{action.id}}" data-id="{{action.index}}" data-sourceitem-id="{{../../item.id}}">
                                 {{!-- displace a little for collapse view --}}
                                 <div style="flex: 0 0 24px"></div>
 
@@ -132,11 +132,7 @@
                                 {{#if (eq action.type 'effect')}}
                                     <div class="action-actionEffect-mode text-trunc">
                                         <label data-tooltip="{{#each action.effect.changes as |change i|}}[{{change.key}}/{{change.value}}]{{/each}}">{{action.effect.changes.0.key}}</label>
-                                    {{!-- {{#each action.effect.changes as |change i|}}
-                                        [{{localize (concat "OSRIC.actions.effect_modes." change.mode)}}/{{change.key}}/{{change.value}}]
-                                    {{/each}} --}}
                                     </div>
-                                    {{!-- <div class="empty-space-effect"></div> --}}
                                 {{/if}}
 
                                 {{!-- Controls (delete/edit) --}}

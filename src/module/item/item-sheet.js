@@ -839,10 +839,21 @@ export class OSRICItemSheet extends ItemSheet {
     const dataset = element.dataset;
     const actionToPerform = dataset.action;
     const li = element.closest("li");
-    const index = li.dataset.id;
-    const actionGroup = li.dataset.actionGroup || "";
+    // const index = li.dataset.id;
+    // const actionId = li.dataset.actionId;
+    // const actionGroup = li.dataset.actionGroup || "";
 
-    return actionManager.onManage_action(this.item, index, actionToPerform, actionGroup);
+    const actionInfo = {
+      index: 0,
+      actionGroup: '',
+      actionId: '',
+    };
+
+    actionInfo.actionId = li.dataset.actionId;
+    actionInfo.index = li.dataset.id;
+    actionInfo.actionGroup = li.dataset.actionGroup || "";
+
+    return actionManager.onManage_action(this.item, actionToPerform, actionInfo);
   }
 
   /**

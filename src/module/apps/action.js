@@ -182,8 +182,8 @@ export function reIndexActions(actionBundle) {
  * @param {Number} index  The index number of the action to manipulate 
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
-export async function onManage_action(object, index, actionToPerform = 'create', actionGroup = "") {
-    // console.log("action.js onManage_action", { object, index, actionToPerform, actionGroup });
+export async function onManage_action(object, actionToPerform = 'create', { index, actionId = '', actionGroup = "" }) {
+    console.log("action.js onManage_action", { object, index, actionToPerform, actionId, actionGroup });
 
     let updatedActions = false;
     if (actionToPerform === 'edit') {
@@ -191,7 +191,7 @@ export async function onManage_action(object, index, actionToPerform = 'create',
     } else {
         let actionBundle = getActions(object);
 
-        // console.log("item-sheet.js", "onManage_action", { item, dataset, actionToPerform, index, actionBundle });
+        // console.log("item-sheet.js onManage_action", { actionBundle });
 
         switch (actionToPerform) {
             case "view-source":
@@ -206,17 +206,36 @@ export async function onManage_action(object, index, actionToPerform = 'create',
 
             case "moveup":
                 if (index > 0) {
-                    actionBundle.splice(index - 1, 0, actionBundle.splice(index, 1)[0]);
-                    reIndexActions(actionBundle);
-                    updatedActions = true;
+                    const sourceAction = actionBundle.find(action => action.id === actionId);
+                    for (let i = index - 1; i >= 0; i--) {
+                        if (actionBundle[i].name === sourceAction.name &&
+                            actionBundle[i].id !== sourceAction.id) {
+                            const moveThis = actionBundle[i];
+                            actionBundle[i] = sourceAction;
+                            actionBundle[index] = moveThis;
+                            reIndexActions(actionBundle);
+                            updatedActions = true;
+                            break;
+                        }
+                    }
                 }
                 break;
 
             case "movedown":
                 if (index < actionBundle.length - 1) {
-                    actionBundle.splice(index + 1, 0, actionBundle.splice(index, 1)[0]);
-                    reIndexActions(actionBundle);
-                    updatedActions = true;
+                    //
+                    const sourceAction = actionBundle.find(action => action.id === actionId);
+                    for (let i = parseInt(index) + 1; i < actionBundle.length; i++) {
+                        if (actionBundle[i].name === sourceAction.name &&
+                            actionBundle[i].id !== sourceAction.id) {
+                            const moveThis = actionBundle[i];
+                            actionBundle[i] = sourceAction;
+                            actionBundle[index] = moveThis;
+                            reIndexActions(actionBundle);
+                            updatedActions = true;
+                            break;
+                        }
+                    }
                 }
                 break;
 

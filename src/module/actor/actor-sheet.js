@@ -1302,15 +1302,22 @@ export class OSRICActorSheet extends ActorSheet {
     const li = element.closest("li");
     let index = 0;
     let itemId;
-    let actionGroup;
+    // let actionGroup;
+    // let actionId;
+    const actionInfo = {
+      index: 0,
+      actionGroup: '',
+      actionId: '',
+    };
     if (li) {
-      index = li.dataset.id;
+      actionInfo.actionId = li.dataset.actionId;
+      actionInfo.index = li.dataset.id;
+      actionInfo.actionGroup = li.dataset.actionGroup || "";
       itemId = li.dataset.sourceitemId;
-      actionGroup = li.dataset.actionGroup || "";
     }
     let item = itemId ? this.actor.getEmbeddedDocument("Item", itemId) : undefined;
     let sourceObject = item ? item : this.actor;
-    return actionManager.onManage_action(sourceObject, index, actionToPerform, actionGroup);
+    return actionManager.onManage_action(sourceObject, actionToPerform, actionInfo);
   }
 
   /**
