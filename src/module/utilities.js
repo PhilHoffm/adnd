@@ -1019,6 +1019,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             {
                 initSpeedMod: initSpeed,
                 useSpeed: true,
+                useWeapon: item.type === 'weapon',
+                useSpell: item.type === 'spell',
                 casting: (item.type === 'spell'),
                 question: 'Modifier',
                 title: 'Initiative',
@@ -1041,7 +1043,10 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
  * @returns 
  */
 export async function rollCombatantInitiative(combatant, combat, ctrlKey = false,
-    initOptions = { initSpeedMod: 0, useSpeed: false, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined }) {
+    initOptions = {
+        initSpeedMod: 0, useSpeed: false, useWeapon: false, useSpell: false,
+        casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined
+    }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
@@ -1062,7 +1067,8 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
     if (initOptions.useSpeed) {
         formula += ` + ${initOptions.initSpeedMod}`
-        combatant.setFlag("osric", "lastInitiativeFormula", formula);
+        if (initOptions.useWeapon)
+            combatant.setFlag("osric", "lastInitiativeFormula", formula);
     }
 
     if (combatant.actor.initiativeModifier)
