@@ -57,6 +57,47 @@ export class OSRICActor extends Actor {
   }
 
   /**
+   * get any status initiative modifers
+   */
+  get initiativeModifier() {
+    let mod = 0;
+    if (this.hasStatusEffect('restrain')) {
+      mod += 3;
+    }
+    return mod;
+  }
+
+  /**
+   * get the variant 2 style optional natural weapon initiative modifiers for size
+   */
+  get initiativeModifierForSize() {
+    let mod = 0;
+    switch (this.system.attributes.size) {
+      // case "tiny": 
+
+      case "small":
+      case "medium":
+        mod += 3;
+        break;
+
+      case "large":
+        mod += 6;
+        break;
+
+      case "huge":
+        mod += 9;
+        break;
+
+      case "gargantuan":
+        mod += 12;
+        break;
+
+      default:
+        break;
+    }
+    return mod;
+  }
+  /**
    * 
    * called before actor created
    * 
@@ -204,6 +245,10 @@ export class OSRICActor extends Actor {
 
     // const data = this.system;
     const isPC = (this.type === "character");
+
+    // add some data that can be referenced in formulas.
+    this.system.initStatusMod = this.initiativeModifier;
+    this.system.initSizeMod = this.initiativeModifierForSize;
 
     if (game.user.isGM) {
       // this is a backhanded way to make sure the party-tracker entry

@@ -1017,7 +1017,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
         }
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
             {
-                inlineMod: initSpeed,
+                initSpeedMod: initSpeed,
                 casting: (item.type === 'spell'),
                 question: 'Modifier',
                 title: 'Initiative',
@@ -1036,18 +1036,19 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
  * @param {*} combatant 
  * @param {*} combat 
  * @param {*} ctrlKey Boolean
- * @param {*} inlineMod Integer
+ * @param {*} initSpeedMod Integer
  * @returns 
  */
 export async function rollCombatantInitiative(combatant, combat, ctrlKey = false,
-    initOptions = { inlineMod: 0, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative' }) {
+    initOptions = { initSpeedMod: 0, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
-    const init = ctrlKey ? { mod: 0 } : await dialogManager.getInitiative(initOptions.question, initOptions.title, initOptions.flavor, initOptions.casting)
+    const init = ctrlKey ? { mod: 0, rollMode: (initOptions?.rollMode ? initOptions.rollMode : '') } :
+        await dialogManager.getInitiative(initOptions.question, initOptions.title, initOptions.flavor, initOptions.casting)
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.current.turn;
@@ -1057,8 +1058,9 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         combatant.setFlag("osric", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
-    let formula = `${initFormula}`
-    if (initOptions.inlineMod) formula += ` + ${initOptions.inlineMod}`;
+    let formula = initOptions.formula ? initOptions.formula : `${initFormula}${combatant.actor.initiativeModifier ? ' + @initStatusMod' : ''}`;
+    //${combatant.actor.initiativeModifierForSize ? '+ @initSizeMod' : ''}
+    if (initOptions.initSpeedMod) formula += ` + ${initOptions.initSpeedMod}`;
     if (init.mod) formula += ` + ${init.mod}`
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;

@@ -268,9 +268,25 @@ export class OSRICCombat extends Combat {
     async reRollInitiative() {
         const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
         if (rollInitEachRound) {
+            const osricVariant = game.settings.get("osric", "osricVariant");
             await this.resetAll();
-            await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
-            await this.update({ turn: 0 });
+            // roll all npcs
+
+            // we do this to block sounds due to how foundry handles initiative
+            // need to figure out how to detect when start of round rolls and mute during that
+            // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
+            game.osric.config.muteInitiativeSound = true;
+            //
+            for (const c of this.combatants) {
+                if (c.isOwner && c.isNPC && (c.initiative === null)) {
+                    const formula = c._getInitiativeFormula() + (osricVariant == "2" ? ' + @initSizeMod' : '');
+                    await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
+                }
+            }
+            game.osric.config.muteInitiativeSound = false;
+
+            // await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
+            // await this.update({ turn: 0 });
         }
     }
 
@@ -281,7 +297,7 @@ export class OSRICCombat extends Combat {
      * @param {*} tokenDocument 
      */
     processOneRoundFlags(tokenDocument) {
-        console.log("processOneRoundFlags tokenDocument", { tokenDocument });
+        // console.log("processOneRoundFlags tokenDocument", { tokenDocument });
         // flush saveCache
         // tokenDocument.unsetFlag("osric", "saveCache");
         tokenDocument.token.unsetFlag("osric", "saveCache");
@@ -324,7 +340,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, "COMBAT:", duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
-    if (roundUpdate) {
+    if (roundUpdate && !game.osric.config.muteInitiativeSound) {
         const initRoundSound = game.settings.get("osric", "initRoundSound");
         const playRoundSound = game.settings.get("osric", "playRoundSound");
         if (playRoundSound) {
@@ -336,7 +352,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
             await combat.reRollInitiative();
             combat.processNewRound();
         }
-    } else if (turnUpdate) {
+    } else if (turnUpdate && !game.osric.config.muteInitiativeSound) {
         // console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
         // console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
