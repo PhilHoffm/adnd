@@ -17,9 +17,12 @@ export class DiceManager {
         console.log("dice.js playAudioCheck", { success, rollMode, audioPlayTriggers, audioTriggersVolume })
 
         if (audioPlayTriggers) {
+            const audioTriggerCheckFail = game.settings.get("osric", "audioTriggerCheckFail");
+            const audioTriggerCheckSuccess = game.settings.get("osric", "audioTriggerCheckSuccess");
+
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 const _waitforit = setTimeout(async () =>
-                    AudioHelper.play({ src: success ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
+                    AudioHelper.play({ src: success ? audioTriggerCheckSuccess : audioTriggerCheckFail, volume: audioTriggersVolume }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
                 );
             }
         }
@@ -27,13 +30,17 @@ export class DiceManager {
     static playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume })
+        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, OSRIC.sounds.combat['melee-hit'], OSRIC.sounds.combat['melee-miss'])
         if (audioPlayTriggers) {
+            const audioTriggerMeleeHit = game.settings.get("osric", "audioTriggerMeleeHit");
+            const audioTriggerMeleeCrit = game.settings.get("osric", "audioTriggerMeleeCrit");
+            const audioTriggerMeleeMiss = game.settings.get("osric", "audioTriggerMeleeMiss");
+
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 const _waitforit = setTimeout(async () =>
                     AudioHelper.play(
                         {
-                            src: success ? (crit ? OSRIC.sounds.combat['melee-hit-crit'] : OSRIC.sounds.combat['melee-hit']) : OSRIC.sounds.combat['melee-miss'], volume: audioTriggersVolume
+                            src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss, volume: audioTriggersVolume
                         }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
                 );
             }
@@ -44,11 +51,15 @@ export class DiceManager {
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
         console.log("dice.js playAudioMissile", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume });
         if (audioPlayTriggers) {
+            const audioTriggerRangeHit = game.settings.get("osric", "audioTriggerRangeHit");
+            const audioTriggerRangeMiss = game.settings.get("osric", "audioTriggerRangeMiss");
+            const audioTriggerRangeCrit = game.settings.get("osric", "audioTriggerRangeCrit");
+
             if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
                 const _waitforit = setTimeout(async () =>
                     AudioHelper.play(
                         {
-                            src: success ? (crit ? OSRIC.sounds.combat['missile-hit-crit'] : OSRIC.sounds.combat['missile-hit']) : OSRIC.sounds.combat['missile-miss'], volume: audioTriggersVolume
+                            src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss, volume: audioTriggersVolume
                         }, rollMode === 'publicroll'), game.dice3d ? 2500 : 0
                 );
             }

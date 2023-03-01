@@ -460,7 +460,7 @@ export async function manageEffectExpirations(worldTime) {
         const targetToken = actor.getToken().object ?? null;
 
         const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
-        console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
+        // console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
         return ({ token: targetToken, total: rdmg.total, dmgTypes: rdmg.types })
         // const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
         // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
@@ -473,13 +473,13 @@ export async function manageEffectExpirations(worldTime) {
      * @param {*} actor 
      */
     async function _ongoingEffects(actor) {
-        console.log("effects.js _ongoingEffects", { actor });
+        // console.log("effects.js _ongoingEffects", { actor });
         const modes = game.osric.const.ACTIVE_EFFECT_MODES;
         // const effectsBundle = duplicate(actor.effects);
         // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
         // let activatedOngoing = false;
         for (const effect of actor.getActiveEffects()) {
-            console.log("effects.js _ongoingEffects", { effect, worldTime });
+            // console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
             for (const change of effect.changes) {
                 if (change.mode == modes.CUSTOM && change.key.toLowerCase().startsWith('ongoing ')) {
@@ -518,13 +518,13 @@ export async function manageEffectExpirations(worldTime) {
                     const formula = values[0];
                     const dmgType = values[1] ?? '';
 
-                    console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
+                    // console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
 
                     if (rate > 0) {
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);
                         const turnsPassed = Math.floor(timePassed / CONFIG.time.turnTime);
 
-                        console.log("effects.js _ongoingEffects", { roundsPassed, turnsPassed });
+                        // console.log("effects.js _ongoingEffects", { roundsPassed, turnsPassed });
 
                         if ((byTurn && turnsPassed >= rate) || (byRound && roundsPassed >= rate)) {
                             let count = 0;
@@ -533,12 +533,12 @@ export async function manageEffectExpirations(worldTime) {
                             if (byRound) {
                                 count = Math.floor(roundsPassed / rate);
                                 remaining = (roundsPassed % rate) * CONFIG.time.roundTime;
-                                console.log("effects.js _ongoingEffects", { byRound, roundsPassed, count, remaining });
+                                // console.log("effects.js _ongoingEffects", { byRound, roundsPassed, count, remaining });
 
                             } else if (byTurn) {
                                 count = Math.floor(turnsPassed / rate);
                                 remaining = (turnsPassed % rate) * CONFIG.time.turnTime;
-                                console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
+                                // console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
                             }
                             // apply count many of the ongoing effects
                             const _MAX_COUNT_TRIGGERS = 500; // incase someone advances things by large amount.

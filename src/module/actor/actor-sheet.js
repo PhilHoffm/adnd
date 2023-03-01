@@ -500,13 +500,17 @@ export class OSRICActorSheet extends ActorSheet {
       name: "Roll Initiative",
       icon: '<i class="actor-sheet fas fa-dice"></i>',
       callback: async (element) => {
-        const item = this.actor.items.get(element[0].dataset.id);
+        const itemId = element[0].dataset.id;
+        const itemUuid = element[0].dataset.uuid;
+        let item = this.actor.items.get(itemId);
+        if (!item && itemUuid)
+          item = await fromUuid(itemUuid);
         if (this.actor.initiative && !game.user.isGM) {
           ui.notifications.notify('You have already rolled initiative for this round.')
         } else if (!this.actor.getCombatant()) {
           ui.notifications.notify('You are not in combat.')
         } else {
-          await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
+          await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, true);
         }
       }
     },

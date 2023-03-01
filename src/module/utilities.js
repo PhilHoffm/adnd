@@ -995,11 +995,11 @@ export async function cleanStaleSheetLocks(sheet) {
  * @param {*} item 
  * @returns 
  */
-export async function rollInitiativeWithSpeed(actor, item) {
+export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
     const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
     if (initiativeUseSpeed && item &&
         actor.getCombatant() &&
-        (!actor.initiative || game.user.isGM)) {
+        (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
         let initSpeed = 0;
         switch (item.type) {
