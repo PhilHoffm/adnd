@@ -351,7 +351,7 @@ export async function useActionCharge(actor, itemSource, action) {
 
         case 'item':
         case 'powered':
-            if (!itemId) {
+            if (!itemId && type !== 'powered') {
                 itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {
@@ -359,12 +359,14 @@ export async function useActionCharge(actor, itemSource, action) {
                 } else {
                     await actor.update({ "system.actions": actionBundle });
                 }
+            } else if (!itemId && type === 'powered' && itemSource) {
+                actionBundle[action.index].resource.itemId = itemSource.id;
+                await itemSource.update({ "system.actions": actionBundle })
             }
-            // let item = actor.items.get(itemId);
             let item = await actor.getEmbeddedDocument("Item", itemId);
-            // console.log("utilities.js useActionCharge item", item)
             if (!item && itemSource)
                 item = itemSource;
+
             if (item) {
                 if (type === 'item') {
                     let itemCount = item.system.quantity;
