@@ -363,6 +363,8 @@ export async function useActionCharge(actor, itemSource, action) {
             // let item = actor.items.get(itemId);
             let item = await actor.getEmbeddedDocument("Item", itemId);
             // console.log("utilities.js useActionCharge item", item)
+            if (!item && itemSource)
+                item = itemSource;
             if (item) {
                 if (type === 'item') {
                     let itemCount = item.system.quantity;
@@ -387,6 +389,8 @@ export async function useActionCharge(actor, itemSource, action) {
                     }
 
                 }
+            } else {
+                ui.notifications.error(`Unable to find the object associated with this power. Check the action->resource section and verify the item is set correctly. `)
             }
             break;
 
