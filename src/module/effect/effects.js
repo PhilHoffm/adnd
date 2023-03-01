@@ -432,15 +432,16 @@ export async function manageEffectExpirations(worldTime) {
      * 
      * Apply Ongoing heal/damage
      * 
-     * @param {*} actor 
-     * @param {*} formula 
-     * @param {*} isDamage 
-     * @param {*} dmgType 
+     * @param {Object} actor 
+     * @param {String} formula 
+     * @param {Boolean} isDamage if not damage, it's healing
+     * @param {String} dmgType fire/frost/slashing
+     * @param {Boolean} hideDice Dont show dice
      */
-    async function applyOngoing(actor, formula, isDamage, dmgType = '') {
+    async function applyOngoing(actor, formula, isDamage, dmgType = '', hideDice = false) {
         const roll = await new Roll(formula, actor.getRollData()).roll({ async: true });
         // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
-        if (game.dice3d) game.dice3d.showForRoll(roll, game.user);
+        if (game.dice3d && !hideDice) game.dice3d.showForRoll(roll, game.user);
         // calculate damage and result damage resists 
         const rolled = {
             rawformulas: [roll.formula],
@@ -460,7 +461,8 @@ export async function manageEffectExpirations(worldTime) {
 
         const rdmg = await CombatManager.applyDamageAdjustments(targetToken.actor, targetToken, undefined, undefined, true, dmgDone);
         console.log("effects.js applyOngoing", { targetToken, rolled, roll, dmgDone, rdmg });
-        const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
+        return ({ token: targetToken, total: rdmg.total, dmgTypes: rdmg.types })
+        // const card = await CombatManager.sendHealthAdjustChatCard(targetToken.actor, targetToken, isDamage, rolled, rdmg.total, rdmg.types, '', 'Ongoing Damage');
         // utilitiesManager.adjustActorHealth(targetToken.actor, -rdmg.total);
     }
 
@@ -539,9 +541,19 @@ export async function manageEffectExpirations(worldTime) {
                                 console.log("effects.js _ongoingEffects", { byTurn, turnsPassed, count, remaining });
                             }
                             // apply count many of the ongoing effects
-                            for (let i = 0; i < count; i++) {
-                                await applyOngoing(actor, formula, isDamage, dmgType);
+                            const _MAX_COUNT_TRIGGERS = 500; // incase someone advances things by large amount.
+                            const _LOTS_OF_TIME_PASSED = 20; // we dont show dice rolls after this many
+                            const resultOngoing = { token: undefined, total: 0, dmgTypes: '' };
+                            for (let i = 0; i < Math.min(count, _MAX_COUNT_TRIGGERS); i++) {
+                                const rO = await applyOngoing(actor, formula, isDamage, dmgType, (i >= _LOTS_OF_TIME_PASSED));
+                                resultOngoing.token = rO.token;
+                                resultOngoing.total += rO.total;
+                                resultOngoing.dmgTypes = rO.dmgTypes;
                             }
+                            if (count > _MAX_COUNT_TRIGGERS) {
+                                ui.notifications.warn(`Limited number of ongoing effect applications of ${count} to ${_MAX_COUNT_TRIGGERS}`);
+                            }
+                            const card = CombatManager.sendHealthAdjustChatCard(resultOngoing.token.actor, resultOngoing.token, isDamage, undefined, resultOngoing.total, resultOngoing.dmgTypes, `Effect: ${effect.label}`, 'Ongoing Effect');
 
                             //modify last based on remaining so we dont lose 
                             // store any remaining time that wasn't exact

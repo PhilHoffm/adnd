@@ -305,13 +305,13 @@ export class CombatManager {
         });
 
         const damageTypeString = damageTypesLocalized.join();
-        const formulasString = rolled.formulas.join(" + ");
-        const rawFormulasString = rolled.rawformulas.join(" + ");
-        const resultsString = rolled.results.join(" + ");
-        const totalsString = rolled.totals.join(" + ");
-        const diceHTMLToolTips = await Promise.all(rolled.rolls.map(async (roll) => {
+        const formulasString = rolled?.formulas.join(" + ");
+        const rawFormulasString = rolled?.rawformulas.join(" + ");
+        const resultsString = rolled?.results.join(" + ");
+        const totalsString = rolled?.totals.join(" + ");
+        const diceHTMLToolTips = rolled ? await Promise.all(rolled.rolls.map(async (roll) => {
             return await roll.getTooltip()
-        }));
+        })) : undefined;
         // console.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })
 
         let sFlavor = undefined;
@@ -346,14 +346,15 @@ export class CombatManager {
             //TODO this needs to be made more understandable !!
             sFlavor =
                 `<div data-id="${targetToken?.id}" class="secure-name">${sNameTarget}</div>` +
-                `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ` +
-                `${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
+                `<a data-value="${rolled?.totalValues}" class="secure-value">${damageTotalDone}</a> ` +
+                `${damageTypeString}${(bDamage ? " damage" : " healing")}` +
+                `${(damageFlavor ? `<div>${damageFlavor}</div>` : "")}`;
         } else {
             // no target
             // dont think I need secure-value here cause it should always show flat value w/o target
             sFlavor =
                 `<div data-id="${targetToken?.id}" class="secure-name">${sourceName}</div>` +
-                `<a data-value="${rolled.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
+                `<a data-value="${rolled?.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
@@ -361,8 +362,8 @@ export class CombatManager {
             formula: formulasString,
             rawformula: rawFormulasString,
             result: resultsString,
-            diceToolTip: diceHTMLToolTips.join(''),
-            total: rolled.totalValues,
+            diceToolTip: diceHTMLToolTips?.join(''),
+            total: rolled?.totalValues,
         }
         let cardData = {
             speaker: speaker,
