@@ -309,7 +309,7 @@ export class CombatManager {
         const rawFormulasString = rolled?.rawformulas.join(" + ");
         const resultsString = rolled?.results.join(" + ");
         const totalsString = rolled?.totals.join(" + ");
-        const diceHTMLToolTips = rolled ? await Promise.all(rolled.rolls.map(async (roll) => {
+        const diceHTMLToolTips = rolled?.diceHTMLToolTips ? await Promise.all(rolled.rolls.map(async (roll) => {
             return await roll.getTooltip()
         })) : undefined;
         // console.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })

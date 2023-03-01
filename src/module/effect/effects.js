@@ -553,7 +553,9 @@ export async function manageEffectExpirations(worldTime) {
                             if (count > _MAX_COUNT_TRIGGERS) {
                                 ui.notifications.warn(`Limited number of ongoing effect applications of ${count} to ${_MAX_COUNT_TRIGGERS}`);
                             }
-                            const card = CombatManager.sendHealthAdjustChatCard(resultOngoing.token.actor, resultOngoing.token, isDamage, undefined, resultOngoing.total, resultOngoing.dmgTypes, `Effect: ${effect.label}`, 'Ongoing Effect');
+                            const card = CombatManager.sendHealthAdjustChatCard(resultOngoing.token.actor, resultOngoing.token, isDamage,
+                                { totals: [resultOngoing.total], formulas: [`${count}x ${formula}`], rawformulas: [`${count}x ${formula}`], results: [resultOngoing.total] },
+                                resultOngoing.total, resultOngoing.dmgTypes, `Effect: ${effect.label}`, 'Ongoing Effect');
 
                             //modify last based on remaining so we dont lose 
                             // store any remaining time that wasn't exact
