@@ -272,14 +272,17 @@ export class OSRICCombat extends Combat {
             await this.resetAll();
             // roll all npcs
 
-            // we do this to block sounds due to how foundry handles initiative
+            // TODO: we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
             game.osric.config.muteInitiativeSound = true;
             //
             for (const c of this.combatants) {
                 if (c.isOwner && c.isNPC && (c.initiative === null)) {
-                    const formula = c._getInitiativeFormula() + (osricVariant == "2" ? ' + @initSizeMod' : '');
+                    const lastInitiativeFormula = c.getFlag("osric", "lastInitiativeFormula");
+                    let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
+                    if (!lastInitiativeFormula && osricVariant == "2")
+                        formula += ' + @initSizeMod';
                     await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
                 }
             }

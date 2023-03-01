@@ -1018,6 +1018,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
         await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey,
             {
                 initSpeedMod: initSpeed,
+                useSpeed: true,
                 casting: (item.type === 'spell'),
                 question: 'Modifier',
                 title: 'Initiative',
@@ -1040,7 +1041,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
  * @returns 
  */
 export async function rollCombatantInitiative(combatant, combat, ctrlKey = false,
-    initOptions = { initSpeedMod: 0, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined }) {
+    initOptions = { initSpeedMod: 0, useSpeed: false, casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
@@ -1058,9 +1059,14 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         combatant.setFlag("osric", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
-    let formula = initOptions.formula ? initOptions.formula : `${initFormula}${combatant.actor.initiativeModifier ? ' + @initStatusMod' : ''}`;
-    //${combatant.actor.initiativeModifierForSize ? '+ @initSizeMod' : ''}
-    if (initOptions.initSpeedMod) formula += ` + ${initOptions.initSpeedMod}`;
+    let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
+    if (initOptions.useSpeed) {
+        formula += ` + ${initOptions.initSpeedMod}`
+        combatant.setFlag("osric", "lastInitiativeFormula", formula);
+    }
+
+    if (combatant.actor.initiativeModifier)
+        formula += ' + @initStatusMod';
     if (init.mod) formula += ` + ${init.mod}`
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
