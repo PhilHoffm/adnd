@@ -929,6 +929,20 @@ export class OSRICActor extends Actor {
       }
     }
 
+    // osric/1e have a 150 base + str allow
+    // 2e uses value listed
+    let maxWeight = parseInt(this.system.abilities.str.allow)
+    switch (game.osric.config.settings.osricVariant) {
+      case '0':
+      case '1':
+        maxWeight += 150;
+        break;
+
+      default:
+        break;
+    }
+
+    this.maxWeight = maxWeight;
     this.carriedweight = Number(carriedWeight).toFixed(2);
   }
 
