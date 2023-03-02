@@ -125,9 +125,10 @@ export default function () {
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
         console.log("hooks.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
+            const audioTriggerDeath = game.settings.get("osric", "audioTriggerDeath");
             AudioHelper.play(
                 {
-                    src: OSRIC.sounds.combat['death'], volume: audioTriggersVolume
+                    src: audioTriggerDeath, volume: audioTriggersVolume
                 }, false);
         }
     }
