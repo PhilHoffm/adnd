@@ -108,9 +108,9 @@
             <div class="action-list">
                 <li class="action-header flexrow">
                     <div class="resource-title-name">Resource</div>
-                    <div style="flex: 0 0 100px" class="action-resource-type">Type</div>
                     {{#if (eq action.resource.type 'none') }}
                     {{else}}
+                        <div style="flex: 0 0 100px" class="action-resource-type">Type</div>
                         {{#if (eq action.resource.type 'charged') }}
                             <div style="flex: 0 0 100px" class="action-resource-reuse">Reuse</div>
                         {{/if}}
