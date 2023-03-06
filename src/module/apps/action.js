@@ -458,12 +458,13 @@ export async function populateFormulaEvals(object, actions) {
  * @param {*} sourceObject Source object that has actions to copy
  */
 export async function copyActionsToObject(object, sourceObject) {
-    // console.log("action.js copyActionsToObject", { object, sourceObject })
+    console.log("action.js copyActionsToObject", { object, sourceObject })
     if (sourceObject.system.actions) {
         const actionBundle = getActions(object);
         sourceObject.system.actions.forEach((action, index) => {
             // if this is the first action we want to add somethings from the source object for completeness.
             if (index == 0) {
+                console.log("action.js copyActionsToObject===========>", { index, action })
                 action.description = sourceObject.system.description +
                     (action.description ? action.description : '');
                 action.img = sourceObject.img || '';

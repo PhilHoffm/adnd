@@ -418,7 +418,7 @@ export async function evaluateFormulaValue(formula, data = {}) {
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
             ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`)
-            console.log("utilities.js evaluateFormulaValue formula process error", { err });
+            console.log("utilities.js evaluateFormulaValue formula process error", { err, formula, data });
             return 0
         }
 
