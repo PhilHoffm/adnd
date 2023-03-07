@@ -1006,6 +1006,8 @@ export class OSRICActor extends Actor {
     const osricVariant = OSRIC.settings.osricVariant;
     for (let [key, abl] of Object.entries(data.abilities)) {
       // sanity checks.
+      if (!Number.isInteger(abl.value))
+        abl.value = 1;
       if (abl.value > 25) abl.value = 25;
       if (abl.value < 1) abl.value = 1;
 
@@ -2680,67 +2682,70 @@ export class OSRICActor extends Actor {
     console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const osricVariant = OSRIC.settings.osricVariant;
-    const activeClassCount = Object.values(actor.system.activeClasses).length;
-    if (activeClassCount) { // unless n/pc has a class we dont mess with this
-      const hpMaxOrig = actor.system.attributes.hp.max;
+    if (actor.system.activeClasses) {
+      const activeClassCount = Object.values(actor.system.activeClasses).length;
+      if (activeClassCount) { // unless n/pc has a class we dont mess with this
+        const hpMaxOrig = actor.system.attributes.hp.max;
 
-      let maxHP = actor.system.attributes.hp.base || 0;
-      let currentHP = actor.system.attributes.hp.value || 0;
+        let maxHP = actor.system.attributes.hp.base || 0;
+        let currentHP = actor.system.attributes.hp.value || 0;
 
-      const conScore = actor.system.abilities.con.value;
-      // get normal con bonus from table
-      const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
-      // get warrior style con bonus from table
-      let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
-      if (!conBonusWarrior) conBonusWarrior = conBonus;
-      let conBonusTotal = 0;
-      for (let classEntry of actor.system.classes) {
-        const usehpConFormula = (classEntry.system.features.hpConFormula ? true : false);
-        const hpBonusConResult = parseInt(
-          await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula,
-            this.getRollData()
-          )) || 0;
-        const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
-        Object.values(classEntry.system.advancement).forEach((entry, index) => {
-          const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
-          const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
-          if (entry.level <= lastHDLevel)
-            if (usehpConFormula) {
-              conBonusTotal += (hpBonusConResult / activeClassCount);
-            } else {
-              conBonusTotal += (conBonusMod / activeClassCount);
-            }
-          maxHP += addHP;
-        });
-      };
-      // add in Constitution HP modifier
-      maxHP += (Math.ceil(conBonusTotal));
+        const conScore = actor.system.abilities.con.value;
+        // get normal con bonus from table
+        const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
+        // get warrior style con bonus from table
+        let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
+        if (!conBonusWarrior) conBonusWarrior = conBonus;
+        let conBonusTotal = 0;
+        for (let classEntry of actor.system.classes) {
+          const usehpConFormula = (classEntry.system.features.hpConFormula ? true : false);
+          const hpBonusConResult = parseInt(
+            await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula,
+              this.getRollData()
+            )) || 0;
+          const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;
+          Object.values(classEntry.system.advancement).forEach((entry, index) => {
+            const addHP = activeClassCount > 0 ? Math.ceil(entry.hp / activeClassCount) : entry.hp;
+            const conBonusMod = classEntry.system.features.bonuscon ? conBonusWarrior : conBonus;
+            if (entry.level <= lastHDLevel)
+              if (usehpConFormula) {
+                conBonusTotal += (hpBonusConResult / activeClassCount);
+              } else {
+                conBonusTotal += (conBonusMod / activeClassCount);
+              }
+            maxHP += addHP;
+          });
+        };
+        // add in Constitution HP modifier
+        maxHP += (Math.ceil(conBonusTotal));
 
-      // if hp.max changed adjust value for that change
-      // if (data.system.attributes.hp.max > hpMaxOrig) {
-      if (maxHP > hpMaxOrig) {
-        const diff = maxHP - hpMaxOrig;
-        if (diff != 0) {
-          // data.system.attributes.hp.value += diff;
-          currentHP += diff;
+        // if hp.max changed adjust value for that change
+        // if (data.system.attributes.hp.max > hpMaxOrig) {
+        if (maxHP > hpMaxOrig) {
+          const diff = maxHP - hpMaxOrig;
+          if (diff != 0) {
+            // data.system.attributes.hp.value += diff;
+            currentHP += diff;
+          }
+        }
+        // if current hp is greater than max now or currentHP == 0, adjust to current max.
+        if (currentHP > maxHP || currentHP === 0) {
+          currentHP = maxHP;
+        }
+
+        // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
+        updates['system.attributes.hp.max'] = maxHP;
+        updates['system.attributes.hp.value'] = currentHP;
+
+      } else {
+        // no classes
+        if (actor.type === 'character') {
+          updates['system.attributes.hp.max'] = 0;
+          updates['system.attributes.hp.value'] = 0;
         }
       }
-      // if current hp is greater than max now or currentHP == 0, adjust to current max.
-      if (currentHP > maxHP || currentHP === 0) {
-        currentHP = maxHP;
-      }
-
-      // console.log("actor.js _prepareClassData", { backgroundname, racename, classname });
-      updates['system.attributes.hp.max'] = maxHP;
-      updates['system.attributes.hp.value'] = currentHP;
-
-    } else {
-      // no classes
-      if (actor.type === 'character') {
-        updates['system.attributes.hp.max'] = 0;
-        updates['system.attributes.hp.value'] = 0;
-      }
     }
+
 
     return updates;
   }

@@ -1,5 +1,5 @@
 import { OSRICActor } from "./actor/actor.js";
-import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+// import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
 /**

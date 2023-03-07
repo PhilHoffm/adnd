@@ -478,12 +478,17 @@ export async function manageEffectExpirations(worldTime) {
         // const effectsBundle = duplicate(actor.effects);
         // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
         // let activatedOngoing = false;
-        for (const effect of actor.getActiveEffects()) {
+        const ongoingEffects = actor.getActiveEffects().filter(effect => { return effect.changes.some(changes => { return changes.key.toLowerCase().startsWith('ongoing ') }) });
+        // for (const effect of actor.getActiveEffects()) {
+        for (const effect of ongoingEffects) {
             // console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
-            for (const change of effect.changes) {
+            const change = effect.changes.find(c => c.key.toLowerCase().startsWith('ongoing '));
+            // for (const change of effect.changes) {
+            if (change) {
                 if (change.mode == modes.CUSTOM && change.key.toLowerCase().startsWith('ongoing ')) {
-                    const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
+                    // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
+                    const flagPath = `lastOngoingTime`;
                     const lastTime = await effect.getFlag("osric", flagPath) ?? 0;
                     // const lastTime = change.lastTime ?? 0;
                     const timePassed = lastTime ? (worldTime - lastTime) : (worldTime - startTime);

@@ -133,7 +133,6 @@ Hooks.once('init', async function () {
 
   console.log("CONFIG===============", CONFIG)
   // CONFIG.Token.objectClass = OSRICToken;
-  // CONFIG.ActiveEffect.sheetClass = OSRICActiveEffectConfig;
   CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
   CONFIG.ui.combat = OSRICCombatTracker;
   CONFIG.ui.journal = OSRICJournalDirectory;
@@ -209,6 +208,11 @@ Hooks.once('init', async function () {
   });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
+
+  // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', OSRICActiveEffect, {
+  //   makeDefault: true, 
+  //   label: "OSRIC ActiveEffect"
+  // });
 
   // DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
   // DocumentSheetConfig.registerSheet(JournalEntry, "osric", OSRICJournalSheet, { makeDefault: true });

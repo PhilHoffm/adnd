@@ -2,7 +2,7 @@ import * as debug from "../debug.js"
 /**
  * 
  * This was for testing when I was trying to add additional field to changes.* (inCombatOnly) but with how
- * things are currently in Foundry I cannot do that.
+ * things are currently in Foundry I went at it another direction.
  * 
  */
 
