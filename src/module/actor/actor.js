@@ -977,10 +977,14 @@ export class OSRICActor extends Actor {
     // osric/1e have a 150 base + str allow
     // 2e uses value listed
     let maxWeight = parseInt(this.system.abilities.str.allow)
+    const currentStr = parseInt(this.system.abilities.str.value);
     switch (game.osric.config.settings.osricVariant) {
       case '0':
       case '1':
-        maxWeight += 150;
+        // if (currentStr >= 8 && currentStr <= 11) {
+        //   maxWeight += 35;
+        // }
+        maxWeight += 35;
         break;
 
       default:
@@ -1375,7 +1379,7 @@ export class OSRICActor extends Actor {
       // createData.token.actorLink = true;
     } else if (data.type === 'npc') {
       // NPC settings
-      console.log("actor.js _preCreate createData:NPC");
+      console.log("actor.js _createTokenPrototype createData:NPC");
       let visionRange = 0;
       let sizeSetting = 1;
       if (data.system) {

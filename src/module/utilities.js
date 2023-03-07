@@ -336,8 +336,6 @@ export async function useActionCharge(actor, itemSource, action) {
     switch (type) {
         case 'charged':
             if ((used + cost) <= max) {
-                // console.log("utilities.js useActionCharge itemCount - (used + cost)", (used + cost))
-                // console.log("utilities.js useActionCharge itemCount - max", max)
                 actionBundle[action.index].resource.count.value = (used + cost);
                 itemSource ? await itemSource.update({ "system.actions": actionBundle }) :
                     await actor.update({ "system.actions": actionBundle })
@@ -376,6 +374,11 @@ export async function useActionCharge(actor, itemSource, action) {
                         await item.update({ 'system.quantity': (itemCount - cost) });
                         return true;
                     } else {
+                        // no more left, remove this item so next time it prompts to select
+                        if (itemCount <= 0) {
+                            actionBundle[action.index].resource.itemId = '';
+                            itemSource ? await itemSource.update({ "system.actions": actionBundle }) : await actor.update({ "system.actions": actionBundle });
+                        }
                         return false;
                     }
                 } else if (type === 'powered') {
