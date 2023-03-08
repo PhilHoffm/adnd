@@ -3,6 +3,8 @@
 $action-background-color: rgb(230, 229, 224);
 $action-background-alt-color: rgb(212, 212, 211);
 
+$hud-background-color: rgba(0, 0, 0, 0.753);
+
 .action-sheet-block {
   // list-style: none;
   // margin: 0px;
@@ -39,6 +41,11 @@ $action-background-alt-color: rgb(212, 212, 211);
     padding: 0px 0.5rem;
     position: absolute;
 
+    legend {
+      color: white;
+      background-color: $hud-background-color;
+    }
+
     .mini-actions-buttons {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
@@ -61,6 +68,7 @@ $action-background-alt-color: rgb(212, 212, 211);
 
       border: 1px solid grey;
       border-radius: 3px;
+      background-color: $hud-background-color;
 
       // grid-template-columns: repeat(var(--action-button-size), 50px);
     }

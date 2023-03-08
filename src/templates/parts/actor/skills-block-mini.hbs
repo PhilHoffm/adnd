@@ -1,7 +1,8 @@
 
 <div class="mini-skills-list">
     {{#if actor.system.skills.length}}
-        {{!-- <div class="grouping-border"> --}}
+        <div class="grouping-border">
+            <legend >{{localize "OSRIC.skills"}}</legend>
             <div class="hud-actions">
                 <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.skills.length}};">
                     {{#each actor.system.skills as |item id|}}
@@ -13,6 +14,6 @@
                     {{/each}}
                 </div>
             </div>
-        {{!-- </div> --}}
+        </div>
     {{/if}}
 </div>
