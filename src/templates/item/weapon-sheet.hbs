@@ -16,25 +16,14 @@
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
 
-            <div class="item item-titles" style="text-align: center;">
-                <div class="item-header">Attack</div>
+            <div class="item item-titles">
+                <div style="text-align: center;" class="item-header">Attack</div>
                     <div class="item-subheader weapon-attack">
                         <div class="flexrow">
                             <label>Type</label>
                             <label>Speed</label>
                             <label>Atk/Rnd</label>
                             <label>Mod</label>
-                            {{#ifnoteq system.attack.type 'melee'}}
-                                <label>Range</label>
-                                {{#if item.actor.system.inventory}}
-                                    <label>Ammo</label>
-                                {{else}}
-                                    {{#if item.actor}}
-                                        <label>{{localize "OSRIC.noinventory"}}</label>
-                                    {{/if}}
-                                {{/if}}
-                            {{/ifnoteq}}
-
                         </div>
                     </div>
                 </div>
@@ -51,38 +40,63 @@
                     <input name="system.attack.speed" type="text" value="{{system.attack.speed}}" data-dtype="Number" />
                     <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
                     <input name="system.attack.modifier" type="text" value="{{system.attack.modifier}}" />
-                    {{#ifnoteq system.attack.type 'melee'}}
-                        <div>
-                            <div class="flex flexrow">
-                                <input name="system.attack.range.short" type="text" value="{{system.attack.range.short}}" data-dtype="Number" />/
-                                <input name="system.attack.range.medium" type="text" value="{{system.attack.range.medium}}" data-dtype="Number" />/
-                                <input name="system.attack.range.long" type="text" value="{{system.attack.range.long}}" data-dtype="Number" />
-                            </div>
-                        </div>
-                        {{#includes system.attack.type 'ranged||thrown'}}
-                            {{#if item.actor.system.inventory}}
-                                <select name="system.resource.itemId">
-                                    {{#select system.resource.itemId}}
-                                        <option value="">{{localize "OSRIC.none"}}</option>
-                                        {{#each item.actor.system.inventory as |item idx|}}
-                                            <option value="{{item.id}}">{{item.name}}</option>
-                                        {{/each}}
-                                    {{/select}}
-                                </select>
-                            {{else}}
-                                {{#if item.actor}}
-                                    <label>{{localize "OSRIC.noinventory"}}</label>
-                                {{/if}}
-                            {{/if}}
-                        {{/includes}}
-                    {{/ifnoteq}}
                 </div>
 
-            <div class="item item-titles" style="text-align: center;">
+            {{#ifnoteq system.attack.type 'melee'}}
+                <div class="item item-titles" >
+                    <div style="text-align: center;">
+                        <div class="item-header">Ranged</div>
+                    </div>
+                    {{!-- <div class="item-header-weapon flexrow"> --}}
+                    <div class="item-subheader weapon-attack flexrow">
+                        <div class="flexrow">
+                            <label>Short</label>
+                            <label>Medium</label>
+                            <label>Long</label>
+                        </div>
+                        {{#if item.actor.system.inventory}}
+                            <label>Ammo</label>
+                        {{else}}
+                            {{#if item.actor}}
+                            <label>{{localize "OSRIC.noinventory"}}</label>
+                            {{/if}}
+                        {{/if}}
+                    </div>
+                </div>
+
+                <div class="item-input flexrow">
+                    <div>
+                        <div class="flex flexrow">
+                            <input name="system.attack.range.short" type="text" value="{{system.attack.range.short}}" data-dtype="Number" />/
+                            <input name="system.attack.range.medium" type="text" value="{{system.attack.range.medium}}" data-dtype="Number" />/
+                            <input name="system.attack.range.long" type="text" value="{{system.attack.range.long}}" data-dtype="Number" />
+                        </div>
+                    </div>
+                    {{#includes system.attack.type 'ranged||thrown'}}
+                        {{#if item.actor.system.inventory}}
+                            <select name="system.resource.itemId">
+                                {{#select system.resource.itemId}}
+                                    <option value="">{{localize "OSRIC.none"}}</option>
+                                    {{#each item.actor.system.inventory as |item idx|}}
+                                        <option value="{{item.id}}">{{item.name}}</option>
+                                    {{/each}}
+                                {{/select}}
+                            </select>
+                        {{else}}
+                            {{#if item.actor}}
+                                <label>{{localize "OSRIC.noinventory"}}</label>
+                            {{/if}}
+                        {{/if}}
+                    {{/includes}}
+                </div>
+            {{/ifnoteq}}
+
+            <div class="item item-titles">
                 <div style="text-align: center;">
                     <div class="item-header">Damage</div>
                 </div>
-                <div class="item-header-weapon flexrow">
+                {{!-- <div class="item-header-weapon flexrow"> --}}
+                <div class="item-subheader flexrow">
                     <label>Normal</label>
                     <label>Large</label>
                     {{!-- <label>Mod</label> --}}
@@ -128,7 +142,7 @@
                                     </select>
                                     <div class="item-controls">
                                         <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i
-                                                class="fas fa-minus"></i></a>
+                                                class="fas fa-trash"></i></a>
                                     </div>
                                 {{/each}}
                             </div>
@@ -137,11 +151,12 @@
                 </div>
 
             {{#if item.isIdentified}}
-                <div class="item item-titles" style="text-align: center;">
+                <div class="item item-titles">
                     <div style="text-align: center;">
                         <div class="item-header">Magic</div>
                     </div>
-                    <div class="item-header-weapon flexrow">
+                    {{!-- <div class="item-header-weapon flexrow"> --}}
+                    <div class="item-subheader flexrow">
                         <label>Attack Mod</label>
                         <label>Damage Mod</label>
                         <label>Potency</label>

@@ -631,6 +631,18 @@ export class OSRICActorSheet extends ActorSheet {
         item.sheet.render(true);
       });
 
+      html.find('.item-preview').click(event => {
+        const element = event.currentTarget;
+        // console.log("actor-sheet.js item-view", { element })
+        const li = element.closest("li");
+        const item = this.actor.getEmbeddedDocument("Item", li.dataset.id);
+        if (!item) {
+          ui.notifications.error(`Item cannot be found in inventory.`)
+          return;
+        }
+        item.sheet.render(true, { editable: false });
+      });
+
       // item-view, used for pack items in memorization-slots
       html.find('.item-view').click(async (ev) => {
         const li = $(ev.currentTarget).parents(".item");

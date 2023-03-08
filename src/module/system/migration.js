@@ -5,71 +5,25 @@
  */
 import * as debug from "../debug.js";
 
-class OSRICChangeLogView extends Application {
-    static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
-            resizable: true,
-            minimizable: true,
-            id: "changelog-view-sheet",
-            classes: ["osric", "changelog-view"],
-            title: "Change Log View",
-            template: "systems/osric/templates/apps/changelog-view.hbs",
-            width: 700,
-            height: 600,
-            // scrollY: [".filter-list", ".item-list"],
-        });
-    }
-
-    async getData() {
-        const data = await super.getData();
-
-        data.gameSystem = game.system;
-
-        return data;
-    }
-
-}
-
-/**
- * This checks for updates and then displays details. Not really a change log but gives details if changeed.
- */
-export function changeLogChecks() {
-    const logVersion = game.settings.get("osric", "systemChangeLogVersion");
-    const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);
-
-    console.log("migration.js changeLogChecks", { logVersion, needsReview }, game.system.version);
-
-    if (needsReview) {
-        console.log("migration.js changeLogChecks REVIEW!");
-        game.settings.set("osric", "systemChangeLogVersion", game.system.version);
-        if (game.user.isGM) {
-            if (!game.osric.ui?.changelogView) {
-                game.osric.ui = {
-                    changelogView: new OSRICChangeLogView()
-                }
-            }
-            game.osric.ui.changelogView.render(true);
-        }
-    }
-}
-
 export function migrationChecks() {
-    const currentVersion = game.settings.get("osric", "systemMigrationVersion");
-    console.log("migration.js migrationChecks", { currentVersion }, game.system.version);
+    const needsUpgrade = '2023.02.17';
+    const systemMigrationVersion = game.settings.get("osric", "systemMigrationVersion");
+    console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
-    if (!currentVersion) {
-        return game.settings.set("osric", "systemMigrationVersion", game.system.version);
-    }
+    // if (!systemMigrationVersion) {
+    //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    // }
 
-    const needsMigration = !currentVersion || isNewerVersion('2023.01.01', currentVersion);
+    const needsMigration = !systemMigrationVersion || isNewerVersion(needsUpgrade, systemMigrationVersion);
     if (!needsMigration) {
-        if (game.system.version != currentVersion)
-            return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+        // if (game.system.version != systemMigrationVersion)
+        //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
         return;
     }
 
     console.log("migration.js migrationChecks UPDATING");
     migrateWorld();
+    return game.settings.set("osric", "systemMigrationVersion", game.system.version);
 }
 
 /**
@@ -87,7 +41,7 @@ export async function migrateWorld() {
     for (let a of game.actors) {
         try {
             const updateData = migrateActorData(a.toObject(), migrationData);
-            if (!foundry.utils.isObjectEmpty(updateData)) {
+            if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Actor document ${a.name}`);
                 await a.update(updateData, { enforceTypes: false });
             }
@@ -101,7 +55,7 @@ export async function migrateWorld() {
     for (let i of game.items) {
         try {
             const updateData = migrateItemData(i.toObject(), migrationData);
-            if (!foundry.utils.isObjectEmpty(updateData)) {
+            if (!foundry.utils.isEmpty(updateData)) {
                 console.log(`Migrating Item document ${i.name}`);
                 await i.update(updateData, { enforceTypes: false });
             }
@@ -115,7 +69,7 @@ export async function migrateWorld() {
     // for (const m of game.macros) {
     //     try {
     //         const updateData = migrateMacroData(m.toObject(), migrationData);
-    //         if (!foundry.utils.isObjectEmpty(updateData)) {
+    //         if (!foundry.utils.isEmpty(updateData)) {
     //             console.log(`Migrating Macro document ${m.name}`);
     //             await m.update(updateData, { enforceTypes: false });
     //         }
@@ -129,7 +83,7 @@ export async function migrateWorld() {
     // for (let s of game.scenes) {
     //     try {
     //         const updateData = migrateSceneData(s.data, migrationData);
-    //         if (!foundry.utils.isObjectEmpty(updateData)) {
+    //         if (!foundry.utils.isEmpty(updateData)) {
     //             console.log(`Migrating Scene document ${s.name}`);
     //             await s.update(updateData, { enforceTypes: false });
     //             // If we do not do this, then synthetic token actors remain in cache
@@ -194,7 +148,7 @@ export const migrateCompendium = async function (pack) {
             }
 
             // Save the entry, if data was changed
-            if (foundry.utils.isObjectEmpty(updateData)) continue;
+            if (foundry.utils.isEmpty(updateData)) continue;
             await doc.update(updateData);
             console.log(`Migrated ${documentName} document ${doc.name} in Compendium ${pack.collection}`);
         }
@@ -223,7 +177,7 @@ export const migrateActorData = function (actor, migrationData) {
     const updateData = {};
 
     // Actor Data Updates
-    if (actor.data) {
+    if (actor.system) {
 
         // _migrateActorMovement(actor, updateData);
 
@@ -237,7 +191,7 @@ export const migrateActorData = function (actor, migrationData) {
         let itemUpdate = migrateItemData(itemData, migrationData);
 
         // Update the Owned Item
-        if (!isObjectEmpty(itemUpdate)) {
+        if (!foundry.utils.isEmpty(itemUpdate)) {
             itemUpdate._id = itemData._id;
             arr.push(expandObject(itemUpdate));
         }
@@ -258,31 +212,106 @@ export const migrateActorData = function (actor, migrationData) {
 export const migrateItemData = function (item, migrationData) {
     const updateData = {};
 
-    _migrateCost(item, updateData);
+    // _migrateCost(item, updateData);
+    _migrateItemClass(item, updateData);
 
     return updateData;
 };
+// /**
+//  * 
+//  * Convert from original "100 gp" to new value/currency
+//  * 
+//  * @param {*} item 
+//  * @param {*} updateData 
+//  * @returns 
+//  */
+// function _migrateCost(item, updateData) {
+//     console.log("migration.js _migrateCost", { item, updateData })
+//     if (['item', 'weapon', 'armor', 'potion'].includes(item.type)) {
+//         const originalCost = item.cost;
+//         if (originalCost) {
+//             if (originalCost.match(/\d+ \w+/)) {
+//                 const [itemCost, itemCurrency] = originalCost.split(" ");
+//                 const newCost = { value: parseInt(itemCost) || 0, currency: itemCurrency };
+//                 updateData["cost"] = newCost;
+//             } else {
+//                 updateData["-=cost"] = null;
+//             }
+//         }
+//     }
+//     return updateData;
+// }
+
 /**
  * 
- * Convert from original "100 gp" to new value/currency
+ * Remove the old @abilities.con.hp
  * 
  * @param {*} item 
  * @param {*} updateData 
- * @returns 
  */
-function _migrateCost(item, updateData) {
-    console.log("migration.js _migrateCost", { item, updateData })
-    if (['item', 'weapon', 'armor', 'potion'].includes(item.type)) {
-        const originalCost = item.cost;
-        if (originalCost) {
-            if (originalCost.match(/\d+ \w+/)) {
-                const [itemCost, itemCurrency] = originalCost.split(" ");
-                const newCost = { value: parseInt(itemCost) || 0, currency: itemCurrency };
-                updateData["cost"] = newCost;
-            } else {
-                updateData["-=cost"] = null;
-            }
+function _migrateItemClass(item, updateData) {
+    if (['class'].includes(item.type)) {
+        if (item.system.features.hpConFormula === "@abilities.con.hp") {
+            console.log(`Updating ${item.name} with ${item.system.features.hpConFormula}`);
+            console.log("", { updateData })
+            mergeObject(updateData, {
+                system: {
+                    features: {
+                        hpConFormula: '',
+                    }
+                }
+            });
         }
     }
-    return updateData;
+
+}
+
+
+/** ------------------- ChangeLog ----------------------- */
+class OSRICChangeLogView extends Application {
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            resizable: true,
+            minimizable: true,
+            id: "changelog-view-sheet",
+            classes: ["osric", "changelog-view"],
+            title: "Change Log View",
+            template: "systems/osric/templates/apps/changelog-view.hbs",
+            width: 700,
+            height: 600,
+            // scrollY: [".filter-list", ".item-list"],
+        });
+    }
+
+    async getData() {
+        const data = await super.getData();
+
+        data.gameSystem = game.system;
+
+        return data;
+    }
+
+}
+
+/**
+ * This checks for updates and then displays details. Not really a change log but gives details if changeed.
+ */
+export function changeLogChecks() {
+    const logVersion = game.settings.get("osric", "systemChangeLogVersion");
+    const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);
+
+    console.log("migration.js changeLogChecks", { logVersion, needsReview }, game.system.version);
+
+    if (needsReview) {
+        console.log("migration.js changeLogChecks REVIEW!");
+        game.settings.set("osric", "systemChangeLogVersion", game.system.version);
+        if (game.user.isGM) {
+            if (!game.osric.ui?.changelogView) {
+                game.osric.ui = {
+                    changelogView: new OSRICChangeLogView()
+                }
+            }
+            game.osric.ui.changelogView.render(true);
+        }
+    }
 }
