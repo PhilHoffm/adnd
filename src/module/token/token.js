@@ -16,50 +16,97 @@ export class OSRICToken extends Token {
         return name;
     }
 
-    async _onCreate(data, options, userId) {
+    _onCreate(data, options, userId) {
         console.log("OSRICToken _onCreate", { data, options, userId })
-        await super._onCreate(data, options, userId);
+        super._onCreate(data, options, userId);
 
-        this.aura = new TokenAura(30, 0xFFFF00); // Yellow aura with radius of 30
-        this.addChild(this.aura);
+        // this doesnt seem to do anything
+        // this.aura = new TokenAura(30, 0xFFFF00); // Yellow aura with radius of 30
+        // this.addChildAt(this.aura, 1);
+        // this._checkAuras();
     }
 
-    async _onUpdate(data, options, userId) {
+    _onUpdate(data, options, userId) {
         console.log("OSRICToken _onUpdate", { data, options, userId }, this)
-        await super._onUpdate(data, options, userId);
+        super._onUpdate(data, options, userId);
         // await this.actor.update(newData????)
-        if (this.aura) {
-            this.aura.updatePosition(this.w / 2, this.h / 2); // Update the position of the aura to the center of the token
-        } else {
-            this.aura = new TokenAura(100, 0xFFFF00); // Yellow aura with radius of 30
-            this.addChild(this.aura);
 
+        this._checkAuras();
+    }
+
+    draw() {
+        console.log("OSRICToken draw", { arguments }, this)
+        const d = super.draw(this, arguments);
+        this._checkAuras();
+        return d;
+    }
+    /**
+     * Check auras are draw 
+     */
+    _checkAuras() {
+        if (!this.auras) {
+            this.auras = this.addChildAt(new PIXI.Container(), 0);
+            const aura = new TokenAura(this, 10, 0xFFFF00);
+            aura.source = 'aura';
+            this.auras.addChildAt(aura, 0);
+            // this.aura.updatePosition(this.w / 2, this.h / 2);
         }
     }
-
 }// end Token
 
 /**
  * Skeleton test for token auras
  */
 class TokenAura extends PIXI.Graphics {
-    constructor(radius, color, x = 0, y = 0) {
+    constructor(token, distance, color) {
         super();
 
-        console.log("TokenAura constructor", { radius, color, x, y }, this)
+        console.log("TokenAura constructor", { token, distance, color }, this)
 
-        this.radius = radius;
+        const squareGrid = canvas.scene.grid.type === 1;
+        const dim = canvas.dimensions;
+        const unit = dim.size / dim.distance;
+        const [cx, cy] = [token.w / 2, token.h / 2];
+        const { width, height } = token.document;
+
+        console.log("TokenAura constructor", { squareGrid, dim, unit, cx, cy, width, height })
+        const useSquare = false;
+        const opacity = 0.5;
+        let w, h;
+        if (useSquare) {
+            w = distance * 2 + (width * dim.distance);
+            h = distance * 2 + (height * dim.distance);
+        } else {
+            [w, h] = [distance, distance];
+
+            if (squareGrid) {
+                w += width * dim.distance / 2;
+                h += height * dim.distance / 2;
+            } else {
+                w += (width - 1) * dim.distance / 2;
+                h += (height - 1) * dim.distance / 2;
+            }
+        }
+        w *= unit;
+        h *= unit;
+
+        // this.radius = radius;
+        this.distance = distance;
         this.color = color;
 
         this.zIndex = -1; // Set the zIndex to a negative value to render the aura behind the token
 
         this.lineStyle(3, color);
-        this.beginFill(color, 0.5);
-        this.drawCircle(x, y, radius);
+        this.beginFill(color, opacity);
+        if (useSquare) {
+            const [x, y] = [cx - w / 2, cy - h / 2];
+            this.drawRect(x, y, w, h);
+        }
+        else {
+            this.drawEllipse(cx, cy, w, h);
+            // this.drawCircle(0, 0, radius);
+        }
         this.endFill();
-
-        // Initialize position property
-        this.position = new PIXI.Point();
     }
 
     updatePosition(x, y) {
