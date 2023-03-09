@@ -504,8 +504,12 @@ export const registerSystemSettings = function () {
     config: true,
     default: false,
     type: Boolean,
-    onChange: debugMode => CONFIG.OSRIC.settings.debugMode = debugMode
+    onChange: debugMode => {
+      CONFIG.debug.hooks = debugMode;
+      CONFIG.OSRIC.settings.debugMode = debugMode;
+    }
   });
+
 
   //const itemBrowserMargin = game.settings.get("osric", "itemBrowserMargin");
   game.settings.register("osric", "itemBrowserMargin", {

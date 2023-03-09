@@ -15,7 +15,58 @@ export class OSRICToken extends Token {
         name.position.set(this.w / 2, this.h + 2);
         return name;
     }
+
+    async _onCreate(data, options, userId) {
+        console.log("OSRICToken _onCreate", { data, options, userId })
+        await super._onCreate(data, options, userId);
+
+        this.aura = new TokenAura(30, 0xFFFF00); // Yellow aura with radius of 30
+        this.addChild(this.aura);
+    }
+
+    async _onUpdate(data, options, userId) {
+        console.log("OSRICToken _onUpdate", { data, options, userId }, this)
+        await super._onUpdate(data, options, userId);
+        // await this.actor.update(newData????)
+        if (this.aura) {
+            this.aura.updatePosition(this.w / 2, this.h / 2); // Update the position of the aura to the center of the token
+        } else {
+            this.aura = new TokenAura(100, 0xFFFF00); // Yellow aura with radius of 30
+            this.addChild(this.aura);
+
+        }
+    }
+
 }// end Token
+
+/**
+ * Skeleton test for token auras
+ */
+class TokenAura extends PIXI.Graphics {
+    constructor(radius, color, x = 0, y = 0) {
+        super();
+
+        console.log("TokenAura constructor", { radius, color, x, y }, this)
+
+        this.radius = radius;
+        this.color = color;
+
+        this.zIndex = -1; // Set the zIndex to a negative value to render the aura behind the token
+
+        this.lineStyle(3, color);
+        this.beginFill(color, 0.5);
+        this.drawCircle(x, y, radius);
+        this.endFill();
+
+        // Initialize position property
+        this.position = new PIXI.Point();
+    }
+
+    updatePosition(x, y) {
+        console.log("TokenAura updatePosition", { x, y }, this)
+        this.position.set(x, y);
+    }
+}
 
 /**
  * 

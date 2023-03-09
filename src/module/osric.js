@@ -166,6 +166,8 @@ Hooks.once('init', async function () {
   // set this setting dependant on variant type
   game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.OSRIC.settings.osricVariant == '2';
 
+  // hook debug
+  CONFIG.debug.hooks = CONFIG.OSRIC.settings.debugMode;
   // CONFIG.statusEffects.push(
   //   {
   //     id: "protevil",
