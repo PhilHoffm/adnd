@@ -26,15 +26,15 @@ export class OSRICToken extends Token {
         console.log("OSRICToken TokenAura _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
 
-        // this._updateAuras();
+        this._updateAuras();
     }
 
     /**@override */
-    draw() {
+    async draw() {
         console.log("OSRICToken TokenAura draw", { arguments }, this)
-        const d = super.draw(this, arguments);
-        this._checkAuras();
-        this._updateAuras();
+        const d = await super.draw(this, arguments);
+        // this._checkAuras();
+        this._updateAuras()
         return d;
     }
 
@@ -49,20 +49,28 @@ export class OSRICToken extends Token {
     }
 
     _updateAuras() {
-        console.log("OSRICToken TokenAura _updateAuras===>", this)
+        console.trace("OSRICToken TokenAura _updateAuras===>", this)
         //TODO: get actual aura settings from ActiveEffect
-        if (this.auras.removeChildren)
-            this.auras.removeChildren().forEach(a => a.destroy());
+        if (this?.auras?.removeChildren) {
+            // this.auras.removeChildren().forEach(a => a.destroy());
+            console.log("OSRICToken TokenAura _updateAuras flushed children", this.auras);
+        }
         if (this.actor && this.actor.token && this.actor.token.flags
             && this.actor.token.flags.osric && this.actor.token.flags.osric.aura) {
             const auraConfig = this.actor.token.flags.osric.aura;
             if (auraConfig) {
-
                 console.log("OSRICToken TokenAura _updateAuras--->", { auraConfig });
-                const aura = new TokenAura(this, auraConfig.distance, auraConfig.color, auraConfig.isSquare, auraConfig.opacity);
-                aura.source = 'aura';
-                console.log("OSRICToken TokenAura _updateAuras--aura->", { aura });
-                this.auras.addChild(aura);
+                if (auraConfig.isEnabled) {
+                    console.log("OSRICToken TokenAura _updateAuras ENABLED", auraConfig.isEnabled);
+                    this._checkAuras();
+                    // const aura = new TokenAura(this, 10, "#5666e1");
+                    const aura = new TokenAura(this, auraConfig.distance, auraConfig.color, auraConfig.isSquare, auraConfig.opacity);
+                    aura.source = 'aura';
+                    console.log("OSRICToken TokenAura _updateAuras--aura->", { aura });
+                    this.auras.addChild(aura);
+                }
+            } else {
+                console.log("OSRICToken TokenAura _updateAuras NO AURACONFIG", this);
             }
         }
     }
@@ -76,9 +84,6 @@ class TokenAura extends PIXI.Graphics {
         super();
 
         console.log("TokenAura constructor", { token, distance, color, isSquare, opacity }, this)
-
-        /** this makes sure aura is on the bottom, below token image */
-        this.filters = [this.#createReverseMaskFilter()];
 
         const squareGrid = canvas.scene.grid.type === 1;
         const dim = canvas.dimensions;
@@ -108,10 +113,13 @@ class TokenAura extends PIXI.Graphics {
 
         this.distance = distance;
         this.color = Color.from(color);
+        // this.color = color;
         this.isSquare = isSquare;
 
         this.lineStyle(3, Color.from(color));
         this.beginFill(Color.from(color), opacity);
+        // this.lineStyle(3, color);
+        // this.beginFill(color, opacity);
         if (isSquare) {
             const [x, y] = [cx - w / 2, cy - h / 2];
             this.drawRect(x, y, w, h);
@@ -120,6 +128,9 @@ class TokenAura extends PIXI.Graphics {
             this.drawEllipse(cx, cy, w, h);
         }
         this.endFill();
+        /** this makes sure aura is on the bottom, below token image */
+        this.filters = [this.#createReverseMaskFilter()];
+
     }
 
     // updatePosition(x, y) {

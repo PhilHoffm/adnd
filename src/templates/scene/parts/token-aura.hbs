@@ -6,6 +6,12 @@
 {{log "token-aura.hbs object" object}}
 
     <div class="form-group">
+        <label>{{localize "TOKEN.AuraEnabled"}}</label>
+        <input type="checkbox" name="flags.osric.aura.isEnabled" {{checked object.flags.osric.aura.isEnabled}}/>
+        <p class="hint">{{ localize 'TOKEN.AuraEnabledTT' }}</p>
+    </div>    
+
+    <div class="form-group">
         <label>{{localize "TOKEN.AuraSquare"}}</label>
         <input type="checkbox" name="flags.osric.aura.isSquare" {{checked object.flags.osric.aura.isSquare}}/>
         <p class="hint">{{ localize 'TOKEN.AuraSquareTT' }}</p>
@@ -20,8 +26,8 @@
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraOpacity"}}</label>
-        <label>{{object.flags.osric.aura.opacity}}</label>
-        <input type="range" value="{{object.flags.osric.aura.opacity}}" step="0.1" min="0" max="1" name="flags.osric.aura.opacity" />
+        <input type="text" value="{{object.flags.osric.aura.opacity}}"  />
+        <input type="range" value="{{object.flags.osric.aura.opacity}}" name="flags.osric.aura.opacity" step="0.1" min="0" max="1" />
         <p class="hint">{{ localize 'TOKEN.AuraOpacityTT' }}</p>
     </div>    
 

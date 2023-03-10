@@ -704,7 +704,9 @@
     "ACTOR.TypeNpc": "Non-Player Character",
     "ACTOR.TypeLootable": "Lootable",
     "TOKEN.HeaderAuras": "Auras",
-    
+
+    "TOKEN.AuraEnabled": "Enabled",
+    "TOKEN.AuraEnabledTT": "Enable or disable aura.",
     "TOKEN.AuraSquare": "Square",
     "TOKEN.AuraSquareTT": "Enable for square shaped aura.",
     "TOKEN.AuraDistance": "Distance",
