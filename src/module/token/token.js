@@ -39,7 +39,7 @@ export class OSRICToken extends Token {
     }
 
     _updateAuras() {
-        console.trace("OSRICToken TokenAura _updateAuras 1 ===>", this)
+        console.log("OSRICToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
         if (this.document && this.document.flags
             && this.document.flags.osric && this.document.flags.osric.aura) {
@@ -58,7 +58,7 @@ export class OSRICToken extends Token {
                         hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraConfig.permission.toUpperCase());
                     }
 
-                    console.trace("OSRICToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
+                    console.log("OSRICToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
                     if (hasPermission) {
                         // const aura = new TokenAura(this, 10, "#5666e1");
                         const aura = new TokenAura(this, auraConfig.distance, auraConfig.color, auraConfig.isSquare, auraConfig.opacity);

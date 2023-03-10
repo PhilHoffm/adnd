@@ -1006,8 +1006,11 @@ export class OSRICActor extends Actor {
     const osricVariant = OSRIC.settings.osricVariant;
     for (let [key, abl] of Object.entries(data.abilities)) {
       // sanity checks.
-      if (!Number.isInteger(abl.value))
+      abl.value = parseInt(abl.value) || 1;
+      if (!Number.isInteger(abl.value)) {
+        console.log(`${this.name} ${key}:${abl.value} is bogus`)
         abl.value = 1;
+      }
       if (abl.value > 25) abl.value = 25;
       if (abl.value < 1) abl.value = 1;
 
