@@ -73,6 +73,11 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/dialogs/dialog-trade-make-request.hbs",
         "systems/osric/templates/dialogs/parts/dialog-rollMode-selection.hbs",
 
+        //scene
+        "systems/osric/templates/scene/token-config.hbs",
+        "systems/osric/templates/scene/default-token-config.hbs",
+        //scene/parts
+        "systems/osric/templates/scene/parts/token-aura.hbs",
 
         //apps
         "systems/osric/templates/apps/item-browser.hbs",

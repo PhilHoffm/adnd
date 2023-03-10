@@ -10,7 +10,7 @@ import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { OSRICToken, OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICRollTable, OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder } from "./overrides.js";
+import { OSRICRollTable, OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder, OSRICTokenConfig } from "./overrides.js";
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 // Applications
 import { OSRICActorSheet } from "./actor/actor-sheet.js";
@@ -40,14 +40,8 @@ Hooks.once('init', async function () {
 
   console.log("osric | Initializing OSRIC System");
 
-  // console.log("OSRIC: game.system.template", game.system.template);
-
   // DEBUG hooks
   // CONFIG.debug.hooks = true;
-  // 
-
-  // Hide the v10 compatibility warnings
-  // CONFIG.compatibility.mode = CONST.COMPATIBILITY_MODES.SILENT
 
   game.osric = {
     // Variable we use to make sure we don't run the same request if we have multiple GMs.
@@ -67,6 +61,7 @@ Hooks.once('init', async function () {
       OSRICPlaylistDirectory,
       OSRICCompendiumDirectory,
       OSRICItemBrowser,
+      OSRICTokenConfig,
     },
     OSRICActor,
     OSRICItem,
@@ -115,6 +110,7 @@ Hooks.once('init', async function () {
   CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
   CONFIG.Token.documentClass = OSRICTokenDocument;
   CONFIG.Token.objectClass = OSRICToken;
+  CONFIG.Token.prototypeSheetClass = OSRICTokenConfig;
 
   // CONFIG.Token.documentClass = OSRICFormApplication;
 
@@ -210,6 +206,11 @@ Hooks.once('init', async function () {
   });
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
+
+  DocumentSheetConfig.unregisterSheet(Token, "core", TokenConfig);
+  DocumentSheetConfig.registerSheet(Token, "osric", OSRICTokenConfig, { makeDefault: true });
+
+  // CONFIG.Token.sheetClasses.base["core.TokenConfig"].cls = OSRICTokenConfig;
 
   // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', OSRICActiveEffect, {
   //   makeDefault: true, 

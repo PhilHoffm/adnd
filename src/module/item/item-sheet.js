@@ -433,15 +433,19 @@ export class OSRICItemSheet extends ItemSheet {
     console.log("item-sheet.js _onDrop ", { data });
 
     if (data.type === 'Item') {
-      if (!this.object.system.itemList.find(entry => { entry.id === data.id })) {
-        const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
-        bundle.push({ id: data.id, uuid: data.uuid, sourceuuid: this.object.uuid });
-        console.log("item-sheet.js _onDrop bundle", bundle, data);
-        this.object.update({ 'system.itemList': bundle });
-      } else {
-        console.log("item-sheet.js _onDrop already there ", { data });
+      if (['skill','proficiency','potion'].includes(this.type)) {
+        // skills dont have items in items
       }
-
+      else {
+        if (!this.object.system.itemList.find(entry => { entry.id === data.id })) {
+          const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
+          bundle.push({ id: data.id, uuid: data.uuid, sourceuuid: this.object.uuid });
+          console.log("item-sheet.js _onDrop bundle", bundle, data);
+          this.object.update({ 'system.itemList': bundle });
+        } else {
+          console.log("item-sheet.js _onDrop already there ", { data });
+        }
+      }
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {
       const npcBundle = foundry.utils.deepClone(this.object.system.npcList || []);
 

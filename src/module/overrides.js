@@ -403,4 +403,13 @@ export class OSRICRollTable extends RollTable {
 
 } // OSRICRollTable
 
+export class OSRICTokenConfig extends TokenConfig {
 
+    /**@override */
+    static get defaultOptions() {
+        const defaultOpts = super.defaultOptions;
+        defaultOpts.template = "systems/osric/templates/scene/token-config.hbs";
+        return defaultOpts;
+    }
+
+} // OSRICTokenConfig

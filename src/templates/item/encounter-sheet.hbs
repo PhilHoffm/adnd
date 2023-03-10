@@ -22,6 +22,9 @@
         <div class="tab-items flexrow">
             <a class="item" data-tab="main">Main</a>
             <a class="item" data-tab="description">Description</a>
+            {{#if item.system.itemList.length}}
+                <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
+            {{/if}}
         </div>
     </nav>
 
@@ -81,6 +84,14 @@
                 {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
             </div>
         </div>
+
+
+        {{!-- contents tab --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+            </div>        
+        </div> 
 
     </section>
 </form>

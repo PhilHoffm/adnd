@@ -18,6 +18,9 @@
             <a class="item" data-tab="main">Main</a>
             <a class="item" data-tab="abilities">Abilities</a>
             <a class="item" data-tab="effects">Effects</a>
+            {{#if item.system.itemList.length}}
+                <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
+            {{/if}}
         </div>
     </nav>
 
@@ -49,6 +52,13 @@
                 {{> "systems/osric/templates/parts/active-effects.hbs"}}
             </div>            
         </div>
+
+    {{!-- contents tab --}}
+    <div class="tab contents" data-group="primary" data-tab="contents">
+        <div class="contents-block">
+            {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+        </div>        
+    </div>  
 
     </section>
 </form>

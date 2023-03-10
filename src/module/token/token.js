@@ -5,6 +5,7 @@ import * as utilitiesManager from "../utilities.js";
 /**
  * Token is a PlaceableObject and we need to manipulate certain views of things for it.
  */
+
 export class OSRICToken extends Token {
 
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
@@ -16,41 +17,46 @@ export class OSRICToken extends Token {
         return name;
     }
 
-    _onCreate(data, options, userId) {
-        console.log("OSRICToken _onCreate", { data, options, userId })
-        super._onCreate(data, options, userId);
-
-        // this doesnt seem to do anything
-        // this.aura = new TokenAura(30, 0xFFFF00); // Yellow aura with radius of 30
-        // this.addChildAt(this.aura, 1);
-        // this._checkAuras();
-    }
+    // _onCreate(data, options, userId) {
+    //     console.log("OSRICToken _onCreate", { data, options, userId })
+    //     super._onCreate(data, options, userId);
+    // }
 
     _onUpdate(data, options, userId) {
         console.log("OSRICToken _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
-        // await this.actor.update(newData????)
 
-        this._checkAuras();
+        // this._updateAuras();
     }
 
+    /**@override */
     draw() {
         console.log("OSRICToken draw", { arguments }, this)
         const d = super.draw(this, arguments);
         this._checkAuras();
+        this._updateAuras();
         return d;
     }
+
     /**
      * Check auras are draw 
      */
     _checkAuras() {
+        console.log("OSRICToken _checkAuras")
         if (!this.auras) {
             this.auras = this.addChildAt(new PIXI.Container(), 0);
-            const aura = new TokenAura(this, 10, 0xFFFF00);
-            aura.source = 'aura';
-            this.auras.addChildAt(aura, 0);
-            // this.aura.updatePosition(this.w / 2, this.h / 2);
         }
+    }
+
+    _updateAuras() {
+        if (this.auras.removeChildren)
+            this.auras.removeChildren().forEach(a => a.destroy());
+
+        console.log("OSRICToken _updateAuras")
+        //TODO: get actual aura settings from ActiveEffect
+        const aura = new TokenAura(this, 10, 0xFFFF00);
+        aura.source = 'aura';
+        this.auras.addChild(aura);
     }
 }// end Token
 
@@ -58,10 +64,13 @@ export class OSRICToken extends Token {
  * Skeleton test for token auras
  */
 class TokenAura extends PIXI.Graphics {
-    constructor(token, distance, color) {
+    constructor(token, distance, color, isSquare = false) {
         super();
 
-        console.log("TokenAura constructor", { token, distance, color }, this)
+        console.log("TokenAura constructor", { token, distance, color, isSquare }, this)
+
+        /** this makes sure aura is on the bottom, below token image */
+        this.filters = [this.#createReverseMaskFilter()];
 
         const squareGrid = canvas.scene.grid.type === 1;
         const dim = canvas.dimensions;
@@ -69,11 +78,10 @@ class TokenAura extends PIXI.Graphics {
         const [cx, cy] = [token.w / 2, token.h / 2];
         const { width, height } = token.document;
 
-        console.log("TokenAura constructor", { squareGrid, dim, unit, cx, cy, width, height })
-        const useSquare = false;
-        const opacity = 0.5;
+        // console.log("TokenAura constructor", { squareGrid, dim, unit, cx, cy, width, height })
+        const opacity = 0.25;
         let w, h;
-        if (useSquare) {
+        if (isSquare) {
             w = distance * 2 + (width * dim.distance);
             h = distance * 2 + (height * dim.distance);
         } else {
@@ -87,18 +95,20 @@ class TokenAura extends PIXI.Graphics {
                 h += (height - 1) * dim.distance / 2;
             }
         }
+        // set w/h
         w *= unit;
         h *= unit;
 
         // this.radius = radius;
         this.distance = distance;
         this.color = color;
+        this.isSquare = isSquare;
 
-        this.zIndex = -1; // Set the zIndex to a negative value to render the aura behind the token
+        // this.zIndex = -1; // Set the zIndex to a negative value to render the aura behind the token
 
         this.lineStyle(3, color);
         this.beginFill(color, opacity);
-        if (useSquare) {
+        if (isSquare) {
             const [x, y] = [cx - w / 2, cy - h / 2];
             this.drawRect(x, y, w, h);
         }
@@ -109,9 +119,24 @@ class TokenAura extends PIXI.Graphics {
         this.endFill();
     }
 
-    updatePosition(x, y) {
-        console.log("TokenAura updatePosition", { x, y }, this)
-        this.position.set(x, y);
+    // updatePosition(x, y) {
+    //     console.log("TokenAura updatePosition", { x, y }, this)
+    //     this.position.set(x, y);
+    // }
+
+    /**
+    * Create the reverse mask filter.
+    * @returns {ReverseMaskFilter}  The reference to the reverse mask.
+     */
+    #createReverseMaskFilter() {
+        if (!this.reverseMaskfilter) {
+            this.reverseMaskfilter = ReverseMaskFilter.create({
+                uMaskSampler: canvas.primary.tokensRenderTexture,
+                channel: "a"
+            });
+            this.reverseMaskfilter.blendMode = PIXI.BLEND_MODES.NORMAL;
+        }
+        return this.reverseMaskfilter;
     }
 }
 

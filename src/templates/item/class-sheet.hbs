@@ -16,6 +16,9 @@
             <a class="item" data-tab="advancement">Advancement</a>
             <a class="item" data-tab="abilities">Abilities</a>
             <a class="item" data-tab="description">Description</a>
+            {{#if item.system.itemList.length}}
+                <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
+            {{/if}}
         </div>
     </nav>
 
@@ -372,6 +375,14 @@
             </div>
         </div>
         {{!-- end description tab --}}
+
+
+        {{!-- contents tab --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+            </div>        
+        </div> 
 
         </section>
     </div>

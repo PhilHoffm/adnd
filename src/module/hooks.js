@@ -158,6 +158,11 @@ export default function () {
 
     });
 
+    /** target changed */
+    Hooks.on('targetToken', (user, targetToken, targeted) => {
+        console.log("hooks.js targetToken", { user, targetToken, targeted });
+    });
+
     /**
      * hooks to add listeners for chat
      */
@@ -567,6 +572,17 @@ export default function () {
         console.log("hooks.js postSkillRoll", { target, success, type });
     });
 
+    /** canvas */
+    Hooks.on('canvasReady', (canvas) => {
+        console.log("hooks.js canvasReady", { canvas });
+
+        canvas.tokens.placeables.forEach(t => {
+            if (t.auras.addChildren) {
+                t.draw();
+            }
+        });
+
+    });
 
     /**
      * hook for rendering settins config
