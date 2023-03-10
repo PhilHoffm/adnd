@@ -1538,6 +1538,7 @@ export class OSRICActor extends Actor {
                   const newItemData = foundry.utils.deepClone(newSubItem.toObject());
                   // console.log("actor.js createEmbeddedDocuments", { newItemData });
                   if (newItemData) {
+                    newItemData.system.quantity = subItem.quantity;
                     createSubItems.push(newItemData);
                   }
                 }
