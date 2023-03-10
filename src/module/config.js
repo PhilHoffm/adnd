@@ -96,6 +96,7 @@ OSRIC.ammoAttacks = [
     'thrown'
 ]
 
+
 OSRIC.weaponAttackTypes = [
     "melee",
     "ranged",
@@ -180,6 +181,15 @@ OSRIC.attackLocations = {
     "rear": "OSRIC.defensestyle.rear",
     "shieldless": "OSRIC.defensestyle.shieldless",
 };
+
+OSRIC.auraPermissisions = {
+    "all": "OSRIC.aura.permissions.all",
+    "limited": "OSRIC.aura.permissions.limited",
+    "observer": "OSRIC.aura.permissions.observer",
+    "owner": "OSRIC.aura.permissions.owner",
+    "gm": "OSRIC.aura.permissions.gm"
+};
+
 
 OSRIC.damageStyles = {
     "normal": "OSRIC.damageAdjustments.normal",

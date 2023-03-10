@@ -1,4 +1,5 @@
 import { OSRICActor } from "./actor/actor.js";
+import { OSRIC } from './config.js';
 // import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
 import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
@@ -410,6 +411,15 @@ export class OSRICTokenConfig extends TokenConfig {
         const defaultOpts = super.defaultOptions;
         defaultOpts.template = "systems/osric/templates/scene/token-config.hbs";
         return defaultOpts;
+    }
+
+    /**@override */
+    async getData() {
+        console.log("overrides.js OSRICTokenConfig getData", {})
+        const sheetData = await super.getData();
+        sheetData.config = OSRIC;
+        console.log("overrides.js OSRICTokenConfig getData", { sheetData })
+        return sheetData;
     }
 
 } // OSRICTokenConfig

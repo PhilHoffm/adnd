@@ -84,7 +84,15 @@
         "unknownItem":"Unknown Item",
         "unknown":"Unknown",
         "value": "Value",
-        
+        "aura": {
+            "permissions": {
+                "all": "All",
+                "limited": "Limited",
+                "observer": "Observer",
+                "owner": "Owner",
+                "gm": "GM"
+            }
+        },
         "COMBAT": {
             "delay": "Delay actor turn to end of round",
             "casting": "Casting State"

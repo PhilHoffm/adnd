@@ -3,6 +3,7 @@
 <div class="tab" data-group="main" data-tab="auras">
 
 {{log "token-aura.hbs this" this}}
+{{log "token-aura.hbs config" config}}
 {{log "token-aura.hbs object" object}}
 
     <div class="form-group">
@@ -39,7 +40,24 @@
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraPermission"}}</label>
-        <input type="text" value="{{object.flags.osric.aura.permission}}" name="flags.osric.aura.permission" />
+        {{!-- <input type="text" value="{{object.flags.osric.aura.permission}}" name="flags.osric.aura.permission" /> --}}
+
+
+        {{!-- <select name="flags.osric.aura.permission">
+            {{selectOptions config.auraPermissisions selected=object.flags.osric.aura.permission localize=true}}
+        </select> --}}
+
+        <select name="flags.osric.aura.permission">
+            {{#select object.flags.osric.aura.permission}}
+                {{#each config.auraPermissisions as |name type|}}
+                {{log "token-aura.hbs auraPermissisions name" name}}
+                {{log "token-aura.hbs auraPermissisions type" type}}
+                    <option value="{{type}}">{{localize name}}</option>
+                {{/each}}
+            {{/select}}
+        </select>
+
+
         <p class="hint">{{ localize 'TOKEN.AuraPermissionTT' }}</p>
     </div>    
 
