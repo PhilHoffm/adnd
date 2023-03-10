@@ -158,6 +158,16 @@ export default function () {
 
     });
 
+    // /** refreshToken */
+    // Hooks.on('refreshToken', (token, options) => {
+    //     console.log("hooks.js refreshToken", { token, options });
+    // });
+
+    /** drawToken */
+    Hooks.on('drawToken', (token, options) => {
+        console.log("hooks.js drawToken", { token, options });
+    });
+
     /** target changed */
     Hooks.on('targetToken', (user, targetToken, targeted) => {
         console.log("hooks.js targetToken", { user, targetToken, targeted });
@@ -576,11 +586,11 @@ export default function () {
     Hooks.on('canvasReady', (canvas) => {
         console.log("hooks.js canvasReady", { canvas });
 
-        canvas.tokens.placeables.forEach(t => {
-            if (t.auras.addChildren) {
-                t.draw();
-            }
-        });
+        // canvas.tokens.placeables.forEach(t => {
+        //     if (t.auraContainer.addChildren) {
+        //         t.draw();
+        //     }
+        // });
 
     });
 
