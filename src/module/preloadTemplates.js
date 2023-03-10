@@ -75,7 +75,6 @@ export const preloadTemplates = async function () {
 
         //scene
         "systems/osric/templates/scene/token-config.hbs",
-        "systems/osric/templates/scene/default-token-config.hbs",
         //scene/parts
         "systems/osric/templates/scene/parts/token-aura.hbs",
 

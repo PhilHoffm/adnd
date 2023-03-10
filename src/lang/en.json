@@ -703,6 +703,18 @@
     "ACTOR.TypeCharacter": "Player Character",
     "ACTOR.TypeNpc": "Non-Player Character",
     "ACTOR.TypeLootable": "Lootable",
+    "TOKEN.HeaderAuras": "Auras",
+    
+    "TOKEN.AuraSquare": "Square",
+    "TOKEN.AuraSquareTT": "Enable for square shaped aura.",
+    "TOKEN.AuraDistance": "Distance",
+    "TOKEN.AuraDistanceTT": "Distance from center to edge of aura.",
+    "TOKEN.AuraColor": "Color",
+    "TOKEN.AuraColorTT": "Color of aura.",
+    "TOKEN.AuraOpacity": "Opacity",
+    "TOKEN.AuraOpacityTT": "Opacity of the aura.",
+    "TOKEN.AuraPermission": "Permission",
+    "TOKEN.AuraPermissionTT": "Who can see the aura.",
 
     "ITEM.TypeItem": "Item",
     "ITEM.TypeAbility": "Ability",

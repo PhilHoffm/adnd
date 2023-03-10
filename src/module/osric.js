@@ -61,7 +61,6 @@ Hooks.once('init', async function () {
       OSRICPlaylistDirectory,
       OSRICCompendiumDirectory,
       OSRICItemBrowser,
-      OSRICTokenConfig,
     },
     OSRICActor,
     OSRICItem,
@@ -207,10 +206,7 @@ Hooks.once('init', async function () {
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
 
-  DocumentSheetConfig.unregisterSheet(Token, "core", TokenConfig);
-  DocumentSheetConfig.registerSheet(Token, "osric", OSRICTokenConfig, { makeDefault: true });
-
-  // CONFIG.Token.sheetClasses.base["core.TokenConfig"].cls = OSRICTokenConfig;
+  DocumentSheetConfig.registerSheet(TokenDocument, "osric", OSRICTokenConfig, { makeDefault: true });
 
   // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', OSRICActiveEffect, {
   //   makeDefault: true, 
