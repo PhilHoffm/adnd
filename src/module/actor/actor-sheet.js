@@ -1628,6 +1628,10 @@ export class OSRICActorSheet extends ActorSheet {
       }
     }
 
+    if (source.type === 'race') {
+      const raceSize = source.system.attributes.size;
+      await actor.update({ 'system.attributes.size': raceSize });
+    }
     // console.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) {

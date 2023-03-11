@@ -464,8 +464,25 @@ export async function copyActionsToObject(object, sourceObject) {
         sourceObject.system.actions.forEach((action, index) => {
             // if this is the first action we want to add somethings from the source object for completeness.
             if (index == 0) {
+                // add in extra spell notes
+                let preDescriptionText = '';
+                if (sourceObject.type === 'spell') {
+                    preDescriptionText =
+                        `Type: ${sourceObject.system.type}<p />` +
+                        `School: ${sourceObject.system.school}<p />` +
+                        `Sphere: ${sourceObject.system.sphere}<p />` +
+                        `Level: ${sourceObject.system.level}<p />` +
+                        `Cast Time: ${sourceObject.system.castingTime}<p />` +
+                        `Range: ${sourceObject.system.range}<p />` +
+                        `Duration: ${sourceObject.system.durationText}<p />` +
+                        `Save: ${sourceObject.system.save}<p />` +
+                        `AOE: ${sourceObject.system.areaOfEffect}<p />` +
+                        `Components: ${sourceObject.system.components.verbal ? 'V' : ''}${sourceObject.system.components.somatic ? 'S' : ''}${sourceObject.system.components.material ? 'M' : ''}<p />`;
+                } // end spell type
+
                 console.log("action.js copyActionsToObject===========>", { index, action })
-                action.description = sourceObject.system.description +
+                action.description = (preDescriptionText ? preDescriptionText : '') +
+                    sourceObject.system.description +
                     (action.description ? action.description : '');
                 action.img = sourceObject.img || '';
             }
