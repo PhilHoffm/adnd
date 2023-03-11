@@ -7,7 +7,6 @@ import * as utilitiesManager from "../utilities.js";
  */
 
 export class OSRICToken extends Token {
-
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
     _drawNameplate() {
         const style = this._getTextStyle();
@@ -86,6 +85,8 @@ class TokenAura extends PIXI.Graphics {
         const unit = dim.size / dim.distance;
         const [cx, cy] = [token.w / 2, token.h / 2];
         const { width, height } = token.document;
+
+        if (distance <= 0) distance = 10;
 
         // console.log("TokenAura constructor", { squareGrid, dim, unit, cx, cy, width, height })
         let w, h;

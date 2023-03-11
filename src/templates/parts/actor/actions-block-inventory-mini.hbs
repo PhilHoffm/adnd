@@ -8,7 +8,7 @@
           {{#each item.system.actionList as |actionGroup actionGroupName|}}
             {{!-- data-sourceitem-id="{{item.id}}" data-tooltip="{{item.name}}" ///  --}}
             <li class="mini-action action-header no-image flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{item.id}}" data-tooltip="{{actionGroupName}}"        >
-                <div class="mini-action-button action-name rollable actionCard-roll text-trunc" data-type="action-name">{{item.name}}</div>
+                <div class="mini-action-button action-name rollable actionCard-roll" data-type="action-name">{{item.name}}</div>
             </li>
           {{/each}}
         {{/if}}
