@@ -1094,6 +1094,8 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         await combat.update({ turn: 0 })
     }
     // return combat.current.turn ? combat : await combat.update({ turn: 0 });
+    if (combatant.actor.sheet)
+        combatant.actor.sheet.render();
     return combat;
 }
 
