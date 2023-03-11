@@ -152,7 +152,7 @@ export class OSRICCombat extends Combat {
      */
     _getCurrentTurnInitiative() {
         const thisTurn = this.current.turn;
-        const result = this.turns[thisTurn].initiative || 0;
+        const result = this.turns[thisTurn]?.initiative || 0;
         return (result);
     }
     /**

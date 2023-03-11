@@ -50,6 +50,12 @@
                 <div class="proficiencies-block">
                     {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
                 </div>
+                {{!-- skills --}}
+                {{#if actor.system.skills}}
+                    <div class="skill-block">
+                        {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
+                    </div>
+                {{/if}}                
             </div>
 
 
@@ -61,6 +67,7 @@
                 </fieldset>
 
                 <div class="race-background-block flexrow">
+                    {{log "config.detailsItemTypes" config.detailsItemTypes}}
                     {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
                 </div>      
 
