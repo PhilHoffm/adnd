@@ -141,7 +141,7 @@ OSRIC.lootableItemTypes = [
 OSRIC.academicTypes = [
     "proficiency",
     "ability",
-    "skill",
+    // "skill",
 ]
 OSRIC.detailsItemTypes = [
     "race",
