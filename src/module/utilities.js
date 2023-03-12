@@ -1079,6 +1079,8 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     if (init.mod) formula += ` + ${init.mod}`
     if (combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
+    } else if (combat.current.turn && !currentInitiative) {
+        formula += ` +${combat._getLastInInitiative() + 1}`;
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: !startingTurnIndex, messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode } });

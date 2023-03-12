@@ -392,7 +392,12 @@ export class CombatManager {
         ChatMessage.create(chatData);
 
         if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("osric", "initCasting")) {
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, rollMode);
+            const combat = targetToken.combatant.combat;
+            const currentInitiative = combat._getCurrentTurnInitiative();
+            // only show message if target initiative hasnt passed yet
+            if (targetToken.initiative && currentInitiative < targetToken.initiative) {
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, rollMode);
+            }
         }
     } // end makeHealthAdjustChatCard
 
