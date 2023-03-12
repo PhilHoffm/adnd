@@ -118,6 +118,7 @@ export class OSRICNPCSheet extends OSRICActorSheet {
             const userLooting = game.users.get(this.object.system.opened);
             ui.notifications.error(`${this.object.token.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`)
         } else if (game.paused) {
+            // console.trace("actor-sheet-npc.js looting error", { force, options })
             ui.notifications.error(`${this.object.token.name} cannot be looted while game is paused.`)
         }
     }

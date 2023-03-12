@@ -323,7 +323,7 @@ export default function () {
         await combatTracker._updateCombat(combat, updateData, options, userId);
 
         for (const actor of game.combat.combatants.map(co => co.actor)) {
-            if (actor.sheet) {
+            if (actor.isOwner && actor.sheet && actor.sheet.rendered) {
                 actor.sheet.render();
             }
         }// end for
