@@ -275,7 +275,8 @@ export class OSRICCombat extends Combat {
             // need to figure out how to detect when start of round rolls and mute during that
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
             game.osric.config.muteInitiativeSound = true;
-            //
+
+            // roll initiative side v side only
             if (initSideVSide) {
                 const _roll = async (formula) => {
                     let roll;
@@ -291,15 +292,9 @@ export class OSRICCombat extends Combat {
                     return roll;
                 };
                 const initiativeFormula = game.settings.get("osric", "initiativeFormula");
+                //roll dice
                 const npcRoll = await _roll(initiativeFormula);
                 const pcRoll = await _roll(initiativeFormula);
-                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
-                    `Opponents Initiative ${npcRoll.total}`, npcRoll)
-                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
-                    `Party Initiative ${pcRoll.total}`, pcRoll)
-                // while (pcInitiative == npcInitiative) {
-                //     pcInitiative = await utilitiesManager.evaluateFormulaValue(initiativeFormula, {});
-                // }
                 for (const c of this.combatants) {
                     if (c.isOwner && c.initiative === null) {
                         if (c.isNPC) {
@@ -310,6 +305,11 @@ export class OSRICCombat extends Combat {
                     }
                 }
                 await this.update({ turn: 0 });
+                //show chat msg
+                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
+                    `Opponents Initiative ${npcRoll.total}`, npcRoll)
+                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
+                    `Party Initiative ${pcRoll.total}`, pcRoll)
             } else {
                 // roll all npcs
                 for (const c of this.combatants) {
