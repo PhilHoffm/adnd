@@ -269,21 +269,58 @@ export class OSRICCombat extends Combat {
         const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
         if (rollInitEachRound) {
             const osricVariant = game.settings.get("osric", "osricVariant");
+            const initSideVSide = game.settings.get("osric", "initSideVSide");
             await this.resetAll();
-            // roll all npcs
-
             // TODO: we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
             game.osric.config.muteInitiativeSound = true;
             //
-            for (const c of this.combatants) {
-                if (c.isOwner && c.isNPC && (c.initiative === null)) {
-                    const lastInitiativeFormula = c.getFlag("osric", "lastInitiativeFormula");
-                    let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
-                    if (!lastInitiativeFormula && osricVariant == "2")
-                        formula += ' + @initSizeMod';
-                    await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
+            if (initSideVSide) {
+                const _roll = async (formula) => {
+                    let roll;
+                    try {
+                        roll = await new Roll(String(formula)).roll({ async: true });
+                        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
+                    } catch (err) {
+                        console.error(err);
+                        ui.notifications.error(`Initiative dice formula evaluation failed: ${err.message}`);
+                        return null;
+                    }
+                    roll.diceToolTip = await roll.getTooltip();
+                    return roll;
+                };
+                const initiativeFormula = game.settings.get("osric", "initiativeFormula");
+                const npcRoll = await _roll(initiativeFormula);
+                const pcRoll = await _roll(initiativeFormula);
+                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
+                    `Opponents Initiative ${npcRoll.total}`, npcRoll)
+                utilitiesManager.chatMessageForSideVSideInitiative(ChatMessage.getSpeaker(),
+                    `Party Initiative ${pcRoll.total}`, pcRoll)
+                // while (pcInitiative == npcInitiative) {
+                //     pcInitiative = await utilitiesManager.evaluateFormulaValue(initiativeFormula, {});
+                // }
+                for (const c of this.combatants) {
+                    if (c.isOwner && c.initiative === null) {
+                        if (c.isNPC) {
+                            await c.update({ 'initiative': npcRoll.total });
+                        } else {
+                            await c.update({ 'initiative': pcRoll.total });
+                        }
+                    }
+                }
+                await this.update({ turn: 0 });
+            } else {
+                // roll all npcs
+                for (const c of this.combatants) {
+
+                    if (c.isOwner && c.isNPC && (c.initiative === null)) {
+                        const lastInitiativeFormula = c.getFlag("osric", "lastInitiativeFormula");
+                        let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
+                        if (!lastInitiativeFormula && osricVariant == "2")
+                            formula += ' + @initSizeMod';
+                        await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
+                    }
                 }
             }
             game.osric.config.muteInitiativeSound = false;

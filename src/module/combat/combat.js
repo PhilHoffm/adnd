@@ -395,8 +395,8 @@ export class CombatManager {
             const combat = targetToken.combatant.combat;
             const currentInitiative = combat._getCurrentTurnInitiative();
             // only show message if target initiative hasnt passed yet
-            if (targetToken.initiative && currentInitiative < targetToken.initiative) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, rollMode);
+            if (targetToken.combatant.initiative && currentInitiative < targetToken.combatant.initiative) {
+                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, { rollMode: rollMode });
             }
         }
     } // end makeHealthAdjustChatCard

@@ -620,6 +620,9 @@
         "OsricInitiativeAscending": "Initiative: Ascending",
         "OsricInitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
 
+        "initSideVSide": "Initiative: Side versus Side",
+        "initSideVSideTT": "When enabled roll initiative for each side only",
+
         "panOnInitiative":"Initiative: Pan on Turn",
         "panOnInitiativeTT":"When it's your turn, pan to your token in the scene",
 

@@ -410,7 +410,7 @@ export async function useActionCharge(actor, itemSource, action) {
  * @param {*} data 
  * @returns 
  */
-export async function evaluateFormulaValue(formula, data = {}) {
+export async function evaluateFormulaValue(formula, data = {}, options = {}) {
 
     // console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
@@ -426,6 +426,9 @@ export async function evaluateFormulaValue(formula, data = {}) {
         }
 
         // console.log("utilities.js evaluateFormulaValue 1", { fRoll });
+        if (options && options.showRoll) {
+            if (game.dice3d) await game.dice3d.showForRoll(fRoll, game.user, true);
+        }
         return fRoll.total; // round it off
     } else {
         // console.log("utilities.js evaluateFormulaValue NOT FORMULA PASSED");
@@ -855,15 +858,18 @@ export async function setSaveCache(sourceActor, targetToken) {
     });
 }
 
+
 /**
- * 
  * Send generic chat message with minimal requirements
  * 
- * @param {*} speaker  ChatMessage.getSpeaker({ actor: this.actor })
+ * @param {*} speaker ChatMessage.getSpeaker({ actor: this.actor })
  * @param {*} title 
  * @param {*} message 
+ * @param {*} img 
+ * @param {*} chatCustomData 
  */
-export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message`, message = `Forgot something...`, img = '', rollMode = game.settings.get("core", "rollMode")) {
+export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message`, message = `Forgot something...`, img = '',
+    chatCustomData = { rollMode: game.settings.get("core", "rollMode") }) {
     let imageHTML = '';
     if (img) {
         imageHTML = `<div class="a25-image"><img src="${img}" height="64"/></div>`;
@@ -877,8 +883,40 @@ export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message
         speaker: speaker,
         type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
     };
+    mergeObject(chatData, { ...chatCustomData });
+
     //use user current setting? game.settings.get("core", "rollMode") 
-    if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
+    if (chatCustomData.rollMode) ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);
+    ChatMessage.create(chatData);
+}
+
+/**
+ * 
+ * Simple message for SideVSide initiative rolls
+ * 
+ * @param {*} speaker 
+ * @param {*} title 
+ * @param {*} message 
+ * @param {*} roll 
+ */
+export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
+
+    const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-sidevside-roll.hbs", {
+        title,
+        roll,
+    });
+
+    let chatData = {
+        title: title,
+        content: content,
+        user: game.user.id,
+        roll: roll,
+        rollMode: game.settings.get("core", "rollMode"),
+        speaker: speaker,
+        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+    };
+    //use user current setting? game.settings.get("core", "rollMode") 
+    // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
     ChatMessage.create(chatData);
 }
 
@@ -1051,6 +1089,8 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined
     }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
+    const initSideVSide = game.settings.get("osric", "initSideVSide");
+
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
         ui.notifications.warn(`You cannot roll initiative more than once.`);

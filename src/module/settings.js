@@ -129,6 +129,19 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+
+  //const initSideVSide = game.settings.get("osric", "initSideVSide");
+  game.settings.register("osric", "initSideVSide", {
+    name: "SETTINGS.initSideVSide",
+    hint: "SETTINGS.initSideVSideTT",
+    scope: "world",
+    config: true,
+    default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
+
   //const panOnInitiative = game.settings.get("osric", "panOnInitiative");
   game.settings.register("osric", "panOnInitiative", {
     name: "SETTINGS.panOnInitiative",
