@@ -91,6 +91,7 @@ export async function actionsHUD(token, selected) {
         chatCard.addEventListener("click", event => {
             actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         });
+        // chatCard.addEventListener("contextmenu", function (event) { actor.sheet.combatItemContext });
     });
 
     // memslots

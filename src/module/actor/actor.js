@@ -107,9 +107,10 @@ export class OSRICActor extends Actor {
    */
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
-    // console.log("actor.js _preCreate", { data, options, user })
+    console.log("actor.js _preCreate", { data, options, user })
     await super._preCreate(data, options, user);
-    await this._createTokenPrototype(data);
+    if (!data.hasOwnProperty('prototypeToken'))
+      await this._createTokenPrototype(data);
   }
 
   async _onCreate(data, options, userId) {
@@ -1391,6 +1392,7 @@ export class OSRICActor extends Actor {
         const visionCheck = (data.system?.specialDefenses + data.system?.specialAttacks) || '';
         const match = visionCheck?.match(/vision (\d+)/i);
         if (match && match[1]) visionRange = parseInt(match[1]);
+
         switch (data.system.attributes.size) {
           case 'tiny':
             sizeSetting = 0.25;
@@ -1411,8 +1413,8 @@ export class OSRICActor extends Actor {
             sizeSetting = 3;
             break;
         }
-
       }
+
       mergeObject(createData,
         {
           "prototypeToken.vision": visionRange ? true : false,
