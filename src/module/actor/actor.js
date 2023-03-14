@@ -1751,10 +1751,10 @@ export class OSRICActor extends Actor {
     //
 
     // reset daily actions on actor directly
-    const actionBundle = foundry.utils.deepClone(this.system.actons) || [];
+    const actionBundle = foundry.utils.deepClone(this.system.actions) || [];
     for (let act = 0; act < actionBundle.length; act++) {
-      if (actionBundle[act].resource.type === 'daily') {
-        actionBundle[act].resource.value = 0;
+      if (actionBundle[act].resource.reusetime === 'daily') {
+        actionBundle[act].resource.count.value = 0;
       }
     }
     this.update({

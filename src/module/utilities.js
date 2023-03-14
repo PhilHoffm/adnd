@@ -327,7 +327,7 @@ export async function useActionCharge(actor, itemSource, action) {
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;
-    const max = action.resource.count.max;
+    const max = Number.isInteger(action.resource.count.max) ? action.resource.count.max : await evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = action.resource.count.value;
     let itemId = action.resource.itemId;
 
