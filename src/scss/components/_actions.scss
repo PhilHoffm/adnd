@@ -308,4 +308,25 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
       }
     }
   
-  }  
+  }
+
+#floatingHudWindow {
+  display: flex;
+  position:absolute;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  align-items:flex-start;
+
+  .floating-hud-drag-handle {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;
+    height:30px;
+    background-color:black;
+    color:white;
+    cursor:move;
+    border-radius:50%;
+    box-shadow:0 0 0 2px white;
+  }
+}

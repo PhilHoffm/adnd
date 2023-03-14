@@ -463,7 +463,7 @@ export async function copyActionsToObject(object, sourceObject) {
         const actionBundle = getActions(object);
         sourceObject.system.actions.forEach((action, index) => {
             // if this is the first action we want to add somethings from the source object for completeness.
-            if (index == 0) {
+            if (index == 0 || OSRIC.chargedActions.includes(action.type)) {
                 // add in extra spell notes
                 let preDescriptionText = '';
                 if (sourceObject.type === 'spell') {
