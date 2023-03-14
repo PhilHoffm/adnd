@@ -192,7 +192,8 @@ export class DiceManager {
 
             // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
             //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
-            const rollData = mergeObject(targetActor.getRollData(), {
+            const rawRollData = targetActor.getRollData();
+            const rollData = mergeObject(rawRollData, {
                 targetedEffects: modsTargetEffects,
                 selfEffects: modsSelfEffects,
                 targetStatus: modsStatusEffects,
@@ -732,7 +733,8 @@ export class DiceManager {
             // console.log("dice.js osricAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
 
             // build rollData for @formulas with temp data we need to reference
-            const rollData = mergeObject(dd.source.getRollData(), additionalRollData);
+            const rawRollData = duplicate(dd.source.getRollData());
+            const rollData = mergeObject(rawRollData, additionalRollData);
 
             // console.log("dice.js osricAttackRoll rollData", { rollData })
             try {

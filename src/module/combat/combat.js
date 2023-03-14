@@ -489,7 +489,8 @@ export class CombatManager {
         const _roll = async (localFormula, additionalRollData = undefined) => {
             let roll;
             let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
-            const rollData = additionalRollData ? mergeObject(dd.source.getRollData(), additionalRollData) : dd.source.getRollData();
+            const rawRollData = duplicate(dd.source.getRollData())
+            const rollData = additionalRollData ? mergeObject(rawRollData, additionalRollData) : rawRollData;
             // console.log("combat.js getRolledDamage _roll", { localFormula, rollData });
             try {
                 roll = new Roll(localFormula, rollData, { rollMode: dd.rollMode });
@@ -744,6 +745,7 @@ export class CombatManager {
                 // rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
                 rawformula: `${largeFormulaCalcs}`,
                 type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
+                rollData: rollData,
             }];
 
             const otherdmg = Object.values(ammo ? ammo.system.damage.otherdmg : sourceItem.system.damage.otherdmg);

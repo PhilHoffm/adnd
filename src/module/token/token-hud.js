@@ -150,6 +150,21 @@ export async function actionsHUD(token, selected) {
 
     // Add the floating window to the document
     document.body.appendChild(floatingWindow);
+    // add dragbutton
+    const dragHandle = document.createElement('div');
+    dragHandle.style.setProperty('display', `flex`);
+    dragHandle.style.setProperty('align-items', `center`);
+    dragHandle.style.setProperty('justify-content', `center`);
+    dragHandle.style.setProperty('width', `30px`);
+    dragHandle.style.setProperty('height', `30px`);
+    dragHandle.style.setProperty('background-color', `black`);
+    dragHandle.style.setProperty('color', `white`);
+    dragHandle.style.setProperty('cursor', `move`);
+    const dragicon = document.createElement('i')
+    dragicon.classList.add('fas');
+    dragicon.classList.add('fa-grip-horizontal');
+    dragHandle.appendChild(dragicon);
+    floatingWindow.appendChild(dragHandle);
     // add button windows
     const allButtons = document.createElement('div');
     allButtons.classList.add('flexrow');
@@ -162,33 +177,33 @@ export async function actionsHUD(token, selected) {
     //
     floatingWindow.appendChild(allButtons);
 
-    // const skills = document.createElement('div');
-    // skills.style.setProperty('flex-grow', `0`);
-    // skills.style.setProperty('gridArea', `1 / 1 / 3 / 2`);
-    // skills.innerHTML = skillsDisplay;
-    // floatingWindow.appendChild(skills);
+    // manage dragging window around
+    let isDragging = false;
+    let mouseX = 0;
+    let mouseY = 0;
+    let windowX = 0;
+    let windowY = 0;
+    dragHandle.addEventListener('mousedown', function (event) {
+        isDragging = true;
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        windowX = parseFloat(getComputedStyle(floatingWindow).left);
+        windowY = parseFloat(getComputedStyle(floatingWindow).top);
+    });
+    document.addEventListener('mousemove', function (event) {
+        if (isDragging) {
+            const deltaX = event.clientX - mouseX;
+            const deltaY = event.clientY - mouseY;
+            floatingWindow.style.left = `${windowX + deltaX}px`;
+            floatingWindow.style.top = `${windowY + deltaY}px`;
+        }
+    });
+    document.addEventListener('mouseup', function (event) {
+        isDragging = false;
+    });
+    ///
 
-    // const weapons = document.createElement('div');
-    // weapons.style.setProperty('flex-grow', `0`);
-    // weapons.style.setProperty('gridArea', `1 / 2 / 3 / 3'`);
-    // weapons.innerHTML = weaponsDisplay;
-    // floatingWindow.appendChild(weapons);
-
-    // const spells = document.createElement('div');
-    // spells.style.setProperty('flex-grow', `0`);
-    // spells.style.setProperty('gridArea', `3 / 1 / 5 / 2`);
-    // spells.innerHTML = spellsDisplay;
-    // floatingWindow.appendChild(spells);
-
-    // const actions = document.createElement('div');
-    // actions.style.setProperty('flex-grow', `0`);
-    // actions.style.setProperty('gridArea', `1 / 4 / 3 / 5`);
-    // actions.innerHTML = actionsDisplay;
-    // floatingWindow.appendChild(actions);
-
-    //-------------    
-
-    // const allActionsHTML2 = token.actionHTMLText = actionHTMLText;
+    //listeners for button clicks
     // weapon/skills
     const charCardRoll = floatingWindow.querySelectorAll(".chatCard-roll");
     charCardRoll.forEach(chatCard => {
