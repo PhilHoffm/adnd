@@ -36,6 +36,7 @@ export const preloadTemplates = async function () {
         // hud actions
         "systems/osric/templates/parts/actor/actions-block-list-mini.hbs",
         "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs",
+        "systems/osric/templates/actor/hud/hud-mini.hbs",
 
         // Items sheets
         "systems/osric/templates/parts/item/item-header.hbs",
