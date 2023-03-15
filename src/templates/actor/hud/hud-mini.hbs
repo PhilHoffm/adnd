@@ -4,7 +4,7 @@
 
 {{!-- buttons for actions on the actor --}}
 {{#if actor.system.actions.length}}
-<div class="mini-actions-list card-buttons hud-actions" style="flex-grow:0;">
+<div class="mini-actions-list card-buttons hud-actions">
     <div class="grouping-border">
     <legend>{{localize "OSRIC.actions.actionsTitle"}}</legend>
         <div class="action-block">
@@ -18,7 +18,7 @@
 
 {{!-- buttons for actions on items --}}
 {{#if actor.system.itemActionCount}}
-<div class="mini-actions-list card-buttons hud-actions" style="flex-grow:0;">
+<div class="mini-actions-list card-buttons hud-actions">
     <div class="grouping-border">
     <legend>{{localize "ITEM.TypeItem"}} {{localize "OSRIC.actions.actionsTitle"}}</legend>
         <div class="action-block">
@@ -33,7 +33,7 @@
 
 {{!-- weaponslist --}}
 
-<div class="mini-weapon-list" style="flex-grow:0;">
+<div class="mini-weapon-list">
     {{#if actor.system.weapons.length}}
         <div class="grouping-border">
             <legend>{{localize "OSRIC.weapons"}}</legend>
@@ -56,7 +56,7 @@
 
 {{!-- skillslist --}}
 
-<div class="mini-skills-list" style="flex-grow:0;">
+<div class="mini-skills-list">
     {{#if actor.system.skills.length}}
         <div class="grouping-border">
             <legend >{{localize "OSRIC.skills"}}</legend>
@@ -77,7 +77,7 @@
 
 {{!-- memorizationlist --}}
 
-<div class="mini-spells-list" style="flex-grow:0;">
+<div class="mini-spells-list">
     {{#if actor.hasSpellSlots}}
     <div class="grouping-border">
         <legend>{{localize "OSRIC.spells"}}</legend>

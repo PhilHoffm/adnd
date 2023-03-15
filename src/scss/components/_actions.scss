@@ -329,4 +329,13 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
     border-radius:50%;
     box-shadow:0 0 0 2px white;
   }
+  .mini-actions-list,.mini-weapon-list,.mini-skills-list,.mini-spells-list {
+    flex-grow:0;
+    // border-radius: 95%;
+    // box-shadow:0 0 0 2px white;
+    // .grouping-border {
+    //   border-radius: 95%;
+    // }
+  }
 }
+

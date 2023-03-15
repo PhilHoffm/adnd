@@ -1,4 +1,4 @@
-// import { OSRIC } from '../config.js';
+import { OSRIC } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
@@ -297,11 +297,26 @@ export class OSRICCombat extends Combat {
                 const pcRoll = await _roll(initiativeFormula);
                 for (const c of this.combatants) {
                     if (c.isOwner && c.initiative === null) {
-                        if (c.isNPC) {
-                            await c.update({ 'initiative': npcRoll.total });
-                        } else {
-                            await c.update({ 'initiative': pcRoll.total });
+                        console.log("combatTracker.js reRollInitiative", { c }, c.token.disposition);
+                        switch (c.token.disposition) {
+                            case game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
+                            case game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
+                                await c.update({ 'initiative': pcRoll.total });
+                                break;
+
+                            case game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
+                                await c.update({ 'initiative': npcRoll.total });
+                                break;
+
+                            default:
+                                await c.update({ 'initiative': npcRoll.total });
+                                break
                         }
+                        // if (c.isNPC) {
+                        //     await c.update({ 'initiative': npcRoll.total });
+                        // } else {
+                        //     await c.update({ 'initiative': pcRoll.total });
+                        // }
                     }
                 }
                 await this.update({ turn: 0 });

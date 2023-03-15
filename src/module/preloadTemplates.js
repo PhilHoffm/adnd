@@ -63,6 +63,7 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/sidebar/party-dialog-addmember.hbs",
         // Chat Cards
         "systems/osric/templates/parts/chat/chatCard-actions-block.hbs",
+        "systems/osric/templates/parts/chat/chatCard-action-block-entry.hbs",
         "systems/osric/templates/parts/chat/chat-message.hbs",
         "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
         "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs",

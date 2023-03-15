@@ -1223,12 +1223,13 @@ export class OSRICActorSheet extends ActorSheet {
 
     const itemID = event.currentTarget.closest(".item").dataset.id;
     const itemIdPath = event.currentTarget.closest(".item");
-    let slotIndex, slotType, slotLevel = undefined;
+    let slotIndex, slotType, slotLevel, slotCast = undefined;
 
     if (event.currentTarget.closest(".memorization-slot")) {
       slotIndex = event.currentTarget.closest(".memorization-slot").dataset.index || undefined;
       slotType = event.currentTarget.closest(".memorization-slot").dataset.type || undefined;
       slotLevel = event.currentTarget.closest(".memorization-slot").dataset.level || undefined;
+      slotCast = true;
     }
 
     let data = undefined;
@@ -1250,6 +1251,7 @@ export class OSRICActorSheet extends ActorSheet {
           slotIndex: slotIndex,
           slotType: slotType,
           slotLevel: slotLevel,
+          slotCast: slotCast,
           item: item,
           sourceActor: this.actor,
           sourceToken: this.token,
