@@ -297,7 +297,7 @@ export class OSRICCombat extends Combat {
                 const pcRoll = await _roll(initiativeFormula);
                 for (const c of this.combatants) {
                     if (c.isOwner && c.initiative === null) {
-                        console.log("combatTracker.js reRollInitiative", { c }, c.token.disposition);
+                        // console.log("combatTracker.js reRollInitiative", { c }, c.token.disposition);
                         switch (c.token.disposition) {
                             case game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
                             case game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
