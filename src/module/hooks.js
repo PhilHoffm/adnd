@@ -164,14 +164,14 @@ export default function () {
     // });
 
     /** drawToken */
-    Hooks.on('drawToken', (token, options) => {
-        console.log("hooks.js drawToken", { token, options });
-    });
+    // Hooks.on('drawToken', (token, options) => {
+    //     console.log("hooks.js drawToken", { token, options });
+    // });
 
-    /** target changed */
-    Hooks.on('targetToken', (user, targetToken, targeted) => {
-        console.log("hooks.js targetToken", { user, targetToken, targeted });
-    });
+    // /** target changed */
+    // Hooks.on('targetToken', (user, targetToken, targeted) => {
+    //     console.log("hooks.js targetToken", { user, targetToken, targeted });
+    // });
 
     /**
      * hooks to add listeners for chat

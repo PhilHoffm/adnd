@@ -9,7 +9,7 @@ import * as debug from "../debug.js";
  * @returns 
  */
 export async function actionsHUD(token, selected) {
-    console.log("hooks.js actionsHUD START", { token, selected })
+    console.log("hooks.js actionsHUD START", { token, selected }, canvas.tokens.controlled.length)
 
     // const tokenElement = document.querySelector(`[data-token-uuid="${token.document.uuid}"]`);
 
@@ -23,8 +23,8 @@ export async function actionsHUD(token, selected) {
 
     // not selected token, see if the action hud is for them and if so remove it
     if (canvas.tokens.controlled.length > 1 || !selected) {
-        const ele = document.querySelector('action-buttons-menu');
-        const uuid = ele?.dataset?.uuid || null;
+        const ele = document.querySelector('.action-buttons-menu');
+        const uuid = ele?.dataset?.tokenUuid || null;
         if (token.document.uuid == uuid) {
             _cleanPrevious();
         }
@@ -70,14 +70,22 @@ export async function actionsHUD(token, selected) {
     // adjust position if it's on the edge
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
+
+    //to far down
     if ((bottom + tokenHudOffset) > viewportHeight) {
         hudBottomPosition = top + tokenHudOffset;
     }
-    if (left > viewportWidth || left < 0) {
+    //to far left
+    if (left < 0) {
         hudLeftPostiion = right;
+    }
+    //to far right
+    if (left + 100 > viewportWidth) {
+        hudLeftPostiion = Math.round(viewportWidth / 2);
     }
     //
 
+    // console.log("token-hud.js", { left, right, top, bottom, viewportHeight, viewportWidth })
     floatingHudWindow.id = 'floatingHudWindow';
     floatingHudWindow.classList.add('action-buttons-menu');
     floatingHudWindow.setAttribute('data-token-uuid', token.document.uuid);

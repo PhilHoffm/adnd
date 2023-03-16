@@ -8,21 +8,25 @@ import * as debug from "../debug.js";
 export function migrationChecks() {
     const needsUpgrade = '2023.02.17';
     const systemMigrationVersion = game.settings.get("osric", "systemMigrationVersion");
-    console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
+    // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
     // if (!systemMigrationVersion) {
     //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
     // }
 
-    const needsMigration = !systemMigrationVersion || isNewerVersion(needsUpgrade, systemMigrationVersion);
-    if (!needsMigration) {
-        // if (game.system.version != systemMigrationVersion)
-        //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
-        return;
-    }
+    const needsMigration = (systemMigrationVersion && isNewerVersion(needsUpgrade, systemMigrationVersion));
+    // if (!needsMigration) {
+    //     // if (game.system.version != systemMigrationVersion)
+    //     //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    //     return;
+    // }
 
-    console.log("migration.js migrationChecks UPDATING");
-    migrateWorld();
+    console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion, needsMigration }, game.system.version);
+
+    if (needsMigration) {
+        console.log("migration.js migrationChecks UPDATING");
+        migrateWorld();
+    }
     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
 }
 

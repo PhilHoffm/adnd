@@ -982,10 +982,8 @@ export class OSRICActor extends Actor {
     switch (game.osric.config.settings.osricVariant) {
       case '0':
       case '1':
-        // if (currentStr >= 8 && currentStr <= 11) {
-        //   maxWeight += 35;
-        // }
-        maxWeight += 35;
+
+        maxWeight += 150;
         break;
 
       default:
