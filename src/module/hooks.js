@@ -465,11 +465,11 @@ export default function () {
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
-        // console.log("hooks.js controlToken", { token, selected })
+        console.log("hooks.js controlToken", { token, selected })
 
         // only GM can see the quick buttons
         if (game.user.isGM)
-            actionsHUD(token, selected);
+            await actionsHUD(token, selected);
     });
 
     Hooks.on("renderSidebar", async (app, html) => {

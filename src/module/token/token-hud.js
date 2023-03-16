@@ -9,36 +9,26 @@ import * as debug from "../debug.js";
  * @returns 
  */
 export async function actionsHUD(token, selected) {
-    console.log("hooks.js actionsHUD START", { token, selected },)
+    console.log("hooks.js actionsHUD START", { token, selected })
 
-    // location where we place action buttons
-    const footer = document.querySelector('#ui-bottom');
-    // const tokenElement = document.querySelector(`[data-token-id="${token.id}"]`);
-    // const footer = document.querySelector('#token-hud');
+    // const tokenElement = document.querySelector(`[data-token-uuid="${token.document.uuid}"]`);
 
     // clean up any/all action buttons
     const _cleanPrevious = () => {
-        // const allActionHuds = footer.querySelectorAll(".action-buttons-menu");
-        // allActionHuds.forEach(actionHud => {
-        //     actionHud.remove();
-        // });
         const allfloatingwindow = document.querySelectorAll("#floatingHudWindow");
-        allfloatingwindow.forEach(floatingHud => {
+        for (const floatingHud of allfloatingwindow) {
             floatingHud.remove();
-        });
+        }
     };
-    const previousActions = footer.querySelector('.action-buttons-menu');
-    // console.log("hooks.js actionsHUD ===>", { document, footer, previousActions })
 
     // not selected token, see if the action hud is for them and if so remove it
-    if (!selected) {
-        const ele = footer.querySelector('.action-buttons-menu');
-        const id = ele?.dataset?.id || null;
-        if (token.id == id) {
-            // if (previousActions) previousActions.remove();
+    if (canvas.tokens.controlled.length > 1 || !selected) {
+        const ele = document.querySelector('action-buttons-menu');
+        const uuid = ele?.dataset?.uuid || null;
+        if (token.document.uuid == uuid) {
             _cleanPrevious();
         }
-        if (!canvas.tokens.controlled.length) {
+        if (!canvas.tokens.controlled.length || canvas.tokens.controlled.length > 1) {
             _cleanPrevious();
         }
         return;
@@ -90,6 +80,7 @@ export async function actionsHUD(token, selected) {
 
     floatingHudWindow.id = 'floatingHudWindow';
     floatingHudWindow.classList.add('action-buttons-menu');
+    floatingHudWindow.setAttribute('data-token-uuid', token.document.uuid);
     // floatingHudWindow.style.display = 'flex';
     // floatingHudWindow.style.position = 'absolute';
     floatingHudWindow.style.width = `${hudWidth}px`;
@@ -103,21 +94,12 @@ export async function actionsHUD(token, selected) {
     // add dragbutton
     const dragHandle = document.createElement('div');
     dragHandle.classList.add('floating-hud-drag-handle');
-    // dragHandle.style.setProperty('display', `flex`);
-    // dragHandle.style.setProperty('align-items', `center`);
-    // dragHandle.style.setProperty('justify-content', `center`);
-    // dragHandle.style.setProperty('width', `30px`);
-    // dragHandle.style.setProperty('height', `30px`);
-    // dragHandle.style.setProperty('background-color', `black`);
-    // dragHandle.style.setProperty('color', `white`);
-    // dragHandle.style.setProperty('cursor', `move`);
-    // dragHandle.style.setProperty('border-radius', `50%`);
-    // dragHandle.style.setProperty('box-shadow', `0 0 0 2px white`);
     const dragicon = document.createElement('i')
     dragicon.classList.add('fas');
     dragicon.classList.add('fa-grip-horizontal');
     dragHandle.appendChild(dragicon);
     floatingHudWindow.appendChild(dragHandle);
+
     // add button windows
     const allButtons = document.createElement('div');
     allButtons.classList.add('flexrow');
@@ -181,7 +163,4 @@ export async function actionsHUD(token, selected) {
             actor.sheet._actionChatRoll.bind(actor.sheet)(event)
         });
     });
-
-    // console.log("hooks.js actionsHUD START", { allActionsHTML, charCardRoll, spellCardRoll, actionCardRoll })
-
 }
