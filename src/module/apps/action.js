@@ -462,6 +462,8 @@ export async function copyActionsToObject(object, sourceObject) {
     if (sourceObject.system.actions) {
         const actionBundle = getActions(object);
         sourceObject.system.actions.forEach((action, index) => {
+            const copiedAction = foundry.utils.deepClone(action);
+
             // if this is the first action we want to add somethings from the source object for completeness.
             if (index == 0 || OSRIC.chargedActions.includes(action.type)) {
                 // add in extra spell notes
@@ -481,12 +483,11 @@ export async function copyActionsToObject(object, sourceObject) {
                 } // end spell type
 
                 console.log("action.js copyActionsToObject===========>", { index, action })
-                action.description = (preDescriptionText ? preDescriptionText : '') +
-                    sourceObject.system.description +
-                    (action.description ? action.description : '');
-                action.img = sourceObject.img || '';
+                copiedAction.description = (preDescriptionText ? preDescriptionText : '') +
+                    sourceObject.system.description + (action.description ? action.description : '');
+                copiedAction.img = sourceObject.img || '';
             }
-            actionBundle.push(action);
+            actionBundle.push(copiedAction);
         });
         reIndexActions(actionBundle);
         await setActions(object, actionBundle);

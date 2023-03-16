@@ -971,6 +971,8 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
 
 /**
  * 
+ * return array of all items in all compendiums
+ * 
  * @param {String} objectType Default 'Item'
  * @param {Boolean} gmOnly  Default false
  * @returns 
