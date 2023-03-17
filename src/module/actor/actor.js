@@ -961,6 +961,7 @@ export class OSRICActor extends Actor {
       const weight = parseFloat(item.system?.weight) || 0;
       carriedWeight += (count * weight);
     });
+    
     //add coin weight carried 
     if (game.osric.config.settings.encumbranceIncludeCoin) {
       const coinWeight = (1 / OSRIC.currencyWeight[game.osric.config.settings.osricVariant]);
