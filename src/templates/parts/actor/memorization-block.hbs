@@ -3,18 +3,18 @@
     <div class="spells-list">
         {{#each system.memorizations as |slotData spellType|}}
         <fieldset class="border-top">
-            <legend>{{ localize "OSRIC.spells" }} - {{localize (concat "OSRIC.spellTypes." spellType)}}</legend>
+            <legend>{{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}</legend>
             <div class="item-list">
                 <div class="memorization-slot actor-titles flexrow">
                     <div style="flex-grow:2;" class="flexrow">
                         <div style="flex: 0 0 24px;margin-right: 5px;"></div>
                         <div class="actor-name">Name</div>
                     </div>
-                    <div class="short-spell-field text-trunc">{{localize "OSRIC.level"}}</div>
-                    <div class="short-spell-field text-trunc">{{localize "OSRIC.status"}}</div>
-                    <div class="short-spell-field text-trunc" data-tooltip="Components">{{localize "OSRIC.components"}}</div>
-                    <div class="long-spell-field">{{localize "OSRIC.range"}}</div>
-                    <div class="">{{localize "OSRIC.aoe"}}</div>
+                    <div class="short-spell-field text-trunc">{{localize "ARS.level"}}</div>
+                    <div class="short-spell-field text-trunc">{{localize "ARS.status"}}</div>
+                    <div class="short-spell-field text-trunc" data-tooltip="Components">{{localize "ARS.components"}}</div>
+                    <div class="long-spell-field">{{localize "ARS.range"}}</div>
+                    <div class="">{{localize "ARS.aoe"}}</div>
                     <div class="memorization-controls"></div>
                 </div>    
                 {{#each slotData.spellslots.value as |slotCount level| }}
@@ -47,15 +47,15 @@
                                             {{else}}
                                             <a class="item-control hidden item-view" data-tooltip="View Item"><i class="fas fa-edit"></i></a>
                                         {{/if}}
-                                        <a class="memorization-controls memslot-remove" data-action="remove" data-tooltip="{{ localize "OSRIC.clearslot" }}"><i class="fas fa-eraser"></i></a>
-                                        <a class="memorization-controls memslot-toggle" data-action="toggle" data-tooltip="{{ localize "OSRIC.resetusage" }}"><i class="fas fa-recycle"></i></a>
+                                        <a class="memorization-controls memslot-remove" data-action="remove" data-tooltip="{{ localize "ARS.clearslot" }}"><i class="fas fa-eraser"></i></a>
+                                        <a class="memorization-controls memslot-toggle" data-action="toggle" data-tooltip="{{ localize "ARS.resetusage" }}"><i class="fas fa-recycle"></i></a>
                                     </div>
                                 {{else}}
                                     <div class="memorization-slot-empty">
                                         {{!-- DROP SPELL OR SELECT --}}
                                         <select class="memspell-select">
                                             {{#select newSpellID}}
-                                                <option value="">{{localize "OSRIC.empty"}} {{localize "OSRIC.level"}} {{level}} {{localize (concat "OSRIC.spellTypes." spellType)}} Slot</option>
+                                                <option value="">{{localize "ARS.empty"}} {{localize "ARS.level"}} {{level}} {{localize (concat "ARS.spellTypes." spellType)}} Slot</option>
                                                     {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |name id|}}
                                                         <option value="{{id}}">{{name}}</option>
                                                     {{/each}}

@@ -1,4 +1,4 @@
-import { OSRIC } from './config.js';
+import { ARS } from './config.js';
 import * as debug from "./debug.js"
 export const registerSystemSettings = function () {
 
@@ -70,7 +70,7 @@ export const registerSystemSettings = function () {
     },
     default: "0",
     onChange: osricVariant => {
-      CONFIG.OSRIC.settings.osricVariant = osricVariant;
+      CONFIG.ARS.settings.osricVariant = osricVariant;
       // change initiative based on variant
       switch (osricVariant) {
         case '0':
@@ -163,7 +163,7 @@ export const registerSystemSettings = function () {
     default: false,
     restricted: true,
     type: Boolean,
-    onChange: variant2ArmorDamage => CONFIG.OSRIC.settings.variant2ArmorDamage = variant2ArmorDamage
+    onChange: variant2ArmorDamage => CONFIG.ARS.settings.variant2ArmorDamage = variant2ArmorDamage
   });
 
   //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
@@ -175,7 +175,7 @@ export const registerSystemSettings = function () {
     default: true,
     restricted: true,
     type: Boolean,
-    onChange: useAutoHitFailDice => CONFIG.OSRIC.settings.autohitfail = useAutoHitFailDice
+    onChange: useAutoHitFailDice => CONFIG.ARS.settings.autohitfail = useAutoHitFailDice
   });
 
 
@@ -225,7 +225,7 @@ export const registerSystemSettings = function () {
     restricted: true,
     type: Boolean,
     onChange: automateLighting => {
-      CONFIG.OSRIC.settings.automateLighting = automateLighting
+      CONFIG.ARS.settings.automateLighting = automateLighting
     }
   });
 
@@ -239,7 +239,7 @@ export const registerSystemSettings = function () {
     restricted: true,
     type: Boolean,
     onChange: automateVision => {
-      CONFIG.OSRIC.settings.automateVision = automateVision
+      CONFIG.ARS.settings.automateVision = automateVision
     }
   });
 
@@ -249,7 +249,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.initRoundSoundTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.initiative.start,
+    default: ARS.sounds.initiative.start,
     type: String,
   });
 
@@ -259,7 +259,7 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.initTurnSoundTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.initiative.turn,
+    default: ARS.sounds.initiative.turn,
     type: String,
   });
 
@@ -328,9 +328,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerCheckSuccessTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.save.success,
+    default: ARS.sounds.save.success,
     onChange: audioTriggerCheckSuccess => {
-      CONFIG.OSRIC.sounds.save.success = audioTriggerCheckSuccess
+      CONFIG.ARS.sounds.save.success = audioTriggerCheckSuccess
     },
     type: String,
   });
@@ -340,9 +340,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerCheckFailTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.save.failure,
+    default: ARS.sounds.save.failure,
     onChange: audioTriggerCheckFail => {
-      CONFIG.OSRIC.sounds.save.failure = audioTriggerCheckFail
+      CONFIG.ARS.sounds.save.failure = audioTriggerCheckFail
     },
     type: String,
   });
@@ -352,9 +352,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerMeleeHitTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['melee-hit'],
+    default: ARS.sounds.combat['melee-hit'],
     onChange: audioTriggerMeleeHit => {
-      CONFIG.OSRIC.sounds.combat['melee-hit'] = audioTriggerMeleeHit
+      CONFIG.ARS.sounds.combat['melee-hit'] = audioTriggerMeleeHit
     },
     type: String,
   });
@@ -364,9 +364,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerMeleeMissTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['melee-miss'],
+    default: ARS.sounds.combat['melee-miss'],
     onChange: audioTriggerMeleeMiss => {
-      CONFIG.OSRIC.sounds.combat['melee-miss'] = audioTriggerMeleeMiss
+      CONFIG.ARS.sounds.combat['melee-miss'] = audioTriggerMeleeMiss
     },
     type: String,
   });
@@ -376,9 +376,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerMeleeCritTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['melee-hit-crit'],
+    default: ARS.sounds.combat['melee-hit-crit'],
     onChange: audioTriggerMeleeCrit => {
-      CONFIG.OSRIC.sounds.combat['melee-hit-crit'] = audioTriggerMeleeCrit
+      CONFIG.ARS.sounds.combat['melee-hit-crit'] = audioTriggerMeleeCrit
     },
     type: String,
   });
@@ -388,9 +388,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerRangeHitTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['missile-hit'],
+    default: ARS.sounds.combat['missile-hit'],
     onChange: audioTriggerRangeHit => {
-      CONFIG.OSRIC.sounds.combat['missile-hit'] = audioTriggerRangeHit
+      CONFIG.ARS.sounds.combat['missile-hit'] = audioTriggerRangeHit
     },
     type: String,
   });
@@ -400,9 +400,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerRangeMissTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['missile-miss'],
+    default: ARS.sounds.combat['missile-miss'],
     onChange: audioTriggerRangeMiss => {
-      CONFIG.OSRIC.sounds.combat['missile-miss'] = audioTriggerRangeMiss
+      CONFIG.ARS.sounds.combat['missile-miss'] = audioTriggerRangeMiss
     },
     type: String,
   });
@@ -412,9 +412,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerRangeCritTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat['missile-hit-crit'],
+    default: ARS.sounds.combat['missile-hit-crit'],
     onChange: audioTriggerRangeCrit => {
-      CONFIG.OSRIC.sounds.combat['missile-hit-crit'] = audioTriggerRangeCrit
+      CONFIG.ARS.sounds.combat['missile-hit-crit'] = audioTriggerRangeCrit
     },
     type: String,
   });
@@ -424,9 +424,9 @@ export const registerSystemSettings = function () {
     hint: "SETTINGS.audioTriggerDeathTT",
     scope: "world",
     config: true,
-    default: OSRIC.sounds.combat.death,
+    default: ARS.sounds.combat.death,
     onChange: audioTriggerDeath => {
-      CONFIG.OSRIC.sounds.combat.death = audioTriggerDeath
+      CONFIG.ARS.sounds.combat.death = audioTriggerDeath
     },
     type: String,
   });
@@ -440,7 +440,7 @@ export const registerSystemSettings = function () {
     default: true,
     type: Boolean,
     onChange: ctShowOnlyVisible => {
-      CONFIG.OSRIC.settings.ctShowOnlyVisible = ctShowOnlyVisible
+      CONFIG.ARS.settings.ctShowOnlyVisible = ctShowOnlyVisible
       ui.combat.render();
     }
   });
@@ -455,7 +455,7 @@ export const registerSystemSettings = function () {
     restricted: true,
     type: Boolean,
     onChange: encumbranceIncludeCoin => {
-      CONFIG.OSRIC.settings.encumbranceIncludeCoin = encumbranceIncludeCoin
+      CONFIG.ARS.settings.encumbranceIncludeCoin = encumbranceIncludeCoin
     }
   });
 
@@ -469,7 +469,7 @@ export const registerSystemSettings = function () {
     default: true,
     type: Boolean,
     onChange: identificationActor => {
-      CONFIG.OSRIC.settings.identificationActor = identificationActor
+      CONFIG.ARS.settings.identificationActor = identificationActor
     }
   });
 
@@ -482,7 +482,7 @@ export const registerSystemSettings = function () {
     default: true,
     type: Boolean,
     onChange: identificationItem => {
-      CONFIG.OSRIC.settings.identificationItem = identificationItem
+      CONFIG.ARS.settings.identificationItem = identificationItem
     }
   });
 
@@ -505,7 +505,7 @@ export const registerSystemSettings = function () {
     config: true,
     default: true,
     type: Boolean,
-    onChange: npcLootable => CONFIG.OSRIC.settings.npcLootable = npcLootable
+    onChange: npcLootable => CONFIG.ARS.settings.npcLootable = npcLootable
   });
 
 
@@ -519,7 +519,7 @@ export const registerSystemSettings = function () {
     type: Boolean,
     onChange: debugMode => {
       CONFIG.debug.hooks = debugMode;
-      CONFIG.OSRIC.settings.debugMode = debugMode;
+      CONFIG.ARS.settings.debugMode = debugMode;
     }
   });
 

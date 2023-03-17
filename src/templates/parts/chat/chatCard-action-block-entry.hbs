@@ -33,7 +33,7 @@
                     <button class="chatCard-button" class="chatCard-button" data-action="use-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
-                            <div class="center-text">{{localize "OSRIC.chat.use"}}</div>
+                            <div class="center-text">{{localize "ARS.chat.use"}}</div>
                         </div>
                     </button>
                 {{/if}}
@@ -42,7 +42,7 @@
                     <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
-                            <div class="center-text text-trunc">{{localize "OSRIC.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}</div>
+                            <div class="center-text text-trunc">{{localize "ARS.chat.cast"}} {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus {{localize (concat "ARS.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}</div>
                         </div>
                     </button>
                 {{/if}}
@@ -54,7 +54,7 @@
                             <div class="action-icon" >
                                 <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
-                            <div class="center-text text-trunc">{{localize "OSRIC.chat.attack"}}</div>
+                            <div class="center-text text-trunc">{{localize "ARS.chat.attack"}}</div>
                         </div>
                     </button>
                 {{/includes}}
@@ -74,7 +74,7 @@
                                 <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
                             <div class="center-text text-trunc">
-                                {{localize "OSRIC.chat.damage"}} (
+                                {{localize "ARS.chat.damage"}} (
                                     {{#if action.misc}}
                                     {{{action.misc}}}
                                     {{else}}
@@ -100,7 +100,7 @@
                             <div class="action-icon" >
                                 <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
-                            <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "OSRIC.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
+                            <div class="center-text text-trunc" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;">{{localize "ARS.chat.heal"}} ({{#if action.formulaEvaluated}} {{ action.formulaEvaluated }}{{else}}{{action.formula}}{{/if}})</div>
                         </div>
                         
                     </button>
@@ -113,7 +113,7 @@
                             <div class="short-field" >
                                 <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
-                            <div class="center-text text-trunc">{{localize "OSRIC.chat.effect"}} ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
+                            <div class="center-text text-trunc">{{localize "ARS.chat.effect"}} ({{#if action.misc}}{{{action.misc}}}{{else}}{{{action.effect.changes.0.key}}}{{/if}})</div>
                         </div>
                     
 
@@ -129,7 +129,7 @@
                             <div class="action-icon" >
                                 <img src="{{action.img}}" data-tooltip="{{action.name}}" />
                             </div>
-                            <div class="center-text text-trunc">{{localize "OSRIC.chat.check"}} versus {{localize (concat "OSRIC.abilityTypes." action.abilityCheck.type)}}</div>
+                            <div class="center-text text-trunc">{{localize "ARS.chat.check"}} versus {{localize (concat "ARS.abilityTypes." action.abilityCheck.type)}}</div>
                         </div>
                         </button>
                     {{/if}}
@@ -145,7 +145,7 @@
                     <button data-action="save-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
-                            <div class="center-text text-trunc">{{localize "OSRIC.chat.save"}} versus {{localize (concat "OSRIC.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}</div>
+                            <div class="center-text text-trunc">{{localize "ARS.chat.save"}} versus {{localize (concat "ARS.saveTypes." action.saveCheck.type)}} {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}</div>
                         </div>
 
                     </button>

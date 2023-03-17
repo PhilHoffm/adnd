@@ -1,5 +1,5 @@
 
-import { OSRIC } from './config.js';
+import { ARS } from './config.js';
 import * as effectManager from "./effect/effects.js";
 import * as actionManager from "./apps/action.js";
 import * as initLibrary from "./library.js"
@@ -250,7 +250,7 @@ async function setHealthStatusMarkers(targetActor) {
         const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === 'dead');
-        // const defeatedIcon = OSRIC.icons.general.combat.effects.defeated;
+        // const defeatedIcon = ARS.icons.general.combat.effects.defeated;
         const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
         // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
@@ -1160,27 +1160,27 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 //     const variant = game.osric.config.settings.osricVariant;
 
 //     // get the cp value of this coinage type
-//     const cpConversion = OSRIC.currencyValue[variant][type];
+//     const cpConversion = ARS.currencyValue[variant][type];
 //     // convert the amount to cp value
 //     const targetCPValue = cpConversion * amount;
 //     // let copperBaseNeeded = targetCPValue;
 
 //     //return currency copper base value * amount
 //     function cpConversionHelper(cAmount, cType) {
-//         return (OSRIC.currencyValue[variant][cType] * parseInt(cAmount));
+//         return (ARS.currencyValue[variant][cType] * parseInt(cAmount));
 //     }
 
 //     //return cost in ctype and remaining copper
 //     function coinAmountHelper(ctype) {
 //         // total cost in this coin type 
-//         const costInCoin = targetCPValue / OSRIC.currencyValue[variant][ctype];
+//         const costInCoin = targetCPValue / ARS.currencyValue[variant][ctype];
 //         // round up the coin cost for floats
 //         const costInCoinRound = Math.ceil(costInCoin);
 //         // remainder converted to copper 
-//         // console.log("utilities.js exactChangePlease coinAmountHelper", targetCPValue % OSRIC.currencyValue[variant][ctype]);
-//         const remainingCopper = targetCPValue % OSRIC.currencyValue[variant][ctype] ? (OSRIC.currencyValue[variant][ctype] - targetCPValue % OSRIC.currencyValue[variant][ctype]) : 0;
+//         // console.log("utilities.js exactChangePlease coinAmountHelper", targetCPValue % ARS.currencyValue[variant][ctype]);
+//         const remainingCopper = targetCPValue % ARS.currencyValue[variant][ctype] ? (ARS.currencyValue[variant][ctype] - targetCPValue % ARS.currencyValue[variant][ctype]) : 0;
 
-//         // console.log("utilities.js exactChangePlease coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", OSRIC.currencyValue[variant][ctype]);
+//         // console.log("utilities.js exactChangePlease coinAmountHelper", { targetCPValue, costInCoin, costInCoinRound, remainingCopper }, "currencyValue:", ARS.currencyValue[variant][ctype]);
 
 //         return ([costInCoinRound, remainingCopper]);
 //     }
@@ -1199,7 +1199,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 //             // if I dont nail the order of coin types it will sometimes go backwards?!?! not sure why
 //             // and we want to start with largest currency first.
 //             for (const ctype of ['pp', 'ep', 'gp', 'sp', 'cp']) {
-//                 const conversionValue = parseInt(OSRIC.currencyValue[variant][ctype]);
+//                 const conversionValue = parseInt(ARS.currencyValue[variant][ctype]);
 //                 const copperToCTypeCount = (copperChange / conversionValue);
 //                 const convertedRemaining = (copperChange % conversionValue);
 //                 // console.log("utilities.js exactChangePlease consolidateCoinHelper", { copperChange, amount, ctype, conversionValue, copperToCTypeCount, convertedRemaining });
@@ -1221,7 +1221,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 //     }
 
 //     let validCoinType = '';
-//     for (const ctype of OSRIC.currencyType) {
+//     for (const ctype of ARS.currencyType) {
 //         const coinCPValue = cpConversionHelper(currency[ctype], ctype);
 //         if (coinCPValue >= targetCPValue) {
 //             validCoinType = ctype;
@@ -1250,7 +1250,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 
 //     if (!validCoinType) {
 //         update = undefined;
-//         diffString = game.i18n.localize("OSRIC.currency.insufficient");
+//         diffString = game.i18n.localize("ARS.currency.insufficient");
 //     }
 
 //     console.log("utilities.js exactChangePlease", { update, diffString });
@@ -1267,7 +1267,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
  */
 function getCurrentCPTotal(availableCurrency) {
     const variant = game.osric.config.settings.osricVariant;
-    const currencyBaseExchange = OSRIC.currencyValue[variant];
+    const currencyBaseExchange = ARS.currencyValue[variant];
     let totalAvailable = 0;
     for (let currency in availableCurrency) {
         totalAvailable += availableCurrency[currency] * currencyBaseExchange[currency];
@@ -1292,7 +1292,7 @@ function getCurrentCPTotal(availableCurrency) {
  */
 export function calculateCoins(availableCurrency, costAmount, costCurrency) {
     const variant = game.osric.config.settings.osricVariant;
-    const currencyBaseExchange = OSRIC.currencyValue[variant];
+    const currencyBaseExchange = ARS.currencyValue[variant];
     // Step 1: convert the cost amount and currency type to base value
     let costInBaseValue = costAmount * currencyBaseExchange[costCurrency];
 
@@ -1384,7 +1384,7 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns 
  */
-export function findSimilarItem(targetActor, itemToMatch, itemTypes = OSRIC.inventoryTypes, matchToType = null) {
+export function findSimilarItem(targetActor, itemToMatch, itemTypes = ARS.inventoryTypes, matchToType = null) {
     const MIN_WORD_LENGTH = 2;
     // console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
 

@@ -7,7 +7,7 @@
 {{#if actor.system.actions.length}}
 <div class="mini-actions-list card-buttons hud-actions">
     <div class="grouping-border">
-    <legend>{{localize "OSRIC.actions.actionsTitle"}}</legend>
+    <legend>{{localize "ARS.actions.actionsTitle"}}</legend>
         <div class="action-block">
             <div class="actions actions-mini item-titles">
                 {{> "systems/osric/templates/parts/actions-block-mini.hbs" actor=actor actions=system.actions actionList=system.actionList showActionHeader=true }}
@@ -22,7 +22,7 @@
 {{#if actor.system.itemActionCount}}
 <div class="mini-actions-list card-buttons hud-actions">
     <div class="grouping-border">
-    <legend>{{localize "ITEM.TypeItem"}} {{localize "OSRIC.actions.actionsTitle"}}</legend>
+    <legend>{{localize "ITEM.TypeItem"}} {{localize "ARS.actions.actionsTitle"}}</legend>
         <div class="action-block">
             <div class="actions actions-mini item-titles">
                 {{> "systems/osric/templates/parts/actor/actions-block-inventory-mini.hbs"}}

@@ -1,26 +1,26 @@
 // Import Modules
-import { OSRIC } from './config.js';
+import { ARS } from './config.js';
 import { registerSystemSettings } from "./settings.js";
 import { preloadTemplates } from "./preloadTemplates.js";
 
 // Overrides
-import { OSRICActor } from "./actor/actor.js";
-import { OSRICItem } from "./item/item.js";
-import { OSRICCombatTracker, OSRICCombat } from "./combat/combatTracker.js";
+import { ARSActor } from "./actor/actor.js";
+import { ARSItem } from "./item/item.js";
+import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
-import { OSRICToken, OSRICTokenDocument, OSRICTokenLayer } from "./token/token.js";
-import { OSRICRollTable, OSRICActiveEffect, OSRICPermissionControl, OSRICJournalDirectory, OSRICRollTableDirectory, OSRICItemDirectory, OSRICPlaylistDirectory, OSRICCompendiumDirectory, OSRICFolder, OSRICTokenConfig } from "./overrides.js";
-// import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
+import { ARSRollTable, ARSActiveEffect, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig } from "./overrides.js";
+// import { ARSActiveEffectConfig } from "./effect/active-effect-config.js";
 // Applications
-import { OSRICActorSheet } from "./actor/actor-sheet.js";
-import { OSRICLootableSheet } from "./actor/actor-sheet-lootable.js";
-import { OSRICNPCSheet } from "./actor/actor-sheet-npc.js";
-import { OSRICCharacterSheet } from "./actor/actor-sheet-character.js";
-import { OSRICJournalSheet } from "./journal/journal-sheet.js";
-import { OSRICItemSheet } from "./item/item-sheet.js";
-import { OSRICItemBrowser } from "./apps/item-browser.js";
-// import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+import { ARSActorSheet } from "./actor/actor-sheet.js";
+import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
+import { ARSNPCSheet } from "./actor/actor-sheet-npc.js";
+import { ARSCharacterSheet } from "./actor/actor-sheet-character.js";
+import { ARSJournalSheet } from "./journal/journal-sheet.js";
+import { ARSItemSheet } from "./item/item-sheet.js";
+import { ARSItemBrowser } from "./apps/item-browser.js";
+// import { ARSActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
@@ -38,7 +38,7 @@ import * as initHandlebars from "./handlebars.js"
 
 Hooks.once('init', async function () {
 
-  console.log("osric | Initializing OSRIC System");
+  console.log("osric | Initializing ARS.System");
 
   // DEBUG hooks
   // CONFIG.debug.hooks = true;
@@ -48,27 +48,27 @@ Hooks.once('init', async function () {
     runAsGMRequestIds: [],
     applications: {
       ActionSheet,
-      OSRICCharacterSheet,
-      OSRICNPCSheet,
-      OSRICLootableSheet,
-      OSRICPermissionControl,
-      OSRICFolder,
-      // OSRICActiveEffectConfig,
-      // OSRICJournalSheet,
-      OSRICJournalDirectory,
-      OSRICRollTableDirectory,
-      OSRICItemDirectory,
-      OSRICPlaylistDirectory,
-      OSRICCompendiumDirectory,
-      OSRICItemBrowser,
+      ARSCharacterSheet,
+      ARSNPCSheet,
+      ARSLootableSheet,
+      ARSPermissionControl,
+      ARSFolder,
+      // ARSActiveEffectConfig,
+      // ARSJournalSheet,
+      ARSJournalDirectory,
+      ARSRollTableDirectory,
+      ARSItemDirectory,
+      ARSPlaylistDirectory,
+      ARSCompendiumDirectory,
+      ARSItemBrowser,
     },
-    OSRICActor,
-    OSRICItem,
-    OSRICActorSheet,
-    // OSRICJournalSheet,
-    OSRICTokenDocument,
-    OSRICRollTable,
-    config: OSRIC,
+    ARSActor,
+    ARSItem,
+    ARSActorSheet,
+    // ARSJournalSheet,
+    ARSTokenDocument,
+    ARSRollTable,
+    config: ARS,
     const: CONST,
     diceManager: DiceManager,
     macrosManager: macrosManager,
@@ -85,7 +85,7 @@ Hooks.once('init', async function () {
   };
 
   // osric config
-  CONFIG.OSRIC = OSRIC;
+  CONFIG.ARS = ARS
 
   // default initiative
   CONFIG.Combat.initiative = {
@@ -102,16 +102,16 @@ Hooks.once('init', async function () {
   CONFIG.time.turnTime = 600;
 
   // Define custom Entity classes
-  CONFIG.Actor.documentClass = OSRICActor;
-  CONFIG.Item.documentClass = OSRICItem;
-  CONFIG.Combat.documentClass = OSRICCombat;
-  CONFIG.RollTable.documentClass = OSRICRollTable;
-  CONFIG.ActiveEffect.documentClass = OSRICActiveEffect;
-  CONFIG.Token.documentClass = OSRICTokenDocument;
-  CONFIG.Token.objectClass = OSRICToken;
-  CONFIG.Token.prototypeSheetClass = OSRICTokenConfig;
+  CONFIG.Actor.documentClass = ARSActor;
+  CONFIG.Item.documentClass = ARSItem;
+  CONFIG.Combat.documentClass = ARSCombat;
+  CONFIG.RollTable.documentClass = ARSRollTable;
+  CONFIG.ActiveEffect.documentClass = ARSActiveEffect;
+  CONFIG.Token.documentClass = ARSTokenDocument;
+  CONFIG.Token.objectClass = ARSToken;
+  CONFIG.Token.prototypeSheetClass = ARSTokenConfig;
 
-  // CONFIG.Token.documentClass = OSRICFormApplication;
+  // CONFIG.Token.documentClass = ARSFormApplication;
 
   /**
    * Configuration for the ChatMessage document
@@ -127,25 +127,25 @@ Hooks.once('init', async function () {
   }
 
   console.log("CONFIG===============", CONFIG)
-  // CONFIG.Token.objectClass = OSRICToken;
-  CONFIG.Canvas.layers.tokens.layerClass = OSRICTokenLayer;
-  CONFIG.ui.combat = OSRICCombatTracker;
-  CONFIG.ui.journal = OSRICJournalDirectory;
-  CONFIG.ui.items = OSRICItemDirectory;
-  CONFIG.ui.tables = OSRICRollTableDirectory;
-  CONFIG.ui.playlists = OSRICPlaylistDirectory;
-  CONFIG.ui.compendium = OSRICCompendiumDirectory;
+  // CONFIG.Token.objectClass = ARSToken;
+  CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
+  CONFIG.ui.combat = ARSCombatTracker;
+  CONFIG.ui.journal = ARSJournalDirectory;
+  CONFIG.ui.items = ARSItemDirectory;
+  CONFIG.ui.tables = ARSRollTableDirectory;
+  CONFIG.ui.playlists = ARSPlaylistDirectory;
+  CONFIG.ui.compendium = ARSCompendiumDirectory;
   CONFIG.ui.party = PartySidebar;
-  CONFIG.Folder.documentClass = OSRICFolder;
+  CONFIG.Folder.documentClass = ARSFolder;
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.
-  DocumentOwnershipConfig = OSRICPermissionControl;
+  DocumentOwnershipConfig = ARSPermissionControl;
 
   // Register System Settings
   registerSystemSettings();
 
   CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
-  CONFIG.OSRIC.settings = {
+  CONFIG.ARS.settings = {
     autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
     automateLighting: game.settings.get("osric", "automateLighting"),
     automateVision: game.settings.get("osric", "automateVision"),
@@ -159,10 +159,10 @@ Hooks.once('init', async function () {
     variant2ArmorDamage: game.settings.get("osric", "variant2ArmorDamage"),
   }
   // set this setting dependant on variant type
-  game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.OSRIC.settings.osricVariant == '2';
+  game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.ARS.settings.osricVariant == '2';
 
   // hook debug
-  CONFIG.debug.hooks = CONFIG.OSRIC.settings.debugMode;
+  CONFIG.debug.hooks = CONFIG.ARS.settings.debugMode;
   // CONFIG.statusEffects.push(
   //   {
   //     id: "protevil",
@@ -181,40 +181,40 @@ Hooks.once('init', async function () {
   // );
 
   // set defeated icon to something special
-  CONFIG.controlIcons.defeated = OSRIC.icons.general.combat.effects.defeated;
+  CONFIG.controlIcons.defeated = ARS.icons.general.combat.effects.defeated;
   const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });
-  if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = OSRIC.icons.general.combat.effects.defeated;
+  if (deadIndex > -1) CONFIG.statusEffects[deadIndex].icon = ARS.icons.general.combat.effects.defeated;
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
-  // Actors.registerSheet("osric", OSRICActorSheet, { makeDefault: true });
-  Actors.registerSheet("osric", OSRICCharacterSheet, {
+  // Actors.registerSheet("osric", ARSActorSheet, { makeDefault: true });
+  Actors.registerSheet("osric", ARSCharacterSheet, {
     types: ["character"],
     makeDefault: true,
-    label: "OSRIC.sheet.actor.character"
+    label: "ARS.sheet.actor.character"
   });
-  Actors.registerSheet("osric", OSRICNPCSheet, {
+  Actors.registerSheet("osric", ARSNPCSheet, {
     types: ["npc"],
     makeDefault: true,
-    label: "OSRIC.sheet.actor.npc"
+    label: "ARS.sheet.actor.npc"
   });
-  Actors.registerSheet("osric", OSRICLootableSheet, {
+  Actors.registerSheet("osric", ARSLootableSheet, {
     types: ["lootable"],
     makeDefault: true,
-    label: "OSRIC.sheet.actor.lootable"
+    label: "ARS.sheet.actor.lootable"
   });
   Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("osric", OSRICItemSheet, { makeDefault: true });
+  Items.registerSheet("osric", ARSItemSheet, { makeDefault: true });
 
-  DocumentSheetConfig.registerSheet(TokenDocument, "osric", OSRICTokenConfig, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(TokenDocument, "osric", ARSTokenConfig, { makeDefault: true });
 
-  // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', OSRICActiveEffect, {
+  // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', ARSActiveEffect, {
   //   makeDefault: true, 
-  //   label: "OSRIC ActiveEffect"
+  //   label: "ARS.ActiveEffect"
   // });
 
   // DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
-  // DocumentSheetConfig.registerSheet(JournalEntry, "osric", OSRICJournalSheet, { makeDefault: true });
+  // DocumentSheetConfig.registerSheet(JournalEntry, "osric", ARSJournalSheet, { makeDefault: true });
 
   // set some global consts to be used
 

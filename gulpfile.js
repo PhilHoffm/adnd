@@ -181,7 +181,7 @@ async function copyFiles() {
     "module.json",
     "system.json",
     "template.json",
-    "LICENSE.OSRIC.txt"
+    "LICENSE.ARS.txt"
   ];
   try {
     for (const file of statics) {
@@ -240,7 +240,7 @@ async function clean() {
       "module.json",
       "system.json",
       "template.json",
-      "LICENSE.OSRIC.txt"
+      "LICENSE.ARS.txt"
     );
   }
 

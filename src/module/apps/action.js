@@ -1,4 +1,4 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import { DiceManager } from "../dice/dice.js";
 import * as debug from "../debug.js"
 
@@ -289,7 +289,7 @@ export function createActionEntry(object, index, actionGroup = "") {
     action.index = index;
     action.name = actionName;
     // set the default image on action if object unset, to "cast" as it's the default new action type.
-    let actionImg = OSRIC.icons.general.combat.cast;
+    let actionImg = ARS.icons.general.combat.cast;
     if (object && object.img) {
         actionImg = object.img;
     }
@@ -373,7 +373,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
     action.ability = 'none';
     action.abilityCheck.type = 'none';
     action.saveCheck.type = 'none'
-    action.img = OSRIC.icons.general.combat[action.type];
+    action.img = ARS.icons.general.combat[action.type];
     actionBundle.push(action);
 
     const _actionDamage = (dmg, dmgType = 'slashing') => {
@@ -401,7 +401,7 @@ function createActionFromDamage(object, damageList, actionBundle, actionName = "
             actionDamage.formula = diceString;
             actionDamage.abilityCheck.type = 'none';
             actionDamage.saveCheck.type = 'none'
-            actionDamage.img = OSRIC.icons.general.combat[action.type];
+            actionDamage.img = ARS.icons.general.combat[action.type];
         } else {
             // console.log("createActionFromDamage", { object, dmg, actionBundle });
         }
@@ -465,7 +465,7 @@ export async function copyActionsToObject(object, sourceObject) {
             const copiedAction = foundry.utils.deepClone(action);
 
             // if this is the first action we want to add somethings from the source object for completeness.
-            if (index == 0 || OSRIC.chargedActions.includes(action.type)) {
+            if (index == 0 || ARS.chargedActions.includes(action.type)) {
                 // add in extra spell notes
                 let preDescriptionText = '';
                 if (sourceObject.type === 'spell') {

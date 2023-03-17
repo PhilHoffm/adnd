@@ -7,7 +7,7 @@
             {{else}}
                 {{#if item.isOwner}}
                     {{#if item.notIdentified}}
-                        <input class="item-edit-alias allow-owner-edit" name="system.alias" type="text" value="{{item.alias}}" placeholder="{{localize "OSRIC.unknownItem"}}"/>
+                        <input class="item-edit-alias allow-owner-edit" name="system.alias" type="text" value="{{item.alias}}" placeholder="{{localize "ARS.unknownItem"}}"/>
                     {{/if}}
                 {{/if}}
             {{/if}}
@@ -26,20 +26,20 @@
                     {{#if item.isOwned}}
                         {{#if (eq item.type 'spell')}}
                             <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
-                            <div class="item-check-label">{{localize "OSRIC.learned"}}</div>
+                            <div class="item-check-label">{{localize "ARS.learned"}}</div>
                         {{/if}}
                     {{/if}}
                     {{#if isGM}}
                         {{#if system.attributes.identified}}
                         {{else}}
                         <div class="flexrow" data-tooltip="Alias used when item not identified">
-                            <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Item Alias Name"/>
+                            <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Item Alias Name"/>
                         </div>
                         {{/if}}
                         <div ><input type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} /></div>
-                        <div class="item-check-label">{{localize "OSRIC.identified"}}</div>
+                        <div class="item-check-label">{{localize "ARS.identified"}}</div>
                         <div ><input type="checkbox" name="system.attributes.magic" {{ checked system.attributes.magic }} /></div>
-                        <div class="item-check-label">{{localize "OSRIC.magic"}}</div>
+                        <div class="item-check-label">{{localize "ARS.magic"}}</div>
                     {{/if}}
                 </div>
             {{/includes}}

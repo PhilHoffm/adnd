@@ -13,7 +13,7 @@ import * as debug from "../debug.js"
  * @param {ActiveEffect} object     The target active effect being configured
  * @param {object} [options]        Additional options which modify this application instance
  */
-export class OSRICActiveEffectConfig extends ActiveEffectConfig {
+export class ARSActiveEffectConfig extends ActiveEffectConfig {
     // /** @override */
     // static get defaultOptions() {
     //     return mergeObject(super.defaultOptions, {
@@ -32,7 +32,7 @@ export class OSRICActiveEffectConfig extends ActiveEffectConfig {
 
     getData() {
         const sheetData = mergeObject(super.getData(), {
-            config: CONFIG.OSRIC
+            config: CONFIG.A
         });
 
         console.log("active-effect-config.js getData", { sheetData })

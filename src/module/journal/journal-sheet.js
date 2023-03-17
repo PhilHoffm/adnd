@@ -8,7 +8,7 @@ import * as debug from "../debug.js"
  * We extend this so we can manipulate the template and add the drag-link
  * 
  */
-export class OSRICJournalSheet extends JournalSheet {
+export class ARSJournalSheet extends JournalSheet {
 
     /** @inheritdoc */
     get template() {

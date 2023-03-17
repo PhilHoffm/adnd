@@ -223,7 +223,7 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
             content,
             buttons: {
                 submit: {
-                    label: game.i18n.localize('OSRIC.close'),
+                    label: game.i18n.localize('ARS.close'),
                     callback: html => resolve(undefined)
                 },
             },
@@ -286,11 +286,11 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
             content,
             buttons: {
                 submit: {
-                    label: game.i18n.localize('OSRIC.submit'),
+                    label: game.i18n.localize('ARS.submit'),
                     callback: html => resolve(_onDialogSubmit(html))
                 },
                 cancel: {
-                    label: game.i18n.localize('OSRIC.cancel'),
+                    label: game.i18n.localize('ARS.cancel'),
                     callback: html => resolve('')
                 }
             },
@@ -299,7 +299,7 @@ export async function dialogGetString(text = '', question = 'Enter the string:',
     });
 }
 
-export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Make Attack', flavor = '', options = {}) {
+export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.localize('ARS.cancel'), title = 'Make Attack', flavor = '', options = {}) {
     const defaultRollMode = game.settings.get("core", "rollMode");
     // console.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
@@ -360,7 +360,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
  * @param {*} options 
  * @returns 
  */
-export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.localize('OSRIC.cancel'), title = 'Apply Damage', flavor = '', options = {}) {
+export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.localize('ARS.cancel'), title = 'Apply Damage', flavor = '', options = {}) {
     const defaultRollMode = game.settings.get("core", "rollMode");
     // console.log("dialog.js getDamage", { damageLabel,cancelLabel,title })
     let defmod = 0;

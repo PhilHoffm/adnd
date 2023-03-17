@@ -1,7 +1,7 @@
 {{!-- <fieldset> --}}
     {{#each itemsByTypeList as |category id|}}
     <fieldset class="border-top">
-        <legend>{{ localize (concat "OSRIC.inventoryTypes." category) }}<a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
+        <legend>{{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
         {{!-- {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}} --}}
         <div class="category inventory">
 

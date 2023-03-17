@@ -5,14 +5,14 @@
 <div class="mini-spells-list">
     {{#if actor.hasSpellSlots}}
     <div class="grouping-border">
-        <legend>{{localize "OSRIC.spells"}}</legend>
+        <legend>{{localize "ARS.spells"}}</legend>
         <div class="spells-list">
             {{!-- <div class="mini-actions-buttons"> --}}
                 {{#each system.memorizations as |slotData spellType|}}
                 {{!-- {{log "memorization-block-mini.hbs slotData" slotData}} 
                 {{log "memorization-block-mini.hbs spellType" spellType}} --}}
                     {{!-- <div class="actor-titles">
-                        <div class="item-header memorization-titles" style="background-color:white; text-align:center;height:50px">{{localize (concat "OSRIC.spellTypes." spellType)}}</div>
+                        <div class="item-header memorization-titles" style="background-color:white; text-align:center;height:50px">{{localize (concat "ARS.spellTypes." spellType)}}</div>
                     </div> --}}
                     <div class="hud-actions">
                         <div class="mini-actions-buttons" style="--action-button-size: {{slotData.totalSlots}};">

@@ -838,11 +838,11 @@ export class PartySidebar extends SidebarTab {
                 content,
                 buttons: {
                     submit: {
-                        label: game.i18n.localize("OSRIC.party.addcharacter"),
+                        label: game.i18n.localize("ARS.party.addcharacter"),
                         callback: html => resolve(characterList.length ? _onDialogSubmit(html) : undefined)
                     },
                     cancel: {
-                        label: game.i18n.localize("OSRIC.party.cancel"),
+                        label: game.i18n.localize("ARS.party.cancel"),
                         callback: html => resolve(undefined)
                     }
 

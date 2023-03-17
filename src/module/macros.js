@@ -11,8 +11,8 @@ import * as utilitiesManager from "./utilities.js";
  * @param {number} slot     The hotbar slot to use
  * 
  */
-export async function createOSRICMacro(dropData, slot) {
-    console.log("macros.js createOSRICMacro", { dropData, slot })
+export async function createARSMacro(dropData, slot) {
+    console.log("macros.js createARSMacro", { dropData, slot })
     const macroData = { type: "script", scope: "actor" };
     switch (dropData.type) {
 
@@ -108,10 +108,10 @@ export async function createOSRICMacro(dropData, slot) {
             break;
     }
 
-    // console.log("macros.js createOSRICMacro", { slot, macroData })
+    // console.log("macros.js createARSMacro", { slot, macroData })
 
     const macro = game.macros.find(m => (m.name === macroData.name) && (m.command === macroData.command)
         && m.author.isSelf) || await Macro.create(macroData);
-    // console.log("macros.js createOSRICMacro", duplicate(macro))
+    // console.log("macros.js createARSMacro", duplicate(macro))
     game.user.assignHotbarMacro(macro, slot);
 }

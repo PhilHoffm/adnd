@@ -301,7 +301,7 @@ export class CombatManager {
         console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
         let damageTypesLocalized = []
         damageTypes.forEach((dmgType) => {
-            damageTypesLocalized.push(bDamage ? game.i18n.localize("OSRIC.damageTypes." + dmgType) : '');
+            damageTypesLocalized.push(bDamage ? game.i18n.localize("ARS.damageTypes." + dmgType) : '');
         });
 
         const damageTypeString = damageTypesLocalized.join();

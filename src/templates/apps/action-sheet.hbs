@@ -154,14 +154,14 @@
                                     {{#if @root.actor.system.inventory}}
                                         <select name="resource.itemId">
                                             {{#select action.resource.itemId}}
-                                                <option value="">{{localize "OSRIC.none"}}</option>
+                                                <option value="">{{localize "ARS.none"}}</option>
                                                 {{#each @root.actor.system.inventory as |item idx|}}
                                                     <option value="{{item.id}}">{{item.name}}</option>
                                                 {{/each}}
                                             {{/select}}
                                         </select>
                                     {{else}}
-                                        <label>{{localize "OSRIC.noinventory"}}</label>
+                                        <label>{{localize "ARS.noinventory"}}</label>
                                     {{/if}}
 
                                 </div>
@@ -305,9 +305,9 @@
             </div>
             <div class="action-titles action-changes-list">
                 <div class="action-header flexrow">
-                    <div style="flex-grow: 2;" class="key">{{ localize "OSRIC.key" }}</div>
-                    <div style="flex: 0 0 100px" class="mode">{{ localize "OSRIC.mode" }}</div>
-                    <div style="flex-grow: 2;" class="value">{{ localize "OSRIC.value" }}</div>
+                    <div style="flex-grow: 2;" class="key">{{ localize "ARS.key" }}</div>
+                    <div style="flex: 0 0 100px" class="mode">{{ localize "ARS.mode" }}</div>
+                    <div style="flex-grow: 2;" class="value">{{ localize "ARS.value" }}</div>
                     <div class="effect-controls">
                         <a class="effect-control" data-action="add"><i class="far fa-plus-square"></i></a>
                     </div>
@@ -348,7 +348,7 @@
             {{#if (eq this.item.type 'weapon')}}
                 <div>
                     <div class="action-potency-section flexrow">
-                        <div class="action-properties-title">{{ localize "OSRIC.resistTypes.magicpotency" }}</div>
+                        <div class="action-properties-title">{{ localize "ARS.resistTypes.magicpotency" }}</div>
                         <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
                     </div>
                 </div>

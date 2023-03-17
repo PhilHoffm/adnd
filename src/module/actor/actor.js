@@ -1,5 +1,5 @@
-import { OSRIC } from '../config.js';
-import { OSRICDicer } from "../dice/dicer.js";
+import { ARS } from '../config.js';
+import { ARSDicer } from "../dice/dicer.js";
 import { DiceManager } from "../dice/dice.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
@@ -10,7 +10,7 @@ import * as debug from "../debug.js"
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
  */
-export class OSRICActor extends Actor {
+export class ARSActor extends Actor {
 
   chatTemplate = {
     "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
@@ -33,7 +33,7 @@ export class OSRICActor extends Actor {
 
     if (['npc', 'lootable'].includes(this.type)) {
       if (!game.user.isGM && !this.isIdentified) {
-        return this.alias ? this.alias : game.i18n.localize("OSRIC.unknownActor");
+        return this.alias ? this.alias : game.i18n.localize("ARS.unknownActor");
       }
     }
 
@@ -128,11 +128,11 @@ export class OSRICActor extends Actor {
 
   async _postCreate(data, options, userId) {
     // console.log("actor.js _postCreate", { data, options, userId })
-    if (!CONFIG.OSRIC.icons?.general?.actors) return;
+    if (!CONFIG.ARS.icons?.general?.actors) return;
 
     const normalDefaultIcon = 'icons/svg/mystery-man.svg';
 
-    const defaultActorIcon = CONFIG.OSRIC.icons.general.actors[data.type];
+    const defaultActorIcon = CONFIG.ARS.icons.general.actors[data.type];
     if (defaultActorIcon && this.img === normalDefaultIcon) {
       // We have to check if the current image is the normal "mystery man" icon because otherwise this replaces
       // icons during duplication. It's a hack but I don't see a way to detect duplication.
@@ -182,7 +182,7 @@ export class OSRICActor extends Actor {
     super.prepareData();
 
     const data = this.system;
-    data.config = OSRIC;
+    data.config = ARS
 
     // the order of the following functions matter, keep that in mind
 
@@ -271,7 +271,7 @@ export class OSRICActor extends Actor {
      * @param {*} data 
      */
   _prepareMemorizationSlotData(data) {
-    const osricVariant = OSRIC.settings.osricVariant;
+    const osricVariant = ARS.settings.osricVariant;
 
     // console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
 
@@ -961,10 +961,10 @@ export class OSRICActor extends Actor {
       const weight = parseFloat(item.system?.weight) || 0;
       carriedWeight += (count * weight);
     });
-    
+
     //add coin weight carried 
     if (game.osric.config.settings.encumbranceIncludeCoin) {
-      const coinWeight = (1 / OSRIC.currencyWeight[game.osric.config.settings.osricVariant]);
+      const coinWeight = (1 / ARS.currencyWeight[game.osric.config.settings.osricVariant]);
       let coinCount = 0;
       for (const coin in data.currency) {
         if (!isNaN(data.currency[coin]))
@@ -1003,7 +1003,7 @@ export class OSRICActor extends Actor {
      * @param {*} data 
      */
   _buildAbilityFields(data) {
-    const osricVariant = OSRIC.settings.osricVariant;
+    const osricVariant = ARS.settings.osricVariant;
     for (let [key, abl] of Object.entries(data.abilities)) {
       // sanity checks.
       abl.value = parseInt(abl.value) || 1;
@@ -1033,166 +1033,166 @@ export class OSRICActor extends Actor {
           }
           abl.fields = {
             hit: {
-              value: OSRIC.strengthTable[osricVariant][strValue][0],
-              label: OSRIC.strengthTable[osricVariant][0][0]
+              value: ARS.strengthTable[osricVariant][strValue][0],
+              label: ARS.strengthTable[osricVariant][0][0]
             },
             dmg: {
-              value: OSRIC.strengthTable[osricVariant][strValue][1],
-              label: OSRIC.strengthTable[osricVariant][0][1]
+              value: ARS.strengthTable[osricVariant][strValue][1],
+              label: ARS.strengthTable[osricVariant][0][1]
             }
             ,
             allow: {
-              value: OSRIC.strengthTable[osricVariant][strValue][2],
-              label: OSRIC.strengthTable[osricVariant][0][2]
+              value: ARS.strengthTable[osricVariant][strValue][2],
+              label: ARS.strengthTable[osricVariant][0][2]
             }
             ,
             press: {
-              value: OSRIC.strengthTable[osricVariant][strValue][3],
-              label: OSRIC.strengthTable[osricVariant][0][3]
+              value: ARS.strengthTable[osricVariant][strValue][3],
+              label: ARS.strengthTable[osricVariant][0][3]
             }
             ,
             open: {
-              value: OSRIC.strengthTable[osricVariant][strValue][4],
-              label: OSRIC.strengthTable[osricVariant][0][4]
+              value: ARS.strengthTable[osricVariant][strValue][4],
+              label: ARS.strengthTable[osricVariant][0][4]
             },
             bendbars: {
-              value: OSRIC.strengthTable[osricVariant][strValue][5],
-              label: OSRIC.strengthTable[osricVariant][0][5]
+              value: ARS.strengthTable[osricVariant][strValue][5],
+              label: ARS.strengthTable[osricVariant][0][5]
             }
           };
-          abl.hit = OSRIC.strengthTable[osricVariant][strValue][0];
-          abl.dmg = OSRIC.strengthTable[osricVariant][strValue][1];
-          abl.allow = OSRIC.strengthTable[osricVariant][strValue][2];
-          abl.press = OSRIC.strengthTable[osricVariant][strValue][3];
-          abl.open = OSRIC.strengthTable[osricVariant][strValue][4];
-          abl.bendbars = OSRIC.strengthTable[osricVariant][strValue][5];
+          abl.hit = ARS.strengthTable[osricVariant][strValue][0];
+          abl.dmg = ARS.strengthTable[osricVariant][strValue][1];
+          abl.allow = ARS.strengthTable[osricVariant][strValue][2];
+          abl.press = ARS.strengthTable[osricVariant][strValue][3];
+          abl.open = ARS.strengthTable[osricVariant][strValue][4];
+          abl.bendbars = ARS.strengthTable[osricVariant][strValue][5];
           break;
 
         case "dex":
           abl.fields = {
             reaction: {
-              value: OSRIC.dexterityTable[osricVariant][abl.value][0],
-              label: OSRIC.dexterityTable[osricVariant][0][0]
+              value: ARS.dexterityTable[osricVariant][abl.value][0],
+              label: ARS.dexterityTable[osricVariant][0][0]
             },
             missile: {
-              value: OSRIC.dexterityTable[osricVariant][abl.value][1],
-              label: OSRIC.dexterityTable[osricVariant][0][1]
+              value: ARS.dexterityTable[osricVariant][abl.value][1],
+              label: ARS.dexterityTable[osricVariant][0][1]
             },
             defensive: {
-              value: OSRIC.dexterityTable[osricVariant][abl.value][2],
-              label: OSRIC.dexterityTable[osricVariant][0][2]
+              value: ARS.dexterityTable[osricVariant][abl.value][2],
+              label: ARS.dexterityTable[osricVariant][0][2]
             }
           };
-          abl.reaction = OSRIC.dexterityTable[osricVariant][abl.value][0],
-            abl.missile = OSRIC.dexterityTable[osricVariant][abl.value][1];
-          abl.defensive = OSRIC.dexterityTable[osricVariant][abl.value][2];
+          abl.reaction = ARS.dexterityTable[osricVariant][abl.value][0],
+            abl.missile = ARS.dexterityTable[osricVariant][abl.value][1];
+          abl.defensive = ARS.dexterityTable[osricVariant][abl.value][2];
           break;
 
         case "con":
           abl.fields = {
             hp: {
-              value: OSRIC.constitutionTable[osricVariant][abl.value][0].join('/'),
-              label: OSRIC.constitutionTable[osricVariant][0][0]
+              value: ARS.constitutionTable[osricVariant][abl.value][0].join('/'),
+              label: ARS.constitutionTable[osricVariant][0][0]
             },
             shock: {
-              value: OSRIC.constitutionTable[osricVariant][abl.value][1],
-              label: OSRIC.constitutionTable[osricVariant][0][1]
+              value: ARS.constitutionTable[osricVariant][abl.value][1],
+              label: ARS.constitutionTable[osricVariant][0][1]
             },
             survival: {
-              value: OSRIC.constitutionTable[osricVariant][abl.value][2],
-              label: OSRIC.constitutionTable[osricVariant][0][2]
+              value: ARS.constitutionTable[osricVariant][abl.value][2],
+              label: ARS.constitutionTable[osricVariant][0][2]
             },
             poison: {
-              value: OSRIC.constitutionTable[osricVariant][abl.value][3],
-              label: OSRIC.constitutionTable[osricVariant][0][3]
+              value: ARS.constitutionTable[osricVariant][abl.value][3],
+              label: ARS.constitutionTable[osricVariant][0][3]
             },
             regen: {
-              value: OSRIC.constitutionTable[osricVariant][abl.value][4],
-              label: OSRIC.constitutionTable[osricVariant][0][4]
+              value: ARS.constitutionTable[osricVariant][abl.value][4],
+              label: ARS.constitutionTable[osricVariant][0][4]
             }
           };
-          abl.hp = OSRIC.constitutionTable[osricVariant][abl.value][0];
-          abl.shock = OSRIC.constitutionTable[osricVariant][abl.value][1];
-          abl.survival = OSRIC.constitutionTable[osricVariant][abl.value][2];
-          abl.poison = OSRIC.constitutionTable[osricVariant][abl.value][3];
-          abl.regen = OSRIC.constitutionTable[osricVariant][abl.value][4];
+          abl.hp = ARS.constitutionTable[osricVariant][abl.value][0];
+          abl.shock = ARS.constitutionTable[osricVariant][abl.value][1];
+          abl.survival = ARS.constitutionTable[osricVariant][abl.value][2];
+          abl.poison = ARS.constitutionTable[osricVariant][abl.value][3];
+          abl.regen = ARS.constitutionTable[osricVariant][abl.value][4];
           break;
 
         case "int":
           abl.fields = {
             languages: {
-              value: OSRIC.intelligenceTable[osricVariant][abl.value][0],
-              label: OSRIC.intelligenceTable[osricVariant][0][0]
+              value: ARS.intelligenceTable[osricVariant][abl.value][0],
+              label: ARS.intelligenceTable[osricVariant][0][0]
             },
             level: {
-              value: OSRIC.intelligenceTable[osricVariant][abl.value][1],
-              label: OSRIC.intelligenceTable[osricVariant][0][1]
+              value: ARS.intelligenceTable[osricVariant][abl.value][1],
+              label: ARS.intelligenceTable[osricVariant][0][1]
             },
             chance: {
-              value: OSRIC.intelligenceTable[osricVariant][abl.value][2],
-              label: OSRIC.intelligenceTable[osricVariant][0][2]
+              value: ARS.intelligenceTable[osricVariant][abl.value][2],
+              label: ARS.intelligenceTable[osricVariant][0][2]
             },
             max: {
-              value: OSRIC.intelligenceTable[osricVariant][abl.value][3],
-              label: OSRIC.intelligenceTable[osricVariant][0][3]
+              value: ARS.intelligenceTable[osricVariant][abl.value][3],
+              label: ARS.intelligenceTable[osricVariant][0][3]
             },
             imm: {
-              value: OSRIC.intelligenceTable[osricVariant][abl.value][4],
-              label: OSRIC.intelligenceTable[osricVariant][0][4]
+              value: ARS.intelligenceTable[osricVariant][abl.value][4],
+              label: ARS.intelligenceTable[osricVariant][0][4]
             }
           };
-          abl.languages = OSRIC.intelligenceTable[osricVariant][abl.value][0];
-          abl.level = OSRIC.intelligenceTable[osricVariant][abl.value][1];
-          abl.chance = OSRIC.intelligenceTable[osricVariant][abl.value][2];
-          abl.max = OSRIC.intelligenceTable[osricVariant][abl.value][3];
-          abl.imm = OSRIC.intelligenceTable[osricVariant][abl.value][4];
+          abl.languages = ARS.intelligenceTable[osricVariant][abl.value][0];
+          abl.level = ARS.intelligenceTable[osricVariant][abl.value][1];
+          abl.chance = ARS.intelligenceTable[osricVariant][abl.value][2];
+          abl.max = ARS.intelligenceTable[osricVariant][abl.value][3];
+          abl.imm = ARS.intelligenceTable[osricVariant][abl.value][4];
           break;
 
         case "wis":
           abl.fields = {
             magic: {
-              value: OSRIC.wisdomTable[osricVariant][abl.value][0],
-              label: OSRIC.wisdomTable[osricVariant][0][0]
+              value: ARS.wisdomTable[osricVariant][abl.value][0],
+              label: ARS.wisdomTable[osricVariant][0][0]
             },
             bonus: {
-              value: OSRIC.wisdomTable[osricVariant][abl.value][1],
-              label: OSRIC.wisdomTable[osricVariant][0][1],
-              tip: abl.value >= 17 ? OSRIC.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][1] : '',
+              value: ARS.wisdomTable[osricVariant][abl.value][1],
+              label: ARS.wisdomTable[osricVariant][0][1],
+              tip: abl.value >= 17 ? ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][1] : '',
             },
             failure: {
-              value: OSRIC.wisdomTable[osricVariant][abl.value][2],
-              label: OSRIC.wisdomTable[osricVariant][0][2]
+              value: ARS.wisdomTable[osricVariant][abl.value][2],
+              label: ARS.wisdomTable[osricVariant][0][2]
             },
             imm: {
-              value: OSRIC.wisdomTable[osricVariant][abl.value][3],
-              label: OSRIC.wisdomTable[osricVariant][0][3],
-              tip: abl.value >= 17 ? OSRIC.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][3] : '',
+              value: ARS.wisdomTable[osricVariant][abl.value][3],
+              label: ARS.wisdomTable[osricVariant][0][3],
+              tip: abl.value >= 17 ? ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][3] : '',
             }
           };
-          abl.magic = OSRIC.wisdomTable[osricVariant][abl.value][0];
-          abl.bonus = OSRIC.wisdomTable[osricVariant][abl.value][1];
-          abl.failure = OSRIC.wisdomTable[osricVariant][abl.value][2];
-          abl.imm = OSRIC.wisdomTable[osricVariant][abl.value][3];
+          abl.magic = ARS.wisdomTable[osricVariant][abl.value][0];
+          abl.bonus = ARS.wisdomTable[osricVariant][abl.value][1];
+          abl.failure = ARS.wisdomTable[osricVariant][abl.value][2];
+          abl.imm = ARS.wisdomTable[osricVariant][abl.value][3];
           break;
 
         case "cha":
           abl.fields = {
             max: {
-              value: OSRIC.charismaTable[osricVariant][abl.value][0],
-              label: OSRIC.charismaTable[osricVariant][0][0]
+              value: ARS.charismaTable[osricVariant][abl.value][0],
+              label: ARS.charismaTable[osricVariant][0][0]
             },
             loyalty: {
-              value: OSRIC.charismaTable[osricVariant][abl.value][1],
-              label: OSRIC.charismaTable[osricVariant][0][1]
+              value: ARS.charismaTable[osricVariant][abl.value][1],
+              label: ARS.charismaTable[osricVariant][0][1]
             },
             reaction: {
-              value: OSRIC.charismaTable[osricVariant][abl.value][2],
-              label: OSRIC.charismaTable[osricVariant][0][2]
+              value: ARS.charismaTable[osricVariant][abl.value][2],
+              label: ARS.charismaTable[osricVariant][0][2]
             }
           };
-          abl.max = OSRIC.charismaTable[osricVariant][abl.value][0];
-          abl.loyalty = OSRIC.charismaTable[osricVariant][abl.value][1];
-          abl.reaction = OSRIC.charismaTable[osricVariant][abl.value][2];
+          abl.max = ARS.charismaTable[osricVariant][abl.value][0];
+          abl.loyalty = ARS.charismaTable[osricVariant][abl.value][1];
+          abl.reaction = ARS.charismaTable[osricVariant][abl.value][2];
           break;
 
         default:
@@ -2140,7 +2140,7 @@ export class OSRICActor extends Actor {
       const [hd, hdmod] = this.getHitDice;
       const effectiveHD = this.getEffectiveHD;
       //TODO: Manage the variant type settings here
-      // const osricVariant = OSRIC.settings.osricVariant;
+      // const osricVariant = ARS.settings.osricVariant;
       if (effectiveHD > 10 || (hd >= 10 && hdmod >= 4)) {
         nMod = 4;
       } else if (effectiveHD > 9 || (hd >= 8 && hdmod >= 3)) {
@@ -2172,7 +2172,7 @@ export class OSRICActor extends Actor {
     let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
     const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
     if (attackDetails || byPass) {
-      const dd = OSRICDicer.create(
+      const dd = ARSDicer.create(
         {
           event: event,
           sourceActor: this,
@@ -2639,7 +2639,7 @@ export class OSRICActor extends Actor {
   async _prepareClassData() {
     const rollData = this.getRollData();
     const updates = {};
-    const osricVariant = OSRIC.settings.osricVariant;
+    const osricVariant = ARS.settings.osricVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
 
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
@@ -2686,7 +2686,7 @@ export class OSRICActor extends Actor {
   async _getClassHPData(actor = this) {
     console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
-    const osricVariant = OSRIC.settings.osricVariant;
+    const osricVariant = ARS.settings.osricVariant;
     if (actor.system.activeClasses) {
       const activeClassCount = Object.values(actor.system.activeClasses).length;
       if (activeClassCount) { // unless n/pc has a class we dont mess with this

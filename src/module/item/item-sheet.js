@@ -1,16 +1,16 @@
-// import { OSRIC } from '../config.js';
+// import { ARS } from '../config.js';
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 // import * as utils from "../utils.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as debug from "../debug.js"
-import { OSRICItem } from "./item.js";
+import { ARSItem } from "./item.js";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
  * @extends {ItemSheet}
  */
-export class OSRICItemSheet extends ItemSheet {
+export class ARSItemSheet extends ItemSheet {
   constructor(...args) {
     super(...args);
     switch (this.object.type) {
@@ -26,7 +26,7 @@ export class OSRICItemSheet extends ItemSheet {
         this._tabs[0].active = "main";
         break;
     }
-    console.log("item-sheet.js OSRICItemSheet", this)
+    console.log("item-sheet.js ARSItemSheet", this)
   }
 
   /** @override */
@@ -88,14 +88,14 @@ export class OSRICItemSheet extends ItemSheet {
       item: baseData.item,
       // data: baseData.item.system,
       system: baseData.item.system,
-      config: CONFIG.OSRIC,
+      config: CONFIG.ARS,
       const: CONST,
       enrichedDMOnly: await TextEditor.enrichHTML(this.object.system.dmonlytext, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
       enrichedBiography: await TextEditor.enrichHTML(this.object.system.description, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
       actor: this.item.actor,
     };
 
-    sheetData.config = CONFIG.OSRIC;
+    sheetData.config = CONFIG.ARS;
 
     // Prepare Active Effects
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);
@@ -397,7 +397,7 @@ export class OSRICItemSheet extends ItemSheet {
     // console.log("item-sheet.js _onItemCreate", "this", this, this.object);
 
     //Create item and add it to a list of "owned" item ids on this item.
-    const created = await OSRICItem.create(itemData); // Returns one Entity, saved to the database
+    const created = await ARSItem.create(itemData); // Returns one Entity, saved to the database
     // console.log("item-sheet.js _onItemCreate", { created });
     const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
 
@@ -433,7 +433,7 @@ export class OSRICItemSheet extends ItemSheet {
     console.log("item-sheet.js _onDrop ", { data });
 
     if (data.type === 'Item') {
-      if (['skill','proficiency','potion'].includes(this.type)) {
+      if (['skill', 'proficiency', 'potion'].includes(this.type)) {
         // skills dont have items in items
       }
       else {
@@ -869,17 +869,17 @@ export class OSRICItemSheet extends ItemSheet {
     // console.log("item-sheet.js", "_confirmItemDelete");
 
     let d = new Dialog({
-      title: game.i18n.localize('OSRIC.confirm'),
-      content: game.i18n.localize('OSRIC.areyousure'),
+      title: game.i18n.localize('ARS.confirm'),
+      content: game.i18n.localize('ARS.areyousure'),
       buttons: {
         yes: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize('OSRIC.yes'),
+          label: game.i18n.localize('ARS.yes'),
           callback: () => this._onItemDelete(event)
         },
         cancel: {
           icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize('OSRIC.cancel'),
+          label: game.i18n.localize('ARS.cancel'),
         }
       },
       default: "cancel",

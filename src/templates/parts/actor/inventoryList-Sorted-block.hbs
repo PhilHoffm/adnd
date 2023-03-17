@@ -1,6 +1,6 @@
 {{!-- {{log "inventoryList-Sorted-block.hbs this" this}} --}}
 <fieldset class="border-top">
-    <legend>{{ localize "OSRIC.equipment" }}<a class="item-control item-create" data-tooltip="Create item" data-type="item"><i class="fas fa-plus"></i></a></legend>
+    <legend>{{ localize "ARS.equipment" }}<a class="item-control item-create" data-tooltip="Create item" data-type="item"><i class="fas fa-plus"></i></a></legend>
     <div class="category inventory">
         <div class="item-list inventory">
             <div class="actor-titles">
@@ -9,10 +9,10 @@
                     <div class="short-field"></div>
                     <div class="item-name-details flexrow">
                         <div>
-                            <div class="item-name">{{localize "OSRIC.Name"}}</div>
+                            <div class="item-name">{{localize "ARS.Name"}}</div>
                         </div>
                         <div class="item-location">
-                            <div data-tooltip="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
+                            <div data-tooltip="{{localize "ARS.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
                         </div>
                     </div>
                     <div class="short-field"><i class="fas fa-hashtag"></i></div>
@@ -30,10 +30,10 @@
         </div>
         <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
             <div style="text-align:left;" data-tooltip="Weight allowance/carry">
-                {{localize "OSRIC.max"}} {{actor.maxWeight}}
+                {{localize "ARS.max"}} {{actor.maxWeight}}
             </div>
             <div style="text-align:right;" data-tooltip="Carried weight total">
-                {{localize "OSRIC.total"}} {{actor.carriedweight}}
+                {{localize "ARS.total"}} {{actor.carriedweight}}
             </div>
         </div>
     </div>

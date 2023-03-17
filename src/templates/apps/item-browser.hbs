@@ -59,7 +59,7 @@
                 <div class="filter-name">NAME</div>
                 {{#each (lookup @root.filters @root.filters.type) as |search field|}}
                     <div class="item-filter-header item-filter-header-{{removedots field}}" data-tooltip="{{ field }}">
-                        <div>{{localize (concat "OSRIC.itembrowser." field) }}</div>
+                        <div>{{localize (concat "ARS.itembrowser." field) }}</div>
                     </div>
                 {{/each}}
                 {{#includes @root.filters.type 'skill||spell'}}
@@ -89,14 +89,14 @@
 
             {{#includes item.type 'skill||spell'}}
             {{else}}
-                <div class="item-wt" data-tooltip="{{localize "OSRIC.weight"}}">
+                <div class="item-wt" data-tooltip="{{localize "ARS.weight"}}">
                     {{item.system.weight}}
                 </div>
             {{/includes}}
 
             {{#if (eq @root.filters.type 'skill')}}
             {{else}}
-            <div class="item-cost" data-tooltip="{{localize "OSRIC.cost"}}">
+            <div class="item-cost" data-tooltip="{{localize "ARS.cost"}}">
                 {{item.retail}} {{item.system.cost.currency}} 
             </div>
             {{/if}}

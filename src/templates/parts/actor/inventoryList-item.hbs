@@ -14,14 +14,14 @@
                 <h4>
                     {{item.name}}
                     {{!-- {{#if isGM}}{{#if item.isIdentifiedRaw}}{{else}}
-                            [{{localize "OSRIC.unidentified"}}] 
+                            [{{localize "ARS.unidentified"}}] 
                         {{/if}}
                     {{/if}} --}}
                 </h4>
             </div>
             <div class="item-location">
                 <div class="item-location-controls">
-                    <i class="fas fa-{{lookup config.locationStates.fasicons item.system.location.state}}" data-tooltip="{{localize (concat "OSRIC.locationStates." item.system.location.state)}}"></i>
+                    <i class="fas fa-{{lookup config.locationStates.fasicons item.system.location.state}}" data-tooltip="{{localize (concat "ARS.locationStates." item.system.location.state)}}"></i>
                 </div>
             </div>
         </div>

@@ -20,8 +20,8 @@ export default function () {
     );
 
     Handlebars.registerHelper('getDmgIcon', (dmgType) => {
-        let idx = Object.keys(CONFIG.OSRIC.dmgTypeIcons).find(k => (k === dmgType));
-        return CONFIG.OSRIC.dmgTypeIcons[idx];
+        let idx = Object.keys(CONFIG.ARS.dmgTypeIcons).find(k => (k === dmgType));
+        return CONFIG.ARS.dmgTypeIcons[idx];
     }
     );
 

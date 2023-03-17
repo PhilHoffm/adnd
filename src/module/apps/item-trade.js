@@ -1,4 +1,4 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import { DiceManager } from "../dice/dice.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
@@ -61,7 +61,7 @@ export class TradeManager {
                         });
                         // const customer = game.actors.get(data.fromActorId);
                         const customerPlayer = game.users.get(data.fromUser);
-                        const itemtrade = new OSRICItemTrade({ trader: trader, customer: customerPlayer })
+                        const itemtrade = new ARSItemTrade({ trader: trader, customer: customerPlayer })
                         if (itemtrade) {
                             itemtrade.setCustomerActor(await TradeManager.getActorFromPlayer(customerPlayer));
                             game.osric.ui.itemtrade = itemtrade;
@@ -241,7 +241,7 @@ export function addTradeButton(app, html) {
             if (!trader) {
                 ui.notifications.error(`Must control an actor to trade items.`);
             }
-            const itemtrade = new OSRICItemTrade({ trader: trader, customer: player })
+            const itemtrade = new ARSItemTrade({ trader: trader, customer: player })
             if (itemtrade) {
                 game.osric.ui.itemtrade = itemtrade;
                 itemtrade._requestTradeWithPlayer();
@@ -260,10 +260,10 @@ export function addTradeButton(app, html) {
  * Trader is an actor object
  * Customer is a player object (gm uses setFlag for actor, players use game.user.character)
  */
-export class OSRICItemTrade extends Application {
+export class ARSItemTrade extends Application {
     constructor(params) {
         super(params)
-        console.log("item-trade.js OSRICItemTrade constructor", { params });
+        console.log("item-trade.js ARSItemTrade constructor", { params });
         this.tradeLock = false;
 
         this.trader = {
@@ -285,7 +285,7 @@ export class OSRICItemTrade extends Application {
         };
         this.trader.actor.update({ 'system.tradeInfo': {} })
 
-        console.log("item-trade.js OSRICItemTrade this", this);
+        console.log("item-trade.js ARSItemTrade this", this);
     }
 
     static get defaultOptions() {
@@ -316,8 +316,8 @@ export class OSRICItemTrade extends Application {
         const data = await super.getData();
         data.this = this;
         data.game = game;
-        data.config = OSRIC;
-        data.trader = {
+        data.config = ARS.
+            data.trader = {
             actor: this.trader.actor,
             currency: this._buildCurrencyList(this.trader.actor),
             offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),
@@ -361,7 +361,7 @@ export class OSRICItemTrade extends Application {
             .filter(function (item) {
                 return !offer.some(function (offerItem) {
                     return offerItem.uuid === item.uuid;
-                }) && OSRIC.inventoryTypes.includes(item.type);
+                }) && ARS.inventoryTypes.includes(item.type);
             })
             .sort(function (a, b) {
                 return a.name.localeCompare(b.name);
@@ -401,7 +401,7 @@ export class OSRICItemTrade extends Application {
             const dataset = element.dataset;
             const coinType = dataset.type;
             const coinMax = parseInt(this[type].actor.system.currency[coinType]);
-            const coinName = game.i18n.localize(`OSRIC.currency.${coinType}`);
+            const coinName = game.i18n.localize(`ARS.currency.${coinType}`);
             console.log("item-trade.js _selectCoin", { coinType, coinMax, coinName })
             if (this[type].actor.system.tradeInfo.currency[coinType]) {
                 await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
@@ -690,7 +690,7 @@ export class OSRICItemTrade extends Application {
                     updates[`system.currency.${coinType[i]}`] = coins;
 
                     content += `<div class="tradeChat-list flexrow">` +
-                        `<a class="action-icon" data-tooltip="${OSRIC.currency[coinType[i]]}"><img src="${OSRIC.icons.general.currency[coinType[i]]}"/></a>` +
+                        `<a class="action-icon" data-tooltip="${ARS.currency[coinType[i]]}"><img src="${ARS.icons.general.currency[coinType[i]]}"/></a>` +
                         `<a>${coinsToGet[coinType[i]]} ${coinType[i]}</a>` +
                         `</div>`;
 

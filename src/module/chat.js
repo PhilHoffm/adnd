@@ -3,7 +3,7 @@ import * as actionManager from "./apps/action.js";
 import { DiceManager } from "./dice/dice.js";
 import * as effectManager from "./effect/effects.js";
 import * as utilitiesManager from "./utilities.js";
-import { OSRICDicer } from "./dice/dicer.js";
+import { ARSDicer } from "./dice/dicer.js";
 
 /**
  * 
@@ -227,14 +227,14 @@ export function updateForNPCIdentification(message, html) {
                 // console.log("chat.js _showSecureName", { msgTokenId })
                 if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
                     // console.log("chat.js _showSecureName 1", { secureName })
-                    // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
-                    secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("OSRIC.unknownActor")}`;
+                    // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
+                    secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
                 } else if (msgTokenId) {
                     const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                     if (token) {
                         secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
                     } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
-                        secureName.innerHTML = `${game.i18n.localize("OSRIC.unknownActor")}`;
+                        secureName.innerHTML = `${game.i18n.localize("ARS.unknownActor")}`;
                     }
 
                 } else {
@@ -264,25 +264,25 @@ export function updateForNPCIdentification(message, html) {
 //     };
 //     options.push(
 //         {
-//             name: game.i18n.localize("OSRIC.chatCard.ChatContextDamage"),
+//             name: game.i18n.localize("ARS.chatCard.ChatContextDamage"),
 //             icon: '<i class="fas fa-user-minus"></i>',
 //             condition: canApply,
 //             callback: li => applyChatCardDamage(li, 1)
 //         },
 //         {
-//             name: game.i18n.localize("OSRIC.chatCard.ChatContextHealing"),
+//             name: game.i18n.localize("ARS.chatCard.ChatContextHealing"),
 //             icon: '<i class="fas fa-user-plus"></i>',
 //             condition: canApply,
 //             callback: li => applyChatCardDamage(li, -1)
 //         },
 //         {
-//             name: game.i18n.localize("OSRIC.chatCard.ChatContextDoubleDamage"),
+//             name: game.i18n.localize("ARS.chatCard.ChatContextDoubleDamage"),
 //             icon: '<i class="fas fa-user-injured"></i>',
 //             condition: canApply,
 //             callback: li => applyChatCardDamage(li, 2)
 //         },
 //         {
-//             name: game.i18n.localize("OSRIC.chatCard.ChatContextHalfDamage"),
+//             name: game.i18n.localize("ARS.chatCard.ChatContextHalfDamage"),
 //             icon: '<i class="fas fa-user-shield"></i>',
 //             condition: canApply,
 //             callback: li => applyChatCardDamage(li, 0.5)
@@ -419,7 +419,7 @@ async function chatAction(event) {
     // action item or from actor
     const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
 
-    const dd = OSRICDicer.create(
+    const dd = ARSDicer.create(
         {
             event: event,
             sourceActor: sourceActor,
@@ -438,7 +438,7 @@ async function chatAction(event) {
             slotLevel: slotLevel
         });
 
-    console.log("item.js OSRICDicer", { dd, performAction })
+    console.log("item.js ARSDicer", { dd, performAction })
     switch (performAction) {
 
         case "action-attack-roll":

@@ -6,7 +6,7 @@ import * as utilitiesManager from "../utilities.js";
  * Token is a PlaceableObject and we need to manipulate certain views of things for it.
  */
 
-export class OSRICToken extends Token {
+export class ARSToken extends Token {
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
     _drawNameplate() {
         const style = this._getTextStyle();
@@ -17,12 +17,12 @@ export class OSRICToken extends Token {
     }
 
     // _onCreate(data, options, userId) {
-    //     console.log("OSRICToken _onCreate", { data, options, userId })
+    //     console.log("ARSToken _onCreate", { data, options, userId })
     //     super._onCreate(data, options, userId);
     // }
 
     _onUpdate(data, options, userId) {
-        // console.log("OSRICToken TokenAura _onUpdate", { data, options, userId }, this)
+        // console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
 
         this._updateAuras();
@@ -30,7 +30,7 @@ export class OSRICToken extends Token {
 
     /**@override */
     async draw() {
-        // console.log("OSRICToken TokenAura draw", { arguments }, this)
+        // console.log("ARSToken TokenAura draw", { arguments }, this)
         const d = await super.draw(this, arguments);
         this.auraContainer = this.addChildAt(new PIXI.Container(), 0);
         this._updateAuras()
@@ -38,7 +38,7 @@ export class OSRICToken extends Token {
     }
 
     _updateAuras() {
-        // console.log("OSRICToken TokenAura _updateAuras 1 ===>", this)
+        // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
         if (this.document && this.document.flags
             && this.document.flags.osric && this.document.flags.osric.aura) {
@@ -57,7 +57,7 @@ export class OSRICToken extends Token {
                         hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraConfig.permission.toUpperCase());
                     }
 
-                    // console.log("OSRICToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
+                    // console.log("ARSToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
                     if (hasPermission) {
                         // const aura = new TokenAura(this, 10, "#5666e1");
                         const aura = new TokenAura(this, auraConfig.distance, auraConfig.color, auraConfig.isSquare, auraConfig.opacity);
@@ -65,7 +65,7 @@ export class OSRICToken extends Token {
                     }
                 }
             } else {
-                // console.log("OSRICToken TokenAura _updateAuras NO AURACONFIG", this);
+                // console.log("ARSToken TokenAura _updateAuras NO AURACONFIG", this);
             }
         }
     }
@@ -156,7 +156,7 @@ class TokenAura extends PIXI.Graphics {
  * and also override name to hide npc names everywhere
  * 
  */
-export class OSRICTokenDocument extends TokenDocument {
+export class ARSTokenDocument extends TokenDocument {
     get nameRaw() {
         return this.name;
     }
@@ -166,7 +166,7 @@ export class OSRICTokenDocument extends TokenDocument {
      * @returns name processed with some tests
      */
     getName() {
-        // console.log("getName() OSRICTokenDocument", this)
+        // console.log("getName() ARSTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM) {
                 // actor already does all the revelvant checks/points to alias
@@ -278,7 +278,7 @@ export class OSRICTokenDocument extends TokenDocument {
 
 }// end TokenDocument
 
-export class OSRICTokenLayer extends TokenLayer {
+export class ARSTokenLayer extends TokenLayer {
     /**
      * 
      * This override is to push pack versions be dropped into folder called "Map Drops"

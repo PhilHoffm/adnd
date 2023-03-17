@@ -58,7 +58,7 @@
                             <label>Ammo</label>
                         {{else}}
                             {{#if item.actor}}
-                            <label>{{localize "OSRIC.noinventory"}}</label>
+                            <label>{{localize "ARS.noinventory"}}</label>
                             {{/if}}
                         {{/if}}
                     </div>
@@ -76,7 +76,7 @@
                         {{#if item.actor.system.inventory}}
                             <select name="system.resource.itemId">
                                 {{#select system.resource.itemId}}
-                                    <option value="">{{localize "OSRIC.none"}}</option>
+                                    <option value="">{{localize "ARS.none"}}</option>
                                     {{#each item.actor.system.inventory as |item idx|}}
                                         <option value="{{item.id}}">{{item.name}}</option>
                                     {{/each}}
@@ -84,7 +84,7 @@
                             </select>
                         {{else}}
                             {{#if item.actor}}
-                                <label>{{localize "OSRIC.noinventory"}}</label>
+                                <label>{{localize "ARS.noinventory"}}</label>
                             {{/if}}
                         {{/if}}
                     {{/includes}}
@@ -174,7 +174,7 @@
                     </div>
                     <div class="weapon-other item-header-weapon">
                         <label>Properties</label>
-                        <a class="general-properties-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                        <a class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a>
                     </div>
                 </div>
                 <div class="row">
@@ -183,7 +183,7 @@
                             <li class="flexrow" data-index={{index}}>
                                 <input type="text" name="system.attributes.properties.{{index}}" value="{{property}}" />
                                 <div class="short-field">
-                                    <a class="general-properties-controls remove-property" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
+                                    <a class="general-properties-controls remove-property" data-tooltip="{{localize "ARS.remove" }}" data-action="remove"><i class="fas fa-trash-alt"></i></a>
                                 </div>
                             </li>
                         </div>

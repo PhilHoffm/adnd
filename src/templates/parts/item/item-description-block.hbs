@@ -13,13 +13,13 @@
 {{!-- {{log "item-description-block.hbs data" data}} --}}
 {{#if item.isIdentified}}
     <fieldset>
-        <legend>{{ localize "OSRIC.description" }}</legend>
+        <legend>{{ localize "ARS.description" }}</legend>
             {{editor enrichedBiography target="system.description" button=true editable=editable}}
     </fieldset>
 {{/if}}
 {{#if isGM}}
     <fieldset>
-        <legend>{{ localize "OSRIC.dmdescription" }}</legend>
+        <legend>{{ localize "ARS.dmdescription" }}</legend>
             {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable}}
     </fieldset>
 {{/if}}

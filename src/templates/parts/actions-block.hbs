@@ -34,13 +34,13 @@
 
                         {{#if ../item}}
                             <div class="action-control-buttons short-field">
-                                    <a class="action-controls action-view-source" data-tooltip="{{ localize "OSRIC.actions.viewsource" }}" data-action="view-source">
+                                    <a class="action-controls action-view-source" data-tooltip="{{ localize "ARS.actions.viewsource" }}" data-action="view-source">
                                         <i class='fa fa-cog'></i>
                                     </a>
                             </div>
                         {{/if}}
                         <div class="action-control-buttons green short-field">
-                            <a style="vertical-align: middle;" class="action-controls action-create" data-tooltip="{{ localize "OSRIC.actions.group.create" }}" data-action="create">
+                            <a style="vertical-align: middle;" class="action-controls action-create" data-tooltip="{{ localize "ARS.actions.group.create" }}" data-action="create">
                                 <i class="fas fa-plus"></i>
                             </a>
                         </div>
@@ -68,7 +68,7 @@
                                 {{#if (eq action.ability 'none') }}
                                 {{else}}
                                     <div class="action-formula text-trunc">
-                                        {{localize (concat "OSRIC.abilityTypes." action.ability) }}
+                                        {{localize (concat "ARS.abilityTypes." action.ability) }}
                                     </div>
                                 {{/if}}
                                 {{#includes action.type 'melee||ranged'}}
@@ -111,7 +111,7 @@
                                 {{#includes action.type 'cast||castmelee||castranged'}}
                                     {{#if (eq action.saveCheck.type 'none')}}
                                     {{else}}
-                                        <div class="action-saveCheck-type text-trunc">Save:{{ localize (concat "OSRIC.saveTypes." action.saveCheck.type) }}</div>
+                                        <div class="action-saveCheck-type text-trunc">Save:{{ localize (concat "ARS.saveTypes." action.saveCheck.type) }}</div>
                                         {{#if action.saveCheck.formula}}
                                             <div class="action-saveCheck-formula text-trunc">Formula:{{action.saveCheck.formula}}</div>
                                         {{/if}}
@@ -166,7 +166,7 @@
         {{else}}
             {{#if hasActions}}
             {{else}}
-                <div align="center" data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own"><i>...{{localize "OSRIC.empty"}}...</i></div>
+                <div align="center" data-tooltip="Drop items with actions here to copy it's actions or click the + to create your own"><i>...{{localize "ARS.empty"}}...</i></div>
             {{/if}}
         {{/if}}
 

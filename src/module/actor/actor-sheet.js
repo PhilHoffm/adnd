@@ -1,18 +1,18 @@
-// import { OSRIC } from '../config.js';
+// import { ARS } from '../config.js';
 import { DiceManager } from "../dice/dice.js";
 // import * as utils from "../utils.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
-import { OSRICDicer } from "../dice/dicer.js";
+import { ARSDicer } from "../dice/dicer.js";
 import * as debug from "../debug.js"
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
  */
-export class OSRICActorSheet extends ActorSheet {
+export class ARSActorSheet extends ActorSheet {
   // constructor(...args) {
   //   super(...args);
   //   // for use later 
@@ -46,7 +46,7 @@ export class OSRICActorSheet extends ActorSheet {
       cssClass: this.actor.owner ? "editable" : "locked",
       owner: this.actor.isOwner,
       editable: this.isEditable,
-      config: CONFIG.OSRIC,
+      config: CONFIG.ARS,
       const: CONST,
       game: game,
 
@@ -257,7 +257,7 @@ export class OSRICActorSheet extends ActorSheet {
         // we let the default methods of putting the item on the actor from here
         // since we dont have the item yet we have to check if it's ID'd.
         const itemName = item.system.attributes.identified ?
-          item.name : `${game.i18n.localize("OSRIC.unknown")} ${data.type}`;
+          item.name : `${game.i18n.localize("ARS.unknown")} ${data.type}`;
         utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
       }
       this.actor.isLooting = false;
@@ -424,7 +424,7 @@ export class OSRICActorSheet extends ActorSheet {
     // ability labels
     for (let [key, abil] of Object.entries(data.system.abilities)) {
       // added sanity check on off chance someone adds additional ability like oh, ".dexvalue" by mistake/on purpose ;)
-      if (CONFIG.OSRIC?.abilitiesShort?.[key]) {
+      if (CONFIG.ARS.abilitiesShort?.[key]) {
         abil.label = game.i18n.localize(data.config.abilitiesShort[key])
         abil.labelExtended = game.i18n.localize(data.config.abilities[key])
       }
@@ -987,7 +987,7 @@ export class OSRICActorSheet extends ActorSheet {
 
     console.log("actor-sheet.js _onItemCreate event", { header, type });
 
-    //const name = game.i18n.format(OSRIC.NewItem, {itemType: type.capitalize()})
+    //const name = game.i18n.format(ARS.NewItem, {itemType: type.capitalize()})
     // Prepare the item object.
     const itemData = {
       name: name,
@@ -1016,7 +1016,7 @@ export class OSRICActorSheet extends ActorSheet {
         let itemData = {
           name: itemSource.name,
           type: 'proficiency',
-          // img: CONFIG.OSRIC.icons.general.proficiency.weapon,
+          // img: CONFIG.ARS.icons.general.proficiency.weapon,
           data: {
             cost: 1,
             appliedto: [{ id: itemSource.id }],
@@ -1042,17 +1042,17 @@ export class OSRICActorSheet extends ActorSheet {
     }
 
     // let d = new Dialog({
-    //   title: game.i18n.localize('OSRIC.confirm'),
-    //   content: game.i18n.localize('OSRIC.areyousure'),
+    //   title: game.i18n.localize('ARS.confirm'),
+    //   content: game.i18n.localize('ARS.areyousure'),
     //   buttons: {
     //     yes: {
     //       icon: '<i class="fas fa-check"></i>',
-    //       label: game.i18n.localize('OSRIC.yes'),
+    //       label: game.i18n.localize('ARS.yes'),
     //       callback: () => this._onItemDelete(event)
     //     },
     //     cancel: {
     //       icon: '<i class="fas fa-times"></i>',
-    //       label: game.i18n.localize('OSRIC.cancel'),
+    //       label: game.i18n.localize('ARS.cancel'),
     //     }
     //   },
     //   default: "cancel",

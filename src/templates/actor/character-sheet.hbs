@@ -14,12 +14,12 @@
 
         <nav class="sheet-tabs" data-group="primary">
             <div class="tabs flexrow">
-                    <a class="item" data-tab="main"><i class="fas fa-dice-d20"></i> {{localize "OSRIC.tabs.main"}}</a>    
-                    <a class="item" data-tab="combat"><i class="fas fa-swords"></i> {{localize "OSRIC.tabs.combat"}}</a>
-                    <a class="item" data-tab="items"><i class="fas fa-backpack"></i> {{localize "OSRIC.tabs.items"}}</a>
-                    <a class="item" data-tab="proficiencies"><i class="fas fa-ruler"></i> {{localize "OSRIC.tabs.proficiencies"}}</a>
-                    <a class="item" data-tab="details"><i class="fas fa-search"></i> {{localize "OSRIC.tabs.details"}}</a>
-                    <a class="item" data-tab="description"><i class="fas fa-file-alt"></i> {{localize "OSRIC.tabs.description"}}</a>
+                    <a class="item" data-tab="main"><i class="fas fa-dice-d20"></i> {{localize "ARS.tabs.main"}}</a>    
+                    <a class="item" data-tab="combat"><i class="fas fa-swords"></i> {{localize "ARS.tabs.combat"}}</a>
+                    <a class="item" data-tab="items"><i class="fas fa-backpack"></i> {{localize "ARS.tabs.items"}}</a>
+                    <a class="item" data-tab="proficiencies"><i class="fas fa-ruler"></i> {{localize "ARS.tabs.proficiencies"}}</a>
+                    <a class="item" data-tab="details"><i class="fas fa-search"></i> {{localize "ARS.tabs.details"}}</a>
+                    <a class="item" data-tab="description"><i class="fas fa-file-alt"></i> {{localize "ARS.tabs.description"}}</a>
             </div>
         </nav>
 
@@ -62,7 +62,7 @@
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
                 <fieldset>
-                    <legend>{{ localize "OSRIC.effects" }}</legend>
+                    <legend>{{ localize "ARS.effects" }}</legend>
                     {{> "systems/osric/templates/parts/active-effects.hbs"}}
                 </fieldset>
 
@@ -82,27 +82,27 @@
             {{!-- Description/Notes Tab--}}
             <div class="tab description" data-group="primary" data-tab="description">
                 <fieldset class="border-top ">
-                    <legend>{{ localize "OSRIC.characterdescription" }}</legend>
+                    <legend>{{ localize "ARS.characterdescription" }}</legend>
                     <div class="desc-block flexrow">
-                        <label class="desc-label">{{ localize "OSRIC.age" }}</label>
+                        <label class="desc-label">{{ localize "ARS.age" }}</label>
                         <input class="desc-value" type="text" name="system.details.age" value="{{system.details.age}}" />
-                        <label class="desc-label">{{ localize "OSRIC.sex" }}</label>
+                        <label class="desc-label">{{ localize "ARS.sex" }}</label>
                         <input class="desc-value" type="text" name="system.details.sex" value="{{system.details.sex}}" />
-                        <label class="desc-label">{{ localize "OSRIC.deity" }}</label>
+                        <label class="desc-label">{{ localize "ARS.deity" }}</label>
                         <input class="desc-value" name="system.details.deity" type="text" value="{{system.details.deity}}" />
                     </div>
 
                     <div class="desc-block flexrow">
-                        <label class="desc-label">{{ localize "OSRIC.height" }}</label>
+                        <label class="desc-label">{{ localize "ARS.height" }}</label>
                         <input class="desc-value" type="text" name="system.details.height" value="{{system.details.height}}" />
-                        <label class="desc-label">{{ localize "OSRIC.weight" }}</label>
+                        <label class="desc-label">{{ localize "ARS.weight" }}</label>
                         <input class="desc-value" type="text" name="system.details.weight" value="{{system.details.weight}}" />
-                        <label class="desc-label">{{ localize "OSRIC.patron" }}</label>
+                        <label class="desc-label">{{ localize "ARS.patron" }}</label>
                         <input class="desc-value" name="system.details.patron" type="text" value="{{system.details.patron}}" />
                     </div>
 
                     <fieldset>
-                        <legend>{{ localize "OSRIC.notes" }}</legend>
+                        <legend>{{ localize "ARS.notes" }}</legend>
                         {{> "systems/osric/templates/parts/actor/description.hbs"}}
                     </fieldset>
                 </fieldset>

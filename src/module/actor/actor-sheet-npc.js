@@ -1,11 +1,11 @@
-import { OSRIC } from '../config.js';
-import { OSRICActorSheet } from "./actor-sheet.js";
+import { ARS } from '../config.js';
+import { ARSActorSheet } from "./actor-sheet.js";
 import { DiceManager } from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
-export class OSRICNPCSheet extends OSRICActorSheet {
+export class ARSNPCSheet extends ARSActorSheet {
 
     /** @override */
     static get defaultOptions() {
@@ -81,12 +81,12 @@ export class OSRICNPCSheet extends OSRICActorSheet {
     async _recalculateSaves(event) {
         console.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
         const osricVariant = game.osric.config.settings.osricVariant;
-        const systemSaveTable = OSRIC.npcSaveTable[osricVariant];
+        const systemSaveTable = ARS.npcSaveTable[osricVariant];
         const hdValue = this.actor.effectiveHD;
         if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
             const saveBundle = foundry.utils.deepClone(this.actor.system.saves);
             for (let [key, cSaveType] of Object.entries(saveBundle)) {
-                saveBundle[key].value = systemSaveTable[hdValue][OSRIC.saveArrayMap[key]];
+                saveBundle[key].value = systemSaveTable[hdValue][ARS.saveArrayMap[key]];
             };
             this.actor.update({ 'system.saves': saveBundle });
         } else {
@@ -123,4 +123,4 @@ export class OSRICNPCSheet extends OSRICActorSheet {
         }
     }
 
-} // end OSRICNPCSheet
+} // end ARSNPCSheet

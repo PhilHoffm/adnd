@@ -1,10 +1,10 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
 import { CombatManager } from "./combat.js";
 
-export class OSRICCombatTracker extends CombatTracker {
+export class ARSCombatTracker extends CombatTracker {
 
     /** @inheritdoc */
     static get defaultOptions() {
@@ -106,7 +106,7 @@ export class OSRICCombatTracker extends CombatTracker {
 /**
  * Extend Combat to tweak initiative order/etc
  */
-export class OSRICCombat extends Combat {
+export class ARSCombat extends Combat {
 
     /**
      * Sort initiative lowest to highest
@@ -360,7 +360,7 @@ export class OSRICCombat extends Combat {
         tokenDocument.token?.combatant.unsetFlag("osric", "initCasting");
     }
 
-} // end Class OSRICCombat
+} // end Class ARSCombat
 
 
 /**

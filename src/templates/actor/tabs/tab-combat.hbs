@@ -3,25 +3,25 @@
 <div class="combat-bar flexrow">
     <div class="bar">
         <div class="combat-value">{{actor.system.armorClass.normal}}</div>
-        <div class="combat-label">{{ localize "OSRIC.armorclassabbr" }}</div>
+        <div class="combat-label">{{ localize "ARS.armorclassabbr" }}</div>
     </div>
     {{!-- <div class="bar">
         <div class="combat-value">{{actor.system.armorClass.shieldless}}</div>
-        <div class="combat-label">{{ localize "OSRIC.defensestyle.shieldless" }}</div>
+        <div class="combat-label">{{ localize "ARS.defensestyle.shieldless" }}</div>
     </div>
     <div class="bar">
         <div class="combat-value">{{actor.system.armorClass.rear}}</div>
-        <div class="combat-label">{{ localize "OSRIC.defensestyle.rear" }}</div>
+        <div class="combat-label">{{ localize "ARS.defensestyle.rear" }}</div>
     </div> --}}
 
      <div class="bar">
         <div class="combat-value">{{actor.system.attributes.hp.value}}</div>
-        <div class="combat-label">{{ localize "OSRIC.hp" }}</div>
+        <div class="combat-label">{{ localize "ARS.hp" }}</div>
     </div>
 
     {{!-- <div class="bar">
         <div class="combat-value">{{actor.system.attributes.hp.max}}</div>
-        <div class="combat-label">{{ localize "OSRIC.max" }}</div>
+        <div class="combat-label">{{ localize "ARS.max" }}</div>
     </div> --}}
 
     {{!-- movement speeds --}}
@@ -31,13 +31,13 @@
         {{else}}
             <div class="combat-value">{{actor.system.attributes.movement.value}}</div>
         {{/if}}
-        <div class="combat-label">{{ localize "OSRIC.move" }}</div>
+        <div class="combat-label">{{ localize "ARS.move" }}</div>
     </div>
 
     {{#if isGM}}
      <div class="bar">
         <div class="combat-value"><a class="actor-longrest" data-tooltip="Long rest for actor"><i class="fas fa-campground"></i></a></div>
-        <div class="combat-label">{{ localize "OSRIC.longrest" }}</div>
+        <div class="combat-label">{{ localize "ARS.longrest" }}</div>
     </div>
     {{/if}}
 
@@ -45,7 +45,7 @@
     {{#if token.combatant}}
      <div class="bar-right">
         <div class="combat-value" data-tooltip="Current initiative">{{token.combatant.initiative}}</div>
-        <div class="combat-label">{{ localize "OSRIC.initiative" }}</div>
+        <div class="combat-label">{{ localize "ARS.initiative" }}</div>
     </div>
     <div class="initiative-block">
         <div style="{{#if actor.system.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" data-tooltip="Roll initiative">
@@ -58,7 +58,7 @@
 
 {{!-- matrix attack block --}}
 <fieldset class="border-top">
-    <legend>{{localize "OSRIC.matrix.matrixTitle" }}</legend>
+    <legend>{{localize "ARS.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
         {{#each actor.system.matrix as |matrix index|}}
             <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
@@ -67,8 +67,8 @@
             </div>
         {{/each}}
         <div class="matrix-label flexcol">
-            <div class="ac-label" data-tooltip="{{ localize "OSRIC.matrix.targetactip" }}">{{ localize "OSRIC.matrix.targetac" }}</div>
-            <div class="roll-label" data-tooltip="{{ localize "OSRIC.matrix.hitrolltip" }}">{{ localize "OSRIC.matrix.hitroll" }}</div>
+            <div class="ac-label" data-tooltip="{{ localize "ARS.matrix.targetactip" }}">{{ localize "ARS.matrix.targetac" }}</div>
+            <div class="roll-label" data-tooltip="{{ localize "ARS.matrix.hitrolltip" }}">{{ localize "ARS.matrix.hitroll" }}</div>
         </div>
     </div>
 </fieldset>

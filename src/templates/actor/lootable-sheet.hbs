@@ -12,12 +12,12 @@
         {{#if system.attributes.identified}}
         {{else}}
           <div class="flexrow" data-tooltip="Alias used when Actor not identified">
-              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label>
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>
               <input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}             
         <div data-tooltip="Show Alias when not identified">
-            <input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}
+            <input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}
         </div>  
         <div data-tooltip="Is this item lootable by players">
             <input type="checkbox" name="system.lootable" {{ checked system.lootable }} />Lootable
@@ -61,8 +61,8 @@
             {{#if @root.game.user.isGM}}
             {{else}}
             {{log "lootable-sheet.hbs this" this}}
-                {{!-- <button class="share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</button> --}}
-                <div class="button-box share-looted-coins rollable" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
+                {{!-- <button class="share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "ARS.currency.split" }}</button> --}}
+                <div class="button-box share-looted-coins rollable" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "ARS.currency.split" }}</div>
             {{/if}}
 
         </div>

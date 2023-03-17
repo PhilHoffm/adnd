@@ -5,7 +5,7 @@
  */
 import * as utilitiesManager from "../utilities.js";
 import * as debug from "../debug.js";
-export class OSRICDicer {
+export class ARSDicer {
     constructor() {
         // super(...args);
     } // constructor
@@ -57,7 +57,7 @@ export class OSRICDicer {
             rollDecending = false,
         }
     ) {
-        const dd = new OSRICDicer();
+        const dd = new ARSDicer();
 
         dd.options = {
             isDamage: isDamage,

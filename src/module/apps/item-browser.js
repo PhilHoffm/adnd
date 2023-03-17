@@ -1,4 +1,4 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import { DiceManager } from "../dice/dice.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
@@ -29,7 +29,7 @@ export function addBrowserButton(app, html) {
         html.find(".header-actions").append(browserButton);
     }
 }
-export class OSRICItemBrowser extends Application {
+export class ARSItemBrowser extends Application {
     constructor(app) {
         super(app)
         this.items = [];
@@ -146,9 +146,9 @@ export class OSRICItemBrowser extends Application {
         data.this = this;
         data.filters = this.filters;
         data.game = game;
-        data.config = OSRIC;
+        data.config = ARS.
 
-        data.items = this.items;
+            data.items = this.items;
         // filter item list by source
         if (this.filters.source && this.filters.source !== 'All') {
             data.items = data.items.filter((i) => {

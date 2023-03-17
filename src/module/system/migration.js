@@ -272,7 +272,7 @@ function _migrateItemClass(item, updateData) {
 
 
 /** ------------------- ChangeLog ----------------------- */
-class OSRICChangeLogView extends Application {
+class ARSChangeLogView extends Application {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             resizable: true,
@@ -312,7 +312,7 @@ export function changeLogChecks() {
         if (game.user.isGM) {
             if (!game.osric.ui?.changelogView) {
                 game.osric.ui = {
-                    changelogView: new OSRICChangeLogView()
+                    changelogView: new ARSChangeLogView()
                 }
             }
             game.osric.ui.changelogView.render(true);

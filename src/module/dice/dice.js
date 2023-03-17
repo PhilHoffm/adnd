@@ -1,4 +1,4 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import * as utilitiesManager from "../utilities.js";
 import * as effectManager from "../effect/effects.js";
 import { CombatManager } from "../combat/combat.js";
@@ -30,7 +30,7 @@ export class DiceManager {
     static playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
         const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, OSRIC.sounds.combat['melee-hit'], OSRIC.sounds.combat['melee-miss'])
+        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
         if (audioPlayTriggers) {
             const audioTriggerMeleeHit = game.settings.get("osric", "audioTriggerMeleeHit");
             const audioTriggerMeleeCrit = game.settings.get("osric", "audioTriggerMeleeCrit");
@@ -83,7 +83,7 @@ export class DiceManager {
             const nTarget = targetActor.system.abilities[abilityType].value;
 
             const roll = await DiceManager.osricRoll(targetActor, targetActor.getRollData(),
-                game.i18n.localize('OSRIC.chat.check') + ` against ` + game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
+                game.i18n.localize('ARS.chat.check') + ` against ` + game.i18n.localize(`ARS.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
                 dd.formula, nTarget, true, false);
 
             dd.data.roll = roll;
@@ -101,7 +101,7 @@ export class DiceManager {
                 // console.log("dice.js processAbilityCheck FAILED Ability CHECK!");
             }
 
-            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.abilityTypes.${abilityType}`), dd.source);
+            Hooks.call("postRollAbility", token, dd.data.roll.bSuccess, game.i18n.localize(`ARS.abilityTypes.${abilityType}`), dd.source);
         }
 
         if (dd.targets.size > 0 && bAbilityCheck) {
@@ -203,7 +203,7 @@ export class DiceManager {
             // console.log("dice.js processSave _processSave", { rollData, formula });
 
             const roll = await DiceManager.osricRoll(targetActor, rollData,
-                `Save versus ` + game.i18n.localize(`OSRIC.saveTypes.${saveType}`),
+                `Save versus ` + game.i18n.localize(`ARS.saveTypes.${saveType}`),
                 formula, nTarget, true, true);
 
             dd.data.roll = roll;
@@ -235,7 +235,7 @@ export class DiceManager {
                 }
             }
 
-            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`OSRIC.saveTypes.${saveType}`), dd.source);
+            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`ARS.saveTypes.${saveType}`), dd.source);
         }
 
         console.log("dice.js processSave", { dd });
@@ -404,7 +404,7 @@ export class DiceManager {
 
         // only show weapon in flavor if it's truely identified (even if DM)
         (dd.options.label = dd.item ?
-            (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("OSRIC.unknown")} ${dd.item.type}`) + ` attack` :
+            (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("ARS.unknown")} ${dd.item.type}`) + ` attack` :
             `(Action) ${dd.action?.name}`);
         dd.options.isDamage = true;
 
@@ -619,15 +619,15 @@ export class DiceManager {
                         const distance = dd.source.getToken().getDistance(targetToken.document);
                         if (distance) {
                             const range = await dd.item.getRange();
-                            // OSRIC.rangeModifiers.short/medium/long
+                            // ARS.rangeModifiers.short/medium/long
                             if (distance >= 0 && distance <= range.short) {
-                                rangeModifier = OSRIC.rangeModifiers.short;
+                                rangeModifier = ARS.rangeModifiers.short;
                             } else if (distance >= range.short && distance <= range.medium) {
-                                rangeModifier = OSRIC.rangeModifiers.medium;
+                                rangeModifier = ARS.rangeModifiers.medium;
                             } else if (distance >= range.medium && distance <= range.long) {
-                                rangeModifier = OSRIC.rangeModifiers.long;
+                                rangeModifier = ARS.rangeModifiers.long;
                             } else if (distance > range.long) {
-                                rangeModifier = OSRIC.rangeModifiers.long;
+                                rangeModifier = ARS.rangeModifiers.long;
                             }
                             if (rangeModifier)
                                 bonusFormula.push("@range");
@@ -1092,7 +1092,7 @@ export class DiceManager {
                 roll: roll,
                 rollMode: situational.rollMode,
                 type: game.osric.const.CHAT_MESSAGE_TYPES.ROLL,
-                // sound: (bSuccess ? OSRIC.sounds.save.success : OSRIC.sounds.save.failure),
+                // sound: (bSuccess ? ARS.sounds.save.success : ARS.sounds.save.failure),
             };
             ChatMessage.create(chatData);
             roll.bSuccess = bSuccess;
@@ -1124,7 +1124,7 @@ export class DiceManager {
         // this is an ability check type.
         if (abilityCheck) {
             nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
-            checkName = game.i18n.localize(`OSRIC.abilityTypes.${dd.item.system.features.ability}`);
+            checkName = game.i18n.localize(`ARS.abilityTypes.${dd.item.system.features.ability}`);
         } else {
             // this is a skill check, general type
             checkName = dd.item.name;

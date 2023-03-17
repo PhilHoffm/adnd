@@ -16,10 +16,10 @@
         {{#if system.attributes.identified}}
         {{else}}
           <div class="flexrow" data-tooltip="Alias used when Actor not identified">
-              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "OSRIC.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
+              <label style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label><input style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}" placeholder="Alias Name"/>
           </div>
         {{/if}}
-        <div><input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "OSRIC.identified"}}</div>    
+        <div><input class="npc-identification" type="checkbox" name="system.attributes.identified" {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}</div>    
     </div>
     
     <nav class="sheet-tabs" data-group="primary">
@@ -28,7 +28,7 @@
           <a class="item" data-tab="attributes"><i class="fas fa-superpowers"></i>  Attributes</a>
           <a class="item" data-tab="combat"><i class="fas fa-swords"></i> Combat</a>
           <a class="item" data-tab="items"><i class="fas fa-backpack"></i> Gear</a>
-          <a class="item" data-tab="proficiencies"><i class="fas fa-ruler"></i> {{localize "OSRIC.tabs.proficiencies"}}</a>
+          <a class="item" data-tab="proficiencies"><i class="fas fa-ruler"></i> {{localize "ARS.tabs.proficiencies"}}</a>
           <a class="item" data-tab="details"><i class="fas fa-search"></i> Details</a>
           <a class="item" data-tab="description"><i class="fas fa-file-alt"></i> Description</a>
       </div>
@@ -97,7 +97,7 @@
       {{!-- Details tab --}}
       <div class="tab details" data-group="primary" data-tab="details">
         <fieldset>
-            <legend>{{ localize "OSRIC.effects" }}</legend>
+            <legend>{{ localize "ARS.effects" }}</legend>
             {{> "systems/osric/templates/parts/active-effects.hbs"}}
         </fieldset>
 
@@ -111,7 +111,7 @@
       
       {{!-- description tab --}}
       <div class="tab description" data-group="primary" data-tab="description">
-        <label>{{ localize "OSRIC.npcdescription" }}</label>
+        <label>{{ localize "ARS.npcdescription" }}</label>
         {{> "systems/osric/templates/parts/actor/description.hbs"}}
       </div>    
     </section>

@@ -1,17 +1,17 @@
-import { OSRIC } from '../config.js';
+import { ARS } from '../config.js';
 import * as actionManager from "../apps/action.js";
 import { DiceManager } from "../dice/dice.js";
 import * as effectManager from "../effect/effects.js";
 import * as utilitiesManager from "../utilities.js";
 import * as action from "../apps/action.js";
 import * as debug from "../debug.js"
-import { OSRICDicer } from "../dice/dicer.js";
+import { ARSDicer } from "../dice/dicer.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
-export class OSRICItem extends Item {
+export class ARSItem extends Item {
 
   chatTemplate = {
     // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
@@ -168,7 +168,7 @@ export class OSRICItem extends Item {
   //   if (game.user.isGM)
   //     return `${super.name}`;
   //   if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-  //     return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+  //     return this.alias ? this.alias : `${game.i18n.localize("ARS.unknown")} ${this.type}`;
   //   }
   //   return super.name;
   // }
@@ -186,7 +186,7 @@ export class OSRICItem extends Item {
     if (game.user.isGM)
       return `${this.name}`;
     if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
-      return this.alias ? this.alias : `${game.i18n.localize("OSRIC.unknown")} ${this.type}`;
+      return this.alias ? this.alias : `${game.i18n.localize("ARS.unknown")} ${this.type}`;
     }
     return this.name;
   }
@@ -271,7 +271,7 @@ export class OSRICItem extends Item {
 
     const rAG = this.system.actionList[this.system.actions[0]?.name];
     let cardData = {
-      config: OSRIC,
+      config: ARS,
       ...this,
       item: data.item,
       sourceActor: data.sourceActor,
@@ -302,7 +302,7 @@ export class OSRICItem extends Item {
 
     switch (this.type) {
       case 'skill':
-        const dd = OSRICDicer.create(
+        const dd = ARSDicer.create(
           {
             sourceActor: actor,
             sourceItem: this,
@@ -376,7 +376,7 @@ export class OSRICItem extends Item {
     }
 
     // set a defailt icon when first made
-    if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.OSRIC.icons.general.items[this.type];
+    if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.ARS.icons.general.items[this.type];
     // console.log("item.js postCreateItem ", { updates });
     this.update(updates);
   }
@@ -411,7 +411,7 @@ export class OSRICItem extends Item {
   async getStatBlock() {
     //TODO make this look pretty, add image?
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
-    // OSRIC has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
+    // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
     const ammo = game.osric.config.settings.osricVariant == '0' ? this : await this.getAmmo(true);
     const item = game.osric.config.settings.osricVariant == '0' ? this : (ammo ? ammo : this);
     if (item?.system?.attack?.type && item.isIdentified) {

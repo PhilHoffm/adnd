@@ -1,5 +1,5 @@
 {
-    "OSRIC": {
+    "ARS": {
         "apply": "Apply",
         "alias": "Alias",
         "ActorName" : "Character Name",
@@ -76,7 +76,7 @@
         "select": "Select",
         "subtype": "Subtype",
         "type":"Type",
-        "title": "OSRIC, Advanced Roleplaying System",
+        "title": "Advanced Roleplaying System",
         "target": "Target",
         "unidentified": "Unidentified",
         "unknownActor":"Unknown Actor",
@@ -656,7 +656,7 @@
         "identificationItemTT":"Use identification settings for items (if enabled, unidentified item's name will be masked)",
 
         "osricVariantLabel": "Variant",
-        "osricVariantTT": "OSRIC Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
+        "osricVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
         "osricVariant" : {
             "0": "Standard",
             "1": "Variant 1",

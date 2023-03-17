@@ -17,7 +17,7 @@
             <a class="item" data-tab="abilities">Abilities</a>
             <a class="item" data-tab="description">Description</a>
             {{#if item.system.itemList.length}}
-                <a class="item" data-tab="contents">{{localize "OSRIC.contents"}}</a>
+                <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
             {{/if}}
         </div>
     </nav>
@@ -34,7 +34,7 @@
                     </div>
                 </div>
                 <div class="flexrow">
-                    <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active" data-tooltip="{{ localize "OSRIC.class.toggleactive" }}" {{ checked system.active }} />
+                    <input style="flex: 0 0 50px;margin:3px 0px;" type="checkbox" name="system.active" data-tooltip="{{ localize "ARS.class.toggleactive" }}" {{ checked system.active }} />
                     <div style="flex: 0 0 100px;" class="flex-text-center" data-tooltip="Bonus percent XP earned when experience applied"><input  name="system.xpbonus" type="number" value="{{system.xpbonus}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
                     <div style="flex-grow: 2;" class="flex-text-center"><input  name="system.xp" type="number" value="{{system.xp}}" {{#if isGM}}{{else}}readonly{{/if}}/></div>
                 </div>
@@ -168,7 +168,7 @@
         <div class="tab" data-group="primary" data-tab="advancement">
             <div class="item-titles">
                 <div class="item-header" align="center">Advancement
-                    <a class="rank-controls create-rank" data-tooltip="{{ localize "OSRIC.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
+                    <a class="rank-controls create-rank" data-tooltip="{{ localize "ARS.class.addrank" }}" data-action="create"><i class="fas fa-plus"></i></a>
                 </div>
                 <div class="item-subheader class-advancement flexrow text-trunc flex-text-center">
                     <div class="class-level text-trunc">Level</div>
@@ -210,7 +210,7 @@
                             <input name="system.ranks.{{index}}.title" type="text" value="{{rank.title}}" />
                         </div>
                         <div class="class-rank-remove short-field">
-                            <a class="rank-controls remove-rank" data-tooltip="{{ localize "OSRIC.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                            <a class="rank-controls remove-rank" data-tooltip="{{ localize "ARS.class.removerank" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                         </div>
                     </li>
                 {{/each}}
@@ -222,16 +222,16 @@
                 </div>
                 <div class="item-subheader flexrow text-trunc flex-text-center">
                     <div class="class-level">Level</div>
-                    <div class="class-paralyzation text-trunc"  >{{localize "OSRIC.saveTypes.paralyzation"}}</div>
-                    <div class="class-poison text-trunc" >{{localize "OSRIC.saveTypes.poison"}}</div>
-                    <div class="class-death text-trunc" >{{localize "OSRIC.saveTypes.death"}}</div>
-                    <div class="class-rod text-trunc" >{{localize "OSRIC.saveTypes.rod"}}</div>
-                    <div class="class-staff text-trunc">{{localize "OSRIC.saveTypes.staff"}}</div>
-                    <div class="class-wand text-trunc" >{{localize "OSRIC.saveTypes.wand"}}</div>
-                    <div class="class-petrification text-trunc" >{{localize "OSRIC.saveTypes.petrification"}}</div>
-                    <div class="class-polymorph text-trunc" >{{localize "OSRIC.saveTypes.polymorph"}}</div>
-                    <div class="class-breath text-trunc" >{{localize "OSRIC.saveTypes.breath"}}</div>
-                    <div class="class-spell text-trunc" >{{localize "OSRIC.saveTypes.spell"}}</div>
+                    <div class="class-paralyzation text-trunc"  >{{localize "ARS.saveTypes.paralyzation"}}</div>
+                    <div class="class-poison text-trunc" >{{localize "ARS.saveTypes.poison"}}</div>
+                    <div class="class-death text-trunc" >{{localize "ARS.saveTypes.death"}}</div>
+                    <div class="class-rod text-trunc" >{{localize "ARS.saveTypes.rod"}}</div>
+                    <div class="class-staff text-trunc">{{localize "ARS.saveTypes.staff"}}</div>
+                    <div class="class-wand text-trunc" >{{localize "ARS.saveTypes.wand"}}</div>
+                    <div class="class-petrification text-trunc" >{{localize "ARS.saveTypes.petrification"}}</div>
+                    <div class="class-polymorph text-trunc" >{{localize "ARS.saveTypes.polymorph"}}</div>
+                    <div class="class-breath text-trunc" >{{localize "ARS.saveTypes.breath"}}</div>
+                    <div class="class-spell text-trunc" >{{localize "ARS.saveTypes.spell"}}</div>
                 </div>
             </div>
             <div class="class-rank-header">

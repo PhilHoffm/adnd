@@ -2,7 +2,7 @@
     {{#each config.inventoryTypes as |category id|}}
         {{!-- {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}} --}}
         <fieldset class="border-top">
-            <legend>{{ localize (concat "OSRIC.inventoryTypes." category) }}<a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
+            <legend>{{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
             <div class="category inventory">
 
                 {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
@@ -12,11 +12,11 @@
                             <div class="short-field"></div>
                             <div class="item-name-details flexrow">
                                 <div>
-                                    <div class="item-name">{{localize "OSRIC.Name"}}</div>
+                                    <div class="item-name">{{localize "ARS.Name"}}</div>
                                 </div>
                                 {{#ifeq category 'item'}}
                                     <div class="item-location">
-                                        <div data-tooltip="{{localize "OSRIC.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
+                                        <div data-tooltip="{{localize "ARS.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i></div>
                                     </div>
                                 {{/ifeq}}
                             </div>
@@ -59,7 +59,7 @@
                                         {{#ifeq category 'item'}}
                                             <div class="item-location">
                                                 <div class="item-location-controls">
-                                                    <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.system.location.state}}" data-tooltip="{{localize (concat "OSRIC.locationStates." item.system.location.state)}}"></i>
+                                                    <i class="fas fa-{{lookup ../../config.locationStates.fasicons item.system.location.state}}" data-tooltip="{{localize (concat "ARS.locationStates." item.system.location.state)}}"></i>
                                                 </div>
                                             </div>
                                         {{/ifeq}}
@@ -69,7 +69,7 @@
                                 {{#if (eq category 'armor') }}
                                     {{#includes item.system.protection.type 'armor||warding'}}
                                         <div class="item-name item-ac">
-                                            {{localize "OSRIC.armorclassabbr"}} {{item.system.protection.ac~}}
+                                            {{localize "ARS.armorclassabbr"}} {{item.system.protection.ac~}}
                                             {{#if item.system.protection.modifier}}
                                                 +{{~item.system.protection.modifier~}}
                                             {{/if}}
@@ -78,7 +78,7 @@
                                     {{#if (eq item.system.protection.type 'shield')}}
                                         {{#if item.system.protection.ac}}
                                             <div class="item-name item-shield">
-                                                {{localize "OSRIC.armorclassabbr"}} {{item.system.protection.ac~}}
+                                                {{localize "ARS.armorclassabbr"}} {{item.system.protection.ac~}}
                                                 {{#if item.system.protection.modifier}}
                                                     +{{~item.system.protection.modifier~}}
                                                 {{/if}}
@@ -88,7 +88,7 @@
                                     {{#includes item.system.protection.type 'ring||cloak||other'}}
                                         {{#if item.system.protection.modifier}}
                                             <div class="item-name item-mod">
-                                                {{~localize "OSRIC.mod"}} +{{item.system.protection.modifier~}}
+                                                {{~localize "ARS.mod"}} +{{item.system.protection.modifier~}}
                                             </div>
                                         {{/if}}
                                     {{/includes}}

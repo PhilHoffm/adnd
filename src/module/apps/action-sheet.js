@@ -50,7 +50,7 @@ export class ActionSheet extends FormApplication {
         // console.log('action-sheet.js', "getData", "this.object", this.object);
         const item = this.object;
         const data = item;
-        data.config = CONFIG.OSRIC;
+        data.config = CONFIG.ARS;
         data.const = CONST;
         const actionId = this.options.actionId;
         const action = foundry.utils.deepClone(item.system.actions[actionId]);

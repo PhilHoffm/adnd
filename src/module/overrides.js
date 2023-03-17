@@ -1,6 +1,6 @@
-import { OSRICActor } from "./actor/actor.js";
-import { OSRIC } from './config.js';
-// import { OSRICActiveEffectConfig } from "./effect/active-effect-config.js";
+import { ARSActor } from "./actor/actor.js";
+import { ARS } from './config.js';
+// import { ARSActiveEffectConfig } from "./effect/active-effect-config.js";
 import * as debug from "./debug.js"
 import * as utilitiesManager from "./utilities.js";
 /**
@@ -15,10 +15,10 @@ import * as utilitiesManager from "./utilities.js";
  * 
  * 
  */
-export class OSRICActiveEffect extends ActiveEffect {
+export class ARSActiveEffect extends ActiveEffect {
 
     get originItem() {
-        if (!this.parent instanceof OSRICActor) {
+        if (!this.parent instanceof ARSActor) {
             return null;
         }
         if (this?.origin) {
@@ -39,7 +39,7 @@ export class OSRICActiveEffect extends ActiveEffect {
         const originItem = this.originItem;
         const parent = this.parent;
         // check to see if parent npc and if so we dont suppress for un-identified items
-        // console.log("overrides.js OSRICActiveEffect isSuppressed", { parent }, parent.type)
+        // console.log("overrides.js ARSActiveEffect isSuppressed", { parent }, parent.type)
         if (parent && ['npc'].includes(parent?.type)) {
             return super.isSuppressed;
             // if the effect comes from a item then we check item identification and supress if not id'd
@@ -101,10 +101,10 @@ export class OSRICActiveEffect extends ActiveEffect {
  * this will check for children in folder and if exist also set permissions in those
  * 
  */
-export class OSRICPermissionControl extends DocumentOwnershipConfig {
+export class ARSPermissionControl extends DocumentOwnershipConfig {
     async _updateObject(event, formData) {
-        // console.log("overrides.js OSRICPermissionControl _updateObject", { event, formData });
-        // console.log("overrides.js OSRICPermissionControl _updateObject this.document", this.document);
+        // console.log("overrides.js ARSPermissionControl _updateObject", { event, formData });
+        // console.log("overrides.js ARSPermissionControl _updateObject this.document", this.document);
         event.preventDefault();
         if (!game.user.isGM) throw new Error("You do not have the ability to configure permissions.");
         // Collect user permissions
@@ -122,7 +122,7 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
         }
 
         const allFolders = (folderDoc) => {
-            console.log("overrides.js OSRICPermissionControl", folderDoc.name, { folderDoc });
+            console.log("overrides.js ARSPermissionControl", folderDoc.name, { folderDoc });
             const updates = folderDoc.contents.map(e => {
                 const ownership = foundry.utils.deepClone(e.ownership);
                 for (let [k, v] of Object.entries(ownershipLevels)) {
@@ -155,7 +155,7 @@ export class OSRICPermissionControl extends DocumentOwnershipConfig {
     }
 }
 
-export class OSRICJournalDirectory extends JournalDirectory {
+export class ARSJournalDirectory extends JournalDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -171,7 +171,7 @@ export class OSRICJournalDirectory extends JournalDirectory {
     }
 }
 
-export class OSRICRollTableDirectory extends RollTableDirectory {
+export class ARSRollTableDirectory extends RollTableDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -187,7 +187,7 @@ export class OSRICRollTableDirectory extends RollTableDirectory {
 
 }
 
-export class OSRICItemDirectory extends ItemDirectory {
+export class ARSItemDirectory extends ItemDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -202,7 +202,7 @@ export class OSRICItemDirectory extends ItemDirectory {
     }
 }
 
-export class OSRICPlaylistDirectory extends PlaylistDirectory {
+export class ARSPlaylistDirectory extends PlaylistDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -218,7 +218,7 @@ export class OSRICPlaylistDirectory extends PlaylistDirectory {
 
 }
 //BUG: this doesn't actually let us resize the compendium popout for some reason
-export class OSRICCompendiumDirectory extends CompendiumDirectory {
+export class ARSCompendiumDirectory extends CompendiumDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
     //     const opts = super.defaultOptions;
@@ -240,7 +240,7 @@ export class OSRICCompendiumDirectory extends CompendiumDirectory {
  * compendium in a lump.
  * 
  */
-export class OSRICFolder extends Folder {
+export class ARSFolder extends Folder {
 
 
     /**
@@ -299,9 +299,9 @@ export class OSRICFolder extends Folder {
             options
         });
     }
-} // OSRICFolder
+} // ARSFolder
 
-export class OSRICRollTable extends RollTable {
+export class ARSRollTable extends RollTable {
 
     /**
       * @override because we want more than 5 nested tables.
@@ -331,7 +331,7 @@ export class OSRICRollTable extends RollTable {
     async roll({ roll, recursive = true, _depth = 0 } = {}) {
         const max_depth = 100;
 
-        console.log("overrids.js OSRICRollTable roll()", { roll, recursive, _depth })
+        console.log("overrids.js ARSRollTable roll()", { roll, recursive, _depth })
         // Prevent excessive recursion
         if (_depth > max_depth) {
             throw new Error(`Maximum recursion depth exceeded ${max_depth} when attempting to draw from RollTable ${this.id}`);
@@ -402,9 +402,9 @@ export class OSRICRollTable extends RollTable {
         return { roll, results };
     }
 
-} // OSRICRollTable
+} // ARSRollTable
 
-export class OSRICTokenConfig extends TokenConfig {
+export class ARSTokenConfig extends TokenConfig {
 
     /**@override */
     static get defaultOptions() {
@@ -415,11 +415,11 @@ export class OSRICTokenConfig extends TokenConfig {
 
     /**@override */
     async getData() {
-        console.log("overrides.js OSRICTokenConfig getData", {})
+        console.log("overrides.js ARSTokenConfig getData", {})
         const sheetData = await super.getData();
-        sheetData.config = OSRIC;
-        console.log("overrides.js OSRICTokenConfig getData", { sheetData })
+        sheetData.config = ARS.
+            console.log("overrides.js ARSTokenConfig getData", { sheetData })
         return sheetData;
     }
 
-} // OSRICTokenConfig
+} // ARSTokenConfig

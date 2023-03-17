@@ -14,7 +14,7 @@
         </nav>
         <div class="party-members">
             <nav class="flexrow">
-                <h2>{{localize "OSRIC.party.members"}} <a class="member-add" data-tooltip="Add member to party"><i class="fas fa-plus"></i></a></h2>
+                <h2>{{localize "ARS.party.members"}} <a class="member-add" data-tooltip="Add member to party"><i class="fas fa-plus"></i></a></h2>
             </nav>
             <nav class="list flexcol">
                 {{!-- {{#each members as |member index|}} --}}
@@ -33,7 +33,7 @@
 
         <div class="party-awards">
             <nav class="flexrow">
-                <h2>{{localize "OSRIC.party.awards"}}</h2>
+                <h2>{{localize "ARS.party.awards"}}</h2>
                 <div class="control">
                     <a class="award-create" data-tooltip="Add party experience award"><i class="fas fa-plus"></i></a>
                 </div>
@@ -46,8 +46,8 @@
                 <div class="award-titles">
                     <li class="flexrow">
                         <div class="award-xp">XP</div>
-                        <div >{{localize "OSRIC.party.description"}}</div>
-                        <div style="flex: 0 0 100px">{{localize "OSRIC.party.destination"}}</div>
+                        <div >{{localize "ARS.party.description"}}</div>
+                        <div style="flex: 0 0 100px">{{localize "ARS.party.destination"}}</div>
                         <div class="control"></div>
                     </li>
                 </div>
@@ -63,7 +63,7 @@
                         <div style="flex: 0 0 100px">
                             <select class="award-destination">
                                 {{#select targetId}}
-                                    <option value="">{{localize "OSRIC.party.party"}}</option>
+                                    <option value="">{{localize "ARS.party.party"}}</option>
                                     {{#each ../members as |member index|}}
                                         <option value="{{member.id}}">{{member.name}}</option>
                                     {{/each}}
@@ -80,7 +80,7 @@
 
         <div class="party-logs">
             <nav class="flexrow">
-                <h3>{{localize "OSRIC.party.logs"}}</h3>
+                <h3>{{localize "ARS.party.logs"}}</h3>
                 <div class="control">
                     <a class="logs-purge" data-tooltip="Purge all log entries"><i class="fas fa-trash"></i></a>
                 </div>

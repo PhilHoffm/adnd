@@ -2,16 +2,16 @@
     
     {{#if isPC}}
     <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.combat" }}</legend>
+        <legend>{{ localize "ARS.combat" }}</legend>
         {{!-- PC stuff --}}
         <div class="actor-titles flexrow">
             {{!-- <label class="general-xp">EXP</label> --}}
-            <label class="general-label">{{ localize "OSRIC.armorclass" }}</label>
-            <label class="general-label">{{ localize "OSRIC.hpbase" }}</label>
-            <label class="general-label">{{ localize "OSRIC.hp" }}</label>
-            <label class="general-label">{{ localize "OSRIC.hpmax" }}</label>
-            <label class="general-label">{{ localize "OSRIC.thaco" }}</label>
-            <label class="general-label">{{ localize "OSRIC.move" }}</label>
+            <label class="general-label">{{ localize "ARS.armorclass" }}</label>
+            <label class="general-label">{{ localize "ARS.hpbase" }}</label>
+            <label class="general-label">{{ localize "ARS.hp" }}</label>
+            <label class="general-label">{{ localize "ARS.hpmax" }}</label>
+            <label class="general-label">{{ localize "ARS.thaco" }}</label>
+            <label class="general-label">{{ localize "ARS.move" }}</label>
         </div>
         <div class="general-config flexrow">
             {{!-- <div>
@@ -42,7 +42,7 @@
         </div>
     </fieldset>
     <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.exp" }}</legend>
+        <legend>{{ localize "ARS.exp" }}</legend>
         <div class="actor-titles flexrow">
             <label class="general-xp">Total Earned</label>
             <label class="general-xpearned">Un-Applied</label>
@@ -54,19 +54,19 @@
             <div class="flexrow">
                 <input type="number" name="system.applyxp" value="{{system.applyxp}}" {{#unless isGM}}readonly{{/unless}}/>
                 {{#if system.applyxp}}
-                <button style="line-height:normal;" class="apply-experience" data-tooltip="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "OSRIC.apply"}}</label></button>
+                <button style="line-height:normal;" class="apply-experience" data-tooltip="Apply awarded experience"><i class="fas fa-trophy"></i><label class="general-xpearned">{{localize "ARS.apply"}}</label></button>
                 {{/if}}
             </div>
         </div>
     </fieldset>
     <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.actorsheet.general.proficiency" }}</legend>
+        <legend>{{ localize "ARS.actorsheet.general.proficiency" }}</legend>
         <div class="actor-titles flexrow">
-            <label class="general-label">{{localize "OSRIC.actorsheet.general.penalty"}}</label>
-            <label class="general-profs">{{localize "OSRIC.actorsheet.general.weapon"}}</label>
-            <label class="general-profs">{{localize "OSRIC.actorsheet.general.weaponused"}}</label>
-            <label class="general-label">{{localize "OSRIC.actorsheet.general.nonweapon"}}</label>
-            <label class="general-label">{{localize "OSRIC.actorsheet.general.nonweaponused"}}</label>
+            <label class="general-label">{{localize "ARS.actorsheet.general.penalty"}}</label>
+            <label class="general-profs">{{localize "ARS.actorsheet.general.weapon"}}</label>
+            <label class="general-profs">{{localize "ARS.actorsheet.general.weaponused"}}</label>
+            <label class="general-label">{{localize "ARS.actorsheet.general.nonweapon"}}</label>
+            <label class="general-label">{{localize "ARS.actorsheet.general.nonweaponused"}}</label>
         </div>
         <div class="general-config flexrow">
             <div>
@@ -91,10 +91,10 @@
     {{else}}
     {{!-- NPC stuff --}}
     <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.sheet.actor.npc" }}</legend>
+        <legend>{{ localize "ARS.sheet.actor.npc" }}</legend>
         <div class="actor-titles general-config flexrow">
-            <div><label class="general-label">{{localize "OSRIC.hpmax"}}</label></div>
-            <div><label class="general-label">{{localize "OSRIC.resistTypes.magicpotency"}}</label></div>
+            <div><label class="general-label">{{localize "ARS.hpmax"}}</label></div>
+            <div><label class="general-label">{{localize "ARS.resistTypes.magicpotency"}}</label></div>
         </div>
         <div class="general-config flexrow">
             <div>
@@ -104,7 +104,7 @@
                 <input class="resource" type="number" name="system.resistances.weapon.magicpotency" value="{{system.resistances.weapon.magicpotency}}" data-dtype="Number"/>
             </div>
         </div>
-        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" data-tooltip="{{localize "OSRIC.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
         {{#each system.resistances.weapon.metals as |metal index|}}
             <li class="weapon-metal-protection" data-index={{index}}>
                 <div class="flexrow">
@@ -119,7 +119,7 @@
                         </select>
                     </div>
                     <div class="npc-resistance-metal short-field">
-                        <a class="weapon-metal-controls remove-rank" data-tooltip="{{localize "OSRIC.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
+                        <a class="weapon-metal-controls remove-rank" data-tooltip="{{localize "ARS.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
                     </div>
                 </div>
             </li>
@@ -128,7 +128,7 @@
     {{/if}}
 
      <fieldset class="border-top">
-        <legend>{{ localize "OSRIC.slotsperlevel" }}</legend>
+        <legend>{{ localize "ARS.slotsperlevel" }}</legend>
 
         <div class="actor-titles center flexrow">
             <div style="flex-grow: 2;" class="class-spelltype" data-tooltip="Spell class type">Type</div>
@@ -140,7 +140,7 @@
         </div>
         <div class="class-rank-header">
             <div class="flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "OSRIC.spellTypes.arcane"}}</div>
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "ARS.spellTypes.arcane"}}</div>
                 <div class="class-spell-level-arcane">
                     <input name="system.spellInfo.level.arcane.value" type="text" value="{{system.spellInfo.level.arcane.value}}" data-dtype="Number" />
                 </div>
@@ -152,7 +152,7 @@
                 {{/each}}
             </div>
             <div class="flexrow">
-                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "OSRIC.spellTypes.divine"}}</div>
+                <div style="flex-grow: 2;" class="class-spelltype flex-text-center" data-tooltip="Spell class type">{{localize "ARS.spellTypes.divine"}}</div>
                 <div class="class-spell-divinelevel">
                     <input name="system.spellInfo.level.divine.value" type="text" value="{{system.spellInfo.level.divine.value}}" data-dtype="Number" />
                 </div>

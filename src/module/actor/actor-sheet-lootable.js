@@ -1,5 +1,5 @@
-// import { OSRICActorSheet } from "./actor-sheet.js";
-import { OSRICNPCSheet } from "./actor-sheet-npc.js";
+// import { ARSActorSheet } from "./actor-sheet.js";
+import { ARSNPCSheet } from "./actor-sheet-npc.js";
 import { DiceManager } from "../dice/dice.js";
 import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/effects.js";
 import * as actionManager from "../apps/action.js";
@@ -13,7 +13,7 @@ import * as debug from "../debug.js"
  * This class will be used as chests, bags/etc
  * 
  */
-export class OSRICLootableSheet extends OSRICNPCSheet {
+export class ARSLootableSheet extends ARSNPCSheet {
 
     /** @override */
     static get defaultOptions() {

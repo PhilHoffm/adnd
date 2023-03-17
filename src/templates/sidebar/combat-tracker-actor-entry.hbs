@@ -24,9 +24,9 @@
                 </a>
             {{/if}}
             {{#if this.owner}}
-                <a class="combatant-control {{#if this.combatant.flags.osric.initCasting}}active{{/if}}" data-tooltip="{{localize 'OSRIC.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"{{/if}} ><i class="fas fa-magic"></i></a>
+                <a class="combatant-control {{#if this.combatant.flags.osric.initCasting}}active{{/if}}" data-tooltip="{{localize 'ARS.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"{{/if}} ><i class="fas fa-magic"></i></a>
                 {{#if this.active}}
-                    <a class="combatant-control" data-tooltip="{{localize 'OSRIC.COMBAT.delay'}}" data-control="delayTurn">
+                    <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.delay'}}" data-control="delayTurn">
                     <i class="fas fa-hourglass-end" style="color: white;"></i></a>
                 {{/if}}
             {{/if}}

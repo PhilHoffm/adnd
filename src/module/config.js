@@ -1,8 +1,8 @@
-export const OSRIC = {};
+export const ARS = {};
 
-OSRIC.settings = {};
+ARS.settings = {};
 
-// OSRIC.icons.general = {
+// ARS.icons.general = {
 //     combat = {
 //         "cast": "systems/osric/icons/general/RangedColor.png",
 //         "damage": "systems/osric/icons/general/DamageColor.png",
@@ -16,7 +16,7 @@ OSRIC.settings = {};
 //     },
 // }
 
-OSRIC.icons = {
+ARS.icons = {
     "general": {
         "move": "systems/osric/icons/general/footprint-left.png",
         "items": {
@@ -63,7 +63,7 @@ OSRIC.icons = {
     }
 }
 
-OSRIC.sounds = {
+ARS.sounds = {
     initiative: {
         'start': 'systems/osric/sounds/init/alert1.wav',
         'turn': 'systems/osric/sounds/init/alert2.wav',
@@ -83,7 +83,7 @@ OSRIC.sounds = {
     }
 };
 
-OSRIC.chargedActions = [
+ARS.chargedActions = [
     'cast',
     'castmelee',
     'castranged',
@@ -91,19 +91,19 @@ OSRIC.chargedActions = [
     'melee',
     'thrown'
 ]
-OSRIC.ammoAttacks = [
+ARS.ammoAttacks = [
     'ranged',
     'thrown'
 ]
 
 
-OSRIC.weaponAttackTypes = [
+ARS.weaponAttackTypes = [
     "melee",
     "ranged",
     "thrown",
 ]
 
-OSRIC.itemProtectionTypes = [
+ARS.itemProtectionTypes = [
     'armor',
     'shield',
     'ring',
@@ -112,18 +112,18 @@ OSRIC.itemProtectionTypes = [
     'other'
 ]
 
-OSRIC.itemGearTypes = [
+ARS.itemGearTypes = [
     "item",
     "container",
 ]
 
-OSRIC.notLargeCreature = [
+ARS.notLargeCreature = [
     'tiny',
     'small',
     'medium'
 ];
 
-OSRIC.inventoryTypes = [
+ARS.inventoryTypes = [
     "item",
     "armor",
     "potion",
@@ -132,21 +132,21 @@ OSRIC.inventoryTypes = [
     // "container",
 ];
 
-OSRIC.lootableItemTypes = [
+ARS.lootableItemTypes = [
     "spell",
     "item",
     // "container",
 ]
-OSRIC.academicTypes = [
+ARS.academicTypes = [
     "proficiency",
     "ability",
     // "skill",
 ]
-OSRIC.detailsItemTypes = [
+ARS.detailsItemTypes = [
     "race",
     "background",
 ]
-OSRIC.nonInventoryTypes = [
+ARS.nonInventoryTypes = [
     "class",
     "race",
     "background",
@@ -155,13 +155,13 @@ OSRIC.nonInventoryTypes = [
     "skill",
 ]
 
-OSRIC.classSubItemTypes = [
+ARS.classSubItemTypes = [
     'ability',
     'skill',
     'proficiency'
 ]
 
-OSRIC.skillGroupNames = [
+ARS.skillGroupNames = [
     "warrior",
     "priest",
     "rogue",
@@ -170,39 +170,39 @@ OSRIC.skillGroupNames = [
     "none"
 ]
 
-// OSRIC.attackLocations = [
+// ARS.attackLocations = [
 //     "normal",
 //     "rear",
 //     "shieldless"
 // ]
-OSRIC.attackLocations = {
-    "normal": "OSRIC.defensestyle.normal",
-    "rear": "OSRIC.defensestyle.rear",
-    "shieldless": "OSRIC.defensestyle.shieldless",
+ARS.attackLocations = {
+    "normal": "ARS.defensestyle.normal",
+    "rear": "ARS.defensestyle.rear",
+    "shieldless": "ARS.defensestyle.shieldless",
 };
 
-OSRIC.auraPermissisions = {
-    "all": "OSRIC.aura.permissions.all",
-    "limited": "OSRIC.aura.permissions.limited",
-    "observer": "OSRIC.aura.permissions.observer",
-    "owner": "OSRIC.aura.permissions.owner",
-    "gm": "OSRIC.aura.permissions.gm"
+ARS.auraPermissisions = {
+    "all": "ARS.aura.permissions.all",
+    "limited": "ARS.aura.permissions.limited",
+    "observer": "ARS.aura.permissions.observer",
+    "owner": "ARS.aura.permissions.owner",
+    "gm": "ARS.aura.permissions.gm"
 };
 
 
-OSRIC.damageStyles = {
-    "normal": "OSRIC.damageAdjustments.normal",
-    "half": "OSRIC.damageAdjustments.half",
-    "max": "OSRIC.damageAdjustments.max",
-    "x2": "OSRIC.damageAdjustments.x2",
-    "x3": "OSRIC.damageAdjustments.x3",
-    "x4": "OSRIC.damageAdjustments.x4",
-    "x5": "OSRIC.damageAdjustments.x5",
-    "x6": "OSRIC.damageAdjustments.x6",
-    "double": "OSRIC.damageAdjustments.double",
+ARS.damageStyles = {
+    "normal": "ARS.damageAdjustments.normal",
+    "half": "ARS.damageAdjustments.half",
+    "max": "ARS.damageAdjustments.max",
+    "x2": "ARS.damageAdjustments.x2",
+    "x3": "ARS.damageAdjustments.x3",
+    "x4": "ARS.damageAdjustments.x4",
+    "x5": "ARS.damageAdjustments.x5",
+    "x6": "ARS.damageAdjustments.x6",
+    "double": "ARS.damageAdjustments.double",
 };
 
-OSRIC.inventoryTypeMaps = {
+ARS.inventoryTypeMaps = {
     "weapon": "weapons",
     "armor": "armors",
     "potion": "potions",
@@ -218,170 +218,170 @@ OSRIC.inventoryTypeMaps = {
     "skill": "skills",
 };
 
-OSRIC.abilities = {
-    "str": "OSRIC.abilityTypes.str",
-    "dex": "OSRIC.abilityTypes.dex",
-    "con": "OSRIC.abilityTypes.con",
-    "int": "OSRIC.abilityTypes.int",
-    "wis": "OSRIC.abilityTypes.wis",
-    "cha": "OSRIC.abilityTypes.cha"
+ARS.abilities = {
+    "str": "ARS.abilityTypes.str",
+    "dex": "ARS.abilityTypes.dex",
+    "con": "ARS.abilityTypes.con",
+    "int": "ARS.abilityTypes.int",
+    "wis": "ARS.abilityTypes.wis",
+    "cha": "ARS.abilityTypes.cha"
 };
-OSRIC.abilityTypes = {
-    "none": "OSRIC.abilityTypes.none",
-    "str": "OSRIC.abilityTypes.str",
-    "dex": "OSRIC.abilityTypes.dex",
-    "con": "OSRIC.abilityTypes.con",
-    "int": "OSRIC.abilityTypes.int",
-    "wis": "OSRIC.abilityTypes.wis",
-    "cha": "OSRIC.abilityTypes.cha",
-};
-
-OSRIC.abilitiesShort = {
-    "str": "OSRIC.abilityTypes.strabbr",
-    "dex": "OSRIC.abilityTypes.dexabbr",
-    "con": "OSRIC.abilityTypes.conabbr",
-    "int": "OSRIC.abilityTypes.intabbr",
-    "wis": "OSRIC.abilityTypes.wisabbr",
-    "cha": "OSRIC.abilityTypes.chaabbr"
-};
-OSRIC.armorTypes = {
-    "armor": "OSRIC.armorTypes.armor",
-    "shield": "OSRIC.armorTypes.shield",
-    "warding": "OSRIC.armorTypes.warding",
-    "ring": "OSRIC.armorTypes.ring",
-    "cloak": "OSRIC.armorTypes.cloak",
-    "other": "OSRIC.armorTypes.other"
+ARS.abilityTypes = {
+    "none": "ARS.abilityTypes.none",
+    "str": "ARS.abilityTypes.str",
+    "dex": "ARS.abilityTypes.dex",
+    "con": "ARS.abilityTypes.con",
+    "int": "ARS.abilityTypes.int",
+    "wis": "ARS.abilityTypes.wis",
+    "cha": "ARS.abilityTypes.cha",
 };
 
-OSRIC.saves = {
-    "paralyzation": "OSRIC.saveTypes.paralyzation",
-    "poison": "OSRIC.saveTypes.poison",
-    "death": "OSRIC.saveTypes.death",
-    "rod": "OSRIC.saveTypes.rod",
-    "staff": "OSRIC.saveTypes.staff",
-    "wand": "OSRIC.saveTypes.wand",
-    "petrification": "OSRIC.saveTypes.petrification",
-    "polymorph": "OSRIC.saveTypes.polymorph",
-    "breath": "OSRIC.saveTypes.breath",
-    "spell": "OSRIC.saveTypes.spell"
+ARS.abilitiesShort = {
+    "str": "ARS.abilityTypes.strabbr",
+    "dex": "ARS.abilityTypes.dexabbr",
+    "con": "ARS.abilityTypes.conabbr",
+    "int": "ARS.abilityTypes.intabbr",
+    "wis": "ARS.abilityTypes.wisabbr",
+    "cha": "ARS.abilityTypes.chaabbr"
+};
+ARS.armorTypes = {
+    "armor": "ARS.armorTypes.armor",
+    "shield": "ARS.armorTypes.shield",
+    "warding": "ARS.armorTypes.warding",
+    "ring": "ARS.armorTypes.ring",
+    "cloak": "ARS.armorTypes.cloak",
+    "other": "ARS.armorTypes.other"
 };
 
-OSRIC.targeting = {
-    "target": "OSRIC.targeting.target",
-    "self": "OSRIC.targeting.self"
+ARS.saves = {
+    "paralyzation": "ARS.saveTypes.paralyzation",
+    "poison": "ARS.saveTypes.poison",
+    "death": "ARS.saveTypes.death",
+    "rod": "ARS.saveTypes.rod",
+    "staff": "ARS.saveTypes.staff",
+    "wand": "ARS.saveTypes.wand",
+    "petrification": "ARS.saveTypes.petrification",
+    "polymorph": "ARS.saveTypes.polymorph",
+    "breath": "ARS.saveTypes.breath",
+    "spell": "ARS.saveTypes.spell"
 };
-OSRIC.successAction = {
-    "none": "OSRIC.successAction.none",
-    "halve": "OSRIC.successAction.halve",
-    "remove": "OSRIC.successAction.remove"
-};
-OSRIC.resources = {
-    "none": "OSRIC.resources.none",
-    "charged": "OSRIC.resources.charged",
-    "item": "OSRIC.resources.item",
-    "powered": "OSRIC.resources.powered"
-};
-OSRIC.consumed = {
-    "item": "OSRIC.consumed.item",
-    "charged": "OSRIC.consumed.charged"
-};
-OSRIC.reusetime = {
-    "none": "OSRIC.reusetime.none",
-    "daily": "OSRIC.reusetime.daily",
-    "weekly": "OSRIC.reusetime.weekly",
-    "monthly": "OSRIC.reusetime.monthly",
-};
-OSRIC.saveTypes = {
-    "paralyzation": "OSRIC.saveTypes.paralyzation",
-    "poison": "OSRIC.saveTypes.poison",
-    "death": "OSRIC.saveTypes.death",
-    "rod": "OSRIC.saveTypes.rod",
-    "staff": "OSRIC.saveTypes.staff",
-    "wand": "OSRIC.saveTypes.wand",
-    "petrification": "OSRIC.saveTypes.petrification",
-    "polymorph": "OSRIC.saveTypes.polymorph",
-    "spell": "OSRIC.saveTypes.spell",
-    "breath": "OSRIC.saveTypes.breath",
-    "none": "OSRIC.actions.abilityTypes.none",
-};
-OSRIC.currency = {
-    "pp": "OSRIC.currency.pp",
-    "ep": "OSRIC.currency.ep",
-    "gp": "OSRIC.currency.gp",
-    "sp": "OSRIC.currency.sp",
-    "cp": "OSRIC.currency.cp"
-};
-OSRIC.currencyAbbrv = {
-    "pp": "OSRIC.currency.abbr.pp",
-    "ep": "OSRIC.currency.abbr.ep",
-    "gp": "OSRIC.currency.abbr.gp",
-    "sp": "OSRIC.currency.abbr.sp",
-    "cp": "OSRIC.currency.abbr.cp"
-};
-OSRIC.ArmorClass = "OSRIC.ArmorClass";
-OSRIC.ArmorClassShort = "OSRIC.ArmorClassShort";
-OSRIC.HitPoints = "OSRIC.HitPoints";
-OSRIC.BaseHitPoints = "OSRIC.BaseHitPoints";
-OSRIC.hpbase = "OSRIC.hpbase";
-OSRIC.HitPointsShort = "OSRIC.HitPointsShort";
 
-OSRIC.spellTypes = {
-    "arcane": "OSRIC.spellTypes.arcane",
-    "divine": "OSRIC.spellTypes.divine"
+ARS.targeting = {
+    "target": "ARS.targeting.target",
+    "self": "ARS.targeting.self"
+};
+ARS.successAction = {
+    "none": "ARS.successAction.none",
+    "halve": "ARS.successAction.halve",
+    "remove": "ARS.successAction.remove"
+};
+ARS.resources = {
+    "none": "ARS.resources.none",
+    "charged": "ARS.resources.charged",
+    "item": "ARS.resources.item",
+    "powered": "ARS.resources.powered"
+};
+ARS.consumed = {
+    "item": "ARS.consumed.item",
+    "charged": "ARS.consumed.charged"
+};
+ARS.reusetime = {
+    "none": "ARS.reusetime.none",
+    "daily": "ARS.reusetime.daily",
+    "weekly": "ARS.reusetime.weekly",
+    "monthly": "ARS.reusetime.monthly",
+};
+ARS.saveTypes = {
+    "paralyzation": "ARS.saveTypes.paralyzation",
+    "poison": "ARS.saveTypes.poison",
+    "death": "ARS.saveTypes.death",
+    "rod": "ARS.saveTypes.rod",
+    "staff": "ARS.saveTypes.staff",
+    "wand": "ARS.saveTypes.wand",
+    "petrification": "ARS.saveTypes.petrification",
+    "polymorph": "ARS.saveTypes.polymorph",
+    "spell": "ARS.saveTypes.spell",
+    "breath": "ARS.saveTypes.breath",
+    "none": "ARS.actions.abilityTypes.none",
+};
+ARS.currency = {
+    "pp": "ARS.currency.pp",
+    "ep": "ARS.currency.ep",
+    "gp": "ARS.currency.gp",
+    "sp": "ARS.currency.sp",
+    "cp": "ARS.currency.cp"
+};
+ARS.currencyAbbrv = {
+    "pp": "ARS.currency.abbr.pp",
+    "ep": "ARS.currency.abbr.ep",
+    "gp": "ARS.currency.abbr.gp",
+    "sp": "ARS.currency.abbr.sp",
+    "cp": "ARS.currency.abbr.cp"
+};
+ARS.ArmorClass = "ARS.ArmorClass";
+ARS.ArmorClassShort = "ARS.ArmorClassShort";
+ARS.HitPoints = "ARS.HitPoints";
+ARS.BaseHitPoints = "ARS.BaseHitPoints";
+ARS.hpbase = "ARS.hpbase";
+ARS.HitPointsShort = "ARS.HitPointsShort";
+
+ARS.spellTypes = {
+    "arcane": "ARS.spellTypes.arcane",
+    "divine": "ARS.spellTypes.divine"
 }
 
-OSRIC.weaponTypes = {
-    "melee": "OSRIC.weaponTypes.melee",
-    "ranged": "OSRIC.weaponTypes.ranged",
-    "thrown": "OSRIC.weaponTypes.thrown"
+ARS.weaponTypes = {
+    "melee": "ARS.weaponTypes.melee",
+    "ranged": "ARS.weaponTypes.ranged",
+    "thrown": "ARS.weaponTypes.thrown"
 };
-OSRIC.weaponDamageTypes = {
-    "slashing": "OSRIC.damageTypes.slashing",
-    "piercing": "OSRIC.damageTypes.piercing",
-    "bludgeoning": "OSRIC.damageTypes.bludgeoning",
-    "acid": "OSRIC.damageTypes.acid",
-    "cold": "OSRIC.damageTypes.cold",
-    "fire": "OSRIC.damageTypes.fire",
-    "force": "OSRIC.damageTypes.force",
-    "gas": "OSRIC.damageTypes.gas",
-    "lightning": "OSRIC.damageTypes.lightning",
-    "necrotic": "OSRIC.damageTypes.necrotic",
-    "poison": "OSRIC.damageTypes.poison",
-    "radiant": "OSRIC.damageTypes.radiant",
-    "none": "OSRIC.damageTypes.none"
+ARS.weaponDamageTypes = {
+    "slashing": "ARS.damageTypes.slashing",
+    "piercing": "ARS.damageTypes.piercing",
+    "bludgeoning": "ARS.damageTypes.bludgeoning",
+    "acid": "ARS.damageTypes.acid",
+    "cold": "ARS.damageTypes.cold",
+    "fire": "ARS.damageTypes.fire",
+    "force": "ARS.damageTypes.force",
+    "gas": "ARS.damageTypes.gas",
+    "lightning": "ARS.damageTypes.lightning",
+    "necrotic": "ARS.damageTypes.necrotic",
+    "poison": "ARS.damageTypes.poison",
+    "radiant": "ARS.damageTypes.radiant",
+    "none": "ARS.damageTypes.none"
 };
 
-OSRIC.dmgTypeIcons = {
+ARS.dmgTypeIcons = {
     "fire": "icons/svg/fire.svg",
     "lightning": "/icons/svg/lightning.svg"
 }
 
-OSRIC.resistTypes = {
-    "resist": "OSRIC.resistTypes.resist",
-    "immune": "OSRIC.resistTypes.immune",
-    "vulnerable": "OSRIC.resistTypes.vulnerable",
-    "magicpotency": "OSRIC.resistTypes.magicpotency",
-    "perdice": "OSRIC.resistTypes.perdice"
+ARS.resistTypes = {
+    "resist": "ARS.resistTypes.resist",
+    "immune": "ARS.resistTypes.immune",
+    "vulnerable": "ARS.resistTypes.vulnerable",
+    "magicpotency": "ARS.resistTypes.magicpotency",
+    "perdice": "ARS.resistTypes.perdice"
 };
 
-OSRIC.metalprotections = {
-    "halve": "OSRIC.metalprotections.halve",
-    "full": "OSRIC.metalprotections.full",
+ARS.metalprotections = {
+    "halve": "ARS.metalprotections.halve",
+    "full": "ARS.metalprotections.full",
 };
 
-OSRIC.alignmentTypes = {
-    "n": "OSRIC.alignmentTypes.n",
-    "ng": "OSRIC.alignmentTypes.ng",
-    "ne": "OSRIC.alignmentTypes.ne",
-    "cn": "OSRIC.alignmentTypes.cn",
-    "cg": "OSRIC.alignmentTypes.cg",
-    "ce": "OSRIC.alignmentTypes.ce",
-    "ln": "OSRIC.alignmentTypes.ln",
-    "lg": "OSRIC.alignmentTypes.lg",
-    "le": "OSRIC.alignmentTypes.le"
+ARS.alignmentTypes = {
+    "n": "ARS.alignmentTypes.n",
+    "ng": "ARS.alignmentTypes.ng",
+    "ne": "ARS.alignmentTypes.ne",
+    "cn": "ARS.alignmentTypes.cn",
+    "cg": "ARS.alignmentTypes.cg",
+    "ce": "ARS.alignmentTypes.ce",
+    "ln": "ARS.alignmentTypes.ln",
+    "lg": "ARS.alignmentTypes.lg",
+    "le": "ARS.alignmentTypes.le"
 };
 
-OSRIC.alignmentLongNameMap = {
+ARS.alignmentLongNameMap = {
     "n": "neutral",
     "ng": "neutralgood",
     "ne": "neutralevil",
@@ -393,85 +393,85 @@ OSRIC.alignmentLongNameMap = {
     "le": "lawfulevil"
 };
 
-OSRIC.sizeTypes = {
-    "tiny": "OSRIC.sizeTypes.tiny",
-    "small": "OSRIC.sizeTypes.small",
-    "medium": "OSRIC.sizeTypes.medium",
-    "large": "OSRIC.sizeTypes.large",
-    "huge": "OSRIC.sizeTypes.huge",
-    "gargantuan": "OSRIC.sizeTypes.gargantuan",
+ARS.sizeTypes = {
+    "tiny": "ARS.sizeTypes.tiny",
+    "small": "ARS.sizeTypes.small",
+    "medium": "ARS.sizeTypes.medium",
+    "large": "ARS.sizeTypes.large",
+    "huge": "ARS.sizeTypes.huge",
+    "gargantuan": "ARS.sizeTypes.gargantuan",
 };
-OSRIC.skillTypes = {
-    "ascending": "OSRIC.skillTypes.ascending",
-    "decending": "OSRIC.skillTypes.decending",
-};
-
-OSRIC.actions = {};
-OSRIC.actions.abilityTypes = {
-    "str": "OSRIC.actions.abilityTypes.str",
-    "dex": "OSRIC.actions.abilityTypes.dex",
-    "none": "OSRIC.actions.abilityTypes.none"
-};
-OSRIC.actions.types = {
-    "cast": "OSRIC.actions.type.cast",
-    "damage": "OSRIC.actions.type.damage",
-    "heal": "OSRIC.actions.type.heal",
-    "effect": "OSRIC.actions.type.effect",
-    "use": "OSRIC.actions.type.use",
-    // "castmelee": "OSRIC.actions.type.castmelee",
-    // "castranged": "OSRIC.actions.type.castranged",
-    "melee": "OSRIC.actions.type.melee",
-    "thrown": "OSRIC.actions.type.thrown",
-    "ranged": "OSRIC.actions.type.ranged",
-};
-OSRIC.actions.durationTypes = {
-    "round": "OSRIC.actions.duration.type.round",
-    "turn": "OSRIC.actions.duration.type.turn",
-    "hour": "OSRIC.actions.duration.type.hour",
-    "day": "OSRIC.actions.duration.type.day"
-};
-OSRIC.actions.effect_modes = {
-    0: "OSRIC.actions.effect_modes.custom",
-    1: "OSRIC.actions.effect_modes.multiply",
-    2: "OSRIC.actions.effect_modes.add",
-    3: "OSRIC.actions.effect_modes.downgrade",
-    4: "OSRIC.actions.effect_modes.upgrade",
-    5: "OSRIC.actions.effect_modes.override",
+ARS.skillTypes = {
+    "ascending": "ARS.skillTypes.ascending",
+    "decending": "ARS.skillTypes.decending",
 };
 
-OSRIC.locationStates = {
-    "carried": "OSRIC.locationStates.carried",
-    "nocarried": "OSRIC.locationStates.nocarried",
-    "equipped": "OSRIC.locationStates.equipped"
+ARS.actions = {};
+ARS.actions.abilityTypes = {
+    "str": "ARS.actions.abilityTypes.str",
+    "dex": "ARS.actions.abilityTypes.dex",
+    "none": "ARS.actions.abilityTypes.none"
 };
-OSRIC.locationStates.images = {
+ARS.actions.types = {
+    "cast": "ARS.actions.type.cast",
+    "damage": "ARS.actions.type.damage",
+    "heal": "ARS.actions.type.heal",
+    "effect": "ARS.actions.type.effect",
+    "use": "ARS.actions.type.use",
+    // "castmelee": "ARS.actions.type.castmelee",
+    // "castranged": "ARS.actions.type.castranged",
+    "melee": "ARS.actions.type.melee",
+    "thrown": "ARS.actions.type.thrown",
+    "ranged": "ARS.actions.type.ranged",
+};
+ARS.actions.durationTypes = {
+    "round": "ARS.actions.duration.type.round",
+    "turn": "ARS.actions.duration.type.turn",
+    "hour": "ARS.actions.duration.type.hour",
+    "day": "ARS.actions.duration.type.day"
+};
+ARS.actions.effect_modes = {
+    0: "ARS.actions.effect_modes.custom",
+    1: "ARS.actions.effect_modes.multiply",
+    2: "ARS.actions.effect_modes.add",
+    3: "ARS.actions.effect_modes.downgrade",
+    4: "ARS.actions.effect_modes.upgrade",
+    5: "ARS.actions.effect_modes.override",
+};
+
+ARS.locationStates = {
+    "carried": "ARS.locationStates.carried",
+    "nocarried": "ARS.locationStates.nocarried",
+    "equipped": "ARS.locationStates.equipped"
+};
+ARS.locationStates.images = {
     "carried": "icons/svg/chest.svg",
     "nocarried": "icons/svg/cancel.svg",
     "equipped": "icons/svg/combat.svg"
 };
 
-OSRIC.locationStates.fasicons = {
+ARS.locationStates.fasicons = {
     "carried": "box",
     "nocarried": "exclamation-circle",
     "equipped": "tshirt"
 };
 
 
-OSRIC.strengthTable = {}
+ARS.strengthTable = {}
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
-OSRIC.strengthTable["0"] = {
+ARS.strengthTable["0"] = {
     0: [
-        "OSRIC.abilityFields.str.hit",
-        "OSRIC.abilityFields.str.dmg",
-        "OSRIC.abilityFields.str.allow",
-        "OSRIC.abilityFields.str.press",
-        "OSRIC.abilityFields.str.open",
-        "OSRIC.abilityFields.str.bendbars",
-        "OSRIC.abilityFields.str.encumbrance.light",
-        "OSRIC.abilityFields.str.encumbrance.moderate",
-        "OSRIC.abilityFields.str.encumbrance.heavy",
-        "OSRIC.abilityFields.str.encumbrance.severe",
-        "OSRIC.abilityFields.str.encumbrance.max"
+        "ARS.abilityFields.str.hit",
+        "ARS.abilityFields.str.dmg",
+        "ARS.abilityFields.str.allow",
+        "ARS.abilityFields.str.press",
+        "ARS.abilityFields.str.open",
+        "ARS.abilityFields.str.bendbars",
+        "ARS.abilityFields.str.encumbrance.light",
+        "ARS.abilityFields.str.encumbrance.moderate",
+        "ARS.abilityFields.str.encumbrance.heavy",
+        "ARS.abilityFields.str.encumbrance.severe",
+        "ARS.abilityFields.str.encumbrance.max"
     ],
     1: [-3, -1, -35, 0, "1(0)", 0, 1, 36, 71, 115],
     2: [-3, -1, -35, 0, "1(0)", 0, 1, 36, 71, 115],
@@ -506,19 +506,19 @@ OSRIC.strengthTable["0"] = {
     100: [3, 6, 300, 0, "1-5(1)", 40, 336, 371, 406, 450],
 };
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
-OSRIC.strengthTable["1"] = {
+ARS.strengthTable["1"] = {
     0: [
-        "OSRIC.abilityFields.str.hit",
-        "OSRIC.abilityFields.str.dmg",
-        "OSRIC.abilityFields.str.allow",
-        "OSRIC.abilityFields.str.press",
-        "OSRIC.abilityFields.str.open",
-        "OSRIC.abilityFields.str.bendbars",
-        "OSRIC.abilityFields.str.encumbrance.light",
-        "OSRIC.abilityFields.str.encumbrance.moderate",
-        "OSRIC.abilityFields.str.encumbrance.heavy",
-        "OSRIC.abilityFields.str.encumbrance.severe",
-        "OSRIC.abilityFields.str.encumbrance.max"],
+        "ARS.abilityFields.str.hit",
+        "ARS.abilityFields.str.dmg",
+        "ARS.abilityFields.str.allow",
+        "ARS.abilityFields.str.press",
+        "ARS.abilityFields.str.open",
+        "ARS.abilityFields.str.bendbars",
+        "ARS.abilityFields.str.encumbrance.light",
+        "ARS.abilityFields.str.encumbrance.moderate",
+        "ARS.abilityFields.str.encumbrance.heavy",
+        "ARS.abilityFields.str.encumbrance.severe",
+        "ARS.abilityFields.str.encumbrance.max"],
     1: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
     2: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
     3: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
@@ -553,8 +553,8 @@ OSRIC.strengthTable["1"] = {
 };
 
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
-OSRIC.strengthTable["2"] = {
-    0: ["OSRIC.abilityFields.str.hit", "OSRIC.abilityFields.str.dmg", "OSRIC.abilityFields.str.allow", "OSRIC.abilityFields.str.press", "OSRIC.abilityFields.str.open", "OSRIC.abilityFields.str.bendbars", "OSRIC.abilityFields.str.encumbrance.light", "OSRIC.abilityFields.str.encumbrance.moderate", "OSRIC.abilityFields.str.encumbrance.heavy", "OSRIC.abilityFields.str.encumbrance.severe", "OSRIC.abilityFields.str.encumbrance.max"],
+ARS.strengthTable["2"] = {
+    0: ["ARS.abilityFields.str.hit", "ARS.abilityFields.str.dmg", "ARS.abilityFields.str.allow", "ARS.abilityFields.str.press", "ARS.abilityFields.str.open", "ARS.abilityFields.str.bendbars", "ARS.abilityFields.str.encumbrance.light", "ARS.abilityFields.str.encumbrance.moderate", "ARS.abilityFields.str.encumbrance.heavy", "ARS.abilityFields.str.encumbrance.severe", "ARS.abilityFields.str.encumbrance.max"],
     1: [-5, -4, 1, 3, "1(0)", 0, 2, 3, 4, 5, 7],
     2: [-3, -2, 1, 5, "1(0)", 0, 2, 3, 4, 5, 7],
     3: [-3, -1, 5, 10, "2(0)", 0, 2, 3, 4, 5, 7],
@@ -588,13 +588,13 @@ OSRIC.strengthTable["2"] = {
     100: [3, 6, 335, 480, "16(6)", 40, 336, 375, 414, 453, 480],
 };
 
-OSRIC.dexterityTable = {}
+ARS.dexterityTable = {}
 // Dexterity[abilityScore]={reaction, missile, defensive}
-OSRIC.dexterityTable["0"] = {
+ARS.dexterityTable["0"] = {
     0: [
-        "OSRIC.abilityFields.dex.reaction",
-        "OSRIC.abilityFields.dex.missile",
-        "OSRIC.abilityFields.dex.defensive"
+        "ARS.abilityFields.dex.reaction",
+        "ARS.abilityFields.dex.missile",
+        "ARS.abilityFields.dex.defensive"
     ],
     1: [-3, -3, 4],
     2: [-3, -3, 4],
@@ -622,8 +622,8 @@ OSRIC.dexterityTable["0"] = {
     24: [3, 3, -4],
     25: [3, 3, -4]
 };
-OSRIC.dexterityTable["1"] = {
-    0: ["OSRIC.abilityFields.dex.reaction", "OSRIC.abilityFields.dex.missile", "OSRIC.abilityFields.dex.defensive"],
+ARS.dexterityTable["1"] = {
+    0: ["ARS.abilityFields.dex.reaction", "ARS.abilityFields.dex.missile", "ARS.abilityFields.dex.defensive"],
     1: [-6, -6, 5],
     2: [-4, -4, 5],
     3: [-3, -3, 4],
@@ -650,8 +650,8 @@ OSRIC.dexterityTable["1"] = {
     24: [5, 5, -6],
     25: [5, 5, -6]
 };
-OSRIC.dexterityTable["2"] = {
-    0: ["OSRIC.abilityFields.dex.reaction", "OSRIC.abilityFields.dex.missile", "OSRIC.abilityFields.dex.defensive"],
+ARS.dexterityTable["2"] = {
+    0: ["ARS.abilityFields.dex.reaction", "ARS.abilityFields.dex.missile", "ARS.abilityFields.dex.defensive"],
     1: [-6, -6, 5],
     2: [-4, -4, 5],
     3: [-3, -3, 4],
@@ -680,9 +680,9 @@ OSRIC.dexterityTable["2"] = {
 };
 
 
-OSRIC.wisdomBonusSlots = {}
+ARS.wisdomBonusSlots = {}
 // ability score (1-25) : 0,1,2,3,4,5,6,7 (level/slots)
-OSRIC.wisdomBonusSlots["0"] = {
+ARS.wisdomBonusSlots["0"] = {
     0: [],
     1: [0, 0, 0, 0, 0, 0, 0, 0],
     2: [0, 0, 0, 0, 0, 0, 0, 0],
@@ -711,7 +711,7 @@ OSRIC.wisdomBonusSlots["0"] = {
     25: [0, 3, 2, 1, 1, 0, 0, 0],
 };
 // ability score (1-25) : 0,1,2,3,4,5,6,7 (level/slots)
-OSRIC.wisdomBonusSlots["1"] = {
+ARS.wisdomBonusSlots["1"] = {
     0: [],
     1: [0, 0, 0, 0, 0, 0, 0, 0],
     2: [0, 0, 0, 0, 0, 0, 0, 0],
@@ -740,7 +740,7 @@ OSRIC.wisdomBonusSlots["1"] = {
     25: [0, 4, 3, 3, 3, 3, 3, 1],
 };
 // ability score (1-25) : 0,1,2,3,4,5,6,7 (level/slots)
-OSRIC.wisdomBonusSlots["2"] = {
+ARS.wisdomBonusSlots["2"] = {
     0: [],
     1: [0, 0, 0, 0, 0, 0, 0, 0],
     2: [0, 0, 0, 0, 0, 0, 0, 0],
@@ -768,14 +768,14 @@ OSRIC.wisdomBonusSlots["2"] = {
     24: [0, 4, 3, 3, 3, 3, 2, 0],
     25: [0, 4, 3, 3, 3, 3, 3, 1],
 };
-OSRIC.wisdomTable = {}
+ARS.wisdomTable = {}
 // Wisdom[abilityScore]={magic adj, spell bonuses, spell failure, spell imm., MAC base, PSP bonus }
-OSRIC.wisdomTable["0"] = {
+ARS.wisdomTable["0"] = {
     0: [
-        "OSRIC.abilityFields.wis.magic",
-        "OSRIC.abilityFields.wis.bonus",
-        "OSRIC.abilityFields.wis.failure",
-        "OSRIC.abilityFields.wis.imm"
+        "ARS.abilityFields.wis.magic",
+        "ARS.abilityFields.wis.bonus",
+        "ARS.abilityFields.wis.failure",
+        "ARS.abilityFields.wis.imm"
     ],
     1: [-3, "None", 0, 0, 0, 0],
     2: [-3, "None", 0, 0, 0, 0],
@@ -813,8 +813,8 @@ OSRIC.wisdomTable["0"] = {
     124: [5, "Bonus Spells: 3x1st, 2x2nd, 1x3rd, 1x4th", 0, 0],
     125: [5, "Bonus Spells: 3x1st, 2x2nd, 1x3rd, 1x4th", 0, 0]
 };
-OSRIC.wisdomTable["1"] = {
-    0: ["OSRIC.abilityFields.wis.magic", "OSRIC.abilityFields.wis.bonus", "OSRIC.abilityFields.wis.failure", "OSRIC.abilityFields.wis.imm"],
+ARS.wisdomTable["1"] = {
+    0: ["ARS.abilityFields.wis.magic", "ARS.abilityFields.wis.bonus", "ARS.abilityFields.wis.failure", "ARS.abilityFields.wis.imm"],
     1: [-3, "None", 50, "None", 0, 0],
     2: [-3, "None", 50, "None", 0, 0],
     3: [-3, "None", 50, "None", 0, 0],
@@ -851,12 +851,12 @@ OSRIC.wisdomTable["1"] = {
     124: [4, "Bonus Spells: 4x1st, 3x2nd, 3x3rd, 3x4th, 3x5th, 2x6th", 0, "Spells: cause fear,charm person, command, friends, hypnotism, forget, hold person, enfeeble, scare, fear, charm monster, confusion, emotion, fumble, suggestion, chaos, feeblemind, hold monster,magic jar,quest, geas, mass suggestion, rod of ruleship"],
     125: [4, "Bonus Spells: 4x1st, 3x2nd, 3x3rd, 3x4th, 3x5th, 3x6th,1x7th", 0, "Spells: cause fear,charm person, command, friends, hypnotism, forget, hold person, enfeeble, scare, fear, charm monster, confusion, emotion, fumble, suggestion, chaos, feeblemind, hold monster,magic jar,quest, geas, mass suggestion, rod of ruleship, antipathy/sympath, death spell,mass charm"]
 };
-OSRIC.wisdomTable["2"] = {
+ARS.wisdomTable["2"] = {
     0: [
-        "OSRIC.abilityFields.wis.magic",
-        "OSRIC.abilityFields.wis.bonus",
-        "OSRIC.abilityFields.wis.failure",
-        "OSRIC.abilityFields.wis.imm",
+        "ARS.abilityFields.wis.magic",
+        "ARS.abilityFields.wis.bonus",
+        "ARS.abilityFields.wis.failure",
+        "ARS.abilityFields.wis.imm",
         //MAC base?,
         //PSP bonus?,
     ],
@@ -896,15 +896,15 @@ OSRIC.wisdomTable["2"] = {
     124: [4, "Bonus Spells: 4x1st, 3x2nd, 3x3rd, 3x4th, 3x5th, 2x6th", 0, "Spells: cause fear,charm person, command, friends, hypnotism, forget, hold person, enfeeble, scare, fear, charm monster, confusion, emotion, fumble, suggestion, chaos, feeblemind, hold monster,magic jar,quest, geas, mass suggestion, rod of ruleship"],
     125: [4, "Bonus Spells: 4x1st, 3x2nd, 3x3rd, 3x4th, 3x5th, 3x6th,1x7th", 0, "Spells: cause fear,charm person, command, friends, hypnotism, forget, hold person, enfeeble, scare, fear, charm monster, confusion, emotion, fumble, suggestion, chaos, feeblemind, hold monster,magic jar,quest, geas, mass suggestion, rod of ruleship, antipathy/sympath, death spell,mass charm"]
 };
-OSRIC.constitutionTable = {}
+ARS.constitutionTable = {}
 // Constitution[abilityScore]={hp, system shock, resurrection survivial, poison save, regeneration, psp bonus}
-OSRIC.constitutionTable["0"] = {
+ARS.constitutionTable["0"] = {
     0: [
-        "OSRIC.abilityFields.con.hp",
-        "OSRIC.abilityFields.con.shock",
-        "OSRIC.abilityFields.con.survival",
-        "OSRIC.abilityFields.con.poison",
-        "OSRIC.abilityFields.con.regen"
+        "ARS.abilityFields.con.hp",
+        "ARS.abilityFields.con.shock",
+        "ARS.abilityFields.con.survival",
+        "ARS.abilityFields.con.poison",
+        "ARS.abilityFields.con.regen"
     ],
     1: [[-2], 35, 40, 0, 0, 0],
     2: [[-2], 35, 40, 0, 0, 0],
@@ -933,8 +933,8 @@ OSRIC.constitutionTable["0"] = {
     25: [[2, 5], 99, 100, 0, 0, 0]
 };
 // Constitution[abilityScore]={hp, system shock, resurrection survivial, poison save, regeneration, psp bonus}
-OSRIC.constitutionTable["1"] = {
-    0: ["OSRIC.abilityFields.con.hp", "OSRIC.abilityFields.con.shock", "OSRIC.abilityFields.con.survival", "OSRIC.abilityFields.con.poison", "OSRIC.abilityFields.con.regen"],
+ARS.constitutionTable["1"] = {
+    0: ["ARS.abilityFields.con.hp", "ARS.abilityFields.con.shock", "ARS.abilityFields.con.survival", "ARS.abilityFields.con.poison", "ARS.abilityFields.con.regen"],
     1: [[-2], 35, 40, 0, "None", 0],
     2: [[-2], 35, 40, 0, "None", 0],
     3: [[-2], 35, 40, 0, "None", 0],
@@ -962,8 +962,8 @@ OSRIC.constitutionTable["1"] = {
     25: [[2, 7], 100, 100, 4, "1 turn", 0]
 };
 // Constitution[abilityScore]={hp, system shock, resurrection survivial, poison save, regeneration, psp bonus}
-OSRIC.constitutionTable["2"] = {
-    0: ["OSRIC.abilityFields.con.hp", "OSRIC.abilityFields.con.shock", "OSRIC.abilityFields.con.survival", "OSRIC.abilityFields.con.poison", "OSRIC.abilityFields.con.regen"],
+ARS.constitutionTable["2"] = {
+    0: ["ARS.abilityFields.con.hp", "ARS.abilityFields.con.shock", "ARS.abilityFields.con.survival", "ARS.abilityFields.con.poison", "ARS.abilityFields.con.regen"],
     1: [[-3], 25, 30, -2, "None", 0],
     2: [[-2], 30, 35, -1, "None", 0],
     3: [[-2], 35, 40, 0, "None", 0],
@@ -990,13 +990,13 @@ OSRIC.constitutionTable["2"] = {
     24: [[2, 7], 99, 100, 3, "1/2", 9],
     25: [[2, 7], 100, 100, 4, "1 turn", 10]
 };
-OSRIC.charismaTable = {};
+ARS.charismaTable = {};
 // Charisma[abilityScore]={max hench,loyalty base, reaction adj}
-OSRIC.charismaTable["0"] = {
+ARS.charismaTable["0"] = {
     0: [
-        "OSRIC.abilityFields.cha.max",
-        "OSRIC.abilityFields.cha.loyalty",
-        "OSRIC.abilityFields.cha.reaction"
+        "ARS.abilityFields.cha.max",
+        "ARS.abilityFields.cha.loyalty",
+        "ARS.abilityFields.cha.reaction"
     ],
     1: [1, -30, -25],
     2: [1, -30, -25],
@@ -1025,8 +1025,8 @@ OSRIC.charismaTable["0"] = {
     25: [20, 50, 40],
 };
 
-OSRIC.charismaTable["1"] = {
-    0: ["OSRIC.abilityFields.cha.max", "OSRIC.abilityFields.cha.loyalty", "OSRIC.abilityFields.cha.reaction"],
+ARS.charismaTable["1"] = {
+    0: ["ARS.abilityFields.cha.max", "ARS.abilityFields.cha.loyalty", "ARS.abilityFields.cha.reaction"],
     1: [1, -30, -25],
     2: [1, -30, -25],
     3: [1, -30, -25],
@@ -1054,8 +1054,8 @@ OSRIC.charismaTable["1"] = {
     25: [20, 50, 40],
 };
 
-OSRIC.charismaTable["2"] = {
-    0: ["OSRIC.abilityFields.cha.max", "OSRIC.abilityFields.cha.loyalty", "OSRIC.abilityFields.cha.reaction"],
+ARS.charismaTable["2"] = {
+    0: ["ARS.abilityFields.cha.max", "ARS.abilityFields.cha.loyalty", "ARS.abilityFields.cha.reaction"],
     1: [0, -8, -7],
     2: [1, -7, -6],
     3: [1, -6, -5],
@@ -1084,15 +1084,15 @@ OSRIC.charismaTable["2"] = {
 };
 
 
-OSRIC.intelligenceTable = {}
+ARS.intelligenceTable = {}
 // Intelligence[abilityScore]={# languages, spelllevel, learn spell, max spells, illusion immunity, MAC mod, PSP Bonus,MTHACO bonus}
-OSRIC.intelligenceTable["0"] = {
+ARS.intelligenceTable["0"] = {
     0: [
-        "OSRIC.abilityFields.int.languages",
-        "OSRIC.abilityFields.int.level",
-        "OSRIC.abilityFields.int.chance",
-        "OSRIC.abilityFields.int.max",
-        "OSRIC.abilityFields.int.imm"
+        "ARS.abilityFields.int.languages",
+        "ARS.abilityFields.int.level",
+        "ARS.abilityFields.int.chance",
+        "ARS.abilityFields.int.max",
+        "ARS.abilityFields.int.imm"
     ],
     1: [0, 0, 0, 0, 0, 0, 0, 0],
     2: [0, 0, 0, 0, 0, 0, 0, 0],
@@ -1129,8 +1129,8 @@ OSRIC.intelligenceTable["0"] = {
     125: [0, 0, 0, "", ""],
 };
 // Intelligence[abilityScore]={# languages, spelllevel, learn spell, max spells, illusion immunity, MAC mod, PSP Bonus,MTHACO bonus}
-OSRIC.intelligenceTable["1"] = {
-    0: ["OSRIC.abilityFields.int.languages", "OSRIC.abilityFields.int.level", "OSRIC.abilityFields.int.chance", "OSRIC.abilityFields.int.max", "OSRIC.abilityFields.int.imm"],
+ARS.intelligenceTable["1"] = {
+    0: ["ARS.abilityFields.int.languages", "ARS.abilityFields.int.level", "ARS.abilityFields.int.chance", "ARS.abilityFields.int.max", "ARS.abilityFields.int.imm"],
     1: [0, 0, 0, 0, "None", 0, 0, 0],
     2: [1, 0, 0, 0, "None", 0, 0, 0],
     3: [1, 0, 0, 0, "None", 0, 0, 0],
@@ -1166,8 +1166,8 @@ OSRIC.intelligenceTable["1"] = {
     125: [20, 9, 100, "All", "Level: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th"]
 };
 // Intelligence[abilityScore]={# languages, spelllevel, learn spell, max spells, illusion immunity, MAC mod, PSP Bonus,MTHACO bonus}
-OSRIC.intelligenceTable["2"] = {
-    0: ["OSRIC.abilityFields.int.languages", "OSRIC.abilityFields.int.level", "OSRIC.abilityFields.int.chance", "OSRIC.abilityFields.int.max", "OSRIC.abilityFields.int.imm"],
+ARS.intelligenceTable["2"] = {
+    0: ["ARS.abilityFields.int.languages", "ARS.abilityFields.int.level", "ARS.abilityFields.int.chance", "ARS.abilityFields.int.max", "ARS.abilityFields.int.imm"],
     1: [0, 0, 0, 0, "None", 0, 0, 0],
     2: [1, 0, 0, 0, "None", 0, 0, 0],
     3: [1, 0, 0, 0, "None", 0, 0, 0],
@@ -1203,7 +1203,7 @@ OSRIC.intelligenceTable["2"] = {
     125: [20, 9, 100, "All", "Level: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th"]
 };
 
-OSRIC.saveArrayMap = {
+ARS.saveArrayMap = {
     'paralyzation': 0,
     'poison': 0,
     'death': 0,
@@ -1219,8 +1219,8 @@ OSRIC.saveArrayMap = {
     'spell': 4,
 }
 // para/poison/Death, Rod/staff/wand, petri/Poly, Breath, Spell
-OSRIC.npcSaveTable = {
-    // OSRIC 
+ARS.npcSaveTable = {
+    // ARS.
     "0": {
         0: [16, 18, 17, 20, 19],
         1: [14, 16, 15, 17, 17],
@@ -1297,12 +1297,12 @@ OSRIC.npcSaveTable = {
     }
 }
 
-OSRIC.currencyType = [
+ARS.currencyType = [
     'cp', 'sp', 'ep', 'gp', 'pp'
 ]
 // These values are a copper base value. 
 // // game.osric.config.settings.osricVariant
-OSRIC.currencyValue = {
+ARS.currencyValue = {
     "0": {
         "cp": 1,
         "sp": 10,
@@ -1326,12 +1326,12 @@ OSRIC.currencyValue = {
     }
 }
 
-OSRIC.currencyWeight = {
+ARS.currencyWeight = {
     "0": 10,
     "1": 10,
     "2": 50,
 }
-OSRIC.itemTypes = [
+ARS.itemTypes = [
     "Alchemical",
     "Ammunition",
     "Animal",
@@ -1352,7 +1352,7 @@ OSRIC.itemTypes = [
     "Other"
 ];
 
-OSRIC.itemRarityTypes = [
+ARS.itemRarityTypes = [
     "Common",
     "Uncommon",
     "Rare",
@@ -1361,7 +1361,7 @@ OSRIC.itemRarityTypes = [
     "Other"
 ]
 // Modifiers to be applied when distance is > medium/long
-OSRIC.rangeModifiers = {
+ARS.rangeModifiers = {
     "short": 0,
     "medium": -2,
     "long": -5

@@ -1,7 +1,7 @@
 
 {{!-- {{log "skills-block.hbs" data}} --}}
 <fieldset class="border-top">
-    <legend>{{ localize "OSRIC.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
+    <legend>{{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
     <div class="category">
         <div class="item-list">
             <div class="actor-titles">
@@ -23,7 +23,7 @@
                     <div class="item-details text-trunc">{{item.system.features.formula}}</div>
                     <div class="text-trunc">
                         {{#if (eq item.system.features.ability 'none')}}{{item.system.features.target}}
-                        {{else}}{{localize (concat "OSRIC.abilityTypes." item.system.features.ability)}} ({{lookup (lookup @root.system.abilities item.system.features.ability) 'value'}})
+                        {{else}}{{localize (concat "ARS.abilityTypes." item.system.features.ability)}} ({{lookup (lookup @root.system.abilities item.system.features.ability) 'value'}})
                         {{/if}}
                     </div>
                     <div class="item-controls">

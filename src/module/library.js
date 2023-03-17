@@ -1,4 +1,4 @@
-import { OSRICItem } from "./item/item.js";
+import { ARSItem } from "./item/item.js";
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as debug from "./debug.js";

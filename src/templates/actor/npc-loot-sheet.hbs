@@ -19,7 +19,7 @@
                 <div class="category inventory">
                     <div class="actor-titles item-titles" >
                         <div class="flexrow actor-header item-header">
-                            <span align="left" class="item-name">{{ localize (concat "OSRIC.inventoryTypes." category) }}</span>
+                            <span align="left" class="item-name">{{ localize (concat "ARS.inventoryTypes." category) }}</span>
                         </div>
                     </div>
                     {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
@@ -29,7 +29,7 @@
                                 <div class="item-image"></div>
                                 <div class="item-name-details flexrow">
                                     <div>
-                                        <div class="item-name"><h4>{{localize "OSRIC.Name"}}</h4></div>
+                                        <div class="item-name"><h4>{{localize "ARS.Name"}}</h4></div>
                                     </div>
                                 </div>
                                 <div class="short-field"><i class="fas fa-hashtag"></i></div>
@@ -75,7 +75,7 @@
         </div>
             {{#if @root.game.user.isGM}}
             {{else}}
-                <div class="button-box rollable share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "OSRIC.currency.split" }}</div>
+                <div class="button-box rollable share-looted-coins" data-tooltip="Share all remaining coins with party"><i class="fas fa-balance-scale"></i> {{localize "ARS.currency.split" }}</div>
             {{/if}}        
     </div>
 

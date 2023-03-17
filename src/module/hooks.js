@@ -4,8 +4,8 @@
  * 
  */
 
-import { OSRICItem } from "./item/item.js";
-import { OSRIC } from './config.js';
+import { ARSItem } from "./item/item.js";
+import { ARS } from './config.js';
 import * as chatManager from "./chat.js";
 import * as utilitiesManager from "./utilities.js";
 import * as macrosManager from "./macros.js";
@@ -19,8 +19,8 @@ import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
-import { addTradeButton, OSRICItemTrade, TradeManager } from "./apps/item-trade.js";
-import { OSRICItemBrowser } from "./apps/item-browser.js";
+import { addTradeButton, ARSItemTrade, TradeManager } from "./apps/item-trade.js";
+import { ARSItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
 
 export default function () {
@@ -239,7 +239,7 @@ export default function () {
         // when they click it later.
         if (!game.osric.ui?.itembrowser) {
             game.osric.ui = {
-                itembrowser: new OSRICItemBrowser()
+                itembrowser: new ARSItemBrowser()
             }
         }
 
@@ -264,7 +264,7 @@ export default function () {
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
     Hooks.on("hotbarDrop", (bar, data, slot) => {
         // console.log("hooks.js hotbarDrop", { bar, data, slot });
-        macrosManager.createOSRICMacro(data, slot);
+        macrosManager.createARSMacro(data, slot);
         return false;
     });
 
@@ -304,7 +304,7 @@ export default function () {
     //  */
     // Hooks.once("ready", async function () {
     //   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-    //   Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createOSRICMacro(data, slot));
+    //   Hooks.on("hotbarDrop", (bar, data, slot) => macrosManager.createARSMacro(data, slot));
     // });
 
     /**
@@ -532,21 +532,21 @@ export default function () {
         // initLibrary.buildPackItemList();
     });
 
-    // Hooks.on('renderOSRICLootableSheet ', async (lootable, html, data) => {
-    //     console.log("hooks.js openOSRICLootableSheet", { lootable, html })
+    // Hooks.on('renderARSLootableSheet ', async (lootable, html, data) => {
+    //     console.log("hooks.js openARSLootableSheet", { lootable, html })
     // });
 
 
     //hooks for when lootable sheets close for lock flags
-    Hooks.on('closeOSRICLootableSheet', async (lootable, html) => {
-        // console.log("hooks.js closeOSRICLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+    Hooks.on('closeARSLootableSheet', async (lootable, html) => {
+        // console.log("hooks.js closeARSLootableSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {
             _unlockSheet(lootable);
         }
     });
-    Hooks.on('closeOSRICNPCSheet', async (lootable, html) => {
-        // console.log("hooks.js closeOSRICNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
+    Hooks.on('closeARSNPCSheet', async (lootable, html) => {
+        // console.log("hooks.js closeARSNPCSheet", { lootable, html }, lootable.alreadyBeeingLooted)
         // when pc closes the loot window, remove opened flag
         if (!game.user.isGM) {
             _unlockSheet(lootable);
