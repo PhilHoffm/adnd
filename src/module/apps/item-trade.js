@@ -230,22 +230,27 @@ export function addTradeButton(app, html) {
         `</button>`);
 
     tradeButton.click(async function (env) {
-        // console.log("item-trade.js tradeButton", { env })
-        const player = await _getTradeCustomer();
-        // this needs to go after finding trade customer..
-        const trader = await _getSourceOfTrade();
-        //
+        const playerConnected = game.users.some(u => { return (u.active && u !== game.user) });
+        if (playerConnected) {
+            // console.log("item-trade.js tradeButton", { env })
+            const player = await _getTradeCustomer();
+            // this needs to go after finding trade customer..
+            const trader = await _getSourceOfTrade();
+            //
 
-        if (!trader) {
-            ui.notifications.error(`Must control an actor to trade items.`);
-        }
-        const itemtrade = new OSRICItemTrade({ trader: trader, customer: player })
-        if (itemtrade) {
-            game.osric.ui.itemtrade = itemtrade;
-            itemtrade._requestTradeWithPlayer();
-            ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
+            if (!trader) {
+                ui.notifications.error(`Must control an actor to trade items.`);
+            }
+            const itemtrade = new OSRICItemTrade({ trader: trader, customer: player })
+            if (itemtrade) {
+                game.osric.ui.itemtrade = itemtrade;
+                itemtrade._requestTradeWithPlayer();
+                ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
+            } else {
+                ui.notifications.error(`Cannot create Trade widow...`);
+            }
         } else {
-            ui.notifications.error(`Cannot create Trade widow...`);
+            ui.notifications.warn(`No one is connected you can trade with.`);
         }
     });
 
