@@ -417,8 +417,8 @@ export class ARSTokenConfig extends TokenConfig {
     async getData() {
         console.log("overrides.js ARSTokenConfig getData", {})
         const sheetData = await super.getData();
-        sheetData.config = ARS.
-            console.log("overrides.js ARSTokenConfig getData", { sheetData })
+        sheetData.config = ARS;
+        console.log("overrides.js ARSTokenConfig getData", { sheetData })
         return sheetData;
     }
 
