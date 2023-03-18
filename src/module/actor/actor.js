@@ -3,6 +3,7 @@ import { ARSDicer } from "../dice/dicer.js";
 import { DiceManager } from "../dice/dice.js";
 import * as action from "../apps/action.js";
 import * as utilitiesManager from "../utilities.js";
+import * as effectManager from "../effect/effects.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
@@ -2232,7 +2233,7 @@ export class ARSActor extends Actor {
    */
   getActiveEffects(sourceItem = undefined) {
     // let activeEffects = [];
-    // console.log("actor.js getActiveEffects", { sourceItem })
+    console.trace("actor.js getActiveEffects", { sourceItem })
     let activeEffects = this.effects.filter(effect => !effect.disabled && !effect.isSuppressed);
 
     // check for effects that are on the item only used in combat
@@ -2242,6 +2243,31 @@ export class ARSActor extends Actor {
         activeEffects = activeEffects.concat(inCombatOnly);
     }
 
+    //TODO: include ActiveEffects from other when inside the effect radius
+    // const token = this.getToken();
+    // if (token) {
+    //   canvas.tokens?.placeables.forEach(t => {
+    //     if (token != t) {
+    //       console.log("getActiveEffects()", { token, t })
+
+    //       const auraEffects =
+    //         t.document.actor.effects.filter(effect => !effect.disabled && !effect.isSuppressed).filter(effect => {
+    //           return effect.changes.some(changes => {
+    //             return changes.key.toLowerCase() === 'aura';
+    //           })
+    //         });
+    //       for (const effect of auraEffects) {
+    //         const auraInfo = effectManager.getAuraInfo(effect, token);
+    //         if (auraInfo) {
+    //           const tokenDistance = token.getDistance(t.document);
+    //           if (token.disposition === auraInfo.disposition && tokenDistance <= auraInfo.distance) {
+    //             console.log(`getActiveEffects() ${token.name} is within ${t.document.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, {})
+    //           }
+    //         }
+    //       }
+    //     }
+    //   }); // canvas
+    // }
     // console.log("actor.js getActiveEffects", { activeEffects })
     return activeEffects;
   }

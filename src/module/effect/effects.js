@@ -2,7 +2,7 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import { CombatManager } from "../combat/combat.js";
 import * as debug from "../debug.js"
-
+import { ARS } from '../config.js';
 
 
 /**
@@ -625,4 +625,71 @@ export function getActiveEffects(sourceItem = undefined) {
 
     // console.log("actor.js getActiveEffects", { activeEffects })
     return activeEffects;
+}
+
+/**
+ * 
+ * Get Aura information from an effect
+ * 
+ * @param {*} effect 
+ * @param {*} tokenToTest 
+ * @returns 
+ */
+export function getAuraInfo(effect, tokenToTest) {
+    let auraInfo = undefined;
+    // console.log("effects.js getAuraInfo", { effect })
+    //only a single aura allowed per "effect"
+    const change = effect.changes.find(c => c.key.toLowerCase() === 'aura');
+    if (change) {
+        let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
+        distance = parseInt(distance);
+        if (ARS.htmlBasicColors[color])
+            color = ARS.htmlBasicColors[color];
+        let isSquare = false;
+        if (shape == 'square')
+            isSquare = true;
+        if (opacity)
+            opacity = parseFloat(opacity);
+
+        // game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
+        // game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
+        // game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
+        let visibleAura = false;
+        let affectedBy = false;
+        let disposition = game.osric.const.TOKEN_DISPOSITIONS.HOSTILE;
+
+        switch (faction) {
+            case 'self':
+            case 'ally':
+            case 'friend':
+            case 'friendly':
+            case 'neutral':
+                if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY ||
+                    tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL) {
+                    visibleAura = true;
+                }
+                disposition = game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY;
+                break;
+            case 'foe':
+            case 'enemy':
+                if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.HOSTILE) {
+                    visibleAura = true;
+                }
+                break;
+
+            default:
+                break
+        }
+
+        auraInfo = {
+            distance: distance,
+            color: color,
+            isSquare: isSquare,
+            opacity: opacity,
+            visibleAura: visibleAura,
+            disposition: disposition,
+        }
+    }
+
+    return auraInfo;
 }

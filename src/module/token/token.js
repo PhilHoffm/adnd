@@ -95,48 +95,11 @@ export class ARSToken extends Token {
         // console.log("token.js updateActiveEffectAura", { auraEffects });
 
         for (const effect of auraEffects) {
-            // console.log("token.js updateActiveEffectAura", { effect })
-            //only a single aura allowed per "effect"
-            const change = effect.changes.find(c => c.key.toLowerCase() === 'aura');
-            let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
-            distance = parseInt(distance);
-            if (ARS.htmlBasicColors[color])
-                color = ARS.htmlBasicColors[color];
-            let isSquare = false;
-            if (shape == 'square')
-                isSquare = true;
-            if (opacity)
-                opacity = parseFloat(opacity);
-
-            // game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
-            // game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
-            // game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
-            let visibleAura = false;
-            switch (faction) {
-                case 'self':
-                case 'ally':
-                case 'friend':
-                case 'friendly':
-                case 'neutral':
-                    if (this.document.disposition === game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY ||
-                        this.document.disposition === game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL) {
-                        visibleAura = true;
-                    }
-                    break;
-                case 'foe':
-                case 'enemy':
-                    if (this.document.disposition === game.osric.const.TOKEN_DISPOSITIONS.HOSTILE) {
-                        visibleAura = true;
-                    }
-                    break;
-
-                default:
-                    break
-            }
+            const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
             // console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
-            if (visibleAura || game.user.isGM) {
-                const aura = new TokenAura(this, distance, color, isSquare, opacity);
+            if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
+                const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
                 this.auraContainer.addChild(aura);
             }
         }
