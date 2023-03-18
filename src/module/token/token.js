@@ -92,10 +92,10 @@ export class ARSToken extends Token {
                 })
             });
 
-        console.log("token.js updateActiveEffectAura", { auraEffects });
+        // console.log("token.js updateActiveEffectAura", { auraEffects });
 
         for (const effect of auraEffects) {
-            console.log("token.js updateActiveEffectAura", { effect })
+            // console.log("token.js updateActiveEffectAura", { effect })
             //only a single aura allowed per "effect"
             const change = effect.changes.find(c => c.key.toLowerCase() === 'aura');
             let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
@@ -134,7 +134,7 @@ export class ARSToken extends Token {
                     break
             }
 
-            console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
+            // console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
             if (visibleAura || game.user.isGM) {
                 const aura = new TokenAura(this, distance, color, isSquare, opacity);
                 this.auraContainer.addChild(aura);
