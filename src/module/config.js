@@ -1366,3 +1366,16 @@ ARS.rangeModifiers = {
     "medium": -2,
     "long": -5
 }
+
+ARS.htmlBasicColors = {
+    "red": "#FF0000",
+    "green": "#008000",
+    "blue": "#0000FF",
+    "yellow": "#FFFF00",
+    "cyan": "#00FFFF",
+    "magenta": "#FF00FF",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "gray": "#808080",
+    "orange": "#FFA500",
+}

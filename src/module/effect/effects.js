@@ -603,3 +603,26 @@ export async function manageEffectExpirations(worldTime) {
 
     console.log("effects.js manageEffectExpirations _expireEffects DONE");
 }
+
+/**
+   * 
+   * Returns enabled/active effects
+   * 
+   * @param {*} sourceItem Item this is from? (or not)
+   * @returns {Array}
+   */
+export function getActiveEffects(sourceItem = undefined) {
+    // let activeEffects = [];
+    console.log("effects.js getActiveEffects", this, { sourceItem })
+    let activeEffects = this.effects.filter(effect => !effect.disabled && !effect.isSuppressed);
+
+    // check for effects that are on the item only used in combat
+    if (sourceItem) {
+        const inCombatOnly = sourceItem.getItemUseOnlyEffects();
+        if (inCombatOnly.length)
+            activeEffects = activeEffects.concat(inCombatOnly);
+    }
+
+    // console.log("actor.js getActiveEffects", { activeEffects })
+    return activeEffects;
+}

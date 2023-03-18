@@ -79,6 +79,15 @@ export default function () {
     });
 
     Hooks.on("updateActiveEffect", (effect, options, id) => {
+        const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'aura');
+        if (auraFound) {
+            console.log("hooks.js updateActiveEffect", { auraFound });
+            canvas.tokens.placeables.forEach(t => {
+                if (t.hasAura) {
+                    t._updateAuras()
+                }
+            });
+        }
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
         // if (['character', 'npc'].includes(effect.parent.type)) {
@@ -582,17 +591,17 @@ export default function () {
         console.log("hooks.js postSkillRoll", { target, success, type });
     });
 
-    /** canvas */
-    Hooks.on('canvasReady', (canvas) => {
-        console.log("hooks.js canvasReady", { canvas });
+    // /** canvas */
+    // Hooks.on('canvasReady', (canvas) => {
+    //     console.log("hooks.js canvasReady", { canvas });
 
-        // canvas.tokens.placeables.forEach(t => {
-        //     if (t.auraContainer.addChildren) {
-        //         t.draw();
-        //     }
-        // });
+    //     // canvas.tokens.placeables.forEach(t => {
+    //     //     if (t.auraContainer.addChildren) {
+    //     //         t.draw();
+    //     //     }
+    //     // });
 
-    });
+    // });
 
     /**
      * hook for rendering settins config
