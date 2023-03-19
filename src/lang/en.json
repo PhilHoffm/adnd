@@ -611,6 +611,9 @@
     },    
 
     "SETTINGS" :{
+        "floatingHudStaticPosition": "HUD: Static Position",
+        "floatingHudStaticPositionTT": "Floating HUD position is lower, left otherwise below token selected",
+
         "OsricinitiativeFormula": "Initiative: Dice formula",
         "OsricinitiativeFormulaTT": "Formula of the dice rolls for initative.",
 

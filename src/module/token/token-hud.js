@@ -54,36 +54,46 @@ export async function actionsHUD(token, selected) {
     // Create the floating window element
     const floatingHudWindow = document.createElement('div');
 
-    const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
-        tokenHeight = Math.round(token.h * canvas.stage.scale.y),
-        left = Math.round(token.worldTransform.tx),
-        top = Math.round(token.worldTransform.ty),
-        right = left + tokenWidth,
-        bottom = top + tokenHeight;
-
     const hudWidth = 600;
     const hudHeight = 50;
-    const tokenHudOffset = 35;
-    let hudBottomPosition = bottom + tokenHudOffset;
-    let hudLeftPostiion = left;
+    let hudBottomPosition, hudLeftPostiion;
+    if (game.settings.get("osric", "floatingHudStaticPosition")) {
+        const hudBottomOffset = 100;
+        const element = document.getElementById('ui-bottom');
+        const position = element.getBoundingClientRect();
 
-    // adjust position if it's on the edge
-    const viewportWidth = document.documentElement.clientWidth;
-    const viewportHeight = document.documentElement.clientHeight;
+        hudBottomPosition = position.top - hudBottomOffset;
+        hudLeftPostiion = position.left;
+    } else {
+        const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
+            tokenHeight = Math.round(token.h * canvas.stage.scale.y),
+            left = Math.round(token.worldTransform.tx),
+            top = Math.round(token.worldTransform.ty),
+            right = left + tokenWidth,
+            bottom = top + tokenHeight;
 
-    //to far down
-    if ((bottom + tokenHudOffset) > viewportHeight) {
-        hudBottomPosition = top + tokenHudOffset;
+        const tokenHudOffset = 35;
+        hudBottomPosition = bottom + tokenHudOffset;
+        hudLeftPostiion = left;
+
+        // adjust position if it's on the edge
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = document.documentElement.clientHeight;
+
+        //to far down
+        if ((bottom + tokenHudOffset) > viewportHeight) {
+            hudBottomPosition = top + tokenHudOffset;
+        }
+        //to far left
+        if (left < 0) {
+            hudLeftPostiion = right;
+        }
+        //to far right
+        if (left + 100 > viewportWidth) {
+            hudLeftPostiion = Math.round(viewportWidth / 2);
+        }
+        //
     }
-    //to far left
-    if (left < 0) {
-        hudLeftPostiion = right;
-    }
-    //to far right
-    if (left + 100 > viewportWidth) {
-        hudLeftPostiion = Math.round(viewportWidth / 2);
-    }
-    //
 
     // console.log("token-hud.js", { left, right, top, bottom, viewportHeight, viewportWidth })
     floatingHudWindow.id = 'floatingHudWindow';

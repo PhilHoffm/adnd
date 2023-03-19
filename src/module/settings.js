@@ -445,6 +445,16 @@ export const registerSystemSettings = function () {
     }
   });
 
+  //const floatingHudStaticPosition = game.settings.get("osric", "floatingHudStaticPosition");
+  game.settings.register("osric", "floatingHudStaticPosition", {
+    name: "SETTINGS.floatingHudStaticPosition",
+    hint: "SETTINGS.floatingHudStaticPositionTT",
+    scope: "world",
+    config: true,
+    default: true,
+    type: Boolean,
+  });
+
   //const encumbranceIncludeCoin = game.settings.get("osric", "encumbranceIncludeCoin");
   game.settings.register("osric", "encumbranceIncludeCoin", {
     name: "SETTINGS.encumbranceIncludeCoin",

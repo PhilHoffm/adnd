@@ -81,7 +81,7 @@ export default function () {
     Hooks.on("updateActiveEffect", (effect, options, id) => {
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'aura');
         if (auraFound) {
-            console.log("hooks.js updateActiveEffect", { auraFound });
+            // console.log("hooks.js updateActiveEffect", { auraFound });
             canvas.tokens.placeables.forEach(t => {
                 if (t.hasAura) {
                     t._updateAuras()
@@ -474,7 +474,7 @@ export default function () {
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
-        console.log("hooks.js controlToken", { token, selected })
+        // console.log("hooks.js controlToken", { token, selected })
 
         // only GM can see the quick buttons
         if (game.user.isGM)
