@@ -2233,7 +2233,7 @@ export class ARSActor extends Actor {
    */
   getActiveEffects(sourceItem = undefined) {
     // let activeEffects = [];
-    console.trace("actor.js getActiveEffects", { sourceItem })
+    // console.log("actor.js getActiveEffects", { sourceItem })
     let activeEffects = this.effects.filter(effect => !effect.disabled && !effect.isSuppressed);
 
     // check for effects that are on the item only used in combat
