@@ -316,8 +316,8 @@ export class ARSItemTrade extends Application {
         const data = await super.getData();
         data.this = this;
         data.game = game;
-        data.config = ARS.
-            data.trader = {
+        data.config = ARS;
+        data.trader = {
             actor: this.trader.actor,
             currency: this._buildCurrencyList(this.trader.actor),
             offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),

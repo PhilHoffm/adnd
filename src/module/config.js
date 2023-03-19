@@ -1220,7 +1220,7 @@ ARS.saveArrayMap = {
 }
 // para/poison/Death, Rod/staff/wand, petri/Poly, Breath, Spell
 ARS.npcSaveTable = {
-    // ARS.
+    // ARS 
     "0": {
         0: [16, 18, 17, 20, 19],
         1: [14, 16, 15, 17, 17],

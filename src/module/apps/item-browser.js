@@ -146,9 +146,9 @@ export class ARSItemBrowser extends Application {
         data.this = this;
         data.filters = this.filters;
         data.game = game;
-        data.config = ARS.
+        data.config = ARS;
 
-            data.items = this.items;
+        data.items = this.items;
         // filter item list by source
         if (this.filters.source && this.filters.source !== 'All') {
             data.items = data.items.filter((i) => {
