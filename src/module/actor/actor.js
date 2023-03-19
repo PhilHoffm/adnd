@@ -1962,8 +1962,17 @@ export class ARSActor extends Actor {
     const _insertSpellByLevel = (spellsByLevel, spell, spellType) => {
       const spellLevel = spell.system.level;
       const spellId = spell.id;
-      if (!spellsByLevel[spellType][spellLevel]) spellsByLevel[spellType][spellLevel] = {};
+      if (!spellsByLevel[spellType][spellLevel])
+        spellsByLevel[spellType][spellLevel] = {};
       spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+
+      // Sort the entries by spell.name value
+      spellsByLevel[spellType][spellLevel] = Object.fromEntries(
+        Object.entries(spellsByLevel[spellType][spellLevel]).sort((a, b) => {
+          return a[1].localeCompare(b[1]);
+        })
+      );
+
       return spellsByLevel;
     };
 
@@ -2031,9 +2040,9 @@ export class ARSActor extends Actor {
     let minorFilter = [];
     actor.system.classes.forEach(c => {
       if (c.system.features.focus.minor)
-        minorFilter.push(c.system.features.focus.minor)
+        minorFilter.push(c.system.features.focus.minor.replace(/\s/g, ''))
       if (c.system.features.focus.major)
-        majorFilter.push(c.system.features.focus.major)
+        majorFilter.push(c.system.features.focus.major.replace(/\s/g, ''))
     });
     if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
     if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
@@ -2046,6 +2055,7 @@ export class ARSActor extends Actor {
       if (minorFocusFilters) {
         //level 1-3
         minorSpells = divineSpells.filter(i => {
+          // console.log("actor.js _prepareSpellsByLevel minorSpell sphere:", i.system.sphere);
           return (
             (parseInt(i.system.level) || 0) <= 3 &&
             String(i.system.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
@@ -2059,6 +2069,7 @@ export class ARSActor extends Actor {
       if (majorFocusFilters) {
         //level 1-max
         majorSpells = divineSpells.filter(i => {
+          // console.log("actor.js _prepareSpellsByLevel majorSpells sphere:", i.system.sphere);
           return (String(i.system.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
         });
 
@@ -2073,7 +2084,7 @@ export class ARSActor extends Actor {
         _insertSpellByLevel(spellsByLevel, spell, 'divine');
       });
     }
-    // console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
+    console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
     return spellsByLevel;
   } // end spellsByLevel
 
