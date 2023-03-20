@@ -95,8 +95,9 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
       pointer-events: all;
     
       .mini-actions-buttons {
-        color : white;
-    
+        color: white;
+        -webkit-text-stroke: 0.25px black;
+
         .with-background-image {
           background-size:100%;
         }
@@ -104,6 +105,7 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
         .no-image {
           color : black;
           background-color: rgb(194, 192, 192);
+          -webkit-text-stroke: 0.25px white;
         }
     
         .action-name {

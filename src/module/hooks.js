@@ -84,7 +84,7 @@ export default function () {
             // console.log("hooks.js updateActiveEffect", { auraFound });
             canvas.tokens.placeables.forEach(t => {
                 if (t.hasAura) {
-                    t._updateAuras()
+                    t.updateAuras()
                 }
             });
         }

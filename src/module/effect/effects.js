@@ -654,7 +654,8 @@ export function getAuraInfo(effect, tokenToTest) {
         // game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
         // game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
         // game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
-        let visibleAura = false;
+        // let visibleAura = false;
+        let visibleAura = (game.user.isOwner || game.user.isGM);
         let affectedBy = false;
         let disposition = game.osric.const.TOKEN_DISPOSITIONS.HOSTILE;
 
@@ -664,17 +665,17 @@ export function getAuraInfo(effect, tokenToTest) {
             case 'friend':
             case 'friendly':
             case 'neutral':
-                if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY ||
-                    tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL) {
-                    visibleAura = true;
-                }
+                // if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY ||
+                //     tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL) {
+                //     visibleAura = true;
+                // }
                 disposition = game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY;
                 break;
             case 'foe':
             case 'enemy':
-                if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.HOSTILE) {
-                    visibleAura = true;
-                }
+                // if (tokenToTest.disposition === game.osric.const.TOKEN_DISPOSITIONS.HOSTILE) {
+                //     visibleAura = true;
+                // }
                 break;
 
             default:

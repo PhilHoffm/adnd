@@ -37,7 +37,7 @@ export class ARSToken extends Token {
         console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
 
-        this._updateAuras();
+        this.updateAuras();
     }
 
     /**@override */
@@ -45,11 +45,11 @@ export class ARSToken extends Token {
         console.log("ARSToken TokenAura draw", { arguments }, this)
         const d = await super.draw(this, arguments);
         this.auraContainer = this.addChildAt(new PIXI.Container(), 0);
-        this._updateAuras()
+        this.updateAuras()
         return d;
     }
 
-    _updateAuras() {
+    updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
         if (this.document && this.document.flags

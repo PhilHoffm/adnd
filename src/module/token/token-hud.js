@@ -57,6 +57,7 @@ export async function actionsHUD(token, selected) {
     const hudWidth = 600;
     const hudHeight = 50;
     let hudBottomPosition, hudLeftPostiion;
+    //position the floating hud above the macro bar
     if (game.settings.get("osric", "floatingHudStaticPosition")) {
         const hudBottomOffset = 100;
         const element = document.getElementById('ui-bottom');
@@ -65,6 +66,7 @@ export async function actionsHUD(token, selected) {
         hudBottomPosition = position.top - hudBottomOffset;
         hudLeftPostiion = position.left;
     } else {
+        // position the hud below the selected token
         const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
             tokenHeight = Math.round(token.h * canvas.stage.scale.y),
             left = Math.round(token.worldTransform.tx),
