@@ -1976,55 +1976,88 @@ export class ARSActor extends Actor {
       return spellsByLevel;
     };
 
-    const arcaneSpellList = game.collections.get('Item').filter(i =>
-      i.type === 'spell' &&
-      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-      i.system.type.toLowerCase() === 'arcane');
-    const divineSpellList = game.collections.get('Item').filter(i =>
-      i.type === 'spell' &&
-      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-      i.system.type.toLowerCase() === 'divine');
+    // const arcaneSpellList = game.collections.get('Item').filter(i =>
+    //   i.type === 'spell' &&
+    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
+    //   i.system.type.toLowerCase() === 'arcane');
+    // const divineSpellList = game.collections.get('Item').filter(i =>
+    //   i.type === 'spell' &&
+    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
+    //   i.system.type.toLowerCase() === 'divine');
 
+    // const packItems = game.osric.library.packs?.items;
+
+    // // console.log("actor.js _prepareSpellsByLevel", { packItems });
+    // const arcanePackList = packItems?.filter(i =>
+    //   i.type === 'spell' &&
+    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
+    //   i.system.type.toLowerCase() === 'arcane');
+    // const divinePackList = packItems?.filter(i =>
+    //   i.type === 'spell' &&
+    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
+    //   i.system.type.toLowerCase() === 'divine');
+
+    // // console.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
+
+    // const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
+    // const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
+    const filterSpells = (spells, spellType) =>
+      spells.filter(
+        (i) =>
+          i.type === "spell" &&
+          i.system?.attributes?.type.toLowerCase() !== "scroll" &&
+          i.system.type.toLowerCase() === spellType
+      );
+
+    const allSpells = game.collections.get("Item");
     const packItems = game.osric.library.packs?.items;
 
-    // console.log("actor.js _prepareSpellsByLevel", { packItems });
-    const arcanePackList = packItems?.filter(i =>
-      i.type === 'spell' &&
-      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-      i.system.type.toLowerCase() === 'arcane');
-    const divinePackList = packItems?.filter(i =>
-      i.type === 'spell' &&
-      i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-      i.system.type.toLowerCase() === 'divine');
+    const arcaneSpells = filterSpells(allSpells, "arcane");
+    const divineSpells = filterSpells(allSpells, "divine");
+    const arcanePackSpells = packItems ? filterSpells(packItems, "arcane") : [];
+    const divinePackSpells = packItems ? filterSpells(packItems, "divine") : [];
 
-    // console.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
-
-    const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
-    const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
-
+    arcaneSpells.push(...arcanePackSpells);
+    divineSpells.push(...divinePackSpells);
     arcaneSpells.sort(utilitiesManager.sortByRecordName);
     divineSpells.sort(utilitiesManager.sortByRecordName);
 
     // console.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
     const spellsByLevel = { arcane: {}, divine: {} };
 
-    // arcane and local divine spells
-    for (const typeOfSpell of ['arcane', 'divine']) {
-      // check inventory for arcane spells for everyone
-      actor.system.spells.forEach(spell => {
+    // // arcane and local divine spells
+    // for (const typeOfSpell of ['arcane', 'divine']) {
+    //   // check inventory for arcane spells for everyone
+    //   actor.system.spells.forEach(spell => {
+    //     const spellType = spell.system.type.toLowerCase();
+    //     if (spellType && spellType === typeOfSpell) {
+    //       const spellLevel = spell.system.level;
+    //       //check if the spell is "known" ?
+    //       const spellLearned = spell.system?.learned;
+    //       if ((actor.system.spellInfo.slots[spellType].value[spellLevel])) {
+    //         if ((spellType === 'arcane' && spellLearned) || (spellType === 'divine'))
+    //           _insertSpellByLevel(spellsByLevel, spell, spellType);
+    //       }
+    //     }
+    //   });
+    // } // end for
+    for (const typeOfSpell of ["arcane", "divine"]) {
+      actor.system.spells.forEach((spell) => {
         const spellType = spell.system.type.toLowerCase();
-        if (spellType && spellType === typeOfSpell) {
+        if (spellType === typeOfSpell) {
           const spellLevel = spell.system.level;
-          //check if the spell is "known" ?
           const spellLearned = spell.system?.learned;
-          const spellId = spell.id;
-          if ((actor.system.spellInfo.slots[spellType].value[spellLevel])) {
-            if ((spellType === 'arcane' && spellLearned) || (spellType === 'divine'))
-              _insertSpellByLevel(spellsByLevel, spell, spellType);
+          const isSpellAvailable =
+            actor.system.spellInfo.slots[spellType].value[spellLevel];
+          const isArcaneSpell = spellType === "arcane" && spellLearned;
+          const isDivineSpell = spellType === "divine";
+
+          if (isSpellAvailable && (isArcaneSpell || isDivineSpell)) {
+            _insertSpellByLevel(spellsByLevel, spell, spellType);
           }
         }
       });
-    } // end for
+    }
 
     if (actor.type === 'npc') {
       //they get everything
@@ -2084,7 +2117,8 @@ export class ARSActor extends Actor {
         _insertSpellByLevel(spellsByLevel, spell, 'divine');
       });
     }
-    console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
+
+    // console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
     return spellsByLevel;
   } // end spellsByLevel
 
