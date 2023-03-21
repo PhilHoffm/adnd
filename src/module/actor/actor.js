@@ -2066,56 +2066,126 @@ export class ARSActor extends Actor {
       });
     }
 
-    // for divine spells, filter by minor/major focus
-    let minorFocusFilters = '';
-    let majorFocusFilters = '';
-    let majorFilter = [];
-    let minorFilter = [];
-    actor.system.classes.forEach(c => {
-      if (c.system.features.focus.minor)
-        minorFilter.push(c.system.features.focus.minor.replace(/\s/g, ''))
-      if (c.system.features.focus.major)
-        majorFilter.push(c.system.features.focus.major.replace(/\s/g, ''))
-    });
-    if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
-    if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
+    // // for divine spells, filter by minor/major focus
+    // let minorFocusFilters = '';
+    // let majorFocusFilters = '';
+    // let majorFilter = [];
+    // let minorFilter = [];
+    // actor.system.classes.forEach(c => {
+    //   if (c.system.features.focus.minor)
+    //     minorFilter.push(c.system.features.focus.minor.replace(/\s/g, ''))
+    //   if (c.system.features.focus.major)
+    //     majorFilter.push(c.system.features.focus.major.replace(/\s/g, ''))
+    // });
+    // if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
+    // if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
 
-    // console.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
-    if (minorFocusFilters || majorFocusFilters) {
+    // // console.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
+    // if (minorFocusFilters || majorFocusFilters) {
 
-      let minorSpells;
-      let majorSpells;
-      if (minorFocusFilters) {
-        //level 1-3
-        minorSpells = divineSpells.filter(i => {
-          // console.log("actor.js _prepareSpellsByLevel minorSpell sphere:", i.system.sphere);
-          return (
-            (parseInt(i.system.level) || 0) <= 3 &&
-            String(i.system.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
-        });
-        if (minorSpells) {
-          minorSpells.forEach(spell => {
-            _insertSpellByLevel(spellsByLevel, spell, 'divine');
-          });
+    //   let minorSpells;
+    //   let majorSpells;
+    //   if (minorFocusFilters) {
+    //     //level 1-3
+    //     minorSpells = divineSpells.filter(i => {
+    //       // console.log("actor.js _prepareSpellsByLevel minorSpell sphere:", i.system.sphere);
+    //       return (
+    //         (parseInt(i.system.level) || 0) <= 3 &&
+    //         String(i.system.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
+    //     });
+    //     if (minorSpells) {
+    //       minorSpells.forEach(spell => {
+    //         _insertSpellByLevel(spellsByLevel, spell, 'divine');
+    //       });
+    //     }
+    //   }
+    //   if (majorFocusFilters) {
+    //     //level 1-max
+    //     majorSpells = divineSpells.filter(i => {
+    //       // console.log("actor.js _prepareSpellsByLevel majorSpells sphere:", i.system.sphere);
+    //       return (String(i.system.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
+    //     });
+
+    //     majorSpells.forEach(spell => {
+    //       _insertSpellByLevel(spellsByLevel, spell, 'divine');
+    //     });
+    //   }
+    //   // console.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
+    // } else {
+    //   //no major/minor, they get everything
+    //   divineSpells.forEach(spell => {
+    //     _insertSpellByLevel(spellsByLevel, spell, 'divine');
+    //   });
+    // }
+
+    /**
+     * collect focus (major/minor) that are used to filter spell list for divine spells
+     * @param {*} classes 
+     * @returns 
+     */
+    function extractFocusFilters(classes) {
+      const majorFilter = [];
+      const minorFilter = [];
+
+      classes.forEach(c => {
+        if (c.system.features.focus.minor) {
+          const filter = c.system.features.focus.minor.toLowerCase().replace(/\s/g, '').split(',');
+          minorFilter.push(...filter);
         }
-      }
-      if (majorFocusFilters) {
-        //level 1-max
-        majorSpells = divineSpells.filter(i => {
-          // console.log("actor.js _prepareSpellsByLevel majorSpells sphere:", i.system.sphere);
-          return (String(i.system.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
-        });
-
-        majorSpells.forEach(spell => {
-          _insertSpellByLevel(spellsByLevel, spell, 'divine');
-        });
-      }
-      // console.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
-    } else {
-      //no major/minor, they get everything
-      divineSpells.forEach(spell => {
-        _insertSpellByLevel(spellsByLevel, spell, 'divine');
+        if (c.system.features.focus.major) {
+          const filter = c.system.features.focus.major.toLowerCase().replace(/\s/g, '').split(',');
+          majorFilter.push(...filter);
+        }
       });
+
+      const minorFocusFilters = minorFilter.join('|');
+      const majorFocusFilters = majorFilter.join('|');
+
+      return { minorFocusFilters, majorFocusFilters };
+    }
+
+    /**
+     * 
+     * filter spells by allowed focus spheres
+     * 
+     * @param {*} divineSpells 
+     * @param {*} focusFilters 
+     * @param {*} levelRange 
+     * @returns 
+     */
+    function filterSpellsByFocus(divineSpells, focusFilters, levelRange = null) {
+      return divineSpells.filter(spell => {
+        const spellLevel = parseInt(spell.system.level) || 0;
+        if (levelRange && (spellLevel > levelRange)) {
+          return false;
+        }
+        return String(spell.system.sphere)?.match(new RegExp(`${focusFilters}`, 'ig'));
+      });
+    }
+
+    /**
+     * add spells to list
+     * 
+     * @param {*} spellsByLevel 
+     * @param {*} filteredSpells 
+     * @param {*} type 
+     */
+    function insertSpells(spellsByLevel, filteredSpells, type) {
+      filteredSpells.forEach(spell => {
+        _insertSpellByLevel(spellsByLevel, spell, type);
+      });
+    }
+
+    const { minorFocusFilters, majorFocusFilters } = extractFocusFilters(actor.system.classes);
+
+    if (minorFocusFilters || majorFocusFilters) {
+      const minorSpells = filterSpellsByFocus(divineSpells, minorFocusFilters, 3);
+      const majorSpells = filterSpellsByFocus(divineSpells, majorFocusFilters);
+
+      insertSpells(spellsByLevel, minorSpells, 'divine');
+      insertSpells(spellsByLevel, majorSpells, 'divine');
+    } else {
+      insertSpells(spellsByLevel, divineSpells, 'divine');
     }
 
     // console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
