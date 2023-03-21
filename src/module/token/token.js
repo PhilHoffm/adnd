@@ -10,13 +10,16 @@ import { ARS } from '../config.js';
 export class ARSToken extends Token {
 
     get hasAura() {
-        const auraEffects =
-            this.document.actor.getActiveEffects().filter(effect => {
-                return effect.changes.some(changes => {
-                    return changes.key.toLowerCase() === 'aura';
-                })
-            });
-        return auraEffects;
+        if (this.document.actor) {
+            const auraEffects =
+                this.document.actor.getActiveEffects().filter(effect => {
+                    return effect.changes.some(changes => {
+                        return changes.key.toLowerCase() === 'aura';
+                    })
+                });
+            return auraEffects;
+        }
+        return undefined;
     }
 
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
@@ -84,23 +87,25 @@ export class ARSToken extends Token {
     }
 
     updateActiveEffectAura() {
-        // get all the aura effects that are active
-        const auraEffects =
-            this.document.actor.getActiveEffects().filter(effect => {
-                return effect.changes.some(changes => {
-                    return changes.key.toLowerCase() === 'aura';
-                })
-            });
+        if (this.document.actor) {
+            // get all the aura effects that are active
+            const auraEffects =
+                this.document.actor?.getActiveEffects().filter(effect => {
+                    return effect.changes.some(changes => {
+                        return changes.key.toLowerCase() === 'aura';
+                    })
+                });
 
-        // console.log("token.js updateActiveEffectAura", { auraEffects });
+            // console.log("token.js updateActiveEffectAura", { auraEffects });
 
-        for (const effect of auraEffects) {
-            const auraInfo = effectManager.getAuraInfo(effect, this.document);
+            for (const effect of auraEffects) {
+                const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
-            // console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
-            if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
-                const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
-                this.auraContainer.addChild(aura);
+                // console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
+                if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
+                    const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
+                    this.auraContainer.addChild(aura);
+                }
             }
         }
     }
