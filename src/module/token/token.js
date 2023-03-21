@@ -55,8 +55,7 @@ export class ARSToken extends Token {
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
-        if (this.document && this.document.flags
-            && this.document.flags.osric && this.document.flags.osric.aura) {
+        if (this.document?.flags?.osric?.aura) {
             const auraConfig = this.document.flags.osric.aura;
             if (auraConfig) {
                 // this._checkAuras();
@@ -107,6 +106,8 @@ export class ARSToken extends Token {
                     this.auraContainer.addChild(aura);
                 }
             }
+        } else {
+            ui.notifications.error(`Token: ${this.name} does not have an associated actor.`);
         }
     }
 }// end Token
