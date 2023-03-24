@@ -90,23 +90,26 @@ export default function () {
         }
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
-        // if (['character', 'npc'].includes(effect.parent.type)) {
-        //     effect.parent.updateTokenLight();
-        // }
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            effect.parent.updateTokenLight();
+            effect.parent.updateTokenVision();
+        }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
-        // if (['character', 'npc'].includes(effect.parent.type)) {
-        //     effect.parent.updateTokenLight();
-        // }
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            effect.parent.updateTokenLight();
+            effect.parent.updateTokenVision();
+        }
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
-        // if (['character', 'npc'].includes(effect.parent.type)) {
-        //     effect.parent.updateTokenLight();
-        // }
+        if (['character', 'npc'].includes(effect.parent.type)) {
+            effect.parent.updateTokenLight();
+            effect.parent.updateTokenVision();
+        }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         console.log("Hooks:preCreateToken", { token, tokenData, options });
