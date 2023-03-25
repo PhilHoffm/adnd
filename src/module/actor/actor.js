@@ -1208,7 +1208,7 @@ export class ARSActor extends Actor {
    */
   getToken() {
     let token;
-    if (this.type !== 'character') {
+    if (!this.prototypeToken.actorLink) {
       token = this.token;
     } else {
       token = this.getActiveTokens(true, true)[0];
@@ -1795,6 +1795,7 @@ export class ARSActor extends Actor {
     * 
     */
   async updateTokenLight() {
+    console.log("actor.js updateTokenLight ");
     if (game.user.isGM) {
       if (!game.osric.config.settings.automateLighting) {
         console.log("actor.js updateTokenLight automateLighting disabled");
@@ -1847,7 +1848,7 @@ export class ARSActor extends Actor {
           }
         }
 
-        // console.log("actor.js updateTokenLight========>", { token, light })
+        console.log("actor.js updateTokenLight========>", { token, light })
         // token.update({ light })
         // Hooks.call("osricUpdateToken", this, token, { light }, 600);
         // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
@@ -1865,6 +1866,7 @@ export class ARSActor extends Actor {
    * Update token vision based on effects applied
    */
   async updateTokenVision() {
+    console.log("actor.js updateTokenVision ");
     if (game.user.isGM) {
       if (!game.osric.config.settings.automateVision) {
         console.log("actor.js updateTokenVision automateVision disabled");

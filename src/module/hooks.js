@@ -126,9 +126,11 @@ export default function () {
         }
         //BUG: this seems to cause issue on brand new actors dropped on the map?
         // doesn't happen 100% of the time and the break is in foundry code. 
-        await token.actor.updateTokenLight();
+        // await token.actor.updateTokenLight();
+        // const _timeout1 = setTimeout(async () => await token.actor.updateTokenLight(), 600);
         //
         await token.actor.updateTokenVision();
+        // const _timeout2 = setTimeout(async () => await token.actor.updateTokenVision(), 600);
         // console.log("Hooks:createToken END", { token });
     });
 
