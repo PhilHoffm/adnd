@@ -97,6 +97,8 @@ export class ARSItemSheet extends ItemSheet {
 
     sheetData.config = CONFIG.ARS;
 
+    baseData.item.isScroll = (this.item.type === 'spell' && this.item.system?.attributes?.type.toLowerCase() === 'scroll');
+
     // Prepare Active Effects
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);
 

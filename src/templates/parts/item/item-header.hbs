@@ -25,8 +25,11 @@
                 <div class="item-magic-checks">
                     {{#if item.isOwned}}
                         {{#if (eq item.type 'spell')}}
-                            <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
-                            <div class="item-check-label">{{localize "ARS.learned"}}</div>
+                            {{#if item.isScroll}}
+                            {{else}}
+                                <div><input type="checkbox" name="system.learned" {{ checked system.learned }} /></div>
+                                <div class="item-check-label">{{localize "ARS.learned"}}</div>
+                            {{/if}}
                         {{/if}}
                     {{/if}}
                     {{#if isGM}}

@@ -53,6 +53,8 @@ export async function actionsHUD(token, selected) {
 
     // Create the floating window element
     const floatingHudWindow = document.createElement('div');
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = document.documentElement.clientHeight;
 
     const hudWidth = 600;
     const hudHeight = 50;
@@ -65,6 +67,15 @@ export async function actionsHUD(token, selected) {
 
         hudBottomPosition = position.top - hudBottomOffset;
         hudLeftPostiion = position.left;
+        const [hudBottom, hudLeft] = game.user?.getFlag("osric", "floatingHud") || [undefined, undefined];
+        if (hudBottom || hudLeft) {
+            // if previous setting is good, we use it, otherwise we use default
+            if (hudLeft > 0 && hudLeft + 100 < viewportWidth &&
+                hudBottom + 100 < viewportHeight) {
+                hudBottomPosition = hudBottom;
+                hudLeftPostiion = hudLeft;
+            }
+        }
     } else {
         // position the hud below the selected token
         const tokenWidth = Math.round(token.w * canvas.stage.scale.x),
@@ -77,10 +88,6 @@ export async function actionsHUD(token, selected) {
         const tokenHudOffset = 35;
         hudBottomPosition = bottom + tokenHudOffset;
         hudLeftPostiion = left;
-
-        // adjust position if it's on the edge
-        const viewportWidth = document.documentElement.clientWidth;
-        const viewportHeight = document.documentElement.clientHeight;
 
         //to far down
         if ((bottom + tokenHudOffset) > viewportHeight) {
@@ -151,6 +158,7 @@ export async function actionsHUD(token, selected) {
             const deltaY = event.clientY - mouseY;
             floatingHudWindow.style.left = `${windowX + deltaX}px`;
             floatingHudWindow.style.top = `${windowY + deltaY}px`;
+            game.user.setFlag("osric", "floatingHud", [windowY + deltaY, windowX + deltaX]);
         }
     });
     document.addEventListener('mouseup', function (event) {
