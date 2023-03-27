@@ -298,6 +298,7 @@ export async function useWeaponAmmo(actor, weapon) {
     let itemId = weapon.system.resource.itemId;
     if (!itemId) {
         itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
+        if (!itemId) return false;
         await weapon.update({ 'system.resource.itemId': itemId });
     }
     if (itemId) {
@@ -307,6 +308,9 @@ export async function useWeaponAmmo(actor, weapon) {
             if (itemCount - 1 >= 0) {
                 await item.update({ 'system.quantity': (itemCount - 1) });
                 return true;
+            } else {
+                await weapon.update({ 'system.resource.itemId': '' });
+                return await useWeaponAmmo(actor, weapon);
             }
         }
     }
@@ -351,6 +355,7 @@ export async function useActionCharge(actor, itemSource, action) {
         case 'powered':
             if (!itemId && type !== 'powered') {
                 itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                if (!itemId) return false;
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {
                     await itemSource.update({ "system.actions": actionBundle })
@@ -362,8 +367,7 @@ export async function useActionCharge(actor, itemSource, action) {
                 await itemSource.update({ "system.actions": actionBundle })
             }
             let item = await actor.getEmbeddedDocument("Item", itemId);
-            if (!item && itemSource)
-                item = itemSource;
+            if (!item && itemSource && type === 'powered') item = itemSource;
 
             if (item) {
                 if (type === 'item') {

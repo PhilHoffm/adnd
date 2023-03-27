@@ -181,6 +181,10 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
                     label: 'Select',
                     callback: html => resolve(_onDialogSubmit(html))
                 },
+                cancel: {
+                    label: game.i18n.localize('ARS.cancel'),
+                    callback: html => resolve('')
+                }
             },
             close: () => resolve(undefined)
         }, options).render(true);

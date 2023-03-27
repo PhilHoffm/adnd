@@ -10,7 +10,9 @@
         {{!-- <optgroup label="{{localize 'CHAT.RollDefault'}}"> --}}
           {{#select inventorySelect}}
             {{#each actor.system.inventory as |item idx|}}
-                <option value="{{item.id}}">{{item.name}}</option>
+              {{#if item.system.quantity}}
+                  <option value="{{item.id}}">{{item.name}}</option>
+              {{/if}}
             {{/each}}
           {{/select}}
         </optgroup>
