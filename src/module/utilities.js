@@ -1403,6 +1403,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ARS.invent
 
     /**search for every piece of item.name in every part of the object name in the list of objects     */
     function searchObjectsByName(item, objectList) {
+        const ignoreWords = ['and', 'day', 'etc', 'from', 'for', 'level', 'night', 'per', 'the', 'was'];
         const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const filteredList = objectList.filter((obj) => {
             if (item.id == obj.id) {
@@ -1419,12 +1420,16 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ARS.invent
                     return nameWords.some((nameWord) => {
                         const qRegex = new RegExp(`${qWord}`, 'i');
                         const nameRegex = new RegExp(`${nameWord}`, 'i');
-                        const minLength = nameWord.length > MIN_WORD_LENGTH && qWord.length > MIN_WORD_LENGTH;
+                        const staticChecks =
+                            nameWord.length > MIN_WORD_LENGTH
+                            && qWord.length > MIN_WORD_LENGTH
+                            && !ignoreWords.includes(nameWord)
+                            && !ignoreWords.includes(qWord);
                         // see if name is in other item and if item is in name
                         const existsInQWord = qRegex.test(nameWord)
                         const existsInNameWord = nameRegex.test(qWord)
                         // console.log("utilities.js findSimilarItem", { matchType, qWord, nameWord, minLength, existsInWord });
-                        return minLength && (existsInQWord || existsInNameWord);
+                        return staticChecks && (existsInQWord || existsInNameWord);
                     });
                 })
 

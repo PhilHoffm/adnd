@@ -148,6 +148,7 @@ function updateForSecureValues(message, html) {
  * @param {*} html 
  */
 function updateForItemIdentification(message, html) {
+    const useItemIdentification = game.osric.config.settings.identificationItem;
     const secureNames = html.find(".secure-name");
     // console.log("updateForItemIdentification", { secureNames })
     if (secureNames) {
@@ -156,7 +157,7 @@ function updateForItemIdentification(message, html) {
             const itemId = secureName.parentNode.dataset?.id;
             const itemType = secureName.parentNode.dataset?.type;
             // console.log("updateForItemIdentification", secureName.innerHTML);
-            if (itemType === 'item' && itemId) {
+            if (useItemIdentification && itemType === 'item' && itemId) {
                 const sceneId = message.speaker.scene;
                 const tokenId = message.speaker.token;
                 const scene = sceneId ? game.scenes.get(sceneId) : null;
@@ -211,6 +212,7 @@ function updateForBlindRolls(message, html) {
  * @param {*} html 
  */
 export function updateForNPCIdentification(message, html) {
+    const useActorIdentification = game.osric.config.settings.identificationActor;
     const sceneId = message.speaker.scene;
     const tokenId = message.speaker.token;
     const scene = sceneId ? game.scenes.get(sceneId) : null;
@@ -225,11 +227,11 @@ export function updateForNPCIdentification(message, html) {
             const itemType = secureName.parentNode.dataset?.type;
             if (itemType !== 'item') {
                 // console.log("chat.js _showSecureName", { msgTokenId })
-                if (!msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
+                if (useActorIdentification && !msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
                     // console.log("chat.js _showSecureName 1", { secureName })
                     // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
                     secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
-                } else if (msgTokenId) {
+                } else if (useActorIdentification && msgTokenId) {
                     const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                     if (token) {
                         secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
