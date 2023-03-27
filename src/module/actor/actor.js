@@ -183,7 +183,7 @@ export class ARSActor extends Actor {
     super.prepareData();
 
     const data = this.system;
-    data.config = ARS
+    data.config = ARS;
 
     // the order of the following functions matter, keep that in mind
 
@@ -2549,11 +2549,13 @@ export class ARSActor extends Actor {
             [actor.system.details.race.name.toLowerCase().trim()] :
             actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
           const triggerTypes = triggerValue.toLowerCase().split(',').map(text => text.trim());
-          for (const typeTrigger of triggerTypes) {
-            if (types.includes(typeTrigger)) {
-              _applyModifierFormula(direction, resultAction, change)
-            }
-          }
+          const foundTypeMatch = triggerTypes.some(typeTrigger => { return types.includes(typeTrigger) })
+          if (foundTypeMatch) _applyModifierFormula(direction, resultAction, change);
+          // for (const typeTrigger of triggerTypes) {
+          //   if (types.includes(typeTrigger)) {
+          //     _applyModifierFormula(direction, resultAction, change)
+          //   }
+          // }
           break;
 
         case 'size':
