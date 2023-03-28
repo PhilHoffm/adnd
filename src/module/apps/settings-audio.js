@@ -32,6 +32,7 @@ export class ARSSettingsAudio extends FormApplication {
         //     },
         // };
         mergeObject(data, {
+            isGM: game.user.isGM,
 
             initVolumeSound: await game.settings.get("osric", "initVolumeSound"),
             playRoundSound: await game.settings.get("osric", "playRoundSound"),
@@ -60,13 +61,12 @@ export class ARSSettingsAudio extends FormApplication {
 
         // initRoundSound
         html.find(".file-picker").click(function (event) {
-            console.log("$(event.currentTarget).prev().val()", $(event.currentTarget).prev().val())
+            console.log("", { event })
             const fp = new FilePicker({
                 type: "audio",
                 wildcard: true,
                 current: $(event.currentTarget).prev().val(),
                 callback: path => {
-                    console.log("$(event.currentTarget).prev().val(path)", $(event.currentTarget).prev().val(path))
                     $(event.currentTarget).prev().val(path);
                 }
             });
@@ -77,9 +77,9 @@ export class ARSSettingsAudio extends FormApplication {
 
     async _updateObject(event, formData) {
         // Handle form submission and process the formData
-        console.log("settings-audio.js", { formData })
+        // console.log("settings-audio.js", { formData })
         for (let setting in formData) {
-            console.log("settings-audio.js", { setting }, ":", formData[setting])
+            // console.log("settings-audio.js", { setting }, ":", formData[setting])
             game.settings.set("osric", setting, formData[setting]);
         }
     }

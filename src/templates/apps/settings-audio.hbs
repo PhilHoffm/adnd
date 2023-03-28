@@ -8,21 +8,23 @@
 
             <fieldset>
                 <legend>Initiative</legend>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.initRoundSound"}}</label>
-                    <div class="form-fields">
-                        <input type="checkbox" name="playRoundSound" data-dtype="Boolean" {{ checked playRoundSound }}><input type="text" name="initRoundSound" value="{{initRoundSound}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                {{#if isGM}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.initRoundSound"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="playRoundSound" data-dtype="Boolean" {{ checked playRoundSound }} ><input type="text" name="initRoundSound" value="{{initRoundSound}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.initRoundSoundTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.initRoundSoundTT"}}</p>
-                </div>
 
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.initTurnSound"}}</label>
-                    <div class="form-fields">
-                        <input type="checkbox" name="playTurnSound" data-dtype="Boolean" {{ checked playTurnSound }}><input type="text" name="initTurnSound" value="{{initTurnSound}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.initTurnSound"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="playTurnSound" data-dtype="Boolean" {{ checked playTurnSound }}><input type="text" name="initTurnSound" value="{{initTurnSound}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.initTurnSoundTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.initTurnSoundTT"}}</p>
-                </div>
+                {{/if}}
                 <div class="form-group">
                     <label>{{localize "SETTINGS.initVolumeSound"}}</label>
                     <div class="form-fields">

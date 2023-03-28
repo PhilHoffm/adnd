@@ -10,7 +10,7 @@ export const registerSystemSettings = function () {
     hint: "Configuration options for ruleset specific audio",
     icon: "fas fa-cog",               // A Font Awesome icon used in the submenu button
     type: ARSSettingsAudio,   // A FormApplication subclass which should be created
-    restricted: true                   // Restrict this submenu to gamemaster only?
+    restricted: false                   // Restrict this submenu to gamemaster only?
   });
 
 
@@ -314,7 +314,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioPlayTriggers", {
     name: "SETTINGS.audioPlayTriggers",
     hint: "SETTINGS.audioPlayTriggersTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: true,
     type: Boolean,
@@ -339,7 +339,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerCheckSuccess", {
     name: "SETTINGS.audioTriggerCheckSuccess",
     hint: "SETTINGS.audioTriggerCheckSuccessTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.save.success,
     onChange: audioTriggerCheckSuccess => {
@@ -351,7 +351,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerCheckFail", {
     name: "SETTINGS.audioTriggerCheckFail",
     hint: "SETTINGS.audioTriggerCheckFailTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.save.failure,
     onChange: audioTriggerCheckFail => {
@@ -363,7 +363,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerMeleeHit", {
     name: "SETTINGS.audioTriggerMeleeHit",
     hint: "SETTINGS.audioTriggerMeleeHitTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['melee-hit'],
     onChange: audioTriggerMeleeHit => {
@@ -375,7 +375,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerMeleeMiss", {
     name: "SETTINGS.audioTriggerMeleeMiss",
     hint: "SETTINGS.audioTriggerMeleeMissTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['melee-miss'],
     onChange: audioTriggerMeleeMiss => {
@@ -387,7 +387,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerMeleeCrit", {
     name: "SETTINGS.audioTriggerMeleeCrit",
     hint: "SETTINGS.audioTriggerMeleeCritTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['melee-hit-crit'],
     onChange: audioTriggerMeleeCrit => {
@@ -399,7 +399,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerRangeHit", {
     name: "SETTINGS.audioTriggerRangeHit",
     hint: "SETTINGS.audioTriggerRangeHitTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['missile-hit'],
     onChange: audioTriggerRangeHit => {
@@ -411,7 +411,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerRangeMiss", {
     name: "SETTINGS.audioTriggerRangeMiss",
     hint: "SETTINGS.audioTriggerRangeMissTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['missile-miss'],
     onChange: audioTriggerRangeMiss => {
@@ -423,7 +423,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerRangeCrit", {
     name: "SETTINGS.audioTriggerRangeCrit",
     hint: "SETTINGS.audioTriggerRangeCritTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat['missile-hit-crit'],
     onChange: audioTriggerRangeCrit => {
@@ -435,7 +435,7 @@ export const registerSystemSettings = function () {
   game.settings.register("osric", "audioTriggerDeath", {
     name: "SETTINGS.audioTriggerDeath",
     hint: "SETTINGS.audioTriggerDeathTT",
-    scope: "world",
+    scope: "client",
     config: false,
     default: ARS.sounds.combat.death,
     onChange: audioTriggerDeath => {

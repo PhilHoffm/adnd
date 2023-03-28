@@ -666,16 +666,16 @@
             "2": "Variant 2"
         },
 
-        "initRoundSound":"Initiative, Round",
+        "initRoundSound":"On Round",
         "initRoundSoundTT":"Play sound to all players when a new round starts",
-        "initTurnSound": "Initiative Turn",
+        "initTurnSound": "On Turn",
         "initTurnSoundTT":"Play sound to player when it is their turn",
-        "initVolumeSound": "Initiative, Volume",
+        "initVolumeSound": "Volume",
         "initVolumeSoundTT":"Volume used for sounds played during initiative triggers",
 
         "audioPlayTriggers": "Play Triggers",
         "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
-        "audioTriggersVolume": "Trigger Volume",
+        "audioTriggersVolume": "Volume",
         "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
 
         "automateLighting": "Auto: Lighting",
