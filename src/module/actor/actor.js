@@ -1505,7 +1505,8 @@ export class ARSActor extends Actor {
         for (let i = 0; i < itemsFound.length; i++) {
           const itemFound = itemsFound[i];
           // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-          const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`, `Combine Items?`);
+          const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`,
+            `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`);
           if (combine) {
             const addQuantity = parseInt(newItem.system.quantity);
             await itemFound.update({ 'system.quantity': (parseInt(itemFound.system.quantity) + addQuantity) })

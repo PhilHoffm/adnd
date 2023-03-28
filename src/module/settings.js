@@ -1,6 +1,17 @@
 import { ARS } from './config.js';
 import * as debug from "./debug.js"
+import { ARSSettingsAudio } from './apps/settings-audio.js'
+
 export const registerSystemSettings = function () {
+
+  game.settings.registerMenu("osric", "arsAudio", {
+    name: "Audio Options",
+    label: "Audio Options",      // The text label used in the button
+    hint: "Configuration options for ruleset specific audio",
+    icon: "fas fa-cog",               // A Font Awesome icon used in the submenu button
+    type: ARSSettingsAudio,   // A FormApplication subclass which should be created
+    restricted: true                   // Restrict this submenu to gamemaster only?
+  });
 
 
   /**
@@ -248,27 +259,47 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.initRoundSound",
     hint: "SETTINGS.initRoundSoundTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.initiative.start,
     type: String,
   });
+  //const playRoundSound = game.settings.get("osric", "playRoundSound");
+  game.settings.register("osric", "playRoundSound", {
+    name: "SETTINGS.initRoundSound",
+    hint: "SETTINGS.initRoundSoundTT",
+    scope: "client",
+    config: false,
+    default: true,
+    type: Boolean,
+  });
+
 
   //const initTurnSound = game.settings.get("osric", "initTurnSound");
   game.settings.register("osric", "initTurnSound", {
     name: "SETTINGS.initTurnSound",
     hint: "SETTINGS.initTurnSoundTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.initiative.turn,
     type: String,
   });
+  //const playTurnSound = game.settings.get("osric", "playTurnSound");
+  game.settings.register("osric", "playTurnSound", {
+    name: "SETTINGS.initTurnSound",
+    hint: "SETTINGS.initTurnSoundTT",
+    scope: "client",
+    config: false,
+    default: true,
+    type: Boolean,
+  });
+
 
   //const initVolumeSound = game.settings.get("osric", "initVolumeSound");
   game.settings.register("osric", "initVolumeSound", {
     name: "SETTINGS.initVolumeSound",
     hint: "SETTINGS.initVolumeSoundTT",
     scope: "client",
-    config: true,
+    config: false,
     range: {
       min: 0,
       max: 1,
@@ -278,31 +309,13 @@ export const registerSystemSettings = function () {
     type: Number,
   });
 
-  //const playTurnSound = game.settings.get("osric", "playTurnSound");
-  game.settings.register("osric", "playTurnSound", {
-    name: "SETTINGS.initTurnSound",
-    hint: "SETTINGS.initTurnSoundTT",
-    scope: "client",
-    config: true,
-    default: true,
-    type: Boolean,
-  });
-  //const playRoundSound = game.settings.get("osric", "playRoundSound");
-  game.settings.register("osric", "playRoundSound", {
-    name: "SETTINGS.initRoundSound",
-    hint: "SETTINGS.initRoundSoundTT",
-    scope: "client",
-    config: true,
-    default: true,
-    type: Boolean,
-  });
 
   //const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
   game.settings.register("osric", "audioPlayTriggers", {
     name: "SETTINGS.audioPlayTriggers",
     hint: "SETTINGS.audioPlayTriggersTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     type: Boolean,
   });
@@ -312,7 +325,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggersVolume",
     hint: "SETTINGS.audioTriggersVolumeTT",
     scope: "client",
-    config: true,
+    config: false,
     range: {
       min: 0,
       max: 1,
@@ -327,7 +340,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerCheckSuccess",
     hint: "SETTINGS.audioTriggerCheckSuccessTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.save.success,
     onChange: audioTriggerCheckSuccess => {
       CONFIG.ARS.sounds.save.success = audioTriggerCheckSuccess
@@ -339,7 +352,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerCheckFail",
     hint: "SETTINGS.audioTriggerCheckFailTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.save.failure,
     onChange: audioTriggerCheckFail => {
       CONFIG.ARS.sounds.save.failure = audioTriggerCheckFail
@@ -351,7 +364,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerMeleeHit",
     hint: "SETTINGS.audioTriggerMeleeHitTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['melee-hit'],
     onChange: audioTriggerMeleeHit => {
       CONFIG.ARS.sounds.combat['melee-hit'] = audioTriggerMeleeHit
@@ -363,7 +376,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerMeleeMiss",
     hint: "SETTINGS.audioTriggerMeleeMissTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['melee-miss'],
     onChange: audioTriggerMeleeMiss => {
       CONFIG.ARS.sounds.combat['melee-miss'] = audioTriggerMeleeMiss
@@ -375,7 +388,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerMeleeCrit",
     hint: "SETTINGS.audioTriggerMeleeCritTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['melee-hit-crit'],
     onChange: audioTriggerMeleeCrit => {
       CONFIG.ARS.sounds.combat['melee-hit-crit'] = audioTriggerMeleeCrit
@@ -387,7 +400,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerRangeHit",
     hint: "SETTINGS.audioTriggerRangeHitTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['missile-hit'],
     onChange: audioTriggerRangeHit => {
       CONFIG.ARS.sounds.combat['missile-hit'] = audioTriggerRangeHit
@@ -399,7 +412,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerRangeMiss",
     hint: "SETTINGS.audioTriggerRangeMissTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['missile-miss'],
     onChange: audioTriggerRangeMiss => {
       CONFIG.ARS.sounds.combat['missile-miss'] = audioTriggerRangeMiss
@@ -411,7 +424,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerRangeCrit",
     hint: "SETTINGS.audioTriggerRangeCritTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat['missile-hit-crit'],
     onChange: audioTriggerRangeCrit => {
       CONFIG.ARS.sounds.combat['missile-hit-crit'] = audioTriggerRangeCrit
@@ -423,7 +436,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.audioTriggerDeath",
     hint: "SETTINGS.audioTriggerDeathTT",
     scope: "world",
-    config: true,
+    config: false,
     default: ARS.sounds.combat.death,
     onChange: audioTriggerDeath => {
       CONFIG.ARS.sounds.combat.death = audioTriggerDeath

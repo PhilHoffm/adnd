@@ -636,17 +636,17 @@ export default function () {
                 return fp.browse();
             });
 
-        let parent = $('input[name="osric.initRoundSound"]', html).closest('.form-group');
-        $('input[name="osric.initRoundSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playRoundSound"]', html));
-        parent.remove();
+        // let parent = $('input[name="osric.initRoundSound"]', html).closest('.form-group');
+        // $('input[name="osric.initRoundSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playRoundSound"]', html));
+        // parent.remove();
 
-        getAudioButton.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
+        // getAudioButton.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
 
-        parent = $('input[name="osric.initTurnSound"]', html).closest('.form-group');
-        $('input[name="osric.initTurnSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playTurnSound"]', html));
-        parent.remove();
+        // parent = $('input[name="osric.initTurnSound"]', html).closest('.form-group');
+        // $('input[name="osric.initTurnSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playTurnSound"]', html));
+        // parent.remove();
 
-        getAudioButton.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
+        // getAudioButton.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
 
         //replace the string entries with audio file browser options for these
         ['audioTriggerCheckSuccess', 'audioTriggerCheckFail', 'audioTriggerMeleeHit', 'audioTriggerMeleeMiss', 'audioTriggerMeleeCrit', 'audioTriggerRangeHit', 'audioTriggerRangeMiss', 'audioTriggerRangeCrit', 'audioTriggerDeath'].forEach(settingValue => {

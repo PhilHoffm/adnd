@@ -83,6 +83,7 @@ export const preloadTemplates = async function () {
         "systems/osric/templates/scene/parts/token-aura.hbs",
 
         //apps
+        "systems/osric/templates/apps/settings-audio.hbs",
         "systems/osric/templates/apps/item-browser.hbs",
         "systems/osric/templates/apps/changelog-view.hbs",
 

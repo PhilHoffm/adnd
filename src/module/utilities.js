@@ -1403,7 +1403,7 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ARS.invent
 
     /**search for every piece of item.name in every part of the object name in the list of objects     */
     function searchObjectsByName(item, objectList) {
-        const ignoreWords = ['and', 'day', 'etc', 'from', 'for', 'level', 'night', 'per', 'the', 'was'];
+        const ignoreWords = ['and', 'art', 'day', 'etc', 'from', 'for', 'gem', 'level', 'night', 'per', 'the', 'tun', 'was'];
         const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const filteredList = objectList.filter((obj) => {
             if (item.id == obj.id) {

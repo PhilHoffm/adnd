@@ -52,6 +52,7 @@ export async function actionsHUD(token, selected) {
         });
 
     // Create the floating window element
+    // const interfaceSection = document.getElementById('interface');
     const floatingHudWindow = document.createElement('div');
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
@@ -118,6 +119,7 @@ export async function actionsHUD(token, selected) {
 
     // Add the floating window to the document
     document.body.appendChild(floatingHudWindow);
+    // interfaceSection.appendChild(floatingHudWindow);
     // add dragbutton
     const dragHandle = document.createElement('div');
     dragHandle.classList.add('floating-hud-drag-handle');
