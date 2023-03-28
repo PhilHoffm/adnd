@@ -605,12 +605,9 @@ export class DiceManager {
                         bonusFormula.push("@abilities.str.hit");
                     break
                 case "thrown":
-                    if (dd.source.system.abilities.str.hit)
-                        bonusFormula.push("@abilities.str.hit");
-                    if (dd.source.system.abilities.dex.missile)
-                        bonusFormula.push("@abilities.dex.missile");
-                    break
                 case "ranged":
+                    if (attackType === 'thrown' && dd.source.system.abilities.str.hit)
+                        bonusFormula.push("@abilities.str.hit");
                     if (dd.source.system.abilities.dex.missile)
                         bonusFormula.push("@abilities.dex.missile");
 

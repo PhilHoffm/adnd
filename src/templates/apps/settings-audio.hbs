@@ -37,13 +37,15 @@
 
             <fieldset>
                 <legend>Triggers</legend>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioPlayTriggers"}}</label>
-                    <div class="form-fields">
-                        <input type="checkbox" name="audioPlayTriggers" data-dtype="Boolean" {{ checked audioPlayTriggers }}>
+                {{#if isGM}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioPlayTriggers"}}</label>
+                        <div class="form-fields">
+                            <input type="checkbox" name="audioPlayTriggers" data-dtype="Boolean" {{ checked audioPlayTriggers }}>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioPlayTriggersTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioPlayTriggersTT"}}</p>
-                </div>
+                {{/if}}
                 <div class="form-group">
                     <label>{{localize "SETTINGS.audioTriggersVolume"}}</label>
                     <div class="form-fields">
@@ -53,70 +55,72 @@
                     <p class="notes">{{localize "SETTINGS.audioTriggersVolumeTT"}}</p>
                 </div>
 
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerCheckSuccess"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerCheckSuccess" value="{{audioTriggerCheckSuccess}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                {{#if isGM}}
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerCheckSuccess"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerCheckSuccess" value="{{audioTriggerCheckSuccess}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerCheckSuccessTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerCheckSuccessTT"}}</p>
-                </div>
 
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerCheckFail"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerCheckFail" value="{{audioTriggerCheckFail}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerCheckFail"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerCheckFail" value="{{audioTriggerCheckFail}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerCheckFailTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerCheckFailTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerMeleeHit"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerMeleeHit" value="{{audioTriggerMeleeHit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerMeleeHit"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerMeleeHit" value="{{audioTriggerMeleeHit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerMeleeHitTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerMeleeHitTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerMeleeMiss"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerMeleeMiss" value="{{audioTriggerMeleeMiss}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerMeleeMiss"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerMeleeMiss" value="{{audioTriggerMeleeMiss}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerMeleeMissTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerMeleeMissTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerMeleeCrit"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerMeleeCrit" value="{{audioTriggerMeleeCrit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerMeleeCrit"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerMeleeCrit" value="{{audioTriggerMeleeCrit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerMeleeCritTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerMeleeCritTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerRangeHit"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerRangeHit" value="{{audioTriggerRangeHit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerRangeHit"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerRangeHit" value="{{audioTriggerRangeHit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerRangeHitTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerRangeHitTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerRangeMiss"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerRangeMiss" value="{{audioTriggerRangeMiss}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerRangeMiss"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerRangeMiss" value="{{audioTriggerRangeMiss}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerRangeMissTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerRangeMissTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerRangeCrit"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerRangeCrit" value="{{audioTriggerRangeCrit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerRangeCrit"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerRangeCrit" value="{{audioTriggerRangeCrit}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerRangeCritTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerRangeCritTT"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "SETTINGS.audioTriggerDeath"}}</label>
-                    <div class="form-fields">
-                        <input type="text" name="audioTriggerDeath" value="{{audioTriggerDeath}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                    <div class="form-group">
+                        <label>{{localize "SETTINGS.audioTriggerDeath"}}</label>
+                        <div class="form-fields">
+                            <input type="text" name="audioTriggerDeath" value="{{audioTriggerDeath}}" data-dtype="String" style="flex-basis: unset; flex-grow: 1;"><i class="file-picker fas fa-file-import fa-fw"></i>
+                        </div>
+                        <p class="notes">{{localize "SETTINGS.audioTriggerDeathTT"}}</p>
                     </div>
-                    <p class="notes">{{localize "SETTINGS.audioTriggerDeathTT"}}</p>
-                </div>
+                {{/if}}
             </fieldset>
 
         </fieldset>
