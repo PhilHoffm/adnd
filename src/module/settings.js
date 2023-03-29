@@ -6,7 +6,7 @@ import { ARSSettingsCombat } from './apps/settings-combat.js'
 export const registerSystemSettings = function () {
 
   game.settings.registerMenu("osric", "arsAudio", {
-    name: "Audio Options",
+    name: "Audio",
     label: "Audio Options",      // The text label used in the button
     hint: "Configuration options for ruleset specific audio",
     icon: "fas fa-cog",               // A Font Awesome icon used in the submenu button
@@ -15,7 +15,7 @@ export const registerSystemSettings = function () {
   });
 
   game.settings.registerMenu("osric", "arsCombat", {
-    name: "Combat Options",
+    name: "Combat",
     label: "Combat Options",
     hint: "Configuration options for ruleset specific combat",
     icon: "fas fa-cog",
@@ -153,18 +153,6 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: false,
     default: false,
-    restricted: true,
-    type: Boolean,
-  });
-
-
-  //const panOnInitiative = game.settings.get("osric", "panOnInitiative");
-  game.settings.register("osric", "panOnInitiative", {
-    name: "SETTINGS.panOnInitiative",
-    hint: "SETTINGS.panOnInitiativeTT",
-    scope: "client",
-    config: true,
-    default: true,
     restricted: true,
     type: Boolean,
   });
@@ -524,6 +512,18 @@ export const registerSystemSettings = function () {
     }
   });
 
+  //const panOnInitiative = game.settings.get("osric", "panOnInitiative");
+  game.settings.register("osric", "panOnInitiative", {
+    name: "SETTINGS.panOnInitiative",
+    hint: "SETTINGS.panOnInitiativeTT",
+    scope: "client",
+    config: true,
+    default: true,
+    restricted: true,
+    type: Boolean,
+  });
+
+
   //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
   game.settings.register("osric", "npcNumberedNames", {
     name: "SETTINGS.nPCNumberedName",
@@ -547,21 +547,6 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const debugMode = game.settings.get("osric", "debugMode");
-  game.settings.register("osric", "debugMode", {
-    name: "SETTINGS.debugMode",
-    hint: "SETTINGS.debugModeTT",
-    scope: "world",
-    config: true,
-    default: false,
-    type: Boolean,
-    onChange: debugMode => {
-      CONFIG.debug.hooks = debugMode;
-      CONFIG.ARS.settings.debugMode = debugMode;
-    }
-  });
-
-
   //const itemBrowserMargin = game.settings.get("osric", "itemBrowserMargin");
   game.settings.register("osric", "itemBrowserMargin", {
     name: "SETTINGS.itemBrowserMargin",
@@ -581,5 +566,23 @@ export const registerSystemSettings = function () {
         game.osric.ui.itembrowser.render(true);
     }
   });
+
+
+  //const debugMode = game.settings.get("osric", "debugMode");
+  game.settings.register("osric", "debugMode", {
+    name: "SETTINGS.debugMode",
+    hint: "SETTINGS.debugModeTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    onChange: debugMode => {
+      CONFIG.debug.hooks = debugMode;
+      CONFIG.ARS.settings.debugMode = debugMode;
+    }
+  });
+
+
+
 
 }

@@ -619,6 +619,10 @@
         "combatAutomateRangeMods":"Range",
         "combatAutomateRangeModsTT":"Apply modifiers to S/M/L range weapon attacks using distance between source and target token",
 
+        "debugMode": "Log: Debug Mode",
+        "debugModeTT": "Additional console log output, view using F12",
+
+
         "floatingHudStaticPosition": "HUD: Static Position",
         "floatingHudStaticPositionTT": "Floating HUD position is lower, left otherwise below token selected",
 
@@ -643,9 +647,6 @@
 
         "useAutoHitFailDice": "Miss/Hit",
         "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
-
-        "debugMode": "Log: Debug Mode",
-        "debugModeTT": "Enable/disable console log output",
 
         "npcLootable": "NPC: Loot Dead",
         "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token",
