@@ -440,6 +440,7 @@ export class ARSItem extends Item {
     const ammo = await this.getAmmo(true);
     let ranged = null;
     switch (this.system?.attack?.type) {
+      case 'thrown':
       case 'ranged':
         // juggle things around to allow ammo w/o range mods to default to weapon range mods
         ranged = {

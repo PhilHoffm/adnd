@@ -251,11 +251,11 @@ export default function () {
         await initLibrary.default();
         // pre-create the browser so it doesn't take long time to load
         // when they click it later.
-        if (!game.osric.ui?.itembrowser) {
-            game.osric.ui = {
-                itembrowser: new ARSItemBrowser()
-            }
+        // if (!game.osric.ui?.itembrowser) {
+        game.osric.ui = {
+            itembrowser: new ARSItemBrowser()
         }
+        // }
 
         game.socket.on('system.osric', async (data) => {
             console.log("hooks.js game.socket.on", { data });
