@@ -611,52 +611,55 @@
     },    
 
     "SETTINGS" :{
+        "autoCheck": "Check on success",
+        "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
+        "autoDamage": "Damage on success",
+        "autoDamageTT": "Should damage be automatically rolled if a hit is scored?",
+
+        "combatAutomateRangeMods":"Range",
+        "combatAutomateRangeModsTT":"Apply modifiers to S/M/L range weapon attacks using distance between source and target token",
+
         "floatingHudStaticPosition": "HUD: Static Position",
         "floatingHudStaticPositionTT": "Floating HUD position is lower, left otherwise below token selected",
 
-        "OsricinitiativeFormula": "Initiative: Dice formula",
-        "OsricinitiativeFormulaTT": "Formula of the dice rolls for initative.",
+        "initiativeFormula": "Dice formula",
+        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
 
-        "OsricinitiativeUseSpeed":"Initiative: Use Speed/Cast",
-        "OsricinitiativeUseSpeedTT":"Using spell or weapon will trigger initiative roll including cast time or speed.",
+        "initiativeUseSpeed":"Use Speed/Cast",
+        "initiativeUseSpeedTT":"Using spell or weapon will trigger initiative roll including cast time or speed.",
 
-        "OsricInitiativeAscending": "Initiative: Ascending",
-        "OsricInitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
+        "InitiativeAscending": "Ascending",
+        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
 
-        "initSideVSide": "Initiative: Side versus Side",
+        "initSideVSide": "Side versus Side",
         "initSideVSideTT": "When enabled roll initiative for each side only",
 
         "panOnInitiative":"Initiative: Pan on Turn",
         "panOnInitiativeTT":"When it's your turn, pan to your token in the scene",
 
-        "OsricautoDamage": "Auto: Damage on success",
-        "OsricautoDamageTT": "Should damage be automatically rolled if a hit is scored?",
 
-        "OsricautoCheck": "Auto: Check on success",
-        "OsricautoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
+        "rollInitEachRound": "Re-roll",
+        "rollInitEachRoundTT": "Re-roll initiative each new round?",
 
-        "OsricrollInitEachRound": "Auto: Initiative",
-        "OsricrollInitEachRoundTT": "Auto-roll initiative each new round?",
+        "useAutoHitFailDice": "Miss/Hit",
+        "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
 
-        "OsricAutoHitFailDice": "Auto: Miss/Hit",
-        "OsricAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
-
-        "OsricdebugMode": "Log: Debug Mode",
-        "OsricdebugModeTT": "Enable/disable console log output",
+        "debugMode": "Log: Debug Mode",
+        "debugModeTT": "Enable/disable console log output",
 
         "npcLootable": "NPC: Loot Dead",
-        "npcLootableTT": "Can characters loot dead npcs",
+        "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token",
 
         "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
         "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
 
-        "ctShowOnlyVisible": "Combat-Tracker: Show only Visible",
-        "ctShowOnlyVisibleTT": "Player can only see tokens in the CT that they can see with their character in the scene",
+        "ctShowOnlyVisible": "Show only Visible",
+        "ctShowOnlyVisibleTT": "Player can only see tokens in Combat Tracker that can be seen with their character in scene",
 
         "identificationActor":"Identification: Actor",
-        "identificationActorTT":"Use identification settings for actors (if enabled, unidentified actor's name will be masked)",
+        "identificationActorTT":"Unidentified actor's name will be masked",
         "identificationItem":"Identification: Item",
-        "identificationItemTT":"Use identification settings for items (if enabled, unidentified item's name will be masked)",
+        "identificationItemTT":"Unidentified item's name will be masked",
 
         "osricVariantLabel": "Variant",
         "osricVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
@@ -709,8 +712,8 @@
         "itemBrowserMargin": "Item Browser: Margin %",
         "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0)",
 
-        "OsricNPCNumberedName": "NPC: Number Tokens",
-        "OsricNPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
+        "nPCNumberedName": "NPC: Number Tokens",
+        "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
         
     },
 

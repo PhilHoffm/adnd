@@ -19,18 +19,6 @@ export class ARSSettingsAudio extends FormApplication {
 
     async getData() {
         let data = super.getData();
-        // data.settings = Array.from(game.settings.settings).filter(a => a[0].startsWith("osric.")).map(i => i[1]);
-        // data.settings.forEach(s => s.inputType = s.type == Boolean ? "checkbox" : "text");
-        // const audio = {
-        //     round: {
-        //         playRoundSound: await game.settings.get("osric", "playRoundSound"),
-        //         initRoundSound: await game.settings.get("osric", "initRoundSound"),
-        //     },
-        //     turn: {
-        //         initTurnSound: await game.settings.get("osric", "initTurnSound"),
-        //         playTurnSound: await game.settings.get("osric", "playTurnSound"),
-        //     },
-        // };
         mergeObject(data, {
             isGM: game.user.isGM,
 

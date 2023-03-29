@@ -614,7 +614,8 @@ export class DiceManager {
                     //check range and apply @range 
                     if (targetToken?.document) {
                         const distance = dd.source.getToken().getDistance(targetToken.document);
-                        if (distance) {
+                        const combatAutomateRangeMods = game.settings.get("osric", "combatAutomateRangeMods");
+                        if (combatAutomateRangeMods && distance) {
                             const range = await dd.item.getRange();
                             // ARS.rangeModifiers.short/medium/long
                             if (distance >= 0 && distance <= range.short) {

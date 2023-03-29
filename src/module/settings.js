@@ -1,6 +1,7 @@
 import { ARS } from './config.js';
 import * as debug from "./debug.js"
 import { ARSSettingsAudio } from './apps/settings-audio.js'
+import { ARSSettingsCombat } from './apps/settings-combat.js'
 
 export const registerSystemSettings = function () {
 
@@ -13,10 +14,15 @@ export const registerSystemSettings = function () {
     restricted: false                   // Restrict this submenu to gamemaster only?
   });
 
+  game.settings.registerMenu("osric", "arsCombat", {
+    name: "Combat Options",
+    label: "Combat Options",
+    hint: "Configuration options for ruleset specific combat",
+    icon: "fas fa-cog",
+    type: ARSSettingsCombat,
+    restricted: true,
+  });
 
-  /**
-     * Register initiative dice setting
-     */
 
   // Internal System Migration Version tracking
   game.settings.register("osric", "systemMigrationVersion", {
@@ -105,13 +111,12 @@ export const registerSystemSettings = function () {
     }
   });
 
-
   //const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
   game.settings.register("osric", "initiativeUseSpeed", {
-    name: "SETTINGS.OsricinitiativeUseSpeed",
-    hint: "SETTINGS.OsricinitiativeUseSpeedTT",
+    name: "SETTINGS.initiativeUseSpeed",
+    hint: "SETTINGS.initiativeUseSpeedTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
     restricted: true,
     type: Boolean,
@@ -119,10 +124,10 @@ export const registerSystemSettings = function () {
 
   //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
   game.settings.register("osric", "initiativeFormula", {
-    name: "SETTINGS.OsricinitiativeFormula",
-    hint: "SETTINGS.OsricinitiativeFormulaTT",
+    name: "SETTINGS.initiativeFormula",
+    hint: "SETTINGS.initiativeFormulaTT",
     scope: "world",
-    config: true,
+    config: false,
     default: "1d6",
     restricted: true,
     type: String,
@@ -131,10 +136,10 @@ export const registerSystemSettings = function () {
 
   //const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
   game.settings.register("osric", "InitiativeAscending", {
-    name: "SETTINGS.OsricInitiativeAscending",
-    hint: "SETTINGS.OsricInitiativeAscendingTT",
+    name: "SETTINGS.InitiativeAscending",
+    hint: "SETTINGS.InitiativeAscendingTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     restricted: true,
     type: Boolean,
@@ -146,7 +151,7 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.initSideVSide",
     hint: "SETTINGS.initSideVSideTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
     restricted: true,
     type: Boolean,
@@ -179,10 +184,10 @@ export const registerSystemSettings = function () {
 
   //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
   game.settings.register("osric", "useAutoHitFailDice", {
-    name: "SETTINGS.OsricAutoHitFailDice",
-    hint: "SETTINGS.OsricAutoHitFailDiceTT",
+    name: "SETTINGS.useAutoHitFailDice",
+    hint: "SETTINGS.useAutoHitFailDiceTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     restricted: true,
     type: Boolean,
@@ -193,8 +198,8 @@ export const registerSystemSettings = function () {
   // *** disabling this for now.
   //const autoDamage = game.settings.get("osric", "autoDamage");
   game.settings.register("osric", "autoDamage", {
-    name: "SETTINGS.OsricautoDamage",
-    hint: "SETTINGS.OsricautoDamageTT",
+    name: "SETTINGS.autoDamage",
+    hint: "SETTINGS.autoDamageTT",
     scope: "world",
     config: false,
     default: false,
@@ -204,10 +209,10 @@ export const registerSystemSettings = function () {
 
   //const autoCheck = game.settings.get("osric", "autoCheck");
   game.settings.register("osric", "autoCheck", {
-    name: "SETTINGS.OsricautoCheck",
-    hint: "SETTINGS.OsricautoCheckTT",
+    name: "SETTINGS.autoCheck",
+    hint: "SETTINGS.autoCheckTT",
     scope: "world",
-    config: true,
+    config: false,
     default: false,
     restricted: true,
     type: Boolean,
@@ -216,10 +221,10 @@ export const registerSystemSettings = function () {
 
   //const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
   game.settings.register("osric", "rollInitEachRound", {
-    name: "SETTINGS.OsricrollInitEachRound",
-    hint: "SETTINGS.OsricrollInitEachRoundTT",
+    name: "SETTINGS.rollInitEachRound",
+    hint: "SETTINGS.rollInitEachRoundTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     restricted: true,
     type: Boolean,
@@ -449,13 +454,23 @@ export const registerSystemSettings = function () {
     name: "SETTINGS.ctShowOnlyVisible",
     hint: "SETTINGS.ctShowOnlyVisibleTT",
     scope: "world",
-    config: true,
+    config: false,
     default: true,
     type: Boolean,
     onChange: ctShowOnlyVisible => {
       CONFIG.ARS.settings.ctShowOnlyVisible = ctShowOnlyVisible
       ui.combat.render();
     }
+  });
+
+  //const combatAutomateRangeMods = game.settings.get("osric", "combatAutomateRangeMods");
+  game.settings.register("osric", "combatAutomateRangeMods", {
+    name: "SETTINGS.combatAutomateRangeMods",
+    hint: "SETTINGS.combatAutomateRangeModsTT",
+    scope: "world",
+    config: false,
+    default: true,
+    type: Boolean,
   });
 
   //const floatingHudStaticPosition = game.settings.get("osric", "floatingHudStaticPosition");
@@ -511,8 +526,8 @@ export const registerSystemSettings = function () {
 
   //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
   game.settings.register("osric", "npcNumberedNames", {
-    name: "SETTINGS.OsricNPCNumberedName",
-    hint: "SETTINGS.OsricNPCNumberedNameTT",
+    name: "SETTINGS.nPCNumberedName",
+    hint: "SETTINGS.nPCNumberedNameTT",
     scope: "world",
     config: true,
     default: true,
@@ -534,8 +549,8 @@ export const registerSystemSettings = function () {
 
   //const debugMode = game.settings.get("osric", "debugMode");
   game.settings.register("osric", "debugMode", {
-    name: "SETTINGS.OsricdebugMode",
-    hint: "SETTINGS.OsricdebugModeTT",
+    name: "SETTINGS.debugMode",
+    hint: "SETTINGS.debugModeTT",
     scope: "world",
     config: true,
     default: false,

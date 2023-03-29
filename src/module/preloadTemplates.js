@@ -84,6 +84,7 @@ export const preloadTemplates = async function () {
 
         //apps
         "systems/osric/templates/apps/settings-audio.hbs",
+        "systems/osric/templates/apps/settings-combat.hbs",
         "systems/osric/templates/apps/item-browser.hbs",
         "systems/osric/templates/apps/changelog-view.hbs",
 
