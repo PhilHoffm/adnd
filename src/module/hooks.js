@@ -273,6 +273,7 @@ export default function () {
         game.party.initializePartyTracker();
 
         changeLogChecks();
+        // addTradeButton();
     });
 
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
@@ -498,8 +499,9 @@ export default function () {
     });
 
     Hooks.on("renderPlayerList", async (app, html) => {
-        console.log("hooks.js renderPlayerList", { app, html })
-        addTradeButton(app, html);
+        // console.log("hooks.js renderPlayerList", { app, html })
+        if (!document.getElementById('trade-request-button'))
+            addTradeButton();
     });
 
 

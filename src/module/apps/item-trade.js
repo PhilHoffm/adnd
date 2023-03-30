@@ -222,14 +222,25 @@ async function _getSourceOfTrade() {
     return actor;
 }
 
-export function addTradeButton(app, html) {
-    console.log("item-trade.js addTradeButton", { app, html })
-    const tradeButton = $(`<button class='playerlist-trade-button item-trade' data-tooltip='Trade Items'> ` +
-        `<i class='	fas fa-retweet'></i>` +
-        `Request Trade` +
-        `</button>`);
+export function addTradeButton() {
+    // console.log("item-trade.js addTradeButton")
 
-    tradeButton.click(async function (env) {
+    const tradeButton = document.createElement('button');
+    tradeButton.textContent = `Request Trade `;
+    tradeButton.setAttribute('id', 'trade-request-button');
+    tradeButton.setAttribute('class', 'playerlist-trade-button item-trade');
+
+    const tradeButtonIcon = document.createElement('i');
+    tradeButtonIcon.setAttribute('class', 'fas fa-retweet');
+    tradeButton.appendChild(tradeButtonIcon);
+
+    // const playerList = document.getElementById('players');
+    const playerList = document.getElementById('player-list');
+    const parentOfPlayerList = playerList.parentElement;
+    parentOfPlayerList.appendChild(tradeButton);
+
+    // tradeButton.click(async function (env) {
+    tradeButton.addEventListener('click', async function (env) {
         const playerConnected = game.users.some(u => { return (u.active && u !== game.user) });
         if (playerConnected) {
             // console.log("item-trade.js tradeButton", { env })
@@ -253,8 +264,6 @@ export function addTradeButton(app, html) {
             ui.notifications.warn(`No one is connected you can trade with.`);
         }
     });
-
-    html.find("ol#player-list").append(tradeButton);
 }
 /**
  * Trader is an actor object

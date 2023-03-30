@@ -474,7 +474,7 @@ export class ARSActor extends Actor {
    * @param {*} data 
    */
   _prepareArmorClass(data) {
-    // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
+    console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
     const useAD = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
     data.armorClass = {};
@@ -1005,202 +1005,104 @@ export class ARSActor extends Actor {
      */
   _buildAbilityFields(data) {
     const osricVariant = ARS.settings.osricVariant;
-    for (let [key, abl] of Object.entries(data.abilities)) {
-      // sanity checks.
-      abl.value = parseInt(abl.value) || 1;
-      if (!Number.isInteger(abl.value)) {
-        console.log(`${this.name} ${key}:${abl.value} is bogus`)
-        abl.value = 1;
+
+    // console.log("_buildAbilityFields", { data })
+
+    function sanitizeValue(value) {
+      let sanitizedValue = parseInt(value) || 1;
+      if (!Number.isInteger(sanitizedValue)) {
+        console.log(`${this.name} ${key}:${sanitizedValue} is bogus`);
+        sanitizedValue = 1;
       }
-      if (abl.value > 25) abl.value = 25;
-      if (abl.value < 1) abl.value = 1;
-
-      // console.log("_buildAbilityFields", { abl })
-      switch (key) {
-        case "str":
-          let strValue = abl.value;
-          if (abl.value === 18 && abl.percent > 0) {
-            if (abl.percent >= 100) {
-              strValue = 100;
-            } else if (abl.percent >= 91) {
-              strValue = 99;
-            } else if (abl.percent >= 76) {
-              strValue = 90;
-            } else if (abl.percent >= 51) {
-              strValue = 75;
-            } else {
-              strValue = 50;
-            }
-          }
-          abl.fields = {
-            hit: {
-              value: ARS.strengthTable[osricVariant][strValue][0],
-              label: ARS.strengthTable[osricVariant][0][0]
-            },
-            dmg: {
-              value: ARS.strengthTable[osricVariant][strValue][1],
-              label: ARS.strengthTable[osricVariant][0][1]
-            }
-            ,
-            allow: {
-              value: ARS.strengthTable[osricVariant][strValue][2],
-              label: ARS.strengthTable[osricVariant][0][2]
-            }
-            ,
-            press: {
-              value: ARS.strengthTable[osricVariant][strValue][3],
-              label: ARS.strengthTable[osricVariant][0][3]
-            }
-            ,
-            open: {
-              value: ARS.strengthTable[osricVariant][strValue][4],
-              label: ARS.strengthTable[osricVariant][0][4]
-            },
-            bendbars: {
-              value: ARS.strengthTable[osricVariant][strValue][5],
-              label: ARS.strengthTable[osricVariant][0][5]
-            }
-          };
-          abl.hit = ARS.strengthTable[osricVariant][strValue][0];
-          abl.dmg = ARS.strengthTable[osricVariant][strValue][1];
-          abl.allow = ARS.strengthTable[osricVariant][strValue][2];
-          abl.press = ARS.strengthTable[osricVariant][strValue][3];
-          abl.open = ARS.strengthTable[osricVariant][strValue][4];
-          abl.bendbars = ARS.strengthTable[osricVariant][strValue][5];
-          break;
-
-        case "dex":
-          abl.fields = {
-            reaction: {
-              value: ARS.dexterityTable[osricVariant][abl.value][0],
-              label: ARS.dexterityTable[osricVariant][0][0]
-            },
-            missile: {
-              value: ARS.dexterityTable[osricVariant][abl.value][1],
-              label: ARS.dexterityTable[osricVariant][0][1]
-            },
-            defensive: {
-              value: ARS.dexterityTable[osricVariant][abl.value][2],
-              label: ARS.dexterityTable[osricVariant][0][2]
-            }
-          };
-          abl.reaction = ARS.dexterityTable[osricVariant][abl.value][0],
-            abl.missile = ARS.dexterityTable[osricVariant][abl.value][1];
-          abl.defensive = ARS.dexterityTable[osricVariant][abl.value][2];
-          break;
-
-        case "con":
-          abl.fields = {
-            hp: {
-              value: ARS.constitutionTable[osricVariant][abl.value][0].join('/'),
-              label: ARS.constitutionTable[osricVariant][0][0]
-            },
-            shock: {
-              value: ARS.constitutionTable[osricVariant][abl.value][1],
-              label: ARS.constitutionTable[osricVariant][0][1]
-            },
-            survival: {
-              value: ARS.constitutionTable[osricVariant][abl.value][2],
-              label: ARS.constitutionTable[osricVariant][0][2]
-            },
-            poison: {
-              value: ARS.constitutionTable[osricVariant][abl.value][3],
-              label: ARS.constitutionTable[osricVariant][0][3]
-            },
-            regen: {
-              value: ARS.constitutionTable[osricVariant][abl.value][4],
-              label: ARS.constitutionTable[osricVariant][0][4]
-            }
-          };
-          abl.hp = ARS.constitutionTable[osricVariant][abl.value][0];
-          abl.shock = ARS.constitutionTable[osricVariant][abl.value][1];
-          abl.survival = ARS.constitutionTable[osricVariant][abl.value][2];
-          abl.poison = ARS.constitutionTable[osricVariant][abl.value][3];
-          abl.regen = ARS.constitutionTable[osricVariant][abl.value][4];
-          break;
-
-        case "int":
-          abl.fields = {
-            languages: {
-              value: ARS.intelligenceTable[osricVariant][abl.value][0],
-              label: ARS.intelligenceTable[osricVariant][0][0]
-            },
-            level: {
-              value: ARS.intelligenceTable[osricVariant][abl.value][1],
-              label: ARS.intelligenceTable[osricVariant][0][1]
-            },
-            chance: {
-              value: ARS.intelligenceTable[osricVariant][abl.value][2],
-              label: ARS.intelligenceTable[osricVariant][0][2]
-            },
-            max: {
-              value: ARS.intelligenceTable[osricVariant][abl.value][3],
-              label: ARS.intelligenceTable[osricVariant][0][3]
-            },
-            imm: {
-              value: ARS.intelligenceTable[osricVariant][abl.value][4],
-              label: ARS.intelligenceTable[osricVariant][0][4]
-            }
-          };
-          abl.languages = ARS.intelligenceTable[osricVariant][abl.value][0];
-          abl.level = ARS.intelligenceTable[osricVariant][abl.value][1];
-          abl.chance = ARS.intelligenceTable[osricVariant][abl.value][2];
-          abl.max = ARS.intelligenceTable[osricVariant][abl.value][3];
-          abl.imm = ARS.intelligenceTable[osricVariant][abl.value][4];
-          break;
-
-        case "wis":
-          abl.fields = {
-            magic: {
-              value: ARS.wisdomTable[osricVariant][abl.value][0],
-              label: ARS.wisdomTable[osricVariant][0][0]
-            },
-            bonus: {
-              value: ARS.wisdomTable[osricVariant][abl.value][1],
-              label: ARS.wisdomTable[osricVariant][0][1],
-              tip: abl.value >= 17 ? ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][1] : '',
-            },
-            failure: {
-              value: ARS.wisdomTable[osricVariant][abl.value][2],
-              label: ARS.wisdomTable[osricVariant][0][2]
-            },
-            imm: {
-              value: ARS.wisdomTable[osricVariant][abl.value][3],
-              label: ARS.wisdomTable[osricVariant][0][3],
-              tip: abl.value >= 17 ? ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][3] : '',
-            }
-          };
-          abl.magic = ARS.wisdomTable[osricVariant][abl.value][0];
-          abl.bonus = ARS.wisdomTable[osricVariant][abl.value][1];
-          abl.failure = ARS.wisdomTable[osricVariant][abl.value][2];
-          abl.imm = ARS.wisdomTable[osricVariant][abl.value][3];
-          break;
-
-        case "cha":
-          abl.fields = {
-            max: {
-              value: ARS.charismaTable[osricVariant][abl.value][0],
-              label: ARS.charismaTable[osricVariant][0][0]
-            },
-            loyalty: {
-              value: ARS.charismaTable[osricVariant][abl.value][1],
-              label: ARS.charismaTable[osricVariant][0][1]
-            },
-            reaction: {
-              value: ARS.charismaTable[osricVariant][abl.value][2],
-              label: ARS.charismaTable[osricVariant][0][2]
-            }
-          };
-          abl.max = ARS.charismaTable[osricVariant][abl.value][0];
-          abl.loyalty = ARS.charismaTable[osricVariant][abl.value][1];
-          abl.reaction = ARS.charismaTable[osricVariant][abl.value][2];
-          break;
-
-        default:
-          break;
-      }
+      return Math.min(Math.max(sanitizedValue, 1), 25);
     }
 
+    function getStrengthValue(abl) {
+      if (abl.value !== 18 || abl.percent <= 0) return abl.value;
+      if (abl.percent >= 100) return 100;
+      if (abl.percent >= 91) return 99;
+      if (abl.percent >= 76) return 90;
+      if (abl.percent >= 51) return 75;
+      return 50;
+    }
+
+    /**
+     * Builds fields onto abilities for display 
+     * @param {String} key str/dex/con/etc
+     * @param {Array} table ARS.strengthTable[osricVariant]
+     * @param {Number} value Ability score 1-25
+     * @param {Array} ignoreIndices Index entries in the table to ignore
+     * @param {Number} endIndex The last entry to include in the fields
+     * @returns 
+     */
+    function buildFields(key, table, value, ignoreIndices = [], endIndex = table[0].length) {
+      return table[0]
+        .slice(0, endIndex)
+        .map((label, index) => ({
+          value: table[value][index],
+          label,
+        }))
+        .filter((_, index) => !ignoreIndices.includes(index))
+        .reduce((acc, field, index) => {
+          const propName = table[0][index].split('.').pop();
+          if (!acc.fields)
+            acc.fields = {};
+          // set fields
+          acc.fields[propName] = field;
+          // set values
+          acc[propName] = field.value;
+          return acc;
+        }, {});
+    }
+
+
+    for (let [key, abl] of Object.entries(data.abilities)) {
+      abl.value = sanitizeValue(abl.value);
+
+      switch (key) {
+        case 'str': {
+          const strValue = getStrengthValue(abl);
+          abl.fields = buildFields(key, ARS.strengthTable[osricVariant], strValue, [], 6);
+          Object.assign(abl, abl.fields);
+          break;
+        }
+        case 'dex': {
+          abl.fields = buildFields(key, ARS.dexterityTable[osricVariant], abl.value, [], 3);
+          Object.assign(abl, abl.fields);
+          break;
+        }
+        case 'con': {
+          abl.fields = buildFields(key, ARS.constitutionTable[osricVariant], abl.value, [], 5);
+          Object.assign(abl, abl.fields);
+          break;
+        }
+        case 'int': {
+          abl.fields = buildFields(key, ARS.intelligenceTable[osricVariant], abl.value, [], 5);
+          Object.assign(abl, abl.fields);
+          break;
+        }
+        case 'wis': {
+          abl.fields = buildFields(key, ARS.wisdomTable[osricVariant], abl.value, [], 4);
+          Object.assign(abl, abl.fields);
+          if (abl.value >= 17) {
+            // these are to long for char sheet display so add to tooltip
+            abl.fields['bonus'].tip = ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][1];
+            abl.fields['imm'].tip = ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][3];
+          }
+          break;
+        }
+        case 'cha': {
+          abl.fields = buildFields(key, ARS.charismaTable[osricVariant], abl.value, [], 3);
+          Object.assign(abl, abl.fields);
+          break;
+        }
+        default: {
+          console.log(`Unknown ability type ${key}`);
+          ui.notifications.error(`Unknown ability type ${key}`);
+          break;
+        }
+      }
+    }
   }
 
   /**
