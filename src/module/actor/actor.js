@@ -171,6 +171,8 @@ export class ARSActor extends Actor {
     });
     promise.then(async (classHPData) => {
       await this.update(classHPData);
+      await this.updateTokenLight();
+      await this.updateTokenVision();
     });
   }
   /**
@@ -474,7 +476,7 @@ export class ARSActor extends Actor {
    * @param {*} data 
    */
   _prepareArmorClass(data) {
-    console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
+    // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
     const useAD = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
     data.armorClass = {};
