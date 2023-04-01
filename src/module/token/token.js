@@ -22,6 +22,17 @@ export class ARSToken extends Token {
         return undefined;
     }
 
+    get isFriendly() {
+        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY)
+    }
+    get isNeutral() {
+        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL)
+    }
+    get isHostile() {
+        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.HOSTILE)
+    }
+
+
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
     _drawNameplate() {
         const style = this._getTextStyle();

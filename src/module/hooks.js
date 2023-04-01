@@ -130,6 +130,7 @@ export default function () {
         // const _timeout1 = setTimeout(async () => await token.actor.updateTokenLight(), 600);
         //
         await token.actor.updateTokenVision();
+        // if there is no ._id yet dont run this (new actors dropped on map first time)
         if (token._id)
             await token.actor.updateTokenLight();
         // const _timeout2 = setTimeout(async () => await token.actor.updateTokenVision(), 600);

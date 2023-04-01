@@ -296,9 +296,11 @@ export class CombatManager {
      * @param {*} damageTotalDone 
      * @param {*} damageTypes 
      * @param {*} damageFlavor 
+     * @param {*} sourceName 
+     * @param {*} rollMode 
      */
     static async sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '', rollMode = game.settings.get("core", "rollMode")) {
-        console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor })
+        console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor, sourceName, rollMode })
         let damageTypesLocalized = []
         damageTypes.forEach((dmgType) => {
             damageTypesLocalized.push(bDamage ? game.i18n.localize("ARS.damageTypes." + dmgType) : '');
