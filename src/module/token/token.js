@@ -48,7 +48,7 @@ export class ARSToken extends Token {
     // }
 
     _onUpdate(data, options, userId) {
-        console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
+        // console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
 
         this.updateAuras();
@@ -56,7 +56,7 @@ export class ARSToken extends Token {
 
     /**@override */
     async draw() {
-        console.log("ARSToken TokenAura draw", { arguments }, this)
+        // console.log("ARSToken TokenAura draw", { arguments }, this)
         const d = await super.draw(this, arguments);
         this.auraContainer = this.addChildAt(new PIXI.Container(), 0);
         this.updateAuras()

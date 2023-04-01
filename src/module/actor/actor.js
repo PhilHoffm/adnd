@@ -108,7 +108,7 @@ export class ARSActor extends Actor {
    */
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
-    console.log("actor.js _preCreate", { data, options, user })
+    // console.log("actor.js _preCreate", { data, options, user })
     await super._preCreate(data, options, user);
     if (!data.hasOwnProperty('prototypeToken'))
       await this._createTokenPrototype(data);
