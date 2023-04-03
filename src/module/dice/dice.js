@@ -432,9 +432,9 @@ export class DiceManager {
             }
 
             if (roll.bSuccess && dd.item && autoDamage) {
-                DiceManager.rollDamage(dd, target)
+                DiceManager.rollDamage(dd, target, true)
             } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
-                DiceManager.rollDamage(dd, target)
+                DiceManager.rollDamage(dd, target, true)
             }
             else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
                 dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
