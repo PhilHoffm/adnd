@@ -2,12 +2,12 @@
 
     <!-- Effect Header -->
     <header class="sheet-header">
-        <img class="effect-icon" src="{{ system.icon }}" data-edit="icon">
-        <h1 class="effect-title">{{ system.label }}</h1>
+        <img class="effect-icon" src="{{ data.icon }}" data-edit="icon">
+        <h1 class="effect-title">{{ data.label }}</h1>
     </header>
 
     <!-- Effect Configuration Tabs -->
-    <nav class="sheet-tabs tabs">
+    <nav class="sheet-tabs tabs" aria-role="{{localize 'SHEETS.FormNavLabel'}}">
         <a class="item" data-tab="details"><i class="fas fa-book"></i> {{localize "EFFECT.TabDetails"}}</a>
         <a class="item" data-tab="duration"><i class="fas fa-clock"></i> {{localize "EFFECT.TabDuration"}}</a>
         <a class="item" data-tab="effects"><i class="fas fa-cogs"></i> {{localize "EFFECT.TabEffects"}}</a>
@@ -19,7 +19,7 @@
         <div class="form-group">
             <label>{{ localize "EFFECT.Label" }}</label>
             <div class="form-fields">
-                <input type="text" name="label" value="{{ system.label }}"/>
+                <input type="text" name="label" value="{{ data.label }}"/>
             </div>
         </div>
 
@@ -27,28 +27,27 @@
             <label>{{ localize "EFFECT.Icon" }}</label>
             <div class="form-fields">
                 {{filePicker target="icon" type="image"}}
-                <input class="image" type="text" name="icon" placeholder="path/image.png" value="{{system.icon}}"/>
+                <input class="image" type="text" name="icon" placeholder="path/image.png" value="{{data.icon}}"/>
             </div>
         </div>
 
         <div class="form-group">
             <label>{{ localize "EFFECT.IconTint" }}</label>
             <div class="form-fields">
-                <input class="color" type="text" name="tint" value="{{system.tint}}"/>
-                <input type="color" value="{{system.tint}}" data-edit="tint"/>
+                {{colorPicker name="tint" value=data.tint}}
             </div>
         </div>
 
         <div class="form-group">
             <label>{{ localize "EFFECT.Disabled" }}</label>
-            <input type="checkbox" name="disabled" {{ checked system.disabled }}/>
+            <input type="checkbox" name="disabled" {{ checked data.disabled }}/>
         </div>
 
         {{#if isActorEffect}}
         <div class="form-group">
             <label>{{ localize "EFFECT.Origin" }}</label>
             <div class="form-fields">
-                <input type="text" name="origin" value="{{ system.origin }}" disabled/>
+                <input type="text" name="origin" value="{{ data.origin }}" disabled/>
             </div>
         </div>
         {{/if}}
@@ -57,7 +56,7 @@
         <div class="form-group">
             <label>{{ localize "EFFECT.Transfer" }}</label>
             <div class="form-fields">
-                <input type="checkbox" name="transfer" {{checked system.transfer}}/>
+                <input type="checkbox" name="transfer" {{checked data.transfer}}/>
             </div>
         </div>
         {{/if}}
@@ -68,13 +67,13 @@
         <div class="form-group">
             <label>{{ localize "EFFECT.DurationSecs" }}</label>
             <div class="form-fields">
-                <input type="number" name="duration.seconds" value="{{ system.duration.seconds }}"/>
+                <input type="number" name="duration.seconds" value="{{ data.duration.seconds }}"/>
             </div>
         </div>
         <div class="form-group">
             <label>{{ localize "EFFECT.StartTime" }}</label>
             <div class="form-fields">
-                <input type="number" name="duration.startTime" value="{{ system.duration.startTime }}"/>
+                <input type="number" name="duration.startTime" value="{{ data.duration.startTime }}"/>
             </div>
         </div>
         <hr/>
@@ -82,15 +81,15 @@
             <label>{{ localize "EFFECT.DurationTurns" }}</label>
             <div class="form-fields">
                 <label>{{ localize "COMBAT.Rounds" }}</label>
-                <input type="number" name="duration.rounds" value="{{ system.duration.rounds }}"/>
+                <input type="number" name="duration.rounds" value="{{ data.duration.rounds }}"/>
                 <label>{{ localize "COMBAT.Turns" }}</label>
-                <input type="number" name="duration.turns" value="{{ system.duration.turns }}"/>
+                <input type="number" name="duration.turns" value="{{ data.duration.turns }}"/>
             </div>
         </div>
         <div class="form-group">
             <label>{{ localize "EFFECT.Combat" }}</label>
             <div class="form-fields">
-                <input type="text" name="duration.combat" value="{{ system.duration.combat }}" disabled/>
+                <input type="text" name="duration.combat" value="{{ data.duration.combat }}" disabled/>
             </div>
         </div>
 
@@ -98,9 +97,9 @@
             <label>{{ localize "EFFECT.StartTurns" }}</label>
             <div class="form-fields">
                 <label>{{ localize "COMBAT.Round" }}</label>
-                <input type="number" name="duration.startRound" value="{{ system.duration.startRound }}"/>
+                <input type="number" name="duration.startRound" value="{{ data.duration.startRound }}"/>
                 <label>{{ localize "COMBAT.Turn" }}</label>
-                <input type="number" name="duration.startTurn" value="{{ system.duration.startTurn }}"/>
+                <input type="number" name="duration.startTurn" value="{{ data.duration.startTurn }}"/>
             </div>
         </div>
     </section>
@@ -116,17 +115,8 @@
             </div>
         </header>
         <ol class="changes-list">
-{{log "active-effect-config.hbs this=>" this}}            
-{{log "active-effect-config.hbs effect=>" effect}}            
-            {{#each system.changes as |change i|}}
-{{log "active-effect-config.hbs change=>" change}}
-{{log "active-effect-config.hbs index=>" i}}            
-            <li class="effect-change flexrow" data-id={{@root.effect._id}} data-index="{{i}}">
-                {{#if @root.isItemEffect}}
-                <div class="effect-controls">
-                    <a class="effect-change-toggleCombatOnly" data-tooltip="Toggle effect to only work when the item is used to attack/damage"><i class="fas {{#if change.inCombatOnly}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
-                </div>
-                {{/if}}
+            {{#each data.changes as |change i|}}
+            <li class="effect-change flexrow" data-index="{{i}}">
                 <div class="key">
                     <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
                 </div>
@@ -136,7 +126,7 @@
                     </select>
                 </div>
                 <div class="value">
-                    <input type="text" name="changes.{{i}}.value" value="{{change.value}}"/>
+                    <textarea type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
                 </div>
                 <div class="effect-controls">
                     <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>

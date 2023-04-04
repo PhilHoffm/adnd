@@ -10,8 +10,7 @@ import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
-import { ARSRollTable, ARSActiveEffect, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig } from "./overrides.js";
-// import { ARSActiveEffectConfig } from "./effect/active-effect-config.js";
+import { ARSRollTable, ARSActiveEffect, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
 // Applications
 import { ARSActorSheet } from "./actor/actor-sheet.js";
 import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -20,7 +19,6 @@ import { ARSCharacterSheet } from "./actor/actor-sheet-character.js";
 import { ARSJournalSheet } from "./journal/journal-sheet.js";
 import { ARSItemSheet } from "./item/item-sheet.js";
 import { ARSItemBrowser } from "./apps/item-browser.js";
-// import { ARSActiveEffectConfig } from "./effect/active-effect-config.js";
 import { ActionSheet } from "./apps/action-sheet.js";
 // Import Helpers
 // import * as chat from "./chat.js";
@@ -53,7 +51,7 @@ Hooks.once('init', async function () {
       ARSLootableSheet,
       ARSPermissionControl,
       ARSFolder,
-      // ARSActiveEffectConfig,
+      ARSActiveEffectConfig,
       // ARSJournalSheet,
       ARSJournalDirectory,
       ARSRollTableDirectory,
@@ -207,6 +205,7 @@ Hooks.once('init', async function () {
   Items.registerSheet("osric", ARSItemSheet, { makeDefault: true });
 
   DocumentSheetConfig.registerSheet(TokenDocument, "osric", ARSTokenConfig, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', ARSActiveEffectConfig, { makeDefault: true });
 
   // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', ARSActiveEffect, {
   //   makeDefault: true, 
