@@ -446,4 +446,11 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
     get template() {
         return "systems/osric/templates/effects/active-effect-config.hbs";
     }
+
+    async getData() {
+        const context = await super.getData();
+        context.selectEffectKeys = game.osric.config.selectEffectKeys;
+
+        return context;
+    }
 } // end ARSActiveEffectConfig

@@ -456,7 +456,118 @@ ARS.locationStates.fasicons = {
     "equipped": "tshirt"
 };
 
+ARS.selectEffectKeys = [
+    "special.absorb",
+    "special.aura",
+    "special.light",
+    "special.mirrorimage",
+    "special.ongoing",
+    "special.status",
+    "special.stoneskin",
+    "special.vision",
 
+    "system.abilities.cha.percent",
+    "system.abilities.con.percent",
+    "system.abilities.dex.percent",
+    "system.abilities.int.percent",
+    "system.abilities.str.percent",
+    "system.abilities.wis.percent",
+    "system.abilities.cha.value",
+    "system.abilities.con.value",
+    "system.abilities.dex.value",
+    "system.abilities.int.value",
+    "system.abilities.str.value",
+    "system.abilities.wis.value",
+
+    "system.attributes.hp.base",
+    "system.attributes.movement.value",
+
+    "system.mods.ac.base",
+    "system.mods.ac.value",
+    "system.mods.ac.front.base",
+    "system.mods.ac.front.value",
+    "system.mods.ac.rear.base",
+    "system.mods.ac.rear.value",
+    "system.mods.ac.ranged.value",
+    "system.mods.ac.ranged.base",
+    "system.mods.ac.ranged.front.base",
+    "system.mods.ac.ranged.front.value",
+    "system.mods.ac.ranged.rear.base",
+    "system.mods.ac.ranged.rear.value",
+
+    "system.mods.attack.value",
+    "system.mods.attack.melee",
+    "system.mods.attack.ranged",
+    "system.mods.magicpotency",
+
+    "system.mods.damage.value",
+    "system.mods.damage.melee",
+    "system.mods.damage.ranged",
+    "system.mods.damage.multiplier.value",
+    "system.mods.damage.multiplier.melee",
+
+    "system.mods.checks.all",
+
+    "system.mods.levels.arcane",
+    "system.mods.levels.divine",
+
+    "system.mods.resist",
+    "system.mods.immune",
+    "system.mods.vuln",
+
+    "system.mods.resists.magicpotency",
+
+    "system.mods.skill.pick-pockets",
+    "system.mods.skill.findremove-traps",
+    "system.mods.skill.move-silently",
+    "system.mods.skill.hide-in-shadows",
+    "system.mods.skill.detect-noise",
+    "system.mods.skill.climb-walls",
+    "system.mods.skill.read-languages",
+
+    "system.mods.saves.all",
+    "system.mods.saves.paralyzation",
+    "system.mods.saves.poison",
+    "system.mods.saves.death",
+    "system.mods.saves.rod",
+    "system.mods.saves.staff",
+    "system.mods.saves.wand",
+    "system.mods.saves.petrification",
+    "system.mods.saves.polymorph",
+    "system.mods.saves.breath",
+    "system.mods.saves.spell",
+
+
+    "system.spellInfo.slots.arcane.value.0",
+    "system.spellInfo.slots.arcane.value.1",
+    "system.spellInfo.slots.arcane.value.2",
+    "system.spellInfo.slots.arcane.value.3",
+    "system.spellInfo.slots.arcane.value.4",
+    "system.spellInfo.slots.arcane.value.5",
+    "system.spellInfo.slots.arcane.value.6",
+    "system.spellInfo.slots.arcane.value.7",
+    "system.spellInfo.slots.arcane.value.8",
+    "system.spellInfo.slots.arcane.value.9",
+
+    "system.spellInfo.slots.divine.value.0",
+    "system.spellInfo.slots.divine.value.1",
+    "system.spellInfo.slots.divine.value.2",
+    "system.spellInfo.slots.divine.value.3",
+    "system.spellInfo.slots.divine.value.4",
+    "system.spellInfo.slots.divine.value.5",
+    "system.spellInfo.slots.divine.value.6",
+    "system.spellInfo.slots.divine.value.7",
+
+    "target.alignment",
+    "target.size",
+    "target.type",
+    "target.distance",
+
+    "attacker.alignment",
+    "attacker.size",
+    "attacker.type",
+    "attacker.distance",
+];
 ARS.strengthTable = {}
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 ARS.strengthTable["0"] = {

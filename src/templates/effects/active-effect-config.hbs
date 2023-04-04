@@ -1,5 +1,8 @@
 <form autocomplete="off">
 
+    {{!-- {{log "this====>" this}} --}}
+
+
     <!-- Effect Header -->
     <header class="sheet-header">
         <img class="effect-icon" src="{{ data.icon }}" data-edit="icon">
@@ -118,14 +121,13 @@
             {{#each data.changes as |change i|}}
             <li class="effect-change flexrow" data-index="{{i}}">
                 <div class="key">
-                    <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
-                    {{!-- <input list="predefinedOptions" type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
+                    {{!-- <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/> --}}
+                    <input list="predefinedOptions" type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
                     <datalist id="predefinedOptions">
-                        <option value="Option 1">
-                        <option value="Option 2">
-                        <option value="Option 3">
-                        <option value="Option 4">
-                    </datalist>                     --}}
+                        {{#each @root.selectEffectKeys}}
+                            <option value="{{this}}">
+                        {{/each}}
+                    </datalist>                    
                 </div>
                 <div class="mode">
                     <select name="changes.{{i}}.mode" data-dtype="Number">
