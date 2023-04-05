@@ -6,7 +6,7 @@
 import * as debug from "../debug.js";
 
 export function migrationChecks() {
-    const needsUpgrade = '2023.02.17';
+    const needsUpgrade = '2023.04.99';
     const systemMigrationVersion = game.settings.get("osric", "systemMigrationVersion");
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
@@ -182,8 +182,8 @@ export const migrateActorData = function (actor, migrationData) {
 
     // Actor Data Updates
     if (actor.system) {
-
         // _migrateActorMovement(actor, updateData);
+        _migrateActorActions(actor, updateData);
 
     }
 
@@ -217,8 +217,10 @@ export const migrateItemData = function (item, migrationData) {
     const updateData = {};
 
     // _migrateCost(item, updateData);
-    _migrateItemClass(item, updateData);
+    // _migrateItemClass(item, updateData);
+    _migrateItemActions(item, updateData)
 
+    console.log(`migration.js migrateItemData ${item.name}`, { updateData })
     return updateData;
 };
 // /**
@@ -245,6 +247,54 @@ export const migrateItemData = function (item, migrationData) {
 //     }
 //     return updateData;
 // }
+
+function _migrateActorActions(actor, updateData) {
+    // console.log("migration.js _migrateActorActions", { actor, updateData })
+    if (actor.system.actions)
+        for (const action of actor.system.actions) {
+            if (action.effect.changes.length)
+                _migrateAction(actor, action, updateData);
+        }
+}
+function _migrateItemActions(item, updateData) {
+    // console.log("migration.js _migrateItemActions", { item, updateData })
+    if (item.system.actions)
+        for (const action of item.system.actions) {
+            if (action.effect.changes.length)
+                _migrateAction(item, action, updateData);
+        }
+
+}
+
+function _migrateAction(object, action, updateData) {
+    // console.log(`migration.js _migrateAction ${object.name}`, { object, action, updateData })
+    let actionBundle = foundry.utils.deepClone(getProperty(object, "system.actions") || []);
+    actionBundle = Object.values(actionBundle);
+    for (const [index, change] of action.effect.changes.entries()) {
+        // console.log("migration.js _migrateAction", { index, change })
+
+        // '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25}'
+        if (change.key.toLowerCase() === 'light') {
+            console.log(`migration.js _migrateAction LIGHT ${object.name} : ${index}`, { action, change })
+            const opts = change.value.toLowerCase().split(' ').map(text => text.trim());
+            const details = {
+                color: opts[0],
+                dim: opts[1],
+                bright: opts[2] || opts[1],
+                angle: opts[3] || 360,
+                animation: opts[4] || undefined,
+                alpha: opts[5] || undefined,
+            };
+            actionBundle[action.index].effect.changes[index].key = 'special.light';
+            actionBundle[action.index].effect.changes[index].value = JSON.stringify(details)
+        }
+    }
+    // set this so it persists through looping over actions
+    object.system.actions = actionBundle;
+    //
+    updateData['system.actions'] = actionBundle;
+    console.log(`migration.js _migrateAction updateData for ${object.name}`, { actionBundle, updateData })
+}
 
 /**
  * 
