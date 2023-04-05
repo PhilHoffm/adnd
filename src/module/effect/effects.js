@@ -231,7 +231,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     let statusId = '';
     action.effect.changes.forEach(async (change, index) => {
         console.log("effects.js applyActionEffect", { change, index })
-        if (change.key.toLowerCase() === 'status' && change.value) {
+        if (change.key.toLowerCase() === 'special.status' && change.value) {
             statusId = change.value.toLowerCase();
         }
     });
@@ -478,15 +478,15 @@ export async function manageEffectExpirations(worldTime) {
         // const effectsBundle = duplicate(actor.effects);
         // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
         // let activatedOngoing = false;
-        const ongoingEffects = actor.getActiveEffects().filter(effect => { return effect.changes.some(changes => { return changes.key.toLowerCase().startsWith('ongoing ') }) });
+        const ongoingEffects = actor.getActiveEffects().filter(effect => { return effect.changes.some(changes => { return changes.key.toLowerCase() === 'special.ongoing' }) });
         // for (const effect of actor.getActiveEffects()) {
         for (const effect of ongoingEffects) {
             // console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
-            const change = effect.changes.find(c => c.key.toLowerCase().startsWith('ongoing '));
+            const change = effect.changes.find(c => c.key.toLowerCase() === 'special.ongoing');
             // for (const change of effect.changes) {
             if (change) {
-                if (change.mode == modes.CUSTOM && change.key.toLowerCase().startsWith('ongoing ')) {
+                if (change.mode == modes.CUSTOM) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
                     const lastTime = await effect.getFlag("osric", flagPath) ?? 0;
@@ -505,23 +505,32 @@ export async function manageEffectExpirations(worldTime) {
                      * * 1d3+1 fire
                      */
                     //get "ongoing heal every 1 round"
-                    const keys = change.key.toLowerCase().split(/[\s]+/);
-                    const isDamage = keys.some(item => new RegExp('damage', 'i').test(item))
-                    const isHeal = keys.some(item => new RegExp('heal', 'i').test(item))
-                    // const byRound = keys.includes("round") || keys.includes("rounds");
-                    const byRound = keys.some(item => new RegExp('round', 'i').test(item))
-                    const byTurn = keys.some(item => new RegExp('turn', 'i').test(item))
 
+                    // {type:"heal", rate:"1", cycle: "round", formula: "1d4"}
+                    const details = JSON.parse(change.value.toLowerCase());
+                    const isDamage = details.type === 'damage';
+                    const isHeal = details.type === 'heal';
+                    const byRound = details.cycle === 'round';
+                    const byTurn = details.cycle === 'turn';
+                    const rate = parseInt(details.rate) || 1;
 
+                    const formula = details.formula;
+                    const dmgType = details.dmgType;
+
+                    // const keys = change.key.toLowerCase().split(/[\s]+/);
+                    // const isDamage = keys.some(item => new RegExp('damage', 'i').test(item))
+                    // const isHeal = keys.some(item => new RegExp('heal', 'i').test(item))
+                    // const byRound = keys.some(item => new RegExp('round', 'i').test(item))
+                    // const byTurn = keys.some(item => new RegExp('turn', 'i').test(item))
 
                     // get the the rate
-                    let match = undefined;
-                    const rate = (match = change.key.match(/\s+(\d+)\s+(round|turn)/i)) ? parseInt(match[1], 10) : undefined;
+                    // let match = undefined;
+                    // const rate = (match = change.key.match(/\s+(\d+)\s+(round|turn)/i)) ? parseInt(match[1], 10) : undefined;
 
                     // get "formula dmgType"
-                    const values = change.value.toLowerCase().split(/[\s]+/);
-                    const formula = values[0];
-                    const dmgType = values[1] ?? '';
+                    // const values = change.value.toLowerCase().split(/[\s]+/);
+                    // const formula = values[0];
+                    // const dmgType = values[1] ?? '';
 
                     // console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
 
@@ -645,19 +654,22 @@ export function getActiveEffects(sourceItem = undefined) {
  */
 export function getAuraInfo(effect, tokenToTest) {
     let auraInfo = undefined;
-    // console.log("effects.js getAuraInfo", { effect })
+    console.log("effects.js getAuraInfo", { effect })
     //only a single aura allowed per "effect"
-    const change = effect.changes.find(c => c.key.toLowerCase() === 'aura');
+    const change = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
     if (change) {
-        let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
-        distance = parseInt(distance);
-        if (ARS.htmlBasicColors[color])
-            color = ARS.htmlBasicColors[color];
+        // let [distance, color, faction, opacity, shape] = change.value.toLowerCase().trim().split(" ");
+        console.log("effects.js getAuraInfo", change.value.toLowerCase())
+        const details = JSON.parse(change.value.toLowerCase());
+        console.log("effects.js getAuraInfo", { details })
+        details.distance = parseInt(details.distance);
+        if (ARS.htmlBasicColors[details.color])
+            details.color = ARS.htmlBasicColors[details.color];
         let isSquare = false;
-        if (shape == 'square')
+        if (details.shape == 'square')
             isSquare = true;
-        if (opacity)
-            opacity = parseFloat(opacity);
+        if (details.opacity)
+            details.opacity = parseFloat(details.opacity);
 
         // game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
         // game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
@@ -667,7 +679,7 @@ export function getAuraInfo(effect, tokenToTest) {
         let affectedBy = false;
         let disposition = game.osric.const.TOKEN_DISPOSITIONS.HOSTILE;
 
-        switch (faction) {
+        switch (details.faction) {
             case 'self':
             case 'ally':
             case 'friend':
@@ -691,10 +703,10 @@ export function getAuraInfo(effect, tokenToTest) {
         }
 
         auraInfo = {
-            distance: distance,
-            color: color,
+            distance: details.distance,
+            color: details.color,
             isSquare: isSquare,
-            opacity: opacity,
+            opacity: details.opacity,
             visibleAura: visibleAura,
             disposition: disposition,
         }

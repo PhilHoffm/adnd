@@ -79,7 +79,7 @@ export default function () {
     });
 
     Hooks.on("updateActiveEffect", (effect, options, id) => {
-        const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'aura');
+        const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             // console.log("hooks.js updateActiveEffect", { auraFound });
             canvas.tokens.placeables.forEach(t => {

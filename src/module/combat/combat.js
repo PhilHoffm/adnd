@@ -214,15 +214,18 @@ export class CombatManager {
                 effectsBundle.forEach((effect, efindex) => {
                     if (!effect.disabled && !effect.isSuppressed) {
                         effect.changes.forEach((change, index) => {
-                            if (rollTotal > 0 && change.key === 'ABSORB') {
+                            if (rollTotal > 0 && change.key === 'special.absorb') {
                                 const rollTotalOrig = rollTotal;
-                                let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
-                                if (amount && dmgtype) {
+                                const details = JSON.parse(change.value.toLowerCase())
+                                // let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
+                                details.amount = parseInt(details.amount);
+                                if (details.amount && details.damageType) {
                                     updatedEffects = true;
-                                    amount = parseInt(amount);
-                                    if (dmgtype === damageType || dmgtype === 'none' || dmgtype === 'all') {
-                                        let amountleft = amount;
-                                        const absorbDiff = rollTotal - amount;
+                                    if (details.damageType === damageType ||
+                                        details.damageType === 'none' ||
+                                        details.damageType === 'all') {
+                                        let amountleft = details.amount;
+                                        const absorbDiff = rollTotal - details.amount;
                                         if (absorbDiff < 0) { // absorbed it all, save the rest
                                             amountleft = Math.abs(absorbDiff);
                                             absorbed += rollTotal;
@@ -231,10 +234,10 @@ export class CombatManager {
                                             rollTotal = absorbDiff;
                                             amountleft = 0;
                                             depletedEffect.push(effect._id);
-                                            absorbed += amount;
+                                            absorbed += details.amount;
                                         }
-                                        change.value = `${amountleft} ${dmgtype}`;
-                                        if (dmgtype === 'none') {
+                                        change.value = JSON.stringify(details);
+                                        if (details.damageType === 'none') {
                                             // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
                                             rollTotal = rollTotalOrig;
                                             absorbed = 0;
@@ -402,84 +405,6 @@ export class CombatManager {
             }
         }
     } // end makeHealthAdjustChatCard
-
-    /**
-     * 
-     * Return targeted effects formula that are triggered with this action
-     * 
-     * Trigger on alignement
-     * target.alignment.{attack|damage}.{alignment} value is formula
-     * 
-     * Trigger on creature type
-     * target.type.{attack|damage}.{creatureType} value is formula
-     * 
-     * @param {*} sourceActor Source actor
-     * @param {*} targetActor Target actor
-     * @param {*} sourceItem  Item used while making this attack (optional)
-     * @returns [{
-                    formula: formula,
-                    modifier: addMod,
-                    applyToField: field,
-                    appliedFor: `target alignement ${field}`,
-                }]
-    */
-    // async getTargedEffectModifiers(sourceActor, targetActor, sourceItem = undefined) {
-    //     let targeted = [];
-    //     const modes = game.osric.const.ACTIVE_EFFECT_MODES;
-    //     for (const effect of sourceActor.effects) {
-    //         // effect enabled and is the source of the effect from the item used or directly on the actor taking the action?
-    //         if (!effect.disabled && !effect.isSuppressed &&
-    //             ((sourceItem && effect.origin === sourceItem.uuid) ||
-    //                 effect.origin === sourceActor.uuid)) {
-    //             for (const change of effect.changes) {
-    //                 // find alignments
-    //                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.alignment.'))) {
-    //                     const targetSplit = change.key.split('.');
-    //                     if (targetSplit.length == 4) {
-    //                         const sourceAlignment = targetActor.system.details.alignment;
-    //                         const targetAlignment = targetSplit[3];
-    //                         // match ne or neutralevil, lg or lawfulgood, n or neutral...etc
-    //                         if (sourceAlignment === targetAlignment || game.osric.config.alignmentLongNameMap[targetAlignment] === targetAlignment) {
-    //                             const field = targetSplit[2];
-    //                             const formula = change.value.trim();
-    //                             const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
-    //                             targeted.push({
-    //                                 formula: formula,
-    //                                 modifier: addMod,
-    //                                 applyToField: field,
-    //                                 appliedFor: `target alignement ${field}`,
-    //                             })
-    //                         }
-    //                     }
-    //                 } // end alignment
-
-    //                 // find creature types
-    //                 if (change.mode == modes.CUSTOM && (change.key.startsWith('target.type.'))) {
-    //                     const targetSplit = change.key.split('.');
-    //                     if (typeSplit.length == 4) {
-    //                         const targetType = targetActor.system.details.type;
-    //                         const findTypes = targetSplit[3].trim().toLowerCase();
-    //                         if (findTypes.includes(targetType)) {
-    //                             if (targetType === findType.trim().toLowerCase()) {
-    //                                 const field = targetSplit[2];
-    //                                 const formula = change.value.trim();
-    //                                 const addMod = await utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData());
-    //                                 targeted.push({
-    //                                     formula: formula,
-    //                                     modifier: addMod,
-    //                                     applyToField: field,
-    //                                     appliedFor: `target type ${field}`,
-    //                                 });
-    //                             }
-    //                         }
-    //                     }
-    //                 }// end target type
-
-    //             }
-    //         }
-    //     }
-    //     return targeted;
-    // }
 
     /**
      * 

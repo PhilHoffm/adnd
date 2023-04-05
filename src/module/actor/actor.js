@@ -1724,30 +1724,29 @@ export class ARSActor extends Actor {
         // console.log("actor.js updateTokenLight", token);
         for (const effect of this.getActiveEffects()) {
           for (const change of effect.changes) {
-            if (change.key === "LIGHT" && change.value.length) {
+            if (change.key === "special.light" && change.value.length) {
               try {
-                const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-                const params = change.value.split(' ');
+                // const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
+                // const params = change.value.split(' ');
+                const details = JSON.parse(change.value.toLowerCase());
                 // console.log("actor.js updateTokenLight", { match, remain })
-                if (params.length) {
-                  const color = params[0];
-                  const dim = parseInt(params[1]) || 0;
-                  const bright = parseInt(params[2]) || dim;
-                  const angle = parseInt(params[3]) || 360;
-                  const animationType = params[4] || null;
-                  const alpha = parseFloat(params[5]) || null;
-                  console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType, alpha })
-                  if (light.dim < dim || light.dim === 0 && dim) {
-                    light.dim = dim;
-                    light.bright = bright;
-                    light.angle = angle;
-                    light.color = color;
-                    light.animation.type = animationType;
-                    light.alpha = alpha;
-                  }
+                const color = details.color;
+                const dim = parseInt(details.dim) || 0;
+                const bright = parseInt(details.bright) || dim;
+                const angle = parseInt(details.angle) || 360;
+                const animationType = details.animation || null;
+                const alpha = parseFloat(details.alpha) || null;
+                console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType, alpha })
+                if (light.dim < dim || light.dim === 0 && dim) {
+                  light.dim = dim;
+                  light.bright = bright;
+                  light.angle = angle;
+                  light.color = color;
+                  light.animation.type = animationType;
+                  light.alpha = alpha;
                 }
               } catch (err) {
-                ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formated incorrectly. It must be at least "#htmlcolor lightrange"`);
+                ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formated incorrectly. It must be at least "{color: #htmlcolor dim:lightrange}"`);
               }
             }
           }
@@ -1794,21 +1793,20 @@ export class ARSActor extends Actor {
         for (const effect of this.getActiveEffects()) {
           // console.log("actor.js updateTokenVision ", { effect })
           for (const change of effect.changes) {
-            if (change.key === "VISION" && change.value.length) {
+            if (change.key === "special.vision" && change.value.length) {
               try {
                 // const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-                const params = change.value.split(' ');
-                if (params.length) {
-                  const range = parseInt(params[0])
-                  // const brightSight = parseInt(params[1]) || range;
-                  const sightAngle = parseInt(params[1]) || 360;
-                  const visionMode = params[2] || 'basic';
-                  if (sight.range < range) {
-                    sight.enabled = true;
-                    sight.range = range;
-                    sight.sightAngle = sightAngle;
-                    sight.visionMode = visionMode;
-                  }
+                // const params = change.value.split(' ');
+                const details = JSON.parse(change.value.toLowerCase());
+                const range = parseInt(details.range)
+                // const brightSight = parseInt(params[1]) || range;
+                const sightAngle = parseInt(details.angle) || 360;
+                const visionMode = details.mode || 'basic';
+                if (sight.range < range) {
+                  sight.enabled = true;
+                  sight.range = range;
+                  sight.sightAngle = sightAngle;
+                  sight.visionMode = visionMode;
                 }
               } catch (err) {
                 ui.notifications.error(`VISION data field "${change.value}" is formated incorrectly. It must be at least "sightRange#"`);
@@ -2275,7 +2273,7 @@ export class ARSActor extends Actor {
     //       const auraEffects =
     //         t.document.actor.effects.filter(effect => !effect.disabled && !effect.isSuppressed).filter(effect => {
     //           return effect.changes.some(changes => {
-    //             return changes.key.toLowerCase() === 'aura';
+    //             return changes.key.toLowerCase() === 'special.aura';
     //           })
     //         });
     //       for (const effect of auraEffects) {
@@ -2365,87 +2363,94 @@ export class ARSActor extends Actor {
       }
     };
 
-    function _applyModifierFormula(direction, resultAction, change) {
+    function _applyModifierFormula(direction, details) {
 
-      if (resultAction.startsWith('attack')) {
-        switch (resultAction) {
+      if (details.type.startsWith('attack')) {
+        switch (details.type) {
           case 'attack':
-            modifiers[direction].attack.value.push(change.value);
+            modifiers[direction].attack.value.push(details.formula);
             break;
           case 'attack.melee':
-            modifiers[direction].attack.melee.push(change.value);
+            modifiers[direction].attack.melee.push(details.formula);
             break;
           case 'attack.ranged':
-            modifiers[direction].attack.ranged.push(change.value);
+            modifiers[direction].attack.ranged.push(details.formula);
             break;
           case 'attack.thrown':
-            modifiers[direction].attack.thrown.push(change.value);
+            modifiers[direction].attack.thrown.push(details.formula);
             break;
           default:
-            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
-            console.log("actor.js getModifiers", { resultAction })
+            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+            console.log("actor.js getModifiers", { details })
             break;
         }
 
-      } else if (resultAction.startsWith('damage')) {
-        switch (resultAction) {
+      } else if (details.type.startsWith('damage')) {
+        switch (details.type) {
 
           case 'damage':
-            modifiers[direction].damage.value.push(change.value);
+            modifiers[direction].damage.value.push(details.formula);
             break;
           case 'damage.melee':
-            modifiers[direction].damage.melee.push(change.value);
+            modifiers[direction].damage.melee.push(details.formula);
             break;
           case 'damage.ranged':
-            modifiers[direction].damage.ranged.push(change.value);
+            modifiers[direction].damage.ranged.push(details.formula);
             break;
           case 'damage.thrown':
-            modifiers[direction].damage.thrown.push(change.value);
+            modifiers[direction].damage.thrown.push(details.formula);
             break;
 
           default:
-            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
-            console.log("actor.js getModifiers", { resultAction })
+            ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+            console.log("actor.js getModifiers", { details })
             break;
         }
 
-      } else if (resultAction.startsWith('save')) {
+      } else if (details.type.startsWith('save')) {
 
         // split save,poison,spell,rod
-        const saveTypes = resultAction.toLowerCase().split(',').map(text => text.trim());
+        const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
         saveTypes.splice(0, 1);
 
         if (saveTypes.length) {
           for (const sType of saveTypes) {
-            modifiers[direction]['save'][sType].push(change.value);
+            modifiers[direction]['save'][sType].push(details.formula);
           }
         } else {
-          modifiers[direction]['save']['all'].push(change.value);
+          modifiers[direction]['save']['all'].push(details.formula);
         }
       } else {
-        ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${resultAction}`);
-        console.log("actor.js getModifiers", { resultAction })
+        ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
+        console.log("actor.js getModifiers", { details })
       }
     }
     function _processEffectTests(change, weapon) {
       //trigger.string:action to apply
       //direction.type.value:resultAction
       //target.alignment.le:attack
-      const keys = change.key.toLowerCase().split(':').map(text => text.trim());
-      const resultAction = keys[1];
+      // const keys = change.key.toLowerCase().split(':').map(text => text.trim());
+      // const resultAction = keys[1];
       // target.alignment.le
-      const triggers = keys[0].split(".").map(text => text.trim());
+      // const triggers = keys[0].split(".").map(text => text.trim());
       //target, alignment, le
-      const [direction, triggerType, triggerValue] = triggers;
+      // const [direction, triggerType, triggerValue] = triggers;
 
-      console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, keys, resultAction, triggers, direction, triggerType, triggerValue })
+      // '{trigger: "ne,ce,le", type: "attack", formula: "1d6"}'
+      const details = JSON.parse(change.value);
+      const triggerValue = details.trigger;
+      // take "target.alignment" and split into direction and triggerType
+      const triggers = change.key.toLowerCase().split('.').map(text => text.trim());
+      const [direction, triggerType] = triggers;
+
+      console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, triggers, details, direction, triggerType, triggerValue })
 
       switch (triggerType) {
 
         case 'alignment':
           const alignments = triggerValue.toLowerCase().split(',').map(text => text.trim());
           if (alignments.includes(actor.system.details.alignment)) {
-            _applyModifierFormula(direction, resultAction, change)
+            _applyModifierFormula(direction, details)
           }
           break;
 
@@ -2453,12 +2458,12 @@ export class ARSActor extends Actor {
           const types = actor.type === 'character' ?
             [actor.system.details.race.name.toLowerCase().trim()] :
             actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
-          const triggerTypes = triggerValue.toLowerCase().split(',').map(text => text.trim());
-          const foundTypeMatch = triggerTypes.some(typeTrigger => { return types.includes(typeTrigger) })
-          if (foundTypeMatch) _applyModifierFormula(direction, resultAction, change);
+          const triggerTypes = triggerValue?.toLowerCase().split(',').map(text => text.trim());
+          const foundTypeMatch = triggerTypes?.some(typeTrigger => { return types.includes(typeTrigger) })
+          if (foundTypeMatch) _applyModifierFormula(direction, details);
           // for (const typeTrigger of triggerTypes) {
           //   if (types.includes(typeTrigger)) {
-          //     _applyModifierFormula(direction, resultAction, change)
+          //     _applyModifierFormula(direction, details)
           //   }
           // }
           break;
@@ -2466,32 +2471,32 @@ export class ARSActor extends Actor {
         case 'size':
           const sizes = triggerValue.toLowerCase().split(',').map(text => text.trim());
           if (sizes.includes(actor.system.attributes.size)) {
-            _applyModifierFormula(direction, resultAction, change)
+            _applyModifierFormula(direction, details)
           }
           break;
 
         case 'distance':
-          console.log("actor.js getModifiers TODO", { thisActor, actor, triggerType, resultAction, triggerValue })
+          console.log("actor.js getModifiers TODO", { thisActor, actor, triggerType, details, triggerValue })
           const distances = triggerValue.split(',').map(text => text.trim());
           const minValue = parseInt(distances[0] || 0);
           const maxValue = parseInt(distances[1] || 1);
           const distance = thisActor.getToken().getDistance(actor.getToken());
           if (distance <= maxValue && distance >= minValue) {
-            _applyModifierFormula(direction, resultAction, change)
+            _applyModifierFormula(direction, details)
           }
           break;
 
         case 'always':
-          console.log("actor.js getModifiers always", { triggerType, resultAction });
-          _applyModifierFormula(direction, resultAction, change);
+          console.log("actor.js getModifiers always", { triggerType, details });
+          _applyModifierFormula(direction, details);
           break;
 
         case 'hitdice':
-          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          console.log("actor.js getModifiers TODO", { triggerType, details })
           break;
 
         case 'weapontype':
-          console.log("actor.js getModifiers TODO", { triggerType, resultAction })
+          console.log("actor.js getModifiers TODO", { triggerType, details })
           break;
 
 
@@ -2645,33 +2650,27 @@ export class ARSActor extends Actor {
     for (const effect of this.getActiveEffects()) {
       for (const change of effect.changes) {
         // console.log("dice.js getSaveModifiersFromEffects change", { change })
-        if (change.mode == modes.CUSTOM &&
-          (change.key === `system.mods.saves.${saveType}` || change.key === `system.mods.saves.all`)) {
-          if (change.value.match(/^(\d+)( (.*))?/)) {
-            const [match, amount, remaining] = change.value.match(/^(\d+)( (.*))?/);
-            // console.log("actor.js getSaveModifiersFromEffects keys", { change, match, amount, remaining })
-            if (!remaining) { // this is a simple single value, no properties
-              effectMods.push(amount);
-            } else if (amount && remaining) { // has amount and property(s)
-              if (action && action.properties.length) {
-                const actionProperties = action.properties.map(text => text.toLowerCase().trim());
-                const effectProperties = remaining.toLowerCase().split(",").map(text => text.trim());
-                // console.log("actor.js getSaveModifiersFromEffects save effect mods ", { actionProperties, effectProperties })
-                // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
-                for (const actionProperty of actionProperties) {
-                  if (effectProperties.includes(actionProperty.toLowerCase())) {
-                    effectMods.push(amount);
-                    break;
-                  }
+        if (change.mode == modes.CUSTOM) {
+          if (change.key === `system.mods.saves.${saveType}`) {
+            const details = JSON.parse(change.value.toLowerCase());
+            if (details.properties && action && action.properties.length) {
+              const actionProperties = action.properties.map(text => text.toLowerCase().trim());
+              const effectProperties = details.properties.split(',').map(text => text.trim());
+              // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
+              for (const actionProperty of actionProperties) {
+                if (effectProperties.includes(actionProperty.toLowerCase())) {
+                  effectMods.push(details.formula);
+                  break;
                 }
-              } // end action parts
+              }
+            } else {
+              effectMods.push(details.formula);
             }
-            // otherwise we assume formula and push it.
-          } else if (change.value) {
+          } else if (change.key === `system.mods.saves.all`) {
             effectMods.push(change.value);
           }
-        }
 
+        }
       }
     }
     const sEffectMods = effectMods.length ? `${effectMods.join('+')}` : '';

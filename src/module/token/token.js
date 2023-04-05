@@ -14,7 +14,7 @@ export class ARSToken extends Token {
             const auraEffects =
                 this.document.actor.getActiveEffects().filter(effect => {
                     return effect.changes.some(changes => {
-                        return changes.key.toLowerCase() === 'aura';
+                        return changes.key.toLowerCase() === 'special.aura';
                     })
                 });
             return auraEffects;
@@ -102,7 +102,7 @@ export class ARSToken extends Token {
             const auraEffects =
                 this.document.actor?.getActiveEffects().filter(effect => {
                     return effect.changes.some(changes => {
-                        return changes.key.toLowerCase() === 'aura';
+                        return changes.key.toLowerCase() === 'special.aura';
                     })
                 });
 
@@ -111,7 +111,7 @@ export class ARSToken extends Token {
             for (const effect of auraEffects) {
                 const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
-                // console.log("token.js updateActiveEffectAura", { visibleAura, distance, color, faction, isSquare, opacity })
+                // console.log("token.js updateActiveEffectAura", { distance, color, faction, isSquare, opacity })
                 if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
                     const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
                     this.auraContainer.addChild(aura);

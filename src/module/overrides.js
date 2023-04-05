@@ -453,4 +453,34 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
 
         return context;
     }
+
+    /** @override */
+    activateListeners(html) {
+        super.activateListeners(html);
+
+        html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
+    }
+
+    async _updateKeyValue(event) {
+        event.preventDefault()
+        console.log("overrides.js _updateKeyValue", { event }, this);
+        // const effect = this.document;
+
+        const element = event.currentTarget;
+        const value = element.value;
+        const li = element.closest("li");
+        // const dataset = li.dataset;
+        // const index = dataset.index;
+
+        // console.log("overrides.js _updateKeyValue", { element, effect, value, li, dataset, index });
+        if (value) {
+            const details = game.osric.config.selectEffectKeys.find(a => a.name === value);
+            // Find the input elements with class names "mode" and "value"
+            const modeInput = li.querySelector(`.mode select`);
+            const valueInput = li.querySelector(`.value textarea`);
+
+            modeInput.value = details.mode;
+            valueInput.value = details.value;
+        }
+    }
 } // end ARSActiveEffectConfig

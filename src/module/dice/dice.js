@@ -336,15 +336,15 @@ export class DiceManager {
         console.log("dice.js rollDamage", { dd, targetToken, skipSituational });
 
         // we do this because weapons only hit one.
-        dd.data.targets = targetToken ? { targetToken } : dd.data.targets;         // these are "targeted"
+        dd.data.targets = targetToken ? new Set().add(targetToken) : dd.data.targets;         // these are "targeted"
         //const aTargets =canvas.tokens.controlled; // these are "selected"
 
         async function _processRollDamage(target) {
-            console.log("dice.js rollDamage _processRollDamage", { target });
+            // console.log("dice.js rollDamage _processRollDamage", { target });
 
             const bLargeDMG = (dd.options.forceLarge || !game.osric.config.notLargeCreature.includes(target.actor.system.attributes.size));
 
-            console.log("dice.js rollDamage", { bLargeDMG });
+            // console.log("dice.js rollDamage", { bLargeDMG });
 
             const meleeDmg = await CombatManager.getDamageFormulas(target, dd);
             if (!meleeDmg) return null;
@@ -781,7 +781,7 @@ export class DiceManager {
                     effectsBundle.forEach((effect, efindex) => {
                         if (!effect.disabled && !effect.isSuppressed && bSuccess) { // we check success incase we mirrored this already in the loop
                             effect.changes.forEach(change => {
-                                if (change.key === 'MIRRORIMAGE' && bSuccess) {
+                                if (change.key === 'special.mirrorimage' && bSuccess) {
                                     const mirrorCount = parseInt(change.value);
                                     if (mirrorCount > 0) {
                                         // check to see if hit mirror or target
@@ -800,7 +800,7 @@ export class DiceManager {
                                             if (change.value <= 0) depletedEffect.push(effect._id);
                                         }
                                     }
-                                } else if (change.key === 'STONESKIN' && bSuccess) {
+                                } else if (change.key === 'special.stoneskin' && bSuccess) {
                                     const stoneCount = parseInt(change.value);
                                     if (stoneCount > 0) {
                                         //STONESKIN HIT
