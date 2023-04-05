@@ -184,6 +184,7 @@ export const migrateActorData = function (actor, migrationData) {
     if (actor.system) {
         // _migrateActorMovement(actor, updateData);
         _migrateActorActions(actor, updateData);
+        _migrateActorEffects(actor, updateData)
 
     }
 
@@ -219,8 +220,9 @@ export const migrateItemData = function (item, migrationData) {
     // _migrateCost(item, updateData);
     // _migrateItemClass(item, updateData);
     _migrateItemActions(item, updateData)
+    _migrateItemEffects(item, updateData)
 
-    console.log(`migration.js migrateItemData ${item.name}`, { updateData })
+    // console.log(`migration.js migrateItemData ${item.name}`, { updateData })
     return updateData;
 };
 // /**
@@ -273,29 +275,73 @@ function _migrateAction(object, action, updateData) {
     for (const [index, change] of action.effect.changes.entries()) {
         // console.log("migration.js _migrateAction", { index, change })
 
-        // '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25}'
-        if (change.key.toLowerCase() === 'light') {
-            console.log(`migration.js _migrateAction LIGHT ${object.name} : ${index}`, { action, change })
-            const opts = change.value.toLowerCase().split(' ').map(text => text.trim());
-            const details = {
-                color: opts[0],
-                dim: opts[1],
-                bright: opts[2] || opts[1],
-                angle: opts[3] || 360,
-                animation: opts[4] || undefined,
-                alpha: opts[5] || undefined,
-            };
-            actionBundle[action.index].effect.changes[index].key = 'special.light';
-            actionBundle[action.index].effect.changes[index].value = JSON.stringify(details)
-        }
+        // // '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25}'
+        // if (change.key.toLowerCase() === 'light') {
+        //     console.log(`migration.js _migrateAction LIGHT ${object.name} : ${index}`, { action, change })
+        //     const opts = change.value.toLowerCase().split(' ').map(text => text.trim());
+        //     const details = {
+        //         color: opts[0],
+        //         dim: opts[1],
+        //         bright: opts[2] || opts[1],
+        //         angle: opts[3] || 360,
+        //         animation: opts[4] || undefined,
+        //         alpha: opts[5] || undefined,
+        //     };
+        //     actionBundle[action.index].effect.changes[index].key = 'special.light';
+        //     actionBundle[action.index].effect.changes[index].value = JSON.stringify(details)
+        // }
+
+        _migrateEffectChange(object, action.effect, change, updateData)
+        actionBundle[action.index].effect.changes[index].key = change.key;
+        actionBundle[action.index].effect.changes[index].value = change.value;
     }
     // set this so it persists through looping over actions
     object.system.actions = actionBundle;
     //
     updateData['system.actions'] = actionBundle;
-    console.log(`migration.js _migrateAction updateData for ${object.name}`, { actionBundle, updateData })
+    // console.log(`migration.js _migrateAction updateData for ${object.name}`, { actionBundle, updateData })
 }
 
+function _migrateActorEffects(actor, updateData) {
+    let effectsBundle = duplicate(actor.effects);
+    if (effectsBundle.length) {
+        for (const effect of effectsBundle) {
+            for (const change of effect.changes) {
+                _migrateEffectChange(actor, effect, change, updateData)
+            }
+        }
+        // actor.update({ 'effects': effectsBundle });
+        updateData['effects'] = effectsBundle;
+    }
+}
+function _migrateItemEffects(item, updateData) {
+    let effectsBundle = duplicate(item.effects);
+    if (effectsBundle.length) {
+        for (const effect of effectsBundle) {
+            for (const change of effect.changes) {
+                _migrateEffectChange(item, effect, change, updateData)
+            }
+        }
+        // item.update({ 'effects': effectsBundle });
+        updateData['effects'] = effectsBundle;
+    }
+}
+function _migrateEffectChange(object, effect, change, updateData) {
+    if (change.key.toLowerCase() === 'light') {
+        console.log(`migration.js _migrationEffects LIGHT ${object.name}->${effect.label}`, { object, effect, change })
+        const opts = change.value.toLowerCase().split(' ').map(text => text.trim());
+        const details = {
+            color: opts[0],
+            dim: opts[1],
+            bright: opts[2] || opts[1],
+            angle: opts[3] || 360,
+            animation: opts[4] || undefined,
+            alpha: opts[5] || undefined,
+        };
+        change.key = 'special.light';
+        change.value = JSON.stringify(details)
+    }
+}
 /**
  * 
  * Remove the old @abilities.con.hp
