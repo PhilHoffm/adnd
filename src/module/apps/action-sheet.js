@@ -42,6 +42,8 @@ export class ActionSheet extends FormApplication {
         html.find(".effect-control").click(this._onEffectControl.bind(this));
 
         html.find('.general-properties-controls').click(this._manageProperties.bind(this));
+
+        html.find('.changes-list .effect-change .effect-change-key').change((event) => this._updateKeyValue(event));
     }
 
     /** @override */
@@ -70,7 +72,8 @@ export class ActionSheet extends FormApplication {
             item: this.object,
             config: data.config,
             action: action,
-            actionId: actionId
+            actionId: actionId,
+            selectEffectKeys: game.osric.config.selectEffectKeys,
         };
 
         // console.log('action-sheet.js getData ', { actionData });
@@ -81,7 +84,7 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        // console.log('action-sheet.js _updateObject', { event, formData });
+        console.log('action-sheet.js _updateObject', { event, formData });
         const actionId = this.options.actionId;
         const item = this.object;
 
@@ -101,6 +104,50 @@ export class ActionSheet extends FormApplication {
         // console.log('action-sheet.js _updateObject DONE');
         this.render();
     }
+
+    /**
+     * 
+     * updates sheet when a key is selected that we know about to defaults
+     * 
+     * @param {*} event 
+     */
+    async _updateKeyValue(event) {
+        // console.log("action-sheet.js _updateKeyValue-------------->", { event }, this);
+        const element = event.currentTarget;
+        const value = element.value;
+        const li = element.closest("li");
+        const index = li.dataset.index;
+        if (value) {
+            // block submitOnChange for this
+            event.stopPropagation();
+            const details = game.osric.config.selectEffectKeys.find(a => a.name === value);
+            const actionId = this.options.actionId;
+            if (details) {
+                // console.log("action-sheet.js _updateKeyValue-------------->", { details });
+                // const change = duplicate(this.object.actions[actionId].effect.changes);
+                // change[index].key = details.name;
+                // change[index].mode = details.mode;
+                // change[index].value = details.value;
+                let actionBundle = foundry.utils.deepClone(getProperty(this.object, "system.actions") || []);
+                actionBundle = Object.values(actionBundle);
+                actionBundle[actionId].effect.changes[index].key = details.name;
+                actionBundle[actionId].effect.changes[index].mode = details.mode;
+                actionBundle[actionId].effect.changes[index].value = details.value;
+                await this.object.update({ "system.actions": actionBundle });
+                this.render(true);
+                // // // const keyInput = li.querySelector(`.key input`);
+                // const modeInput = li.querySelector(`.mode select`);
+                // const valueInput = li.querySelector(`.value textarea`);
+
+                // // keyInput.value = details.name;
+                // modeInput.value = details.mode;
+                // valueInput.value = details.value;
+
+            }
+
+        }
+    }
+
 
     /**
      * Manage other damage objects on action

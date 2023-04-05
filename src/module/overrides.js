@@ -483,4 +483,5 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
             valueInput.value = details.value;
         }
     }
+
 } // end ARSActiveEffectConfig

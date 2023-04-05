@@ -1,9 +1,9 @@
 <form class="{{cssClass}}" autocomplete="off">
-    {{!-- {{log "action-sheet.hbs THIS===" this}}
+    {{log "action-sheet.hbs THIS===" this}}
     {{log "action-sheet.hbs DATA===" data}}
     {{log "action-sheet.hbs ACTION===" action}}
     {{log "action-sheet.hbs config===" config}}
-    {{log "action-sheet.hbs actor===" actor}} --}}
+    {{log "action-sheet.hbs actor===" actor}}
 <section>
     <header class="sheet-header">
         <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24" width="24" />
@@ -316,8 +316,15 @@
                     {{!-- {{log "action.effect.changes " action.effect.changes }} --}}
                     {{#each action.effect.changes as |change i|}}
                         <li class="effect-change flexrow" data-index="{{i}}">
+                            
                             <div style="flex-grow: 2;" class="key">
-                                <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" />
+                                {{!-- <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" /> --}}
+                                <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
+                                <datalist id="predefinedOptions">
+                                    {{#each @root.selectEffectKeys}}
+                                        <option value="{{this.name}}">
+                                    {{/each}}
+                                </datalist>  
                             </div>
                             <div class="action-resource-trunc mode">
                                 <select name="effect.changes.{{i}}.mode" data-dtype="Number">
