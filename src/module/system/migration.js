@@ -283,6 +283,9 @@ export const migrateSceneData = function (scene, migrationData) {
  */
 function _migrateTokenObjects(token, updateData) {
     console.log(`migration.js _migrateTokenObjects ${token.name}`, { token, updateData })
+
+    // all of this is handled in the migrateActor...
+
     // if (token.actorData?.system?.actions?.length) {
     //     _migrateActorActions(token.actorData, updateData);
     // }

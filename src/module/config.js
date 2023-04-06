@@ -1,3 +1,5 @@
+import * as utilitiesManager from "./utilities.js";
+
 export const ARS = {};
 
 ARS.settings = {};
@@ -586,6 +588,7 @@ ARS.selectEffectKeys = [
     { name: "attacker.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "attacker.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "formula": "1d6"}' },
 ];
+ARS.selectEffectKeys.sort(utilitiesManager.sortByRecordName);
 
 ARS.strengthTable = {}
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
