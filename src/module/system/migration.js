@@ -243,54 +243,57 @@ export const migrateSceneData = function (scene, migrationData) {
 
         if (Object.keys(update).length) foundry.utils.mergeObject(t, update);
         if (!t.actorId || t.actorLink) {
+            console.log("migration.js migrateSceneData !t.actorId || t.actorLink")
             t.actorData = {};
         }
         else if (!game.actors.has(t.actorId)) {
+            console.log("migration.js migrateSceneData !game.actors.has(t.actorId)")
             t.actorId = null;
             t.actorData = {};
         }
         else if (!t.actorLink) {
-            // const actorData = duplicate(t.actorData);
-            // actorData.type = token.actor?.type;
-            // const update = migrateActorData(actorData, migrationData);
-            // ["items", "effects"].forEach(embeddedName => {
-            //     if (!update[embeddedName]?.length) return;
-            //     const updates = new Map(update[embeddedName].map(u => [u._id, u]));
-            //     t.actorData[embeddedName].forEach(original => {
-            //         const update = updates.get(original._id);
-            //         if (update) foundry.utils.mergeObject(original, update);
-            //     });
-            //     delete update[embeddedName];
-            // });
+            console.log("migration.js migrateSceneData !t.actorLink")
+            const actorData = duplicate(t.actorData);
+            actorData.type = token.actor?.type;
+            const update = migrateActorData(actorData, migrationData);
+            ["items", "effects"].forEach(embeddedName => {
+                if (!update[embeddedName]?.length) return;
+                const updates = new Map(update[embeddedName].map(u => [u._id, u]));
+                t.actorData[embeddedName].forEach(original => {
+                    const update = updates.get(original._id);
+                    if (update) foundry.utils.mergeObject(original, update);
+                });
+                delete update[embeddedName];
+            });
 
-            // foundry.utils.mergeObject(t.actorData, update);
+            foundry.utils.mergeObject(t.actorData, update);
         }
         return t;
     });
     return { tokens };
 };
 
+/**
+ * 
+ * This checks tokens for action/effects not on their synthetic parent and updates
+ * 
+ * @param {*} token 
+ * @param {*} updateData 
+ * @returns 
+ */
 function _migrateTokenObjects(token, updateData) {
     console.log(`migration.js _migrateTokenObjects ${token.name}`, { token, updateData })
-    if (token.actorData?.system?.actions?.length) {
-        _migrateActorActions(token.actorData, updateData);
-    }
-    if (token.actorData?.effects?.length) {
-        _migrateActorEffects(token.actorData, updateData);
-    }
-    if (token.actorData?.items?.length) {
-        for (const item of token.actorData.items) {
-            _migrateItemActions(item, updateData);
-            _migrateItemEffects(item, updateData);
-        }
-    }
-    // const oldSystemPNG = /^systems\/dnd5e\/tokens\/([a-z]+)\/([A-z]+).png$/;
-    // for ( const path of ["texture.src", "prototypeToken.texture.src"] ) {
-    //   const v = foundry.utils.getProperty(actorData, path);
-    //   if ( oldSystemPNG.test(v) ) {
-    //     const [type, fileName] = v.match(oldSystemPNG).slice(1);
-    //     updateData[path] = `systems/dnd5e/tokens/${type}/${fileName}.webp`;
-    //   }
+    // if (token.actorData?.system?.actions?.length) {
+    //     _migrateActorActions(token.actorData, updateData);
+    // }
+    // if (token.actorData?.effects?.length) {
+    //     _migrateActorEffects(token.actorData, updateData);
+    // }
+    // if (token.actorData?.items?.length) {
+    //     for (const item of token.actorData.items) {
+    //         _migrateItemActions(item, updateData);
+    //         _migrateItemEffects(item, updateData);
+    //     }
     // }
     return updateData;
 }
@@ -320,6 +323,13 @@ function _migrateTokenObjects(token, updateData) {
 //     return updateData;
 // }
 
+/**
+ * 
+ * This checks for actions on an actor and updates them
+ * 
+ * @param {*} actor 
+ * @param {*} updateData 
+ */
 function _migrateActorActions(actor, updateData) {
     // console.log("migration.js _migrateActorActions", { actor, updateData })
     if (actor.system.actions)
@@ -328,6 +338,13 @@ function _migrateActorActions(actor, updateData) {
                 _migrateAction(actor, action, updateData);
         }
 }
+/**
+ * 
+ * This checks for actions on items and updates them
+ * 
+ * @param {*} item 
+ * @param {*} updateData 
+ */
 function _migrateItemActions(item, updateData) {
     // console.log("migration.js _migrateItemActions", { item, updateData })
     if (item.system.actions)
@@ -338,6 +355,14 @@ function _migrateItemActions(item, updateData) {
 
 }
 
+/**
+ * 
+ * This fixes actions that apply effects 
+ * 
+ * @param {*} object 
+ * @param {*} action 
+ * @param {*} updateData 
+ */
 function _migrateAction(object, action, updateData) {
     // console.log(`migration.js _migrateAction ${object.name}`, { object, action, updateData })
     let actionBundle = foundry.utils.deepClone(getProperty(object, "system.actions") || []);
@@ -355,18 +380,34 @@ function _migrateAction(object, action, updateData) {
     // console.log(`migration.js _migrateAction updateData for ${object.name}`, { actionBundle, updateData })
 }
 
+/**
+ * 
+ * This checks for effects on actors and updates 
+ * 
+ * @param {*} actor 
+ * @param {*} updateData 
+ */
 function _migrateActorEffects(actor, updateData) {
-    let effectsBundle = duplicate(actor.effects);
-    if (effectsBundle.length) {
-        for (const effect of effectsBundle) {
-            for (const change of effect.changes) {
-                _migrateEffectChange(actor, effect, change, updateData)
+    if (actor.effects) {
+        let effectsBundle = duplicate(actor.effects);
+        if (effectsBundle.length) {
+            for (const effect of effectsBundle) {
+                for (const change of effect.changes) {
+                    _migrateEffectChange(actor, effect, change, updateData)
+                }
             }
+            // actor.update({ 'effects': effectsBundle });
+            updateData['effects'] = effectsBundle;
         }
-        // actor.update({ 'effects': effectsBundle });
-        updateData['effects'] = effectsBundle;
     }
 }
+/**
+ * 
+ * This checks for effects on items and updates
+ * 
+ * @param {*} item 
+ * @param {*} updateData 
+ */
 function _migrateItemEffects(item, updateData) {
     let effectsBundle = duplicate(item.effects);
     if (effectsBundle.length) {
@@ -382,7 +423,7 @@ function _migrateItemEffects(item, updateData) {
 
 /**
  * 
- * This will update the change entries for the 23.04.1 effect mass changes
+ * This will update the effect.changes change entries for the 23.04.1 effect mass changes
  * 
  * @param {*} object 
  * @param {*} effect 

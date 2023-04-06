@@ -462,7 +462,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
     }
 
     async _updateKeyValue(event) {
-        event.preventDefault()
+        // event.stopPropagation();
         console.log("overrides.js _updateKeyValue", { event }, this);
         // const effect = this.document;
 
@@ -475,12 +475,15 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         // console.log("overrides.js _updateKeyValue", { element, effect, value, li, dataset, index });
         if (value) {
             const details = game.osric.config.selectEffectKeys.find(a => a.name === value);
-            // Find the input elements with class names "mode" and "value"
-            const modeInput = li.querySelector(`.mode select`);
-            const valueInput = li.querySelector(`.value textarea`);
+            if (details) {
+                event.preventDefault();
+                // Find the input elements with class names "mode" and "value"
+                const modeInput = li.querySelector(`.mode select`);
+                const valueInput = li.querySelector(`.value textarea`);
 
-            modeInput.value = details.mode;
-            valueInput.value = details.value;
+                modeInput.value = details.mode;
+                valueInput.value = details.value;
+            }
         }
     }
 
