@@ -528,9 +528,9 @@ ARS.selectEffectKeys = [
 
     { name: "system.mods.levels.arcane", mode: 2, value: "1" },
     { name: "system.mods.levels.divine", mode: 2, value: "1" },
-    { name: "system.mods.resist", mode: 0, value: "1" },
-    { name: "system.mods.immune", mode: 0, value: "1" },
-    { name: "system.mods.vuln", mode: 0, value: "1" },
+    { name: "system.mods.resist", mode: 0, value: "fire" },
+    { name: "system.mods.immune", mode: 0, value: "cold" },
+    { name: "system.mods.vuln", mode: 0, value: "lightning" },
     { name: "system.mods.resists.magicpotency", mode: 2, value: "1" },
 
 
