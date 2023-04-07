@@ -243,16 +243,13 @@ export const migrateSceneData = function (scene, migrationData) {
 
         if (Object.keys(update).length) foundry.utils.mergeObject(t, update);
         if (!t.actorId || t.actorLink) {
-            console.log("migration.js migrateSceneData !t.actorId || t.actorLink")
             t.actorData = {};
         }
         else if (!game.actors.has(t.actorId)) {
-            console.log("migration.js migrateSceneData !game.actors.has(t.actorId)")
             t.actorId = null;
             t.actorData = {};
         }
         else if (!t.actorLink) {
-            console.log("migration.js migrateSceneData !t.actorLink")
             const actorData = duplicate(t.actorData);
             actorData.type = token.actor?.type;
             const update = migrateActorData(actorData, migrationData);
@@ -494,6 +491,18 @@ function _migrateEffectChange(object, effect, change, updateData) {
         change.key = 'special.aura';
         change.mode = 0;
         change.value = JSON.stringify(details);
+    } else if (change.key.toLowerCase() === 'system.mods.heal.regen') {
+        console.log(`migration.js _migrationEffects system.mods.heal.regen ${object.name}`, { object, effect, change })
+        const details = {
+            type: 'heal',
+            rate: 1,
+            cycle: 'round',
+            dmgType: '',
+            formula: parseInt(change.value) || 1,
+        }
+        change.key = 'special.ongoing';
+        change.mode = 0;
+        change.value = JSON.stringify(details)
 
     } else if (change.key.toLowerCase().startsWith('ongoing ')) {
         console.log(`migration.js _migrationEffects ONGOING ${object.name}`, { object, effect, change })

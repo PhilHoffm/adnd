@@ -376,7 +376,7 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
     if (!game.user.isGM) return;
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combatTracker.js _preUpdateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
 }
 
 /**

@@ -143,11 +143,11 @@ export class ARSActor extends Actor {
 
   /**@override */
   async _preUpdate(changed, options, user) {
-    console.log("actor.js _preUpdate", { changed, options, user })
+    // console.log("actor.js _preUpdate", { changed, options, user })
     // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
     const actorSystem = foundry.utils.deepClone(this.system);
     const hpData = await this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
-    console.log("actor.js _preUpdate", { hpData })
+    // console.log("actor.js _preUpdate", { hpData })
     // apply hpData adjusting for new levels or con ability changes
     this.updateSource(hpData);
     return super._preUpdate(changed, options, user);
@@ -2733,7 +2733,7 @@ export class ARSActor extends Actor {
 
   /** this is used in _preUpdate() to make sure max hps is correctly set */
   async _getClassHPData(actor = this) {
-    console.log("actor.js _getClassHPData", duplicate(actor));
+    // console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const osricVariant = ARS.settings.osricVariant;
     if (actor.system.activeClasses) {
