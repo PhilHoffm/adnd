@@ -549,9 +549,17 @@ function _migrateEffectChange(object, effect, change, updateData) {
             const opts1 = change.key.toLowerCase().split(':').map(text => text.trim());
             const opts2 = opts1[0].toLowerCase().split('.').map(text => text.trim());
             const triggerType = opts2[1];
+            let saveType = '';
+            if (opts1[1].startsWith('save')) {
+                // get the saveTypes
+                //save,spell,breath,poison
+                const arr = opts1[1].split(",");
+                saveType = arr.slice(1).join(",");
+            }
             const details = {
                 trigger: opts2[2],
-                type: opts1[1] || 'attack',
+                type: saveType ? 'save' : (opts1[1] || 'attack'),
+                saveType: saveType ? saveType : undefined,
                 properties: '',
                 formula: change.value,
             }
