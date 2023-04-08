@@ -553,7 +553,9 @@ function _migrateEffectChange(object, effect, change, updateData) {
             if (opts1[1].startsWith('save')) {
                 // get the saveTypes
                 //save,spell,breath,poison
+                //remove save
                 const arr = opts1[1].split(",");
+                // put everything else in saveType
                 saveType = arr.slice(1).join(",");
             }
             const details = {

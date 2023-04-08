@@ -1692,6 +1692,8 @@ export class ARSActor extends Actor {
     //  
   }
 
+
+  //TODO: Move this and Vision to TokenDocument??
   /**
     * 
     * Prepare token with light effects, or default for npc/pc

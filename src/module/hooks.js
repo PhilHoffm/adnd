@@ -91,24 +91,24 @@ export default function () {
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-            effect.parent.updateTokenVision();
+            effect.parent.updateTokenLight().catch(err => console.log(`Hook:updateActiveEffect: updateTokenLight: ${err}`));
+            effect.parent.updateTokenVision().catch(err => console.log(`Hook:updateActiveEffect: updateTokenVision: ${err}`));
         }
     });
     Hooks.on("createActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-            effect.parent.updateTokenVision();
+            effect.parent.updateTokenLight().catch(err => console.log(`Hook:createActiveEffect: updateTokenLight: ${err}`));
+            effect.parent.updateTokenVision().catch(err => console.log(`Hook:createActiveEffect: updateTokenVision: ${err}`));
         }
     });
     Hooks.on("deleteActiveEffect", (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.updateTokenLight();
-            effect.parent.updateTokenVision();
+            effect.parent.updateTokenLight().catch(err => console.log(`Hook:deleteActiveEffect: updateTokenLight: ${err}`));
+            effect.parent.updateTokenVision().catch(err => console.log(`Hook:deleteActiveEffect: updateTokenVision: ${err}`));
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
@@ -126,13 +126,10 @@ export default function () {
         }
         //BUG: this seems to cause issue on brand new actors dropped on the map?
         // doesn't happen 100% of the time and the break is in foundry code. 
-        // await token.actor.updateTokenLight();
-        // const _timeout1 = setTimeout(async () => await token.actor.updateTokenLight(), 600);
-        //
-        await token.actor.updateTokenVision();
+        await token.actor.updateTokenVision().catch(err => console.log(`Hook:createToken: updateTokenVision: ${err}`));
         // if there is no ._id yet dont run this (new actors dropped on map first time)
         if (token._id)
-            await token.actor.updateTokenLight();
+            await token.actor.updateTokenLight().catch(err => console.log(`Hook:createToken: updateTokenLight: ${err}`));
         // const _timeout2 = setTimeout(async () => await token.actor.updateTokenVision(), 600);
         // console.log("Hooks:createToken END", { token });
     });
