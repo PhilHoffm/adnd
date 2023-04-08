@@ -2364,6 +2364,7 @@ export class ARSActor extends Actor {
     };
 
     function _applyModifierFormula(direction, details) {
+      console.log("actor.js _applyModifierFormula", { direction, details })
 
       if (details.type.startsWith('attack')) {
         switch (details.type) {
@@ -2408,10 +2409,11 @@ export class ARSActor extends Actor {
         }
 
       } else if (details.type.startsWith('save')) {
-
+        console.log("actor.js _applyModifierFormula save", { direction, details })
         // split save,poison,spell,rod
-        const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
-        saveTypes.splice(0, 1);
+        // const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
+        // saveTypes.splice(0, 1);
+        const saveTypes = details.saveTypes.toLowerCase().split(',').map(text => text.trim());
 
         if (saveTypes.length) {
           for (const sType of saveTypes) {
@@ -2607,6 +2609,7 @@ export class ARSActor extends Actor {
     switch (type) {
 
       case 'save':
+        console.log("actor.js _updateEffModsHelper", { type, EffectMods })
         for (const saveType in EffectMods[direction][type]) {
           // console.log("actor.js _updateEffModsHelper", { saveType })
           if (EffectMods[direction][type][saveType].length)

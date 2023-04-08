@@ -137,6 +137,7 @@ export class DiceManager {
      */
     // async function processSave(sourceActor, sourceItem, action, sFormula) {
     static async processSave(dd) {
+        console.log("dice.js processSave", { dd });
         // let aTargets = game.user.targets;         // these are "targeted"
         const saveType = dd.action.saveCheck.type;
         const bSaveCheck = saveType !== 'none';
@@ -156,7 +157,7 @@ export class DiceManager {
                 effects: {
                     // self: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
                     target: await dd.source.getTargetCombatMods(token?.actor, 'save', dd.item),
-                    // attacker: await token?.actor.getAttackerCombatMods(dd.source, 'save', dd.item),
+                    attacker: await token?.actor.getAttackerCombatMods(dd.source, 'save', dd.item),
                 },
                 status: {
                     // self: statusEffects.self.save,
@@ -171,6 +172,10 @@ export class DiceManager {
             if (saveMods.effects.target?.save?.[`${saveType}`])
                 modsTargetEffects += saveMods.effects.target.save[`${saveType}`]
 
+            let modsAttackerEffects = saveMods.effects.attacker?.save?.all || 0;
+            if (saveMods.effects.attacker?.save?.[`${saveType}`])
+                modsAttackerEffects += saveMods.effects.attacker.save[`${saveType}`]
+
             let modsStatusEffects = saveMods.status.target?.all || 0;
             if (saveMods.status.target?.[`${saveType}`])
                 modsStatusEffects += saveMods.status.target[`${saveType}`]
@@ -184,6 +189,10 @@ export class DiceManager {
             if (modsTargetEffects) {
                 // bonusFormula.push('@targetedEffects');
                 bonusFormula.push(`${modsTargetEffects}`);
+            }
+            if (modsAttackerEffects) {
+                // bonusFormula.push('@modsAttackerEffects');
+                bonusFormula.push(`${modsAttackerEffects}`);
             }
             if (modsStatusEffects) {
                 // bonusFormula.push('@targetStatus');
@@ -963,7 +972,7 @@ export class DiceManager {
      */
     static async rollSave(event) {
 
-        // console.log("dice.js rollSave", event);
+        console.log("dice.js rollSave", event);
 
         event.preventDefault();
         const element = event.currentTarget;
