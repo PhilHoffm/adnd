@@ -2390,7 +2390,8 @@ export class ARSActor extends Actor {
 
       } else if (details.type.startsWith('damage')) {
         switch (details.type) {
-
+          //TODO: add support for details.dmgType like this??
+          //modifiers[direction].damage.value.push({formula: details.formula, dmgType: details?.dmgType | undefined}); 
           case 'damage':
             modifiers[direction].damage.value.push(details.formula);
             break;
@@ -2465,11 +2466,6 @@ export class ARSActor extends Actor {
           const triggerTypes = triggerValue?.toLowerCase().split(',').map(text => text.trim());
           const foundTypeMatch = triggerTypes?.some(typeTrigger => { return types.includes(typeTrigger) })
           if (foundTypeMatch) _applyModifierFormula(direction, details);
-          // for (const typeTrigger of triggerTypes) {
-          //   if (types.includes(typeTrigger)) {
-          //     _applyModifierFormula(direction, details)
-          //   }
-          // }
           break;
 
         case 'size':
