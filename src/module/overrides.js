@@ -431,20 +431,18 @@ export class ARSTokenConfig extends TokenConfig {
  * @param {object} [options]        Additional options which modify this application instance
  */
 export class ARSActiveEffectConfig extends ActiveEffectConfig {
-    // /** @override */
-    // static get defaultOptions() {
-    //     return mergeObject(super.defaultOptions, {
-    //         classes: ["sheet", "active-effect-sheet"],
-    //         title: "EFFECT.ConfigTitle",
-    //         template: "templates/effects/active-effect-config.hbs",
-    //         width: 560,
-    //         height: "auto",
-    //         tabs: [{ navSelector: ".tabs", contentSelector: "form", initial: "details" }]
-    //     });
-    // }
-
-    get template() {
-        return "systems/osric/templates/effects/active-effect-config.hbs";
+    /** @override */
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            classes: ["sheet", "active-effect-sheet"],
+            title: "EFFECT.ConfigTitle",
+            template: "systems/osric/templates/effects/active-effect-config.hbs",
+            width: 560,
+            height: "auto",
+            // height: "340",
+            resizable: true,
+            tabs: [{ navSelector: ".tabs", contentSelector: "form", initial: "details" }]
+        });
     }
 
     async getData() {
