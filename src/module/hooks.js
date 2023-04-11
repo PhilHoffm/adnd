@@ -100,20 +100,26 @@ export default function () {
             effect.parent.updateTokenVision();//.catch(err => console.log(`Hook:updateActiveEffect: updateTokenVision: ${err}`));
         }
     });
-    Hooks.on("createActiveEffect", (effect, options, id) => {
+    Hooks.on("createActiveEffect", async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.updateTokenLight();//.catch(err => console.log(`Hook:createActiveEffect: updateTokenLight: ${err}`));
             effect.parent.updateTokenVision();//.catch(err => console.log(`Hook:createActiveEffect: updateTokenVision: ${err}`));
         }
+        if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
+            effect.parent.update(await effect.parent._getClassHPData());
+        }
     });
-    Hooks.on("deleteActiveEffect", (effect, options, id) => {
+    Hooks.on("deleteActiveEffect", async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.updateTokenLight();//.catch(err => console.log(`Hook:deleteActiveEffect: updateTokenLight: ${err}`));
             effect.parent.updateTokenVision();//.catch(err => console.log(`Hook:deleteActiveEffect: updateTokenVision: ${err}`));
+        }
+        if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
+            effect.parent.update(await effect.parent._getClassHPData());
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
