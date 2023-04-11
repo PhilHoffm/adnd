@@ -439,13 +439,15 @@ export class ARSItemSheet extends ItemSheet {
         // skills dont have items in items
       }
       else {
-        if (!this.object.system.itemList.find(entry => { entry.id === data.id })) {
+        if (this.item.id !== data.id &&
+          !this.object.system.itemList.find(entry => { entry.id === data.id })) {
           const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
           bundle.push({ id: data.id, uuid: data.uuid, sourceuuid: this.object.uuid });
           console.log("item-sheet.js _onDrop bundle", bundle, data);
           this.object.update({ 'system.itemList': bundle });
         } else {
-          console.log("item-sheet.js _onDrop already there ", { data });
+          console.log("item-sheet.js _onDrop already there or is self !", { data }, this.item);
+          ui.notifications.error(`Item already there or is self`);
         }
       }
     } else if (data.type === 'Actor' && this.object.type === 'encounter') {

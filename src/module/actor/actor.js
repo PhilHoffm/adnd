@@ -1436,10 +1436,11 @@ export class ARSActor extends Actor {
             const createSubItems = [];
             const addedSubItemIds = [];
             for (const subItem of source.system.itemList) {
-              // console.log("actor.js createEmbeddedDocuments sub-item", { subItem });
+              const subItemId = subItem.uuid.split(".").pop();
+              console.log("actor.js createEmbeddedDocuments sub-item", { subItem, subItemId });
               // we manage 'class' subitems as characters level up
               // so if it's a class item we skip it and if the id is same as us we skip it
-              if (source.type !== 'class' && subItem.id !== source._id) {
+              if (source.type !== 'class' && subItemId !== source._id) {
                 // let newSubItem = game.items.get(subItem.id);
                 let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
                 // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
