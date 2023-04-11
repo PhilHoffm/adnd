@@ -90,6 +90,8 @@ export class ARSActiveEffect extends ActiveEffect {
         changes[change.key] = update;
     }
 
+    
+
 }
 
 

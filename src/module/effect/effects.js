@@ -479,7 +479,6 @@ export async function manageEffectExpirations(worldTime) {
         // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
         // let activatedOngoing = false;
         const ongoingEffects = actor.getActiveEffects().filter(effect => { return effect.changes.some(changes => { return changes.key.toLowerCase() === 'special.ongoing' }) });
-        // for (const effect of actor.getActiveEffects()) {
         for (const effect of ongoingEffects) {
             // console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
@@ -515,7 +514,7 @@ export async function manageEffectExpirations(worldTime) {
                     const rate = parseInt(details.rate) || 1;
 
                     const formula = details.formula;
-                    const dmgType = details.dmgType;
+                    const dmgType = details.dmgtype;
 
                     // const keys = change.key.toLowerCase().split(/[\s]+/);
                     // const isDamage = keys.some(item => new RegExp('damage', 'i').test(item))
@@ -532,7 +531,7 @@ export async function manageEffectExpirations(worldTime) {
                     // const formula = values[0];
                     // const dmgType = values[1] ?? '';
 
-                    // console.log("effects.js _ongoingEffects", { change, keys, values, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
+                    // console.log("effects.js _ongoingEffects", { change, details, rate, byRound, byTurn, isHeal, isDamage, formula, dmgType, timePassed, lastTime, flagPath });
 
                     if (rate > 0) {
                         const roundsPassed = Math.floor(timePassed / CONFIG.time.roundTime);

@@ -2306,7 +2306,7 @@ export class ARSActor extends Actor {
   * @returns 
   */
   getModifiers(actor, thisActor = this, processDirection = undefined, sourceItem = undefined) {
-    console.log("actor.js getModifiers", { actor, thisActor, processDirection, sourceItem })
+    // console.log("actor.js getModifiers", { actor, thisActor, processDirection, sourceItem })
     const modifiers = {
       attacker: {
         attack: {
@@ -2367,7 +2367,7 @@ export class ARSActor extends Actor {
     };
 
     function _applyModifierFormula(direction, details) {
-      console.log("actor.js _applyModifierFormula", { direction, details })
+      // console.log("actor.js _applyModifierFormula", { direction, details })
 
       if (details.type.startsWith('attack')) {
         switch (details.type) {
@@ -2413,7 +2413,7 @@ export class ARSActor extends Actor {
         }
 
       } else if (details.type.startsWith('save')) {
-        console.log("actor.js _applyModifierFormula save", { direction, details })
+        // console.log("actor.js _applyModifierFormula save", { direction, details })
         // split save,poison,spell,rod
         // const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
         // saveTypes.splice(0, 1);
@@ -2449,7 +2449,7 @@ export class ARSActor extends Actor {
       const triggers = change.key.toLowerCase().split('.').map(text => text.trim());
       const [direction, triggerType] = triggers;
 
-      console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, triggers, details, direction, triggerType, triggerValue })
+      // console.log("actor.js getModifiers _processEffectTests", { change, weapon, actor, triggers, details, direction, triggerType, triggerValue })
 
       switch (triggerType) {
 
@@ -2477,7 +2477,7 @@ export class ARSActor extends Actor {
           break;
 
         case 'distance':
-          console.log("actor.js getModifiers TODO", { thisActor, actor, triggerType, details, triggerValue })
+          // console.log("actor.js getModifiers", { thisActor, actor, triggerType, details, triggerValue })
           const distances = triggerValue.split(',').map(text => text.trim());
           const minValue = parseInt(distances[0] || 0);
           const maxValue = parseInt(distances[1] || 1);
@@ -2488,7 +2488,7 @@ export class ARSActor extends Actor {
           break;
 
         case 'always':
-          console.log("actor.js getModifiers always", { triggerType, details });
+          // console.log("actor.js getModifiers always", { triggerType, details });
           _applyModifierFormula(direction, details);
           break;
 
@@ -2558,7 +2558,7 @@ export class ARSActor extends Actor {
    * @returns 
    */
   async getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
-    console.log("actor.js getCombatMods", { actor, type, direction, itemSource })
+    // console.log("actor.js getCombatMods", { actor, type, direction, itemSource })
     const atkMods = {
       value: 0,
       melee: 0,
