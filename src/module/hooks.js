@@ -148,9 +148,9 @@ export default function () {
         }
     }
     Hooks.on("updateToken", (token, hookData, options, tokenId) => {
-        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
-        if (!game.user.isGM) {
-            if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
+        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+        if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
+            if (!game.user.isGM) {
                 // refresh ct for vision changes since x/y changed?
                 // this is for when other tokens move
                 // console.log("hooks.js updateToken data", { data });
@@ -158,7 +158,7 @@ export default function () {
                     ui.combat.render();
                 }
             }
-        } else {
+            token.checkForAuras();
         }
         if (hookData?.actorData?.system?.attributes?.hp) {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
@@ -405,7 +405,7 @@ export default function () {
     /**
      * Hook to capture the drop item on actor sheet
      * 
-    
+     
      */
     // Hooks.on("dropActorSheetData", async function (targetActor, targetSheet, itemData) {
     // console.log("Hooks:dropActorSheetData", { targetActor, targetSheet, itemData });

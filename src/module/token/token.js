@@ -32,7 +32,6 @@ export class ARSToken extends Token {
         return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.HOSTILE)
     }
 
-
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
     _drawNameplate() {
         const style = this._getTextStyle();
@@ -111,8 +110,17 @@ export class ARSToken extends Token {
             for (const effect of auraEffects) {
                 const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
+                let hasPermission = false;
+                if (!auraInfo.permission || auraInfo.permission === 'all' ||
+                    (auraInfo.permission === 'gm' && game.user.isGM)) {
+                    hasPermission = true;
+                } else {
+                    hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraInfo.permission.toUpperCase());
+                }
+
                 // console.log("token.js updateActiveEffectAura", { distance, color, faction, isSquare, opacity })
-                if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
+                // if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
+                if (auraInfo && hasPermission) {
                     const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
                     this.auraContainer.addChild(aura);
                 }
@@ -121,6 +129,7 @@ export class ARSToken extends Token {
             ui.notifications.error(`Token: ${this.name} does not have an associated actor.`);
         }
     }
+
 }// end Token
 
 /**
@@ -326,6 +335,100 @@ export class ARSTokenDocument extends TokenDocument {
         const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
         console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
+    }
+
+    /**
+     * Check for aura on token that updated and then any token around it if it needs to apply
+     */
+    checkForAuras() {
+        const token = this;
+        const actor = this.actor;
+
+        const allEffects = actor.getActiveEffects();
+        const auraEffects =
+            allEffects.filter(effect => {
+                return effect.changes.some(changes => {
+                    return changes.key.toLowerCase() === 'special.aura';
+                })
+            });
+
+        // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
+        canvas.tokens?.placeables.forEach(t => {
+            // console.log("token.js checkForAuras", { token, t })
+            for (const effect of auraEffects) {
+                const sourceAuraUUID = effect.uuid;
+                const auraInfo = effectManager.getAuraInfo(effect);
+                // console.log("token.js checkForAuras", { effect, auraInfo })
+                if (auraInfo) {
+                    const tokenDistance = token.getDistance(t.document);
+                    // console.log("token.js checkForAuras", { tokenDistance })
+                    if (t.document.disposition === auraInfo.disposition && tokenDistance < auraInfo.distance) {
+                        console.log(`token.js checkForAuras) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, {})
+                        // console.log(`token.js checkForAuras t.effects=`, t.document.actor.effects)
+                        //apply all changes from this aura effect that starts with ^aura.*
+                        if (!t.document.actor.effects.some(e => { return (e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID) })) {
+                            //Check that effect isnt applied already
+                            const auraChanges = effect.changes
+                                .filter(c => c.key.toLowerCase().startsWith("aura."))
+                                .map(oC => {
+                                    const aC = duplicate(oC);
+                                    aC.key = aC.key.toLowerCase()?.replace(/^aura\./, "");
+                                    return aC;
+                                });
+
+                            const auraEffects = t.document.actor.createEmbeddedDocuments("ActiveEffect", [{
+                                flags: {
+                                    core: {},
+                                    osric: {
+                                        sourceAuraUUID: sourceAuraUUID,
+                                    }
+                                },
+                                label: `AURA:${effect.label}`,
+                                icon: effect.icon,
+                                origin: `${token.actor.uuid}`,
+                                "duration.startTime": game.time.worldTime,
+                                transfer: false,
+                                "changes": auraChanges,
+                            }], { parent: t.document.actor });
+                        } else {
+                            // token already had the effect
+                        }
+
+                    } else {
+                        // token out of aura, remove effects that were applied
+                        const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
+                        // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
+                        if (matchingIds.length) {
+                            // console.log("token.js checkForAuras REMOVE", { matchingIds })
+                            t.document.actor.deleteEmbeddedDocuments("ActiveEffect", matchingIds);
+                        }
+                    }
+                }
+            }
+            // we do this to clean any effects left over from deletion
+            const auraAppliedEffects = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
+            if (auraAppliedEffects.length) {
+                let missingAuraIDs = [];
+                console.log("token.js checkForAuras", { auraAppliedEffects })
+                for (const ae of auraAppliedEffects) {
+                    console.log("token.js checkForAuras", { ae }, ae.flags.osric.sourceAuraUUID)
+                    if (ae.flags.osric.sourceAuraUUID) {
+                        // const effectFromUUID = fromUuid(ae.flags.osric.sourceAuraUUID)
+                        //     .then(
+
+                        // )
+                        const effectFromUUID = Promise.resolve(fromUuid(ae.flags.osric.sourceAuraUUID)).then((result) => {
+                            console.log("token.js checkForAuras 1", { result });
+                            if (!result) {
+                                t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]);
+                            }
+                            return result;
+                        });
+                    }
+                }
+            }
+        }); // canvas
+
     }
 
 }// end TokenDocument

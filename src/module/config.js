@@ -488,7 +488,7 @@ ARS.selectEffectKeys = [
     { name: "system.abilities.wis.percent", mode: 2, value: "10" },
 
     { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
-    { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "opacity": "0.50", "shape": "round"}' },
+    { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "permission": "gm", "opacity": "0.50", "shape": "round"}' },
     { name: "special.light", mode: 0, value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25}' },
     { name: "special.mirrorimage", mode: 0, value: 5 },
     { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
@@ -582,15 +582,15 @@ ARS.selectEffectKeys = [
     { name: "system.spellInfo.slots.divine.value.6", mode: 2, value: "1" },
     { name: "system.spellInfo.slots.divine.value.7", mode: 2, value: "1" },
 
-    { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
-    { name: "target.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack","dmgType": "", "formula": "1d6"}' },
-    { name: "target.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
-    { name: "target.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
+    { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "target.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "target.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "target.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "formula": "1d6"}' },
 
-    { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
-    { name: "attacker.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
-    { name: "attacker.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
-    { name: "attacker.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "dmgType": "","formula": "1d6"}' },
+    { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "attacker.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "attacker.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "attacker.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "formula": "1d6"}' },
 ];
 ARS.selectEffectKeys.sort(utilitiesManager.sortByRecordName);
 

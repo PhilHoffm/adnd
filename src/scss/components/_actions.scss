@@ -80,6 +80,7 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
       // height:100%;
       width:100%;
       word-wrap: break-word;
+      box-shadow:0 0 0 3px white;
       // white-space: nowrap ;
       // overflow: hidden ;
       // text-overflow: ellipsis ;
@@ -100,19 +101,26 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
 
         .with-background-image {
           background-size:100%;
+          .item-name {
+            text-shadow: 0 0 3px #918c8c;
+          }
         }
     
         .no-image {
           color : black;
           background-color: rgb(194, 192, 192);
           -webkit-text-stroke: 0.25px white;
+          .item-name {
+            text-shadow: 0 0 3px #918c8c;
+          }
         }
     
         .action-name {
           border: 1px groove;
           text-align: center;
           font-size: 0.8em;
-          // font-weight: bold;
+          // text-shadow: 0 0 1px #fff;
+                    // font-weight: bold;
           &:hover,
           &:focus {
             color: black;
@@ -330,7 +338,6 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
     color:white;
     cursor:move;
     border-radius:50%;
-    box-shadow:0 0 0 2px white;
   }
   .mini-actions-list,.mini-weapon-list,.mini-skills-list,.mini-spells-list {
     flex-grow:0;
