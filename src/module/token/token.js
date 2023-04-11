@@ -287,7 +287,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     getDistance(tokenDocument = undefined) {
         const sourceDocument = this;
-        console.log("token.js getDistance", { sourceDocument, tokenDocument })
+        // console.log("token.js getDistance", { sourceDocument, tokenDocument })
         if (!tokenDocument) {
             ui.notifications.error(`token.js getDistance() requires tokenDocument target [${tokenDocument}]`)
             return {}
@@ -340,9 +340,11 @@ export class ARSTokenDocument extends TokenDocument {
     /**
      * Check for aura on token that updated and then any token around it if it needs to apply
      */
-    checkForAuras() {
+    async checkForAuras() {
         const token = this;
         const actor = this.actor;
+
+        // console.log("token.js checkForAuras", token.name, { token, actor })
 
         const allEffects = actor.getActiveEffects();
         const auraEffects =
@@ -353,8 +355,9 @@ export class ARSTokenDocument extends TokenDocument {
             });
 
         // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
-        canvas.tokens?.placeables.forEach(t => {
-            // console.log("token.js checkForAuras", { token, t })
+        // canvas.tokens?.placeables.forEach(t => {
+        for (const t of canvas.tokens?.placeables) {
+            // console.log("token.js checkForAuras", t.document.name, { token, t })
             for (const effect of auraEffects) {
                 const sourceAuraUUID = effect.uuid;
                 const auraInfo = effectManager.getAuraInfo(effect);
@@ -399,7 +402,7 @@ export class ARSTokenDocument extends TokenDocument {
                         const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
                         // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                         if (matchingIds.length) {
-                            // console.log("token.js checkForAuras REMOVE", { matchingIds })
+                            // console.log("token.js checkForAuras out of AURA REMOVE", { matchingIds })
                             t.document.actor.deleteEmbeddedDocuments("ActiveEffect", matchingIds);
                         }
                     }
@@ -408,26 +411,20 @@ export class ARSTokenDocument extends TokenDocument {
             // we do this to clean any effects left over from deletion
             const auraAppliedEffects = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
             if (auraAppliedEffects.length) {
-                let missingAuraIDs = [];
-                console.log("token.js checkForAuras", { auraAppliedEffects })
+                // console.log("token.js checkForAuras", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
-                    console.log("token.js checkForAuras", { ae }, ae.flags.osric.sourceAuraUUID)
+                    // console.log("token.js checkForAuras", { ae }, ae.flags.osric.sourceAuraUUID)
                     if (ae.flags.osric.sourceAuraUUID) {
-                        // const effectFromUUID = fromUuid(ae.flags.osric.sourceAuraUUID)
-                        //     .then(
-
-                        // )
-                        const effectFromUUID = Promise.resolve(fromUuid(ae.flags.osric.sourceAuraUUID)).then((result) => {
-                            console.log("token.js checkForAuras 1", { result });
-                            if (!result) {
-                                t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]);
-                            }
-                            return result;
-                        });
+                        const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
+                        // console.log("token.js checkForAuras", { effectFromUUID })
+                        if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
+                            // console.log("token.js checkForAuras removing AE", t.document.name, { ae }, ae.uuid)
+                            await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]);
+                        }
                     }
                 }
             }
-        }); // canvas
+        }; // canvas
 
     }
 

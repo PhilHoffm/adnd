@@ -78,15 +78,20 @@ export default function () {
         // actor.updateTokenLight();
     });
 
-    Hooks.on("updateActiveEffect", (effect, options, id) => {
+    Hooks.on("updateActiveEffect", async (effect, options, id) => {
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             // console.log("hooks.js updateActiveEffect", { auraFound });
-            canvas.tokens.placeables.forEach(t => {
+            // canvas.tokens.placeables.forEach(t => {
+            for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     t.updateAuras()
                 }
-            });
+                if (game.user.isGM) {
+                    await t.document.checkForAuras();
+                }
+
+            };
         }
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
@@ -147,8 +152,8 @@ export default function () {
                 }, false);
         }
     }
-    Hooks.on("updateToken", (token, hookData, options, tokenId) => {
-        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+    Hooks.on("updateToken", async (token, hookData, options, tokenId) => {
+        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
         if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
             if (!game.user.isGM) {
                 // refresh ct for vision changes since x/y changed?
@@ -158,7 +163,6 @@ export default function () {
                     ui.combat.render();
                 }
             }
-            token.checkForAuras();
         }
         if (hookData?.actorData?.system?.attributes?.hp) {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
@@ -169,6 +173,9 @@ export default function () {
                     game.party.addDefeatedAward(token);
                 }
             }
+        }
+        if (game.user.isGM) {
+            await token.checkForAuras();
         }
 
     });
