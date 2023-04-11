@@ -79,6 +79,7 @@ export default function () {
     });
 
     Hooks.on("updateActiveEffect", async (effect, options, id) => {
+        console.log("hooks.js updateActiveEffect", { effect, options, id });
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             // console.log("hooks.js updateActiveEffect", { auraFound });
@@ -87,11 +88,10 @@ export default function () {
                 if (t.hasAura) {
                     t.updateAuras()
                 }
-                if (game.user.isGM) {
-                    await t.document.checkForAuras();
-                }
-
             };
+            if (game.user.isGM) {
+                await effect.parent.getToken().checkForAuras();
+            }
         }
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });

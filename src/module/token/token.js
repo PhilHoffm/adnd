@@ -338,13 +338,15 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     /**
-     * Check for aura on token that updated and then any token around it if it needs to apply
+     * Check for aura on token and then any token around it if it needs to apply
+     * any changes.* entries on an effect that starts with aura.* will be applied
+     * to relevant faction it affects.
      */
     async checkForAuras() {
         const token = this;
         const actor = this.actor;
 
-        // console.log("token.js checkForAuras", token.name, { token, actor })
+        console.log("token.js checkForAuras START->", token.name, { token, actor })
 
         const allEffects = actor.getActiveEffects();
         const auraEffects =
@@ -365,12 +367,15 @@ export class ARSTokenDocument extends TokenDocument {
                 if (auraInfo) {
                     const tokenDistance = token.getDistance(t.document);
                     // console.log("token.js checkForAuras", { tokenDistance })
+
+                    // check that token disposition matches what aura is suppose to effect and they are in the aura 
                     if (t.document.disposition === auraInfo.disposition && tokenDistance < auraInfo.distance) {
                         console.log(`token.js checkForAuras) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, {})
-                        // console.log(`token.js checkForAuras t.effects=`, t.document.actor.effects)
-                        //apply all changes from this aura effect that starts with ^aura.*
+                        //Check that effect isnt applied already
                         if (!t.document.actor.effects.some(e => { return (e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID) })) {
-                            //Check that effect isnt applied already
+
+                            // get any effect that starts with ^aura.* so we can apply them for this aura
+                            // strip out ^aura. and leave the rest
                             const auraChanges = effect.changes
                                 .filter(c => c.key.toLowerCase().startsWith("aura."))
                                 .map(oC => {
@@ -379,6 +384,7 @@ export class ARSTokenDocument extends TokenDocument {
                                     return aC;
                                 });
 
+                            // create effect with relevant "changes" entries.
                             const auraEffects = t.document.actor.createEmbeddedDocuments("ActiveEffect", [{
                                 flags: {
                                     core: {},
@@ -402,26 +408,27 @@ export class ARSTokenDocument extends TokenDocument {
                         const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
                         // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                         if (matchingIds.length) {
-                            // console.log("token.js checkForAuras out of AURA REMOVE", { matchingIds })
+                            console.log("token.js checkForAuras out of AURA REMOVE", { matchingIds })
                             t.document.actor.deleteEmbeddedDocuments("ActiveEffect", matchingIds);
                         }
                     }
                 }
             }
-            // we do this to clean any effects left over from deletion
+
+            // now check to clean any effects left over from deletion/modifications to aura effect
             const auraAppliedEffects = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
             if (auraAppliedEffects.length) {
                 // console.log("token.js checkForAuras", { auraAppliedEffects })
                 for (const ae of auraAppliedEffects) {
                     // console.log("token.js checkForAuras", { ae }, ae.flags.osric.sourceAuraUUID)
-                    if (ae.flags.osric.sourceAuraUUID) {
-                        const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
-                        // console.log("token.js checkForAuras", { effectFromUUID })
-                        if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
-                            // console.log("token.js checkForAuras removing AE", t.document.name, { ae }, ae.uuid)
-                            await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]);
-                        }
+                    // if (ae.flags.osric.sourceAuraUUID) {
+                    const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
+                    // console.log("token.js checkForAuras", { effectFromUUID })
+                    if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
+                        console.log(`token.js checkForAuras ${token.name} removing AE`, t.document.name, { ae }, ae.uuid)
+                        await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));
                     }
+                    // }
                 }
             }
         }; // canvas
