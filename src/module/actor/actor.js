@@ -2417,7 +2417,7 @@ export class ARSActor extends Actor {
         // split save,poison,spell,rod
         // const saveTypes = details.type.toLowerCase().split(',').map(text => text.trim());
         // saveTypes.splice(0, 1);
-        const saveTypes = details.saveTypes.toLowerCase().split(',').map(text => text.trim());
+        const saveTypes = details?.saveTypes?.toLowerCase()?.split(',')?.map(text => text.trim()) || ['all'];
 
         if (saveTypes.length) {
           for (const sType of saveTypes) {
