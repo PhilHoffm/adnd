@@ -79,9 +79,12 @@ export default function () {
     });
 
     Hooks.on("updateActiveEffect", async (effect, options, id) => {
-        console.log("hooks.js updateActiveEffect", { effect, options, id });
+        console.log("hooks.js updateActiveEffect----------------------->", { effect, options, id });
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
+            if (game.user.isGM) {
+                await effect.parent?.getToken().checkForAuras();
+            }
             // console.log("hooks.js updateActiveEffect", { auraFound });
             // canvas.tokens.placeables.forEach(t => {
             for (const t of canvas.tokens.placeables) {
@@ -89,9 +92,6 @@ export default function () {
                     t.updateAuras()
                 }
             };
-            if (game.user.isGM) {
-                await effect.parent.getToken().checkForAuras();
-            }
         }
         if (!game.user.isGM) return;
         console.log("hooks.js updateActiveEffect", { effect, options, id });
@@ -107,8 +107,17 @@ export default function () {
             effect.parent.updateTokenLight();//.catch(err => console.log(`Hook:createActiveEffect: updateTokenLight: ${err}`));
             effect.parent.updateTokenVision();//.catch(err => console.log(`Hook:createActiveEffect: updateTokenVision: ${err}`));
         }
+        //if creating a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
             effect.parent.update(await effect.parent._getClassHPData());
+        }
+        if (game.user.isGM && effect.changes.find(change => change.key.toLowerCase() == 'special.aura')) {
+            await effect.parent.getToken().checkForAuras();
+            for (const t of canvas.tokens.placeables) {
+                if (t.hasAura) {
+                    t.updateAuras()
+                }
+            };
         }
     });
     Hooks.on("deleteActiveEffect", async (effect, options, id) => {
@@ -118,12 +127,34 @@ export default function () {
             effect.parent.updateTokenLight();//.catch(err => console.log(`Hook:deleteActiveEffect: updateTokenLight: ${err}`));
             effect.parent.updateTokenVision();//.catch(err => console.log(`Hook:deleteActiveEffect: updateTokenVision: ${err}`));
         }
+        // if deleting a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
             effect.parent.update(await effect.parent._getClassHPData());
+        }
+        // if deleting a aura effect
+        if (game.user.isGM && effect.changes.find(change => change.key.toLowerCase() == 'special.aura')) {
+            await effect.parent.getToken().checkForAuras();
+            for (const t of canvas.tokens.placeables) {
+                if (t.hasAura) {
+                    t.updateAuras()
+                }
+            };
         }
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         console.log("Hooks:preCreateToken", { token, tokenData, options });
+    });
+
+    Hooks.on("deleteToken", async function (token, options, id) {
+        console.log("Hooks:deleteToken", { token, options, id });
+        if (!game.user.isGM) return;
+        // check for effects attached to this token's auras
+        // const _timeout2 = setTimeout(async () => {
+        // for (const t of canvas.tokens?.placeables) {
+        //     t.document.checkForDanglingAuraEffects();
+        // }
+        // }, 1500);
+        token.checkForAuras();
     });
     /**
      * Hook to run when a token is created
@@ -144,6 +175,7 @@ export default function () {
             await token.actor.updateTokenLight().catch(err => console.log(`Hook:createToken: updateTokenLight: ${err}`));
         // const _timeout2 = setTimeout(async () => await token.actor.updateTokenVision(), 600);
         // console.log("Hooks:createToken END", { token });
+        await token.checkForAuras();
     });
 
     function playAudioDeath(rollMode = "publicroll") {
@@ -169,6 +201,9 @@ export default function () {
                     ui.combat.render();
                 }
             }
+            if (game.user.isGM) {
+                await token.checkForAuras();
+            }
         }
         if (hookData?.actorData?.system?.attributes?.hp) {
             const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
@@ -179,9 +214,6 @@ export default function () {
                     game.party.addDefeatedAward(token);
                 }
             }
-        }
-        if (game.user.isGM) {
-            await token.checkForAuras();
         }
 
     });
@@ -223,8 +255,10 @@ export default function () {
 
         // this makes sure if a player actor is deleted and its in the party
         // that the display will update
-        if (game.user.isGM && game.party) {
-            game.party.render();
+        if (game.user.isGM) {
+            if (game.party) {
+                game.party.render();
+            }
         }
     });
 

@@ -63,7 +63,7 @@ export class ARSToken extends Token {
     }
 
     updateAuras() {
-        // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
+        console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
         if (this.document?.flags?.osric?.aura) {
             const auraConfig = this.document.flags.osric.aura;
@@ -365,7 +365,7 @@ export class ARSTokenDocument extends TokenDocument {
                 const auraInfo = effectManager.getAuraInfo(effect);
                 // console.log("token.js checkForAuras", { effect, auraInfo })
                 if (auraInfo) {
-                    const tokenDistance = token.getDistance(t.document);
+                    const tokenDistance = token.object?.center ? token.getDistance(t.document) : 999999999999999;
                     // console.log("token.js checkForAuras", { tokenDistance })
 
                     // check that token disposition matches what aura is suppose to effect and they are in the aura 
@@ -416,24 +416,35 @@ export class ARSTokenDocument extends TokenDocument {
             }
 
             // now check to clean any effects left over from deletion/modifications to aura effect
-            const auraAppliedEffects = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
-            if (auraAppliedEffects.length) {
-                // console.log("token.js checkForAuras", { auraAppliedEffects })
-                for (const ae of auraAppliedEffects) {
-                    // console.log("token.js checkForAuras", { ae }, ae.flags.osric.sourceAuraUUID)
-                    // if (ae.flags.osric.sourceAuraUUID) {
-                    const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
-                    // console.log("token.js checkForAuras", { effectFromUUID })
-                    if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
-                        console.log(`token.js checkForAuras ${token.name} removing AE`, t.document.name, { ae }, ae.uuid)
-                        await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));
-                    }
-                    // }
-                }
-            }
+            await t.document.checkForDanglingAuraEffects();
         }; // canvas
 
     }
+
+    /**
+     * Check for any effects applied from a Aura that are no longer active (happens on delete effect/actor/token)
+     * @param {*} t 
+     */
+    async checkForDanglingAuraEffects() {
+        const auraAppliedEffects = this.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
+        // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
+        if (auraAppliedEffects.length) {
+            // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
+            for (const ae of auraAppliedEffects) {
+                // console.log("token.js checkForDanglingAuraEffects", { ae }, ae.flags.osric.sourceAuraUUID)
+                // if (ae.flags.osric.sourceAuraUUID) {
+                const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
+                // console.log("token.js checkForDanglingAuraEffects", this.name, { effectFromUUID })
+                if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
+                    // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
+                    await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));
+                }
+                // }
+            }
+        }
+    }
+
+
 
 }// end TokenDocument
 
