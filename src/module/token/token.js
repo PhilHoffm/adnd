@@ -63,7 +63,7 @@ export class ARSToken extends Token {
     }
 
     updateAuras() {
-        console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
+        // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
         //TODO: get actual aura settings from ActiveEffect
         if (this.document?.flags?.osric?.aura) {
             const auraConfig = this.document.flags.osric.aura;
@@ -365,7 +365,8 @@ export class ARSTokenDocument extends TokenDocument {
                 const auraInfo = effectManager.getAuraInfo(effect);
                 // console.log("token.js checkForAuras", { effect, auraInfo })
                 if (auraInfo) {
-                    const tokenDistance = token.object?.center ? token.getDistance(t.document) : 999999999999999;
+                    // if token.object.center doesn't exist, the token is probably being/deleted
+                    const tokenDistance = token.object?.center ? token.getDistance(t.document) : Infinity;
                     // console.log("token.js checkForAuras", { tokenDistance })
 
                     // check that token disposition matches what aura is suppose to effect and they are in the aura 
@@ -437,7 +438,7 @@ export class ARSTokenDocument extends TokenDocument {
                 // console.log("token.js checkForDanglingAuraEffects", this.name, { effectFromUUID })
                 if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
                     // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
-                    await t.document.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));
+                    await this.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));
                 }
                 // }
             }
