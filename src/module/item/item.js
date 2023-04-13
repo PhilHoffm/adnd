@@ -166,6 +166,8 @@ export class ARSItem extends Item {
     );
   }
   get isShield() {
+    const fuck = this.type === 'armor'
+    const off = this.system?.protection?.type.toLowerCase() === 'shield'
     return (this.type === 'armor' &&
       this.system?.protection?.type.toLowerCase() === 'shield'
     );
@@ -176,6 +178,9 @@ export class ARSItem extends Item {
     );
   }
   get isWornShield() {
+    const fuck = this.isShield
+    const off = ['equipped'].includes(this.system?.location?.state)
+
     return (this.isShield
       && ['equipped'].includes(this.system?.location?.state)
     );

@@ -99,7 +99,7 @@
                 {{#if (eq settings.osricVariant '1')}}
                     {{#if (eq currentItem.type 'weapon')}}
                         <fieldset>
-                            <legend>{{ localize "ARS.armorstyle" }}</legend>
+                            <legend>{{ localize "ARS.weaponstyle" }}</legend>
                             <div class="weaponstyle-select">
                                 <select name="system.weaponstyle">
                                     {{#select @root.system.weaponstyle}}
@@ -117,7 +117,7 @@
                 {{#if (eq settings.osricVariant '2')}}
                     {{#if currentItem.isArmor}}
                         <fieldset>
-                            <legend>{{ localize "ARS.weaponstyle" }}</legend>
+                            <legend>{{ localize "ARS.armorstyle" }}</legend>
                             <div class="armorstyle-select">
                                 <select name="system.armorstyle">
                                     {{#select @root.system.armorstyle}}

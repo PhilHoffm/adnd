@@ -926,13 +926,13 @@ export class DiceManager {
             if (variant <= 1) {
                 // TODO: osric/v1
                 const armorWorn = targetActor.system.armors.find((armor) => armor.isWornArmor);
-                const shieldWorn = targetActor.system.armors.find(armor => { armor.isWornShield });
+                const shieldWorn = targetActor.system.armors.find(shield => shield.isWornShield);
                 const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
                 if (armorWorn && weaponStyle) {
                     let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
                     if (acType < 0) acType = 0;
                     if (acType > 10) acType = 10;
-                    const dmgMod = game.osric.config.weaponVarmor[variant]?.[weaponStyle]?.[acType - 1] ?? 0
+                    const dmgMod = game.osric.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0
                     formula = dmgMod ? `${dmgMod}` : '';
                 }
 
