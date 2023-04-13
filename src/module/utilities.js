@@ -1388,54 +1388,110 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns 
  */
-export function findSimilarItem(targetActor, itemToMatch, itemTypes = ARS.inventoryTypes, matchToType = null) {
-    const MIN_WORD_LENGTH = 2;
+export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon'], matchToType = null) {
+    const MIN_WORD_LENGTH = 3;
+    const ignoreAttributeTypes = [
+        // "alchemical",
+        "ammunition",
+        // "animal",
+        // "art",
+        // "clothing",
+        "daily food and lodging",
+        // "equipment packs",
+        // "gear",
+        // "gem",
+        // "jewelry",
+        "provisions",
+        // "scroll",
+        // "service",
+        "herb or spice",
+        // "tack and Harness",
+        "tool",
+        // "transport",
+        "other"
+    ];
+
     // console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
 
     //if this isnt a item type valid to look for, return not found
-    if (itemTypes.length &&
-        !itemTypes.includes(itemToMatch.type))
+    if (
+        itemTypes.length && !itemTypes.includes(itemToMatch.type) ||
+        itemToMatch?.system?.attributes?.magic && !itemToMatch?.system?.attributes?.identified
+    ) {
         return undefined;
+    }
 
-    if (itemToMatch?.system?.attributes?.magic &&
-        !itemToMatch?.system?.attributes?.identified)
+    // if only matching a item, only look at specific attribute types, not everything
+    if (!matchToType &&
+        !['type', 'subtype'].some(attr => ignoreAttributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? ''))
+    ) {
         return undefined;
+    }
+
 
     /**search for every piece of item.name in every part of the object name in the list of objects     */
-    function searchObjectsByName(item, objectList) {
+    // function searchObjectsByName(item, objectList) {
+    //     const ignoreWords = ['and', 'art', 'day', 'etc', 'from', 'for', 'gem', 'level', 'night', 'per', 'the', 'tun', 'was'];
+    //     const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    //     const filteredList = objectList.filter((obj) => {
+    //         if (item.id == obj.id) {
+    //             return false;
+    //         } else {
+    //             const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    //             const nameWords = name.split(/[,\s]+/);
+    //             const queryWords = escapedQuery.toLowerCase().split(/[,\s]+/);
+
+    //             // match item to item type or looking for a specific type
+    //             const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
+
+    //             const found = queryWords.some((qWord) => {
+    //                 return nameWords.some((nameWord) => {
+    //                     const qRegex = new RegExp(`${qWord}`, 'i');
+    //                     const nameRegex = new RegExp(`${nameWord}`, 'i');
+    //                     const staticChecks =
+    //                         nameWord.length > MIN_WORD_LENGTH
+    //                         && qWord.length > MIN_WORD_LENGTH
+    //                         && !ignoreWords.includes(nameWord)
+    //                         && !ignoreWords.includes(qWord);
+    //                     // see if name is in other item and if item is in name
+    //                     const existsInQWord = qRegex.test(nameWord)
+    //                     const existsInNameWord = nameRegex.test(qWord)
+    //                     // console.log("utilities.js findSimilarItem", { matchType, qWord, nameWord, minLength, existsInWord });
+    //                     return staticChecks && (existsInQWord || existsInNameWord);
+    //                 });
+    //             })
+
+    //             // console.log("utilities.js findSimilarItem", { matchType, found });
+    //             return matchType && found;
+    //         }
+    //     });
+
+    //     return filteredList;
+    // }
+
+    function matchWords(nameWord, queryWord) {
+        const nameRegex = new RegExp(`\\b${nameWord}\\b`, 'i');
+        const queryRegex = new RegExp(`\\b${queryWord}\\b`, 'i');
+        return nameRegex.test(queryWord) || queryRegex.test(nameWord);
+    }
+
+    function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    /**search for every piece of item.name in every part of the object name in the list of objects     */
+    function searchObjectsByName(queryItem, objectList) {
         const ignoreWords = ['and', 'art', 'day', 'etc', 'from', 'for', 'gem', 'level', 'night', 'per', 'the', 'tun', 'was'];
-        const escapedQuery = item.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const filteredList = objectList.filter((obj) => {
-            if (item.id == obj.id) {
-                return false;
-            } else {
-                const name = obj.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const nameWords = name.split(/[,\s]+/);
-                const queryWords = escapedQuery.toLowerCase().split(/[,\s]+/);
+        const escapedQuery = escapeRegExp(queryItem.name);
+        const filteredList = objectList.filter(obj => {
+            const { id, type, name } = obj;
+            if (queryItem.id === id) return false;
 
-                // match item to item type or looking for a specific type
-                const matchType = matchToType ? obj.type === matchToType : itemToMatch.type === obj.type;
+            const nameWords = name.toLowerCase().split(/[\s,]+/).filter(w => w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w));
+            const queryWords = escapedQuery.toLowerCase().split(/[\s,]+/).filter(w => w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w));
+            const matchType = matchToType ? type === matchToType : queryItem.type === type;
 
-                const found = queryWords.some((qWord) => {
-                    return nameWords.some((nameWord) => {
-                        const qRegex = new RegExp(`${qWord}`, 'i');
-                        const nameRegex = new RegExp(`${nameWord}`, 'i');
-                        const staticChecks =
-                            nameWord.length > MIN_WORD_LENGTH
-                            && qWord.length > MIN_WORD_LENGTH
-                            && !ignoreWords.includes(nameWord)
-                            && !ignoreWords.includes(qWord);
-                        // see if name is in other item and if item is in name
-                        const existsInQWord = qRegex.test(nameWord)
-                        const existsInNameWord = nameRegex.test(qWord)
-                        // console.log("utilities.js findSimilarItem", { matchType, qWord, nameWord, minLength, existsInWord });
-                        return staticChecks && (existsInQWord || existsInNameWord);
-                    });
-                })
-
-                // console.log("utilities.js findSimilarItem", { matchType, found });
-                return matchType && found;
-            }
+            return matchType && queryWords.some(qWord => nameWords.some(nWord => matchWords(nWord, qWord)));
         });
 
         return filteredList;
