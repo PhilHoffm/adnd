@@ -419,6 +419,7 @@
         },
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
+        "armorstyle": "Armor Style (Weapon v Armor)",
         "conditionals": "Conditionals",
         "shielddefense": "SHLD",
         "classname":"Class",
@@ -466,6 +467,7 @@
         },
         "weapon":"Weapon",
         "weapons":"Weapons",
+        "weaponstyle": "Weapon Style (Weapon v Armor)",
         "weaponType": "Weapon Type",
         "weaponTypes" : {
             "melee":"Melee",

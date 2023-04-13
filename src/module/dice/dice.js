@@ -705,6 +705,10 @@ export class DiceManager {
             if (dd.source.system?.mods?.attack?.[attackType])
                 bonusFormula.push(`@mods.attack.${attackType}`);
 
+            const wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, dd.item)
+            if (wVaFormula)
+                bonusFormula.push('@wVa');
+
             // insert attack mods for effects
             const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
             const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
@@ -723,6 +727,7 @@ export class DiceManager {
 
             let additionalRollData = {
                 weaponMod: weaponMod,
+                wVa: wVaFormula ? wVaFormula : undefined,
                 proficiency: profHit,
                 situational: dd?.situational?.mod,
                 range: rangeModifier,
@@ -904,6 +909,49 @@ export class DiceManager {
         return roll;
     }
 
+    /**
+     * 
+     * Return a modifier formula when using a weapon type versus a armor type
+     * 
+     * @param {Object} sourceActor attacker
+     * @param {Object} targetActor target
+     * @param {Object} weaponUsed weapon item used to attack
+     * @returns 
+     */
+    static getWVAMod(sourceActor, targetActor, weaponUsed) {
+        console.log("getWVAMod", { sourceActor, targetActor, weaponUsed })
+        let formula = "";
+        if (sourceActor && targetActor && weaponUsed && weaponUsed.type === 'weapon') {
+            const variant = parseInt(game.osric.config.settings.osricVariant);
+            if (variant <= 1) {
+                // TODO: osric/v1
+                const armorWorn = targetActor.system.armors.find((armor) => armor.isWornArmor);
+                const shieldWorn = targetActor.system.armors.find(armor => { armor.isWornShield });
+                const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
+                if (armorWorn && weaponStyle) {
+                    let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
+                    if (acType < 0) acType = 0;
+                    if (acType > 10) acType = 10;
+                    const dmgMod = game.osric.config.weaponVarmor[variant]?.[weaponStyle]?.[acType - 1] ?? 0
+                    formula = dmgMod ? `${dmgMod}` : '';
+                }
+
+            } else if (variant == 2) {
+                const armorWorn = targetActor.system.armors.find((armor) => armor.isWornArmor);
+                // const shieldWorn = targetActor.system.armors.find(armor => {armor.isWornShield });
+                const damageType = weaponUsed.system?.damage?.type ?? 'slashing';
+                if (armorWorn) {
+                    const armorStyle = armorWorn.system?.armorstyle ?? '';
+                    if (armorStyle) {
+                        const dmgMod = game.osric.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0
+                        formula = dmgMod ? `${dmgMod}` : '';
+                    }
+                }
+            }
+
+        }
+        return formula;
+    }
     /**
      * 
      * Roll formulas and adjust health

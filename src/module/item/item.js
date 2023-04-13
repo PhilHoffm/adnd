@@ -160,6 +160,26 @@ export class ARSItem extends Item {
   get notMagic() {
     return this.system?.attributes ? !this.system.attributes.magic : true;
   }
+  get isArmor() {
+    return (this.type === 'armor' &&
+      this.system?.protection?.type.toLowerCase() === 'armor'
+    );
+  }
+  get isShield() {
+    return (this.type === 'armor' &&
+      this.system?.protection?.type.toLowerCase() === 'shield'
+    );
+  }
+  get isWornArmor() {
+    return (this.isArmor
+      && ['equipped'].includes(this.system?.location?.state)
+    );
+  }
+  get isWornShield() {
+    return (this.isShield
+      && ['equipped'].includes(this.system?.location?.state)
+    );
+  }
   // /** @override */
   // get name() {
   //   if (!game.osric.config.settings.identificationItem)

@@ -1,4 +1,6 @@
 
+{{log "item-attributes.hbs" this}}
+
 <div class="item-attributes">
     {{#if item.isIdentified}}
         {{#includes item.type "race||class||proficiency||bundle||skill||encounter||ability||background"}}
@@ -89,6 +91,48 @@
                 </fieldset>
             </fieldset>
         {{/includes}}
+
+        {{!-- variant 2 weapon v armor --}}
+        {{#with @root.config.settings as |settings|}}
+            {{#with @root.item as |currentItem|}}
+
+                {{#if (eq settings.osricVariant '1')}}
+                    {{#if (eq currentItem.type 'weapon')}}
+                        <fieldset>
+                            <legend>{{ localize "ARS.armorstyle" }}</legend>
+                            <div class="weaponstyle-select">
+                                <select name="system.weaponstyle">
+                                    {{#select @root.system.weaponstyle}}
+                                        <option value="">{{localize "ARS.none"}}</option>
+                                        {{#each (lookup @root.config.weaponVarmor 1) as |value key|}}
+                                            <option value="{{@key}}">{{@key}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>
+                            </div>
+                        </fieldset>
+                    {{/if}}
+                {{/if}}  {{!-- end varian 1 --}}
+                
+                {{#if (eq settings.osricVariant '2')}}
+                    {{#if currentItem.isArmor}}
+                        <fieldset>
+                            <legend>{{ localize "ARS.weaponstyle" }}</legend>
+                            <div class="armorstyle-select">
+                                <select name="system.armorstyle">
+                                    {{#select @root.system.armorstyle}}
+                                        <option value="">{{localize "ARS.none"}}</option>
+                                        {{#each (lookup @root.config.weaponVarmor 2) as |value key|}}
+                                            <option value="{{@key}}">{{@key}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>
+                            </div>
+                        </fieldset>
+                    {{/if}}
+                {{/if}}
+            {{/with}}
+        {{/with}}
 
         {{!-- properties --}}
         <fieldset>

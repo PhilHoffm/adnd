@@ -39,7 +39,7 @@ export class ARSItemSheet extends ItemSheet {
       submitOnChange: true,
       resizable: true,
       width: 500,
-      height: 500,
+      height: 550,
       // height: "auto",
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
     });

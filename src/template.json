@@ -451,7 +451,8 @@
                "max": 0,
                "value": 0
             }
-         }
+         },
+         "armorstyle": ""
       },
       "bundle":{
          "templates":[
@@ -494,6 +495,7 @@
                "medium":"",
                "long":""
             },
+            "weaponstyle": "",
             "primary":false
          },
          "damage":{
