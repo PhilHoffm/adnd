@@ -2104,23 +2104,38 @@ export class ARSActor extends Actor {
   /**
  * getter effective HD level of the NPC
  * 
+ * HD 1+1 is 2HD, HD 1+4 is 3HD, HD 1+8 is HD4.
+ * If any +mod, they get +1, after than % 4 for mod value.
+ * 
  * @returns 
  */
   get effectiveLevel() {
-    if (this.type === 'npc') {
-      let [hdValue, modValue] = this.getHitDice;
-      const bonusHD = ((modValue - (modValue % 4)) / 4);
-      if (modValue > 0) {
-        hdValue += bonusHD;
-      } else {
-        hdValue -= bonusHD;
-      }
-      // console.log("actor.js getEffectiveLevel", { hdValue, modValue })
-      return hdValue;
-    } else {
+    if (this.type !== 'npc') {
+      // If this isn't an NPC, return the max level.
       return this.getMaxLevel();
     }
+    // Get the hit dice and mod value.
+    const [hdValue, modValue] = this.getHitDice;
+
+    // Calculate the bonus HD.
+    // const bonusHD = ((modValue - (modValue % 4)) / 4);
+    const bonusHD = Math.floor(modValue / 4);
+
+    // Add the bonus HD to the HD value, plus 1 if modValue is positive and minus 1 if modValue is negative.
+    let effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
+
+    // Make sure the effective HD is within the valid range of 0 to 21.
+    if (effectiveHD > 21) {
+      effectiveHD = 21;
+    } else if (effectiveHD < 0) {
+      effectiveHD = 0;
+    }
+
+    // Return the effective HD.
+    return effectiveHD;
   }
+
+
   //getter to return effective HD like 4+4 is 5/etc.
   get effectiveHD() {
     return this.effectiveLevel;
@@ -2137,7 +2152,7 @@ export class ARSActor extends Actor {
         let modValue = remain[3] || 0;
         if (hdValue) hdValue = parseInt(hdValue);
         if (modValue) modValue = parseInt(`${modType}${modValue}`) || 0;
-        // console.log("actor.js getHitDice", { hdValue, modValue })
+        // console.log("actor.js hdcalc getHitDice", { hdValue, modValue })
         return ([hdValue, modValue]);
       }
     } else {
@@ -2680,6 +2695,39 @@ export class ARSActor extends Actor {
     return sEffectMods;
   }
 
+  /**
+   * recalculate save values for npcs by HD
+   */
+  async recalculateSaves() {
+    const osricVariant = game.osric.config.settings.osricVariant;
+    const systemSaveTable = ARS.npcSaveTable[osricVariant];
+    let nonIntellgent = false;
+    const hdValue = this.effectiveHD;
+    const halfHD = Math.ceil(hdValue / 2);
+
+    // check for non-intelligent actors
+    if (this.type === 'npc') {
+      const nonRegex = /non/;
+      // find a 0 without ajacent numbers 
+      const zeroRegEx = /(?<=^|\D)0(?=$|\D)/;
+      if (nonRegex.test(this.system.intelligence.toLowerCase()) ||
+        zeroRegEx.test(this.system.intelligence)) {
+        nonIntellgent = true;
+        ui.notifications.warn(`${this.name} is considered non-intelligent, reducing HD 1/2 for some save settings`);
+      }
+    }
+
+    const saveBundle = foundry.utils.deepClone(this.system.saves);
+    for (let [key, cSaveType] of Object.entries(saveBundle)) {
+      // non-intelligent creatures
+      if (nonIntellgent && !['poison', 'death'].includes(key)) {
+        saveBundle[key].value = systemSaveTable[halfHD][ARS.saveArrayMap[key]];
+      } else {
+        saveBundle[key].value = systemSaveTable[hdValue][ARS.saveArrayMap[key]];
+      }
+    };
+    this.update({ 'system.saves': saveBundle });
+  }
 
   /**
    * Calculate max hp from class(s)
@@ -2956,6 +3004,54 @@ export class ARSActor extends Actor {
     const combatant = this.getCombatant();
     return combatant ? combatant.initiative : null;
   }
+
+  /**
+ * Determines the Armor Class (AC) hit based on the hitRoll value.
+ * @param {number} hitRoll - The value to be checked against the combat matrix.
+ * @returns {number} - The AC hit value based on the hitRoll.
+ */
+  acHit(hitRoll) {
+    const thaco = this.system.attributes.thaco.value;
+    let acHit = 10;
+    const variant = parseInt(game.osric.config.settings.osricVariant) || 0;
+
+    switch (variant) {
+      case 0:
+      case 1:
+        // Determine combatLevel based on character type.
+        let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
+        const matrixAs = 'fighter';
+
+        // Clamp combatLevel between 0 and 20.
+        combatLevel = Math.max(0, Math.min(combatLevel, 20));
+
+        // Find the first occurrence of hitRoll in the matrix slice to determine AC hit.
+        let hitIndex = -1;
+        const matrixSlice = ARS.matrix[0][matrixAs][combatLevel];
+
+        for (let i = 0; i < matrixSlice.length; i++) {
+          if (matrixSlice[i] === hitRoll) {
+            hitIndex = i;
+            break;
+          }
+        }
+
+        // Calculate the AC hit value based on the index of the hitRoll in the matrix.
+        if (hitIndex > -1) {
+          acHit = hitIndex - 10;
+        }
+        // console.log("acHit", { acHit, hitRoll, combatLevel, hitIndex }, ARS.matrix);
+        break;
+
+      case 2:
+      default:
+        acHit = thaco - hitRoll;
+        break;
+    }
+
+    return acHit;
+  }
+
 
 } // end export
 

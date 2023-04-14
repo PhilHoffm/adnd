@@ -586,11 +586,6 @@ export class DiceManager {
         let weaponFormulas = [];
 
         if (dd.item && dd.options.isWeapon) {
-            // selfEffects = effSourceMods?.value ?? 0;
-            // targetEffects = effTargetMods?.value ?? 0;
-            // selfStatus = statusEffects.self.attack.value ?? 0
-            // targetStatus = statusEffects.target.attack.value ?? 0
-
             // add in modifier to hit from identified magic items
             const ammo = await dd.item.getAmmo(true);
             if (ammo && ammo.system?.attack?.modifier) {
@@ -794,11 +789,6 @@ export class DiceManager {
                 ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
                 return null;
             }
-            // roll.rawformula = formula +
-            //     (profHit ? `+ @proficiency` : '') +
-            //     (dd.situational.mod != 0 ? `+ @situational` : '') +
-            //     (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '') +
-            //     (targeted ? `+ @targeted` : '');
             roll.rawformula = formula +
                 (bonusFormula.length ? ('+' + bonusFormula.join("+")) : '');
 
@@ -810,6 +800,7 @@ export class DiceManager {
         // Create a Chat Message
         if (roll) {
             const nACHit = (nTHACO - roll.total);
+            // const nACHit = dd.source.acHit(roll.total);
             const naturalRoll = roll.dice[0].total;
             // console.log("dice.js attack roll natural roll = ", naturalRoll);
             const fumbled = naturalRoll == 1;

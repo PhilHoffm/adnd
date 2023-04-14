@@ -79,18 +79,13 @@ export class ARSNPCSheet extends ARSActorSheet {
      * @param {*} event 
      */
     async _recalculateSaves(event) {
-        console.log("actor-sheet-npc.js __recalculateSaves", { event, CONFIG }, this)
-        const osricVariant = game.osric.config.settings.osricVariant;
-        const systemSaveTable = ARS.npcSaveTable[osricVariant];
+        // console.log("actor-sheet-npc.js __recalculateSaves")
         const hdValue = this.actor.effectiveHD;
-        if (await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
-            const saveBundle = foundry.utils.deepClone(this.actor.system.saves);
-            for (let [key, cSaveType] of Object.entries(saveBundle)) {
-                saveBundle[key].value = systemSaveTable[hdValue][ARS.saveArrayMap[key]];
-            };
-            this.actor.update({ 'system.saves': saveBundle });
+
+        if (event.ctrlKey || await dialogManager.dialogConfirm(`Set saves for effective HD${hdValue}?`, 'Recalculate Saves')) {
+            this.actor.recalculateSaves();
         } else {
-            console.log("actor-sheet-nps.js _recalculateSaves FALSE CONFIRM");
+            console.log("actor-sheet-npc.js _recalculateSaves FALSE CONFIRM");
         }
 
     }
