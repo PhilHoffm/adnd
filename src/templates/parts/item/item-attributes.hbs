@@ -96,19 +96,36 @@
         {{#with @root.config.settings as |settings|}}
             {{#with @root.item as |currentItem|}}
 
-                {{#if (eq settings.osricVariant '1')}}
+                {{!-- {{#if (eq settings.osricVariant '1')}} --}}
+                {{#if (or (eq settings.osricVariant '1') (eq settings.osricVariant '0'))}}
                     {{#if (eq currentItem.type 'weapon')}}
                         <fieldset>
                             <legend>{{ localize "ARS.weaponstyle" }}</legend>
-                            <div class="weaponstyle-select">
-                                <select name="system.weaponstyle">
-                                    {{#select @root.system.weaponstyle}}
-                                        <option value="">{{localize "ARS.none"}}</option>
-                                        {{#each (lookup @root.config.weaponVarmor 1) as |value key|}}
-                                            <option value="{{@key}}">{{@key}}</option>
-                                        {{/each}}
-                                    {{/select}}
-                                </select>
+                            <div class="flexrow">
+                                <div class="weaponstyle-select">
+                                    <select name="system.weaponstyle">
+                                        {{#select @root.system.weaponstyle}}
+                                            <option value="">{{localize "ARS.none"}}</option>
+                                            {{#each (lookup @root.config.weaponVarmor 1) as |value key|}}
+                                                <option value="{{@key}}">{{@key}}</option>
+                                            {{/each}}
+                                        {{/select}}
+                                    </select>
+                                </div>
+                                <div style="flex-grow:2;padding: auto; margin-left: 5px;">
+                                    <div style="font-size: 0.65rem;" class="flexcol wva-weapon-details">
+                                        <div style="font-weight: bold;" class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>AC{{@index}}</div>
+                                            {{/each}}
+                                        </div>
+                                        <div class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>{{this}}</div>
+                                            {{/each}}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </fieldset>
                     {{/if}}
@@ -118,15 +135,32 @@
                     {{#if currentItem.isArmor}}
                         <fieldset>
                             <legend>{{ localize "ARS.armorstyle" }}</legend>
-                            <div class="armorstyle-select">
-                                <select name="system.armorstyle">
-                                    {{#select @root.system.armorstyle}}
-                                        <option value="">{{localize "ARS.none"}}</option>
-                                        {{#each (lookup @root.config.weaponVarmor 2) as |value key|}}
-                                            <option value="{{@key}}">{{@key}}</option>
-                                        {{/each}}
-                                    {{/select}}
-                                </select>
+                            <div class="flexrow">
+                                <div class="armorstyle-select">
+                                    <select name="system.armorstyle">
+                                        {{#select @root.system.armorstyle}}
+                                            <option value="">{{localize "ARS.none"}}</option>
+                                            {{#each (lookup @root.config.weaponVarmor 2) as |value key|}}
+                                                <option value="{{@key}}">{{@key}}</option>
+                                            {{/each}}
+                                        {{/select}}
+                                    </select>
+                                </div>
+                                <div style="flex-grow:2;padding: auto; margin-left: 5px;">
+                                    <div style="font-size: 0.75rem;" class="flexcol wva-armor-details">
+                                        <div style="font-weight: bold;" class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>{{@key}}</div>
+                                            {{/each}}
+                                        </div>
+                                        <div class="flexrow">
+                                            {{#each @root.item.wvaDetails}}
+                                                <div>{{this}}</div>
+                                            {{/each}}
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
                         </fieldset>
                     {{/if}}

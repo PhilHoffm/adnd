@@ -99,6 +99,19 @@ export class ARSItemSheet extends ItemSheet {
 
     baseData.item.isScroll = (this.item.type === 'spell' && this.item.system?.attributes?.type.toLowerCase() === 'scroll');
 
+    // sheetData.item.wvaDetails = (this.item.type === 'armor' && this.item.system.armorstyle? '' : '')
+    if (this.item.type === 'armor' && this.item.system.armorstyle) {
+      const variant = parseInt(game.osric.config.settings.osricVariant);
+      const atkMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';
+      const atkDetails = Object.entries(atkMods).map(([dmgType, modifierValue]) => `${dmgType}: ${modifierValue}`).join(", ");
+      sheetData.item.wvaDetails = atkMods;
+    }
+    if (this.item.type === 'weapon' && this.item.system.weaponstyle) {
+      let variant = parseInt(game.osric.config.settings.osricVariant);
+      if (variant <= 1) variant = 1;
+      const atmMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.weaponstyle] ?? '';
+      sheetData.item.wvaDetails = atmMods;
+    }
     // Prepare Active Effects
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);
 

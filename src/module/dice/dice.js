@@ -705,7 +705,45 @@ export class DiceManager {
             if (dd.source.system?.mods?.attack?.[attackType])
                 bonusFormula.push(`@mods.attack.${attackType}`);
 
-            const wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, dd.item)
+            let wVaFormula = '';
+            switch (game.osric.config.settings.osricVariant) {
+
+                case '0':
+                case '1': {
+                    wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, dd.options.isWeapon ? dd.item : undefined)
+                }
+                    break;
+
+                case '2': {
+                    let wvAdmgType = 'slashing';
+                    if (dd.options.isWeapon && dd.item) {
+                        wvAdmgType = dd.item.system?.damage?.type ?? "slashing";
+                    } else if (dd.action) {
+                        // Normalize the action name by converting it to lower case and trimming whitespace
+                        const aName = dd.action.name.toLowerCase().trim();
+                        // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
+                        const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
+                        // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
+                        const bludgeonRegex = /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
+                        // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
+                        const slashRegex = /(?:slash)/;
+
+                        if (slashRegex.test(aName)) {
+                            wvAdmgType = 'slashing';
+                        } else if (pierceRegex.test(aName)) {
+                            wvAdmgType = 'piercing';
+                        } else if (bludgeonRegex.test(aName)) {
+                            wvAdmgType = 'bludgeoning';
+                        }
+                        // default is slashing
+                    }
+                    wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, undefined, wvAdmgType);
+                }
+                    break;
+
+                default:
+                    break;
+            }
             if (wVaFormula)
                 bonusFormula.push('@wVa');
 
@@ -918,40 +956,99 @@ export class DiceManager {
      * @param {Object} weaponUsed weapon item used to attack
      * @returns 
      */
-    static getWVAMod(sourceActor, targetActor, weaponUsed) {
-        console.log("getWVAMod", { sourceActor, targetActor, weaponUsed })
-        let formula = "";
-        if (sourceActor && targetActor && weaponUsed && weaponUsed.type === 'weapon') {
-            const variant = parseInt(game.osric.config.settings.osricVariant);
-            if (variant <= 1) {
-                // TODO: osric/v1
-                const armorWorn = targetActor.system.armors.find((armor) => armor.isWornArmor);
-                const shieldWorn = targetActor.system.armors.find(shield => shield.isWornShield);
-                const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
-                if (armorWorn && weaponStyle) {
-                    let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
-                    if (acType < 0) acType = 0;
-                    if (acType > 10) acType = 10;
-                    const dmgMod = game.osric.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0
-                    formula = dmgMod ? `${dmgMod}` : '';
-                }
+    static getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
+        console.log("getWVAMod", { sourceActor, targetActor, weaponUsed });
 
-            } else if (variant == 2) {
-                const armorWorn = targetActor.system.armors.find((armor) => armor.isWornArmor);
-                // const shieldWorn = targetActor.system.armors.find(armor => {armor.isWornShield });
-                const damageType = weaponUsed.system?.damage?.type ?? 'slashing';
-                if (armorWorn) {
-                    const armorStyle = armorWorn.system?.armorstyle ?? '';
-                    if (armorStyle) {
-                        const dmgMod = game.osric.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0
-                        formula = dmgMod ? `${dmgMod}` : '';
-                    }
-                }
+        // Validate the input to check if all required variables are present
+        function isValidInput(sourceActor, targetActor) {
+            return (
+                sourceActor &&
+                targetActor
+            );
+        }
+
+        // Find worn armor for the target actor
+        function findArmor(targetActor) {
+            return targetActor.system.armors.find((armor) => armor.isWornArmor);
+        }
+
+        // Find worn shield for the target actor
+        function findShield(targetActor) {
+            return targetActor.system.armors.find((shield) => shield.isWornShield);
+        }
+
+        // Calculate damage modifier formula for variant 1
+        function getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn) {
+            // Get weapon style or default to empty string
+            if ((weaponUsed &&
+                weaponUsed.type === "weapon")) return "";
+            const weaponStyle = weaponUsed.system?.weaponstyle ?? "";
+
+            // Return empty formula if no armor is worn or weapon style is missing
+            if (!armorWorn || !weaponStyle) {
+                return "";
             }
 
+            // Calculate armor class type considering the worn shield
+            let acType = shieldWorn
+                ? armorWorn.system.protection.ac - 1
+                : armorWorn.system.protection.ac;
+            acType = Math.max(0, Math.min(10, acType));
+
+            // Fetch damage modifier based on variant, weapon style, and armor class type
+            const variant = 1;
+            const dmgMod = game.osric.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0;
+
+            // Return damage modifier or empty string if no modifier is found
+            return dmgMod ? `${dmgMod}` : "";
         }
-        return formula;
+
+        // Calculate damage modifier formula for variant 2
+        function getFormulaForVariant2(weaponUsed, armorWorn, damageType) {
+            // Return empty formula if no armor is worn
+            if (!armorWorn || !damageType) {
+                return "";
+            }
+
+            // Get armor style or default to empty string
+            const armorStyle = armorWorn.system?.armorstyle ?? "";
+            if (!armorStyle) {
+                return "";
+            }
+
+            // Fetch damage modifier based on variant, armor style, and damage type
+            const variant = 2;
+            const dmgMod = game.osric.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0;
+
+            // Return damage modifier or empty string if no modifier is found
+            return dmgMod ? `${dmgMod}` : "";
+        }
+
+        // Check input validity before proceeding
+        if (!isValidInput(sourceActor, targetActor)) {
+            return "";
+        }
+
+        // Fetch the game variant and worn armor and shield
+        const variant = parseInt(game.osric.config.settings.osricVariant);
+        const wVaEnabled = game.settings.get("osric", "weaponVarmor");
+        const armorWorn = findArmor(targetActor);
+        const shieldWorn = findShield(targetActor);
+
+        // Calculate attack modifier based on the game variant
+        if (wVaEnabled) {
+            if (variant <= 1) {
+                return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
+            } else if (variant === 2) {
+                return getFormulaForVariant2(weaponUsed, armorWorn, actionDmgType);
+            }
+        }
+
+        return "";
     }
+
+
+
     /**
      * 
      * Roll formulas and adjust health

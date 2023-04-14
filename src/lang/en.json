@@ -712,6 +712,9 @@
         "variant2ArmorDamage": "Armor Damage",
         "variant2ArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
 
+        "weaponVarmor":"Weapon versus Armor",
+        "weaponVarmorTT":"Apply attack modifiers considering weapon type versus armor type",
+
         "itemBrowserMargin": "Item Browser: Margin %",
         "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0)",
 

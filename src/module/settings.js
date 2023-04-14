@@ -183,7 +183,6 @@ export const registerSystemSettings = function () {
   });
 
 
-  // *** disabling this for now.
   //const autoDamage = game.settings.get("osric", "autoDamage");
   game.settings.register("osric", "autoDamage", {
     name: "SETTINGS.autoDamage",
@@ -202,6 +201,17 @@ export const registerSystemSettings = function () {
     scope: "world",
     config: false,
     default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
+  //const weaponVarmor = game.settings.get("osric", "weaponVarmor");
+  game.settings.register("osric", "weaponVarmor", {
+    name: "SETTINGS.weaponVarmor",
+    hint: "SETTINGS.weaponVarmorTT",
+    scope: "world",
+    config: false,
+    default: true,
     restricted: true,
     type: Boolean,
   });

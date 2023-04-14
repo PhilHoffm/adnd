@@ -10,9 +10,9 @@ export class ARSSettingsCombat extends FormApplication {
             title: 'Configure Game Settings - Combat',
             template: "systems/osric/templates/apps/settings-combat.hbs",
             width: 600,
-            height: 800,
+            // height: 860,
             resizable: true,
-            // height: 'auto',
+            height: 'auto',
             closeOnSubmit: true,
         });
     }
@@ -37,6 +37,7 @@ export class ARSSettingsCombat extends FormApplication {
             useAutoHitFailDice: await game.settings.get("osric", "useAutoHitFailDice"),
             autoDamage: await game.settings.get("osric", "autoDamage"),
             autoCheck: await game.settings.get("osric", "autoCheck"),
+            weaponVarmor: await game.settings.get("osric", "weaponVarmor"),
 
             ctShowOnlyVisible: await game.settings.get("osric", "ctShowOnlyVisible"),
         });

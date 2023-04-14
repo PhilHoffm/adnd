@@ -87,6 +87,13 @@
                     </div>
                     <p class="notes">{{localize "SETTINGS.combatAutomateRangeModsTT"}}</p>
                 </div>
+                <div class="form-group">
+                    <label>{{localize "SETTINGS.weaponVarmor"}}</label>
+                    <div class="form-fields">
+                        <input type="checkbox" name="weaponVarmor" data-dtype="Boolean" {{ checked weaponVarmor }}>
+                    </div>
+                    <p class="notes">{{localize "SETTINGS.weaponVarmorTT"}}</p>
+                </div>
             </fieldset>
 
             {{#if isVariant2}}
