@@ -9,7 +9,7 @@ import * as debug from "../debug.js";
  * @returns 
  */
 export async function actionsHUD(token, selected) {
-    console.log("hooks.js actionsHUD START", { token, selected }, canvas.tokens.controlled.length)
+    // console.log("hooks.js actionsHUD START", { token, selected }, canvas.tokens.controlled.length)
 
     // const tokenElement = document.querySelector(`[data-token-uuid="${token.document.uuid}"]`);
 

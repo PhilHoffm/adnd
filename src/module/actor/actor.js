@@ -163,7 +163,7 @@ export class ARSActor extends Actor {
 
   /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
   _onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId) {
-    console.log("actor.js _onUpdateEmbeddedDocuments", { embeddedName, documents, result, options, userId })
+    // console.log("actor.js _onUpdateEmbeddedDocuments", { embeddedName, documents, result, options, userId })
     super._onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId);
 
     const promise = new Promise((resolve) => {
