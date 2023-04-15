@@ -680,6 +680,7 @@ export function getAuraInfo(effect) {
             case 'friend':
             case 'friendly':
             case 'neutral':
+            case 'all':
                 disposition = game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY;
                 break;
 

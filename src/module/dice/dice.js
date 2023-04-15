@@ -799,7 +799,6 @@ export class DiceManager {
 
         // Create a Chat Message
         if (roll) {
-            // const nACHit = (nTHACO - roll.total);
             // const nACHit = dd.source.acHitByTHACO(roll.total);
             const nACHit = dd.source.acHit(roll.total);
             const naturalRoll = roll.dice[0].total;

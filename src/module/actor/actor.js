@@ -2153,6 +2153,9 @@ export class ARSActor extends Actor {
       // hdValue is positive and modValue doesn't impact effectiveHD
       else if (hdValue > 0) {
         effectiveHD = hdValue + 1;
+      } else {
+        // should never get here.
+        effectiveHD = hdValue;
       }
 
     } else {
@@ -2179,6 +2182,7 @@ export class ARSActor extends Actor {
   get effectiveHD() {
     return this.effectiveLevel;
   }
+
   //getter to return HD, HDMOD
   get getHitDice() {
     if (this.type === 'npc') {
@@ -2319,33 +2323,6 @@ export class ARSActor extends Actor {
       if (inCombatOnly.length)
         activeEffects = activeEffects.concat(inCombatOnly);
     }
-
-    //TODO: include ActiveEffects from other when inside the effect radius
-    // const token = this.getToken();
-    // if (token) {
-    //   canvas.tokens?.placeables.forEach(t => {
-    //     if (token != t) {
-    //       console.log("getActiveEffects()", { token, t })
-
-    //       const auraEffects =
-    //         t.document.actor.effects.filter(effect => !effect.disabled && !effect.isSuppressed).filter(effect => {
-    //           return effect.changes.some(changes => {
-    //             return changes.key.toLowerCase() === 'special.aura';
-    //           })
-    //         });
-    //       for (const effect of auraEffects) {
-    //         const auraInfo = effectManager.getAuraInfo(effect, token);
-    //         if (auraInfo) {
-    //           const tokenDistance = token.getDistance(t.document);
-    //           if (token.disposition === auraInfo.disposition && tokenDistance <= auraInfo.distance) {
-    //             console.log(`getActiveEffects() ${token.name} is within ${t.document.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, {})
-    //           }
-    //         }
-    //       }
-    //     }
-    //   }); // canvas
-    // }
-    // console.log("actor.js getActiveEffects", { activeEffects })
     return activeEffects;
   }
 
