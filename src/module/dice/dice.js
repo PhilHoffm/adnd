@@ -800,7 +800,8 @@ export class DiceManager {
         // Create a Chat Message
         if (roll) {
             // const nACHit = (nTHACO - roll.total);
-            const nACHit = dd.source.acHit(roll.total);
+            const nACHit = dd.source.acHitByTHACO(roll.total);
+            // const nACHit = dd.source.acHit(roll.total);
             const naturalRoll = roll.dice[0].total;
             // console.log("dice.js attack roll natural roll = ", naturalRoll);
             const fumbled = naturalRoll == 1;
@@ -971,8 +972,9 @@ export class DiceManager {
         // Calculate damage modifier formula for variant 1
         function getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn) {
             // Get weapon style or default to empty string
-            if ((weaponUsed &&
-                weaponUsed.type === "weapon")) return "";
+            if ((!weaponUsed ||
+                weaponUsed.type !== "weapon")) return "";
+
             const weaponStyle = weaponUsed.system?.weaponstyle ?? "";
 
             // Return empty formula if no armor is worn or weapon style is missing

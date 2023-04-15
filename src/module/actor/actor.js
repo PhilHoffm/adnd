@@ -3017,12 +3017,12 @@ export class ARSActor extends Actor {
     switch (variant) {
       case 0:
       case 1:
-        acHit = this.getACHitByMatrix(hitRoll);
+        acHit = this.acHitByMatrix(hitRoll);
         break;
 
       case 2:
       default:
-        acHit = this.getACHitByTHACO(hitRoll);
+        acHit = this.acHitByTHACO(hitRoll);
         break;
     }
 
@@ -3034,7 +3034,7 @@ export class ARSActor extends Actor {
    * @param {number} hitRoll - The hit roll to calculate AC hit from.
    * @returns {number} The AC hit value.
    */
-  getACHitByTHACO(hitRoll) {
+  acHitByTHACO(hitRoll) {
     // Get the THACO value from the system attributes.
     const thaco = this.system.attributes.thaco.value;
 
@@ -3042,7 +3042,7 @@ export class ARSActor extends Actor {
     const acHit = thaco - hitRoll;
 
     // Log the THACO, AC hit, and hit roll values for debugging purposes.
-    // console.log("getACHitByTHACO:", { thaco, acHit, hitRoll });
+    // console.log("acHitByTHACO:", { thaco, acHit, hitRoll });
 
     // Return the AC hit value.
     return acHit;
@@ -3053,7 +3053,7 @@ export class ARSActor extends Actor {
    * @param {number} hitRoll - The roll needed to hit the target
    * @returns {number} - The AC hit value
    */
-  getACHitByMatrix(hitRoll) {
+  acHitByMatrix(hitRoll) {
     // Helper function to find the highest key in an object
     function findMatrixHighestLevel(obj) {
       let highestKey = -Infinity;
