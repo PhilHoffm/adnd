@@ -2127,15 +2127,41 @@ export class ARSActor extends Actor {
       // If this isn't an NPC, return the max level.
       return this.getMaxLevel();
     }
+    // get system variant
+    const variant = ARS.settings.osricVariant;
+
     // Get the hit dice and mod value.
     const [hdValue, modValue] = this.getHitDice;
 
-    // Calculate the bonus HD.
-    // const bonusHD = ((modValue - (modValue % 4)) / 4);
-    const bonusHD = Math.floor(modValue / 4);
+    let effectiveHD = -1;
 
-    // Add the bonus HD to the HD value, plus 1 if modValue is positive and minus 1 if modValue is negative.
-    let effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
+    // osric has a specific weirdness that even v1 and v2 doesnt have
+    if (variant === 0) {
+
+      // Both hdValue and modValue are positive
+      if (hdValue > 0 && modValue > 0) {
+        effectiveHD = hdValue + 2;
+      }
+      // hdValue is 1 and modValue is -1
+      else if (hdValue === 1 && modValue === -1) {
+        effectiveHD = hdValue;
+      }
+      // hdValue is 1 and modValue is less than -1
+      else if (hdValue === 1 && modValue < -1) {
+        effectiveHD = 0;
+      }
+      // hdValue is positive and modValue doesn't impact effectiveHD
+      else if (hdValue > 0) {
+        effectiveHD = hdValue + 1;
+      }
+
+    } else {
+      // Calculate the bonus HD.
+      // const bonusHD = ((modValue - (modValue % 4)) / 4);
+      const bonusHD = Math.floor(modValue / 4);
+      // Add the bonus HD to the HD value, plus 1 if modValue is positive and minus 1 if modValue is negative.
+      effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
+    }
 
     // Make sure the effective HD is within the valid range of 0 to 21.
     if (effectiveHD > 21) {
