@@ -359,6 +359,20 @@ export class ARSItemSheet extends ItemSheet {
     html.find('.item-subitem-quantity').change(this._subItemAdjustment.bind(this));
 
     this.form.ondrop = event => this._onDrop(event);
+
+    html.find('.class-attack-matrix .class-attack-matrix-select select').change((event) => this._updateMatrix(event));
+  }
+
+  /**
+   * 
+   * @param {*} event 
+   */
+  async _updateMatrix(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const value = element.value;
+    // console.log("item-sheet.js _updateMatrix", { event, element, value })
+    this.item.update({ 'system.matrixTable': value });
   }
 
   /**

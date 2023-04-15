@@ -420,6 +420,7 @@
         "armorclass": "Armor Class",
         "armorclassabbr": "AC",
         "armorstyle": "Armor Style (Weapon v Armor)",
+        "attackmatrix": "Attack Matrix",
         "conditionals": "Conditionals",
         "shielddefense": "SHLD",
         "classname":"Class",

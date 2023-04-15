@@ -1247,6 +1247,19 @@ export class ARSActor extends Actor {
 
   /**
    * 
+   * @returns array of active classes
+   */
+  getActiveClasses() {
+    let activeClasses = []
+    this.system.classes.forEach((classEntry) => {
+      if (classEntry.system.active) activeClasses.push(classEntry);
+    });
+
+    return activeClasses;
+  }
+
+  /**
+   * 
    * @returns max level for deactive class
    */
   getMaxDeactiveLevel() {
@@ -3026,6 +3039,7 @@ export class ARSActor extends Actor {
         break;
     }
 
+    console.log("actor.js acHit()", { hitRoll, acHit })
     return acHit;
   }
 
@@ -3065,38 +3079,60 @@ export class ARSActor extends Actor {
       return highestKey;
     }
 
+    function lowestACHit(matrixSlice) {
+      // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
+      let lowAC = 10;
+      let hitIndex = -1;
+      for (let i = 0; i < matrixSlice.length; i++) {
+        if (matrixSlice[i] === hitRoll) {
+          hitIndex = i;
+          break;
+        }
+      }
+
+      // Calculate the AC hit value based on the index of the hitRoll in the matrix slice
+      if (hitIndex > -1) {
+        lowAC = hitIndex - 10;
+      } else {
+        // If the hitRoll is greater than the lowest AC that can be hit, set AC hit to -10
+        if (hitRoll > matrixSlice[0]) {
+          lowAC = -10;
+        }
+      }
+      return lowAC;
+    }
+
     // Set default AC hit value
     let acHit = 10;
 
-    // Determine combatLevel based on character type
-    let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
-
     // Set matrixAs and matrixVariant for now
-    const matrixAs = 'fighter';
+    const matrixAs = this.system.matrixTable ?? 'fighter';
     const matrixVariant = 0;
 
-    // Get the maximum combat level from the matrix and clamp combatLevel within the valid range
-    const matrixMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][matrixAs]);
-    combatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
-
-    // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
-    let hitIndex = -1;
-    const matrixSlice = game.osric.config.matrix[matrixVariant][matrixAs][combatLevel];
-    for (let i = 0; i < matrixSlice.length; i++) {
-      if (matrixSlice[i] === hitRoll) {
-        hitIndex = i;
-        break;
-      }
-    }
-
-    // Calculate the AC hit value based on the index of the hitRoll in the matrix slice
-    if (hitIndex > -1) {
-      acHit = hitIndex - 10;
+    const activeClasses = this.getActiveClasses();
+    // if we have a class...
+    if (activeClasses.length) {
+      // set AC to 10, we want to use class matrix
+      let bestACHit = 10;
+      // test each class hit rating to see which gets lowest AC hit
+      activeClasses.forEach((cl) => {
+        if (cl.system.matrixTable) {
+          const matrixClassMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][cl.system.matrixTable]);
+          const safeCombatLevel = Math.max(0, Math.min(cl.classDetails.level ?? 1, matrixClassMaxLevel));
+          const nextAC = lowestACHit(game.osric.config.matrix[matrixVariant][cl.system.matrixTable][safeCombatLevel]);
+          if (nextAC < bestACHit)
+            bestACHit = nextAC;
+        }
+      });
+      acHit = bestACHit;
     } else {
-      // If the hitRoll is greater than the lowest AC hit, set AC hit to -10
-      if (hitRoll > matrixSlice[0]) {
-        acHit = -10;
-      }
+      // get a baseline hit with npc HD combatlevel
+      // Determine combatLevel based on character type
+      let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
+      // Get the maximum combat level from the matrix and clamp combatLevel within the valid range
+      const matrixMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][matrixAs]);
+      combatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
+      acHit = lowestACHit(game.osric.config.matrix[matrixVariant][matrixAs][combatLevel]);
     }
 
     return acHit;

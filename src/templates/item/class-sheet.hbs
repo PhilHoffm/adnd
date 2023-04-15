@@ -1,3 +1,4 @@
+{{log "class-sheet.hbs" this}}
 <form class="{{cssClass}}" autocomplete="off">
     <div class="item item-sheet">
 
@@ -158,6 +159,81 @@
                         <input name="system.features.focus.minor" type="text" value="{{system.features.focus.minor}}" />
                     </div>
                 </li>
+            </div>
+
+            {{#if (or (eq @root.config.settings.osricVariant '1') (eq @root.config.settings.osricVariant '0'))}}
+                <div class="class-attack-matrix">
+                    <div class="item-titles">
+                        <div class="class-rank-header">
+                            <div class="item-header" data-tooltip="Matrix Tables" align="center">Attack Matrix</div>
+                        </div>
+                        <div class="item-subheader flexrow flex-text-center">
+                            <div class="class-focus text-trunc">Table Selection</div>
+                        </div>
+                    </div>
+                    <div class="class-rank-header">
+                        <li class="flexrow ">
+                            <div class="class-attack-matrix-select">
+                                <select name="matrixTable">
+                                    {{#select system.matrixTable}}
+                                        <option value="">{{ localize "None" }}</option>
+                                        {{#each (lookup @root.config.matrix 0) as |value key|}}
+                                            <option value="{{key}}">{{key}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>                        
+                            </div>
+                        </li>
+
+                    {{#if item.system.matrixTable}}
+                        <div class="flexcol">
+                            <div class="flexcol">
+                                <span align="center"><b>AC</b></span>
+                                <div style="font-weight:bolder" class="flexrow">
+                                    <div></div>
+                                    <div>-10</div>
+                                    <div>-9</div>
+                                    <div>-8</div>
+                                    <div>-7</div>
+                                    <div>-6</div>
+                                    <div>-5</div>
+                                    <div>-4</div>
+                                    <div>-3</div>
+                                    <div>-2</div>
+                                    <div>-1</div>
+                                    <div>0</div>
+                                    <div>1</div>
+                                    <div>2</div>
+                                    <div>3</div>
+                                    <div>4</div>
+                                    <div>5</div>
+                                    <div>6</div>
+                                    <div>7</div>
+                                    <div>8</div>
+                                    <div>9</div>
+                                    <div>10</div>
+                                </div>
+                                <div class="flexrow">
+                                    <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
+                                </div>
+                                {{#each (lookup (lookup @root.config.matrix 0) @root.item.system.matrixTable)}}
+                                <div class="flexrow">
+                                    <div><b>{{@key}}</b></div>
+                                        {{#each this }}
+                                            <div>{{this}}</div>
+                                        {{/each}}
+                                    </div>
+                                {{/each}}
+                                <div class="flexrow">
+                                    <span align="center"><b>Roll</b></span>
+                                </div>
+                            </div>
+                        </div>
+                    {{/if}}
+                </div>
+            {{/if}}
+
+
             </div>
 
         </div> 
