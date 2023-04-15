@@ -3011,46 +3011,97 @@ export class ARSActor extends Actor {
  * @returns {number} - The AC hit value based on the hitRoll.
  */
   acHit(hitRoll) {
-    const thaco = this.system.attributes.thaco.value;
     let acHit = 10;
-    const variant = parseInt(game.osric.config.settings.osricVariant) || 0;
 
+    const variant = parseInt(game.osric.config.settings.osricVariant) || 0;
     switch (variant) {
       case 0:
       case 1:
-        // Determine combatLevel based on character type.
-        let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
-        const matrixAs = 'fighter';
-
-        // Clamp combatLevel between 0 and 20.
-        combatLevel = Math.max(0, Math.min(combatLevel, 20));
-
-        // Find the first occurrence of hitRoll in the matrix slice to determine AC hit.
-        let hitIndex = -1;
-        const matrixSlice = ARS.matrix[0][matrixAs][combatLevel];
-
-        for (let i = 0; i < matrixSlice.length; i++) {
-          if (matrixSlice[i] === hitRoll) {
-            hitIndex = i;
-            break;
-          }
-        }
-
-        // Calculate the AC hit value based on the index of the hitRoll in the matrix.
-        if (hitIndex > -1) {
-          acHit = hitIndex - 10;
-        }
-        // console.log("acHit", { acHit, hitRoll, combatLevel, hitIndex }, ARS.matrix);
+        acHit = this.getACHitByMatrix(hitRoll);
         break;
 
       case 2:
       default:
-        acHit = thaco - hitRoll;
+        acHit = this.getACHitByTHACO(hitRoll);
         break;
     }
 
     return acHit;
   }
+
+  /**
+   * Calculates and returns the Armor Class (AC) hit value based on a hit roll.
+   * @param {number} hitRoll - The hit roll to calculate AC hit from.
+   * @returns {number} The AC hit value.
+   */
+  getACHitByTHACO(hitRoll) {
+    // Get the THACO value from the system attributes.
+    const thaco = this.system.attributes.thaco.value;
+
+    // Calculate the AC hit value using the hit roll and THACO values.
+    const acHit = thaco - hitRoll;
+
+    // Log the THACO, AC hit, and hit roll values for debugging purposes.
+    // console.log("getACHitByTHACO:", { thaco, acHit, hitRoll });
+
+    // Return the AC hit value.
+    return acHit;
+  }
+
+  /**
+   * Get the AC hit from hitRoll using the OSRIC combat matrix
+   * @param {number} hitRoll - The roll needed to hit the target
+   * @returns {number} - The AC hit value
+   */
+  getACHitByMatrix(hitRoll) {
+    // Helper function to find the highest key in an object
+    function findMatrixHighestLevel(obj) {
+      let highestKey = -Infinity;
+      for (const key in obj) {
+        if (Number(key) > highestKey) {
+          highestKey = Number(key);
+        }
+      }
+      return highestKey;
+    }
+
+    // Set default AC hit value
+    let acHit = 10;
+
+    // Determine combatLevel based on character type
+    let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
+
+    // Set matrixAs and matrixVariant for now
+    const matrixAs = 'fighter';
+    const matrixVariant = 0;
+
+    // Get the maximum combat level from the matrix and clamp combatLevel within the valid range
+    const matrixMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][matrixAs]);
+    combatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
+
+    // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
+    let hitIndex = -1;
+    const matrixSlice = game.osric.config.matrix[matrixVariant][matrixAs][combatLevel];
+    for (let i = 0; i < matrixSlice.length; i++) {
+      if (matrixSlice[i] === hitRoll) {
+        hitIndex = i;
+        break;
+      }
+    }
+
+    // Calculate the AC hit value based on the index of the hitRoll in the matrix slice
+    if (hitIndex > -1) {
+      acHit = hitIndex - 10;
+    } else {
+      // If the hitRoll is greater than the lowest AC hit, set AC hit to -10
+      if (hitRoll > matrixSlice[0]) {
+        acHit = -10;
+      }
+    }
+
+    return acHit;
+  }
+
 
 
 } // end export
