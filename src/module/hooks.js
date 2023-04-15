@@ -202,7 +202,10 @@ export default function () {
                 }
             }
             if (game.user.isGM) {
-                await token.checkForAuras();
+                // without the timer the token is mid-move sometimes and aura will just get reapplied
+                // if they are stepping out of it. So we wait 1 second.
+                const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
+                // await token.checkForAuras();
             }
         }
         if (hookData?.actorData?.system?.attributes?.hp) {
