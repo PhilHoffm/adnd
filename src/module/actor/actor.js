@@ -2990,28 +2990,36 @@ export class ARSActor extends Actor {
     if (Number(game.osric.config.settings.osricVariant) === 2) {
       //cover and encumbrance?
       if (this.hasStatusEffect('cover-25%')) {
-        statusEffect.attacked.value += -2;
+        statusEffect.attacked.ranged += -2;
+        statusEffect.attacked.thrown += -2;
       }
       if (this.hasStatusEffect('cover-50%')) {
-        statusEffect.attacked.value += -4;
+        statusEffect.attacked.ranged += -4;
+        statusEffect.attacked.thrown += -4;
       }
       if (this.hasStatusEffect('cover-75%')) {
-        statusEffect.attacked.value += -7;
+        statusEffect.attacked.ranged += -7;
+        statusEffect.attacked.thrown += -7;
       }
       if (this.hasStatusEffect('cover-90%')) {
-        statusEffect.attacked.value += -10;
+        statusEffect.attacked.ranged += -10;
+        statusEffect.attacked.thrown += -10;
       }
       if (this.hasStatusEffect('concealed-25%')) {
-        statusEffect.attacked.value += -1;
+        statusEffect.attacked.ranged += -1;
+        statusEffect.attacked.thrown += -1;
       }
       if (this.hasStatusEffect('concealed-50%')) {
-        statusEffect.attacked.value += -2;
+        statusEffect.attacked.ranged += -2;
+        statusEffect.attacked.thrown += -2;
       }
       if (this.hasStatusEffect('concealed-75%')) {
-        statusEffect.attacked.value += -3;
+        statusEffect.attacked.ranged += -3;
+        statusEffect.attacked.thrown += -3;
       }
       if (this.hasStatusEffect('concealed-90%')) {
-        statusEffect.attacked.value += -4;
+        statusEffect.attacked.ranged += -4;
+        statusEffect.attacked.thrown += -4;
       }
       if (this.hasStatusEffect('encumbrance-light')) {
       }
