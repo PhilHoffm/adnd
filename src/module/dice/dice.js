@@ -195,8 +195,8 @@ export class DiceManager {
                 bonusFormula.push(`${modsAttackerEffects}`);
             }
             if (modsStatusEffects) {
-                // bonusFormula.push('@targetStatus');
-                bonusFormula.push(`${modsStatusEffects}`);
+                bonusFormula.push('@statusEffects');
+                // bonusFormula.push(`${modsStatusEffects}`);
             }
 
             // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
@@ -205,7 +205,8 @@ export class DiceManager {
             const rollData = mergeObject(rawRollData, {
                 targetedEffects: modsTargetEffects,
                 selfEffects: modsSelfEffects,
-                targetStatus: modsStatusEffects,
+                // targetStatus: modsStatusEffects,
+                statusEffects: modsStatusEffects ? modsStatusEffects : '',
             });
             const formula = dd.formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
 
@@ -546,7 +547,7 @@ export class DiceManager {
                     //     break;
                     case 'rear':
                         if (['ranged', 'thrown'].includes(attackType)) {
-                            nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`];
+                            nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`] + parseInt(statusEffects.target.acRanged.mod);
                         } else {
                             // melee is default rear ac
                             // nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
@@ -555,7 +556,7 @@ export class DiceManager {
 
                     default: // normal
                         if (['ranged', 'thrown'].includes(attackType)) {
-                            nTargetAC = targetToken.actor.system.armorClass['ranged'];
+                            nTargetAC = targetToken.actor.system.armorClass['ranged'] + parseInt(statusEffects.target.acRanged.mod);
                         }
                         break;
 
@@ -753,10 +754,10 @@ export class DiceManager {
             // insert attack mods for status effects
             const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
             const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
-            // if (selfStatus) bonusFormula.push("@selfStatus");
-            // if (targetStatus) bonusFormula.push("@targetStatus");
-            if (selfStatus) bonusFormula.push(`${selfStatus}`);
-            if (targetStatus) bonusFormula.push(`${targetStatus}`);
+            if (selfStatus) bonusFormula.push("@selfStatus");
+            if (targetStatus) bonusFormula.push("@targetStatus");
+            // if (selfStatus) bonusFormula.push(`${selfStatus}`);
+            // if (targetStatus) bonusFormula.push(`${targetStatus}`);
 
             let additionalRollData = {
                 weaponMod: weaponMod,
@@ -767,8 +768,8 @@ export class DiceManager {
                 // targeted: targeted,
                 selfEffects: selfEffects,
                 targetEffects: targetEffects,
-                selfStatus: selfStatus,
-                targetStatus: targetStatus,
+                selfStatus: selfStatus ? selfStatus : '',
+                targetStatus: targetStatus ? targetStatus : '',
             };
             Hooks.callAll("addAttackRollBonuses", dd, targetToken, bonusFormula, additionalRollData);
 

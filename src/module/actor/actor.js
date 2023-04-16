@@ -2883,18 +2883,11 @@ export class ARSActor extends Actor {
     return status;
   }
 
-
-
-  /**
-   * 
-   * some pre-configured mods for specific statusEffects
-   * 
-   * return statusModifiers for this actor's modifiers 
-   * 
-   * @returns statusEffect
-   */
+  // Function to apply status effects
   statusModifiers() {
-    const variantStandard = (game.osric.config.settings.osricVariant == '0');
+    const variant = parseInt(game.osric.config.settings.osricVariant);
+
+    // Define the base structure of the status effect object
     const statusEffect = {
       attack: {
         value: 0,
@@ -2932,112 +2925,255 @@ export class ARSActor extends Actor {
         tags: [],
       },
       ac: {
-        base: undefined,
         mod: 0,
         tags: [],
+      },
+      acRanged: {
+        mod: 0,
       },
       statusList: [],
     };
 
-    if (this.hasStatusEffect('blind')) {
-      // TODO: check for blind fighting?
-      statusEffect.attack.value += -4;
-      // statusEffect.attacked.value += -4;
-      statusEffect.ac.mod += 4;
-      statusEffect.save.all += -4;
-      if (!statusEffect.statusList.includes('blind'))
-        statusEffect.statusList.push('blind');
-    }
-    if (this.hasStatusEffect('stun')) {
-      statusEffect.attacked.value += 4;
-      if (!statusEffect.statusList.includes('stun'))
-        statusEffect.statusList.push('stun');
-    }
-    if (this.hasStatusEffect('paralysis')) {
-      statusEffect.attacked.value += 4;
-      if (!statusEffect.statusList.includes('paralysis'))
-        statusEffect.statusList.push('paralysis');
-    }
-    if (this.hasStatusEffect('prone')) {
-      statusEffect.attacked.melee += 4;
-      statusEffect.attacked.ranged += -2;
-      statusEffect.attacked.thrown += -2;
-      if (!statusEffect.statusList.includes('prone'))
-        statusEffect.statusList.push('prone');
-    }
-    if (this.hasStatusEffect('restrain')) {
-      statusEffect.attacked.value += 2;
-      if (!statusEffect.statusList.includes('restrain'))
-        statusEffect.statusList.push('restrain');
-    }
-    //TODO: Need to add this status to the list
-    if (this.hasStatusEffect('charge')) {
-      statusEffect.attack.value += 2;
-      statusEffect.ac.mod += 2;
-      //negate dex?!?!?
-      statusEffect.ac.tags.push('nodex');
-      if (!statusEffect.statusList.includes('charge'))
-        statusEffect.statusList.push('charge');
-    }
-    if (this.hasStatusEffect('invisible')) {
-      statusEffect.attack.value += 2;
-      statusEffect.attacked.value += -4;
-      if (!statusEffect.statusList.includes('invisible'))
-        statusEffect.statusList.push('invisible');
-    }
-
-    // cover/conceal/encumbrance for v2
-    if (Number(game.osric.config.settings.osricVariant) === 2) {
-      //cover and encumbrance?
-      if (this.hasStatusEffect('cover-25%')) {
-        statusEffect.attacked.ranged += -2;
-        statusEffect.attacked.thrown += -2;
-      }
-      if (this.hasStatusEffect('cover-50%')) {
-        statusEffect.attacked.ranged += -4;
-        statusEffect.attacked.thrown += -4;
-      }
-      if (this.hasStatusEffect('cover-75%')) {
-        statusEffect.attacked.ranged += -7;
-        statusEffect.attacked.thrown += -7;
-      }
-      if (this.hasStatusEffect('cover-90%')) {
-        statusEffect.attacked.ranged += -10;
-        statusEffect.attacked.thrown += -10;
-      }
-      if (this.hasStatusEffect('concealed-25%')) {
-        statusEffect.attacked.ranged += -1;
-        statusEffect.attacked.thrown += -1;
-      }
-      if (this.hasStatusEffect('concealed-50%')) {
-        statusEffect.attacked.ranged += -2;
-        statusEffect.attacked.thrown += -2;
-      }
-      if (this.hasStatusEffect('concealed-75%')) {
-        statusEffect.attacked.ranged += -3;
-        statusEffect.attacked.thrown += -3;
-      }
-      if (this.hasStatusEffect('concealed-90%')) {
-        statusEffect.attacked.ranged += -4;
-        statusEffect.attacked.thrown += -4;
-      }
-      if (this.hasStatusEffect('encumbrance-light')) {
-      }
-      if (this.hasStatusEffect('encumbrance-moderate')) {
-        statusEffect.attack.value += -1;
-      }
-      if (this.hasStatusEffect('encumbrance-heavy')) {
-        statusEffect.ac.mod += 1;
-        statusEffect.attack.value += -2;
-      }
-      if (this.hasStatusEffect('encumbrance-severe')) {
-        statusEffect.ac.mod += 3;
-        statusEffect.attack.value += -4;
+    // Helper function to apply a status effect and update the status list
+    function applyStatusEffect(status, effectFn, statusList) {
+      // Check if the current instance has the given status effect
+      if (this.hasStatusEffect(status)) {
+        effectFn();
+        // Add the status to the status list if it's not already included
+        if (!statusList.includes(status)) {
+          statusList.push(status);
+        }
       }
     }
 
+    const statusEffects = [
+      {
+        status: 'invisible',
+        effect: () => {
+          statusEffect.attack.value += 2;
+          statusEffect.attacked.value += -4;
+        },
+      },
+      {
+        status: 'blind',
+        effect: () => {
+          statusEffect.attack.value += -4;
+          // statusEffect.attacked.value += -4;
+          statusEffect.ac.mod += 4;
+          statusEffect.save.all += -4;
+        },
+      },
+      {
+        status: 'stun',
+        effect: () => {
+          statusEffect.attacked.value += 4;
+        },
+      },
+      {
+        status: 'paralysis',
+        effect: () => {
+          statusEffect.attacked.value += 4;
+        },
+      },
+      {
+        status: 'prone',
+        effect: () => {
+          statusEffect.attacked.melee += 4;
+          statusEffect.attacked.ranged += -2;
+          statusEffect.attacked.thrown += -2;
+        },
+      },
+      {
+        status: 'restrain',
+        effect: () => {
+          statusEffect.attacked.value += 2;
+        },
+      },
+      {
+        status: 'charge',
+        effect: () => {
+          statusEffect.attack.value += 2;
+          statusEffect.ac.mod += 2;
+          //negate dex?!?!?
+          statusEffect.ac.tags.push('nodex');
+        },
+      },
+      // ... other status effects
+    ];
+
+    // Iterate through the global status effects and apply them
+    statusEffects.forEach(({ status, effect }) => {
+      applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+    });
+
+    // Check if the game variant is set to 2
+    if (variant === 0 || variant === 1) {
+
+      const variant0or1StatusEffects = [
+        // ... other variant status effects
+        {
+          status: 'cover-25%',
+          effect: () => {
+            statusEffect.acRanged.mod += -2;
+            statusEffect.save.all += 2;
+          },
+        },
+        {
+          status: 'cover-50%',
+          effect: () => {
+            statusEffect.acRanged.mod += -4;
+            statusEffect.save.all += 4;
+          },
+        },
+        {
+          status: 'cover-75%',
+          effect: () => {
+            statusEffect.acRanged.mod += -7;
+            statusEffect.save.all += 7;
+          },
+        },
+        {
+          status: 'cover-90%',
+          effect: () => {
+            statusEffect.acRanged.mod += -10;
+            statusEffect.save.all += 10;
+          },
+        },
+        {
+          status: 'concealed-25%',
+          effect: () => {
+            statusEffect.acRanged.mod += -1;
+          },
+        },
+        {
+          status: 'concealed-50%',
+          effect: () => {
+            statusEffect.acRanged.mod += -2;
+          },
+        },
+        {
+          status: 'concealed-75%',
+          effect: () => {
+            statusEffect.acRanged.mod += -3;
+          },
+        },
+        {
+          status: 'concealed-90%',
+          effect: () => {
+            statusEffect.acRanged.mod += -4;
+          },
+        },
+      ];
+
+      // Iterate through the variant-specific status effects and apply them
+      variant0or1StatusEffects.forEach(({ status, effect }) => {
+        applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+      });
+    }
+
+    // Check if the game variant is set to 2
+    if (variant === 2) {
+
+      const variant2StatusEffects = [
+        {
+          status: 'cover-25%',
+          effect: () => {
+            statusEffect.attacked.ranged += -2;
+            statusEffect.attacked.thrown += -2;
+            statusEffect.save.all += 2;
+          },
+        },
+        {
+          status: 'cover-50%',
+          effect: () => {
+            statusEffect.attacked.ranged += -4;
+            statusEffect.attacked.thrown += -4;
+            statusEffect.save.all += 4;
+          },
+        },
+        {
+          status: 'cover-75%',
+          effect: () => {
+            statusEffect.attacked.ranged += -7;
+            statusEffect.attacked.thrown += -7;
+            statusEffect.save.all += 7;
+          },
+        },
+        {
+          status: 'cover-90%',
+          effect: () => {
+            statusEffect.attacked.ranged += -10;
+            statusEffect.attacked.thrown += -10;
+            statusEffect.save.all += 10;
+          },
+        },
+        {
+          status: 'concealed-25%',
+          effect: () => {
+            statusEffect.attacked.ranged += -1;
+            statusEffect.attacked.thrown += -1;
+          },
+        },
+        {
+          status: 'concealed-50%',
+          effect: () => {
+            statusEffect.attacked.ranged += -2;
+            statusEffect.attacked.thrown += -2;
+          },
+        },
+        {
+          status: 'concealed-75%',
+          effect: () => {
+            statusEffect.attacked.ranged += -3;
+            statusEffect.attacked.thrown += -3;
+          },
+        },
+        {
+          status: 'concealed-90%',
+          effect: () => {
+            statusEffect.attacked.ranged += -4;
+            statusEffect.attacked.thrown += -4;
+          },
+        },
+        {
+          status: 'encumbrance-light',
+          effect: () => {
+            // nothing
+          },
+        },
+        {
+          status: 'encumbrance-moderate',
+          effect: () => {
+            statusEffect.attack.value += -1;
+          },
+        },
+        {
+          status: 'encumbrance-heavy',
+          effect: () => {
+            statusEffect.ac.mod += 1;
+            statusEffect.attack.value += -2;
+          },
+        },
+        {
+          status: 'encumbrance-severe',
+          effect: () => {
+            statusEffect.ac.mod += 3;
+            statusEffect.attack.value += -4;
+          },
+        },
+        // ... other variant status effects
+      ];
+
+      // Iterate through the variant-specific status effects and apply them
+      variant2StatusEffects.forEach(({ status, effect }) => {
+        applyStatusEffect.call(this, status, effect, statusEffect.statusList);
+      });
+    }
+
+    // Return the updated status effect object
     return statusEffect;
   }
+
 
 
   /**
@@ -3061,10 +3197,10 @@ export class ARSActor extends Actor {
   }
 
   /**
- * Determines the Armor Class (AC) hit based on the hitRoll value.
- * @param {number} hitRoll - The value to be checked against the combat matrix.
- * @returns {number} - The AC hit value based on the hitRoll.
- */
+  * Determines the Armor Class (AC) hit based on the hitRoll value.
+  * @param {number} hitRoll - The value to be checked against the combat matrix.
+  * @returns {number} - The AC hit value based on the hitRoll.
+  */
   acHit(hitRoll) {
     let acHit = 10;
 
