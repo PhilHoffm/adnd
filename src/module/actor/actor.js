@@ -2136,7 +2136,7 @@ export class ARSActor extends Actor {
     let effectiveHD = -1;
 
     // osric has a specific weirdness that even v1 and v2 doesnt have
-    if (variant === 0) {
+    if (Number(variant) === 0) {
 
       // Both hdValue and modValue are positive
       if (hdValue > 0 && modValue > 0) {
