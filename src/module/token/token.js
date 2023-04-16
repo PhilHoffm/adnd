@@ -83,7 +83,6 @@ export class ARSToken extends Token {
 
                     // console.log("ARSToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
                     if (hasPermission) {
-                        // const aura = new TokenAura(this, 10, "#5666e1");
                         const aura = new TokenAura(this, auraConfig.distance, auraConfig.color, auraConfig.isSquare, auraConfig.opacity);
                         this.auraContainer.addChild(aura);
                     }
@@ -91,6 +90,11 @@ export class ARSToken extends Token {
             } else {
                 // console.log("ARSToken TokenAura _updateAuras NO AURACONFIG", this);
             }
+        } else {
+            // const tokenObj = this;
+            // console.warn(`token.js updateAuras(): ${this.name} has no token.document?.flags?.osric?.aura =>`, { tokenObj })
+            // populate defaults some defaults to avoid recreation issues
+            this.document.setFlag("osric", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
         }
         this.updateActiveEffectAura();
     }
