@@ -613,6 +613,20 @@
         }
     },    
 
+    "EFFECT": {
+        "encumbrance-light": "Light Encumbrance",
+        "encumbrance-moderate": "Moderate Encumbrance",
+        "encumbrance-heavy": "Heavy Encumbrance",
+        "encumbrance-severe": "Severe Encumbrance",
+        "cover25": "25% Cover",
+        "cover50": "50% Cover",
+        "cover75": "75% Cover",
+        "cover90": "90% Cover",
+        "concealed25": "25% Concealed",
+        "concealed50": "50% Concealed",
+        "concealed75": "75% Concealed",
+        "concealed90": "90% Concealed"
+    },
     "SETTINGS" :{
         "autoCheck": "Check on success",
         "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",

@@ -336,7 +336,8 @@ export class ARSTokenDocument extends TokenDocument {
 
         // const rayDistance = Math.abs(ray.dx);
         const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
-        console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
+        if (game.osric?.config?.settings?.debugMode)
+            console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }
 
@@ -346,7 +347,8 @@ export class ARSTokenDocument extends TokenDocument {
      * to relevant faction it affects.
      */
     async checkForAuras() {
-        console.log("token.js checkForAuras START->", this.name)
+        if (game.osric?.config?.settings?.debugMode)
+            console.log("token.js checkForAuras START->", this.name)
 
 
         for (const tokenObj of canvas.tokens?.placeables) {
@@ -387,7 +389,8 @@ export class ARSTokenDocument extends TokenDocument {
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura 
             if ((auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition) && tokenDistance < auraInfo.distance) {
-                console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, {})
+                if (game.osric?.config?.settings?.debugMode)
+                    console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, { token, t, effect, auraInfo })
                 //Check that effect isnt applied already
                 if (!t.document.actor.effects.some(e => { return (e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID) })) {
 

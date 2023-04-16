@@ -1956,4 +1956,67 @@ ARS.weaponVarmor = {
     },
 };
 
+ARS.statusEffects = [
+    {
+        "id": "encumbrance-light",
+        "label": "EFFECT.encumbrance-light",
+        "icon": "icons/magic/movement/trail-streak-zigzag-teal.webp"
+    },
+    {
+        "id": "encumbrance-moderate",
+        "label": "EFFECT.encumbrance-medium",
+        "icon": "icons/magic/movement/abstract-ribbons-red-orange.webp"
+    },
+    {
+        "id": "encumbrance-heavy",
+        "label": "EFFECT.encumbrance-heavy",
+        "icon": "icons/magic/movement/chevrons-down-yellow.webp"
+    },
+    {
+        "id": "encumbrance-severe",
+        "label": "EFFECT.encumbrance-severe",
+        "icon": "icons/magic/movement/portal-vortex-orange.webp"
+    },
+    {
+        "id": "cover-25%",
+        "label": "EFFECT.cover25",
+        "icon": "icons/equipment/shield/buckler-boss-iron-wood-brown.webp"
+    },
+    {
+        "id": "cover-50%",
+        "label": "EFFECT.cover50",
+        "icon": "icons/equipment/shield/buckler-wooden-boss-brown.webp"
+    },
+    {
+        "id": "cover-75%",
+        "label": "EFFECT.cover75",
+        "icon": "icons/equipment/shield/buckler-wooden-boss.webp"
+    },
+    {
+        "id": "cover-90%",
+        "label": "EFFECT.cover90",
+        "icon": "icons/equipment/shield/buckler-wooden-boss-steel.webp"
+    },
+    {
+        "id": "concealed-25%",
+        "label": "EFFECT.concealed25",
+        "icon": "icons/magic/nature/plant-bamboo-green.webp"
+    },
+    {
+        "id": "concealed-50%",
+        "label": "EFFECT.concealed50",
+        "icon": "icons/magic/nature/plant-undersea-glow-green.webp"
+    },
+    {
+        "id": "concealed-75%",
+        "label": "EFFECT.concealed75",
+        "icon": "icons/magic/nature/root-vine-thorned-coil-green.webp"
+    },
+    {
+        "id": "concealed-90%",
+        "label": "EFFECT.concealed90",
+        "icon": "icons/magic/nature/root-vine-barrier-wall-brown.webp"
+    }
+];
+
 

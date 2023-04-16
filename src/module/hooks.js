@@ -325,6 +325,8 @@ export default function () {
 
         changeLogChecks();
         // addTradeButton();
+
+
     });
 
     // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
@@ -526,8 +528,8 @@ export default function () {
     /**
      * Hook for when a token hud is rendered
      */
-    Hooks.on('renderTokenHUD', async (hud, html, token) => {
-    });
+    // Hooks.on('renderTokenHUD', async (hud, html, token) => {
+    // });
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {

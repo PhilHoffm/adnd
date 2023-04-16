@@ -179,6 +179,11 @@ Hooks.once('init', async function () {
   //   },
   // );
 
+  //include ruleset specific statusEffects
+  ARS.statusEffects.forEach(status => {
+    CONFIG.statusEffects.push(status);
+  })
+
   // set defeated icon to something special
   CONFIG.controlIcons.defeated = ARS.icons.general.combat.effects.defeated;
   const deadIndex = CONFIG.statusEffects.findIndex((entry) => { return entry.id === 'dead' });

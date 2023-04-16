@@ -2879,6 +2879,7 @@ export class ARSActor extends Actor {
    */
   hasStatusEffect(statusName = '') {
     const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
+    // const status = this.getToken().hasStatusEffect(statusName);
     return status;
   }
 
@@ -2985,17 +2986,47 @@ export class ARSActor extends Actor {
         statusEffect.statusList.push('invisible');
     }
 
-    //TODO cover and encumbrance?
-    // if (this.hasStatusEffect('cover')) {
-    // }
-    // if (this.hasStatusEffect('concealment')) {
-    // }
-    // if (this.hasStatusEffect('light-encumbrance')) {
-    // }
-    // if (this.hasStatusEffect('medium-encumbrance')) {
-    // }
-    // if (this.hasStatusEffect('heavy-encumbrance')) {
-    // }
+    // cover/conceal/encumbrance for v2
+    if (Number(game.osric.config.settings.osricVariant) === 2) {
+      //cover and encumbrance?
+      if (this.hasStatusEffect('cover-25%')) {
+        statusEffect.attacked.value += -2;
+      }
+      if (this.hasStatusEffect('cover-50%')) {
+        statusEffect.attacked.value += -4;
+      }
+      if (this.hasStatusEffect('cover-75%')) {
+        statusEffect.attacked.value += -7;
+      }
+      if (this.hasStatusEffect('cover-90%')) {
+        statusEffect.attacked.value += -10;
+      }
+      if (this.hasStatusEffect('concealed-25%')) {
+        statusEffect.attacked.value += -1;
+      }
+      if (this.hasStatusEffect('concealed-50%')) {
+        statusEffect.attacked.value += -2;
+      }
+      if (this.hasStatusEffect('concealed-75%')) {
+        statusEffect.attacked.value += -3;
+      }
+      if (this.hasStatusEffect('concealed-90%')) {
+        statusEffect.attacked.value += -4;
+      }
+      if (this.hasStatusEffect('encumbrance-light')) {
+      }
+      if (this.hasStatusEffect('encumbrance-moderate')) {
+        statusEffect.attack.value += -1;
+      }
+      if (this.hasStatusEffect('encumbrance-heavy')) {
+        statusEffect.ac.mod += 1;
+        statusEffect.attack.value += -2;
+      }
+      if (this.hasStatusEffect('encumbrance-severe')) {
+        statusEffect.ac.mod += 3;
+        statusEffect.attack.value += -4;
+      }
+    }
 
     return statusEffect;
   }
