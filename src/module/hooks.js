@@ -276,7 +276,7 @@ export default function () {
 
                 // flip through messages and update the relevant ones
                 game.messages.forEach((msg) => {
-                    const tokenId = msg.data.speaker.token;
+                    const tokenId = msg.speaker.token;
                     if (actor.token?.id === tokenId) {
                         //triggers renderChatMessage which updates for display modes
                         ui.chat.updateMessage(msg);
