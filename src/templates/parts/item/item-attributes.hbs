@@ -112,20 +112,24 @@
                                         {{/select}}
                                     </select>
                                 </div>
-                                <div style="flex-grow:2;padding: auto; margin-left: 5px;">
-                                    <div style="font-size: 0.65rem;" class="flexcol wva-weapon-details">
-                                        <div style="font-weight: bold;" class="flexrow">
-                                            {{#each @root.item.wvaDetails}}
-                                                <div>AC{{@index}}</div>
-                                            {{/each}}
-                                        </div>
-                                        <div class="flexrow">
-                                            {{#each @root.item.wvaDetails}}
-                                                <div>{{this}}</div>
-                                            {{/each}}
+                                {{#if @root.system.weaponstyle}}
+                                    <div style="flex-grow:2;padding: auto; margin-left: 5px;">
+                                        <div style="font-size: 0.65rem;" class="flexcol wva-weapon-details">
+                                            <div style="font-weight: bold;" class="flexrow">
+                                                {{#each @root.item.wvaDetails}}
+                                                    <div>AC{{@index}}</div>
+                                                {{/each}}
+                                            </div>
+                                            <div class="flexrow">
+                                                {{#each @root.item.wvaDetails}}
+                                                    <div>{{this}}</div>
+                                                {{/each}}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                {{else}}
+                                    <div></div>
+                                {{/if}}
                             </div>
                         </fieldset>
                     {{/if}}

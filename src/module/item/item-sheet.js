@@ -105,12 +105,16 @@ export class ARSItemSheet extends ItemSheet {
       const atkMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';
       const atkDetails = Object.entries(atkMods).map(([dmgType, modifierValue]) => `${dmgType}: ${modifierValue}`).join(", ");
       sheetData.item.wvaDetails = atkMods;
+    } else {
+      sheetData.item.wvaDetails = undefined;
     }
     if (this.item.type === 'weapon' && this.item.system.weaponstyle) {
       let variant = parseInt(game.osric.config.settings.osricVariant);
       if (variant <= 1) variant = 1;
       const atmMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.weaponstyle] ?? '';
       sheetData.item.wvaDetails = atmMods;
+    } else {
+      sheetData.item.wvaDetails = undefined;
     }
     // Prepare Active Effects
     sheetData.effects = prepareActiveEffectCategories(this.item.effects);

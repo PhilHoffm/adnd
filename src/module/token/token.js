@@ -64,7 +64,6 @@ export class ARSToken extends Token {
 
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
-        //TODO: get actual aura settings from ActiveEffect
         if (this.document?.flags?.osric?.aura) {
             const auraConfig = this.document.flags.osric.aura;
             if (auraConfig) {

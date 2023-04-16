@@ -33,12 +33,14 @@ export class ARSActorSheet extends ActorSheet {
     });
   }
 
-  /** @override */
+  /**
+   * @override
+   * getData function is an asynchronous function that prepares and returns data for the actor sheet
+   */
   async getData() {
-
     const sheetData = super.getData();
-    // console.log("actor-sheet.js getData", { sheetData })
 
+    // Data bundle object contains all the necessary data for the actor sheet
     const dataBundle = {
       isGM: game.user.isGM,
       isNPC: this.actor.type === "npc",
@@ -50,45 +52,38 @@ export class ARSActorSheet extends ActorSheet {
       const: CONST,
       game: game,
 
-      enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }), //secrets: this?.actor?.isOwner,rollData: this.object.getRollData(),
+      enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
       actor: this.object,
       token: this.token,
       effects: this.actor.effects,
       items: this.actor.items,
       system: this.actor.system,
 
-      hasActions: (this.actor.system?.actions?.length > 0 || this.actor.system.actionInventory.some(item => { return item.system?.actions?.length > 0 })),
+      // Check if the actor has any actions or action inventory
+      hasActions: this.actor.system?.actions?.length > 0 || this.actor.system.actionInventory.some(item => item.system?.actions?.length > 0),
     };
 
     if (this.actor.isOwner) {
       // Prepare active effects
       dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
 
+      // Prepare ability and save labels, weapon proficiency indicators, and matrix
       this._prepareAbilityAndSaveLabels(dataBundle);
-
       this._prepareWeaponProficiencyIndicator(dataBundle);
-
       this._prepareMatrix(dataBundle);
-
-      // console.log("actor-sheet.js getData ", {sheetData})
     }
 
-    // hack suggested by Mana to force sourceName initialization
-    // otherwise it wont show up first time the sheet is brought up.
-    const ps = [];
-    for (const ae of this.actor.effects)
-      ps.push(ae._getSourceName());
-    await Promise.allSettled(ps);
-    // sourceName correction
+    // Initialize source names for actor effects
+    const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
+    await Promise.allSettled(sourceNamePromises);
 
+    // Populate formula evaluations and prepare action items
     await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
     await this._prepareActionItems();
 
-    // await this._prepareContainers();
-
-    // console.log("actor-sheet.js getData", this)
     return dataBundle;
   }
+
 
   /** @override so we can drop coins */
   async _onDrop(event) {
@@ -132,35 +127,30 @@ export class ARSActorSheet extends ActorSheet {
   }
 
   /**
-   * 
-   * Custom drop to be able to drag/drop coins from loots
-   * 
-   * @param {*} event 
-   * @param {*} data 
+   * Handle dropping coins onto the actor sheet
+   * @param {Event} event - The drop event
+   * @param {Object} data - The data associated with the dropped coins
    */
   async _onDropCoin(event, data) {
-    console.log("actor-sheet.js _onDropCoin", { event, data })
-
     if (data.loot) {
+      // Parse the currency count and type
       const currencyCount = parseInt(data.currencyCount);
       const currencyType = data.currencyType;
-      const cointLabel =
-        game.i18n.localize(game.osric.config.currency[currencyType])
-      let lootCount = 0;
-      if (currencyCount == 1) {
-        lootCount = 1;
-      } else {
-        lootCount = await dialogManager.dialogQuantity(0, currencyCount, 0, `Take how many ${cointLabel} coins (1-${currencyCount})?`, `Loot Coins`);
-      }
 
-      console.log("actor-sheet.js _onDropCoin", { currencyCount, lootCount })
+      // Get the coin label based on the currency type
+      const coinLabel = game.i18n.localize(game.osric.config.currency[currencyType]);
+
+      // Determine the loot count based on the currency count
+      let lootCount = currencyCount === 1 ? 1 : await dialogManager.dialogQuantity(
+        0, currencyCount, 0, `Take how many ${coinLabel} coins (1-${currencyCount})?`, `Loot Coins`
+      );
 
       if (lootCount) {
+        // Get the source token and actor for the loot
         const sourceToken = await fromUuid(data.actorUuid);
         const sourceActor = sourceToken.actor;
-        console.log("actor-sheet.js _onDropCoin", { sourceToken, sourceActor, currencyCount, currencyType, lootCount })
 
-        // remove count from loot source
+        // Update the source actor's remaining currency
         const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
         await utilitiesManager.runAsGM({
           sourceFunction: '_onDropCoin',
@@ -169,17 +159,26 @@ export class ARSActorSheet extends ActorSheet {
           targetTokenId: sourceToken.id,
           update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
         });
-        // add looted coins to actor
+
+        // Update the target actor's new currency count
         const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
         this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
 
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp')
+        // Send a chat message about the acquired coin
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
       }
     }
 
     return null;
   }
 
+  /**
+   * _onDropActor
+   * 
+   * @param {*} event 
+   * @param {*} data 
+   * @returns 
+   */
   async _onDropActor(event, data) {
     if (data.type === 'Actor') {
       const actor = game.actors.get(data.id);
