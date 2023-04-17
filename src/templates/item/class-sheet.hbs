@@ -177,7 +177,7 @@
                                 <select name="matrixTable">
                                     {{#select system.matrixTable}}
                                         <option value="">{{ localize "None" }}</option>
-                                        {{#each (lookup @root.config.matrix 0) as |value key|}}
+                                        {{#each (lookup @root.config.matrix @root.config.settings.osricVariant) as |value key|}}
                                             <option value="{{key}}">{{key}}</option>
                                         {{/each}}
                                     {{/select}}
@@ -216,7 +216,7 @@
                                 <div class="flexrow">
                                     <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
                                 </div>
-                                {{#each (lookup (lookup @root.config.matrix 0) @root.item.system.matrixTable)}}
+                                {{#each (lookup (lookup @root.config.matrix @root.config.settings.osricVariant) @root.item.system.matrixTable)}}
                                 <div class="flexrow">
                                     <div><b>{{@key}}</b></div>
                                         {{#each this }}

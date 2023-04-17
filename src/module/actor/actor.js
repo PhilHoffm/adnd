@@ -3247,6 +3247,8 @@ export class ARSActor extends Actor {
    * @returns {number} - The AC hit value
    */
   acHitByMatrix(hitRoll) {
+    const matrixVariant = parseInt(game.osric.config.settings.osricVariant) || 0;
+
     // Helper function to find the highest key in an object
     function findMatrixHighestLevel(obj) {
       let highestKey = -Infinity;
@@ -3286,7 +3288,7 @@ export class ARSActor extends Actor {
 
     // Set matrixAs and matrixVariant for now
     const matrixAs = this.system.matrixTable ?? 'fighter';
-    const matrixVariant = 0;
+    // const matrixVariant = variant;
 
     const activeClasses = this.getActiveClasses();
     // if we have a class...
@@ -3312,6 +3314,8 @@ export class ARSActor extends Actor {
       const matrixMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][matrixAs]);
       combatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
       acHit = lowestACHit(game.osric.config.matrix[matrixVariant][matrixAs][combatLevel]);
+      // console.log("actor.js acHitByMatrix()", { combatLevel, matrixVariant, matrixAs }, game.osric.config.matrix[matrixVariant][matrixAs][combatLevel])
+
     }
 
     return acHit;

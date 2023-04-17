@@ -50,7 +50,8 @@
                     <tr>
                     <td class="npc-data-label">
                         {{#if (eq @root.config.settings.osricVariant '2')}}
-                            <label for="system.attributes.thaco.value" class="resource-label">{{ localize "ARS.thaco" }}</label>
+                            <label for="system.attributes.thaco.value" class="resource-label">{{ localize "ARS.thaco" }} <a class="npc-thaco-calculate"><i class="fa fa-refresh"></i>
+</a></label>
                         {{else}}
                             <label for="system.matrixTable" class="resource-label" data-tooltip="Combat matrix used to determine AC hit">{{ localize "ARS.attackmatrix" }}</label>
                         {{/if}}
@@ -63,7 +64,7 @@
                                 <select name="system.matrixTable">
                                     {{#select system.matrixTable}}
                                         <option value="fighter">{{ localize "fighter" }}</option>
-                                        {{#each (lookup @root.config.matrix 0) as |value key|}}
+                                        {{#each (lookup @root.config.matrix @root.config.settings.osricVariant) as |value key|}}
                                             <option value="{{key}}">{{key}}</option>
                                         {{/each}}
                                     {{/select}}

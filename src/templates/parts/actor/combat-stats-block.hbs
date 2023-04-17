@@ -42,7 +42,7 @@
         {{!-- thaco/attack --}}
         {{!-- {{#if (or (eq @root.config.settings.osricVariant '1') (eq @root.config.settings.osricVariant '2'))}} --}}
         {{#if (eq @root.config.settings.osricVariant '2')}}
-            <label style="padding-top:1.01em;" class="thaco-icon">{{ localize "ARS.thaco" }} <a class="npc-thaco-calculate"><i class="fas fa-recycle"></i></a></label>
+            <label style="padding-top:1.01em;" class="thaco-icon">{{ localize "ARS.thaco" }}</label>
             <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
         {{else}}
             <label style="padding-top:1.01em;" class="thaco-icon">{{ localize "ARS.attackmatrix" }}</label>

@@ -5,7 +5,6 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/e
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
-import { isJSDocVariadicType } from 'typescript';
 export class ARSNPCSheet extends ARSActorSheet {
 
     /** @override */
