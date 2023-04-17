@@ -2961,6 +2961,7 @@ export class ARSActor extends Actor {
           // statusEffect.attacked.value += -4;
           statusEffect.ac.mod += 4;
           statusEffect.save.all += -4;
+          //move should be 1/3 also
         },
       },
       {

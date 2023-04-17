@@ -1960,12 +1960,12 @@ ARS.statusEffects = [
     {
         "id": "encumbrance-light",
         "label": "EFFECT.encumbrance-light",
-        "icon": "icons/magic/movement/trail-streak-zigzag-teal.webp"
+        "icon": "icons/skills/movement/feet-spurred-boots-brown.webp"
     },
     {
         "id": "encumbrance-moderate",
         "label": "EFFECT.encumbrance-medium",
-        "icon": "icons/magic/movement/abstract-ribbons-red-orange.webp"
+        "icon": "icons/skills/movement/arrow-down-pink.webp"
     },
     {
         "id": "encumbrance-heavy",
@@ -1980,37 +1980,37 @@ ARS.statusEffects = [
     {
         "id": "cover-25%",
         "label": "EFFECT.cover25",
-        "icon": "icons/equipment/shield/buckler-boss-iron-wood-brown.webp"
+        "icon": "systems/osric/icons/svg/shield25.svg"
     },
     {
         "id": "cover-50%",
         "label": "EFFECT.cover50",
-        "icon": "icons/equipment/shield/buckler-wooden-boss-brown.webp"
+        "icon": "systems/osric/icons/svg/shield50.svg"
     },
     {
         "id": "cover-75%",
         "label": "EFFECT.cover75",
-        "icon": "icons/equipment/shield/buckler-wooden-boss.webp"
+        "icon": "systems/osric/icons/svg/shield75.svg"
     },
     {
         "id": "cover-90%",
         "label": "EFFECT.cover90",
-        "icon": "icons/equipment/shield/buckler-wooden-boss-steel.webp"
+        "icon": "systems/osric/icons/svg/shield90.svg"
     },
     {
         "id": "concealed-25%",
         "label": "EFFECT.concealed25",
-        "icon": "icons/magic/nature/plant-bamboo-green.webp"
+        "icon": "icons/consumables/plants/dried-leaf-stem-herb-brown.webp"
     },
     {
         "id": "concealed-50%",
         "label": "EFFECT.concealed50",
-        "icon": "icons/magic/nature/plant-undersea-glow-green.webp"
+        "icon": "icons/consumables/plants/dried-pointy-stems-brown.webp"
     },
     {
         "id": "concealed-75%",
         "label": "EFFECT.concealed75",
-        "icon": "icons/magic/nature/root-vine-thorned-coil-green.webp"
+        "icon": "icons/consumables/plants/grass-dried-bundle-brown.webp"
     },
     {
         "id": "concealed-90%",
