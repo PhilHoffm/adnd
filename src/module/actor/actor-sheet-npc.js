@@ -5,6 +5,7 @@ import { onManageActiveEffect, prepareActiveEffectCategories } from "../effect/e
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
+import { isJSDocVariadicType } from 'typescript';
 export class ARSNPCSheet extends ARSActorSheet {
 
     /** @override */
@@ -56,7 +57,10 @@ export class ARSNPCSheet extends ARSActorSheet {
 
         if (this.actor.isOwner) {
             html.find(".saves-recalculate").click((event) => this._recalculateSaves(event));
+            html.find(".npc-thaco-calculate").click((event) => this._calculateTHACO(event));
         }
+
+
         // clicking share coins button, can't use actual button because of ownership
         html.find(".share-looted-coins").click(async (event) => {
             if (await dialogManager.dialogConfirm('Split coins with party?', 'Share Coins')) {
@@ -86,6 +90,19 @@ export class ARSNPCSheet extends ARSActorSheet {
             this.actor.recalculateSaves();
         } else {
             console.log("actor-sheet-npc.js _recalculateSaves FALSE CONFIRM");
+        }
+
+    }
+
+
+    async _calculateTHACO(event) {
+        // console.log("actor-sheet-npc.js _calculateTHACO")
+        const hdValue = this.actor.effectiveHD;
+
+        if (event.ctrlKey || await dialogManager.dialogConfirm(`Set To Hit AC 0 for effective HD${hdValue}?`, 'Calculate Attack')) {
+            this.actor.update({ 'system.attributes.thaco.value': Number(ARS.thaco.monster[hdValue]) })
+        } else {
+            console.log("actor-sheet-npc.js _calculateTHACO FALSE CONFIRM");
         }
 
     }
