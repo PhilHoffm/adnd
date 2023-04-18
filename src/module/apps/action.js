@@ -470,20 +470,35 @@ export async function copyActionsToObject(object, sourceObject) {
                 // add in extra spell notes
                 let preDescriptionText = '';
                 if (sourceObject.type === 'spell') {
-                    preDescriptionText =
-                        `Type: ${sourceObject.system.type}<p />` +
-                        `School: ${sourceObject.system.school}<p />` +
-                        `Sphere: ${sourceObject.system.sphere}<p />` +
-                        `Level: ${sourceObject.system.level}<p />` +
-                        `Cast Time: ${sourceObject.system.castingTime}<p />` +
-                        `Range: ${sourceObject.system.range}<p />` +
-                        `Duration: ${sourceObject.system.durationText}<p />` +
-                        `Save: ${sourceObject.system.save}<p />` +
-                        `AOE: ${sourceObject.system.areaOfEffect}<p />` +
-                        `Components: ${sourceObject.system.components.verbal ? 'V' : ''}${sourceObject.system.components.somatic ? 'S' : ''}${sourceObject.system.components.material ? 'M' : ''}<p />`;
+
+                    function createLine(property, label) {
+                        return property ? `${label}: ${property}<p />` : '';
+                    }
+
+                    const lines = [
+                        createLine(sourceObject.system.type, 'Type'),
+                        createLine(sourceObject.system.school, 'School'),
+                        createLine(sourceObject.system.sphere, 'Sphere'),
+                        createLine(sourceObject.system.level, 'Level'),
+                        createLine(sourceObject.system.castingTime, 'Cast Time'),
+                        createLine(sourceObject.system.range, 'Range'),
+                        createLine(sourceObject.system.durationText, 'Duration'),
+                        createLine(sourceObject.system.save, 'Save'),
+                        createLine(sourceObject.system.areaOfEffect, 'AOE'),
+                    ];
+
+                    if (sourceObject.system.components.verbal || sourceObject.system.components.somatic || sourceObject.system.components.material) {
+                        lines.push(`Components: ${sourceObject.system.components.verbal ? 'V' : ''
+                            }${sourceObject.system.components.somatic ? 'S' : ''
+                            }${sourceObject.system.components.material ? 'M' : ''
+                            }<p />`);
+                    }
+
+                    preDescriptionText = lines.join('');
+
                 } // end spell type
 
-                console.log("action.js copyActionsToObject===========>", { index, action })
+                // console.log("action.js copyActionsToObject===========>", { index, action })
                 copiedAction.description = (preDescriptionText ? preDescriptionText : '') +
                     sourceObject.system.description + (action.description ? action.description : '');
                 copiedAction.img = sourceObject.img || '';

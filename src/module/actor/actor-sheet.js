@@ -738,6 +738,7 @@ export class ARSActorSheet extends ActorSheet {
       if (item && item.type === 'spell') {
         event.stopPropagation();
         actionManager.copyActionsToObject(this.object, item);
+        return false;
       }
     }
   }
