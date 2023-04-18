@@ -2206,7 +2206,7 @@ ARS.statusEffects = [
     },
     {
         "id": "encumbrance-moderate",
-        "label": "EFFECT.encumbrance-medium",
+        "label": "EFFECT.encumbrance-moderate",
         "icon": "icons/skills/movement/arrow-down-pink.webp"
     },
     {

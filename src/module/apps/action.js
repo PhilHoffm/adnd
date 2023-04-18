@@ -457,7 +457,7 @@ export async function populateFormulaEvals(object, actions) {
  * @param {Object} sourceObject - The source object to copy actions from.
  */
 export async function copyActionsToObject(object, sourceObject) {
-    console.log("action.js copyActionsToObject", { object, sourceObject });
+    // console.log("action.js copyActionsToObject", { object, sourceObject });
 
     // Check if the source object has actions
     if (sourceObject.system.actions) {
