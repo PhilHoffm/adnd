@@ -452,22 +452,25 @@ export async function populateFormulaEvals(object, actions) {
 }
 
 /**
- * 
- * Copy and append actions from one object onto another.
- * 
- * @param {*} object Target to get copied actions
- * @param {*} sourceObject Source object that has actions to copy
+ * Copies actions from a source object to a target object.
+ * @param {Object} object - The target object to copy actions to.
+ * @param {Object} sourceObject - The source object to copy actions from.
  */
 export async function copyActionsToObject(object, sourceObject) {
-    console.log("action.js copyActionsToObject", { object, sourceObject })
+    console.log("action.js copyActionsToObject", { object, sourceObject });
+
+    // Check if the source object has actions
     if (sourceObject.system.actions) {
         const actionBundle = getActions(object);
+
+        // Iterate through each action in the source object
         sourceObject.system.actions.forEach((action, index) => {
             const copiedAction = foundry.utils.deepClone(action);
 
-            // if this is the first action we want to add somethings from the source object for completeness.
+            // If this is the first action or a charged action, add extra information from the source object
             if (index == 0 || ARS.chargedActions.includes(action.type)) {
-                // add in extra spell notes
+
+                // Add extra spell notes for objects of type 'spell'
                 let preDescriptionText = '';
                 if (sourceObject.type === 'spell') {
 
@@ -487,6 +490,7 @@ export async function copyActionsToObject(object, sourceObject) {
                         createLine(sourceObject.system.areaOfEffect, 'AOE'),
                     ];
 
+                    // Add components information if any of the components exist
                     if (sourceObject.system.components.verbal || sourceObject.system.components.somatic || sourceObject.system.components.material) {
                         lines.push(`Components: ${sourceObject.system.components.verbal ? 'V' : ''
                             }${sourceObject.system.components.somatic ? 'S' : ''
@@ -495,20 +499,22 @@ export async function copyActionsToObject(object, sourceObject) {
                     }
 
                     preDescriptionText = lines.join('');
-
                 } // end spell type
 
-                // console.log("action.js copyActionsToObject===========>", { index, action })
+                // Combine preDescriptionText, source object description, and action description
                 copiedAction.description = (preDescriptionText ? preDescriptionText : '') +
                     sourceObject.system.description + (action.description ? action.description : '');
                 copiedAction.img = sourceObject.img || '';
             }
             actionBundle.push(copiedAction);
         });
+
+        // Re-index actions and set the actions for the target object
         reIndexActions(actionBundle);
         await setActions(object, actionBundle);
     }
 }
+
 
 /**
  * 
