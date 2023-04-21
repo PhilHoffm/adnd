@@ -120,6 +120,8 @@ export class ARSActor extends Actor {
 
   /** getter to return current "best" attack matrix for highest current level */
   get matrixSlice() {
+    // best matrix slice for class(es)
+    let bestmSlice = undefined;
     // Set the default matrix table as 'fighter' if not defined in the system
     const matrixAs = this.system.matrixTable ?? 'fighter';
 
@@ -132,8 +134,6 @@ export class ARSActor extends Actor {
     const activeClasses = this.getActiveClasses();
     // Check if there are any active classes
     if (activeClasses.length) {
-      // Reset the matrix slice to undefined to find the best slice for the active classes
-      mSlice = undefined;
       // Iterate over each active class
       activeClasses.forEach((cl) => {
         // Check if the class has a matrix table defined in the system
@@ -143,11 +143,16 @@ export class ARSActor extends Actor {
           // Get the matrix slice for the current class and safe combat level
           const cSlice = this.getMatrixSliceByLevel(cl.system.matrixTable, safeCombatLevel);
           // Update the matrix slice if it is not set or if the current slice is better
-          if (!mSlice || cSlice[0] < mSlice[0]) {
-            mSlice = cSlice;
+          if (!bestmSlice || cSlice[0] < bestmSlice[0]) {
+            bestmSlice = cSlice;
           }
         }
       });
+    }
+    if (!bestmSlice && activeClasses.length) {
+      ui.notifications.warn(`No attack matrix found in class list for ${this.name}, defaulting to fighter.`)
+    } else {
+      mSlice = bestmSlice;
     }
     // Return the final matrix slice
     return mSlice;
