@@ -60,12 +60,21 @@
 <fieldset class="border-top">
     <legend>{{localize "ARS.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
-        {{#each actor.system.matrix as |matrix index|}}
-            <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
-                <div class="ac">{{matrix.ac}}</div>
-                <div class="hit">{{matrix.hit}}</div>
-            </div>
-        {{/each}}
+        {{#if (or (eq @root.config.settings.osricVariant '0') (eq @root.config.settings.osricVariant '1'))}}
+            {{#each actor.matrixSlice}}
+                <div class="flexcol" {{#if (eq @index 10)}}style="background-color: red;color:white"{{/if}}>
+                    <div class="ac">{{math @index "-" 10}}</div>
+                    <div class="hit">{{this}}</div>
+                </div>
+            {{/each}}
+        {{else}}
+            {{#each actor.system.matrix as |matrix index|}}
+                <div class="flexcol" {{#if (eq index 10)}}style="background-color: red;color:white"{{/if}}>
+                    <div class="ac">{{matrix.ac}}</div>
+                    <div class="hit">{{matrix.hit}}</div>
+                </div>
+            {{/each}}
+        {{/if}}
         <div class="matrix-label flexcol">
             <div class="ac-label" data-tooltip="{{ localize "ARS.matrix.targetactip" }}">{{ localize "ARS.matrix.targetac" }}</div>
             <div class="roll-label" data-tooltip="{{ localize "ARS.matrix.hitrolltip" }}">{{ localize "ARS.matrix.hitroll" }}</div>

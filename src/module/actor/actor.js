@@ -98,6 +98,62 @@ export class ARSActor extends Actor {
     }
     return mod;
   }
+
+  // Helper function to find the highest key in an object
+  findMatrixHighestLevel(obj) {
+    // Get the highest key by converting keys to numbers and finding the maximum value
+    return Math.max(...Object.keys(obj).map(Number));
+  }
+
+  getMatrixSliceByLevel(matrixAs, combatLevel) {
+    // Get the matrix variant from the game configuration
+    const variant = Number(game.osric.config.settings.osricVariant);
+    // Access the desired matrix using the variant and matrixAs
+    const matrix = game.osric.config.matrix[variant][matrixAs];
+    // Get the maximum combat level for the current matrix
+    const matrixMaxLevel = this.findMatrixHighestLevel(matrix);
+    // Clamp the input combatLevel to be within the valid range for the matrix
+    const clampedCombatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
+    // Return the matrix slice for the clamped combat level
+    return matrix[clampedCombatLevel];
+  }
+
+  /** getter to return current "best" attack matrix for highest current level */
+  get matrixSlice() {
+    // Set the default matrix table as 'fighter' if not defined in the system
+    const matrixAs = this.system.matrixTable ?? 'fighter';
+
+    // Determine combat level based on the type of the character (npc or player)
+    let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
+    // Get the initial matrix slice using the default matrix table and combat level
+    let mSlice = this.getMatrixSliceByLevel(matrixAs, combatLevel);
+
+    // Get the active classes for the character
+    const activeClasses = this.getActiveClasses();
+    // Check if there are any active classes
+    if (activeClasses.length) {
+      // Reset the matrix slice to undefined to find the best slice for the active classes
+      mSlice = undefined;
+      // Iterate over each active class
+      activeClasses.forEach((cl) => {
+        // Check if the class has a matrix table defined in the system
+        if (cl.system.matrixTable) {
+          // Determine the safe combat level for the class, defaulting to 1 if not defined
+          const safeCombatLevel = Math.max(0, cl.classDetails.level ?? 1);
+          // Get the matrix slice for the current class and safe combat level
+          const cSlice = this.getMatrixSliceByLevel(cl.system.matrixTable, safeCombatLevel);
+          // Update the matrix slice if it is not set or if the current slice is better
+          if (!mSlice || cSlice[0] < mSlice[0]) {
+            mSlice = cSlice;
+          }
+        }
+      });
+    }
+    // Return the final matrix slice
+    return mSlice;
+  }
+
+
   /**
    * 
    * called before actor created
@@ -3249,17 +3305,6 @@ export class ARSActor extends Actor {
   acHitByMatrix(hitRoll) {
     const matrixVariant = parseInt(game.osric.config.settings.osricVariant) || 0;
 
-    // Helper function to find the highest key in an object
-    function findMatrixHighestLevel(obj) {
-      let highestKey = -Infinity;
-      for (const key in obj) {
-        if (Number(key) > highestKey) {
-          highestKey = Number(key);
-        }
-      }
-      return highestKey;
-    }
-
     function lowestACHit(matrixSlice) {
       // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
       let lowAC = 10;
@@ -3283,42 +3328,7 @@ export class ARSActor extends Actor {
       return lowAC;
     }
 
-    // Set default AC hit value
-    let acHit = 10;
-
-    // Set matrixAs and matrixVariant for now
-    const matrixAs = this.system.matrixTable ?? 'fighter';
-    // const matrixVariant = variant;
-
-    const activeClasses = this.getActiveClasses();
-    // if we have a class...
-    if (activeClasses.length) {
-      // set AC to 10, we want to use class matrix
-      let bestACHit = 10;
-      // test each class hit rating to see which gets lowest AC hit
-      activeClasses.forEach((cl) => {
-        if (cl.system.matrixTable) {
-          const matrixClassMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][cl.system.matrixTable]);
-          const safeCombatLevel = Math.max(0, Math.min(cl.classDetails.level ?? 1, matrixClassMaxLevel));
-          const nextAC = lowestACHit(game.osric.config.matrix[matrixVariant][cl.system.matrixTable][safeCombatLevel]);
-          if (nextAC < bestACHit)
-            bestACHit = nextAC;
-        }
-      });
-      acHit = bestACHit;
-    } else {
-      // get a baseline hit with npc HD combatlevel
-      // Determine combatLevel based on character type
-      let combatLevel = this.type === 'npc' ? this.effectiveLevel : this.getMaxLevel();
-      // Get the maximum combat level from the matrix and clamp combatLevel within the valid range
-      const matrixMaxLevel = findMatrixHighestLevel(game.osric.config.matrix[matrixVariant][matrixAs]);
-      combatLevel = Math.max(0, Math.min(combatLevel, matrixMaxLevel));
-      acHit = lowestACHit(game.osric.config.matrix[matrixVariant][matrixAs][combatLevel]);
-      // console.log("actor.js acHitByMatrix()", { combatLevel, matrixVariant, matrixAs }, game.osric.config.matrix[matrixVariant][matrixAs][combatLevel])
-
-    }
-
-    return acHit;
+    return lowestACHit(this.matrixSlice);
   }
 
 

@@ -78,6 +78,19 @@ export default function () {
         return options.inverse(this);
     });
 
+    Handlebars.registerHelper('math', function (lvalue, operator, rvalue) {
+        lvalue = parseFloat(lvalue);
+        rvalue = parseFloat(rvalue);
+
+        switch (operator) {
+            case "+": return lvalue + rvalue;
+            case "-": return lvalue - rvalue;
+            case "*": return lvalue * rvalue;
+            case "/": return lvalue / rvalue;
+            default: return null;
+        }
+    });
+
     Handlebars.registerHelper('sum', function () {
         return Array.prototype.slice.call(arguments, 0, -1).reduce((acc, num) => acc += num);
     });

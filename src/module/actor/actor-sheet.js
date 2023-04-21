@@ -70,7 +70,7 @@ export class ARSActorSheet extends ActorSheet {
       // Prepare ability and save labels, weapon proficiency indicators, and matrix
       this._prepareAbilityAndSaveLabels(dataBundle);
       this._prepareWeaponProficiencyIndicator(dataBundle);
-      this._prepareMatrix(dataBundle);
+      this._hitTable(dataBundle);
     }
 
     // Initialize source names for actor effects
@@ -443,15 +443,15 @@ export class ARSActorSheet extends ActorSheet {
    * 
    * @param {*} data 
    */
-  _prepareMatrix(data) {
+  _hitTable(data) {
     const thaco = parseInt(data.system.attributes.thaco.value);
-    // console.log("_prepareMatrix", { data, thaco })
+    // console.log("_hitTable", { data, thaco })
     const hits = [];
     for (let i = 10; i > -11; i--) {
       hits.push({ ac: i, hit: thaco - i });
     }
     data.system.matrix = hits;
-    // console.log("_prepareMatrix", { hits })
+    // console.log("_hitTable", { hits })
   }
 
   /**
@@ -738,7 +738,6 @@ export class ARSActorSheet extends ActorSheet {
       if (item && item.type === 'spell') {
         event.stopPropagation();
         actionManager.copyActionsToObject(this.object, item);
-        return false;
       }
     }
   }
