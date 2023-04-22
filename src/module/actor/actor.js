@@ -1925,7 +1925,9 @@ export class ARSActor extends Actor {
           // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
           // if (token?.target)
           // const _timeout1 = setTimeout(async () => await token.update({ sight }), 300);
-          await token.update({ sight });
+          await token.update({ sight }).catch(err => {
+            console.warn(`${this.name}'s token update for site failed.`)
+          });
         }
 
       } else {
