@@ -5,24 +5,12 @@
         <div class="combat-value">{{actor.system.armorClass.normal}}</div>
         <div class="combat-label">{{ localize "ARS.armorclassabbr" }}</div>
     </div>
-    {{!-- <div class="bar">
-        <div class="combat-value">{{actor.system.armorClass.shieldless}}</div>
-        <div class="combat-label">{{ localize "ARS.defensestyle.shieldless" }}</div>
-    </div>
-    <div class="bar">
-        <div class="combat-value">{{actor.system.armorClass.rear}}</div>
-        <div class="combat-label">{{ localize "ARS.defensestyle.rear" }}</div>
-    </div> --}}
 
      <div class="bar">
         <div class="combat-value">{{actor.system.attributes.hp.value}}</div>
         <div class="combat-label">{{ localize "ARS.hp" }}</div>
     </div>
 
-    {{!-- <div class="bar">
-        <div class="combat-value">{{actor.system.attributes.hp.max}}</div>
-        <div class="combat-label">{{ localize "ARS.max" }}</div>
-    </div> --}}
 
     {{!-- movement speeds --}}
      <div class="bar">
@@ -41,19 +29,6 @@
     </div>
     {{/if}}
 
-    {{!-- initiative
-    {{#if token.combatant}}
-     <div class="bar-right">
-        <div class="combat-value" data-tooltip="Current initiative">{{token.combatant.initiative}}</div>
-        <div class="combat-label">{{ localize "ARS.initiative" }}</div>
-    </div>
-    <div class="initiative-block">
-        <div style="{{#if actor.system.manualInitiative }}opacity:20%;{{else}}color:red;{{/if}}" class="roll-initiative" data-tooltip="Roll initiative">
-            <i class="fas fa-dice-d20"></i>
-        </div> 
-    </div>
-    {{/if}} --}}
-
 </div>
 
 {{!-- matrix attack block --}}
@@ -61,7 +36,6 @@
     <legend>{{localize "ARS.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
         {{#if (or (eq @root.config.settings.osricVariant '0') (eq @root.config.settings.osricVariant '1'))}}
-        {{log "actor.matrixSlice-------->" actor.matrixSlice}}
             {{#each actor.matrixSlice}}
                 <div class="flexcol" {{#if (eq @index 10)}}style="background-color: red;color:white"{{/if}}>
                     <div class="ac">{{math @index "-" 10}}</div>
