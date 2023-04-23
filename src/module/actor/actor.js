@@ -150,8 +150,8 @@ export class ARSActor extends Actor {
       });
     }
     if (!bestmSlice && activeClasses.length) {
-      ui.notifications.warn(`No attack matrix found in class list for ${this.name}, defaulting to fighter.`)
-    } else {
+      ui.notifications.warn(`No attack matrix found in class list for ${this.name}, defaulting to fighter. Required for Standard and Variant 1 settings.`)
+    } else if (activeClasses.length) {
       mSlice = bestmSlice;
     }
     // Return the final matrix slice
@@ -1925,9 +1925,11 @@ export class ARSActor extends Actor {
           // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
           // if (token?.target)
           // const _timeout1 = setTimeout(async () => await token.update({ sight }), 300);
-          await token.update({ sight }).catch(err => {
+          try {
+            await token.update({ sight })
+          } catch (err) {
             console.warn(`${this.name}'s token update for site failed.`)
-          });
+          }
         }
 
       } else {

@@ -61,6 +61,7 @@
     <legend>{{localize "ARS.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
         {{#if (or (eq @root.config.settings.osricVariant '0') (eq @root.config.settings.osricVariant '1'))}}
+        {{log "actor.matrixSlice-------->" actor.matrixSlice}}
             {{#each actor.matrixSlice}}
                 <div class="flexcol" {{#if (eq @index 10)}}style="background-color: red;color:white"{{/if}}>
                     <div class="ac">{{math @index "-" 10}}</div>
