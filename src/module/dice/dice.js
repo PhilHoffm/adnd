@@ -881,22 +881,22 @@ export class DiceManager {
                         });
                     // }
                 }
-
-                // console.log("config", game.osric.config)
-                // check auto-hit/miss for dice
-                if (game.osric.config.settings.autohitfail && fumbled) {
-                    bSuccess = false;
-                } else if (game.osric.config.settings.autohitfail && criticaled) {
-                    bSuccess = true;
-                }
-
-                roll.rollMode = dd.options.situational.rollMode;
-                roll.bSuccess = bSuccess;
-                roll.criticaled = criticaled;
-                roll.fumbled = fumbled;
             } else {
                 //sLabel += ", hit AC:" + nACHit;
             }
+
+            // console.log("config", game.osric.config)
+            // check auto-hit/miss for dice
+            if (game.osric.config.settings.autohitfail && fumbled) {
+                bSuccess = false;
+            } else if (game.osric.config.settings.autohitfail && criticaled) {
+                bSuccess = true;
+            }
+
+            roll.rollMode = dd.options.situational.rollMode;
+            roll.bSuccess = bSuccess;
+            roll.criticaled = criticaled;
+            roll.fumbled = fumbled;
 
             roll.diceToolTip = await roll.getTooltip();
 
