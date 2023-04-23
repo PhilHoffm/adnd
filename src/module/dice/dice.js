@@ -702,43 +702,45 @@ export class DiceManager {
                 bonusFormula.push(`@mods.attack.${attackType}`);
 
             let wVaFormula = '';
-            switch (game.osric.config.settings.osricVariant) {
+            if (targetToken && targetToken.actor){
+                switch (game.osric.config.settings.osricVariant) {
 
-                case '0':
-                case '1': {
-                    wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, dd.options.isWeapon ? dd.item : undefined)
-                }
-                    break;
-
-                case '2': {
-                    let wvAdmgType = 'slashing';
-                    if (dd.options.isWeapon && dd.item) {
-                        wvAdmgType = dd.item.system?.damage?.type ?? "slashing";
-                    } else if (dd.action) {
-                        // Normalize the action name by converting it to lower case and trimming whitespace
-                        const aName = dd.action.name.toLowerCase().trim();
-                        // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
-                        const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
-                        // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
-                        const bludgeonRegex = /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
-                        // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
-                        const slashRegex = /(?:slash)/;
-
-                        if (slashRegex.test(aName)) {
-                            wvAdmgType = 'slashing';
-                        } else if (pierceRegex.test(aName)) {
-                            wvAdmgType = 'piercing';
-                        } else if (bludgeonRegex.test(aName)) {
-                            wvAdmgType = 'bludgeoning';
-                        }
-                        // default is slashing
+                    case '0':
+                    case '1': {
+                        wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, dd.options.isWeapon ? dd.item : undefined)
                     }
-                    wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, undefined, wvAdmgType);
-                }
-                    break;
+                        break;
 
-                default:
-                    break;
+                    case '2': {
+                        let wvAdmgType = 'slashing';
+                        if (dd.options.isWeapon && dd.item) {
+                            wvAdmgType = dd.item.system?.damage?.type ?? "slashing";
+                        } else if (dd.action) {
+                            // Normalize the action name by converting it to lower case and trimming whitespace
+                            const aName = dd.action.name.toLowerCase().trim();
+                            // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
+                            const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
+                            // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
+                            const bludgeonRegex = /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
+                            // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
+                            const slashRegex = /(?:slash)/;
+
+                            if (slashRegex.test(aName)) {
+                                wvAdmgType = 'slashing';
+                            } else if (pierceRegex.test(aName)) {
+                                wvAdmgType = 'piercing';
+                            } else if (bludgeonRegex.test(aName)) {
+                                wvAdmgType = 'bludgeoning';
+                            }
+                            // default is slashing
+                        }
+                        wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, undefined, wvAdmgType);
+                    }
+                        break;
+
+                    default:
+                        break;
+                }
             }
             if (wVaFormula)
                 bonusFormula.push('@wVa');
