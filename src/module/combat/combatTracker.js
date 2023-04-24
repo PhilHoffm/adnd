@@ -163,6 +163,11 @@ export class ARSCombat extends Combat {
      */
     async nextTurn() {
         console.log("combatTracker.js nextTurn START", this);
+
+        // using this to try and block race condition where system
+        // things initiative has started and adds last person in init to roll
+        this.beginningOfRound = false;
+
         let turn = this.turn ?? -1;
         let skip = this.settings.skipDefeated;
 
@@ -252,7 +257,7 @@ export class ARSCombat extends Combat {
      * @param {*} combat 
      */
     processNewRound() {
-        // console.log("combatTracker.js newRound", { combat });
+        console.log("combatTracker.js newRound", { combat });
         this.combatants.forEach(entry => {
             // clear saveCache
             this.processOneRoundFlags(entry);
@@ -270,6 +275,9 @@ export class ARSCombat extends Combat {
         if (rollInitEachRound) {
             const osricVariant = game.settings.get("osric", "osricVariant");
             const initSideVSide = game.settings.get("osric", "initSideVSide");
+            // using this to try and block race condition where system
+            // things initiative has started and adds last person in init to roll
+            this.beginningOfRound = true;
             await this.resetAll();
             // TODO: we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
@@ -332,7 +340,7 @@ export class ARSCombat extends Combat {
                     if (c.isOwner && c.isNPC && (c.initiative === null)) {
                         const lastInitiativeFormula = c.getFlag("osric", "lastInitiativeFormula");
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
-                        if (!lastInitiativeFormula && osricVariant == "2")
+                        if (!lastInitiativeFormula && Number(osricVariant) === 2)
                             formula += ' + @initSizeMod';
                         await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
                     }

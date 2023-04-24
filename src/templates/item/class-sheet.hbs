@@ -185,57 +185,54 @@
                             </div>
                         </li>
 
-                    {{#if item.system.matrixTable}}
-                        <div class="flexcol">
+                        {{#if item.system.matrixTable}}
                             <div class="flexcol">
-                                <span align="center"><b>AC</b></span>
-                                <div style="font-weight:bolder" class="flexrow">
-                                    <div></div>
-                                    <div>-10</div>
-                                    <div>-9</div>
-                                    <div>-8</div>
-                                    <div>-7</div>
-                                    <div>-6</div>
-                                    <div>-5</div>
-                                    <div>-4</div>
-                                    <div>-3</div>
-                                    <div>-2</div>
-                                    <div>-1</div>
-                                    <div>0</div>
-                                    <div>1</div>
-                                    <div>2</div>
-                                    <div>3</div>
-                                    <div>4</div>
-                                    <div>5</div>
-                                    <div>6</div>
-                                    <div>7</div>
-                                    <div>8</div>
-                                    <div>9</div>
-                                    <div>10</div>
-                                </div>
-                                <div class="flexrow">
-                                    <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
-                                </div>
-                                {{#each (lookup (lookup @root.config.matrix @root.config.settings.osricVariant) @root.item.system.matrixTable)}}
-                                <div class="flexrow">
-                                    <div><b>{{@key}}</b></div>
-                                        {{#each this }}
-                                            <div>{{this}}</div>
-                                        {{/each}}
+                                <div class="flexcol">
+                                    <span align="center"><b>AC</b></span>
+                                    <div style="font-weight:bolder" class="flexrow">
+                                        <div></div>
+                                        <div>-10</div>
+                                        <div>-9</div>
+                                        <div>-8</div>
+                                        <div>-7</div>
+                                        <div>-6</div>
+                                        <div>-5</div>
+                                        <div>-4</div>
+                                        <div>-3</div>
+                                        <div>-2</div>
+                                        <div>-1</div>
+                                        <div>0</div>
+                                        <div>1</div>
+                                        <div>2</div>
+                                        <div>3</div>
+                                        <div>4</div>
+                                        <div>5</div>
+                                        <div>6</div>
+                                        <div>7</div>
+                                        <div>8</div>
+                                        <div>9</div>
+                                        <div>10</div>
                                     </div>
-                                {{/each}}
-                                <div class="flexrow">
-                                    <span align="center"><b>Roll</b></span>
+                                    <div class="flexrow">
+                                        <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
+                                    </div>
+                                    {{#each (lookup (lookup @root.config.matrix @root.config.settings.osricVariant) @root.item.system.matrixTable)}}
+                                    <div class="flexrow">
+                                        <div><b>{{@key}}</b></div>
+                                            {{#each this }}
+                                                <div>{{this}}</div>
+                                            {{/each}}
+                                    </div>
+                                    {{/each}}
+                                    <div class="flexrow">
+                                        <span align="center"><b>Roll</b></span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    {{/if}}
+                        {{/if}}
+                    </div>
                 </div>
             {{/if}}
-
-
-            </div>
-
         </div> 
         {{!-- end of main tab --}}
 

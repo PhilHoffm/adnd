@@ -528,6 +528,8 @@ ARS.selectEffectKeys = [
     { name: "system.mods.damage.multiplier.ranged", mode: 4, value: "2" },
     { name: "system.mods.damage.multiplier.thrown", mode: 4, value: "2" },
 
+    { name: "system.mods.initiative", mode: 2, value: "1" },
+
     { name: "system.mods.levels.arcane", mode: 2, value: "1" },
     { name: "system.mods.levels.divine", mode: 2, value: "1" },
     { name: "system.mods.resist", mode: 0, value: "fire" },
@@ -1970,10 +1972,13 @@ ARS.rangeModifiers = {
 ARS.htmlBasicColors = {
     "red": "#FF0000",
     "green": "#008000",
+    "gold": "#FEB500",
     "blue": "#0000FF",
     "yellow": "#FFFF00",
     "cyan": "#00FFFF",
     "magenta": "#FF00FF",
+    "pink": "#F300FE",
+    "purple": "#582AEA",
     "black": "#000000",
     "white": "#FFFFFF",
     "gray": "#808080",

@@ -1120,12 +1120,14 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
             combatant.setFlag("osric", "lastInitiativeFormula", formula);
     }
 
+    if (combatant.actor?.system?.mods?.initiative)
+        formula += ' + @mods.initiative';
     if (combatant.actor.initiativeModifier)
         formula += ' + @initStatusMod';
     if (init.mod) formula += ` + ${init.mod}`
-    if (combat.current.turn && currentInitiative) {
+    if (!combat.beginningOfRound && combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
-    } else if (combat.current.turn && !currentInitiative) {
+    } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
         formula += ` +${combat._getLastInInitiative() + 1}`;
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));

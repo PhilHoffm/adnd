@@ -3,7 +3,7 @@
   "id": "osric",
   "title": "Advanced Roleplaying System",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
-  "version": "2023.04.22",
+  "version": "2023.04.23",
   "compatibility": {
     "minimum": "10",
     "verified": "10.291"
@@ -46,6 +46,6 @@
   ],
   "url": "https://gitlab.com/foundryprojects/systems/osric",
   "manifest": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v2023.04.22.zip",
+  "download": "https://gitlab.com/foundryprojects/systems/osric/-/raw/main/package/osric-v2023.04.23.zip",
   "license": "LICENSE.md"
 }

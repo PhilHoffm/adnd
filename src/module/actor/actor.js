@@ -232,8 +232,8 @@ export class ARSActor extends Actor {
     });
     promise.then(async (classHPData) => {
       await this.update(classHPData);
-      await this.updateTokenLight();
-      await this.updateTokenVision();
+      await this.getToken().updateLight();
+      await this.getToken().updateVision();
     });
   }
   /**
@@ -1767,177 +1767,6 @@ export class ARSActor extends Actor {
     //  
   }
 
-
-  //TODO: Move this and Vision to TokenDocument??
-  /**
-    * 
-    * Prepare token with light effects, or default for npc/pc
-    * 
-    * I've commented out the sight manipulation
-    * 
-    */
-  async updateTokenLight() {
-    // console.log("actor.js updateTokenLight ");
-    if (game.user.isGM) {
-      if (!game.osric.config.settings.automateLighting) {
-        console.log("actor.js updateTokenLight automateLighting disabled");
-        return;
-      }
-
-      // console.log("actor.js updateTokenLight", this);
-      const token = this.getToken();
-      if (token) {
-        const light = {
-          dim: 0,
-          bright: 0,
-          angle: 0,
-          // alpha: token.light.alpha,
-          luminosity: token.light.luminosity,
-          // color: 0,
-          animation: {
-            type: 0,
-          }
-        };
-        // console.log("actor.js updateTokenLight", token);
-        for (const effect of this.getActiveEffects()) {
-          for (const change of effect.changes) {
-            if (change.key === "special.light" && change.value.length) {
-              try {
-                // const [match, ...remain] = change.value?.match(/^(#[A-Z\d]+)(\s+(\d+)?\s?(\d+)?\s?(\d+)?\s?(\w+)?)?/i);
-                // const params = change.value.split(' ');
-                const details = JSON.parse(change.value.toLowerCase());
-                // console.log("actor.js updateTokenLight", { match, remain })
-                const color = details.color;
-                const dim = parseInt(details.dim) || 0;
-                const bright = parseInt(details.bright) || dim;
-                const angle = parseInt(details.angle) || 360;
-                const animationType = details.animation || null;
-                const alpha = parseFloat(details.alpha) || null;
-                console.log("actor.js updateTokenLight", { color, dim, bright, angle, animationType, alpha })
-                if (light.dim < dim || light.dim === 0 && dim) {
-                  light.dim = dim;
-                  light.bright = bright;
-                  light.angle = angle;
-                  light.color = color;
-                  light.animation.type = animationType;
-                  light.alpha = alpha;
-                }
-              } catch (err) {
-                ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formated incorrectly. It must be at least "{color: #htmlcolor dim:lightrange}"`);
-              }
-            }
-          }
-        }
-
-        // console.log("actor.js updateTokenLight========>", { token, light })
-        // token.update({ light })
-        // Hooks.call("osricUpdateToken", this, token, { light }, 600);
-        // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
-        // if (token?.target)
-        // const _timeout1 = setTimeout(async () => await token.update({ light }), 300);
-        await token.update({ light });
-      } else {
-        // console.log("actor.js updateTokenLight no token?", this)
-      }
-      // console.log("actor.js updateTokenLight", { lightFound, sightFound });
-    }
-  }
-
-  /**
-   * Update token vision based on effects applied
-   */
-  async updateTokenVision() {
-    // console.log("actor.js updateTokenVision ");
-    if (game.user.isGM) {
-      if (!game.osric.config.settings.automateVision) {
-        console.log("actor.js updateTokenVision automateVision disabled");
-        return;
-      }
-
-      // console.log("actor.js updateTokenVision", this);
-      const token = this.getToken();
-
-      if (token) {
-
-        const sight = {
-          enabled: false,
-          range: 0,
-          sightAngle: 360,
-          visionMode: 'basic',
-        };
-
-        // console.log("actor.js updateTokenVision", token);
-        for (const effect of this.getActiveEffects()) {
-          // console.log("actor.js updateTokenVision ", { effect })
-          for (const change of effect.changes) {
-            if (change.key === "special.vision" && change.value.length) {
-              try {
-                // const [match, ...remain] = change.value.match(/^(\d+)(\s?(\d+)?\s?(\d+)?)?/i);
-                // const params = change.value.split(' ');
-                const details = JSON.parse(change.value.toLowerCase());
-                const range = parseInt(details.range)
-                // const brightSight = parseInt(params[1]) || range;
-                const sightAngle = parseInt(details.angle) || 360;
-                const visionMode = details.mode || 'basic';
-                if (sight.range < range) {
-                  sight.enabled = true;
-                  sight.range = range;
-                  sight.sightAngle = sightAngle;
-                  sight.visionMode = visionMode;
-                }
-              } catch (err) {
-                ui.notifications.error(`VISION data field "${change.value}" is formated incorrectly. It must be at least "sightRange#"`);
-              }
-            }
-          }
-        }
-        if (!sight.enabled) {
-          function setSight(actor) {
-            sight.enabled = actor.prototypeToken.sight.enabled;
-            sight.range = actor.prototypeToken.sight.range;
-            sight.sightAngle = actor.prototypeToken.sight.angle;
-            sight.visionMode = actor.prototypeToken.sight.visionMode;
-          }
-          // console.log("actor.js updateTokenVision no sightFound")
-          let visionRange = 0;
-          if (this.type === 'npc') {
-            const visionCheck = `${this.system?.specialDefenses} ${this.system?.specialAttacks}`;
-            const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-            visionRange = match ? parseInt(remain[0]) : 0;
-            if (visionRange) {
-              sight.enabled = true;
-              sight.range = visionRange;
-            } else {
-              setSight(this)
-            }
-          } else if (this.type === 'character') {
-            setSight(this)
-          }
-        }
-
-
-        // console.log("actor.js updateTokenVision sight", { sight })
-        // if the actor has blind status we dont touch vision settings. Foundry will handle that
-        const blind = (this?.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
-        // console.log("actor.js updateTokenVision blind", { blind })
-        if (!blind) {
-          // Hooks.call("osricUpdateToken", this, token, { sight }, 300);
-          // const _timeout1 = setTimeout(async () => await token.update({sight}), 300);
-          // if (token?.target)
-          // const _timeout1 = setTimeout(async () => await token.update({ sight }), 300);
-          try {
-            await token.update({ sight })
-          } catch (err) {
-            console.warn(`${this.name}'s token update for site failed.`)
-          }
-        }
-
-      } else {
-        // console.log("actor.js updateTokenVision no token?", this)
-      }
-    }
-  }
-
   /**
    * getter for spellsByLevel array
    */
@@ -2528,16 +2357,6 @@ export class ARSActor extends Actor {
       }
     }
     function _processEffectTests(change, weapon) {
-      //trigger.string:action to apply
-      //direction.type.value:resultAction
-      //target.alignment.le:attack
-      // const keys = change.key.toLowerCase().split(':').map(text => text.trim());
-      // const resultAction = keys[1];
-      // target.alignment.le
-      // const triggers = keys[0].split(".").map(text => text.trim());
-      //target, alignment, le
-      // const [direction, triggerType, triggerValue] = triggers;
-
       // '{trigger: "ne,ce,le", type: "attack", formula: "1d6"}'
       const details = JSON.parse(change.value);
       const triggerValue = details.trigger;

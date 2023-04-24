@@ -221,6 +221,7 @@ class TokenAura extends PIXI.Graphics {
  * 
  */
 export class ARSTokenDocument extends TokenDocument {
+
     get nameRaw() {
         return this.name;
     }
@@ -276,6 +277,158 @@ export class ARSTokenDocument extends TokenDocument {
         // cleaned up data, now send to the super.
         return super.getTrackedAttributes(reducedData, _path);
     }
+
+    /**
+     * Prepare token with light effects or default for NPC/PC
+     */
+    async updateLight() {
+        // Check if the current user is a game master and if the lighting automation is enabled
+        if (game.user.isGM && game.osric.config.settings.automateLighting) {
+            const token = this;
+
+            const light = {
+                dim: 0,
+                bright: 0,
+                angle: 0,
+                luminosity: token.light.luminosity,
+                animation: {
+                    type: 0,
+                }
+            };
+
+            // Loop through each active effect on the token's actor
+            for (const effect of token.actor.getActiveEffects()) {
+                // Loop through each change in the effect
+                for (const change of effect.changes) {
+                    // If the change key is special.light and has a value
+                    if (change.key === "special.light" && change.value.length) {
+                        try {
+                            const details = JSON.parse(change.value.toLowerCase());
+                            const color = ARS.htmlBasicColors[details.color] ?
+                                ARS.htmlBasicColors[details.color] : details.color;
+                            const dim = parseInt(details.dim) || 0;
+                            const bright = parseInt(details.bright) || dim;
+                            const angle = parseInt(details.angle) || 360;
+                            const animationType = details.animation || null;
+                            const alpha = parseFloat(details.alpha) || null;
+
+                            // Update light object properties if the conditions are met
+                            if (light.dim < dim || (light.dim === 0 && dim)) {
+                                light.dim = dim;
+                                light.bright = bright;
+                                light.angle = angle;
+                                light.color = color;
+                                light.animation.type = animationType;
+                                light.alpha = alpha;
+                            }
+                        } catch (err) {
+                            // Show an error notification if the light data field is formatted incorrectly
+                            ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formatted incorrectly. It must be at least "{color: #htmlcolor, dim: lightrange}".`);
+                        }
+                    }
+                }
+            }
+
+            // Try to update the token's light properties
+            try {
+                await token.update({ light });
+            } catch (err) {
+                // Log a warning if the token update for light fails
+                console.warn(`${token.name}'s token update for light failed.`);
+            }
+        }
+    }
+
+    /**
+    * Update token vision based on effects applied
+    */
+    async updateVision() {
+        // If the user is not the game master, exit early
+        if (game.user.isGM && game.osric.config.settings.automateVision) {
+
+            // Get the token object from the current context
+            const token = this;
+            // Initialize default vision settings
+            const sight = {
+                enabled: false,
+                range: 0,
+                sightAngle: 360,
+                visionMode: 'basic',
+            };
+
+            // Iterate through active effects on the token's actor
+            for (const effect of token.actor.getActiveEffects()) {
+                // Iterate through effect changes
+                for (const change of effect.changes) {
+                    // Check if the change affects vision and has a value
+                    if (change.key === "special.vision" && change.value.length) {
+                        try {
+                            // Parse change value as JSON
+                            const details = JSON.parse(change.value.toLowerCase());
+                            const range = parseInt(details.range);
+                            const sightAngle = parseInt(details.angle) || 360;
+                            const visionMode = details.mode || 'basic';
+
+                            // Update vision settings if the new range is greater
+                            if (sight.range < range) {
+                                sight.enabled = true;
+                                sight.range = range;
+                                sight.sightAngle = sightAngle;
+                                sight.visionMode = visionMode;
+                            }
+                        } catch (err) {
+                            // Show error notification if the change value is not formatted correctly
+                            ui.notifications.error(`VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`);
+                        }
+                    }
+                }
+            }
+
+            // If no vision changes were found in the active effects
+            if (!sight.enabled) {
+                // Helper function to set vision settings from the actor's prototype token
+                function setSight(actor) {
+                    sight.enabled = actor.prototypeToken.sight.enabled;
+                    sight.range = actor.prototypeToken.sight.range;
+                    sight.sightAngle = actor.prototypeToken.sight.angle;
+                    sight.visionMode = actor.prototypeToken.sight.visionMode;
+                }
+
+                let visionRange = 0;
+
+                // Handle NPC vision settings
+                if (token.actor.type === 'npc') {
+                    const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
+                    const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+                    visionRange = match ? parseInt(remain[0]) : 0;
+
+                    if (visionRange) {
+                        sight.enabled = true;
+                        sight.range = visionRange;
+                    } else {
+                        setSight(token.actor);
+                    }
+                    // Handle character vision settings
+                } else if (token.actor.type === 'character') {
+                    setSight(token.actor);
+                }
+            }
+
+            // Check if the actor has the 'blind' status effect
+            const blind = (token.actor.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
+
+            // If the actor is not blind, update the token's vision settings
+            if (!blind) {
+                try {
+                    await token.update({ sight });
+                } catch (err) {
+                    console.warn(`${token.name}'s token update for vision failed.`);
+                }
+            }
+
+        }
+    }
+
 
     /**
      * //BUG:
