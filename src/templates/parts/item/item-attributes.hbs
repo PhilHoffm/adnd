@@ -7,15 +7,17 @@
         {{else}}
             <fieldset>
                 <legend>{{ localize "ARS.itemattributes" }}</legend>
-                <div class="item-header-titles flexrow">
-                    <div class="item-type">
-                        <label class="resource-label">{{localize "ARS.type"}}</label>
-                    </div>
-                    <div class="item-subtype">
-                        <label class="resource-label">{{localize "ARS.subtype"}}</label>
-                    </div>
-                    <div class="item-rarity">
-                        <label class="resource-label">{{localize "ARS.rarity"}}</label>
+                <div class="item-titles">
+                    <div class="item-header flexrow">
+                        <div class="item-type">
+                            <label class="resource-label">{{localize "ARS.type"}}</label>
+                        </div>
+                        <div class="item-subtype">
+                            <label class="resource-label">{{localize "ARS.subtype"}}</label>
+                        </div>
+                        <div class="item-rarity">
+                            <label class="resource-label">{{localize "ARS.rarity"}}</label>
+                        </div>
                     </div>
                 </div>
 
@@ -53,18 +55,20 @@
                 </div>
                 <fieldset class="border-top">
                     <legend>{{ localize "ARS.itemcharges" }}</legend>
-                    <div class="flexrow">
-                        {{!-- <div class="charge-min">
-                            <label class="resource-label">{{localize "ARS.resources.minimum"}}</label>
-                        </div> --}}
-                        <div class="charge-max">
-                            <label class="resource-label">{{localize "ARS.resources.maximum"}}</label>
-                        </div>
-                        <div class="charge-value">
-                            <label class="resource-label">{{localize "ARS.resources.used"}}</label>
-                        </div>
-                        <div class="charge-reuse">
-                            <label class="resource-label">{{localize "ARS.resources.reuse"}}</label>
+                    <div class="item-titles">
+                        <div class="item-header flexrow">
+                            {{!-- <div class="charge-min">
+                                <label class="resource-label">{{localize "ARS.resources.minimum"}}</label>
+                            </div> --}}
+                            <div class="charge-max">
+                                <label class="resource-label">{{localize "ARS.resources.maximum"}}</label>
+                            </div>
+                            <div class="charge-value">
+                                <label class="resource-label">{{localize "ARS.resources.used"}}</label>
+                            </div>
+                            <div class="charge-reuse">
+                                <label class="resource-label">{{localize "ARS.resources.reuse"}}</label>
+                            </div>
                         </div>
                     </div>
                     <div class="flexrow">

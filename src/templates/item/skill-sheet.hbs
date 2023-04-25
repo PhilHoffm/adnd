@@ -7,8 +7,8 @@
                 <input name="system.features.cost" type="number" value="{{system.features.cost}}" data-dtype="Number" />
             </div>
     </div>
-    <div class="item-titles skill-header">
-        <div class="skill-header flexrow">
+    <div class="item-titles">
+        <div class="item-header flexrow">
             <div class="skill-start">Target Type</div>
             <div class="skill-ability">Ability</div>
             <div class="skill-formula">Formula</div>
@@ -50,25 +50,25 @@
 
     <div class="skills-header">
         <div class="item-titles">
-            <div class="skill-header">
-                <h4 align="center">Modifiers</h4>
+            <div class="item-header">
+                <h4 align="center" data-tooltip="Customized modifiers applied during skill check">Modifiers</h4>
             </div>
         </div>
-        <div class="skill-header flexrow">
+        <div class="item-header flexrow">
             <div class="skill-start">Formula</div>
             <div class="skill-type">
                 <input name="system.features.modifiers.formula" type="text" value="{{system.features.modifiers.formula}}" />
             </div>
         </div>
     </div>
-    <div class="item-titles skill-header">
-        <div class="skill-header flexrow">
+    <div class="item-titles">
+        <div class="item-header flexrow">
             <div class="skill-start">Class</div>
             <div class="skill-start">Ability</div>
             <div class="skill-start">Armor</div>
             <div class="skill-start">Race</div>
             <div class="skill-start">Item</div>
-            <div class="skill-start">Kit</div>
+            <div class="skill-start" data-tooltip="Background or secondary skill set">BG</div>
             <div class="skill-start">Other</div>
         </div>
     </div>
@@ -109,12 +109,12 @@
     These are arrays of strings --}}
     <div class="skills-header">
         <div class="skill-header">
-            <h4 align="center">Misc (TODO)</h4>
+            <h4 align="center">Misc</h4>
         </div>
     </div>
     <div class="skill-header">
         <div class="skill-header flexrow">
-            <div class="skill-groups" data-tooltip="Groups separated by comma">Groups</div>
+            <div class="skill-groups" data-tooltip="Group names separated by comma">Groups</div>
         </div>
     </div>
     <div class="skill-header flexrow">

@@ -98,16 +98,16 @@ export default function () {
         if (['character', 'npc'].includes(effect.parent.type)) {
             // effect.parent.updateTokenLight();
             // effect.parent.updateTokenVision();
-            effect.parent.getToken().updateLight();
-            effect.parent.getToken().updateVision();
+            effect.parent.getToken()?.updateLight();
+            effect.parent.getToken()?.updateVision();
         }
     });
     Hooks.on("createActiveEffect", async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.getToken().updateLight();
-            effect.parent.getToken().updateVision();
+            effect.parent.getToken()?.updateLight();
+            effect.parent.getToken()?.updateVision();
         }
         //if creating a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
@@ -126,8 +126,8 @@ export default function () {
         if (!game.user.isGM) return;
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            effect.parent.getToken().updateLight();
-            effect.parent.getToken().updateVision();
+            effect.parent.getToken()?.updateLight();
+            effect.parent.getToken()?.updateVision();
         }
         // if deleting a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {

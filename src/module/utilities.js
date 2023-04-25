@@ -1285,49 +1285,46 @@ function getCurrentCPTotal(availableCurrency) {
     return totalAvailable;
 }
 /**
- * 
- * //TODO: This might generate confusing results but it does the right 
- * math and uses lowest currencies first
- * 
- * Calculate coins used when buying amount of currency type
- * We will try and use smaller coins first, or convert largest
- * currency to get to amount.
- * 
+ * Calculate coins used when buying an amount of a currency type.
+ * It prioritizes using smaller coins first or converting the largest currency
+ * to reach the target amount.
+ *
  * @param {*} availableCurrency actor.system.currency
  * @param {*} costAmount Integer
  * @param {*} costCurrency cp/sp/ep/gp/pp
- * @returns { available: newAvailableCurrency, spent: spent }
- * 
+ * @returns { available: newAvailableCurrency, spent: spent, change: change }
  */
 export function calculateCoins(availableCurrency, costAmount, costCurrency) {
     const variant = game.osric.config.settings.osricVariant;
     const currencyBaseExchange = ARS.currencyValue[variant];
-    // Step 1: convert the cost amount and currency type to base value
+
+    // Convert the cost amount and currency type to base value
     let costInBaseValue = costAmount * currencyBaseExchange[costCurrency];
 
-    console.log("utilities.js calculateCoins availableCurrency totalAvailable:", getCurrentCPTotal(availableCurrency), "Cost in CP", { costInBaseValue });
-
-    // Step 2: verify availableCurrency contains enough currency for the total cost
+    // Calculate the total available currency in base value
     let totalAvailable = 0;
     for (let currency in availableCurrency) {
         totalAvailable += availableCurrency[currency] * currencyBaseExchange[currency];
     }
+
+    // Return undefined if not enough currency is available
     if (totalAvailable < costInBaseValue) {
-        // return "Not enough currency available";
         return undefined;
     }
 
-    // Step 3: Exchange the lowest value currencies for the complete total amount needed
+    console.log("utilities.js calculateCoins availableCurrency totalAvailable:", getCurrentCPTotal(availableCurrency), "Cost in CP", { costInBaseValue });
+
+    // Exchange the lowest value currencies for the complete total amount needed
     let newAvailableCurrency = { ...availableCurrency };
     let spent = {};
-    // let currencies = Object.keys(currencyBaseExchange).reverse();
     let currencies = Object.keys(currencyBaseExchange);
+
+    // Loop through each currency from lowest to highest
     for (let i = 0; i < currencies.length; i++) {
         let currency = currencies[i];
-
-        // console.log("utilities.js calculateCoins 1", { costInBaseValue, currency });
-
         spent[currency] = 0;
+
+        // Keep exchanging currency until we reach the target cost in base value
         while (costInBaseValue >= currencyBaseExchange[currency] && newAvailableCurrency[currency] > 0) {
             costInBaseValue -= currencyBaseExchange[currency];
             newAvailableCurrency[currency]--;
@@ -1335,13 +1332,10 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
         }
     }
 
-    // console.log("utilities.js calculateCoins", { costInBaseValue });
-
-    // // If costInBaseValue is not 0, exchange larger currency to compensate
+    // If costInBaseValue is not 0, exchange larger currency to compensate
     for (let i = 0; i < currencies.length && costInBaseValue > 0; i++) {
         let currency = currencies[i];
 
-        // console.log("utilities.js calculateCoins", { currency, costInBaseValue });
         if (newAvailableCurrency[currency] > 0) {
             let needed = Math.ceil(costInBaseValue / currencyBaseExchange[currency]);
             if (needed <= newAvailableCurrency[currency]) {
@@ -1353,15 +1347,15 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
         }
     }
 
-    // console.log("utilities.js calculateCoins END 1", { costInBaseValue });
-    // if we have negative costInBaseValue, convert it to highest currency we can then default to CP
+    // If we have a negative costInBaseValue, convert it to the highest currency we can then default to CP
     let change = {};
     if (costInBaseValue < 0) {
         costInBaseValue = Math.abs(costInBaseValue);
         for (let i = currencies.length - 1; i >= 0 && costInBaseValue > 0; i--) {
             let currency = currencies[i];
             change[currency] = 0;
-            // console.log("utilities.js calculateCoins Math.abs(costInBaseValue)", { currency, costInBaseValue }, currencyBaseExchange[currency]);
+
+            // Keep converting until we reach the desired change in base value
             while (costInBaseValue >= currencyBaseExchange[currency]) {
                 newAvailableCurrency[currency]++;
                 change[currency]++;
@@ -1369,11 +1363,10 @@ export function calculateCoins(availableCurrency, costAmount, costCurrency) {
             }
         }
     }
-    console.log("utilities.js calculateCoins END", { costInBaseValue, newAvailableCurrency, spent, change });
 
     console.log("utilities.js calculateCoins newAvailableCurrency totalAvailable:", getCurrentCPTotal(newAvailableCurrency));
 
-    // Step 4: Return the new availableCurrency totals and the amount of each currency spent
+    // Return the new availableCurrency totals and the amount of each currency spent and the change
     return { available: newAvailableCurrency, spent: spent, change: change };
 }
 

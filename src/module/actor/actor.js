@@ -232,8 +232,8 @@ export class ARSActor extends Actor {
     });
     promise.then(async (classHPData) => {
       await this.update(classHPData);
-      await this.getToken().updateLight();
-      await this.getToken().updateVision();
+      await this.getToken()?.updateLight();
+      await this.getToken()?.updateVision();
     });
   }
   /**

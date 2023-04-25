@@ -51,14 +51,14 @@
 
 
             {{#includes item.type 'item||container||armor||weapon||potion||spell'}}
-                <div class="item-header-titles flexrow">
-                    <div class="item-quantity short-number">
+                <div class="item-titles flexrow">
+                    <div class="item-header item-quantity short-number">
                         <label class="resource-label">Quantity</label>
                     </div>
-                    <div class="item-weight short-number">
+                    <div class="item-header item-weight short-number">
                         <label class="resource-label">Weight</label>
                     </div>
-                    <div class="item-cost longer-number">
+                    <div class="item-header item-cost longer-number">
                         {{#if item.isIdentified}}
                         <label class="resource-label">Cost</label>
                         {{else}}
@@ -67,7 +67,7 @@
                     </div>
                     {{#if isGM}}
                     {{#if item.system.attributes.magic}}
-                        <div class="item-xp">
+                        <div class="item-header item-xp">
                             <label class="resource-label">XP</label>
                         </div>
                     {{/if}}
