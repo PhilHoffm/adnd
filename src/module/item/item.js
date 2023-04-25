@@ -266,6 +266,14 @@ export class ARSItem extends Item {
     return itemAtCost ? Math.ceil(itemAtCost + (itemAtCost * (margin * 0.01))) : 0;
   }
 
+  /** getter to return boolean if this item can be looted */
+  get lootable() {
+    return (this.system?.attributes?.type !== 'No-Drop' && this.system?.attributes?.subtype !== 'No-Drop');
+  }
+  get notLootable() {
+    return (!this.lootable);
+  }
+
   async _preCreate(data, options, user) {
     // do stuff to data, options, etc
     // console.log("item.js _preCreate", { data, options, user })

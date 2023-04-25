@@ -1951,7 +1951,8 @@ ARS.itemTypes = [
     "Tack and Harness",
     "Tool",
     "Transport",
-    "Other"
+    "Other",
+    "No-Drop"
 ];
 
 ARS.itemRarityTypes = [
