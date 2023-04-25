@@ -1055,7 +1055,10 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
                 initSpeed = parseInt(item.system.attack.speed) || 0;
                 break;
             case 'spell':
-                initSpeed = parseInt(item.system.castingTime) || 0;
+                if (Number(item.system.castingTime))
+                    initSpeed = Number(item.system.castingTime);
+                else // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
+                    initSpeed = 99;
                 break;
 
             default:

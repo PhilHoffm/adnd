@@ -12,7 +12,8 @@
                     </div>
                     <div class="short-spell-field text-trunc">{{localize "ARS.level"}}</div>
                     <div class="short-spell-field text-trunc">{{localize "ARS.status"}}</div>
-                    <div class="short-spell-field text-trunc" data-tooltip="Components">{{localize "ARS.components"}}</div>
+                    <div class="short-spell-field text-trunc" data-tooltip="{{localize "ARS.components"}}">{{localize "ARS.componentsAbbr"}}</div>
+                    <div class="short-spell-field text-trunc" data-tooltip="{{localize "ARS.casttime"}}">{{localize "ARS.casttimeAbbr"}}</div>
                     <div class="long-spell-field">{{localize "ARS.range"}}</div>
                     <div class="">{{localize "ARS.aoe"}}</div>
                     <div class="memorization-controls"></div>
@@ -39,6 +40,7 @@
                                     <div class="short-spell-field text-trunc">{{memslot.level}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.cast}}Used{{else}}Ready{{/if}}</div>
                                     <div class="short-spell-field text-trunc">{{#if memslot.spellItem.system.components.verbal}}V{{/if}}{{#if memslot.spellItem.system.components.somatic}}S{{/if}}{{#if memslot.spellItem.system.components.material}}M{{/if}}</div>
+                                    <div class="short-spell-field text-trunc" data-tooltip="{{memslot.spellItem.system.castingTime}}">{{memslot.spellItem.system.castingTime}}</div>
                                     <div class="long-spell-field text-trunc" data-tooltip="{{memslot.spellItem.system.range}}">{{memslot.spellItem.system.range}}</div>
                                     <div class="text-trunc" data-tooltip="{{memslot.spellItem.system.areaOfEffect}}">{{memslot.spellItem.system.areaOfEffect}}</div>
                                     <div class="memorization-controls">
