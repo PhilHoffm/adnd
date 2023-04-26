@@ -16,7 +16,10 @@ export function addBrowserButton(app, html) {
             console.log("item-browser.js browserButton", { env })
             if (!game.osric.ui.itembrowser) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
-                return;
+                // return;
+                game.osric.ui = {
+                    itembrowser: new ARSItemBrowser(),
+                }
             }
             if (game.osric.ui?.itembrowser._getTargetOfItem()) {
                 game.osric.ui.itembrowser.render(true);
@@ -238,7 +241,7 @@ export class ARSItemBrowser extends Application {
         let worldItems = [];
         // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
         if (!game?.osric?.library?.packs?.items) {
-            ui.notifications.warn(`Item browser is loading data...please wait.`);
+            ui.notifications.warn(`Item browser is loading pack data...please wait.`);
             return;
         }
         const packItems = game.osric.library.packs.items;

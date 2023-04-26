@@ -79,6 +79,7 @@ export class ARSItemSheet extends ItemSheet {
   }
   /** @override */
   async getData() {
+    const variant = parseInt(game.osric.config.settings.osricVariant) ?? 0;
     const baseData = await super.getData();
 
     const sheetData = {
@@ -100,15 +101,12 @@ export class ARSItemSheet extends ItemSheet {
     baseData.item.isScroll = (this.item.type === 'spell' && this.item.system?.attributes?.type.toLowerCase() === 'scroll');
 
     // sheetData.item.wvaDetails = (this.item.type === 'armor' && this.item.system.armorstyle? '' : '')
-    if (this.item.type === 'armor' && this.item.system.armorstyle) {
-      const variant = parseInt(game.osric.config.settings.osricVariant);
+    if (variant === 2 && this.item.type === 'armor' && this.item.system.armorstyle) {
       const atkMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';
       const atkDetails = Object.entries(atkMods).map(([dmgType, modifierValue]) => `${dmgType}: ${modifierValue}`).join(", ");
       sheetData.item.wvaDetails = atkMods;
-    } else {
-      sheetData.item.wvaDetails = undefined;
-    }
-    if (this.item.type === 'weapon' && this.item.system.weaponstyle) {
+    } else if ((variant === 0 || variant === 1) &&
+      this.item.type === 'weapon' && this.item.system.weaponstyle) {
       let variant = parseInt(game.osric.config.settings.osricVariant);
       if (variant <= 1) variant = 1;
       const atmMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.weaponstyle] ?? '';

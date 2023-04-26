@@ -539,7 +539,7 @@ export class ARSActor extends Actor {
   _prepareArmorClass(data) {
     // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
-    const useAD = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
+    const useArmorDamage = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
     data.armorClass = {};
 
     let bestArmor = data.attributes.ac.value;
@@ -566,7 +566,9 @@ export class ARSActor extends Actor {
     for (const item of data.armors) {
 
       //if using armor damage and the protection points are 0 and max protection points > 0 dont coint it.
-      if (useAD && parseInt(item.system.protection.points.value) < 1 && parseInt(item.system.protection.points.max) > 0)
+      if (useArmorDamage &&
+        parseInt(item.system.protection.points.value) < 1 &&
+        parseInt(item.system.protection.points.max) > 0)
         continue;
 
       // console.log("actor.js _prepareArmorClass", item)
@@ -742,7 +744,6 @@ export class ARSActor extends Actor {
       const modValue = parseInt(data.mods.ac.rear.value || 0);
       armorRearMod = -(modValue);
     }
-
     //----------------
 
     // if (data.mods?.ac?.melee?.value) {

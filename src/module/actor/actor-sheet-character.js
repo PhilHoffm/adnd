@@ -14,7 +14,7 @@ export class ARSCharacterSheet extends ARSActorSheet {
             template: "systems/osric/templates/actor/character-sheet.hbs",
             // template: "systems/osric/templates/actor/character-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
-            width: 660,
+            width: 600,
             height: 700,
             // height: "auto",
             tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
