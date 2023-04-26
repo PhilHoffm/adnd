@@ -2078,28 +2078,48 @@ export class ARSActor extends Actor {
     return this.effectiveLevel;
   }
 
-  //getter to return HD, HDMOD
+  /**
+   * This class method returns the hit dice and hit dice modifier values
+   * for an object depending on its type.
+   * @returns {Array} An array containing the hit dice and hit dice modifier values.
+   */
   get getHitDice() {
+    // Check if the object type is 'npc'
     if (this.type === 'npc') {
-      const hitDice = this.system.hitdice;
-      const [match, ...remain] = hitDice.match(/^(\d+)(([+\-])(\d+))?/);
-      let hdValue = 0;
-      if (remain.length) {
-        hdValue = remain[0];
-        let modType = remain[2] || '';
-        let modValue = remain[3] || 0;
-        if (hdValue) hdValue = parseInt(hdValue);
-        if (modValue) modValue = parseInt(`${modType}${modValue}`) || 0;
-        // console.log("actor.js hdcalc getHitDice", { hdValue, modValue })
-        return ([hdValue, modValue]);
+      // Retrieve the hit dice string from the system object
+      const hitDiceString = this.system.hitdice;
+
+      // Extract the hit dice value and modifier from the hit dice string using a regex pattern
+      const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
+
+      // If there is a hit dice value and/or modifier in the hit dice string
+      if (hitDiceValue) {
+        // Parse the hit dice value as an integer
+        const parsedHitDiceValue = parseInt(hitDiceValue);
+
+        // Set default modifier type and value
+        const parsedModifierType = modifierType || '';
+        const parsedModifierValue = modifierValue || 0;
+
+        // Calculate the modifier value by combining the modifier type and value
+        const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+
+        // Return the hit dice value and modifier as an array
+        return [parsedHitDiceValue, calculatedModifierValue];
       }
     } else {
+      // If the object type is not 'npc', return the maximum level and 0 as the modifier
       return [this.getMaxLevel(), 0];
     }
+
+    // If no hit dice value is found, return 0 for both the hit dice and modifier
     return [0, 0];
   }
 
+
   /**
+   * Calculates the effective magic potency based on the type, hit dice, and system modifiers
+   * 
    * Table 48: Hit Dice Vs. Immunity
    * Hit Dice             Hits creatures requiring
    * 4+1 or more          +1 weapon
@@ -2112,28 +2132,38 @@ export class ARSActor extends Actor {
    * return nMod 
    */
   get effectiveMagicPotency() {
-    let nMod = 0;
+    // Initialize the magic potency modifier
+    let magicPotencyModifier = 0;
+
+    // Check if the current instance is of type 'npc'
     if (this.type === 'npc') {
-      const [hd, hdmod] = this.getHitDice;
-      const effectiveHD = this.getEffectiveHD;
-      //TODO: Manage the variant type settings here
-      // const osricVariant = ARS.settings.osricVariant;
-      if (effectiveHD > 10 || (hd >= 10 && hdmod >= 4)) {
-        nMod = 4;
-      } else if (effectiveHD > 9 || (hd >= 8 && hdmod >= 3)) {
-        nMod = 3;
-      } else if (effectiveHD > 7 || (hd >= 6 && hdmod >= 2)) {
-        nMod = 2;
-      } else if (effectiveHD > 5 || (hd >= 4 && hdmod >= 1)) {
-        nMod = 1;
+      // Destructure hit dice and hit dice modifier
+      const [hitDice, hitDiceModifier] = this.getHitDice;
+      // Get the effective hit dice value
+      const effectiveHitDice = this.getEffectiveHD;
+
+      // Determine the magic potency modifier based on effective hit dice and hit dice values
+      if (effectiveHitDice > 10 || (hitDice >= 10 && hitDiceModifier >= 4)) {
+        magicPotencyModifier = 4;
+      } else if (effectiveHitDice > 9 || (hitDice >= 8 && hitDiceModifier >= 3)) {
+        magicPotencyModifier = 3;
+      } else if (effectiveHitDice > 7 || (hitDice >= 6 && hitDiceModifier >= 2)) {
+        magicPotencyModifier = 2;
+      } else if (effectiveHitDice > 5 || (hitDice >= 4 && hitDiceModifier >= 1)) {
+        magicPotencyModifier = 1;
       }
     }
 
-    const modsPotency = parseInt(this.system.mods?.magicpotency) || 0;
-    if (!nMod || nMod < modsPotency)
-      nMod = modsPotency;
+    // Get the magic potency system modifier, defaulting to 0 if not set
+    const systemMagicPotencyModifier = parseInt(this.system.mods?.magicpotency) || 0;
 
-    return nMod;
+    // Set the final magic potency modifier as the greater of the calculated modifier or the system modifier
+    if (!magicPotencyModifier || magicPotencyModifier < systemMagicPotencyModifier) {
+      magicPotencyModifier = systemMagicPotencyModifier;
+    }
+
+    // Return the final magic potency modifier
+    return magicPotencyModifier;
   }
 
 
