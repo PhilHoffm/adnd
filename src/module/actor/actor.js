@@ -105,6 +105,7 @@ export class ARSActor extends Actor {
     return Math.max(...Object.keys(obj).map(Number));
   }
 
+  //helper to get the single slice of the array specific to this combatlevel
   getMatrixSliceByLevel(matrixAs, combatLevel) {
     // Get the matrix variant from the game configuration
     const variant = Number(game.osric.config.settings.osricVariant);
@@ -284,12 +285,6 @@ export class ARSActor extends Actor {
     // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
     await this._prepareMemorization(data);
-
-    //
-
-    // // make sure lighting/vision is set if this has a token
-    // await this.updateTokenLight();
-    // await this.updateTokenVision();
   }
 
   /**

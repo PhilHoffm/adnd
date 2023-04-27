@@ -34,98 +34,101 @@ export function addBrowserButton(app, html) {
 }
 export class ARSItemBrowser extends Application {
     constructor(app) {
-        super(app)
+        super(app);
         this.items = [];
 
-        //TODO: the idea behind listOptions (not used right now) is that we might add a drop down instead of free form text
-        // each time a filter is run it would build the drop down based on that fields options
-        // but, free form gives the option to use regex so... not sure, will see
-        this.filters = {
-            type: 'item',
-            source: 'All',
-            general: {
-                name: '',
-                description: '',
-            },
+        // Initialize filters object with default values and optional listOptions for future implementation
+        this.initFilters();
+    }
 
+    /**
+     * Initialize filters object
+     * - The idea behind listOptions (not used right now) is that we might add a dropdown instead of free form text
+     * - Each time a filter is run, it would build the dropdown based on that field's options
+     * - But, free form gives the option to use regex so... not sure, will see
+     */
+    initFilters() {
+        this.filters = {
+            type: 'item', // Filter by item type
+            source: 'All', // Filter by source, default is 'All'
+            general: {
+                name: '', // Filter by name
+                description: '', // Filter by description
+            },
             spell: {
                 type: {
-                    value: '',
+                    value: '', // Filter by spell type
                 },
                 level: {
-                    value: '1',
-                    listOptions: [],
+                    value: '1', // Filter by spell level, default is '1'
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 sphere: {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by spell sphere
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 school: {
-                    value: '',
-                    listOptions: [],
-                }
+                    value: '', // Filter by spell school
+                    listOptions: [], // Optional listOptions for future implementation
+                },
             },
-
             weapon: {
                 'attack.type': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by weapon attack type
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'damage.normal': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by weapon normal damage
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'damage.type': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by weapon damage type
+                    listOptions: [], // Optional listOptions for future implementation
                 },
             },
-
             armor: {
                 'protection.type': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by armor protection type
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'protection.ac': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by armor protection AC value
+                    listOptions: [], // Optional listOptions for future implementation
                 },
             },
             skill: {
                 'groups': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by skill group
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'features.cost': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by skill feature cost
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'features.ability': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by skill feature ability
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'features.modifiers.formula': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by skill feature modifiers formula
+                    listOptions: [], // Optional listOptions for future implementation
                 },
             },
             item: {
                 'attributes.type': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by item attribute type
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'attributes.subtype': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by item attribute subtype
+                    listOptions: [], // Optional listOptions for future implementation
                 },
                 'attributes.rarity': {
-                    value: '',
-                    listOptions: [],
+                    value: '', // Filter by item attribute rarity
+                    listOptions: [], // Optional listOptions for future implementation
                 },
-            }
-
+            },
         };
-
     }
 
     static get defaultOptions() {
