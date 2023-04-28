@@ -24,7 +24,7 @@
             {{#each actor.inventoryItems as |item id|}}
                 {{#if item.containedIn}}
                 {{else}}
-                    {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item config=@root.config}}
+                    {{> "systems/ars/templates/parts/actor/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item config=@root.config}}
                 {{/if}}
             {{/each}}
         </div>

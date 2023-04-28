@@ -108,7 +108,7 @@ export function buildActionGroups(object, data) {
         Object.values(groupList).forEach((entry) => {
 
             const actionList = object.system.actions.filter((action) => { return action.name === entry.name });
-            const collapsedState = object.getFlag("osric", `actions.${entry.name}.display.collapsedState`) || 'none';
+            const collapsedState = object.getFlag("ars", `actions.${entry.name}.display.collapsedState`) || 'none';
             data[entry.name] = {
                 // id: randomID(16),
                 // tag: entry.name.slugify({ strict: true }),
@@ -536,9 +536,9 @@ export async function toggleActionView(event) {
 
     const source = (sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject);
 
-    const collapsedState = source.getFlag("osric", `actions.${actionGroup}.display.collapsedState`) || 'none';
+    const collapsedState = source.getFlag("ars", `actions.${actionGroup}.display.collapsedState`) || 'none';
     const newState = collapsedState === 'none' ? 'block' : 'none';
-    source.setFlag("osric", `actions.${actionGroup}.display.collapsedState`, newState);
+    source.setFlag("ars", `actions.${actionGroup}.display.collapsedState`, newState);
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 

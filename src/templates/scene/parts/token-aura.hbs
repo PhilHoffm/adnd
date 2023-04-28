@@ -8,21 +8,21 @@
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraEnabled"}}</label>
-        <input type="checkbox" name="flags.osric.aura.isEnabled" {{checked object.flags.osric.aura.isEnabled}}/>
+        <input type="checkbox" name="flags.ars.aura.isEnabled" {{checked object.flags.ars.aura.isEnabled}}/>
         <p class="hint">{{ localize 'TOKEN.AuraEnabledTT' }}</p>
     </div>    
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraSquare"}}</label>
-        <input type="checkbox" name="flags.osric.aura.isSquare" {{checked object.flags.osric.aura.isSquare}}/>
+        <input type="checkbox" name="flags.ars.aura.isSquare" {{checked object.flags.ars.aura.isSquare}}/>
         <p class="hint">{{ localize 'TOKEN.AuraSquareTT' }}</p>
     </div>    
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraColor"}}</label>
         <div class="flexrow">
-            <input type="color" value="{{object.flags.osric.aura.color}}" data-edit="flags.osric.aura.color" />
-            <input type="text" value="{{object.flags.osric.aura.color}}" name="flags.osric.aura.color" />
+            <input type="color" value="{{object.flags.ars.aura.color}}" data-edit="flags.ars.aura.color" />
+            <input type="text" value="{{object.flags.ars.aura.color}}" name="flags.ars.aura.color" />
         </div>
         <p class="hint">{{ localize 'TOKEN.AuraColorTT' }}</p>
     </div>    
@@ -30,29 +30,29 @@
     <div class="form-group">
         <label>{{localize "TOKEN.AuraOpacity"}}</label>
         <div class="flexrow">
-            <input type="range" value="{{object.flags.osric.aura.opacity}}" name="flags.osric.aura.opacity" step="0.1" min="0" max="1" />
-            <span class="range-value" placeholder="0.5">{{object.flags.osric.aura.opacity}}</span>
+            <input type="range" value="{{object.flags.ars.aura.opacity}}" name="flags.ars.aura.opacity" step="0.1" min="0" max="1" />
+            <span class="range-value" placeholder="0.5">{{object.flags.ars.aura.opacity}}</span>
         </div>
         <p class="hint">{{ localize 'TOKEN.AuraOpacityTT' }}</p>
     </div>    
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraDistance"}}</label>
-        <input type="number" data-dtype="Number" value="{{object.flags.osric.aura.distance}}" step="any" min="1" name="flags.osric.aura.distance" placeholder="10"/>
+        <input type="number" data-dtype="Number" value="{{object.flags.ars.aura.distance}}" step="any" min="1" name="flags.ars.aura.distance" placeholder="10"/>
         <p class="hint">{{ localize 'TOKEN.AuraDistanceTT' }}</p>
     </div>    
 
     <div class="form-group">
         <label>{{localize "TOKEN.AuraPermission"}}</label>
-        {{!-- <input type="text" value="{{object.flags.osric.aura.permission}}" name="flags.osric.aura.permission" /> --}}
+        {{!-- <input type="text" value="{{object.flags.ars.aura.permission}}" name="flags.ars.aura.permission" /> --}}
 
 
-        {{!-- <select name="flags.osric.aura.permission">
-            {{selectOptions config.auraPermissisions selected=object.flags.osric.aura.permission localize=true}}
+        {{!-- <select name="flags.ars.aura.permission">
+            {{selectOptions config.auraPermissisions selected=object.flags.ars.aura.permission localize=true}}
         </select> --}}
 
-        <select name="flags.osric.aura.permission">
-            {{#select object.flags.osric.aura.permission}}
+        <select name="flags.ars.aura.permission">
+            {{#select object.flags.ars.aura.permission}}
                 {{#each config.auraPermissisions as |name type|}}
                 {{log "token-aura.hbs auraPermissisions name" name}}
                 {{log "token-aura.hbs auraPermissisions type" type}}

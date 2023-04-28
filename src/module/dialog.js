@@ -23,7 +23,7 @@ export async function dialogQuantity(mincount = 0, maxcount = 1, default_amount 
     // if default set to 0 we set it to maxcount (for loot mode)
     if (!default_amount) default_amount = maxcount;
 
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-quantity.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-quantity.hbs", {
         question,
         mincount,
         maxcount,
@@ -98,13 +98,13 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
     const defaultRollMode = game.settings.get("core", "rollMode");
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const situationalDice = await game.user.getFlag("osric", 'situationalDice') || [];
+    const situationalDice = await game.user.getFlag("ars", 'situationalDice') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
     }
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-situational-modifier.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-situational-modifier.hbs", {
         flavor,
         question,
         min,
@@ -123,7 +123,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
         if (modifier > max) modifier = max;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("osric", 'situationalDice', situationalDice);
+        game.user.setFlag("ars", 'situationalDice', situationalDice);
         // game.settings.get("core", "rollMode")
         return { mod: modifier, rollMode: form.rollMode.value };
     }
@@ -159,7 +159,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
  */
 export async function dialogGetInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
 
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-inventory-item.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-inventory-item.hbs", {
         actor,
         title,
         question,
@@ -215,7 +215,7 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
         if (item) items.push(item);
     }
     console.log("dialog.js dialogShowItems", { text, itemList, items })
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-show-items.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-show-items.hbs", {
         text,
         items,
         CONFIG,
@@ -308,13 +308,13 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
     // console.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const attackDice = await game.user.getFlag("osric", 'getAttack') || [];
+    const attackDice = await game.user.getFlag("ars", 'getAttack') || [];
     if (attackDice[title.slugify({ strict: true })]) {
         const mod = parseInt(attackDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
     }
 
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-attack.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-get-attack.hbs", {
         flavor,
         defmod,
         CONFIG,
@@ -329,7 +329,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
         const acLocation = form.acLocation.value;
 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("osric", 'getAttack', attackDice);
+        game.user.setFlag("ars", 'getAttack', attackDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
         // console.log("dialog.js getAttack", { result })
         return result;
@@ -370,13 +370,13 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
     let defmod = 0;
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const damageDice = await game.user.getFlag("osric", 'getDamage') || [];
+    const damageDice = await game.user.getFlag("ars", 'getDamage') || [];
     if (damageDice[title.slugify({ strict: true })]) {
         const mod = parseInt(damageDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
     }
 
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-get-damage.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-get-damage.hbs", {
         flavor,
         defmod,
         CONFIG,
@@ -391,7 +391,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
         const dmgAdjustment = form.dmgAdjustment.value;
 
         damageDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("osric", 'getDamage', damageDice);
+        game.user.setFlag("ars", 'getDamage', damageDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, dmgAdjustment: dmgAdjustment };
         return result;
     }
@@ -431,14 +431,14 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
 
     const defaultRollMode = game.settings.get("core", "rollMode");
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const situationalDice = await game.user.getFlag("osric", 'situationalInitiative') || [];
+    const situationalDice = await game.user.getFlag("ars", 'situationalInitiative') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
         // casting = situationalDice[title.slugify({ strict: true })].casting;
     }
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-initiative-modifier.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-initiative-modifier.hbs", {
         flavor,
         question,
         defmod,
@@ -457,7 +457,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         if (isNaN(modifier)) modifier = 0;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
-        game.user.setFlag("osric", 'situationalInitiative', situationalDice);
+        game.user.setFlag("ars", 'situationalInitiative', situationalDice);
         return { mod: modifier, casting: casting, rollMode: form.rollMode.value };
     }
 

@@ -9,7 +9,7 @@
             <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
             <div class="flexrow">
                 {{#if item.contains}}
-                    {{#if (eq item.flags.osric.display.collapsedState 'none')}}
+                    {{#if (eq item.flags.ars.display.collapsedState 'none')}}
                         <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
                     {{/if}}
                 {{/if}}
@@ -33,9 +33,9 @@
         </div>
     </li>
     {{#if item.contains}}
-        <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.flags.osric.display.collapsedState}}">
+        <div class="in-container" data-container-id="{{item.id}}" style="display: {{item.flags.ars.display.collapsedState}}">
             {{#each item.contains as |subItem subId|}}
-                {{> "systems/osric/templates/parts/actor/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
+                {{> "systems/ars/templates/parts/actor/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
             {{/each}}
         </div>
     {{/if}}

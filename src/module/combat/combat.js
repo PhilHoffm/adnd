@@ -70,7 +70,7 @@ export class CombatManager {
             return newTotal;
         };
 
-        const saveCache = targetToken ? await targetToken.document.getFlag("osric", "saveCache") : undefined;
+        const saveCache = targetToken ? await targetToken.document.getFlag("ars", "saveCache") : undefined;
         const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
         // let checkedTargeted = false;
         // loop through each damage formula rolled
@@ -384,7 +384,7 @@ export class CombatManager {
             "game": game,
         };
 
-        const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+        const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
 
         let chatData = {
             content: content,
@@ -396,7 +396,7 @@ export class CombatManager {
         ChatMessage.applyRollMode(chatData, rollMode);
         ChatMessage.create(chatData);
 
-        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("osric", "initCasting")) {
+        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("ars", "initCasting")) {
             const combat = targetToken.combatant.combat;
             const currentInitiative = combat._getCurrentTurnInitiative();
             // only show message if target initiative hasnt passed yet
@@ -766,7 +766,7 @@ export class CombatManager {
      */
     static armorDamage(target, dd) {
         // system variant 2 uses armor damage system, 1 armor damage per die of damage
-        if (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage) {
+        if (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.variant2ArmorDamage) {
             let armorDamageTotal = 0;
             dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
             console.log("combat.js armor damage", { target, armorDamageTotal });

@@ -6,21 +6,21 @@ ARS.settings = {};
 
 // ARS.icons.general = {
 //     combat = {
-//         "cast": "systems/osric/icons/general/RangedColor.png",
-//         "damage": "systems/osric/icons/general/DamageColor.png",
-//         "heal": "systems/osric/icons/general/HealColor.png",
-//         "effect": "systems/osric/icons/general/EffectColor.png",
-//         "castmelee": "systems/osric/icons/general/MeleeColor.png",
-//         "castrange": "systems/osric/icons/general/RangedColor.png",
-//         "range": "systems/osric/icons/general/RangedColor.png",
-//         "melee": "systems/osric/icons/general/MeleeColor.png",
-//         "thrown": "systems/osric/icons/general/RangedColor.png",
+//         "cast": "systems/ars/icons/general/RangedColor.png",
+//         "damage": "systems/ars/icons/general/DamageColor.png",
+//         "heal": "systems/ars/icons/general/HealColor.png",
+//         "effect": "systems/ars/icons/general/EffectColor.png",
+//         "castmelee": "systems/ars/icons/general/MeleeColor.png",
+//         "castrange": "systems/ars/icons/general/RangedColor.png",
+//         "range": "systems/ars/icons/general/RangedColor.png",
+//         "melee": "systems/ars/icons/general/MeleeColor.png",
+//         "thrown": "systems/ars/icons/general/RangedColor.png",
 //     },
 // }
 
 ARS.icons = {
     "general": {
-        "move": "systems/osric/icons/general/footprint-left.png",
+        "move": "systems/ars/icons/general/footprint-left.png",
         "items": {
             "item": "icons/commodities/leather/leather-bolt-brown.webp",
             "ability": "icons/skills/social/wave-halt-stop.webp",
@@ -49,7 +49,7 @@ ARS.icons = {
             "thrown": "icons/weapons/thrown/bomb-fuse-red-black.webp",
             "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
             "effects": {
-                "defeated": "systems/osric/icons/general/rip.png",
+                "defeated": "systems/ars/icons/general/rip.png",
             }
         },
         "currency": {
@@ -67,21 +67,21 @@ ARS.icons = {
 
 ARS.sounds = {
     initiative: {
-        'start': 'systems/osric/sounds/init/alert1.wav',
-        'turn': 'systems/osric/sounds/init/alert2.wav',
+        'start': 'systems/ars/sounds/init/alert1.wav',
+        'turn': 'systems/ars/sounds/init/alert2.wav',
     },
     save: {
-        'success': 'systems/osric/sounds/checks/success-fanfare-trumpets.mp3',
-        'failure': 'systems/osric/sounds/checks/failure_slide.mp3',
+        'success': 'systems/ars/sounds/checks/success-fanfare-trumpets.mp3',
+        'failure': 'systems/ars/sounds/checks/failure_slide.mp3',
     },
     combat: {
-        'melee-hit': 'systems/osric/sounds/combat/sword-hit.wav',
-        'melee-miss': 'systems/osric/sounds/combat/sword-miss.mp3',
-        'melee-hit-crit': 'systems/osric/sounds/combat/sword-hit-crit.wav',
-        'missile-hit': 'systems/osric/sounds/combat/arrow-hit.wav',
-        'missile-miss': 'systems/osric/sounds/combat/arrow-miss.WAV',
-        'missile-hit-crit': 'systems/osric/sounds/combat/sword-hit-crit.wav',
-        'death': 'systems/osric/sounds/combat/death-wilhelm.wav',
+        'melee-hit': 'systems/ars/sounds/combat/sword-hit.wav',
+        'melee-miss': 'systems/ars/sounds/combat/sword-miss.mp3',
+        'melee-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
+        'missile-hit': 'systems/ars/sounds/combat/arrow-hit.wav',
+        'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV',
+        'missile-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
+        'death': 'systems/ars/sounds/combat/death-wilhelm.wav',
     }
 };
 
@@ -1903,7 +1903,7 @@ ARS.currencyType = [
 ]
 
 // These values are a copper base value. 
-// // game.osric.config.settings.osricVariant
+// // game.ars.config.settings.systemVariant
 ARS.currencyValue = {
     "0": {
         "cp": 1,
@@ -2228,22 +2228,22 @@ ARS.statusEffects = [
     {
         "id": "cover-25%",
         "label": "EFFECT.cover25",
-        "icon": "systems/osric/icons/svg/shield25.svg"
+        "icon": "systems/ars/icons/svg/shield25.svg"
     },
     {
         "id": "cover-50%",
         "label": "EFFECT.cover50",
-        "icon": "systems/osric/icons/svg/shield50.svg"
+        "icon": "systems/ars/icons/svg/shield50.svg"
     },
     {
         "id": "cover-75%",
         "label": "EFFECT.cover75",
-        "icon": "systems/osric/icons/svg/shield75.svg"
+        "icon": "systems/ars/icons/svg/shield75.svg"
     },
     {
         "id": "cover-90%",
         "label": "EFFECT.cover90",
-        "icon": "systems/osric/icons/svg/shield90.svg"
+        "icon": "systems/ars/icons/svg/shield90.svg"
     },
     {
         "id": "concealed-25%",

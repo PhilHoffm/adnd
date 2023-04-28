@@ -14,15 +14,15 @@ export function addBrowserButton(app, html) {
 
         browserButton.click(function (env) {
             console.log("item-browser.js browserButton", { env })
-            if (!game.osric.ui.itembrowser) {
+            if (!game.ars.ui.itembrowser) {
                 ui.notifications.warn(`Item browser is loading data...please wait.`);
                 // return;
-                game.osric.ui = {
+                game.ars.ui = {
                     itembrowser: new ARSItemBrowser(),
                 }
             }
-            if (game.osric.ui?.itembrowser._getTargetOfItem()) {
-                game.osric.ui.itembrowser.render(true);
+            if (game.ars.ui?.itembrowser._getTargetOfItem()) {
+                game.ars.ui.itembrowser.render(true);
             } else {
                 ui.notifications.error(`Must control an actor or select token to aquire items.`);
             }
@@ -136,9 +136,9 @@ export class ARSItemBrowser extends Application {
             resizable: true,
             minimizable: true,
             id: "item-browser-sheet",
-            classes: ["osric", "item-browser"],
+            classes: ["ars", "item-browser"],
             title: "Item Browser",
-            template: "systems/osric/templates/apps/item-browser.hbs",
+            template: "systems/ars/templates/apps/item-browser.hbs",
             width: 700,
             height: 830,
             scrollY: [".filter-list", ".item-list"],
@@ -243,11 +243,11 @@ export class ARSItemBrowser extends Application {
 
         let worldItems = [];
         // const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
-        if (!game?.osric?.library?.packs?.items) {
+        if (!game?.ars?.library?.packs?.items) {
             ui.notifications.warn(`Item browser is loading pack data...please wait.`);
             return;
         }
-        const packItems = game.osric.library.packs.items;
+        const packItems = game.ars.library.packs.items;
         // console.log("item-browser.js _render", { packItems });
 
         if (game.user.isGM) {

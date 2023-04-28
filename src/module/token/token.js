@@ -23,13 +23,13 @@ export class ARSToken extends Token {
     }
 
     get isFriendly() {
-        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY)
+        return (this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY)
     }
     get isNeutral() {
-        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL)
+        return (this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL)
     }
     get isHostile() {
-        return (this.document.disposition == game.osric.const.TOKEN_DISPOSITIONS.HOSTILE)
+        return (this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.HOSTILE)
     }
 
     /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
@@ -64,8 +64,8 @@ export class ARSToken extends Token {
 
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
-        if (this.document?.flags?.osric?.aura) {
-            const auraConfig = this.document.flags.osric.aura;
+        if (this.document?.flags?.ars?.aura) {
+            const auraConfig = this.document.flags.ars.aura;
             if (auraConfig) {
                 // this._checkAuras();
                 if (this.auraContainer.removeChildren) {
@@ -91,9 +91,9 @@ export class ARSToken extends Token {
             }
         } else {
             // const tokenObj = this;
-            // console.warn(`token.js updateAuras(): ${this.name} has no token.document?.flags?.osric?.aura =>`, { tokenObj })
+            // console.warn(`token.js updateAuras(): ${this.name} has no token.document?.flags?.ars?.aura =>`, { tokenObj })
             // populate defaults some defaults to avoid recreation issues
-            this.document.setFlag("osric", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
+            this.document.setFlag("ars", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
         }
         this.updateActiveEffectAura();
     }
@@ -283,7 +283,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async updateLight() {
         // Check if the current user is a game master and if the lighting automation is enabled
-        if (game.user.isGM && game.osric.config.settings.automateLighting) {
+        if (game.user.isGM && game.ars.config.settings.automateLighting) {
             const token = this;
 
             const light = {
@@ -344,7 +344,7 @@ export class ARSTokenDocument extends TokenDocument {
     */
     async updateVision() {
         // If the user is not the game master, exit early
-        if (game.user.isGM && game.osric.config.settings.automateVision) {
+        if (game.user.isGM && game.ars.config.settings.automateVision) {
 
             // Get the token object from the current context
             const token = this;
@@ -489,7 +489,7 @@ export class ARSTokenDocument extends TokenDocument {
 
         // const rayDistance = Math.abs(ray.dx);
         const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
-        if (game.osric?.config?.settings?.debugMode)
+        if (game.ars?.config?.settings?.debugMode)
             console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }
@@ -500,7 +500,7 @@ export class ARSTokenDocument extends TokenDocument {
      * to relevant faction it affects.
      */
     async checkForAuras() {
-        if (game.osric?.config?.settings?.debugMode)
+        if (game.ars?.config?.settings?.debugMode)
             console.log("token.js checkForAuras START->", this.name)
 
 
@@ -542,10 +542,10 @@ export class ARSTokenDocument extends TokenDocument {
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura 
             if ((auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition) && tokenDistance < auraInfo.distance) {
-                if (game.osric?.config?.settings?.debugMode)
+                if (game.ars?.config?.settings?.debugMode)
                     console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, { token, t, effect, auraInfo })
                 //Check that effect isnt applied already
-                if (!t.document.actor.effects.some(e => { return (e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID) })) {
+                if (!t.document.actor.effects.some(e => { return (e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID) })) {
 
                     // get any effect that starts with ^aura.* so we can apply them for this aura
                     // strip out ^aura. and leave the rest
@@ -561,7 +561,7 @@ export class ARSTokenDocument extends TokenDocument {
                     const auraEffects = await t.document.actor.createEmbeddedDocuments("ActiveEffect", [{
                         flags: {
                             core: {},
-                            osric: {
+                            ars: {
                                 sourceAuraUUID: sourceAuraUUID,
                             }
                         },
@@ -578,7 +578,7 @@ export class ARSTokenDocument extends TokenDocument {
 
             } else {
                 // token out of aura, remove effects that were applied
-                const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
+                const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
                 // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                 if (matchingIds.length) {
                     console.log("token.js auraManagement out of AURA REMOVE", { matchingIds })
@@ -593,14 +593,14 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {*} t 
      */
     async checkForDanglingAuraEffects() {
-        const auraAppliedEffects = this.actor.effects.filter(e => { return e.getFlag("osric", "sourceAuraUUID") });
+        const auraAppliedEffects = this.actor.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") });
         // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
         if (auraAppliedEffects.length) {
             // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
             for (const ae of auraAppliedEffects) {
-                // console.log("token.js checkForDanglingAuraEffects", { ae }, ae.flags.osric.sourceAuraUUID)
-                // if (ae.flags.osric.sourceAuraUUID) {
-                const effectFromUUID = await fromUuid(ae.flags.osric.sourceAuraUUID)
+                // console.log("token.js checkForDanglingAuraEffects", { ae }, ae.flags.ars.sourceAuraUUID)
+                // if (ae.flags.ars.sourceAuraUUID) {
+                const effectFromUUID = await fromUuid(ae.flags.ars.sourceAuraUUID)
                 // console.log("token.js checkForDanglingAuraEffects", this.name, { effectFromUUID })
                 if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
                     // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)

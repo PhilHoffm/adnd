@@ -18,8 +18,8 @@ export class ARSLootableSheet extends ARSNPCSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ["osric", "sheet", "actor", "lootable"],
-            template: "systems/osric/templates/actor/lootable-sheet.hbs",
+            classes: ["ars", "sheet", "actor", "lootable"],
+            template: "systems/ars/templates/actor/lootable-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             // width: 550,
             // height: 500,
@@ -33,12 +33,12 @@ export class ARSLootableSheet extends ARSNPCSheet {
     get template() {
         if (!this.actor.isOwner || !game.user.isGM) {
             if (this.canLoot) {
-                return "systems/osric/templates/actor/lootable-sheet.hbs";
+                return "systems/ars/templates/actor/lootable-sheet.hbs";
             } else {
-                return `systems/osric/templates/actor/lootable-limited-sheet.hbs`;
+                return `systems/ars/templates/actor/lootable-limited-sheet.hbs`;
             }
         }
-        return `systems/osric/templates/actor/lootable-sheet.hbs`;
+        return `systems/ars/templates/actor/lootable-sheet.hbs`;
     }
 
     /** @override */

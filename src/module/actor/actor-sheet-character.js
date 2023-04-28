@@ -10,9 +10,9 @@ export class ARSCharacterSheet extends ARSActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ["osric", "sheet", "actor", "character"],
-            template: "systems/osric/templates/actor/character-sheet.hbs",
-            // template: "systems/osric/templates/actor/character-sheet.hbs",
+            classes: ["ars", "sheet", "actor", "character"],
+            template: "systems/ars/templates/actor/character-sheet.hbs",
+            // template: "systems/ars/templates/actor/character-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 600,
             height: 700,

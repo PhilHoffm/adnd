@@ -15,9 +15,9 @@ export class ActionSheet extends FormApplication {
             submitOnChange: true,
             resizable: true,
             id: "action-sheet",
-            classes: ["osric"],
+            classes: ["ars"],
             title: "Item Action",
-            template: "systems/osric/templates/apps/action-sheet.hbs",
+            template: "systems/ars/templates/apps/action-sheet.hbs",
             width: 500,
             height: 400,
             actionId: undefined,
@@ -73,7 +73,7 @@ export class ActionSheet extends FormApplication {
             config: data.config,
             action: action,
             actionId: actionId,
-            selectEffectKeys: game.osric.config.selectEffectKeys,
+            selectEffectKeys: game.ars.config.selectEffectKeys,
         };
 
         // console.log('action-sheet.js getData ', { actionData });
@@ -120,7 +120,7 @@ export class ActionSheet extends FormApplication {
         if (value) {
             // block submitOnChange for this
             event.stopPropagation();
-            const details = game.osric.config.selectEffectKeys.find(a => a.name === value);
+            const details = game.ars.config.selectEffectKeys.find(a => a.name === value);
             const actionId = this.options.actionId;
             if (details) {
                 // console.log("action-sheet.js _updateKeyValue-------------->", { details });

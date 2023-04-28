@@ -14,13 +14,13 @@ import { ARSDicer } from "../dice/dicer.js";
 export class ARSItem extends Item {
 
   chatTemplate = {
-    // "armor": "systems/osric/templates/parts/chat/chatCard-armor.hbs",
-    "skill": "systems/osric/templates/parts/chat/chatCard-skill.hbs",
-    "weapon": "systems/osric/templates/parts/chat/chatCard-weapon.hbs",
-    "spell": "systems/osric/templates/parts/chat/chatCard-spell.hbs",
-    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
-    "potion": "systems/osric/templates/parts/chat/chatCard-action.hbs",
-    // "power": "systems/osric/templates/parts/chat/chatCard-power.hbs"
+    // "armor": "systems/ars/templates/parts/chat/chatCard-armor.hbs",
+    "skill": "systems/ars/templates/parts/chat/chatCard-skill.hbs",
+    "weapon": "systems/ars/templates/parts/chat/chatCard-weapon.hbs",
+    "spell": "systems/ars/templates/parts/chat/chatCard-spell.hbs",
+    "action": "systems/ars/templates/parts/chat/chatCard-action.hbs",
+    "potion": "systems/ars/templates/parts/chat/chatCard-action.hbs",
+    // "power": "systems/ars/templates/parts/chat/chatCard-power.hbs"
   }
 
 
@@ -47,7 +47,7 @@ export class ARSItem extends Item {
       action.prepareDerivedData(this);
 
       if (this.isOwned && this.system.quantity > 0 &&
-        !game.osric.config.nonInventoryTypes.includes(this.type) &&
+        !game.ars.config.nonInventoryTypes.includes(this.type) &&
         (this.system.location.state === 'equipped' || this.system.location.state === 'carried')) {
 
         this.system.carriedweight = parseFloat((this.system.quantity * this.system.weight).toFixed(2));
@@ -187,7 +187,7 @@ export class ARSItem extends Item {
   }
   // /** @override */
   // get name() {
-  //   if (!game.osric.config.settings.identificationItem)
+  //   if (!game.ars.config.settings.identificationItem)
   //     return super.name();
 
   //   if (game.user.isGM)
@@ -205,7 +205,7 @@ export class ARSItem extends Item {
    * @returns 
    */
   getName() {
-    if (!game.osric.config.settings.identificationItem)
+    if (!game.ars.config.settings.identificationItem)
       return this.name;
 
     if (game.user.isGM)
@@ -258,7 +258,7 @@ export class ARSItem extends Item {
 
   /** getter to return "retail" price (with margin) or item */
   get retail() {
-    const margin = game.settings.get("osric", "itemBrowserMargin")
+    const margin = game.settings.get("ars", "itemBrowserMargin")
     let itemAtCost = parseInt(this.system?.cost?.value) ?? 0;
     if (isNaN(itemAtCost))
       itemAtCost = 0;
@@ -390,14 +390,14 @@ export class ARSItem extends Item {
         updates['system.quantity'] = 1;
       }
       // look for inventory items, set default equip state
-      if (!game.osric.config.nonInventoryTypes.includes(this.type)) {
+      if (!game.ars.config.nonInventoryTypes.includes(this.type)) {
         switch (this.type) {
           case 'armor':
           case 'weapon':
-            updates['system.location.state'] = game.osric.library.const.location.EQUIPPED;
+            updates['system.location.state'] = game.ars.library.const.location.EQUIPPED;
             break;
           default:
-            updates['system.location.state'] = game.osric.library.const.location.CARRIED;
+            updates['system.location.state'] = game.ars.library.const.location.CARRIED;
             break;
         }
       }
@@ -445,8 +445,8 @@ export class ARSItem extends Item {
     //TODO make this look pretty, add image?
     let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
     // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
-    const ammo = game.osric.config.settings.osricVariant == '0' ? this : await this.getAmmo(true);
-    const item = game.osric.config.settings.osricVariant == '0' ? this : (ammo ? ammo : this);
+    const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
+    const item = game.ars.config.settings.systemVariant == '0' ? this : (ammo ? ammo : this);
     if (item?.system?.attack?.type && item.isIdentified) {
       statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`
 

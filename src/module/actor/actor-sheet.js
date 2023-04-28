@@ -21,8 +21,8 @@ export class ARSActorSheet extends ActorSheet {
   /** @override */
   static get defaultOptions() {
     return mergeObject(super.defaultOptions, {
-      classes: ["osric", "sheet", "actor"],
-      template: "systems/osric/templates/actor/character-sheet.hbs",
+      classes: ["ars", "sheet", "actor"],
+      template: "systems/ars/templates/actor/character-sheet.hbs",
       actor: this.actor, // for actor access in character-sheet.hbs
       width: 550,
       height: 900,
@@ -138,7 +138,7 @@ export class ARSActorSheet extends ActorSheet {
       const currencyType = data.currencyType;
 
       // Get the coin label based on the currency type
-      const coinLabel = game.i18n.localize(game.osric.config.currency[currencyType]);
+      const coinLabel = game.i18n.localize(game.ars.config.currency[currencyType]);
 
       // Determine the loot count based on the currency count
       let lootCount = currencyCount === 1 ? 1 : await dialogManager.dialogQuantity(
@@ -769,7 +769,7 @@ export class ARSActorSheet extends ActorSheet {
 
     if (controlType === 'memorization') {
       // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
-      const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);//await this.actor._getSpellById(game.osric.library.spells[type].all, itemId);
+      const itemSource = owned ? await this.actor.getEmbeddedDocument("Item", itemId) : await utilitiesManager.getItem(itemId);//await this.actor._getSpellById(game.ars.library.spells[type].all, itemId);
       const item = itemSource.toObject();
 
       event.dataTransfer.setData("text/plain", JSON.stringify({
@@ -854,7 +854,7 @@ export class ARSActorSheet extends ActorSheet {
             `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-            type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
           };
           ChatMessage.create(chatData);
 
@@ -891,7 +891,7 @@ export class ARSActorSheet extends ActorSheet {
     let item = this.actor.getEmbeddedDocument("Item", spellId);
     // spell isnt local so we check the global list
     if (!item) {
-      item = await utilitiesManager.getItem(spellId);// this.actor._getSpellById(game.osric.library.spells[type].all, spellId);
+      item = await utilitiesManager.getItem(spellId);// this.actor._getSpellById(game.ars.library.spells[type].all, spellId);
       campaignItem = true;
     }
 
@@ -1074,7 +1074,7 @@ export class ARSActorSheet extends ActorSheet {
   }
 
   async setItemLocationState(item, newState) {
-    const locationState = game.osric.library.const.location;
+    const locationState = game.ars.library.const.location;
 
     // If the item is a container, we need to set the state for everything under it too.
     if (item.contains) {
@@ -1101,7 +1101,7 @@ export class ARSActorSheet extends ActorSheet {
     const item = this.actor.getEmbeddedDocument("Item", itemId)
 
     const carriedState = item.system.location.state;
-    const locationState = game.osric.library.const.location;
+    const locationState = game.ars.library.const.location;
     let newState = locationState.NOCARRIED;
 
     let containedItems = [];
@@ -1135,9 +1135,9 @@ export class ARSActorSheet extends ActorSheet {
     let parentData = event.currentTarget.parentElement.dataset;
     if (parentData.type == "container") {
       const itemContainer = this.actor.getEmbeddedDocument("Item", parentData.id);
-      const hiddenState = itemContainer.getFlag("osric", 'display.collapsedState') || 'block';
+      const hiddenState = itemContainer.getFlag("ars", 'display.collapsedState') || 'block';
       const newState = hiddenState === 'none' ? 'block' : 'none';
-      itemContainer.setFlag("osric", 'display.collapsedState', newState);
+      itemContainer.setFlag("ars", 'display.collapsedState', newState);
       // html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
       // console.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
     }
@@ -1237,7 +1237,7 @@ export class ARSActorSheet extends ActorSheet {
     if (slotType) {
       // if spell not in inventory, check global
       if (!item) {
-        // item = await this.actor._getSpellById(game.osric.library.spells[slotType].all, itemID);
+        // item = await this.actor._getSpellById(game.ars.library.spells[slotType].all, itemID);
         item = await utilitiesManager.getItem(itemID);
       }
 

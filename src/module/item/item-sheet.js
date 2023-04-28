@@ -33,7 +33,7 @@ export class ARSItemSheet extends ItemSheet {
   static get defaultOptions() {
     // console.log("item-sheet.js defaultOptions this", this);
     return mergeObject(super.defaultOptions, {
-      classes: ["osric", "sheet", "item"],
+      classes: ["ars", "sheet", "item"],
       closeOnSubmit: false,
       submitOnClose: true,
       submitOnChange: true,
@@ -60,7 +60,7 @@ export class ARSItemSheet extends ItemSheet {
 
   /** @override */
   get template() {
-    const path = "systems/osric/templates/item";
+    const path = "systems/ars/templates/item";
     return `${path}/${this.item.type}-sheet.hbs`;
   }
 
@@ -79,7 +79,7 @@ export class ARSItemSheet extends ItemSheet {
   }
   /** @override */
   async getData() {
-    const variant = parseInt(game.osric.config.settings.osricVariant) ?? 0;
+    const variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
     const baseData = await super.getData();
 
     const sheetData = {
@@ -102,14 +102,14 @@ export class ARSItemSheet extends ItemSheet {
 
     // sheetData.item.wvaDetails = (this.item.type === 'armor' && this.item.system.armorstyle? '' : '')
     if (variant === 2 && this.item.type === 'armor' && this.item.system.armorstyle) {
-      const atkMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';
+      const atkMods = game.ars.config.weaponVarmor[variant]?.[this.item.system.armorstyle] ?? '';
       const atkDetails = Object.entries(atkMods).map(([dmgType, modifierValue]) => `${dmgType}: ${modifierValue}`).join(", ");
       sheetData.item.wvaDetails = atkMods;
     } else if ((variant === 0 || variant === 1) &&
       this.item.type === 'weapon' && this.item.system.weaponstyle) {
-      let variant = parseInt(game.osric.config.settings.osricVariant);
+      let variant = parseInt(game.ars.config.settings.systemVariant);
       if (variant <= 1) variant = 1;
-      const atmMods = game.osric.config.weaponVarmor[variant]?.[this.item.system.weaponstyle] ?? '';
+      const atmMods = game.ars.config.weaponVarmor[variant]?.[this.item.system.weaponstyle] ?? '';
       sheetData.item.wvaDetails = atmMods;
     } else {
       sheetData.item.wvaDetails = undefined;

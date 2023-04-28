@@ -284,7 +284,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         speaker: ChatMessage.getSpeaker()
     };
 
-    chatData.content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
+    chatData.content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
 
     ChatMessage.create(chatData);
     // });
@@ -474,7 +474,7 @@ export async function manageEffectExpirations(worldTime) {
      */
     async function _ongoingEffects(actor) {
         // console.log("effects.js _ongoingEffects", { actor });
-        const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+        const modes = game.ars.const.ACTIVE_EFFECT_MODES;
         // const effectsBundle = duplicate(actor.effects);
         // const activeEffects = effectsBundle.filter(effect => !effect.disabled && !effect.isSuppressed);
         // let activatedOngoing = false;
@@ -488,7 +488,7 @@ export async function manageEffectExpirations(worldTime) {
                 if (change.mode == modes.CUSTOM) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
-                    const lastTime = await effect.getFlag("osric", flagPath) ?? 0;
+                    const lastTime = await effect.getFlag("ars", flagPath) ?? 0;
                     // const lastTime = change.lastTime ?? 0;
                     const timePassed = lastTime ? (worldTime - lastTime) : (worldTime - startTime);
 
@@ -581,7 +581,7 @@ export async function manageEffectExpirations(worldTime) {
                             //modify last based on remaining so we dont lose 
                             // store any remaining time that wasn't exact
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
-                            await effect.setFlag("osric", flagPath, lastChecked);
+                            await effect.setFlag("ars", flagPath, lastChecked);
                             // change.lastTime = lastChecked;
                             // activatedOngoing = true;
                         } else {
@@ -669,10 +669,10 @@ export function getAuraInfo(effect) {
         if (details.opacity)
             details.opacity = parseFloat(details.opacity);
 
-        // game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
-        // game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
-        // game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
-        let disposition = game.osric.const.TOKEN_DISPOSITIONS.HOSTILE;
+        // game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
+        // game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
+        // game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
+        let disposition = game.ars.const.TOKEN_DISPOSITIONS.HOSTILE;
 
         switch (details.faction) {
             case 'self':
@@ -681,7 +681,7 @@ export function getAuraInfo(effect) {
             case 'friendly':
             case 'neutral':
             case 'all':
-                disposition = game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY;
+                disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
                 break;
 
             // case 'foe':

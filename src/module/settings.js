@@ -5,7 +5,7 @@ import { ARSSettingsCombat } from './apps/settings-combat.js'
 
 export const registerSystemSettings = function () {
 
-  game.settings.registerMenu("osric", "arsAudio", {
+  game.settings.registerMenu("ars", "arsAudio", {
     name: "Audio",
     label: "Audio Options",      // The text label used in the button
     hint: "Configuration options for ruleset specific audio",
@@ -14,7 +14,7 @@ export const registerSystemSettings = function () {
     restricted: false                   // Restrict this submenu to gamemaster only?
   });
 
-  game.settings.registerMenu("osric", "arsCombat", {
+  game.settings.registerMenu("ars", "arsCombat", {
     name: "Combat",
     label: "Combat Options",
     hint: "Configuration options for ruleset specific combat",
@@ -25,7 +25,7 @@ export const registerSystemSettings = function () {
 
 
   // Internal System Migration Version tracking
-  game.settings.register("osric", "systemMigrationVersion", {
+  game.settings.register("ars", "systemMigrationVersion", {
     name: "System Migration Version",
     scope: "world",
     config: false,
@@ -34,7 +34,7 @@ export const registerSystemSettings = function () {
   });
 
   // Internal System Changelog Version tracking
-  game.settings.register("osric", "systemChangeLogVersion", {
+  game.settings.register("ars", "systemChangeLogVersion", {
     name: "System Changelog Version",
     scope: "world",
     config: false,
@@ -48,21 +48,21 @@ export const registerSystemSettings = function () {
    * Settings used internally for Party-Tracker
    * 
    */
-  game.settings.register("osric", "partyMembers", {
+  game.settings.register("ars", "partyMembers", {
     name: "System Party Tracker - Members",
     scope: "world",
     config: false,
     type: Array,
     default: []
   });
-  game.settings.register("osric", "partyAwards", {
+  game.settings.register("ars", "partyAwards", {
     name: "System Party Tracker - Awards",
     scope: "world",
     config: false,
     type: Array,
     default: []
   });
-  game.settings.register("osric", "partyLogs", {
+  game.settings.register("ars", "partyLogs", {
     name: "System Party Tracker - Logs",
     requiresReload: false,
     scope: "world",
@@ -72,47 +72,47 @@ export const registerSystemSettings = function () {
   });
   // end Party-Tracker settings
 
-  //const osricVariant = game.settings.get("osric", "osricVariant");
-  game.settings.register("osric", "osricVariant", {
-    name: "SETTINGS.osricVariantLabel",
-    hint: "SETTINGS.osricVariantTT",
+  //const systemVariant = game.settings.get("ars", "systemVariant");
+  game.settings.register("ars", "systemVariant", {
+    name: "SETTINGS.systemVariantLabel",
+    hint: "SETTINGS.systemVariantTT",
     scope: "world",
     requiresReload: true,
     config: true,
     type: String,
     choices: {
-      "0": "SETTINGS.osricVariant.0",
-      "1": "SETTINGS.osricVariant.1",
-      "2": "SETTINGS.osricVariant.2"
+      "0": "SETTINGS.systemVariant.0",
+      "1": "SETTINGS.systemVariant.1",
+      "2": "SETTINGS.systemVariant.2"
     },
     default: "0",
-    onChange: osricVariant => {
-      CONFIG.ARS.settings.osricVariant = osricVariant;
+    onChange: systemVariant => {
+      CONFIG.ARS.settings.systemVariant = systemVariant;
       // change initiative based on variant
-      switch (osricVariant) {
+      switch (systemVariant) {
         case '0':
-          game.settings.set("osric", "initiativeFormula", "1d6");
-          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          game.settings.set("ars", "initiativeFormula", "1d6");
+          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
         case '1':
-          game.settings.set("osric", "initiativeFormula", "1d6");
-          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          game.settings.set("ars", "initiativeFormula", "1d6");
+          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
         case '2':
-          game.settings.set("osric", "initiativeFormula", "1d10");
-          // game.settings.settings.get("osric.variant2ArmorDamage").config = true;
+          game.settings.set("ars", "initiativeFormula", "1d10");
+          // game.settings.settings.get("ars.variant2ArmorDamage").config = true;
           break;
         default:
-          game.settings.set("osric", "initiativeFormula", "1d6");
-          // game.settings.settings.get("osric.variant2ArmorDamage").config = false;
+          game.settings.set("ars", "initiativeFormula", "1d6");
+          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
       }
 
     }
   });
 
-  //const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
-  game.settings.register("osric", "initiativeUseSpeed", {
+  //const initiativeUseSpeed = game.settings.get("ars", "initiativeUseSpeed");
+  game.settings.register("ars", "initiativeUseSpeed", {
     name: "SETTINGS.initiativeUseSpeed",
     hint: "SETTINGS.initiativeUseSpeedTT",
     scope: "world",
@@ -122,8 +122,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const initiativeFormula = game.settings.get("osric", "initiativeFormula");
-  game.settings.register("osric", "initiativeFormula", {
+  //const initiativeFormula = game.settings.get("ars", "initiativeFormula");
+  game.settings.register("ars", "initiativeFormula", {
     name: "SETTINGS.initiativeFormula",
     hint: "SETTINGS.initiativeFormulaTT",
     scope: "world",
@@ -134,8 +134,8 @@ export const registerSystemSettings = function () {
     onChange: initiativeFormula => CONFIG.Combat.initiative.formula = initiativeFormula
   });
 
-  //const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
-  game.settings.register("osric", "InitiativeAscending", {
+  //const ascendingInitiative = game.settings.get("ars", "InitiativeAscending");
+  game.settings.register("ars", "InitiativeAscending", {
     name: "SETTINGS.InitiativeAscending",
     hint: "SETTINGS.InitiativeAscendingTT",
     scope: "world",
@@ -146,8 +146,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const initSideVSide = game.settings.get("osric", "initSideVSide");
-  game.settings.register("osric", "initSideVSide", {
+  //const initSideVSide = game.settings.get("ars", "initSideVSide");
+  game.settings.register("ars", "initSideVSide", {
     name: "SETTINGS.initSideVSide",
     hint: "SETTINGS.initSideVSideTT",
     scope: "world",
@@ -158,8 +158,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const variant2ArmorDamage = game.settings.get("osric", "variant2ArmorDamage");
-  game.settings.register("osric", "variant2ArmorDamage", {
+  //const variant2ArmorDamage = game.settings.get("ars", "variant2ArmorDamage");
+  game.settings.register("ars", "variant2ArmorDamage", {
     name: "SETTINGS.variant2ArmorDamage",
     hint: "SETTINGS.variant2ArmorDamageTT",
     scope: "world",
@@ -170,8 +170,8 @@ export const registerSystemSettings = function () {
     onChange: variant2ArmorDamage => CONFIG.ARS.settings.variant2ArmorDamage = variant2ArmorDamage
   });
 
-  //const useAutoHitFailDice = game.settings.get("osric", "useAutoHitFailDice");
-  game.settings.register("osric", "useAutoHitFailDice", {
+  //const useAutoHitFailDice = game.settings.get("ars", "useAutoHitFailDice");
+  game.settings.register("ars", "useAutoHitFailDice", {
     name: "SETTINGS.useAutoHitFailDice",
     hint: "SETTINGS.useAutoHitFailDiceTT",
     scope: "world",
@@ -183,8 +183,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const autoDamage = game.settings.get("osric", "autoDamage");
-  game.settings.register("osric", "autoDamage", {
+  //const autoDamage = game.settings.get("ars", "autoDamage");
+  game.settings.register("ars", "autoDamage", {
     name: "SETTINGS.autoDamage",
     hint: "SETTINGS.autoDamageTT",
     scope: "world",
@@ -194,8 +194,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const autoCheck = game.settings.get("osric", "autoCheck");
-  game.settings.register("osric", "autoCheck", {
+  //const autoCheck = game.settings.get("ars", "autoCheck");
+  game.settings.register("ars", "autoCheck", {
     name: "SETTINGS.autoCheck",
     hint: "SETTINGS.autoCheckTT",
     scope: "world",
@@ -205,8 +205,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const weaponVarmor = game.settings.get("osric", "weaponVarmor");
-  game.settings.register("osric", "weaponVarmor", {
+  //const weaponVarmor = game.settings.get("ars", "weaponVarmor");
+  game.settings.register("ars", "weaponVarmor", {
     name: "SETTINGS.weaponVarmor",
     hint: "SETTINGS.weaponVarmorTT",
     scope: "world",
@@ -217,8 +217,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
-  game.settings.register("osric", "rollInitEachRound", {
+  //const rollInitEachRound = game.settings.get("ars", "rollInitEachRound");
+  game.settings.register("ars", "rollInitEachRound", {
     name: "SETTINGS.rollInitEachRound",
     hint: "SETTINGS.rollInitEachRoundTT",
     scope: "world",
@@ -229,8 +229,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const automateLighting = game.settings.get("osric", "automateLighting");
-  game.settings.register("osric", "automateLighting", {
+  //const automateLighting = game.settings.get("ars", "automateLighting");
+  game.settings.register("ars", "automateLighting", {
     name: "SETTINGS.automateLighting",
     hint: "SETTINGS.automateLightingTT",
     scope: "world",
@@ -243,8 +243,8 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const automateVision = game.settings.get("osric", "automateVision");
-  game.settings.register("osric", "automateVision", {
+  //const automateVision = game.settings.get("ars", "automateVision");
+  game.settings.register("ars", "automateVision", {
     name: "SETTINGS.automateVision",
     hint: "SETTINGS.automateVisionTT",
     scope: "world",
@@ -257,8 +257,8 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const initRoundSound = game.settings.get("osric", "initRoundSound");
-  game.settings.register("osric", "initRoundSound", {
+  //const initRoundSound = game.settings.get("ars", "initRoundSound");
+  game.settings.register("ars", "initRoundSound", {
     name: "SETTINGS.initRoundSound",
     hint: "SETTINGS.initRoundSoundTT",
     scope: "world",
@@ -266,8 +266,8 @@ export const registerSystemSettings = function () {
     default: ARS.sounds.initiative.start,
     type: String,
   });
-  //const playRoundSound = game.settings.get("osric", "playRoundSound");
-  game.settings.register("osric", "playRoundSound", {
+  //const playRoundSound = game.settings.get("ars", "playRoundSound");
+  game.settings.register("ars", "playRoundSound", {
     name: "SETTINGS.initRoundSound",
     hint: "SETTINGS.initRoundSoundTT",
     scope: "client",
@@ -277,8 +277,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const initTurnSound = game.settings.get("osric", "initTurnSound");
-  game.settings.register("osric", "initTurnSound", {
+  //const initTurnSound = game.settings.get("ars", "initTurnSound");
+  game.settings.register("ars", "initTurnSound", {
     name: "SETTINGS.initTurnSound",
     hint: "SETTINGS.initTurnSoundTT",
     scope: "world",
@@ -286,8 +286,8 @@ export const registerSystemSettings = function () {
     default: ARS.sounds.initiative.turn,
     type: String,
   });
-  //const playTurnSound = game.settings.get("osric", "playTurnSound");
-  game.settings.register("osric", "playTurnSound", {
+  //const playTurnSound = game.settings.get("ars", "playTurnSound");
+  game.settings.register("ars", "playTurnSound", {
     name: "SETTINGS.initTurnSound",
     hint: "SETTINGS.initTurnSoundTT",
     scope: "client",
@@ -297,8 +297,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const initVolumeSound = game.settings.get("osric", "initVolumeSound");
-  game.settings.register("osric", "initVolumeSound", {
+  //const initVolumeSound = game.settings.get("ars", "initVolumeSound");
+  game.settings.register("ars", "initVolumeSound", {
     name: "SETTINGS.initVolumeSound",
     hint: "SETTINGS.initVolumeSoundTT",
     scope: "client",
@@ -313,8 +313,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
-  game.settings.register("osric", "audioPlayTriggers", {
+  //const audioPlayTriggers = game.settings.get("ars", "audioPlayTriggers");
+  game.settings.register("ars", "audioPlayTriggers", {
     name: "SETTINGS.audioPlayTriggers",
     hint: "SETTINGS.audioPlayTriggersTT",
     scope: "client",
@@ -323,8 +323,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
-  game.settings.register("osric", "audioTriggersVolume", {
+  //const audioTriggersVolume = game.settings.get("ars", "audioTriggersVolume");
+  game.settings.register("ars", "audioTriggersVolume", {
     name: "SETTINGS.audioTriggersVolume",
     hint: "SETTINGS.audioTriggersVolumeTT",
     scope: "client",
@@ -338,8 +338,8 @@ export const registerSystemSettings = function () {
     type: Number,
   });
 
-  //const audioTriggerCheckSuccess = game.settings.get("osric", "audioTriggerCheckSuccess");
-  game.settings.register("osric", "audioTriggerCheckSuccess", {
+  //const audioTriggerCheckSuccess = game.settings.get("ars", "audioTriggerCheckSuccess");
+  game.settings.register("ars", "audioTriggerCheckSuccess", {
     name: "SETTINGS.audioTriggerCheckSuccess",
     hint: "SETTINGS.audioTriggerCheckSuccessTT",
     scope: "client",
@@ -350,8 +350,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerCheckFail = game.settings.get("osric", "audioTriggerCheckFail");
-  game.settings.register("osric", "audioTriggerCheckFail", {
+  //const audioTriggerCheckFail = game.settings.get("ars", "audioTriggerCheckFail");
+  game.settings.register("ars", "audioTriggerCheckFail", {
     name: "SETTINGS.audioTriggerCheckFail",
     hint: "SETTINGS.audioTriggerCheckFailTT",
     scope: "client",
@@ -362,8 +362,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerMeleeHit = game.settings.get("osric", "audioTriggerMeleeHit");
-  game.settings.register("osric", "audioTriggerMeleeHit", {
+  //const audioTriggerMeleeHit = game.settings.get("ars", "audioTriggerMeleeHit");
+  game.settings.register("ars", "audioTriggerMeleeHit", {
     name: "SETTINGS.audioTriggerMeleeHit",
     hint: "SETTINGS.audioTriggerMeleeHitTT",
     scope: "client",
@@ -374,8 +374,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerMeleeMiss = game.settings.get("osric", "audioTriggerMeleeMiss");
-  game.settings.register("osric", "audioTriggerMeleeMiss", {
+  //const audioTriggerMeleeMiss = game.settings.get("ars", "audioTriggerMeleeMiss");
+  game.settings.register("ars", "audioTriggerMeleeMiss", {
     name: "SETTINGS.audioTriggerMeleeMiss",
     hint: "SETTINGS.audioTriggerMeleeMissTT",
     scope: "client",
@@ -386,8 +386,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerMeleeCrit = game.settings.get("osric", "audioTriggerMeleeCrit");
-  game.settings.register("osric", "audioTriggerMeleeCrit", {
+  //const audioTriggerMeleeCrit = game.settings.get("ars", "audioTriggerMeleeCrit");
+  game.settings.register("ars", "audioTriggerMeleeCrit", {
     name: "SETTINGS.audioTriggerMeleeCrit",
     hint: "SETTINGS.audioTriggerMeleeCritTT",
     scope: "client",
@@ -398,8 +398,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerRangeHit = game.settings.get("osric", "audioTriggerRangeHit");
-  game.settings.register("osric", "audioTriggerRangeHit", {
+  //const audioTriggerRangeHit = game.settings.get("ars", "audioTriggerRangeHit");
+  game.settings.register("ars", "audioTriggerRangeHit", {
     name: "SETTINGS.audioTriggerRangeHit",
     hint: "SETTINGS.audioTriggerRangeHitTT",
     scope: "client",
@@ -410,8 +410,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerRangeMiss = game.settings.get("osric", "audioTriggerRangeMiss");
-  game.settings.register("osric", "audioTriggerRangeMiss", {
+  //const audioTriggerRangeMiss = game.settings.get("ars", "audioTriggerRangeMiss");
+  game.settings.register("ars", "audioTriggerRangeMiss", {
     name: "SETTINGS.audioTriggerRangeMiss",
     hint: "SETTINGS.audioTriggerRangeMissTT",
     scope: "client",
@@ -422,8 +422,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerRangeCrit = game.settings.get("osric", "audioTriggerRangeCrit");
-  game.settings.register("osric", "audioTriggerRangeCrit", {
+  //const audioTriggerRangeCrit = game.settings.get("ars", "audioTriggerRangeCrit");
+  game.settings.register("ars", "audioTriggerRangeCrit", {
     name: "SETTINGS.audioTriggerRangeCrit",
     hint: "SETTINGS.audioTriggerRangeCritTT",
     scope: "client",
@@ -434,8 +434,8 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
-  //const audioTriggerDeath = game.settings.get("osric", "audioTriggerDeath");
-  game.settings.register("osric", "audioTriggerDeath", {
+  //const audioTriggerDeath = game.settings.get("ars", "audioTriggerDeath");
+  game.settings.register("ars", "audioTriggerDeath", {
     name: "SETTINGS.audioTriggerDeath",
     hint: "SETTINGS.audioTriggerDeathTT",
     scope: "client",
@@ -447,8 +447,8 @@ export const registerSystemSettings = function () {
     type: String,
   });
 
-  //const ctShowOnlyVisible = game.settings.get("osric", "ctShowOnlyVisible");
-  game.settings.register("osric", "ctShowOnlyVisible", {
+  //const ctShowOnlyVisible = game.settings.get("ars", "ctShowOnlyVisible");
+  game.settings.register("ars", "ctShowOnlyVisible", {
     name: "SETTINGS.ctShowOnlyVisible",
     hint: "SETTINGS.ctShowOnlyVisibleTT",
     scope: "world",
@@ -461,8 +461,8 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const combatAutomateRangeMods = game.settings.get("osric", "combatAutomateRangeMods");
-  game.settings.register("osric", "combatAutomateRangeMods", {
+  //const combatAutomateRangeMods = game.settings.get("ars", "combatAutomateRangeMods");
+  game.settings.register("ars", "combatAutomateRangeMods", {
     name: "SETTINGS.combatAutomateRangeMods",
     hint: "SETTINGS.combatAutomateRangeModsTT",
     scope: "world",
@@ -471,8 +471,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const floatingHudStaticPosition = game.settings.get("osric", "floatingHudStaticPosition");
-  game.settings.register("osric", "floatingHudStaticPosition", {
+  //const floatingHudStaticPosition = game.settings.get("ars", "floatingHudStaticPosition");
+  game.settings.register("ars", "floatingHudStaticPosition", {
     name: "SETTINGS.floatingHudStaticPosition",
     hint: "SETTINGS.floatingHudStaticPositionTT",
     scope: "world",
@@ -481,8 +481,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const encumbranceIncludeCoin = game.settings.get("osric", "encumbranceIncludeCoin");
-  game.settings.register("osric", "encumbranceIncludeCoin", {
+  //const encumbranceIncludeCoin = game.settings.get("ars", "encumbranceIncludeCoin");
+  game.settings.register("ars", "encumbranceIncludeCoin", {
     name: "SETTINGS.encumbranceIncludeCoin",
     hint: "SETTINGS.encumbranceIncludeCoinTT",
     scope: "world",
@@ -496,8 +496,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const identificationActor = game.settings.get("osric", "identificationActor");
-  game.settings.register("osric", "identificationActor", {
+  //const identificationActor = game.settings.get("ars", "identificationActor");
+  game.settings.register("ars", "identificationActor", {
     name: "SETTINGS.identificationActor",
     hint: "SETTINGS.identificationActorTT",
     scope: "world",
@@ -509,8 +509,8 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const identificationItem = game.settings.get("osric", "identificationItem");
-  game.settings.register("osric", "identificationItem", {
+  //const identificationItem = game.settings.get("ars", "identificationItem");
+  game.settings.register("ars", "identificationItem", {
     name: "SETTINGS.identificationItem",
     hint: "SETTINGS.identificationItemTT",
     scope: "world",
@@ -522,8 +522,8 @@ export const registerSystemSettings = function () {
     }
   });
 
-  //const panOnInitiative = game.settings.get("osric", "panOnInitiative");
-  game.settings.register("osric", "panOnInitiative", {
+  //const panOnInitiative = game.settings.get("ars", "panOnInitiative");
+  game.settings.register("ars", "panOnInitiative", {
     name: "SETTINGS.panOnInitiative",
     hint: "SETTINGS.panOnInitiativeTT",
     scope: "client",
@@ -534,8 +534,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
-  game.settings.register("osric", "npcNumberedNames", {
+  //const npcNumberedNames = game.settings.get("ars", "npcNumberedNames");
+  game.settings.register("ars", "npcNumberedNames", {
     name: "SETTINGS.nPCNumberedName",
     hint: "SETTINGS.nPCNumberedNameTT",
     scope: "world",
@@ -545,8 +545,8 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
-  //const npcLootable = game.settings.get("osric", "npcLootable");
-  game.settings.register("osric", "npcLootable", {
+  //const npcLootable = game.settings.get("ars", "npcLootable");
+  game.settings.register("ars", "npcLootable", {
     name: "SETTINGS.npcLootable",
     hint: "SETTINGS.npcLootableTT",
     scope: "world",
@@ -557,8 +557,8 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const itemBrowserMargin = game.settings.get("osric", "itemBrowserMargin");
-  game.settings.register("osric", "itemBrowserMargin", {
+  //const itemBrowserMargin = game.settings.get("ars", "itemBrowserMargin");
+  game.settings.register("ars", "itemBrowserMargin", {
     name: "SETTINGS.itemBrowserMargin",
     hint: "SETTINGS.itemBrowserMarginTT",
     scope: "world",
@@ -572,14 +572,14 @@ export const registerSystemSettings = function () {
     default: 0,
     type: Number,
     onChange: itemBrowserMargin => {
-      if (game.osric.ui?.itembrowser && game.osric.ui.itembrowser.rendered)
-        game.osric.ui.itembrowser.render(true);
+      if (game.ars.ui?.itembrowser && game.ars.ui.itembrowser.rendered)
+        game.ars.ui.itembrowser.render(true);
     }
   });
 
 
-  //const debugMode = game.settings.get("osric", "debugMode");
-  game.settings.register("osric", "debugMode", {
+  //const debugMode = game.settings.get("ars", "debugMode");
+  game.settings.register("ars", "debugMode", {
     name: "SETTINGS.debugMode",
     hint: "SETTINGS.debugModeTT",
     scope: "world",

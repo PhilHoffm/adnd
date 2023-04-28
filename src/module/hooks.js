@@ -181,11 +181,11 @@ export default function () {
     });
 
     function playAudioDeath(rollMode = "publicroll") {
-        const audioPlayTriggers = game.settings.get("osric", "audioPlayTriggers");
-        const audioTriggersVolume = game.settings.get("osric", "audioTriggersVolume");
+        const audioPlayTriggers = game.settings.get("ars", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("ars", "audioTriggersVolume");
         console.log("hooks.js playAudioDeath", { rollMode, audioPlayTriggers, audioTriggersVolume })
         if (audioPlayTriggers) {
-            const audioTriggerDeath = game.settings.get("osric", "audioTriggerDeath");
+            const audioTriggerDeath = game.settings.get("ars", "audioTriggerDeath");
             AudioHelper.play(
                 {
                     src: audioTriggerDeath, volume: audioTriggersVolume
@@ -199,7 +199,7 @@ export default function () {
                 // refresh ct for vision changes since x/y changed?
                 // this is for when other tokens move
                 // console.log("hooks.js updateToken data", { data });
-                if (game.osric.config.settings.ctShowOnlyVisible) {
+                if (game.ars.config.settings.ctShowOnlyVisible) {
                     ui.combat.render();
                 }
             }
@@ -304,13 +304,13 @@ export default function () {
         await initLibrary.default();
         // pre-create the browser so it doesn't take long time to load
         // when they click it later.
-        // if (!game.osric.ui?.itembrowser) {
-        game.osric.ui = {
+        // if (!game.ars.ui?.itembrowser) {
+        game.ars.ui = {
             itembrowser: new ARSItemBrowser()
         }
         // }
 
-        game.socket.on('system.osric', async (data) => {
+        game.socket.on('system.ars', async (data) => {
             console.log("hooks.js game.socket.on", { data });
             if (data.type === 'runAsGM') {
                 if (game.user.isGM)
@@ -425,17 +425,17 @@ export default function () {
     });
 
     /**
-     * osricUpdateToken hook from actor.js
+     * arsUpdateToken hook from actor.js
      */
-    Hooks.on("osricUpdateToken", (actor, token, data, delay = 300) => {
-        console.log("hooks.js Hook: osricUpdateToken", { actor, token, data });
+    Hooks.on("arsUpdateToken", (actor, token, data, delay = 300) => {
+        console.log("hooks.js Hook: arsUpdateToken", { actor, token, data });
         const _timeout1 = setTimeout(async () => await token.update(data), delay);
     });
     /**
      * hook to apply actor updates via hook
      */
-    Hooks.on("osricUpdateActor", (actor, data) => {
-        console.log("hooks.js Hook: osricUpdateActor", { actor, data });
+    Hooks.on("arsUpdateActor", (actor, data) => {
+        console.log("hooks.js Hook: arsUpdateActor", { actor, data });
         const _timeout1 = setTimeout(async () => await actor.update(data), 300);
     });
     /**
@@ -591,7 +591,7 @@ export default function () {
         //     }
         // });
         if (!game.user.isGM) {
-            if (game.osric.config.settings.ctShowOnlyVisible) {
+            if (game.ars.config.settings.ctShowOnlyVisible) {
                 ui.combat.render();
             }
         }
@@ -652,64 +652,5 @@ export default function () {
     Hooks.on("postRollSkill", (target, success, type) => {
         console.log("hooks.js postSkillRoll", { target, success, type });
     });
-
-    // /** canvas */
-    // Hooks.on('canvasReady', (canvas) => {
-    //     console.log("hooks.js canvasReady", { canvas });
-
-    //     // canvas.tokens.placeables.forEach(t => {
-    //     //     if (t.auraContainer.addChildren) {
-    //     //         t.draw();
-    //     //     }
-    //     // });
-
-    // });
-
-    /**
-     * hook for rendering settins config
-     * 
-     * we add some browser/selection options for a few things
-     * 
-     */
-    // Hooks.on("renderSettingsConfig", (app, html, data) => {
-
-    //     let getAudioButton = $('<button>')
-    //         .addClass('file-picker')
-    //         .attr('type', 'button')
-    //         .attr('data-type', "imagevideo")
-    //         .attr('data-target', "img")
-    //         .attr('title', "Browse Files")
-    //         .attr('tabindex', "-1")
-    //         .html('<i class="fas fa-file-import fa-fw"></i>')
-    //         .click(function (event) {
-    //             const fp = new FilePicker({
-    //                 type: "audio",
-    //                 wildcard: true,
-    //                 current: $(event.currentTarget).prev().val(),
-    //                 callback: path => {
-    //                     $(event.currentTarget).prev().val(path);
-    //                 }
-    //             });
-    //             return fp.browse();
-    //         });
-
-    //     let parent = $('input[name="osric.initRoundSound"]', html).closest('.form-group');
-    //     $('input[name="osric.initRoundSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playRoundSound"]', html));
-    //     parent.remove();
-
-    //     getAudioButton.clone(true).insertAfter($('input[name="osric.initRoundSound"]', html));
-
-    //     parent = $('input[name="osric.initTurnSound"]', html).closest('.form-group');
-    //     $('input[name="osric.initTurnSound"]', html).css({ 'flex-basis': 'unset', 'flex-grow': 1 }).insertAfter($('input[name="osric.playTurnSound"]', html));
-    //     parent.remove();
-
-    //     getAudioButton.clone(true).insertAfter($('input[name="osric.initTurnSound"]', html));
-
-    //     //replace the string entries with audio file browser options for these
-    //     ['audioTriggerCheckSuccess', 'audioTriggerCheckFail', 'audioTriggerMeleeHit', 'audioTriggerMeleeMiss', 'audioTriggerMeleeCrit', 'audioTriggerRangeHit', 'audioTriggerRangeMiss', 'audioTriggerRangeCrit', 'audioTriggerDeath'].forEach(settingValue => {
-    //         getAudioButton.clone(true).insertAfter($(`input[name="osric.${settingValue}"]`, html));
-    //     })
-    // });
-
 } // end hooks initializations
 

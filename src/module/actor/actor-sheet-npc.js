@@ -10,8 +10,8 @@ export class ARSNPCSheet extends ARSActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ["osric", "sheet", "actor", "npc"],
-            template: "systems/osric/templates/actor/npc-sheet.hbs",
+            classes: ["ars", "sheet", "actor", "npc"],
+            template: "systems/ars/templates/actor/npc-sheet.hbs",
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 480,
             height: 900,
@@ -27,14 +27,14 @@ export class ARSNPCSheet extends ARSActorSheet {
                 console.log("actor-sheet.js template using npc-loot-sheet")
                 this.position.width = 500;
                 this.position.height = 500;
-                return `systems/osric/templates/actor/npc-loot-sheet.hbs`;
+                return `systems/ars/templates/actor/npc-loot-sheet.hbs`;
             } else {
                 console.log("actor-sheet.js template using npc-limited-sheet")
-                return `systems/osric/templates/actor/npc-limited-sheet.hbs`;
+                return `systems/ars/templates/actor/npc-limited-sheet.hbs`;
             }
         }
 
-        return `systems/osric/templates/actor/npc-sheet.hbs`;
+        return `systems/ars/templates/actor/npc-sheet.hbs`;
     }
 
     /** @override */

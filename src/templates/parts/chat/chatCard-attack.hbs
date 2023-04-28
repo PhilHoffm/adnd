@@ -47,9 +47,9 @@
         </div>
     </fieldset>
     
-    {{> "systems/osric/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
+    {{> "systems/ars/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
 
     {{#if (eq weapon.type 'weapon')}}
-        {{> "systems/osric/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
+        {{> "systems/ars/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
     {{/if}}
 </div>

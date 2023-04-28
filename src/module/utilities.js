@@ -49,7 +49,7 @@ export async function runAsGM(data = {}) {
         }
         // Emit a socket event
         console.trace("runAsGM", { data, dataPacket });
-        await game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.ars', dataPacket);
     }
 }
 
@@ -70,13 +70,13 @@ export async function processGMCommand(data = {}) {
     } else
         // check to see if the GM we found is the person we've emit'd to and if so run command.
         if (findGM.id === game.user.id) {
-            if (!game.osric.runAsGMRequestIds[data.requestId]) {
+            if (!game.ars.runAsGMRequestIds[data.requestId]) {
 
                 // console.log("utilities.js processGMCommand", { data });
 
                 // We do this to make sure the command is only run once if more than 
                 // one GM is on the server
-                game.osric.runAsGMRequestIds[data.requestId] = data.requestId;
+                game.ars.runAsGMRequestIds[data.requestId] = data.requestId;
 
                 /**
                  * "data" is serialized and deserialized so the type is lost.
@@ -155,11 +155,11 @@ async function runGMCommand(data) {
             break;
 
         case "unsetFlag":
-            await targetToken.document.unsetFlag("osric", data.flag.tag);
+            await targetToken.document.unsetFlag("ars", data.flag.tag);
             break;
 
         case "setFlag":
-            await targetToken.document.setFlag("osric", data.flag.tag, data.flag.data);
+            await targetToken.document.setFlag("ars", data.flag.tag, data.flag.data);
             break;
 
         case 'itemUpdate':
@@ -505,7 +505,7 @@ export async function postNPCTokenCreate(token) {
 
     console.log("_postNPCTokenCreate:createToken:hp", { hp });
 
-    const npcNumberedNames = game.settings.get("osric", "npcNumberedNames");
+    const npcNumberedNames = game.settings.get("ars", "npcNumberedNames");
     let newName = ""
     if (npcNumberedNames) {
         // set NPC name # with random value so they can be called out
@@ -613,10 +613,10 @@ export async function postNPCTokenCreate(token) {
     }
     // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
     // use this for token update instead?
-    Hooks.call("osricUpdateToken", this, token, tokenUpdates, 300);
+    Hooks.call("arsUpdateToken", this, token, tokenUpdates, 300);
     // const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
 
-    Hooks.call("osricUpdateActor", token.actor, actorUpdates);
+    Hooks.call("arsUpdateActor", token.actor, actorUpdates);
     // without this I sometimes will see (50%) errors with hud.*
     // const _timeout2 = setTimeout(async () => await token.actor.update(actorUpdates), 300);
 }
@@ -756,7 +756,7 @@ export function getWorldItem(itemId) {
 // export async function getPackItemByName(name) {
 //     const _getPackItemEntry = async (name) => {
 //         let matchedItem;
-//         for (const foundItem of game.osric.library.allItems) {
+//         for (const foundItem of game.ars.library.allItems) {
 //             if (foundItem.name === name) {
 //                 matchedItem = await foundItem.pack.getDocument(foundItem.id);
 //                 break;
@@ -885,7 +885,7 @@ export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message
             `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
-        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
     };
     mergeObject(chatData, { ...chatCustomData });
 
@@ -905,7 +905,7 @@ export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message
  */
 export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
 
-    const content = await renderTemplate("systems/osric/templates/parts/chat/chatCard-sidevside-roll.hbs", {
+    const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-sidevside-roll.hbs", {
         title,
         roll,
     });
@@ -917,7 +917,7 @@ export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
         roll: roll,
         rollMode: game.settings.get("core", "rollMode"),
         speaker: speaker,
-        type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+        type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
     };
     //use user current setting? game.settings.get("core", "rollMode") 
     // ChatMessage.applyRollMode(chatData, game.settings.get("core", "rollMode"));
@@ -1043,7 +1043,7 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns 
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
-    const initiativeUseSpeed = game.settings.get("osric", "initiativeUseSpeed");
+    const initiativeUseSpeed = game.settings.get("ars", "initiativeUseSpeed");
     if (initiativeUseSpeed && item &&
         actor.getCombatant() &&
         (!actor.initiative || (actor.initiative && manualRoll))) {
@@ -1098,7 +1098,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined
     }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
-    const initSideVSide = game.settings.get("osric", "initSideVSide");
+    const initSideVSide = game.settings.get("ars", "initSideVSide");
 
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
@@ -1113,14 +1113,14 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
-        combatant.setFlag("osric", "initCasting", true);
+        combatant.setFlag("ars", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
     if (initOptions.useSpeed) {
         formula += ` + ${initOptions.initSpeedMod}`
         if (initOptions.useWeapon)
-            combatant.setFlag("osric", "lastInitiativeFormula", formula);
+            combatant.setFlag("ars", "lastInitiativeFormula", formula);
     }
 
     if (combatant.actor?.system?.mods?.initiative)
@@ -1166,7 +1166,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 // export function exactChangePlease(currency, amount, type = "gp") {
 //     console.log("utilities.js exactChangePlease", { currency, amount, type });
 
-//     const variant = game.osric.config.settings.osricVariant;
+//     const variant = game.ars.config.settings.systemVariant;
 
 //     // get the cp value of this coinage type
 //     const cpConversion = ARS.currencyValue[variant][type];
@@ -1275,7 +1275,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
  * @returns 
  */
 function getCurrentCPTotal(availableCurrency) {
-    const variant = game.osric.config.settings.osricVariant;
+    const variant = game.ars.config.settings.systemVariant;
     const currencyBaseExchange = ARS.currencyValue[variant];
     let totalAvailable = 0;
     for (let currency in availableCurrency) {
@@ -1295,7 +1295,7 @@ function getCurrentCPTotal(availableCurrency) {
  * @returns { available: newAvailableCurrency, spent: spent, change: change }
  */
 export function calculateCoins(availableCurrency, costAmount, costCurrency) {
-    const variant = game.osric.config.settings.osricVariant;
+    const variant = game.ars.config.settings.systemVariant;
     const currencyBaseExchange = ARS.currencyValue[variant];
 
     // Convert the cost amount and currency type to base value

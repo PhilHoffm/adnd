@@ -1,6 +1,6 @@
-OSRIC Foundry Ruleset
+Advanced Roleplay System, Foundry Ruleset
 
-The OSRIC Advanced Roleplaying System is now in beta. The best location to discuss and find how to get the current version is to join the discord server.
+The Advanced Roleplaying System is now in beta. The best location to discuss and find how to get the current version is to join the discord server.
 
 Join Discord Server:
 
@@ -8,7 +8,7 @@ https://discord.gg/CDF4Pvur2t
 
 If you'd like to try out the system you install it from the FoundryVTT "Game Systems" interface.
 
-OSRIC Ruleset:
+ARS Ruleset:
 
 https://gitlab.com/foundryprojects/systems/osric/
 

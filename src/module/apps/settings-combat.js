@@ -8,7 +8,7 @@ export class ARSSettingsCombat extends FormApplication {
         return mergeObject(super.defaultOptions, {
             id: 'ars-settings-combat-form',
             title: 'Configure Game Settings - Combat',
-            template: "systems/osric/templates/apps/settings-combat.hbs",
+            template: "systems/ars/templates/apps/settings-combat.hbs",
             width: 600,
             // height: 860,
             resizable: true,
@@ -19,27 +19,27 @@ export class ARSSettingsCombat extends FormApplication {
 
     async getData() {
         let data = super.getData();
-        const variant = parseInt(game.osric.config.settings.osricVariant);
+        const variant = parseInt(game.ars.config.settings.systemVariant);
         mergeObject(data, {
             isGM: game.user.isGM,
             isVariant0: (variant === 0),
             isVariant1: (variant === 1),
             isVariant2: (variant === 2),
-            combatAutomateRangeMods: await game.settings.get("osric", "combatAutomateRangeMods"),
+            combatAutomateRangeMods: await game.settings.get("ars", "combatAutomateRangeMods"),
 
-            initiativeFormula: await game.settings.get("osric", "initiativeFormula"),
-            initiativeUseSpeed: await game.settings.get("osric", "initiativeUseSpeed"),
-            InitiativeAscending: await game.settings.get("osric", "InitiativeAscending"),
-            initSideVSide: await game.settings.get("osric", "initSideVSide"),
-            rollInitEachRound: await game.settings.get("osric", "rollInitEachRound"),
+            initiativeFormula: await game.settings.get("ars", "initiativeFormula"),
+            initiativeUseSpeed: await game.settings.get("ars", "initiativeUseSpeed"),
+            InitiativeAscending: await game.settings.get("ars", "InitiativeAscending"),
+            initSideVSide: await game.settings.get("ars", "initSideVSide"),
+            rollInitEachRound: await game.settings.get("ars", "rollInitEachRound"),
 
-            variant2ArmorDamage: await game.settings.get("osric", "variant2ArmorDamage"),
-            useAutoHitFailDice: await game.settings.get("osric", "useAutoHitFailDice"),
-            autoDamage: await game.settings.get("osric", "autoDamage"),
-            autoCheck: await game.settings.get("osric", "autoCheck"),
-            weaponVarmor: await game.settings.get("osric", "weaponVarmor"),
+            variant2ArmorDamage: await game.settings.get("ars", "variant2ArmorDamage"),
+            useAutoHitFailDice: await game.settings.get("ars", "useAutoHitFailDice"),
+            autoDamage: await game.settings.get("ars", "autoDamage"),
+            autoCheck: await game.settings.get("ars", "autoCheck"),
+            weaponVarmor: await game.settings.get("ars", "weaponVarmor"),
 
-            ctShowOnlyVisible: await game.settings.get("osric", "ctShowOnlyVisible"),
+            ctShowOnlyVisible: await game.settings.get("ars", "ctShowOnlyVisible"),
         });
 
         return data;
@@ -69,7 +69,7 @@ export class ARSSettingsCombat extends FormApplication {
         // console.log("settings-audio.js", { formData })
         for (let setting in formData) {
             // console.log("settings-audio.js", { setting }, ":", formData[setting])
-            game.settings.set("osric", setting, formData[setting]);
+            game.settings.set("ars", setting, formData[setting]);
         }
     }
 }

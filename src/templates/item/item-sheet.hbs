@@ -3,28 +3,28 @@
     {{!-- {{log "item-sheet.hbs, data----------->" data}}
     {{log "item-sheet.hbs, item----------->" item}} --}}
 
-    {{> "systems/osric/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
 
     {{!-- Sheet Tab Navigation --}}
-    {{> "systems/osric/templates/parts/item/item-nav.hbs"}}
+    {{> "systems/ars/templates/parts/item/item-nav.hbs"}}
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
 
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
-            {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
+            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
         </div>
 
         {{!-- attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{> "systems/osric/templates/parts/item/item-attributes.hbs"}}
+            {{> "systems/ars/templates/parts/item/item-attributes.hbs"}}
         </div>
         
         {{!-- ACtions Tab --}}
         {{#if item.isIdentified}}
         <div class="tab actions" data-group="primary" data-tab="actions">
-            {{> "systems/osric/templates/parts/item/actions-block-list.hbs"}}
+            {{> "systems/ars/templates/parts/item/actions-block-list.hbs"}}
         </div>
         {{/if}}
         
@@ -32,7 +32,7 @@
         {{#if item.isIdentified}}
         <div class="tab effects flexcol" data-group="primary" data-tab="effects">
             <div class="grouping-border">
-                {{> "systems/osric/templates/parts/active-effects.hbs"}}
+                {{> "systems/ars/templates/parts/active-effects.hbs"}}
             </div>            
         </div>
         {{/if}}
@@ -40,7 +40,7 @@
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">
             <div class="contents-block">
-                {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+                {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
             </div>        
         </div>  
         

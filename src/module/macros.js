@@ -28,9 +28,9 @@ export async function createARSMacro(dropData, slot) {
             foundry.utils.mergeObject(macroData, {
                 name: dropData.macroData.name,
                 img: dropData.macroData.img,
-                // command: `game.osric.rollItemMacro("memorization;${data.data.level};${data.data.index};${data.data.type};${data.data.name}");`,
+                // command: `game.ars.rollItemMacro("memorization;${data.data.level};${data.data.index};${data.data.type};${data.data.name}");`,
                 command: command,
-                flags: { "osric.itemMacro": true },
+                flags: { "ars.itemMacro": true },
             });
             break;
 
@@ -47,7 +47,7 @@ export async function createARSMacro(dropData, slot) {
                     name: item.name,
                     img: item.img,
                     command: command,
-                    flags: { "osric.itemMacro": true }
+                    flags: { "ars.itemMacro": true }
                 });
             }
             break;
@@ -64,7 +64,7 @@ export async function createARSMacro(dropData, slot) {
                     name: tableEntry.name,
                     img: tableEntry.img,
                     command: command,
-                    // flags: { "osric.itemMacro": true }
+                    // flags: { "ars.itemMacro": true }
                 });
             } else {
                 ui.notifications.error(`Cannot find table to create macro for "${dropData.uuid}".`);

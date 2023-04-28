@@ -1,7 +1,7 @@
 {
-  "name": "osric",
-  "version": "2023.04.25",
-  "description": "CSS compiler for the OSRIC system",
+  "name": "ars",
+  "version": "2023.05.02",
+  "description": "CSS compiler for the ars",
   "scripts": {
     "build": "gulp",
     "compile": "gulp css",
@@ -40,11 +40,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/foundryprojects/systems/osric.git"
+    "url": "git+https://gitlab.com/foundryprojects/systems/advanced-roleplay-system.git"
   },
   "keywords": [],
   "bugs": {
-    "url": "https://gitlab.com/foundryprojects/systems/osric/issues"
+    "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/issues"
   },
-  "homepage": "https://gitlab.com/foundryprojects/systems/osric#readme"
+  "homepage": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system"
 }

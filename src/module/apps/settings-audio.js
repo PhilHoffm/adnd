@@ -8,7 +8,7 @@ export class ARSSettingsAudio extends FormApplication {
         return mergeObject(super.defaultOptions, {
             id: 'ars-settings-audio-form',
             title: 'Configure Game Settings - Audio',
-            template: "systems/osric/templates/apps/settings-audio.hbs",
+            template: "systems/ars/templates/apps/settings-audio.hbs",
             width: 600,
             height: 800,
             resizable: true,
@@ -22,23 +22,23 @@ export class ARSSettingsAudio extends FormApplication {
         mergeObject(data, {
             isGM: game.user.isGM,
 
-            initVolumeSound: await game.settings.get("osric", "initVolumeSound"),
-            playRoundSound: await game.settings.get("osric", "playRoundSound"),
-            initRoundSound: await game.settings.get("osric", "initRoundSound"),
-            initTurnSound: await game.settings.get("osric", "initTurnSound"),
-            playTurnSound: await game.settings.get("osric", "playTurnSound"),
+            initVolumeSound: await game.settings.get("ars", "initVolumeSound"),
+            playRoundSound: await game.settings.get("ars", "playRoundSound"),
+            initRoundSound: await game.settings.get("ars", "initRoundSound"),
+            initTurnSound: await game.settings.get("ars", "initTurnSound"),
+            playTurnSound: await game.settings.get("ars", "playTurnSound"),
 
-            audioPlayTriggers: await game.settings.get("osric", "audioPlayTriggers"),
-            audioTriggersVolume: await game.settings.get("osric", "audioTriggersVolume"),
-            audioTriggerCheckSuccess: await game.settings.get("osric", "audioTriggerCheckSuccess"),
-            audioTriggerCheckFail: await game.settings.get("osric", "audioTriggerCheckFail"),
-            audioTriggerMeleeHit: await game.settings.get("osric", "audioTriggerMeleeHit"),
-            audioTriggerMeleeMiss: await game.settings.get("osric", "audioTriggerMeleeMiss"),
-            audioTriggerMeleeCrit: await game.settings.get("osric", "audioTriggerMeleeCrit"),
-            audioTriggerRangeHit: await game.settings.get("osric", "audioTriggerRangeHit"),
-            audioTriggerRangeMiss: await game.settings.get("osric", "audioTriggerRangeMiss"),
-            audioTriggerRangeCrit: await game.settings.get("osric", "audioTriggerRangeCrit"),
-            audioTriggerDeath: await game.settings.get("osric", "audioTriggerDeath"),
+            audioPlayTriggers: await game.settings.get("ars", "audioPlayTriggers"),
+            audioTriggersVolume: await game.settings.get("ars", "audioTriggersVolume"),
+            audioTriggerCheckSuccess: await game.settings.get("ars", "audioTriggerCheckSuccess"),
+            audioTriggerCheckFail: await game.settings.get("ars", "audioTriggerCheckFail"),
+            audioTriggerMeleeHit: await game.settings.get("ars", "audioTriggerMeleeHit"),
+            audioTriggerMeleeMiss: await game.settings.get("ars", "audioTriggerMeleeMiss"),
+            audioTriggerMeleeCrit: await game.settings.get("ars", "audioTriggerMeleeCrit"),
+            audioTriggerRangeHit: await game.settings.get("ars", "audioTriggerRangeHit"),
+            audioTriggerRangeMiss: await game.settings.get("ars", "audioTriggerRangeMiss"),
+            audioTriggerRangeCrit: await game.settings.get("ars", "audioTriggerRangeCrit"),
+            audioTriggerDeath: await game.settings.get("ars", "audioTriggerDeath"),
         });
 
         return data;
@@ -68,7 +68,7 @@ export class ARSSettingsAudio extends FormApplication {
         // console.log("settings-audio.js", { formData })
         for (let setting in formData) {
             // console.log("settings-audio.js", { setting }, ":", formData[setting])
-            game.settings.set("osric", setting, formData[setting]);
+            game.settings.set("ars", setting, formData[setting]);
         }
     }
 }
