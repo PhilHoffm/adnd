@@ -5,10 +5,10 @@
     {{!-- during a memorization slot cast we want to show every action even if different groups --}}
     {{#if slotCast}}
         {{#each actionGroups as |actionGroup index|}}
-            {{>"systems/osric/templates/parts/chat/chatCard-action-block-entry.hbs" actionGroupData=actionGroup}}
+            {{>"systems/ars/templates/parts/chat/chatCard-action-block-entry.hbs" actionGroupData=actionGroup}}
         {{/each}}
     {{else}}
-        {{>"systems/osric/templates/parts/chat/chatCard-action-block-entry.hbs"}}
+        {{>"systems/ars/templates/parts/chat/chatCard-action-block-entry.hbs"}}
     {{/if}}
 {{!-- {{/each}} --}}
 

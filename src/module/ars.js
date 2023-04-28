@@ -37,12 +37,12 @@ import * as initHandlebars from "./handlebars.js"
 
 Hooks.once('init', async function () {
 
-  console.log("osric | Initializing ARS.System");
+  console.log("ars | Initializing ARS.System");
 
   // DEBUG hooks
   // CONFIG.debug.hooks = true;
 
-  game.osric = {
+  game.ars = {
     // Variable we use to make sure we don't run the same request if we have multiple GMs.
     runAsGMRequestIds: [],
     applications: {
@@ -83,7 +83,7 @@ Hooks.once('init', async function () {
     // rollItemMacro: macrosManager.rollItemMacro,
   };
 
-  // osric config
+  // ars config
   CONFIG.ARS = ARS
 
   // default initiative
@@ -120,7 +120,7 @@ Hooks.once('init', async function () {
   CONFIG.ChatMessage = {
     documentClass: ChatMessage,
     collection: Messages,
-    template: "systems/osric/templates/parts/chat/chat-message.hbs",
+    template: "systems/ars/templates/parts/chat/chat-message.hbs",
     sidebarIcon: "fas fa-comments",
     batchSize: 100
   }
@@ -143,22 +143,22 @@ Hooks.once('init', async function () {
   // Register System Settings
   registerSystemSettings();
 
-  CONFIG.Combat.initiative.formula = game.settings.get("osric", "initiativeFormula");
+  CONFIG.Combat.initiative.formula = game.settings.get("ars", "initiativeFormula");
   CONFIG.ARS.settings = {
-    autohitfail: game.settings.get("osric", "useAutoHitFailDice"),
-    automateLighting: game.settings.get("osric", "automateLighting"),
-    automateVision: game.settings.get("osric", "automateVision"),
-    npcLootable: game.settings.get("osric", "npcLootable"),
-    debugMode: game.settings.get("osric", "debugMode"),
-    ctShowOnlyVisible: game.settings.get("osric", "ctShowOnlyVisible"),
-    encumbranceIncludeCoin: game.settings.get("osric", "encumbranceIncludeCoin"),
-    identificationActor: game.settings.get("osric", "identificationActor"),
-    identificationItem: game.settings.get("osric", "identificationItem"),
-    osricVariant: game.settings.get("osric", "osricVariant"),
-    variant2ArmorDamage: game.settings.get("osric", "variant2ArmorDamage"),
+    autohitfail: game.settings.get("ars", "useAutoHitFailDice"),
+    automateLighting: game.settings.get("ars", "automateLighting"),
+    automateVision: game.settings.get("ars", "automateVision"),
+    npcLootable: game.settings.get("ars", "npcLootable"),
+    debugMode: game.settings.get("ars", "debugMode"),
+    ctShowOnlyVisible: game.settings.get("ars", "ctShowOnlyVisible"),
+    encumbranceIncludeCoin: game.settings.get("ars", "encumbranceIncludeCoin"),
+    identificationActor: game.settings.get("ars", "identificationActor"),
+    identificationItem: game.settings.get("ars", "identificationItem"),
+    systemVariant: game.settings.get("ars", "systemVariant"),
+    variant2ArmorDamage: game.settings.get("ars", "variant2ArmorDamage"),
   }
   // set this setting dependant on variant type
-  // game.settings.settings.get("osric.variant2ArmorDamage").config = CONFIG.ARS.settings.osricVariant == '2';
+  // game.settings.settings.get("ars.variant2ArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';
 
   // hook debug
   CONFIG.debug.hooks = CONFIG.ARS.settings.debugMode;
@@ -191,35 +191,35 @@ Hooks.once('init', async function () {
 
   // Register sheet application classes
   Actors.unregisterSheet("core", ActorSheet);
-  // Actors.registerSheet("osric", ARSActorSheet, { makeDefault: true });
-  Actors.registerSheet("osric", ARSCharacterSheet, {
+  // Actors.registerSheet("ars", ARSActorSheet, { makeDefault: true });
+  Actors.registerSheet("ars", ARSCharacterSheet, {
     types: ["character"],
     makeDefault: true,
     label: "ARS.sheet.actor.character"
   });
-  Actors.registerSheet("osric", ARSNPCSheet, {
+  Actors.registerSheet("ars", ARSNPCSheet, {
     types: ["npc"],
     makeDefault: true,
     label: "ARS.sheet.actor.npc"
   });
-  Actors.registerSheet("osric", ARSLootableSheet, {
+  Actors.registerSheet("ars", ARSLootableSheet, {
     types: ["lootable"],
     makeDefault: true,
     label: "ARS.sheet.actor.lootable"
   });
   Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("osric", ARSItemSheet, { makeDefault: true });
+  Items.registerSheet("ars", ARSItemSheet, { makeDefault: true });
 
-  DocumentSheetConfig.registerSheet(TokenDocument, "osric", ARSTokenConfig, { makeDefault: true });
-  DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', ARSActiveEffectConfig, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(TokenDocument, "ars", ARSTokenConfig, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffectConfig, { makeDefault: true });
 
-  // DocumentSheetConfig.registerSheet(ActiveEffect, 'osric', ARSActiveEffect, {
+  // DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffect, {
   //   makeDefault: true, 
   //   label: "ARS.ActiveEffect"
   // });
 
   // DocumentSheetConfig.unregisterSheet(JournalEntry, "core", JournalSheet);
-  // DocumentSheetConfig.registerSheet(JournalEntry, "osric", ARSJournalSheet, { makeDefault: true });
+  // DocumentSheetConfig.registerSheet(JournalEntry, "ars", ARSJournalSheet, { makeDefault: true });
 
   // set some global consts to be used
 

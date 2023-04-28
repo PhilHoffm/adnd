@@ -148,7 +148,7 @@ function updateForSecureValues(message, html) {
  * @param {*} html 
  */
 function updateForItemIdentification(message, html) {
-    const useItemIdentification = game.osric.config.settings.identificationItem;
+    const useItemIdentification = game.ars.config.settings.identificationItem;
     const secureNames = html.find(".secure-name");
     // console.log("updateForItemIdentification", { secureNames })
     if (secureNames) {
@@ -212,7 +212,7 @@ function updateForBlindRolls(message, html) {
  * @param {*} html 
  */
 export function updateForNPCIdentification(message, html) {
-    const useActorIdentification = game.osric.config.settings.identificationActor;
+    const useActorIdentification = game.ars.config.settings.identificationActor;
     const sceneId = message.speaker.scene;
     const tokenId = message.speaker.token;
     const scene = sceneId ? game.scenes.get(sceneId) : null;
@@ -413,7 +413,7 @@ async function chatAction(event) {
     if (bCastSpell) {
         // if spell not in inventory check global list
         if (!item && slotType) {
-            // item = await sourceActor._getSpellById(game.osric.library.spells[slotType].all, itemId);
+            // item = await sourceActor._getSpellById(game.ars.library.spells[slotType].all, itemId);
             item = await utilitiesManager.getItem(itemId);
         }
     }

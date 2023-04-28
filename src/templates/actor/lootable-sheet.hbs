@@ -31,12 +31,12 @@
         {{#if @root.game.user.isGM}}
         {{!-- actions for self and all items --}}
             <div class="grouping-border">
-                {{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+                {{> "systems/ars/templates/parts/actor/actions-block-list.hbs" }}
             </div>
         {{/if}}
 
         <div class="grouping-border">
-              {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs" looting=true}}
+              {{> "systems/ars/templates/parts/actor/inventoryList-Sorted-block.hbs" looting=true}}
         </div>
 
         <div class="grouping-border">

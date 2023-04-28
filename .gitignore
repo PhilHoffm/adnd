@@ -65,7 +65,6 @@ rungulp.bat
 # FoundryVTT Dev
 package-lock.json
 dist
-foundryconfig.json
 .vscode/
 src/osric.css
 src/osric.lock

@@ -90,7 +90,7 @@ export class ARSActiveEffect extends ActiveEffect {
         changes[change.key] = update;
     }
 
-    
+
 
 }
 
@@ -410,7 +410,7 @@ export class ARSTokenConfig extends TokenConfig {
     /**@override */
     static get defaultOptions() {
         const defaultOpts = super.defaultOptions;
-        defaultOpts.template = "systems/osric/templates/scene/token-config.hbs";
+        defaultOpts.template = "systems/ars/templates/scene/token-config.hbs";
         return defaultOpts;
     }
 
@@ -438,7 +438,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         return mergeObject(super.defaultOptions, {
             classes: ["sheet", "active-effect-sheet"],
             title: "EFFECT.ConfigTitle",
-            template: "systems/osric/templates/effects/active-effect-config.hbs",
+            template: "systems/ars/templates/effects/active-effect-config.hbs",
             width: 560,
             height: "auto",
             // height: "340",
@@ -449,7 +449,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
 
     async getData() {
         const context = await super.getData();
-        context.selectEffectKeys = game.osric.config.selectEffectKeys;
+        context.selectEffectKeys = game.ars.config.selectEffectKeys;
 
         return context;
     }
@@ -474,7 +474,7 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
 
         // console.log("overrides.js _updateKeyValue", { element, effect, value, li, dataset, index });
         if (value) {
-            const details = game.osric.config.selectEffectKeys.find(a => a.name === value);
+            const details = game.ars.config.selectEffectKeys.find(a => a.name === value);
             if (details) {
                 event.preventDefault();
                 // Find the input elements with class names "mode" and "value"

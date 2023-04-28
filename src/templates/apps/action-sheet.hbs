@@ -349,7 +349,7 @@
         </div>
 
         {{#includes action.type 'cast||castmelee||castranged'}}
-            {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}
+            {{> "systems/ars/templates/parts/apps/action-properties-block.hbs"}}
         {{/includes}}
         {{#if (eq action.type 'damage')}}
             {{#if (eq this.item.type 'weapon')}}
@@ -359,7 +359,7 @@
                         <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
                     </div>
                 </div>
-                {{> "systems/osric/templates/parts/apps/action-properties-block.hbs"}}                
+                {{> "systems/ars/templates/parts/apps/action-properties-block.hbs"}}                
             {{/if}}
         {{/if}}
 

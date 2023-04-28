@@ -100,8 +100,8 @@
         {{#with @root.config.settings as |settings|}}
             {{#with @root.item as |currentItem|}}
 
-                {{!-- {{#if (eq settings.osricVariant '1')}} --}}
-                {{#if (or (eq settings.osricVariant '1') (eq settings.osricVariant '0'))}}
+                {{!-- {{#if (eq settings.systemVariant '1')}} --}}
+                {{#if (or (eq settings.systemVariant '1') (eq settings.systemVariant '0'))}}
                     {{#if (eq currentItem.type 'weapon')}}
                         <fieldset>
                             <legend>{{ localize "ARS.weaponstyle" }}</legend>
@@ -139,7 +139,7 @@
                     {{/if}}
                 {{/if}}  {{!-- end varian 1 --}}
                 
-                {{#if (eq settings.osricVariant '2')}}
+                {{#if (eq settings.systemVariant '2')}}
                     {{#if currentItem.isArmor}}
                         <fieldset>
                             <legend>{{ localize "ARS.armorstyle" }}</legend>
@@ -198,7 +198,7 @@
         </fieldset>
 
         {{!-- skill mods --}}
-        {{>"systems/osric/templates/parts/item/item-skillmods-block.hbs"}}
+        {{>"systems/ars/templates/parts/item/item-skillmods-block.hbs"}}
 
     {{/if}}
 </div>

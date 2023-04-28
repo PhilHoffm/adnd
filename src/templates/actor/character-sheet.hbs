@@ -27,33 +27,33 @@
 
             {{!-- Main Tab --}}
             <div class="tab main" data-group="primary" data-tab="main">
-                {{> "systems/osric/templates/actor/tabs/character-sheet-tab-main.hbs" }}
+                {{> "systems/ars/templates/actor/tabs/character-sheet-tab-main.hbs" }}
             </div> 
             {{!-- end main tab --}}
     
             {{!-- Combat Tab --}}
             <div class="tab combat" data-group="primary" data-tab="combat">
-                {{> "systems/osric/templates/actor/tabs/tab-combat.hbs" }}
+                {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" }}
             </div> 
             {{!-- end combat tab --}}
     
             {{!-- Gear/Owned Items Tab --}}
             <div class="tab items" data-group="primary" data-tab="items">
                 <div class="gear-block">
-                    {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
-                    {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs"}}
+                    {{> "systems/ars/templates/parts/actor/currency-block.hbs" }}
+                    {{> "systems/ars/templates/parts/actor/inventoryList-Sorted-block.hbs"}}
                 </div>
             </div>
 
             {{!-- Proficiencies Tab --}}
             <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
                 <div class="proficiencies-block">
-                    {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
+                    {{> "systems/ars/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
                 </div>
                 {{!-- skills --}}
                 {{#if actor.system.skills}}
                     <div class="skill-block">
-                        {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
+                        {{> "systems/ars/templates/parts/actor/skills-block.hbs"}}
                     </div>
                 {{/if}}                
             </div>
@@ -63,16 +63,16 @@
             <div class="tab details" data-group="primary" data-tab="details">
                 <fieldset>
                     <legend>{{ localize "ARS.effects" }}</legend>
-                    {{> "systems/osric/templates/parts/active-effects.hbs"}}
+                    {{> "systems/ars/templates/parts/active-effects.hbs"}}
                 </fieldset>
 
                 <div class="race-background-block flexrow">
-                    {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+                    {{> "systems/ars/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
                 </div>      
 
-                {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
+                {{> "systems/ars/templates/parts/actor/classlist-block.hbs"}}
 
-                {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+                {{> "systems/ars/templates/parts/actor/character-general-block.hbs"}}
 
             </div>
             {{!-- end details Tab --}}
@@ -102,7 +102,7 @@
 
                     <fieldset>
                         <legend>{{ localize "ARS.notes" }}</legend>
-                        {{> "systems/osric/templates/parts/actor/description.hbs"}}
+                        {{> "systems/ars/templates/parts/actor/description.hbs"}}
                     </fieldset>
                 </fieldset>
             </div>

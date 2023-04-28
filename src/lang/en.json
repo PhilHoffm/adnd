@@ -65,7 +65,7 @@
         "no":"No",
         "uses": "uses",
 
-        "id": "OSRIC",
+        "id": "Advanced Roleplay System",
         "Name" : "Name",
         "none":"None",
         "noinventory": "No inventory found",
@@ -682,9 +682,9 @@
         "identificationItem":"Identification: Item",
         "identificationItemTT":"Unidentified item's name will be masked",
 
-        "osricVariantLabel": "Variant",
-        "osricVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
-        "osricVariant" : {
+        "systemVariantLabel": "Variant",
+        "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
+        "systemVariant" : {
             "0": "Standard",
             "1": "Variant 1",
             "2": "Variant 2"

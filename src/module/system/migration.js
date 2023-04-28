@@ -7,17 +7,17 @@ import * as debug from "../debug.js";
 
 export function migrationChecks() {
     const needsUpgrade = '2023.04.01';
-    const systemMigrationVersion = game.settings.get("osric", "systemMigrationVersion");
+    const systemMigrationVersion = game.settings.get("ars", "systemMigrationVersion");
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
     // if (!systemMigrationVersion) {
-    //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    //     return game.settings.set("ars", "systemMigrationVersion", game.system.version);
     // }
 
     const needsMigration = (systemMigrationVersion && isNewerVersion(needsUpgrade, systemMigrationVersion));
     // if (!needsMigration) {
     //     // if (game.system.version != systemMigrationVersion)
-    //     //     return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    //     //     return game.settings.set("ars", "systemMigrationVersion", game.system.version);
     //     return;
     // }
 
@@ -27,7 +27,7 @@ export function migrationChecks() {
         console.log("migration.js migrationChecks UPDATING");
         migrateWorld();
     }
-    return game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    return game.settings.set("ars", "systemMigrationVersion", game.system.version);
 }
 
 /**
@@ -109,7 +109,7 @@ export async function migrateWorld() {
 
     // Set the migration as complete
     console.log("migration.js migrationChecks UPDATING COMPLETE");
-    game.settings.set("osric", "systemMigrationVersion", game.system.version);
+    game.settings.set("ars", "systemMigrationVersion", game.system.version);
     ui.notifications.info(`System Migration to version ${game.system.version} completed!`, { permanent: true });
 }
 
@@ -740,9 +740,9 @@ class ARSChangeLogView extends Application {
             resizable: true,
             minimizable: true,
             id: "changelog-view-sheet",
-            classes: ["osric", "changelog-view"],
+            classes: ["ars", "changelog-view"],
             title: "Change Log View",
-            template: "systems/osric/templates/apps/changelog-view.hbs",
+            template: "systems/ars/templates/apps/changelog-view.hbs",
             width: 700,
             height: 600,
             // scrollY: [".filter-list", ".item-list"],
@@ -763,21 +763,21 @@ class ARSChangeLogView extends Application {
  * This checks for updates and then displays details. Not really a change log but gives details if changeed.
  */
 export function changeLogChecks() {
-    const logVersion = game.settings.get("osric", "systemChangeLogVersion");
+    const logVersion = game.settings.get("ars", "systemChangeLogVersion");
     const needsReview = !logVersion || logVersion != game.system.version; //isNewerVersion('2023.01.01', logVersion);
 
     console.log("migration.js changeLogChecks", { logVersion, needsReview }, game.system.version);
 
     if (needsReview) {
         console.log("migration.js changeLogChecks REVIEW!");
-        game.settings.set("osric", "systemChangeLogVersion", game.system.version);
+        game.settings.set("ars", "systemChangeLogVersion", game.system.version);
         if (game.user.isGM) {
-            if (!game.osric.ui?.changelogView) {
-                game.osric.ui = {
+            if (!game.ars.ui?.changelogView) {
+                game.ars.ui = {
                     changelogView: new ARSChangeLogView()
                 }
             }
-            game.osric.ui.changelogView.render(true);
+            game.ars.ui.changelogView.render(true);
         }
     }
 }

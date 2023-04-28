@@ -44,7 +44,7 @@
           <tr>
             <td>
             <div>
-              {{> "systems/osric/templates/parts/actor/npc-stat-block.hbs"}}
+              {{> "systems/ars/templates/parts/actor/npc-stat-block.hbs"}}
             </div>
             </td>
           </tr>
@@ -56,42 +56,39 @@
       <div class="tab attributes" data-group="primary" data-tab="attributes">
         <div class="ability-save-grid">
           {{!-- ability scores --}}
-          {{> "systems/osric/templates/parts/actor/abilityScore-block.hbs"}}
+          {{> "systems/ars/templates/parts/actor/abilityScore-block.hbs"}}
 
           {{!-- saves --}}
-          {{> "systems/osric/templates/parts/actor/save-block.hbs"}}
+          {{> "systems/ars/templates/parts/actor/save-block.hbs"}}
 
         </div>
           {{!-- combatStats ac/hp/thaco/move/etc --}}
-          {{> "systems/osric/templates/parts/actor/combat-stats-block.hbs"}}          
+          {{> "systems/ars/templates/parts/actor/combat-stats-block.hbs"}}          
       </div>
 
       {{!-- Combat --}}
       <div class="tab combat" data-group="primary" data-tab="combat">
-        {{> "systems/osric/templates/actor/tabs/tab-combat.hbs" }}
+        {{> "systems/ars/templates/actor/tabs/tab-combat.hbs" }}
       </div>
 
 
-      {{!-- <div class="tab inventory" data-group="primary" data-tab="inventory">
-        {{> "systems/osric/templates/parts/actor/inventorylist-block.hbs"}} 
-      </div> --}}
       {{!-- Gear/Owned Items Tab --}}
       <div class="tab items" data-group="primary" data-tab="items">
           <div class="gear-block">
-              {{> "systems/osric/templates/parts/actor/currency-block.hbs" }}
-              {{> "systems/osric/templates/parts/actor/inventoryList-Sorted-block.hbs"}}
+              {{> "systems/ars/templates/parts/actor/currency-block.hbs" }}
+              {{> "systems/ars/templates/parts/actor/inventoryList-Sorted-block.hbs"}}
           </div>
       </div>
 
       {{!-- Proficiencies Tab --}}
       <div class="tab proficiencies" data-group="primary" data-tab="proficiencies">
           <div class="proficiencies-block">
-              {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
+              {{> "systems/ars/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.academicTypes}}
           </div>
           {{!-- skills --}}
           {{#if actor.system.skills}}
               <div class="skill-block">
-                  {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
+                  {{> "systems/ars/templates/parts/actor/skills-block.hbs"}}
               </div>
           {{/if}}                
       </div>
@@ -100,21 +97,21 @@
       <div class="tab details" data-group="primary" data-tab="details">
         <fieldset>
             <legend>{{ localize "ARS.effects" }}</legend>
-            {{> "systems/osric/templates/parts/active-effects.hbs"}}
+            {{> "systems/ars/templates/parts/active-effects.hbs"}}
         </fieldset>
 
         <div class="race-background-block flexrow">
-            {{> "systems/osric/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
+            {{> "systems/ars/templates/parts/actor/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
         </div>      
 
-        {{> "systems/osric/templates/parts/actor/classlist-block.hbs"}}
-        {{> "systems/osric/templates/parts/actor/character-general-block.hbs"}}
+        {{> "systems/ars/templates/parts/actor/classlist-block.hbs"}}
+        {{> "systems/ars/templates/parts/actor/character-general-block.hbs"}}
       </div>
       
       {{!-- description tab --}}
       <div class="tab description" data-group="primary" data-tab="description">
         <label>{{ localize "ARS.npcdescription" }}</label>
-        {{> "systems/osric/templates/parts/actor/description.hbs"}}
+        {{> "systems/ars/templates/parts/actor/description.hbs"}}
       </div>    
     </section>
 

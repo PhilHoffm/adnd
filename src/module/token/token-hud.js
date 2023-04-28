@@ -42,7 +42,7 @@ export async function actionsHUD(token, selected) {
     // see if previous actions exist and if so remove them
     _cleanPrevious();
 
-    const hudButtonDisplay = await renderTemplate("systems/osric/templates/actor/hud/hud-mini.hbs",
+    const hudButtonDisplay = await renderTemplate("systems/ars/templates/actor/hud/hud-mini.hbs",
         {
             actor: actor,
             system: actor.system,
@@ -61,14 +61,14 @@ export async function actionsHUD(token, selected) {
     const hudHeight = 50;
     let hudBottomPosition, hudLeftPostiion;
     //position the floating hud above the macro bar
-    if (game.settings.get("osric", "floatingHudStaticPosition")) {
+    if (game.settings.get("ars", "floatingHudStaticPosition")) {
         const hudBottomOffset = 100;
         const element = document.getElementById('ui-bottom');
         const position = element.getBoundingClientRect();
 
         hudBottomPosition = position.top - hudBottomOffset;
         hudLeftPostiion = position.left;
-        const [hudBottom, hudLeft] = game.user?.getFlag("osric", "floatingHud") || [undefined, undefined];
+        const [hudBottom, hudLeft] = game.user?.getFlag("ars", "floatingHud") || [undefined, undefined];
         if (hudBottom || hudLeft) {
             // if previous setting is good, we use it, otherwise we use default
             if (hudLeft > 0 && hudLeft + 100 < viewportWidth &&
@@ -160,7 +160,7 @@ export async function actionsHUD(token, selected) {
             const deltaY = event.clientY - mouseY;
             floatingHudWindow.style.left = `${windowX + deltaX}px`;
             floatingHudWindow.style.top = `${windowY + deltaY}px`;
-            game.user.setFlag("osric", "floatingHud", [windowY + deltaY, windowX + deltaX]);
+            game.user.setFlag("ars", "floatingHud", [windowY + deltaY, windowX + deltaX]);
         }
     });
     document.addEventListener('mouseup', function (event) {

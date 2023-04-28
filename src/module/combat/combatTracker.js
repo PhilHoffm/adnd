@@ -10,7 +10,7 @@ export class ARSCombatTracker extends CombatTracker {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: "combat",
-            template: "systems/osric/templates/sidebar/combat-tracker.hbs",
+            template: "systems/ars/templates/sidebar/combat-tracker.hbs",
             title: "COMBAT.SidebarTitle",
             scrollY: [".directory-list"],
             height: 500,
@@ -75,8 +75,8 @@ export class ARSCombatTracker extends CombatTracker {
 
             // toggle casting state
             case "toggleCasting":
-                await c.setFlag("osric", "initCasting", !c.getFlag("osric", "initCasting"));
-                // await c.token.setFlag("osric", "initCasting", !c.token.getFlag("osric", "initCasting"));
+                await c.setFlag("ars", "initCasting", !c.getFlag("ars", "initCasting"));
+                // await c.token.setFlag("ars", "initCasting", !c.token.getFlag("ars", "initCasting"));
                 // this.render();
                 break;
 
@@ -118,7 +118,7 @@ export class ARSCombat extends Combat {
         // return ((a.initiative > b.initiative) ? 1 : -1);
         const ia = Number.isNumeric(a.initiative) ? a.initiative : 9999;
         const ib = Number.isNumeric(b.initiative) ? b.initiative : 9999;
-        const ascendingInitiative = game.settings.get("osric", "InitiativeAscending");
+        const ascendingInitiative = game.settings.get("ars", "InitiativeAscending");
         let ci = ascendingInitiative ? ia - ib : ib - ia;
         if (ci !== 0) return ci;
         // dont sort this
@@ -271,10 +271,10 @@ export class ARSCombat extends Combat {
      * @param {*} combat 
      */
     async reRollInitiative() {
-        const rollInitEachRound = game.settings.get("osric", "rollInitEachRound");
+        const rollInitEachRound = game.settings.get("ars", "rollInitEachRound");
         if (rollInitEachRound) {
-            const osricVariant = game.settings.get("osric", "osricVariant");
-            const initSideVSide = game.settings.get("osric", "initSideVSide");
+            const systemVariant = game.settings.get("ars", "systemVariant");
+            const initSideVSide = game.settings.get("ars", "initSideVSide");
             // using this to try and block race condition where system
             // things initiative has started and adds last person in init to roll
             this.beginningOfRound = true;
@@ -282,7 +282,7 @@ export class ARSCombat extends Combat {
             // TODO: we do this to block sounds due to how foundry handles initiative
             // need to figure out how to detect when start of round rolls and mute during that
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
-            game.osric.config.muteInitiativeSound = true;
+            game.ars.config.muteInitiativeSound = true;
 
             // roll initiative side v side only
             if (initSideVSide) {
@@ -299,7 +299,7 @@ export class ARSCombat extends Combat {
                     roll.diceToolTip = await roll.getTooltip();
                     return roll;
                 };
-                const initiativeFormula = game.settings.get("osric", "initiativeFormula");
+                const initiativeFormula = game.settings.get("ars", "initiativeFormula");
                 //roll dice
                 const npcRoll = await _roll(initiativeFormula);
                 const pcRoll = await _roll(initiativeFormula);
@@ -307,12 +307,12 @@ export class ARSCombat extends Combat {
                     if (c.isOwner && c.initiative === null) {
                         // console.log("combatTracker.js reRollInitiative", { c }, c.token.disposition);
                         switch (c.token.disposition) {
-                            case game.osric.const.TOKEN_DISPOSITIONS.FRIENDLY:
-                            case game.osric.const.TOKEN_DISPOSITIONS.NEUTRAL:
+                            case game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
+                            case game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
                                 await c.update({ 'initiative': pcRoll.total });
                                 break;
 
-                            case game.osric.const.TOKEN_DISPOSITIONS.HOSTILE:
+                            case game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
                                 await c.update({ 'initiative': npcRoll.total });
                                 break;
 
@@ -338,15 +338,15 @@ export class ARSCombat extends Combat {
                 for (const c of this.combatants) {
 
                     if (c.isOwner && c.isNPC && (c.initiative === null)) {
-                        const lastInitiativeFormula = c.getFlag("osric", "lastInitiativeFormula");
+                        const lastInitiativeFormula = c.getFlag("ars", "lastInitiativeFormula");
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
-                        if (!lastInitiativeFormula && Number(osricVariant) === 2)
+                        if (!lastInitiativeFormula && Number(systemVariant) === 2)
                             formula += ' + @initSizeMod';
                         await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
                     }
                 }
             }
-            game.osric.config.muteInitiativeSound = false;
+            game.ars.config.muteInitiativeSound = false;
 
             // await this.rollNPC({ messageOptions: { bulkRolls: true, rollMode: 'blindroll' } });
             // await this.update({ turn: 0 });
@@ -362,10 +362,10 @@ export class ARSCombat extends Combat {
     processOneRoundFlags(tokenDocument) {
         // console.log("processOneRoundFlags tokenDocument", { tokenDocument });
         // flush saveCache
-        // tokenDocument.unsetFlag("osric", "saveCache");
-        tokenDocument.token.unsetFlag("osric", "saveCache");
+        // tokenDocument.unsetFlag("ars", "saveCache");
+        tokenDocument.token.unsetFlag("ars", "saveCache");
         //flush is Casting flag
-        tokenDocument.token?.combatant.unsetFlag("osric", "initCasting");
+        tokenDocument.token?.combatant.unsetFlag("ars", "initCasting");
     }
 
 } // end Class ARSCombat
@@ -398,14 +398,14 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  */
 export async function _updateCombat(combat, updateData, options, userId) {
     console.log("combatTracker.js _updateCombat 1", { combat, updateData, options, userId });
-    const initVolumeSound = game.settings.get("osric", "initVolumeSound");
+    const initVolumeSound = game.settings.get("ars", "initVolumeSound");
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
     // console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, "COMBAT:", duplicate(combat));
     // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
-    if (roundUpdate && !game.osric.config.muteInitiativeSound) {
-        const initRoundSound = game.settings.get("osric", "initRoundSound");
-        const playRoundSound = game.settings.get("osric", "playRoundSound");
+    if (roundUpdate && !game.ars.config.muteInitiativeSound) {
+        const initRoundSound = game.settings.get("ars", "initRoundSound");
+        const playRoundSound = game.settings.get("ars", "playRoundSound");
         if (playRoundSound) {
             // console.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
             AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
@@ -415,18 +415,18 @@ export async function _updateCombat(combat, updateData, options, userId) {
             await combat.reRollInitiative();
             combat.processNewRound();
         }
-    } else if (turnUpdate && !game.osric.config.muteInitiativeSound) {
+    } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
         // console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
         // console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
-        const playTurnSound = game.settings.get("osric", "playTurnSound");
+        const playTurnSound = game.settings.get("ars", "playTurnSound");
         if (token.isOwner && playTurnSound && combat.turn !== 0) {
             // console.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
-            const initTurnSound = game.settings.get("osric", "initTurnSound");
+            const initTurnSound = game.settings.get("ars", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
         }
 
-        const panOnInitiative = game.settings.get("osric", "panOnInitiative");
+        const panOnInitiative = game.settings.get("ars", "panOnInitiative");
         if (panOnInitiative && token.isOwner) {
             canvas.animatePan({ x: token.x, y: token.y, scale: 1, duration: 1000 });
             // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });

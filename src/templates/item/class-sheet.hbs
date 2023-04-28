@@ -2,7 +2,7 @@
 <form class="{{cssClass}}" autocomplete="off">
     <div class="item item-sheet">
 
-    {{> "systems/osric/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
     {{!-- 
         {{log "class-sheet, actor---->" actor}} 
         {{log "class-sheet, item---->" item}} 
@@ -161,7 +161,7 @@
                 </li>
             </div>
 
-            {{#if (or (eq @root.config.settings.osricVariant '1') (eq @root.config.settings.osricVariant '0'))}}
+            {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
                 <div class="class-attack-matrix">
                     <div class="item-titles">
                         <div class="class-rank-header">
@@ -177,7 +177,7 @@
                                 <select name="matrixTable">
                                     {{#select system.matrixTable}}
                                         <option value="">{{ localize "None" }}</option>
-                                        {{#each (lookup @root.config.matrix @root.config.settings.osricVariant) as |value key|}}
+                                        {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
                                             <option value="{{key}}">{{key}}</option>
                                         {{/each}}
                                     {{/select}}
@@ -216,7 +216,7 @@
                                     <div class="flexrow">
                                         <div style="flex-grow:0;font-size:0.75em"><b>LVL</b></div>
                                     </div>
-                                    {{#each (lookup (lookup @root.config.matrix @root.config.settings.osricVariant) @root.item.system.matrixTable)}}
+                                    {{#each (lookup (lookup @root.config.matrix @root.config.settings.systemVariant) @root.item.system.matrixTable)}}
                                     <div class="flexrow">
                                         <div><b>{{@key}}</b></div>
                                             {{#each this }}
@@ -430,7 +430,7 @@
         {{!-- abilities tab --}}
         <div class="tab" data-group="primary" data-tab="abilities">
             <div class="abilities-block">
-                {{> "systems/osric/templates/parts/item/subitem-ability-block.hbs"}}
+                {{> "systems/ars/templates/parts/item/subitem-ability-block.hbs"}}
             </div>        
         </div>
 
@@ -443,7 +443,7 @@
             </div>
             <div>
                 <div>
-                    {{> "systems/osric/templates/parts/item/item-description-block.hbs"}}
+                    {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
                 </div>
             </div>
         </div>
@@ -453,7 +453,7 @@
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">
             <div class="contents-block">
-                {{> "systems/osric/templates/parts/item/contents-block.hbs"}}
+                {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
             </div>        
         </div> 
 

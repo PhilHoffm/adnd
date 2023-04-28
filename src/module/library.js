@@ -4,19 +4,19 @@ import * as utilitiesManager from "./utilities.js";
 import * as debug from "./debug.js";
 
 export async function buildPackItemList() {
-    console.log("Building pack items list for game.osric.library.packs.items", { game });
+    console.log("Building pack items list for game.ars.library.packs.items", { game });
     const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
-    game.osric.library['packs'] = { items: packItems };
-    console.log("Pack items list built as game.osric.library.packs.items", { game });
+    game.ars.library['packs'] = { items: packItems };
+    console.log("Pack items list built as game.ars.library.packs.items", { game });
 }
 /**
  * 
- * This scans compendiums and world spells and places them into game.osric.library.packs.items.*
+ * This scans compendiums and world spells and places them into game.ars.library.packs.items.*
  * for use in various spell lists
  * 
  */
 export default async function () {
-    game.osric.library = {
+    game.ars.library = {
         const: {
             location: {
                 CARRIED: 'carried',

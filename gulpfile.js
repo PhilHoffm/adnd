@@ -17,6 +17,7 @@ const argv = require("yargs").argv;
 sass.compiler = require("sass");
 
 function getConfig() {
+  console.log("Starting getConfig...")
   const configPath = path.resolve(process.cwd(), "foundryconfig.json");
   let config;
 
@@ -29,6 +30,7 @@ function getConfig() {
 }
 
 function getManifest() {
+  console.log("Starting getManifest...")
   const json = {};
 
   if (fs.existsSync("src")) {
@@ -50,6 +52,7 @@ function getManifest() {
     return;
   }
 
+  console.log("End getManifest...")
   return json;
 }
 
@@ -137,6 +140,7 @@ const tsConfig = ts.createProject("tsconfig.json", {
  * Build TypeScript
  */
 function buildTS() {
+  console.log("Starting buildTS...")
   return gulp
     .src("src/**/*.ts")
     .pipe(tsConfig())
@@ -147,6 +151,7 @@ function buildTS() {
  * Build Less
  */
 function buildLess() {
+  console.log("Starting buildLess...")
   return gulp
     .src("src/*.less")
     .pipe(less())
@@ -157,6 +162,7 @@ function buildLess() {
  * Build SASS
  */
 function buildSASS() {
+  console.log("Starting buildSASS...")
   return gulp
     .src("src/scss/*.scss")
     .pipe(sass().on("error", sass.logError))
@@ -168,6 +174,7 @@ function buildSASS() {
  * Copy static files
  */
 async function copyFiles() {
+  console.log("Starting copyFiles...")
   const statics = [
     "lang",
     "fonts",
@@ -181,7 +188,6 @@ async function copyFiles() {
     "module.json",
     "system.json",
     "template.json",
-    "LICENSE.OSRIC.txt"
   ];
   try {
     for (const file of statics) {
@@ -200,12 +206,14 @@ async function copyFiles() {
   } catch (err) {
     Promise.reject(err);
   }
+  console.log("End copyFiles...")
 }
 
 /**
  * Watch for changes for each build step
  */
 function buildWatch() {
+  console.log("Starting buildWatch...")
   gulp.watch("src/**/*.ts", { ignoreInitial: false }, buildTS);
   gulp.watch("src/**/*.less", { ignoreInitial: false }, buildLess);
   gulp.watch("src/**/*.scss", { ignoreInitial: false }, buildSASS);
@@ -214,6 +222,7 @@ function buildWatch() {
     { ignoreInitial: false },
     copyFiles
   );
+  console.log("End buildWatch...")
 }
 
 /********************/
@@ -225,6 +234,7 @@ function buildWatch() {
  * while ignoring source files
  */
 async function clean() {
+  console.log("Starting clean...")
   const name = path.basename(path.resolve("."));
   const files = [];
 
@@ -240,7 +250,6 @@ async function clean() {
       "module.json",
       "system.json",
       "template.json",
-      "LICENSE.ARS.txt"
     );
   }
 
@@ -264,6 +273,7 @@ async function clean() {
   } catch (err) {
     Promise.reject(err);
   }
+  console.log("End clean...")
 }
 
 /********************/
@@ -274,6 +284,7 @@ async function clean() {
  * Link build to User Data folder
  */
 async function linkUserData() {
+  console.log("Starting linkUserData...")
   const name = path.basename(path.resolve("."));
   const config = fs.readJSONSync("foundryconfig.json");
 
@@ -321,6 +332,7 @@ async function linkUserData() {
   } catch (err) {
     Promise.reject(err);
   }
+  console.log("End linkUserData...")
 }
 
 /*********************/
@@ -331,6 +343,7 @@ async function linkUserData() {
  * Package build
  */
 async function packageBuild() {
+  console.log("Starting packageBuild...")
   const manifest = getManifest();
 
   try {
@@ -369,6 +382,7 @@ async function packageBuild() {
   } catch (err) {
     Promise.reject(err);
   }
+  console.log("End packageBuild...")
 }
 
 /*********************/
@@ -379,6 +393,7 @@ async function packageBuild() {
  * Update version and URLs in the manifest JSON
  */
 function updateManifest(cb) {
+  console.log("Starting updateManifest...")
   const packageJson = fs.readJSONSync("package.json");
   const config = getConfig(),
     manifest = getManifest(),
@@ -463,13 +478,16 @@ function updateManifest(cb) {
   } catch (err) {
     cb(err);
   }
+  console.log("End updateManifest...")
 }
 
 function gitAdd() {
+  console.log("Starting gitAdd...")
   return gulp.src("package").pipe(git.add({ args: "--no-all" }));
 }
 
 function gitCommit() {
+  console.log("Starting gitCommit...")
   return gulp.src("./*").pipe(
     git.commit(`v${getManifest().file.version}`, {
       args: "-a",
@@ -479,6 +497,7 @@ function gitCommit() {
 }
 
 function gitTag() {
+  console.log("Starting gitTag...")
   const manifest = getManifest();
   return git.tag(
     `v${manifest.file.version}`,

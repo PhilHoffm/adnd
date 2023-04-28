@@ -35,7 +35,7 @@
 <fieldset class="border-top">
     <legend>{{localize "ARS.matrix.matrixTitle" }}</legend>
     <div class="matrix-block flexrow">
-        {{#if (or (eq @root.config.settings.osricVariant '0') (eq @root.config.settings.osricVariant '1'))}}
+        {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
             {{#each actor.matrixSlice}}
                 <div class="flexcol" {{#if (eq @index 10)}}style="background-color: red;color:white"{{/if}}>
                     <div class="ac">{{math @index "-" 10}}</div>
@@ -60,24 +60,24 @@
 {{!-- weapons --}}
 {{#if actor.system.weapons}}
     <div class="weapon-block">
-        {{> "systems/osric/templates/parts/actor/weaponlist-block.hbs"}}
+        {{> "systems/ars/templates/parts/actor/weaponlist-block.hbs"}}
     </div>
 {{/if}}
 
 {{!-- spells  --}}
 {{#if actor.hasSpellSlots}}
     <div class="spell-block">
-        {{> "systems/osric/templates/parts/actor/memorization-block.hbs"}}
+        {{> "systems/ars/templates/parts/actor/memorization-block.hbs"}}
     </div>
 {{/if}}
 
 {{!-- actions for self and all items --}}
-{{> "systems/osric/templates/parts/actor/actions-block-list.hbs" }}
+{{> "systems/ars/templates/parts/actor/actions-block-list.hbs" }}
 
 {{!-- skills --}}
 {{#if actor.system.skills}}
     <div class="skill-block">
-        {{> "systems/osric/templates/parts/actor/skills-block.hbs"}}
+        {{> "systems/ars/templates/parts/actor/skills-block.hbs"}}
     </div>
 {{/if}}
 

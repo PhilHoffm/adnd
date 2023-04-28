@@ -16,31 +16,31 @@ export class TradeManager {
         switch (data.type) {
             case 'tradeOfferUpdated':
                 console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
-                    await game.osric.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
-                    game.osric.ui.itemtrade._notifyTradeUpdate({});
-                    game.osric.ui.itemtrade.render(true);
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade) {
+                    await game.ars.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
+                    game.ars.ui.itemtrade._notifyTradeUpdate({});
+                    game.ars.ui.itemtrade.render(true);
                 }
                 break;
 
             // tell other trade user trade accept status changed to refresh screen
             case 'tradeAcceptUpdated':
                 console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                    game.osric.ui.itemtrade.render(true);
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                    game.ars.ui.itemtrade.render(true);
                 break;
 
             // tell other trade user to initiate item trade
             case 'tradeAccepted':
                 console.log("hooks.js game.socket.on tradeAccepted", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                    game.osric.ui.itemtrade.initiateTrade();
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                    game.ars.ui.itemtrade.initiateTrade();
                 break;
 
             // tell trader we've collected items and they can remove from their inventory
             case 'tradeCompletedReceiving':
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                    game.osric.ui.itemtrade.resolveTraderBarteredItems();
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                    game.ars.ui.itemtrade.resolveTraderBarteredItems();
                 break;
 
             case 'tradeAskedToTrade':
@@ -64,7 +64,7 @@ export class TradeManager {
                         const itemtrade = new ARSItemTrade({ trader: trader, customer: customerPlayer })
                         if (itemtrade) {
                             itemtrade.setCustomerActor(await TradeManager.getActorFromPlayer(customerPlayer));
-                            game.osric.ui.itemtrade = itemtrade;
+                            game.ars.ui.itemtrade = itemtrade;
                             itemtrade.render(true);
                             itemtrade._customerAcceptedTradeRequest();
                         }
@@ -78,34 +78,34 @@ export class TradeManager {
                             targetUser: data.fromUser,
                         }
                         // Emit a socket event
-                        game.socket.emit('system.osric', dataPacket);
+                        game.socket.emit('system.ars', dataPacket);
                     }
                 }
                 break
 
             case 'tradeCustomerAcceptedRequest':
                 console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade) {
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade) {
                     const customerPlayer = game.users.get(data.fromUser);
                     if (customerPlayer.isGM) {
-                        const tokenId = customerPlayer.getFlag("osric", 'tradeAsTokenId');
+                        const tokenId = customerPlayer.getFlag("ars", 'tradeAsTokenId');
                         const token = canvas.tokens.get(tokenId);
                         const actor = token?.actor;
-                        game.osric.ui.itemtrade.setCustomerActor(actor)
+                        game.ars.ui.itemtrade.setCustomerActor(actor)
                     }
-                    await game.osric.ui.itemtrade.trader.actor.update({
+                    await game.ars.ui.itemtrade.trader.actor.update({
                         'system.tradeInfo.offer': [],
                         'system.tradeInfo.currency': [],
                         'system.tradeInfo.accepted': false,
                     });
-                    game.osric.ui.itemtrade.render(true);
+                    game.ars.ui.itemtrade.render(true);
                 }
                 break;
 
             case 'tradeCancelled':
                 console.log("hooks.js game.socket.on tradeCancelled", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.osric.ui.itemtrade)
-                    game.osric.ui.itemtrade.tradeCancelled();
+                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                    game.ars.ui.itemtrade.tradeCancelled();
                 break;
 
             default:
@@ -120,7 +120,7 @@ export class TradeManager {
             return !game.users.find(user => { return tradeUser.character?.id === token?.actor?.id });
         });
 
-        const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-requested.hbs", {
+        const content = await renderTemplate("systems/ars/templates/dialogs/dialog-trade-requested.hbs", {
             tradeUser,
             customerUser: game.user,
             tokens: tokens,
@@ -152,7 +152,7 @@ export class TradeManager {
         if (confirmed && game.user.isGM) {
             const user = game.user;
             const tokenId = gmSelectedTokenId;
-            await game.user.setFlag("osric", 'tradeAsTokenId', tokenId);
+            await game.user.setFlag("ars", 'tradeAsTokenId', tokenId);
             console.log("game.user", game.user);
         }
 
@@ -162,7 +162,7 @@ export class TradeManager {
     static async getActorFromPlayer(player) {
         let actor = player.character;
         if (player.isGM) {
-            const tokenId = await player.getFlag("osric", 'tradeAsTokenId');
+            const tokenId = await player.getFlag("ars", 'tradeAsTokenId');
             const token = canvas.tokens.get(tokenId);
             actor = token.actor;
         }
@@ -180,7 +180,7 @@ async function _getTradeCustomer() {
         return !game.users.find(user => { return user.character?.id === token?.actor?.id });
     });
 
-    const content = await renderTemplate("systems/osric/templates/dialogs/dialog-trade-make-request.hbs", {
+    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-trade-make-request.hbs", {
         trader: game.user,
         tokens: tokens,
         customers: possibleCustomers,
@@ -208,7 +208,7 @@ async function _getTradeCustomer() {
 
     if (game.user.isGM) {
         const tokenId = gmSelectedTokenId;
-        await game.user.setFlag("osric", 'tradeAsTokenId', tokenId);
+        await game.user.setFlag("ars", 'tradeAsTokenId', tokenId);
     }
     const player = game.users.find(u => u.active && u.id === playerID);
     return player;
@@ -254,7 +254,7 @@ export function addTradeButton() {
             }
             const itemtrade = new ARSItemTrade({ trader: trader, customer: player })
             if (itemtrade) {
-                game.osric.ui.itemtrade = itemtrade;
+                game.ars.ui.itemtrade = itemtrade;
                 itemtrade._requestTradeWithPlayer();
                 ui.notifications.notify(`Waiting on trade request approval from ${player.name}...`);
             } else {
@@ -302,9 +302,9 @@ export class ARSItemTrade extends Application {
             resizable: true,
             minimizable: true,
             id: "item-trade-sheet",
-            classes: ["osric", "item-trade"],
+            classes: ["ars", "item-trade"],
             title: "Trade",
-            template: "systems/osric/templates/apps/item-trade.hbs",
+            template: "systems/ars/templates/apps/item-trade.hbs",
             width: 700,
             height: 830,
             scrollY: [".list"],
@@ -516,7 +516,7 @@ export class ARSItemTrade extends Application {
                     targetUser: this.customer.userId,
                 }
                 // Emit a socket event
-                await game.socket.emit('system.osric', dataPacket);
+                await game.socket.emit('system.ars', dataPacket);
 
                 this.tradeCancelled(true);
             }
@@ -559,7 +559,7 @@ export class ARSItemTrade extends Application {
             ...data
         }
         // Emit a socket event
-        await game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.ars', dataPacket);
     }
     //notify over sockets that the accept trade was changed
     async _notifyOfferUpdate(data = {}) {
@@ -577,7 +577,7 @@ export class ARSItemTrade extends Application {
             ...data
         }
         // Emit a socket event
-        await game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.ars', dataPacket);
     }
 
     // tradeOfferUpdated
@@ -594,7 +594,7 @@ export class ARSItemTrade extends Application {
             targetActorId: this.customer?.actor?.id,
         }
         // Emit a socket event
-        await game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.ars', dataPacket);
     }
 
     _customerAcceptedTradeRequest() {
@@ -607,7 +607,7 @@ export class ARSItemTrade extends Application {
             // targetActorId: this.customer.actor.id,
         }
         // Emit a socket event
-        game.socket.emit('system.osric', dataPacket);
+        game.socket.emit('system.ars', dataPacket);
     }
 
     /** 
@@ -628,7 +628,7 @@ export class ARSItemTrade extends Application {
             targetActorId: this.customer.actor.id,
         }
         // Emit a socket event
-        await game.socket.emit('system.osric', dataPacket);
+        await game.socket.emit('system.ars', dataPacket);
     }
 
     /**
@@ -718,7 +718,7 @@ export class ARSItemTrade extends Application {
                 content: content,
                 user: game.user.id,
                 speaker: { actor: this.trader.actor },
-                type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+                type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
             };
             //use user current setting? game.settings.get("core", "rollMode") 
             const rollMode = game.settings.get("core", "rollMode")

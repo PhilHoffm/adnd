@@ -77,11 +77,11 @@ export class PartySidebar extends SidebarTab {
     async initializePartyTracker() {
         this.initialized = true;
         let firstTimeInitialization = false;
-        let partyMembers = await game.settings.get("osric", "partyMembers");
+        let partyMembers = await game.settings.get("ars", "partyMembers");
         if (!partyMembers) {
-            game.settings.set("osric", "partyMembers", []);
-            game.settings.set("osric", "partAwards", []);
-            game.settings.set("osric", "partyLogs", []);
+            game.settings.set("ars", "partyMembers", []);
+            game.settings.set("ars", "partAwards", []);
+            game.settings.set("ars", "partyLogs", []);
             firstTimeInitialization = true;
         }
         game['party'] = this;
@@ -109,7 +109,7 @@ export class PartySidebar extends SidebarTab {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: "party",
-            template: "systems/osric/templates/sidebar/party-tracker.hbs",
+            template: "systems/ars/templates/sidebar/party-tracker.hbs",
             title: "Party",
             scrollY: [".directory-list"],
             height: 500,
@@ -174,10 +174,10 @@ export class PartySidebar extends SidebarTab {
         return this.getMembers();
     }
     getMembers() {
-        return game.settings.get("osric", "partyMembers");
+        return game.settings.get("ars", "partyMembers");
     }
     async setMembers() {
-        await game.settings.set("osric", "partyMembers", this.getMembersBundle());
+        await game.settings.set("ars", "partyMembers", this.getMembersBundle());
     }
     getMembersBundle() {
         return Array.from(this.members, ([key, value]) => { return { id: key, uuid: value.uuid, name: value.name }; })
@@ -195,17 +195,17 @@ export class PartySidebar extends SidebarTab {
         return [];
     }
     getAwards() {
-        return game.settings.get("osric", "partyAwards") || [];
+        return game.settings.get("ars", "partyAwards") || [];
     }
     async setAwards(awardsList) {
-        await game.settings.set("osric", "partyAwards", awardsList);
+        await game.settings.set("ars", "partyAwards", awardsList);
     }
 
     getLogs() {
-        return game.settings.get("osric", "partyLogs") || [];
+        return game.settings.get("ars", "partyLogs") || [];
     }
     async setLogs(logsList) {
-        await game.settings.set("osric", "partyLogs", logsList);
+        await game.settings.set("ars", "partyLogs", logsList);
     }
 
 
@@ -429,7 +429,7 @@ export class PartySidebar extends SidebarTab {
                `,
             user: game.user.id,
             speaker: ChatMessage.getSpeaker({ actor: actor }),
-            type: game.osric.const.CHAT_MESSAGE_TYPES.OTHER,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
         };
         //use user current setting? game.settings.get("core", "rollMode") 
         // ChatMessage.applyRollMode(chatData, 'selfroll')
@@ -761,7 +761,7 @@ export class PartySidebar extends SidebarTab {
      */
     async getTimePassage(title, options = {}) {
 
-        const content = await renderTemplate("systems/osric/templates/dialogs/dialog-getTimePassage.hbs", {
+        const content = await renderTemplate("systems/ars/templates/dialogs/dialog-getTimePassage.hbs", {
             CONFIG,
         });
 
@@ -825,7 +825,7 @@ export class PartySidebar extends SidebarTab {
         const characterList = game.actors.filter(act => act.type === 'character' && !currentMembers.includes(act.id));
         console.log("party.js _getCharacter", { characterList })
 
-        const content = await renderTemplate("systems/osric/templates/sidebar/party-dialog-addmember.hbs", {
+        const content = await renderTemplate("systems/ars/templates/sidebar/party-dialog-addmember.hbs", {
             text,
             title,
             characterList,

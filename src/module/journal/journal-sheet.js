@@ -13,7 +13,7 @@ export class ARSJournalSheet extends JournalSheet {
     /** @inheritdoc */
     get template() {
         if (this._sheetMode === "image") return ImagePopout.defaultOptions.template;
-        return "systems/osric/templates/journal/journal-sheet.hbs";
+        return "systems/ars/templates/journal/journal-sheet.hbs";
     }
 
     /** @override */

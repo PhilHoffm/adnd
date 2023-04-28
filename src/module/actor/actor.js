@@ -14,7 +14,7 @@ import * as debug from "../debug.js"
 export class ARSActor extends Actor {
 
   chatTemplate = {
-    "action": "systems/osric/templates/parts/chat/chatCard-action.hbs",
+    "action": "systems/ars/templates/parts/chat/chatCard-action.hbs",
   }
 
   //getter to return actor alias
@@ -29,7 +29,7 @@ export class ARSActor extends Actor {
    * @returns 
    */
   getName() {
-    if (!game.osric.config.settings.identificationActor)
+    if (!game.ars.config.settings.identificationActor)
       return this.name;
 
     if (['npc', 'lootable'].includes(this.type)) {
@@ -108,9 +108,9 @@ export class ARSActor extends Actor {
   //helper to get the single slice of the array specific to this combatlevel
   getMatrixSliceByLevel(matrixAs, combatLevel) {
     // Get the matrix variant from the game configuration
-    const variant = Number(game.osric.config.settings.osricVariant);
+    const variant = Number(game.ars.config.settings.systemVariant);
     // Access the desired matrix using the variant and matrixAs
-    const matrix = game.osric.config.matrix[variant][matrixAs];
+    const matrix = game.ars.config.matrix[variant][matrixAs];
     // Get the maximum combat level for the current matrix
     const matrixMaxLevel = this.findMatrixHighestLevel(matrix);
     // Clamp the input combatLevel to be within the valid range for the matrix
@@ -330,7 +330,7 @@ export class ARSActor extends Actor {
      * @param {*} data 
      */
   _prepareMemorizationSlotData(data) {
-    const osricVariant = ARS.settings.osricVariant;
+    const systemVariant = ARS.settings.systemVariant;
 
     // console.log("actor.js _prepareMemorizationSlotData 1", duplicate(data), this)
 
@@ -351,7 +351,7 @@ export class ARSActor extends Actor {
             const wis = data.abilities.wis.value;
             if (wis > 25) wis = 25;
             if (wis < 1) wis = 1;
-            const wisBonusSlots = game.osric.config.wisdomBonusSlots[osricVariant][wis][index];
+            const wisBonusSlots = game.ars.config.wisdomBonusSlots[systemVariant][wis][index];
             const disableWisBonus = this.system.classes.find(entry => entry.system.features.wisSpellBonusDisabled);
             // is disableWisBonus then we dont include high wis spell slot bonuses
             slotCount += disableWisBonus ? 0 : wisBonusSlots;
@@ -534,7 +534,7 @@ export class ARSActor extends Actor {
   _prepareArmorClass(data) {
     // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
-    const useArmorDamage = (game.osric.config.settings.osricVariant == '2' && game.osric.config.settings.variant2ArmorDamage);
+    const useArmorDamage = (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.variant2ArmorDamage);
     data.armorClass = {};
 
     let bestArmor = data.attributes.ac.value;
@@ -977,7 +977,7 @@ export class ARSActor extends Actor {
       return item.type === 'spell' && item.system?.attributes?.type.toLowerCase() === 'scroll'
     });
 
-    data.armors = this.items.filter(function (item) { return game.osric.config.itemProtectionTypes.includes(item.type) });
+    data.armors = this.items.filter(function (item) { return game.ars.config.itemProtectionTypes.includes(item.type) });
 
     data.containers = this.items.filter(function (item) { return item.type === 'container' });
 
@@ -991,14 +991,14 @@ export class ARSActor extends Actor {
     data.deactiveClasses = this.items.filter(function (item) { return item.type === 'class' && !item.system.active });
 
     // data.gear = this.items.filter(function (item) { return item.type === 'item' });
-    data.gear = this.items.filter(function (item) { return game.osric.config.itemGearTypes.includes(item.type) });
+    data.gear = this.items.filter(function (item) { return game.ars.config.itemGearTypes.includes(item.type) });
 
     // find a race item and set it to the details.race
     data.races = this.items.filter(function (item) { return item.type === 'race' });
     data.details.race = data.races[0];
 
     data.inventory = this.items.filter(function (item) {
-      return !game.osric.config.nonInventoryTypes.includes(item.type)
+      return !game.ars.config.nonInventoryTypes.includes(item.type)
     });
 
     data.inventory.sort(utilitiesManager.sortByRecordName);
@@ -1023,8 +1023,8 @@ export class ARSActor extends Actor {
     });
 
     //add coin weight carried 
-    if (game.osric.config.settings.encumbranceIncludeCoin) {
-      const coinWeight = (1 / ARS.currencyWeight[game.osric.config.settings.osricVariant]);
+    if (game.ars.config.settings.encumbranceIncludeCoin) {
+      const coinWeight = (1 / ARS.currencyWeight[game.ars.config.settings.systemVariant]);
       let coinCount = 0;
       for (const coin in data.currency) {
         if (!isNaN(data.currency[coin]))
@@ -1040,7 +1040,7 @@ export class ARSActor extends Actor {
     // 2e uses value listed
     let maxWeight = parseInt(this.system.abilities.str.allow)
     const currentStr = parseInt(this.system.abilities.str.value);
-    switch (game.osric.config.settings.osricVariant) {
+    switch (game.ars.config.settings.systemVariant) {
       case '0':
       case '1':
 
@@ -1063,7 +1063,7 @@ export class ARSActor extends Actor {
      * @param {*} data 
      */
   _buildAbilityFields(data) {
-    const osricVariant = ARS.settings.osricVariant;
+    const systemVariant = ARS.settings.systemVariant;
 
     // console.log("_buildAbilityFields", { data })
 
@@ -1088,7 +1088,7 @@ export class ARSActor extends Actor {
     /**
      * Builds fields onto abilities for display 
      * @param {String} key str/dex/con/etc
-     * @param {Array} table ARS.strengthTable[osricVariant]
+     * @param {Array} table ARS.strengthTable[systemVariant]
      * @param {Number} value Ability score 1-25
      * @param {Array} ignoreIndices Index entries in the table to ignore
      * @param {Number} endIndex The last entry to include in the fields
@@ -1121,37 +1121,37 @@ export class ARSActor extends Actor {
       switch (key) {
         case 'str': {
           const strValue = getStrengthValue(abl);
-          abl.fields = buildFields(key, ARS.strengthTable[osricVariant], strValue, [], 6);
+          abl.fields = buildFields(key, ARS.strengthTable[systemVariant], strValue, [], 6);
           Object.assign(abl, abl.fields);
           break;
         }
         case 'dex': {
-          abl.fields = buildFields(key, ARS.dexterityTable[osricVariant], abl.value, [], 3);
+          abl.fields = buildFields(key, ARS.dexterityTable[systemVariant], abl.value, [], 3);
           Object.assign(abl, abl.fields);
           break;
         }
         case 'con': {
-          abl.fields = buildFields(key, ARS.constitutionTable[osricVariant], abl.value, [], 5);
+          abl.fields = buildFields(key, ARS.constitutionTable[systemVariant], abl.value, [], 5);
           Object.assign(abl, abl.fields);
           break;
         }
         case 'int': {
-          abl.fields = buildFields(key, ARS.intelligenceTable[osricVariant], abl.value, [], 5);
+          abl.fields = buildFields(key, ARS.intelligenceTable[systemVariant], abl.value, [], 5);
           Object.assign(abl, abl.fields);
           break;
         }
         case 'wis': {
-          abl.fields = buildFields(key, ARS.wisdomTable[osricVariant], abl.value, [], 4);
+          abl.fields = buildFields(key, ARS.wisdomTable[systemVariant], abl.value, [], 4);
           Object.assign(abl, abl.fields);
           if (abl.value >= 17) {
             // these are to long for char sheet display so add to tooltip
-            abl.fields['bonus'].tip = ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][1];
-            abl.fields['imm'].tip = ARS.wisdomTable[osricVariant][(parseInt(abl.value) + 100)][3];
+            abl.fields['bonus'].tip = ARS.wisdomTable[systemVariant][(parseInt(abl.value) + 100)][1];
+            abl.fields['imm'].tip = ARS.wisdomTable[systemVariant][(parseInt(abl.value) + 100)][3];
           }
           break;
         }
         case 'cha': {
-          abl.fields = buildFields(key, ARS.charismaTable[osricVariant], abl.value, [], 3);
+          abl.fields = buildFields(key, ARS.charismaTable[systemVariant], abl.value, [], 3);
           Object.assign(abl, abl.fields);
           break;
         }
@@ -1622,13 +1622,13 @@ export class ARSActor extends Actor {
 
     for (const item of sortedItems) {
       // console.log("actor.js inventoryItems", item.name, item.inContainer)
-      if (!game.osric.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
+      if (!game.ars.config.nonInventoryTypes.includes(item.type) && !item.inContainer) {
         inventory.push(item);
         if (item.contains) {
           const sortSubItems = item.contains;
           sortSubItems.sort(utilitiesManager.sortBySort);
           for (const subItem of sortSubItems) {
-            if (!game.osric.config.nonInventoryTypes.includes(item.type))
+            if (!game.ars.config.nonInventoryTypes.includes(item.type))
               inventory.push(subItem);
           }
         }
@@ -1648,11 +1648,11 @@ export class ARSActor extends Actor {
 
   get isLootable() {
 
-    // console.log("actor.js permission", this.isDead, game.osric.config.settings.npcLootable, this.system.lootable)
+    // console.log("actor.js permission", this.isDead, game.ars.config.settings.npcLootable, this.system.lootable)
 
     switch (this.type) {
       case 'npc':
-        const npcLootable = game.osric.config.settings.npcLootable;
+        const npcLootable = game.ars.config.settings.npcLootable;
         if (this.isDead && npcLootable) return true;
         break;
 
@@ -1796,7 +1796,7 @@ export class ARSActor extends Actor {
     //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
     //   i.system.type.toLowerCase() === 'divine');
 
-    // const packItems = game.osric.library.packs?.items;
+    // const packItems = game.ars.library.packs?.items;
 
     // // console.log("actor.js _prepareSpellsByLevel", { packItems });
     // const arcanePackList = packItems?.filter(i =>
@@ -1821,7 +1821,7 @@ export class ARSActor extends Actor {
       );
 
     const allSpells = game.collections.get("Item");
-    const packItems = game.osric.library.packs?.items;
+    const packItems = game.ars.library.packs?.items;
 
     const arcaneSpells = filterSpells(allSpells, "arcane");
     const divineSpells = filterSpells(allSpells, "divine");
@@ -2018,7 +2018,7 @@ export class ARSActor extends Actor {
       return this.getMaxLevel();
     }
     // get system variant
-    const variant = ARS.settings.osricVariant;
+    const variant = ARS.settings.systemVariant;
 
     // Get the hit dice and mod value.
     const [hdValue, modValue] = this.getHitDice;
@@ -2587,7 +2587,7 @@ export class ARSActor extends Actor {
       effectMods.push('@mods.saves.all');
     if (this.system?.mods?.saves?.[`${saveType}`])
       effectMods.push(`@mods.saves.${saveType}`);
-    const modes = game.osric.const.ACTIVE_EFFECT_MODES;
+    const modes = game.ars.const.ACTIVE_EFFECT_MODES;
     // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     // for (const effect of this.effects) {
     for (const effect of this.getActiveEffects()) {
@@ -2625,8 +2625,8 @@ export class ARSActor extends Actor {
    * recalculate save values for npcs by HD
    */
   async recalculateSaves() {
-    const osricVariant = game.osric.config.settings.osricVariant;
-    const systemSaveTable = ARS.npcSaveTable[osricVariant];
+    const systemVariant = game.ars.config.settings.systemVariant;
+    const systemSaveTable = ARS.npcSaveTable[systemVariant];
     let nonIntellgent = false;
     const hdValue = this.effectiveHD;
     const halfHD = Math.ceil(hdValue / 2);
@@ -2664,7 +2664,7 @@ export class ARSActor extends Actor {
   async _prepareClassData() {
     const rollData = this.getRollData();
     const updates = {};
-    const osricVariant = ARS.settings.osricVariant;
+    const systemVariant = ARS.settings.systemVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
 
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
@@ -2711,7 +2711,7 @@ export class ARSActor extends Actor {
   async _getClassHPData(actor = this) {
     // console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
-    const osricVariant = ARS.settings.osricVariant;
+    const systemVariant = ARS.settings.systemVariant;
     if (actor.system.activeClasses) {
       const activeClassCount = Object.values(actor.system.activeClasses).length;
       if (activeClassCount) { // unless n/pc has a class we dont mess with this
@@ -2722,9 +2722,9 @@ export class ARSActor extends Actor {
 
         const conScore = actor.system.abilities.con.value;
         // get normal con bonus from table
-        const conBonus = game.osric.config.constitutionTable[osricVariant][conScore][0][0];
+        const conBonus = game.ars.config.constitutionTable[systemVariant][conScore][0][0];
         // get warrior style con bonus from table
-        let conBonusWarrior = game.osric.config.constitutionTable[osricVariant][conScore][0][1];
+        let conBonusWarrior = game.ars.config.constitutionTable[systemVariant][conScore][0][1];
         if (!conBonusWarrior) conBonusWarrior = conBonus;
         let conBonusTotal = 0;
         for (let classEntry of actor.system.classes) {
@@ -2795,7 +2795,7 @@ export class ARSActor extends Actor {
 
   // Function to apply status effects
   statusModifiers() {
-    const variant = parseInt(game.osric.config.settings.osricVariant);
+    const variant = parseInt(game.ars.config.settings.systemVariant);
 
     // Define the base structure of the status effect object
     const statusEffect = {
@@ -3115,7 +3115,7 @@ export class ARSActor extends Actor {
   acHit(hitRoll) {
     let acHit = 10;
 
-    const variant = parseInt(game.osric.config.settings.osricVariant) || 0;
+    const variant = parseInt(game.ars.config.settings.systemVariant) || 0;
     switch (variant) {
       case 0:
       case 1:
@@ -3157,7 +3157,7 @@ export class ARSActor extends Actor {
    * @returns {number} - The AC hit value
    */
   acHitByMatrix(hitRoll) {
-    const matrixVariant = parseInt(game.osric.config.settings.osricVariant) || 0;
+    const matrixVariant = parseInt(game.ars.config.settings.systemVariant) || 0;
 
     function lowestACHit(matrixSlice) {
       // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
