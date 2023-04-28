@@ -170,8 +170,8 @@ export async function actionsHUD(token, selected) {
 
     //listeners for button clicks
     // weapon/skills
-    const charCardRoll = floatingHudWindow.querySelectorAll(".chatCard-roll");
-    charCardRoll.forEach(chatCard => {
+    const chatCardRoll = floatingHudWindow.querySelectorAll(".chatCard-roll");
+    chatCardRoll.forEach(chatCard => {
         chatCard.addEventListener("click", event => {
             actor.sheet._itemChatRoll.bind(actor.sheet)(event);
         });

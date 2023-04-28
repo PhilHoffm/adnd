@@ -1,225 +1,386 @@
 {
+    "ACTOR.TypeCharacter": "Player Character",
+    "ACTOR.TypeLootable": "Lootable",
+    "ACTOR.TypeNpc": "Non-Player Character",
     "ARS": {
-        "apply": "Apply",
-        "alias": "Alias",
-        "ActorName" : "Character Name",
-        "aoe": "AOE",
-        "areaofeffect": "Area of Effect",
-        "add" : "Add",
-        "areyousure":"Are you sure you want to delete this?",
-        "askattackmod": "Attack Modifier",
-        "askdamagemod": "Damage Modifier",
-        "cancel":"Cancel",
-        "casttimeAbbr": "CT",
-        "casttime": "Cast Time",
-        "CharacterName" : "Character Name",
-        "confirm": "Confirmation Required",
-        "contents": "Contents",
-        "cost": "Cost",
-        "criticaled": "Criticaled",
-        "critical": "Critical",
-        "choose": "Choose",
-        "classes": "Classes",
-        "close": "Close",
-        "combat": "Combat",
-        "componentsAbbr": "CMP",
-        "components": "Components",
-        "coins": "Coins",
-        "dmdescription": "DM Description",
-        "description": "Description",
-        "dicevisibility": "Dice Visibility",
-        "effects": "Effects",
-        "empty": "Empty",
-        "equipment": "Equipment",
-        "failure": "Failure",
-        "failed": "Failed",
-        "fumbled": "Fumbled",
-        "fumble": "Fumble",
-        "general": "General",
-        "hit":"Hit",
-        "identified": "Identified",
-        "initiative": "Initiative",
-        "init": "INIT",
-        "itemattributes": "Item Attributes",
-        "itemcharges": "Charges",
-        "learned": "Learned",
-        "location": "Location",
-        "key": "Key",
-        "mode": "Mode",
-        "missed":"Missed",
-        "magic": "Magic",
-        "notes": "Notes",
-        "proficiencies": "Proficiencies",
-        "patron":"Patron",
-        "properties": "Properties",
-        "range": "Range",
-        "remove": "Remove",
-        "roll": "Roll",
-        "skillcost": "Proficiency cost",
-        "spell": "Spell",
-        "status": "Status",
-        "submit": "Submit",
-        "total": "Total",
-        "vision": "Vision",
-        "yes":"Yes",
-        "no":"No",
-        "uses": "uses",
-
-        "id": "Advanced Roleplay System",
-        "Name" : "Name",
-        "none":"None",
-        "noinventory": "No inventory found",
-        "NewItem": "New {itemType}",
-        "normal": "Normal",
-        "placeholder": "Enter field",
-        "rarity": "Rarity",
-        "rear": "Rear",
-        "success": "Success",
-        "succeded": "Succeded",
-        "select": "Select",
-        "subtype": "Subtype",
-        "type":"Type",
-        "title": "Advanced Roleplaying System",
-        "target": "Target",
-        "unidentified": "Unidentified",
-        "unknownActor":"Unknown Actor",
-        "unknownAction": "Takes Action",
-        "unknownItem":"Unknown Item",
-        "unknown":"Unknown",
-        "value": "Value",
-        "aura": {
-            "permissions": {
-                "all": "All",
-                "limited": "Limited",
-                "observer": "Observer",
-                "owner": "Owner",
-                "gm": "GM"
-            }
-        },
+        "ActorName": "Character Name",
         "COMBAT": {
-            "delay": "Delay actor turn to end of round",
-            "casting": "Casting State"
+            "casting": "Casting State",
+            "delay": "Delay actor turn to end of round"
         },
-        "currency": {
-            "split": "Split all coins with party",
-            "insufficient": "Insufficient funds",
-            "pp": "Platinum Pieces",
-            "ep": "Electrum Pieces",
-            "gp": "Gold Pieces",
-            "sp": "Silver Pieces",
-            "cp": "Copper Pieces",
-            "short" : {
-                "pp": "Platinum",
-                "ep": "Electrum",
-                "gp": "Gold",
-                "sp": "Silver",
-                "cp": "Copper"
+        "CharacterName": "Character Name",
+        "NPCName": "NPC Name",
+        "Name": "Name",
+        "NewItem": "New {itemType}",
+        "abilities": "Abilities",
+        "ability": "Ability",
+        "abilityFields": {
+            "all": {
+                "percent": {
+                    "label": "%"
+                }
             },
-            "abbr": {
-                "pp": "PP",
-                "ep": "EP",
-                "gp": "GP",
-                "sp": "SP",
-                "cp": "CP"
+            "cha": {
+                "loyalty": "Loyalty Base",
+                "max": "Max Henchmen",
+                "reaction": "Reaction Adj"
+            },
+            "con": {
+                "hp": "Hit Points",
+                "poison": "Poison Adj",
+                "regen": "Regeneration",
+                "shock": "System Shock",
+                "survival": "Res. Survival"
+            },
+            "dex": {
+                "defensive": "Def. Adj",
+                "missile": "Missile Adj",
+                "reaction": "Reaction Adj"
+            },
+            "int": {
+                "chance": "Learn Chance",
+                "imm": "Immunity",
+                "languages": "# Languages",
+                "level": "Spell Level",
+                "max": "Max Spells"
+            },
+            "str": {
+                "allow": "Carry",
+                "bendbars": "Bend Bars",
+                "dmg": "Damage Adj",
+                "encumbrance": {
+                    "heavy": "Heavy",
+                    "light": "Light",
+                    "max": "Max",
+                    "moderate": "Moderate",
+                    "severe": "Severe"
+                },
+                "hit": "Hit Adj",
+                "open": "Open Doors",
+                "press": "Max Press"
+            },
+            "wis": {
+                "bonus": "Spell Bonuses",
+                "failure": "Spell Failure",
+                "imm": "Immunity",
+                "magic": "Magic Adj"
             }
         },
-
+        "abilityTypes": {
+            "cha": "Charisma",
+            "chaabbr": "Cha",
+            "con": "Constitution",
+            "conabbr": "Con",
+            "dex": "Dexterity",
+            "dexabbr": "Dex",
+            "int": "Intelligence",
+            "intabbr": "Int",
+            "none": "None",
+            "str": "Strength",
+            "strabbr": "Str",
+            "wis": "Wisdom",
+            "wisabbr": "Wis"
+        },
+        "actions": {
+            "abilityTypes": {
+                "dex": "Dexterity",
+                "none": "None",
+                "str": "Strength"
+            },
+            "actionsTitle": "Actions",
+            "create": "Create new action",
+            "duration": {
+                "type": {
+                    "day": "Day",
+                    "hour": "Hour",
+                    "round": "Round",
+                    "turn": "Turn"
+                }
+            },
+            "effect_modes": {
+                "0": "Custom",
+                "1": "Multiply",
+                "2": "Add",
+                "3": "Downgrade",
+                "4": "Upgrade",
+                "5": "Override",
+                "add": "Add",
+                "custom": "Custom",
+                "downgrade": "Downgrade",
+                "multiply": "Multiply",
+                "override": "Override",
+                "upgrade": "Upgrade"
+            },
+            "group": {
+                "create": "Create action in this group"
+            },
+            "properties": "Properties",
+            "propertieshelp": "Comma delimited list of custom properties",
+            "type": {
+                "cast": "Cast",
+                "castmelee": "Cast-MeleeTouch",
+                "castranged": "Cast-RangeTouch",
+                "damage": "Damage",
+                "effect": "Effect",
+                "heal": "Heal",
+                "melee": "Melee",
+                "ranged": "Ranged",
+                "thrown": "Thrown",
+                "use": "Use"
+            },
+            "viewsource": "View source of action"
+        },
+        "activity": "Activity",
         "actorsheet": {
             "general": {
+                "nonweapon": "Non-Weapon",
+                "nonweaponused": "Used",
+                "penalty": "Penalty",
                 "proficiency": "Proficiency",
                 "profslots": "Proficiency Slots",
                 "weapon": "Weapon",
-                "weaponused": "Used",
-                "nonweapon": "Non-Weapon",
-                "nonweaponused": "Used",
-                "penalty": "Penalty"
+                "weaponused": "Used"
             }
         },
-        "ability":"Ability",
-        "abilities":"Abilities",
-        "abilityTypes" : {
-            "none": "None",
-            "cha": "Charisma",
-            "con": "Constitution",
-            "dex": "Dexterity",
-            "int": "Intelligence",
-            "str": "Strength",
-            "wis": "Wisdom",
-            "chaabbr": "Cha",
-            "conabbr": "Con",
-            "dexabbr": "Dex",
-            "intabbr": "Int",
-            "strabbr": "Str",
-            "wisabbr": "Wis"
-        },
-
-        "alignment":"Alignment",
+        "add": "Add",
+        "age": "Age",
+        "alias": "Alias",
+        "alignment": "Alignment",
         "alignmentTypes": {
-            "n":"Neutral",
-            "ng":"Neutral Good",
-            "ne":"Neutral Evil",
-            "cn":"Chaotic Neutral",
-            "cg":"Chaotic Good",
-            "ce":"Chaotic Evil",
-            "ln":"Lawful Neutral",
-            "lg":"Lawful Good",
-            "le":"Lawful Evil"
+            "ce": "Chaotic Evil",
+            "cg": "Chaotic Good",
+            "cn": "Chaotic Neutral",
+            "le": "Lawful Evil",
+            "lg": "Lawful Good",
+            "ln": "Lawful Neutral",
+            "n": "Neutral",
+            "ne": "Neutral Evil",
+            "ng": "Neutral Good"
         },
+        "aoe": "AOE",
+        "apply": "Apply",
+        "areaofeffect": "Area of Effect",
+        "areyousure": "Are you sure you want to delete this?",
         "armorTypes": {
             "armor": "Armor",
-            "shield": "Shield",
-            "warding": "Warding",
-            "ring":"Ring",
             "cloak": "Cloak",
-            "other":"Other"
+            "other": "Other",
+            "ring": "Ring",
+            "shield": "Shield",
+            "warding": "Warding"
         },
-
+        "armorclass": "Armor Class",
+        "armorclassabbr": "AC",
+        "armorstyle": "Armor Style (Weapon v Armor)",
+        "askattackmod": "Attack Modifier",
+        "askdamagemod": "Damage Modifier",
+        "attackmatrix": "Attack Matrix",
+        "aura": {
+            "permissions": {
+                "all": "All",
+                "gm": "GM",
+                "limited": "Limited",
+                "observer": "Observer",
+                "owner": "Owner"
+            }
+        },
+        "background": "Background",
+        "basehitpoints": "Base Hit Points",
+        "cancel": "Cancel",
+        "casttime": "Cast Time",
+        "casttimeAbbr": "CT",
+        "characterdescription": "Character Description",
         "chat": {
-            "attack":"Attack",
-            "cast":"Cast",
-            "crit": "Critical",
-            "damage":"Damage",
-            "heal":"Heal",
-            "effect": "Effect",
-            "use": "Use",
-            "save": "Save",
+            "ability": "Ability",
+            "attack": "Attack",
+            "cast": "Cast",
             "check": "Ability Check",
-            "fumble":"Fumble",
-            "situational":"Situation Adjustment",
-            "undo":"Undo",
+            "crit": "Critical",
+            "damage": "Damage",
+            "effect": "Effect",
+            "fumble": "Fumble",
+            "heal": "Heal",
+            "save": "Save",
+            "situational": "Situation Adjustment",
             "skill": "Skill",
-            "ability": "Ability"
+            "undo": "Undo",
+            "use": "Use"
         },
         "chatCard": {
             "ChatContextDamage": "Apply Damage",
-            "ChatContextHealing": "Apply Healing",
             "ChatContextDoubleDamage": "Apply Double Damage",
-            "ChatContextHalfDamage": "Apply Half Damage"
+            "ChatContextHalfDamage": "Apply Half Damage",
+            "ChatContextHealing": "Apply Healing"
         },
-        
-        "class" : {
-            "classTitle": "Class",
+        "choose": "Choose",
+        "class": {
             "addlevel": "Add level",
-            "removelevel": "Remove level",
-            "edit": "Edit class",
-            "delete": "Delete class",
-            "toggleactive": "Toggle Active or Deactivate state for class",
             "addrank": "Add rank to class for advancement",
+            "classTitle": "Class",
+            "delete": "Delete class",
+            "edit": "Edit class",
+            "removelevel": "Remove level",
             "removerank": "Remove rank",
-            "subitemtypes" : {
+            "subitemtypes": {
                 "ability": "Abilities",
-                "skill": "Skills",
-                "proficiency": "Proficiency"
-            }
+                "proficiency": "Proficiency",
+                "skill": "Skills"
+            },
+            "toggleactive": "Toggle Active or Deactivate state for class"
         },
-        "itembrowser" : {
-            "type": "Type",
-            "sphere": "Sphere",
-            "school": "School",            
-            "level": "Level",
-            "weight": "Weight",
+        "classes": "Classes",
+        "classname": "Class",
+        "clearslot": "Remove spell from slot",
+        "climate": "Climate",
+        "close": "Close",
+        "coins": "Coins",
+        "combat": "Combat",
+        "combatSelections": {
+            "acLocation": "Attack location",
+            "damageStyle": "Damage style"
+        },
+        "combatname": "Combat",
+        "components": "Components",
+        "componentsAbbr": "CMP",
+        "conditionals": "Conditionals",
+        "confirm": "Confirmation Required",
+        "consumed": {
+            "charged": "charges",
+            "item": "ammunition"
+        },
+        "contents": "Contents",
+        "cost": "Cost",
+        "critical": "Critical",
+        "criticaled": "Criticaled",
+        "currency": {
+            "abbr": {
+                "cp": "CP",
+                "ep": "EP",
+                "gp": "GP",
+                "pp": "PP",
+                "sp": "SP"
+            },
+            "cp": "Copper Pieces",
+            "ep": "Electrum Pieces",
+            "gp": "Gold Pieces",
+            "insufficient": "Insufficient funds",
+            "pp": "Platinum Pieces",
+            "short": {
+                "cp": "Copper",
+                "ep": "Electrum",
+                "gp": "Gold",
+                "pp": "Platinum",
+                "sp": "Silver"
+            },
+            "sp": "Silver Pieces",
+            "split": "Split all coins with party"
+        },
+        "damage": "Damage",
+        "damageAdjustments": {
+            "double": "Dice x2",
+            "half": "Half",
+            "max": "Maximum",
+            "normal": "Normal",
+            "x2": "x2",
+            "x3": "x3",
+            "x4": "x4",
+            "x5": "x5",
+            "x6": "x6"
+        },
+        "damageTypes": {
+            "acid": "Acid",
+            "bludgeoning": "Bludgeoning",
+            "cold": "Cold",
+            "fire": "Fire",
+            "force": "Force",
+            "gas": "Gas",
+            "lightning": "Lightning",
+            "necrotic": "Necrotic",
+            "none": "None",
+            "piercing": "Piercing",
+            "poison": "Poison",
+            "radiant": "Radiant",
+            "slashing": "Slashing"
+        },
+        "defensestyle": {
+            "normal": "Normal",
+            "rear": "Rear",
+            "shieldless": "Shieldless"
+        },
+        "deity": "Deity",
+        "description": "Description",
+        "dicevisibility": "Dice Visibility",
+        "diet": "Diet",
+        "dmdescription": "DM Description",
+        "effects": "Effects",
+        "empty": "Empty",
+        "equipment": "Equipment",
+        "exp": "Experience",
+        "failed": "Failed",
+        "failure": "Failure",
+        "frequency": "Frequency",
+        "fumble": "Fumble",
+        "fumbled": "Fumbled",
+        "general": "General",
+        "height": "Height",
+        "hit": "Hit",
+        "hitdice": "Hit Dice",
+        "hitpoints": "Hit Points",
+        "hp": "HP",
+        "hpCalculation": "HP Calculation",
+        "hpbase": "Base HP",
+        "hpmax": "Max HP",
+        "id": "Advanced Roleplay System",
+        "identified": "Identified",
+        "init": "INIT",
+        "initiative": "Initiative",
+        "inlair": "Inlair",
+        "intelligence": "Intelligence",
+        "inventoryItemCarryState": "Item carried, not-carried or equipped",
+        "inventoryTypeMaps": {
+            "ability": "abilityList",
+            "armor": "armors",
+            "background": "backgrounds",
+            "class": "classes",
+            "container": "containers",
+            "item": "gear",
+            "potion": "potions",
+            "proficiency": "proficiencies",
+            "race": "race",
+            "skill": "skills",
+            "spell": "spells",
+            "weapon": "weapons"
+        },
+        "inventoryTypes": {
+            "ability": "Abilities",
+            "armor": "Armor",
+            "background": "Background",
+            "class": "Class",
+            "container": "Containers",
+            "item": "Items",
+            "potion": "Potions",
+            "proficiency": "Proficiency",
+            "race": "Race",
+            "skill": "Skills",
+            "spell": "Spells",
+            "weapon": "Weapons"
+        },
+        "itemattributes": "Item Attributes",
+        "itembrowser": {
+            "attack": {
+                "type": "Type"
+            },
+            "attributes": {
+                "rarity": "Rarity",
+                "subtype": "Subtype",
+                "type": "Type"
+            },
             "cost": "Cost",
-            "groups": "Groups",
+            "damage": {
+                "large": "Lg Dmg",
+                "normal": "Damage",
+                "type": "Dmg Type"
+            },
             "features": {
                 "ability": "Ability",
                 "cost": "Cost",
@@ -227,238 +388,64 @@
                     "formula": "Modifier"
                 }
             },
-            "attack": {
-                "type": "Type"
-            },
-            "damage": {
-                "normal": "Damage",
-                "large": "Lg Dmg",
-                "type": "Dmg Type"
-            },
-            "attributes": {
-                "rarity": "Rarity",
-                "subtype": "Subtype",
-                "type": "Type"
-            },            
+            "groups": "Groups",
+            "level": "Level",
             "protection": {
-                "type": "Type",
-                "ac": "AC"
-            }
-        },
-        "inventoryTypes" : {
-            "item": "Items",
-            "ability": "Abilities",
-            "armor": "Armor",
-            "container": "Containers",
-            "class": "Class",
-            "background": "Background",
-            "proficiency":"Proficiency",
-            "potion":"Potions",
-            "race": "Race",
-            "spell": "Spells",
-            "skill":"Skills",
-            "weapon": "Weapons"
-        },
-        "inventoryTypeMaps" : {
-            "weapon": "weapons",
-            "armor": "armors",
-            "potion": "potions",
-            "spell": "spells",
-            "item": "gear",
-            "container": "containers",
-            "class": "classes",
-            "race": "race",
-            "background": "backgrounds",
-            "proficiency":"proficiencies",
-            "ability": "abilityList",
-            "skill": "skills"
-        },   
-        "locationStates" : {
-            "carried": "Carried",
-            "nocarried": "Not Carried",
-            "equipped": "Equipped"
-        },
-        "inventoryItemCarryState":"Item carried, not-carried or equipped",
-        "characterdescription": "Character Description",
-
-        "NPCName" : "NPC Name",
-        "npcdescription":"NPC Description",
-
-        "age":"Age",
-        "sex":"Sex",
-        "height":"Height",
-        "weight":"Weight",
-
-        "numberAppearing":"Number Appearing",
-        "climate": "Climate",
-        "frequency": "Frequency",
-        "organization": "Organization",
-        "diet": "Diet",
-        "activity": "Activity",
-        "intelligence": "Intelligence",
-        "inlair": "Inlair",
-        "treasureType": "Treasure Type",
-        "hitdice":"Hit Dice",
-        "hpCalculation":"HP Calculation",
-        "movement":"Movement",
-        "move":"Move",
-        "movebase": "Move Base",
-        "numberAttacks": "# Attacks",
-        "specialAttacks":"Special Attacks",
-        "specialDefenses":"Special Defenses",
-        "magicresist":"Magic Resist",
-        "morale":"Morale",
-        "xp":"XP",
-        "exp":"Experience",
-        "source":"Source",
-        "damage":"Damage",
-        "damageTypes": {
-            "slashing":"Slashing",
-            "piercing":"Piercing",
-            "bludgeoning":"Bludgeoning",
-            "acid":"Acid",
-            "cold":"Cold",
-            "fire":"Fire",
-            "force":"Force",
-            "gas":"Gas",
-            "lightning":"Lightning",
-            "necrotic":"Necrotic",
-            "poison":"Poison",
-            "radiant":"Radiant",
-            "none":"None"
-        },
-        "damageAdjustments": {
-            "normal": "Normal",
-            "half": "Half",
-            "max": "Maximum",
-            "double": "Dice x2",
-            "x2":"x2",
-            "x3":"x3",
-            "x4":"x4",
-            "x5":"x5",
-            "x6":"x6"
-        },
-        "resistTypes": {
-            "resist":"Resist",
-            "immune":"Immunity",
-            "vulnerable":"Vulnerable",
-            "magicpotency":"Magic Potency",
-            "perdice":"Per-Dice Modification"
-        },
-        "metalprotections" : {
-            "halve": "Halve",
-            "full": "Full"
-        },
-        "defensestyle": {
-            "normal": "Normal",
-            "shieldless": "Shieldless",
-            "rear": "Rear"
-        },
-        "combatSelections" : {
-            "acLocation": "Attack location",
-            "damageStyle": "Damage style"
-        },
-        "actions": {
-            "actionsTitle": "Actions",
-            "create": "Create new action",
-            "viewsource": "View source of action",
-            "group": {
-                "create": "Create action in this group"
+                "ac": "AC",
+                "type": "Type"
             },
-            "abilityTypes": {
-                "str": "Strength",
-                "dex": "Dexterity",
-                "none":"None"
-            },
-            "type":{
-                "thrown":"Thrown",
-                "ranged":"Ranged",
-                "melee":"Melee",
-                "cast":"Cast",
-                "castmelee":"Cast-MeleeTouch",
-                "castranged":"Cast-RangeTouch",
-                "damage":"Damage",
-                "heal":"Heal",
-                "effect":"Effect",
-                "use": "Use"
-            },
-            "effect_modes": {
-                "custom": "Custom",
-                "multiply": "Multiply",
-                "add": "Add",
-                "downgrade": "Downgrade",
-                "upgrade": "Upgrade",
-                "override": "Override",
-                "0": "Custom",
-                "1": "Multiply",
-                "2": "Add",
-                "3": "Downgrade",
-                "4": "Upgrade",
-                "5": "Override"
-            },
-            "duration": {
-                "type": {
-                    "round":"Round",
-                    "turn": "Turn",
-                    "hour": "Hour",
-                    "day": "Day"
-                }
-            },
-            "properties": "Properties",
-            "propertieshelp": "Comma delimited list of custom properties"
+            "school": "School",
+            "sphere": "Sphere",
+            "type": "Type",
+            "weight": "Weight"
         },
-        "skillTypes": {
-            "ascending":"High",
-            "decending":"Low"
-        },
-        "tabs" : {
-            "main": "Main",
-            "combat": "Combat",
-            "items": "Gear",
-            "proficiencies": "Proficiencies",
-            "details": "Details",
-            "notes": "Notes",
-            "description": "Description"
-        },
-        "armorclass": "Armor Class",
-        "armorclassabbr": "AC",
-        "armorstyle": "Armor Style (Weapon v Armor)",
-        "attackmatrix": "Attack Matrix",
-        "conditionals": "Conditionals",
-        "shielddefense": "SHLD",
-        "classname":"Class",
-        "combatname":"Combat",
-        "deity": "Deity",
-        "hitpoints": "Hit Points",
-        "basehitpoints": "Base Hit Points",
-        "hpbase": "Base HP",
-        "hpmax": "Max HP",
-        "hp": "HP",
-        "kit":"Kit",
-        "background": "Background",
-        "proficiency":"Proficiency",
+        "itemcharges": "Charges",
+        "key": "Key",
+        "kit": "Kit",
+        "learned": "Learned",
         "level": "Level",
+        "location": "Location",
+        "locationStates": {
+            "carried": "Carried",
+            "equipped": "Equipped",
+            "nocarried": "Not Carried"
+        },
         "longrest": "Long Rest",
-        "modifier": "Modifier",
-        "mod": "Mod",
-        "max": "Max",
-        "origin": "Origin",
-        "race": "Race",
-        "skills": "Skills",
-        "skillmodifiers": "Skill Modifers",
-        "thaco": "THACO",
-        "thacolongform": "To-Hit AC0",
-        "memorize": "Memorize",
-        "resetusage": "Toggle spell slot used/unused",
-        "clearslot": "Remove spell from slot",
-        "matrix" : {
+        "magic": "Magic",
+        "magicresist": "Magic Resist",
+        "matrix": {
+            "hitroll": "ROLL",
+            "hitrolltip": "Attack roll required to hit target armorclass",
             "matrixTitle": "Combat Matrix",
             "targetac": "AC",
-            "targetactip": "Target armor class",
-            "hitroll": "ROLL",
-            "hitrolltip": "Attack roll required to hit target armorclass"
+            "targetactip": "Target armor class"
         },
-        "party" : {
+        "max": "Max",
+        "memorize": "Memorize",
+        "metalprotections": {
+            "full": "Full",
+            "halve": "Halve"
+        },
+        "missed": "Missed",
+        "mod": "Mod",
+        "mode": "Mode",
+        "modifier": "Modifier",
+        "morale": "Morale",
+        "move": "Move",
+        "movebase": "Move Base",
+        "movement": "Movement",
+        "no": "No",
+        "noinventory": "No inventory found",
+        "none": "None",
+        "normal": "Normal",
+        "notes": "Notes",
+        "npcdescription": "NPC Description",
+        "numberAppearing": "Number Appearing",
+        "numberAttacks": "# Attacks",
+        "organization": "Organization",
+        "origin": "Origin",
+        "party": {
+            "addcharacter": "Add",
             "awards": "Awards",
             "cancel": "Cancel",
             "description": "Description",
@@ -466,313 +453,280 @@
             "logs": "Logs",
             "members": "Members",
             "nonewmembers": "No Other Characters",
-            "party":"Party",
-            "addcharacter": "Add"
+            "party": "Party"
         },
-        "weapon":"Weapon",
-        "weapons":"Weapons",
-        "weaponstyle": "Weapon Style (Weapon v Armor)",
-        "weaponType": "Weapon Type",
-        "weaponTypes" : {
-            "melee":"Melee",
-            "ranged":"Ranged",
-            "thrown":"Thrown"
-        },
-        "spells": "Spells",
-        "slotsperlevel": "Spell-Slots-Per-Level",
-        "spellTypes" : {
-            "arcane":"Arcane",
-            "divine":"Divine"
-        },
-        
-        "save":"Save",
-        "saves":"Saves",
-        "saveTypes": {
-            "paralyzation": "Paralyzation",
-            "poison":"Poison",
-            "death":"Death",
-            "rod":"Rod",
-            "staff":"Staff",
-            "wand":"Wand",
-            "petrification":"Petrification",
-            "polymorph":"Polymorph",
-            "breath":"Breath",
-            "spell":"Spell",
-            "abbr": {
-                "paralyzation": "Para",
-                "poison":"Poison",
-                "death":"Death",
-                "rod":"Rod",
-                "staff":"Staff",
-                "wand":"Wand",
-                "petrification":"Petri",
-                "polymorph":"Poly",
-                "breath":"Breath",
-                "spell":"Spell"
-            }
-        },
-
-       
-        "size":"Size",
-        
-        "sizeTypes": {
-            "tiny":"Tiny",
-            "small":"Small",
-            "medium":"Medium",
-            "large":"Large",
-            "huge":"Huge",
-            "gargantuan":"Gargantuan"
-        },
-
-        "sheet": {
-            "actor": {
-                "actor" : "Actor",
-                "character": "Character",
-                "npc": "NPC",
-                "lootable": "Lootable"
-            }
-        },
-    
-        "abilityFields": {
-            "all": {
-                "percent": {
-                    "label": "%"
-                }
-            },
-            "str": {
-                "hit": "Hit Adj",
-                "dmg": "Damage Adj",
-                "allow" : "Carry",
-                "press": "Max Press",
-                "open": "Open Doors",
-                "bendbars": "Bend Bars",
-                "encumbrance": {
-                    "light": "Light",
-                    "moderate": "Moderate",
-                    "heavy": "Heavy",
-                    "severe": "Severe",
-                    "max":"Max"
-                }
-            },
-            "dex" : {
-                "reaction": "Reaction Adj",
-                "missile":"Missile Adj",
-                "defensive": "Def. Adj"
-            },
-            "int": {
-                "languages":"# Languages",
-                "level":"Spell Level",
-                "chance": "Learn Chance",
-                "max": "Max Spells",
-                "imm":"Immunity"
-            },
-            "con": {
-                "hp":"Hit Points",
-                "shock":"System Shock",
-                "survival":"Res. Survival",
-                "poison":"Poison Adj",
-                "regen":"Regeneration"
-            },
-            "wis": {
-                "magic":"Magic Adj",
-                "bonus":"Spell Bonuses",
-                "failure":"Spell Failure",
-                "imm":"Immunity"
-            },
-            "cha": {
-                "max":"Max Henchmen",
-                "loyalty":"Loyalty Base",
-                "reaction":"Reaction Adj"
-            }
-        },
-        "targeting": {
-            "target": "Target",
-            "self": "Self"
-        },
-        "successAction" : {
-            "none": "Nothing",
-            "halve":"Half-Damage",
-            "remove":"Remove Target"
+        "patron": "Patron",
+        "placeholder": "Enter field",
+        "proficiencies": "Proficiencies",
+        "proficiency": "Proficiency",
+        "properties": "Properties",
+        "race": "Race",
+        "range": "Range",
+        "rarity": "Rarity",
+        "rear": "Rear",
+        "remove": "Remove",
+        "resetusage": "Toggle spell slot used/unused",
+        "resistTypes": {
+            "immune": "Immunity",
+            "magicpotency": "Magic Potency",
+            "perdice": "Per-Dice Modification",
+            "resist": "Resist",
+            "vulnerable": "Vulnerable"
         },
         "resources": {
-            "none":"No Resource",
-            "charged":"Charged",
-            "item":"Item",
-            "powered": "Powered item",
-            "minimum": "Minimum",
+            "charged": "Charged",
+            "item": "Item",
             "maximum": "Maximum",
-            "used": "Used",
-            "reuse": "Reuse"
+            "minimum": "Minimum",
+            "none": "No Resource",
+            "powered": "Powered item",
+            "reuse": "Reuse",
+            "used": "Used"
         },
-        "consumed": {
-            "charged": "charges",
-            "item":"ammunition"
+        "reusetime": {
+            "daily": "Daily",
+            "monthly": "Monthly",
+            "none": "None",
+            "weekly": "Weekly"
         },
-        "reusetime" : {
-            "none":"None",
-            "daily":"Daily",
-            "weekly":"Weekly",
-            "monthly":"Monthly"
-        }
-    },    
-
+        "roll": "Roll",
+        "save": "Save",
+        "saveTypes": {
+            "abbr": {
+                "breath": "Breath",
+                "death": "Death",
+                "paralyzation": "Para",
+                "petrification": "Petri",
+                "poison": "Poison",
+                "polymorph": "Poly",
+                "rod": "Rod",
+                "spell": "Spell",
+                "staff": "Staff",
+                "wand": "Wand"
+            },
+            "breath": "Breath",
+            "death": "Death",
+            "paralyzation": "Paralyzation",
+            "petrification": "Petrification",
+            "poison": "Poison",
+            "polymorph": "Polymorph",
+            "rod": "Rod",
+            "spell": "Spell",
+            "staff": "Staff",
+            "wand": "Wand"
+        },
+        "saves": "Saves",
+        "select": "Select",
+        "sex": "Sex",
+        "sheet": {
+            "actor": {
+                "actor": "Actor",
+                "character": "Character",
+                "lootable": "Lootable",
+                "npc": "NPC"
+            }
+        },
+        "shielddefense": "SHLD",
+        "size": "Size",
+        "sizeTypes": {
+            "gargantuan": "Gargantuan",
+            "huge": "Huge",
+            "large": "Large",
+            "medium": "Medium",
+            "small": "Small",
+            "tiny": "Tiny"
+        },
+        "skillTypes": {
+            "ascending": "High",
+            "decending": "Low"
+        },
+        "skillcost": "Proficiency cost",
+        "skillmodifiers": "Skill Modifers",
+        "skills": "Skills",
+        "slotsperlevel": "Spell-Slots-Per-Level",
+        "source": "Source",
+        "specialAttacks": "Special Attacks",
+        "specialDefenses": "Special Defenses",
+        "spell": "Spell",
+        "spellTypes": {
+            "arcane": "Arcane",
+            "divine": "Divine"
+        },
+        "spells": "Spells",
+        "status": "Status",
+        "submit": "Submit",
+        "subtype": "Subtype",
+        "succeded": "Succeded",
+        "success": "Success",
+        "successAction": {
+            "halve": "Half-Damage",
+            "none": "Nothing",
+            "remove": "Remove Target"
+        },
+        "tabs": {
+            "combat": "Combat",
+            "description": "Description",
+            "details": "Details",
+            "items": "Gear",
+            "main": "Main",
+            "notes": "Notes",
+            "proficiencies": "Proficiencies"
+        },
+        "target": "Target",
+        "targeting": {
+            "self": "Self",
+            "target": "Target"
+        },
+        "thaco": "THACO",
+        "thacolongform": "To-Hit AC0",
+        "title": "Advanced Roleplaying System",
+        "total": "Total",
+        "treasureType": "Treasure Type",
+        "type": "Type",
+        "unidentified": "Unidentified",
+        "unknown": "Unknown",
+        "unknownAction": "Takes Action",
+        "unknownActor": "Unknown Actor",
+        "unknownItem": "Unknown Item",
+        "uses": "uses",
+        "value": "Value",
+        "vision": "Vision",
+        "weapon": "Weapon",
+        "weaponType": "Weapon Type",
+        "weaponTypes": {
+            "melee": "Melee",
+            "ranged": "Ranged",
+            "thrown": "Thrown"
+        },
+        "weapons": "Weapons",
+        "weaponstyle": "Weapon Style (Weapon v Armor)",
+        "weight": "Weight",
+        "xp": "XP",
+        "yes": "Yes"
+    },
     "EFFECT": {
-        "encumbrance-light": "Light Encumbrance",
-        "encumbrance-moderate": "Moderate Encumbrance",
-        "encumbrance-heavy": "Heavy Encumbrance",
-        "encumbrance-severe": "Severe Encumbrance",
+        "concealed25": "25% Concealed",
+        "concealed50": "50% Concealed",
+        "concealed75": "75% Concealed",
+        "concealed90": "90% Concealed",
         "cover25": "25% Cover",
         "cover50": "50% Cover",
         "cover75": "75% Cover",
         "cover90": "90% Cover",
-        "concealed25": "25% Concealed",
-        "concealed50": "50% Concealed",
-        "concealed75": "75% Concealed",
-        "concealed90": "90% Concealed"
+        "encumbrance-heavy": "Heavy Encumbrance",
+        "encumbrance-light": "Light Encumbrance",
+        "encumbrance-moderate": "Moderate Encumbrance",
+        "encumbrance-severe": "Severe Encumbrance"
     },
-    "SETTINGS" :{
-        "autoCheck": "Check on success",
-        "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
-        "autoDamage": "Damage on success",
-        "autoDamageTT": "Should damage be automatically rolled if a hit is scored?",
-
-        "combatAutomateRangeMods":"Range",
-        "combatAutomateRangeModsTT":"Apply modifiers to S/M/L range weapon attacks using distance between source and target token",
-
-        "debugMode": "Log: Debug Mode",
-        "debugModeTT": "Additional console log output, view using F12",
-
-
-        "floatingHudStaticPosition": "HUD: Static Position",
-        "floatingHudStaticPositionTT": "Floating HUD position is lower, left otherwise below token selected",
-
-        "initiativeFormula": "Dice formula",
-        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
-
-        "initiativeUseSpeed":"Use Speed/Cast",
-        "initiativeUseSpeedTT":"Using spell or weapon will trigger initiative roll including cast time or speed.",
-
-        "InitiativeAscending": "Ascending",
-        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
-
-        "initSideVSide": "Side versus Side",
-        "initSideVSideTT": "When enabled roll initiative for each side only",
-
-        "panOnInitiative":"Initiative: Pan on Turn",
-        "panOnInitiativeTT":"When it's your turn, pan to your token in the scene",
-
-
-        "rollInitEachRound": "Re-roll",
-        "rollInitEachRoundTT": "Re-roll initiative each new round?",
-
-        "useAutoHitFailDice": "Miss/Hit",
-        "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
-
-        "npcLootable": "NPC: Loot Dead",
-        "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token",
-
-        "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
-        "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
-
-        "ctShowOnlyVisible": "Show only Visible",
-        "ctShowOnlyVisibleTT": "Player can only see tokens in Combat Tracker that can be seen with their character in scene",
-
-        "identificationActor":"Identification: Actor",
-        "identificationActorTT":"Unidentified actor's name will be masked",
-        "identificationItem":"Identification: Item",
-        "identificationItemTT":"Unidentified item's name will be masked",
-
-        "systemVariantLabel": "Variant",
-        "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
-        "systemVariant" : {
-            "0": "Standard",
-            "1": "Variant 1",
-            "2": "Variant 2"
-        },
-
-        "initRoundSound":"On Round",
-        "initRoundSoundTT":"Play sound to all players when a new round starts",
-        "initTurnSound": "On Turn",
-        "initTurnSoundTT":"Play sound to player when it is their turn",
-        "initVolumeSound": "Volume",
-        "initVolumeSoundTT":"Volume used for sounds played during initiative triggers",
-
-        "audioPlayTriggers": "Play Triggers",
-        "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
-        "audioTriggersVolume": "Volume",
-        "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
-
-        "automateLighting": "Auto: Lighting",
-        "automateLightingTT": "If this option is disabled the lighting ActiveEffects will be ignored",
-
-        "automateVision": "Auto: Vision",
-        "automateVisionTT": "If this option is disabled the vision ActiveEffects will be ignored",
-
-        "audioTriggerCheckSuccess": "Check Success",
-        "audioTriggerCheckSuccessTT":"Audio played on check/save success",
-        "audioTriggerCheckFail": "Check Fail",
-        "audioTriggerCheckFailTT": "Audio played on check/save failure",
-        "audioTriggerMeleeHit": "Melee Hit",
-        "audioTriggerMeleeHitTT":"Audio played on melee attack hit",
-        "audioTriggerMeleeCrit":"Melee Critital",
-        "audioTriggerMeleeCritTT": "Audio played on melee attack critical",
-        "audioTriggerMeleeMiss": "Melee Miss",
-        "audioTriggerMeleeMissTT": "Audio played on melee attack miss",
-        "audioTriggerRangeHit": "Ranged Hit",
-        "audioTriggerRangeHitTT": "Audio played on ranged attack hit",
-        "audioTriggerRangeMiss": "Ranged Miss",
-        "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
-        "audioTriggerRangeCrit": "Ranged Critital",
-        "audioTriggerRangeCritTT": "Audio played on ranged attack critical",
-        "audioTriggerDeath": "Death/Defeated",
-        "audioTriggerDeathTT": "Audio played when actor dies",
-
-        "variant2ArmorDamage": "Armor Damage",
-        "variant2ArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
-
-        "weaponVarmor":"Weapon versus Armor",
-        "weaponVarmorTT":"Apply attack modifiers considering weapon type versus armor type",
-
-        "itemBrowserMargin": "Item Browser: Margin %",
-        "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0)",
-
-        "nPCNumberedName": "NPC: Number Tokens",
-        "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference"
-        
-    },
-
-    "ACTOR.TypeCharacter": "Player Character",
-    "ACTOR.TypeNpc": "Non-Player Character",
-    "ACTOR.TypeLootable": "Lootable",
-    "TOKEN.HeaderAuras": "Auras",
-
-    "TOKEN.AuraEnabled": "Enabled",
-    "TOKEN.AuraEnabledTT": "Enable or disable aura.",
-    "TOKEN.AuraSquare": "Square",
-    "TOKEN.AuraSquareTT": "Enable for square shaped aura.",
-    "TOKEN.AuraDistance": "Distance",
-    "TOKEN.AuraDistanceTT": "Distance from center to edge of aura.",
-    "TOKEN.AuraColor": "Color",
-    "TOKEN.AuraColorTT": "Color of aura.",
-    "TOKEN.AuraOpacity": "Opacity",
-    "TOKEN.AuraOpacityTT": "Opacity of the aura.",
-    "TOKEN.AuraPermission": "Permission",
-    "TOKEN.AuraPermissionTT": "Who can see the aura.",
-
-    "ITEM.TypeItem": "Item",
     "ITEM.TypeAbility": "Ability",
     "ITEM.TypeArmor": "Armor",
     "ITEM.TypeBackground": "Background",
     "ITEM.TypeBundle": "Bundle",
-    "ITEM.TypeContainer": "Container",
     "ITEM.TypeClass": "Class",
+    "ITEM.TypeContainer": "Container",
     "ITEM.TypeEncounter": "Encounter",
+    "ITEM.TypeItem": "Item",
     "ITEM.TypePotion": "Potion",
     "ITEM.TypeProficiency": "Proficiency",
     "ITEM.TypeRace": "Race",
-    "ITEM.TypeSpell": "Spell",
     "ITEM.TypeSkill": "Skill",
+    "ITEM.TypeSpell": "Spell",
     "ITEM.TypeWeapon": "Weapon",
-
-    "OWNERSHIP.HintFolder" :  "Set permissions for all Documents in this folder and sub-folders"
+    "OWNERSHIP.HintFolder": "Set permissions for all Documents in this folder and sub-folders",
+    "SETTINGS": {
+        "InitiativeAscending": "Ascending",
+        "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
+        "audioPlayTriggers": "Play Triggers",
+        "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
+        "audioTriggerCheckFail": "Check Fail",
+        "audioTriggerCheckFailTT": "Audio played on check/save failure",
+        "audioTriggerCheckSuccess": "Check Success",
+        "audioTriggerCheckSuccessTT": "Audio played on check/save success",
+        "audioTriggerDeath": "Death/Defeated",
+        "audioTriggerDeathTT": "Audio played when actor dies",
+        "audioTriggerMeleeCrit": "Melee Critital",
+        "audioTriggerMeleeCritTT": "Audio played on melee attack critical",
+        "audioTriggerMeleeHit": "Melee Hit",
+        "audioTriggerMeleeHitTT": "Audio played on melee attack hit",
+        "audioTriggerMeleeMiss": "Melee Miss",
+        "audioTriggerMeleeMissTT": "Audio played on melee attack miss",
+        "audioTriggerRangeCrit": "Ranged Critital",
+        "audioTriggerRangeCritTT": "Audio played on ranged attack critical",
+        "audioTriggerRangeHit": "Ranged Hit",
+        "audioTriggerRangeHitTT": "Audio played on ranged attack hit",
+        "audioTriggerRangeMiss": "Ranged Miss",
+        "audioTriggerRangeMissTT": "Audio played on ranged attack miss",
+        "audioTriggersVolume": "Volume",
+        "audioTriggersVolumeTT": "Volume adjustments for save/check (success/failure), attack (hit/miss) and death sound triggers",
+        "autoCheck": "Check on success",
+        "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
+        "autoDamage": "Damage on success",
+        "autoDamageTT": "Should damage be automatically rolled if a hit is scored?",
+        "automateLighting": "Auto: Lighting",
+        "automateLightingTT": "If this option is disabled the lighting ActiveEffects will be ignored",
+        "automateVision": "Auto: Vision",
+        "automateVisionTT": "If this option is disabled the vision ActiveEffects will be ignored",
+        "combatAutomateRangeMods": "Range",
+        "combatAutomateRangeModsTT": "Apply modifiers to S/M/L range weapon attacks using distance between source and target token",
+        "ctShowOnlyVisible": "Show only Visible",
+        "ctShowOnlyVisibleTT": "Player can only see tokens in Combat Tracker that can be seen with their character in scene",
+        "debugMode": "Log: Debug Mode",
+        "debugModeTT": "Additional console log output, view using F12",
+        "encumbranceIncludeCoin": "Encumbrace: Coin Weight",
+        "encumbranceIncludeCoinTT": "Include coins in calculation of actor encumbrance values",
+        "floatingHudStaticPosition": "HUD: Static Position",
+        "floatingHudStaticPositionTT": "Floating HUD position is lower, left otherwise below token selected",
+        "identificationActor": "Identification: Actor",
+        "identificationActorTT": "Unidentified actor's name will be masked",
+        "identificationItem": "Identification: Item",
+        "identificationItemTT": "Unidentified item's name will be masked",
+        "initRoundSound": "On Round",
+        "initRoundSoundTT": "Play sound to all players when a new round starts",
+        "initSideVSide": "Side versus Side",
+        "initSideVSideTT": "When enabled roll initiative for each side only",
+        "initTurnSound": "On Turn",
+        "initTurnSoundTT": "Play sound to player when it is their turn",
+        "initVolumeSound": "Volume",
+        "initVolumeSoundTT": "Volume used for sounds played during initiative triggers",
+        "initiativeFormula": "Dice formula",
+        "initiativeFormulaTT": "Formula of the dice rolls for initative.",
+        "initiativeUseSpeed": "Use Speed/Cast",
+        "initiativeUseSpeedTT": "Using spell or weapon will trigger initiative roll including cast time or speed.",
+        "itemBrowserMargin": "Item Browser: Margin %",
+        "itemBrowserMarginTT": "Cost multiplier (-100 to 100) applied to Item Browser entries (default 0)",
+        "nPCNumberedName": "NPC: Number Tokens",
+        "nPCNumberedNameTT": "NPC tokens will have a unique random number appended to it's name for reference",
+        "npcLootable": "NPC: Loot Dead",
+        "npcLootableTT": "Characters loot dead npcs by clicking on the dead npc token",
+        "panOnInitiative": "Initiative: Pan on Turn",
+        "panOnInitiativeTT": "When it's your turn, pan to your token in the scene",
+        "rollInitEachRound": "Re-roll",
+        "rollInitEachRoundTT": "Re-roll initiative each new round?",
+        "systemVariant": {
+            "0": "Standard",
+            "1": "Variant 1",
+            "2": "Variant 2"
+        },
+        "systemVariantLabel": "Variant",
+        "systemVariantTT": "System Variants: Standard, 1 or 2 (changes to systems such as, but not limited to, initiative, ability charts)",
+        "useAutoHitFailDice": "Miss/Hit",
+        "useAutoHitFailDiceTT": "On a natural dice roll of 1 mis/fail fumble, on 20 hit/crit",
+        "variant2ArmorDamage": "Armor Damage",
+        "variant2ArmorDamageTT": "Armor takes 1 point of damage per dice rolled, broken at 0 (only works when using Variant 2)",
+        "weaponVarmor": "Weapon versus Armor",
+        "weaponVarmorTT": "Apply attack modifiers considering weapon type versus armor type"
+    },
+    "TOKEN.AuraColor": "Color",
+    "TOKEN.AuraColorTT": "Color of aura.",
+    "TOKEN.AuraDistance": "Distance",
+    "TOKEN.AuraDistanceTT": "Distance from center to edge of aura.",
+    "TOKEN.AuraEnabled": "Enabled",
+    "TOKEN.AuraEnabledTT": "Enable or disable aura.",
+    "TOKEN.AuraOpacity": "Opacity",
+    "TOKEN.AuraOpacityTT": "Opacity of the aura.",
+    "TOKEN.AuraPermission": "Permission",
+    "TOKEN.AuraPermissionTT": "Who can see the aura.",
+    "TOKEN.AuraSquare": "Square",
+    "TOKEN.AuraSquareTT": "Enable for square shaped aura.",
+    "TOKEN.HeaderAuras": "Auras"
 }

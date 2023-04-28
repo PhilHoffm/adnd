@@ -68,7 +68,7 @@ export class ARSToken extends Token {
             const auraConfig = this.document.flags.ars.aura;
             if (auraConfig) {
                 // this._checkAuras();
-                if (this.auraContainer.removeChildren) {
+                if (this.auraContainer?.removeChildren) {
                     this.auraContainer.removeChildren().forEach(a => a.destroy());
                 }
                 if (auraConfig.isEnabled) {

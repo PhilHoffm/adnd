@@ -1011,6 +1011,10 @@ export class ARSActor extends Actor {
     });
     data.actionInventory.sort(utilitiesManager.sortByRecordName);
 
+    data.equipped = this.items.filter(function (item) {
+      return item.system?.location?.state === 'equipped'
+    });
+
     // calculate weight carried/encumbrance
     const weightItems = this.items.filter((item) => {
       return ['equipped', 'carried'].includes(item.system?.location?.state);

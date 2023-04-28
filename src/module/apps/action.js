@@ -42,7 +42,9 @@ export function prepareDerivedData(object) {
                 });
                 return (itemCount);
             };
-            object.system.itemActionCount = inventoryActions(object.items);
+            object.system.itemActionCount = inventoryActions(object.items.filter(function (item) {
+                return item.system?.location?.state === 'equipped'
+            }));
         }
 
         object.system?.actions?.forEach((action) => {

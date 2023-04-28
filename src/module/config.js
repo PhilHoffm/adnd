@@ -20,68 +20,68 @@ ARS.settings = {};
 
 ARS.icons = {
     "general": {
-        "move": "systems/ars/icons/general/footprint-left.png",
+        "actors": {
+            "lootable": "icons/containers/chest/chest-reinforced-steel-brown.webp"
+        },
+        "combat": {
+            "cast": "icons/weapons/staves/staff-ornate-red.webp",
+            "castmelee": "icons/weapons/swords/sword-winged-pink.webp",
+            "castranged": "icons/weapons/wands/wand-gem-purple.webp",
+            "damage": "icons/skills/wounds/blood-drip-droplet-red.webp",
+            "effect": "icons/magic/time/hourglass-yellow-green.webp",
+            "effects": {
+                "defeated": "systems/ars/icons/general/rip.png"
+            },
+            "heal": "icons/magic/holy/prayer-hands-glowing-yellow-white.webp",
+            "melee": "icons/weapons/swords/swords-cutlasses-white.webp",
+            "ranged": "icons/skills/ranged/target-bullseye-arrow-glowing.webp",
+            "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+            "thrown": "icons/weapons/thrown/bomb-fuse-red-black.webp"
+        },
+        "currency": {
+            "cp": "icons/commodities/currency/coin-engraved-waves-copper.webp",
+            "ep": "icons/commodities/currency/coin-engraved-oval-steel.webp",
+            "gp": "icons/commodities/currency/coin-plain-portal-gold.webp",
+            "pp": "icons/commodities/currency/coin-inset-lightning-silver.webp",
+            "sp": "icons/commodities/currency/coin-embossed-unicorn-silver.webp"
+        },
         "items": {
-            "item": "icons/commodities/leather/leather-bolt-brown.webp",
             "ability": "icons/skills/social/wave-halt-stop.webp",
             "armor": "icons/equipment/chest/breastplate-banded-steel.webp",
             "background": "icons/environment/settlement/house-farmland-small.webp",
             "bundle": "icons/containers/chest/chest-worn-oak-tan.webp",
-            "container": "icons/containers/bags/case-simple-brown.webp",
             "class": "icons/skills/trades/academics-merchant-scribe.webp",
+            "container": "icons/containers/bags/case-simple-brown.webp",
             "encounter": "icons/creatures/eyes/lizard-single-slit-green.webp",
+            "item": "icons/commodities/leather/leather-bolt-brown.webp",
             "potion": "icons/consumables/potions/bottle-round-corked-pink.webp",
             "proficiency": "icons/weapons/swords/sword-guard-bronze.webp",
             "race": "icons/environment/people/group.webp",
-            "spell": "icons/sundries/scrolls/scroll-bound-sealed-red.webp",
             "skill": "icons/tools/hand/hammer-and-nail.webp",
-            "weapon": "icons/weapons/hammers/hammer-war-rounding.webp",
+            "spell": "icons/sundries/scrolls/scroll-bound-sealed-red.webp",
+            "weapon": "icons/weapons/hammers/hammer-war-rounding.webp"
         },
-        "combat": {
-            "cast": "icons/weapons/staves/staff-ornate-red.webp",
-            "damage": "icons/skills/wounds/blood-drip-droplet-red.webp",
-            "heal": "icons/magic/holy/prayer-hands-glowing-yellow-white.webp",
-            "effect": "icons/magic/time/hourglass-yellow-green.webp",
-            "castmelee": "icons/weapons/swords/sword-winged-pink.webp",
-            "castranged": "icons/weapons/wands/wand-gem-purple.webp",
-            "ranged": "icons/skills/ranged/target-bullseye-arrow-glowing.webp",
-            "melee": "icons/weapons/swords/swords-cutlasses-white.webp",
-            "thrown": "icons/weapons/thrown/bomb-fuse-red-black.webp",
-            "save": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
-            "effects": {
-                "defeated": "systems/ars/icons/general/rip.png",
-            }
-        },
-        "currency": {
-            "cp": "icons/commodities/currency/coin-engraved-waves-copper.webp",
-            "sp": "icons/commodities/currency/coin-embossed-unicorn-silver.webp",
-            "gp": "icons/commodities/currency/coin-plain-portal-gold.webp",
-            "ep": "icons/commodities/currency/coin-engraved-oval-steel.webp",
-            "pp": "icons/commodities/currency/coin-inset-lightning-silver.webp",
-        },
-        "actors": {
-            "lootable": "icons/containers/chest/chest-reinforced-steel-brown.webp"
-        }
+        "move": "systems/ars/icons/general/footprint-left.png"
     }
 }
 
 ARS.sounds = {
+    combat: {
+        'death': 'systems/ars/sounds/combat/death-wilhelm.wav',
+        'melee-hit': 'systems/ars/sounds/combat/sword-hit.wav',
+        'melee-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
+        'melee-miss': 'systems/ars/sounds/combat/sword-miss.mp3',
+        'missile-hit': 'systems/ars/sounds/combat/arrow-hit.wav',
+        'missile-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
+        'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV'
+    },
     initiative: {
         'start': 'systems/ars/sounds/init/alert1.wav',
-        'turn': 'systems/ars/sounds/init/alert2.wav',
+        'turn': 'systems/ars/sounds/init/alert2.wav'
     },
     save: {
-        'success': 'systems/ars/sounds/checks/success-fanfare-trumpets.mp3',
         'failure': 'systems/ars/sounds/checks/failure_slide.mp3',
-    },
-    combat: {
-        'melee-hit': 'systems/ars/sounds/combat/sword-hit.wav',
-        'melee-miss': 'systems/ars/sounds/combat/sword-miss.mp3',
-        'melee-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
-        'missile-hit': 'systems/ars/sounds/combat/arrow-hit.wav',
-        'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV',
-        'missile-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
-        'death': 'systems/ars/sounds/combat/death-wilhelm.wav',
+        'success': 'systems/ars/sounds/checks/success-fanfare-trumpets.mp3'
     }
 };
 
@@ -180,7 +180,7 @@ ARS.skillGroupNames = [
 ARS.attackLocations = {
     "normal": "ARS.defensestyle.normal",
     "rear": "ARS.defensestyle.rear",
-    "shieldless": "ARS.defensestyle.shieldless",
+    "shieldless": "ARS.defensestyle.shieldless"
 };
 
 ARS.auraPermissisions = {
@@ -205,19 +205,19 @@ ARS.damageStyles = {
 };
 
 ARS.inventoryTypeMaps = {
-    "weapon": "weapons",
+    "ability": "abilityList",
     "armor": "armors",
-    "potion": "potions",
-    "spell": "spells",
+    "background": "backgrounds",
+    "class": "classes",
+    "container": "containers",
     // "item": "gear",
     "item": "inventory",
-    "container": "containers",
-    "class": "classes",
-    "race": "races",
+    "potion": "potions",
     "proficiency": "proficiencies",
-    "background": "backgrounds",
-    "ability": "abilityList",
+    "race": "races",
     "skill": "skills",
+    "spell": "spells",
+    "weapon": "weapons"
 };
 
 ARS.abilities = {
