@@ -31,7 +31,6 @@ import * as macrosManager from "./macros.js";
 import * as actionManager from "./apps/action.js";
 import * as dialogManager from "./dialog.js";
 import * as migrationManager from "./system/migration.js";
-import { migrationChecks } from "./system/migration.js";
 import * as initHooks from "./hooks.js"
 import * as initHandlebars from "./handlebars.js"
 

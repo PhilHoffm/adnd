@@ -4,293 +4,661 @@ import * as debug from "../debug.js";
 
 
 export class CombatManager {
+
+
+    // /**
+    //  * 
+    //  * Process damage adjustments for resists, absorb/saves/etc.
+    //  * 
+    //  * @param {*} sourceActor 
+    //  * @param {*} targetToken 
+    //  * @param {*} sourceItem 
+    //  * @param {*} sourceAction 
+    //  * @param {*} bDamage 
+    //  * @param {*} dmgDone 
+    //  * @param {*} ammo
+    //  * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
+    //  */
+    // static async applyDamageAdjustmentsORIG(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
+    //     console.log("combat.js applyDamageAdjustments ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+    //     let targetActor = targetToken ? targetToken.actor : undefined;
+    //     let damageTotalDone = 0;
+    //     let absorbedTotal = 0;
+    //     let damageTypes = [];
+    //     let clearSaveCache = false;
+
+    //     /**
+    //      * 
+    //      * Return resisted total, only match a single damage type
+    //      * 
+    //      * @param {String} resistanceType (immune,resist,vuln) (-100%/-50%/+200%)
+    //      * @param {Actor} targetActor 
+    //      * @param {Integer} rollTotal 
+    //      * @returns 
+    //      */
+    //     const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
+    //         console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+    //         let newTotal = rollTotal;
+    //         findOneMatch:
+    //         for (const effect of targetActor.getActiveEffects()) {
+    //             for (const change of effect.changes) {
+    //                 if (change.key === `system.mods.${resistanceType}`) {
+    //                     const resists = change.value.toLowerCase().split(",").map(text => text.trim());
+    //                     if (resists.includes(dmgType.toLowerCase())) {
+    //                         switch (resistanceType) {
+    //                             case 'immune':
+    //                                 newTotal = 0;
+    //                                 break;
+
+    //                             case 'resist':
+    //                                 newTotal = (Math.round(rollTotal * 0.5));
+    //                                 break;
+
+    //                             case 'vuln':
+    //                                 newTotal = (Math.round(rollTotal * 2));
+    //                                 break;
+
+    //                         }
+    //                         // we only match one
+    //                         break findOneMatch;
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //         return newTotal;
+    //     };
+
+    //     const saveCache = targetToken ? await targetToken.document.getFlag("ars", "saveCache") : undefined;
+    //     const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
+    //     // let checkedTargeted = false;
+    //     // loop through each damage formula rolled
+    //     for (let entry of dmgDone) {
+    //         let rollTotal = entry.dmg;
+
+    //         // console.log("combat.js processDamageModifications ", { entry, rollTotal });
+    //         const damageType = entry.type;
+    //         if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
+
+
+    //         // if this is damage, calculate resists
+    //         if (bDamage && targetActor) {
+
+    //             // did they previously save and now damage is being sent
+    //             // half damage if so.
+    //             if (halfDamageFromSave) rollTotal = Math.round(rollTotal * 0.5);
+
+    //             // check weapon for magic to hit potency and metal type that works
+    //             if ((sourceItem && sourceItem.type === 'weapon')) {
+    //                 let specialMetal = false; // Need to know if we found special metal in item
+
+    //                 // look for magic potency (require +1/+2/+3... magic items to hit), check if mods is better
+    //                 const magicPotencyMod = targetActor && targetActor.system?.resistances?.magicpotency ?
+    //                     parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances?.magicpotency, targetActor.getRollData())) : 0;
+    //                 let targetMagicPotency = targetActor && targetActor.system?.resistances ?
+    //                     (targetActor.system.resistances ? targetActor.system.resistances.weapon.magicpotency : 0) : 0;
+    //                 if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
+    //                 //
+
+    //                 let itemPotency = 0;
+    //                 if (sourceItem && sourceItem.type === 'weapon') {
+    //                     itemPotency = sourceItem.system.attack.magicPotency;
+    //                 }
+    //                 // include ammo if it exists
+    //                 if (ammo && ammo.system?.attack?.magicPotency) {
+    //                     itemPotency += ammo.system?.attack?.magicPotency;
+    //                 }
+
+    //                 // we also include the action entry from the weapon, incase special settings are used for this attack
+    //                 const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
+    //                 const actionProperties =
+    //                     sourceAction ? Object.values(sourceAction.properties) : [];
+    //                 const itemProperties =
+    //                     sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
+
+    //                 let magicPotency = sourceActor.effectiveMagicPotency;
+    //                 if (actionPotency > magicPotency) magicPotency = actionPotency;
+    //                 if (itemPotency > magicPotency) magicPotency = itemPotency;
+
+    //                 const propertiesList =
+    //                     itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
+
+    //                 const metals = targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
+    //                 if (metals && metals.length && propertiesList && propertiesList.length) {
+    //                     for (const metal of metals) {
+    //                         if (propertiesList.includes(metal.type.toLowerCase().trim())) {
+    //                             switch (metal.protection) {
+    //                                 case 'halve':
+    //                                     rollTotal = Math.round(rollTotal * 0.5);
+    //                                     break;
+    //                                 case 'full':
+    //                                     break;
+    //                             }
+    //                             if (!specialMetal) specialMetal = true;
+    //                             break;
+    //                         }
+    //                     }
+    //                 }
+    //                 // if no special metals, check magicpotency last
+    //                 if (!specialMetal && (magicPotency < targetMagicPotency)) { // check this last
+    //                     rollTotal = 0;
+    //                 }
+    //             } // end of weapon magic/metal resists
+
+    //             // TODO add flavor for resists and absorb
+
+    //             //TODO resist static amount of damage type like resist.fire 2 and resist 2 fire damage
+    //             // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
+
+    //             // calculate the total "perdiceValue"
+    //             let resistPerdiceValue;
+    //             if (targetActor.system.mods.resists?.perdice?.[damageType]) {
+    //                 resistPerdiceValue = targetActor.system.mods.resists?.perdice?.[damageType]
+    //             } else if (targetActor.system.mods.resists?.perdice?.all) {
+    //                 resistPerdiceValue = targetActor.system.mods.resists.perdice.all
+    //             }
+    //             let resistsPerdice = parseInt(resistPerdiceValue || 0);
+    //             // process perdice modifications first!
+    //             if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
+    //                 rollTotal = 0;
+    //                 // best effort to not lose modifiers outside of die rolls
+    //                 const perRollTotal = entry.roll.total;
+    //                 const diceRollResults = entry.roll.dice[0].total ? entry.roll.dice[0].total : 0;
+    //                 const otherTerms = diceRollResults ? (perRollTotal - diceRollResults) : 0;
+    //                 for (let dieRoll of entry.roll.dice) {
+    //                     for (let perRolled of dieRoll.results) {
+    //                         rollTotal += Math.max((perRolled.result + (parseInt(resistsPerdice))), 1);
+    //                         // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
+    //                         // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
+    //                     }
+    //                 }
+    //                 rollTotal += otherTerms;
+    //             }
+
+    //             // resists by amount 50%/100%/-100%/whatever entered reduced damage
+    //             let resist;
+    //             try {
+    //                 resist = targetActor.system.mods.resists[damageType];
+    //             } catch { }
+    //             if (resist && Number.isNumeric(resist)) {
+    //                 const amount = parseInt(resist);
+    //                 if (amount && amount != 0) {
+    //                     const resistAmount = (amount * 0.01); // get percent multiplier
+    //                     rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
+    //                 }
+    //             }
+
+    //             //// data.mods.{resist|immune|vuln} value = type like fire,cold,slashing
+    //             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
+    //             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
+    //             rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
+    //             ////
+
+    //             // Abbsorb damage
+    //             // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
+    //             console.log("combat.js processDamageModifications ", { targetToken });
+    //             let effectsBundle = duplicate(targetToken.actor.effects);
+    //             let absorbed = 0;
+    //             let depletedEffect = []
+    //             let updatedEffects = false;
+    //             effectsBundle.forEach((effect, efindex) => {
+    //                 if (!effect.disabled && !effect.isSuppressed) {
+    //                     effect.changes.forEach((change, index) => {
+    //                         if (rollTotal > 0 && change.key === 'special.absorb') {
+    //                             const rollTotalOrig = rollTotal;
+    //                             const details = JSON.parse(change.value.toLowerCase())
+    //                             // let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
+    //                             details.amount = parseInt(details.amount);
+    //                             if (details.amount && details.damageType) {
+    //                                 updatedEffects = true;
+    //                                 if (details.damageType === damageType ||
+    //                                     details.damageType === 'none' ||
+    //                                     details.damageType === 'all') {
+    //                                     let amountleft = details.amount;
+    //                                     const absorbDiff = rollTotal - details.amount;
+    //                                     if (absorbDiff < 0) { // absorbed it all, save the rest
+    //                                         amountleft = Math.abs(absorbDiff);
+    //                                         absorbed += rollTotal;
+    //                                         rollTotal = 0;
+    //                                     } else {
+    //                                         rollTotal = absorbDiff;
+    //                                         amountleft = 0;
+    //                                         depletedEffect.push(effect._id);
+    //                                         absorbed += details.amount;
+    //                                     }
+    //                                     change.value = JSON.stringify(details);
+    //                                     if (details.damageType === 'none') {
+    //                                         // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
+    //                                         rollTotal = rollTotalOrig;
+    //                                         absorbed = 0;
+    //                                     }
+    //                                 }
+    //                             }
+    //                         }
+    //                     });
+    //                 }
+    //             });
+    //             if (updatedEffects) {
+    //                 await utilitiesManager.runAsGM({
+    //                     sourceFunction: 'applyDamageAdjustments',
+    //                     operation: 'actorUpdate',
+    //                     user: game.user.id,
+    //                     // targetActorId: targetToken.actor.id,
+    //                     targetTokenId: targetToken.id,
+    //                     // sourceActorId: sourceActor.id,
+    //                     update: { 'effects': effectsBundle },
+    //                 });
+    //             }
+    //             if (depletedEffect.length)
+    //                 await utilitiesManager.runAsGM({
+    //                     operation: 'deleteActiveEffect',
+    //                     user: game.user.id,
+    //                     targetActorId: targetToken.actor.id,
+    //                     targetTokenId: targetToken.id,
+    //                     sourceActorId: sourceActor.id,
+    //                     effectIds: depletedEffect,
+    //                 });
+
+    //             absorbedTotal += absorbed;
+    //             console.log("combat.js absorbed total =", absorbed);
+    //             // end absorb section
+    //         }
+
+    //         if (clearSaveCache) { // we used up the save for 1/2, clear flag
+    //             utilitiesManager.deleteSaveCache(targetToken);
+    //             clearSaveCache = false;
+    //         }
+    //         console.log("combat.js  applyDamageAndChat Adjusted total = ", { rollTotal }, Math.round(rollTotal));
+    //         //TODO: apply Math.round(rollTotal) here?
+    //         damageTotalDone += Math.round(rollTotal);
+    //         // damageTotalDone += rollTotal;
+    //         if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
+    //     } // end for dmg
+    //     // targetToken, damageTotalDone, bDamage, damageTypes
+
+    //     return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal })
+    // }
+
     /**
-     * 
-     * Process damage adjustments for resists, absorb/saves/etc.
-     * 
-     * @param {*} sourceActor 
-     * @param {*} targetToken 
-     * @param {*} sourceItem 
-     * @param {*} sourceAction 
-     * @param {*} bDamage 
-     * @param {*} dmgDone 
-     * @param {*} ammo
-     * @returns { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
-     */
+   * This function applies damage adjustments to a target based on various factors such as resistances, vulnerabilities, and more.
+   * 
+   * @param {Object} sourceActor - The actor dealing damage.
+   * @param {Object} targetToken - The token of the actor receiving damage.
+   * @param {Object} sourceItem - The item used to deal damage.
+   * @param {Object} sourceAction - The action used to deal damage.
+   * @param {Boolean} bDamage - A boolean flag indicating if damage should be applied.
+   * @param {Array} dmgDone - An array of damage objects containing damage type and amount.
+   * @param {Object} [ammo=null] - The ammunition used in the attack (optional).
+   * @return {Object} Returns an object with total damage done, damage types, and absorbed damage.
+   */
+
     static async applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
         console.log("combat.js applyDamageAdjustments ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
 
-        console.log("combat.js applyDamageAdjustments typeof targetToken=", typeof targetToken);
-
+        // The actor associated with the target token.
         let targetActor = targetToken ? targetToken.actor : undefined;
+
+        // Accumulators for total damage done and absorbed.
         let damageTotalDone = 0;
         let absorbedTotal = 0;
+
+        // An array to store the unique damage types for this damage application.
         let damageTypes = [];
+
+        // A boolean flag for determining if the save cache should be cleared.
         let clearSaveCache = false;
 
+        // Retrieve the save cache from the target token document.
+        const saveCache = targetToken ? await targetToken.document.getFlag("ars", "saveCache") : undefined;
 
-        /**
-         * 
-         * Return resisted total, only match a single damage type
-         * 
-         * @param {String} resistanceType (immune,resist,vuln) (-100%/-50%/+200%)
-         * @param {Actor} targetActor 
-         * @param {Integer} rollTotal 
-         * @returns 
-         */
-        const _resistHelper = (targetActor, rollTotal, resistanceType = 'resist', dmgType) => {
-            console.log("combat.js processDamageModifications _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
-            let newTotal = rollTotal;
+        // Check if the damage should be halved based on the save cache.
+        const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
+
+        // Iterate through each damage entry and apply adjustments.
+        for (let entry of dmgDone) {
+            let rollTotal = entry.dmg;
+
+            const damageType = entry.type;
+
+            // Add the damage type to the array if it's not already included.
+            if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
+
+            // Apply damage adjustments if the bDamage flag is true and a target actor exists.
+            if (bDamage && targetActor) {
+                rollTotal = CombatManager.processHalfDamageFromSave(rollTotal, halfDamageFromSave);
+                rollTotal = CombatManager.processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal);
+                rollTotal = CombatManager.processPerDiceResistModifications(entry, targetActor, rollTotal);
+                rollTotal = CombatManager.processResistsByAmount(targetActor, damageType, rollTotal);
+                rollTotal = CombatManager.processImmunitiesResistancesVulnerabilities(targetToken, rollTotal, damageType);
+
+                // Process absorbed damage and update the roll total and absorbed total accordingly.
+                const absorbResults = await CombatManager.processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal);
+                rollTotal = absorbResults.rollTotal;
+                absorbedTotal += absorbResults.absorbedTotal;
+            }
+
+            // Clear the save cache if the flag is set.
+            if (clearSaveCache) {
+                utilitiesManager.deleteSaveCache(targetToken);
+                clearSaveCache = false;
+            }
+
+            // Update the total damage done.
+            damageTotalDone += Math.round(rollTotal);
+
+            // Set the clearSaveCache flag if halfDamageFromSave is true and the flag is currently false.
+            if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
+        }
+        return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal });
+    }
+
+    /**
+    * Process half damage from saving throw.
+    * @param {number} rollTotal - The total damage before processing half damage from saving throw.
+    * @param {boolean} halfDamageFromSave - Indicates whether half damage should be applied based on a saving throw.
+    * @return {number} The updated rollTotal after processing half damage from saving throw.
+    */
+    static processHalfDamageFromSave(rollTotal, halfDamageFromSave) {
+        if (halfDamageFromSave) {
+            return Math.round(rollTotal * 0.5);
+        }
+        return rollTotal;
+    }
+
+
+    /**
+    * Process weapon magic and metal resistances to determine the adjusted roll total.
+    *
+    * @param {Object} sourceActor - The actor using the weapon.
+    * @param {Object} sourceItem - The weapon item being used.
+    * @param {Object} ammo - The ammunition being used, if any.
+    * @param {Object} sourceAction - The action being performed with the weapon.
+    * @param {Object} targetActor - The target actor being attacked.
+    * @param {number} rollTotal - The initial roll total before adjustments.
+    * @returns {number} - The adjusted roll total after applying resistances.
+    */
+    static processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal) {
+        if (sourceItem && sourceItem.type === 'weapon') {
+            // Determine if a special metal property is found in the weapon or action.
+            let specialMetal = false;
+
+            // Calculate target's magic potency resistance.
+            const magicPotencyMod = targetActor?.system?.resistances?.magicpotency ?
+                parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
+            let targetMagicPotency = targetActor?.system?.resistances ?
+                targetActor.system.resistances.weapon.magicpotency : 0;
+            if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
+
+            // Calculate item's magic potency.
+            let itemPotency = sourceItem.type === 'weapon' ? sourceItem.system.attack.magicPotency : 0;
+
+            // Add ammunition's magic potency if it exists.
+            if (ammo && ammo.system?.attack?.magicPotency) {
+                itemPotency += ammo.system.attack.magicPotency;
+            }
+
+            // Calculate action's magic potency.
+            const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
+            const actionProperties = sourceAction ? Object.values(sourceAction.properties) : [];
+            const itemProperties = sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
+
+            // Calculate the effective magic potency.
+            let magicPotency = sourceActor.effectiveMagicPotency;
+            if (actionPotency > magicPotency) magicPotency = actionPotency;
+            if (itemPotency > magicPotency) magicPotency = itemPotency;
+
+            // Create a list of properties from the item and action.
+            const propertiesList = itemProperties.concat(actionProperties).map(entry => entry.trim().toLowerCase());
+
+            // Check for metal resistances in the target.
+            const metals = targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
+            if (metals && metals.length && propertiesList && propertiesList.length) {
+                for (const metal of metals) {
+                    if (propertiesList.includes(metal.type.toLowerCase().trim())) {
+                        // Apply metal protection effects.
+                        switch (metal.protection) {
+                            case 'halve':
+                                rollTotal = Math.round(rollTotal * 0.5);
+                                break;
+                            case 'full':
+                                break;
+                        }
+                        if (!specialMetal) specialMetal = true;
+                        break;
+                    }
+                }
+            }
+
+            // If no special metal is found and magic potency is less than target magic potency, set roll total to 0.
+            if (!specialMetal && (magicPotency < targetMagicPotency)) {
+                rollTotal = 0;
+            }
+        }
+        return rollTotal;
+    }
+
+    /**
+   * Process Per-dice Resistance Modifications
+   *
+   * @param {Object} entry - The entry object containing roll and damage type information.
+   * @param {Object} targetActor - The target actor object containing system modifier information.
+   * @param {Number} rollTotal - The initial roll total to be modified.
+   * @returns {Number} - The modified roll total after applying per-dice resistance.
+   */
+    static processPerDiceResistModifications(entry, targetActor, rollTotal) {
+        // Store the resistPerDiceValue, if any.
+        let resistPerDiceValue;
+
+        // Extract the damage type from the entry object.
+        const damageType = entry.type;
+
+        // Check for a specific resistPerDiceValue in the targetActor's system modifiers.
+        if (targetActor.system.mods.resists?.perdice?.[damageType]) {
+            resistPerDiceValue = targetActor.system.mods.resists.perdice[damageType];
+        }
+        // If not found, check for a global resistPerDiceValue in the targetActor's system modifiers.
+        else if (targetActor.system.mods.resists?.perdice?.all) {
+            resistPerDiceValue = targetActor.system.mods.resists.perdice.all;
+        }
+
+        // Convert resistPerDiceValue to an integer, defaulting to 0 if not set.
+        const resistsPerDice = parseInt(resistPerDiceValue || 0);
+
+        // If resistsPerDice is a valid numeric value, apply the per-dice resistance modifications.
+        if (resistsPerDice && Number.isFinite(resistsPerDice)) {
+            // Reset rollTotal and store the original roll total and dice roll results for later use.
+            rollTotal = 0;
+            const perRollTotal = entry.roll.total;
+            const diceRollResults = entry.roll.dice[0].total ? entry.roll.dice[0].total : 0;
+            const otherTerms = diceRollResults ? (perRollTotal - diceRollResults) : 0;
+
+            // Iterate through all dice in the roll.
+            for (const dieRoll of entry.roll.dice) {
+                // Iterate through each individual result of the die roll.
+                for (const perRolled of dieRoll.results) {
+                    // Update rollTotal by adding the maximum of the modified roll result and 1.
+                    rollTotal += Math.max((perRolled.result + (parseInt(resistsPerDice))), 1);
+                }
+            }
+            // Add otherTerms back to the rollTotal.
+            rollTotal += otherTerms;
+        }
+
+        return rollTotal;
+    }
+
+
+    /**
+     * Process damage resistance for a target actor based on the given damage type.
+     *
+     * @param {Object} targetActor - The target actor object.
+     * @param {string} damageType - The damage type for which resistance will be processed.
+     * @param {number} rollTotal - The initial damage roll total.
+     * @returns {number} - The adjusted roll total after processing resistance.
+     */
+    static processResistsByAmount(targetActor, damageType, rollTotal) {
+        let resist;
+
+        // Safely retrieve the resist value from the target actor's system mods.
+        try {
+            resist = targetActor.system.mods.resists[damageType];
+        } catch (error) {
+            // No action needed, resist remains undefined.
+        }
+
+        // Check if resist value is valid and not zero.
+        if (resist && !isNaN(resist) && parseInt(resist) !== 0) {
+            const amount = parseInt(resist);
+            const resistPercentage = amount * 0.01; // Convert resist amount to percentage multiplier.
+            const adjustedDamage = Math.round(rollTotal * resistPercentage); // Calculate adjusted damage.
+
+            rollTotal -= adjustedDamage; // Reduce rollTotal by the adjusted damage.
+        }
+
+        return rollTotal; // Return the updated rollTotal.
+    }
+
+
+    /**
+    * Process immunities, resistances, and vulnerabilities for a target token based on a given damage type.
+    *
+    * @param {Token} targetToken - The target token to process the immunities, resistances, and vulnerabilities for.
+    * @param {number} rollTotal - The initial damage roll total.
+    * @param {string} damageType - The type of damage being dealt (e.g. 'fire', 'cold', 'slashing', etc.).
+    * @returns {number} - The modified damage roll total after processing immunities, resistances, and vulnerabilities.
+    */
+    static processImmunitiesResistancesVulnerabilities(targetToken, rollTotal, damageType) {
+        // Helper function to apply resistance/immunity/vulnerability modifications to the damage roll total
+        function _resistHelper(targetActor, rollTotal, resistanceType = 'resist', dmgType) {
+            console.log("combat.js processImmunitiesResistancesVulnerabilities _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+
+            let newTotal = rollTotal; // Initialize the new total as the original roll total
+
+            // Search for a matching effect
             findOneMatch:
             for (const effect of targetActor.getActiveEffects()) {
                 for (const change of effect.changes) {
                     if (change.key === `system.mods.${resistanceType}`) {
+                        // Parse resistances and compare them to the current damage type
                         const resists = change.value.toLowerCase().split(",").map(text => text.trim());
                         if (resists.includes(dmgType.toLowerCase())) {
+                            // Apply the appropriate resistance/immunity/vulnerability modification
                             switch (resistanceType) {
                                 case 'immune':
                                     newTotal = 0;
                                     break;
-
                                 case 'resist':
-                                    newTotal = (Math.round(rollTotal * 0.5));
+                                    newTotal = Math.round(rollTotal * 0.5);
                                     break;
-
                                 case 'vuln':
-                                    newTotal = (Math.round(rollTotal * 2));
+                                    newTotal = Math.round(rollTotal * 2);
                                     break;
-
                             }
-                            // we only match one
+                            // We only match one effect, then exit the loop
                             break findOneMatch;
                         }
                     }
                 }
             }
-            return newTotal;
-        };
+            return newTotal; // Return the updated total after applying the resistance/immunity/vulnerability modification
+        }
 
-        const saveCache = targetToken ? await targetToken.document.getFlag("ars", "saveCache") : undefined;
-        const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-        // let checkedTargeted = false;
-        // loop through each damage formula rolled
-        for (let entry of dmgDone) {
-            let rollTotal = entry.dmg;
+        // Apply immunities, resistances, and vulnerabilities
+        rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
+        rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
+        rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
 
-            // console.log("combat.js processDamageModifications ", { entry, rollTotal });
-            const damageType = entry.type;
-            if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
+        return rollTotal; // Return the updated rollTotal after applying all modifications
+    }
 
 
-            // if this is damage, calculate resists
-            if (bDamage && targetActor) {
+    /**
+    * Processes the absorption of damage for a given target, source, and damage type.
+    *
+    * @param {*} targetToken - The target token to process damage absorption for.
+    * @param {*} sourceActor - The source actor responsible for the damage.
+    * @param {*} damageType - The type of damage being dealt.
+    * @param {*} rollTotal - The total amount of damage being dealt.
+    * @returns - An object containing the updated rollTotal and the total absorbed damage.
+    */
+    static async processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal) {
+        let absorbedTotal = 0; // Total absorbed damage.
+        let depletedEffect = []; // Array of depleted effect IDs.
+        let updatedEffects = false; // Flag to check if any effects have been updated.
 
-                // Targeted damage is applied to the first damage done using it's damage type/etc
-                //TODO figure out a way to add flavor that includes targeted damage applications
-                // if (!checkedTargeted) {
-                //     checkedTargeted = true;
-                //     const targetedFormulas = await getTargedEffectModifiers(sourceActor, targetActor, sourceItem);
-                //     const targeted = targetedFormulas.filter(c => c.applyToField === 'damage').reduce((partialSum, a) => partialSum + a.modifier, 0) ?? 0;
-                //     if (targeted) rollTotal += targeted;
-                // }
+        let effectsBundle = duplicate(targetToken.actor.effects);
+        effectsBundle.forEach((effect, efindex) => {
+            if (!effect.disabled && !effect.isSuppressed) {
+                effect.changes.forEach((change, index) => {
+                    if (rollTotal > 0 && change.key === 'special.absorb') {
 
-                // did they previously save and now damage is being sent
-                // half damage if so.
-                if (halfDamageFromSave) rollTotal = Math.round(rollTotal * 0.5);
-
-                // check weapon for magic to hit potency and metal type that works
-                if ((sourceItem && sourceItem.type === 'weapon')) {
-                    let specialMetal = false; // Need to know if we found special metal in item
-
-                    // look for magic potency (require +1/+2/+3... magic items to hit), check if mods is better
-                    const magicPotencyMod = targetActor && targetActor.system?.resistances?.magicpotency ?
-                        parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances?.magicpotency, targetActor.getRollData())) : 0;
-                    let targetMagicPotency = targetActor && targetActor.system?.resistances ?
-                        (targetActor.system.resistances ? targetActor.system.resistances.weapon.magicpotency : 0) : 0;
-                    if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
-                    //
-
-                    let itemPotency = 0;
-                    if (sourceItem && sourceItem.type === 'weapon') {
-                        itemPotency = sourceItem.system.attack.magicPotency;
-                    }
-                    // include ammo if it exists
-                    if (ammo && ammo.system?.attack?.magicPotency) {
-                        itemPotency += ammo.system?.attack?.magicPotency;
-                    }
-
-                    // we also include the action entry from the weapon, incase special settings are used for this attack
-                    const actionPotency = sourceAction ? sourceAction.magicpotency : 0;
-                    const actionProperties =
-                        sourceAction ? Object.values(sourceAction.properties) : [];
-                    const itemProperties =
-                        sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
-
-                    let magicPotency = sourceActor.effectiveMagicPotency;
-                    if (actionPotency > magicPotency) magicPotency = actionPotency;
-                    if (itemPotency > magicPotency) magicPotency = itemPotency;
-
-                    const propertiesList =
-                        itemProperties.concat(actionProperties).map(entry => { return entry.trim().toLowerCase() });
-
-                    const metals = targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
-                    if (metals && metals.length && propertiesList && propertiesList.length) {
-                        for (const metal of metals) {
-                            if (propertiesList.includes(metal.type.toLowerCase().trim())) {
-                                switch (metal.protection) {
-                                    case 'halve':
-                                        rollTotal = Math.round(rollTotal * 0.5);
-                                        break;
-                                    case 'full':
-                                        break;
+                        const rollTotalOrig = rollTotal;
+                        const details = JSON.parse(change.value.toLowerCase());
+                        details.amount = parseInt(details.amount);
+                        if (details.amount && details.damagetype) {
+                            updatedEffects = true;
+                            if (details.damagetype === damageType ||
+                                details.damagetype === 'none' ||
+                                details.damagetype === 'all') {
+                                let amountleft = details.amount; // Remaining absorption amount for the current effect.
+                                const absorbDiff = rollTotal - details.amount;
+                                if (absorbDiff < 0) { // absorbed it all, save the rest
+                                    amountleft = Math.abs(absorbDiff);
+                                    absorbedTotal += rollTotal;
+                                    rollTotal = 0;
+                                } else {
+                                    rollTotal = absorbDiff;
+                                    amountleft = 0;
+                                    depletedEffect.push(effect._id);
+                                    absorbedTotal += details.amount;
                                 }
-                                if (!specialMetal) specialMetal = true;
-                                break;
-                            }
-                        }
-                    }
-                    // if no special metals, check magicpotency last
-                    if (!specialMetal && (magicPotency < targetMagicPotency)) { // check this last
-                        rollTotal = 0;
-                    }
-                } // end of weapon magic/metal resists
-
-                // TODO add flavor for resists and absorb
-
-                //TODO resist static amount of damage type like resist.fire 2 and resist 2 fire damage
-                // const resistStatic = targetActor.data.resists.filter(function (eff) { return eff.hasAmount });
-
-                // calculate the total "perdiceValue"
-                let resistPerdiceValue;
-                if (targetActor.system.mods.resists?.perdice?.[damageType]) {
-                    resistPerdiceValue = targetActor.system.mods.resists?.perdice?.[damageType]
-                } else if (targetActor.system.mods.resists?.perdice?.all) {
-                    resistPerdiceValue = targetActor.system.mods.resists.perdice.all
-                }
-                let resistsPerdice = parseInt(resistPerdiceValue || 0);
-                // process perdice modifications first!
-                if (resistsPerdice && Number.isNumeric(resistsPerdice)) {
-                    rollTotal = 0;
-                    // best effort to not lose modifiers outside of die rolls
-                    const perRollTotal = entry.roll.total;
-                    const diceRollResults = entry.roll.dice[0].total ? entry.roll.dice[0].total : 0;
-                    const otherTerms = diceRollResults ? (perRollTotal - diceRollResults) : 0;
-                    for (let dieRoll of entry.roll.dice) {
-                        for (let perRolled of dieRoll.results) {
-                            rollTotal += Math.max((perRolled.result + (parseInt(resistsPerdice))), 1);
-                            // we set the adjusted value, it changes the chat card but the roll.total does not change because of this
-                            // rolled.result = Math.max((rolled.result + (perdiceValue)), 1);
-                        }
-                    }
-                    rollTotal += otherTerms;
-                }
-
-                // resists by amount 50%/100%/-100%/whatever entered reduced damage
-                let resist;
-                try {
-                    resist = targetActor.system.mods.resists[damageType];
-                } catch { }
-                if (resist && Number.isNumeric(resist)) {
-                    const amount = parseInt(resist);
-                    if (amount && amount != 0) {
-                        const resistAmount = (amount * 0.01); // get percent multiplier
-                        rollTotal -= Math.round(rollTotal * resistAmount); // get Adjusted damage amount.
-                    }
-                }
-
-                //// data.mods.{resist|immune|vuln} value = type like fire,cold,slashing
-                rollTotal = _resistHelper(targetToken.actor, rollTotal, 'immune', damageType);
-                rollTotal = _resistHelper(targetToken.actor, rollTotal, 'resist', damageType);
-                rollTotal = _resistHelper(targetToken.actor, rollTotal, 'vuln', damageType);
-                ////
-
-                // Abbsorb damage
-                // let absorbEffects = effectManager.getEffectsByChangesKey('ABSORB', targetToken.actor.data.effects);
-                console.log("combat.js processDamageModifications ", { targetToken });
-                let effectsBundle = duplicate(targetToken.actor.effects);
-                let absorbed = 0;
-                let depletedEffect = []
-                let updatedEffects = false;
-                effectsBundle.forEach((effect, efindex) => {
-                    if (!effect.disabled && !effect.isSuppressed) {
-                        effect.changes.forEach((change, index) => {
-                            if (rollTotal > 0 && change.key === 'special.absorb') {
-                                const rollTotalOrig = rollTotal;
-                                const details = JSON.parse(change.value.toLowerCase())
-                                // let [match, amount, dmgtype] = change.value.match(/^(\d+) (\w+)$/);
-                                details.amount = parseInt(details.amount);
-                                if (details.amount && details.damageType) {
-                                    updatedEffects = true;
-                                    if (details.damageType === damageType ||
-                                        details.damageType === 'none' ||
-                                        details.damageType === 'all') {
-                                        let amountleft = details.amount;
-                                        const absorbDiff = rollTotal - details.amount;
-                                        if (absorbDiff < 0) { // absorbed it all, save the rest
-                                            amountleft = Math.abs(absorbDiff);
-                                            absorbed += rollTotal;
-                                            rollTotal = 0;
-                                        } else {
-                                            rollTotal = absorbDiff;
-                                            amountleft = 0;
-                                            depletedEffect.push(effect._id);
-                                            absorbed += details.amount;
-                                        }
-                                        change.value = JSON.stringify(details);
-                                        if (details.damageType === 'none') {
-                                            // a none absorb effect only tracks absorbtion but doesn't absorb the damage.
-                                            rollTotal = rollTotalOrig;
-                                            absorbed = 0;
-                                        }
-                                    }
+                                details.amount = amountleft;
+                                change.value = JSON.stringify(details);
+                                if (details.damagetype === 'none') {
+                                    // a none absorb effect only tracks absorption but doesn't absorb the damage.
+                                    rollTotal = rollTotalOrig;
+                                    absorbedTotal = 0;
                                 }
                             }
-                        });
+                        }
                     }
                 });
-                if (updatedEffects) {
-                    await utilitiesManager.runAsGM({
-                        sourceFunction: 'applyDamageAdjustments',
-                        operation: 'actorUpdate',
-                        user: game.user.id,
-                        // targetActorId: targetToken.actor.id,
-                        targetTokenId: targetToken.id,
-                        // sourceActorId: sourceActor.id,
-                        update: { 'effects': effectsBundle },
-                    });
-                }
-                if (depletedEffect.length)
-                    await utilitiesManager.runAsGM({
-                        operation: 'deleteActiveEffect',
-                        user: game.user.id,
-                        targetActorId: targetToken.actor.id,
-                        targetTokenId: targetToken.id,
-                        sourceActorId: sourceActor.id,
-                        effectIds: depletedEffect,
-                    });
-
-                absorbedTotal += absorbed;
-                console.log("combat.js absorbed total =", absorbed);
-                // end absorb section
             }
+        });
 
-            if (clearSaveCache) { // we used up the save for 1/2, clear flag
-                utilitiesManager.deleteSaveCache(targetToken);
-                clearSaveCache = false;
-            }
-            console.log("combat.js  applyDamageAndChat Adjusted total = ", { rollTotal }, Math.round(rollTotal));
-            //TODO: apply Math.round(rollTotal) here?
-            damageTotalDone += Math.round(rollTotal);
-            // damageTotalDone += rollTotal;
-            if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
-        } // end for dmg
-        // targetToken, damageTotalDone, bDamage, damageTypes
+        if (updatedEffects) {
+            await utilitiesManager.runAsGM({
+                sourceFunction: 'applyDamageAdjustments',
+                operation: 'actorUpdate',
+                user: game.user.id,
+                targetTokenId: targetToken.id,
+                update: { 'effects': effectsBundle },
+            });
+        }
 
-        return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal })
+        if (depletedEffect.length) {
+            await utilitiesManager.runAsGM({
+                operation: 'deleteActiveEffect',
+                user: game.user.id,
+                targetActorId: targetToken.actor.id,
+                targetTokenId: targetToken.id,
+                sourceActorId: sourceActor.id,
+                effectIds: depletedEffect,
+            });
+        }
+
+        return {
+            rollTotal, // Return the updated rollTotal
+            absorbedTotal, // Return the absorbedTotal
+        };
     }
+
+    //---------------------------
+
     /**
      * 
      * Make a chat card for incoming damage and send it.
+     * 
+     * //TODO: Add absorb output to this, consolidate damage into object rDMG.bDamage, rDMG.rolled/etc
      * 
      * @param {*} sourceActor 
      * @param {*} targetToken 
