@@ -326,9 +326,9 @@ export class CombatManager {
             if (bDamage && targetActor) {
                 rollTotal = CombatManager.processHalfDamageFromSave(rollTotal, halfDamageFromSave);
                 rollTotal = CombatManager.processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal);
-                rollTotal = CombatManager.processPerDiceResistModifications(entry, targetActor, rollTotal);
+                rollTotal = CombatManager.processPerDiceResists(entry, targetActor, rollTotal);
                 rollTotal = CombatManager.processResistsByAmount(targetActor, damageType, rollTotal);
-                rollTotal = CombatManager.processImmunitiesResistancesVulnerabilities(targetToken, rollTotal, damageType);
+                rollTotal = CombatManager.processImmVulnResists(targetToken, rollTotal, damageType);
 
                 // Process absorbed damage and update the roll total and absorbed total accordingly.
                 const absorbResults = await CombatManager.processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal);
@@ -444,7 +444,7 @@ export class CombatManager {
    * @param {Number} rollTotal - The initial roll total to be modified.
    * @returns {Number} - The modified roll total after applying per-dice resistance.
    */
-    static processPerDiceResistModifications(entry, targetActor, rollTotal) {
+    static processPerDiceResists(entry, targetActor, rollTotal) {
         // Store the resistPerDiceValue, if any.
         let resistPerDiceValue;
 
@@ -526,10 +526,10 @@ export class CombatManager {
     * @param {string} damageType - The type of damage being dealt (e.g. 'fire', 'cold', 'slashing', etc.).
     * @returns {number} - The modified damage roll total after processing immunities, resistances, and vulnerabilities.
     */
-    static processImmunitiesResistancesVulnerabilities(targetToken, rollTotal, damageType) {
+    static processImmVulnResists(targetToken, rollTotal, damageType) {
         // Helper function to apply resistance/immunity/vulnerability modifications to the damage roll total
         function _resistHelper(targetActor, rollTotal, resistanceType = 'resist', dmgType) {
-            console.log("combat.js processImmunitiesResistancesVulnerabilities _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+            console.log("combat.js processImmVulnResists _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
 
             let newTotal = rollTotal; // Initialize the new total as the original roll total
 
