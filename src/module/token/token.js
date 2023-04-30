@@ -90,8 +90,6 @@ export class ARSToken extends Token {
                 // console.log("ARSToken TokenAura _updateAuras NO AURACONFIG", this);
             }
         } else {
-            // const tokenObj = this;
-            // console.warn(`token.js updateAuras(): ${this.name} has no token.document?.flags?.ars?.aura =>`, { tokenObj })
             // populate defaults some defaults to avoid recreation issues
             this.document.setFlag("ars", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
         }
@@ -268,7 +266,7 @@ export class ARSTokenDocument extends TokenDocument {
          * 
          */
         // const checkThese = ['attributes', 'abilities', 'details', 'power'];
-        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', , 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
+        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
 
         let reducedData = duplicate(data);
         // delete entries we ignore

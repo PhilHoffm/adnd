@@ -10,7 +10,7 @@ If you'd like to try out the system you install it from the FoundryVTT "Game Sys
 
 ARS Ruleset:
 
-https://gitlab.com/foundryprojects/systems/osric/
+https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/
 
 The OSRIC Compendium module can also be installed using the FoundryVTT "Add-on Modules" interface.
 The module contains journals, items (class/race/spells/gear/items), tables and Actors for both PC and GM. Currently the Actors are within compendiums (due to size) and the others are within the new v10 Adventure pack.

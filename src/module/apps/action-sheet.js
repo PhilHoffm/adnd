@@ -10,17 +10,17 @@ export class ActionSheet extends FormApplication {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            closeOnSubmit: false,
-            submitOnClose: true,
-            submitOnChange: true,
-            resizable: true,
-            id: "action-sheet",
-            classes: ["ars"],
-            title: "Item Action",
-            template: "systems/ars/templates/apps/action-sheet.hbs",
-            width: 500,
-            height: 400,
             actionId: undefined,
+            classes: ["ars"],
+            closeOnSubmit: false,
+            height: 400,
+            id: "action-sheet",
+            resizable: true,
+            submitOnChange: true,
+            submitOnClose: true,
+            template: "systems/ars/templates/apps/action-sheet.hbs",
+            title: "Item Action",
+            width: 500
         });
     }
 

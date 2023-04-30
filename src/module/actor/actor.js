@@ -247,7 +247,7 @@ export class ARSActor extends Actor {
     super.prepareData();
 
     const data = this.system;
-    data.config = ARS;
+    // data.config = ARS;
 
     // the order of the following functions matter, keep that in mind
 
@@ -262,6 +262,9 @@ export class ARSActor extends Actor {
     action.prepareDerivedData(this);
 
     this._prepareCharacterItems(data);
+
+    //TODO: this._prepare try this?
+    // this._prepareCharacterItems(this);
 
     // Prepare PC specific 
     if (isPC) {
@@ -995,6 +998,7 @@ export class ARSActor extends Actor {
 
     // find a race item and set it to the details.race
     data.races = this.items.filter(function (item) { return item.type === 'race' });
+    if (!data.details) data.details = {}
     data.details.race = data.races[0];
 
     data.inventory = this.items.filter(function (item) {
@@ -1013,6 +1017,14 @@ export class ARSActor extends Actor {
 
     data.equipped = this.items.filter(function (item) {
       return item.system?.location?.state === 'equipped'
+    });
+
+    data.carried = this.items.filter(function (item) {
+      return item.system?.location?.state === 'carried'
+    });
+
+    data.nocarried = this.items.filter(function (item) {
+      return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
     });
 
     // calculate weight carried/encumbrance
@@ -1203,8 +1215,8 @@ export class ARSActor extends Actor {
    */
   async _chatRoll(data = {}, actionSource = this) {
     let chatData = {
-      user: game.user.id,
-      speaker: ChatMessage.getSpeaker()
+      speaker: ChatMessage.getSpeaker(),
+      user: game.user.id
     };
 
     const token = this.getToken();
@@ -1217,15 +1229,16 @@ export class ARSActor extends Actor {
     const rAG = actionSource.system.actionList[data.actionGroup];
 
     let cardData = {
-      ...this,
-      item: data.item,
-      sourceActor: this,
-      sourceToken: token,
-      owner: this.id,
-      actions: actions,
       actionGroupData: rAG,
       actionGroups: actionSource.system.actionList,
-      ...data
+      ...data,
+      actions: actions,
+      config: ARS,
+      ...this,
+      item: data.item,
+      owner: this.id,
+      sourceActor: this,
+      sourceToken: token,
     };
 
     chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
@@ -1614,7 +1627,7 @@ export class ARSActor extends Actor {
   }
 
   /**
-   * getting to retrieve complete inventory list for Equipment tab
+   * getter to retrieve complete inventory list for Equipment tab
    * This sorts it by alpha and containers.
    */
   get inventoryItems() {
