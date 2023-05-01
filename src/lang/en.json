@@ -564,6 +564,7 @@
             "remove": "Remove Target"
         },
         "tabs": {
+            "attributes":"Attributes",
             "combat": "Combat",
             "description": "Description",
             "details": "Details",

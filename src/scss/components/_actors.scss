@@ -78,6 +78,24 @@
 
 .character, .npc, .lootable {
 
+
+  // tab items, icons centered above text
+  .tab-item {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+
+    .icon-text-container {
+      display: inline-block;
+      text-align: center;
+    }
+
+    .fas {
+      display: block;
+    }
+  }
+
   .actorname {
     font-size: 2em;
   }
@@ -172,3 +190,4 @@
     clear: both;
   }   
 }
+

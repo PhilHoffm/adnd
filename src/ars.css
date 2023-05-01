@@ -346,6 +346,19 @@ legend {
   text-overflow: ellipsis;
 }
 
+.character .tab-item, .npc .tab-item, .lootable .tab-item {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+.character .tab-item .icon-text-container, .npc .tab-item .icon-text-container, .lootable .tab-item .icon-text-container {
+  display: inline-block;
+  text-align: center;
+}
+.character .tab-item .fas, .npc .tab-item .fas, .lootable .tab-item .fas {
+  display: block;
+}
 .character .actorname, .npc .actorname, .lootable .actorname {
   font-size: 2em;
 }

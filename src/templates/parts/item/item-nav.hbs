@@ -8,17 +8,14 @@
         {{#includes item.type 'item||weapon||armor||skill||ability||potion||spell'}}
             <a class="item" data-tab="actions">Actions</a>
         {{/includes}}
-        
+
         <a class="item" data-tab="attributes">Attributes</a>
-        
+
         {{#if (eq item.type 'container')}}
             <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
         {{else}}
             {{#if item.system.itemList.length}}
-                {{!-- {{#includes item.type 'class||race||background'}} --}}
-                {{!-- {{else}} --}}
                 <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
-                {{!-- {{/includes}} --}}
             {{/if}}
         {{/if}}
         {{#if (eq item.type 'spell')}}

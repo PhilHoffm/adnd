@@ -278,78 +278,124 @@ export class CombatManager {
     //     return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal })
     // }
 
+    // This function applies damage adjustments to a target based on various factors.
+    // It takes into account resistances, vulnerabilities, immunities, and damage absorption.
+    // It returns an object containing the total damage, damage types, and absorbed damage.
+
     /**
-   * This function applies damage adjustments to a target based on various factors such as resistances, vulnerabilities, and more.
-   * 
-   * @param {Object} sourceActor - The actor dealing damage.
-   * @param {Object} targetToken - The token of the actor receiving damage.
-   * @param {Object} sourceItem - The item used to deal damage.
-   * @param {Object} sourceAction - The action used to deal damage.
-   * @param {Boolean} bDamage - A boolean flag indicating if damage should be applied.
-   * @param {Array} dmgDone - An array of damage objects containing damage type and amount.
-   * @param {Object} [ammo=null] - The ammunition used in the attack (optional).
-   * @return {Object} Returns an object with total damage done, damage types, and absorbed damage.
-   */
+     * This function applies damage adjustments to a target based on various factors.
+     * It takes into account resistances, vulnerabilities, immunities, and damage absorption.
+     * It returns an object containing the total damage, damage types, and absorbed damage.
+     * 
+     * @param {Object} sourceActor - Source of the damage
+     * @param {Object} targetToken - Target of the damage
+     * @param {Object} sourceItem - Source item used for the damage
+     * @param {Object} sourceAction - Source action causing the damage
+     * @param {boolean} bDamage - Indicates if the target takes damage
+     * @param {Array} dmgDone - Array of damage entries
+     * @param {Object} ammo - Ammo object, if applicable
+     * @returns {Object} - { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
+     * 
+    */
 
-    static async applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
-        console.log("combat.js applyDamageAdjustments ", { sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone });
+    static async applyDamageAdjustments(
+        sourceActor,
+        targetToken,
+        sourceItem,
+        sourceAction,
+        bDamage,
+        dmgDone,
+        ammo = null
+    ) {
+        console.log("combat.js applyDamageAdjustments ", {
+            sourceActor,
+            targetToken,
+            sourceItem,
+            sourceAction,
+            bDamage,
+            dmgDone,
+        });
 
-        // The actor associated with the target token.
+        // Variables
         let targetActor = targetToken ? targetToken.actor : undefined;
+        let damageTotalDone = 0; // Accumulator for total damage done
+        let absorbedTotal = 0; // Accumulator for total damage absorbed
+        let damageTypes = []; // Array to store unique damage types
+        let clearSaveCache = false; // Boolean to control save cache deletion
 
-        // Accumulators for total damage done and absorbed.
-        let damageTotalDone = 0;
-        let absorbedTotal = 0;
+        // Check for the existence of a save cache and if it applies to the current situation
+        const saveCache = targetToken
+            ? await targetToken.document.getFlag("ars", "saveCache")
+            : undefined;
+        const halfDamageFromSave =
+            saveCache
+                ? saveCache.save === "halve" && saveCache.sourceId === String(sourceActor.id)
+                : false;
 
-        // An array to store the unique damage types for this damage application.
-        let damageTypes = [];
-
-        // A boolean flag for determining if the save cache should be cleared.
-        let clearSaveCache = false;
-
-        // Retrieve the save cache from the target token document.
-        const saveCache = targetToken ? await targetToken.document.getFlag("ars", "saveCache") : undefined;
-
-        // Check if the damage should be halved based on the save cache.
-        const halfDamageFromSave = saveCache ? (saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)) : false;
-
-        // Iterate through each damage entry and apply adjustments.
+        // Process damage entries
         for (let entry of dmgDone) {
-            let rollTotal = entry.dmg;
+            let rollTotal = entry.dmg; // Damage roll total for the current entry
 
+            // Add unique damage types to the damageTypes array
             const damageType = entry.type;
-
-            // Add the damage type to the array if it's not already included.
             if (!damageTypes.includes(damageType)) damageTypes.push(damageType);
 
-            // Apply damage adjustments if the bDamage flag is true and a target actor exists.
+            // Apply damage adjustments if bDamage is true and targetActor exists
             if (bDamage && targetActor) {
-                rollTotal = CombatManager.processHalfDamageFromSave(rollTotal, halfDamageFromSave);
-                rollTotal = CombatManager.processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal);
-                rollTotal = CombatManager.processPerDiceResists(entry, targetActor, rollTotal);
-                rollTotal = CombatManager.processResistsByAmount(targetActor, damageType, rollTotal);
-                rollTotal = CombatManager.processImmVulnResists(targetToken, rollTotal, damageType);
+                rollTotal = CombatManager.processHalfDamageFromSave(
+                    rollTotal,
+                    halfDamageFromSave
+                );
+                rollTotal = CombatManager.processWeaponMagicAndMetalResists(
+                    sourceActor,
+                    sourceItem,
+                    ammo,
+                    sourceAction,
+                    targetActor,
+                    rollTotal
+                );
+                rollTotal = CombatManager.processPerDiceResists(
+                    entry,
+                    targetActor,
+                    rollTotal
+                );
+                rollTotal = CombatManager.processResistsByAmount(
+                    targetActor,
+                    damageType,
+                    rollTotal
+                );
+                rollTotal = CombatManager.processImmVulnResists(
+                    targetToken,
+                    rollTotal,
+                    damageType
+                );
 
-                // Process absorbed damage and update the roll total and absorbed total accordingly.
-                const absorbResults = await CombatManager.processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal);
+                const absorbResults = await CombatManager.processAbsorbDamage(
+                    targetToken,
+                    sourceActor,
+                    damageType,
+                    rollTotal
+                );
                 rollTotal = absorbResults.rollTotal;
                 absorbedTotal += absorbResults.absorbedTotal;
             }
 
-            // Clear the save cache if the flag is set.
+            // Delete save cache and reset clearSaveCache flag if necessary
             if (clearSaveCache) {
                 utilitiesManager.deleteSaveCache(targetToken);
                 clearSaveCache = false;
             }
 
-            // Update the total damage done.
+            // Update the total damage done
             damageTotalDone += Math.round(rollTotal);
 
-            // Set the clearSaveCache flag if halfDamageFromSave is true and the flag is currently false.
+            // Update clearSaveCache flag based on halfDamageFromSave
             if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
         }
-        return ({ total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal });
+
+        return { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal };
     }
+
 
     /**
     * Process half damage from saving throw.
