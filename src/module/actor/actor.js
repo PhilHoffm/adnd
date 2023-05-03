@@ -1181,31 +1181,50 @@ export class ARSActor extends Actor {
   }
 
   /**
-   * return the token for this actor
+   * Get the appropriate token for the current instance.
+   * @returns {Object} The token object.
    */
   getToken() {
     let token;
+
+    // Check if there is no active link to an actor.
+    // If true, use the default token from the current instance.
     if (!this.prototypeToken.actorLink) {
       token = this.token;
     } else {
-      token = this.getActiveTokens(true, true)[0];
-      if (!token) token = this.sheet?.token;
+      // Otherwise, try to find the first active token among all tokens.
+      const activeTokens = this.getActiveTokens(true, true);
+      token = activeTokens.length > 0 ? activeTokens[0] : this.sheet?.token;
     }
+
     return token;
   }
 
+
   /**
-   * return the tokenid for this actor 
+   * Get the token ID.
+   *
+   * This function returns the ID of the token from either the instance property (this.token)
+   * or by calling the method this.getToken().
+   *
+   * @return {number} The token ID.
    */
   getTokenId() {
-    // console.log("actor.js getTokenId", this)
+    // If the token property exists in the current instance, we'll use it
     if (this.token) {
-      return this.getToken()?.id;
+      // Using optional chaining and nullish coalescing to safely access the token ID
+      // and return 'undefined' if the token or its ID is not available
+      return this.token.id ?? undefined;
     } else {
-      return this.getToken.id;
-    }
+      // If the token property doesn't exist, we'll call the getToken method to obtain the token object
+      const token = this.getToken();
 
+      // Using optional chaining and nullish coalescing to safely access the token ID
+      // and return 'undefined' if the token or its ID is not available
+      return token?.id ?? undefined;
+    }
   }
+
 
   /**
    * 
@@ -1248,60 +1267,69 @@ export class ARSActor extends Actor {
 
 
   /**
-   * 
-   * Return the level of this class record
-   * 
-   * @param {*} classEntry 
-   * @returns 
+   * Returns the level of the given class record.
+   *
+   * @param {Object} classEntry - The class entry object.
+   * @returns {number} - The level of the class record.
    */
   getClassLevel(classEntry) {
+    // Initialize level variable to store the class level.
     let level = 0;
+
+    // Check if 'system' and 'advancement' properties exist in classEntry, and retrieve values if so.
     const advancement = classEntry.system?.advancement ? Object.values(classEntry.system.advancement) : undefined;
+
+    // If advancement array exists and is not empty, set level to its length.
     if (advancement && advancement.length) {
-      // level = advancement[advancement.length - 1].level;
       level = advancement.length;
     }
+
+    // Return the calculated level.
     return level;
   }
 
-  /**
-   * Get max level of this actor
-   * 
-   * @returns maxLevel
-   */
+
+  // Get the maximum level from all classes
   getMaxLevel() {
-    let maxLevel = 1;
-    this.system.classes.forEach((classEntry) => {
-      const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.system.advancement);
-      if (advBundle.length > maxLevel) maxLevel = advBundle.length;
-    });
-
-    return maxLevel;
+    return this._getLevel('max');
   }
+
+  // Get the minimum level from all classes
   getMinLevel() {
-    let minlevel = 1;
-    this.system.classes.forEach((classEntry) => {
-      const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.system.advancement);
-      if (advBundle.length < minlevel) minlevel = advBundle.length;
-    });
-
-    return minlevel;
+    return this._getLevel('min');
   }
-  /**
-    * 
-    * @returns max level for active class
-    */
+
+  // Get the maximum level from active classes
   getMaxActiveLevel() {
-    let maxLevel = 1;
+    return this._getLevel('max', true);
+  }
+
+  // Consolidated function to reduce code size and improve maintainability
+  _getLevel(type, activeOnly = false) {
+    // Initialize level according to the required type (min or max)
+    let level = type === 'max' ? 1 : Number.MAX_SAFE_INTEGER;
+
+    // Iterate over each class entry
     this.system.classes.forEach((classEntry) => {
+      // Get class source from item ID
       const classSource = this.items.get(classEntry.id);
-      const advBundle = Object.values(classSource.system.advancement);
-      if (classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
+
+      // Check if we should consider only active classes
+      if (activeOnly && !classSource.active) return;
+
+      // Get the advancement bundle length
+      const advBundleLength = Object.values(classSource.system.advancement).length;
+
+      // Update the level based on the type and the advancement bundle length
+      if (type === 'max' && advBundleLength > level) {
+        level = advBundleLength;
+      } else if (type === 'min' && advBundleLength < level) {
+        level = advBundleLength;
+      }
     });
 
-    return maxLevel;
+    // Return the calculated level
+    return level;
   }
 
   /**
@@ -1349,36 +1377,36 @@ export class ARSActor extends Actor {
 
 
   /**
-   * 
-   * Setup options on prototype token
-   * 
-   * @param {*} data 
-   */
+  * This function creates a token prototype for a given actor data object.
+  * 
+  * @param {object} data - Actor data object
+  */
   async _createTokenPrototype(data) {
-    console.log("actor.js __createTokenPrototype", { data }, duplicate(data));
-    let createData = {}
+    console.log("actor.js _createTokenPrototype", { data }, duplicate(data));
+    let createData = {};
 
-    // if (!data.prototypeToken) {
+    // Create prototype token for characters
     if (data.type === "character") {
       console.log("actor.js _createTokenPrototype createData:PC");
-      mergeObject(createData,
-        {
-          // "token.bar1": { "attribute": "attributes.hp" },           // Default Bar 1 to hp
-          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display name to be on always
-          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Default display bars to be on always
-          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Default disposition to friendly
-          "prototypeToken.name": data.name,                                  // Set token name to actor name
-          "prototypeToken.vision": true,
-          "prototypeToken.actorLink": true,
-        });
-      // Default characters to HasVision = true and Link Data = true
-      // createData.token.vision = true;
-      // createData.token.actorLink = true;
+
+      // Set default values for character tokens
+      mergeObject(createData, {
+        "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Always display name
+        "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.ALWAYS,    // Always display bars
+        "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY,   // Set disposition as friendly
+        "prototypeToken.name": data.name,                                  // Set token name to actor name
+        "prototypeToken.vision": true,                                     // Enable vision
+        "prototypeToken.actorLink": true,                                  // Link token to actor
+      });
+
+      // Create prototype token for NPCs
     } else if (data.type === 'npc') {
-      // NPC settings
       console.log("actor.js _createTokenPrototype createData:NPC");
+
       let visionRange = 0;
       let sizeSetting = 1;
+
+      // Set vision range and size settings for NPCs with system data
       if (data.system) {
         const visionCheck = (data.system?.specialDefenses + data.system?.specialAttacks) || '';
         const match = visionCheck?.match(/vision (\d+)/i);
@@ -1406,40 +1434,40 @@ export class ARSActor extends Actor {
         }
       }
 
-      mergeObject(createData,
-        {
-          "prototypeToken.vision": visionRange ? true : false,
-          "prototypeToken.brightSight": visionRange,
-          "prototypeToken.dimSight": visionRange,
-          "prototypeToken.width": sizeSetting,
-          "prototypeToken.height": sizeSetting,
-          // "prototypeToken.bar1": { "attribute": "attributes.hp" },                 // Default Bar 1 to hp
-          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.HOVER,            // Default display name to be shown on hover
-          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,           // Default display bars to be on always for owner
-          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-          "prototypeToken.name": data.name                                         // Set token name to actor name
-        }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+      // Set default values for NPC tokens
+      mergeObject(createData, {
+        "prototypeToken.vision": visionRange ? true : false,
+        "prototypeToken.brightSight": visionRange,
+        "prototypeToken.dimSight": visionRange,
+        "prototypeToken.width": sizeSetting,
+        "prototypeToken.height": sizeSetting,
+        "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.HOVER,    // Display name on hover
+        "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,    // Display bars for owner
+        "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,   // Set disposition as hostile
+        "prototypeToken.name": data.name,                                  // Set token name to actor name
+      }, { insertValues: true });
+
+      // Create prototype token for lootable objects
     } else if (data.type === 'lootable') {
 
-      mergeObject(createData,
-        {
-          "prototypeToken.vision": false,
-          "prototypeToken.brightSight": 0,                                         // default vision range is 0 w/o light
-          "prototypeToken.dimSight": 0,
-          "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,          // Default display name to be on always for owner
-          "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE,           // Default display bars to be on always for owner
-          "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,          // Default disposition to hostile
-          "prototypeToken.name": data.name                                         // Set token name to actor name
-        }, { insertValues: true });                                       // sometimes npcs dont have token.bar1, this makes sure it is created
+      // Set default values for lootable tokens
+      mergeObject(createData, {
+        "prototypeToken.vision": false,
+        "prototypeToken.brightSight": 0,                                  // No vision range without light
+        "prototypeToken.dimSight": 0,
+        "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,    // Display name for owner
+        "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.MODES.NONE, // Do not display bars
+        "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
+        "prototypeToken.name": data.name, // Set token name to actor name
+      }, { insertValues: true });
+
+      // Handle unknown actor types
     } else {
-      // unknown actor type
+      // No specific token prototype settings for unknown actor types
     }
 
     console.log("actor.js _createTokenPrototype", { createData });
-    // await this.data.update(createData);
-    // await this.update(createData);
     await this.updateSource(createData);
-    // }
   }
 
 
