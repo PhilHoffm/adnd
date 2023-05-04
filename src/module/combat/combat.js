@@ -893,7 +893,7 @@ export class CombatManager {
                 let match = dd.dmgAdj.match(/^x(\d+)/i);
                 if (match && match[1]) {
                     const multiplier = parseFloat(match[1]);
-                    rolledTotal += rolledTotal * multiplier;
+                    rolledTotal = rolledTotal * multiplier;
                     if (rolledTotal < 0) rolledTotal = 1;
                 }
             }
