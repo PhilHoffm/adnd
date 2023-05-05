@@ -902,7 +902,7 @@ export class CombatManager {
             // multiplier general/all
             if (dd.source.system.mods?.damage?.multiplier?.value) {
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier.value);
-                rolledTotal += rolledTotal * multiplier;
+                rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
             }
 
@@ -910,7 +910,7 @@ export class CombatManager {
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
             if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier[attackType]);
-                rolledTotal += rolledTotal * multiplier;
+                rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
             }
 
