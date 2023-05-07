@@ -1,7 +1,7 @@
 {
   "name": "ars",
   "id": "ars",
-  "title": "Advanced Roleplaying System",
+  "title": "Advanced Roleplaying System (ARS)",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
   "version": "2023.05.07",
   "compatibility": {

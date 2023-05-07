@@ -229,7 +229,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @returns name processed with some tests
      */
     getName() {
-        // console.log("getName() ARSTokenDocument", this)
+        // console.log("token.js getName() ARSTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM) {
                 // actor already does all the revelvant checks/points to alias
@@ -241,7 +241,7 @@ export class ARSTokenDocument extends TokenDocument {
 
     prepareDerivedData() {
         //     // for v10 requirements
-        //     // console.log("token.js prepareDerivedData", this)
+        // console.log("token.js prepareDerivedData -->", this)
         super.prepareDerivedData();
         this.name = this.getName();
     }

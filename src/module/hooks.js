@@ -57,11 +57,11 @@ export default function () {
     Hooks.on("preCreateActiveEffect", (effect, effectData, options, userId) => {
         // console.log("hooks.js preCreateActiveEffect", { effect, effectData, options, userId });
     });
-    Hooks.on("applyActiveEffect", (actor, effectData) => {
+    Hooks.on("applyActiveEffect", (actor, effectData, change, value, changes) => {
         if (!game.user.isGM) return;
-        // console.log("hooks.js applyActiveEffect", { actor, effectData });
+        console.log("hooks.js applyActiveEffect", { actor, effectData, change, value, changes });
 
-        if (['character', 'npc'].includes(effectData.effect.parent.type)) {
+        if (['character', 'npc'].includes(actor.type)) {
             // if the duration.seconds has a value and startTIme is 0, set it.
             if (!effectData.effect.disabled && !effectData.effect.isSuppressed &&
                 effectData.effect.duration.seconds &&

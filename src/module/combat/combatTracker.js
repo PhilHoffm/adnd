@@ -270,9 +270,9 @@ export class ARSCombat extends Combat {
      * 
      * @param {*} combat 
      */
-    async reRollInitiative() {
+    async reRollInitiative(forceRoll) {
         const rollInitEachRound = game.settings.get("ars", "rollInitEachRound");
-        if (rollInitEachRound) {
+        if (rollInitEachRound || forceRoll) {
             const systemVariant = game.settings.get("ars", "systemVariant");
             const initSideVSide = game.settings.get("ars", "initSideVSide");
             // using this to try and block race condition where system
@@ -412,7 +412,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
         }
         // start of the new round
         if (game.user.isGM) {
-            await combat.reRollInitiative();
+            await combat.reRollInitiative((combat.round === 1 && combat.turn === 0));
             combat.processNewRound();
         }
     } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
