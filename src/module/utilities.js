@@ -1470,3 +1470,45 @@ export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', '
     // console.log("utilities.js findSimilarItem", { foundItems });
     return foundItems;
 }
+
+/**
+ * 
+ * Fix double spacing.
+ * Remove end of line when ending in -CR
+ * Remove CR on lines not ending with .
+ * Replace EOL with <p/>
+ * 
+ * @param {*} text 
+ * @returns 
+ */
+export function textCleanPaste(text) {
+    let newText = text;
+    // remove double space
+    newText = newText.replace(/ {2,}/g, ' ');
+    // remove double space
+    newText = newText.replace(/[\s]+[\r\n]/g, '\r\n');
+    // unwrap lines ending in -
+    newText = newText.replace(/-(?:\s*[\n\r])/g, '')
+    // remove CRs for lines w/o .
+    newText = newText.replace(/(?<!\.|\.\s)[\n\r]/g, ' ')
+    // replace EOL with <p/>
+    newText = newText.replace(/[\n\r]+/g, '<p/>');
+    return newText;
+}
+
+/**
+ * 
+ * If line starts with Word: add <h3>Word</h3>
+ * Find any dice roll and add [[//roll diceRoll]]
+ * 
+ * @param {*} text 
+ * @returns 
+ */
+export function textAddSimpleMarkup(text) {
+    let newText = text;
+    // replace Word: with <h3>word</h3>
+    newText = newText.replace(/<p\/>([\w\/]+):/gmi, (match, word) => `<h3>${word}</h3>`);
+    // replace dice roll strings with inline roll
+    newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`)
+    return newText;
+}

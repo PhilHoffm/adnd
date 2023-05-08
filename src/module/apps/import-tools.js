@@ -120,87 +120,146 @@ export class ImportSheet extends FormApplication {
     }
 
     importNPCText(text) {
-        const block = this.parseCreatureInfo(text);
-        console.log("import-tools.js importNPCText", { block });
+
         // {
-        //     "name": "Galeb Duhr",
-        //     "climate/terrain": "Any mountain",
-        //     "frequency": "Very rare",
-        //     "organization": "Family",
-        //     "activity_cycle": "Day",
-        //     "diet": "Special",
-        //     "intelligence": "Very (11-12)",
-        //     "treasure": "Q (×3), X",
-        //     "alignment": "Neutral",
-        //     "no._appearing": "1-4",
-        //     "armor_class": "-2",
-        //     "movement": "6",
-        //     "hit_dice": "8-10",
-        //     "thac0": "8 HD: 13",
-        //     "10_hd": "10,000",
-        //     "no._of_attacks": "2",
-        //     "damage/attack": "2-16, 3-18, or 4-24",
-        //     "special_attacks": "See below",
-        //     "special_defenses": "See below",
-        //     "magic_resistance": "20%",
-        //     "size": "L (8’-12’ tall)",
-        //     "morale": "Fanatic (17)",
-        //     "xp_value": "8 HD: 8,000",
-        //     "9_hd": "9,000",
-        //     "combat": "Galeb duhr are fairly solitary creatures, preferring to live with",
-        //     "habitat/society": "Galeb duhr, thought to be native to the elemental plane",
-        //     "ecology": "Galeb duhr have no natural enemies, other than those who crave",
-        //     "description": ""
+        //   10_hd: '10,000',
+        //   9_hd: '9,000',
+        //   activity_cycle: 'Day',
+        //   alignment: 'Neutral',
+        //   armor_class: '-2',
+        //   climate/terrain: 'Any mountain',
+        //   combat: 'Galeb duhr are fairly solitary creatures, preferring to live with',
+        //   damage/attack: '2-16, 3-18, or 4-24',
+        //   description: '',
+        //   diet: 'Special',
+        //   ecology: 'Galeb duhr have no natural enemies, other than those who crave',
+        //   frequency: 'Very rare',
+        //   habitat/society: 'Galeb duhr, thought to be native to the elemental plane',
+        //   hit_dice: '8-10',
+        //   intelligence: 'Very (11-12)',
+        //   magic_resistance: '20%',
+        //   morale: 'Fanatic (17)',
+        //   movement: '6',
+        //   name: 'Galeb Duhr',
+        //   no._appearing: '1-4',
+        //   no._of_attacks: '2',
+        //   organization: 'Family',
+        //   size: 'L (8’-12’ tall)',
+        //   special_attacks: 'See below',
+        //   special_defenses: 'See below',
+        //   thac0: '8 HD: 13',
+        //   treasure: 'Q (×3), X',
+        //   xp_value: '8 HD: 8,000',
         // }
-        let newDescription = block.description ?? text;
 
-        newDescription = newDescription.replace(/ {2,}/g, ' '); // remove double space
-        newDescription = newDescription.replace(/[\s]+[\r\n]/g, '\r\n'); // remove double space
-        newDescription = newDescription.replace(/-(?:\s*[\n\r])/g, '') // unwrap lines ending in -
-        newDescription = newDescription.replace(/(?<!\.|\.\s)[\n\r]/g, ' ')// remove CRs for lines w/o .
-        newDescription = newDescription.replace(/^([\w\/]+):/gm, (match, word) => `<h3>${word}</h3>`);
-        newDescription = newDescription.replace(/[\n\r]+/g, '<p/>'); // replace EOL with <p/>
-        newDescription = newDescription.replace(/(\d+)?d(\d+)([+-]\d+)?/g, (match) => `[[/roll ${match}]]`) // replace dice roll strings with inline roll
+        const fieldMappings = {
+            activity_cycle: ['ACTIVITY CYCLE'],
+            alignment: ['ALIGNMENT'],
+            armor_class: ['ARMOR CLASS', 'ARMOUR CLASS'],
+            climate_terrain: ['CLIMATE/TERRAIN', 'CLIMATE', 'TERRAIN'],
+            damage: ['DAMAGE/ATTACK', 'DAMAGE'],
+            diet: ['DIET'],
+            frequency: ['FREQUENCY'],
+            hit_dice: ['HIT DICE'],
+            intelligence: ['INTELLIGENCE'],
+            inlair: ['LAIR PROBABILITY'],
+            magic_resist: ['MAGIC RESISTANCE'],
+            morale: ['MORALE'],
+            movement: ['MOVEMENT', 'MOVE'],
+            no_appearing: ['NO. APPEARING', 'NO. ENCOUNTERED'],
+            no_attacks: ['NO. OF ATTACKS', 'ATTACKS'],
+            organization: ['ORGANIZATION'],
+            size: ['SIZE'],
+            special_attacks: ['SPECIAL ATTACKS'],
+            special_defenses: ['SPECIAL DEFENSES', 'SPECIAL DEFENCES'],
+            thaco: ['thac0', 'thaco'],
+            treasure: ['TREASURE'],
+            xp_value: ['XP VALUE'],
+            xp_osriccalc: ['LEVEL/XP'],
+        };
 
+
+        const block = this.parseCreatureInfo(text, fieldMappings);
+        console.log("import-tools.js importNPCText", { block });
+
+        let newDescription = utilitiesManager.textCleanPaste(block.description ?? text);
+        newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
+
+        if (block.xp_osriccalc) {
+            //strip commas
+            let xpcalc = block.xp_osriccalc.replace(/,/g, '').replace(/\s/g, '');
+            //"8/3520 + 16/hp";
+            const regex = /\d+\/(\d+)\s*\+\s*(\d+)\/hp/;
+            const [_, exp, perhpxp] = xpcalc.match(regex);
+            // 195+(@system.attributes.hp.max*4)
+            if (exp && perhpxp)
+                block.xp_value = `${exp}+(@system.attributes.hp.max*${perhpxp})`;
+            else if (exp)
+                block.xp_value = `${exp}`;
+            else block.xp_value = 0;
+        } else {
+            block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+$/)[0]) || 1;
+        }
+
+        if (block.size) {
+            function getSizeType(text) {
+                const sizeAbbreviations = {
+                    "T": "tiny",
+                    "S": "small",
+                    "M": "medium",
+                    "L": "large",
+                    "H": "huge",
+                    "G": "gargantuan",
+                };
+
+                for (const [abbreviation, sizeType] of Object.entries(sizeAbbreviations)) {
+                    if (text.includes(abbreviation)) {
+                        return sizeType;
+                    }
+                }
+
+                return null;
+            }
+            block.size_specific = getSizeType(block.size);
+        }
         const newData = {
             activity: block.activity_cycle ?? "",
             acNote: block.armor_class ?? "",
-            climate: block["climate/terrain"] ?? "",
+            climate: block.climate_terrain ?? "",
             diet: block.diet ?? "",
             frequency: block.frequency ?? "",
             inlair: block.inlair ?? "",
             movement: block.movement ?? "",
-            numberAppearing: block["no._appearing"] ?? "",
+            numberAppearing: block.no_appearing ?? "",
             organization: block.organization ?? "",
             sizenote: block.size ?? "",
-            damage: block["damage/attack"] ?? "",
+            damage: block.damage ?? "",
             hitdice: block.hit_dice ?? 1,
-            magicresist: block.magic_resistance ?? "",
+            magicresist: block.magic_resist ?? "",
             morale: block.morale ?? "",
             intelligence: block.intelligence ?? "",
-            numberAttacks: block["no._of_attacks"] ?? "1",
-            specialAttacks: block["special_attacks"] ?? "",
-            specialDefenses: block["special_defenses"] ?? "",
+            numberAttacks: block.no_attacks ?? "1",
+            specialAttacks: block.special_attacks ?? "",
+            specialDefenses: block.special_defenses ?? "",
             treasureType: block.treasure ?? "",
             attributes: {
                 "ac": {
-                    "value": parseInt(block.armor_class.match(/\d+$/)[0]) ?? 10,
+                    "value": parseInt(block.armor_class?.match(/\d+$/)[0]) || 10,
                 },
                 "thaco": {
-                    "value": parseInt(block.thac0.match(/\d+$/)[0]) ?? 20,
+                    "value": parseInt(block.thaco?.match(/\d+$/)[0]) || 20,
                 },
-                "size": "medium",
+                "size": block.size_specific ?? "medium",
             },
             details: {
                 "biography": {
-                    // "value": (block?.description + block?.ecology + block?.society + block?.combat) ?? 
                     "value": newDescription,
                 },
                 "source": "NPC Text Import",
                 "alignment": this.helperGetAlignmentShortCode(block.alignment) ?? (block.alignment?.toLowerCase() ?? "n"),
             },
             xp: {
-                value: parseInt(block.xp_value.replace(/,/g, '').match(/\d+$/)[0]) ?? 1,
+                value: block.xp_value || 0,
             }
         };
 
@@ -331,22 +390,54 @@ export class ImportSheet extends FormApplication {
     }
 
 
-    parseCreatureInfo(text) {
+    // parseCreatureInfo(text) {
+    //     const lines = text.split('\n');
+    //     const creatureInfo = {};
+    //     const keyValuePattern = /(\w[\w\s\.\\\/]*):(.+)/;
+
+    //     creatureInfo['name'] = lines[0].trim();
+
+    //     const firstBlankLineIndex = lines.findIndex(line => line.trim() === '');
+    //     const keyValueLines = lines.slice(1, firstBlankLineIndex);
+    //     const descriptionLines = lines.slice(firstBlankLineIndex + 1);
+
+    //     for (const line of keyValueLines) {
+    //         if (keyValuePattern.test(line)) {
+    //             const [, key, value] = line.match(keyValuePattern);
+    //             const formattedKey = key.trim().toLowerCase().replace(/ /g, '_');
+    //             creatureInfo[formattedKey] = value.trim();
+    //         }
+    //     }
+
+    //     creatureInfo['description'] = descriptionLines.join('\r\n').trim();
+
+    //     return creatureInfo;
+    // }
+
+
+    parseCreatureInfo(text, fieldMappings) {
         const lines = text.split('\n');
         const creatureInfo = {};
-        const keyValuePattern = /(\w[\w\s\.\\\/]*):(.+)/;
+        const keyValuePattern = /(\w[\w\s\.\\\/]*):(.+)/i;
 
         creatureInfo['name'] = lines[0].trim();
+        const descriptionLines = [];
 
-        const firstBlankLineIndex = lines.findIndex(line => line.trim() === '');
-        const keyValueLines = lines.slice(1, firstBlankLineIndex);
-        const descriptionLines = lines.slice(firstBlankLineIndex + 1);
-
-        for (const line of keyValueLines) {
+        for (const line of lines.slice(1)) {
             if (keyValuePattern.test(line)) {
                 const [, key, value] = line.match(keyValuePattern);
-                const formattedKey = key.trim().toLowerCase().replace(/ /g, '_');
-                creatureInfo[formattedKey] = value.trim();
+                const matchingField = Object.entries(fieldMappings).find(([, matches]) =>
+                    matches.some(match => line.trim().match(new RegExp('^' + match + '\\s*[:]', 'i')))
+                );
+
+                if (matchingField) {
+                    const [mappedKey] = matchingField;
+                    creatureInfo[mappedKey] = value.trim();
+                } else {
+                    descriptionLines.push(line.trim());
+                }
+            } else {
+                descriptionLines.push(line.trim());
             }
         }
 
