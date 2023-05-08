@@ -277,30 +277,6 @@ export class ActionSheet extends FormApplication {
         }
     }
 
-    // async onManage_ActionEffects(event) {
-    //     event.preventDefault();
-    //     const element = event.currentTarget;
-    //     const dataset = element.dataset;
-    //     const li = element.closest("li");
-    //     const effect = li.dataset.effectId ? item.system.actions[actionId].effects.get(li.dataset.effectId) : null;
-    //     const effectType = li.dataset.effectType;
-
-    //     const actionId = this.options.actionId;
-    //     const item = this.object;
-
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "element", element);
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "li", li);
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "li.dataset", li.dataset);
-
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "item", item);
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "effectType", effectType);
-    //     console.log("action-sheet.js", "onManage_ActionEffects", "effect", effect);
-
-    //     onManageAction_ActiveEffect(dataset.action, effectType, item, item.system.actions, effect, actionId);
-    // }
-
-    /* ----------------------------------------- */
-
     /**
      * Provide centralized handling of mouse clicks on control buttons.
      * Delegate responsibility out to action-specific handlers depending on the button action.
@@ -367,7 +343,5 @@ export class ActionSheet extends FormApplication {
         }
         this.render();
     }
-
-
     /* ----------------------------------------- */
 }

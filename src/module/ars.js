@@ -20,6 +20,7 @@ import { ARSJournalSheet } from "./journal/journal-sheet.js";
 import { ARSItemSheet } from "./item/item-sheet.js";
 import { ARSItemBrowser } from "./apps/item-browser.js";
 import { ActionSheet } from "./apps/action-sheet.js";
+import { ImportSheet, ImportManager } from "./apps/import-tools.js";
 // Import Helpers
 // import * as chat from "./chat.js";
 import * as debug from "./debug.js"
@@ -59,6 +60,7 @@ Hooks.once('init', async function () {
       ARSPlaylistDirectory,
       ARSCompendiumDirectory,
       ARSItemBrowser,
+      ImportSheet,
     },
     ARSActor,
     ARSItem,
@@ -77,6 +79,7 @@ Hooks.once('init', async function () {
     dialogManager: dialogManager,
     combatManager: CombatManager,
     migrationManager: migrationManager,
+    importManager: ImportManager,
     library: {},
     //    chat: chat,
     // rollItemMacro: macrosManager.rollItemMacro,

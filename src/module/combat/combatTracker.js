@@ -265,10 +265,8 @@ export class ARSCombat extends Combat {
     }
 
     /**
-     * 
      * ReRoll initative at the start of a round.
-     * 
-     * @param {*} combat 
+     * @param {Boolean} forceRoll 
      */
     async reRollInitiative(forceRoll) {
         const rollInitEachRound = game.settings.get("ars", "rollInitEachRound");
@@ -412,6 +410,7 @@ export async function _updateCombat(combat, updateData, options, userId) {
         }
         // start of the new round
         if (game.user.isGM) {
+            // we always roll initiative if it's the very first round, so send force boolean
             await combat.reRollInitiative((combat.round === 1 && combat.turn === 0));
             combat.processNewRound();
         }

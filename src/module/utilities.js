@@ -241,11 +241,11 @@ export async function setActorHealth(targetActor, value) {
  * @param {*} actorData 
  */
 async function setHealthStatusMarkers(targetActor) {
-    console.log("utilities.js setDefeatedStatus", { targetActor });
+    // console.log("utilities.js setDefeatedStatus", { targetActor });
     // need token object, not token document
     const token = targetActor.getToken().object;
     if (token) {
-        console.log("utilities.js setDefeatedStatus", { token });
+        // console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
         const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
         // find defeated status

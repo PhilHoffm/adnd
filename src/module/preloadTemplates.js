@@ -86,6 +86,7 @@ export const preloadTemplates = async function () {
         "systems/ars/templates/apps/settings-combat.hbs",
         "systems/ars/templates/apps/item-browser.hbs",
         "systems/ars/templates/apps/changelog-view.hbs",
+        "systems/ars/templates/apps/import-sheet.hbs",
 
 
     ];

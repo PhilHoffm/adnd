@@ -307,14 +307,14 @@ export class CombatManager {
         dmgDone,
         ammo = null
     ) {
-        console.log("combat.js applyDamageAdjustments ", {
-            sourceActor,
-            targetToken,
-            sourceItem,
-            sourceAction,
-            bDamage,
-            dmgDone,
-        });
+        // console.log("combat.js applyDamageAdjustments ", {
+        //     sourceActor,
+        //     targetToken,
+        //     sourceItem,
+        //     sourceAction,
+        //     bDamage,
+        //     dmgDone,
+        // });
 
         // Variables
         let targetActor = targetToken ? targetToken.actor : undefined;
@@ -575,7 +575,7 @@ export class CombatManager {
     static processImmVulnResists(targetToken, rollTotal, damageType) {
         // Helper function to apply resistance/immunity/vulnerability modifications to the damage roll total
         function _resistHelper(targetActor, rollTotal, resistanceType = 'resist', dmgType) {
-            console.log("combat.js processImmVulnResists _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
+            // console.log("combat.js processImmVulnResists _resistHelper", { targetActor, rollTotal, resistanceType, dmgType });
 
             let newTotal = rollTotal; // Initialize the new total as the original roll total
 
@@ -717,7 +717,7 @@ export class CombatManager {
      * @param {*} rollMode 
      */
     static async sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '', rollMode = game.settings.get("core", "rollMode")) {
-        console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor, sourceName, rollMode })
+        // console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor, sourceName, rollMode })
         let damageTypesLocalized = []
         damageTypes.forEach((dmgType) => {
             damageTypesLocalized.push(bDamage ? game.i18n.localize("ARS.damageTypes." + dmgType) : '');
@@ -742,7 +742,7 @@ export class CombatManager {
             const nTargetHPOriginalValue = hpPath.value;
             let nTargetHPResult = nTargetHPOriginalValue;
 
-            console.log("combat.js applyDamageAndChat applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
+            // console.log("combat.js applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
 
             if (bDamage) {
                 nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment), hpPath.min, hpPath.max);
@@ -752,7 +752,7 @@ export class CombatManager {
 
             nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
 
-            console.log("combat.js applyDamageAndChat nTargetHPOriginalValue ", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
+            // console.log("combat.js applyDamageAndChat nTargetHPOriginalValue ", { nTargetHPOriginalValue, nTargetHPResult, nHPDiff });
             utilitiesManager.runAsGM({
                 sourceFunction: 'sendHealthAdjustChatCard',
                 operation: 'adjustTargetHealth',
@@ -873,7 +873,7 @@ export class CombatManager {
             const diceRoll = dmg.formula;
             const damageType = dmg.type;
             const roll = await _roll(diceRoll, dmg.rollData);
-            console.log("combat.js getRolledDamage", { roll })
+            // console.log("combat.js getRolledDamage", { roll })
             //TODO variant 2, 1 armor damage per die rolled
             const armorDamage = dd.isDamage ? roll.dice[0]?.results?.length || 0 : 0;
             // console.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
@@ -940,7 +940,7 @@ export class CombatManager {
         const damageStyle = dd.dmgAdj;
         let bonusFormula = [];
 
-        console.log("combat.js getDamageFormulas", { targetToken, dd });
+        // console.log("combat.js getDamageFormulas", { targetToken, dd });
 
         //TODO: effects/status dont work on actions for damage, because they do aoe/etc we dont have a target, revisit this someday
         function _bonusFormulaHelper(profDamage = 0) {
@@ -1065,7 +1065,7 @@ export class CombatManager {
             }
 
             const rollData = _bonusFormulaHelper(profDamage);
-            console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
+            // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
             const formulaTail = (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
 
@@ -1135,7 +1135,7 @@ export class CombatManager {
             // Need to see if the bonusFormula exists and append if so
 
             const rollData = _bonusFormulaHelper(profDamage);
-            console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
+            // console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
 
             let formulaCalcs;
             if (bonusFormula.length) {
