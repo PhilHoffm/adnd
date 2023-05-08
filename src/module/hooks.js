@@ -553,6 +553,7 @@ export default function () {
         // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
         ImportManager.addImportFromStatblockButton(app, html);
+        ImportManager.addImportFromNPCTextButton(app, html);
     });
 
     Hooks.on("renderPlayerList", async (app, html) => {
@@ -640,19 +641,19 @@ export default function () {
 
     //TODO add sounds for each of these
     Hooks.on("postRollAbility", (target, success, type, sourceActor) => {
-        console.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
+        // console.log("hooks.js postAbilityRoll", { target, success, type, sourceActor });
     });
 
     Hooks.on("postRollSave", (target, success, type, sourceActor) => {
-        console.log("hooks.js postSaveRoll", { target, success, type, sourceActor });
+        // console.log("hooks.js postSaveRoll", { target, success, type, sourceActor });
     });
 
     Hooks.on("postRollAttack", (target, success, sourceActor, sourceItem, sourceAction) => {
-        console.log("hooks.js postAttackRoll", { target, success, sourceActor, sourceItem, sourceAction });
+        // console.log("hooks.js postAttackRoll", { target, success, sourceActor, sourceItem, sourceAction });
     });
 
     Hooks.on("postRollSkill", (target, success, type) => {
-        console.log("hooks.js postSkillRoll", { target, success, type });
+        // console.log("hooks.js postSkillRoll", { target, success, type });
     });
 } // end hooks initializations
 

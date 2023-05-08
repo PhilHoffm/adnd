@@ -367,8 +367,11 @@
             "weapon": "Weapons"
         },
         "importtools": {
+            "npctext":"npctext",
+            "statblock":"statblock",
             "expected": {
-            "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
+                "npctext":"Varying format...",
+                "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
             }
         },
         "itemattributes": "Item Attributes",
