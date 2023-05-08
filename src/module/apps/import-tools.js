@@ -11,6 +11,24 @@ export class ImportManager {
         form.render(true);
     }
 
+    static addImportFromStatblockButton(app, html) {
+        // console.log("import-tools.js addImportFromStatblockButton", { app, html })
+        if (app.options.id == "actors") {
+            const statblockImportButton = $(`<button class='import-statblock' data-tooltip='Import NPC by statblock'> ` +
+                `<i class='fas fa-user-plus'></i>` +
+                `Import Statblock` +
+                `</button>`);
+
+            statblockImportButton.click(function (env) {
+                console.log("import-tools.js addImportFromStatblockButton", { env })
+                ImportManager.showImportFromStatblock();
+            });
+
+            html.find(".header-actions").append(statblockImportButton);
+        }
+    }
+
+
 } // end ImportManager
 
 export class ImportSheet extends FormApplication {
@@ -33,6 +51,7 @@ export class ImportSheet extends FormApplication {
     async getData() {
         const page = {
             importText: '',
+            ARS,
         };
         return page;
     }
@@ -64,7 +83,7 @@ export class ImportSheet extends FormApplication {
         this.close()
     }
 
-    importStatBlockText(text) {
+    async importStatBlockText(text) {
 
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'number' },
@@ -73,13 +92,14 @@ export class ImportSheet extends FormApplication {
             hp: { matchStrings: ['hp', 'HP'], type: 'number' },
             specialDefense: { matchStrings: ['SD'], type: 'string' },
             specialAttacks: { matchStrings: ['SA'], type: 'string' },
+            magicresist: { matchStrings: ['MR'], type: 'string' },
             move: { matchStrings: ['MV', 'MOVE'], type: 'string' },
             thaco: { matchStrings: ['THACO'], type: 'number' },
             numAttacks: { matchStrings: ['#AT'], type: 'number' },
             damage: { matchStrings: ['Dmg'], type: 'string' },
             size: { matchStrings: ['SZ', 'SIZE'], type: 'string' },
             morale: { matchStrings: ['ML'], type: 'string' },
-            intelligence: { matchStrings: ['Int'], type: 'string' },
+            intelligence: { matchStrings: ['Int', 'INTEL'], type: 'string' },
             alignment: { matchStrings: ['AL'], type: 'string' },
             xp: { matchStrings: ['XP', 'EXPERIENCE', 'EXP'], type: 'number' },
         };
@@ -108,12 +128,13 @@ export class ImportSheet extends FormApplication {
             sizenote: block.size ?? "",
             damage: block.damage ?? "",
             hitdice: block.hd ?? 1,
+            magicresist: block.magicresist ?? "",
             morale: block.morale ?? "",
             intelligence: block.intelligence ?? "",
             movement: block.move ?? "",
             numberAttacks: block.numAttacks ?? "1",
             specialAttacks: block.specialAttacks ?? "",
-            specialDefense: block.specialDefense ?? "",
+            specialDefenses: block.specialDefense ?? "",
             treasureType: block.treasureType ?? "",
             attributes: {
                 "ac": {
@@ -146,7 +167,7 @@ export class ImportSheet extends FormApplication {
             }
         }
 
-        let actor = Actor.create({
+        let actor = await Actor.create({
             name: npcName,
             type: "npc",
             img: npcImage,
@@ -157,6 +178,7 @@ export class ImportSheet extends FormApplication {
             temporary: false,
             renderSheet: true,
         });
+        actor.recalculateSaves();
     }
 
     /**
@@ -189,8 +211,8 @@ export class ImportSheet extends FormApplication {
                 //     ? new RegExp(`${matchString}\\s*\\d+`, 'i')
                 //     : new RegExp(`${matchString}\\s*([a-zA-Z0-9_,\\-\\+\\(\\)\\/'\\s]+)`, 'i');
                 const regex = type === 'number'
-                    ? new RegExp(`${matchString}\\s*\\d+`)
-                    : new RegExp(`${matchString}\\s*([a-zA-Z0-9_,\\-\\+\\(\\)\\/'\\s]+)`);
+                    ? new RegExp(`${matchString}\\s+\\d+`)
+                    : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s]+)`);
                 // Find the matching value in the input text using the regular expression
                 const match = text.match(regex);
 

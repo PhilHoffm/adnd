@@ -2127,7 +2127,7 @@ export class ARSActor extends Actor {
     // Check if the object type is 'npc'
     if (this.type === 'npc') {
       // Retrieve the hit dice string from the system object
-      const hitDiceString = this.system.hitdice;
+      const hitDiceString = String(this.system.hitdice);
 
       // Extract the hit dice value and modifier from the hit dice string using a regex pattern
       const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);

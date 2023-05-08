@@ -663,6 +663,9 @@ div.action-resource-trunc > select {
   flex-grow: 0;
 }
 
+.dialog .dialog-content .flexrow {
+  align-items: center;
+}
 .dialog .dialog-content select {
   width: 98%;
   padding-top: 1px;

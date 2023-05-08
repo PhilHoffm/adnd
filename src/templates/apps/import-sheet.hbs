@@ -4,11 +4,15 @@
 
     <head>
         <title>Import NPC Stat block</title>
+        <div>Expected Format:</div>
+        <span
+            style="font-size:0.75em;display:block;text-align:center;"><b>{{localize "ARS.importtools.expected.statblock"}}</b></span>
     </head>
 
     <body>
-        <form class="{{cssClass}}" autocomplete="off" id="importform" class="custom-form">
-            <textarea id="inputText" name="importext" placeholder="Enter your text here..."></textarea>
+        <form style="height:80%;width:100%" class="{{cssClass}} custom-form" autocomplete="off" id="importform">
+            <textarea style="height:100%;width:100%" id="inputText" name="importext"
+                placeholder="Enter your text here..."></textarea>
             <button type="submit">Submit</button>
         </form>
     </body>

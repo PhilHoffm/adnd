@@ -2,6 +2,9 @@
 .dialog {
     .dialog-content {
 
+        .flexrow {
+            align-items: center;
+        }
         select {
             width:98%;
             padding-top: 1px;

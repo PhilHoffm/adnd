@@ -22,6 +22,7 @@ import { addBrowserButton } from "./apps/item-browser.js";
 import { addTradeButton, ARSItemTrade, TradeManager } from "./apps/item-trade.js";
 import { ARSItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
+import { ImportManager } from "./apps/import-tools.js";
 
 export default function () {
     /**
@@ -551,6 +552,7 @@ export default function () {
     Hooks.on("renderSidebarTab", async (app, html) => {
         // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
+        ImportManager.addImportFromStatblockButton(app, html);
     });
 
     Hooks.on("renderPlayerList", async (app, html) => {

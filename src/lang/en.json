@@ -236,7 +236,8 @@
         "coins": "Coins",
         "combat": "Combat",
         "combatSelections": {
-            "acLocation": "Attack location",
+            "acLocation": "Target AC",
+            "acLocationDetails": "Targeted AC, other modifiers need to be applied separately if applicable",
             "damageStyle": "Damage style"
         },
         "combatname": "Combat",
@@ -304,7 +305,7 @@
         },
         "defensestyle": {
             "normal": "Normal",
-            "rear": "Rear",
+            "rear": "Rear (NO-DEX/NO-SHIELD)",
             "shieldless": "Shieldless"
         },
         "deity": "Deity",
@@ -364,6 +365,11 @@
             "skill": "Skills",
             "spell": "Spells",
             "weapon": "Weapons"
+        },
+        "importtools": {
+            "expected": {
+            "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
+            }
         },
         "itemattributes": "Item Attributes",
         "itembrowser": {
