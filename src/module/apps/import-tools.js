@@ -117,6 +117,11 @@ export class ImportSheet extends FormApplication {
         this.close()
     }
 
+    /**
+     * Import npctext block to actor
+     * 
+     * @param {*} text 
+     */
     importNPCText(text) {
 
         const fieldMappings = {
@@ -259,12 +264,17 @@ export class ImportSheet extends FormApplication {
         this.createNPC(block.name, "icons/svg/mystery-man.svg", newData)
     }
 
+    /**
+     * Import statblock as actor
+     * 
+     * @param {*} text 
+     */
     importStatBlockText(text) {
 
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'number' },
             acNote: { matchStrings: ['AC'], type: 'string' },
-            hd: { matchStrings: ['HD'], type: 'number' },
+            hd: { matchStrings: ['HD'], type: 'string' },
             hp: { matchStrings: ['hp', 'HP'], type: 'number' },
             specialDefense: { matchStrings: ['SD'], type: 'string' },
             specialAttacks: { matchStrings: ['SA'], type: 'string' },
@@ -280,7 +290,7 @@ export class ImportSheet extends FormApplication {
             xp: { matchStrings: ['XP', 'EXPERIENCE', 'EXP'], type: 'number' },
         };
 
-        const block = this.parseText(text, fieldMappings);
+        const block = this.parseStatblockText(text, fieldMappings);
         console.log("import-tools.js importStatBlockText", { text, block })
 
         const npcName = block.name;
@@ -339,7 +349,7 @@ export class ImportSheet extends FormApplication {
      * @param {object} fieldMappings - An object containing match strings and data types for the fields to be parsed.
      * @return {object} - An object containing the parsed field values.
      */
-    parseText(text, fieldMappings) {
+    parseStatblockText(text, fieldMappings) {
         // Initialize the result object to store parsed field values
         let result = {};
 
