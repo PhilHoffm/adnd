@@ -16,9 +16,9 @@ export class ImportManager {
         form.render(true);
     }
 
-    static addImportFromStatblockButton(app, html) {
+    static addImportActorButton(app, html) {
         // console.log("import-tools.js addImportFromStatblockButton", { app, html })
-        if (app.options.id == "actors") {
+        if (game.user.isGM && app.options.id == "actors") {
             const statblockImportButton = $(`<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import Statblock` +
@@ -31,12 +31,7 @@ export class ImportManager {
             });
 
             html.find(".header-actions").append(statblockImportButton);
-        }
-    }
 
-    static addImportFromNPCTextButton(app, html) {
-        // console.log("import-tools.js addImportFromNPCTextButton", { app, html })
-        if (app.options.id == "actors") {
             const npctextbutton = $(`<button class='import-manager' data-tooltip='Import NPC by text'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import NPCText` +
@@ -49,6 +44,7 @@ export class ImportManager {
             });
 
             html.find(".header-actions").append(npctextbutton);
+
         }
     }
 

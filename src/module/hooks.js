@@ -552,8 +552,7 @@ export default function () {
     Hooks.on("renderSidebarTab", async (app, html) => {
         // console.log("hooks.js renderSidebarTab", { app, html })
         addBrowserButton(app, html);
-        ImportManager.addImportFromStatblockButton(app, html);
-        ImportManager.addImportFromNPCTextButton(app, html);
+        ImportManager.addImportActorButton(app, html);
     });
 
     Hooks.on("renderPlayerList", async (app, html) => {
