@@ -1507,8 +1507,119 @@ export function textCleanPaste(text) {
 export function textAddSimpleMarkup(text) {
     let newText = text;
     // replace Word: with <h3>word</h3>
-    newText = newText.replace(/<p\/>([\w\/]+):/gmi, (match, word) => `<h3>${word}</h3>`);
+    newText = newText.replace(/<p\/>([\w\/]+):/gmi, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
     newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`)
     return newText;
+}
+
+// This function converts a range into a dice roll string (e.g., '2d6+1')
+// range: a string representing a range of possible values (e.g., '1-6')
+
+/**
+ * This function converts a range into a dice roll string (e.g., '2d6+1')
+ * 
+ * @param {String} range: a string representing a range of possible values (e.g., '1-6')
+ * @returns String
+ */
+export function convertToDiceRoll(range) {
+    // Split the range into min and max, then convert them to numbers
+    const [min, max] = range.split('-').map(Number);
+
+    // Array of valid dice types (number of sides)
+    const validDiceTypes = [2, 4, 6, 8, 10, 12, 20, 100];
+
+    // Check if the range is valid (max should be greater or equal to min)
+    if (max < min) {
+        throw new Error('Invalid range: Max value should be greater than or equal to Min value');
+    }
+
+    // Calculate the difference between max and min values
+    const difference = max - min + 1;
+
+    // Initialize variables for optimal dice roll configuration
+    let numberOfSides = difference;
+    let numberOfDice = 1;
+    let bestDifference = Number.MAX_SAFE_INTEGER;
+    let bestModifier = 0;
+
+    // Iterate through each dice type to find the optimal configuration
+    for (let dice of validDiceTypes) {
+        // Iterate through possible dice counts
+        for (let count = 1; count <= difference; count++) {
+            // Iterate through possible modifiers
+            for (let modifier = 0; modifier < dice; modifier++) {
+                // Calculate min and max values for the current configuration
+                const minValue = count + modifier;
+                const maxValue = count * dice + modifier;
+                const currentDifference = Math.abs(maxValue - minValue + 1 - difference);
+
+                // Check if the current configuration satisfies the input range
+                // and has a smaller difference than the best configuration found so far
+                if (min >= minValue && max <= maxValue && currentDifference < bestDifference) {
+                    bestDifference = currentDifference;
+                    numberOfSides = dice;
+                    numberOfDice = count;
+                    bestModifier = modifier;
+                }
+            }
+        }
+    }
+
+    // Generate the modifier string based on the bestModifier value
+    const modifierString = bestModifier > 0 ? `+${bestModifier}` : '';
+
+    // Return the dice roll string with the optimal configuration
+    return `${numberOfDice}d${numberOfSides}${modifierString}`;
+}
+
+// This function calculates the effective level of a character based on hit dice (HD)
+// hitDice: the hit dice string (e.g., '1d6+2')
+export function effectiveLevel(hitDice) {
+
+    // Helper function to extract hit dice value and modifier from the hit dice string
+    function helperGetHitDice(hitDice) {
+        const hitDiceString = String(hitDice);
+        const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
+
+        if (hitDiceValue) {
+            const parsedHitDiceValue = parseInt(hitDiceValue);
+            const parsedModifierType = modifierType || '';
+            const parsedModifierValue = modifierValue || 0;
+            const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+
+            return [parsedHitDiceValue, calculatedModifierValue];
+        }
+
+        return [1, 0];
+    }
+
+    // Get the hit dice and modifier value
+    const [hdValue, modValue] = helperGetHitDice(hitDice);
+    const variant = ARS.settings.systemVariant;
+    let effectiveHD = -1;
+
+    // Handle different system variants (0 for OSRIC, others for different versions)
+    if (Number(variant) === 0) {
+        if (hdValue > 0 && modValue > 0) {
+            effectiveHD = hdValue + 2;
+        } else if (hdValue === 1 && modValue === -1) {
+            effectiveHD = hdValue;
+        } else if (hdValue === 1 && modValue < -1) {
+            effectiveHD = 0;
+        } else if (hdValue > 0) {
+            effectiveHD = hdValue + 1;
+        } else {
+            effectiveHD = hdValue;
+        }
+    } else {
+        const bonusHD = Math.floor(modValue / 4);
+        effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
+    }
+
+    // Ensure the effective HD is within the valid range of 0 to 21
+    effectiveHD = Math.min(Math.max(effectiveHD, 0), 21);
+
+    // Return the effective HD
+    return effectiveHD;
 }

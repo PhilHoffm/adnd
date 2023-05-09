@@ -22,10 +22,11 @@ export class ImportManager {
             const statblockImportButton = $(`<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import Statblock` +
+                ` <i class='fas fa-file-alt'></i>` +
                 `</button>`);
 
             statblockImportButton.click(function (env) {
-                console.log("import-tools.js addImportFromStatblockButton", { env })
+                // console.log("import-tools.js addImportFromStatblockButton", { env })
                 ImportManager.showImportFromStatblock();
             });
 
@@ -39,10 +40,11 @@ export class ImportManager {
             const npctextbutton = $(`<button class='import-manager' data-tooltip='Import NPC by text'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import NPCText` +
+                ` <i class='fas fa-book-open'></i>` +
                 `</button>`);
 
             npctextbutton.click(function (env) {
-                console.log("import-tools.js addImportFromNPCTextButton", { env })
+                // console.log("import-tools.js addImportFromNPCTextButton", { env })
                 ImportManager.showImportFromNPCtext();
             });
 
@@ -87,7 +89,7 @@ export class ImportSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        console.log('import-tools.js _updateObject', { event, formData });
+        // console.log('import-tools.js _updateObject', { event, formData });
         // this.render();
     }
 
@@ -100,13 +102,13 @@ export class ImportSheet extends FormApplication {
     }
 
     _importTextSubmit(event) {
-        console.log("import-tools.js _importTextSubmit", { event });
+        // console.log("import-tools.js _importTextSubmit", { event });
 
         event.preventDefault();
         const inputText = $(event.target).find('#inputText');
         const text = inputText.val();
 
-        console.log("import-tools.js _importTextSubmit", { text, inputText });
+        // console.log("import-tools.js _importTextSubmit", { text, inputText });
         switch (this.type) {
             case game.i18n.localize("ARS.importtools.statblock"):
                 this.importStatBlockText(text);
@@ -120,37 +122,6 @@ export class ImportSheet extends FormApplication {
     }
 
     importNPCText(text) {
-
-        // {
-        //   10_hd: '10,000',
-        //   9_hd: '9,000',
-        //   activity_cycle: 'Day',
-        //   alignment: 'Neutral',
-        //   armor_class: '-2',
-        //   climate/terrain: 'Any mountain',
-        //   combat: 'Galeb duhr are fairly solitary creatures, preferring to live with',
-        //   damage/attack: '2-16, 3-18, or 4-24',
-        //   description: '',
-        //   diet: 'Special',
-        //   ecology: 'Galeb duhr have no natural enemies, other than those who crave',
-        //   frequency: 'Very rare',
-        //   habitat/society: 'Galeb duhr, thought to be native to the elemental plane',
-        //   hit_dice: '8-10',
-        //   intelligence: 'Very (11-12)',
-        //   magic_resistance: '20%',
-        //   morale: 'Fanatic (17)',
-        //   movement: '6',
-        //   name: 'Galeb Duhr',
-        //   no._appearing: '1-4',
-        //   no._of_attacks: '2',
-        //   organization: 'Family',
-        //   size: 'L (8’-12’ tall)',
-        //   special_attacks: 'See below',
-        //   special_defenses: 'See below',
-        //   thac0: '8 HD: 13',
-        //   treasure: 'Q (×3), X',
-        //   xp_value: '8 HD: 8,000',
-        // }
 
         const fieldMappings = {
             activity_cycle: ['ACTIVITY CYCLE'],
@@ -175,16 +146,30 @@ export class ImportSheet extends FormApplication {
             thaco: ['thac0', 'thaco'],
             treasure: ['TREASURE'],
             xp_value: ['XP VALUE'],
-            xp_osriccalc: ['LEVEL/XP'],
+            xp_osriccalc: ['LEVEL/XP', 'LEVEL/X.P.'],
         };
 
 
         const block = this.parseCreatureInfo(text, fieldMappings);
-        console.log("import-tools.js importNPCText", { block });
+        console.log("import-tools.js importNPCText", { text, block });
+
+        // convert damage entries like 2-8 to 2d4.
+        const diceRollDamage = block.damage ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+            return diceRoll;
+        }) : '';
+        block.damage = diceRollDamage;
+
+        // conver 1-4 to 1d4 in this field
+        block.no_appearing = block?.no_appearing?.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+            return diceRoll;
+        }) || '';
 
         let newDescription = utilitiesManager.textCleanPaste(block.description ?? text);
         newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
 
+        // do funky xp calcs for osric
         if (block.xp_osriccalc) {
             //strip commas
             let xpcalc = block.xp_osriccalc.replace(/,/g, '').replace(/\s/g, '');
@@ -198,9 +183,11 @@ export class ImportSheet extends FormApplication {
                 block.xp_value = `${exp}`;
             else block.xp_value = 0;
         } else {
+            // convert text to number
             block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+$/)[0]) || 1;
         }
 
+        // figure out what the .size value should be from text size value found
         if (block.size) {
             function getSizeType(text) {
                 const sizeAbbreviations = {
@@ -221,6 +208,16 @@ export class ImportSheet extends FormApplication {
                 return null;
             }
             block.size_specific = getSizeType(block.size);
+        }
+        // convert thaco to number found
+        if (block.thaco) {
+            block.thaco = parseInt(block.thaco?.match(/\d+$/)[0]) || 20;
+        } else {
+            // otherwise calculate thaco from HD
+            // Retrieve the effective HD (Hit Dice) value for the actor, defaulting to 1 if not defined
+            const hdValue = utilitiesManager.effectiveLevel(block.hit_dice)
+            // Update the THAC0 (To Hit Armor Class 0) value based on the hdValue
+            block.thaco = Number(ARS.thaco.monster[hdValue]) || 20;
         }
         const newData = {
             activity: block.activity_cycle ?? "",
@@ -247,7 +244,7 @@ export class ImportSheet extends FormApplication {
                     "value": parseInt(block.armor_class?.match(/\d+$/)[0]) || 10,
                 },
                 "thaco": {
-                    "value": parseInt(block.thaco?.match(/\d+$/)[0]) || 20,
+                    "value": block.thaco,
                 },
                 "size": block.size_specific ?? "medium",
             },
@@ -307,16 +304,16 @@ export class ImportSheet extends FormApplication {
             treasureType: block.treasureType ?? "",
             attributes: {
                 "ac": {
-                    "value": block.ac ?? 10,
+                    "value": block.ac || 10,
                 },
                 "thaco": {
-                    "value": block.thaco ?? 20,
+                    "value": block.thaco || 20,
                 },
                 "hp": {
                     "base": 0,
-                    "value": block.hp ?? 0,
+                    "value": block.hp,
                     "min": 0,
-                    "max": block.hp ?? 0,
+                    "max": block.hp,
                 },
                 // "movement": {
                 //     "value": block.move ?? 12,
@@ -389,32 +386,6 @@ export class ImportSheet extends FormApplication {
         return result;
     }
 
-
-    // parseCreatureInfo(text) {
-    //     const lines = text.split('\n');
-    //     const creatureInfo = {};
-    //     const keyValuePattern = /(\w[\w\s\.\\\/]*):(.+)/;
-
-    //     creatureInfo['name'] = lines[0].trim();
-
-    //     const firstBlankLineIndex = lines.findIndex(line => line.trim() === '');
-    //     const keyValueLines = lines.slice(1, firstBlankLineIndex);
-    //     const descriptionLines = lines.slice(firstBlankLineIndex + 1);
-
-    //     for (const line of keyValueLines) {
-    //         if (keyValuePattern.test(line)) {
-    //             const [, key, value] = line.match(keyValuePattern);
-    //             const formattedKey = key.trim().toLowerCase().replace(/ /g, '_');
-    //             creatureInfo[formattedKey] = value.trim();
-    //         }
-    //     }
-
-    //     creatureInfo['description'] = descriptionLines.join('\r\n').trim();
-
-    //     return creatureInfo;
-    // }
-
-
     parseCreatureInfo(text, fieldMappings) {
         const lines = text.split('\n');
         const creatureInfo = {};
@@ -460,7 +431,12 @@ export class ImportSheet extends FormApplication {
         return reverseAlignmentMap[normalizedAlignmentName];
     }
 
+    // This asynchronous function creates a new NPC with the given name, image, and data
+    // npcName: the name of the new NPC
+    // npcImage: the image URL for the new NPC
+    // newData: an object containing additional data for the new NPC
     async createNPC(npcName, npcImage, newData) {
+        // Create the new actor with the provided data and options
         let actor = await Actor.create({
             name: npcName,
             type: "npc",
@@ -472,7 +448,10 @@ export class ImportSheet extends FormApplication {
             temporary: false,
             renderSheet: true,
         });
-        actor.recalculateSaves();
+
+        // Recalculate the saves for the new actor
+        await actor.recalculateSaves();
     }
+
 
 } // end ImportSheet

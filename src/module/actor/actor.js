@@ -2050,7 +2050,7 @@ export class ARSActor extends Actor {
 
 
   /**
- * getter effective HD level of the NPC
+ *This getter calculates the effective level of an actor based on hit dice (HD)
  * 
  * HD 1+1 is 2HD, HD 1+4 is 3HD, HD 1+8 is HD4.
  * If any +mod, they get +1, after than % 4 for mod value.
@@ -2058,57 +2058,41 @@ export class ARSActor extends Actor {
  * @returns 
  */
   get effectiveLevel() {
+    // Return the max level if the actor is not an NPC
     if (this.type !== 'npc') {
-      // If this isn't an NPC, return the max level.
       return this.getMaxLevel();
     }
-    // get system variant
+
+    // Get the system variant
     const variant = ARS.settings.systemVariant;
 
-    // Get the hit dice and mod value.
+    // Get the hit dice and modifier value
     const [hdValue, modValue] = this.getHitDice;
 
     let effectiveHD = -1;
 
-    // osric has a specific weirdness that even v1 and v2 doesnt have
+    // Handle different system variants (0 for OSRIC, others for different versions)
     if (Number(variant) === 0) {
-
-      // Both hdValue and modValue are positive
       if (hdValue > 0 && modValue > 0) {
         effectiveHD = hdValue + 2;
-      }
-      // hdValue is 1 and modValue is -1
-      else if (hdValue === 1 && modValue === -1) {
+      } else if (hdValue === 1 && modValue === -1) {
         effectiveHD = hdValue;
-      }
-      // hdValue is 1 and modValue is less than -1
-      else if (hdValue === 1 && modValue < -1) {
+      } else if (hdValue === 1 && modValue < -1) {
         effectiveHD = 0;
-      }
-      // hdValue is positive and modValue doesn't impact effectiveHD
-      else if (hdValue > 0) {
+      } else if (hdValue > 0) {
         effectiveHD = hdValue + 1;
       } else {
-        // should never get here.
         effectiveHD = hdValue;
       }
-
     } else {
-      // Calculate the bonus HD.
-      // const bonusHD = ((modValue - (modValue % 4)) / 4);
       const bonusHD = Math.floor(modValue / 4);
-      // Add the bonus HD to the HD value, plus 1 if modValue is positive and minus 1 if modValue is negative.
       effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
     }
 
-    // Make sure the effective HD is within the valid range of 0 to 21.
-    if (effectiveHD > 21) {
-      effectiveHD = 21;
-    } else if (effectiveHD < 0) {
-      effectiveHD = 0;
-    }
+    // Ensure the effective HD is within the valid range of 0 to 21
+    effectiveHD = Math.min(Math.max(effectiveHD, 0), 21);
 
-    // Return the effective HD.
+    // Return the effective HD
     return effectiveHD;
   }
 
