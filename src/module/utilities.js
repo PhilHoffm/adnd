@@ -1493,8 +1493,40 @@ export function textCleanPaste(text) {
     newText = newText.replace(/(?<!\.|\.\s)[\n\r]/g, ' ')
     // replace EOL with <p/>
     newText = newText.replace(/[\n\r]+/g, '<p/>');
+    // clean up highbit chars and replace with ascii
+    newText = this.replaceHighBitChars(newText);
+
     return newText;
 }
+
+
+/**
+ * 
+ * Swap out odd characters for matching ascii
+ * 
+ * @param {*} inputString 
+ * @returns 
+ */
+export function replaceHighBitChars(inputString) {
+    // Define a lookup table for high-bit characters and their ASCII equivalents
+    const highBitToAsciiMap = {
+        'Á': 'A', 'á': 'a', 'Â': 'A', 'â': 'a', 'Ã': 'A', 'ã': 'a', 'Ä': 'A', 'ä': 'a', 'Å': 'A', 'å': 'a',
+        'Æ': 'AE', 'æ': 'ae', 'Ç': 'C', 'ç': 'c', 'È': 'E', 'è': 'e', 'É': 'E', 'é': 'e', 'Ê': 'E', 'ê': 'e',
+        'Ë': 'E', 'ë': 'e', 'Ì': 'I', 'ì': 'i', 'Í': 'I', 'í': 'i', 'Î': 'I', 'î': 'i', 'Ï': 'I', 'ï': 'i',
+        'Ð': 'D', 'ð': 'd', 'Ñ': 'N', 'ñ': 'n', 'Ò': 'O', 'ò': 'o', 'Ó': 'O', 'ó': 'o', 'Ô': 'O', 'ô': 'o',
+        'Õ': 'O', 'õ': 'o', 'Ö': 'O', 'ö': 'o', 'Ø': 'O', 'ø': 'o', 'Ù': 'U', 'ù': 'u', 'Ú': 'U', 'ú': 'u',
+        'Û': 'U', 'û': 'u', 'Ü': 'U', 'ü': 'u', 'Ý': 'Y', 'ý': 'y', 'Þ': 'P', 'þ': 'p', 'ß': 's', 'Œ': 'OE',
+        'œ': 'oe', 'Š': 'S', 'š': 's', 'Ÿ': 'Y', 'ž': 'z', 'Ž': 'Z', 'ƒ': 'f',
+        '—': '--' // Add em dash to its ASCII equivalent
+    };
+
+    // Replace high-bit characters with their ASCII equivalents
+    const asciiString = inputString.replace(/[^\x00-\x7F]/g, (char) => highBitToAsciiMap[char] || char);
+
+    return asciiString;
+}
+
+
 
 /**
  * 
