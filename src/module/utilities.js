@@ -1538,11 +1538,30 @@ export function replaceHighBitChars(inputString) {
  */
 export function textAddSimpleMarkup(text) {
     let newText = text;
+
+    // remove period from vs. and vrs.
+    function replaceVsAndVrs(text) {
+        const regex = /(vs|vrs)[.]/gi;
+        return text.replace(regex, (match) => match.slice(0, -1));
+    }
+
+    newText = replaceVsAndVrs(newText)
+
     // replace Word: with <h3>word</h3>
     newText = newText.replace(/<p\/>([\w\/]+):/gmi, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
     newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`)
+
+    newText = textAddBoldTags(newText, ARS.markupPhrases);
+
     return newText;
+}
+
+export function textAddBoldTags(text, phrases) {
+    const regexPhrases = phrases.join('|');
+    const regex = new RegExp(`[^.!?]*(?:${regexPhrases})[^.!?]*[.!?]`, 'gi');
+
+    return text.replace(regex, (match) => `<b>${match}</b>`);
 }
 
 // This function converts a range into a dice roll string (e.g., '2d6+1')

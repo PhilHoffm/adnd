@@ -144,14 +144,14 @@ export class ImportSheet extends FormApplication {
             size: ['SIZE'],
             special_attacks: ['SPECIAL ATTACKS'],
             special_defenses: ['SPECIAL DEFENSES', 'SPECIAL DEFENCES'],
-            thaco: ['thac0', 'thaco'],
+            thaco: ['THAC0', 'THACO'],
             treasure: ['TREASURE'],
             xp_value: ['XP VALUE'],
             xp_osriccalc: ['LEVEL/XP', 'LEVEL/X.P.'],
         };
 
 
-        const block = this.parseCreatureInfo(text, fieldMappings);
+        const block = this.parseNPCText(text, fieldMappings);
         console.log("import-tools.js importNPCText", { text, block });
 
         // convert damage entries like 2-8 to 2d4.
@@ -185,7 +185,7 @@ export class ImportSheet extends FormApplication {
             else block.xp_value = 0;
         } else {
             // convert text to number
-            block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+$/)[0]) || 1;
+            block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+$/)?.[0]) || 1;
         }
 
         // figure out what the .size value should be from text size value found
@@ -212,13 +212,23 @@ export class ImportSheet extends FormApplication {
         }
         // convert thaco to number found
         if (block.thaco) {
-            block.thaco = parseInt(block.thaco?.match(/\d+$/)[0]) || 20;
+            block.thaco = parseInt(block.thaco?.match(/\d+/)?.[0]) || 20;
         } else {
             // otherwise calculate thaco from HD
             // Retrieve the effective HD (Hit Dice) value for the actor, defaulting to 1 if not defined
             const hdValue = utilitiesManager.effectiveLevel(block.hit_dice)
             // Update the THAC0 (To Hit Armor Class 0) value based on the hdValue
             block.thaco = Number(ARS.thaco.monster[hdValue]) || 20;
+        }
+        if (block.armor_class) {
+            const ac = parseInt(block.armor_class?.match(/\d+$/)?.[0]);
+            if (ac === null) {
+                block.armor_class = 10;
+            } else {
+                block.armor_class = ac;
+            }
+        } else {
+            block.armor_class = 10;
         }
         const newData = {
             activity: block.activity_cycle ?? "",
@@ -242,7 +252,7 @@ export class ImportSheet extends FormApplication {
             treasureType: block.treasure ?? "",
             attributes: {
                 "ac": {
-                    "value": parseInt(block.armor_class?.match(/\d+$/)[0]) || 10,
+                    "value": block.armor_class,
                 },
                 "thaco": {
                     "value": block.thaco,
@@ -392,7 +402,7 @@ export class ImportSheet extends FormApplication {
         return result;
     }
 
-    parseCreatureInfo(text, fieldMappings) {
+    parseNPCText(text, fieldMappings) {
         const lines = text.split('\n');
         const creatureInfo = {};
         const keyValuePattern = /(\w[\w\s\.\\\/]*):(.+)/i;

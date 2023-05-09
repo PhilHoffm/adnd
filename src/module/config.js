@@ -65,6 +65,45 @@ ARS.icons = {
     }
 }
 
+ARS.markupPhrases = [
+    // "acid",
+    "at will",
+    "damage dice",
+    "drain energy",
+    "drains energy",
+    "can employ",
+    // "fire",
+    "harmed by magical",
+    "immune",
+    "immunity",
+    "innate",
+    "only be hit by",
+    "only hit by",
+    "of damage",
+    "paralyze",
+    "per day",
+    "perform the following",
+    "poison",
+    "regenerate",
+    "resistant",
+    "resistance to",
+    "save vs",
+    "save vrs",
+    "save versus",
+    "saving throw",
+    "spell-like",
+    "stun",
+    "surprise",
+    "vision",
+    "vulnerable",
+    "weapons of less than",
+    "\\d+ attack",
+    "\\d+ on attack",
+    "attack \\d+",
+    "\\d+ damage",
+    "damage \\d+",
+];
+
 ARS.sounds = {
     combat: {
         'death': 'systems/ars/sounds/combat/death-wilhelm.wav',
