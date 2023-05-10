@@ -367,12 +367,11 @@
             "weapon": "Weapons"
         },
         "importtools": {
-            "npctext":"npctext",
-            "statblock":"statblock",
             "expected": {
                 "npctext":"Keywords per line i.e. 'ARMOR CLASS: 5' or 'SIZE: Small', un-matched text added to description",
                 "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
-            }
+            },
+            "addmarkup": "Add Markup to Imported Description"
         },
         "itemattributes": "Item Attributes",
         "itembrowser": {

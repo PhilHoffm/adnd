@@ -9,9 +9,14 @@
     </head>
 
     <body>
-        <form style="height:80%;width:100%" class="{{cssClass}} custom-form" autocomplete="off" id="importform">
-            <textarea style="height:100%;width:100%" id="inputText" name="importext"
+        <form style="height:90%;width:100%" class="{{cssClass}} custom-form" autocomplete="off" id="importform">
+            <textarea style="height:80%;width:100%" id="importext" name="importext"
                 placeholder="Enter your text here..."></textarea>
+            <div style="display: flex;align-items: center;">
+                <input type="checkbox" id="inputAddMarkup" name="inputAddMarkup" value="{{addMarkup}}"
+                    {{checked addMarkup}} />
+                <label for="inputAddMarkup">{{localize "ARS.importtools.addmarkup"}} </label>
+            </div>
             <button type="submit">Submit</button>
         </form>
     </body>

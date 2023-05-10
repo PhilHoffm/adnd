@@ -7,12 +7,12 @@ import * as debug from "../debug.js"
 export class ImportManager {
 
     static showImportFromStatblock() {
-        const form = new ImportSheet(game.i18n.localize("ARS.importtools.statblock"));
+        const form = new ImportSheet("statblock");
         form.render(true);
     }
 
     static showImportFromNPCtext() {
-        const form = new ImportSheet(game.i18n.localize("ARS.importtools.npctext"));
+        const form = new ImportSheet("npctext");
         form.render(true);
     }
 
@@ -75,8 +75,9 @@ export class ImportSheet extends FormApplication {
     async getData() {
         const page = {
             type: this.type,
-            expected: this.type === game.i18n.localize("ARS.importtools.statblock") ? "ARS.importtools.expected.statblock" : "ARS.importtools.expected.npctext",
+            expected: this.type === "statblock" ? "ARS.importtools.expected.statblock" : "ARS.importtools.expected.npctext",
             importText: '',
+            addMarkup: true,
             ARS,
         };
         return page;
@@ -101,16 +102,32 @@ export class ImportSheet extends FormApplication {
         // console.log("import-tools.js _importTextSubmit", { event });
 
         event.preventDefault();
-        const inputText = $(event.target).find('#inputText');
-        const text = inputText.val();
+        // const inputText = $(event.target).find('#inputText');
+        // const text = inputText.val();
+        // const inputAddMarkup = $(event.target).find('#inputAddMarkup');
+        // const addMarkup = inputAddMarkup.val();
 
-        // console.log("import-tools.js _importTextSubmit", { text, inputText });
+
+        const formData = new FormData(event.target);
+        const addMarkup = formData.get("inputAddMarkup") === "true";
+        const text = formData.get("importext");
+
+
+        console.log("import-tools.js _importTextSubmit", { text, addMarkup });
         switch (this.type) {
-            case game.i18n.localize("ARS.importtools.statblock"):
-                this.importStatBlockText(text);
+            case "statblock":
+                try {
+                    this.importStatBlockText(text, addMarkup);
+                } catch (err) {
+                    ui.notifications.error(`Error: ${err}: Import failed, check format of stat block text.`)
+                }
                 break;
-            case game.i18n.localize("ARS.importtools.npctext"):
-                this.importNPCText(text);
+            case "npctext":
+                try {
+                    this.importNPCText(text, addMarkup);
+                } catch (err) {
+                    ui.notifications.error(`Error: ${err}: Import failed, check format of NPC text.`)
+                }
                 break;
 
         }
@@ -122,7 +139,7 @@ export class ImportSheet extends FormApplication {
      * 
      * @param {*} text 
      */
-    importNPCText(text) {
+    importNPCText(text, addMarkup = false) {
 
         const fieldMappings = {
             activity_cycle: ['ACTIVITY CYCLE'],
@@ -168,7 +185,8 @@ export class ImportSheet extends FormApplication {
         }) || '';
 
         let newDescription = utilitiesManager.textCleanPaste(block.description ?? text);
-        newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
+        if (addMarkup)
+            newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
 
         // do funky xp calcs for osric
         if (block.xp_osriccalc) {
@@ -185,7 +203,7 @@ export class ImportSheet extends FormApplication {
             else block.xp_value = 0;
         } else {
             // convert text to number
-            block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+$/)?.[0]) || 1;
+            block.xp_value = parseInt(block.xp_value?.replace(/,/g, '')?.match(/\d+/)?.[0]) || 1;
         }
 
         // figure out what the .size value should be from text size value found
@@ -221,7 +239,7 @@ export class ImportSheet extends FormApplication {
             block.thaco = Number(ARS.thaco.monster[hdValue]) || 20;
         }
         if (block.armor_class) {
-            const ac = parseInt(block.armor_class?.match(/\d+$/)?.[0]);
+            const ac = parseInt(block.armor_class?.match(/\d+/)?.[0]);
             if (ac === null) {
                 block.armor_class = 10;
             } else {
@@ -279,7 +297,7 @@ export class ImportSheet extends FormApplication {
      * 
      * @param {*} text 
      */
-    importStatBlockText(text) {
+    importStatBlockText(text, addMarkup = false) {
 
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'number' },
@@ -302,6 +320,9 @@ export class ImportSheet extends FormApplication {
 
         const block = this.parseStatblockText(text, fieldMappings);
         console.log("import-tools.js importStatBlockText", { text, block })
+
+        let newDescription = utilitiesManager.textCleanPaste(text);
+        if (addMarkup) newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
 
         const npcName = block.name;
         const npcImage = "icons/svg/mystery-man.svg";
@@ -378,9 +399,6 @@ export class ImportSheet extends FormApplication {
             // If a match string is found
             if (matchString) {
                 // Create a regular expression based on the field type (number or string)
-                // const regex = type === 'number'
-                //     ? new RegExp(`${matchString}\\s*\\d+`, 'i')
-                //     : new RegExp(`${matchString}\\s*([a-zA-Z0-9_,\\-\\+\\(\\)\\/'\\s]+)`, 'i');
                 const regex = type === 'number'
                     ? new RegExp(`${matchString}\\s+\\d+`)
                     : new RegExp(`${matchString}\\s+([a-zA-Z0-9_,\\"\\-\\+\\(\\)\\/'\\s]+)`);
