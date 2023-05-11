@@ -309,6 +309,7 @@ export class ARSTokenDocument extends TokenDocument {
                             const angle = parseInt(details.angle) || 360;
                             const animationType = details.animation || null;
                             const alpha = parseFloat(details.alpha) || null;
+                            const luminosity = parseFloat(details.luminosity) || 0;
 
                             // Update light object properties if the conditions are met
                             if (light.dim < dim || (light.dim === 0 && dim)) {
@@ -316,7 +317,8 @@ export class ARSTokenDocument extends TokenDocument {
                                 light.bright = bright;
                                 light.angle = angle;
                                 light.color = color;
-                                light.animation.type = animationType;
+                                light.luminosity = isNaN(luminosity) ? token.light.luminosity : luminosity;
+                                light.animation.type = animationType ?? '';
                                 light.alpha = alpha;
                             }
                         } catch (err) {

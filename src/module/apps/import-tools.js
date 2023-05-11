@@ -239,8 +239,8 @@ export class ImportSheet extends FormApplication {
             block.thaco = Number(ARS.thaco.monster[hdValue]) || 20;
         }
         if (block.armor_class) {
-            const ac = parseInt(block.armor_class?.match(/\d+/)?.[0]);
-            if (ac === null) {
+            const ac = parseInt(block.armor_class?.match(/[\-]?\d+/)?.[0]);
+            if (isNaN(ac)) {
                 block.armor_class = 10;
             } else {
                 block.armor_class = ac;
@@ -300,7 +300,7 @@ export class ImportSheet extends FormApplication {
     importStatBlockText(text, addMarkup = false) {
 
         const fieldMappings = {
-            ac: { matchStrings: ['AC'], type: 'number' },
+            ac: { matchStrings: ['AC'], type: 'string' },
             acNote: { matchStrings: ['AC'], type: 'string' },
             hd: { matchStrings: ['HD'], type: 'string' },
             hp: { matchStrings: ['hp', 'HP'], type: 'number' },
@@ -315,7 +315,7 @@ export class ImportSheet extends FormApplication {
             morale: { matchStrings: ['ML'], type: 'string' },
             intelligence: { matchStrings: ['Int', 'INTEL'], type: 'string' },
             alignment: { matchStrings: ['AL'], type: 'string' },
-            xp: { matchStrings: ['XP', 'EXPERIENCE', 'EXP'], type: 'number' },
+            xp: { matchStrings: ['XP', 'EXPERIENCE', 'EXP'], type: 'string' },
         };
 
         const block = this.parseStatblockText(text, fieldMappings);
@@ -323,6 +323,18 @@ export class ImportSheet extends FormApplication {
 
         let newDescription = utilitiesManager.textCleanPaste(text);
         if (addMarkup) newDescription = utilitiesManager.textAddSimpleMarkup(newDescription);
+
+        if (block.ac) {
+            const ac = parseInt(block.ac?.match(/[\-]?\d+/)?.[0]);
+            if (isNaN(ac)) {
+                block.ac = 10;
+            } else {
+                block.ac = ac;
+            }
+        } else {
+            block.ac = 10;
+        }
+        block.xp = parseInt(block.xp?.replace(/,/g, '')?.match(/\d+/)?.[0]) || 1;
 
         const npcName = block.name;
         const npcImage = "icons/svg/mystery-man.svg";

@@ -2113,27 +2113,29 @@ export class ARSActor extends Actor {
       // Retrieve the hit dice string from the system object
       const hitDiceString = String(this.system.hitdice);
 
-      // Extract the hit dice value and modifier from the hit dice string using a regex pattern
-      const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
+      if (hitDiceString) {
+        // Extract the hit dice value and modifier from the hit dice string using a regex pattern
+        const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString?.match(/^(\d+)(([+\-])(\d+))?/);
 
-      // If there is a hit dice value and/or modifier in the hit dice string
-      if (hitDiceValue) {
-        // Parse the hit dice value as an integer
-        const parsedHitDiceValue = parseInt(hitDiceValue);
+        // If there is a hit dice value and/or modifier in the hit dice string
+        if (hitDiceValue) {
+          // Parse the hit dice value as an integer
+          const parsedHitDiceValue = parseInt(hitDiceValue);
 
-        // Set default modifier type and value
-        const parsedModifierType = modifierType || '';
-        const parsedModifierValue = modifierValue || 0;
+          // Set default modifier type and value
+          const parsedModifierType = modifierType || '';
+          const parsedModifierValue = modifierValue || 0;
 
-        // Calculate the modifier value by combining the modifier type and value
-        const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+          // Calculate the modifier value by combining the modifier type and value
+          const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
 
-        // Return the hit dice value and modifier as an array
-        return [parsedHitDiceValue, calculatedModifierValue];
+          // Return the hit dice value and modifier as an array
+          return [parsedHitDiceValue, calculatedModifierValue];
+        }
+      } else {
+        // If the object type is not 'npc', return the maximum level and 0 as the modifier
+        return [this.getMaxLevel(), 0];
       }
-    } else {
-      // If the object type is not 'npc', return the maximum level and 0 as the modifier
-      return [this.getMaxLevel(), 0];
     }
 
     // If no hit dice value is found, return 0 for both the hit dice and modifier
