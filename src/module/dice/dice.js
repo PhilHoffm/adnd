@@ -1157,7 +1157,7 @@ export class DiceManager {
      * @param {Boolean} skipSituational  skip situational modifier dialog
      * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
      */
-    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true) {
+    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '', rollFlavor = '') {
 
 
         console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
@@ -1169,7 +1169,8 @@ export class DiceManager {
         if (isNaN(mod)) return null;
         if (mod != 0) {
             if (bAscendingCheck) {
-                sFormula += ` + ${mod}`
+                if (mod)
+                    sFormula += ` + ${mod}`
             } else {
                 // otherwise add to roll
                 nTarget = parseInt(nTarget) + mod;
@@ -1197,7 +1198,14 @@ export class DiceManager {
 
 
         if (roll) {
-            roll.rawformula = sFormula;
+            // roll.rawformula = sFormula;
+            roll.rawformula = `FORMULA:${sFormula}`;
+            if (!bAscendingCheck || targetFlavor) {
+                roll.rawformula += `<p/>TARGET:${targetFlavor}`;
+            }
+            if (rollFlavor) {
+                roll.rawformula += `<p/>ROLL:${rollFlavor}`;
+            }
             let bSuccess = false;
             const naturalRoll = roll.dice[0].total;
             // if (game.ars.config.settings.useAutoHitFailDice)
@@ -1277,11 +1285,16 @@ export class DiceManager {
             slugifyCheckName = checkName.slugify({ strict: true });
             nTarget = dd.item.system.features.target;
         }
-        const targetFormula = slugifyCheckName ? `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
+        // save this for flavor text output
+        const baseTarget = nTarget;
+        const targetFormula =
+            (slugifyCheckName && dd.source.system.mods.skill?.[slugifyCheckName]) ?
+                `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
         nTarget = await utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
         nTarget = parseInt(nTarget);
 
         /// apply modifiers, set label, run roll
+        const mods = [];
         let mod = 0;
         // array of all the "direct" modifiers to this skill. These are manually set on the skill for customization
         ['class', 'background', 'ability', 'armor', 'item', 'race', 'other'].forEach(modType => {
@@ -1289,15 +1302,29 @@ export class DiceManager {
             // console.log("dice.js rollSkillCheck", { modType });
             // console.log("dice.js rollSkillCheck skillItem.system.features.modifiers[modType]", skillItem.system.features.modifiers[modType]);
 
-            mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
+
+            if (dd.item.system.features.modifiers[modType]) {
+                mods.push(`@${modType}`);
+                mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
+            }
         });
         // apply mods from items like armor/race/etc for this skill
-        mod += dd.source.getEquipmentSkillMods(dd.item.name);
+        const equipmentMods = dd.source.getEquipmentSkillMods(dd.item.name);
+        if (equipmentMods) {
+            mod += dd.source.getEquipmentSkillMods(dd.item.name);
+            mods.push('@equipment');
+        }
 
         // not sure what use the formula will be in future but here it is.
 
-        const modFormula = dd.item.system.features.modifiers.formula ? dd.item.system.features.modifiers.formula : 0;
-        let modRoll = modFormula ? await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+        const modFormula = dd.item.system.features.modifiers.formula ?
+            dd.item.system.features.modifiers.formula : 0;
+        let modRoll = modFormula ?
+            await utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
+        if ((typeof Number(modFormula) === "number" && parseInt(modFormula)) ||
+            (typeof Number(modFormula) !== "number" && modFormula)) {
+            mods.push('@skillMod');
+        }
         // if (!abilityCheck) modFormula = (-modFormula);
         // total up all the mods into target. On decending checks we add the "direct" mods to the "target" (the higher the easier to success)
         if (dd.options.rollAscending) {
@@ -1307,18 +1334,21 @@ export class DiceManager {
         }
 
         if (abilityCheck) {
-            dd.options.formula += (dd.options.formula ? '+' : '') + `${(-modRoll)}`;
+            dd.options.formula += (dd.options.formula && modRoll ? '+' : '') + `${(-modRoll)}`;
         } else {
-            dd.options.formula += (dd.options.formula ? '+' : '') + `${modRoll}`;
+            dd.options.formula += (dd.options.formula && modRoll ? '+' : '') + `${modRoll}`;
         }
 
-
+        const targetFlavor = `${baseTarget}` +
+            (dd.source.system.mods.skill?.[slugifyCheckName] ?
+                ` + @mods.skill.${slugifyCheckName}` : '') +
+            (!abilityCheck ? ` + ` + mods.join(' + ') : '');
 
         // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
         dd.options.targetNumber = nTarget;
         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
-        const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending);
+        const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
 
         DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
         Hooks.call("postRollSkill", dd.source, roll.bSuccess, checkName);
