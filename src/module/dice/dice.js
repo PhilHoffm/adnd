@@ -1157,7 +1157,7 @@ export class DiceManager {
      * @param {Boolean} skipSituational  skip situational modifier dialog
      * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
      */
-    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '', rollFlavor = '') {
+    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '') {
 
 
         console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
@@ -1202,9 +1202,8 @@ export class DiceManager {
             roll.rawformula = `FORMULA:${sFormula}`;
             if (!bAscendingCheck || targetFlavor) {
                 roll.rawformula += `<p/>TARGET:${targetFlavor}`;
-            }
-            if (rollFlavor) {
-                roll.rawformula += `<p/>ROLL:${rollFlavor}`;
+                if (mod)
+                    roll.rawformula += '+ @situational';
             }
             let bSuccess = false;
             const naturalRoll = roll.dice[0].total;
@@ -1309,10 +1308,10 @@ export class DiceManager {
             }
         });
         // apply mods from items like armor/race/etc for this skill
-        const equipmentMods = dd.source.getEquipmentSkillMods(dd.item.name);
-        if (equipmentMods) {
-            mod += dd.source.getEquipmentSkillMods(dd.item.name);
-            mods.push('@equipment');
+        const equipmentModifiers = dd.source.getEquipmentSkillMods(dd.item.name);
+        if (equipmentModifiers.total) {
+            mod += equipmentModifiers.total;
+            mods.push(equipmentModifiers.modItemList.join(' + '));
         }
 
         // not sure what use the formula will be in future but here it is.
