@@ -534,7 +534,7 @@ ARS.selectEffectKeys = [
 
     { name: "special.absorb", mode: 0, value: '{"amount":10, "damageType":"fire"}' },
     { name: "special.aura", mode: 0, value: '{"distance": 10, "color": "red", "faction": "friendly", "permission": "gm", "opacity": "0.50", "shape": "round"}' },
-    { name: "special.light", mode: 0, value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity", 0.1}' },
+    { name: "special.light", mode: 0, value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1}' },
     { name: "special.mirrorimage", mode: 0, value: 5 },
     { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
     { name: "special.status", mode: 0, value: 'blind' },
