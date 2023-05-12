@@ -1,14 +1,14 @@
 <form class="{{cssClass}} weapon-sheet" autocomplete="off">
-    
+
     {{!-- {{log "weapon-sheet.hbs this" this}}
     {{log "weapon-sheet.hbs actor" actor}}
     {{log "weapon-sheet.hbs data" data}}
     {{log "weapon-sheet.hbs item" item}} --}}
 
-    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
     {{!-- Sheet Tab Navigation --}}
-    {{> "systems/ars/templates/parts/item/item-nav.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-nav.hbs"}}
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
@@ -18,32 +18,32 @@
 
             <div class="item item-titles">
                 <div style="text-align: center;" class="item-header">Attack</div>
-                    <div class="item-subheader weapon-attack">
-                        <div class="flexrow">
-                            <label>Type</label>
-                            <label>Speed</label>
-                            <label>Atk/Rnd</label>
-                            <label>Mod</label>
-                        </div>
+                <div class="item-subheader weapon-attack">
+                    <div class="flexrow">
+                        <label>Type</label>
+                        <label>Speed</label>
+                        <label>Atk/Rnd</label>
+                        <label>Mod</label>
                     </div>
                 </div>
+            </div>
 
-                <div class="item-input flexrow">
-                    {{!-- <td colspan="1" style="width:100;text-align:center;"> --}}
-                    <select class="selector" name="system.attack.type">
-                        {{#select system.attack.type}}
-                            {{#each config.weaponTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
-                            {{/each}}
-                        {{/select}}
-                    </select>
-                    <input name="system.attack.speed" type="text" value="{{system.attack.speed}}" data-dtype="Number" />
-                    <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
-                    <input name="system.attack.modifier" type="text" value="{{system.attack.modifier}}" />
-                </div>
+            <div class="item-input flexrow">
+                {{!-- <td colspan="1" style="width:100;text-align:center;"> --}}
+                <select class="selector" name="system.attack.type">
+                    {{#select system.attack.type}}
+                        {{#each config.weaponTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
+                    {{/select}}
+                </select>
+                <input name="system.attack.speed" type="text" value="{{system.attack.speed}}" data-dtype="Number" />
+                <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
+                <input name="system.attack.modifier" type="text" value="{{system.attack.modifier}}" />
+            </div>
 
             {{#ifnoteq system.attack.type 'melee'}}
-                <div class="item item-titles" >
+                <div class="item item-titles">
                     <div style="text-align: center;">
                         <div class="item-header">Ranged</div>
                     </div>
@@ -58,7 +58,7 @@
                             <label>Ammo</label>
                         {{else}}
                             {{#if item.actor}}
-                            <label>{{localize "ARS.noinventory"}}</label>
+                                <label>{{localize "ARS.noinventory"}}</label>
                             {{/if}}
                         {{/if}}
                     </div>
@@ -67,9 +67,12 @@
                 <div class="item-input flexrow">
                     <div>
                         <div class="flex flexrow">
-                            <input name="system.attack.range.short" type="text" value="{{system.attack.range.short}}" data-dtype="Number" />/
-                            <input name="system.attack.range.medium" type="text" value="{{system.attack.range.medium}}" data-dtype="Number" />/
-                            <input name="system.attack.range.long" type="text" value="{{system.attack.range.long}}" data-dtype="Number" />
+                            <input name="system.attack.range.short" type="text" value="{{system.attack.range.short}}"
+                                data-dtype="Number" />/
+                            <input name="system.attack.range.medium" type="text" value="{{system.attack.range.medium}}"
+                                data-dtype="Number" />/
+                            <input name="system.attack.range.long" type="text" value="{{system.attack.range.long}}"
+                                data-dtype="Number" />
                         </div>
                     </div>
                     {{#includes system.attack.type 'ranged||thrown'}}
@@ -103,52 +106,52 @@
                     <label>Type</label>
                 </div>
             </div>
-                <div class="item-input flexrow">
-                    <input name="system.damage.normal" type="text" value="{{system.damage.normal}}" />
-                    <input name="system.damage.large" type="text" value="{{system.damage.large}}" />
-                    {{!-- <input name="system.damage.modifier" type="text" value="{{system.damage.modifier}}" data-dtype="Number" /> --}}
-                    <select class="selector" name="system.damage.type">
-                        {{#select system.damage.type}}
-                            {{#each config.weaponDamageTypes as |name type|}}
-                                <option value="{{type}}">{{localize name}}</option>
+            <div class="item-input flexrow">
+                <input name="system.damage.normal" type="text" value="{{system.damage.normal}}" />
+                <input name="system.damage.large" type="text" value="{{system.damage.large}}" />
+                {{!-- <input name="system.damage.modifier" type="text" value="{{system.damage.modifier}}" data-dtype="Number" /> --}}
+                <select class="selector" name="system.damage.type">
+                    {{#select system.damage.type}}
+                        {{#each config.weaponDamageTypes as |name type|}}
+                            <option value="{{type}}">{{localize name}}</option>
+                        {{/each}}
+                    {{/select}}
+                </select>
+            </div>
+
+
+            <div>
+                <div class="weapon-other item-header-weapon">
+                    <label>Additional Damage Formula</label>
+                    <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
+                </div>
+                <div class="item flexrow">
+                    {{#checklength system.damage.otherdmg 0}}
+                        <div class="weapon-damageother grid grid-3col item-header-weapon">
+                            <label>Formula</label>
+                            <label>Type</label>
+                            <label>Remove</label>
+                            {{#each system.damage.otherdmg as |dmg index| }}
+                                <input type="text" name="system.damage.otherdmg.{{index}}.formula"
+                                    value="{{dmg.formula}}" />
+                                {{!-- <input type="text" name="system.damage.otherdmg.{{index}}.type" value="{{dmg.type}}" /> --}}
+
+                                <select name="system.damage.otherdmg.{{index}}.type">
+                                    {{#select dmg.type}}
+                                        {{#each ../config.weaponDamageTypes as |name type|}}
+                                            <option value="{{type}}">{{localize name}}</option>
+                                        {{/each}}
+                                    {{/select}}
+                                </select>
+                                <div class="item-controls">
+                                    <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i
+                                            class="fas fa-trash"></i></a>
+                                </div>
                             {{/each}}
-                        {{/select}}
-                    </select>
+                        </div>
+                    {{/checklength}}
                 </div>
-
-
-                <div>
-                    <div class="weapon-other item-header-weapon">
-                        <label>Additional Damage Formula</label>
-                        <a class="item-control damage-other-control add-damage"><i class="fas fa-plus"></i></a>
-                    </div>
-                    <div class="item flexrow">
-                        {{#checklength system.damage.otherdmg 0}}
-                            <div class="weapon-damageother grid grid-3col item-header-weapon">
-                                <label>Formula</label>
-                                <label>Type</label>
-                                <label>Remove</label>
-                                {{#each system.damage.otherdmg as |dmg index| }}
-                                    <input type="text" name="system.damage.otherdmg.{{index}}.formula"
-                                        value="{{dmg.formula}}" />
-                                    {{!-- <input type="text" name="system.damage.otherdmg.{{index}}.type" value="{{dmg.type}}" /> --}}
-
-                                    <select name="system.damage.otherdmg.{{index}}.type">
-                                        {{#select dmg.type}}
-                                            {{#each ../config.weaponDamageTypes as |name type|}}
-                                                <option value="{{type}}">{{localize name}}</option>
-                                            {{/each}}
-                                        {{/select}}
-                                    </select>
-                                    <div class="item-controls">
-                                        <a class="item-control damage-other-control delete-damage" data-index="{{index}}"><i
-                                                class="fas fa-trash"></i></a>
-                                    </div>
-                                {{/each}}
-                            </div>
-                        {{/checklength}}
-                    </div>
-                </div>
+            </div>
 
             {{#if item.isIdentified}}
                 <div class="item item-titles">
@@ -163,9 +166,12 @@
                     </div>
                 </div>
                 <div class="item-input flexrow">
-                    <input name="system.attack.magicBonus" type="number" value="{{system.attack.magicBonus}}" data-dtype="Number" />
-                    <input name="system.damage.magicBonus" type="number" value="{{system.damage.magicBonus}}" data-dtype="Number" />
-                    <input name="system.attack.magicPotency" type="number" value="{{system.attack.magicPotency}}" data-dtype="Number" />
+                    <input name="system.attack.magicBonus" type="number" value="{{system.attack.magicBonus}}"
+                        data-dtype="Number" />
+                    <input name="system.damage.magicBonus" type="number" value="{{system.damage.magicBonus}}"
+                        data-dtype="Number" />
+                    <input name="system.attack.magicPotency" type="number" value="{{system.attack.magicPotency}}"
+                        data-dtype="Number" />
                 </div>
 
                 {{!-- <div class="item item-titles" style="text-align: center;">
@@ -191,36 +197,36 @@
                 </div> --}}
             {{/if}}
 
-            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
 
         {{!-- attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{> "systems/ars/templates/parts/item/item-attributes.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-attributes.hbs"}}
         </div>
 
         {{!-- ACtions Tab --}}
         {{#if item.isIdentified}}
-        <div class="tab actions" data-group="primary" data-tab="actions">
-            {{> "systems/ars/templates/parts/item/actions-block-list.hbs"}}
-        </div>
+            <div class="tab actions" data-group="primary" data-tab="actions">
+                {{> "systems/ars/templates/item/parts/actions-block-list.hbs"}}
+            </div>
         {{/if}}
 
         {{!-- Effects Tab --}}
         {{#if item.isIdentified}}
-        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
-            <div class="grouping-border">
-                {{> "systems/ars/templates/parts/active-effects.hbs"}}
+            <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+                <div class="grouping-border">
+                    {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+                </div>
             </div>
-        </div>
         {{/if}}
 
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">
             <div class="contents-block">
-                {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
-            </div>        
-        </div>  
-        
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
+            </div>
+        </div>
+
     </section>
 </form>

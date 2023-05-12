@@ -38,35 +38,42 @@
                         </div>
                     </div>
                     <div class="flexrow">
-                        <div class="short-field"> <input type="number" name="system.cost" value="{{system.cost}}" data-dtype="Number" /> </div>
-                        <div class=""> <input type="text" name="system.hit" value="{{system.hit}}"/> </div>
+                        <div class="short-field"> <input type="number" name="system.cost" value="{{system.cost}}"
+                                data-dtype="Number" /> </div>
+                        <div class=""> <input type="text" name="system.hit" value="{{system.hit}}" /> </div>
                         <div class=""> <input type="text" name="system.damage" value="{{system.damage}}" /> </div>
-                        <div class=""> <input type="number" name="system.speed" value="{{system.speed}}" data-dtype="Number" /> </div>
-                        <div class=""> <input type="text" name="system.attacks" value="{{system.attacks}}"/> </div>
+                        <div class=""> <input type="number" name="system.speed" value="{{system.speed}}"
+                                data-dtype="Number" /> </div>
+                        <div class=""> <input type="text" name="system.attacks" value="{{system.attacks}}" /> </div>
                     </div>
                 </div>
                 <div class="item-titles">
                     <div class="item-header">
                         <div class="flexrow">
                             <div class="" data-tooltip="Select weapons this proficiency applies to">Applied To
-                                <a class="proficiency-controls create-proficiency" data-tooltip="{{ localize "ARS.class.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+                                <a class="proficiency-controls create-proficiency"
+                                    data-tooltip="{{ localize "ARS.class.add" }}" data-action="create"><i
+                                        class="fas fa-plus"></i></a>
+                            </div>
                         </div>
                     </div>
                     {{#each system.appliedto as |value index|}}
-                    <li class="flexrow" data-index="{{index}}">
-                        <select name="system.appliedto.{{index}}.id">
-                            {{#select value.id}}
-                                <option value="">{{localize "ARS.none"}}</option>
-                                {{#each ../actor.system.weapons as |item idx|}}
-                                    <option value="{{item.id}}">{{item.name}}</option>
-                                {{/each}}
-                            {{/select}}
-                        </select>
-                        <div class="class-rank-remove short-field">
-                            <a class="proficiency-controls remove-appliedto" data-tooltip="{{ localize "ARS.class.remove" }}" data-action="remove"><i class="fas fa-minus"></i></a>
-                        </div>
-                    </li>
-                    {{/each}}           
+                        <li class="flexrow" data-index="{{index}}">
+                            <select name="system.appliedto.{{index}}.id">
+                                {{#select value.id}}
+                                    <option value="">{{localize "ARS.none"}}</option>
+                                    {{#each ../actor.system.weapons as |item idx|}}
+                                        <option value="{{item.id}}">{{item.name}}</option>
+                                    {{/each}}
+                                {{/select}}
+                            </select>
+                            <div class="class-rank-remove short-field">
+                                <a class="proficiency-controls remove-appliedto"
+                                    data-tooltip="{{ localize "ARS.class.remove" }}" data-action="remove"><i
+                                        class="fas fa-minus"></i></a>
+                            </div>
+                        </li>
+                    {{/each}}
                 </div>
             </div>
         </div>
@@ -74,14 +81,14 @@
         {{!-- Conditionals Tab --}}
         <div class="tab" data-group="primary" data-tab="conditionals">
             <div class="grouping-border">
-                {{> "systems/ars/templates/parts/item/conditionals-block.hbs"}}
-            </div>             
+                {{> "systems/ars/templates/item/parts/conditionals-block.hbs"}}
+            </div>
         </div>
 
         {{!-- Effects Tab --}}
         {{!-- <div class="tab effects flexcol" data-group="primary" data-tab="effects">
             <div class="grouping-border">
-                {{> "systems/ars/templates/parts/active-effects.hbs"}}
+                {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
             </div>            
         </div>
  --}}
@@ -92,7 +99,7 @@
             <div class="proficiency-description">
                 {{editor enrichedBiography target="system.description" button=true editable=editable}}
             </div>
-        </div>        
+        </div>
 
     </section>
 </form>

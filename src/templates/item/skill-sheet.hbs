@@ -1,11 +1,11 @@
 <form class="{{cssClass}}" autocomplete="off">
-    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
     <div class="general-skill-parts">
-            <div class="skill-cost flexrow">
-                <label>Cost</label>
-                <input name="system.features.cost" type="number" value="{{system.features.cost}}" data-dtype="Number" />
-            </div>
+        <div class="skill-cost flexrow">
+            <label>Cost</label>
+            <input name="system.features.cost" type="number" value="{{system.features.cost}}" data-dtype="Number" />
+        </div>
     </div>
     <div class="item-titles">
         <div class="item-header flexrow">
@@ -57,7 +57,8 @@
         <div class="item-header flexrow">
             <div class="skill-start">Formula</div>
             <div class="skill-type">
-                <input name="system.features.modifiers.formula" type="text" value="{{system.features.modifiers.formula}}" />
+                <input name="system.features.modifiers.formula" type="text"
+                    value="{{system.features.modifiers.formula}}" />
             </div>
         </div>
     </div>
@@ -79,8 +80,8 @@
                     data-dtype="Number" />
             </div>
             <div class="skill-ability">
-                <input name="system.features.modifiers.ability" type="number" value="{{system.features.modifiers.ability}}"
-                    data-dtype="Number" />
+                <input name="system.features.modifiers.ability" type="number"
+                    value="{{system.features.modifiers.ability}}" data-dtype="Number" />
             </div>
             <div class="skill-armor">
                 <input name="system.features.modifiers.armor" type="number" value="{{system.features.modifiers.armor}}"
@@ -95,8 +96,8 @@
                     data-dtype="Number" />
             </div>
             <div class="skill-background">
-                <input name="system.features.modifiers.background" type="number" value="{{system.features.modifiers.background}}"
-                    data-dtype="Number" />
+                <input name="system.features.modifiers.background" type="number"
+                    value="{{system.features.modifiers.background}}" data-dtype="Number" />
             </div>
             <div class="skill-other">
                 <input name="system.features.modifiers.other" type="number" value="{{system.features.modifiers.other}}"
@@ -128,7 +129,7 @@
     </div>
     <div>
         <div>
-            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
     </div>
 

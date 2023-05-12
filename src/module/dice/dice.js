@@ -924,7 +924,7 @@ export class DiceManager {
                 "action": dd.action
             };
 
-            const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-attack.hbs", cardData);
+            const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-attack.hbs", cardData);
             let chatData = {
                 content: content,
                 user: game.user.id,
@@ -1237,7 +1237,7 @@ export class DiceManager {
                 "data": data
             };
 
-            const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-check.hbs", cardData);
+            const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-check.hbs", cardData);
             let chatData = {
                 content: content,
                 user: game.user.id,
@@ -1333,9 +1333,9 @@ export class DiceManager {
         }
 
         if (abilityCheck) {
-            dd.options.formula += (dd.options.formula && modRoll ? '+' : '') + `${(-modRoll)}`;
+            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${(-modRoll)}` : '');
         } else {
-            dd.options.formula += (dd.options.formula && modRoll ? '+' : '') + `${modRoll}`;
+            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${modRoll}` : '');
         }
 
         const targetFlavor = `${baseTarget}` +

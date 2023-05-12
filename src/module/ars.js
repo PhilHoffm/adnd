@@ -122,7 +122,7 @@ Hooks.once('init', async function () {
   CONFIG.ChatMessage = {
     documentClass: ChatMessage,
     collection: Messages,
-    template: "systems/ars/templates/parts/chat/chat-message.hbs",
+    template: "systems/ars/templates/chat/chat-message.hbs",
     sidebarIcon: "fas fa-comments",
     batchSize: 100
   }

@@ -14,13 +14,13 @@ import { ARSDicer } from "../dice/dicer.js";
 export class ARSItem extends Item {
 
   chatTemplate = {
-    // "armor": "systems/ars/templates/parts/chat/chatCard-armor.hbs",
-    "skill": "systems/ars/templates/parts/chat/chatCard-skill.hbs",
-    "weapon": "systems/ars/templates/parts/chat/chatCard-weapon.hbs",
-    "spell": "systems/ars/templates/parts/chat/chatCard-spell.hbs",
-    "action": "systems/ars/templates/parts/chat/chatCard-action.hbs",
-    "potion": "systems/ars/templates/parts/chat/chatCard-action.hbs",
-    // "power": "systems/ars/templates/parts/chat/chatCard-power.hbs"
+    // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",
+    "skill": "systems/ars/templates/chat/parts/chatCard-skill.hbs",
+    "weapon": "systems/ars/templates/chat/parts/chatCard-weapon.hbs",
+    "spell": "systems/ars/templates/chat/parts/chatCard-spell.hbs",
+    "action": "systems/ars/templates/chat/parts/chatCard-action.hbs",
+    "potion": "systems/ars/templates/chat/parts/chatCard-action.hbs",
+    // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
   }
 
 

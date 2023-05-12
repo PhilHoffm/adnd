@@ -284,7 +284,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         speaker: ChatMessage.getSpeaker()
     };
 
-    chatData.content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-action-effectApplied.hbs", cardData);
+    chatData.content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-action-effectApplied.hbs", cardData);
 
     ChatMessage.create(chatData);
     // });

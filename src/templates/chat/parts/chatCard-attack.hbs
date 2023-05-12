@@ -1,4 +1,3 @@
-
 {{!-- {{ log "chat/chatCard-attack.hbs this" this }} --}}
 
 
@@ -8,9 +7,9 @@
         <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
             <div style="text-align: center;">
                 {{#if flavor}}
-                <div  style="text-align: center;" class="dice-flavor attack-flavor">
-                    {{{flavor}}}
-                </div>
+                    <div style="text-align: center;" class="dice-flavor attack-flavor">
+                        {{{flavor}}}
+                    </div>
                 {{/if}}
                 <div class="attack-text">
                     {{#if config.settings.autohitfail}}
@@ -36,7 +35,7 @@
                     {{/if}}
                 </div>
                 <div class="gm-only-view attack-hit-details">
-                    {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}} 
+                    {{localize "ARS.target"}} {{localize "ARS.armorclassabbr"}} {{targetnumber}}
                     {{#if succeded}}
                         {{localize "ARS.hit"}}
                     {{else}}
@@ -46,10 +45,10 @@
             </div>
         </div>
     </fieldset>
-    
-    {{> "systems/ars/templates/parts/chat/chatCard-dice-roll.hbs" roll=roll}}
+
+    {{> "systems/ars/templates/chat/parts/chatCard-dice-roll.hbs" roll=roll}}
 
     {{#if (eq weapon.type 'weapon')}}
-        {{> "systems/ars/templates/parts/chat/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
+        {{> "systems/ars/templates/chat/parts/chatCard-weapon.hbs" owner=owner item=weapon sourceToken=source.token sourceActor=source config=config}}
     {{/if}}
 </div>

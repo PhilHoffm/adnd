@@ -335,7 +335,7 @@
         "identified": "Identified",
         "init": "INIT",
         "initiative": "Initiative",
-        "inlair": "Inlair",
+        "inlair": "Lair Probability",
         "intelligence": "Intelligence",
         "inventoryItemCarryState": "Item carried, not-carried or equipped",
         "inventoryTypeMaps": {

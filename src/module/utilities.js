@@ -905,7 +905,7 @@ export function chatMessage(speaker = ChatMessage.getSpeaker(), title = `Message
  */
 export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
 
-    const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-sidevside-roll.hbs", {
+    const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs", {
         title,
         roll,
     });

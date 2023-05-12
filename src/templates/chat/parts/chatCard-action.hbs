@@ -1,5 +1,5 @@
 <div class="sheet-card" style="background: rgb(240, 239, 209);">
-    
+
     {{!-- {{log "DEBUG chatCard-action.hbs message-->" message}}
     {{log "DEBUG chatCard-action.hbs THIS-->" this}}
     {{log "DEBUG chatCard-action.hbs config-->" config}}
@@ -17,7 +17,7 @@
                 <div class="secure-name">{{#if item.name}}{{item.name}}{{/if}}</div>
             </div>
             <div class="card-buttons chatCard-action">
-                {{> "systems/ars/templates/parts/chat/chatCard-actions-block.hbs" config=system.config }}
+                {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" config=system.config }}
             </div>
         </div>
     </div>

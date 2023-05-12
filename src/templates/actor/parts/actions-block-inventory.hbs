@@ -2,7 +2,7 @@
 {{#if actor.system.actionInventory}}
   {{#each actor.system.actionInventory as |item id|}}
     {{#if item.system.actions}}
-      {{> "systems/ars/templates/parts/actions-block.hbs" actor=../actor actions=item.system.actions actionList=item.system.actionList item=item}}
+      {{> "systems/ars/templates/apps/parts/actions-block.hbs" actor=../actor actions=item.system.actions actionList=item.system.actionList item=item}}
     {{/if}}
   {{/each}}
 {{/if}}

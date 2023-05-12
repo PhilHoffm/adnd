@@ -3,7 +3,7 @@
     <header class="sheet-header item">
         <img class="profile-img" src="{{item.img}}" data-edit="img" data-tooltip="{{item.name}}" />
         <div class="header-fields">
-            <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
+            <h1 class="itemname"><input name="name" type="text" value="{{item.name}}" placeholder="Name" /></h1>
         </div>
     </header>
 
@@ -17,17 +17,18 @@
             {{/if}} --}}
         </div>
     </nav>
-<section class="sheet-body">
-    <div class="tab main" data-group="primary" data-tab="main">
-        <div class="grouping-border">
-            <div class="item-list">
-                {{!-- <div class="item"> --}}
+    <section class="sheet-body">
+        <div class="tab main" data-group="primary" data-tab="main">
+            <div class="grouping-border">
+                <div class="item-list">
+                    {{!-- <div class="item"> --}}
                     <div class="item-titles">
                         <div class="flexrow item-header">
                             <div class="item-image"></div>
                             <span class=>Contents</span>
                             <div class="item-controls">
-                                <a class="item-control item-create" data-tooltip="Create item" data-type="item"><i class="fas fa-plus"></i></a>
+                                <a class="item-control item-create" data-tooltip="Create item" data-type="item"><i
+                                        class="fas fa-plus"></i></a>
                             </div>
                         </div>
                     </div>
@@ -41,14 +42,19 @@
                             </div>
                         </div>
                         {{#each system.itemList as |subitem index|}}
-{{!-- {{log "bundle-sheet.hbs==============?" subitem}} --}}
-                            <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}" data-id="{{subitem.id}}" data-index="{{index}}">
-                                <div class="short-field"><input class="bundle-subitem-count" type="number" value="{{subitem.count}}" data-dtype="Number" /></div>
-                                <div class="item-image"><img class="item-image" src="{{subitem.img}}" data-tooltip="{{subitem.name}}" width="24" height="24" /></div>
+                            {{!-- {{log "bundle-sheet.hbs==============?" subitem}} --}}
+                            <li class="item flexrow" data-type="count" data-uuid="{{subitem.uuid}}"
+                                data-id="{{subitem.id}}" data-index="{{index}}">
+                                <div class="short-field"><input class="bundle-subitem-count" type="number"
+                                        value="{{subitem.count}}" data-dtype="Number" /></div>
+                                <div class="item-image"><img class="item-image" src="{{subitem.img}}"
+                                        data-tooltip="{{subitem.name}}" width="24" height="24" /></div>
                                 <h4 class="item-name text-trunc">{{subitem.name}}</h4>
                                 <div class="item-controls">
-                                    <a class="item-control item-edit" data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                                    <a class="item-control item-delete" data-tooltip="Delete Item"><i class="fas fa-trash"></i></a>
+                                    <a class="item-control item-edit" data-tooltip="Edit Item"><i
+                                            class="fas fa-edit"></i></a>
+                                    <a class="item-control item-delete" data-tooltip="Delete Item"><i
+                                            class="fas fa-trash"></i></a>
                                 </div>
                             </li>
                         {{/each}}
@@ -57,22 +63,22 @@
                             <div class="item-name">EMPTY</div>
                         </div>
                     {{/if}}
-                {{!-- </div> --}}
+                    {{!-- </div> --}}
+                </div>
+            </div>
+            {{> "systems/ars/templates/actor/parts/currency-block.hbs" }}
+        </div>
+        <div class="tab main" data-group="primary" data-tab="description">
+            <div class="grouping-border">
+                {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
             </div>
         </div>
-        {{> "systems/ars/templates/parts/actor/currency-block.hbs" }}
-    </div>        
-    <div class="tab main" data-group="primary" data-tab="description">
-        <div class="grouping-border">
-            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
-        </div>
-    </div>       
 
-    {{!-- contents tab --}}
-    {{!-- <div class="tab contents" data-group="primary" data-tab="contents">
+        {{!-- contents tab --}}
+        {{!-- <div class="tab contents" data-group="primary" data-tab="contents">
         <div class="contents-block">
-            {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
+            {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
         </div>        
     </div>           --}}
-</section>
+    </section>
 </form>

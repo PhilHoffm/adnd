@@ -13,7 +13,7 @@
                 <div class="flexrow">
                     <div class="a25-image" style="">
                         <img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
-                    </div>            
+                    </div>
                     <div class="spell-title">
                         {{#if item.pack}}
                             @Compendium[{{item.pack}}.{{item.id}}]
@@ -26,34 +26,37 @@
                         {{/if}}
                     </div>
                 </div>
-                
+
                 <div class="grid-container">
                     <div class="grid-item" data-tooltip="{{item.system.range}}">Rng {{item.system.range}}</div>
-                    
+
                     {{!-- <div class="grid-item">2</div> --}}
 
                     <div class="grid-item">
-                        Comp 
+                        Comp
                         {{#if item.system.components.verbal}}V{{/if}}
                         {{#if item.system.components.somatic}}S{{/if}}
                         {{#if item.system.components.material}}M{{/if}}
-                    </div>  
+                    </div>
 
-                    <div class="grid-item" data-tooltip="{{item.system.durationText}}">Dur {{item.system.durationText}}</div>
+                    <div class="grid-item" data-tooltip="{{item.system.durationText}}">Dur {{item.system.durationText}}
+                    </div>
 
                     {{!-- <div class="grid-item">5
                         <img class="actionImage" src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                     </div> --}}
 
-                    <div class="grid-item" data-tooltip="{{item.system.castingTime}}">Cast {{item.system.castingTime}}</div>  
+                    <div class="grid-item" data-tooltip="{{item.system.castingTime}}">Cast {{item.system.castingTime}}
+                    </div>
 
-                    <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}</div>
+                    <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}
+                    </div>
 
                     {{!-- <div class="grid-item">8</div> --}}
 
-                    <div class="grid-item" data-tooltip="{{item.system.save}}">Save {{item.system.save}}</div>  
+                    <div class="grid-item" data-tooltip="{{item.system.save}}">Save {{item.system.save}}</div>
 
-                </div>        
+                </div>
                 <div class="chatCard-description">
                     <div style="display: block" class="chatCard-description-short">
                         {{{ item.system.description }}}
@@ -64,9 +67,10 @@
                     <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
                     {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}
                 </div>
-                
-                <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}" data-level="{{slotLevel}}">
-                    {{> "systems/ars/templates/parts/chat/chatCard-actions-block.hbs" }}
+
+                <div class="card-buttons" data-type="{{slotType}}" data-index="{{slotIndex}}"
+                    data-level="{{slotLevel}}">
+                    {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" }}
                 </div>
             </div>
         </fieldset>

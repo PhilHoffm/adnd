@@ -151,7 +151,7 @@ export class ImportSheet extends FormApplication {
             frequency: ['FREQUENCY'],
             hit_dice: ['HIT DICE'],
             intelligence: ['INTELLIGENCE'],
-            inlair: ['LAIR PROBABILITY'],
+            inlair: ['LAIR PROBABILITY', '% IN LAIR'],
             magic_resist: ['MAGIC RESISTANCE'],
             morale: ['MORALE'],
             movement: ['MOVEMENT', 'MOVE'],
@@ -162,7 +162,7 @@ export class ImportSheet extends FormApplication {
             special_attacks: ['SPECIAL ATTACKS'],
             special_defenses: ['SPECIAL DEFENSES', 'SPECIAL DEFENCES'],
             thaco: ['THAC0', 'THACO'],
-            treasure: ['TREASURE'],
+            treasure: ['TREASURE', 'TREASURE TYPE'],
             xp_value: ['XP VALUE'],
             xp_osriccalc: ['LEVEL/XP', 'LEVEL/X.P.'],
         };

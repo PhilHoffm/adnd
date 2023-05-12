@@ -29,10 +29,10 @@
 
         <div class="tab" data-group="primary" data-tab="main">
             {{!-- skill mods --}}
-            {{>"systems/ars/templates/parts/item/item-skillmods-block.hbs"}}
-            
+            {{>"systems/ars/templates/item/parts/item-skillmods-block.hbs"}}
+
             <fieldset>
-                <legend><i class="fas fa-ruler"></i> {{ localize "ARS.size" }}</legend>            
+                <legend><i class="fas fa-ruler"></i> {{ localize "ARS.size" }}</legend>
                 <select class="resource selector" name="system.attributes.size">
                     {{#select system.attributes.size}}
                         <option value="medium">{{localize "ARS.sizeTypes.medium"}}</option>
@@ -52,22 +52,22 @@
         {{!-- Effects Tab --}}
         <div class="tab effects flexcol" data-group="primary" data-tab="effects">
             <div class="grouping-border">
-                {{> "systems/ars/templates/parts/active-effects.hbs"}}
-            </div>            
+                {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+            </div>
         </div>
 
         {{!-- abilities tab --}}
         <div class="tab" data-group="primary" data-tab="abilities">
             <div class="abilities-block">
-                {{> "systems/ars/templates/parts/item/subitem-ability-block.hbs"}}
-            </div>        
-        </div>        
+                {{> "systems/ars/templates/item/parts/subitem-ability-block.hbs"}}
+            </div>
+        </div>
 
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">
             <div class="contents-block">
-                {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
-            </div>        
-        </div> 
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
+            </div>
+        </div>
     </section>
 </form>

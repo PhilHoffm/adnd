@@ -14,7 +14,7 @@ import * as debug from "../debug.js"
 export class ARSActor extends Actor {
 
   chatTemplate = {
-    "action": "systems/ars/templates/parts/chat/chatCard-action.hbs",
+    "action": "systems/ars/templates/chat/parts/chatCard-action.hbs",
   }
 
   //getter to return actor alias

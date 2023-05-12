@@ -4,87 +4,89 @@
     {{log "action-sheet.hbs ACTION===" action}}
     {{log "action-sheet.hbs config===" config}}
     {{log "action-sheet.hbs actor===" actor}}
-<section>
-    <header class="sheet-header">
-        <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24" width="24" />
-        <div class="header-fields">
-            <h4><input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" /></h4>
+    <section>
+        <header class="sheet-header">
+            <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24"
+                width="24" />
+            <div class="header-fields">
+                <h4><input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" /></h4>
+            </div>
+        </header>
+
+        <div class="action-titles">
+            <li class="action-header flexrow">
+                {{!-- <div class="action-icon">Icon</div> --}}
+                {{!-- <div class="action-name">Name</div> --}}
+                <div class="action-type">Type</div>
+                {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
+                    <div class="action-ability">Ability</div>
+                {{/includes}}
+                {{#includes action.type 'cast||castmelee||castranged'}}
+                    <div class="action-success">Success Action</div>
+                {{/includes}}
+                {{#includes action.type 'cast||melee||thrown||ranged||castmelee||castranged'}}
+                    <div class="action-speed">Speed</div>
+                {{/includes}}
+                {{#if (eq action.type 'damage')}}
+                    <div class="action-damagetype">Damage Type</div>
+                {{/if}}
+                {{#includes action.type 'effect||damage||heal'}}
+                    <div class="action-effect-misc">Details</div>
+                {{/includes}}
+            </li>
         </div>
-    </header>
 
-    <div class="action-titles">
-        <li class="action-header flexrow">
-            {{!-- <div class="action-icon">Icon</div> --}}
-            {{!-- <div class="action-name">Name</div> --}}
-            <div class="action-type">Type</div>
-            {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
-            <div class="action-ability">Ability</div>
-            {{/includes}}
-            {{#includes action.type 'cast||castmelee||castranged'}}                
-                <div class="action-success">Success Action</div>
-            {{/includes}}
-            {{#includes action.type 'cast||melee||thrown||ranged||castmelee||castranged'}}
-                <div class="action-speed">Speed</div>
-            {{/includes}}
-            {{#if (eq action.type 'damage')}}
-                <div class="action-damagetype">Damage Type</div>
-            {{/if}}
-            {{#includes action.type 'effect||damage||heal'}}
-                <div class="action-effect-misc">Details</div>
-            {{/includes}}
-        </li>
-    </div>
-
-    <div class="action-list">
-        <li class="actions-list-data flexrow">
-            {{!-- <div class="action-images">
+        <div class="action-list">
+            <li class="actions-list-data flexrow">
+                {{!-- <div class="action-images">
                 <img class="action-image" src="{{action.img}}" data-edit="img" height="24" width="24" />
             </div> --}}
-            {{!-- <div class="action-name">
+                {{!-- <div class="action-name">
                 <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
             </div> --}}
 
-            <div class="action-type">
-                <select name="type">
-                    {{selectOptions config.actions.types selected=action.type localize=true}}
-                </select>
-
-            </div>
-            {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
-            <div class="action-ability">
-                <select name="ability">
-                    {{selectOptions config.actions.abilityTypes selected=action.ability localize=true}}
-                </select>
-            </div>
-            {{/includes}}
-            {{#includes action.type 'cast||castmelee||castranged'}}
-                <div class="action-targeting-success">
-                    <select name="successAction">
-                        {{selectOptions config.successAction selected=action.successAction localize=true}}
+                <div class="action-type">
+                    <select name="type">
+                        {{selectOptions config.actions.types selected=action.type localize=true}}
                     </select>
-                </div>
-            {{/includes}}                
-            {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
-                <div class="action-speed">
-                    <input name="speed" type="number" value="{{action.speed}}" data-dtype="Number" />
-                </div>
-            {{/includes}}
-            {{#if (eq action.type 'damage')}}
-                <div class="action-damagetype">
-                    <select name="damagetype">
-                        {{selectOptions config.weaponDamageTypes selected=action.damagetype localize=true}}
-                    </select>
-                </div>
-            {{/if}}
 
-            {{#includes action.type 'effect||damage||heal'}}
-                <div class="action-misc">
-                    <input name="misc" type="text" value="{{action.misc}}" data-dtype="String" placeholder="Short Description"/>
                 </div>
-            {{/includes}}
+                {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
+                    <div class="action-ability">
+                        <select name="ability">
+                            {{selectOptions config.actions.abilityTypes selected=action.ability localize=true}}
+                        </select>
+                    </div>
+                {{/includes}}
+                {{#includes action.type 'cast||castmelee||castranged'}}
+                    <div class="action-targeting-success">
+                        <select name="successAction">
+                            {{selectOptions config.successAction selected=action.successAction localize=true}}
+                        </select>
+                    </div>
+                {{/includes}}
+                {{#includes action.type 'cast||melee||ranged||thrown||castmelee||castranged'}}
+                    <div class="action-speed">
+                        <input name="speed" type="number" value="{{action.speed}}" data-dtype="Number" />
+                    </div>
+                {{/includes}}
+                {{#if (eq action.type 'damage')}}
+                    <div class="action-damagetype">
+                        <select name="damagetype">
+                            {{selectOptions config.weaponDamageTypes selected=action.damagetype localize=true}}
+                        </select>
+                    </div>
+                {{/if}}
 
-        </li>
-    </div>
+                {{#includes action.type 'effect||damage||heal'}}
+                    <div class="action-misc">
+                        <input name="misc" type="text" value="{{action.misc}}" data-dtype="String"
+                            placeholder="Short Description" />
+                    </div>
+                {{/includes}}
+
+            </li>
+        </div>
 
         {{#includes action.type 'melee||ranged||thrown||damage||heal'}}
             <div class="action-items">
@@ -145,7 +147,8 @@
                                 </div>
                             {{/if}}
                             <div class="action-resource-cost">
-                                <input size="4" name="resource.count.cost" type="text" value="{{action.resource.count.cost}}" data-dtype="Number" />
+                                <input size="4" name="resource.count.cost" type="text"
+                                    value="{{action.resource.count.cost}}" data-dtype="Number" />
                             </div>
 
                             {{!-- {{#if (eq action.resource.type 'item')}} --}}
@@ -170,10 +173,12 @@
 
                             {{#if (eq action.resource.type 'charged')}}
                                 <div class="action-resource-value">
-                                    <input size="4" name="resource.count.value" type="text" value="{{action.resource.count.value}}" data-dtype="Number" />
+                                    <input size="4" name="resource.count.value" type="text"
+                                        value="{{action.resource.count.value}}" data-dtype="Number" />
                                 </div>
                                 <div class="action-resource-max">
-                                    <input size="4" name="resource.count.max" type="text" value="{{action.resource.count.max}}" />
+                                    <input size="4" name="resource.count.max" type="text"
+                                        value="{{action.resource.count.max}}" />
                                 </div>
                             {{/if}}
                         {{/if}}
@@ -198,7 +203,8 @@
                             </select>
                         </div>
                         <div class="action-save-formula">
-                            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}" placeholder="+0" />
+                            <input name="saveCheck.formula" type="text" value="{{action.saveCheck.formula}}"
+                                placeholder="+0" />
                         </div>
                     </li>
                 </div>
@@ -220,7 +226,8 @@
                             </select>
                         </div>
                         <div class="action-check-formula">
-                            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}" placeholder="1d20"/>
+                            <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}"
+                                placeholder="1d20" />
                         </div>
                     </li>
                 </div>
@@ -231,19 +238,20 @@
             <div class="action-damageother-header resource-title">
                 <div class="action-damageother-header">
                     <div class="action-damageother-title">
-                        <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i align="right" class="fas fa-plus"></i></a></h4>
+                        <h4>Additional Damage<a align="right" class="item-control action-control add-damage"><i
+                                    align="right" class="fas fa-plus"></i></a></h4>
                     </div>
                 </div>
             </div>
             <div class="action-damageother">
                 {{#checklength action.otherdmg 0}}
-                <div class="action-titles">
-                    <div class="action-header flexrow">
-                        <div class="action-damageother-type">Type</div>
-                        <div class="action-damageother-formula">Formula</div>
-                        <div class="action-damageother-remove"></div>
+                    <div class="action-titles">
+                        <div class="action-header flexrow">
+                            <div class="action-damageother-type">Type</div>
+                            <div class="action-damageother-formula">Formula</div>
+                            <div class="action-damageother-remove"></div>
+                        </div>
                     </div>
-                </div>
                     {{#each action.otherdmg as |dmg index| }}
                         <div class="actions-damageother">
                             <li class="action-damageother flexrow">
@@ -260,8 +268,8 @@
                                     <input type="text" name="otherdmg.{{index}}.formula" value="{{dmg.formula}}" />
                                 </div>
                                 <div class="action-damageother-remove action-controls">
-                                    <a class="item-control action-control delete-damage" data-index={{index}}>  <i
-                                            class="fas fa-minus">  </i></a>
+                                    <a class="item-control action-control delete-damage" data-index={{index}}> <i
+                                            class="fas fa-minus"> </i></a>
                                 </div>
                             </li>
                         </div>
@@ -281,13 +289,13 @@
 
         {{!-- {{Effect specific section}} --}}
         {{#if (eq action.type 'effect')}}
-        <div class="action-titles">
-            <div class="action-header flexrow">
-                <div class="action-effect-title-duration">Duration</div>
-                <div class="action-effect-durationformula">Formula</div>
-                <div class="action-effect-durationtype">Type</div>
+            <div class="action-titles">
+                <div class="action-header flexrow">
+                    <div class="action-effect-title-duration">Duration</div>
+                    <div class="action-effect-durationformula">Formula</div>
+                    <div class="action-effect-durationtype">Type</div>
+                </div>
             </div>
-        </div>            
             <div>
                 <li class="action-effect-duration flexrow">
                     <div class="action-effect-title-duration"></div>
@@ -299,7 +307,7 @@
                         {{!-- {{log "config.actions.durationTypes" config.actions.durationTypes }} --}}
                         <select name="effect.duration.type">
                             {{selectOptions config.actions.durationTypes selected=action.effect.duration.type localize=true}}
-                        </select>                        
+                        </select>
                     </div>
                 </li>
             </div>
@@ -316,15 +324,16 @@
                     {{!-- {{log "action.effect.changes " action.effect.changes }} --}}
                     {{#each action.effect.changes as |change i|}}
                         <li class="effect-change flexrow" data-index="{{i}}">
-                            
+
                             <div style="flex-grow: 2;" class="key">
                                 {{!-- <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" /> --}}
-                                <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
+                                <input class="effect-change-key" list="predefinedOptions" type="text"
+                                    name="changes.{{i}}.key" value="{{change.key}}" />
                                 <datalist id="predefinedOptions">
                                     {{#each @root.selectEffectKeys}}
                                         <option value="{{this.name}}">
                                     {{/each}}
-                                </datalist>  
+                                </datalist>
                             </div>
                             <div class="action-resource-trunc mode">
                                 <select name="effect.changes.{{i}}.mode" data-dtype="Number">
@@ -349,7 +358,7 @@
         </div>
 
         {{#includes action.type 'cast||castmelee||castranged'}}
-            {{> "systems/ars/templates/parts/apps/action-properties-block.hbs"}}
+            {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
         {{/includes}}
         {{#if (eq action.type 'damage')}}
             {{#if (eq this.item.type 'weapon')}}
@@ -359,7 +368,7 @@
                         <div><input name="magicpotency" value="{{action.magicpotency}}" data-dtype="Number" /></div>
                     </div>
                 </div>
-                {{> "systems/ars/templates/parts/apps/action-properties-block.hbs"}}                
+                {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
             {{/if}}
         {{/if}}
 

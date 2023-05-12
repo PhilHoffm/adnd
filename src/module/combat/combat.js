@@ -798,7 +798,7 @@ export class CombatManager {
             "game": game,
         };
 
-        const content = await renderTemplate("systems/ars/templates/parts/chat/chatCard-healthAdjust.hbs", cardData);
+        const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs", cardData);
 
         let chatData = {
             content: content,

@@ -1,8 +1,8 @@
 <form class="{{cssClass}}" autocomplete="off">
-    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
     {{!-- Sheet Tab Navigation --}}
-    {{> "systems/ars/templates/parts/item/item-nav.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-nav.hbs"}}
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
@@ -48,44 +48,46 @@
                         <input name="system.protection.bulk" type="text" value="{{system.protection.bulk}}" />
                     </div>
                     <div class="type-dmgpoints-max">
-                        <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}" data-dtype="Number" />
+                        <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}"
+                            data-dtype="Number" />
                     </div>
                     <div class="type-dmgpoints-value">
-                        <input name="system.protection.points.value" type="text" value="{{system.protection.points.value}}" data-dtype="Number" />
+                        <input name="system.protection.points.value" type="text"
+                            value="{{system.protection.points.value}}" data-dtype="Number" />
                     </div>
                 </li>
             </div>
 
-            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
 
         {{!-- attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{> "systems/ars/templates/parts/item/item-attributes.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-attributes.hbs"}}
         </div>
-        
+
         {{!-- ACtions Tab --}}
         {{#if item.isIdentified}}
-        <div class="tab actions" data-group="primary" data-tab="actions">
-            {{> "systems/ars/templates/parts/item/actions-block-list.hbs"}}
-        </div>
+            <div class="tab actions" data-group="primary" data-tab="actions">
+                {{> "systems/ars/templates/item/parts/actions-block-list.hbs"}}
+            </div>
         {{/if}}
 
         {{!-- Effects Tab --}}
         {{#if item.isIdentified}}
-        <div class="tab effects flexcol" data-group="primary" data-tab="effects">
-            <div class="grouping-border">
-                {{> "systems/ars/templates/parts/active-effects.hbs"}}
+            <div class="tab effects flexcol" data-group="primary" data-tab="effects">
+                <div class="grouping-border">
+                    {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
+                </div>
             </div>
-        </div>
         {{/if}}
 
         {{!-- contents tab --}}
         <div class="tab contents" data-group="primary" data-tab="contents">
             <div class="contents-block">
-                {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
-            </div>        
-        </div>  
-        
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
+            </div>
+        </div>
+
     </section>
 </form>

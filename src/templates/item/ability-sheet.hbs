@@ -5,41 +5,41 @@
     {{log "ability-sheet, data---->" data}} 
     {{log "ability-sheet, this---->" this}}  --}}
 
-    {{> "systems/ars/templates/parts/item/item-header.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-header.hbs"}}
 
     {{!-- Sheet Tab Navigation --}}
-    {{> "systems/ars/templates/parts/item/item-nav.hbs"}}
+    {{> "systems/ars/templates/item/parts/item-nav.hbs"}}
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
 
         {{!-- Description Tab --}}
         <div class="tab" data-group="primary" data-tab="description">
-            {{> "systems/ars/templates/parts/item/item-description-block.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-description-block.hbs"}}
         </div>
 
         {{!-- attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            {{> "systems/ars/templates/parts/item/item-attributes.hbs"}}
+            {{> "systems/ars/templates/item/parts/item-attributes.hbs"}}
         </div>
-        
+
         {{!-- Effects Tab --}}
         <div class="tab effects flexcol" data-group="primary" data-tab="effects">
             <div class="grouping-border">
-                {{> "systems/ars/templates/parts/active-effects.hbs"}}
+                {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
             </div>
         </div>
 
         {{!-- Actions Tab --}}
         <div class="tab actions" data-group="primary" data-tab="actions">
-            {{> "systems/ars/templates/parts/item/actions-block-list.hbs" }}
+            {{> "systems/ars/templates/item/parts/actions-block-list.hbs" }}
         </div>
 
-    {{!-- contents tab --}}
-    <div class="tab contents" data-group="primary" data-tab="contents">
-        <div class="contents-block">
-            {{> "systems/ars/templates/parts/item/contents-block.hbs"}}
-        </div>        
-    </div>  
+        {{!-- contents tab --}}
+        <div class="tab contents" data-group="primary" data-tab="contents">
+            <div class="contents-block">
+                {{> "systems/ars/templates/item/parts/contents-block.hbs"}}
+            </div>
+        </div>
     </section>
 </form>
