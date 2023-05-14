@@ -901,6 +901,7 @@ export class CombatManager {
             //TODO add flavor for this
             // multiplier general/all
             if (dd.source.system.mods?.damage?.multiplier?.value) {
+                // console.log("combat.js getRolledDamage totals dd.source.system.mods?.damage?.multiplier?.value", dd.source.system.mods?.damage?.multiplier?.value)
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier.value);
                 rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
@@ -909,9 +910,20 @@ export class CombatManager {
             // multiplier by ranged/melee/thrown
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
             if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
+                // console.log("combat.js getRolledDamage totals dd.source.system.mods?.damage?.multiplier?.[attackType]", dd.source.system.mods?.damage?.multiplier?.[attackType])
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier[attackType]);
+                // console.log("combat.js getRolledDamage totals rolledTotal 1", { rolledTotal, multiplier }, rolledTotal * multiplier)
+                // if (multiplier < 0) {
+                //     const reducedTotal = rolledTotal * Math.abs(multiplier);
+                //     rolledTotal = rolledTotal - reducedTotal;
+                //     console.log("combat.js getRolledDamage totals rolledTotal 2", { reducedTotal, rolledTotal })
+                // } else {
+                //     rolledTotal = rolledTotal * multiplier;
+                //     console.log("combat.js getRolledDamage totals rolledTotal 3", { rolledTotal })
+                // }
                 rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
+                // console.log("combat.js getRolledDamage totals rolledTotal 4", rolledTotal)
             }
 
             dmgDone.push({
