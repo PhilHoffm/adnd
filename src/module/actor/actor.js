@@ -2475,6 +2475,16 @@ export class ARSActor extends Actor {
           break;
 
 
+        //TODO: use something like this?
+        case 'property_found': {
+          console.log("actor.js getModifiers TODO", { triggerType, details })
+        }
+          break;
+        case 'property_missing': {
+          console.log("actor.js getModifiers TODO", { triggerType, details })
+        }
+          break;
+
         default:
           ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)
           console.log("actor.js _processEffectTests() unknown triggerType", { triggerType })

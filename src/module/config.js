@@ -507,6 +507,8 @@ ARS.locationStates.fasicons = {
  * 
  * Drop down list of effect keys, sample values and mode included.
  * 
+ * actionOnly is for status, it requires flags to make Foundry work. Can't be applied as effect manually.
+ * 
  * MODES
  * {
     "CUSTOM": 0,
@@ -537,7 +539,7 @@ ARS.selectEffectKeys = [
     { name: "special.light", mode: 0, value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1}' },
     { name: "special.mirrorimage", mode: 0, value: 5 },
     { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
-    { name: "special.status", mode: 0, value: 'blind' },
+    { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
     { name: "special.stoneskin", mode: 0, value: 5 },
     { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' },
 

@@ -328,7 +328,7 @@
                             <div style="flex-grow: 2;" class="key">
                                 {{!-- <input type="text" name="effect.changes.{{i}}.key" value="{{change.key}}" /> --}}
                                 <input class="effect-change-key" list="predefinedOptions" type="text"
-                                    name="changes.{{i}}.key" value="{{change.key}}" />
+                                    name="effect.changes.{{i}}.key" value="{{change.key}}" />
                                 <datalist id="predefinedOptions">
                                     {{#each @root.selectEffectKeys}}
                                         <option value="{{this.name}}">

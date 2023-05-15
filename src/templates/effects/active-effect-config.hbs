@@ -22,7 +22,7 @@
         <div class="form-group">
             <label>{{ localize "EFFECT.Label" }}</label>
             <div class="form-fields">
-                <input type="text" name="label" value="{{ data.label }}"/>
+                <input type="text" name="label" value="{{ data.label }}" />
             </div>
         </div>
 
@@ -30,7 +30,7 @@
             <label>{{ localize "EFFECT.Icon" }}</label>
             <div class="form-fields">
                 {{filePicker target="icon" type="image"}}
-                <input class="image" type="text" name="icon" placeholder="path/image.png" value="{{data.icon}}"/>
+                <input class="image" type="text" name="icon" placeholder="path/image.png" value="{{data.icon}}" />
             </div>
         </div>
 
@@ -43,25 +43,25 @@
 
         <div class="form-group">
             <label>{{ localize "EFFECT.Disabled" }}</label>
-            <input type="checkbox" name="disabled" {{ checked data.disabled }}/>
+            <input type="checkbox" name="disabled" {{ checked data.disabled }} />
         </div>
 
         {{#if isActorEffect}}
-        <div class="form-group">
-            <label>{{ localize "EFFECT.Origin" }}</label>
-            <div class="form-fields">
-                <input type="text" name="origin" value="{{ data.origin }}" disabled/>
+            <div class="form-group">
+                <label>{{ localize "EFFECT.Origin" }}</label>
+                <div class="form-fields">
+                    <input type="text" name="origin" value="{{ data.origin }}" disabled />
+                </div>
             </div>
-        </div>
         {{/if}}
 
         {{#if isItemEffect}}
-        <div class="form-group">
-            <label>{{ localize "EFFECT.Transfer" }}</label>
-            <div class="form-fields">
-                <input type="checkbox" name="transfer" {{checked data.transfer}}/>
+            <div class="form-group">
+                <label>{{ localize "EFFECT.Transfer" }}</label>
+                <div class="form-fields">
+                    <input type="checkbox" name="transfer" {{checked data.transfer}} />
+                </div>
             </div>
-        </div>
         {{/if}}
     </section>
 
@@ -70,29 +70,29 @@
         <div class="form-group">
             <label>{{ localize "EFFECT.DurationSecs" }}</label>
             <div class="form-fields">
-                <input type="number" name="duration.seconds" value="{{ data.duration.seconds }}"/>
+                <input type="number" name="duration.seconds" value="{{ data.duration.seconds }}" />
             </div>
         </div>
         <div class="form-group">
             <label>{{ localize "EFFECT.StartTime" }}</label>
             <div class="form-fields">
-                <input type="number" name="duration.startTime" value="{{ data.duration.startTime }}"/>
+                <input type="number" name="duration.startTime" value="{{ data.duration.startTime }}" />
             </div>
         </div>
-        <hr/>
+        <hr />
         <div class="form-group">
             <label>{{ localize "EFFECT.DurationTurns" }}</label>
             <div class="form-fields">
                 <label>{{ localize "COMBAT.Rounds" }}</label>
-                <input type="number" name="duration.rounds" value="{{ data.duration.rounds }}"/>
+                <input type="number" name="duration.rounds" value="{{ data.duration.rounds }}" />
                 <label>{{ localize "COMBAT.Turns" }}</label>
-                <input type="number" name="duration.turns" value="{{ data.duration.turns }}"/>
+                <input type="number" name="duration.turns" value="{{ data.duration.turns }}" />
             </div>
         </div>
         <div class="form-group">
             <label>{{ localize "EFFECT.Combat" }}</label>
             <div class="form-fields">
-                <input type="text" name="duration.combat" value="{{ data.duration.combat }}" disabled/>
+                <input type="text" name="duration.combat" value="{{ data.duration.combat }}" disabled />
             </div>
         </div>
 
@@ -100,9 +100,9 @@
             <label>{{ localize "EFFECT.StartTurns" }}</label>
             <div class="form-fields">
                 <label>{{ localize "COMBAT.Round" }}</label>
-                <input type="number" name="duration.startRound" value="{{ data.duration.startRound }}"/>
+                <input type="number" name="duration.startRound" value="{{ data.duration.startRound }}" />
                 <label>{{ localize "COMBAT.Turn" }}</label>
-                <input type="number" name="duration.startTurn" value="{{ data.duration.startTurn }}"/>
+                <input type="number" name="duration.startTurn" value="{{ data.duration.startTurn }}" />
             </div>
         </div>
     </section>
@@ -119,28 +119,31 @@
         </header>
         <ol class="changes-list">
             {{#each data.changes as |change i|}}
-            <li class="effect-change flexrow" data-index="{{i}}">
-                <div style="flex:1" class="key">
-                    {{!-- <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/> --}}
-                    <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key" value="{{change.key}}"/>
-                    <datalist id="predefinedOptions">
-                        {{#each @root.selectEffectKeys}}
-                            <option value="{{this.name}}">
-                        {{/each}}
-                    </datalist>                    
-                </div>
-                <div class="mode">
-                    <select name="changes.{{i}}.mode" data-dtype="Number">
-                        {{selectOptions ../modes selected=change.mode}}
-                    </select>
-                </div>
-                <div class="value">
-                    <textarea type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
-                </div>
-                <div class="effect-controls">
-                    <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
-                </div>
-            </li>
+                <li class="effect-change flexrow" data-index="{{i}}">
+                    <div style="flex:1" class="key">
+                        {{!-- <input type="text" name="changes.{{i}}.key" value="{{change.key}}"/> --}}
+                        <input class="effect-change-key" list="predefinedOptions" type="text" name="changes.{{i}}.key"
+                            value="{{change.key}}" />
+                        <datalist id="predefinedOptions">
+                            {{#each @root.selectEffectKeys}}
+                                {{#unless this.actionOnly}}
+                                    <option value="{{this.name}}">
+                                {{/unless}}
+                            {{/each}}
+                        </datalist>
+                    </div>
+                    <div class="mode">
+                        <select name="changes.{{i}}.mode" data-dtype="Number">
+                            {{selectOptions ../modes selected=change.mode}}
+                        </select>
+                    </div>
+                    <div class="value">
+                        <textarea type="text" name="changes.{{i}}.value">{{change.value}}</textarea>
+                    </div>
+                    <div class="effect-controls">
+                        <a class="effect-control" data-action="delete"><i class="fas fa-trash"></i></a>
+                    </div>
+                </li>
             {{/each}}
         </ol>
     </section>

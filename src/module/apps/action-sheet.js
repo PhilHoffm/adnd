@@ -84,24 +84,21 @@ export class ActionSheet extends FormApplication {
 
     /** @override */
     async _updateObject(event, formData) {
-        console.log('action-sheet.js _updateObject', { event, formData });
+        // console.log('action-sheet.js _updateObject START->', { event, formData });
         const actionId = this.options.actionId;
-        const item = this.object;
+        const source = this.object;
 
-        let dataUpdate = foundry.utils.deepClone(item.system.actions);
+        let dataUpdate = foundry.utils.deepClone(source.system.actions);
 
         for (const [key, value] of Object.entries(formData)) {
             setProperty(dataUpdate[actionId], key, value);
         }
 
+        // console.log('action-sheet.js _updateObject UPDATE->', duplicate(dataUpdate));
         // now set all the changes just made on the item.
-        // const applied = await item.update({ "system.actions": dataUpdate });
-        await item.update({ "system.actions": dataUpdate });
-
-        // console.log('action-sheet.js _updateObject', { applied });
-        // console.log('action-sheet.js _updateObject item', foundry.utils.deepClone(item));
+        // const applied = await source.update({ "system.actions": dataUpdate });
+        await source.update({ "system.actions": dataUpdate });
         // render after the changes for possible dynamic options using handlebars 
-        // console.log('action-sheet.js _updateObject DONE');
         this.render();
     }
 
