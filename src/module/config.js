@@ -632,13 +632,15 @@ ARS.selectEffectKeys = [
     { name: "system.spellInfo.slots.divine.value.7", mode: 2, value: "1" },
 
     { name: "target.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-    { name: "target.properties", mode: 0, value: '{"trigger": "regeneration,cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "target.properties_any", mode: 0, value: '{"trigger": "regeneration, cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "target.properties_all", mode: 0, value: '{"trigger": "regeneration, cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "target.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "target.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "target.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "formula": "1d6"}' },
 
     { name: "attacker.alignment", mode: 0, value: '{"trigger": "ne,ce,le", "properties": "", "type": "attack", "formula": "1d6"}' },
-    { name: "attacker.properties", mode: 0, value: '{"trigger": "regeneration,cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "attacker.properties_any", mode: 0, value: '{"trigger": "regeneration, cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
+    { name: "attacker.properties_all", mode: 0, value: '{"trigger": "regeneration, cold-using", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "attacker.size", mode: 0, value: '{"trigger": "small,medium", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "attacker.type", mode: 0, value: '{"trigger": "ogre,troll", "properties": "", "type": "attack", "formula": "1d6"}' },
     { name: "attacker.distance", mode: 0, value: '{"trigger": "0,20", "properties": "", "type": "attack", "formula": "1d6"}' },

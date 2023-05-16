@@ -2415,6 +2415,7 @@ export class ARSActor extends Actor {
         console.log("actor.js getModifiers", { details })
       }
     }
+
     function _processEffectTests(change, weapon) {
       // '{trigger: "ne,ce,le", type: "attack", formula: "1d6"}'
       const details = JSON.parse(change.value);
@@ -2474,11 +2475,20 @@ export class ARSActor extends Actor {
           console.log("actor.js getModifiers TODO", { triggerType, details })
           break;
 
-        case 'properties': {
+        case 'properties_all': {
           const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
           const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
           console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
           if (actorPropertiesSanitized.every(prop => propsSearch.includes(prop))) {
+            _applyModifierFormula(direction, details);
+          }
+        }
+          break;
+        case 'properties_any': {
+          const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
+          const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
+          console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
+          if (actorPropertiesSanitized.some(prop => propsSearch.includes(prop))) {
             _applyModifierFormula(direction, details);
           }
         }
