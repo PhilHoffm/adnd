@@ -2474,16 +2474,24 @@ export class ARSActor extends Actor {
           console.log("actor.js getModifiers TODO", { triggerType, details })
           break;
 
-
-        //TODO: use something like this?
-        case 'property_found': {
-          console.log("actor.js getModifiers TODO", { triggerType, details })
+        case 'properties': {
+          const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
+          const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
+          console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
+          if (actorPropertiesSanitized.every(prop => propsSearch.includes(prop))) {
+            _applyModifierFormula(direction, details);
+          }
         }
           break;
-        case 'property_missing': {
-          console.log("actor.js getModifiers TODO", { triggerType, details })
-        }
-          break;
+        // case 'properties_missing': {
+        //   const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
+        //   const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
+        //   console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
+        //   if (actorPropertiesSanitized.every(prop => !propsSearch.includes(prop))) {
+        //     _applyModifierFormula(direction, details);
+        //   }
+        // }
+        //   break;
 
         default:
           ui.notifications.warn(`actor.js _processEffectTests() unknown triggerType (${triggerType})`)

@@ -707,6 +707,9 @@ export class ARSActorSheet extends ActorSheet {
         }
       });
 
+
+      html.find('.general-properties-controls').click(this._manageProperties.bind(this));
+
       /**
        * This is a context menu for weapons and mem-slots to roll initiative with them
        * 
@@ -719,6 +722,37 @@ export class ARSActorSheet extends ActorSheet {
   }
 
   /* -------------------------------------------- */
+
+
+  /**
+   * 
+   * Add/remove properties fields
+   * 
+   * @param {*} event 
+   */
+  async _manageProperties(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+    const li = element.closest("li");
+    const index = li?.dataset?.index || undefined;
+    const action = dataset.action;
+
+    const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.system.properties || []));
+    switch (action) {
+      case 'create':
+        propertiesBundle.push('');
+        await this.object.update({ 'system.properties': propertiesBundle });
+        break;
+
+      case 'remove':
+        if (index) {
+          propertiesBundle.splice(index, 1);
+          await this.object.update({ 'system.properties': propertiesBundle });
+        }
+        break;
+    }
+  }
 
   /**
    * 
