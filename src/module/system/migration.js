@@ -759,6 +759,14 @@ class ARSChangeLogView extends Application {
 
 }
 
+export function changeLogLoadView() {
+    if (!game.ars.ui?.changelogView) {
+        game.ars.ui = {
+            changelogView: new ARSChangeLogView()
+        }
+        game.ars.ui.changelogView.render(true);
+    }
+}
 /**
  * This checks for updates and then displays details. Not really a change log but gives details if changeed.
  */
@@ -771,13 +779,6 @@ export function changeLogChecks() {
     if (needsReview) {
         console.log("migration.js changeLogChecks REVIEW!");
         game.settings.set("ars", "systemChangeLogVersion", game.system.version);
-        if (game.user.isGM) {
-            if (!game.ars.ui?.changelogView) {
-                game.ars.ui = {
-                    changelogView: new ARSChangeLogView()
-                }
-            }
-            game.ars.ui.changelogView.render(true);
-        }
+        changeLogLoadView();
     }
 }
