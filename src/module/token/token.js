@@ -441,7 +441,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @returns {Number} The distance between the tokens
      * 
      */
-    getDistance(tokenDocument = undefined) {
+    getDistance(tokenDocument = undefined, positions = undefined) {
         const sourceDocument = this;
         // console.log("token.js getDistance", { sourceDocument, tokenDocument })
         if (!tokenDocument) {
@@ -466,7 +466,12 @@ export class ARSTokenDocument extends TokenDocument {
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
         let tokenSpace = tokenDisplacement * gridSize;
 
-        const ray = new Ray(sourceToken.center, targetToken.center);
+        const sourceCenter = positions ? positions.source.center : sourceToken.center
+        const targetCenter = positions ? positions.target.center : targetToken.center
+        const ray = new Ray(sourceCenter, targetCenter);
+
+        // console.log({ sourceToken, targetToken, positions }, `token.js Center ${sourceToken.name}: X:${sourceCenter.x} Y:${sourceCenter.y} and ${targetToken.name}: X:${targetCenter.x} Y:${targetCenter.y}`);
+
         // const ray = new Ray(sourceCenter, targetCenter);
 
         let nx = Math.abs(ray.dx);
@@ -499,11 +504,19 @@ export class ARSTokenDocument extends TokenDocument {
      * any changes.* entries on an effect that starts with aura.* will be applied
      * to relevant faction it affects.
      */
-    async checkForAuras() {
+    async checkForAuras(hookData = undefined) {
         if (game.ars?.config?.settings?.debugMode)
-            console.log("token.js checkForAuras START->", this.name)
-
-
+            console.log("token.js checkForAuras START->", { hookData }, this.name, this)
+        // const staticCenter = (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y'));
+        // let center = {};
+        // if (staticCenter) {
+        //     const pos = {
+        //         x: hookData.hasOwnProperty('x') ? hookData.x : this.object.x,
+        //         y: hookData.hasOwnProperty('y') ? hookData.y : this.object.y,
+        //     };
+        //     // center = _helperCenter(pos);
+        //     center = this.object.getCenter(pos.x, pos.y);
+        // }
         for (const tokenObj of canvas.tokens?.placeables) {
             const token = tokenObj.document;
             const allEffects = token.actor.getActiveEffects();
@@ -515,29 +528,39 @@ export class ARSTokenDocument extends TokenDocument {
                 });
 
             // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
-            // canvas.tokens?.placeables.forEach(t => {
             for (const t of canvas.tokens?.placeables) {
                 // console.log("token.js checkForAuras", t.document.name, { token, t })
+                // const positions = {
+                //     origin: this,
+                //     source: {
+                //         obj: tokenObj,
+                //         center: (this === tokenObj.document ? center : tokenObj.center),
+                //     },
+                //     target: {
+                //         obj: t,
+                //         center: (this === t.document ? center : t.center),
+                //     }
+                // };
                 for (const effect of auraEffects) {
+                    // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
+                    // and this is just getting to messy when the setTimeout sorts it all --mike
+                    // await this.auraManagement(token, t, effect, positions);
                     await this.auraManagement(token, t, effect);
                 }
 
-                // now check to clean any effects left over from deletion/modifications to aura effect
-                await t.document.checkForDanglingAuraEffects();
             }; // canvas
-
+            // now check to clean any effects left over from deletion/modifications to aura effect
+            await tokenObj.document.checkForDanglingAuraEffects();
         }
-
-
     }
 
-    async auraManagement(token, t, effect) {
+    async auraManagement(token, t, effect, positions = undefined) {
         const sourceAuraUUID = effect.uuid;
         const auraInfo = effectManager.getAuraInfo(effect);
         // console.log("token.js auraManagement", { effect, auraInfo })
         if (auraInfo) {
             // if token.object.center doesn't exist, the token is probably being/deleted
-            const tokenDistance = token.object?.center ? token.getDistance(t.document) : Infinity;
+            const tokenDistance = token.object?.center ? token.getDistance(t.document, positions) : Infinity;
             // console.log("token.js auraManagement", { tokenDistance })
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura 

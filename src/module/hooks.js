@@ -115,7 +115,8 @@ export default function () {
             effect.parent.update(await effect.parent._getClassHPData());
         }
         if (game.user.isGM && effect.changes.find(change => change.key.toLowerCase() == 'special.aura')) {
-            await effect.parent.getToken().checkForAuras();
+            // console.log("hooks.js createActiveEffect special.aura=", { effect }, effect.changes.find(change => change.key.toLowerCase() == 'special.aura'));
+            await effect.parent?.getToken()?.checkForAuras();
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     t.updateAuras()
@@ -193,8 +194,18 @@ export default function () {
                 }, false);
         }
     }
+
+    // Hooks.on("updateTokenDocument", async (token, hookData, options, tokenId) => {
+    //     console.log("hooks.js updateTokenDocument----------------------->", { token, hookData, options, tokenId });
+    //     if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
+    //         if (game.user.isGM) {
+    //             await token.checkForAuras();
+    //         }
+    //     }
+    // });
+
     Hooks.on("updateToken", async (token, hookData, options, tokenId) => {
-        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
         if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
             if (!game.user.isGM) {
                 // refresh ct for vision changes since x/y changed?
@@ -208,7 +219,7 @@ export default function () {
                 // without the timer the token is mid-move sometimes and aura will just get reapplied
                 // if they are stepping out of it. So we wait 1 second.
                 const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
-                // await token.checkForAuras();
+                // await token.checkForAuras(hookData);
             }
         }
         if (hookData?.actorData?.system?.attributes?.hp) {
