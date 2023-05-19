@@ -747,10 +747,11 @@ export class DiceManager {
             // insert attack mods for effects
             const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
             const targetEffects = targetToken ? attackMods.effects.target.value + attackMods.effects.target[attackType] : undefined;
-            // if (selfEffects) bonusFormula.push("@selfEffects");
-            // if (targetEffects) bonusFormula.push("@targetEffects");
-            if (selfEffects) bonusFormula.push(`${selfEffects}`);
-            if (targetEffects) bonusFormula.push(`${targetEffects}`);
+            // I think we can use the formula @ instead, we'll try.
+            if (selfEffects) bonusFormula.push("@selfEffects");
+            if (targetEffects) bonusFormula.push("@targetEffects");
+            // if (selfEffects) bonusFormula.push(`${selfEffects}`);
+            // if (targetEffects) bonusFormula.push(`${targetEffects}`);
 
             // insert attack mods for status effects
             const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];

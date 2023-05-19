@@ -539,7 +539,8 @@ ARS.selectEffectKeys = [
     { name: "special.light", mode: 0, value: '{"color":"#FFFFFF", "dim": 10, "bright": 5, "angle": 360, "animation": "torch", "alpha": 0.25, "luminosity": 0.1}' },
     { name: "special.mirrorimage", mode: 0, value: 5 },
     { name: "special.ongoing", mode: 0, value: '{"type":"heal", "rate":"1", "cycle": "round", "dmgType": "", "formula": "1d4"}' },
-    { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
+    // { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
+    { name: "special.status", mode: 0, value: 'blind' },
     { name: "special.stoneskin", mode: 0, value: 5 },
     { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' },
 
@@ -575,10 +576,15 @@ ARS.selectEffectKeys = [
     { name: "system.mods.damage.multiplier.ranged", mode: 4, value: "2" },
     { name: "system.mods.damage.multiplier.thrown", mode: 4, value: "2" },
 
+    { name: "system.mods.formula.ac.dex", mode: 5, value: "@abilities.dex.defensive*2" },
+    { name: "system.mods.formula.potency.resist", mode: 5, value: "floor(@rank.levels.max/4)" },
+    { name: "system.mods.formula.potency.attack", mode: 5, value: "floor(@rank.levels.max/4)" },
+
     { name: "system.mods.initiative", mode: 2, value: "1" },
 
     { name: "system.mods.levels.arcane", mode: 2, value: "1" },
     { name: "system.mods.levels.divine", mode: 2, value: "1" },
+
     { name: "system.mods.resist", mode: 0, value: "fire" },
     { name: "system.mods.immune", mode: 0, value: "cold" },
     { name: "system.mods.vuln", mode: 0, value: "lightning" },

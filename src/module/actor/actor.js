@@ -656,7 +656,6 @@ export class ARSActor extends Actor {
         data.armorClass.dex = acDexMod;
     }
 
-
     /**
      * ActiveEffect
      * 
@@ -2157,7 +2156,7 @@ export class ARSActor extends Actor {
    * 
    * return nMod 
    */
-  get effectiveMagicPotency() {
+  async effectiveMagicPotency() {
     // Initialize the magic potency modifier
     let magicPotencyModifier = 0;
 
@@ -2187,6 +2186,11 @@ export class ARSActor extends Actor {
     if (!magicPotencyModifier || magicPotencyModifier < systemMagicPotencyModifier) {
       magicPotencyModifier = systemMagicPotencyModifier;
     }
+
+    // check for 
+    const potencyResistFormula = await utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+    if (potencyResistFormula && !isNaN(potencyResistFormula))
+      magicPotencyModifier += potencyResistFormula;
 
     // Return the final magic potency modifier
     return magicPotencyModifier;
@@ -2728,6 +2732,10 @@ export class ARSActor extends Actor {
     const systemVariant = ARS.settings.systemVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
 
+    let dexACOverride = undefined;
+    if (this.system.mods?.ac?.formula?.dex) {
+      dexACOverride = this.system.mods?.formula?.ac?.dex ? await utilitiesManager.evaluateFormulaValue(this.system.mods.formula.ac.dex, rollData) : 0;
+    }
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       for (let classEntry of this.system.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
@@ -2739,7 +2747,7 @@ export class ARSActor extends Actor {
           "neededxp": classEntry.system.ranks[maxLevel - 1]?.xp || 0,
           //TODO: move this to the same methods we used for hpConFormula using _preUpdatE()?
           //store the dex ac modifier formula if anything
-          "acDex": await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
+          "acDex": dexACOverride !== undefined ? dexACOverride : await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
           // disable wisdom spell bonus using toggle in class entry
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
@@ -2856,6 +2864,7 @@ export class ARSActor extends Actor {
 
   // Function to apply status effects
   statusModifiers() {
+    const actor = this;
     const variant = parseInt(game.ars.config.settings.systemVariant);
 
     // Define the base structure of the status effect object
@@ -2905,10 +2914,51 @@ export class ARSActor extends Actor {
       statusList: [],
     };
 
+    /**
+ * Helper function to determine if the active effects include a particular status.
+ * @param {string} status - The status to be checked.
+ * @returns {boolean} - Return true if the status is found in the active effects, otherwise false.
+ */
+    function isStatusInActiveEffects(status) {
+      // Fetch all active effects.
+      const activeEffects = actor.getActiveEffects();
+
+      // Iterate over each effect.
+      for (let effect of activeEffects) {
+        // Each effect has a list of changes. 
+        // We're looking for the 'special.status' key and its associated value in these changes.
+        const changeFound = effect.changes.find(change => {
+          // Make sure the change has a key and a value.
+          if (change?.key && change?.value) {
+            // Check if the key includes 'special.status' (case-insensitive).
+            const keyMatches = change.key.toLowerCase().includes('special.status');
+            // Convert the value (which is an array of strings) to lowercase and trim whitespace.
+            const normalizedValues = change.value.toLowerCase().trim();
+            // Check if the transformed values include the status we're looking for.
+            const valueMatches = normalizedValues.includes(status);
+            // If both key and value match our criteria, we've found our change.
+            return keyMatches && valueMatches;
+          }
+
+          // By default, assume this change is not what we're looking for.
+          return false;
+        });
+
+        // If we found a matching change in this effect, there's no need to continue looking.
+        if (changeFound) {
+          return true;
+        }
+      }
+
+      // If we've checked all effects and found no matching change, the status is not in the active effects.
+      return false;
+    }
+
+
     // Helper function to apply a status effect and update the status list
     function applyStatusEffect(status, effectFn, statusList) {
-      // Check if the current instance has the given status effect
-      if (this.hasStatusEffect(status)) {
+      // Check if the current instance has the given status or the status is on an effect
+      if (this.hasStatusEffect(status) || isStatusInActiveEffects(status)) {
         effectFn();
         // Add the status to the status list if it's not already included
         if (!statusList.includes(status)) {
