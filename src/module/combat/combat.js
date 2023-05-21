@@ -608,14 +608,6 @@ export class CombatManager {
             const armorDamage = dd.isDamage ? roll.dice[0]?.results?.length || 0 : 0;
             // console.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
 
-            rolled.armorDamage.push(armorDamage);
-            rolled.formulas.push(roll.formula);
-            rolled.rawformulas.push(dmg.rawformula);
-            rolled.results.push(roll.result);
-            rolled.totals.push(roll.total);
-            rolled.totalValues += parseInt(roll.total);
-            rolled.rolls.push(roll);
-
             let rolledTotal = roll.total;
             if (dd.dmgAdj === 'half') {
                 rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
@@ -655,6 +647,15 @@ export class CombatManager {
                 if (rolledTotal < 0) rolledTotal = 1;
                 // console.log("combat.js getRolledDamage totals rolledTotal 4", rolledTotal)
             }
+
+            rolled.armorDamage.push(armorDamage);
+            rolled.formulas.push(roll.formula);
+            rolled.rawformulas.push(dmg.rawformula);
+            rolled.results.push(roll.result);
+            rolled.totals.push(roll.total);
+            // rolled.totalValues += parseInt(roll.total);
+            rolled.totalValues += parseInt(rolledTotal);
+            rolled.rolls.push(roll);
 
             dmgDone.push({
                 dmg: rolledTotal,
