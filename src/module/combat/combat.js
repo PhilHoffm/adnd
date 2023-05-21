@@ -648,6 +648,8 @@ export class CombatManager {
                 // console.log("combat.js getRolledDamage totals rolledTotal 4", rolledTotal)
             }
 
+            // moved down here so that the totalValues is applied after situation mods are made so players can see them.
+
             rolled.armorDamage.push(armorDamage);
             rolled.formulas.push(roll.formula);
             rolled.rawformulas.push(dmg.rawformula);
