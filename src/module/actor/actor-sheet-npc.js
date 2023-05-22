@@ -22,7 +22,9 @@ export class ARSNPCSheet extends ARSActorSheet {
 
     /** @override */
     get template() {
-        if (!this.actor.isOwner || !game.user.isGM) {
+        if (this.actor.isOwner) {
+            return `systems/ars/templates/actor/npc-sheet.hbs`;
+        } else if (!this.actor.isOwner) {
             if (this.canLoot) {
                 console.log("actor-sheet.js template using npc-loot-sheet")
                 this.position.width = 500;

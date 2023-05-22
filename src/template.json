@@ -414,6 +414,7 @@
             "hpConFormula":"",
             "lasthitdice":9,
             "bonuscon": false,
+            "spellFreecast": false,
             "focus": {
                "major": "",
                "minor": ""

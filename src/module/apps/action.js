@@ -43,8 +43,9 @@ export function prepareDerivedData(object) {
                 return (itemCount);
             };
             object.system.itemActionCount = inventoryActions(object.items.filter(function (item) {
-                return item.system?.location?.state === 'equipped'
+                return item.system?.location?.state === 'equipped' || item.system?.location?.state === 'carried'
             }));
+            // object.system.itemActionCount = inventoryActions(object.items);
         }
 
         object.system?.actions?.forEach((action) => {
