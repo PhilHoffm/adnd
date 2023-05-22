@@ -91,7 +91,8 @@ export class ARSToken extends Token {
             }
         } else {
             // populate defaults some defaults to avoid recreation issues
-            this.document.setFlag("ars", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
+            if (this.isOwner)
+                this.document.setFlag("ars", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
         }
         this.updateActiveEffectAura();
     }
