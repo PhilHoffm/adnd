@@ -631,6 +631,12 @@ export class ARSActor extends Actor {
       const modValue = parseInt(data.mods.ac.value || 0);
       armorMod = -(modValue);
     }
+    if (data.mods?.formula?.ac?.value) {
+      // const modFormulaValue = await utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.value, this.getRollData())
+      const modFormulaValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.value, this.getRollData())
+      console.log('actor.js _prepareArmorClass', { modFormulaValue })
+      armorMod = -(modFormulaValue);
+    }
     // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
 
     // we flip values in AC fields so AC: 1 is good, AC: -4 would be bad 
@@ -2156,7 +2162,7 @@ export class ARSActor extends Actor {
    * 
    * return nMod 
    */
-  async effectiveMagicPotency() {
+  effectiveMagicPotency() {
     // Initialize the magic potency modifier
     let magicPotencyModifier = 0;
 
@@ -2188,7 +2194,8 @@ export class ARSActor extends Actor {
     }
 
     // check for 
-    const potencyResistFormula = await utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+    // const potencyResistFormula = await utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+    const potencyResistFormula = utilitiesManager.evaluateFormulaValueNoAsync(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
     if (potencyResistFormula && !isNaN(potencyResistFormula))
       magicPotencyModifier += potencyResistFormula;
 

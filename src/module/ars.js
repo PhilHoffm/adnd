@@ -10,7 +10,7 @@ import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
-import { ARSRollTable, ARSActiveEffect, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
+import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
 // Applications
 import { ARSActorSheet } from "./actor/actor-sheet.js";
 import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -50,6 +50,7 @@ Hooks.once('init', async function () {
       ARSCharacterSheet,
       ARSNPCSheet,
       ARSLootableSheet,
+      ARSCombatant,
       ARSPermissionControl,
       ARSFolder,
       ARSActiveEffectConfig,
@@ -106,6 +107,7 @@ Hooks.once('init', async function () {
   CONFIG.Actor.documentClass = ARSActor;
   CONFIG.Item.documentClass = ARSItem;
   CONFIG.Combat.documentClass = ARSCombat;
+  CONFIG.Combatant.documentClass = ARSCombatant;
   CONFIG.RollTable.documentClass = ARSRollTable;
   CONFIG.ActiveEffect.documentClass = ARSActiveEffect;
   CONFIG.Token.documentClass = ARSTokenDocument;

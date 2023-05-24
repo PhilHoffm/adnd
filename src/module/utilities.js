@@ -445,10 +445,10 @@ export async function evaluateFormulaValue(formula, data = {}, options = {}) {
  * Eval a formula w/o async
  * 
  * @param {*} formula 
- * @param {*} data 
+ * @param {*} RollData 
  * @returns 
  */
-export function evaluateFormulaValueNoAsync(formula, data = {}) {
+export function evaluateFormulaValueNoAsync(formula, data = {}, options = {}) {
 
     // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
@@ -461,9 +461,13 @@ export function evaluateFormulaValueNoAsync(formula, data = {}) {
             console.log("utilities.js evaluateFormulaValueNoAsync formula process error", { err });
             return 0
         }
+        if (options && options.showRoll) {
+            // game.dice3d.showForRoll(roll, user, synchronize, whisper, blind)
+            if (game.dice3d) game.dice3d.showForRoll(fRoll, game.user, false);
+        }
         return fRoll.total;
     } else {
-        // console.log("utilities.js evaluateFormulaValueNoAsync NOT FORMULA PASSED");
+        // console.log("utilities.js evaluateFormulaValueNoAsync NO FORMULA PASSED");
         return 0;
     }
 }
@@ -1674,3 +1678,4 @@ export function effectiveLevel(hitDice) {
     // Return the effective HD
     return effectiveHD;
 }
+

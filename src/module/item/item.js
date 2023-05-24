@@ -522,6 +522,71 @@ export class ARSItem extends Item {
     return activeEffects;
   }
 
+  /**
+   * Method to play audio.
+   * Utilizes the AudioHelper.play() function.
+   */
+  playAudio() {
+    // Use optional chaining to ensure that system, audio, and file properties exist
+    // If they don't exist, the code execution inside the if statement will be skipped
+    const audioFile = this.system?.audio?.file;
+
+    if (audioFile) {
+      // If audio file is present, construct the configuration object for the audio playback
+      const audioConfig = {
+        // Source of the audio file
+        src: audioFile,
+        // Volume of the audio file
+        // Parse system.audio.volume into a float, but if it doesn't exist, default to 0.5
+        volume: parseFloat(this.system.audio?.volume) || 0.5,
+      };
+
+      // Play the audio file using AudioHelper.play()
+      // The second parameter is a boolean for autoplay. Setting it as false to manually control the audio playback
+      AudioHelper.play(audioConfig, false);
+    }
+  }
+
+
+  // Function that plays an audio clip based on roll success or failure
+  playCheck(rollMode = 'publicroll', success = false, crit = false) {
+
+    console.log("playCheck", { rollMode, success, crit })
+    // Ternary operator to select appropriate audio file based on success or failure of roll
+    const audioFile = success ? this.system.audio.success : this.system.audio.failure;
+
+    // If there is an audio file, proceed
+    if (audioFile) {
+
+      // Array of valid roll modes
+      const validRollModes = ['publicroll', 'selfroll', 'gmroll'];
+
+      // Checks if roll mode is valid
+      if (validRollModes.includes(rollMode)) {
+
+        // Sets timeout to delay audio playing, 3D dice animation requires longer delay
+        const delay = game.dice3d ? 2500 : 0;
+
+        // Promise to play audio after a delay
+        const playAudioPromise = setTimeout(async () => {
+
+          // Prepare audio parameters
+          const audioParams = {
+            src: audioFile,
+            // Use volume if it exists, else default to 0.5
+            volume: parseFloat(this.system.audio?.volume) || 0.5,
+          };
+
+          // If roll is public, audio is played to all users
+          const isPublicRoll = rollMode === 'publicroll';
+
+          // Call AudioHelper to play audio
+          AudioHelper.play(audioParams, isPublicRoll);
+
+        }, delay);
+      }
+    }
+  }
 
 
 }//

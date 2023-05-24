@@ -4,6 +4,15 @@
     "ACTOR.TypeNpc": "Non-Player Character",
     "ARS": {
         "ActorName": "Character Name",
+        "Audio": "Audio",
+        "audio": {
+            "volume":"Volume",
+            "file": "Audio File",
+            "hit": "Audio for Hit",
+            "miss": "Audio for Miss",
+            "success": "Audio for Success",
+            "failure": "Audio for Failure"
+        },
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round"
@@ -545,8 +554,8 @@
             "tiny": "Tiny"
         },
         "skillTypes": {
-            "ascending": "High",
-            "decending": "Low"
+            "ascending": "Ascending",
+            "decending": "Descending"
         },
         "skillcost": "Proficiency cost",
         "skillmodifiers": "Skill Modifers",
@@ -600,6 +609,7 @@
         "uses": "uses",
         "value": "Value",
         "vision": "Vision",
+        "volume": "Volume",
         "weapon": "Weapon",
         "weaponType": "Weapon Type",
         "weaponTypes": {
@@ -614,6 +624,7 @@
         "yes": "Yes"
     },
     "EFFECT": {
+        "charge":"Charge",
         "concealed25": "25% Concealed",
         "concealed50": "50% Concealed",
         "concealed75": "75% Concealed",
@@ -647,6 +658,8 @@
         "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
         "audioPlayTriggers": "Play Triggers",
         "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
+        "audioTriggerCast":"Cast Spell",
+        "audioTriggerCastTT":"Audio played on cast",
         "audioTriggerCheckFail": "Check Fail",
         "audioTriggerCheckFailTT": "Audio played on check/save failure",
         "audioTriggerCheckSuccess": "Check Success",

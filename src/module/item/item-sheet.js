@@ -39,7 +39,7 @@ export class ARSItemSheet extends ItemSheet {
       submitOnChange: true,
       resizable: true,
       width: 500,
-      height: 550,
+      height: 600,
       // height: "auto",
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }],
     });
@@ -203,7 +203,6 @@ export class ARSItemSheet extends ItemSheet {
   activateListeners(html) {
     super.activateListeners(html);
 
-
     // this only works for compendium/world items
     if (!this.item.isOwned) {
       let _dragLinkHandler = event => {
@@ -363,6 +362,20 @@ export class ARSItemSheet extends ItemSheet {
     this.form.ondrop = event => this._onDrop(event);
 
     html.find('.class-attack-matrix .class-attack-matrix-select select').change((event) => this._updateMatrix(event));
+
+    // item sound files picker
+    html.find(".file-picker").click(function (event) {
+      console.log("", { event })
+      const fp = new FilePicker({
+        type: "audio",
+        wildcard: true,
+        current: $(event.currentTarget).prev().val(),
+        callback: path => {
+          $(event.currentTarget).prev().val(path);
+        }
+      });
+      return fp.browse();
+    });
   }
 
   /**

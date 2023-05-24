@@ -118,7 +118,8 @@ ARS.sounds = {
         'melee-miss': 'systems/ars/sounds/combat/sword-miss.mp3',
         'missile-hit': 'systems/ars/sounds/combat/arrow-hit.wav',
         'missile-hit-crit': 'systems/ars/sounds/combat/sword-hit-crit.wav',
-        'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV'
+        'missile-miss': 'systems/ars/sounds/combat/arrow-miss.WAV',
+        'cast-spell': 'systems/ars/sounds/magic/magic-shot.mp3'
     },
     initiative: {
         'start': 'systems/ars/sounds/init/alert1.wav',
@@ -2321,7 +2322,13 @@ ARS.statusEffects = [
         "id": "concealed-90%",
         "label": "EFFECT.concealed90",
         "icon": "icons/magic/nature/root-vine-barrier-wall-brown.webp"
+    },
+    {
+        "id": "charge",
+        "label": "EFFECT.charge",
+        "icon": "icons/creatures/mammals/ox-bull-horned-glowing-orange.webp"
     }
+
 ];
 
 

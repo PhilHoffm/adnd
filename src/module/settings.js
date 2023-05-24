@@ -434,6 +434,18 @@ export const registerSystemSettings = function () {
     },
     type: String,
   });
+  //const audioTriggerCast = game.settings.get("ars", "audioTriggerCast");
+  game.settings.register("ars", "audioTriggerCast", {
+    name: "SETTINGS.audioTriggerCast",
+    hint: "SETTINGS.audioTriggerCastTT",
+    scope: "client",
+    config: false,
+    default: ARS.sounds.combat['cast-spell'],
+    onChange: audioTriggerCast => {
+      CONFIG.ARS.sounds.combat['cast-spell'] = audioTriggerCast
+    },
+    type: String,
+  });
   //const audioTriggerDeath = game.settings.get("ars", "audioTriggerDeath");
   game.settings.register("ars", "audioTriggerDeath", {
     name: "SETTINGS.audioTriggerDeath",

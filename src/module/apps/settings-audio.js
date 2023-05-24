@@ -38,7 +38,9 @@ export class ARSSettingsAudio extends FormApplication {
             audioTriggerRangeHit: await game.settings.get("ars", "audioTriggerRangeHit"),
             audioTriggerRangeMiss: await game.settings.get("ars", "audioTriggerRangeMiss"),
             audioTriggerRangeCrit: await game.settings.get("ars", "audioTriggerRangeCrit"),
+            audioTriggerCast: await game.settings.get("ars", "audioTriggerCast"),
             audioTriggerDeath: await game.settings.get("ars", "audioTriggerDeath"),
+
         });
 
         return data;

@@ -45,6 +45,7 @@ export const preloadTemplates = async function () {
         "systems/ars/templates/item/parts/subitem-ability-block.hbs",
         "systems/ars/templates/item/parts/contents-block.hbs",
         "systems/ars/templates/item/parts/item-attributes.hbs",
+        "systems/ars/templates/item/parts/item-attributes-audio.hbs",
         "systems/ars/templates/item/parts/item-skillmods-block.hbs",
         "systems/ars/templates/item/parts/conditionals-block.hbs",
 

@@ -174,7 +174,7 @@ export class CombatManager {
             const itemProperties = sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
 
             // Calculate the effective magic potency.
-            let magicPotency = await sourceActor.effectiveMagicPotency();
+            let magicPotency = sourceActor.effectiveMagicPotency();
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
 

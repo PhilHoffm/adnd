@@ -340,6 +340,8 @@
          },
          "itemSound":{
             "audio":{
+               "file":"",
+               "volume": "0.5",
                "effect":"",
                "success":"",
                "failure":""

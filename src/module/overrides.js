@@ -94,6 +94,19 @@ export class ARSActiveEffect extends ActiveEffect {
 
 }
 
+/**
+ * Combatant extend to override isNPC to work
+ * more how we expect it
+ */
+export class ARSCombatant extends Combatant {
+
+    /**@override */
+    get isNPC() {
+        // return !this.actor || !this.players.length;
+        return !this.actor || this.actor.type === 'npc';
+    }
+
+}
 
 /**
  * 

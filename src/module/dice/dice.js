@@ -27,10 +27,22 @@ export class DiceManager {
             }
         }
     }
+    static playAudioCast(success = true, rollMode = "publicroll", crit = false) {
+        const audioPlayTriggers = game.settings.get("ars", "audioPlayTriggers");
+        const audioTriggersVolume = game.settings.get("ars", "audioTriggersVolume");
+        if (audioPlayTriggers) {
+            const audioTriggerCast = game.settings.get("ars", "audioTriggerCast");
+
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                AudioHelper.play({ src: audioTriggerCast, volume: audioTriggersVolume }, rollMode === 'publicroll');
+            }
+        }
+    }
+
     static playAudioMelee(success = true, rollMode = "publicroll", crit = false) {
         const audioPlayTriggers = game.settings.get("ars", "audioPlayTriggers");
         const audioTriggersVolume = game.settings.get("ars", "audioTriggersVolume");
-        console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
+        // console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
         if (audioPlayTriggers) {
             const audioTriggerMeleeHit = game.settings.get("ars", "audioTriggerMeleeHit");
             const audioTriggerMeleeCrit = game.settings.get("ars", "audioTriggerMeleeCrit");
@@ -330,7 +342,13 @@ export class DiceManager {
             });
         }
 
-        //TODO add sound triggered using spell sound if configured
+        //sound triggered using spell sound if configured
+        if (dd?.item.system?.audio?.file) {
+            dd.item.playAudio();
+        } else {
+            DiceManager.playAudioCast(true, 'publicroll', false);
+        }
+
     }
 
     /**
@@ -431,14 +449,18 @@ export class DiceManager {
             // melee/thrown/ranged
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
 
-            switch (attackType) {
-                case 'melee':
-                    DiceManager.playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
-                    break;
+            if (dd?.item.system?.audio?.success && dd?.item.system?.audio?.failure) {
+                dd.item.playCheck(roll.rollMode, roll.bSuccess, roll.criticaled);
+            } else {
+                switch (attackType) {
+                    case 'melee':
+                        DiceManager.playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
+                        break;
 
-                default:
-                    DiceManager.playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
-                    break;
+                    default:
+                        DiceManager.playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
+                        break;
+                }
             }
 
             if (roll.bSuccess && dd.item && autoDamage) {
@@ -1349,6 +1371,9 @@ export class DiceManager {
         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
         const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
+
+        // play sound for using skill
+        dd.item.playAudio();
 
         DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
         Hooks.call("postRollSkill", dd.source, roll.bSuccess, checkName);
