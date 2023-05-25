@@ -208,7 +208,7 @@ export class ARSActor extends Actor {
     // console.log("actor.js _preUpdate", { changed, options, user })
     // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
     const actorSystem = foundry.utils.deepClone(this.system);
-    const hpData = await this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
+    const hpData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
     // console.log("actor.js _preUpdate", { hpData })
     // apply hpData adjusting for new levels or con ability changes
     this.updateSource(hpData);
@@ -278,7 +278,7 @@ export class ARSActor extends Actor {
     this._prepareCasterLevels(data);
 
     //** wait for this to finish before the rest is processed */
-    await this._prepareCharacterData(data);
+    this._prepareCharacterData(data);
 
     //-- build selection lists for 
 
@@ -293,9 +293,9 @@ export class ARSActor extends Actor {
   /**
    * Prepare Character type specific data
    */
-  async _prepareCharacterData(data) {
+  _prepareCharacterData(data) {
     if (this.isOwner)
-      await this._prepareClassData();
+      this._prepareClassData();
   }
 
   /** @override */
@@ -538,6 +538,7 @@ export class ARSActor extends Actor {
     // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
     const useArmorDamage = (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.variant2ArmorDamage);
+    const rollData = this.getRollData();
     data.armorClass = {};
 
     let bestArmor = data.attributes.ac.value;
@@ -634,7 +635,6 @@ export class ARSActor extends Actor {
     if (data.mods?.formula?.ac?.value) {
       // const modFormulaValue = await utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.value, this.getRollData())
       const modFormulaValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.value, this.getRollData())
-      console.log('actor.js _prepareArmorClass', { modFormulaValue })
       armorMod = -(modFormulaValue);
     }
     // TODO: add an override like data.mods.ac.baseoverride and ac.valueoverride ?
@@ -655,11 +655,14 @@ export class ARSActor extends Actor {
     if (Object.values(this.system.activeClasses).length) {
       let acDexMod = 0;
       this.system.classes.forEach((classEntry) => {
-        const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
+        // const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
+        const newAcDex = parseInt(utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.acDexFormula, rollData)) || 0;
         if (acDexMod > newAcDex) acDexMod = newAcDex;
       });
-      if (acDexMod)
+      if (acDexMod) {
+        const dexACOverride = data.mods?.ac?.formula?.dex ? utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.dex, rollData) : 0;
         data.armorClass.dex = acDexMod;
+      }
     }
 
     /**
@@ -713,6 +716,10 @@ export class ARSActor extends Actor {
       const modValue = parseInt(data.mods.ac.ranged.front.value || 0);
       armorRangedModFront = -(modValue);
     }
+    if (data.mods?.formula?.ac?.ranged?.front?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.ranged.front.value, rollData);
+      armorRangedModFront = armorRangedModFront + -(modValue);
+    }
 
     let armorRangedBaseRear = armorRangedBase;
     if (data.mods?.ac?.ranged?.rear?.base) {
@@ -723,6 +730,10 @@ export class ARSActor extends Actor {
     if (data.mods?.ac?.ranged?.rear?.value) {
       const modValue = parseInt(data.mods.ac.ranged.rear.value || 0);
       armorRangedModRear = -(modValue);
+    }
+    if (data.mods?.formula?.ac?.ranged?.rear?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.ranged.rear.value, rollData);
+      armorRangedModRear = armorRangedModRear + -(modValue);
     }
 
     let armorBaseRear = data.armorClass.armor;
@@ -741,18 +752,62 @@ export class ARSActor extends Actor {
       const modValue = parseInt(data.mods.ac.front.value || 0);
       armorFrontMod = -(modValue);
     }
-
+    if (data.mods?.formula?.ac?.front?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.front.value, rollData);
+      armorFrontMod = armorFrontMod + -(modValue);
+    }
     let armorRearMod = (armorMod);
     if (data.mods?.ac?.rear?.value) {
       const modValue = parseInt(data.mods.ac.rear.value || 0);
       armorRearMod = -(modValue);
     }
+    if (data.mods?.formula?.ac?.rear?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.rear.value, rollData);
+      armorRearMod = armorRearMod + -(modValue);
+    }
     //----------------
 
-    // if (data.mods?.ac?.melee?.value) {
-    //   const modValue = parseInt(data.mods.ac.melee.value || 0);
-    //   armorMeleeMod = -(modValue);
-    // }
+    let armorMeleeBase = data.armorClass.armor;
+    let armorMeleeMod = (armorMod);
+    if (data.mods?.ac?.melee?.base) {
+      const modValue = parseInt(data.mods.ac.melee.base || bestArmor);
+      if (modValue < armorMeleeBase) armorMeleeBase = modValue;
+    }
+    if (data.mods?.ac?.melee?.value) {
+      const modValue = parseInt(data.mods.ac.melee.value || 0);
+      armorMeleeMod = -(modValue);
+    }
+
+    let armorMeleeBaseFront = armorMeleeBase;
+    let armorMeleeModFront = armorMeleeMod;
+    if (data.mods?.ac?.melee?.front?.base) {
+      const modValue = parseInt(data.mods.ac.melee.front.base || bestArmor);
+      if (modValue < armorMeleeBaseFront) armorMeleeBaseFront = modValue;
+    }
+    if (data.mods?.ac?.melee?.front?.value) {
+      const modValue = parseInt(data.mods.ac.melee.front.value || 0);
+      armorMeleeModFront = -(modValue);
+    }
+    if (data.mods?.formula?.ac?.melee?.front?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.melee.front.value, rollData);
+      armorMeleeModFront = armorMeleeModFront + -(modValue);
+    }
+    // mods.formula.ac.melee.front.value
+
+    let armorMeleeBaseRear = armorMeleeBase;
+    let armorMeleeModRear = 0;
+    if (data.mods?.ac?.melee?.rear?.base) {
+      const modValue = parseInt(data.mods.ac.melee.rear.base || bestArmor);
+      if (modValue < armorMeleeBaseRear) armorMeleeBaseRear = modValue;
+    }
+    if (data.mods?.ac?.melee?.front?.value) {
+      const modValue = parseInt(data.mods.ac.melee.rear.value || 0);
+      armorMeleeModRear = -(modValue);
+    }
+    if (data.mods?.formula?.ac?.melee?.rear?.value) {
+      const modValue = utilitiesManager.evaluateFormulaValueNoAsync(data.mods.formula.ac.melee.rear.value, rollData);
+      armorMeleeModRear = armorMeleeModRear + -(modValue);
+    }
 
     // let armorFront = data.mods?.ac?.front?.value ? parseInt(data.mods.ac.front.value || 0) : 0;
     // let armorRear = data.mods?.ac?.rear?.value ? parseInt(data.mods.ac.rear.value) : 0;
@@ -760,8 +815,8 @@ export class ARSActor extends Actor {
     // let armorMeleeFront = data.mods?.ac?.front?.melee ? parseInt(data.mods.ac.front.melee) : 0;
     // let armorMeleeRear = data.mods?.ac?.rear?.melee ? parseInt(data.mods.ac.rear.melee) : 0;
 
-    let armorRangedFront = data.mods?.ac?.front?.ranged ? parseInt(data.mods.ac.front.ranged) : 0;
-    let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
+    // let armorRangedFront = data.mods?.ac?.front?.ranged ? parseInt(data.mods.ac.front.ranged) : 0;
+    // let armorRangedRear = data.mods?.ac?.rear?.ranged ? parseInt(data.mods.ac.rear.ranged) : 0;
 
     // console.log("actor.js _prepareArmorClass", { armorBaseFront, armorFrontMod, armorBaseRear, armorRearMod, armorRangedFront, armorRangedRear, })
 
@@ -844,7 +899,7 @@ export class ARSActor extends Actor {
         data.armorClass.cloak +
         // data.armorClass.modEffects +
         data.armorClass.other +
-        armorRangedFront +
+        // armorRangedFront +
         data.armorClass.dex)
     )
 
@@ -857,32 +912,51 @@ export class ARSActor extends Actor {
         data.armorClass.ring +
         data.armorClass.cloak +
         // data.armorClass.modEffects +
-        data.armorClass.other +
-        armorRangedRear)
+        data.armorClass.other
+        //+ armorRangedRear
+      )
     )
 
-    // melee specific AC
-    // data.armorClass.melee = parseInt(
-    //   armorMeleeBase +
-    //   armorMeleeMod +
-    //   data.armorClass.shield +
-    //   data.armorClass.ring +
-    //   data.armorClass.cloak +
-    //   data.armorClass.modEffects +
-    //   data.armorClass.other +
-    //   armorMeleeFront +
-    //   data.armorClass.dex);
+    //TODO
+    /**
+     * I'm not sure if I should use these. Normal ac isnt melee things get complicated. 
+     * What do you display as normal? normal front? Shieldless?
+     */
 
-    // data.armorClass.meleerear = parseInt(
-    //   armorMeleeBase +
-    //   armorMeleeMod +
-    //   data.armorClass.shield +
-    //   data.armorClass.ring +
-    //   data.armorClass.cloak +
-    //   data.armorClass.modEffects +
-    //   data.armorClass.other +
-    //   armorMeleeRear);
+    // melee specific AC
+    data.armorClass.melee = parseInt(
+      armorMeleeBase +
+      armorMeleeModFront +
+      data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      // data.armorClass.modEffects +
+      data.armorClass.other +
+      // armorMeleeFront +
+      data.armorClass.dex);
+
+    data.armorClass.meleerear = parseInt(
+      armorMeleeBaseRear +
+      armorMeleeModRear +
+      // data.armorClass.shield +
+      data.armorClass.ring +
+      data.armorClass.cloak +
+      // data.armorClass.modEffects +
+      data.armorClass.other
+      // +armorMeleeRear
+    );
     // data.armorClass.dex;
+
+    data.armorClass.tooltip =
+      `<b>AC</b><p/>` +
+      `Normal ${data.armorClass.normal}<p/>` +
+      `Rear ${data.armorClass.rear}<p/>` +
+      `Shieldless ${data.armorClass.shieldless}<p/>` +
+      `No Dexterity ${data.armorClass.nodex}<p/>` +
+      `Melee ${data.armorClass.melee}<p/>` +
+      `Melee Rear ${data.armorClass.meleerear}<p/>` +
+      `Ranged ${data.armorClass.ranged}<p/>` +
+      `Ranged Rear ${data.armorClass.rangedrear}`;
   }
 
   /**
@@ -1508,7 +1582,7 @@ export class ARSActor extends Actor {
     // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     // we do this so when a class is deleted or items that adjust hp in some way we update them
-    await this.update(await this._getClassHPData())
+    await this.update(this._getClassHPData())
     return result;
   }
 
@@ -2550,7 +2624,7 @@ export class ARSActor extends Actor {
    * @param {*} itemSource 
    * @returns 
    */
-  async getTargetCombatMods(actor, type = 'attack', itemSource) {
+  getTargetCombatMods(actor, type = 'attack', itemSource) {
     return this.getCombatMods(actor, type, 'target', itemSource)
   }
   /**
@@ -2560,7 +2634,7 @@ export class ARSActor extends Actor {
    * @param {*} itemSource 
    * @returns 
    */
-  async getAttackerCombatMods(actor, type = 'attack', itemSource) {
+  getAttackerCombatMods(actor, type = 'attack', itemSource) {
     return this.getCombatMods(actor, type, 'attacker', itemSource)
   }
   /**
@@ -2570,7 +2644,7 @@ export class ARSActor extends Actor {
    * @param {*} itemSource 
    * @returns 
    */
-  async getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
+  getCombatMods(actor, type = 'attack', direction = 'target', itemSource) {
     // console.log("actor.js getCombatMods", { actor, type, direction, itemSource })
     const atkMods = {
       value: 0,
@@ -2600,12 +2674,12 @@ export class ARSActor extends Actor {
 
     //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
     // to get the rollData from target/attacker when applied to other side?
-    async function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
+    function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
       // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
       if (modsArray && modsArray.length) {
         for (const formula of modsArray) {
           // console.log("actor.js _updateEffModsHelper", { formula })
-          const mod = parseInt(await utilitiesManager.evaluateFormulaValue(formula, thisActor.getRollData())) || 0;
+          const mod = parseInt(utilitiesManager.evaluateFormulaValueNoAsync(formula, thisActor.getRollData())) || 0;
           // console.log("actor.js _updateEffModsHelper", { mod })
           if (nested) {
             atkMods[nested][iType] += mod;
@@ -2625,15 +2699,15 @@ export class ARSActor extends Actor {
         for (const saveType in EffectMods[direction][type]) {
           // console.log("actor.js _updateEffModsHelper", { saveType })
           if (EffectMods[direction][type][saveType].length)
-            await _updateEffModsHelper(this, EffectMods[direction][type][saveType], saveType, 'save');
+            _updateEffModsHelper(this, EffectMods[direction][type][saveType], saveType, 'save');
         }
         break;
 
       default:
-        await _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
-        await _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
-        await _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
-        await _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+        _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
+        _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
+        _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
+        _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
         break;
 
     }
@@ -2733,16 +2807,16 @@ export class ARSActor extends Actor {
    * Set class name/level 
    * 
    */
-  async _prepareClassData() {
-    const rollData = this.getRollData();
+  _prepareClassData() {
+    // const rollData = this.getRollData();
     const updates = {};
     const systemVariant = ARS.settings.systemVariant;
     const activeClassCount = Object.values(this.system.activeClasses).length;
 
-    let dexACOverride = undefined;
-    if (this.system.mods?.ac?.formula?.dex) {
-      dexACOverride = this.system.mods?.formula?.ac?.dex ? await utilitiesManager.evaluateFormulaValue(this.system.mods.formula.ac.dex, rollData) : 0;
-    }
+    // let dexACOverride = undefined;
+    // if (this.system.mods?.ac?.formula?.dex) {
+    //   dexACOverride = this.system.mods?.formula?.ac?.dex ? await utilitiesManager.evaluateFormulaValue(this.system.mods.formula.ac.dex, rollData) : 0;
+    // }
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
       for (let classEntry of this.system.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
@@ -2754,7 +2828,7 @@ export class ARSActor extends Actor {
           "neededxp": classEntry.system.ranks[maxLevel - 1]?.xp || 0,
           //TODO: move this to the same methods we used for hpConFormula using _preUpdatE()?
           //store the dex ac modifier formula if anything
-          "acDex": dexACOverride !== undefined ? dexACOverride : await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
+          // "acDex": dexACOverride !== undefined ? dexACOverride : await utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData),
           // disable wisdom spell bonus using toggle in class entry
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
@@ -2784,7 +2858,7 @@ export class ARSActor extends Actor {
   }
 
   /** this is used in _preUpdate() to make sure max hps is correctly set */
-  async _getClassHPData(actor = this) {
+  _getClassHPData(actor = this) {
     // console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const systemVariant = ARS.settings.systemVariant;
@@ -2806,7 +2880,7 @@ export class ARSActor extends Actor {
         for (let classEntry of actor.system.classes) {
           const usehpConFormula = (classEntry.system.features.hpConFormula ? true : false);
           const hpBonusConResult = parseInt(
-            await utilitiesManager.evaluateFormulaValue(classEntry.system.features.hpConFormula,
+            utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.hpConFormula,
               this.getRollData()
             )) || 0;
           const lastHDLevel = parseInt(classEntry.system.features.lasthitdice) ?? 999;

@@ -578,6 +578,13 @@ ARS.selectEffectKeys = [
     { name: "system.mods.damage.multiplier.thrown", mode: 4, value: "2" },
 
     { name: "system.mods.formula.ac.dex", mode: 5, value: "@abilities.dex.defensive*2" },
+    { name: "system.mods.formula.ac.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    { name: "system.mods.formula.ac.front.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    { name: "system.mods.formula.ac.rear.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    // { name: "system.mods.formula.ac.melee.front.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    // { name: "system.mods.formula.ac.melee.rear.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    { name: "system.mods.formula.ac.ranged.front.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
+    { name: "system.mods.formula.ac.ranged.rear.value", mode: 5, value: "(floor(@rank.levels.max/2)+1)" },
     { name: "system.mods.formula.potency.resist", mode: 5, value: "floor(@rank.levels.max/4)" },
     { name: "system.mods.formula.potency.attack", mode: 5, value: "floor(@rank.levels.max/4)" },
 

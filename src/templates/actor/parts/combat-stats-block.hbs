@@ -3,7 +3,8 @@
     <legend>{{ localize "ARS.combat" }}</legend>
     <div class="flexrow combat-box">
         {{!-- armor class --}}
-        <label class="armor-icon">{{ localize "ARS.armorclass" }}</label>
+        <label class="armor-icon"
+            data-tooltip="{{actor.system.armorClass.tooltip}}">{{ localize "ARS.armorclass" }}</label>
         <div class="ac-value">{{actor.system.armorClass.normal}}</div>
 
         <div class="variant flexcol">

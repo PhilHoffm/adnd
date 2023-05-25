@@ -168,7 +168,7 @@ export default function () {
         if (!game.user.isGM) return;
 
         if (token.actor.type === 'npc') {
-            await utilitiesManager.postNPCTokenCreate(token);
+            utilitiesManager.postNPCTokenCreate(token);
         }
         //BUG: this seems to cause issue on brand new actors dropped on the map?
         // doesn't happen 100% of the time and the break is in foundry code. 

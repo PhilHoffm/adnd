@@ -40,7 +40,7 @@ export async function encounterDrop(item, dropData) {
                 }
 
                 // console.log("encounter.js encounterDrop resolve", { actor, npcr });
-                const countFor = await utilitiesManager.evaluateFormulaValue(npcr.count) || 1;
+                const countFor = utilitiesManager.evaluateFormulaValueNoAsync(npcr.count) || 1;
                 console.log(`EncounterDrop spawning ${countFor} ${actor.name}`);
                 await new Promise(async (resolve, reject) => {
                     // console.log("encounter.js encounterDrop td x/y", dropData.x, dropData.y);

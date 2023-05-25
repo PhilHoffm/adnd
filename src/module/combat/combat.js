@@ -72,7 +72,7 @@ export class CombatManager {
                     rollTotal,
                     halfDamageFromSave
                 );
-                rollTotal = await CombatManager.processWeaponMagicAndMetalResists(
+                rollTotal = CombatManager.processWeaponMagicAndMetalResists(
                     sourceActor,
                     sourceItem,
                     ammo,
@@ -148,14 +148,14 @@ export class CombatManager {
     * @param {number} rollTotal - The initial roll total before adjustments.
     * @returns {number} - The adjusted roll total after applying resistances.
     */
-    static async processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal) {
+    static processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal) {
         if (sourceItem && sourceItem.type === 'weapon') {
             // Determine if a special metal property is found in the weapon or action.
             let specialMetal = false;
 
             // Calculate target's magic potency resistance.
             const magicPotencyMod = targetActor?.system?.resistances?.magicpotency ?
-                parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
+                parseInt(utilitiesManager.evaluateFormulaValueNoAsync(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
             let targetMagicPotency = targetActor?.system?.resistances ?
                 targetActor.system.resistances.weapon.magicpotency : 0;
             if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
@@ -178,7 +178,7 @@ export class CombatManager {
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
 
-            const potencyFormulaValue = sourceActor.system.mods?.formula?.potency?.attack ? await utilitiesManager.evaluateFormulaValue(sourceActor.system.mods?.formula?.potency?.attack, sourceActor.getRollData()) : 0;
+            const potencyFormulaValue = sourceActor.system.mods?.formula?.potency?.attack ? utilitiesManager.evaluateFormulaValueNoAsync(sourceActor.system.mods?.formula?.potency?.attack, sourceActor.getRollData()) : 0;
             if (potencyFormulaValue && !isNaN(potencyFormulaValue) && potencyFormulaValue > magicPotency)
                 magicPotency = potencyFormulaValue;
 
@@ -740,8 +740,8 @@ export class CombatManager {
         };
         const attackMods = {
             effects: {
-                self: await dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item),
-                target: await targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item),
+                self: dd.source.getTargetCombatMods(targetToken?.actor, 'damage', dd.item),
+                target: targetToken?.actor.getAttackerCombatMods(dd.source, 'damage', dd.item),
             },
             status: {
                 self: statusEffects.self.damage,
@@ -755,7 +755,7 @@ export class CombatManager {
             for (const profItem of sourceActor.system.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === sourceItem.id) {
-                        const weaponDamageMod = await utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
+                        const weaponDamageMod = utilitiesManager.evaluateFormulaValueNoAsync(profItem.system.damage, sourceActor.getRollData());
                         profDamage += weaponDamageMod;
                     }
                 }

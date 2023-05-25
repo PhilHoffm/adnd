@@ -331,7 +331,7 @@ export async function useActionCharge(actor, itemSource, action) {
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;
-    const max = Number.isInteger(action.resource.count.max) ? action.resource.count.max : await evaluateFormulaValue(action.resource.count.max, actor.getRollData());
+    const max = Number.isInteger(action.resource.count.max) ? action.resource.count.max : evaluateFormulaValueNoAsync(action.resource.count.max, actor.getRollData());
     let used = action.resource.count.value;
     let itemId = action.resource.itemId;
 
@@ -480,7 +480,7 @@ export function evaluateFormulaValueNoAsync(formula, data = {}, options = {}) {
  * 
  * @param {Object} token NPC Token instance
  */
-export async function postNPCTokenCreate(token) {
+export function postNPCTokenCreate(token) {
     // wont run this if the npc token already has a .max value
     // if (!token.actor.system.attributes.hp.max) {
     const hitdice = String(token.actor.system.hitdice);
@@ -549,7 +549,7 @@ export async function postNPCTokenCreate(token) {
     const protoSizeWidth = token.actor.prototypeToken.width;
     const protoSizeHeight = token.actor.prototypeToken.height;
     const customSettingSize = (protoSizeHeight != 1 || protoSizeWidth != 1);
-    console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth }, protoSizeHeight != 1);
+    console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth, hp }, protoSizeHeight != 1);
     let sizeSetting = 1;
     switch (token.actor.system.attributes.size) {
         case 'tiny':
@@ -580,14 +580,14 @@ export async function postNPCTokenCreate(token) {
      */
     const rollData = mergeObject(token.actor.getRollData(),
         {
-            system: {
-                attributes: {
-                    hp: { max: hp }
-                }
+            // system: {
+            attributes: {
+                hp: { max: hp }
             }
+            // }
         }) || 0;
 
-    const xpTotal = await evaluateFormulaValue(token.actor.system.xp.value, rollData);
+    const xpTotal = evaluateFormulaValueNoAsync(token.actor.system.xp.value, rollData);
 
     console.log("utilities.js postNPCTokenCreate", { rollData, xpTotal })
 
@@ -610,7 +610,7 @@ export async function postNPCTokenCreate(token) {
     for (const coin in token.actor.system.currency) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
-            const coinValue = parseInt(await evaluateFormulaValue(formula, null)) || 0;
+            const coinValue = parseInt(evaluateFormulaValueNoAsync(formula, null)) || 0;
             actorUpdates[`system.currency.${coin}`] = coinValue;
         }
 
