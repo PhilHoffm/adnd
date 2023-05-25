@@ -728,7 +728,7 @@ export async function getPackItem(itemId) {
     for (const pack of allItemPacks) {
         const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
         if (foundItem) {
-            if (game.user.isGM || !pack.private) {
+            if (game.user.isGM || pack.visible) {
                 item = foundItem;
             }
             break;
@@ -997,7 +997,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
             if (item) {
                 if (item.name.toLowerCase() !== '#[cf_tempentity]') {
                     gmPackItems.push(item);
-                    if (!pack.private) {
+                    if (pack.visible) {
                         packItems.push(item);
                     }
                 }

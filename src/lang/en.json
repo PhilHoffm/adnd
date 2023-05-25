@@ -1,18 +1,7 @@
 {
-    "ACTOR.TypeCharacter": "Player Character",
-    "ACTOR.TypeLootable": "Lootable",
-    "ACTOR.TypeNpc": "Non-Player Character",
     "ARS": {
         "ActorName": "Character Name",
         "Audio": "Audio",
-        "audio": {
-            "volume":"Volume",
-            "file": "Audio File",
-            "hit": "Audio for Hit",
-            "miss": "Audio for Miss",
-            "success": "Audio for Success",
-            "failure": "Audio for Failure"
-        },
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round"
@@ -184,6 +173,14 @@
         "askattackmod": "Attack Modifier",
         "askdamagemod": "Damage Modifier",
         "attackmatrix": "Attack Matrix",
+        "audio": {
+            "failure": "Audio for Failure",
+            "file": "Audio File",
+            "hit": "Audio for Hit",
+            "miss": "Audio for Miss",
+            "success": "Audio for Success",
+            "volume": "Volume"
+        },
         "aura": {
             "permissions": {
                 "all": "All",
@@ -342,6 +339,13 @@
         "hpmax": "Max HP",
         "id": "Advanced Roleplay System",
         "identified": "Identified",
+        "importtools": {
+            "addmarkup": "Add Markup to Imported Description",
+            "expected": {
+                "npctext": "Keywords per line i.e. 'ARMOR CLASS: 5' or 'SIZE: Small', un-matched text added to description",
+                "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
+            }
+        },
         "init": "INIT",
         "initiative": "Initiative",
         "inlair": "Lair Probability",
@@ -374,13 +378,6 @@
             "skill": "Skills",
             "spell": "Spells",
             "weapon": "Weapons"
-        },
-        "importtools": {
-            "expected": {
-                "npctext":"Keywords per line i.e. 'ARMOR CLASS: 5' or 'SIZE: Small', un-matched text added to description",
-                "statblock": "NPC name: AC 5; HD 3;hp 12;THACO 18;Dmg 1d6;SZ: M 5';INT low;AL N; MV 6;XP 200"
-            },
-            "addmarkup": "Add Markup to Imported Description"
         },
         "itemattributes": "Item Attributes",
         "itembrowser": {
@@ -581,7 +578,7 @@
             "remove": "Remove Target"
         },
         "tabs": {
-            "attributes":"Attributes",
+            "attributes": "Attributes",
             "combat": "Combat",
             "description": "Description",
             "details": "Details",
@@ -624,7 +621,7 @@
         "yes": "Yes"
     },
     "EFFECT": {
-        "charge":"Charge",
+        "charge": "Charge",
         "concealed25": "25% Concealed",
         "concealed50": "50% Concealed",
         "concealed75": "75% Concealed",
@@ -638,28 +635,14 @@
         "encumbrance-moderate": "Moderate Encumbrance",
         "encumbrance-severe": "Severe Encumbrance"
     },
-    "ITEM.TypeAbility": "Ability",
-    "ITEM.TypeArmor": "Armor",
-    "ITEM.TypeBackground": "Background",
-    "ITEM.TypeBundle": "Bundle",
-    "ITEM.TypeClass": "Class",
-    "ITEM.TypeContainer": "Container",
-    "ITEM.TypeEncounter": "Encounter",
-    "ITEM.TypeItem": "Item",
-    "ITEM.TypePotion": "Potion",
-    "ITEM.TypeProficiency": "Proficiency",
-    "ITEM.TypeRace": "Race",
-    "ITEM.TypeSkill": "Skill",
-    "ITEM.TypeSpell": "Spell",
-    "ITEM.TypeWeapon": "Weapon",
     "OWNERSHIP.HintFolder": "Set permissions for all Documents in this folder and sub-folders",
     "SETTINGS": {
         "InitiativeAscending": "Ascending",
         "InitiativeAscendingTT": "Should initiative use ascending (low to high) order?",
         "audioPlayTriggers": "Play Triggers",
         "audioPlayTriggersTT": "Play save/check (success/failures), attack (hit/miss) and death sound triggers",
-        "audioTriggerCast":"Cast Spell",
-        "audioTriggerCastTT":"Audio played on cast",
+        "audioTriggerCast": "Cast Spell",
+        "audioTriggerCastTT": "Audio played on cast",
         "audioTriggerCheckFail": "Check Fail",
         "audioTriggerCheckFailTT": "Audio played on check/save failure",
         "audioTriggerCheckSuccess": "Check Success",
@@ -750,5 +733,27 @@
     "TOKEN.AuraPermissionTT": "Who can see the aura.",
     "TOKEN.AuraSquare": "Square",
     "TOKEN.AuraSquareTT": "Enable for square shaped aura.",
-    "TOKEN.HeaderAuras": "Auras"
+    "TOKEN.HeaderAuras": "Auras",
+    "TYPES": {
+        "Actor": {
+            "character": "Player Character",
+            "lootable": "Lootable",
+            "npc": "Non-Player Character"
+        },
+        "Item": {
+            "ability": "Ability",
+            "armor": "Armor",
+            "background": "Background",
+            "bundle": "Bundle",
+            "class": "Class",
+            "container": "Container",
+            "encounter": "Encounter",
+            "potion": "Potion",
+            "proficiency": "Proficiency",
+            "race": "Race",
+            "skill": "Skill",
+            "spell": "Spell",
+            "weapon": "Weapon"
+        }
+    }
 }

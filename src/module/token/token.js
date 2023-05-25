@@ -567,7 +567,7 @@ export class ARSTokenDocument extends TokenDocument {
             // check that token disposition matches what aura is suppose to effect and they are in the aura 
             if ((auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition) && tokenDistance < auraInfo.distance) {
                 if (game.ars?.config?.settings?.debugMode)
-                    console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.label}`, { token, t, effect, auraInfo })
+                    console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.name}`, { token, t, effect, auraInfo })
                 //Check that effect isnt applied already
                 if (!t.document.actor.effects.some(e => { return (e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID) })) {
 
@@ -589,7 +589,7 @@ export class ARSTokenDocument extends TokenDocument {
                                 sourceAuraUUID: sourceAuraUUID,
                             }
                         },
-                        label: `AURA:${effect.label}`,
+                        label: `AURA:${effect.name}`,
                         icon: effect.icon,
                         origin: `${token.actor.uuid}`,
                         "duration.startTime": game.time.worldTime,

@@ -182,7 +182,7 @@ async function copyFiles() {
     "assets",
     "templates",
     "module",
-    "packs",
+    // "packs",
     "sounds",
     "ui",
     "module.json",
@@ -196,12 +196,13 @@ async function copyFiles() {
       }
     }
     // get docs there
-    const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
-    const rulesDocPack = 'ruleset-documentation.db'
-    if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
-      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
-      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
-    }
+    // const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+    // const rulesDocPack = 'ruleset-documentation.db'
+    // if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
+    //   await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+    //   await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
+    // }
+
     return Promise.resolve();
   } catch (err) {
     Promise.reject(err);
@@ -347,6 +348,20 @@ async function packageBuild() {
   const manifest = getManifest();
 
   try {
+    // get docs there
+    const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+    const rulesDocPack = 'ruleset-documentation.db'
+    if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
+    }
+    return Promise.resolve();
+  } catch (err) {
+    Promise.reject(err);
+  }
+
+  try {
+
     // Remove the package dir without doing anything else
     if (argv.clean || argv.c) {
       console.log(chalk.yellow("Removing all packaged files"));

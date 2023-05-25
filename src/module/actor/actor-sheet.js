@@ -74,8 +74,8 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     // Initialize source names for actor effects
-    const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
-    await Promise.allSettled(sourceNamePromises);
+    // const sourceNamePromises = this.actor.effects.map(ae => ae._getSourceName());
+    // await Promise.allSettled(sourceNamePromises);
 
     // Populate formula evaluations and prepare action items
     await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);

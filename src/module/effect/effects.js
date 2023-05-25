@@ -21,7 +21,7 @@ export async function onManageActiveEffect(event, owner) {
     switch (a.dataset.action) {
         case "create":
             return await owner.createEmbeddedDocuments("ActiveEffect", [{
-                label: "New Effect",
+                name: "New Effect",
                 icon: "icons/svg/aura.svg",
                 origin: owner.uuid,
                 "duration.rounds": li.dataset.effectType === "temporary" ? 1 : undefined,
@@ -32,7 +32,7 @@ export async function onManageActiveEffect(event, owner) {
             return effect.sheet.render(true);
             break;
         case "delete":
-            if (await dialogManager.dialogConfirm(`Delete <b>${effect.label}</b> effect?`, 'Delete Effect')) {
+            if (await dialogManager.dialogConfirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
                 return effect.delete();
             }
             break;
@@ -81,7 +81,7 @@ export function prepareActiveEffectCategories(effects) {
 
     // Iterate over active effects, classifying them into categories
     for (let e of effects) {
-        e._getSourceName(); // Trigger a lookup for the source name
+        // e._getSourceName(); // Trigger a lookup for the source name
         if (e.isSuppressed) categories.suppressed.effects.push(e);
         else if (e.disabled) categories.inactive.effects.push(e);
         else if (e.isTemporary) categories.temporary.effects.push(e);
@@ -345,7 +345,7 @@ export async function undoEffect(targetToken, effectId) {
     if (!deleted) {
         ui.notifications.error(`Unable to find effect ${effectId} on ${targetToken.name}.`);
     } else {
-        ui.notifications.info(`Removed effect ${deleted[0].label} on ${targetToken.name}.`);
+        ui.notifications.info(`Removed effect ${deleted[0].name} on ${targetToken.name}.`);
     }
 }
 
@@ -573,7 +573,7 @@ export async function manageEffectExpirations(worldTime) {
                                 { totalValues: resultOngoing.total, totals: [resultOngoing.total], formulas: [`${count}x ${formula}`], rawformulas: [`${count}x ${formula}`], results: [resultOngoing.total] },
                                 resultOngoing.total,
                                 resultOngoing.dmgTypes,
-                                `Effect: ${effect.label}`,
+                                `Effect: ${effect.name}`,
                                 'Ongoing Effect',
                                 (resultOngoing.token.isNeutral || resultOngoing.token.isHostile) ? 'gmroll' : undefined,
                             );
