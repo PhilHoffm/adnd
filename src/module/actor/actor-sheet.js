@@ -60,7 +60,7 @@ export class ARSActorSheet extends ActorSheet {
       system: this.actor.system,
 
       // Check if the actor has any actions or action inventory
-      hasActions: this.actor.system?.actions?.length > 0 || this.actor.system.actionInventory.some(item => item.system?.actions?.length > 0),
+      hasActions: this.actor.system?.actions?.length > 0 || this.actor.actionInventory.some(item => item.system?.actions?.length > 0),
     };
 
     if (this.actor.isOwner) {
@@ -463,12 +463,13 @@ export class ARSActorSheet extends ActorSheet {
   _prepareWeaponProficiencyIndicator(data) {
 
     let profWeapons = {};
-    for (const profItem of data.system.proficiencies) {
+    for (const profItem of this.actor.proficiencies) {
       for (const weapon of Object.values(profItem.system.appliedto)) {
         profWeapons[weapon.id] = weapon.id;
       }
     } // end profs check
-    for (const weap of data.system.weapons) {
+    // for (const weap of data.system.weapons) {
+    for (const weap of this.actor.weapons) {
       let prof = false;
       if (profWeapons[weap.id]) {
         weap.system.proficient = true;
@@ -873,7 +874,7 @@ export class ARSActorSheet extends ActorSheet {
     if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
     if (xpToApply > 0 && classCount > 0) {
       const xpPerClass = Math.round(xpToApply / classCount);
-      this.actor.system.classes.forEach((classEntry) => {
+      this.actor.classes.forEach((classEntry) => {
         // const classSource = this.items.get(classEntry.id);
         if (classEntry.system.active) {
           const xpBonus = classEntry.system.xpbonus;
@@ -1498,8 +1499,8 @@ export class ARSActorSheet extends ActorSheet {
   async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
     const currentRanks = Object.values(sourceClass.system.ranks);
     if (levelup) {
-      let activeClassCount = Object.values(this.actor.system.activeClasses).length;
-      const deactiveClassCount = Object.values(this.actor.system.deactiveClasses).length;
+      let activeClassCount = Object.values(this.actor.activeClasses).length;
+      const deactiveClassCount = Object.values(this.actor.deactiveClasses).length;
 
       // console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
 
@@ -1590,7 +1591,7 @@ export class ARSActorSheet extends ActorSheet {
     };
 
     // check all active classes for save values for this level
-    this.actor.system.classes.forEach((classEntry) => {
+    this.actor.classes.forEach((classEntry) => {
       let currentLevelIndex = levelIndex;
       if (classEntry != sourceClass) {
         currentLevelIndex = this.actor.getClassLevel(classEntry) - 1;
@@ -1688,11 +1689,11 @@ export class ARSActorSheet extends ActorSheet {
    */
   _reconfigureRacialsAndBackground(level) {
 
-    for (const background of this.actor.system.backgrounds) {
+    for (const background of this.actor.backgrounds) {
       this._reconfigureAcademics(background, level);
     }
 
-    for (const race of this.actor.system.races) {
+    for (const race of this.actor.races) {
       this._reconfigureAcademics(race, level);
     }
   }
@@ -1710,7 +1711,7 @@ export class ARSActorSheet extends ActorSheet {
     let move = 0;
     let thaco = 20;
 
-    this.actor.system.classes.forEach((classEntry) => {
+    this.actor.classes.forEach((classEntry) => {
       const currentRanks = Object.values(classEntry.system.ranks);
       const maxLevelIndex = classEntry.system.advancement.length - 1;
       const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
@@ -1755,7 +1756,7 @@ export class ARSActorSheet extends ActorSheet {
 
     // go through each class and add in spell slots for levelIndex
     // this.actor.classes.forEach((classEntry) => {
-    for (const classEntry of this.actor.system.classes) {
+    for (const classEntry of this.actor.classes) {
       const currentRanks = Object.values(classEntry.system.ranks);
       const maxLevelIndex = classEntry.system.advancement.length - 1;
       // if (levelIndex <= currentRanks.length - 1) {
@@ -1799,7 +1800,7 @@ export class ARSActorSheet extends ActorSheet {
 
   async handleDroppedLootable(lootable) {
     await this.handleCurrencyCopy(lootable.system.currency);
-    let itemsData = lootable.system.inventory.map(i => {
+    let itemsData = lootable.inventory.map(i => {
       return {
         item: i,
         quantity: i.system.quantity

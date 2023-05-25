@@ -105,7 +105,7 @@ export class ARSItem extends Item {
     let profs = [];
     if (this.isOwned) {
       // get the modifiers for hit from proficiencies
-      for (const profItem of this.parent.system?.proficiencies) {
+      for (const profItem of this.parent?.proficiencies) {
         for (const weapon of Object.values(profItem.system.appliedto)) {
           if (weapon.id === this.id) {
             profs.push(profItem);

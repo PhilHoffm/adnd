@@ -154,11 +154,11 @@
                             {{!-- {{#if (eq action.resource.type 'item')}} --}}
                             {{#includes action.resource.type "item||powered"}}
                                 <div class="action-resource-trunc">
-                                    {{#if @root.actor.system.inventory}}
+                                    {{#if @root.actor.inventory}}
                                         <select name="resource.itemId">
                                             {{#select action.resource.itemId}}
                                                 <option value="">{{localize "ARS.none"}}</option>
-                                                {{#each @root.actor.system.inventory as |item idx|}}
+                                                {{#each @root.actor.inventory as |item idx|}}
                                                     <option value="{{item.id}}">{{item.name}}</option>
                                                 {{/each}}
                                             {{/select}}

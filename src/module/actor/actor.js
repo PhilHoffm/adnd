@@ -224,9 +224,9 @@ export class ARSActor extends Actor {
 
 
   /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
-  _onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId) {
+  _onUpdateDescendantDocuments(embeddedName, documents, result, options, userId) {
     // console.log("actor.js _onUpdateEmbeddedDocuments", { embeddedName, documents, result, options, userId })
-    super._onUpdateEmbeddedDocuments(embeddedName, documents, result, options, userId);
+    super._onUpdateDescendantDocuments(embeddedName, documents, result, options, userId);
 
     const promise = new Promise((resolve) => {
       resolve(this._getClassHPData());
@@ -261,10 +261,10 @@ export class ARSActor extends Actor {
 
     action.prepareDerivedData(this);
 
-    this._prepareCharacterItems(data);
+    // this._prepareCharacterItems(data);
 
     //TODO: this._prepare try this?
-    // this._prepareCharacterItems(this);
+    this._prepareCharacterItems(this);
 
     // Prepare PC specific 
     if (isPC) {
@@ -273,7 +273,7 @@ export class ARSActor extends Actor {
       // NPC specific
     }
 
-    // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of data.classes
+    // _prepareCasterLevels needs to run after _prepareCharacterItems() so we have a list of actor.classes
     // @rank.levels.{arcane|divine} TOTAL (base+mods)
     this._prepareCasterLevels(data);
 
@@ -355,7 +355,7 @@ export class ARSActor extends Actor {
             if (wis > 25) wis = 25;
             if (wis < 1) wis = 1;
             const wisBonusSlots = game.ars.config.wisdomBonusSlots[systemVariant][wis][index];
-            const disableWisBonus = this.system.classes.find(entry => entry.system.features.wisSpellBonusDisabled);
+            const disableWisBonus = this.classes.find(entry => entry.system.features.wisSpellBonusDisabled);
             // is disableWisBonus then we dont include high wis spell slot bonuses
             slotCount += disableWisBonus ? 0 : wisBonusSlots;
           }
@@ -450,7 +450,7 @@ export class ARSActor extends Actor {
     data.rank.levels.divine = parseInt(data.spellInfo.level.divine.value + parseInt(data.mods?.levels?.divine || 0));
 
     // Go through classes on character and get levels so we can reference as @rank.levels.fighter @rank.levels.paladin etc...
-    this.system.classes.forEach(classEntry => {
+    this.classes.forEach(classEntry => {
       // const match = classEntry.name.match(/^(\w+)/);
       // const className = match ? match[1].toLowerCase() : '';
       const className = classEntry.name.slugify({ strict: true });
@@ -486,7 +486,7 @@ export class ARSActor extends Actor {
     let skillStart = 0;
 
     // find the best weapon/non-weapon prof slot count starting and earned per level
-    this.system.classes.forEach(classEntry => {
+    this.classes.forEach(classEntry => {
       if (classEntry.system.proficiencies.weapon.earnLevel < weaponEarn) weaponEarn = classEntry.system.proficiencies.weapon.earnLevel;
       if (classEntry.system.proficiencies.skill.earnLevel < skillEarn) skillEarn = classEntry.system.proficiencies.skill.earnLevel;
 
@@ -513,10 +513,10 @@ export class ARSActor extends Actor {
     // calculate used weapon/non-weapon profs
     let spentWeapon = 0;
     let spentNonWeapon = 0;
-    for (const profItem of data.proficiencies) {
+    for (const profItem of this.proficiencies) {
       spentWeapon += parseInt(profItem.system.cost);
     }
-    for (const skillItem of data.skills) {
+    for (const skillItem of this.skills) {
       spentNonWeapon += parseInt(skillItem.system.features.cost);
     }
 
@@ -562,7 +562,7 @@ export class ARSActor extends Actor {
     let wornCloak = false;
     let bestWornCloak = 0;
 
-    for (const item of data.armors) {
+    for (const item of this.armors) {
 
       //if using armor damage and the protection points are 0 and max protection points > 0 dont coint it.
       if (useArmorDamage &&
@@ -652,9 +652,9 @@ export class ARSActor extends Actor {
     data.armorClass.dex = parseInt(data.abilities.dex.defensive);
 
     // get the best class acDexmod and apply it
-    if (Object.values(this.system.activeClasses).length) {
+    if (Object.values(this.activeClasses).length) {
       let acDexMod = 0;
-      this.system.classes.forEach((classEntry) => {
+      this.classes.forEach((classEntry) => {
         // const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
         const newAcDex = parseInt(utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.acDexFormula, rollData)) || 0;
         if (acDexMod > newAcDex) acDexMod = newAcDex;
@@ -1389,7 +1389,7 @@ export class ARSActor extends Actor {
     let level = type === 'max' ? 1 : Number.MAX_SAFE_INTEGER;
 
     // Iterate over each class entry
-    this.system.classes.forEach((classEntry) => {
+    this.classes.forEach((classEntry) => {
       // Get class source from item ID
       const classSource = this.items.get(classEntry.id);
 
@@ -1419,7 +1419,7 @@ export class ARSActor extends Actor {
    */
   getActiveClassCount() {
     let classCount = 0;
-    this.system.classes.forEach((classEntry) => {
+    this.classes.forEach((classEntry) => {
       if (classEntry.system.active) classCount++;
     });
 
@@ -1432,7 +1432,7 @@ export class ARSActor extends Actor {
    */
   getActiveClasses() {
     let activeClasses = []
-    this.system.classes.forEach((classEntry) => {
+    this.classes.forEach((classEntry) => {
       if (classEntry.system.active) activeClasses.push(classEntry);
     });
 
@@ -1445,7 +1445,7 @@ export class ARSActor extends Actor {
    */
   getMaxDeactiveLevel() {
     let maxLevel = 1;
-    this.system.classes.forEach((classEntry) => {
+    this.classes.forEach((classEntry) => {
       const classSource = this.items.get(classEntry.id);
       const advBundle = Object.values(classSource.system.advancement);
       if (!classSource.active && advBundle.length > maxLevel) maxLevel = advBundle.length;
@@ -1476,6 +1476,7 @@ export class ARSActor extends Actor {
         "prototypeToken.name": data.name,                                  // Set token name to actor name
         "prototypeToken.vision": true,                                     // Enable vision
         "prototypeToken.actorLink": true,                                  // Link token to actor
+        "prototypeToken.bar1.attribute": "attributes.hp",
       });
 
       // Create prototype token for NPCs
@@ -1524,6 +1525,7 @@ export class ARSActor extends Actor {
         "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER,    // Display bars for owner
         "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE,   // Set disposition as hostile
         "prototypeToken.name": data.name,                                  // Set token name to actor name
+        "prototypeToken.bar1.attribute": "attributes.hp",
       }, { insertValues: true });
 
       // Create prototype token for lootable objects
@@ -1538,6 +1540,7 @@ export class ARSActor extends Actor {
         "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.MODES.NONE, // Do not display bars
         "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
         "prototypeToken.name": data.name, // Set token name to actor name
+        "prototypeToken.bar1.attribute": '-=null',
       }, { insertValues: true });
 
       // Handle unknown actor types
@@ -1963,7 +1966,7 @@ export class ARSActor extends Actor {
     // // arcane and local divine spells
     // for (const typeOfSpell of ['arcane', 'divine']) {
     //   // check inventory for arcane spells for everyone
-    //   actor.system.spells.forEach(spell => {
+    //   actor.spells.forEach(spell => {
     //     const spellType = spell.system.type.toLowerCase();
     //     if (spellType && spellType === typeOfSpell) {
     //       const spellLevel = spell.system.level;
@@ -1977,7 +1980,7 @@ export class ARSActor extends Actor {
     //   });
     // } // end for
     for (const typeOfSpell of ["arcane", "divine"]) {
-      actor.system.spells.forEach((spell) => {
+      actor.spells.forEach((spell) => {
         const spellType = spell.system.type.toLowerCase();
         if (spellType === typeOfSpell) {
           const spellLevel = spell.system.level;
@@ -2006,7 +2009,7 @@ export class ARSActor extends Actor {
     // let majorFocusFilters = '';
     // let majorFilter = [];
     // let minorFilter = [];
-    // actor.system.classes.forEach(c => {
+    // actor.classes.forEach(c => {
     //   if (c.system.features.focus.minor)
     //     minorFilter.push(c.system.features.focus.minor.replace(/\s/g, ''))
     //   if (c.system.features.focus.major)
@@ -2111,7 +2114,7 @@ export class ARSActor extends Actor {
       });
     }
 
-    const { minorFocusFilters, majorFocusFilters } = extractFocusFilters(actor.system.classes);
+    const { minorFocusFilters, majorFocusFilters } = extractFocusFilters(actor.classes);
 
     if (minorFocusFilters || majorFocusFilters) {
       const minorSpells = filterSpellsByFocus(divineSpells, minorFocusFilters, 3);
@@ -2811,14 +2814,14 @@ export class ARSActor extends Actor {
     // const rollData = this.getRollData();
     const updates = {};
     const systemVariant = ARS.settings.systemVariant;
-    const activeClassCount = Object.values(this.system.activeClasses).length;
+    const activeClassCount = Object.values(this.activeClasses).length;
 
     // let dexACOverride = undefined;
     // if (this.system.mods?.ac?.formula?.dex) {
     //   dexACOverride = this.system.mods?.formula?.ac?.dex ? await utilitiesManager.evaluateFormulaValue(this.system.mods.formula.ac.dex, rollData) : 0;
     // }
     if (activeClassCount) { // unless n/pc has a class we dont mess with this
-      for (let classEntry of this.system.classes) {
+      for (let classEntry of this.classes) {
         // console.log("actor.js _prepareClassData classEntry", { classEntry });
         const maxLevel = Object.keys(classEntry.system.advancement).length;
         // console.log("actor.js _prepareClassData", { classEntry, maxLevel }, classEntry.system.ranks[maxLevel]?.xp);
@@ -2833,7 +2836,7 @@ export class ARSActor extends Actor {
           "wisSpellBonusDisabled": classEntry.system.features.wisSpellBonusDisabled,
         }
       };
-      const classname = this.system.classes.map(c => {
+      const classname = this.classes.map(c => {
         return [c.name, Object.values(c.system.advancement).length].filterJoin(" ");
       }).join("/");
 
@@ -2845,12 +2848,12 @@ export class ARSActor extends Actor {
       }
     }
 
-    const backgroundname = this.system.backgrounds.length ? this.system.backgrounds.map(c => c.name).join("/") : null;
-    const racename = this.system.races.length ? this.system.races.map(c => c.name).join("/") : null;
+    const backgroundname = this.backgrounds.length ? this.backgrounds.map(c => c.name).join("/") : null;
+    const racename = this.races.length ? this.races.map(c => c.name).join("/") : null;
     // set "class #level" name
 
     if (racename) {
-      this.system.racename = racename;
+      this.racename = racename;
     }
     if (backgroundname) {
       this.system.backgroundname = backgroundname;
@@ -2862,8 +2865,8 @@ export class ARSActor extends Actor {
     // console.log("actor.js _getClassHPData", duplicate(actor));
     const updates = {};
     const systemVariant = ARS.settings.systemVariant;
-    if (actor.system.activeClasses) {
-      const activeClassCount = Object.values(actor.system.activeClasses).length;
+    if (actor.activeClasses) {
+      const activeClassCount = Object.values(actor.activeClasses).length;
       if (activeClassCount) { // unless n/pc has a class we dont mess with this
         const hpMaxOrig = actor.system.attributes.hp.max;
 
@@ -2877,7 +2880,7 @@ export class ARSActor extends Actor {
         let conBonusWarrior = game.ars.config.constitutionTable[systemVariant][conScore][0][1];
         if (!conBonusWarrior) conBonusWarrior = conBonus;
         let conBonusTotal = 0;
-        for (let classEntry of actor.system.classes) {
+        for (let classEntry of actor.classes) {
           const usehpConFormula = (classEntry.system.features.hpConFormula ? true : false);
           const hpBonusConResult = parseInt(
             utilitiesManager.evaluateFormulaValueNoAsync(classEntry.system.features.hpConFormula,

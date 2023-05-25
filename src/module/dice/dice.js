@@ -594,7 +594,7 @@ export class DiceManager {
         // if this is a weapon, apply tohit mods to both actions and weapon use
         if (dd.item && dd.item.type === 'weapon') {
             // get the modifiers for hit from proficiencies
-            for (const profItem of dd.source.system.proficiencies) {
+            for (const profItem of dd.source.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === dd.item.id) {
                         const weaponHitMod = utilitiesManager.evaluateFormulaValueNoAsync(profItem.system.hit, dd.source.getRollData());
@@ -985,12 +985,12 @@ export class DiceManager {
 
         // Find worn armor for the target actor
         function findArmor(targetActor) {
-            return targetActor.system.armors.find((armor) => armor.isWornArmor);
+            return targetActor.armors.find((armor) => armor.isWornArmor);
         }
 
         // Find worn shield for the target actor
         function findShield(targetActor) {
-            return targetActor.system.armors.find((shield) => shield.isWornShield);
+            return targetActor.armors.find((shield) => shield.isWornShield);
         }
 
         // Calculate damage modifier formula for variant 1

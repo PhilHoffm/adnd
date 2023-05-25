@@ -752,7 +752,7 @@ export class CombatManager {
         let profDamage = 0;
         if (sourceItem?.type === 'weapon') {
             // get the modifiers for damage from proficiencies
-            for (const profItem of sourceActor.system.proficiencies) {
+            for (const profItem of sourceActor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === sourceItem.id) {
                         const weaponDamageMod = utilitiesManager.evaluateFormulaValueNoAsync(profItem.system.damage, sourceActor.getRollData());
@@ -929,8 +929,8 @@ export class CombatManager {
             let armorDamageTotal = 0;
             dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
             console.log("combat.js armor damage", { target, armorDamageTotal });
-            if (target?.actor.system?.armors && armorDamageTotal) {
-                target.actor.system.armors.forEach(armor => {
+            if (target?.actor?.armors && armorDamageTotal) {
+                target.actor.armors.forEach(armor => {
                     // .system.protection.points
                     if (armor.system.protection.points.value > 0) {
                         const newAP = (armor.system.protection.points.value - armorDamageTotal);

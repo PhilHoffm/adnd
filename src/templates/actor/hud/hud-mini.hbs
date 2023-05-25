@@ -20,7 +20,7 @@
 {{#if actor.system.itemActionCount}}
     <div class="mini-actions-list card-buttons hud-actions">
         <div class="grouping-border">
-            <legend>{{localize "ITEM.TypeItem"}} {{localize "ARS.actions.actionsTitle"}}</legend>
+            <legend>{{localize "TYPES.Item.item"}} {{localize "ARS.actions.actionsTitle"}}</legend>
             <div class="action-block">
                 <div class="actions actions-mini item-titles">
                     {{> "systems/ars/templates/actor/parts/actions-block-inventory-mini.hbs"}}
@@ -34,12 +34,12 @@
 {{!-- weaponslist --}}
 
 <div class="mini-weapon-list">
-    {{#if actor.system.weapons.length}}
+    {{#if actor.weapons.length}}
         <div class="grouping-border">
             <legend>{{localize "ARS.weapons"}}</legend>
             <div class="hud-actions">
-                <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.weapons.length}};">
-                    {{#each actor.system.weapons as |item id|}}
+                <div class="mini-actions-buttons" style="--action-button-size: {{actor.weapons.length}};">
+                    {{#each actor.weapons as |item id|}}
                         {{#if item.notAmmo}}
                             <li class="mini-action item flexrow weapon-combat with-background-image"
                                 data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}"
@@ -60,12 +60,12 @@
 {{!-- skillslist --}}
 
 <div class="mini-skills-list">
-    {{#if actor.system.skills.length}}
+    {{#if actor.skills.length}}
         <div class="grouping-border">
             <legend>{{localize "ARS.skills"}}</legend>
             <div class="hud-actions">
-                <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.skills.length}};">
-                    {{#each actor.system.skills as |item id|}}
+                <div class="mini-actions-buttons" style="--action-button-size: {{actor.skills.length}};">
+                    {{#each actor.skills as |item id|}}
                         <li class="mini-action item with-background-image" data-id="{{item.id}}"
                             data-type="{{item.type}}" data-tooltip="{{item.name}}"
                             style="background-image: url('{{item.img}}')">

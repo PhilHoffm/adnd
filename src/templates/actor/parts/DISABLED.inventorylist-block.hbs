@@ -6,7 +6,7 @@
                 data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend>
         <div class="category inventory">
 
-            {{#if (lookup ../actor.system (lookup ../config.inventoryTypeMaps category))}}
+            {{#if (lookup ../actor (lookup ../config.inventoryTypeMaps category))}}
                 <div class="item-list inventory">
                     <div class="actor-titles">
                         <div class="flexrow">
@@ -27,7 +27,7 @@
                             <div class="item-controls"></div>
                         </div>
                     </div>
-                    {{#each (lookup ../actor.system (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                    {{#each (lookup ../actor (lookup ../config.inventoryTypeMaps category)) as |item id|}}
                         {{#if item.inContainer}}
                         {{else}}
                             <li {{#if (eq category 'weapon') }}
@@ -102,7 +102,8 @@
                                 </div>
                                 {{!-- <div class="short-field">{{#if item.system.weight}}{{item.system.weight}}{{/if}}</div> --}}
                                 <div class="short-field">
-                                    {{#if item.system.carriedweight}}{{item.system.carriedweight}}{{/if}}</div>
+                                    {{#if item.system.carriedweight}}{{item.system.carriedweight}}{{/if}}
+                                </div>
                                 <div class="item-controls">
                                     <a class="item-control item-edit hidden" data-tooltip="Edit Item"><i
                                             class="fas fa-edit"></i></a>

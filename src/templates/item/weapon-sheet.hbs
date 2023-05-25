@@ -54,7 +54,7 @@
                             <label>Medium</label>
                             <label>Long</label>
                         </div>
-                        {{#if item.actor.system.inventory}}
+                        {{#if item.actor.inventory}}
                             <label>Ammo</label>
                         {{else}}
                             {{#if item.actor}}
@@ -76,11 +76,11 @@
                         </div>
                     </div>
                     {{#includes system.attack.type 'ranged||thrown'}}
-                        {{#if item.actor.system.inventory}}
+                        {{#if item.actor.inventory}}
                             <select name="system.resource.itemId">
                                 {{#select system.resource.itemId}}
                                     <option value="">{{localize "ARS.none"}}</option>
-                                    {{#each item.actor.system.inventory as |item idx|}}
+                                    {{#each item.actor.inventory as |item idx|}}
                                         <option value="{{item.id}}">{{item.name}}</option>
                                     {{/each}}
                                 {{/select}}

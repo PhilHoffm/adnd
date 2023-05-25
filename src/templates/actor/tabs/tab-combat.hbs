@@ -63,7 +63,7 @@
 </fieldset>
 
 {{!-- weapons --}}
-{{#if actor.system.weapons}}
+{{#if actor.weapons}}
     <div class="weapon-block">
         {{> "systems/ars/templates/actor/parts/weaponlist-block.hbs"}}
     </div>
@@ -80,7 +80,7 @@
 {{> "systems/ars/templates/actor/parts/actions-block-list.hbs" }}
 
 {{!-- skills --}}
-{{!-- {{#if actor.system.skills}} --}}
+{{!-- {{#if actor.skills}} --}}
 <div class="skill-block">
     {{> "systems/ars/templates/actor/parts/skills-block.hbs"}}
 </div>

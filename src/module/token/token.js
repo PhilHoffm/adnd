@@ -556,12 +556,14 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     async auraManagement(token, t, effect, positions = undefined) {
+        if (!token || !t) return;
+
         const sourceAuraUUID = effect.uuid;
         const auraInfo = effectManager.getAuraInfo(effect);
         // console.log("token.js auraManagement", { effect, auraInfo })
         if (auraInfo) {
-            // if token.object.center doesn't exist, the token is probably being/deleted
-            const tokenDistance = token.object?.center ? token.getDistance(t.document, positions) : Infinity;
+            // if token.object.center doesn't exist, the token is probably being/deleted or loaded in another scene
+            const tokenDistance = token?.object?.center ? token.getDistance(t.document, positions) : Infinity;
             // console.log("token.js auraManagement", { tokenDistance })
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura 

@@ -38,14 +38,18 @@ export function prepareDerivedData(object) {
             const inventoryActions = (items) => {
                 let itemCount = 0;
                 items.forEach((item) => {
+                    if (item.system.actionCount) {
+                        console.log(`action.js prepareDerivedData ${object.name}: item ${item.name} has ${item.system.actionCount}`)
+                    }
                     itemCount += item.system.actionCount;
                 });
                 return (itemCount);
             };
-            object.system.itemActionCount = inventoryActions(object.items.filter(function (item) {
-                return item.system?.location?.state === 'equipped' || item.system?.location?.state === 'carried'
-            }));
+            // object.system.itemActionCount = inventoryActions(object.items.filter(function (item) {
+            //     return item.system?.location?.state === 'equipped' || item.system?.location?.state === 'carried'
+            // }));
             // object.system.itemActionCount = inventoryActions(object.items);
+            object.system.itemActionCount = inventoryActions(object.actionInventory);
         }
 
         object.system?.actions?.forEach((action) => {
@@ -125,7 +129,7 @@ export function buildActionGroups(object, data) {
         });
     }
 
-    // console.log("action.js buildActionGroups", groupList, Object.values(groupList).length)
+    // console.log("action.js buildActionGroups", { object, groupList }, object?.name, Object.values(groupList).length)
     object.system.actionCount = Object.values(groupList).length;
     return data;
 }

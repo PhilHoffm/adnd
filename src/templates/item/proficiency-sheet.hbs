@@ -62,7 +62,7 @@
                             <select name="system.appliedto.{{index}}.id">
                                 {{#select value.id}}
                                     <option value="">{{localize "ARS.none"}}</option>
-                                    {{#each ../actor.system.weapons as |item idx|}}
+                                    {{#each ../actor.weapons as |item idx|}}
                                         <option value="{{item.id}}">{{item.name}}</option>
                                     {{/each}}
                                 {{/select}}

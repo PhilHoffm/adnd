@@ -748,6 +748,7 @@
             "class": "Class",
             "container": "Container",
             "encounter": "Encounter",
+            "item": "Item",
             "potion": "Potion",
             "proficiency": "Proficiency",
             "race": "Race",

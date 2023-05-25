@@ -32,7 +32,7 @@
             <div>
                 <input class="resource" type="number" name="system.attributes.hp.max"
                     value="{{system.attributes.hp.max}}" data-dtype="Number"
-                    {{#unless isGM}}readonly{{else}}{{#if actor.system.classes}}readonly{{/if}}{{/unless}} />
+                    {{#unless isGM}}readonly{{else}}{{#if actor.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.attributes.thaco.value"
@@ -105,7 +105,7 @@
         <div class="general-config flexrow">
             <div>
                 <input class="resource" type="number" name="system.attributes.hp.max"
-                    value="{{system.attributes.hp.max}}" data-dtype="Number" {{#if system.classes}}readonly{{/if}} />
+                    value="{{system.attributes.hp.max}}" data-dtype="Number" {{#if @root.actor.classes}}readonly{{/if}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.resistances.weapon.magicpotency"

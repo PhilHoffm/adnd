@@ -6,7 +6,7 @@ import * as debug from "../debug.js"
 
 export function addBrowserButton(app, html) {
     // console.log("item-browser.js addBrowserButton", { app, html })
-    if (app.options.id == "compendium" || app.options.id == "items") {
+    if (app.id == "compendium" || app.id == "items") {
         const browserButton = $(`<button class='item-browser' data-tooltip='Browse Items'> ` +
             `<i class='fas fa-shopping-basket'></i>` +
             `Item Browser` +
@@ -29,7 +29,8 @@ export function addBrowserButton(app, html) {
 
         });
 
-        html.find(".header-actions").append(browserButton);
+        // html.find(".directory-header").append(browserButton);
+        html.find(".header-search").before(browserButton);
     }
 }
 export class ARSItemBrowser extends Application {
