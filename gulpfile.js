@@ -196,12 +196,12 @@ async function copyFiles() {
       }
     }
     // get docs there
-    // const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
-    // const rulesDocPack = 'ruleset-documentation.db'
-    // if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
-    //   await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
-    //   await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
-    // }
+    const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+    const rulesDocPack = 'ruleset-documentation.db'
+    if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
+    }
 
     return Promise.resolve();
   } catch (err) {
@@ -346,23 +346,6 @@ async function linkUserData() {
 async function packageBuild() {
   console.log("Starting packageBuild...")
   const manifest = getManifest();
-
-  // try {
-  //   // get docs there
-  //   const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
-  //   const rulesDocPack = 'ruleset-documentation.db'
-  //   if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
-  //     console.log(`Copying ${rulesDocPath}/${rulesDocPack} to dist/packs`)
-  //     await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
-  //     console.log(`Done copying to dist/packs`)
-  //     console.log(`Copying ${rulesDocPath}/${rulesDocPack} to src/packs`)
-  //     await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
-  //     console.log(`Done copying to sec/packs`)
-  //   }
-  //   return Promise.resolve();
-  // } catch (err) {
-  //   Promise.reject(err);
-  // }
 
   try {
 

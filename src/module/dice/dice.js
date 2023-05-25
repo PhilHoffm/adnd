@@ -343,7 +343,7 @@ export class DiceManager {
         }
 
         //sound triggered using spell sound if configured
-        if (dd?.item.system?.audio?.file) {
+        if (dd?.item?.system?.audio?.file) {
             dd.item.playAudio();
         } else {
             DiceManager.playAudioCast(true, 'publicroll', false);
@@ -449,7 +449,7 @@ export class DiceManager {
             // melee/thrown/ranged
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
 
-            if (dd?.item.system?.audio?.success && dd?.item.system?.audio?.failure) {
+            if (dd?.item?.system?.audio?.success && dd?.item?.system?.audio?.failure) {
                 dd.item.playCheck(roll.rollMode, roll.bSuccess, roll.criticaled);
             } else {
                 switch (attackType) {

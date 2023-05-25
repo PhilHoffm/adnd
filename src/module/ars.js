@@ -10,7 +10,7 @@ import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
-import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSFolder, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
+import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
 // Applications
 import { ARSActorSheet } from "./actor/actor-sheet.js";
 import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -52,7 +52,7 @@ Hooks.once('init', async function () {
       ARSLootableSheet,
       ARSCombatant,
       ARSPermissionControl,
-      ARSFolder,
+      // ARSFolder,
       ARSActiveEffectConfig,
       // ARSJournalSheet,
       ARSJournalDirectory,
@@ -139,7 +139,7 @@ Hooks.once('init', async function () {
   CONFIG.ui.playlists = ARSPlaylistDirectory;
   CONFIG.ui.compendium = ARSCompendiumDirectory;
   CONFIG.ui.party = PartySidebar;
-  CONFIG.Folder.documentClass = ARSFolder;
+  // CONFIG.Folder.documentClass = ARSFolder;
   // this overrides/extends the PermissionControl app class, we 
   // do subfolder permission settings with this.
   DocumentOwnershipConfig = ARSPermissionControl;
