@@ -8,9 +8,10 @@
     "verified": "11.299"
   },
   "socket": true,
+  
   "authors": [
     {
-      "name": "Celestian",
+      "name": "ADnD Mike",
       "email": "adnd.mike@gmail.com",
       "discord": "Celestian#0854",
       "flags": {}
@@ -24,6 +25,17 @@
       "name": "English",
       "path": "lang/en.json",
       "flags": {}
+    }
+  ],
+  "background": "systems/ars/assets/system/tileset.jpg",
+  "media": [
+    {
+      "type": "cover",
+      "url": "systems/ars/assets/system/tileset.jpg"
+    },
+    {
+      "type": "setup",
+      "url": "systems/ars/assets/system/tileset.jpg"
     }
   ],
   "gridDistance": 10,
@@ -43,14 +55,6 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
-    }
-  ],
-  "media": [
-    {
-      "type": "cover",
-      "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/assets/system/tileset.jpg",
-      "loop": false,
-      "flags": {}
     }
   ],
   "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",

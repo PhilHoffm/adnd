@@ -191,7 +191,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         //be able to formulate source or target actor using {{}} for source and [[]] for target
         // const rollData = useSource? sourceActor.getRollData(): targetToken.actor.getRollData();
         const rollData = formulaActor ? formulaActor.getRollData() : null;
-        const formulaResult = utilitiesManager.evaluateFormulaValueNoAsync(formula, rollData);
+        const formulaResult = utilitiesManager.evaluateFormulaValue(formula, rollData);
         // console.log("effects.js applyActionEffect ", { formulaResult });
         return formulaResult;
     }
@@ -241,7 +241,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const formula = action.effect.duration.formula || '';
     // console.log("effects.js applyActionEffect", { formula });
     // if (formula) durationRollResult = await new Roll(String(formula), sourceActor.data).roll({ async: true });
-    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValueNoAsync(formula, sourceActor.getRollData()) : 0;
+    const durationRollResult = formula ? utilitiesManager.evaluateFormulaValue(formula, sourceActor.getRollData()) : 0;
     // console.log("effects.js applyActionEffect", { durationRollResult });
     let effectDuration = utilitiesManager.convertTimeToSeconds((formula ? durationRollResult : 0), action.effect.duration.type);
 

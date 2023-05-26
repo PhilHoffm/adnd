@@ -597,7 +597,7 @@ export class DiceManager {
             for (const profItem of dd.source.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === dd.item.id) {
-                        const weaponHitMod = utilitiesManager.evaluateFormulaValueNoAsync(profItem.system.hit, dd.source.getRollData());
+                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(profItem.system.hit, dd.source.getRollData());
                         profHit += weaponHitMod;
                         proficientWithWeapon = true;
                     }
@@ -709,7 +709,7 @@ export class DiceManager {
                 // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
                 // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
                 // that this method doesn't show the rolls for these
-                weaponMod = utilitiesManager.evaluateFormulaValueNoAsync(weaponFormulas.join("+"), dd.source.getRollData());
+                weaponMod = utilitiesManager.evaluateFormulaValue(weaponFormulas.join("+"), dd.source.getRollData());
             }
 
             if (dd.situational.mod != 0) bonusFormula.push("@situational");
@@ -1312,7 +1312,7 @@ export class DiceManager {
         const targetFormula =
             (slugifyCheckName && dd.source.system.mods.skill?.[slugifyCheckName]) ?
                 `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
-        nTarget = utilitiesManager.evaluateFormulaValueNoAsync(targetFormula, dd.source.getRollData());
+        nTarget = utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
         nTarget = parseInt(nTarget);
 
         /// apply modifiers, set label, run roll
@@ -1342,7 +1342,7 @@ export class DiceManager {
         const modFormula = dd.item.system.features.modifiers.formula ?
             dd.item.system.features.modifiers.formula : 0;
         let modRoll = modFormula ?
-            utilitiesManager.evaluateFormulaValueNoAsync(modFormula, dd.source.getRollData()) : '';
+            utilitiesManager.evaluateFormulaValue(modFormula, dd.source.getRollData()) : '';
         if ((typeof Number(modFormula) === "number" && parseInt(modFormula)) ||
             (typeof Number(modFormula) !== "number" && modFormula)) {
             mods.push('@skillMod');

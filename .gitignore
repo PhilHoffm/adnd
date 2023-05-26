@@ -75,8 +75,3 @@ src/osric.lock
 .vscode/
 src/ars.lock
 
-*.db~
-
-src/assets/system/tileset.jpg~
-
-src/assets/system/tileset.krz

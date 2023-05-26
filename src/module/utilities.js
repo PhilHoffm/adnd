@@ -331,7 +331,7 @@ export async function useActionCharge(actor, itemSource, action) {
 
     const type = action.resource.type;
     const cost = action.resource.count.cost;
-    const max = Number.isInteger(action.resource.count.max) ? action.resource.count.max : evaluateFormulaValueNoAsync(action.resource.count.max, actor.getRollData());
+    const max = Number.isInteger(action.resource.count.max) ? action.resource.count.max : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = action.resource.count.value;
     let itemId = action.resource.itemId;
 
@@ -414,7 +414,7 @@ export async function useActionCharge(actor, itemSource, action) {
  * @param {*} data 
  * @returns 
  */
-export async function evaluateFormulaValue(formula, data = {}, options = {}) {
+export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
 
     // console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
@@ -448,17 +448,17 @@ export async function evaluateFormulaValue(formula, data = {}, options = {}) {
  * @param {*} RollData 
  * @returns 
  */
-export function evaluateFormulaValueNoAsync(formula, data = {}, options = {}) {
+export function evaluateFormulaValue(formula, data = {}, options = {}) {
 
     // console.log("utilities.js evaluateFormulaValue 1", { formula, data });
     if (formula) {
         let fRoll;
         try {
             fRoll = new Roll(String(formula), data).roll({ async: false });
-            // console.log("utilities.js evaluateFormulaValueNoAsync 2", { formula, data, fRoll });
+            // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            ui.notifications.error(`utilities.js evaluateFormulaValueNoAsync() formula process error: ${err}`)
-            console.log("utilities.js evaluateFormulaValueNoAsync formula process error", { err });
+            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`)
+            console.log("utilities.js evaluateFormulaValue formula process error", { err });
             return 0
         }
         if (options && options.showRoll) {
@@ -467,7 +467,7 @@ export function evaluateFormulaValueNoAsync(formula, data = {}, options = {}) {
         }
         return fRoll.total;
     } else {
-        // console.log("utilities.js evaluateFormulaValueNoAsync NO FORMULA PASSED");
+        // console.log("utilities.js evaluateFormulaValue NO FORMULA PASSED");
         return 0;
     }
 }
@@ -588,7 +588,7 @@ export function postNPCTokenCreate(token) {
             // }
         }) || 0;
 
-    const xpTotal = evaluateFormulaValueNoAsync(token.actor.system.xp.value, rollData);
+    const xpTotal = evaluateFormulaValue(token.actor.system.xp.value, rollData);
 
     console.log("utilities.js postNPCTokenCreate", { rollData, xpTotal })
 
@@ -611,7 +611,7 @@ export function postNPCTokenCreate(token) {
     for (const coin in token.actor.system.currency) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
-            const coinValue = parseInt(evaluateFormulaValueNoAsync(formula, null)) || 0;
+            const coinValue = parseInt(evaluateFormulaValue(formula, null)) || 0;
             actorUpdates[`system.currency.${coin}`] = coinValue;
         }
 

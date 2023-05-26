@@ -155,7 +155,7 @@ export class CombatManager {
 
             // Calculate target's magic potency resistance.
             const magicPotencyMod = targetActor?.system?.resistances?.magicpotency ?
-                parseInt(utilitiesManager.evaluateFormulaValueNoAsync(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
+                parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
             let targetMagicPotency = targetActor?.system?.resistances ?
                 targetActor.system.resistances.weapon.magicpotency : 0;
             if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
@@ -178,7 +178,7 @@ export class CombatManager {
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
 
-            const potencyFormulaValue = sourceActor.system.mods?.formula?.potency?.attack ? utilitiesManager.evaluateFormulaValueNoAsync(sourceActor.system.mods?.formula?.potency?.attack, sourceActor.getRollData()) : 0;
+            const potencyFormulaValue = sourceActor.system.mods?.formula?.potency?.attack ? utilitiesManager.evaluateFormulaValue(sourceActor.system.mods?.formula?.potency?.attack, sourceActor.getRollData()) : 0;
             if (potencyFormulaValue && !isNaN(potencyFormulaValue) && potencyFormulaValue > magicPotency)
                 magicPotency = potencyFormulaValue;
 
@@ -755,7 +755,7 @@ export class CombatManager {
             for (const profItem of sourceActor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === sourceItem.id) {
-                        const weaponDamageMod = utilitiesManager.evaluateFormulaValueNoAsync(profItem.system.damage, sourceActor.getRollData());
+                        const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
                         profDamage += weaponDamageMod;
                     }
                 }

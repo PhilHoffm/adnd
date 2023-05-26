@@ -4,6 +4,7 @@ import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
 
+
 export class ImportManager {
 
     static showImportFromStatblock() {
@@ -18,7 +19,7 @@ export class ImportManager {
 
     static addImportActorButton(app, html) {
         // console.log("import-tools.js addImportFromStatblockButton", { app, html })
-        if (game.user.isGM && app.options.id == "actors") {
+        if (game.user.isGM && app.id == "actors") {
             const statblockImportButton = $(`<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import Statblock` +

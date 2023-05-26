@@ -189,6 +189,10 @@ async function copyFiles() {
     "system.json",
     "template.json",
   ];
+
+  const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+  const rulesDocFile = 'ruleset-documentation';
+
   try {
     for (const file of statics) {
       if (fs.existsSync(path.join("src", file))) {
@@ -196,10 +200,8 @@ async function copyFiles() {
       }
     }
     // get docs there
-    const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
-    const rulesDocFile = 'ruleset-documentation';
     if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
-      await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
+      // await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
       await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("dist/packs", rulesDocFile));
     }
 
@@ -207,6 +209,12 @@ async function copyFiles() {
   } catch (err) {
     Promise.reject(err);
   }
+  // we do this outside the try/catch cause we work on stuff live and we don't care if it can't copy the files
+  // because the system is currently locked.
+  if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
+    await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
+  }
+
   console.log("End copyFiles...")
 }
 

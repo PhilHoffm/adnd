@@ -545,6 +545,7 @@ export default function () {
     // Hooks.on('renderTokenHUD', async (hud, html, token) => {
     // });
 
+
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
         // console.log("hooks.js controlToken", { token, selected })
