@@ -1,3 +1,4 @@
 *.ldb binary
 src/packs binary
 src/packs/ruleset-documentation/* binary
+src/package/*.zip binary
