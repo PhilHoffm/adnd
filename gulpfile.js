@@ -197,10 +197,15 @@ async function copyFiles() {
     }
     // get docs there
     const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
-    const rulesDocPack = 'ruleset-documentation.db'
-    if (fs.existsSync(path.join(rulesDocPath, rulesDocPack))) {
-      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
-      await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
+    const rulesDocFile = 'ruleset-documentation';
+    // const rulesDocPack = 'ruleset-documentation.db'
+    // const rulesDocPack = '*'
+    console.log("path.join(rulesDocPath, rulesDocFile)", path.join(rulesDocPath, rulesDocFile))
+    if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
+      await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
+      await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("dist/packs", rulesDocFile));
+      // await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
+      // await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
     }
 
     return Promise.resolve();

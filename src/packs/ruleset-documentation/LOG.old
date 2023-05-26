@@ -1,0 +1,5 @@
+2023/05/24-22:07:22.287 12500 Delete type=3 #1
+2023/05/24-22:08:00.727 15e68 Level-0 table #5: started
+2023/05/24-22:08:00.770 15e68 Level-0 table #5: 66578 bytes OK
+2023/05/24-22:08:00.802 15e68 Delete type=0 #3
+2023/05/24-22:08:00.876 15e68 Manual compaction at level-0 from '!journal!eUvi9HpNIx73GOun' @ 72057594037927935 : 1 .. '!journal.pages!eUvi9HpNIx73GOun.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
