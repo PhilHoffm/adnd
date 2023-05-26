@@ -360,8 +360,8 @@ async function packageBuild() {
     await fs.ensureDir("package");
 
     // Initialize the zip file
-    console.log("manifest.file.id:", manifest.file.id)
-    console.log("manifest:", { manifest }, manifest.file.id)
+    // console.log("manifest.file.id:", manifest.file.id)
+    // console.log("manifest:", { manifest }, manifest.file.id)
     const zipName = `${manifest.file.id}-v${manifest.file.version}.zip`;
     const zipFile = fs.createWriteStream(path.join("package", zipName));
     const zip = archiver("zip", { zlib: { level: 9 } });
