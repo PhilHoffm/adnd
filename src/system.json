@@ -4,8 +4,8 @@
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
   "version": "2023.05.20",
   "compatibility": {
-    "minimum": "10",
-    "verified": "10.291"
+    "minimum": "11",
+    "verified": "11.299"
   },
   "socket": true,
   "authors": [
@@ -45,6 +45,14 @@
       }
     }
   ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
+      "loop": false,
+      "flags": {}
+    }
+  ],  
   "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
   "manifest": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
   "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/ars-v2023.05.20.zip",
