@@ -198,14 +198,9 @@ async function copyFiles() {
     // get docs there
     const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
     const rulesDocFile = 'ruleset-documentation';
-    // const rulesDocPack = 'ruleset-documentation.db'
-    // const rulesDocPack = '*'
-    console.log("path.join(rulesDocPath, rulesDocFile)", path.join(rulesDocPath, rulesDocFile))
     if (fs.existsSync(path.join(rulesDocPath, rulesDocFile))) {
       await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("src/packs", rulesDocFile));
       await fs.copy(path.join(rulesDocPath, rulesDocFile), path.join("dist/packs", rulesDocFile));
-      // await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("dist/packs", rulesDocPack));
-      // await fs.copy(path.join(rulesDocPath, rulesDocPack), path.join("src/packs", rulesDocPack));
     }
 
     return Promise.resolve();
@@ -365,6 +360,7 @@ async function packageBuild() {
     await fs.ensureDir("package");
 
     // Initialize the zip file
+    console.log("manifest:", { manifest }, manifest)
     const zipName = `${manifest.file.name}-v${manifest.file.version}.zip`;
     const zipFile = fs.createWriteStream(path.join("package", zipName));
     const zip = archiver("zip", { zlib: { level: 9 } });
