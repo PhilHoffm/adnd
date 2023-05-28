@@ -418,6 +418,8 @@
         "kit": "Kit",
         "learned": "Learned",
         "level": "Level",
+        "loadingItems": "Loading Item Data",
+        "loadingItemBrowser": "Loading Item Browser Data",
         "location": "Location",
         "locationStates": {
             "carried": "Carried",

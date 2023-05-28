@@ -286,12 +286,14 @@ export class ARSTokenDocument extends TokenDocument {
             const token = this;
 
             const light = {
-                dim: 0,
-                bright: 0,
-                angle: 0,
-                luminosity: token.light.luminosity,
+                dim: token.actor.prototypeToken.light.dim || 0,
+                bright: token.actor.prototypeToken.light.bright || 0,
+                angle: token.actor.prototypeToken.light.angle || 0,
+                alpha: token.actor.prototypeToken.light.alpha || 0.5,
+                color: token.actor.prototypeToken.light.color || '#FFFFFF',
+                luminosity: token.actor.prototypeToken.light.luminosity,
                 animation: {
-                    type: 0,
+                    type: token.actor.prototypeToken.light.animation.type || 0,
                 }
             };
 
@@ -313,7 +315,8 @@ export class ARSTokenDocument extends TokenDocument {
                             const luminosity = parseFloat(details.luminosity) || 0;
 
                             // Update light object properties if the conditions are met
-                            if (light.dim < dim || (light.dim === 0 && dim)) {
+                            // if (light.dim < dim || (light.dim === 0 && dim)) {
+                            if (dim) {
                                 light.dim = dim;
                                 light.bright = bright;
                                 light.angle = angle;

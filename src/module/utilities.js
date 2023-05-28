@@ -694,10 +694,10 @@ export function sortByLevel(a, b) {
  * @returns 
  */
 export async function getItem(itemId) {
+    // look for item in world first
     let item = getWorldItem(itemId);
-    // console.log("utilitiesManager.js getItem 1", { itemId, item });
+    // if not in world, find in packs
     if (!item) item = await getPackItem(itemId);
-    // console.log("utilitiesManager.js getItem 2", { itemId, item });
     return item;
 }
 
@@ -989,11 +989,20 @@ export function convertTimeToSeconds(count = 1, type = 'round') {
 export async function getPackItems(objectType = 'Item', isGM = false) {
     // console.log("utilities.js getPackItems", { objectType, isGM })
     const allItemPacks = game.packs.filter(i => i.metadata.type === objectType);
+    // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
+    const maxPacks = allItemPacks.length;
     let gmPackItems = [];
     let packItems = [];
+    // for (const [i, pack] of allItemPacks) {
+    let count = 1;
     for (const pack of allItemPacks) {
-        // console.log("utilities.js getPackItems", { pack }, pack.collection)
+        let itemCount = 1;
+        // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         for (const entry of pack.index) {
+            SceneNavigation.displayProgressBar({
+                label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${pack.title}`,
+                pct: ((itemCount / pack.index.size) * 100).toFixed(0)
+            });
             const item = await game.packs.get(pack.collection).getDocument(entry._id);
             if (item) {
                 gmPackItems.push(item);
@@ -1002,7 +1011,9 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
                 }
             }
             // console.log("utilities.js getPackItems", { entry })
+            itemCount++;
         };
+        count++;
     };
 
     if (isGM) return gmPackItems;
@@ -1010,7 +1021,7 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     return packItems;
 }
 
-/**
+/**getPack
  * 
  * Check for sale npc/lootable npc actor locks
  * If the player is no longer active, remove it.
