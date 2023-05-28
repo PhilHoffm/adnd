@@ -263,7 +263,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         "changes": await _evalKeys(foundry.utils.deepClone(action.effect.changes)),
     }], { parent: targetToken.actor });
     // console.log("effects.js effect", { effect });
-    const appliedEffect = Object.values(effect)[0];
+    const appliedEffect = Object?.values(effect)?.[0];
     console.log("effects.js applyActionEffect", { appliedEffect });
 
     // TODO what does .priority do?

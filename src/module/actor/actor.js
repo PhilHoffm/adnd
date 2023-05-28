@@ -2523,7 +2523,7 @@ export class ARSActor extends Actor {
 
         case 'type':
           const types = actor.type === 'character' ?
-            [actor.system.details.race.name.toLowerCase().trim()] :
+            [actor.system.details?.race?.name?.toLowerCase()?.trim()] :
             actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
           const triggerTypes = triggerValue?.toLowerCase().split(',').map(text => text.trim());
           const foundTypeMatch = triggerTypes?.some(typeTrigger => { return types.includes(typeTrigger) })
@@ -2903,7 +2903,10 @@ export class ARSActor extends Actor {
           }
         }
         // if current hp is greater than max now or currentHP == 0, adjust to current max.
-        if (currentHP > maxHP || currentHP === 0) {
+
+        // changing on currentHP 0 resets hp when they are "dead" or at 0.
+        // if (currentHP > maxHP || currentHP === 0) {
+        if (currentHP > maxHP || currentHP === undefined || currentHP === null) {
           currentHP = maxHP;
         }
 
