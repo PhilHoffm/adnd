@@ -7,7 +7,7 @@ export async function buildPackItemList() {
     console.log("Building pack items list for game.ars.library.packs.items", { game });
     const packItems = await utilitiesManager.getPackItems('Item', game.user.isGM);
     game.ars.library['packs'] = { items: packItems };
-    console.log("Pack items list built as game.ars.library.packs.items", { game });
+    console.log("Pack items list built as game.ars.library.packs.items", { packItems });
 }
 /**
  * 

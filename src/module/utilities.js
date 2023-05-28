@@ -992,15 +992,13 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     let gmPackItems = [];
     let packItems = [];
     for (const pack of allItemPacks) {
-        // console.log("utilities.js getPackItems", { pack })
+        // console.log("utilities.js getPackItems", { pack }, pack.collection)
         for (const entry of pack.index) {
             const item = await game.packs.get(pack.collection).getDocument(entry._id);
             if (item) {
-                if (item.name.toLowerCase() !== '#[cf_tempentity]') {
-                    gmPackItems.push(item);
-                    if (pack.visible) {
-                        packItems.push(item);
-                    }
+                gmPackItems.push(item);
+                if (pack.visible) {
+                    packItems.push(item);
                 }
             }
             // console.log("utilities.js getPackItems", { entry })
