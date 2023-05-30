@@ -303,7 +303,7 @@ export class ImportSheet extends FormApplication {
         const fieldMappings = {
             ac: { matchStrings: ['AC'], type: 'string' },
             acNote: { matchStrings: ['AC'], type: 'string' },
-            hd: { matchStrings: ['HD'], type: 'string' },
+            hd: { matchStrings: ['HD', 'HitDice'], type: 'string' },
             hp: { matchStrings: ['hp', 'HP'], type: 'number' },
             specialDefense: { matchStrings: ['SD'], type: 'string' },
             specialAttacks: { matchStrings: ['SA'], type: 'string' },
@@ -336,6 +336,12 @@ export class ImportSheet extends FormApplication {
             block.ac = 10;
         }
         block.xp = parseInt(block.xp?.replace(/,/g, '')?.match(/\d+/)?.[0]) || 1;
+
+        const diceRollDamage = block.damage ? block.damage.replace(/(\d+)-(\d+)/g, (match, min, max) => {
+            const diceRoll = utilitiesManager.convertToDiceRoll(`${min}-${max}`);
+            return diceRoll;
+        }) : '';
+        block.damage = diceRollDamage;
 
         const npcName = block.name;
         const npcImage = "icons/svg/mystery-man.svg";
