@@ -51,7 +51,7 @@ export class ARSItemBrowser extends Application {
     initFilters() {
         this.filters = {
             type: 'item', // Filter by item type
-            source: 'All', // Filter by source, default is 'All'
+            source: 'all', // Filter by source, default is 'All'
             general: {
                 name: '', // Filter by name
                 description: '', // Filter by description
@@ -157,10 +157,10 @@ export class ARSItemBrowser extends Application {
 
         data.items = this.items;
         // filter item list by source
-        if (this.filters.source && this.filters.source !== 'All') {
+        if (this.filters.source && this.filters.source !== 'all') {
             data.items = data.items.filter((i) => {
                 return (
-                    (this.filters.source === 'World' && !i.pack) ||
+                    (this.filters.source === 'world' && !i.pack) ||
                     (i.pack === this.filters.source)
                 );
             });
@@ -189,8 +189,19 @@ export class ARSItemBrowser extends Application {
         }
         // end special filters
 
-        const sourceList = ['All', 'World'];
-        const sources = this.items.filter(i => i.pack).forEach(m => { if (!sourceList.includes(m.pack)) sourceList.push(m.pack) });
+        // const sourceList = ['All', 'World'];
+        // const sources = this.items.filter(i => i.pack).forEach(m => { if (!sourceList.includes(m.pack)) sourceList.push(m.pack) });
+
+        const sourceList = [{ 'label': 'All', 'value': 'all' }, { 'label': 'World', 'value': 'world' }];
+        const sources = this.items.filter(i => i.pack).forEach(m => {
+            if (!sourceList.some(obj => obj.value === m.pack)) {
+                const pack = game.packs.get(m.pack);
+                sourceList.push({ 'label': pack.metadata.label, 'value': m.pack });
+            }
+        });
+        // set the source filter to a readable name
+        data.filters.sourceName = sourceList.find(entry => entry.value === this.filters.source).label || 'MISSING';
+
         data.sourceList = sourceList;
         // console.log("item-browser.js getData", { data })
         return data;

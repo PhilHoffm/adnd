@@ -551,8 +551,11 @@ export default function () {
         // console.log("hooks.js controlToken", { token, selected })
 
         // only GM can see the quick buttons
-        if (game.user.isGM)
-            await actionsHUD(token, selected);
+        if (game.user.isGM) {
+            if (token?.actor?.type !== "lootable")
+                actionsHUD(token, selected);
+        }
+
     });
 
     Hooks.on("renderSidebar", async (app, html) => {

@@ -430,6 +430,15 @@ export class DiceManager {
 
         console.log("dice.js rollAttack", { dd });
 
+        // we add the situational prompt here so it's also used for actions
+        let situationalFlavor = dd.item ? await dd.item.getStatBlock() : 'Attacking ...';
+        const attackDetails = dd.data?.event?.ctrlKey ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
+        dd.options.acLocation = attackDetails?.acLocation || 'normal';
+        dd.options.situational = {
+            mod: attackDetails?.mod || 0,
+            rollMode: attackDetails?.rollMode || undefined,
+        };
+
         // only show weapon in flavor if it's truely identified (even if DM)
         (dd.options.label = dd.item ?
             (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("ARS.unknown")} ${dd.item.type}`) + ` attack` :

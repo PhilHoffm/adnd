@@ -1589,7 +1589,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   text-align: center;
 }
 
-table, tr, th, td {
+.character table, .character tr, .character th, .character td, .npc table, .npc tr, .npc th, .npc td {
   padding: 1px;
 }
 

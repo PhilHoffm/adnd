@@ -1536,7 +1536,7 @@ export class ARSActor extends Actor {
         "prototypeToken.brightSight": 0,                                  // No vision range without light
         "prototypeToken.dimSight": 0,
         "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER,    // Display name for owner
-        "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.MODES.NONE, // Do not display bars
+        "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE, // Do not display bars
         "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
         "prototypeToken.name": data.name, // Set token name to actor name
         "prototypeToken.bar1.attribute": '-=null',
@@ -2286,27 +2286,27 @@ export class ARSActor extends Actor {
    * @param {*} item 
    */
   async _makeAttackWithItem(event, item) {
-    const byPass = event?.ctrlKey;
+    // const byPass = event?.ctrlKey;
 
-    let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
-    const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
-    if (attackDetails || byPass) {
-      const dd = ARSDicer.create(
-        {
-          event: event,
-          sourceActor: this,
-          sourceItem: item,
-          sourceAction: null,
-        },
-        {
-          isCastSpell: false,
-          isWeapon: true,
-          isAction: false,
-          acLocation: attackDetails ? attackDetails.acLocation : 'normal',
-          situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
-        });
-      DiceManager.rollAttack(dd);
-    }
+    // let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
+    // const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
+    // if (attackDetails || byPass) {
+    const dd = ARSDicer.create(
+      {
+        event: event,
+        sourceActor: this,
+        sourceItem: item,
+        sourceAction: null,
+      },
+      {
+        isCastSpell: false,
+        isWeapon: true,
+        isAction: false,
+        // acLocation: attackDetails ? attackDetails.acLocation : 'normal',
+        // situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
+      });
+    DiceManager.rollAttack(dd);
+    // }
 
   }
 
