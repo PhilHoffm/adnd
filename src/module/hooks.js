@@ -84,7 +84,7 @@ export default function () {
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             if (game.user.isGM) {
-                await effect.parent?.getToken().checkForAuras();
+                await effect.parent?.getToken()?.checkForAuras();
             }
             // console.log("hooks.js updateActiveEffect", { auraFound });
             // canvas.tokens.placeables.forEach(t => {

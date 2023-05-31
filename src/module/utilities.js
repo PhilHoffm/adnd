@@ -991,32 +991,27 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     const allItemPacks = game.packs.filter(i => i.metadata.type === objectType);
     // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
     const maxPacks = allItemPacks.length;
-    let gmPackItems = [];
     let packItems = [];
-    // for (const [i, pack] of allItemPacks) {
     let count = 1;
     for (const pack of allItemPacks) {
         let itemCount = 1;
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
-        for (const entry of pack.index) {
-            SceneNavigation.displayProgressBar({
-                label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${pack.title}`,
-                pct: ((itemCount / pack.index.size) * 100).toFixed(0)
-            });
-            const item = await game.packs.get(pack.collection).getDocument(entry._id);
-            if (item) {
-                gmPackItems.push(item);
-                if (pack.visible) {
+        if (pack.visible) {
+            for (const entry of pack.index) {
+                SceneNavigation.displayProgressBar({
+                    label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${pack.title}`,
+                    pct: ((itemCount / pack.index.size) * 100).toFixed(0)
+                });
+                const item = await game.packs.get(pack.collection).getDocument(entry._id);
+                if (item) {
                     packItems.push(item);
                 }
-            }
-            // console.log("utilities.js getPackItems", { entry })
-            itemCount++;
-        };
+                // console.log("utilities.js getPackItems", { entry })
+                itemCount++;
+            };
+        }
         count++;
     };
-
-    if (isGM) return gmPackItems;
 
     return packItems;
 }
