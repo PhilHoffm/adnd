@@ -167,7 +167,7 @@ export default function () {
         console.log("Hooks:createToken", { token, options, id });
         if (!game.user.isGM) return;
 
-        if (token.actor.type === 'npc') {
+        if (token.actor.type === 'npc' && !token.actorLink) {
             utilitiesManager.postNPCTokenCreate(token);
         }
         //BUG: this seems to cause issue on brand new actors dropped on the map?
