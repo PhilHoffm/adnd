@@ -188,6 +188,7 @@ async function copyFiles() {
     "module.json",
     "system.json",
     "template.json",
+    "ARS-COMPATIBILITY.md",
   ];
 
   const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
@@ -259,6 +260,7 @@ async function clean() {
       "module.json",
       "system.json",
       "template.json",
+      "ARS-COMPATIBILITY.md",
     );
   }
 

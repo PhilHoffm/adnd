@@ -4,7 +4,8 @@
         "Audio": "Audio",
         "COMBAT": {
             "casting": "Casting State",
-            "delay": "Delay actor turn to end of round"
+            "delay": "Delay actor turn to end of round",
+            "targetCombatant": "Target this combatant"
         },
         "CharacterName": "Character Name",
         "NPCName": "NPC Name",

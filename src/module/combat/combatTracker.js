@@ -60,7 +60,7 @@ export class ARSCombatTracker extends CombatTracker {
         const combat = this.viewed;
         const c = combat.combatants.get(li.dataset.combatantId);
 
-        // console.log("combatTracker.js _onCombatantControl", { combat, c }, this);
+        console.log("combatTracker.js _onCombatantControl", { combat, c }, this, event.shiftKey);
 
         // Switch control action
         switch (btn.dataset.control) {
@@ -95,10 +95,25 @@ export class ARSCombatTracker extends CombatTracker {
                 if (c.id == combat.combatant.id) {
                     // if the combatant and this person are the same, flip to next turn
                     // and reset initiative to last +1
-                    await combat.nextTurn();
+                    await combat.nextTurn(true);
                     return combat.setInitiative(c.id, lastInit + 1)
                 }
                 break;
+
+            // Target the Combatant
+            case "targetCombatant": {
+                const targetToken = c.token; //canvas.tokens.get(c.tokenId);
+                const currentCombatant = combat.combatant;
+                const sourceToken = currentCombatant.token;
+                console.log("combatTracker.js _onCombatantControl targetCombatant", { targetToken, combat, currentCombatant, sourceToken })
+                if (!canvas.ready || (c.sceneId !== canvas.scene.id)) return;
+                if (!targetToken.object.visible) return ui.notifications.warn(game.i18n.localize("COMBAT.PingInvisibleToken"));
+                targetToken.object.setTarget(true, { user: game.user, releaseOthers: !event.shiftKey, groupSelection: true });
+                // await canvas.ping(targetToken.object.center);
+            }
+                break;
+
+
         }
     }
 }
@@ -161,7 +176,7 @@ export class ARSCombat extends Combat {
      * Advance the combat to the next turn
      * @return {Promise<Combat>}
      */
-    async nextTurn() {
+    async nextTurn(delayTurn = false) {
         console.log("combatTracker.js nextTurn START", this);
 
         // using this to try and block race condition where system
@@ -180,8 +195,14 @@ export class ARSCombat extends Combat {
                 next = i;
                 break;
             }
-        }
-        else next = turn + 1;
+        } else if (delayTurn) {
+            for (let [i, t] of this.turns.entries()) {
+                if (i < turn) continue;
+                next = i;
+                break;
+            }
+
+        } else next = turn + 1;
 
         // Maybe advance to the next round
         let round = this.round;
@@ -394,18 +415,19 @@ export async function _preUpdateCombat(combat, updateData, options, userId) {
  * @param {*} options 
  * @param {*} userId 
  */
-export async function _updateCombat(combat, updateData, options, userId) {
-    console.log("combatTracker.js _updateCombat 1", { combat, updateData, options, userId });
+// export async function _updateCombat(combat, updateData, options, userId) {
+export async function combatTurn(combat, updateData) {
+    console.log("combatTracker.js combatTurn 1", { combat, updateData });
     const initVolumeSound = game.settings.get("ars", "initVolumeSound");
     const roundUpdate = hasProperty(updateData, "round");
     const turnUpdate = hasProperty(updateData, "turn");
-    // console.log("combatTracker.js _updateCombat 2", { roundUpdate, turnUpdate }, "COMBAT:", duplicate(combat));
-    // console.log("combatTracker.js _updateCombat", { combat, updateData, options, userId, roundUpdate, turnUpdate });
+    // console.log("combatTracker.js combatTurn 2", { roundUpdate, turnUpdate }, "COMBAT:", duplicate(combat));
+    // console.log("combatTracker.js combatTurn", { combat, updateData, options, userId, roundUpdate, turnUpdate });
     if (roundUpdate && !game.ars.config.muteInitiativeSound) {
         const initRoundSound = game.settings.get("ars", "initRoundSound");
         const playRoundSound = game.settings.get("ars", "playRoundSound");
         if (playRoundSound) {
-            // console.log("combatTracker.js _updateCombat playRoundSound", playRoundSound);
+            // console.log("combatTracker.js combatTurn playRoundSound", playRoundSound);
             AudioHelper.play({ src: initRoundSound, volume: initVolumeSound });
         }
         // start of the new round
@@ -415,12 +437,12 @@ export async function _updateCombat(combat, updateData, options, userId) {
             combat.processNewRound();
         }
     } else if (turnUpdate && !game.ars.config.muteInitiativeSound) {
-        // console.log("combatTracker.js _updateCombat TURNUPDATE =======>", combat.turn);
+        // console.log("combatTracker.js combatTurn TURNUPDATE =======>", combat.turn);
         const token = combat.combatant.token;
-        // console.log("combatTracker.js _updateCombat", { token, turnUpdate }, getProperty(updateData, 'turn'));
+        // console.log("combatTracker.js combatTurn", { token, turnUpdate }, getProperty(updateData, 'turn'));
         const playTurnSound = game.settings.get("ars", "playTurnSound");
         if (token.isOwner && playTurnSound && combat.turn !== 0) {
-            // console.log("combatTracker.js _updateCombat playTurnSound", playTurnSound);
+            // console.log("combatTracker.js combatTurn playTurnSound", playTurnSound);
             const initTurnSound = game.settings.get("ars", "initTurnSound");
             AudioHelper.play({ src: initTurnSound, volume: initVolumeSound });
         }
@@ -439,8 +461,8 @@ export async function _updateCombat(combat, updateData, options, userId) {
         // const turnCount = getProperty(updateData, "turn");
         // next Combatants Turn
     } else {
-        // console.log("combatTracker.js _updateCombat");
+        // console.log("combatTracker.js combatTurn");
     }
 
-    // console.log("combatTracker.js _updateCombat");
+    // console.log("combatTracker.js combatTurn");
 }

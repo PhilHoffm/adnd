@@ -60,3 +60,8 @@
         }
     }
 }
+
+// this is so GM screen text is not white on light background
+div.gm-screen-grid-cell-content-wrapper > div > div > aside {
+        color:black !important;
+}

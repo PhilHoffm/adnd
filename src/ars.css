@@ -1729,3 +1729,7 @@ article.journal-entry-page section.journal-page-content h4, article.journal-entr
   min-width: 0;
   max-width: 40px;
 }
+
+div.gm-screen-grid-cell-content-wrapper > div > div > aside {
+  color: black !important;
+}
