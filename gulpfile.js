@@ -403,7 +403,7 @@ async function packageBuild() {
 
   // if (fs.existsSync("src/system.json")) {
   try {
-    await fs.copy("src/system.json", packagePath);
+    await fs.copy("src/system.json", join(packagePath, "system.json"));
   } catch (err) {
     console.error(`In package trying to copy src/system.json: ${err}`)
   }
