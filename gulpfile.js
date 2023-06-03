@@ -15,6 +15,7 @@ const git = require("gulp-git");
 const argv = require("yargs").argv;
 
 sass.compiler = require("sass");
+const mkdirp = require('mkdirp');
 
 function getConfig() {
   console.log("Starting getConfig...")
@@ -356,6 +357,7 @@ async function linkUserData() {
 async function packageBuild() {
   console.log("Starting packageBuild...")
   const manifest = getManifest();
+  const packagePath = `package/v${manifest.file.version}`;
 
   try {
 
@@ -367,13 +369,15 @@ async function packageBuild() {
     }
 
     // Ensure there is a directory to hold all the packaged versions
-    await fs.ensureDir("package");
+    // await fs.ensureDir("package");
+    console.log("packagePath:", packagePath)
+    mkdirp.sync(packagePath);
 
     // Initialize the zip file
     // console.log("manifest.file.id:", manifest.file.id)
     // console.log("manifest:", { manifest }, manifest.file.id)
     const zipName = `${manifest.file.id}-v${manifest.file.version}.zip`;
-    const zipFile = fs.createWriteStream(path.join("package", zipName));
+    const zipFile = fs.createWriteStream(path.join(packagePath, zipName));
     const zip = archiver("zip", { zlib: { level: 9 } });
 
     zipFile.on("close", () => {
@@ -396,6 +400,15 @@ async function packageBuild() {
   } catch (err) {
     Promise.reject(err);
   }
+
+  // if (fs.existsSync("src/system.json")) {
+  try {
+    await fs.copy("src/system.json", packagePath);
+  } catch (err) {
+    console.error(`In package trying to copy src/system.json: ${err}`)
+  }
+
+  // }
   console.log("End packageBuild...")
 }
 
@@ -473,7 +486,7 @@ function updateManifest(cb) {
     /* Update URLs */
 
     // const result = `${rawURL}/main/v${manifest.file.version}/package/${manifest.file.id}-v${manifest.file.version}.zip`;
-    const result = `${rawURL}/main/package/${manifest.file.id}-v${manifest.file.version}.zip`;
+    const result = `${rawURL}/main/package/v${manifest.file.version}/${manifest.file.id}-v${manifest.file.version}.zip`;
 
     manifest.file.url = repoURL;
     manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
