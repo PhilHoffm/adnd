@@ -133,6 +133,7 @@ export class ARSCombatTracker extends CombatTracker {
                 // } else {
                 //     // otherwise user is setting target themselves using CT
                 targetToken.object.setTarget(true, { user: game.user, releaseOthers: !event.shiftKey, groupSelection: true });
+                ui.combat.render();
                 // }
             }
                 break;

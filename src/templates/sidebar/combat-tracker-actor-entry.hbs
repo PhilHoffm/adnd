@@ -3,7 +3,7 @@
 {{log "combat-tracker-actor-entry.hbs turn" turn}}
 {{log "combat-tracker-actor-entry.hbs cturn" cturn}} --}}
 
-{{!-- {{log "combat-tracker-actor-entry.hbs this.combatant.token.disposition>>>" this.combatant.token.disposition}} --}}
+{{!-- {{log "combat-tracker-actor-entry.hbs this.combatant.token>>>" this.combatant.token}} --}}
 
 <li class="combatant actor directory-item flexrow {{this.css}}" data-combatant-id="{{this.id}}">
     <img class="token-image" data-src="{{this.img}}" data-tooltip="{{this.name}}" />
@@ -25,11 +25,12 @@
             {{/if}}
             {{#if this.canPing}}
                 <a class="combatant-control" data-tooltip="COMBAT.PingCombatant" data-control="pingCombatant">
-                    <i class="fa-solid fa-bullseye-arrow"></i>
+                    <i class="fas fa-wifi"></i>
                 </a>
                 <a class="combatant-control" data-tooltip="{{localize 'ARS.COMBAT.targetCombatant'}}"
                     data-control="targetCombatant">
-                    <i class="fas fa-bullseye" style="color: rgb(184, 87, 87);"></i></a>
+                    <i class="fa-solid fa-bullseye-arrow"
+                        style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></i></a>
             {{/if}}
             {{#if this.owner}}
                 <a class="combatant-control {{#if this.combatant.flags.ars.initCasting}}active{{/if}}"
