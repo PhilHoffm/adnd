@@ -102,14 +102,38 @@ export class ARSCombatTracker extends CombatTracker {
 
             // Target the Combatant
             case "targetCombatant": {
+
                 const targetToken = c.token; //canvas.tokens.get(c.tokenId);
-                const currentCombatant = combat.combatant;
-                const sourceToken = currentCombatant.token;
-                console.log("combatTracker.js _onCombatantControl targetCombatant", { targetToken, combat, currentCombatant, sourceToken })
-                if (!canvas.ready || (c.sceneId !== canvas.scene.id)) return;
-                if (!targetToken.object.visible) return ui.notifications.warn(game.i18n.localize("COMBAT.PingInvisibleToken"));
+                // I tried to get this to let GM set the target for whomever owns
+                // the current token with initiative but couldn't get it working.
+                // For now, the player can use it to set it themselves.
+
+                // const currentCombatant = combat.combatant;
+                // const sourceToken = currentCombatant.token;
+                // console.log("combatTracker.js _onCombatantControl targetCombatant",
+                //     { targetToken, combat, currentCombatant, sourceToken });
+                // if (!canvas.ready || (c.sceneId !== canvas.scene.id)) return;
+                // if (!targetToken.object.visible) return ui.notifications.warn(game.i18n.localize("COMBAT.PingInvisibleToken"));
+                // // allow GM to set target for player
+                // if (game.user.isGM) {
+                //     const defaultLevel = sourceToken.actor.ownership?.['default'] || 0;
+                //     for (const activeUser of game.users) {
+                //         // find active game.user that has perms for this token, if so change target for them
+                //         if (activeUser.active &&
+                //             ((defaultLevel >= 3) ||
+                //                 (sourceToken.actor.ownership?.[activeUser.id] >= 3))
+                //         ) {
+                //             // targetToken.object.setTarget(true, { user: activeUser, releaseOthers: !event.shiftKey, groupSelection: true });
+                //             activeUser.targets.add(targetToken.object)
+                //         } else {
+                //             // otherwise no owners found we just set target for GM
+                //             targetToken.object.setTarget(true, { user: game.user, releaseOthers: !event.shiftKey, groupSelection: true });
+                //         }
+                //     }
+                // } else {
+                //     // otherwise user is setting target themselves using CT
                 targetToken.object.setTarget(true, { user: game.user, releaseOthers: !event.shiftKey, groupSelection: true });
-                // await canvas.ping(targetToken.object.center);
+                // }
             }
                 break;
 
