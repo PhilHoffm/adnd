@@ -46,6 +46,6 @@
   ],
   "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
   "manifest": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/ars-v2023.05.13.zip",
+  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/v2023.05.13/ars-v2023.05.13.zip",
   "license": "LICENSE.md"
 }
