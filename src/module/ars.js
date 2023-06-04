@@ -130,7 +130,6 @@ Hooks.once('init', async function () {
   }
 
   console.log("CONFIG===============", CONFIG)
-  // CONFIG.Token.objectClass = ARSToken;
   CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
   CONFIG.ui.combat = ARSCombatTracker;
   CONFIG.ui.journal = ARSJournalDirectory;

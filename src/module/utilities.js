@@ -247,7 +247,9 @@ async function setHealthStatusMarkers(targetActor) {
     if (token) {
         // console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
-        const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
+        // const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
+        // const alreadyDown = token.actor?.effects.some(e => Object.keys(e.statuses).includes('dead'));
+        const alreadyDown = token.actor.hasStatusEffect('dead');
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === 'dead');
         // const defeatedIcon = ARS.icons.general.combat.effects.defeated;
@@ -619,11 +621,7 @@ export function postNPCTokenCreate(token) {
     // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
     // use this for token update instead?
     Hooks.call("arsUpdateToken", this, token, tokenUpdates, 300);
-    // const _timeout1 = setTimeout(async () => await token.update(tokenUpdates), 300);
-
     Hooks.call("arsUpdateActor", token.actor, actorUpdates);
-    // without this I sometimes will see (50%) errors with hud.*
-    // const _timeout2 = setTimeout(async () => await token.actor.update(actorUpdates), 300);
 }
 
 /**
@@ -1052,6 +1050,7 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns 
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
+    console.log("utilities.js rollInitiativeWithSpeed", { actor, item, manualRoll })
     const initiativeUseSpeed = game.settings.get("ars", "initiativeUseSpeed");
     if (initiativeUseSpeed && item &&
         actor.getCombatant() &&

@@ -234,7 +234,7 @@ export class ARSActor extends Actor {
     promise.then(async (classHPData) => {
       await this.update(classHPData);
       await this.getToken()?.updateLight();
-      await this.getToken()?.updateVision();
+      await this.getToken()?.updateSight();
     });
   }
   /**
@@ -2935,7 +2935,8 @@ export class ARSActor extends Actor {
    * 
    */
   hasStatusEffect(statusName = '') {
-    const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
+    // const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
+    const status = statusName ? this.getActiveEffects().some(e => Object.keys(e.statuses).includes(statusName)) : false;
     // const status = this.getToken().hasStatusEffect(statusName);
     return status;
   }

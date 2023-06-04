@@ -32,20 +32,7 @@ export class ARSToken extends Token {
         return (this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.HOSTILE)
     }
 
-    /** @override because we need to point to this.document.name not this.data.name for actor ID name views */
-    _drawNameplate() {
-        const style = this._getTextStyle();
-        const name = new PreciseText(this.document.name, style);
-        name.anchor.set(0.5, 0);
-        name.position.set(this.w / 2, this.h + 2);
-        return name;
-    }
-
-    // _onCreate(data, options, userId) {
-    //     console.log("ARSToken _onCreate", { data, options, userId })
-    //     super._onCreate(data, options, userId);
-    // }
-
+    /**@override */
     _onUpdate(data, options, userId) {
         // console.log("ARSToken TokenAura _onUpdate", { data, options, userId }, this)
         super._onUpdate(data, options, userId);
@@ -267,7 +254,7 @@ export class ARSTokenDocument extends TokenDocument {
          * 
          */
         // const checkThese = ['attributes', 'abilities', 'details', 'power'];
-        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'itemActionCount', 'mods', 'actionCount'];
+        const ignoreThese = ['contains', 'containedIn', 'config', 'matrix', 'classes', 'inventory', 'memorizations', 'spellInfo', 'actionInventory', 'gear', 'containers', 'skills', 'weapons', 'spells', 'races', 'rank', 'proficiencies', 'activeClasses', 'armorClass', 'abilityList', 'actionList', 'actions', 'itemActionCount', 'mods', 'actionCount'];
 
         let reducedData = duplicate(data);
         // delete entries we ignore
@@ -278,155 +265,168 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
     /**
+     * Returns the light settings for a token checking effects
+     * 
+     * @returns {Object} Light data
+     */
+    getLightSettings() {
+        // Check if the current user is a game master and if the lighting automation is enabled
+        const token = this;
+
+        const light = {
+            dim: token.actor.prototypeToken.light.dim || 0,
+            bright: token.actor.prototypeToken.light.bright || 0,
+            angle: token.actor.prototypeToken.light.angle || 0,
+            alpha: token.actor.prototypeToken.light.alpha || 0.5,
+            color: token.actor.prototypeToken.light.color || '#FFFFFF',
+            luminosity: token.actor.prototypeToken.light.luminosity,
+            animation: {
+                type: token.actor.prototypeToken.light.animation.type || 0,
+            }
+        };
+
+        // Loop through each active effect on the token's actor
+        for (const effect of token.actor.getActiveEffects()) {
+            // Loop through each change in the effect
+            for (const change of effect.changes) {
+                // If the change key is special.light and has a value
+                if (change.key === "special.light" && change.value.length) {
+                    try {
+                        const details = JSON.parse(change.value.toLowerCase());
+                        const color = ARS.htmlBasicColors[details.color] ?
+                            ARS.htmlBasicColors[details.color] : details.color;
+                        const dim = parseInt(details.dim) || 0;
+                        const bright = parseInt(details.bright) || dim;
+                        const angle = parseInt(details.angle) || 360;
+                        const animationType = details.animation || null;
+                        const alpha = parseFloat(details.alpha) || null;
+                        const luminosity = parseFloat(details.luminosity) || 0;
+
+                        // Update light object properties if the conditions are met
+                        // if (light.dim < dim || (light.dim === 0 && dim)) {
+                        if (dim) {
+                            light.dim = dim;
+                            light.bright = bright;
+                            light.angle = angle;
+                            light.color = color;
+                            light.luminosity = isNaN(luminosity) ? token.light.luminosity : luminosity;
+                            light.animation.type = animationType ?? '';
+                            light.alpha = alpha;
+                        }
+                    } catch (err) {
+                        // Show an error notification if the light data field is formatted incorrectly
+                        ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formatted incorrectly. It must be at least "{color: #htmlcolor, dim: lightrange}".`);
+                    }
+                }
+            }
+        }
+        return light;
+    }
+    /**
      * Prepare token with light effects or default for NPC/PC
+     * Sets light
      */
     async updateLight() {
         // Check if the current user is a game master and if the lighting automation is enabled
         if (game.user.isGM && game.ars.config.settings.automateLighting) {
-            const token = this;
-
-            const light = {
-                dim: token.actor.prototypeToken.light.dim || 0,
-                bright: token.actor.prototypeToken.light.bright || 0,
-                angle: token.actor.prototypeToken.light.angle || 0,
-                alpha: token.actor.prototypeToken.light.alpha || 0.5,
-                color: token.actor.prototypeToken.light.color || '#FFFFFF',
-                luminosity: token.actor.prototypeToken.light.luminosity,
-                animation: {
-                    type: token.actor.prototypeToken.light.animation.type || 0,
-                }
-            };
-
-            // Loop through each active effect on the token's actor
-            for (const effect of token.actor.getActiveEffects()) {
-                // Loop through each change in the effect
-                for (const change of effect.changes) {
-                    // If the change key is special.light and has a value
-                    if (change.key === "special.light" && change.value.length) {
-                        try {
-                            const details = JSON.parse(change.value.toLowerCase());
-                            const color = ARS.htmlBasicColors[details.color] ?
-                                ARS.htmlBasicColors[details.color] : details.color;
-                            const dim = parseInt(details.dim) || 0;
-                            const bright = parseInt(details.bright) || dim;
-                            const angle = parseInt(details.angle) || 360;
-                            const animationType = details.animation || null;
-                            const alpha = parseFloat(details.alpha) || null;
-                            const luminosity = parseFloat(details.luminosity) || 0;
-
-                            // Update light object properties if the conditions are met
-                            // if (light.dim < dim || (light.dim === 0 && dim)) {
-                            if (dim) {
-                                light.dim = dim;
-                                light.bright = bright;
-                                light.angle = angle;
-                                light.color = color;
-                                light.luminosity = isNaN(luminosity) ? token.light.luminosity : luminosity;
-                                light.animation.type = animationType ?? '';
-                                light.alpha = alpha;
-                            }
-                        } catch (err) {
-                            // Show an error notification if the light data field is formatted incorrectly
-                            ui.notifications.error(`[${err}] LIGHT data field "${change.value}" is formatted incorrectly. It must be at least "{color: #htmlcolor, dim: lightrange}".`);
-                        }
-                    }
-                }
-            }
-
+            const light = this.getLightSettings();
             // Try to update the token's light properties
             try {
-                await token.update({ light });
+                await this.update({ light });
             } catch (err) {
                 // Log a warning if the token update for light fails
-                console.warn(`${token.name}'s token update for light failed.`);
+                console.warn(`${this.name}'s token update for light failed.`);
             }
         }
     }
 
+
+    getSightSettings() {
+        // Get the token object from the current context
+        const token = this;
+        // Initialize default vision settings
+        const sight = {
+            enabled: false,
+            range: 0,
+            sightAngle: 360,
+            visionMode: 'basic',
+        };
+
+        // Iterate through active effects on the token's actor
+        for (const effect of token.actor.getActiveEffects()) {
+            // Iterate through effect changes
+            for (const change of effect.changes) {
+                // Check if the change affects vision and has a value
+                if (change.key === "special.vision" && change.value.length) {
+                    try {
+                        // Parse change value as JSON
+                        const details = JSON.parse(change.value.toLowerCase());
+                        const range = parseInt(details.range);
+                        const sightAngle = parseInt(details.angle) || 360;
+                        const visionMode = details.mode || 'basic';
+
+                        // Update vision settings if the new range is greater
+                        if (sight.range < range) {
+                            sight.enabled = true;
+                            sight.range = range;
+                            sight.sightAngle = sightAngle;
+                            sight.visionMode = visionMode;
+                        }
+                    } catch (err) {
+                        // Show error notification if the change value is not formatted correctly
+                        ui.notifications.error(`VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`);
+                    }
+                }
+            }
+        }
+
+        // If no vision changes were found in the active effects
+        if (!sight.enabled) {
+            // Helper function to set vision settings from the actor's prototype token
+            function setSight(actor) {
+                sight.enabled = actor.prototypeToken.sight.enabled;
+                sight.range = actor.prototypeToken.sight.range;
+                sight.sightAngle = actor.prototypeToken.sight.angle;
+                sight.visionMode = actor.prototypeToken.sight.visionMode;
+            }
+
+            let visionRange = 0;
+
+            // Handle NPC vision settings
+            if (token.actor.type === 'npc') {
+                const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
+                const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
+                visionRange = match ? parseInt(remain[0]) : 0;
+
+                if (visionRange) {
+                    sight.enabled = true;
+                    sight.range = visionRange;
+                } else {
+                    setSight(token.actor);
+                }
+                // Handle character vision settings
+            } else if (token.actor.type === 'character') {
+                setSight(token.actor);
+            }
+        }
+        return sight;
+    }
     /**
     * Update token vision based on effects applied
     */
-    async updateVision() {
+    async updateSight() {
         // If the user is not the game master, exit early
         if (game.user.isGM && game.ars.config.settings.automateVision) {
-
-            // Get the token object from the current context
-            const token = this;
-            // Initialize default vision settings
-            const sight = {
-                enabled: false,
-                range: 0,
-                sightAngle: 360,
-                visionMode: 'basic',
-            };
-
-            // Iterate through active effects on the token's actor
-            for (const effect of token.actor.getActiveEffects()) {
-                // Iterate through effect changes
-                for (const change of effect.changes) {
-                    // Check if the change affects vision and has a value
-                    if (change.key === "special.vision" && change.value.length) {
-                        try {
-                            // Parse change value as JSON
-                            const details = JSON.parse(change.value.toLowerCase());
-                            const range = parseInt(details.range);
-                            const sightAngle = parseInt(details.angle) || 360;
-                            const visionMode = details.mode || 'basic';
-
-                            // Update vision settings if the new range is greater
-                            if (sight.range < range) {
-                                sight.enabled = true;
-                                sight.range = range;
-                                sight.sightAngle = sightAngle;
-                                sight.visionMode = visionMode;
-                            }
-                        } catch (err) {
-                            // Show error notification if the change value is not formatted correctly
-                            ui.notifications.error(`VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`);
-                        }
-                    }
-                }
-            }
-
-            // If no vision changes were found in the active effects
-            if (!sight.enabled) {
-                // Helper function to set vision settings from the actor's prototype token
-                function setSight(actor) {
-                    sight.enabled = actor.prototypeToken.sight.enabled;
-                    sight.range = actor.prototypeToken.sight.range;
-                    sight.sightAngle = actor.prototypeToken.sight.angle;
-                    sight.visionMode = actor.prototypeToken.sight.visionMode;
-                }
-
-                let visionRange = 0;
-
-                // Handle NPC vision settings
-                if (token.actor.type === 'npc') {
-                    const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
-                    const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
-                    visionRange = match ? parseInt(remain[0]) : 0;
-
-                    if (visionRange) {
-                        sight.enabled = true;
-                        sight.range = visionRange;
-                    } else {
-                        setSight(token.actor);
-                    }
-                    // Handle character vision settings
-                } else if (token.actor.type === 'character') {
-                    setSight(token.actor);
-                }
-            }
-
+            const sight = this.getSightSettings();
             // Check if the actor has the 'blind' status effect
-            const blind = (token.actor.effects.find(e => e.getFlag("core", "statusId") === 'blind'));
+            const blind = this.actor.hasStatusEffect('blind');
 
             // If the actor is not blind, update the token's vision settings
             if (!blind) {
                 try {
                     await token.update({ sight });
                 } catch (err) {
-                    console.warn(`${token.name}'s token update for vision failed.`);
+                    console.warn(`${this.name}'s token update for vision failed.`);
                 }
             }
 
@@ -511,16 +511,6 @@ export class ARSTokenDocument extends TokenDocument {
     async checkForAuras(hookData = undefined) {
         if (game.ars?.config?.settings?.debugMode)
             console.log("token.js checkForAuras START->", { hookData }, this.name, this)
-        // const staticCenter = (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y'));
-        // let center = {};
-        // if (staticCenter) {
-        //     const pos = {
-        //         x: hookData.hasOwnProperty('x') ? hookData.x : this.object.x,
-        //         y: hookData.hasOwnProperty('y') ? hookData.y : this.object.y,
-        //     };
-        //     // center = _helperCenter(pos);
-        //     center = this.object.getCenter(pos.x, pos.y);
-        // }
         for (const tokenObj of canvas.tokens?.placeables) {
             const token = tokenObj.document;
             const allEffects = token.actor.getActiveEffects();
@@ -533,22 +523,8 @@ export class ARSTokenDocument extends TokenDocument {
 
             // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
             for (const t of canvas.tokens?.placeables) {
-                // console.log("token.js checkForAuras", t.document.name, { token, t })
-                // const positions = {
-                //     origin: this,
-                //     source: {
-                //         obj: tokenObj,
-                //         center: (this === tokenObj.document ? center : tokenObj.center),
-                //     },
-                //     target: {
-                //         obj: t,
-                //         center: (this === t.document ? center : t.center),
-                //     }
-                // };
                 for (const effect of auraEffects) {
                     // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
-                    // and this is just getting to messy when the setTimeout sorts it all --mike
-                    // await this.auraManagement(token, t, effect, positions);
                     await this.auraManagement(token, t, effect);
                 }
 

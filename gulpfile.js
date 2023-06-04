@@ -371,7 +371,12 @@ async function packageBuild() {
     // Ensure there is a directory to hold all the packaged versions
     // await fs.ensureDir("package");
     console.log("packagePath:", packagePath)
-    mkdirp.sync(packagePath);
+    try {
+      mkdirp.sync(packagePath);
+    } catch (err) {
+      console.error(`In packageBuild trying to create package path: ${err}`);
+    }
+
 
     // Initialize the zip file
     // console.log("manifest.file.id:", manifest.file.id)
@@ -401,7 +406,6 @@ async function packageBuild() {
     Promise.reject(err);
   }
 
-  // if (fs.existsSync("src/system.json")) {
   try {
     await fs.copy("src/system.json", path.join(packagePath, "system.json"));
   } catch (err) {

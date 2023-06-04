@@ -100,7 +100,7 @@ export default function () {
             // effect.parent.updateTokenLight();
             // effect.parent.updateTokenVision();
             effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateVision();
+            effect.parent.getToken()?.updateSight();
         }
     });
     Hooks.on("createActiveEffect", async (effect, options, id) => {
@@ -108,7 +108,7 @@ export default function () {
         console.log("hooks.js createActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateVision();
+            effect.parent.getToken()?.updateSight();
         }
         //if creating a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
@@ -129,7 +129,7 @@ export default function () {
         console.log("hooks.js deleteActiveEffect", { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
             effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateVision();
+            effect.parent.getToken()?.updateSight();
         }
         // if deleting a hp.base effect
         if (effect.changes.find(change => change.key.toLowerCase() == 'system.attributes.hp.base')) {
@@ -147,6 +147,19 @@ export default function () {
     });
     Hooks.on("preCreateToken", async function (token, tokenData, options) {
         console.log("Hooks:preCreateToken", { token, tokenData, options });
+
+        if (game.user.isGM && game.ars.config.settings.automateLighting) {
+            // set initial light/sight settings checking effects also
+            // we have to do this here on creation, otherwise 
+            // updateSight()/updateLight() will cause errors.
+            const light = token?.getLightSettings();
+            const sight = token?.getSightSettings();
+            token.updateSource({
+                'sight': sight,
+                'light': light
+            });
+        }
+
     });
 
     Hooks.on("deleteToken", async function (token, options, id) {
@@ -170,15 +183,6 @@ export default function () {
         if (token.actor.type === 'npc' && !token.actorLink) {
             utilitiesManager.postNPCTokenCreate(token);
         }
-        //BUG: this seems to cause issue on brand new actors dropped on the map?
-        // doesn't happen 100% of the time and the break is in foundry code. 
-        if (token.actor)
-            await token.updateVision().catch(err => console.log(`Hook:createToken: updateVision: ${err}`));
-        // if there is no ._id yet dont run this (new actors dropped on map first time)
-        if (token._id && token.actor)
-            await token.updateLight().catch(err => console.log(`Hook:createToken: updateLight: ${err}`));
-        // const _timeout2 = setTimeout(async () => await token.actor.updateTokenVision(), 600);
-        // console.log("Hooks:createToken END", { token });
         await token.checkForAuras();
     });
 
@@ -219,20 +223,8 @@ export default function () {
                 // without the timer the token is mid-move sometimes and aura will just get reapplied
                 // if they are stepping out of it. So we wait 1 second.
                 const _timeout1 = setTimeout(async () => await token.checkForAuras(), 1000);
-                // await token.checkForAuras(hookData);
             }
         }
-        if (hookData?.actorData?.system?.attributes?.hp) {
-            const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
-            const defeated = (hookData.actorData.system.attributes.hp.value <= 0);
-            if (!alreadyDown && defeated) {
-                playAudioDeath();
-                if (game.party?.getMembers().length && !alreadyDown && defeated) {
-                    game.party.addDefeatedAward(token);
-                }
-            }
-        }
-
     });
 
     // /** refreshToken */
@@ -279,11 +271,11 @@ export default function () {
         }
     });
 
-    Hooks.on("updateActor", (actor, data, diff, id) => {
-        console.log("hooks.js updateActor", { actor, data, diff, id });
+    Hooks.on("updateActor", (actor, hookData, diff, id) => {
+        console.log("hooks.js updateActor", { actor, hookData, diff, id });
 
-        if (actor.type === 'npc' && data.system?.attributes) {
-            if (data.system.attributes.identified || data.system.attributes.identified == false) {
+        if (actor.type === 'npc' && hookData.system?.attributes) {
+            if (hookData.system.attributes.identified || hookData.system.attributes.identified == false) {
 
                 // refresh the combat-tracker with new display modes
                 ui.combat.render();
@@ -298,6 +290,20 @@ export default function () {
                 });
             }
         }
+
+        //hookData?.system?.attributes?.hp
+        if (hookData?.system?.attributes?.hp) {
+
+            const alreadyDown = actor.hasStatusEffect('dead');
+            const defeated = (hookData.system.attributes.hp.value <= 0);
+            if (!alreadyDown && defeated) {
+                playAudioDeath();
+                if (game.party?.getMembers().length && !alreadyDown && defeated) {
+                    game.party.addDefeatedAward(actor.getToken());
+                }
+            }
+        }
+
     });
 
     /**
