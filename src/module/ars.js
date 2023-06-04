@@ -159,6 +159,7 @@ Hooks.once('init', async function () {
     identificationItem: game.settings.get("ars", "identificationItem"),
     systemVariant: game.settings.get("ars", "systemVariant"),
     variant2ArmorDamage: game.settings.get("ars", "variant2ArmorDamage"),
+    initiativeUseSpeed: game.settings.get("ars", "initiativeUseSpeed"),
   }
   // set this setting dependant on variant type
   // game.settings.settings.get("ars.variant2ArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';

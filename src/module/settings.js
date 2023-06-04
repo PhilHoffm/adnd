@@ -120,6 +120,7 @@ export const registerSystemSettings = function () {
     default: false,
     restricted: true,
     type: Boolean,
+    onChange: initiativeUseSpeed => CONFIG.ARS.settings.initiativeUseSpeed = initiativeUseSpeed
   });
 
   //const initiativeFormula = game.settings.get("ars", "initiativeFormula");

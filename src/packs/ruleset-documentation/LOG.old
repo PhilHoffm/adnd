@@ -1,8 +1,8 @@
-2023/06/04-14:22:03.856 cef0 Recovering log #369
-2023/06/04-14:22:04.060 cef0 Delete type=0 #369
-2023/06/04-14:22:04.060 cef0 Delete type=3 #367
-2023/06/04-14:23:46.498 7944 Level-0 table #374: started
-2023/06/04-14:23:46.498 7944 Level-0 table #374: 0 bytes OK
-2023/06/04-14:23:46.524 7944 Delete type=0 #372
-2023/06/04-14:23:46.707 7944 Manual compaction at level-0 from '!journal!kzvNpONYJCTf5kXR' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2023/06/04-14:23:46.848 7944 Manual compaction at level-1 from '!journal!kzvNpONYJCTf5kXR' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/06/04-15:48:44.548 d454 Recovering log #381
+2023/06/04-15:48:44.670 d454 Delete type=0 #381
+2023/06/04-15:48:44.670 d454 Delete type=3 #379
+2023/06/04-15:51:50.928 7944 Level-0 table #386: started
+2023/06/04-15:51:50.928 7944 Level-0 table #386: 0 bytes OK
+2023/06/04-15:51:50.995 7944 Delete type=0 #384
+2023/06/04-15:51:51.496 7944 Manual compaction at level-0 from '!journal!kzvNpONYJCTf5kXR' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/06/04-15:51:51.920 7944 Manual compaction at level-1 from '!journal!kzvNpONYJCTf5kXR' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

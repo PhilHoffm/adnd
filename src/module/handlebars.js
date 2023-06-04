@@ -214,4 +214,9 @@ export default function () {
         }
         return `handlebars.js getproperty error: data or varpath missing`;
     });
+
+    //example: #if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
+    Handlebars.registerHelper('and', function (a, b) {
+        return a && b;
+    });
 }
