@@ -23,7 +23,7 @@ import { addTradeButton, ARSItemTrade, TradeManager } from "./apps/item-trade.js
 import { ARSItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
 import { ImportManager } from "./apps/import-tools.js";
-
+import { SocketManager } from "./sockets.js";
 export default function () {
     /**
      * Hook to set default values for new actors
@@ -328,13 +328,15 @@ export default function () {
         }
         // }
 
-        game.socket.on('system.ars', async (data) => {
-            console.log("hooks.js game.socket.on", { data });
-            if (data.type === 'runAsGM') {
+        game.socket.on('system.ars', async (context) => {
+            console.log("hooks.js game.socket.on", { context });
+            if (context.type === 'runAsGM') {
                 if (game.user.isGM)
-                    utilitiesManager.processGMCommand(data);
-            } else if (data.type.startsWith('trade')) {
-                TradeManager.socketedCommunication(data);
+                    utilitiesManager.processGMCommand(context);
+            } else if (context.type.startsWith('trade')) {
+                TradeManager.socketedCommunication(context);
+            } else {
+                SocketManager.socketedCommunication(context);
             }
         });
 

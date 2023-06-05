@@ -10,13 +10,13 @@ export class TradeManager {
      * 
      * Handle socketed communication for trades
      * 
-     * @param {*} data 
+     * @param {*} context 
      */
-    static async socketedCommunication(data) {
-        switch (data.type) {
+    static async socketedCommunication(context) {
+        switch (context.type) {
             case 'tradeOfferUpdated':
-                console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade) {
+                console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade) {
                     await game.ars.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
                     game.ars.ui.itemtrade._notifyTradeUpdate({});
                     game.ars.ui.itemtrade.render(true);
@@ -25,29 +25,29 @@ export class TradeManager {
 
             // tell other trade user trade accept status changed to refresh screen
             case 'tradeAcceptUpdated':
-                console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
                     game.ars.ui.itemtrade.render(true);
                 break;
 
             // tell other trade user to initiate item trade
             case 'tradeAccepted':
-                console.log("hooks.js game.socket.on tradeAccepted", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                console.log("hooks.js game.socket.on tradeAccepted", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
                     game.ars.ui.itemtrade.initiateTrade();
                 break;
 
             // tell trader we've collected items and they can remove from their inventory
             case 'tradeCompletedReceiving':
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
                     game.ars.ui.itemtrade.resolveTraderBarteredItems();
                 break;
 
             case 'tradeAskedToTrade':
-                console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser) {
+                console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser) {
                     // if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
-                    if (await TradeManager.showDialogTradeConfirmation(game.users.get(data.fromUser))) {
+                    if (await TradeManager.showDialogTradeConfirmation(game.users.get(context.fromUser))) {
                         let trader = null;
                         if (game.user.isGM) {
                             trader = await TradeManager.getActorFromPlayer(game.user);
@@ -59,8 +59,8 @@ export class TradeManager {
                             'system.tradeInfo.currency': [],
                             'system.tradeInfo.accepted': false,
                         });
-                        // const customer = game.actors.get(data.fromActorId);
-                        const customerPlayer = game.users.get(data.fromUser);
+                        // const customer = game.actors.get(context.fromActorId);
+                        const customerPlayer = game.users.get(context.fromUser);
                         const itemtrade = new ARSItemTrade({ trader: trader, customer: customerPlayer })
                         if (itemtrade) {
                             itemtrade.setCustomerActor(await TradeManager.getActorFromPlayer(customerPlayer));
@@ -75,7 +75,7 @@ export class TradeManager {
                             type: 'tradeCancelled',
 
                             fromUser: game.user.id,
-                            targetUser: data.fromUser,
+                            targetUser: context.fromUser,
                         }
                         // Emit a socket event
                         game.socket.emit('system.ars', dataPacket);
@@ -84,9 +84,9 @@ export class TradeManager {
                 break
 
             case 'tradeCustomerAcceptedRequest':
-                console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade) {
-                    const customerPlayer = game.users.get(data.fromUser);
+                console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade) {
+                    const customerPlayer = game.users.get(context.fromUser);
                     if (customerPlayer.isGM) {
                         const tokenId = customerPlayer.getFlag("ars", 'tradeAsTokenId');
                         const token = canvas.tokens.get(tokenId);
@@ -103,13 +103,13 @@ export class TradeManager {
                 break;
 
             case 'tradeCancelled':
-                console.log("hooks.js game.socket.on tradeCancelled", game.user.id, data.targetUser);
-                if (game.user.id === data.targetUser && game.ars.ui.itemtrade)
+                console.log("hooks.js game.socket.on tradeCancelled", game.user.id, context.targetUser);
+                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
                     game.ars.ui.itemtrade.tradeCancelled();
                 break;
 
             default:
-                console.log("item-trade.js socketedCommunication Unknown data.type", { data });
+                console.log("item-trade.js socketedCommunication Unknown context.type", { context });
                 break;
         }
     }
@@ -322,11 +322,11 @@ export class ARSItemTrade extends Application {
     async getData() {
         // console.log("item-trade.js getData this", this);
 
-        const data = await super.getData();
-        data.this = this;
-        data.game = game;
-        data.config = ARS;
-        data.trader = {
+        const context = await super.getData();
+        context.this = this;
+        context.game = game;
+        context.config = ARS;
+        context.trader = {
             actor: this.trader.actor,
             currency: this._buildCurrencyList(this.trader.actor),
             offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),
@@ -334,15 +334,15 @@ export class ARSItemTrade extends Application {
             inventory: this._filterTradeableInventoryTypes(this.trader.actor.items, this.trader.actor.system.tradeInfo.offer),
             accepted: this.trader.actor.system.tradeInfo.accepted,
         };
-        data.customer = {
+        context.customer = {
             actor: this.customer.actor,
             offer: await this._buildOffers(this.customer.actor.system.tradeInfo?.offer),
             currencyOffer: this._buildCurrencyOffer(this.customer.actor),
             accepted: this.customer.actor.system.tradeInfo?.accepted,
         };
 
-        // console.log("item-trade.js getData", { data })
-        return data;
+        // console.log("item-trade.js getData", { context })
+        return context;
     }
 
     /** @override */
