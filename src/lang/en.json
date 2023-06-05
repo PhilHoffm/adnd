@@ -50,9 +50,10 @@
                 "encumbrance": {
                     "heavy": "Heavy",
                     "light": "Light",
-                    "max": "Max",
+                    "max": "Overloaded (Max)",
                     "moderate": "Moderate",
-                    "severe": "Severe"
+                    "severe": "Severe",
+                    "unencumbered":"Unencumbered"
                 },
                 "hit": "Hit Adj",
                 "open": "Open Doors",

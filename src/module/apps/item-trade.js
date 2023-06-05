@@ -1,119 +1,10 @@
 import { ARS } from '../config.js';
-import { DiceManager } from "../dice/dice.js";
 import * as utilitiesManager from "../utilities.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js"
+import { SocketManager } from "../sockets.js";
 
 export class TradeManager {
-
-    /**
-     * 
-     * Handle socketed communication for trades
-     * 
-     * @param {*} context 
-     */
-    static async socketedCommunication(context) {
-        switch (context.type) {
-            case 'tradeOfferUpdated':
-                console.log("hooks.js game.socket.on tradeOfferUpdated", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade) {
-                    await game.ars.ui.itemtrade.trader.actor.update({ 'system.tradeInfo.accepted': false });
-                    game.ars.ui.itemtrade._notifyTradeUpdate({});
-                    game.ars.ui.itemtrade.render(true);
-                }
-                break;
-
-            // tell other trade user trade accept status changed to refresh screen
-            case 'tradeAcceptUpdated':
-                console.log("hooks.js game.socket.on tradeAcceptUpdated", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
-                    game.ars.ui.itemtrade.render(true);
-                break;
-
-            // tell other trade user to initiate item trade
-            case 'tradeAccepted':
-                console.log("hooks.js game.socket.on tradeAccepted", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
-                    game.ars.ui.itemtrade.initiateTrade();
-                break;
-
-            // tell trader we've collected items and they can remove from their inventory
-            case 'tradeCompletedReceiving':
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
-                    game.ars.ui.itemtrade.resolveTraderBarteredItems();
-                break;
-
-            case 'tradeAskedToTrade':
-                console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser) {
-                    // if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
-                    if (await TradeManager.showDialogTradeConfirmation(game.users.get(context.fromUser))) {
-                        let trader = null;
-                        if (game.user.isGM) {
-                            trader = await TradeManager.getActorFromPlayer(game.user);
-                        } else {
-                            trader = game.user.character;
-                        }
-                        await trader.update({
-                            'system.tradeInfo.offer': [],
-                            'system.tradeInfo.currency': [],
-                            'system.tradeInfo.accepted': false,
-                        });
-                        // const customer = game.actors.get(context.fromActorId);
-                        const customerPlayer = game.users.get(context.fromUser);
-                        const itemtrade = new ARSItemTrade({ trader: trader, customer: customerPlayer })
-                        if (itemtrade) {
-                            itemtrade.setCustomerActor(await TradeManager.getActorFromPlayer(customerPlayer));
-                            game.ars.ui.itemtrade = itemtrade;
-                            itemtrade.render(true);
-                            itemtrade._customerAcceptedTradeRequest();
-                        }
-                    } else {
-                        //send refusal for trade request
-                        const dataPacket = {
-                            requestId: randomID(16),
-                            type: 'tradeCancelled',
-
-                            fromUser: game.user.id,
-                            targetUser: context.fromUser,
-                        }
-                        // Emit a socket event
-                        game.socket.emit('system.ars', dataPacket);
-                    }
-                }
-                break
-
-            case 'tradeCustomerAcceptedRequest':
-                console.log("hooks.js game.socket.on tradeCustomerAcceptedRequest", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade) {
-                    const customerPlayer = game.users.get(context.fromUser);
-                    if (customerPlayer.isGM) {
-                        const tokenId = customerPlayer.getFlag("ars", 'tradeAsTokenId');
-                        const token = canvas.tokens.get(tokenId);
-                        const actor = token?.actor;
-                        game.ars.ui.itemtrade.setCustomerActor(actor)
-                    }
-                    await game.ars.ui.itemtrade.trader.actor.update({
-                        'system.tradeInfo.offer': [],
-                        'system.tradeInfo.currency': [],
-                        'system.tradeInfo.accepted': false,
-                    });
-                    game.ars.ui.itemtrade.render(true);
-                }
-                break;
-
-            case 'tradeCancelled':
-                console.log("hooks.js game.socket.on tradeCancelled", game.user.id, context.targetUser);
-                if (game.user.id === context.targetUser && game.ars.ui.itemtrade)
-                    game.ars.ui.itemtrade.tradeCancelled();
-                break;
-
-            default:
-                console.log("item-trade.js socketedCommunication Unknown context.type", { context });
-                break;
-        }
-    }
-
     static async showDialogTradeConfirmation(tradeUser) {
 
         const tokens = canvas.scene.tokens.filter(token => {
@@ -507,17 +398,8 @@ export class ARSItemTrade extends Application {
 
             event.preventDefault();
             if (await dialogManager.dialogConfirm(`Are you sure you want to cancel your trade?`)) {
-                //send refusal for trade request
-                const dataPacket = {
-                    requestId: randomID(16),
-                    type: 'tradeCancelled',
 
-                    fromUser: game.user.id,
-                    targetUser: this.customer.userId,
-                }
-                // Emit a socket event
-                await game.socket.emit('system.ars', dataPacket);
-
+                SocketManager.notify(game.user.id, this.customer.userId, 'tradeCancelled', {});
                 this.tradeCancelled(true);
             }
         }
@@ -544,70 +426,36 @@ export class ARSItemTrade extends Application {
     }
 
     //notify over sockets that the accept trade was changed and force reload
-    async _notifyTradeUpdate(data = {}) {
-        console.log("item-trade.js _notifyTradeUpdate", { data });
-        const dataPacket = {
-            requestId: randomID(16),
-            type: 'tradeAcceptUpdated',
+    async _notifyTradeUpdate(context = {}) {
+        console.log("item-trade.js _notifyTradeUpdate", { context });
 
-            fromUser: game.user.id,
-            targetUser: this.customer.userId,
-
+        SocketManager.notify(game.user.id, this.customer.userId, 'tradeAcceptUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
-
-            ...data
-        }
-        // Emit a socket event
-        await game.socket.emit('system.ars', dataPacket);
+            ...context
+        });
     }
     //notify over sockets that the accept trade was changed
-    async _notifyOfferUpdate(data = {}) {
-        console.log("item-trade.js tradeOfferUpdated", { data });
-        const dataPacket = {
-            requestId: randomID(16),
-            type: 'tradeOfferUpdated',
-
-            fromUser: game.user.id,
-            targetUser: this.customer.userId,
-
+    async _notifyOfferUpdate(context = {}) {
+        console.log("item-trade.js tradeOfferUpdated", { context });
+        SocketManager.notify(game.user.id, this.customer.userId, 'tradeOfferUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
-
-            ...data
-        }
-        // Emit a socket event
-        await game.socket.emit('system.ars', dataPacket);
+            ...context
+        });
     }
 
     // tradeOfferUpdated
 
     async _requestTradeWithPlayer() {
-        const dataPacket = {
-            requestId: randomID(16),
-            type: 'tradeAskedToTrade',
-
-            fromUser: game.user.id,
-            targetUser: this.customer.userId,
-
+        SocketManager.notify(game.user.id, this.customer.userId, 'tradeAskedToTrade', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer?.actor?.id,
-        }
-        // Emit a socket event
-        await game.socket.emit('system.ars', dataPacket);
+        });
     }
 
     _customerAcceptedTradeRequest() {
-        const dataPacket = {
-            requestId: randomID(16),
-            type: 'tradeCustomerAcceptedRequest',
-            fromUser: game.user.id,
-            targetUser: this.customer.userId,
-            // fromActorId: this.trader.actor.id,
-            // targetActorId: this.customer.actor.id,
-        }
-        // Emit a socket event
-        game.socket.emit('system.ars', dataPacket);
+        SocketManager.notify(game.user.id, this.customer.userId, 'tradeCustomerAcceptedRequest', {});
     }
 
     /** 
@@ -617,18 +465,10 @@ export class ARSItemTrade extends Application {
      * notify that we've received the trade items and they can process removals of items they gave 
      * */
     async _notifyCompletedReceivingItems() {
-        const dataPacket = {
-            requestId: randomID(16),
-            type: 'tradeCompletedReceiving',
-
-            fromUser: game.user.id,
-            targetUser: this.customer.userId,
-
+        SocketManager.notify(game.user.id, this.customer.userId, 'tradeCompletedReceiving', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
-        }
-        // Emit a socket event
-        await game.socket.emit('system.ars', dataPacket);
+        });
     }
 
     /**

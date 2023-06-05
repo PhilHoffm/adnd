@@ -19,7 +19,7 @@ import { actionsHUD } from "./token/token-hud.js";
 import * as debug from "./debug.js";
 import { addPartyTab } from "./sidebar/party.js";
 import { addBrowserButton } from "./apps/item-browser.js";
-import { addTradeButton, ARSItemTrade, TradeManager } from "./apps/item-trade.js";
+import { addTradeButton } from "./apps/item-trade.js";
 import { ARSItemBrowser } from "./apps/item-browser.js";
 import { migrationChecks, changeLogChecks } from "./system/migration.js";
 import { ImportManager } from "./apps/import-tools.js";
@@ -333,8 +333,8 @@ export default function () {
             if (context.type === 'runAsGM') {
                 if (game.user.isGM)
                     utilitiesManager.processGMCommand(context);
-            } else if (context.type.startsWith('trade')) {
-                TradeManager.socketedCommunication(context);
+                // } else if (context.type.startsWith('trade')) {
+                //     TradeManager.socketedCommunication(context);
             } else {
                 SocketManager.socketedCommunication(context);
             }

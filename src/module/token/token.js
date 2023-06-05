@@ -424,9 +424,9 @@ export class ARSTokenDocument extends TokenDocument {
             // If the actor is not blind, update the token's vision settings
             if (!blind) {
                 try {
-                    await token.update({ sight });
+                    await this.update({ sight });
                 } catch (err) {
-                    console.warn(`${this.name}'s token update for vision failed.`);
+                    console.warn(`${this.name}'s token update for vision failed. ${err}`);
                 }
             }
 

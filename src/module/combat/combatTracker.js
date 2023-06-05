@@ -114,13 +114,15 @@ export class ARSCombatTracker extends CombatTracker {
                     const defaultLevel = sourceToken.actor.ownership?.['default'] || 0;
                     for (const activeUser of game.users) {
                         // find active game.user that has perms for this token, if so change target for them
-                        if (activeUser.active &&
+                        if (activeUser.active && !activeUser.isGM && game.user.id != activeUser.id &&
                             ((defaultLevel >= 3) ||
                                 (sourceToken.actor.ownership?.[activeUser.id] >= 3))
                         ) {
                             // targetToken.object.setTarget(true, { user: activeUser, releaseOthers: !event.shiftKey, groupSelection: true });
-                            SocketManager.notify(game.user.id, activeUser.id, 'TargetToken',
-                                { shiftKey: event.shiftKey, tokenId: targetToken.id })
+                            // console.log("combatTracker.js _onCombatantControl", { activeUser, targetToken });
+                            if (game.user.id != activeUser.id)
+                                SocketManager.notify(game.user.id, activeUser.id, 'TargetToken',
+                                    { shiftKey: event.shiftKey, tokenId: targetToken.id })
                         }
                     }
                 }

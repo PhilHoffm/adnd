@@ -32,7 +32,9 @@
         {{!-- movement speeds --}}
         <label style="padding-top:1.01em;" class="movement-icon">{{ localize "ARS.move" }}</label>
         {{#if (eq actor.type 'character')}}
-            <div class="movement-value">{{actor.system.attributes.movement.value}}</div>
+            <div class="movement-value" data-tooltip="Unencumbered move {{actor.system.attributes.movement.value}}">
+                {{actor.movement}}
+            </div>
         {{else}}
             <div class="movement-value">{{actor.system.movement}}</div>
         {{/if}}

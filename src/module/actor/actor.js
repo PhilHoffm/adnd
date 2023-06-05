@@ -68,6 +68,77 @@ export class ARSActor extends Actor {
     return mod;
   }
 
+  /** getter to return movement adjusted for encumbrance status effects */
+  get movement() {
+    const currentMove = this.system.attributes.movement.value;
+    let move = currentMove;
+    const variant = parseInt(game.ars.config.settings.systemVariant);
+
+    switch (variant) {
+      case 0:
+      case 1:
+        break;
+
+      case 2: {
+        if (this.hasStatusEffect('encumbrance-severe')) {
+          move = 1;
+        } else if (this.hasStatusEffect('encumbrance-heavy')) {
+          move = move - Math.floor(move * (2 / 3));
+        } else if (this.hasStatusEffect('encumbrance-moderate')) {
+          move = move - Math.floor(move * (1 / 2));
+        } else if (this.hasStatusEffect('encumbrance-light')) {
+          move = move - Math.floor(move * (1 / 3));
+        }
+      } break;
+
+      default: {
+
+      } break;
+    }
+
+    return move;
+  }
+
+  get encumbrance() {
+    const variant = parseInt(game.ars.config.settings.systemVariant);
+
+    function getStrengthValue(abl) {
+      if (abl.value !== 18 || abl.percent <= 0) return abl.value;
+      if (abl.percent >= 100) return 100;
+      if (abl.percent >= 91) return 99;
+      if (abl.percent >= 76) return 90;
+      if (abl.percent >= 51) return 75;
+      return 50;
+    }
+
+    // encumbrance calcs for v2
+    if (variant === 2) {
+      const str = this.system.abilities.str;
+      const strength = getStrengthValue(str);
+      const weight = Number(this.carriedweight).toFixed(0) || 0;
+      let strengthData = ARS.strengthTable[variant][strength];
+      let encumbranceIndices = {
+        'ARS.abilityFields.str.encumbrance.unencumbered': 6,
+        'ARS.abilityFields.str.encumbrance.light': 7,
+        'ARS.abilityFields.str.encumbrance.moderate': 8,
+        'ARS.abilityFields.str.encumbrance.heavy': 9,
+        'ARS.abilityFields.str.encumbrance.severe': 10,
+        'ARS.abilityFields.str.encumbrance.max': 11,
+      };
+
+      for (let i = 6; i < strengthData.length; i++) {
+        let category = Object.keys(encumbranceIndices).find(key => encumbranceIndices[key] === i);
+        if (weight <= strengthData[i]) {
+          return game.i18n.localize(category);
+        }
+      }
+
+      return game.i18n.localize('ARS.abilityFields.str.encumbrance.max');
+    } // enf v2
+
+    return '';
+  }
+
   /**
    * get the variant 2 style optional natural weapon initiative modifiers for size
    */
@@ -206,12 +277,12 @@ export class ARSActor extends Actor {
   /**@override */
   async _preUpdate(changed, options, user) {
     // console.log("actor.js _preUpdate", { changed, options, user })
-    // get actor data, merge with incoming changed (incase of con ability changes) and then get hpData() from that.
+    // get actor data, merge with incoming changed (incase of con ability changes) and then get updateData() from that.
     const actorSystem = foundry.utils.deepClone(this.system);
-    const hpData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
-    // console.log("actor.js _preUpdate", { hpData })
-    // apply hpData adjusting for new levels or con ability changes
-    this.updateSource(hpData);
+    const updateData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
+    // console.log("actor.js _preUpdate", { updateData })
+    // apply updateData adjusting for new levels or con ability changes
+    this.updateSource(updateData);
     return super._preUpdate(changed, options, user);
   }
 
@@ -1109,11 +1180,11 @@ export class ARSActor extends Actor {
     const weightItems = this.items.filter((item) => {
       return ['equipped', 'carried'].includes(item.system?.location?.state);
     });
-    let carriedWeight = 0;
+    let carriedweight = 0;
     weightItems.forEach(item => {
       const count = parseFloat(item.system?.quantity) || 0;
       const weight = parseFloat(item.system?.weight) || 0;
-      carriedWeight += (count * weight);
+      carriedweight += (count * weight);
     });
 
     //add coin weight carried 
@@ -1126,7 +1197,7 @@ export class ARSActor extends Actor {
       }
       if (coinCount) {
         const coinTotalWeight = (coinCount * coinWeight);
-        carriedWeight += coinTotalWeight;
+        carriedweight += coinTotalWeight;
       }
     }
 
@@ -1146,7 +1217,7 @@ export class ARSActor extends Actor {
     }
 
     this.maxWeight = maxWeight;
-    this.carriedweight = Number(carriedWeight).toFixed(2);
+    this.carriedweight = Number(carriedweight).toFixed(2);
   }
 
   /**
@@ -2936,7 +3007,7 @@ export class ARSActor extends Actor {
    */
   hasStatusEffect(statusName = '') {
     // const status = statusName ? (this.getActiveEffects().find(e => e.getFlag("core", "statusId") === statusName)) : false;
-    const status = statusName ? this.getActiveEffects().some(e => Object.keys(e.statuses).includes(statusName)) : false;
+    const status = statusName ? this.getActiveEffects().some(eff => eff.statuses?.has(statusName)) : false;
     // const status = this.getToken().hasStatusEffect(statusName);
     return status;
   }
