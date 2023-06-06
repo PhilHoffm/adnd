@@ -48,12 +48,12 @@
                 "bendbars": "Bend Bars",
                 "dmg": "Damage Adj",
                 "encumbrance": {
-                    "heavy": "Heavy",
-                    "light": "Light",
-                    "max": "Overloaded (Max)",
-                    "moderate": "Moderate",
-                    "severe": "Severe",
-                    "unencumbered":"Unencumbered"
+                    "heavy": "(Enc: Heavy)",
+                    "light": "(Enc: Light)",
+                    "max": "(Enc: Overloaded)",
+                    "moderate": "(Enc: Moderate)",
+                    "severe": "(Enc: Severe)",
+                    "unencumbered":"(Unencumbered)"
                 },
                 "hit": "Hit Adj",
                 "open": "Open Doors",

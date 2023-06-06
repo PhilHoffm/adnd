@@ -118,22 +118,22 @@ export class ARSActor extends Actor {
       const weight = Number(this.carriedweight).toFixed(0) || 0;
       let strengthData = ARS.strengthTable[variant][strength];
       let encumbranceIndices = {
-        'ARS.abilityFields.str.encumbrance.unencumbered': 6,
-        'ARS.abilityFields.str.encumbrance.light': 7,
-        'ARS.abilityFields.str.encumbrance.moderate': 8,
-        'ARS.abilityFields.str.encumbrance.heavy': 9,
-        'ARS.abilityFields.str.encumbrance.severe': 10,
-        'ARS.abilityFields.str.encumbrance.max': 11,
+        'unencumbered': 6,
+        'light': 7,
+        'moderate': 8,
+        'heavy': 9,
+        'severe': 10,
+        'max': 11,
       };
 
       for (let i = 6; i < strengthData.length; i++) {
         let category = Object.keys(encumbranceIndices).find(key => encumbranceIndices[key] === i);
         if (weight <= strengthData[i]) {
-          return game.i18n.localize(category);
+          return category;
         }
       }
 
-      return game.i18n.localize('ARS.abilityFields.str.encumbrance.max');
+      return 'max';
     } // enf v2
 
     return '';
