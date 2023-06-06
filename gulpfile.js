@@ -198,6 +198,7 @@ async function copyFiles() {
   try {
     for (const file of statics) {
       if (fs.existsSync(path.join("src", file))) {
+        console.log(`Copying ${path.join("src", file)} to ${path.join("dist", file)}`)
         await fs.copy(path.join("src", file), path.join("dist", file));
       }
     }

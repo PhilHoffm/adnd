@@ -66,8 +66,7 @@ rungulp.bat
 package-lock.json
 dist
 .vscode/
-src/osric.css
-src/osric.lock
+src/ars.css
 
 .VSCodeCounter/
 .gitignore
