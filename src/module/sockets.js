@@ -25,7 +25,6 @@ export class SocketManager {
                     targetToken.setTarget(true, { user: game.user, releaseOthers: !shiftKey, groupSelection: true });
                     if (ui?.combat?.rendered)
                         ui.combat.render();
-
                 }
 
             }

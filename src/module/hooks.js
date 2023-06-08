@@ -79,12 +79,31 @@ export default function () {
         // actor.getToken().updateLight();
     });
 
+    Hooks.on("updateItem", (item, context, diff, id) => {
+        console.log("hooks.js updateItem", { item, context, diff, id });
+        if (game.user.isGM) {
+            if (item.actor && context?.system?.attributes?.hasOwnProperty('identified')) {
+                console.warn("changes include identified state");
+                const token = item.actor.getToken();
+                if (token) {
+                    token.object.updateAuras();
+                    token.checkForAuras();
+                }
+            }
+        }
+    });
+
     Hooks.on("updateActiveEffect", async (effect, options, id) => {
         console.log("hooks.js updateActiveEffect----------------------->", { effect, options, id });
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             if (game.user.isGM) {
-                await effect.parent?.getToken()?.checkForAuras();
+                try {
+                    await effect?.parent?.getToken()?.checkForAuras();
+                } catch (err) {
+                    console.warn(`${err}`);
+                }
+
             }
             // console.log("hooks.js updateActiveEffect", { auraFound });
             // canvas.tokens.placeables.forEach(t => {
@@ -333,8 +352,6 @@ export default function () {
             if (context.type === 'runAsGM') {
                 if (game.user.isGM)
                     utilitiesManager.processGMCommand(context);
-                // } else if (context.type.startsWith('trade')) {
-                //     TradeManager.socketedCommunication(context);
             } else {
                 SocketManager.socketedCommunication(context);
             }

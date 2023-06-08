@@ -100,12 +100,24 @@ export class ARSToken extends Token {
                 const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
                 let hasPermission = false;
-                if (!auraInfo.permission || auraInfo.permission === 'all' ||
-                    (auraInfo.permission === 'gm' && game.user.isGM)) {
-                    hasPermission = true;
-                } else {
-                    hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraInfo.permission.toUpperCase());
+                switch (auraInfo.permission.toLowerCase()) {
+                    case 'all': {
+                        hasPermission = true;
+                    } break;
+
+                    // case 'gm': {
+                    //     hasPermission = game.user.isGM;
+                    // } break;
+
+                    case 'owner': {
+                        hasPermission = this.actor?.isOwner;
+                    } break;
+
+                    default:
+                        hasPermission = game.user.isGM; // default is only GM can see
+                        break;
                 }
+                // hasPermission = !!this.document?.actor?.testUserPermission(game.user, auraInfo.permission.toUpperCase());
 
                 // console.log("token.js updateActiveEffectAura", { distance, color, faction, isSquare, opacity })
                 // if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {

@@ -104,52 +104,6 @@ export function getEffectsByChangesKey(keymatch, effects) {
     return effects.filter((e) => e.changes?.find((ee) => ee.key === keymatch));
 }
 
-// /**
-//  * 
-//  * Returns effects with remaining uses of keymatch
-//  * 
-//  * @param {String} keymatch  MIRRORIMAGE or STONESKIN 
-//  * @param {Array of Object} effects array
-//  * @returns array of effects
-//  */
-// export function getEffectKeyWithUses(keymatch, effects) {
-//     const filtered = effects.filter((effect) => {
-//         if (!effect.disabled && !effect.isSuppressed) {
-//             for (let step = 0; step < effect.changes.length; step++) {
-//                 const nCount = parseInt(effect.changes[step].value || 0)
-//                 return (nCount && effect.changes[step].key === keymatch);
-//             }
-//         }
-//     });
-//     return filtered;
-// }
-
-// /**
-//  * Returns the total changes.value for list of effects as "1 + 2d6 + 3"
-//  * First, collect a list of effects that contain the values you want.
-//  * hand off to this function and get a total from all values appened together
-//  * 
-//  * getEffectChangesValueTotal("ATTACK",effectList)
-//  * 
-//  * @param {String} keymatch 
-//  * @param {List of effects} effectList 
-//  */
-// export function getEffectChangesValueTotal(keymatch, effectList) {
-//     let formula = "";
-//     effectList.forEach(element => {
-//         element.changes.forEach(chg => {
-//             if (keymatch === chg.key) {
-//                 if (chg.value.length > 0) {
-//                     formula.length > 0 ? (formula += " + " + chg.value) : formula = chg.value
-//                 }
-//             }
-//         });
-//     });
-
-//     return formula;
-// }
-
-
 /**
  * 
  * Create ActiveEffect from sourceActor on targetActor using action properties
