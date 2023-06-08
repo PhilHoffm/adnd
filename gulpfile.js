@@ -192,7 +192,10 @@ async function copyFiles() {
     "ARS-COMPATIBILITY.md",
   ];
 
-  const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+  // const rulesDocPath = '/FoundryVTT/Data/worlds/buildrulesetdocumentation/packs';
+  // const rulesDocFile = 'ruleset-documentation';
+
+  const rulesDocPath = '/FoundryVTT/Development/modules/advanced-roleplay-system-documentation/packs';
   const rulesDocFile = 'ruleset-documentation';
 
   try {
