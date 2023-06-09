@@ -349,6 +349,16 @@ export class ARSRollTable extends RollTable {
 
 } // ARSRollTable
 
+export class ARSRollTableConfig extends RollTableConfig {
+    /** @inheritdoc */
+    static get defaultOptions() {
+        return foundry.utils.mergeObject(super.defaultOptions, {
+            resizable: true,
+            height: "650",
+        });
+    }
+}
+
 export class ARSTokenConfig extends TokenConfig {
 
     /**@override */

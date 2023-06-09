@@ -10,7 +10,7 @@ import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
-import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSTokenConfig, ARSActiveEffectConfig } from "./overrides.js";
+import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSTokenConfig, ARSActiveEffectConfig, ARSRollTableConfig } from "./overrides.js";
 // Applications
 import { ARSActorSheet } from "./actor/actor-sheet.js";
 import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -57,6 +57,7 @@ Hooks.once('init', async function () {
       // ARSJournalSheet,
       ARSJournalDirectory,
       ARSRollTableDirectory,
+      ARSRollTableConfig,
       ARSItemDirectory,
       ARSPlaylistDirectory,
       ARSCompendiumDirectory,
@@ -211,11 +212,13 @@ Hooks.once('init', async function () {
     makeDefault: true,
     label: "ARS.sheet.actor.lootable"
   });
+
   Items.unregisterSheet("core", ItemSheet);
   Items.registerSheet("ars", ARSItemSheet, { makeDefault: true });
 
   DocumentSheetConfig.registerSheet(TokenDocument, "ars", ARSTokenConfig, { makeDefault: true });
   DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffectConfig, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(RollTable, "ars", ARSRollTableConfig, { makeDefault: true });
 
   // DocumentSheetConfig.registerSheet(ActiveEffect, "ars", ARSActiveEffect, {
   //   makeDefault: true, 
