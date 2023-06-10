@@ -349,6 +349,9 @@ export class ARSRollTable extends RollTable {
 
 } // ARSRollTable
 
+/**
+ * @override to resize RollTable sheet window
+ */
 export class ARSRollTableConfig extends RollTableConfig {
     /** @inheritdoc */
     static get defaultOptions() {
@@ -357,7 +360,7 @@ export class ARSRollTableConfig extends RollTableConfig {
             height: "650",
         });
     }
-}
+} //ARSRollTableConfig
 
 export class ARSTokenConfig extends TokenConfig {
 
