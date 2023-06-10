@@ -25,17 +25,19 @@ export function addPartyTab(app, html) {
     if (!game.user.isGM) return;
     // Create tab Party
     // Calculate new tab width
-    html[0]
-        .querySelector("#sidebar-tabs")
-        .style.setProperty(
-            "--sidebar-tab-width",
-            CSS.px(
-                Math.floor(
-                    parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
-                    (document.querySelector("#sidebar-tabs").childElementCount + 1)
-                )
-            )
-        );
+
+    // this doesnt work in firefox, it doesnt support CSS.px
+    // html[0]
+    //     .querySelector("#sidebar-tabs")
+    //     .style.setProperty(
+    //         "--sidebar-tab-width",
+    //         CSS.px(
+    //             Math.floor(
+    //                 parseInt(getComputedStyle(html[0]).getPropertyValue("--sidebar-width")) /
+    //                 (document.querySelector("#sidebar-tabs").childElementCount + 1)
+    //             )
+    //         )
+    //     );
 
     const tab = document.createElement("a");
     tab.classList.add("item");
