@@ -1191,9 +1191,9 @@ export class ARSActor extends Actor {
     if (game.ars.config.settings.encumbranceIncludeCoin) {
       const coinWeight = (1 / ARS.currencyWeight[game.ars.config.settings.systemVariant]);
       let coinCount = 0;
-      for (const coin in data.currency) {
-        if (!isNaN(data.currency[coin]))
-          coinCount += parseInt(data.currency[coin]) || 0;
+      for (const coin in this.system.currency) {
+        if (!isNaN(this.system.currency[coin]))
+          coinCount += parseInt(this.system.currency[coin]) || 0;
       }
       if (coinCount) {
         const coinTotalWeight = (coinCount * coinWeight);

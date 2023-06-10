@@ -3,11 +3,24 @@
   "title": "Advanced Roleplaying System (ARS)",
   "description": "System for playing OSRIC or other classic advanced roleplay games in FoundryVTT",
   "version": "2023.06.01",
+  "esmodules": ["module/ars.js"],
+  "styles": ["ars.css"],
+  "socket": true,
+  "background": "systems/ars/assets/system/tileset.jpg",
+  "gridDistance": 10,
+  "gridUnits": "ft",
+  "primaryTokenAttribute": "attributes.hp",
+  "secondaryTokenAttribute": "attributes.ac",
+  "initiative": "1d10",
+  "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
+  "bugs": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/issues",
+  "manifest": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
+  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/v2023.06.01/ars-v2023.06.01.zip",
+  "license": "LICENSE.md",
   "compatibility": {
     "minimum": "11",
     "verified": "11.300"
   },
-  "socket": true,
   "authors": [
     {
       "name": "ADnD Mike",
@@ -16,8 +29,6 @@
       "flags": {}
     }
   ],
-  "esmodules": ["module/ars.js"],
-  "styles": ["ars.css"],
   "languages": [
     {
       "lang": "en",
@@ -26,7 +37,6 @@
       "flags": {}
     }
   ],
-  "background": "systems/ars/assets/system/tileset.jpg",
   "media": [
     {
       "type": "cover",
@@ -37,11 +47,6 @@
       "url": "systems/ars/assets/system/tileset.jpg"
     }
   ],
-  "gridDistance": 10,
-  "gridUnits": "ft",
-  "primaryTokenAttribute": "attributes.hp",
-  "secondaryTokenAttribute": "attributes.ac",
-  "initiative": "1d10",
   "packs": [
     {
       "name": "ruleset-documentation",
@@ -56,8 +61,16 @@
       }
     }
   ],
-  "url": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system",
-  "manifest": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/src/system.json",
-  "download": "https://gitlab.com/foundryprojects/systems/advanced-roleplay-system/-/raw/main/package/v2023.06.01/ars-v2023.06.01.zip",
-  "license": "LICENSE.md"
+  "relationships": {
+    "recommends": [
+      {
+        "id": "osric-compendium",
+        "type": "module",
+        "compatibility": {
+          "minimum": "23.05.30",
+          "verified": "23.05.30"
+        }
+      }
+    ]
+  }
 }

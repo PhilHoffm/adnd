@@ -2285,22 +2285,22 @@ ARS.statusEffects = [
     {
         "id": "encumbrance-light",
         "label": "EFFECT.encumbrance-light",
-        "icon": "icons/skills/movement/feet-spurred-boots-brown.webp"
+        "icon": "systems/ars/icons/general/encumbrance-light.png"
     },
     {
         "id": "encumbrance-moderate",
         "label": "EFFECT.encumbrance-moderate",
-        "icon": "icons/skills/movement/arrow-down-pink.webp"
+        "icon": "systems/ars/icons/general/encumbrance-moderate.png"
     },
     {
         "id": "encumbrance-heavy",
         "label": "EFFECT.encumbrance-heavy",
-        "icon": "icons/magic/movement/chevrons-down-yellow.webp"
+        "icon": "systems/ars/icons/general/encumbrance-heavy.png"
     },
     {
         "id": "encumbrance-severe",
         "label": "EFFECT.encumbrance-severe",
-        "icon": "icons/magic/movement/portal-vortex-orange.webp"
+        "icon": "systems/ars/icons/general/encumbrance-severe.png"
     },
     {
         "id": "cover-25%",
