@@ -10,7 +10,7 @@ import { ARSCombatTracker, ARSCombat } from "./combat/combatTracker.js";
 import { CombatManager } from "./combat/combat.js";
 import { PartySidebar } from "./sidebar/party.js";
 import { ARSToken, ARSTokenDocument, ARSTokenLayer } from "./token/token.js";
-import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSTokenConfig, ARSActiveEffectConfig, ARSRollTableConfig } from "./overrides.js";
+import { ARSRollTable, ARSActiveEffect, ARSCombatant, ARSPermissionControl, ARSJournalDirectory, ARSRollTableDirectory, ARSItemDirectory, ARSPlaylistDirectory, ARSCompendiumDirectory, ARSTokenConfig, ARSActiveEffectConfig, ARSRollTableConfig, ARSChatLog } from "./overrides.js";
 // Applications
 import { ARSActorSheet } from "./actor/actor-sheet.js";
 import { ARSLootableSheet } from "./actor/actor-sheet-lootable.js";
@@ -58,6 +58,7 @@ Hooks.once('init', async function () {
       ARSJournalDirectory,
       ARSRollTableDirectory,
       ARSRollTableConfig,
+      ARSChatLog,
       ARSItemDirectory,
       ARSPlaylistDirectory,
       ARSCompendiumDirectory,
@@ -132,6 +133,7 @@ Hooks.once('init', async function () {
 
   console.log("CONFIG===============", CONFIG)
   CONFIG.Canvas.layers.tokens.layerClass = ARSTokenLayer;
+  CONFIG.ui.chat = ARSChatLog;
   CONFIG.ui.combat = ARSCombatTracker;
   CONFIG.ui.journal = ARSJournalDirectory;
   CONFIG.ui.items = ARSItemDirectory;

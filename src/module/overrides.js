@@ -180,6 +180,7 @@ export class ARSJournalDirectory extends JournalDirectory {
     createPopout() {
         const pop = super.createPopout();
         pop.options.resizable = true;
+        pop.options.height = 650;
         return pop;
     }
 }
@@ -195,11 +196,22 @@ export class ARSRollTableDirectory extends RollTableDirectory {
     createPopout() {
         const pop = super.createPopout();
         pop.options.resizable = true;
+        pop.options.height = 650;
         return pop;
     }
 
 }
 
+export class ARSChatLog extends ChatLog {
+
+    /** @override */
+    createPopout() {
+        const pop = super.createPopout();
+        pop.options.resizable = true;
+        pop.options.height = 650;
+        return pop;
+    }
+}
 export class ARSItemDirectory extends ItemDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
@@ -211,6 +223,7 @@ export class ARSItemDirectory extends ItemDirectory {
     createPopout() {
         const pop = super.createPopout();
         pop.options.resizable = true;
+        pop.options.height = 650;
         return pop;
     }
 }
@@ -226,11 +239,11 @@ export class ARSPlaylistDirectory extends PlaylistDirectory {
     createPopout() {
         const pop = super.createPopout();
         pop.options.resizable = true;
+        pop.options.height = 650;
         return pop;
     }
 
 }
-//BUG: this doesn't actually let us resize the compendium popout for some reason
 export class ARSCompendiumDirectory extends CompendiumDirectory {
     // /** @inheritdoc */
     // static get defaultOptions() {
@@ -242,6 +255,7 @@ export class ARSCompendiumDirectory extends CompendiumDirectory {
     createPopout() {
         const pop = super.createPopout();
         pop.options.resizable = true;
+        pop.options.height = 650;
         return pop;
     }
 
@@ -353,7 +367,7 @@ export class ARSRollTable extends RollTable {
  * @override to resize RollTable sheet window
  */
 export class ARSRollTableConfig extends RollTableConfig {
-    /** @inheritdoc */
+    /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             resizable: true,
