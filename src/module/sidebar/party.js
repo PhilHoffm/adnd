@@ -38,7 +38,9 @@ export function addPartyTab(app, html) {
     //             )
     //         )
     //     );
-
+    html[0]
+        .querySelector("#sidebar-tabs")
+        .style.setProperty("--sidebar-tab-width", "23px");
     const tab = document.createElement("a");
     tab.classList.add("item");
     tab.dataset.tab = "party";

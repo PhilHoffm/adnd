@@ -466,7 +466,7 @@ export async function combatTurn(combat, updateData) {
 
         const panOnInitiative = game.settings.get("ars", "panOnInitiative");
         if (panOnInitiative && token.isOwner) {
-            canvas.animatePan({ x: token.x, y: token.y, scale: 1, duration: 1000 });
+            canvas.animatePan({ x: token.x, y: token.y, scale: 2, duration: 1000 });
             // canvas.animatePan({ x: token.data.x, y: token.data.y, scale: Math.max(1, canvas.stage.scale.x), duration: 1000 });
 
             // this will select the token so vision/etc is updated

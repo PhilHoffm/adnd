@@ -203,7 +203,7 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         flags: statusId ? { core: { statusId } } : {},
-        statuses: add(statusId),
+        // statuses: Set.add(statusId), // status is a Set
         label: action.name,
         icon: action.img,
         // id: randomID(16),
