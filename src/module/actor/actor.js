@@ -1957,7 +1957,7 @@ export class ARSActor extends Actor {
     }
 
     if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
-
+      const chatText = [];
       // select inventory item to consume
       const _provision = async (type) => {
         const itemId = this.system.details.provisions[type] ?
@@ -1995,11 +1995,14 @@ export class ARSActor extends Actor {
           //TODO: add some chat output for user
           console.log(`${this.name} consumed a use of ${provision.name}`)
           provision.update({ "system.quantity": (provision.system.quantity - 1) });
+          chatText.push(`${this.name} consumed a use of ${provision.name}`);
         } else {
           console.log(`${this.name} did not have ${type} to consume`)
+          chatText.push(`<b>${this.name} did not have ${type} to consume</b>`);
         }
       };
       //  
+      utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Daily Food/Water', chatText.join("<p/>"), 'icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp');
     }
 
   }
