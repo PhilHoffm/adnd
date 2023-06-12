@@ -1218,6 +1218,11 @@ export class ARSActor extends Actor {
 
     this.maxWeight = maxWeight;
     this.carriedweight = Number(carriedweight).toFixed(2);
+
+    this.provisions = {
+      food: this.system.details.provisions.food ? this.getEmbeddedDocument('Item', this.system.details.provisions.food) : undefined,
+      water: this.system.details.provisions.water ? this.getEmbeddedDocument('Item', this.system.details.provisions.water) : undefined,
+    }
   }
 
   /**
@@ -1956,54 +1961,71 @@ export class ARSActor extends Actor {
       });
     }
 
+    // Only execute if game settings allow for food and water consumption and the entity type is 'character'
     if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
+
+      // Prepare an array for chat messages
       const chatText = [];
-      // select inventory item to consume
-      const _provision = async (type) => {
-        const itemId = this.system.details.provisions[type] ?
-          this.system.details.provisions[type] :
-          await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type}`);
+
+      // Function to select inventory item to consume
+      const provision = async (type) => {
+        // Get the item ID of the provision type from the system details, or ask user for input if not found
+        const itemId = this.system.details.provisions[type]
+          ? this.system.details.provisions[type]
+          : await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`);
+
         if (itemId) {
-          const provision = this.getEmbeddedDocument('Item', itemId);
-          if (provision && parseInt(provision.system.quantity) > 0) {
-            this.update({ [`system.details.provisions.${type}`]: provision.id });
-            return provision;
+          const item = this.getEmbeddedDocument('Item', itemId);
+
+          // Check if the item exists and has a quantity greater than 0
+          if (item && parseInt(item.system.quantity) > 0) {
+            // Update the provision id if available
+            this.update({ [`system.details.provisions.${type}`]: item.id });
+            return item;
           } else {
+            // Clear the provision id if not available
             this.update({ [`system.details.provisions.-=${type}`]: null });
           }
         }
         return undefined;
       };
 
-      // loop through food/water consume
-      for (const [_, type] of ['Food', 'Water'].entries()) {
-        let found = false;
-        let provision = undefined;
-        while (!found) {
-          provision = await _provision.bind(this)(type.toLowerCase());
-          if (provision) {
-            found = true;
+      // Iterate over each type of consumable (Food and Water)
+      for (const type of ['Food', 'Water']) {
+        let isFound = false;
+        let item = undefined;
+
+        while (!isFound) {
+          item = await provision(type.toLowerCase());
+
+          // Check if the item has been provisioned
+          if (item) {
+            isFound = true;
           } else {
-            if (await dialogManager.dialogConfirm(`${type} choice is empty, select one?`, `Select ${type}`)) {
-              found = false;
+            // If the choice is empty, confirm if the user wants to select one
+            if (await dialogManager.dialogConfirm(`${type} choice is empty, select one?`, `Select ${type} for ${this.name}`)) {
+              isFound = false;
             } else {
-              found = true;
+              isFound = true;
             }
           }
         }
-        if (provision) {
-          //TODO: add some chat output for user
-          console.log(`${this.name} consumed a use of ${provision.name}`)
-          provision.update({ "system.quantity": (provision.system.quantity - 1) });
-          chatText.push(`${this.name} consumed a use of ${provision.name}`);
+
+        // If the item exists, update the chat output and decrease the item quantity
+        if (item) {
+          console.log(`${this.name} consumed a use of ${item.name}`)
+          item.update({ "system.quantity": (item.system.quantity - 1) });
+          chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
         } else {
+          // If the item does not exist, inform the user
           console.log(`${this.name} did not have ${type} to consume`)
           chatText.push(`<b>${this.name} did not have ${type} to consume</b>`);
         }
-      };
-      //  
+      }
+      // Output the consumption log to chat
       utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Daily Food/Water', chatText.join("<p/>"), 'icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp');
     }
+
 
   }
 

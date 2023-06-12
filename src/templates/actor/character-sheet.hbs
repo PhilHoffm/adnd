@@ -107,6 +107,71 @@
 
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
+                <fieldset class="border-top">
+                    <legend>{{ localize "ARS.dailyfoodwater" }}</legend>
+                    <div class="flexrow">
+                        <div>
+                            Food
+                        </div>
+                        <div>
+                            Water
+                        </div>
+                    </div>
+                    <div class="item-list">
+                        <div class="flexrow">
+                            {{#if actor.provisions.food}}
+                                <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="food"
+                                    data-id="{{actor.provisions.food.id}}" data-uuid="{{actor.provisions.food.uuid}}">
+                                    {{!-- <div class="item-image"><img src="{{actor.provisions.food.img}}"></div> --}}
+                                    <div class="provision-name">
+                                        {{actor.provisions.food.name}} ({{actor.provisions.food.system.quantity}})
+                                    </div>
+                                    <div class="item-controls">
+                                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
+                                                class="fas fa-edit"></i></a>
+                                        <a class="item-control item-provisions-delete hidden"
+                                            data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
+                                    </div>
+                                </li>
+                            {{else}}
+                                <div class="flexrow">
+                                    <div class="iprovisions-select">
+                                        <a class="item-provisions-select" data-tooltip="Select Item" data-type="food">
+                                            None-Selected
+                                            <i class="fas fa-bread-slice"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            {{/if}}
+                            {{#if actor.provisions.water}}
+                                <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="water"
+                                    data-id="{{actor.provisions.water.id}}" data-uuid="{{actor.provisions.water.uuid}}">
+                                    {{!-- <div class="item-image"><img src="{{actor.provisions.water.img}}"></div> --}}
+                                    <div class="provision-name">
+                                        {{actor.provisions.water.name}} ({{actor.provisions.water.system.quantity}})
+                                    </div>
+                                    <div class="item-controls">
+                                        <a class="item-control item-provisions-edit hidden" data-tooltip="Edit Item"><i
+                                                class="fas fa-edit"></i></a>
+                                        <a class="item-control item-provisions-delete hidden"
+                                            data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
+                                    </div>
+                                </li>
+                            {{else}}
+                                <div class="flexrow">
+                                    <div class="iprovisions-select">
+                                        <a class="item-provisions-select" data-tooltip="Select Item" data-type="water">
+                                            None-Selected
+                                            <i class="fas fa-beer"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                </fieldset>
+
                 <fieldset>
                     <legend>{{ localize "ARS.effects" }}</legend>
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}

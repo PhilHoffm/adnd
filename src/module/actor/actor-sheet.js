@@ -630,6 +630,41 @@ export class ARSActorSheet extends ActorSheet {
         }
         item.sheet.render(true);
       });
+      html.find('.item-provisions-edit').click(event => {
+        const element = event.currentTarget;
+        const li = element.closest("li");
+        const item = this.actor.getEmbeddedDocument("Item", li.dataset.id);
+        if (!item) {
+          ui.notifications.error(`Item cannot be found in inventory.`)
+          return;
+        }
+        item.sheet.render(true);
+      });
+      html.find('.item-provisions-delete').click(async (event) => {
+        const element = event.currentTarget;
+        const li = element.closest("li");
+        const type = li.dataset.type;
+
+        if (type) {
+          if (await dialogManager.dialogConfirm(`Remove daily ${type} item`, 'Confirm')) {
+            this.actor.update({ [`system.details.provisions.-=${type}`]: null })
+          }
+        }
+      });
+      html.find('.item-provisions-select').click(async (event) => {
+        const element = event.currentTarget;
+        const type = element.dataset.type;
+
+        if (type) {
+          const itemId = await dialogManager.dialogGetInventoryItem(this.actor, `Select ${type}`, `${type} Item`);
+          const item = this.actor.getEmbeddedDocument('Item', itemId);
+          if (item) {
+            this.actor.update({ [`system.details.provisions.${type}`]: item.id });
+          } else {
+            ui.notifications.error(`'${type}' was not selected`)
+          }
+        }
+      });
 
       html.find('.item-preview').click(event => {
         const element = event.currentTarget;
