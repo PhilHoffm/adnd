@@ -67,8 +67,8 @@
         "id": "osric-compendium",
         "type": "module",
         "compatibility": {
-          "minimum": "23.05.30",
-          "verified": "23.05.30"
+          "minimum": "23.05.29",
+          "verified": "23.05.29"
         }
       }
     ]
