@@ -311,7 +311,7 @@
             "radiant": "Radiant",
             "slashing": "Slashing"
         },
-        "dailyfoodwater": "Daily Food and Water",
+        "dailyfoodwater": "Consumed Daily",
         "defensestyle": {
             "normal": "Normal",
             "rear": "Rear (NO-DEX/NO-SHIELD)",
@@ -328,6 +328,7 @@
         "exp": "Experience",
         "failed": "Failed",
         "failure": "Failure",
+        "food":"Food",
         "frequency": "Frequency",
         "fumble": "Fumble",
         "fumbled": "Fumbled",
@@ -612,6 +613,7 @@
         "value": "Value",
         "vision": "Vision",
         "volume": "Volume",
+        "water": "Water",
         "weapon": "Weapon",
         "weaponType": "Weapon Type",
         "weaponTypes": {
