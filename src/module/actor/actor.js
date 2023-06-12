@@ -1976,11 +1976,11 @@ export class ARSActor extends Actor {
       };
 
       // loop through food/water consume
-      for (const [_, type] of ['food', 'water'].entries()) {
+      for (const [_, type] of ['Food', 'Water'].entries()) {
         let found = false;
         let provision = undefined;
         while (!found) {
-          provision = await _provision.bind(this)(type);
+          provision = await _provision.bind(this)(type.toLowerCase());
           if (provision) {
             found = true;
           } else {
