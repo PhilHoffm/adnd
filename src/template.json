@@ -176,6 +176,10 @@
                   "value":"",
                   "public":"",
                   "alignment":""
+               },
+               "provisions": {
+                  "food": "",
+                  "water": ""
                }
             },
             "currency":{

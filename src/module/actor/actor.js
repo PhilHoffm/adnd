@@ -1610,7 +1610,7 @@ export class ARSActor extends Actor {
         "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.NONE, // Do not display bars
         "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.HOSTILE, // Set disposition as hostile
         "prototypeToken.name": data.name, // Set token name to actor name
-        "prototypeToken.bar1.attribute": '-=null',
+        "prototypeToken.bar1.-=attribute": null,
       }, { insertValues: true });
 
       // Handle unknown actor types
@@ -1909,7 +1909,7 @@ export class ARSActor extends Actor {
    * reset all items with daily resets
    * 
    */
-  longRest() {
+  async longRest() {
     console.log("actor.js longRest:", this.name)
     let updates = [];
     // reset all spell memorizations
@@ -1956,8 +1956,52 @@ export class ARSActor extends Actor {
       });
     }
 
+    if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
 
-    //  
+      // select inventory item to consume
+      const _provision = async (type) => {
+        const itemId = this.system.details.provisions[type] ?
+          this.system.details.provisions[type] :
+          await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type}`);
+        if (itemId) {
+          const provision = this.getEmbeddedDocument('Item', itemId);
+          if (provision && parseInt(provision.system.quantity) > 0) {
+            this.update({ [`system.details.provisions.${type}`]: provision.id });
+            return provision;
+          } else {
+            this.update({ [`system.details.provisions.-=${type}`]: null });
+          }
+        }
+        return undefined;
+      };
+
+      // loop through food/water consume
+      for (const [_, type] of ['food', 'water'].entries()) {
+        let found = false;
+        let provision = undefined;
+        while (!found) {
+          provision = await _provision.bind(this)(type);
+          if (provision) {
+            found = true;
+          } else {
+            if (await dialogManager.dialogConfirm(`${type} choice is empty, select one?`, `Select ${type}`)) {
+              found = false;
+            } else {
+              found = true;
+            }
+          }
+        }
+        if (provision) {
+          //TODO: add some chat output for user
+          console.log(`${this.name} consumed a use of ${provision.name}`)
+          provision.update({ "system.quantity": (provision.system.quantity - 1) });
+        } else {
+          console.log(`${this.name} did not have ${type} to consume`)
+        }
+      };
+      //  
+    }
+
   }
 
   /**

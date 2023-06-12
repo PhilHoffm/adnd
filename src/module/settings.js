@@ -569,6 +569,16 @@ export const registerSystemSettings = function () {
     onChange: npcLootable => CONFIG.ARS.settings.npcLootable = npcLootable
   });
 
+  //const consumeFoodWater = game.settings.get("ars", "consumeFoodWater");
+  game.settings.register("ars", "consumeFoodWater", {
+    name: "SETTINGS.consumeFoodWater",
+    hint: "SETTINGS.consumeFoodWaterTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    onChange: consumeFoodWater => CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater
+  });
 
   //const itemBrowserMargin = game.settings.get("ars", "itemBrowserMargin");
   game.settings.register("ars", "itemBrowserMargin", {
