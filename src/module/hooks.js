@@ -107,7 +107,7 @@ export default function () {
                 } else if (effect.parent) {
                     if (effect.parent.documentName === 'Item' &&
                         effect?.parent?.parent?.documentName === 'Actor') {
-                        console.log(`${effect.name} changed when owned.`);
+                        // console.log(`${effect.name} changed when owned.`);
                         effect.parent.refreshEffects();
                     }
                 }

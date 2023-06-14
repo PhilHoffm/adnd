@@ -182,11 +182,11 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // console.log("effects.js applyActionEffect", { sourceActor, targetToken, action });
 
     //look for a status "effect" entry (will only use last one, not multiple)
-    let statusId = '';
+    let statusIds = undefined;
     action.effect.changes.forEach(async (change, index) => {
         console.log("effects.js applyActionEffect", { change, index })
         if (change.key.toLowerCase() === 'special.status' && change.value) {
-            statusId = change.value.toLowerCase();
+            statusIds = change.value.toLowerCase().split(',').map(text => text.trim()) || [];
         }
     });
 
@@ -202,8 +202,8 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     //TODO: support apply time variables in KEY/VALUE parameters in changes using targetToken.actor.data
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
-        flags: statusId ? { core: { statusId } } : {},
-        // statuses: Set.add(statusId), // status is a Set
+        // flags: statusId ? { core: { statusId } } : {},
+        statuses: statusIds, // status is a Set now
         label: action.name,
         icon: action.img,
         // id: randomID(16),

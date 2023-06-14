@@ -312,7 +312,7 @@ export class ARSActor extends Actor {
    * Augment the basic actor data with additional dynamic data.
    */
   async prepareData() {
-    console.log("actor.js prepareData", this)
+    // console.log("actor.js prepareData", this)
 
     this.system.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
     super.prepareData();

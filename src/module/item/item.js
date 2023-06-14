@@ -589,8 +589,12 @@ export class ARSItem extends Item {
   }
 
   /**
+   * 
    * This will remove existing effects applied by this item
-   * and refresh them
+   * and refresh them.
+   * 
+   * Typically used when a item's effects are directly edited
+   * 
    */
   refreshEffects() {
     const actor = this.parent;
