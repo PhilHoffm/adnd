@@ -141,7 +141,7 @@ export class ARSActorSheet extends ActorSheet {
       const coinLabel = game.i18n.localize(game.ars.config.currency[currencyType]);
 
       // Determine the loot count based on the currency count
-      let lootCount = currencyCount === 1 ? 1 : await dialogManager.dialogQuantity(
+      let lootCount = currencyCount === 1 ? 1 : await dialogManager.getQuantity(
         0, currencyCount, 0, `Take how many ${coinLabel} coins (1-${currencyCount})?`, `Loot Coins`
       );
 
@@ -208,7 +208,7 @@ export class ARSActorSheet extends ActorSheet {
       // let count = data.data.system.quantity;
       let count = item.system.quantity;
       // ask how many to take
-      const lootCount = count == 1 ? 1 : await dialogManager.dialogQuantity(0, count, count,
+      const lootCount = count == 1 ? 1 : await dialogManager.getQuantity(0, count, count,
         `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
       if (lootCount) {
         // change the quantity of the item to the amount taken
@@ -598,7 +598,7 @@ export class ARSActorSheet extends ActorSheet {
     if (this.actor.isOwner) {
 
       html.find(".actor-longrest").click(async (event) => {
-        if (await dialogManager.dialogConfirm('Perform long rest?', 'Rest')) {
+        if (await dialogManager.confirm('Perform long rest?', 'Rest')) {
           this.actor.longRest();
         }
       });
@@ -646,7 +646,7 @@ export class ARSActorSheet extends ActorSheet {
         const type = li.dataset.type;
 
         if (type) {
-          if (await dialogManager.dialogConfirm(`Remove daily ${type} item`, 'Confirm')) {
+          if (await dialogManager.confirm(`Remove daily ${type} item`, 'Confirm')) {
             this.actor.update({ [`system.details.provisions.-=${type}`]: null })
           }
         }
@@ -656,7 +656,7 @@ export class ARSActorSheet extends ActorSheet {
         const type = element.dataset.type;
 
         if (type) {
-          const itemId = await dialogManager.dialogGetInventoryItem(this.actor, `Select ${type}`, `${type} Item`,
+          const itemId = await dialogManager.getInventoryItem(this.actor, `Select ${type}`, `${type} Item`,
             { inventory: this.actor.provisions });
           const item = this.actor.getEmbeddedDocument('Item', itemId);
           if (item) {
@@ -733,7 +733,7 @@ export class ARSActorSheet extends ActorSheet {
 
       html.find('.clone-covert-actor').click(async (event) => {
         const newType = this.actor.type === 'character' ? 'npc' : 'character';
-        if (await dialogManager.dialogConfirm(`Are you sure you want to clone and convert ${this.actor.name} to a ${newType}?`, 'Clone Conversion')) {
+        if (await dialogManager.confirm(`Are you sure you want to clone and convert ${this.actor.name} to a ${newType}?`, 'Clone Conversion')) {
           const actorData = this.actor.toObject();
           actorData.type = newType;
           actorData.name = this.actor.name + ` (${newType})`;
@@ -1012,7 +1012,7 @@ export class ARSActorSheet extends ActorSheet {
 
 
     if (actionToPerform) {
-      if (await dialogManager.dialogConfirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
+      if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
         let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);
         switch (actionToPerform) {
           case "remove":
@@ -1082,7 +1082,7 @@ export class ARSActorSheet extends ActorSheet {
     const itemId = li.dataset.id;
     const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
     if (itemSource) {
-      if (await dialogManager.dialogConfirm(`Create proficiency for ${itemSource.name}?`, 'Auto-Create Weapon Proficiency')) {
+      if (await dialogManager.confirm(`Create proficiency for ${itemSource.name}?`, 'Auto-Create Weapon Proficiency')) {
         let itemData = {
           name: itemSource.name,
           type: 'proficiency',
@@ -1107,7 +1107,7 @@ export class ARSActorSheet extends ActorSheet {
     // console.log("actor-sheet.js", "_confirmItemDelete");
     const li = $(event.currentTarget).parents(".item");
     const item = this.actor.getEmbeddedDocument("Item", li.data("id"))
-    if (await dialogManager.dialogConfirm(`<b>Delete ${item.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`, 'Confirm Delete')) {
+    if (await dialogManager.confirm(`<b>Delete ${item.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`, 'Confirm Delete')) {
       this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
     }
 
@@ -1428,7 +1428,7 @@ export class ARSActorSheet extends ActorSheet {
     const sourceClass = this.actor.items.get(itemId);
     // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
-    if (await dialogManager.dialogConfirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
+    if (await dialogManager.confirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
       console.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
       switch (actionToPerform) {
@@ -1708,12 +1708,12 @@ export class ARSActorSheet extends ActorSheet {
     // add any abilities missing
     if (addAbilities.length) {
       this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
-      await dialogManager.dialogShowItems(null, addAbilitiesIds, `Added the following`, `Items Added`)
+      await dialogManager.showItems(null, addAbilitiesIds, `Added the following`, `Items Added`)
     }
     // remove any abilities we dont have
     if (removeAbilityIds.length) {
       this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
-      await dialogManager.dialogShowItems(null, removeAbilityIds, `Removed the following`, `Items Added`)
+      await dialogManager.showItems(null, removeAbilityIds, `Removed the following`, `Items Added`)
     }
   }
 

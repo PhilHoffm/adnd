@@ -376,7 +376,7 @@ export class ARSItemBrowser extends Application {
 
                 const count =
                     ['item', 'container', 'potion', 'weapon'].includes(item.type) ?
-                        await dialogManager.dialogQuantity(0, 10000, 1, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel')
+                        await dialogManager.getQuantity(0, 10000, 1, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel')
                         : 1;
                 if (count && count > 0) {
                     let purchaseDetails = '';

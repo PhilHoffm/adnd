@@ -64,7 +64,7 @@ export class SocketManager {
             case 'tradeAskedToTrade':
                 console.log("hooks.js game.socket.on tradeAskedToTrade", game.user.id, context.targetUserId);
                 if (game.user.id === context.targetUserId) {
-                    // if (await dialogManager.dialogConfirm(`${requestedByUser} wants to trade with you, accept?`)) {
+                    // if (await dialogManager.confirm(`${requestedByUser} wants to trade with you, accept?`)) {
                     if (await TradeManager.showDialogTradeConfirmation(game.users.get(context.senderUserId))) {
                         let trader = null;
                         if (game.user.isGM) {

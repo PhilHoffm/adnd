@@ -299,7 +299,7 @@ export async function useWeaponAmmo(actor, weapon) {
     // console.log("utilities.js useWeaponAmmo", { actor, weapon })
     let itemId = weapon.system.resource.itemId;
     if (!itemId) {
-        itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`,
+        itemId = await dialogManager.getInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`,
             { inventory: actor.weapons });
         if (!itemId) return false;
         await weapon.update({ 'system.resource.itemId': itemId });
@@ -357,7 +357,7 @@ export async function useActionCharge(actor, itemSource, action) {
         case 'item':
         case 'powered':
             if (!itemId && type !== 'powered') {
-                itemId = await dialogManager.dialogGetInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
+                itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 if (!itemId) return false;
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {

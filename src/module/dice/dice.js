@@ -705,7 +705,7 @@ export class DiceManager {
         let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
         // should only see this situation dialog if it's an action, not item
         if (!dd.options.situational)
-            dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
+            dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
         if (isNaN(dd.situational.mod)) return null;
 
 
@@ -1195,7 +1195,7 @@ export class DiceManager {
         console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
         // as for situational modifier
-        const situational = (skipSituational) ? { mod: 0 } : await dialogManager.dialogGetSituational(-10000, 10000, 0, `Modifier`, sLabel);
+        const situational = (skipSituational) ? { mod: 0 } : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel);
         const mod = situational.mod;
         // if "undefined" they clicked close
         if (isNaN(mod)) return null;

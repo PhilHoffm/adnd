@@ -306,7 +306,7 @@ export class ARSItemTrade extends Application {
             if (this[type].actor.system.tradeInfo.currency[coinType]) {
                 await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
             } else {
-                const coins = await dialogManager.dialogQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
+                const coins = await dialogManager.getQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
                 if (coins > 0) {
                     await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: coins })
                 }
@@ -358,7 +358,7 @@ export class ARSItemTrade extends Application {
                     if (maxcount > 0) {
                         let count = 1;
                         if (maxcount > 1) {
-                            count = await dialogManager.dialogQuantity(1, maxcount, maxcount, `Trade how many?`, `Trading ${item.name}`, `Offer`, 'Cancel');
+                            count = await dialogManager.getQuantity(1, maxcount, maxcount, `Trade how many?`, `Trading ${item.name}`, `Offer`, 'Cancel');
                         }
                         if (count)
                             array.push({ uuid: item.uuid, quantity: count });
@@ -397,7 +397,7 @@ export class ARSItemTrade extends Application {
         if (!this.tradeLock) {
 
             event.preventDefault();
-            if (await dialogManager.dialogConfirm(`Are you sure you want to cancel your trade?`)) {
+            if (await dialogManager.confirm(`Are you sure you want to cancel your trade?`)) {
 
                 SocketManager.notify(game.user.id, this.customer.userId, 'tradeCancelled', {});
                 this.tradeCancelled(true);

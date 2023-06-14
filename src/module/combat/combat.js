@@ -936,7 +936,7 @@ export class CombatManager {
                         const newAP = (armor.system.protection.points.value - armorDamageTotal);
                         armor.update({ 'system.protection.points.value': Math.max(0, newAP) })
                         if (newAP < 1) {
-                            dialogManager.dialogNotification(`Your <b>${armor.name}</b> is no longer functional.`, 'OK', 'Protection Broken')
+                            dialogManager.showNotification(`Your <b>${armor.name}</b> is no longer functional.`, 'OK', 'Protection Broken')
                             // utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Protection Broken', `Your ${armor.name} is no longer functional.`)
                         }
                     }

@@ -17,9 +17,9 @@ import * as debug from "./debug.js";
  * @param {*} options 
  * @returns 
  */
-export async function dialogQuantity(mincount = 0, maxcount = 1, default_amount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
+export async function getQuantity(mincount = 0, maxcount = 1, default_amount = 1, question = 'Take how many?', title = 'Taking', confirmLabel = 'Aquire', cancelLabel = 'Leave', options = {}) {
 
-    console.log("utilities.js dialogQuantity", { mincount, maxcount, default_amount });
+    console.log("utilities.js getQuantity", { mincount, maxcount, default_amount });
     // if default set to 0 we set it to maxcount (for loot mode)
     if (!default_amount) default_amount = maxcount;
 
@@ -68,7 +68,7 @@ export async function dialogQuantity(mincount = 0, maxcount = 1, default_amount 
  * @param {*} options 
  * @returns 
  */
-export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
+export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confirmation', options = {}) {
     // console.log("utilities.js dialogConfirm", { title, question });
     return Dialog.confirm({
         title: title,
@@ -92,7 +92,7 @@ export async function dialogConfirm(question = `<p>Are you sure?</p>`, title = '
  * @param {*} options 
  * @returns Number
  */
-export async function dialogGetSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
+export async function getSituational(min = 0, max = 1, defmod = 0, question = 'Situational Modifier:', title = 'Modifier', flavor = '', options = {}) {
     // console.log("dialog.js dialogGetSituational", { min, max, defmod, question, title, flavor })
 
     const defaultRollMode = game.settings.get("core", "rollMode");
@@ -157,7 +157,7 @@ export async function dialogGetSituational(min = 0, max = 1, defmod = 0, questio
  * @param {*} options 
  * @returns 
  */
-export async function dialogGetInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
+export async function getInventoryItem(actor, question = 'Select Item Resource', title = 'Resource Selection', options = {}) {
 
     const content = await renderTemplate("systems/ars/templates/dialogs/dialog-inventory-item.hbs", {
         actor,
@@ -203,7 +203,7 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
  * @param {*} options 
  * @returns 
  */
-export async function dialogShowItems(actor = null, itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
+export async function showItems(actor = null, itemList = [], text = 'These items have been added to this character', title = 'Items Received', options = {}) {
 
     let items = [];
     for (const itemId of itemList) {
@@ -247,7 +247,7 @@ export async function dialogShowItems(actor = null, itemList = [], text = 'These
  * @param {*} title 
  * @returns 
  */
-export async function dialogNotification(content = 'Empty notice text', buttontext = 'OK', title = 'Notification') {
+export async function showNotification(content = 'Empty notice text', buttontext = 'OK', title = 'Notification') {
 
     const response = await Dialog.prompt({
         title: `${title}`,
@@ -269,7 +269,7 @@ export async function dialogNotification(content = 'Empty notice text', buttonte
  * @param {*} options 
  * @returns 
  */
-export async function dialogGetString(text = '', question = 'Enter the string:', title = 'Get String', options = {}) {
+export async function getString(text = '', question = 'Enter the string:', title = 'Get String', options = {}) {
 
     const content =
         `<form>

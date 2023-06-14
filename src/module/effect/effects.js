@@ -32,7 +32,7 @@ export async function onManageActiveEffect(event, owner) {
             return effect.sheet.render(true);
             break;
         case "delete":
-            if (await dialogManager.dialogConfirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
+            if (await dialogManager.confirm(`Delete <b>${effect.name}</b> effect?`, 'Delete Effect')) {
                 return effect.delete();
             }
             break;

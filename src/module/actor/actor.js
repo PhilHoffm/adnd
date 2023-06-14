@@ -1690,7 +1690,7 @@ export class ARSActor extends Actor {
           }
           if (itemIdList.length) {
             if (!contextopt?.hideChanges && !this.isLooting)
-              await dialogManager.dialogShowItems(this, itemIdList, `Contained Items Deleted`, `Items Removed`);
+              await dialogManager.showItems(this, itemIdList, `Contained Items Deleted`, `Items Removed`);
             await this.deleteEmbeddedDocuments("Item", itemIdList, contextopt);
           }
         }
@@ -1720,7 +1720,7 @@ export class ARSActor extends Actor {
         for (let i = 0; i < itemsFound.length; i++) {
           const itemFound = itemsFound[i];
           // console.log("actor.js createEmbeddedDocuments create", { itemFound });
-          const combine = await dialogManager.dialogConfirm(`Combine ${newItem.name} and ${itemFound.name}?`,
+          const combine = await dialogManager.confirm(`Combine ${newItem.name} and ${itemFound.name}?`,
             `Found Similar Item ${itemFound.type.toUpperCase()}:${itemFound.name}`);
           if (combine) {
             const addQuantity = parseInt(newItem.system.quantity);
@@ -1777,7 +1777,7 @@ export class ARSActor extends Actor {
                   source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
                 }
                 if (!contextopt?.hideChanges && !this.isLooting)
-                  await dialogManager.dialogShowItems(this, addedSubItemIds, `Included Items`, `Items Added`)
+                  await dialogManager.showItems(this, addedSubItemIds, `Included Items`, `Items Added`)
               }
               // console.log("actor.js createEmbeddedDocuments newList", { newList });
             }
@@ -1806,7 +1806,7 @@ export class ARSActor extends Actor {
               if (foundProfs?.length) {
                 for (let i = 0; i < foundProfs.length; i++) {
                   const foundProf = foundProfs[i];
-                  const include = await dialogManager.dialogConfirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);
+                  const include = await dialogManager.confirm(`Add ${item.name} to proficiency ${foundProf.name}?`, `Include in proficiency?`);
                   if (include) {
                     let appliedBundle = foundry.utils.deepClone(Object.values(getProperty(foundProf, "system.appliedto")) || []);
                     // appliedBundle = Object.values(appliedBundle);
@@ -2011,7 +2011,7 @@ export class ARSActor extends Actor {
         // Get the item ID of the provision type from the system details, or ask user for input if not found
         const itemId = this.system.details.provisions[type]
           ? this.system.details.provisions[type]
-          : await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`,
+          : await dialogManager.getInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`,
             { inventory: this.provisions });
 
         if (itemId) {
@@ -2043,7 +2043,7 @@ export class ARSActor extends Actor {
             isFound = true;
           } else {
             // If the choice is empty, confirm if the user wants to select one
-            if (await dialogManager.dialogConfirm(`${type} choice is empty, select one?`, `Select ${type} for ${this.name}`)) {
+            if (await dialogManager.confirm(`${type} choice is empty, select one?`, `Select ${type} for ${this.name}`)) {
               isFound = false;
             } else {
               isFound = true;

@@ -342,7 +342,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onPurgeLogs(event) {
         event.preventDefault();
-        if (await dialogManager.dialogConfirm(`Purge all party logs?`)) {
+        if (await dialogManager.confirm(`Purge all party logs?`)) {
             await this.setLogs([]);
             this._reRender(true);
         }
@@ -355,7 +355,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onApplyAwards(event) {
         event.preventDefault();
-        if (await dialogManager.dialogConfirm(`Grant all experience awards to party members?`)) {
+        if (await dialogManager.confirm(`Grant all experience awards to party members?`)) {
             // const memberCount = this.getMembers().length;
             const memberListArray = this.getMemberArray();
             const memberCount = memberListArray.length;
@@ -617,7 +617,7 @@ export class PartySidebar extends SidebarTab {
      */
     async partyLongRest(event) {
         event.preventDefault();
-        if (await dialogManager.dialogConfirm('Longrest for all party members?')) {
+        if (await dialogManager.confirm('Longrest for all party members?')) {
             // for (const member of this.getMembers()) {
             for (const actor of this.getMemberArray()) {
                 // const actor = game.actors.get(member.id);
@@ -722,7 +722,7 @@ export class PartySidebar extends SidebarTab {
      */
     async _onTimeAdvance(type, amount, skipDialog = false) {
         amount = Math.round(amount);
-        const finalAmount = skipDialog ? amount : await dialogManager.dialogQuantity(-100000, 100000, 1, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
+        const finalAmount = skipDialog ? amount : await dialogManager.getQuantity(-100000, 100000, 1, `How many ${type}s`, `Advance ${type}`, 'Accept', 'Cancel');
         if (finalAmount) {
             let advance = finalAmount;
             switch (type) {
