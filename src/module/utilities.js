@@ -299,7 +299,8 @@ export async function useWeaponAmmo(actor, weapon) {
     // console.log("utilities.js useWeaponAmmo", { actor, weapon })
     let itemId = weapon.system.resource.itemId;
     if (!itemId) {
-        itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`);
+        itemId = await dialogManager.dialogGetInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`,
+            { inventory: actor.weapons });
         if (!itemId) return false;
         await weapon.update({ 'system.resource.itemId': itemId });
     }

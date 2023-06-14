@@ -120,13 +120,14 @@
                         </div>
                         <div class="item-list">
                             <div class="flexrow">
-                                {{#if actor.provisions.food}}
+                                {{#if actor.dailyprovisions.food}}
                                     <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="food"
-                                        data-id="{{actor.provisions.food.id}}"
-                                        data-uuid="{{actor.provisions.food.uuid}}">
-                                        {{!-- <div class="item-image"><img src="{{actor.provisions.food.img}}"></div> --}}
+                                        data-id="{{actor.dailyprovisions.food.id}}"
+                                        data-uuid="{{actor.dailyprovisions.food.uuid}}">
+                                        {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.food.img}}"></div> --}}
                                         <div class="provision-name">
-                                            {{actor.provisions.food.name}} ({{actor.provisions.food.system.quantity}})
+                                            {{actor.dailyprovisions.food.name}}
+                                            ({{actor.dailyprovisions.food.system.quantity}})
                                         </div>
                                         <div class="item-controls">
                                             <a class="item-control item-provisions-edit hidden"
@@ -146,13 +147,14 @@
                                         </div>
                                     </div>
                                 {{/if}}
-                                {{#if actor.provisions.water}}
+                                {{#if actor.dailyprovisions.water}}
                                     <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="water"
-                                        data-id="{{actor.provisions.water.id}}"
-                                        data-uuid="{{actor.provisions.water.uuid}}">
-                                        {{!-- <div class="item-image"><img src="{{actor.provisions.water.img}}"></div> --}}
+                                        data-id="{{actor.dailyprovisions.water.id}}"
+                                        data-uuid="{{actor.dailyprovisions.water.uuid}}">
+                                        {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.water.img}}"></div> --}}
                                         <div class="provision-name">
-                                            {{actor.provisions.water.name}} ({{actor.provisions.water.system.quantity}})
+                                            {{actor.dailyprovisions.water.name}}
+                                            ({{actor.dailyprovisions.water.system.quantity}})
                                         </div>
                                         <div class="item-controls">
                                             <a class="item-control item-provisions-edit hidden"

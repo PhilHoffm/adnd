@@ -656,7 +656,8 @@ export class ARSActorSheet extends ActorSheet {
         const type = element.dataset.type;
 
         if (type) {
-          const itemId = await dialogManager.dialogGetInventoryItem(this.actor, `Select ${type}`, `${type} Item`);
+          const itemId = await dialogManager.dialogGetInventoryItem(this.actor, `Select ${type}`, `${type} Item`,
+            { inventory: this.actor.provisions });
           const item = this.actor.getEmbeddedDocument('Item', itemId);
           if (item) {
             this.actor.update({ [`system.details.provisions.${type}`]: item.id });

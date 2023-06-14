@@ -9,7 +9,7 @@
         <select class="onuse-item-select" name="inventorySelect">
           {{!-- <optgroup label="{{localize 'CHAT.RollDefault'}}"> --}}
           {{#select inventorySelect}}
-            {{#each actor.inventory as |item idx|}}
+            {{#each inventoryList as |item idx|}}
               {{#if item.system.quantity}}
                 <option value="{{item.id}}">{{item.name}}</option>
               {{/if}}

@@ -165,6 +165,7 @@ export async function dialogGetInventoryItem(actor, question = 'Select Item Reso
         question,
         CONFIG,
         type: options?.type ?? '',
+        inventoryList: options?.inventory ? options.inventory : actor.inventory,
     });
 
     const _onDialogSubmit = (html) => {

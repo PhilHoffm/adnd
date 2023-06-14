@@ -99,25 +99,49 @@ export class ARSActor extends Actor {
     return move;
   }
 
+  // Property to get the encumbrance value
   get encumbrance() {
-    const variant = parseInt(game.ars.config.settings.systemVariant);
+    // Parse system variant configuration setting to an integer
+    const systemVariant = parseInt(game.ars.config.settings.systemVariant);
 
-    function getStrengthValue(abl) {
-      if (abl.value !== 18 || abl.percent <= 0) return abl.value;
-      if (abl.percent >= 100) return 100;
-      if (abl.percent >= 91) return 99;
-      if (abl.percent >= 76) return 90;
-      if (abl.percent >= 51) return 75;
+    // Function to compute strength value based on ability score and percent
+    function computeStrengthValue(ability) {
+      // If the value isn't 18 or there's no percent, simply return the value
+      if (ability.value !== 18 || ability.percent <= 0) return ability.value;
+
+      // Map ability percent to equivalent strength value
+      if (ability.percent >= 100) return 100;
+      if (ability.percent >= 91) return 99;
+      if (ability.percent >= 76) return 90;
+      if (ability.percent >= 51) return 75;
+
+      // Default strength value for ability.percent < 51
       return 50;
     }
 
-    // encumbrance calcs for v2
-    if (variant === 2) {
-      const str = this.system.abilities.str;
-      const strength = getStrengthValue(str);
-      const weight = Number(this.carriedweight).toFixed(0) || 0;
-      let strengthData = ARS.strengthTable[variant][strength];
-      let encumbranceIndices = {
+    // Extract strength ability
+    const strengthAbility = this.system.abilities.str;
+
+    // Compute strength value based on ability
+    const strengthValue = computeStrengthValue(strengthAbility);
+
+    // Encumbrance calculation for variant 2
+    if (systemVariant === 2) {
+
+      // In v2, magic armor doesn't count towards encumbrance
+      // Calculate total weight of magic armors
+      const magicArmorWeight = this.armors
+        .filter((armor) => armor.isMagic)
+        .reduce((totalWeight, armor) => totalWeight + (parseInt(armor.system.weight) * parseInt(armor.system.quantity)) || 0, 0);
+
+      // Compute actual carried weight after discounting magic armor weight
+      const actualCarriedWeight = Number(this.carriedweight).toFixed(0) - magicArmorWeight;
+
+      // Get strength data from the strength table
+      const strengthData = ARS.strengthTable[systemVariant][strengthValue];
+
+      // Define mapping between encumbrance levels and their indices
+      const encumbranceLevelIndices = {
         'unencumbered': 6,
         'light': 7,
         'moderate': 8,
@@ -126,18 +150,22 @@ export class ARSActor extends Actor {
         'max': 11,
       };
 
-      for (let i = 6; i < strengthData.length; i++) {
-        let category = Object.keys(encumbranceIndices).find(key => encumbranceIndices[key] === i);
-        if (weight <= strengthData[i]) {
-          return category;
+      // Find and return the first encumbrance level where the actual carried weight is less than or equal to the corresponding strength value
+      for (let index = 6; index < strengthData.length; index++) {
+        let encumbranceLevel = Object.keys(encumbranceLevelIndices).find(key => encumbranceLevelIndices[key] === index);
+        if (actualCarriedWeight <= strengthData[index]) {
+          return encumbranceLevel;
         }
       }
 
+      // If no encumbrance level found, return 'max'
       return 'max';
-    } // enf v2
+    } // end of variant 2
 
+    // If variant isn't 2, return an empty string
     return '';
   }
+
 
   /**
    * get the variant 2 style optional natural weapon initiative modifiers for size
@@ -1176,10 +1204,21 @@ export class ARSActor extends Actor {
       return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
     });
 
+    data.provisions = data.carried.filter(function (item) {
+      return item.system?.attributes?.type.toLowerCase() === 'provisions' ||
+        item.system?.attributes?.subtype.toLowerCase() === 'provisions';
+    });
+
+    data.ammo = data.carried.filter(function (item) {
+      return item.system?.attributes?.type.toLowerCase() === 'ammunition' ||
+        item.system?.attributes?.subtype.toLowerCase() === 'ammunition';
+    });
+
     // calculate weight carried/encumbrance
     const weightItems = this.items.filter((item) => {
       return ['equipped', 'carried'].includes(item.system?.location?.state);
     });
+
     let carriedweight = 0;
     weightItems.forEach(item => {
       const count = parseFloat(item.system?.quantity) || 0;
@@ -1219,7 +1258,7 @@ export class ARSActor extends Actor {
     this.maxWeight = maxWeight;
     this.carriedweight = Number(carriedweight).toFixed(2);
 
-    this.provisions = {
+    this.dailyprovisions = {
       food: this.system.details.provisions.food ? this.getEmbeddedDocument('Item', this.system.details.provisions.food) : undefined,
       water: this.system.details.provisions.water ? this.getEmbeddedDocument('Item', this.system.details.provisions.water) : undefined,
     }
@@ -1972,7 +2011,8 @@ export class ARSActor extends Actor {
         // Get the item ID of the provision type from the system details, or ask user for input if not found
         const itemId = this.system.details.provisions[type]
           ? this.system.details.provisions[type]
-          : await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`);
+          : await dialogManager.dialogGetInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`,
+            { inventory: this.provisions });
 
         if (itemId) {
           const item = this.getEmbeddedDocument('Item', itemId);
