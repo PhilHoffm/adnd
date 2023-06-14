@@ -723,7 +723,8 @@ ARS.strengthTable["1"] = {
         "ARS.abilityFields.str.encumbrance.moderate",
         "ARS.abilityFields.str.encumbrance.heavy",
         "ARS.abilityFields.str.encumbrance.severe",
-        "ARS.abilityFields.str.encumbrance.max"],
+        "ARS.abilityFields.str.encumbrance.max"
+    ],
     1: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
     2: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
     3: [-3, -1, -35, 0, "1(0)", 0, 0, 0, 0, 0, 0],
@@ -759,7 +760,8 @@ ARS.strengthTable["1"] = {
 
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 ARS.strengthTable["2"] = {
-    0: ["ARS.abilityFields.str.hit",
+    0: [
+        "ARS.abilityFields.str.hit",
         "ARS.abilityFields.str.dmg",
         "ARS.abilityFields.str.allow",
         "ARS.abilityFields.str.press",

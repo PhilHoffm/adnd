@@ -125,44 +125,60 @@ export class ARSActor extends Actor {
     // Compute strength value based on ability
     const strengthValue = computeStrengthValue(strengthAbility);
 
-    // Encumbrance calculation for variant 2
-    if (systemVariant === 2) {
+    switch (systemVariant) {
 
-      // In v2, magic armor doesn't count towards encumbrance
-      // Calculate total weight of magic armors
-      const magicArmorWeight = this.armors
-        .filter((armor) => armor.isMagic)
-        .reduce((totalWeight, armor) => totalWeight + (parseInt(armor.system.weight) * parseInt(armor.system.quantity)) || 0, 0);
+      /**
+       * Encumbrance calculation for variant 2
+       */
+      case 2: {
 
-      // Compute actual carried weight after discounting magic armor weight
-      const actualCarriedWeight = Number(this.carriedweight).toFixed(0) - magicArmorWeight;
+        // In v2, magic armor doesn't count towards encumbrance
+        // Calculate total weight of magic armors
+        const magicArmorWeight = this.armors
+          .filter((armor) => armor.isMagic)
+          .reduce((totalWeight, armor) => totalWeight + (parseInt(armor.system.weight) * parseInt(armor.system.quantity)) || 0, 0);
 
-      // Get strength data from the strength table
-      const strengthData = ARS.strengthTable[systemVariant][strengthValue];
+        // Compute actual carried weight after discounting magic armor weight
+        const actualCarriedWeight = Number(this.carriedweight).toFixed(0) - magicArmorWeight;
 
-      // Define mapping between encumbrance levels and their indices
-      const encumbranceLevelIndices = {
-        'unencumbered': 6,
-        'light': 7,
-        'moderate': 8,
-        'heavy': 9,
-        'severe': 10,
-        'max': 11,
-      };
+        // Get strength data from the strength table
+        const strengthData = ARS.strengthTable[systemVariant][strengthValue];
 
-      // Find and return the first encumbrance level where the actual carried weight is less than or equal to the corresponding strength value
-      for (let index = 6; index < strengthData.length; index++) {
-        let encumbranceLevel = Object.keys(encumbranceLevelIndices).find(key => encumbranceLevelIndices[key] === index);
-        if (actualCarriedWeight <= strengthData[index]) {
-          return encumbranceLevel;
+        // Define mapping between encumbrance levels and their indices
+        const encumbranceLevelIndices = {
+          'unencumbered': 6,
+          'light': 7,
+          'moderate': 8,
+          'heavy': 9,
+          'severe': 10,
+          'max': 11,
+        };
+
+        // Find and return the first encumbrance level where the actual carried weight is less than or equal to the corresponding strength value
+        for (let index = 6; index < strengthData.length; index++) {
+          let encumbranceLevel = Object.keys(encumbranceLevelIndices).find(key => encumbranceLevelIndices[key] === index);
+          if (actualCarriedWeight <= strengthData[index]) {
+            return encumbranceLevel;
+          }
         }
-      }
 
-      // If no encumbrance level found, return 'max'
-      return 'max';
-    } // end of variant 2
+        // If no encumbrance level found, return 'max'
+        return 'max';
+      } // end of variant 2
+        break;
 
-    // If variant isn't 2, return an empty string
+      /**
+       * Encumbrance for standard/variant 1
+       */
+      default: {
+        const actualCarriedWeight = Number(this.carriedweight).toFixed(0);
+        const strengthData = ARS.strengthTable[systemVariant][strengthValue];
+
+      } break;
+
+    }
+
+    // return an empty string otherwise
     return '';
   }
 
