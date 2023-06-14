@@ -588,6 +588,27 @@ export class ARSItem extends Item {
     }
   }
 
+  /**
+   * This will remove existing effects applied by this item
+   * and refresh them
+   */
+  refreshEffects() {
+    const actor = this.parent;
+    console.log("item.js refreshEffects", { actor }, this)
+    const removeIds = actor.effects
+      .filter(effect => effect?.origin?.endsWith(this.uuid))
+      .map(effect => effect.id);
+    if (removeIds.length)
+      actor.deleteEmbeddedDocuments("ActiveEffect", removeIds);
+    const effectCreateData = [];
+    for (let e of this.effects) {
+      if (!e.transfer) continue;
+      const effectData = e.toJSON();
+      effectData.origin = this.uuid;
+      effectCreateData.push(effectData);
+    }
+    actor.createEmbeddedDocuments("ActiveEffect", effectCreateData);
+  }
 
 }//
 

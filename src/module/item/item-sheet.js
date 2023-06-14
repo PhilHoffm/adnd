@@ -336,7 +336,8 @@ export class ARSItemSheet extends ItemSheet {
 
     // Roll handlers, click handlers, etc. would go here.
     html.find(".effect-control").click(ev => {
-      if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
+      //TODO: detect this type of update and force re-add of effect from item somehow?
+      // if (this.item.isOwned) return ui.notifications.warn("Managing Active Effects within an Owned Item is not currently supported and will be added in a subsequent update.")
       onManageActiveEffect(ev, this.item)
     });
 

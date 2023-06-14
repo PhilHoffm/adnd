@@ -98,12 +98,19 @@ export default function () {
         const auraFound = effect.changes.find(c => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             if (game.user.isGM) {
-                try {
-                    await effect?.parent?.getToken()?.checkForAuras();
-                } catch (err) {
-                    console.warn(`${err}`);
+                if (effect.parent && effect.parent.documentName === 'Actor') {
+                    try {
+                        await effect?.parent?.getToken()?.checkForAuras();
+                    } catch (err) {
+                        console.warn(`${err}`);
+                    }
+                } else if (effect.parent) {
+                    if (effect.parent.documentName === 'Item' &&
+                        effect?.parent?.parent?.documentName === 'Actor') {
+                        console.log(`${effect.name} changed when owned.`);
+                        effect.parent.refreshEffects();
+                    }
                 }
-
             }
             // console.log("hooks.js updateActiveEffect", { auraFound });
             // canvas.tokens.placeables.forEach(t => {
@@ -118,14 +125,17 @@ export default function () {
         if (['character', 'npc'].includes(effect.parent.type)) {
             // effect.parent.updateTokenLight();
             // effect.parent.updateTokenVision();
-            effect.parent.getToken()?.updateLight();
-            effect.parent.getToken()?.updateSight();
+            if (effect?.parent?.documentName === 'Actor') {
+                effect.parent.getToken()?.updateLight();
+                effect.parent.getToken()?.updateSight();
+            }
         }
     });
+
     Hooks.on("createActiveEffect", async (effect, options, id) => {
         if (!game.user.isGM) return;
         console.log("hooks.js createActiveEffect", { effect, options, id });
-        if (['character', 'npc'].includes(effect.parent.type)) {
+        if (['character', 'npc'].includes(effect?.parent?.type)) {
             effect.parent.getToken()?.updateLight();
             effect.parent.getToken()?.updateSight();
         }

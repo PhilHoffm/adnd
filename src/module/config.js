@@ -617,6 +617,7 @@ ARS.selectEffectKeys = [
     { name: "system.mods.saves.spell", mode: 0, value: '{"formula": "1", "properties": ""}' },
 
     { name: "system.mods.skill.pick-pockets", mode: 2, value: "10" },
+    { name: "system.mods.skill.open-locks", mode: 2, value: "10" },
     { name: "system.mods.skill.findremove-traps", mode: 2, value: "10" },
     { name: "system.mods.skill.move-silently", mode: 2, value: "10" },
     { name: "system.mods.skill.hide-in-shadows", mode: 2, value: "10" },
