@@ -33,9 +33,9 @@
         <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
             <div style="text-align:left;" data-tooltip="Weight allowance/carry">
                 {{localize "ARS.max"}} {{actor.maxWeight}}
-                {{#if (eq @root.config.settings.systemVariant '2')}}
-                    {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
-                {{/if}}
+                {{!-- {{#if (eq @root.config.settings.systemVariant '2')}} --}}
+                {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
+                {{!-- {{/if}} --}}
                 {{!-- {{localize "ARS.max"}} {{actor.maxWeight}} --}}
             </div>
             <div style="text-align:right;" data-tooltip="Carried weight total">

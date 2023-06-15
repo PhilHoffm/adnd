@@ -667,6 +667,7 @@ ARS.selectEffectKeys = [
 ];
 ARS.selectEffectKeys.sort(utilitiesManager.sortByRecordName);
 
+
 ARS.strengthTable = {}
 // Strength[abilityScore]={hit adj, dam adj, weight allow, max press, open doors, bend bars, light enc, moderate enc, heavy enc, severe enc, max enc}
 ARS.strengthTable["0"] = {

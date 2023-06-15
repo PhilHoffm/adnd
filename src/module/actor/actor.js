@@ -78,7 +78,16 @@ export class ARSActor extends Actor {
       case 0:
       case 1:
         {
-
+          //v0/v1 move adjustments?
+          if (this.hasStatusEffect('encumbrance-severe')) {
+            if (currentMove > 30) move = 30;
+          } else if (this.hasStatusEffect('encumbrance-heavy')) {
+            if (currentMove > 30) move = 30;
+          } else if (this.hasStatusEffect('encumbrance-moderate')) {
+            if (currentMove > 60) move = 60;
+          } else if (this.hasStatusEffect('encumbrance-light')) {
+            if (currentMove > 90) move = 90;
+          }
         }
         break;
 
@@ -102,31 +111,35 @@ export class ARSActor extends Actor {
     return move;
   }
 
+  /**
+   * 
+   * returns valid index for 
+   * ARS.strengthTable[systemVariant][XXXXX] 
+   * that adjust for percentile str
+   * 
+   * @returns index
+   */
+  computedStrengthValue() {
+    const str = this.system.abilities.str;
+    // If the value isn't 18 or there's no percent, simply return the value
+    if (str.value !== 18 || str.percent <= 0) return str.value;
+
+    // Map ability percent to equivalent strength value
+    if (str.percent >= 100) return 100;
+    if (str.percent >= 91) return 99;
+    if (str.percent >= 76) return 90;
+    if (str.percent >= 51) return 75;
+    // Default strength value for ability.percent < 51
+    return 50;
+  }
+
   // Property to get the encumbrance value
   get encumbrance() {
     // Parse system variant configuration setting to an integer
     const systemVariant = parseInt(game.ars.config.settings.systemVariant);
 
-    // Function to compute strength value based on ability score and percent
-    function computeStrengthValue(ability) {
-      // If the value isn't 18 or there's no percent, simply return the value
-      if (ability.value !== 18 || ability.percent <= 0) return ability.value;
-
-      // Map ability percent to equivalent strength value
-      if (ability.percent >= 100) return 100;
-      if (ability.percent >= 91) return 99;
-      if (ability.percent >= 76) return 90;
-      if (ability.percent >= 51) return 75;
-
-      // Default strength value for ability.percent < 51
-      return 50;
-    }
-
-    // Extract strength ability
-    const strengthAbility = this.system.abilities.str;
-
     // Compute strength value based on ability
-    const strengthValue = computeStrengthValue(strengthAbility);
+    const strengthValue = this.computedStrengthValue();
 
     switch (systemVariant) {
 
@@ -142,7 +155,7 @@ export class ARSActor extends Actor {
           .reduce((totalWeight, armor) => totalWeight + (parseInt(armor.system.weight) * parseInt(armor.system.quantity)) || 0, 0);
 
         // Compute actual carried weight after discounting magic armor weight
-        const actualCarriedWeight = Number(this.carriedweight).toFixed(0) - magicArmorWeight;
+        const actualCarriedWeight = parseInt(Number(this.carriedweight).toFixed(0)) - magicArmorWeight;
 
         // Get strength data from the strength table
         const strengthData = ARS.strengthTable[systemVariant][strengthValue];
@@ -174,9 +187,27 @@ export class ARSActor extends Actor {
        * Encumbrance for standard/variant 1
        */
       default: {
-        const actualCarriedWeight = Number(this.carriedweight).toFixed(0);
-        const strengthData = ARS.strengthTable[systemVariant][strengthValue];
-
+        // variant 0 and 1
+        const weight = parseInt(Number(this.carriedweight).toFixed(0)) || 0;
+        const strMod = parseInt(ARS.strengthTable[systemVariant][strengthValue][2]) || 0;
+        let encumbranceLevel = '';
+        if (weight <= strMod + 35) {
+          // move 12
+          encumbranceLevel = 'unencumbered';
+        } else if (weight <= strMod + 70) {
+          // move 9
+          encumbranceLevel = 'light';
+        } else if (weight <= strMod + 105) {
+          // move 6
+          encumbranceLevel = 'moderate';
+        } else if (weight <= strMod + 150) {
+          // move 3
+          encumbranceLevel = 'heavy';
+        } else {
+          // can't move?
+          encumbranceLevel = 'severe';
+        }
+        return encumbranceLevel;
       } break;
 
     }
@@ -1773,7 +1804,8 @@ export class ARSActor extends Actor {
               if (source.type !== 'class' && subItemId !== source._id) {
                 // let newSubItem = game.items.get(subItem.id);
                 let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
-                // if (!newSubItem && subItem.uuid) newSubItem = await fromUuid(subItem.uuid);
+                // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
+                if (!newSubItem && subItem.uuid) newSubItem = await utilitiesManager.getItem(subItemId);
                 // console.log("actor.js createEmbeddedDocuments newSubItem 2", { newSubItem });
                 if (newSubItem) {
                   const newItemData = foundry.utils.deepClone(newSubItem.toObject());
@@ -3306,7 +3338,7 @@ export class ARSActor extends Actor {
       applyStatusEffect.call(this, status, effect, statusEffect.statusList);
     });
 
-    // Check if the game variant is set to 2
+    // Check if the game variant is set to 0 or 1
     if (variant === 0 || variant === 1) {
 
       const variant0or1StatusEffects = [
@@ -3361,6 +3393,33 @@ export class ARSActor extends Actor {
           status: 'concealed-90%',
           effect: () => {
             statusEffect.acRanged.mod += -4;
+          },
+        },
+        {
+          status: 'encumbrance-light',
+          effect: () => {
+            //TODO: variant 0 and 1 settings?
+            // nothing
+          },
+        },
+        {
+          status: 'encumbrance-moderate',
+          effect: () => {
+            // statusEffect.attack.value += -1;
+          },
+        },
+        {
+          status: 'encumbrance-heavy',
+          effect: () => {
+            statusEffect.attacked.value += 2;
+            statusEffect.ac.tags.push('nodex');
+          },
+        },
+        {
+          status: 'encumbrance-severe',
+          effect: () => {
+            statusEffect.attacked.value += 2;
+            statusEffect.ac.tags.push('nodex');
           },
         },
       ];

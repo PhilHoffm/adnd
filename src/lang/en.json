@@ -681,6 +681,8 @@
         "autoCheckTT": "Should saves or ability checks be automatically rolled if a hit is scored?",
         "autoDamage": "Damage on success",
         "autoDamageTT": "Should damage be automatically rolled if a hit is scored?",
+        "automateEncumbrance": "Auto: Encumbrance",
+        "automateEncumbranceTT": "Add status effects when a characters exceeds encumbrance values",
         "automateLighting": "Auto: Lighting",
         "automateLightingTT": "If this option is disabled the lighting ActiveEffects will be ignored",
         "automateVision": "Auto: Vision",

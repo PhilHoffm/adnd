@@ -636,6 +636,46 @@ export class ARSTokenDocument extends TokenDocument {
     }
 
 
+    /**
+     * Check actor encumbrance and set status if required
+     */
+    updateEncumbranceStatus() {
+        if (game.ars.config.settings.automateEncumbrance) {
+            const encumbranceState = this.actor.encumbrance;
+            const tokenObj = this.object;
+            if (tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
+                const encumbranceName = `encumbrance-${encumbranceState}`;
+
+                // Apply the new status effect if it isn't already active
+                if (!this.actor.hasStatusEffect(encumbranceName)) {
+                    const status = CONFIG.statusEffects.find(e => e.id === encumbranceName);
+                    if (status) {
+                        tokenObj.toggleEffect(status, { overlay: false, active: true });
+                    }
+                }
+
+                // Remove other encumbrance effects
+                ARS.statusEffects.forEach(effect => {
+                    if (effect.id !== encumbranceName && this.actor.hasStatusEffect(effect.id)) {
+                        const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
+                        if (statusToRemove) {
+                            tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
+                        }
+                    }
+                });
+            } else if (tokenObj) {
+                // If actor doesn't have any encumbrance state, remove all encumbrance effects
+                ARS.statusEffects.forEach(effect => {
+                    if (this.actor.hasStatusEffect(effect.id)) {
+                        const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
+                        if (statusToRemove) {
+                            tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
+                        }
+                    }
+                });
+            }
+        }
+    }
 
 }// end TokenDocument
 

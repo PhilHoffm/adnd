@@ -265,6 +265,20 @@ export const registerSystemSettings = function () {
     type: Boolean,
     onChange: consumeFoodWater => CONFIG.ARS.settings.consumeFoodWater = consumeFoodWater
   });
+
+
+  //const automateEncumbrance = game.settings.get("ars", "automateEncumbrance");
+  game.settings.register("ars", "automateEncumbrance", {
+    name: "SETTINGS.automateEncumbrance",
+    hint: "SETTINGS.automateEncumbranceTT",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    onChange: automateEncumbrance => CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance
+  });
+
+
   //const initRoundSound = game.settings.get("ars", "initRoundSound");
   game.settings.register("ars", "initRoundSound", {
     name: "SETTINGS.initRoundSound",

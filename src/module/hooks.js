@@ -304,7 +304,8 @@ export default function () {
         console.log("hooks.js updateActor", { actor, hookData, diff, id });
 
         if (actor.type === 'npc' && hookData.system?.attributes) {
-            if (hookData.system.attributes.identified || hookData.system.attributes.identified == false) {
+            if (hookData.system.attributes.identified ||
+                hookData.system.attributes.identified == false) {
 
                 // refresh the combat-tracker with new display modes
                 ui.combat.render();
@@ -321,7 +322,8 @@ export default function () {
         }
 
         //hookData?.system?.attributes?.hp
-        if (hookData?.system?.attributes?.hp) {
+        if (hookData?.system?.attributes?.hp &&
+            actor.system.attributes.hp.max) {
 
             const alreadyDown = actor.hasStatusEffect('dead');
             const defeated = (hookData.system.attributes.hp.value <= 0);
@@ -333,6 +335,12 @@ export default function () {
             }
         }
 
+        if (game.user.isGM && actor.type === 'character') {
+            const token = actor.getToken();
+            // deal with automated encumbrance status effects
+            if (token)
+                token.updateEncumbranceStatus();
+        }
     });
 
     /**
