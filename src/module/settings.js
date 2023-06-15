@@ -92,19 +92,15 @@ export const registerSystemSettings = function () {
       switch (systemVariant) {
         case '0':
           game.settings.set("ars", "initiativeFormula", "1d6");
-          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
         case '1':
           game.settings.set("ars", "initiativeFormula", "1d6");
-          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
         case '2':
           game.settings.set("ars", "initiativeFormula", "1d10");
-          // game.settings.settings.get("ars.variant2ArmorDamage").config = true;
           break;
         default:
           game.settings.set("ars", "initiativeFormula", "1d6");
-          // game.settings.settings.get("ars.variant2ArmorDamage").config = false;
           break;
       }
 
@@ -159,16 +155,16 @@ export const registerSystemSettings = function () {
   });
 
 
-  //const variant2ArmorDamage = game.settings.get("ars", "variant2ArmorDamage");
-  game.settings.register("ars", "variant2ArmorDamage", {
-    name: "SETTINGS.variant2ArmorDamage",
-    hint: "SETTINGS.variant2ArmorDamageTT",
+  //const useArmorDamage = game.settings.get("ars", "useArmorDamage");
+  game.settings.register("ars", "useArmorDamage", {
+    name: "SETTINGS.useArmorDamage",
+    hint: "SETTINGS.useArmorDamageTT",
     scope: "world",
     config: false,
     default: false,
     restricted: true,
     type: Boolean,
-    onChange: variant2ArmorDamage => CONFIG.ARS.settings.variant2ArmorDamage = variant2ArmorDamage
+    onChange: useArmorDamage => CONFIG.ARS.settings.useArmorDamage = useArmorDamage
   });
 
   //const useAutoHitFailDice = game.settings.get("ars", "useAutoHitFailDice");

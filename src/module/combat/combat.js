@@ -925,7 +925,7 @@ export class CombatManager {
      */
     static armorDamage(target, dd) {
         // system variant 2 uses armor damage system, 1 armor damage per die of damage
-        if (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.variant2ArmorDamage) {
+        if (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage) {
             let armorDamageTotal = 0;
             dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
             console.log("combat.js armor damage", { target, armorDamageTotal });

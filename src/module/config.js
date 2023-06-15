@@ -300,7 +300,12 @@ ARS.armorTypes = {
     "cloak": "ARS.armorTypes.cloak",
     "other": "ARS.armorTypes.other"
 };
-
+ARS.armorBulk = {
+    "none": "ARS.armorBulk.none",
+    "fairly": "ARS.armorBulk.fairly",
+    "bulky": "ARS.armorBulk.bulky",
+    "heavy": "ARS.armorBulk.heavy",
+};
 ARS.saves = {
     "paralyzation": "ARS.saveTypes.paralyzation",
     "poison": "ARS.saveTypes.poison",

@@ -16,9 +16,15 @@
                     <div class="type-type">Type</div>
                     <div class="armor-ac">AC</div>
                     <div class="armor-mod">Modifier</div>
-                    <div class="armor-bulk">Bulk</div>
-                    <div class="armor-bulk">DP Max</div>
-                    <div class="armor-bulk">DP Current</div>
+                    {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
+                        <div class="armor-bulk">Bulk</div>
+                    {{/if}}
+                    {{#if (eq @root.config.settings.systemVariant '2')}}
+                        {{#if @root.config.settings.useArmorDamage}}
+                            <div class="armor-dp">DP Max</div>
+                            <div class="armor-dp">DP Current</div>
+                        {{/if}}
+                    {{/if}}
                 </li>
             </div>
             {{!-- {{log "armor-sheet.hbs THIS" this}}
@@ -44,17 +50,30 @@
                         <input name="system.protection.modifier" type="text" value="{{system.protection.modifier}}"
                             data-dtype="Number" />
                     </div>
-                    <div class="type-bulk">
-                        <input name="system.protection.bulk" type="text" value="{{system.protection.bulk}}" />
-                    </div>
-                    <div class="type-dmgpoints-max">
-                        <input name="system.protection.points.max" type="text" value="{{system.protection.points.max}}"
-                            data-dtype="Number" />
-                    </div>
-                    <div class="type-dmgpoints-value">
-                        <input name="system.protection.points.value" type="text"
-                            value="{{system.protection.points.value}}" data-dtype="Number" />
-                    </div>
+                    {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '0'))}}
+                        <div class="type-bulk">
+                            <select class="selector" name="system.protection.bulk">
+                                {{#select system.protection.bulk}}
+                                    {{#each config.armorBulk as |name type|}}
+                                        <option value="{{type}}">{{localize name}}</option>
+                                    {{/each}}
+                                {{/select}}
+                            </select>
+
+                        </div>
+                    {{/if}}
+                    {{#if (eq @root.config.settings.systemVariant '2')}}
+                        {{#if @root.config.settings.useArmorDamage}}
+                            <div class="type-dmgpoints-max">
+                                <input name="system.protection.points.max" type="text"
+                                    value="{{system.protection.points.max}}" data-dtype="Number" />
+                            </div>
+                            <div class="type-dmgpoints-value">
+                                <input name="system.protection.points.value" type="text"
+                                    value="{{system.protection.points.value}}" data-dtype="Number" />
+                            </div>
+                        {{/if}}
+                    {{/if}}
                 </li>
             </div>
 

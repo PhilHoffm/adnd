@@ -77,6 +77,9 @@ export class ARSActor extends Actor {
     switch (variant) {
       case 0:
       case 1:
+        {
+
+        }
         break;
 
       case 2: {
@@ -652,7 +655,7 @@ export class ARSActor extends Actor {
   _prepareArmorClass(data) {
     // console.log("actor.js _prepareArmorClass start", this.name, duplicate(data));
 
-    const useArmorDamage = (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.variant2ArmorDamage);
+    const useArmorDamage = (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage);
     const rollData = this.getRollData();
     data.armorClass = {};
 

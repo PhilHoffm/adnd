@@ -33,7 +33,7 @@ export class ARSSettingsCombat extends FormApplication {
             initSideVSide: await game.settings.get("ars", "initSideVSide"),
             rollInitEachRound: await game.settings.get("ars", "rollInitEachRound"),
 
-            variant2ArmorDamage: await game.settings.get("ars", "variant2ArmorDamage"),
+            useArmorDamage: await game.settings.get("ars", "useArmorDamage"),
             useAutoHitFailDice: await game.settings.get("ars", "useAutoHitFailDice"),
             autoDamage: await game.settings.get("ars", "autoDamage"),
             autoCheck: await game.settings.get("ars", "autoCheck"),

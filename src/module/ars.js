@@ -161,31 +161,15 @@ Hooks.once('init', async function () {
     identificationActor: game.settings.get("ars", "identificationActor"),
     identificationItem: game.settings.get("ars", "identificationItem"),
     systemVariant: game.settings.get("ars", "systemVariant"),
-    variant2ArmorDamage: game.settings.get("ars", "variant2ArmorDamage"),
+    useArmorDamage: game.settings.get("ars", "useArmorDamage"),
     initiativeUseSpeed: game.settings.get("ars", "initiativeUseSpeed"),
     consumeFoodWater: game.settings.get("ars", "consumeFoodWater"),
   }
   // set this setting dependant on variant type
-  // game.settings.settings.get("ars.variant2ArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';
+  // game.settings.settings.get("ars.useArmorDamage").config = CONFIG.ARS.settings.systemVariant == '2';
 
   // hook debug
   CONFIG.debug.hooks = CONFIG.ARS.settings.debugMode;
-  // CONFIG.statusEffects.push(
-  //   {
-  //     id: "protevil",
-  //     label: "EFFECT.StatusDegen",
-  //     icon: "icons/svg/degen.svg",
-  //     changes: [
-  //       {
-  //         key: 'somekey',
-  //         mode: 0,
-  //         priority: undefined,
-  //         value: 'Protection!'
-  //       },
-  //     ],
-
-  //   },
-  // );
 
   //include ruleset specific statusEffects
   ARS.statusEffects.forEach(status => {

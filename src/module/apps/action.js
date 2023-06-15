@@ -38,9 +38,9 @@ export function prepareDerivedData(object) {
             const inventoryActions = (items) => {
                 let itemCount = 0;
                 items.forEach((item) => {
-                    if (item.system.actionCount) {
-                        console.log(`action.js prepareDerivedData ${object.name}: item ${item.name} has ${item.system.actionCount}`)
-                    }
+                    // if (item.system.actionCount) {
+                    //     console.log(`action.js prepareDerivedData ${object.name}: item ${item.name} has ${item.system.actionCount}`)
+                    // }
                     itemCount += item.system.actionCount;
                 });
                 return (itemCount);
