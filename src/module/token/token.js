@@ -639,11 +639,11 @@ export class ARSTokenDocument extends TokenDocument {
     /**
      * Check actor encumbrance and set status if required
      */
-    updateEncumbranceStatus() {
-        if (game.ars.config.settings.automateEncumbrance) {
+    updateEncumbranceStatus(disable = false) {
+        if (disable || game.ars.config.settings.automateEncumbrance) {
             const encumbranceState = this.actor.encumbrance;
             const tokenObj = this.object;
-            if (tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
+            if (!disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
                 const encumbranceName = `encumbrance-${encumbranceState}`;
 
                 // Apply the new status effect if it isn't already active
@@ -663,7 +663,7 @@ export class ARSTokenDocument extends TokenDocument {
                         }
                     }
                 });
-            } else if (tokenObj) {
+            } else if (disable || tokenObj) {
                 // If actor doesn't have any encumbrance state, remove all encumbrance effects
                 ARS.statusEffects.forEach(effect => {
                     if (this.actor.hasStatusEffect(effect.id)) {

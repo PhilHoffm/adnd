@@ -275,7 +275,17 @@ export const registerSystemSettings = function () {
     config: true,
     default: false,
     type: Boolean,
-    onChange: automateEncumbrance => CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance
+    onChange: automateEncumbrance => {
+      if (game.user.isGM) {
+        // trigger encumbrance check or remove all
+        // encumbrance statuses
+        const disable = !automateEncumbrance;
+        CONFIG.ARS.settings.automateEncumbrance = automateEncumbrance
+        canvas.tokens.placeables
+          .filter(token => token?.document?.actor?.type === 'character')
+          .forEach(token => token.document.updateEncumbranceStatus(disable))
+      }
+    }
   });
 
 
