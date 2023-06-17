@@ -435,7 +435,7 @@ export async function manageEffectExpirations(worldTime) {
         // let activatedOngoing = false;
         const ongoingEffects = actor.getActiveEffects().filter(effect => { return effect.changes.some(changes => { return changes.key.toLowerCase() === 'special.ongoing' }) });
         for (const effect of ongoingEffects) {
-            // console.log("effects.js _ongoingEffects", { effect, worldTime });
+            console.log("effects.js _ongoingEffects", { effect, worldTime });
             const startTime = effect.duration.startTime;
             const change = effect.changes.find(c => c.key.toLowerCase() === 'special.ongoing');
             // for (const change of effect.changes) {

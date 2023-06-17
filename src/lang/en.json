@@ -427,6 +427,7 @@
         "key": "Key",
         "kit": "Kit",
         "learned": "Learned",
+        "notlearned": "Not-Learned",
         "level": "Level",
         "loadingItems": "Loading Item Data",
         "loadingItemBrowser": "Loading Item Browser Data",
