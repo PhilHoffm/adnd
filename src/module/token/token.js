@@ -637,45 +637,132 @@ export class ARSTokenDocument extends TokenDocument {
 
 
     /**
-     * Check actor encumbrance and set status if required
+     * 
+     * Check actor encumbrance and set status if required     
+     * 
+     * @param {Boolean} If true remove all existing encumbrance statuses (used when turning off automation)
+     */
+    // updateEncumbranceStatus(disable = false) {
+    //     if (disable || game.ars.config.settings.automateEncumbrance) {
+    //         const encumbranceState = this.actor.encumbrance;
+    //         const tokenObj = this.object;
+    //         if (!disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
+    //             const encumbranceName = `encumbrance-${encumbranceState}`;
+
+    //             // Apply the new status effect if it isn't already active
+    //             if (!this.actor.hasStatusEffect(encumbranceName)) {
+    //                 const status = CONFIG.statusEffects.find(e => e.id === encumbranceName);
+    //                 if (status) {
+    //                     tokenObj.toggleEffect(status, { overlay: false, active: true });
+    //                 }
+    //             }
+
+    //             // Remove other encumbrance effects
+    //             ARS.statusEffects.forEach(effect => {
+    //                 if (effect.id !== encumbranceName && this.actor.hasStatusEffect(effect.id)) {
+    //                     const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
+    //                     if (statusToRemove) {
+    //                         tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
+    //                     }
+    //                 }
+    //             });
+    //         } else if (disable || tokenObj) {
+    //             // If actor doesn't have any encumbrance state, remove all encumbrance effects
+    //             ARS.statusEffects.forEach(effect => {
+    //                 if (this.actor.hasStatusEffect(effect.id)) {
+    //                     const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
+    //                     if (statusToRemove) {
+    //                         tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
+    //                     }
+    //                 }
+    //             });
+    //         }
+    //     }
+    // }
+
+    /**
+     * The function `updateEncumbranceStatus` is responsible for controlling encumbrance status on an actor.
+     * It can either apply a new status effect if necessary, or remove any existing encumbrance effects.
+     *
+     * @param {boolean} disable - A boolean parameter to decide whether to disable the update or not. Default is `false`.
      */
     updateEncumbranceStatus(disable = false) {
-        if (disable || game.ars.config.settings.automateEncumbrance) {
-            const encumbranceState = this.actor.encumbrance;
-            const tokenObj = this.object;
-            if (!disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
-                const encumbranceName = `encumbrance-${encumbranceState}`;
+        const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
+        if (!shouldUpdate) return;
 
-                // Apply the new status effect if it isn't already active
-                if (!this.actor.hasStatusEffect(encumbranceName)) {
-                    const status = CONFIG.statusEffects.find(e => e.id === encumbranceName);
-                    if (status) {
-                        tokenObj.toggleEffect(status, { overlay: false, active: true });
-                    }
-                }
+        // `encumbranceState` holds the current encumbrance state of the actor
+        const encumbranceState = this.actor.encumbrance;
 
-                // Remove other encumbrance effects
-                ARS.statusEffects.forEach(effect => {
-                    if (effect.id !== encumbranceName && this.actor.hasStatusEffect(effect.id)) {
-                        const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
-                        if (statusToRemove) {
-                            tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
-                        }
-                    }
-                });
-            } else if (disable || tokenObj) {
-                // If actor doesn't have any encumbrance state, remove all encumbrance effects
-                ARS.statusEffects.forEach(effect => {
-                    if (this.actor.hasStatusEffect(effect.id)) {
-                        const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
-                        if (statusToRemove) {
-                            tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
-                        }
-                    }
-                });
+        // `tokenObj` is the object that we are operating on
+        const tokenObj = this.object;
+
+        const hasValidTokenAndState = !disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered';
+
+        if (hasValidTokenAndState) {
+            const encumbranceName = `encumbrance-${encumbranceState}`;
+            this.applyStatusEffect(encumbranceName, tokenObj);
+            this.removeOtherEffects(encumbranceName, tokenObj);
+        } else if (disable || tokenObj) {
+            // If actor doesn't have any encumbrance state, remove all encumbrance effects
+            this.removeAllEffects(tokenObj);
+        }
+    }
+
+    /**
+     * Helper function to apply status effect if it's not already active on the actor.
+     *
+     * @param {string} statusId - Name of the encumbrance.
+     * @param {object} tokenObj - The object to apply the status on.
+     */
+    applyStatusEffect(statusId, tokenObj) {
+        if (!this.actor.hasStatusEffect(statusId)) {
+            const status = CONFIG.statusEffects.find(effect => effect.id === statusId);
+            if (status) {
+                tokenObj.toggleEffect(status, { overlay: false, active: true });
             }
         }
     }
+
+    /**
+     * Helper function to remove other status effects apart from the one we are applying.
+     *
+     * @param {string} statusId - Name of the encumbrance to skip.
+     * @param {object} tokenObj - The object to remove the statuses from.
+     */
+    removeOtherEffects(statusId, tokenObj) {
+        ARS.statusEffects.forEach(effect => {
+            if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
+                this.removeEffect(effect.id, tokenObj);
+            }
+        });
+    }
+
+    /**
+     * Helper function to remove a specific effect from a token object.
+     *
+     * @param {string} statusId - Id of the effect to remove.
+     * @param {object} tokenObj - The object to remove the status from.
+     */
+    removeEffect(statusId, tokenObj) {
+        const statusToRemove = CONFIG.statusEffects.find(effect => effect.id === statusId);
+        if (statusToRemove) {
+            tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
+        }
+    }
+
+    /**
+     * Helper function to remove all status effects from a token object.
+     *
+     * @param {object} tokenObj - The object to remove the statuses from.
+     */
+    removeAllEffects(tokenObj) {
+        ARS.statusEffects.forEach(effect => {
+            if (this.actor.hasStatusEffect(effect.id)) {
+                this.removeEffect(effect.id, tokenObj);
+            }
+        });
+    }
+
 
 }// end TokenDocument
 
