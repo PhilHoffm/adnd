@@ -238,7 +238,7 @@ export default function () {
     // });
 
     Hooks.on("updateToken", async (token, hookData, options, tokenId) => {
-        console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
+        // console.log("hooks.js updateToken----------------------->", { token, hookData, options, tokenId });
         if (hookData.hasOwnProperty('x') || hookData.hasOwnProperty('y') || hookData.hasOwnProperty('hidden')) {
             if (!game.user.isGM) {
                 // refresh ct for vision changes since x/y changed?
@@ -325,16 +325,17 @@ export default function () {
         if (hookData?.system?.attributes?.hp &&
             actor.system.attributes.hp.max) {
 
-            const alreadyDown = actor.hasStatusEffect('dead');
+            // const alreadyDown = actor.hasStatusEffect('dead');
             const defeated = (hookData.system.attributes.hp.value <= 0);
-            if (!alreadyDown && defeated) {
+            if (!actor.hasStatusEffect('dead') && defeated) {
                 playAudioDeath();
-                if (game.party?.getMembers().length && !alreadyDown && defeated) {
+                if (game.party?.getMembers().length) {
                     game.party.addDefeatedAward(actor.getToken());
                 }
             }
         }
 
+        // GM manages the encumbrance statuses
         if (game.user.isGM && actor.type === 'character') {
             const token = actor.getToken();
             // deal with automated encumbrance status effects
