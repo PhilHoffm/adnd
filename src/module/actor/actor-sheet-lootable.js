@@ -81,7 +81,7 @@ export class ARSLootableSheet extends ARSNPCSheet {
         utilitiesManager.cleanStaleSheetLocks(this);
         // console.log("actor-sheet-lootable.js cleanStaleSheetLocks 4", force, this.object.system.opened, game.user.id);
         if (force && !game.user.isGM && (!this.object.system.opened || this.object.system.opened === game.user.id)) {
-            utilitiesManager.runAsGM({
+            await utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-lootable.js render',
                 operation: 'actorUpdate',
                 user: game.user.id,

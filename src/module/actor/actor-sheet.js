@@ -216,8 +216,7 @@ export class ARSActorSheet extends ActorSheet {
         data.data.system.quantity = lootCount;
 
         // get actor/owner of item looted
-        const sourceToken = await fromUuid(data.actorUuid);
-        const sourceActor = sourceToken.actor;
+        const sourceActor = await fromUuid(data.actorUuid);
 
         await super._onDropItem(event, data);
 
@@ -238,7 +237,7 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.runAsGM({
               operation: 'deleteEmbeddedDocuments',
               user: game.user.id,
-              targetTokenId: sourceToken.id,
+              targetTokenId: data.tokenId,
               targetItemId: data.itemId,
             });
           } else {
@@ -246,7 +245,7 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.runAsGM({
               operation: 'itemUpdate',
               user: game.user.id,
-              targetTokenId: sourceToken.id,
+              targetTokenId: data.tokenId,
               targetItemId: data.itemId,
               update: { 'system.quantity': remainingQuantity },
             });
@@ -257,7 +256,7 @@ export class ARSActorSheet extends ActorSheet {
         // since we dont have the item yet we have to check if it's ID'd.
         const itemName = item.system.attributes.identified ?
           item.name : `${game.i18n.localize("ARS.unknown")} ${data.type}`;
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceToken.name}.`, data.data.img)
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceActor.name ?? 'Unknown-SourceActor-OnDrop'}.`, data.data.img)
       }
       this.actor.isLooting = false;
       return;

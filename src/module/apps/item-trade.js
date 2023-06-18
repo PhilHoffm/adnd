@@ -261,7 +261,7 @@ export class ARSItemTrade extends Application {
             .filter(function (item) {
                 return !offer.some(function (offerItem) {
                     return offerItem.uuid === item.uuid;
-                }) && ARS.inventoryTypes.includes(item.type);
+                }) && ARS.tradeableInventoryTypes.includes(item.type);
             })
             .sort(function (a, b) {
                 return a.name.localeCompare(b.name);

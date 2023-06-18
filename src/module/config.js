@@ -180,6 +180,14 @@ ARS.inventoryTypes = [
     // "container",
 ];
 
+ARS.tradeableInventoryTypes = [
+    "item",
+    "armor",
+    "potion",
+    "spell",
+    "weapon",
+    "container",
+];
 ARS.lootableItemTypes = [
     "spell",
     "item",

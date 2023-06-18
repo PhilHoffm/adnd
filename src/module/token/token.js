@@ -521,28 +521,30 @@ export class ARSTokenDocument extends TokenDocument {
      * to relevant faction it affects.
      */
     async checkForAuras(hookData = undefined) {
-        if (game.ars?.config?.settings?.debugMode)
-            console.log("token.js checkForAuras START->", { hookData }, this.name, this)
-        for (const tokenObj of canvas.tokens?.placeables) {
-            const token = tokenObj.document;
-            const allEffects = token.actor.getActiveEffects();
-            const auraEffects =
-                allEffects.filter(effect => {
-                    return effect.changes.some(changes => {
-                        return changes.key.toLowerCase() === 'special.aura';
-                    })
-                });
+        if (['character', 'npc'].includes(this.document?.actor?.type)) {
+            if (game.ars?.config?.settings?.debugMode)
+                console.log("token.js checkForAuras START->", { hookData }, this.name, this)
+            for (const tokenObj of canvas.tokens?.placeables) {
+                const token = tokenObj.document;
+                const allEffects = token.actor?.getActiveEffects();
+                const auraEffects =
+                    allEffects.filter(effect => {
+                        return effect.changes.some(changes => {
+                            return changes.key.toLowerCase() === 'special.aura';
+                        })
+                    });
 
-            // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
-            for (const t of canvas.tokens?.placeables) {
-                for (const effect of auraEffects) {
-                    // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
-                    await this.auraManagement(token, t, effect);
-                }
+                // console.log("token.js checkForAuras", { token, actor, allEffects, auraEffects });
+                for (const t of canvas.tokens?.placeables) {
+                    for (const effect of auraEffects) {
+                        // this doesnt really help, positions need to also be dealt with in checkForDanglingAuraEffects()
+                        await this.auraManagement(token, t, effect);
+                    }
 
-            }; // canvas
-            // now check to clean any effects left over from deletion/modifications to aura effect
-            await tokenObj.document.checkForDanglingAuraEffects();
+                }; // canvas
+                // now check to clean any effects left over from deletion/modifications to aura effect
+                await tokenObj.document.checkForDanglingAuraEffects();
+            }
         }
     }
 
