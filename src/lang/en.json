@@ -317,7 +317,7 @@
             "radiant": "Radiant",
             "slashing": "Slashing"
         },
-        "dailyfoodwater": "Consumed Daily",
+        "dailyfoodwater": "Daily",
         "defensestyle": {
             "normal": "Normal",
             "rear": "Rear (NO-DEX/NO-SHIELD)",

@@ -189,6 +189,11 @@
             }
 
         }
+ 
+    }
+    
+    .tab.combat {
+        font-size:smaller;
 
         .combat-stats {
             padding: 0px;
@@ -255,13 +260,7 @@
                 font-size: 0.98em;
                 font-weight: 600;
             }
-        }
-
-    }
-    
-    .tab.combat {
-        font-size:smaller;
-
+        }        
         .combat-bar {
             margin-left: auto;
             font-size: 0.99em;

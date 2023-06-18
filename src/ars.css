@@ -1263,64 +1263,64 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .character .tab.main .ability-tables td .percent, .character .tab.attributes .ability-tables td .percent, .npc .tab.main .ability-tables td .percent, .npc .tab.attributes .ability-tables td .percent, .lootable .tab.main .ability-tables td .percent, .lootable .tab.attributes .ability-tables td .percent {
   width: 10%;
 }
-.character .tab.main .combat-stats, .character .tab.attributes .combat-stats, .npc .tab.main .combat-stats, .npc .tab.attributes .combat-stats, .lootable .tab.main .combat-stats, .lootable .tab.attributes .combat-stats {
+.character .tab.combat, .npc .tab.combat, .lootable .tab.combat {
+  font-size: smaller;
+}
+.character .tab.combat .combat-stats, .npc .tab.combat .combat-stats, .lootable .tab.combat .combat-stats {
   padding: 0px;
   margin: 0px;
   height: 78px;
 }
-.character .tab.main .combat-stats .combat-box, .character .tab.attributes .combat-stats .combat-box, .npc .tab.main .combat-stats .combat-box, .npc .tab.attributes .combat-stats .combat-box, .lootable .tab.main .combat-stats .combat-box, .lootable .tab.attributes .combat-stats .combat-box {
+.character .tab.combat .combat-stats .combat-box, .npc .tab.combat .combat-stats .combat-box, .lootable .tab.combat .combat-stats .combat-box {
   height: 50px;
 }
-.character .tab.main .combat-stats .armor-icon, .character .tab.main .combat-stats .hp-icon, .character .tab.main .combat-stats .movement-icon, .character .tab.main .combat-stats .thaco-icon, .character .tab.attributes .combat-stats .armor-icon, .character .tab.attributes .combat-stats .hp-icon, .character .tab.attributes .combat-stats .movement-icon, .character .tab.attributes .combat-stats .thaco-icon, .npc .tab.main .combat-stats .armor-icon, .npc .tab.main .combat-stats .hp-icon, .npc .tab.main .combat-stats .movement-icon, .npc .tab.main .combat-stats .thaco-icon, .npc .tab.attributes .combat-stats .armor-icon, .npc .tab.attributes .combat-stats .hp-icon, .npc .tab.attributes .combat-stats .movement-icon, .npc .tab.attributes .combat-stats .thaco-icon, .lootable .tab.main .combat-stats .armor-icon, .lootable .tab.main .combat-stats .hp-icon, .lootable .tab.main .combat-stats .movement-icon, .lootable .tab.main .combat-stats .thaco-icon, .lootable .tab.attributes .combat-stats .armor-icon, .lootable .tab.attributes .combat-stats .hp-icon, .lootable .tab.attributes .combat-stats .movement-icon, .lootable .tab.attributes .combat-stats .thaco-icon {
+.character .tab.combat .combat-stats .armor-icon, .character .tab.combat .combat-stats .hp-icon, .character .tab.combat .combat-stats .movement-icon, .character .tab.combat .combat-stats .thaco-icon, .npc .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .thaco-icon, .lootable .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .thaco-icon {
   margin-right: 10px;
   height: 100%;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
-.character .tab.main .combat-stats .armor-icon, .character .tab.attributes .combat-stats .armor-icon, .npc .tab.main .combat-stats .armor-icon, .npc .tab.attributes .combat-stats .armor-icon, .lootable .tab.main .combat-stats .armor-icon, .lootable .tab.attributes .combat-stats .armor-icon {
+.character .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .armor-icon {
   background-image: url("../../icons/svg/shield.svg");
 }
-.character .tab.main .combat-stats .hp-icon, .character .tab.attributes .combat-stats .hp-icon, .npc .tab.main .combat-stats .hp-icon, .npc .tab.attributes .combat-stats .hp-icon, .lootable .tab.main .combat-stats .hp-icon, .lootable .tab.attributes .combat-stats .hp-icon {
+.character .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .hp-icon {
   background-image: url("../../icons/svg/blood.svg");
 }
-.character .tab.main .combat-stats .movement-icon, .character .tab.attributes .combat-stats .movement-icon, .npc .tab.main .combat-stats .movement-icon, .npc .tab.attributes .combat-stats .movement-icon, .lootable .tab.main .combat-stats .movement-icon, .lootable .tab.attributes .combat-stats .movement-icon {
+.character .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .movement-icon {
   background-size: 60%;
   background-image: url("icons/general/footprint-left-white.png");
 }
-.character .tab.main .combat-stats .thaco-icon, .character .tab.attributes .combat-stats .thaco-icon, .npc .tab.main .combat-stats .thaco-icon, .npc .tab.attributes .combat-stats .thaco-icon, .lootable .tab.main .combat-stats .thaco-icon, .lootable .tab.attributes .combat-stats .thaco-icon {
+.character .tab.combat .combat-stats .thaco-icon, .npc .tab.combat .combat-stats .thaco-icon, .lootable .tab.combat .combat-stats .thaco-icon {
   background-image: url("../../icons/svg/combat.svg");
 }
-.character .tab.main .combat-stats .hp-value, .character .tab.main .combat-stats .ac-value, .character .tab.main .combat-stats .movement-value, .character .tab.main .combat-stats .thaco-value, .character .tab.attributes .combat-stats .hp-value, .character .tab.attributes .combat-stats .ac-value, .character .tab.attributes .combat-stats .movement-value, .character .tab.attributes .combat-stats .thaco-value, .npc .tab.main .combat-stats .hp-value, .npc .tab.main .combat-stats .ac-value, .npc .tab.main .combat-stats .movement-value, .npc .tab.main .combat-stats .thaco-value, .npc .tab.attributes .combat-stats .hp-value, .npc .tab.attributes .combat-stats .ac-value, .npc .tab.attributes .combat-stats .movement-value, .npc .tab.attributes .combat-stats .thaco-value, .lootable .tab.main .combat-stats .hp-value, .lootable .tab.main .combat-stats .ac-value, .lootable .tab.main .combat-stats .movement-value, .lootable .tab.main .combat-stats .thaco-value, .lootable .tab.attributes .combat-stats .hp-value, .lootable .tab.attributes .combat-stats .ac-value, .lootable .tab.attributes .combat-stats .movement-value, .lootable .tab.attributes .combat-stats .thaco-value {
+.character .tab.combat .combat-stats .hp-value, .character .tab.combat .combat-stats .ac-value, .character .tab.combat .combat-stats .movement-value, .character .tab.combat .combat-stats .thaco-value, .npc .tab.combat .combat-stats .hp-value, .npc .tab.combat .combat-stats .ac-value, .npc .tab.combat .combat-stats .movement-value, .npc .tab.combat .combat-stats .thaco-value, .lootable .tab.combat .combat-stats .hp-value, .lootable .tab.combat .combat-stats .ac-value, .lootable .tab.combat .combat-stats .movement-value, .lootable .tab.combat .combat-stats .thaco-value {
   align-self: center;
   font-size: 1.05em;
   font-weight: 600;
 }
-.character .tab.main .combat-stats .variant, .character .tab.main .combat-stats .hp-value, .character .tab.main .combat-stats .ac-value, .character .tab.main .combat-stats .movement-value, .character .tab.main .combat-stats .thaco-value, .character .tab.attributes .combat-stats .variant, .character .tab.attributes .combat-stats .hp-value, .character .tab.attributes .combat-stats .ac-value, .character .tab.attributes .combat-stats .movement-value, .character .tab.attributes .combat-stats .thaco-value, .npc .tab.main .combat-stats .variant, .npc .tab.main .combat-stats .hp-value, .npc .tab.main .combat-stats .ac-value, .npc .tab.main .combat-stats .movement-value, .npc .tab.main .combat-stats .thaco-value, .npc .tab.attributes .combat-stats .variant, .npc .tab.attributes .combat-stats .hp-value, .npc .tab.attributes .combat-stats .ac-value, .npc .tab.attributes .combat-stats .movement-value, .npc .tab.attributes .combat-stats .thaco-value, .lootable .tab.main .combat-stats .variant, .lootable .tab.main .combat-stats .hp-value, .lootable .tab.main .combat-stats .ac-value, .lootable .tab.main .combat-stats .movement-value, .lootable .tab.main .combat-stats .thaco-value, .lootable .tab.attributes .combat-stats .variant, .lootable .tab.attributes .combat-stats .hp-value, .lootable .tab.attributes .combat-stats .ac-value, .lootable .tab.attributes .combat-stats .movement-value, .lootable .tab.attributes .combat-stats .thaco-value {
+.character .tab.combat .combat-stats .variant, .character .tab.combat .combat-stats .hp-value, .character .tab.combat .combat-stats .ac-value, .character .tab.combat .combat-stats .movement-value, .character .tab.combat .combat-stats .thaco-value, .npc .tab.combat .combat-stats .variant, .npc .tab.combat .combat-stats .hp-value, .npc .tab.combat .combat-stats .ac-value, .npc .tab.combat .combat-stats .movement-value, .npc .tab.combat .combat-stats .thaco-value, .lootable .tab.combat .combat-stats .variant, .lootable .tab.combat .combat-stats .hp-value, .lootable .tab.combat .combat-stats .ac-value, .lootable .tab.combat .combat-stats .movement-value, .lootable .tab.combat .combat-stats .thaco-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.main .combat-stats label, .character .tab.attributes .combat-stats label, .npc .tab.main .combat-stats label, .npc .tab.attributes .combat-stats label, .lootable .tab.main .combat-stats label, .lootable .tab.attributes .combat-stats label {
+.character .tab.combat .combat-stats label, .npc .tab.combat .combat-stats label, .lootable .tab.combat .combat-stats label {
   text-align: center;
   margin: 4px;
   height: 50px;
   flex-basis: 50px;
   flex-grow: 0;
 }
-.character .tab.main .combat-stats .combat-value, .character .tab.attributes .combat-stats .combat-value, .npc .tab.main .combat-stats .combat-value, .npc .tab.attributes .combat-stats .combat-value, .lootable .tab.main .combat-stats .combat-value, .lootable .tab.attributes .combat-stats .combat-value {
+.character .tab.combat .combat-stats .combat-value, .npc .tab.combat .combat-stats .combat-value, .lootable .tab.combat .combat-stats .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
   font-weight: normal;
 }
-.character .tab.main .combat-stats .combat-label, .character .tab.attributes .combat-stats .combat-label, .npc .tab.main .combat-stats .combat-label, .npc .tab.attributes .combat-stats .combat-label, .lootable .tab.main .combat-stats .combat-label, .lootable .tab.attributes .combat-stats .combat-label {
+.character .tab.combat .combat-stats .combat-label, .npc .tab.combat .combat-stats .combat-label, .lootable .tab.combat .combat-stats .combat-label {
   padding: 4px;
   border-right: 1px solid black;
   font-size: 0.98em;
   font-weight: 600;
-}
-.character .tab.combat, .npc .tab.combat, .lootable .tab.combat {
-  font-size: smaller;
 }
 .character .tab.combat .combat-bar, .npc .tab.combat .combat-bar, .lootable .tab.combat .combat-bar {
   margin-left: auto;

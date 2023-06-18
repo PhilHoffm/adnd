@@ -1,7 +1,10 @@
 {{#if game.ars.config.settings.consumeFoodWater}}
     <fieldset class="border-top">
         <legend>{{ localize "ARS.dailyfoodwater" }}</legend>
-        <div class="flexrow">
+        <div style="text-align: center;align-items:center;align-content:center;" class="flexrow">
+            <div>
+                {{localize "ARS.longrest"}}
+            </div>
             <div>
                 {{localize "ARS.food"}}
             </div>
@@ -10,12 +13,18 @@
             </div>
         </div>
         <div class="item-list">
-            <div class="flexrow">
+            <div style="text-align:center;align-items:center;" class="flexrow">
+                <div>
+                    <div class="combat-value"><a class="actor-longrest" data-tooltip="Long rest for actor"><i
+                                class="fas fa-campground"></i></a></div>
+                </div>
+
                 {{#if actor.dailyprovisions.food}}
-                    <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="food"
-                        data-id="{{actor.dailyprovisions.food.id}}" data-uuid="{{actor.dailyprovisions.food.uuid}}">
+                    <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="food"
+                        data-id="{{actor.dailyprovisions.food.id}}" data-uuid="{{actor.dailyprovisions.food.uuid}}"
+                        data-tooltip="Remaining {{actor.dailyprovisions.food.system.quantity}}">
                         {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.food.img}}"></div> --}}
-                        <div class="provision-name">
+                        <div class="text-trunc provision-name">
                             {{actor.dailyprovisions.food.name}}
                             ({{actor.dailyprovisions.food.system.quantity}})
                         </div>
@@ -37,10 +46,11 @@
                     </div>
                 {{/if}}
                 {{#if actor.dailyprovisions.water}}
-                    <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="water"
-                        data-id="{{actor.dailyprovisions.water.id}}" data-uuid="{{actor.dailyprovisions.water.uuid}}">
+                    <li style="margin-right:3px;" class="flexrow item reveal-hidden" data-type="water"
+                        data-id="{{actor.dailyprovisions.water.id}}" data-uuid="{{actor.dailyprovisions.water.uuid}}"
+                        data-tooltip="Remaining {{actor.dailyprovisions.water.system.quantity}}">
                         {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.water.img}}"></div> --}}
-                        <div class="provision-name">
+                        <div class="text-trunc provision-name">
                             {{actor.dailyprovisions.water.name}}
                             ({{actor.dailyprovisions.water.system.quantity}})
                         </div>

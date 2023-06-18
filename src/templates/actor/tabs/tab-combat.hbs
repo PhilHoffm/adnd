@@ -1,5 +1,5 @@
 {{!-- combat bar buttons --}}
-<div class="combat-bar flexrow">
+{{!-- <div class="combat-bar flexrow">
     <div class="bar">
         <div class="combat-value">{{actor.system.armorClass.normal}}</div>
         <div class="combat-label">{{ localize "ARS.armorclassabbr" }}</div>
@@ -11,27 +11,19 @@
     </div>
 
 
-    {{!-- movement speeds --}}
     <div class="bar">
         {{#if (eq actor.type 'npc')}}
             <div style="width:3em; white-space: nowrap ;overflow: hidden ;text-overflow: ellipsis ;"
                 data-tooltip="{{actor.system.movement}}" class="combat-value">{{actor.system.movement}}</div>
         {{else}}
-            {{!-- <div class="combat-value">{{actor.system.attributes.movement.value}}</div> --}}
             <div class="combat-value">{{actor.movement}}</div>
         {{/if}}
         <div class="combat-label">{{ localize "ARS.move" }}</div>
     </div>
+</div> --}}
 
-    {{!-- {{#if isGM}} --}}
-    <div class="bar">
-        <div class="combat-value"><a class="actor-longrest" data-tooltip="Long rest for actor"><i
-                    class="fas fa-campground"></i></a></div>
-        <div class="combat-label">{{ localize "ARS.longrest" }}</div>
-    </div>
-    {{!-- {{/if}} --}}
-
-</div>
+{{!-- combatStats ac/hp/thaco/move/etc --}}
+{{> "systems/ars/templates/actor/parts/combat-stats-block.hbs"}}
 
 {{!-- matrix attack block --}}
 <fieldset class="border-top">
