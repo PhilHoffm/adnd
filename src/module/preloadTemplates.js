@@ -22,6 +22,7 @@ export const preloadTemplates = async function () {
         "systems/ars/templates/actor/parts/skills-block-mini.hbs",
         "systems/ars/templates/actor/parts/classlist-block.hbs",
         "systems/ars/templates/actor/parts/combat-stats-block.hbs",
+        "systems/ars/templates/actor/parts/daily-consume.hbs",
         // NPC
         "systems/ars/templates/actor/parts/npc-stat-block.hbs",
 

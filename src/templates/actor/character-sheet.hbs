@@ -87,6 +87,7 @@
             <div class="tab items" data-group="primary" data-tab="items">
                 <div class="gear-block">
                     {{> "systems/ars/templates/actor/parts/currency-block.hbs" }}
+                    {{> "systems/ars/templates/actor/parts/daily-consume.hbs" }}
                     {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs"}}
                 </div>
             </div>
@@ -107,79 +108,6 @@
 
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
-                {{#if game.ars.config.settings.consumeFoodWater}}
-                    <fieldset class="border-top">
-                        <legend>{{ localize "ARS.dailyfoodwater" }}</legend>
-                        <div class="flexrow">
-                            <div>
-                                {{localize "ARS.food"}}
-                            </div>
-                            <div>
-                                {{localize "ARS.water"}}
-                            </div>
-                        </div>
-                        <div class="item-list">
-                            <div class="flexrow">
-                                {{#if actor.dailyprovisions.food}}
-                                    <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="food"
-                                        data-id="{{actor.dailyprovisions.food.id}}"
-                                        data-uuid="{{actor.dailyprovisions.food.uuid}}">
-                                        {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.food.img}}"></div> --}}
-                                        <div class="provision-name">
-                                            {{actor.dailyprovisions.food.name}}
-                                            ({{actor.dailyprovisions.food.system.quantity}})
-                                        </div>
-                                        <div class="item-controls">
-                                            <a class="item-control item-provisions-edit hidden"
-                                                data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                                            <a class="item-control item-provisions-delete hidden"
-                                                data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
-                                        </div>
-                                    </li>
-                                {{else}}
-                                    <div class="flexrow">
-                                        <div class="iprovisions-select">
-                                            <a class="item-provisions-select" data-tooltip="Select Item"
-                                                data-type="food">
-                                                <i>{{localize "ARS.none-selected"}}</i>
-                                                <i class="fas fa-bread-slice"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                {{/if}}
-                                {{#if actor.dailyprovisions.water}}
-                                    <li style="margin-right:20px;" class="flexrow item reveal-hidden" data-type="water"
-                                        data-id="{{actor.dailyprovisions.water.id}}"
-                                        data-uuid="{{actor.dailyprovisions.water.uuid}}">
-                                        {{!-- <div class="item-image"><img src="{{actor.dailyprovisions.water.img}}"></div> --}}
-                                        <div class="provision-name">
-                                            {{actor.dailyprovisions.water.name}}
-                                            ({{actor.dailyprovisions.water.system.quantity}})
-                                        </div>
-                                        <div class="item-controls">
-                                            <a class="item-control item-provisions-edit hidden"
-                                                data-tooltip="Edit Item"><i class="fas fa-edit"></i></a>
-                                            <a class="item-control item-provisions-delete hidden"
-                                                data-tooltip="Remove Daily Item"><i class="fas fa-trash"></i></a>
-                                        </div>
-                                    </li>
-                                {{else}}
-                                    <div class="flexrow">
-                                        <div class="iprovisions-select">
-                                            <a class="item-provisions-select" data-tooltip="Select Item"
-                                                data-type="water">
-                                                <i>{{localize "ARS.none-selected"}}</i>
-                                                <i class="fas fa-beer"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                {{/if}}
-                            </div>
-                        </div>
-
-                    </fieldset>
-                {{/if}}
-
                 <fieldset>
                     <legend>{{ localize "ARS.effects" }}</legend>
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
