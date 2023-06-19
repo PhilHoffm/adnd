@@ -147,8 +147,9 @@ export class ARSActorSheet extends ActorSheet {
 
       if (lootCount) {
         // Get the source token and actor for the loot
-        const sourceToken = await fromUuid(data.actorUuid);
-        const sourceActor = sourceToken.actor;
+        // const sourceToken = await fromUuid(data.actorUuid);
+        // const sourceActor = sourceToken.actor;
+        const sourceActor = await fromUuid(data.actorUuid);
 
         // Update the source actor's remaining currency
         const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
@@ -156,7 +157,7 @@ export class ARSActorSheet extends ActorSheet {
           sourceFunction: '_onDropCoin',
           operation: 'actorUpdate',
           user: game.user.id,
-          targetTokenId: sourceToken.id,
+          targetTokenId: sourceActor.token.id,
           update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
         });
 
@@ -165,7 +166,7 @@ export class ARSActorSheet extends ActorSheet {
         this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
 
         // Send a chat message about the acquired coin
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceToken.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceActor.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
       }
     }
 
