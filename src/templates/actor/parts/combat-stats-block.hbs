@@ -3,57 +3,83 @@
     <legend>{{ localize "ARS.combat" }}</legend>
     <div class="flexrow combat-box">
         {{!-- armor class --}}
-        <label class="armor-icon"
-            data-tooltip="{{actor.system.armorClass.tooltip}}">{{ localize "ARS.armorclass" }}</label>
-        <div class="ac-value">{{actor.system.armorClass.normal}}</div>
+        <div style="flex-grow:1;border-right: 1px solid black;" class="flexrow">
+            <label class="armor-icon" data-tooltip="{{actor.system.armorClass.tooltip}}">
+                <div>{{ localize "ARS.armorclass" }}</div>
+                <div class="ac-value">{{actor.system.armorClass.normal}}</div>
+            </label>
 
-        <div class="variant flexcol">
-            <div class="combat-value">{{actor.system.armorClass.shieldless}}</div>
-            <div class="combat-label">{{ localize "ARS.defensestyle.shieldless" }}</div>
+            <div class="flexcol">
+                <div class="flexrow underline">
+                    <div>{{ localize "ARS.defensestyle.shieldless" }}</div>
+                    <div>{{actor.system.armorClass.shieldless}}</div>
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize "ARS.rear" }}</div>
+                    <div>{{actor.system.armorClass.rear}}</div>
+                </div>
+            </div>
+
         </div>
-
-        <div class="variant flexcol">
-            <div class="combat-value">{{actor.system.armorClass.rear}}</div>
-            <div class="combat-label">{{ localize "ARS.rear" }}</div>
-        </div>
-
-        {{!-- <div></div> --}}
 
         {{!-- hit points --}}
-        <label class="hp-icon">{{ localize "ARS.hitpoints" }}</label>
-        <div class="hp-value">{{actor.system.attributes.hp.value}}</div>
-        <div class="variant flexcol">
-            <div class="combat-value">{{actor.system.attributes.hp.max}}</div>
-            <div class="combat-label">{{ localize "ARS.max" }}</div>
-        </div>
+        <div style="border-right: 1px solid black;" class="flexrow">
+            <label class="hp-icon">
+                <div>{{ localize "ARS.hitpoints" }}</div>
+                <div class="hp-value">{{actor.system.attributes.hp.value}}</div>
+            </label>
 
-        {{!-- <div></div> --}}
+            <div class="flexcol">
+                <div class="flexrow underline">
+                    <div>{{ localize "ARS.max" }}</div>
+                    <div>{{actor.system.attributes.hp.max}}</div>
+                </div>
+                <div class="flexrow">
+                    <div>{{ localize "ARS.current" }}</div>
+                    <div>{{actor.system.attributes.hp.value}}</div>
+                </div>
+            </div>
+        </div>
 
         {{!-- movement speeds --}}
-        <label style="padding-top:1.01em;" class="movement-icon">{{ localize "ARS.move" }}</label>
-        {{#if (eq actor.type 'character')}}
-            <div class="movement-value" data-tooltip="Unencumbered move {{actor.system.attributes.movement.value}}">
-                {{actor.movement}}
+        <div style="border-right: 1px solid black;" class="flexrow">
+            <label style="padding-top:1.01em;" class="movement-icon">
+                <div>{{ localize "ARS.move" }}</div>
+                {{#if (eq actor.type 'character')}}
+                    <div class="movement-value"
+                        data-tooltip="Unencumbered move {{actor.system.attributes.movement.value}}">
+                        {{actor.movement}}
+                    </div>
+                {{else}}
+                    <div class="movement-value">{{actor.system.movement}}</div>
+                {{/if}}
+            </label>
+
+            <div class="flexcol">
+                <div class="flexrow underline">
+                    <div>{{ localize "ARS.movebase" }}</div>
+                    <div>{{actor.system.attributes.movement.value}}</div>
+                </div>
+                <div class="flexrow"></div>
+
             </div>
-        {{else}}
-            <div class="movement-value">{{actor.system.movement}}</div>
-        {{/if}}
 
-        {{!-- so we have a bar between move|thac0 --}}
-        <div class="variant flexcol">
-            <div style="border-right: 1px solid black;"></div>
         </div>
-
         {{!-- thaco/attack --}}
         {{!-- {{#if (or (eq @root.config.settings.systemVariant '1') (eq @root.config.settings.systemVariant '2'))}} --}}
-        {{#if (eq @root.config.settings.systemVariant '2')}}
-            <label style="padding-top:1.01em;" class="thaco-icon">{{ localize "ARS.thaco" }}</label>
-            <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
-        {{else}}
-            <label style="padding-top:1.01em;" class="thaco-icon">{{ localize "ARS.attackmatrix" }}</label>
-            <div class="matrix-value">{{actor.system.matrixTable}}</div>
-        {{/if}}
-
+        <div class="flexrow">
+            {{#if (eq @root.config.settings.systemVariant '2')}}
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.thaco" }}</div>
+                    <div class="thaco-value">{{actor.system.attributes.thaco.value}}</div>
+                </label>
+            {{else}}
+                <label style="padding-top:1.01em;" class="thaco-icon">
+                    <div>{{ localize "ARS.attackmatrix" }}</div>
+                    <div class="matrix-value">{{actor.system.matrixTable}}</div>
+                </label>
+            {{/if}}
+        </div>
 
     </div>
 

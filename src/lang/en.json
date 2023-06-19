@@ -267,6 +267,7 @@
         "cost": "Cost",
         "critical": "Critical",
         "criticaled": "Criticaled",
+        "current": "Current",
         "currency": {
             "abbr": {
                 "cp": "CP",
@@ -321,7 +322,7 @@
         "defensestyle": {
             "normal": "Normal",
             "rear": "Rear (NO-DEX/NO-SHIELD)",
-            "shieldless": "Shieldless"
+            "shieldless": "No-Shield"
         },
         "deity": "Deity",
         "description": "Description",

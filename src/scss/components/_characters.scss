@@ -195,26 +195,28 @@
     .tab.combat {
         font-size:smaller;
 
+        .underline {
+            border-bottom: 1px solid black;
+        }
+
         .combat-stats {
             padding: 0px;
             margin: 0px;
-            height: 78px;
-            // height: 100%;
-            // background-position: center;
-            // background-repeat: no-repeat;
-            // background-size: cover;
-
+            height: 80px;
+              
             .combat-box {
-                height: 50px;
+                height:100%;
+                justify-content: flex-start;
+                align-items: center;
+                // flex-wrap: wrap;
             }
 
             .armor-icon,.hp-icon,.movement-icon,.thaco-icon {
-                margin-right: 10px;
-                height: 100%;
+                margin-right: 3px;
                 background-position: center;
                 background-repeat: no-repeat;
-                background-size: cover;
-                // background-size: 100%;
+                // height:100%;
+                background-size: 70px 55px;
             }
             .armor-icon {
                 background-image: url("../../icons/svg/shield.svg");
@@ -223,10 +225,8 @@
                 background-image: url("../../icons/svg/blood.svg");
             }
             .movement-icon {
-            // background-image: url("../../icons/svg/wing.svg");
-            background-size: 60%;
-            background-image: url("icons/general/footprint-left-white.png");
-                
+                background-size: 36px 47px;
+                background-image: url("icons/general/footprint-left-white.png");
             }
             .thaco-icon {
                 background-image: url("../../icons/svg/combat.svg");
@@ -234,7 +234,7 @@
 
             .hp-value, .ac-value, .movement-value, .thaco-value {
                 align-self: center;
-                font-size: 1.05em;
+                font-size: 1.75em;
                 font-weight: 600;
             }
             .variant, .hp-value, .ac-value, .movement-value, .thaco-value {
