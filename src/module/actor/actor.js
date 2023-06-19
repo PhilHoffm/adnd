@@ -71,7 +71,7 @@ export class ARSActor extends Actor {
   /** getter to return movement adjusted for encumbrance status effects */
   get movement() {
     const currentMove = this.system.attributes.movement.value;
-    let move = currentMove;
+    let move = parseInt(currentMove);
     const variant = parseInt(game.ars.config.settings.systemVariant);
 
     switch (variant) {
@@ -3609,7 +3609,7 @@ export class ARSActor extends Actor {
 
     function lowestACHit(matrixSlice) {
       // Find the first occurrence of hitRoll in the matrix slice to determine AC hit
-      let lowAC = 10;
+      let lowAC = 11;
       let hitIndex = -1;
       for (let i = 0; i < matrixSlice.length; i++) {
         if (matrixSlice[i] === hitRoll) {

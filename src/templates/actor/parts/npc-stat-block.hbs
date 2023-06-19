@@ -68,12 +68,12 @@
                             <select name="system.matrixTable">
                                 {{#select system.matrixTable}}
                                     {{#if (eq @root.config.settings.systemVariant '1')}}
-                                        <option value="monster">{{ localize "monster" }}</option>
+                                        <option value="monster">{{ capfirst (localize "monster") }}</option>
                                     {{else}}
-                                        <option value="fighter">{{ localize "fighter" }}</option>
+                                        <option value="fighter">{{ capfirst (localize "fighter") }}</option>
                                     {{/if}}
                                     {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
-                                        <option value="{{key}}">{{key}}</option>
+                                        <option value="{{key}}">{{capfirst (localize key)}}</option>
                                     {{/each}}
                                 {{/select}}
                             </select>

@@ -40,7 +40,14 @@
                         {{localize "ARS.hit"}}
                     {{else}}
                         {{localize "ARS.missed"}}
-                    {{/if}} by {{difference}}
+                    {{/if}}
+                    {{#if (or (eq @root.config.settings.systemVariant '0') (eq @root.config.settings.systemVariant '1'))}}
+                        {{!-- matrix cap is AC 11 so it will only ever show missed by 1 if its above AC 10 so lets just say missed --}}
+                        {{#ifnoteq hitnumber 11}} by {{difference}}{{/ifnoteq}}
+                    {{else}}
+                        by {{difference}}
+                    {{/if}}
+
                 </div>
             </div>
         </div>

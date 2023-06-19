@@ -45,20 +45,17 @@
         <div style="border-right: 1px solid black;" class="flexrow">
             <label style="padding-top:1.01em;" class="movement-icon">
                 <div>{{ localize "ARS.move" }}</div>
-                {{#if (eq actor.type 'character')}}
-                    <div class="movement-value"
-                        data-tooltip="Unencumbered move {{actor.system.attributes.movement.value}}">
-                        {{actor.movement}}
-                    </div>
-                {{else}}
-                    <div class="movement-value">{{actor.system.movement}}</div>
-                {{/if}}
+                <div class="movement-value" data-tooltip="Unencumbered move {{actor.system.attributes.movement.value}}">
+                    {{!-- {{#if (eq actor.type 'character')}} --}}
+                    {{actor.movement}}
+                    {{!-- {{/if}} --}}
+                </div>
             </label>
 
             <div class="flexcol">
                 <div class="flexrow underline">
                     <div>{{ localize "ARS.movebase" }}</div>
-                    <div>{{actor.system.attributes.movement.value}}</div>
+                    <div class="">{{actor.system.attributes.movement.value}}</div>
                 </div>
                 <div class="flexrow"></div>
 

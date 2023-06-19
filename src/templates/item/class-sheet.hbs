@@ -198,7 +198,7 @@
                                         {{#select system.matrixTable}}
                                             <option value="">{{ localize "None" }}</option>
                                             {{#each (lookup @root.config.matrix @root.config.settings.systemVariant) as |value key|}}
-                                                <option value="{{key}}">{{key}}</option>
+                                                <option value="{{key}}">{{capfirst (localize key)}}</option>
                                             {{/each}}
                                         {{/select}}
                                     </select>
