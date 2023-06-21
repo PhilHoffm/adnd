@@ -211,10 +211,22 @@ export class ARSChatLog extends ChatLog {
         return pop;
     }
 
+
+    /**@override so we can insert some additional context menus */
     _getEntryContextOptions() {
         let contextOptions = super._getEntryContextOptions();
 
-        const newOption = {
+        function applyDamageHelper(li, adjustment) {
+            const message = game.messages.get(li.data("messageId"));
+            const damage = message.getFlag("ars", "damage");
+            const adjustedDamage = Math.round(damage * adjustment);
+            console.log(`overrides.js _getEntryContextOptions applyDamageHelper ${damage, adjustedDamage}`)
+            for (const target of game.user.targets) {
+                utilitiesManager.adjustActorHealth(target.actor, adjustedDamage);
+            }
+        }
+
+        const optionsApplyDamage = {
             name: "CHAT.ApplyDamage", //"Apply damage to Current Target",
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: li => {
@@ -222,16 +234,38 @@ export class ARSChatLog extends ChatLog {
                 return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
             },
             callback: (li) => {
-                const message = game.messages.get(li.data("messageId"));
-                const damage = message.getFlag("ars", "damage");
-                console.log(`_getEntryContextOptions ${damage}`)
-                for (const target of game.user.targets) {
-                    utilitiesManager.adjustActorHealth(target.actor, damage);
-                }
+                applyDamageHelper(li, 1);
             }
         };
 
-        contextOptions.push(newOption);
+        const optionsApplyHalfDamage = {
+            name: "CHAT.ApplyHalfDamage",
+            icon: '<i class="fa-solid fa-swords"></i>',
+            condition: li => {
+                const message = game.messages.get(li.data("messageId"));
+                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+            },
+            callback: (li) => {
+                applyDamageHelper(li, 0.5);
+            }
+        };
+
+        const optionsApplyQuarterDamage = {
+            name: "CHAT.ApplyQuarterDamage",
+            icon: '<i class="fa-solid fa-swords"></i>',
+            condition: li => {
+                const message = game.messages.get(li.data("messageId"));
+                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+            },
+            callback: (li) => {
+                applyDamageHelper(li, 0.25);
+            }
+        };
+
+
+        contextOptions.push(optionsApplyDamage);
+        contextOptions.push(optionsApplyHalfDamage);
+        contextOptions.push(optionsApplyQuarterDamage);
 
         return contextOptions;
     }

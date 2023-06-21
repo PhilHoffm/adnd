@@ -92,7 +92,7 @@ export class ARSCombatTracker extends CombatTracker {
             // delay turn to end of turn order +1
             case "delayTurn":
                 const lastInit = combat._getLastInInitiative();
-                console.log("_onCombatantControl", c.id, combat.combatant.id);
+                console.log("_onCombatantControl", { c, combat, lastInit }, c.id, combat.combatant.id);
                 if (c.id == combat.combatant.id) {
                     // if the combatant and this person are the same, flip to next turn
                     // and reset initiative to last +1
@@ -206,7 +206,7 @@ export class ARSCombat extends Combat {
 
         // Determine the next turn number
         let next = null;
-        if (skip) {
+        if (skip && !delayTurn) {
             for (let [i, t] of this.turns.entries()) {
                 if (i <= turn) continue;
                 if (t.isDefeated) continue;

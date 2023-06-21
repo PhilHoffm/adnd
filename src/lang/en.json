@@ -637,7 +637,9 @@
         "yes": "Yes"
     },
     "CHAT": {
-        "ApplyDamage": "Apply Damage to Current Target"
+        "ApplyDamage": "Apply Damage to Current Target",
+        "ApplyHalfDamage": "Apply 1/2 Damage to Current Target",
+        "ApplyQuarterDamage": "Apply 1/4 Damage to Current Target"
     },
     "EFFECT": {
         "charge": "Charge",
