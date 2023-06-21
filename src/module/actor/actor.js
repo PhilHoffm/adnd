@@ -2780,7 +2780,7 @@ export class ARSActor extends Actor {
           break;
 
         case 'always':
-          // console.log("actor.js getModifiers always", { triggerType, details });
+          console.log("actor.js getModifiers always", { triggerType, details });
           _applyModifierFormula(direction, details);
           break;
 

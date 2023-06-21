@@ -636,6 +636,9 @@
         "xp": "XP",
         "yes": "Yes"
     },
+    "CHAT": {
+        "ApplyDamage": "Apply Damage to Current Target"
+    },
     "EFFECT": {
         "charge": "Charge",
         "concealed25": "25% Concealed",

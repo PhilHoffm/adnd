@@ -210,6 +210,33 @@ export class ARSChatLog extends ChatLog {
         pop.options.height = 650;
         return pop;
     }
+
+    _getEntryContextOptions() {
+        let contextOptions = super._getEntryContextOptions();
+
+        const newOption = {
+            name: "CHAT.ApplyDamage", //"Apply damage to Current Target",
+            icon: '<i class="fa-solid fa-swords"></i>',
+            condition: li => {
+                const message = game.messages.get(li.data("messageId"));
+                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+            },
+            callback: (li) => {
+                const message = game.messages.get(li.data("messageId"));
+                const damage = message.getFlag("ars", "damage");
+                console.log(`_getEntryContextOptions ${damage}`)
+                for (const target of game.user.targets) {
+                    utilitiesManager.adjustActorHealth(target.actor, damage);
+                }
+            }
+        };
+
+        contextOptions.push(newOption);
+
+        return contextOptions;
+    }
+
+
 }
 export class ARSItemDirectory extends ItemDirectory {
     // /** @inheritdoc */

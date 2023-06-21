@@ -207,13 +207,13 @@ async function runGMCommand(data) {
  * @param {*} adjustment  12 or -12
  */
 export function adjustActorHealth(actor, adjustment) {
-    console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
+    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment });
 
     const nCurrent = parseInt(actor.system.attributes.hp.value);
     const nMax = parseInt(actor.system.attributes.hp.max);
     const nMin = parseInt(actor.system.attributes.hp.min);
 
-    console.log("utilitis.js adjustActorHealth ", { actor, adjustment, nCurrent, nMax, nMinax });
+    // console.log("utilitis.js adjustActorHealth ", { actor, adjustment, nCurrent, nMax, nMin });
 
     let nNew = nCurrent + parseInt(adjustment);
     if (nNew > nMax) nNew = nMax;

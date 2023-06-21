@@ -18,14 +18,15 @@ export class SocketManager {
 
             // request received to target a token
             case "TargetToken": {
+                const targetToken = canvas.tokens.get(context.tokenId);
                 if (game.user.id === context.targetUserId) {
                     const shiftKey = context.shiftKey;
-                    const targetToken = canvas.tokens.get(context.tokenId);
                     // console.log("sockets.js socketedCommunication", { context, shiftKey, targetToken })
                     targetToken.setTarget(true, { user: game.user, releaseOthers: !shiftKey, groupSelection: true });
                     if (ui?.combat?.rendered)
                         ui.combat.render();
                 }
+                // targetToken._refreshTarget();
 
             }
                 break;

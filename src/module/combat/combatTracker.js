@@ -127,6 +127,7 @@ export class ARSCombatTracker extends CombatTracker {
                     }
                 }
                 // }
+                // const _timeout1 = setTimeout(async () => targetToken.object._refreshTarget(), 1000);
             }
                 break;
 

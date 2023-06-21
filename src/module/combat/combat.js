@@ -535,11 +535,19 @@ export class CombatManager {
             user: game.user.id,
             speaker: ChatMessage.getSpeaker(),
             rollMode: rollMode,
+            flags: {
+                "ars": {
+                    "damage": bDamage ? -(damageTotalDone) : damageTotalDone,
+                    "damageType": damageTypes,
+                }
+            }
             // roll: roll,
         };
         ChatMessage.applyRollMode(chatData, rollMode);
+        // const chatCard = await ChatMessage.create(chatData);
         ChatMessage.create(chatData);
 
+        //Check is the target his was casting and warn if interrupted
         if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("ars", "initCasting")) {
             const combat = targetToken.combatant.combat;
             const currentInitiative = combat._getCurrentTurnInitiative();
