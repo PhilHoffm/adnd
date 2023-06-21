@@ -1464,6 +1464,7 @@ export class ARSActorSheet extends ActorSheet {
   }
 
   async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
+    // console.trace("actor-sheet.js _updateForLevelChange", { sourceClass, levelup, processingDrop });
     // the advancement records from all level ups
     let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
     // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
@@ -1511,9 +1512,9 @@ export class ARSActorSheet extends ActorSheet {
    * @param {*} sourceClass 
    */
   async _updateFromClasses(level, levelIndex, sourceClass) {
-    console.log("actor-sheet.js _updateFromClasses", { level, levelIndex, sourceClass });
+    // console.trace("actor-sheet.js _updateFromClasses", { level, levelIndex, sourceClass });
     this._reconfigureAcademics(sourceClass, level);
-    this._reconfigureRacialsAndBackground(sourceClass, level);
+    this._reconfigureRacialsAndBackground(level);
     this._reconfigureSaves(levelIndex, sourceClass);
     // this needs to be updated before spells are reconfigured.
     // await this.actor.update({ "data": dataBundle });
@@ -1666,21 +1667,22 @@ export class ARSActorSheet extends ActorSheet {
    */
   async _reconfigureAcademics(source, level) {
     const actor = this.actor;
-    console.log("actor-sheet.js _reconfigureAcademics", { source, level, actor })
+    // console.trace("actor-sheet.js _reconfigureAcademics", { source, level, actor })
     // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
     const addAbilities = [];
     const addAbilitiesIds = [];
     const removeAbilityIds = [];
     // check itemList on the class object to see if we have a skill/ability to add/remove at this level
     for (const subItem of source.system.itemList) {
+      const subItemLevel = parseInt(subItem.level) || 0;
       // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
       let abilityItem = this.actor.getEmbeddedDocument("Item", subItem.id);
       // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
       // we have ability and yet we're to low for it now
-      if (abilityItem && subItem.level > level) {
+      if (abilityItem && subItemLevel > level) {
         removeAbilityIds.push(subItem.id);
         // dont have ability but we can use it
-      } else if (!abilityItem && (!subItem.level || subItem.level <= level)) {
+      } else if (!abilityItem && (!subItemLevel || subItemLevel <= level)) {
         // const newAbility = game.items.get(subItem.id);
         // let newAbility = await utilitiesManager.getItem(subItem.id);
         // if (!newAbility) newAbility = await fromUuid(subItem.uuid);

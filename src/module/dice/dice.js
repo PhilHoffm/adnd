@@ -773,7 +773,7 @@ export class DiceManager {
                         break;
                 }
             if (wVaFormula)
-                bonusFormula.push('@wVa');
+                bonusFormula.push('@WvsA');
 
             // insert attack mods for effects
             const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
@@ -794,7 +794,7 @@ export class DiceManager {
 
             let additionalRollData = {
                 weaponMod: weaponMod,
-                wVa: wVaFormula ? wVaFormula : undefined,
+                WvsA: wVaFormula ? wVaFormula : undefined,
                 proficiency: profHit,
                 situational: dd?.situational?.mod,
                 range: rangeModifier,

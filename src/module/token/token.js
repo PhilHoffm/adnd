@@ -133,72 +133,69 @@ export class ARSToken extends Token {
 
     /**
       *  @override so we can make the "targeted by" DOT larger. I might replace it with a token image?
+      * Going it leave this disabled for now, Smart-Target does the same and GMs can use
+      * it or not...
       * 
       * Refresh the target indicators for the Token.
       * Draw both target arrows for the primary User and indicator pips for other Users targeting the same Token.
       * @param {ReticuleOptions} [reticule]  Additional parameters to configure how the targeting reticule is drawn.
       * @protected
       */
-    _refreshTarget(reticule) {
-        this.target.clear();
-        this.target.removeChildren().forEach(a => a.destroy());
+    // _refreshTarget(reticule) {
+    //     this.target.clear();
+    //     this.target.removeChildren().forEach(a => a.destroy());
 
-        // We don't show the target arrows for a secret token disposition and non-GM users
-        const isSecret = (this.document.disposition === CONST.TOKEN_DISPOSITIONS.SECRET) && !this.isOwner;
-        if (!this.targeted.size || isSecret) return;
+    //     // We don't show the target arrows for a secret token disposition and non-GM users
+    //     const isSecret = (this.document.disposition === CONST.TOKEN_DISPOSITIONS.SECRET) && !this.isOwner;
+    //     if (!this.targeted.size || isSecret) return;
 
-        // Determine whether the current user has target and any other users
-        const [others, user] = Array.from(this.targeted).partition(u => u === game.user);
+    //     // Determine whether the current user has target and any other users
+    //     const [others, user] = Array.from(this.targeted).partition(u => u === game.user);
 
-        // For the current user, draw the target arrows
-        if (user.length) this._drawTarget(reticule);
+    //     // For the current user, draw the target arrows
+    //     if (user.length) this._drawTarget(reticule);
 
-        // For other users, draw offset pips
-        const hw = (this.w / 2) + (others.length % 2 === 0 ? 8 : 0);
-        // for (let [i, u] of others.entries()) {
-        //     const offset = Math.floor((i + 1) / 2) * 16;
-        //     const sign = i % 2 === 0 ? 1 : -1;
-        //     const x = hw + (sign * offset);
-        //     this.target.beginFill(Color.from(u.color), 1.0).lineStyle(2, 0x0000000).drawCircle(x, 0, 18);
-        // }
+    //     // For other users, draw offset pips
+    //     const hw = (this.w / 2) + (others.length % 2 === 0 ? 8 : 0);
+    //      for (let [i, u] of others.entries()) {
+    //         const offset = Math.floor((i + 1) / 2) * 16;
+    //         const sign = i % 2 === 0 ? 1 : -1;
+    //         const x = hw + (sign * offset);
+    //         const tokenImg = u?.character?.img;
+    //         this.target.beginFill(Color.from(u.color), 1.0).lineStyle(2, 0x0000000).drawCircle(x, 0, 20);
+    //         if (tokenImg) {
+    //             const texture = PIXI.Texture.from(tokenImg); // replace 'image_url' with your image's URL
 
-        for (let [i, u] of others.entries()) {
-            const offset = Math.floor((i + 1) / 2) * 16;
-            const sign = i % 2 === 0 ? 1 : -1;
-            const x = hw + (sign * offset);
-            const tokenImg = u?.character?.img;
-            this.target.beginFill(Color.from(u.color), 1.0).lineStyle(2, 0x0000000).drawCircle(x, 0, 20);
-            if (tokenImg) {
-                const texture = PIXI.Texture.from(tokenImg); // replace 'image_url' with your image's URL
+    //             // Create a sprite from the texture
+    //             let sprite = new PIXI.Sprite(texture);
 
-                // Create a sprite from the texture
-                let sprite = new PIXI.Sprite(texture);
+    //             // Adjust sprite size if needed
+    //             sprite.width = 36; // double the radius
+    //             sprite.height = 36; // double the radius
 
-                // Adjust sprite size if needed
-                sprite.width = 36; // double the radius
-                sprite.height = 36; // double the radius
+    //             // Set the position
+    //             sprite.x = x - sprite.width / 2;  // subtract half the width
+    //             sprite.y = 0 - sprite.height / 2; // subtract half the height
 
-                // Set the position
-                sprite.x = x - sprite.width / 2;  // subtract half the width
-                sprite.y = 0 - sprite.height / 2; // subtract half the height
+    //             // Create a mask
+    //             let mask = new PIXI.Graphics();
+    //             mask.beginFill(0xffffff);
+    //             mask.drawCircle(x, 0, 18);
+    //             mask.endFill();
 
-                // Create a mask
-                let mask = new PIXI.Graphics();
-                mask.beginFill(0xffffff);
-                mask.drawCircle(x, 0, 18);
-                mask.endFill();
+    //             // Assign the mask to the sprite
+    //             sprite.mask = mask;
 
-                // Assign the mask to the sprite
-                sprite.mask = mask;
-
-                // Then add the sprite and the mask to the stage or any other container
-                this.target.addChild(sprite);
-                this.target.addChild(mask);
-            }
-        }
+    //             // Then add the sprite and the mask to the stage or any other container
+    //             this.target.addChild(sprite);
+    //             this.target.addChild(mask);
+    //         }
+    //     }
 
 
-    }
+    // }
+
+
 }// end Token
 
 /**

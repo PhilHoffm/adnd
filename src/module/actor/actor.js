@@ -1801,7 +1801,7 @@ export class ARSActor extends Actor {
               console.log("actor.js createEmbeddedDocuments sub-item", { subItem, subItemId });
               // we manage 'class' subitems as characters level up
               // so if it's a class item we skip it and if the id is same as us we skip it
-              if (source.type !== 'class' && subItemId !== source._id) {
+              if (!ARS.levelBasedSubitemTypes.includes(source.type) && subItemId !== source._id) {
                 // let newSubItem = game.items.get(subItem.id);
                 let newSubItem = subItem.uuid ? await fromUuid(subItem.uuid) : await utilitiesManager.getItem(subItem.id);
                 // if we checked uuid and it doesnt exist, lets try by id because getItem() searches packs for same ID
