@@ -65,7 +65,7 @@ legend {
 }
 
 .window-app {
-  font-family: sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 .sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs {
@@ -684,7 +684,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 .editor .editor-content {
