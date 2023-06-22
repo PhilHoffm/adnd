@@ -335,9 +335,10 @@ export class DiceManager {
                 speaker: { actor: dd.source, },
                 //speaker: { actor: {}, alias: 'Turn Marker' },
                 content:
-                    `<div class="flexrow" style="text-align: center;">
-                      <div><h3>Cast <b>${dd.action.name}</b></h3></div>
-                     </div>`
+                    `<div class="flexcol" style="text-align: center;">` +
+                    `<div><h3>Cast <b>${dd.action.name}</b></h3></div>` +
+                    (dd?.action?.misc ? `<div><h4>${dd.action.misc}</h4></div>` : '') +
+                    `</div>`
 
             });
         }

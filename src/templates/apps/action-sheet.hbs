@@ -30,7 +30,7 @@
                 {{#if (eq action.type 'damage')}}
                     <div class="action-damagetype">Damage Type</div>
                 {{/if}}
-                {{#includes action.type 'effect||damage||heal'}}
+                {{#includes action.type 'cast||effect||damage||heal'}}
                     <div class="action-effect-misc">Details</div>
                 {{/includes}}
             </li>
@@ -78,7 +78,7 @@
                     </div>
                 {{/if}}
 
-                {{#includes action.type 'effect||damage||heal'}}
+                {{#includes action.type 'cast||effect||damage||heal'}}
                     <div class="action-misc">
                         <input name="misc" type="text" value="{{action.misc}}" data-dtype="String"
                             placeholder="Short Description" />
