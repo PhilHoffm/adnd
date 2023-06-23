@@ -687,8 +687,14 @@ div.action-resource-trunc > select {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
-.editor .editor-content {
+#action-sheet > section > form > section > fieldset > div.short-editor > div > div {
+  min-height: 150px;
+}
+
+.editor {
   height: 100%;
+}
+.editor .editor-content {
   min-height: 300px;
 }
 

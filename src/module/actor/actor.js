@@ -1309,8 +1309,8 @@ export class ARSActor extends Actor {
     this.carriedweight = Number(carriedweight).toFixed(2);
 
     this.dailyprovisions = {
-      food: this.system.details.provisions.food ? this.getEmbeddedDocument('Item', this.system.details.provisions.food) : undefined,
-      water: this.system.details.provisions.water ? this.getEmbeddedDocument('Item', this.system.details.provisions.water) : undefined,
+      food: this.system.details?.provisions?.food ? this.getEmbeddedDocument('Item', this.system.details.provisions.food) : undefined,
+      water: this.system.details?.provisions?.water ? this.getEmbeddedDocument('Item', this.system.details.provisions.water) : undefined,
     }
   }
 

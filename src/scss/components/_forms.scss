@@ -82,9 +82,16 @@
 //   }
 // }
 
-.editor .editor-content {
+#action-sheet > section > form > section > fieldset > div.short-editor > div > div {
+  min-height: 150px;
+}
+
+.editor {
   height: 100%;
-  min-height: 300px;
+ 
+  .editor-content {
+    min-height: 300px;
+  }
 }
 
 .tox {

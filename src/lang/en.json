@@ -326,6 +326,7 @@
         },
         "deity": "Deity",
         "description": "Description",
+        "details": "Details",
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
         "dmdescription": "DM Description",
