@@ -586,7 +586,7 @@ export class ARSTokenDocument extends TokenDocument {
      * to relevant faction it affects.
      */
     async checkForAuras(hookData = undefined) {
-        if (['character', 'npc'].includes(this.document?.actor?.type)) {
+        if (['character', 'npc'].includes(this?.actor?.type)) {
             if (game.ars?.config?.settings?.debugMode)
                 console.log("token.js checkForAuras START->", { hookData }, this.name, this)
             for (const tokenObj of canvas.tokens?.placeables) {
