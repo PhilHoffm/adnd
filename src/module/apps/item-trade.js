@@ -557,7 +557,7 @@ export class ARSItemTrade extends Application {
             let chatData = {
                 content: content,
                 user: game.user.id,
-                speaker: { actor: this.trader.actor },
+                speaker: ChatMessage.getSpeaker({ actor: this.trader.actor }),
                 type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
             };
             //use user current setting? game.settings.get("core", "rollMode") 

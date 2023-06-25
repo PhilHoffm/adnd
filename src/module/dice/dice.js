@@ -330,14 +330,16 @@ export class DiceManager {
         }
 
         // no save or ability, at least throw up a "this was cast"
-        if (!bSaveCheck && !bAbilityCheck) {
+        if (!bSaveCheck && !bAbilityCheck || dd?.action?.misc) {
+            const speaker = ChatMessage.getSpeaker({ actor: dd.source });
+            const isFriendly = dd.source.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
             ChatMessage.create({
-                speaker: { actor: dd.source, },
-                //speaker: { actor: {}, alias: 'Turn Marker' },
+                speaker: speaker,
                 content:
                     `<div class="flexcol" >` +
-                    `<div style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
-                    (dd?.action?.misc ? `<div><h4>${dd.action.misc}</h4></div>` : '') +
+                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
+                    (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
+                    `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
                     `</div>`
 
             });

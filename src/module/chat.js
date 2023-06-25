@@ -349,6 +349,7 @@ async function chatAction(event) {
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
     const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
+    const message = game.messages.get(cmId);
 
     // what command are we doing?
     const performAction = dataset.action;
@@ -386,7 +387,10 @@ async function chatAction(event) {
     if (!sourceActor && sourceActorId) {
         sourceActor = game.actors.get(sourceActorId) || null;
     }
-
+    if (!sourceToken)
+        sourceToken = canvas.tokens.get(message?.speaker?.token);
+    if (!sourceActor)
+        sourceActor = game.actors.get(message?.speaker?.actor) || null;
     // console.log("item.js chatAction actors", { sourceActor, sourceToken });
 
     if (targetTokenId) {
