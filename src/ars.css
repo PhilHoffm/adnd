@@ -69,7 +69,7 @@ legend {
 }
 
 .sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs {
-  background-color: #775b12 !important;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #775b12 20%, #775b12 65%, rgba(255, 255, 255, 0) 100%);
   color: white;
 }
 .sheet nav.sheet-tabs .tab-items, .sheet nav.sheet-tabs .tabs, .sheet-header nav.sheet-tabs .tab-items, .sheet-header nav.sheet-tabs .tabs {
@@ -1289,20 +1289,19 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 70px 55px;
+  background-size: 90%;
 }
 .character .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .armor-icon {
-  background-image: url("../../icons/svg/shield.svg");
+  background-image: url("icons/general/shield.webp");
 }
 .character .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .hp-icon {
-  background-image: url("../../icons/svg/blood.svg");
+  background-image: url("icons/general/health.webp");
 }
 .character .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .movement-icon {
-  background-size: 36px 47px;
-  background-image: url("icons/general/footprint-left-white.png");
+  background-image: url("icons/general/leather-boot.webp");
 }
 .character .tab.combat .combat-stats .thaco-icon, .npc .tab.combat .combat-stats .thaco-icon, .lootable .tab.combat .combat-stats .thaco-icon {
-  background-image: url("../../icons/svg/combat.svg");
+  background-image: url("icons/general/combat.webp");
 }
 .character .tab.combat .combat-stats .hp-value, .character .tab.combat .combat-stats .ac-value, .character .tab.combat .combat-stats .movement-value, .character .tab.combat .combat-stats .thaco-value, .npc .tab.combat .combat-stats .hp-value, .npc .tab.combat .combat-stats .ac-value, .npc .tab.combat .combat-stats .movement-value, .npc .tab.combat .combat-stats .thaco-value, .lootable .tab.combat .combat-stats .hp-value, .lootable .tab.combat .combat-stats .ac-value, .lootable .tab.combat .combat-stats .movement-value, .lootable .tab.combat .combat-stats .thaco-value {
   align-self: center;
@@ -1319,6 +1318,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   height: 50px;
   flex-basis: 50px;
   flex-grow: 0;
+  font-weight: bolder;
 }
 .character .tab.combat .combat-stats .combat-value, .npc .tab.combat .combat-stats .combat-value, .lootable .tab.combat .combat-stats .combat-value {
   text-align: center;
@@ -1601,6 +1601,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .character table, .character tr, .character th, .character td, .npc table, .npc tr, .npc th, .npc td {
   padding: 1px;
+}
+.character table .table-headers, .character tr .table-headers, .character th .table-headers, .character td .table-headers, .npc table .table-headers, .npc tr .table-headers, .npc th .table-headers, .npc td .table-headers {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
 }
 
 .sidebar-tab .party-tracker {

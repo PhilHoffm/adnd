@@ -24,7 +24,8 @@
 //   height:100% !important;
 // }
 .sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs{
-  background-color: $default-background-color !important;
+  // background-color: $default-background-color !important;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
   color: $tab-text-color;
 
   .tab-items, .tabs {

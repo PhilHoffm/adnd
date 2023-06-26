@@ -61,7 +61,7 @@ ARS.icons = {
             "spell": "icons/sundries/scrolls/scroll-bound-sealed-red.webp",
             "weapon": "icons/weapons/hammers/hammer-war-rounding.webp"
         },
-        "move": "systems/ars/icons/general/footprint-left.png"
+        "move": "systems/ars/icons/general/leather-boot.webp"
     }
 }
 

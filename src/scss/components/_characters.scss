@@ -216,20 +216,21 @@
                 background-position: center;
                 background-repeat: no-repeat;
                 // height:100%;
-                background-size: 70px 55px;
+                // background-size: 70px 55px;
+                background-size: 90%;
             }
             .armor-icon {
-                background-image: url("../../icons/svg/shield.svg");
+                background-image: url("icons/general/shield.webp");
             }
             .hp-icon {
-                background-image: url("../../icons/svg/blood.svg");
+                background-image: url("icons/general/health.webp");
             }
             .movement-icon {
-                background-size: 36px 47px;
-                background-image: url("icons/general/footprint-left-white.png");
+                // background-size: 36px 47px;
+                background-image: url("icons/general/leather-boot.webp");
             }
             .thaco-icon {
-                background-image: url("../../icons/svg/combat.svg");
+                background-image: url("icons/general/combat.webp");
             }
 
             .hp-value, .ac-value, .movement-value, .thaco-value {
@@ -247,6 +248,7 @@
                 height: 50px;
                 flex-basis: 50px;
                 flex-grow: 0;
+                font-weight: bolder;
             }
             .combat-value {
                 text-align: center;
