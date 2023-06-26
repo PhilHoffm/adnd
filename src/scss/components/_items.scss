@@ -161,12 +161,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
 
   .item-header {
     font-weight: bold;
-    background-color: $c-mid;
+    // background-color: $c-mid;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
   }
 
   .item-subheader {
     font-weight: normal;
-    background-color: $c-subheader;
+    // background-color: $c-subheader;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-subheader 25%, $c-subheader 75%, rgba(255,255,255,0) 100%);
   }
    
   .item {

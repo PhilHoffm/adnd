@@ -373,7 +373,7 @@ legend {
   margin: 0px;
   padding: 0px;
   background-color: rgba(0, 0, 0, 0.185);
-  border: 2px ridge gray;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
   font-weight: 600;
 }
 .character .actor-titles .actor-header, .npc .actor-titles .actor-header, .lootable .actor-titles .actor-header {
@@ -607,7 +607,7 @@ div.action-resource-trunc > select {
 }
 .action-titles .action-header, .action-list .action-header {
   font-weight: bold;
-  background-color: rgba(0, 0, 0, 0.185);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .action-titles .action, .action-list .action {
   height: 25px;
@@ -930,11 +930,11 @@ input.resource-percent {
 }
 .item-titles .item-header, .item-list .item-header {
   font-weight: bold;
-  background-color: rgba(0, 0, 0, 0.185);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .item-titles .item-subheader, .item-list .item-subheader {
   font-weight: normal;
-  background-color: rgba(0, 0, 0, 0.1);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.1) 25%, rgba(0, 0, 0, 0.1) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .item-titles .item, .item-list .item {
   height: 25px;

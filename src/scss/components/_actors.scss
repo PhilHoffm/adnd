@@ -114,7 +114,8 @@
     margin: 0px;
     padding: 0px;
     background-color: $c-mid;
-    border: 2px ridge  gray;
+    // border: 2px ridge  gray;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
     font-weight: 600;
 
     .actor-header {
