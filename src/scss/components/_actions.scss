@@ -146,14 +146,20 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
   
   } // end action-buttons-menu
  
-  .action-sheet.action-name {
+  #action-sheet.action-name {
       flex: auto 1;
   }
 
-  .action-sheet.action-image {
-      flex: auto 1;
+  #action-sheet {
+    .action-image {
+      // flex: auto 1;
+      flex: 0 0 24px;
+      height: 24px;
+      width: 24px;
+      margin-right: 5px;
+    }
   }
-
+  
   .action-block-images {
       align-items: center;
       align-content: center;

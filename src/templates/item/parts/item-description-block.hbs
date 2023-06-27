@@ -12,14 +12,16 @@
 
 {{!-- {{log "item-description-block.hbs data" data}} --}}
 {{#if item.isIdentified}}
-    <fieldset>
-        <legend>{{ localize "ARS.description" }}</legend>
-            {{editor enrichedBiography target="system.description" button=true editable=editable}}
-    </fieldset>
+    {{!-- <fieldset> --}}
+    {{!-- <legend>{{ localize "ARS.description" }}</legend> --}}
+    <div class="general-header">{{ localize "ARS.description" }}</div>
+    {{editor enrichedBiography target="system.description" button=true editable=editable}}
+    {{!-- </fieldset> --}}
 {{/if}}
 {{#if isGM}}
-    <fieldset>
-        <legend>{{ localize "ARS.dmdescription" }}</legend>
-            {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable}}
-    </fieldset>
+    {{!-- <fieldset> --}}
+    {{!-- <legend>{{ localize "ARS.dmdescription" }}</legend> --}}
+    <div class="general-header">{{ localize "ARS.dmdescription" }}</div>
+    {{editor enrichedDMOnly target="system.dmonlytext" button=true editable=editable}}
+    {{!-- </fieldset> --}}
 {{/if}}

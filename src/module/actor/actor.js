@@ -70,7 +70,7 @@ export class ARSActor extends Actor {
 
   /** getter to return movement adjusted for encumbrance status effects */
   get movement() {
-    const currentMove = this.system.attributes.movement.value;
+    const currentMove = this.type === 'npc' ? this.system.movement : this.system.attributes.movement.value;
     let move = parseInt(currentMove);
     const variant = parseInt(game.ars.config.settings.systemVariant);
 

@@ -49,6 +49,24 @@ legend {
   justify-self: center;
 }
 
+.general-header {
+  text-align: center;
+  font-weight: bolder;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.253) 25%, rgba(0, 0, 0, 0.253) 75%, rgba(255, 255, 255, 0) 100%);
+}
+
+.general-subheader {
+  text-align: center;
+  font-weight: bold;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.125) 25%, rgba(0, 0, 0, 0.125) 75%, rgba(255, 255, 255, 0) 100%);
+}
+
+.general-footer {
+  min-height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 10%, rgb(0, 0, 0) 75%, rgba(0, 0, 0, 0) 100%);
+}
+
 .button-box {
   background-color: rgba(206, 162, 67, 0.514);
   border: 3px outset grey;
@@ -372,13 +390,13 @@ legend {
   list-style: none;
   margin: 0px;
   padding: 0px;
-  background-color: rgba(0, 0, 0, 0.185);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
+  background-color: rgba(0, 0, 0, 0.253);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.253) 25%, rgba(0, 0, 0, 0.253) 75%, rgba(255, 255, 255, 0) 100%);
   font-weight: 600;
 }
 .character .actor-titles .actor-header, .npc .actor-titles .actor-header, .lootable .actor-titles .actor-header {
   font-weight: bold;
-  background-color: rgba(0, 0, 0, 0.185);
+  background-color: rgba(0, 0, 0, 0.253);
 }
 .character .actor-titles .actor-image, .npc .actor-titles .actor-image, .lootable .actor-titles .actor-image {
   flex: 0 0 24px;
@@ -520,12 +538,15 @@ legend {
   cursor: pointer;
 }
 
-.action-sheet.action-name {
+#action-sheet.action-name {
   flex: auto 1;
 }
 
-.action-sheet.action-image {
-  flex: auto 1;
+#action-sheet .action-image {
+  flex: 0 0 24px;
+  height: 24px;
+  width: 24px;
+  margin-right: 5px;
 }
 
 .action-block-images {
@@ -607,7 +628,7 @@ div.action-resource-trunc > select {
 }
 .action-titles .action-header, .action-list .action-header {
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.253) 25%, rgba(0, 0, 0, 0.253) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .action-titles .action, .action-list .action {
   height: 25px;
@@ -687,7 +708,7 @@ div.action-resource-trunc > select {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
-#action-sheet > section > form > section > fieldset > div.short-editor > div > div {
+#action-sheet > section > form > section > div.short-editor > div > div {
   min-height: 150px;
 }
 
@@ -930,11 +951,11 @@ input.resource-percent {
 }
 .item-titles .item-header, .item-list .item-header {
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.253) 25%, rgba(0, 0, 0, 0.253) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .item-titles .item-subheader, .item-list .item-subheader {
   font-weight: normal;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.1) 25%, rgba(0, 0, 0, 0.1) 75%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.125) 25%, rgba(0, 0, 0, 0.125) 75%, rgba(255, 255, 255, 0) 100%);
 }
 .item-titles .item, .item-list .item {
   height: 25px;
@@ -1506,7 +1527,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .chatCard-button {
   height: 29px;
-  max-width: 250px;
+  width: 100%;
 }
 
 .traded-list {
@@ -1603,7 +1624,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding: 1px;
 }
 .character table .table-headers, .character tr .table-headers, .character th .table-headers, .character td .table-headers, .npc table .table-headers, .npc tr .table-headers, .npc th .table-headers, .npc td .table-headers {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.185) 25%, rgba(0, 0, 0, 0.185) 75%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.253) 25%, rgba(0, 0, 0, 0.253) 75%, rgba(255, 255, 255, 0) 100%);
 }
 
 .sidebar-tab .party-tracker {

@@ -35,52 +35,49 @@
             <div class="item-encounter">
                 <section>
                     <div class="item-list">
-                        <div class="grouping-border">
-                            <div class="item-titles">
-                                <div class="flexrow item-header">
-                                    <div class="npc-image"></div>
-                                    <span>Creatures</span>
-                                    <div class="npc-controls">
-                                    </div>
+                        <div class="general-header">
+                            <div class="flexrow item-header">
+                                <div class="npc-image"></div>
+                                <span>Creatures</span>
+                                <div class="npc-controls">
                                 </div>
                             </div>
-                            {{#if system.npcList}}
-                                <div class="item-titles">
-                                    <div class="item npc flexrow">
-                                        <div class="resource-number-field" style="font-size: 1.01em;"
-                                            data-tooltip="Number or dice formula">#</div>
-                                        <div class="item-image"></div>
-                                        <div class="item-name ">Name</div>
-                                        <div class="npc-xp">XP</div>
-                                        <div class="item-controls"></div>
-                                    </div>
-                                </div>
-                                {{#each system.npcList as |npc index|}}
-                                    <li class="item npc flexrow" data-type="count"
-                                        {{#if npc.pack}}data-pack="{{npc.pack}}" {{/if}} data-id="{{npc.id}}"
-                                        data-index="{{index}}">
-                                        <div class="resource-number-field"><input class="encounter-npc-count"
-                                                type="text" value="{{npc.count}}" data-dtype="text" /></div>
-                                        <div class="item-image"><img src="{{npc.img}}" data-tooltip="{{npc.name}}"
-                                                width="24" height="24" /></div>
-                                        <div class="item-name text-trunc">{{npc.name}}</div>
-                                        <div class="npc-xp">{{#if npc.xp}}{{npc.xp}}{{else}}0{{/if}}</div>
-                                        <div class="item-controls">
-                                            <a class="npc-control npc-refresh" data-tooltip="Refresh NPC"><i
-                                                    class="fas fa-sync"></i></a>
-                                            <a class="npc-control npc-edit" data-tooltip="Edit NPC"><i
-                                                    class="fas fa-edit"></i></a>
-                                            <a class="npc-control npc-delete" data-tooltip="Delete NPC"><i
-                                                    class="fas fa-trash"></i></a>
-                                        </div>
-                                    </li>
-                                {{/each}}
-                            {{else}}
-                                <div class="item flexrow item-header">
-                                    <div class="item-name">EMPTY</div>
-                                </div>
-                            {{/if}}
                         </div>
+                        {{#if system.npcList}}
+                            <div class="general-subheader">
+                                <div class="item npc flexrow">
+                                    <div class="resource-number-field" style="font-size: 1.01em;"
+                                        data-tooltip="Number or dice formula">#</div>
+                                    <div class="item-image"></div>
+                                    <div class="item-name ">Name</div>
+                                    <div class="npc-xp">XP</div>
+                                    <div class="item-controls"></div>
+                                </div>
+                            </div>
+                            {{#each system.npcList as |npc index|}}
+                                <li class="item npc flexrow" data-type="count" {{#if npc.pack}}data-pack="{{npc.pack}}"
+                                    {{/if}} data-id="{{npc.id}}" data-index="{{index}}">
+                                    <div class="resource-number-field"><input class="encounter-npc-count" type="text"
+                                            value="{{npc.count}}" data-dtype="text" /></div>
+                                    <div class="item-image"><img src="{{npc.img}}" data-tooltip="{{npc.name}}"
+                                            width="24" height="24" /></div>
+                                    <div class="item-name text-trunc">{{npc.name}}</div>
+                                    <div class="npc-xp">{{#if npc.xp}}{{npc.xp}}{{else}}0{{/if}}</div>
+                                    <div class="item-controls">
+                                        <a class="npc-control npc-refresh" data-tooltip="Refresh NPC"><i
+                                                class="fas fa-sync"></i></a>
+                                        <a class="npc-control npc-edit" data-tooltip="Edit NPC"><i
+                                                class="fas fa-edit"></i></a>
+                                        <a class="npc-control npc-delete" data-tooltip="Delete NPC"><i
+                                                class="fas fa-trash"></i></a>
+                                    </div>
+                                </li>
+                            {{/each}}
+                        {{else}}
+                            <div class="item flexrow item-header">
+                                <div class="item-name">EMPTY</div>
+                            </div>
+                        {{/if}}
                     </div>
                 </section>
             </div>

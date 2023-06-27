@@ -5,13 +5,10 @@
     {{log "action-sheet.hbs config===" config}}
     {{log "action-sheet.hbs actor===" actor}}
     <section>
-        <header class="sheet-header">
-            <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" height="24"
-                width="24" />
-            <div class="header-fields">
-                <h4><input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" /></h4>
-            </div>
-        </header>
+        <div class="flexrow sheet-header">
+            <img class="action-image" style="margin-right: 6px;" src="{{action.img}}" data-edit="img" />
+            <input class="charname" name="name" type="text" value="{{action.name}}" placeholder="Name" />
+        </div>
 
         <div class="action-titles">
             <li class="action-header flexrow">
@@ -358,13 +355,13 @@
         </div>
 
         {{#includes action.type 'cast||castmelee||castranged'}}
-            <fieldset>
-                <legend data-tooltip="Shown when cast">{{localize "ARS.details"}}</legend>
-                <div class="short-editor">
-                    {{editor enrichedMisc target="misc" button=true editable=editable}}
-                </div>
-
-            </fieldset>
+            {{!-- <fieldset> --}}
+            {{!-- <legend data-tooltip="Shown when cast">{{localize "ARS.details"}}</legend> --}}
+            <div class="general-header" data-tooltip="Shown when cast">{{localize "ARS.details"}}</div>
+            <div class="short-editor">
+                {{editor enrichedMisc target="misc" button=true editable=editable}}
+            </div>
+            {{!-- </fieldset> --}}
             {{> "systems/ars/templates/apps/parts/action-properties-block.hbs"}}
         {{/includes}}
         {{#if (eq action.type 'damage')}}
@@ -380,9 +377,10 @@
         {{/if}}
 
 
-        <fieldset>
-            <legend>{{localize "ARS.description"}}</legend>
-            {{editor enrichedDesc target="description" button=true editable=editable}}
-        </fieldset>
+        {{!-- <fieldset> --}}
+        {{!-- <legend>{{localize "ARS.description"}}</legend> --}}
+        <div class="general-header">{{localize "ARS.description"}}</div>
+        {{editor enrichedDesc target="description" button=true editable=editable}}
+        {{!-- </fieldset> --}}
     </section>
 </form>

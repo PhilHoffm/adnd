@@ -69,7 +69,7 @@
 
 .chatCard-button {
     height: 29px;
-    max-width:250px;
+    width: 100%;
 }
 
 .traded-list {
@@ -97,6 +97,7 @@
             vertical-align:middle;
         }
     }
+
 }
 
 .chat-message.img.chat-profile-img {

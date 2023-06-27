@@ -29,9 +29,11 @@ fieldset.border-top {
   border: none;
   border-top: 1px solid #000;
 }
+
 fieldset.no-border, fieldset.border-none {
   border:none;
 }
+
 fieldset.border-bottom {
   border: none;
   border-bottom: 1px solid #000;
@@ -53,6 +55,26 @@ legend {
   justify-content: center;
   justify-items: center;
   justify-self: center;  
+}
+
+.general-header {
+  text-align: center;
+  font-weight: bolder;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
+  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgb(158, 121, 0) 25%, rgb(158, 121, 0) 75%, rgba(255,255,255,0) 100%);
+}
+.general-subheader {
+  text-align: center;
+  font-weight: bold;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-subheader 25%, $c-subheader 75%, rgba(255,255,255,0) 100%);
+  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgb(207, 161, 10) 25%, rgb(207, 161, 10)  75%, rgba(255,255,255,0) 100%);
+}
+
+.general-footer {
+  min-height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+  // background: linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
 }
 
 .button-box {

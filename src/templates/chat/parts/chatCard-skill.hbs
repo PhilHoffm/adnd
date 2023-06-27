@@ -3,14 +3,15 @@
     {{log "chatCard-skill.hbs actions-->" actions}}
     {{log "chatCard-skill.hbs item-->" item}} --}}
 
-    <fieldset class="border-top">
-        <legend>{{localize "ARS.chat.skill" }}</legend>
-        <div class="skill-card item">
+    {{!-- <fieldset class="border-top"> --}}
+    {{!-- <legend>{{localize "ARS.chat.skill" }}</legend> --}}
+    <div class="general-header">{{localize "ARS.chat.skill" }}</div>
+    <div class="skill-card item">
 
         <div class="flexrow">
             <div class="a25-image" style="">
                 <img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
-            </div>            
+            </div>
             <div class="action-title">
                 {{item.name}}
             </div>
@@ -32,7 +33,7 @@
                 {{localize "ARS.chat.skill"}}
             </button>
         </div>
-    </fieldset>
+        {{!-- </fieldset> --}}
 
     </div>
 </div>

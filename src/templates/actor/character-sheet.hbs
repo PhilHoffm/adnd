@@ -87,7 +87,11 @@
             <div class="tab items" data-group="primary" data-tab="items">
                 <div class="gear-block">
                     {{> "systems/ars/templates/actor/parts/currency-block.hbs" }}
-                    {{> "systems/ars/templates/actor/parts/daily-consume.hbs" }}
+                    {{!-- <div class="general-footer"></div> --}}
+                    <div style="margin-bottom: 3px;">
+                        {{> "systems/ars/templates/actor/parts/daily-consume.hbs" }}
+                    </div>
+                    {{!-- <div class="general-footer"></div> --}}
                     {{> "systems/ars/templates/actor/parts/inventoryList-Sorted-block.hbs"}}
                 </div>
             </div>
@@ -108,12 +112,16 @@
 
             {{!-- details Tab --}}
             <div class="tab details" data-group="primary" data-tab="details">
-                <fieldset>
-                    <legend>{{ localize "ARS.effects" }}</legend>
+                {{!-- <fieldset>
+                    <legend>{{ localize "ARS.effects" }}</legend> --}}
+                <div class="general-header">{{ localize "ARS.effects" }}</div>
+                <div style="margin-bottom: 5px;">
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
-                </fieldset>
+                </div>
+                {{!-- <div class="general-footer"></div> --}}
+                {{!-- </fieldset> --}}
 
-                <div class="race-background-block flexrow">
+                <div class="race-background-block">
                     {{> "systems/ars/templates/actor/parts/itemsByTypeList-block.hbs" itemsByTypeList=config.detailsItemTypes}}
                 </div>
 
@@ -127,37 +135,38 @@
 
             {{!-- Description/Notes Tab--}}
             <div class="tab description" data-group="primary" data-tab="description">
-                <fieldset class="border-top ">
-                    <legend>{{ localize "ARS.characterdescription" }}</legend>
-                    <div class="desc-block flexrow">
-                        <label class="desc-label">{{ localize "ARS.age" }}</label>
-                        <input class="desc-value" type="text" name="system.details.age"
-                            value="{{system.details.age}}" />
-                        <label class="desc-label">{{ localize "ARS.sex" }}</label>
-                        <input class="desc-value" type="text" name="system.details.sex"
-                            value="{{system.details.sex}}" />
-                        <label class="desc-label">{{ localize "ARS.deity" }}</label>
-                        <input class="desc-value" name="system.details.deity" type="text"
-                            value="{{system.details.deity}}" />
-                    </div>
+                {{!-- <fieldset class="border-top ">
+                    <legend>{{ localize "ARS.characterdescription" }}</legend> --}}
+                <div class="general-header">{{ localize "ARS.characterdescription" }}</div>
+                <div class="desc-block flexrow">
+                    <label class="desc-label">{{ localize "ARS.age" }}</label>
+                    <input class="desc-value" type="text" name="system.details.age" value="{{system.details.age}}" />
+                    <label class="desc-label">{{ localize "ARS.sex" }}</label>
+                    <input class="desc-value" type="text" name="system.details.sex" value="{{system.details.sex}}" />
+                    <label class="desc-label">{{ localize "ARS.deity" }}</label>
+                    <input class="desc-value" name="system.details.deity" type="text"
+                        value="{{system.details.deity}}" />
+                </div>
 
-                    <div class="desc-block flexrow">
-                        <label class="desc-label">{{ localize "ARS.height" }}</label>
-                        <input class="desc-value" type="text" name="system.details.height"
-                            value="{{system.details.height}}" />
-                        <label class="desc-label">{{ localize "ARS.weight" }}</label>
-                        <input class="desc-value" type="text" name="system.details.weight"
-                            value="{{system.details.weight}}" />
-                        <label class="desc-label">{{ localize "ARS.patron" }}</label>
-                        <input class="desc-value" name="system.details.patron" type="text"
-                            value="{{system.details.patron}}" />
-                    </div>
+                <div class="desc-block flexrow">
+                    <label class="desc-label">{{ localize "ARS.height" }}</label>
+                    <input class="desc-value" type="text" name="system.details.height"
+                        value="{{system.details.height}}" />
+                    <label class="desc-label">{{ localize "ARS.weight" }}</label>
+                    <input class="desc-value" type="text" name="system.details.weight"
+                        value="{{system.details.weight}}" />
+                    <label class="desc-label">{{ localize "ARS.patron" }}</label>
+                    <input class="desc-value" name="system.details.patron" type="text"
+                        value="{{system.details.patron}}" />
+                </div>
 
-                    <fieldset>
-                        <legend>{{ localize "ARS.notes" }}</legend>
-                        {{> "systems/ars/templates/actor/parts/description.hbs"}}
-                    </fieldset>
-                </fieldset>
+                {{!-- <fieldset>
+                        <legend>{{ localize "ARS.notes" }}</legend> --}}
+                <div class="general-header">{{ localize "ARS.notes" }}</div>
+                {{> "systems/ars/templates/actor/parts/description.hbs"}}
+
+                {{!-- </fieldset> --}}
+                {{!-- </fieldset> --}}
             </div>
 
         </section>
