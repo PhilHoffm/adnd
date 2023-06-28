@@ -23,12 +23,21 @@
         .party-commands {
             .boxed {
                 text-align: center;
+                font-size: 0.75rem;
                 border: 1px ridge rgb(87, 29, 29);
                 &:hover,
                 &:focus {
                   background-color: grey;
                   cursor: pointer;
-                }                
+                }     
+
+                .time-type {
+                    display: flex; 
+                    flex-direction: column; 
+                    align-items: center; 
+                    justify-content: center;
+                }           
+
             }
         }
         .party-members {

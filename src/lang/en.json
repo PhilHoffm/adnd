@@ -2,6 +2,7 @@
     "ARS": {
         "ActorName": "Character Name",
         "Audio": "Audio",
+        "ActiveEffectOverrideWarning": "This value is being modified by an Active Effect and cannot be edited. Disable the effect to edit it.",
         "COMBAT": {
             "casting": "Casting State",
             "delay": "Delay actor turn to end of round",
@@ -610,6 +611,14 @@
         },
         "thaco": "THACO",
         "thacolongform": "To-Hit AC0",
+        "time": {
+            "longrest": "Camp",
+            "round": "Round",
+            "turn": "Turn",
+            "hour":"Hour",
+            "day": "Day",
+            "custom": "Custom"
+        },
         "title": "Advanced Roleplaying System",
         "total": "Total",
         "treasureType": "Treasure Type",

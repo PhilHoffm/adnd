@@ -8,13 +8,15 @@
 </div>
 <div class="category">
     <div class="item-list">
-        <div style="text-align:left;" class="general-subheader flexrow">
-            <div style="flex-grow:2;" class="item-name">Name</div>
-            <div>Range</div>
-            <div>Target</div>
-            <div class="item-controls"></div>
-            {{!-- <div class="item-controls"><a class="item-control item-create" data-tooltip="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div> --}}
-        </div>
+        {{#if actor.skills.length}}
+            <div style="text-align:left;" class="general-subheader flexrow">
+                <div style="flex-grow:2;" class="item-name">Name</div>
+                <div>Range</div>
+                <div>Target</div>
+                <div class="item-controls"></div>
+                {{!-- <div class="item-controls"><a class="item-control item-create" data-tooltip="Create item" data-type="skill"><i class="fas fa-plus"></i></a></div> --}}
+            </div>
+        {{/if}}
         {{#each actor.skills as |item id|}}
 
             <li class="item flexrow reveal-hidden" data-id="{{item.id}}" data-type="{{item.type}}"

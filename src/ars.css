@@ -1457,6 +1457,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .character .tab.description .desc-value, .npc .tab.description .desc-value, .lootable .tab.description .desc-value {
   flex-grow: 1;
 }
+.character .inventory, .npc .inventory, .lootable .inventory {
+  min-height: 24px;
+}
 
 .combat-situationals {
   margin: 1px;
@@ -1648,11 +1651,18 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 .sidebar-tab .party-tracker .party-commands .boxed {
   text-align: center;
+  font-size: 0.75rem;
   border: 1px ridge rgb(87, 29, 29);
 }
 .sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
   background-color: grey;
   cursor: pointer;
+}
+.sidebar-tab .party-tracker .party-commands .boxed .time-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .sidebar-tab .party-tracker .party-members .entry {
   align-items: center;

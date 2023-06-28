@@ -1762,7 +1762,7 @@ export class ARSActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    console.log("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
+    console.trace("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
 
     for (const newItem of data) {
       const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
@@ -1846,7 +1846,6 @@ export class ARSActor extends Actor {
           switch (item.type) {
 
             case 'background':
-            case 'race':
               if (this.sheet) {
                 this.sheet._reconfigureAcademics(item, this.getMaxLevel());
               }

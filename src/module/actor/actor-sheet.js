@@ -754,8 +754,10 @@ export class ARSActorSheet extends ActorSheet {
       new ContextMenu(html, ".weapon-combat", this.combatItemContext);
       new ContextMenu(html, ".memorization-slot", this.combatItemContext);
       //
+
     } // end was owner
 
+    this._disableOverriddenFields(html);
   }
 
   /* -------------------------------------------- */
@@ -1709,7 +1711,7 @@ export class ARSActorSheet extends ActorSheet {
       const raceSize = source.system.attributes.size;
       await actor.update({ 'system.attributes.size': raceSize });
     }
-    // console.log("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
+    // console.trace("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) {
       this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
@@ -1878,4 +1880,40 @@ export class ARSActorSheet extends ActorSheet {
     });
   }
 
+
+
+  /**
+   * Disable any fields that are overridden by active effects and display an informative tooltip.
+   * @param {jQuery} html  The sheet's rendered HTML.
+   * @protected
+   */
+  _disableOverriddenFields(html) {
+    for (const override of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
+      // const proficiencyToggles = {
+      //   ability: /system\.abilities\.([^.]+)\.proficient/,
+      //   skill: /system\.skills\.([^.]+)\.value/,
+      //   tool: /system\.tools\.([^.]+)\.value/
+      // };
+
+      html.find(`input[name="${override}"],select[name="${override}"]`).each((i, el) => {
+        el.disabled = true;
+        el.dataset.tooltip = "ARS.ActiveEffectOverrideWarning";
+      });
+
+      // for ( const [key, regex] of Object.entries(proficiencyToggles) ) {
+      //   const [, match] = override.match(regex) || [];
+      //   if ( match ) {
+      //     const toggle = html.find(`li[data-${key}="${match}"] .proficiency-toggle`);
+      //     toggle.addClass("disabled");
+      //     toggle.attr("data-tooltip", "DND5E.ActiveEffectOverrideWarning");
+      //   }
+      // }      
+
+      // const [, spell] = override.match(/system\.spells\.(spell\d)\.override/) || [];
+      // if (spell) {
+      //   html.find(`.spell-max[data-level="${spell}"]`).attr("data-tooltip", "ARS.ActiveEffectOverrideWarning");
+      // }
+
+    }
+  }
 } // end actor-sheet
