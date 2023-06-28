@@ -1,8 +1,7 @@
 {{!-- {{log "party-tracker.hbs" this}} --}}
 <section class="tab sidebar-tab directory flexcol" id="party" data-tab="party">
-    {{!-- <header id="party-sheet">Party Tracker</header> --}}
     <div class="party-tracker directory-list">
-        <nav style="margin-bottom: 5px;" class="party-commands">
+        <nav style="padding-bottom: 1px;" class="party-commands general-header">
             <div class="flexrow">
                 <a class="boxed party-longrest" data-tooltip="Long rest for party">
                     <div class="time-type">
@@ -44,7 +43,7 @@
             </div>
         </nav>
         <div class="party-members">
-            <nav style="margin-bottom: 5px;" class="flexrow">
+            <nav style="margin-bottom: 5px;" class="general-header flexrow">
                 <div style="font-size:1.3rem;flex-grow:1;">
                     {{localize "ARS.party.members"}}
                 </div>
@@ -72,8 +71,8 @@
         <br>
 
         <div class="party-awards">
-            <nav class="flexrow">
-                <h2>{{localize "ARS.party.awards"}}</h2>
+            <nav class="general-header flexrow">
+                <div style="font-size:1.3rem;">{{localize "ARS.party.awards"}}</div>
                 <div class="control">
                     <a class="award-create" data-tooltip="Add party experience award"><i class="fas fa-plus"></i></a>
                 </div>
@@ -84,7 +83,7 @@
             </nav>
             <nav class="list flexcol">
                 {{#if awards.length}}
-                    <div class="award-titles">
+                    <div class="general-subheader award-titles">
                         <li class="flexrow">
                             <div class="award-xp">XP</div>
                             <div>{{localize "ARS.party.description"}}</div>
@@ -121,8 +120,8 @@
         </div>
 
         <div class="party-logs">
-            <nav class="flexrow">
-                <h3>{{localize "ARS.party.logs"}}</h3>
+            <nav class="general-header flexrow">
+                <div style="font-size:1.3rem;">{{localize "ARS.party.logs"}}</div>
                 <div class="control">
                     <a class="logs-purge" data-tooltip="Purge all log entries"><i class="fas fa-trash"></i></a>
                 </div>
