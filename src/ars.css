@@ -1632,24 +1632,24 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
 }
 
-.sidebar-tab .general-header {
+.sidebar-tab .party-tracker {
+  padding: 1px;
+  margin: 1px;
+}
+.sidebar-tab .party-tracker .general-header {
   text-align: center;
   font-weight: bolder;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 0, 0, 0.25) 25%, rgba(255, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
 }
-.sidebar-tab .general-subheader {
+.sidebar-tab .party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(128, 0, 0, 0.15) 25%, rgba(128, 0, 0, 0.15) 75%, rgba(255, 255, 255, 0) 100%);
 }
-.sidebar-tab .general-footer {
+.sidebar-tab .party-tracker .general-footer {
   min-height: 3px;
   width: 100%;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 0, 0.25) 10%, rgba(255, 255, 0, 0.25) 75%, rgba(0, 0, 0, 0) 100%);
-}
-.sidebar-tab .party-tracker {
-  padding: 1px;
-  margin: 1px;
 }
 .sidebar-tab .party-tracker input, .sidebar-tab .party-tracker select {
   color: white;

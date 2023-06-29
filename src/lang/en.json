@@ -577,7 +577,9 @@
         "slotsperlevel": "Spell-Slots-Per-Level",
         "source": "Source",
         "specialAttacks": "Special Attacks",
+        "sa": "SA",
         "specialDefenses": "Special Defenses",
+        "sd": "SD",
         "spell": "Spell",
         "spellTypes": {
             "arcane": "Arcane",

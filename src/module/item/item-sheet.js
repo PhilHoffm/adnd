@@ -693,7 +693,8 @@ export class ARSItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    const bundle = foundry.utils.deepClone(Object.values(this.object.system?.attributes?.skillmods)) || [];
+    const currentSkillMods = this?.object?.system?.attributes?.skillmods || [];
+    const bundle = foundry.utils.deepClone(Object.values(currentSkillMods)) || [];
     switch (action) {
       case 'create':
         // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)
@@ -724,7 +725,8 @@ export class ARSItemSheet extends ItemSheet {
     const index = li?.dataset?.index || undefined;
     const action = dataset.action;
 
-    const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.system.attributes?.properties || []));
+    const currentPropertiesMods = this?.object?.system?.attributes?.properties || [];
+    const propertiesBundle = foundry.utils.deepClone(Object.values(currentPropertiesMods)) || [];
     switch (action) {
       case 'create':
         // await this._onSubmit(event); // do this first as we don't save items onchange (it's onclose)

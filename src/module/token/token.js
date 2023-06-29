@@ -9,6 +9,15 @@ import { ARS } from '../config.js';
 
 export class ARSToken extends Token {
 
+    // #drawNameplate() {
+    //     console.log(`ARSToken: -----------------> we are trying this here.`)
+    //     const style = this._getTextStyle();
+    //     const name = new PreciseText(this.document.getName(), style);
+    //     name.anchor.set(0.5, 0);
+    //     name.position.set(this.w / 2, this.h + 2);
+    //     return name;
+    // }
+
     get hasAura() {
         if (this.document.actor) {
             const auraEffects =
@@ -132,7 +141,9 @@ export class ARSToken extends Token {
     }
 
     /**
-      *  @override so we can make the "targeted by" DOT larger. I might replace it with a token image?
+      * DISABLED using Smart-Target mod for now
+      * 
+      * @override so we can make the "targeted by" DOT larger. 
       * Going it leave this disabled for now, Smart-Target does the same and GMs can use
       * it or not...
       * 
@@ -296,17 +307,14 @@ export class ARSTokenDocument extends TokenDocument {
     getName() {
         // console.log("token.js getName() ARSTokenDocument", this)
         if (['npc', 'lootable'].includes(this?.actor?.type)) {
-            if (!game.user.isGM) {
-                // actor already does all the revelvant checks/points to alias
-                return this.actor.getName();
+            if (!game.user.isGM && !this.actor.isIdentified) {
+                return this.actor?.alias ? this.actor.alias : game.i18n.localize("ARS.unknownActor");
             }
         }
         return this.name;
     }
 
     prepareDerivedData() {
-        //     // for v10 requirements
-        // console.log("token.js prepareDerivedData -->", this)
         super.prepareDerivedData();
         this.name = this.getName();
     }
@@ -662,7 +670,7 @@ export class ARSTokenDocument extends TokenDocument {
 
             } else {
                 // token out of aura, remove effects that were applied
-                const matchingIds = t.document.actor.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
+                const matchingIds = t.document.actor?.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
                 // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                 if (matchingIds.length) {
                     console.log("token.js auraManagement out of AURA REMOVE", { matchingIds })
@@ -702,50 +710,6 @@ export class ARSTokenDocument extends TokenDocument {
         }
     }
 
-
-    /**
-     * 
-     * Check actor encumbrance and set status if required     
-     * 
-     * @param {Boolean} If true remove all existing encumbrance statuses (used when turning off automation)
-     */
-    // updateEncumbranceStatus(disable = false) {
-    //     if (disable || game.ars.config.settings.automateEncumbrance) {
-    //         const encumbranceState = this.actor.encumbrance;
-    //         const tokenObj = this.object;
-    //         if (!disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered') {
-    //             const encumbranceName = `encumbrance-${encumbranceState}`;
-
-    //             // Apply the new status effect if it isn't already active
-    //             if (!this.actor.hasStatusEffect(encumbranceName)) {
-    //                 const status = CONFIG.statusEffects.find(e => e.id === encumbranceName);
-    //                 if (status) {
-    //                     tokenObj.toggleEffect(status, { overlay: false, active: true });
-    //                 }
-    //             }
-
-    //             // Remove other encumbrance effects
-    //             ARS.statusEffects.forEach(effect => {
-    //                 if (effect.id !== encumbranceName && this.actor.hasStatusEffect(effect.id)) {
-    //                     const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
-    //                     if (statusToRemove) {
-    //                         tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
-    //                     }
-    //                 }
-    //             });
-    //         } else if (disable || tokenObj) {
-    //             // If actor doesn't have any encumbrance state, remove all encumbrance effects
-    //             ARS.statusEffects.forEach(effect => {
-    //                 if (this.actor.hasStatusEffect(effect.id)) {
-    //                     const statusToRemove = CONFIG.statusEffects.find(e => e.id === effect.id);
-    //                     if (statusToRemove) {
-    //                         tokenObj.toggleEffect(statusToRemove, { overlay: false, active: false });
-    //                     }
-    //                 }
-    //             });
-    //         }
-    //     }
-    // }
 
     /**
      * The function `updateEncumbranceStatus` is responsible for controlling encumbrance status on an actor.

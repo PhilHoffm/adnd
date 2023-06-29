@@ -300,29 +300,28 @@ export default function () {
         }
     });
 
-    Hooks.on("updateActor", (actor, hookData, diff, id) => {
+    Hooks.on("updateActor", async (actor, hookData, diff, id) => {
         console.log("hooks.js updateActor", { actor, hookData, diff, id });
 
-        if (actor.type === 'npc' && hookData.system?.attributes) {
-            if (hookData.system.attributes.identified ||
-                hookData.system.attributes.identified == false) {
+        if (actor.type === 'npc' && hookData?.system?.attributes?.hasOwnProperty("identified")) {
+            // refresh the combat-tracker with new display modes
+            ui.combat.render();
+            // flip through messages and update the relevant ones
+            game.messages.forEach((msg) => {
+                const tokenId = msg.speaker.token;
+                if (actor.token?.id === tokenId) {
+                    //triggers renderChatMessage which updates for display modes
+                    ui.chat.updateMessage(msg);
+                }
+            });
 
-                // refresh the combat-tracker with new display modes
-                ui.combat.render();
-
-                // flip through messages and update the relevant ones
-                game.messages.forEach((msg) => {
-                    const tokenId = msg.speaker.token;
-                    if (actor.token?.id === tokenId) {
-                        //triggers renderChatMessage which updates for display modes
-                        ui.chat.updateMessage(msg);
-                    }
-                });
+            if (!game.user.isGM) {
+                actor.token.object.draw();
             }
         }
 
         //hookData?.system?.attributes?.hp
-        if (hookData?.system?.attributes?.hp &&
+        if (hookData?.system?.attributes?.hasOwnProperty("hp") &&
             actor.system.attributes.hp.max) {
 
             // const alreadyDown = actor.hasStatusEffect('dead');
