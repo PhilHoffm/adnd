@@ -24,7 +24,9 @@
             <div style="display: none" class="chatCard-description-full">
                 {{{ item.system.description }}}
             </div>
-            <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+            {{#if item.system.description}}
+                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+            {{/if}}
         </div>
 
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"

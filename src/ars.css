@@ -1686,6 +1686,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   font-size: large;
   font-weight: bold;
 }
+.sidebar-tab .party-tracker .party-members .entry .henchman {
+  color: aqua;
+}
 .sidebar-tab .party-tracker .party-members .entry .token-image {
   margin: 0;
   flex: 0 0 32px;

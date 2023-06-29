@@ -30,7 +30,9 @@
                         {{{ item.system.description }}}
                     {{/if}}
                 </div>
-                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+                {{#if item.system.description}}
+                    <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+                {{/if}}
             </div>
         {{/if}}
 

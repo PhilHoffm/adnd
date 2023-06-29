@@ -65,7 +65,9 @@
                 <div style="display: none" class="chatCard-description-full">
                     {{{ item.system.description }}}
                 </div>
-                <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+                {{#if item.system.description}}
+                    <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+                {{/if}}
                 {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}
             </div>
 

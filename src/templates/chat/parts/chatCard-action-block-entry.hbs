@@ -11,7 +11,9 @@
         <div style="display: none" class="chatCard-description-full">
             {{{ actionGroupData.description }}}
         </div>
-        <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+        {{#if actionGroupData.description}}
+            <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
+        {{/if}}
         {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}
     </div>
 {{/if}}

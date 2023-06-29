@@ -266,6 +266,7 @@ export class PartySidebar extends SidebarTab {
         html.find('.party-tracker').on("drop", this._onDrop.bind(this));
         html.find('.party-longrest').click(ev => this.partyLongRest(ev));
 
+        html.find('.member-configure').click(ev => this._onConfigureMember(ev));
         html.find('.member-remove').click(ev => this._onRemoveMember(ev));
         html.find('.member-longrest').click(ev => {
             ev.preventDefault()
@@ -376,8 +377,9 @@ export class PartySidebar extends SidebarTab {
                     console.log("party.js _onApplyAwards processing :", actor.name);
                     // if (actor) {
                     if (xpPerMember > 0) {
-                        this.awardExperienceToActor(actor, xpPerMember);
-                        await this.addLogEntry(`Granted group experience award of ${xpPerMember} to ${actor.name}.`)
+                        const xpEarned = actor.getFlag("ars", "henchman") ? Math.round(xpPerMember * 0.5) : xpPerMember;
+                        this.awardExperienceToActor(actor, xpEarned);
+                        await this.addLogEntry(`Granted group experience award of ${xpEarned} to ${actor.name}.`)
                     }
                     const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });
                     console.log("party.js _onApplyAwards", actor.name, { personalAwards });
@@ -488,6 +490,11 @@ export class PartySidebar extends SidebarTab {
         this._reRender(true);
     }
 
+    /**
+     * Edit the destination of xp award 
+     * 
+     * @param {*} event 
+     */
     async _awardDestinationChange(event) {
         event.preventDefault()
         const element = event.currentTarget;
@@ -526,6 +533,27 @@ export class PartySidebar extends SidebarTab {
         await this.addLogEntry(`Added ${actor.name} to Party-Tracker`);
     }
 
+    /**
+     * 
+     * Toggle the flag "henchman" (get 50% less XP)
+     * 
+     * @param {*} event 
+     */
+    async _onConfigureMember(event) {
+        event.preventDefault();
+        const element = event.currentTarget;
+        const li = element.closest("li");
+        const actorId = li.dataset.id;
+        const index = li.dataset.index;
+        const actor = game.party.members.get(actorId);
+        if (actor) {
+            const isHenchman = actor.getFlag("ars", "henchman");
+            const toggleHenchman = await dialogManager.confirm(`${isHenchman ? 'Deactivate' : 'Activate'} henchman status?`, 'Configure Party Member');
+            if (toggleHenchman) {
+                actor.setFlag("ars", "henchman", !isHenchman)
+            }
+        }
+    }
 
     /**
      * 
