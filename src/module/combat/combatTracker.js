@@ -96,8 +96,8 @@ export class ARSCombatTracker extends CombatTracker {
                 if (c.id == combat.combatant.id) {
                     // if the combatant and this person are the same, flip to next turn
                     // and reset initiative to last +1
-                    await combat.nextTurn(true);
-                    return combat.setInitiative(c.id, lastInit + 1)
+                    await combat.nextTurn(c);
+                    return c.update({ initiative: lastInit + 1 })
                 }
                 break;
 
@@ -194,7 +194,7 @@ export class ARSCombat extends Combat {
      * Advance the combat to the next turn
      * @return {Promise<Combat>}
      */
-    async nextTurn(delayTurn = false) {
+    async nextTurn(combatantDelayTurn = null) {
         console.log("combatTracker.js nextTurn START", this);
 
         // using this to try and block race condition where system
@@ -206,16 +206,17 @@ export class ARSCombat extends Combat {
 
         // Determine the next turn number
         let next = null;
-        if (skip && !delayTurn) {
+        if (skip && !combatantDelayTurn) {
             for (let [i, t] of this.turns.entries()) {
                 if (i <= turn) continue;
                 if (t.isDefeated) continue;
                 next = i;
                 break;
             }
-        } else if (delayTurn) {
+        } else if (combatantDelayTurn) {
             for (let [i, t] of this.turns.entries()) {
                 if (i < turn) continue;
+                if (combatantDelayTurn.id === t.id) continue;
                 next = i;
                 break;
             }
