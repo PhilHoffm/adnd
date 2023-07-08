@@ -354,11 +354,9 @@ export class ARSActor extends Actor {
 
   /**@override */
   async _preUpdate(changed, options, user) {
-    console.log("actor.js _preUpdate()", { changed, options, user })
+    // console.log("actor.js _preUpdate()", { changed, options, user })
     const actorSystem = foundry.utils.deepClone(this.system);
     const updateData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
-
-    console.log("actor.js _preUpdate()", { updateData })
 
     if (updateData)
       this.updateSource(updateData);
@@ -1775,7 +1773,7 @@ export class ARSActor extends Actor {
    * @param {DocumentModificationContext} contextopt Additional context which customizes the creation workflow
    */
   async createEmbeddedDocuments(embeddedName, data, contextopt) {
-    console.trace("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
+    // console.trace("actor.js createEmbeddedDocuments create", { embeddedName, data, contextopt });
 
     for (const newItem of data) {
       const itemsFound = utilitiesManager.findSimilarItem(this, newItem);
@@ -3097,7 +3095,7 @@ export class ARSActor extends Actor {
   /** this is used in _preUpdate() to make sure max hps is correctly set */
   _getClassHPData(actor = this) {
     // console.log("actor.js _getClassHPData", duplicate(actor));
-    const updates = null;
+    let updates = null;
     const systemVariant = ARS.settings.systemVariant;
     if (actor.activeClasses) {
       updates = {};
