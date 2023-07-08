@@ -40,6 +40,8 @@ export class ARSActorSheet extends ActorSheet {
   async getData() {
     const sheetData = super.getData();
 
+    console.log("actor-sheet.js getData", { sheetData }, this)
+
     // Data bundle object contains all the necessary data for the actor sheet
     const dataBundle = {
       isGM: game.user.isGM,

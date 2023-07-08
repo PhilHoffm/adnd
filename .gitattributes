@@ -1,4 +1,3 @@
 *.ldb binary
-src/packs binary
-src/packs/ruleset-documentation/* binary
-src/package/ars*.zip binary
+src/packs/** binary
+src/package/v*/ars*.zip binary

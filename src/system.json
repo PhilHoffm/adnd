@@ -19,7 +19,7 @@
   "license": "LICENSE.md",
   "compatibility": {
     "minimum": "11",
-    "verified": "11.304"
+    "verified": "11.305"
   },
   "authors": [
     {

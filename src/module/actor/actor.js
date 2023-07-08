@@ -354,15 +354,17 @@ export class ARSActor extends Actor {
 
   /**@override */
   async _preUpdate(changed, options, user) {
-    // console.log("actor.js _preUpdate", { changed, options, user })
-    // get actor data, merge with incoming changed (incase of con ability changes) and then get updateData() from that.
+    console.log("actor.js _preUpdate()", { changed, options, user })
     const actorSystem = foundry.utils.deepClone(this.system);
     const updateData = this._getClassHPData(foundry.utils.mergeObject({ system: actorSystem }, changed));
-    // console.log("actor.js _preUpdate", { updateData })
-    // apply updateData adjusting for new levels or con ability changes
-    this.updateSource(updateData);
+
+    console.log("actor.js _preUpdate()", { updateData })
+
+    if (updateData)
+      this.updateSource(updateData);
     return super._preUpdate(changed, options, user);
   }
+
 
 
   /**@override */
@@ -381,7 +383,8 @@ export class ARSActor extends Actor {
       resolve(this._getClassHPData());
     });
     promise.then(async (classHPData) => {
-      await this.update(classHPData);
+      if (classHPData)
+        await this.update(classHPData);
       await this.getToken()?.updateLight();
       await this.getToken()?.updateSight();
     });
@@ -389,7 +392,7 @@ export class ARSActor extends Actor {
   /**
    * Augment the basic actor data with additional dynamic data.
    */
-  async prepareData() {
+  prepareData() {
     // console.log("actor.js prepareData", this)
 
     this.system.mods = {}; // do this or the mods values from ActiveEffects increment during super.prepareData();
@@ -436,7 +439,7 @@ export class ARSActor extends Actor {
 
     // this._prepareSpellsByLevel(data);
     this._prepareMemorizationSlotData(data);
-    await this._prepareMemorization(data);
+    this._prepareMemorization(data);
   }
 
   /**
@@ -559,8 +562,10 @@ export class ARSActor extends Actor {
    * 
    * @param {*} data 
    */
-  async _prepareMemorization(data) {
-    // console.log("actor.js _prepareMemorization", { data }, this)
+  _prepareMemorization(data) {
+    // console.trace("actor.js _prepareMemorization", { data }, this);
+    const promiseArray = [];
+
     for (const spellType of ['arcane', 'divine']) {
       if (data?.memorizations?.[spellType]) {
         for (let level = 0; level < data.memorizations[spellType].memslots.length; level++) {
@@ -568,15 +573,21 @@ export class ARSActor extends Actor {
             const spellId = data.memorizations[spellType].memslots[level][slot].id;
             if (spellId) {
               let spellItem = this.getEmbeddedDocument("Item", spellId)
-              if (!spellItem) spellItem = await utilitiesManager.getItem(spellId);
-
-              if (spellItem) data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+              if (!spellItem) {
+                const getItemPromise = utilitiesManager.getItem(spellId).then((item) => {
+                  spellItem = item;
+                  if (spellItem) data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+                });
+                promiseArray.push(getItemPromise);
+              }
             }
           }
         }
       }
     }
+    return Promise.all(promiseArray);
   }
+
 
 
   /**
@@ -1749,7 +1760,9 @@ export class ARSActor extends Actor {
     // return super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     const result = await super.deleteEmbeddedDocuments(embeddedName, ids, contextopt);
     // we do this so when a class is deleted or items that adjust hp in some way we update them
-    await this.update(this._getClassHPData())
+    const hpData = this._getClassHPData();
+    if (hpData)
+      await this.update(hpData)
     return result;
   }
 
@@ -3084,9 +3097,10 @@ export class ARSActor extends Actor {
   /** this is used in _preUpdate() to make sure max hps is correctly set */
   _getClassHPData(actor = this) {
     // console.log("actor.js _getClassHPData", duplicate(actor));
-    const updates = {};
+    const updates = null;
     const systemVariant = ARS.settings.systemVariant;
     if (actor.activeClasses) {
+      updates = {};
       const activeClassCount = Object.values(actor.activeClasses).length;
       if (activeClassCount) { // unless n/pc has a class we dont mess with this
         const hpMaxOrig = actor.system.attributes.hp.max;
