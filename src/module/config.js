@@ -343,6 +343,21 @@ ARS.successAction = {
     "halve": "ARS.successAction.halve",
     "remove": "ARS.successAction.remove"
 };
+ARS.targetShapeSelection = {
+	"all": "ARS.targetShapeSelection.all",    
+    "none": "ARS.targetShapeSelection.none", // Added to support spells such as "wall of force"
+	"self": "ARS.targetShapeSelection.self",
+    "hostile": "ARS.targetShapeSelection.hostile",
+	"friendly": "ARS.targetShapeSelection.friendly"    
+};
+ARS.targetShape = {
+	"none": "ARS.targetShape.none", // added for later support of "Number of Targets"    
+	"cone": "ARS.targetShape.cone",    
+	"circle": "ARS.targetShape.circle",
+    "ray": "ARS.targetShape.ray",
+	"rectangle": "ARS.targetShape.rectangle"    
+};
+
 ARS.resources = {
     "none": "ARS.resources.none",
     "charged": "ARS.resources.charged",
@@ -482,6 +497,7 @@ ARS.actions.abilityTypes = {
 };
 ARS.actions.types = {
     "cast": "ARS.actions.type.cast",
+	"castshape": "ARS.actions.type.castshape",
     "damage": "ARS.actions.type.damage",
     "heal": "ARS.actions.type.heal",
     "effect": "ARS.actions.type.effect",

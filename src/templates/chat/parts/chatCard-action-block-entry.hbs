@@ -36,6 +36,17 @@
                     </div>
                 </button>
             {{/if}}
+			
+			{{#if (eq action.type 'castshape')}}
+                <button class="chatCard-button" class="chatCard-button" data-action="cast-shape-template">
+                    <div class="flexrow">
+                        <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
+                        <div class="center-text text-trunc">{{localize "ARS.chat.castshape"}}                            
+                        </div>
+                    </div>
+                </button>
+            {{/if}}
+			
 
             {{#if (eq action.type 'cast')}}
                 <button class="chatCard-button" class="chatCard-button" data-action="cast-roll">
