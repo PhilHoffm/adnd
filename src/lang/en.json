@@ -117,11 +117,12 @@
             },
             "properties": "Properties",
             "propertieshelp": "Comma delimited list of custom properties",
-            "type": {
+            "type": {				
                 "cast": "Cast",
                 "castmelee": "Cast-MeleeTouch",
                 "castranged": "Cast-RangeTouch",
-                "damage": "Damage",
+                "castshape": "Shape",
+				"damage": "Damage",
                 "effect": "Effect",
                 "heal": "Heal",
                 "melee": "Melee",
@@ -207,8 +208,9 @@
         "characterdescription": "Character Description",
         "chat": {
             "ability": "Ability",
-            "attack": "Attack",
-            "cast": "Cast",
+            "attack": "Attack",            
+			"cast": "Cast",
+			"castshape": "Place Shape",
             "check": "Ability Check",
             "crit": "Critical",
             "damage": "Damage",
@@ -216,7 +218,7 @@
             "fumble": "Fumble",
             "heal": "Heal",
             "save": "Save",
-            "situational": "Situation Adjustment",
+            "situational": "Situation Adjustment",			
             "skill": "Skill",
             "undo": "Undo",
             "use": "Use"
@@ -607,6 +609,22 @@
             "proficiencies": "Proficiencies"
         },
         "target": "Target",
+		"targetShape":{	
+			"none": "None",
+			"cone": "Cone",
+			"circle": "Circle",
+			"ray": "Ray",
+			"rectangle": "Rectangle"
+		},
+		"targetShapeSelection":{
+			"none": "None",
+            "all": "All",    
+			"self": "Self",
+			"hostile": "Hostile",
+			"friendly": "Friendly"
+		},
+		"targetShapeRange":"Range",
+		
         "targeting": {
             "self": "Self",
             "target": "Target"

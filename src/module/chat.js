@@ -1,6 +1,7 @@
 import * as debug from "./debug.js"
 import * as actionManager from "./apps/action.js";
 import { DiceManager } from "./dice/dice.js";
+import { PlaceCastShape } from "./castshape/castshape.js";
 import * as effectManager from "./effect/effects.js";
 import * as utilitiesManager from "./utilities.js";
 import { ARSDicer } from "./dice/dicer.js";
@@ -523,6 +524,10 @@ async function chatAction(event) {
 
         case "cast-roll":
             DiceManager.rollCast(dd);
+            break;
+			
+		case "cast-shape-template":
+            PlaceCastShape.placeCastShape(dd);
             break;
 
         case "save-roll":

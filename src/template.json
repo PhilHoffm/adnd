@@ -634,6 +634,24 @@
             "formula":""
          }
       },
+	  "castShapeRange":{
+			"formula":""
+		 },
+	  "castShapeProperties":{
+		  "castShapeLength":{
+			"formula":""
+		 },
+		 "castShapeWidth":{
+			"formula":""
+		 },
+		 "castShapeRadius":{
+			"formula":""
+		 },
+		 "castShapeAngle":{
+			"formula":""
+		 }
+		  
+	  },
       "abilityCheck":{
          "abilityCheck":{
             "type":"none",
