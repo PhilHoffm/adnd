@@ -149,7 +149,6 @@ class AbilityTemplate extends MeasuredTemplate {
 
     // Change color of template shape if placement exceeds the range of the spell
     // BUG: disabled, causes color to always be #3f0607 even when default color set
-
     // if (objectDistance > this.document.flags.spellrange) {
     //   this.document.updateSource({ fillColor: "#3f0607" });
     // }

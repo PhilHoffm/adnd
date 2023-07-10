@@ -92,7 +92,8 @@
             "castshape": {
                 "fillColor": "Color",
                 "range": "Range",
-                "target": "Target"
+                "target": "Target",
+                "shape": "Shape"
             },
             "create": "Create new action",
             "duration": {
