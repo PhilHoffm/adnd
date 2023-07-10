@@ -18,11 +18,11 @@
                 {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
                     <div class="action-ability">Ability</div>
                 {{/includes}}
-				{{#includes action.type 'castshape'}}
-                    <div class="shape-target">Target</div>
+                {{#includes action.type 'castshape'}}
+                    <div class="shape-target">{{localize "ARS.actions.castshape.target"}}</div>
                 {{/includes}}
-				{{#includes action.type 'castshape'}}
-                    <div class="shape-shape-range">Range (ft)</div>
+                {{#includes action.type 'castshape'}}
+                    <div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}</div>
                 {{/includes}}
                 {{#includes action.type 'cast||castmelee||castranged'}}
                     <div class="action-success">Success Action</div>
@@ -61,18 +61,18 @@
                         </select>
                     </div>
                 {{/includes}}
-				{{#includes action.type 'castshape'}}
+                {{#includes action.type 'castshape'}}
                     <div class="action-shape-target">
                         <select name="targetShapeSelection">
                             {{selectOptions config.targetShapeSelection selected=action.targetShapeSelection localize=true}}
                         </select>
                     </div>
                 {{/includes}}
-				{{#includes action.type 'castshape'}}
+                {{#includes action.type 'castshape'}}
                     <div class="action-shape-range">
                         <div class="action-shape-range">
-                            <input name="castShapeProperties.range.formula" type="text" value="{{action.castShapeProperties.range.formula}}"
-                                placeholder="0" />
+                            <input name="castShapeProperties.range.formula" type="text"
+                                value="{{action.castShapeProperties.range.formula}}" placeholder="0" />
                         </div>
                     </div>
                 {{/includes}}
@@ -243,7 +243,7 @@
                                 {{selectOptions config.abilityTypes selected=action.abilityCheck.type localize=true}}
                             </select>
                         </div>
-						
+
                         <div class="action-check-formula">
                             <input name="abilityCheck.formula" type="text" value="{{action.abilityCheck.formula}}"
                                 placeholder="1d20" />
@@ -252,73 +252,83 @@
                 </div>
             </div>
         {{/includes}}
-		
-		{{#includes action.type "castshape"}}
+
+        {{#includes action.type "castshape"}}
             <div class="action-list">
                 <li class="action-header flexrow">
-                    <div class="resource-title-name">Properties</div>
-                        <div style="flex: 0 0 100px" class="action-resource-shape">Shape</div>
-						{{#if (eq action.targetShape.type 'none') }}
-						{{else}}
-							{{#if (eq action.targetShape.type 'cone') }}
-								<div style="flex: 0 0 100px" class="action-resource-angle">Angle</div>
-								<div style="flex: 0 0 100px" class="action-resource-length">Length</div>
-							{{/if}}
-							{{#if (eq action.targetShape.type 'circle') }}
-								<div style="flex: 0 0 100px" class="action-resource-radius">Radius</div>
-							{{/if}}
-							{{#if (eq action.targetShape.type 'ray') }}
-								<div style="flex: 0 0 100px" class="action-resource-length">Length</div>
-                                <div style="flex: 0 0 100px" class="action-resource-length">Width</div>
-							{{/if}}
-                            {{!--
+                    <div class="resource-title-name">Template</div>
+                    <div style="flex-grow:2;" class="shape-shape-fillColor">
+                        {{localize "ARS.actions.castshape.fillColor"}}
+                    </div>
+                    <div style="flex: 0 0 100px" class="action-resource-shape">Shape</div>
+                    {{#if (eq action.targetShape.type 'none') }}
+                    {{else}}
+                        {{#if (eq action.targetShape.type 'cone') }}
+                            <div style="flex: 0 0 100px" class="action-resource-angle">Angle</div>
+                            <div style="flex: 0 0 100px" class="action-resource-length">Length</div>
+                        {{/if}}
+                        {{#if (eq action.targetShape.type 'circle') }}
+                            <div style="flex: 0 0 100px" class="action-resource-radius">Radius</div>
+                        {{/if}}
+                        {{#if (eq action.targetShape.type 'ray') }}
+                            <div style="flex: 0 0 100px" class="action-resource-length">Length</div>
+                            <div style="flex: 0 0 100px" class="action-resource-length">Width</div>
+                        {{/if}}
+                        {{!--
                             {{#if (eq action.targetShape.type 'ray2') }}
 								<div style="flex: 0 0 100px" class="action-resource-length">Length</div>
                                 <div style="flex: 0 0 100px" class="action-resource-length">Width</div>
 							{{/if}}
                             --}}
-							{{#if (eq action.targetShape.type 'rectangle') }}
-								<div style="flex: 0 0 100px" class="action-resource-length">Length</div>
-								<div style="flex: 0 0 100px" class="action-resource-length">Width</div>
-							{{/if}}
-						{{/if}}
- 
+                        {{#if (eq action.targetShape.type 'rectangle') }}
+                            <div style="flex: 0 0 100px" class="action-resource-length">Length</div>
+                            <div style="flex: 0 0 100px" class="action-resource-length">Width</div>
+                        {{/if}}
+                    {{/if}}
+
                 </li>
                 <div class="actions-list">
                     <li class="actions-list-data flexrow">
                         <div class="action-resource-title-resource"></div>
-                            <select name="targetShape.type">							
+                        <div style="flex-grow:2;" class="flexrow">
+                            <input type="color" value="{{action.castShapeProperties.fillColor}}"
+                                data-edit="castShapeProperties.fillColor" />
+                            <input type="text" value="{{action.castShapeProperties.fillColor}}"
+                                name="castShapeProperties.fillColor" />
+                        </div>
+
+                        <select name="targetShape.type">
                             {{selectOptions config.targetShape selected=action.targetShape.type localize=true}}
-							</select>
-							{{#if (eq action.targetShape.type 'circle')}}
-							<div class="cast-shape-radius">
-                            <input name="castShapeProperties.castShapeRadius.formula" type="text" value="{{action.castShapeProperties.castShapeRadius.formula}}"
-                                placeholder="+0" />
-							</div>
+                        </select>
+                        {{#if (eq action.targetShape.type 'circle')}}
+                            <div class="cast-shape-radius">
+                                <input name="castShapeProperties.castShapeRadius.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeRadius.formula}}" placeholder="+0" />
+                            </div>
 
-                            {{/if}}
-							{{#if (eq action.targetShape.type 'cone')}}
-							<div class="cast-shape-angle">
-                            <input name="castShapeProperties.castShapeAngle.formula" type="text" value="{{action.castShapeProperties.castShapeAngle.formula}}"
-                                placeholder="+0" />
-							</div>
-							<div class="cast-shape-length">
-                            <input name="castShapeProperties.castShapeLength.formula" type="text" value="{{action.castShapeProperties.castShapeLength.formula}}"
-                                placeholder="+0" />
-							</div>
-							
+                        {{/if}}
+                        {{#if (eq action.targetShape.type 'cone')}}
+                            <div class="cast-shape-angle">
+                                <input name="castShapeProperties.castShapeAngle.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeAngle.formula}}" placeholder="+0" />
+                            </div>
+                            <div class="cast-shape-length">
+                                <input name="castShapeProperties.castShapeLength.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
+                            </div>
 
-                            {{/if}}
-							{{#if (eq action.targetShape.type 'ray')}}
-							<div class="cast-shape-length">
-                            <input name="castShapeProperties.castShapeLength.formula" type="text" value="{{action.castShapeProperties.castShapeLength.formula}}"
-                                placeholder="+0" />
-							</div>
+
+                        {{/if}}
+                        {{#if (eq action.targetShape.type 'ray')}}
+                            <div class="cast-shape-length">
+                                <input name="castShapeProperties.castShapeLength.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
+                            </div>
                             <div class="cast-shape-width">
-                            <input name="castShapeProperties.castShapeWidth.formula" type="text" value="{{action.castShapeProperties.castShapeWidth.formula}}"
-                                placeholder="+0" />
-							</div>
-                            
+                                <input name="castShapeProperties.castShapeWidth.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeWidth.formula}}" placeholder="+0" />
+                            </div>
+
                             {{!-- 
                             {{/if}}
                             {{#if (eq action.targetShape.type 'ray2')}}
@@ -332,24 +342,24 @@
 							</div>
                             --}}
 
-                            {{/if}}
-							{{#if (eq action.targetShape.type 'rectangle')}}
-							<div class="cast-shape-length">
-                            <input name="castShapeProperties.castShapeLength.formula" type="text" value="{{action.castShapeProperties.castShapeLength.formula}}"
-                                placeholder="+0" />
-							</div>
-							<div class="cast-shape-width">
-                            <input name="castShapeProperties.castShapeWidth.formula" type="text" value="{{action.castShapeProperties.castShapeWidth.formula}}"
-                                placeholder="+0" />
-							</div>
+                        {{/if}}
+                        {{#if (eq action.targetShape.type 'rectangle')}}
+                            <div class="cast-shape-length">
+                                <input name="castShapeProperties.castShapeLength.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
+                            </div>
+                            <div class="cast-shape-width">
+                                <input name="castShapeProperties.castShapeWidth.formula" type="text"
+                                    value="{{action.castShapeProperties.castShapeWidth.formula}}" placeholder="+0" />
+                            </div>
 
-                            {{/if}}
-							
+                        {{/if}}
+
                     </li>
-				</div>
+                </div>
             </div>
 
-            
+
         {{/includes}}
 
         {{#if (eq action.type 'damage')}}

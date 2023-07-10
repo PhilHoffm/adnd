@@ -148,11 +148,10 @@ class AbilityTemplate extends MeasuredTemplate {
     */
 
     // Change color of template shape if placement exceeds the range of the spell
-    if (objectDistance > this.document.flags.spellrange) {
-      this.document.updateSource({ fillColor: "#3f0607" });
-
-    }
-    else { this.document.updateSource({ fillColor: "#11b4b3" }); }
+    // if (objectDistance > this.document.flags.spellrange) {
+    //   this.document.updateSource({ fillColor: "#3f0607" });
+    // }
+    // else { this.document.updateSource({ fillColor: "#11b4b3" }); }
 
     // Orient ray2 rectangles to the center
     /*
@@ -234,6 +233,7 @@ export class PlaceCastShape {
       x: 0,
       y: 0,
       distance: 0,
+      fillColor: dd.action.castShapeProperties.fillColor,
       flags: { spellrange: 0, actorOrigin_x: 0, actorOrigin_y: 0, orientCenter: false }
     };
     // Try catch if there is some condition that creates an actor without x,y co-ords.
@@ -304,5 +304,6 @@ export class PlaceCastShape {
     try {
       templates = await (AbilityTemplate.fromItem(dd, templateData))?.drawPreview();
     } catch (err) { console.log(err); }
+    console.log("castshape.js", { templates })
   }
 }
