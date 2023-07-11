@@ -39,7 +39,7 @@
 
         <div class="action-list">
             <li class="actions-list-data flexrow">
-                <div style="width: 100px;" class="action-type">
+                <div style="flex: 0 0 100px" class="action-type">
                     <select name="type">
                         {{selectOptions config.actions.types selected=action.type localize=true}}
                     </select>
@@ -240,7 +240,7 @@
             <div class="action-list">
                 <div class="action-header flexrow">
                     <div class="resource-title-name">Template</div>
-                    <div style="flex: 0 0 100px; width: 100px;" class="action-resource-shape">
+                    <div style="flex: 0 0 100px" class="action-resource-shape">
                         {{localize "ARS.actions.castshape.shape"}}
                     </div>
                     {{#if (eq action.targetShape.type 'none') }}
