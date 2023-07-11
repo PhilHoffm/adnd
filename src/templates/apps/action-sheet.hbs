@@ -19,7 +19,8 @@
                 {{/includes}}
 
                 {{#includes action.type 'castshape'}}
-                    <div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}</div>
+                    <div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}
+                    </div>
                 {{/includes}}
                 {{#includes action.type 'cast||castmelee||castranged'}}
                     <div class="action-success">Success Action</div>
@@ -38,7 +39,7 @@
 
         <div class="action-list">
             <li class="actions-list-data flexrow">
-                <div style="flex: 0 0 100px" class="action-type">
+                <div style="width: 100px;" class="action-type">
                     <select name="type">
                         {{selectOptions config.actions.types selected=action.type localize=true}}
                     </select>
@@ -239,7 +240,7 @@
             <div class="action-list">
                 <div class="action-header flexrow">
                     <div class="resource-title-name">Template</div>
-                    <div style="flex: 0 0 100px" class="action-resource-shape">
+                    <div style="flex: 0 0 100px; width: 100px;" class="action-resource-shape">
                         {{localize "ARS.actions.castshape.shape"}}
                     </div>
                     {{#if (eq action.targetShape.type 'none') }}
@@ -255,12 +256,12 @@
                             <div class="action-resource-length">Length</div>
                             <div class="action-resource-length">Width</div>
                         {{/if}}
-                        
+
                         {{#if (eq action.targetShape.type 'ray2') }}
-                            <div style="flex: 0 0 100px" class="action-resource-length">Length</div>
-                            <div style="flex: 0 0 100px" class="action-resource-length">Width</div>
+                            <div class="action-resource-length">Length</div>
+                            <div class="action-resource-length">Width</div>
                         {{/if}}
-                            
+
                         {{#if (eq action.targetShape.type 'rectangle') }}
                             <div class="action-resource-length">Length</div>
                             <div class="action-resource-length">Width</div>
@@ -272,7 +273,7 @@
                 </div>
                 <div class="actions-list actions-list-data flexrow">
                     <div class="action-resource-title-resource"></div>
-                    <select style="flex: 0 0 100px" name="targetShape.type">
+                    <select style="width: 100px;" name="targetShape.type">
                         {{selectOptions config.targetShape selected=action.targetShape.type localize=true}}
                     </select>
 
@@ -306,18 +307,18 @@
                         </div>
                     {{/if}}
 
-                        
+
                     {{#if (eq action.targetShape.type 'ray2')}}
                         <div class="cast-shape-length">
-                        <input name="castShapeProperties.castShapeLength.formula" type="text" value="{{action.castShapeProperties.castShapeLength.formula}}"
-                            placeholder="+0" />
+                            <input name="castShapeProperties.castShapeLength.formula" type="text"
+                                value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
                         </div>
                         <div class="cast-shape-width">
-                        <input name="castShapeProperties.castShapeWidth.formula" type="text" value="{{action.castShapeProperties.castShapeWidth.formula}}"
-                            placeholder="+0" />
+                            <input name="castShapeProperties.castShapeWidth.formula" type="text"
+                                value="{{action.castShapeProperties.castShapeWidth.formula}}" placeholder="+0" />
                         </div>
                     {{/if}}
-                    
+
                     {{#if (eq action.targetShape.type 'rectangle')}}
                         <div class="cast-shape-length">
                             <input name="castShapeProperties.castShapeLength.formula" type="text"
