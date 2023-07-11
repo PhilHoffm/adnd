@@ -419,7 +419,7 @@ export async function useActionCharge(actor, itemSource, action) {
  */
 export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
 
-    // console.log("utilities.js evaluateFormulaValue", { formula, data });
+    console.log("utilities.js evaluateFormulaValue", { formula, data });
     if (formula) {
         let fRoll;
         try {

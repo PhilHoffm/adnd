@@ -219,17 +219,7 @@ class AbilityTemplate extends MeasuredTemplate {
 export class PlaceCastShape {
 
   static async evaluateFormula(String, Object) {
-    try {
-      let r = new Roll(String, Object.getRollData());
-      await r.evaluate();
-      return r.total;
-    }
-    catch (err) {
-      console.log(`castShape template error: ${err}`);
-      return 0;
-
-    }
-
+    return utilitiesManager.evaluateFormulaValueAsync(string, Object.getRollData());
   }
 
   static async placeCastShape(dd) {
