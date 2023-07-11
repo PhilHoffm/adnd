@@ -355,6 +355,7 @@ ARS.targetShape = {
 	"cone": "ARS.targetShape.cone",    
 	"circle": "ARS.targetShape.circle",
     "ray": "ARS.targetShape.ray",
+    "ray2": "ARS.targetShape.ray2",
 	"rectangle": "ARS.targetShape.rectangle"    
 };
 
