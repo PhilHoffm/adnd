@@ -7,7 +7,7 @@ import * as debug from "../debug.js";
 
 
 /**
- * A helper class for building MeasuredTemplates for 5e spells and abilities
+ * A helper class for building MeasuredTemplates for actions
  */
 class AbilityTemplate extends MeasuredTemplate {
 
@@ -36,10 +36,11 @@ class AbilityTemplate extends MeasuredTemplate {
   /* -------------------------------------------- */
 
   /**
-   * A factory method to create an AbilityTemplate instance using provided data from an Item5e instance
-   * @param {Item5e} item               The Item object for which to construct the template
+   * A factory method to create an AbilityTemplate instance using provided data from an Item instance
+   * @param {Item} item               The Item object for which to construct the template
    * @returns {AbilityTemplate|null}    The template object, or null if the item does not produce a template
    */
+
   static fromItem(item, templateData) {
     const target = item.target ?? {};
 
@@ -129,10 +130,14 @@ class AbilityTemplate extends MeasuredTemplate {
     const center = event.data.getLocalPosition(this.layer);
     const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
     const snapped = canvas.grid.getSnappedPosition(center.x, center.y, interval);
+    const defaultOutOfRangeFillColor = "#3f0607";
+    const defaultFillColor = this.document.flags.fillColor;
 
     this.document.updateSource({ x: snapped.x, y: snapped.y });
 
-    const objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x, 2) + Math.pow(this.document.flags.actorOrigin_y - snapped.y, 2)) / canvas.grid.grid.w * canvas.dimensions.distance;
+    const objectDistance =
+      Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x, 2) +
+        Math.pow(this.document.flags.actorOrigin_y - snapped.y, 2)) / canvas.grid.grid.w * canvas.dimensions.distance;
 
     /*
     const objectDistance = 0;
@@ -148,11 +153,10 @@ class AbilityTemplate extends MeasuredTemplate {
     */
 
     // Change color of template shape if placement exceeds the range of the spell
-    // BUG: disabled, causes color to always be #3f0607 even when default color set
-    // if (objectDistance > this.document.flags.spellrange) {
-    //   this.document.updateSource({ fillColor: "#3f0607" });
-    // }
-    // else { this.document.updateSource({ fillColor: "#11b4b3" }); }
+    if (objectDistance > this.document.flags.spellrange) {
+      this.document.updateSource({ fillColor: defaultOutOfRangeFillColor });
+    }
+    else { this.document.updateSource({ fillColor: defaultFillColor }); }
 
     // Orient ray2 rectangles to the center
     /*
@@ -235,7 +239,7 @@ export class PlaceCastShape {
       y: 0,
       distance: 0,
       fillColor: dd.action.castShapeProperties.fillColor,
-      flags: { spellrange: 0, actorOrigin_x: 0, actorOrigin_y: 0, orientCenter: false }
+      flags: { spellrange: 0, actorOrigin_x: 0, actorOrigin_y: 0, orientCenter: false, fillColor: dd.action.castShapeProperties.fillColor }
     };
     // Try catch if there is some condition that creates an actor without x,y co-ords.
     try {

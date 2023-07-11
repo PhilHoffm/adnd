@@ -18,9 +18,9 @@
                 {{#includes action.type 'melee||ranged||thrown||castmelee||castranged||damage'}}
                     <div class="action-ability">Ability</div>
                 {{/includes}}
-                {{#includes action.type 'castshape'}}
+                {{!-- {{#includes action.type 'castshape'}}
                     <div style="flex: 0 0 100px" class="shape-target">{{localize "ARS.actions.castshape.target"}}</div>
-                {{/includes}}
+                {{/includes}} --}}
                 {{#includes action.type 'castshape'}}
                     <div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}</div>
                 {{/includes}}
@@ -41,13 +41,6 @@
 
         <div class="action-list">
             <li class="actions-list-data flexrow">
-                {{!-- <div class="action-images">
-                <img class="action-image" src="{{action.img}}" data-edit="img" height="24" width="24" />
-            </div> --}}
-                {{!-- <div class="action-name">
-                <input name="name" type="text" value="{{action.name}}" placeholder="Name" />
-            </div> --}}
-
                 <div style="flex: 0 0 100px" class="action-type">
                     <select name="type">
                         {{selectOptions config.actions.types selected=action.type localize=true}}
@@ -60,13 +53,13 @@
                         </select>
                     </div>
                 {{/includes}}
-                {{#includes action.type 'castshape'}}
+                {{!-- {{#includes action.type 'castshape'}}
                     <div style="flex: 0 0 100px" class="action-shape-target">
                         <select name="targetShapeSelection">
                             {{selectOptions config.targetShapeSelection selected=action.targetShapeSelection localize=true}}
                         </select>
                     </div>
-                {{/includes}}
+                {{/includes}} --}}
                 {{#includes action.type 'castshape'}}
                     <div class="action-shape-range">
                         <div class="action-shape-range">
