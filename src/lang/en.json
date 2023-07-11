@@ -620,6 +620,7 @@
 			"cone": "Cone",
 			"circle": "Circle",
 			"ray": "Ray",
+            "ray2": "Centered Rectangle",
 			"rectangle": "Rectangle"
 		},
 		"targetShapeSelection":{

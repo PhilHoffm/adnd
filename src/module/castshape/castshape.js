@@ -135,39 +135,28 @@ class AbilityTemplate extends MeasuredTemplate {
 
     this.document.updateSource({ x: snapped.x, y: snapped.y });
 
-    const objectDistance =
-      Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x, 2) +
-        Math.pow(this.document.flags.actorOrigin_y - snapped.y, 2)) / canvas.grid.grid.w * canvas.dimensions.distance;
+    let objectDistance = 0;
 
-    /*
-    const objectDistance = 0;
-    // TODO: Add proper center distance calculation for rectangles
     if(this.document.t == 'rect')
+	  {		  
+		  objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - (snapped.x+((Math.cos(this.document.direction*Math.PI/180)*this.document.distance*canvas.grid.grid.w/canvas.dimensions.distance)/2)),2)+Math.pow(this.document.flags.actorOrigin_y - (snapped.y+((Math.sin(this.document.direction*Math.PI/180)*this.document.distance*canvas.grid.grid.w/canvas.dimensions.distance)/2)),2))/canvas.grid.grid.w*canvas.dimensions.distance;
+	  }
+
+    else if(this.document.flags.orientCenter == true)
     {
-      objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x,2)+Math.pow(this.document.flags.actorOrigin_y - snapped.y,2))/canvas.grid.grid.w*canvas.dimensions.distance;
+      objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - (snapped.x+((Math.cos(this.document.direction*Math.PI/180)*this.document.distance*canvas.grid.grid.w/canvas.dimensions.distance)/2)),2)+Math.pow(this.document.flags.actorOrigin_y - (snapped.y+((Math.sin(this.document.direction*Math.PI/180)*this.document.distance*canvas.grid.grid.w/canvas.dimensions.distance)/2)),2))/canvas.grid.grid.w*canvas.dimensions.distance;
     }
+
     else
-    {
-    objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x,2)+Math.pow(this.document.flags.actorOrigin_y - snapped.y,2))/canvas.grid.grid.w*canvas.dimensions.distance;
-    }
-    */
+	  {
+      objectDistance = Math.sqrt(Math.pow(this.document.flags.actorOrigin_x - snapped.x,2)+Math.pow(this.document.flags.actorOrigin_y - snapped.y,2))/canvas.grid.grid.w*canvas.dimensions.distance;
+	  }   
 
     // Change color of template shape if placement exceeds the range of the spell
     if (objectDistance > this.document.flags.spellrange) {
       this.document.updateSource({ fillColor: defaultOutOfRangeFillColor });
     }
-    else { this.document.updateSource({ fillColor: defaultFillColor }); }
-
-    // Orient ray2 rectangles to the center
-    /*
-    if(this.document.flags.orientCenter == true)
-    {
-      snapped.x = Math.cos(this.document.direction*Math.PI/180)*this.document.distance/2;
-      snapped.y = Math.sin(this.document.direction*Math.PI/180)*this.document.distance/2;
-      this.document.updateSource({x: snapped.x, y: snapped.y});
-    }
-    else{}
-    */
+    else { this.document.updateSource({ fillColor: defaultFillColor }); }    
 
     this.refresh();
     this.#moveTime = now;
@@ -218,7 +207,7 @@ class AbilityTemplate extends MeasuredTemplate {
 
 export class PlaceCastShape {
 
-  static async evaluateFormula(String, Object) {
+  static async evaluateFormula(string, Object) {
     return utilitiesManager.evaluateFormulaValueAsync(string, Object.getRollData());
   }
 
@@ -258,17 +247,17 @@ export class PlaceCastShape {
         templateData.flags.spellrange = raycastRange;
         break;
 
-      /*
-    case "ray2": // used for creating a rectangle that rotates around the middle cursor
-      let ray2Length = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeLength.formula, dd.source);
-      let ray2Width = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeWidth.formula, dd.source);
-      let ray2castRange = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.range.formula, dd.source);
-      templateData.t = 'ray';
-        templateData.distance = ray2Length;
-        templateData.width = ray2Width;
-        templateData.flags.spellrange = ray2castRange;
-        templateData.flags.orientCenter = true;
-      break;  */
+      
+      case "ray2": // used for creating a rectangle that rotates around the middle cursor
+        let ray2Length = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeLength.formula, dd.source);
+        let ray2Width = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeWidth.formula, dd.source);
+        let ray2castRange = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.range.formula, dd.source);
+        templateData.t = 'ray';
+          templateData.distance = ray2Length;
+          templateData.width = ray2Width;
+          templateData.flags.spellrange = ray2castRange;
+          templateData.flags.orientCenter = true;
+        break;  
 
       case "rectangle":
         let rectangleLength = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeLength.formula, dd.source);
@@ -281,6 +270,7 @@ export class PlaceCastShape {
           templateData.direction = Math.atan(rectangleWidth / rectangleLength) * 180 / Math.PI;
         } catch (err) { console.log("Place Cast shape error in calculation for direction angle"); templateData.direction = 90 }
         break;
+
       case "cone":
         let coneAngle = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeAngle.formula, dd.source);
         let coneLength = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeLength.formula, dd.source);
@@ -290,6 +280,7 @@ export class PlaceCastShape {
         templateData.angle = coneAngle;
         templateData.flags.spellrange = conecastRange;
         break;
+        
       case "default":
         console.log("No selected shape");
         break;
