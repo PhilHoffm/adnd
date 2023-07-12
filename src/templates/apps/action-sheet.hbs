@@ -40,7 +40,7 @@
         <div class="action-list">
             <li class="actions-list-data flexrow">
                 <div style="flex: 0 0 100px" class="action-type">
-                    <select name="type">
+                    <select style="width: 100px;" name="type">
                         {{selectOptions config.actions.types selected=action.type localize=true}}
                     </select>
                 </div>
@@ -238,8 +238,8 @@
 
         {{#includes action.type "castshape"}}
             <div class="action-list">
-                <div class="action-header flexrow">
-                    <div class="resource-title-name">Template</div>
+                <div class="general-header resource-title-name">{{localize "ARS.actions.castshape.template"}}</div>
+                <div class="general-subheader flexrow">
                     <div style="flex: 0 0 100px" class="action-resource-shape">
                         {{localize "ARS.actions.castshape.shape"}}
                     </div>
@@ -269,7 +269,6 @@
                     {{/if}}
                 </div>
                 <div class="actions-list actions-list-data flexrow">
-                    <div class="action-resource-title-resource"></div>
                     <select style="flex: 0 0 100px;width: 100px;" name="targetShape.type">
                         {{selectOptions config.targetShape selected=action.targetShape.type localize=true}}
                     </select>
@@ -329,7 +328,7 @@
                     {{/if}}
                 </div>
 
-                <div class="action-header">{{localize "ARS.actions.castshape.fillColor"}}</div>
+                <div class="general-subheader">{{localize "ARS.actions.castshape.fillColor"}}</div>
                 <div>
                     <div class="flexrow">
                         <input type="color" value="{{action.castShapeProperties.fillColor}}"
