@@ -198,19 +198,16 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
         new ActionSheet(object, { actionId: index }).render(true);
     } else {
         let actionBundle = getActions(object);
-
-        // console.log("item-sheet.js onManage_action", { actionBundle });
-
-        switch (actionToPerform) {
+		   switch (actionToPerform) {
             case "view-source":
                 if (object.sheet) object.sheet.render(true);
                 break;
 
             case "create":
-                let action = createActionEntry(object, actionBundle.length, actionGroup);
-                actionBundle.push(action);
-                updatedActions = true;
-                break;
+		        let action = createActionEntry(object, actionBundle.length, actionGroup);
+		        actionBundle.push(action);
+		        updatedActions = true;
+		        break;
 
             case "moveup":
                 if (index > 0) {
@@ -283,6 +280,7 @@ export function createActionEntry(object, index, actionGroup = "") {
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
     action = mergeObject(action, game.system.template.Item['saveCheck']);
+	action = mergeObject(action, game.system.template.Item['castShapeProperties']);
     action = mergeObject(action, game.system.template.Item['abilityCheck']);
     if (!action.id) {
         action.id = randomID(16);
@@ -538,7 +536,7 @@ export async function toggleActionView(event) {
     const element = event.currentTarget;
     const dataset = element.dataset;
     const li = element.closest("li");
-    const actionGroup = li.dataset.actionGroup
+    const actionGroup = li.dataset.actionGroup;
     const sourceUuid = li.dataset.sourceUuid;
     const sourceObject = await fromUuid(sourceUuid);
 
