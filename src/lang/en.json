@@ -90,6 +90,7 @@
             },
             "actionsTitle": "Actions",
             "castshape": {
+                "template": "Template",
                 "fillColor": "Color",
                 "range": "Range",
                 "target": "Target",
