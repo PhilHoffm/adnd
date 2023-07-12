@@ -267,13 +267,10 @@
                             <div class="action-resource-length">Width</div>
                         {{/if}}
                     {{/if}}
-                    <div style="flex-grow:2;" class="action-resource-fillColor">
-                        {{localize "ARS.actions.castshape.fillColor"}}
-                    </div>
                 </div>
                 <div class="actions-list actions-list-data flexrow">
                     <div class="action-resource-title-resource"></div>
-                    <select style="width: 100px;" name="targetShape.type">
+                    <select style="flex: 0 0 100px;width: 100px;" name="targetShape.type">
                         {{selectOptions config.targetShape selected=action.targetShape.type localize=true}}
                     </select>
 
@@ -330,7 +327,11 @@
                         </div>
 
                     {{/if}}
-                    <div style="flex-grow:2;" class="flexrow">
+                </div>
+
+                <div class="action-header">{{localize "ARS.actions.castshape.fillColor"}}</div>
+                <div>
+                    <div class="flexrow">
                         <input type="color" value="{{action.castShapeProperties.fillColor}}"
                             data-edit="castShapeProperties.fillColor" />
                         <input type="text" value="{{action.castShapeProperties.fillColor}}"
