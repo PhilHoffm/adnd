@@ -65,6 +65,10 @@ export class ARSActor extends Actor {
     if (this.hasStatusEffect('restrain')) {
       mod += 3;
     }
+    if (this.hasStatusEffect('blind')) {
+      mod += 2;
+    }
+
     return mod;
   }
 
@@ -98,7 +102,8 @@ export class ARSActor extends Actor {
           move = move - Math.floor(move * (2 / 3));
         } else if (this.hasStatusEffect('encumbrance-moderate')) {
           move = move - Math.floor(move * (1 / 2));
-        } else if (this.hasStatusEffect('encumbrance-light')) {
+        } else if (this.hasStatusEffect('encumbrance-light') ||
+          this.hasStatusEffect('blind')) {
           move = move - Math.floor(move * (1 / 3));
         }
       } break;
@@ -3303,7 +3308,8 @@ export class ARSActor extends Actor {
           // statusEffect.attacked.value += -4;
           statusEffect.ac.mod += 4;
           statusEffect.save.all += -4;
-          //move should be 1/3 also
+          //  initiative += 2;
+          //  move should be 1/3 also
         },
       },
       {
