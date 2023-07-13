@@ -275,6 +275,7 @@ export class ARSActor extends Actor {
 
   /** getter to return current "best" attack matrix for highest current level */
   get matrixSlice() {
+    const bestIndexCheck = 10;
     // best matrix slice for class(es)
     let bestmSlice = undefined;
     // Set the default matrix table as 'fighter' if not defined in the system
@@ -298,7 +299,7 @@ export class ARSActor extends Actor {
           // Get the matrix slice for the current class and safe combat level
           const cSlice = this.getMatrixSliceByLevel(cl.system.matrixTable, safeCombatLevel);
           // Update the matrix slice if it is not set or if the current slice is better
-          if (!bestmSlice || cSlice[0] < bestmSlice[0]) {
+          if (!bestmSlice || cSlice[bestIndexCheck] < bestmSlice[bestIndexCheck]) {
             bestmSlice = cSlice;
           }
         }
