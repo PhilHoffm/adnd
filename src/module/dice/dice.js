@@ -94,6 +94,9 @@ export class DiceManager {
             const targetActor = token.actor;
             const nTarget = targetActor.system.abilities[abilityType].value;
 
+            if (targetActor.system.mods.check) {
+                dd.options.formula += '- @mods.check';
+            }
             const roll = await DiceManager.systemRoll(targetActor, targetActor.getRollData(),
                 game.i18n.localize('ARS.chat.check') + ` against ` + game.i18n.localize(`ARS.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
                 dd.formula, nTarget, true, false);
@@ -1131,7 +1134,9 @@ export class DiceManager {
 
             let label = `Checking ${dataset.label}`;
 
-            //TODO add @mods.check.*
+            if (source.system.mods.check) {
+                sFormula += '- @mods.check';
+            }
 
             const roll = await DiceManager.systemRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey, false);
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
@@ -1382,6 +1387,10 @@ export class DiceManager {
         dd.options.targetNumber = nTarget;
         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
+
+        if (dd.source.system.mods.check) {
+            dd.options.formula += `${abilityCheck ? '-' : '+'} @mods.check`;
+        }
         const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
 
         // play sound for using skill
