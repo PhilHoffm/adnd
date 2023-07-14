@@ -94,8 +94,11 @@ export class DiceManager {
             const targetActor = token.actor;
             const nTarget = targetActor.system.abilities[abilityType].value;
 
-            if (targetActor.system?.mods?.check) {
-                dd.options.formula += '- @mods.check';
+            if (targetActor.system?.mods?.check?.formula) {
+                dd.options.formula += '- @mods.check.formula';
+            }
+            if (targetActor.system?.mods?.check?.value) {
+                dd.options.formula += '- @mods.check.value';
             }
             const roll = await DiceManager.systemRoll(targetActor, targetActor.getRollData(),
                 game.i18n.localize('ARS.chat.check') + ` against ` + game.i18n.localize(`ARS.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
@@ -1134,8 +1137,11 @@ export class DiceManager {
 
             let label = `Checking ${dataset.label}`;
 
-            if (source.system?.mods?.check) {
-                sFormula += '- @mods.check';
+            if (source.system?.mods?.check?.formula) {
+                sFormula += '- @mods.check.formula';
+            }
+            if (source.system?.mods?.check?.value) {
+                sFormula += '- @mods.check.value';
             }
 
             const roll = await DiceManager.systemRoll(source, source.getRollData(), label, sFormula, nTarget, event.ctrlKey, false);
@@ -1388,9 +1394,14 @@ export class DiceManager {
         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
 
-        if (dd.source.system?.mods?.check) {
-            dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check`;
+        if (dd.source.system?.mods?.check?.formula) {
+            dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.formula`;
         }
+        if (dd.source.system?.mods?.check?.value) {
+            dd.options.formula += `${abilityCheck || !dd.options.rollAscending ? '-' : '+'} @mods.check.value`;
+        }
+
+
         const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
 
         // play sound for using skill

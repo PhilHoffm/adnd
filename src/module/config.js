@@ -605,7 +605,8 @@ ARS.selectEffectKeys = [
     { name: "system.mods.attack.ranged", mode: 2, value: "1" },
     { name: "system.mods.magicpotency", mode: 2, value: "1" },
 
-    { name: "system.mods.check", mode: 5, value: "(floor(@rank.levels.max)+1)" },
+    { name: "system.mods.check.formula", mode: 5, value: "(floor(@rank.levels.max)+1)" },
+    { name: "system.mods.check.value", mode: 2, value: "1" },
 
     { name: "system.mods.damage.value", mode: 2, value: "1" },
     { name: "system.mods.damage.melee", mode: 2, value: "1" },
