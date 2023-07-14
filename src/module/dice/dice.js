@@ -1389,7 +1389,7 @@ export class DiceManager {
 
 
         if (dd.source.system.mods.check) {
-            dd.options.formula += `${abilityCheck ? '-' : '+'} @mods.check`;
+            dd.options.formula += `${abilityCheck || dd.options.rollAscending ? '-' : '+'} @mods.check`;
         }
         const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
 
