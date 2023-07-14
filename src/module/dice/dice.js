@@ -94,7 +94,7 @@ export class DiceManager {
             const targetActor = token.actor;
             const nTarget = targetActor.system.abilities[abilityType].value;
 
-            if (targetActor.system.mods.check) {
+            if (targetActor.system?.mods?.check) {
                 dd.options.formula += '- @mods.check';
             }
             const roll = await DiceManager.systemRoll(targetActor, targetActor.getRollData(),
@@ -1134,7 +1134,7 @@ export class DiceManager {
 
             let label = `Checking ${dataset.label}`;
 
-            if (source.system.mods.check) {
+            if (source.system?.mods?.check) {
                 sFormula += '- @mods.check';
             }
 
@@ -1388,7 +1388,7 @@ export class DiceManager {
         dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
 
 
-        if (dd.source.system.mods.check) {
+        if (dd.source.system?.mods?.check) {
             dd.options.formula += `${abilityCheck || dd.options.rollAscending ? '-' : '+'} @mods.check`;
         }
         const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
