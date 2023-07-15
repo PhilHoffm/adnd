@@ -412,9 +412,6 @@ export class ARSActor extends Actor {
     // @system.abilities.*, ability fields like opendoors, spell failure
     this._buildAbilityFields(data);
 
-    // @mods.* values
-    this._prepareMods(data);
-
     action.prepareDerivedData(this);
 
     // this._prepareCharacterItems(data);
@@ -1121,80 +1118,6 @@ export class ARSActor extends Actor {
       `Ranged ${data.armorClass.ranged}<p/>` +
       `Ranged Rear ${data.armorClass.rangedrear}`;
   }
-
-  /**
-   * 
-   * @param {data} data 
-   */
-  _prepareMods(data) {
-    // console.log("actor.js _prepareMods======", "data", data)
-
-    // so we can use '(min(10,@level.arcane))d6' or + @mods.attack.melee
-    // these will need to take into account str/dex, situational, effects/etc..
-    // data.mods = {
-    //   ac: {
-    //     value: 0,
-    //     base: 10,
-    //     shield: 0,
-    //   },
-    //   attack: {
-    //     melee: 0,
-    //     ranged: 0,
-    //     thrown: 0,
-    //   },
-    //   damage: {
-    //     melee: 0,
-    //     ranged: 0,
-    //   },
-    //   saves: {
-    //     all: 0,
-    //     paralyzation:0,
-    //     poison: 0,
-    //     death:0,
-    //     rod:0,
-    //     staff:0,
-    //     wand:0,
-    //     petrification: 0,
-    //     polymorph:0,
-    //     breath:0,
-    //     spell:0,
-    //  },
-    //   checks: {
-    //     all: 0,
-    //   },
-    //   levels: {
-    //     divine: 0,
-    //     arcane: 0,
-    //     turnrank: 0
-    //   },
-    //   turnrank: {
-    //   },
-    // };
-
-
-    // add data.level.{divine|arcane|highest}
-    // add data.mods.attack.{melee|ranged|thrown}
-    // add data.mods.damage.{melee|ranged|thrown}
-    // data.mods.attack = {};
-    // data.mods.damage = {};
-    // data.mods.levels = {};
-
-    // data.mods.saves = {}; // need to add SAVE effect 
-    // data.mods.checks = {}; // need to add CHECK effect 
-
-    // // melee
-    // data.mods.attack.melee = (atkMod + meleeAttackMod) || 0;
-    // data.mods.damage.melee = (dmgMod + meleeDamageMod) || 0;
-    // // range
-    // data.mods.attack.range = (atkMod + rangeAttackMod) || 0;
-    // data.mods.damage.range = (dmgMod + rangeDamageMod) || 0;
-    // // thrown
-    // data.mods.attack.thrown = (dmgMod) || 0;
-    // data.mods.damage.thrown = (dmgMod) || 0;
-    // data.mods.levels.turnrank = turnMod || 0;
-
-  }
-
 
   /**
    * Organize and classify Items for Character sheets.

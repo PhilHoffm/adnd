@@ -1600,7 +1600,7 @@ export class ARSActorSheet extends ActorSheet {
    * @param {*} levelIndex the index of the level to configure for (level-1)
    * @returns 
    */
-  _reconfigureSaves(levelIndex, sourceClass) {
+  async _reconfigureSaves(levelIndex, sourceClass) {
     let saves = {
       "paralyzation": {
         "value": 20
@@ -1640,11 +1640,11 @@ export class ARSActorSheet extends ActorSheet {
       if (classEntry != sourceClass) {
         currentLevelIndex = this.actor.getClassLevel(classEntry) - 1;
       }
-      // console.log("actor.js _reconfigureSaves", { currentLevelIndex, classEntry })
+      console.log("actor.js _reconfigureSaves", { currentLevelIndex, classEntry })
       for (let [key, saveType] of Object.entries(saves)) {
         const currentRanks = Object.values(classEntry.system.ranks);
         // console.log("actor.js _reconfigureSaves", { key, saveType, currentRanks })
-        if (currentLevelIndex >= 0 && (currentLevelIndex <= currentRanks.length - 1)) {
+        if (currentLevelIndex >= 0 && (currentLevelIndex <= (currentRanks.length - 1))) {
           const classSaveValue = currentRanks[currentLevelIndex][key];
           if (saveType.value > classSaveValue) {
             saves[key].value = classSaveValue;
@@ -1658,7 +1658,7 @@ export class ARSActorSheet extends ActorSheet {
     for (let [key, cSaveType] of Object.entries(saveBundle)) {
       saveBundle[key].value = saves[key].value;
     };
-    this.actor.update({ 'system.saves': saveBundle });
+    await this.actor.update({ 'system.saves': saveBundle });
   }
 
   /**
