@@ -763,7 +763,7 @@ export class CombatManager {
             for (const profItem of sourceActor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === sourceItem.id) {
-                        const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData());
+                        const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData(), { showRoll: true });
                         profDamage += weaponDamageMod;
                     }
                 }

@@ -1017,8 +1017,8 @@ export class ARSActorSheet extends ActorSheet {
 
     if (actionToPerform) {
       let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);
-      if (memSlots[type][level][index].cast && !game.user.isGM)
-        return ui.notifications.error(`GM is required to toggle use or remove memorized spell for spell slots once it's been used.`)
+      // if (memSlots[type][level][index].cast && !game.user.isGM)
+      //   return ui.notifications.error(`GM is required to toggle use or remove memorized spell for spell slots once it's been used.`)
 
       if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
         switch (actionToPerform) {
