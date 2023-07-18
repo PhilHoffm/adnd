@@ -382,6 +382,10 @@ export class ARSCombat extends Combat {
                             formula += ' + @initSizeMod';
                         await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
                     }
+                    // roll all !npcs
+                    // if (c.isOwner && !c.isNPC && (c.initiative === null)) {
+                    //     await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: c._getInitiativeFormula() });
+                    // }
                 }
             }
             game.ars.config.muteInitiativeSound = false;

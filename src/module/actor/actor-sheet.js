@@ -1437,15 +1437,15 @@ export class ARSActorSheet extends ActorSheet {
 
     if (await dialogManager.confirm(`${(actionToPerform === 'addlevel' ? 'Add' : 'Remove')} level for ${sourceClass.name} ? `)) {
 
-      console.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
+      // console.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
       switch (actionToPerform) {
 
         case "addlevel":
-          this._addLevel(sourceClass);
+          await this._addLevel(sourceClass);
           break;
 
         case "removelevel":
-          this._removeLevel(sourceClass);
+          await this._removeLevel(sourceClass);
           break;
 
         default:
@@ -1520,9 +1520,9 @@ export class ARSActorSheet extends ActorSheet {
    */
   async _updateFromClasses(level, levelIndex, sourceClass) {
     // console.trace("actor-sheet.js _updateFromClasses", { level, levelIndex, sourceClass });
-    this._reconfigureAcademics(sourceClass, level);
-    this._reconfigureRacialsAndBackground(level);
-    this._reconfigureSaves(levelIndex, sourceClass);
+    await this._reconfigureAcademics(sourceClass, level);
+    await this._reconfigureRacialsAndBackground(level);
+    await this._reconfigureSaves(levelIndex, sourceClass);
     // this needs to be updated before spells are reconfigured.
     // await this.actor.update({ "data": dataBundle });
 
@@ -1586,7 +1586,7 @@ export class ARSActorSheet extends ActorSheet {
           'system.attributes.hp.max': newMaxHP,
           'system.attributes.hp.value': newValueHP,
         }
-        this.actor.update(updates);
+        await this.actor.update(updates);
       }
     }
 
@@ -1716,12 +1716,12 @@ export class ARSActorSheet extends ActorSheet {
     // console.trace("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) {
-      this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
+      await this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
       await dialogManager.showItems(null, addAbilitiesIds, `Added the following`, `Items Added`)
     }
     // remove any abilities we dont have
     if (removeAbilityIds.length) {
-      this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
+      await this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
       await dialogManager.showItems(null, removeAbilityIds, `Removed the following`, `Items Added`)
     }
   }
@@ -1732,14 +1732,14 @@ export class ARSActorSheet extends ActorSheet {
    * 
    * @param {*} level 
    */
-  _reconfigureRacialsAndBackground(level) {
+  async _reconfigureRacialsAndBackground(level) {
 
     for (const background of this.actor.backgrounds) {
-      this._reconfigureAcademics(background, level);
+      await this._reconfigureAcademics(background, level);
     }
 
     for (const race of this.actor.races) {
-      this._reconfigureAcademics(race, level);
+      await this._reconfigureAcademics(race, level);
     }
   }
 

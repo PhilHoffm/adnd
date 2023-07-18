@@ -1761,7 +1761,7 @@ export class ARSActor extends Actor {
             if (createSubItems.length) {
               const newList = await this.createEmbeddedDocuments("Item", createSubItems, contextopt);
               // rebuild itemList
-              if (newList.length) {
+              if (newList?.length) {
                 source.system.itemList = [];
                 for (const itm of newList) {
                   addedSubItemIds.push(itm.id);
@@ -2942,6 +2942,7 @@ export class ARSActor extends Actor {
    * recalculate save values for npcs by HD
    */
   async recalculateSaves() {
+    console.log("actor.js recalculateSaves", this.name)
     const systemVariant = game.ars.config.settings.systemVariant;
     const systemSaveTable = ARS.npcSaveTable[systemVariant];
     let nonIntellgent = false;
