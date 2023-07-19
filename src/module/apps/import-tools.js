@@ -143,7 +143,7 @@ export class ImportSheet extends FormApplication {
     importNPCText(text, addMarkup = false) {
 
         const fieldMappings = {
-            activity_cycle: ['ACTIVITY CYCLE'],
+            activity_cycle: ['ACTIVITY CYCLE', 'ACTIVE TIME'],
             alignment: ['ALIGNMENT'],
             armor_class: ['ARMOR CLASS', 'ARMOUR CLASS'],
             climate_terrain: ['CLIMATE/TERRAIN', 'CLIMATE', 'TERRAIN'],

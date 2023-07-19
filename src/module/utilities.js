@@ -992,22 +992,23 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
     const maxPacks = allItemPacks.length;
     let packItems = [];
     let count = 1;
+
+    SceneNavigation.displayProgressBar({
+        label: `${game.i18n.localize("ARS.loadingItemBrowser")}`,
+        pct: ((count / allItemPacks.length) * 100).toFixed(0)
+    });
+
     for (const pack of allItemPacks) {
-        let itemCount = 1;
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         if (pack.visible) {
-            for (const entry of pack.index) {
-                SceneNavigation.displayProgressBar({
-                    label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${pack.title}`,
-                    pct: ((itemCount / pack.index.size) * 100).toFixed(0)
-                });
-                const item = await game.packs.get(pack.collection).getDocument(entry._id);
-                if (item) {
-                    packItems.push(item);
-                }
-                // console.log("utilities.js getPackItems", { entry })
-                itemCount++;
-            };
+            SceneNavigation.displayProgressBar({
+                label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${pack.title}`,
+                pct: ((count / allItemPacks.length) * 100).toFixed(0)
+            });
+
+            const items = await pack.getDocuments();
+            console.log(`Loaded ${pack.title} items:`, { items })
+            packItems = packItems.concat(items);
         }
         count++;
     };
