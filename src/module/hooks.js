@@ -76,13 +76,16 @@ export default function () {
      */
     Hooks.on("updateItemLocationState", (actor, item) => {
         console.log("hooks.js updateItemLocationState", { actor, item });
-        // actor.getToken().updateLight();
+        // if (game.user.isGM) {
+        //     actor.getToken()?.object.updateAuras();
+        // }
     });
 
     Hooks.on("updateItem", (item, context, diff, id) => {
         console.log("hooks.js updateItem", { item, context, diff, id });
         if (game.user.isGM) {
-            if (item.actor && context?.system?.attributes?.hasOwnProperty('identified')) {
+            if (item.actor &&
+                (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))) {
                 console.warn("changes include identified state");
                 const token = item.actor.getToken();
                 if (token) {
