@@ -573,8 +573,10 @@ export class ARSActor extends Actor {
           for (let slot = 0; slot < Object.values(data.memorizations[spellType].memslots[level]).length; slot++) {
             const spellId = data.memorizations[spellType].memslots[level][slot].id;
             if (spellId) {
-              let spellItem = this.getEmbeddedDocument("Item", spellId)
-              if (!spellItem) {
+              let spellItem = this.getEmbeddedDocument("Item", spellId);
+              if (spellItem) {
+                data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
+              } else {
                 const getItemPromise = utilitiesManager.getItem(spellId).then((item) => {
                   spellItem = item;
                   if (spellItem) data.memorizations[spellType].memslots[level][slot].spellItem = spellItem;
@@ -588,8 +590,6 @@ export class ARSActor extends Actor {
     }
     return Promise.all(promiseArray);
   }
-
-
 
   /**
   * 
@@ -3166,10 +3166,10 @@ export class ARSActor extends Actor {
     };
 
     /**
- * Helper function to determine if the active effects include a particular status.
- * @param {string} status - The status to be checked.
- * @returns {boolean} - Return true if the status is found in the active effects, otherwise false.
- */
+  * Helper function to determine if the active effects include a particular status.
+  * @param {string} status - The status to be checked.
+  * @returns {boolean} - Return true if the status is found in the active effects, otherwise false.
+  */
     function isStatusInActiveEffects(status) {
       // Fetch all active effects.
       const activeEffects = actor.getActiveEffects();
