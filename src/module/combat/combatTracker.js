@@ -14,9 +14,16 @@ export class ARSCombatTracker extends CombatTracker {
             template: "systems/ars/templates/sidebar/combat-tracker.hbs",
             title: "COMBAT.SidebarTitle",
             scrollY: [".directory-list"],
-            height: 500,
-            resizable: true,
+            height: "auto",
         });
+    }
+
+    /** @override */
+    createPopout() {
+        const pop = super.createPopout();
+        pop.options.resizable = true;
+        pop.options.height = 650;
+        return pop;
     }
 
     /** @override

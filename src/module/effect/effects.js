@@ -652,7 +652,7 @@ export function getAuraInfo(effect) {
             color: details.color,
             isSquare: isSquare,
             opacity: details.opacity,
-            permission: details.permission,
+            permission: details.permission ?? "all",
             disposition: disposition,
         }
     }

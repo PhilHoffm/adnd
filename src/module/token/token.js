@@ -109,7 +109,8 @@ export class ARSToken extends Token {
                 const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
                 let hasPermission = false;
-                switch (auraInfo.permission.toLowerCase()) {
+                const permissionLowerCase = auraInfo?.permission?.toLowerCase();
+                switch (permissionLowerCase) {
                     case 'all': {
                         hasPermission = true;
                     } break;
