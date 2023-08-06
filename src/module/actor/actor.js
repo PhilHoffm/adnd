@@ -2735,7 +2735,7 @@ export class ARSActor extends Actor {
           const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
           const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
           console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
-          if (actorPropertiesSanitized.every(prop => propsSearch.includes(prop))) {
+          if (propsSearch.every(prop => actorPropertiesSanitized.includes(prop))) {
             _applyModifierFormula(direction, details);
           }
         }
@@ -2744,7 +2744,7 @@ export class ARSActor extends Actor {
           const actorPropertiesSanitized = Object.values(actor.system?.properties).map(value => value.toLowerCase().trim());
           const propsSearch = triggerValue.toLowerCase().split(',').map(text => text.trim());
           console.log("actor.js getModifiers TODO", { triggerType, details, actorPropertiesSanitized, propsSearch })
-          if (actorPropertiesSanitized.some(prop => propsSearch.includes(prop))) {
+          if (propsSearch.some(prop => actorPropertiesSanitized.includes(prop))) {
             _applyModifierFormula(direction, details);
           }
         }
