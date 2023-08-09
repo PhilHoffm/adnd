@@ -4,6 +4,7 @@ import * as effectManager from "../effect/effects.js";
 import { CombatManager } from "../combat/combat.js";
 import * as dialogManager from "../dialog.js";
 import * as debug from "../debug.js";
+import { LineToBoxCollision } from "../castshape/linetoboxcollision.js";
 
 
 /**
@@ -73,6 +74,313 @@ class AbilityTemplate extends MeasuredTemplate {
     // Activate interactivity
     return this.activatePreviewListeners(initialLayer);
   }
+  
+	calculateGridTestArea() {
+		
+		const points = this.shape.points ? this.shape.points :
+			(this.shape.radius ?
+				[-this.shape.radius, -this.shape.radius, this.shape.radius, this.shape.radius] :
+				[this.shape.x, this.shape.y, this.shape.x + this.shape.width, this.shape.y + this.shape.height]);
+		
+
+				
+		 const shapeBounds = {
+			left: Number.MAX_VALUE, right: Number.MIN_VALUE,
+			top: Number.MAX_VALUE, bottom: Number.MIN_VALUE,
+			width: function () { return this.right - this.left; },
+			height: function () { return this.bottom - this.top; }
+		}; 
+
+		
+		for (let c = 0; c < points.length; c += 2) {
+			if (points[c] < shapeBounds.left) shapeBounds.left = points[c];
+			if (points[c] > shapeBounds.right) shapeBounds.right = points[c];
+			if (points[c + 1] < shapeBounds.top) shapeBounds.top = points[c + 1];
+			if (points[c + 1] > shapeBounds.bottom) shapeBounds.bottom = points[c + 1];
+		}
+		
+		
+		const snappedTopLeft = canvas.grid.grid.getSnappedPosition(shapeBounds.left, shapeBounds.top, 1);
+		const snappedBottomRight = canvas.grid.grid.getSnappedPosition(shapeBounds.right, shapeBounds.bottom, 1);
+		[shapeBounds.left, shapeBounds.top] = [snappedTopLeft.x, snappedTopLeft.y];
+		[shapeBounds.right, shapeBounds.bottom] = [snappedBottomRight.x, snappedBottomRight.y];
+		
+		return shapeBounds; 
+
+	}
+	
+  updateTargets(){
+	if(this.document.user.id === game.userId)
+	{
+		// Clear current targets
+		game.user.updateTokenTargets();
+		
+		// If selection is none, return
+		if(this.document.flags.targetShapeSelection == 'none')
+		{
+			return;
+		}
+		
+		// if selection is not none, process tokens for targeting
+		else 
+		{ 
+			const grid = canvas.grid;
+			const d = canvas.dimensions;
+
+			
+			/////////////////////
+			// Get number of rows and columns
+			const shapeBounds = this.calculateGridTestArea();//}
+			//catch(err){break;}
+			
+			const colCount = Math.ceil(shapeBounds.width() / grid.w) + 2; //? Add a padding ring around for any outlier cases
+			const rowCount = Math.ceil(shapeBounds.height() / grid.h) + 2; //? Add a padding ring around for any outlier cases
+
+			// Get the offset of the template origin relative to the top-left grid space
+			const [tx, ty] = canvas.grid.getTopLeft(this.document.x, this.document.y);
+			const [row0, col0] = grid.grid.getGridPositionFromPixels(shapeBounds.left + tx, shapeBounds.top + ty);
+			const hx = canvas.grid.w / 2;
+			const hy = canvas.grid.h / 2;
+
+			// START OF CODE EDIT 
+			// Extract and prepare data
+			let { direction, distance, angle, width } = this.document;
+			distance *= (d.size / d.distance);
+			width *= (d.size / d.distance);
+			angle = Math.toRadians(angle);
+			direction = Math.toRadians((direction % 360) + 360);
+			
+			// If we are round, the side is of length `distance`, otherwise calculate the true length of the hypotenouse
+			const isRound = game.settings.get("core", "coneTemplateType") === 'round';
+			const rayLength = isRound ? distance : (distance / Math.sin((Math.PI / 2) - (angle / 2))) * Math.sin(Math.PI / 2);
+
+			let [ax1, ay1, bx1, by1] = [0, 0, 0, 0];
+			let [ax2, ay2, bx2, by2] = [0, 0, 0, 0];
+			let coneInitialized = false;
+			
+			const generateConeData = () => {
+				if (coneInitialized) return;
+				coneInitialized = true;
+				[ax1, ay1, bx1, by1] = [
+					this.document.x,
+					this.document.y,
+					this.document.x + (Math.cos(direction - (angle / 2)) * rayLength),
+					this.document.y + (Math.sin(direction - (angle / 2)) * rayLength)
+				];
+				[ax2, ay2, bx2, by2] = [
+					this.document.x,
+					this.document.y,
+					this.document.x + (Math.cos(direction + (angle / 2)) * rayLength),
+					this.document.y + (Math.sin(direction + (angle / 2)) * rayLength)
+				];
+			};
+			
+			const generateRayData = () => {
+				if (coneInitialized) return;
+				[ax1, ay1] = [
+					this.document.x + (Math.cos(direction - (Math.PI / 2)) * (width / 2)),
+					this.document.y + (Math.sin(direction - (Math.PI / 2)) * (width / 2))
+				];
+				[bx1, by1] = [
+					ax1 + (Math.cos(direction) * distance),
+					ay1 + (Math.sin(direction) * distance)
+				];
+				[ax2, ay2] = [
+					this.document.x + (Math.cos(direction + (Math.PI / 2)) * (width / 2)),
+					this.document.y + (Math.sin(direction + (Math.PI / 2)) * (width / 2))
+				];
+				[bx2, by2] = [
+					ax2 + (Math.cos(direction) * distance),
+					ay2 + (Math.sin(direction) * distance)
+				];
+			};
+			
+			// Identify grid coordinates covered by the template Graphics
+			//? Start on -1 to account for padding ring of cells around test area
+			for (let r = -1; r < rowCount; r++) {
+				//? Start on -1 to account for padding ring of cells around test area
+				for (let c = -1; c < colCount; c++) {
+					const [gx, gy] = canvas.grid.grid.getPixelsFromGridPosition(row0 + r, col0 + c);
+					const testX = gx + hx;
+					const testY = gy + hy;
+					const testRect = new PIXI.Rectangle(gx, gy, canvas.grid.w, canvas.grid.h).normalize();
+					let contains = false;	
+					switch (this.document.t) {
+						case "rect": {
+							const rect = MeasuredTemplate.getRectShape(direction, distance, true);
+							if (rect instanceof PIXI.Polygon) {
+								contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+								if (contains) break;
+								 // Rectangle vertex data order
+									// A1───▶B1
+									// ▲      │
+									// │      ▼
+									// A2◀───B2
+								
+								// Translate points to the position of the MeasuredTemplate and map the points to the dataset
+								[ax1, ay1, bx1, by1, bx2, by2, ax2, ay2] = rect.points.map((e, i) => e + (i % 2 ? this.document.y : this.document.x));
+								// check the top line
+								contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect)
+									// check the right line
+									|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect)
+									// check the bottom line
+									|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx2, by2, ax2, ay2, testRect)
+									// check the left line
+									|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, ax1, ay1, testRect);
+							} else {
+								rect.x += this.document.x;
+								rect.y += this.document.y;
+								// The normalized rectangle always adds 1 to the width and height
+								rect.width -= 1;
+								rect.height -= 1;
+								// Standard 2D Box Collision detection
+								contains = !(rect.left >= testRect.right || rect.right <= testRect.left
+									|| rect.top >= testRect.bottom || rect.bottom <= testRect.top);
+							}
+							break;
+						}
+						
+						case "ray": {
+							contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+							if (contains) break;
+							generateRayData();
+							// check the top line
+							contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect)
+								// check the bottom line
+								|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect)
+								// check the left endcap line
+								|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, ax2, ay2, testRect)
+								// check the right endcap line
+								|| LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
+							break;
+						}
+						case "cone": {
+									contains = this.shape.contains(testX - this.document.x, testY - this.document.y);
+									
+									if (contains) break;
+									//if (contains || TemplateConfig.config.cone === HighlightMode.CENTER) break;
+									generateConeData();
+									
+									
+									// check the top line
+									contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax1, ay1, bx1, by1, testRect);
+									//if(contains){console.log(contains);console.log("------------");}
+									if (contains) break;
+									
+									// check the bottom line
+									contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(ax2, ay2, bx2, by2, testRect);
+									if (contains) break; 
+									
+									// check the end-cap
+									if (isRound) {
+										const sqrDistance = distance * distance;
+										let [vx, vy] = [0, 0];
+										let mag = 0;
+										let vecAngle = 0;
+										const testPoint = (x, y) => {
+											[vx, vy] = [x - this.document.x, y - this.document.y];
+											return (vx * vx + vy * vy) < sqrDistance;
+										};
+										
+										const testAngle = ()  => {
+											// calculate vector magnitude
+											mag = Math.sqrt(vx * vx + vy * vy);
+											// normalize the vector
+											vx /= mag;
+											// Calculate the vector's angle, adjusting for bottom hemisphere if Y is negative
+											vecAngle = Math.acos(vx);
+											if (vy < 0) vecAngle = (Math.PI * 2) - vecAngle;
+											const minAngle = direction - (angle / 2);
+											const maxAngle = direction + (angle / 2);
+											if (minAngle < 0)
+												return vecAngle <= maxAngle || vecAngle >= ((Math.PI * 2) + minAngle);
+											else if (maxAngle > Math.PI * 2)
+												return vecAngle <= (maxAngle - (Math.PI * 2)) || vecAngle >= minAngle;
+											else return vecAngle <= maxAngle && vecAngle >= minAngle;
+										};
+										if (testPoint(testRect.left, testRect.top)) {
+											contains = testAngle();
+											if (contains) break;
+										}
+										if (testPoint(testRect.right, testRect.top)) {
+											contains = testAngle();
+											if (contains) break;
+										}
+										if (testPoint(testRect.left, testRect.bottom)) {
+											contains = testAngle();
+											if (contains) break;
+										}
+										if (testPoint(testRect.right, testRect.bottom)) {
+											contains = testAngle();
+										}
+									} else
+										contains = LineToBoxCollision.cohenSutherlandLineClipAndDraw(bx1, by1, bx2, by2, testRect);
+									
+								break;
+							}
+
+								 case "circle": {
+									// Calculate the vector from the PoI to the grid square center
+									const [rcx, rcy] = [testX - this.document.x, testY - this.document.y];
+									// If the distance between the centres is <= the circle's radius
+									contains = ((rcx * rcx) + (rcy * rcy)) <= (distance * distance);
+									if (contains) break; 
+		
+									const sqrDistance = distance * distance;
+									let [vx, vy] = [0, 0];
+									const testPoint = (x, y) => {
+										[vx, vy] = [x - this.document.x, y - this.document.y];
+										return (vx * vx + vy * vy) < sqrDistance;
+									};
+
+									contains = testPoint(testRect.left, testRect.top)
+										|| testPoint(testRect.right, testRect.top)
+										|| testPoint(testRect.left, testRect.bottom)
+										|| testPoint(testRect.right, testRect.bottom);
+									break;
+								}
+	
+						}
+						if (!contains) continue;
+						
+						for (const token of canvas.tokens.placeables) {
+						const tokenRect = new PIXI.Rectangle(token.x, token.y, token.w, token.h).normalize();
+						if (testRect.left >= tokenRect.right || testRect.right <= tokenRect.left
+							|| testRect.top >= tokenRect.bottom || testRect.bottom <= tokenRect.top) continue;
+							switch(this.document.flags.targetShapeSelection){
+								// none case handled at beginning of method
+								case "hostile": {
+									if(token.isHostile){
+									token.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: true });
+									}
+									else{}
+									break;
+								}
+								case "friendly": {
+									if(!token.isHostile){
+									token.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: true });
+									}
+									else{}
+									break;
+								}
+								case "all": {
+									token.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: true });
+									break;
+								}
+								case "default": {
+									token.setTarget(true, { user: game.user, releaseOthers: false, groupSelection: true });
+									break;
+								}
+							}
+						
+						}
+					}
+				}
+			}
+		} 
+	}
+
+
 
   /* -------------------------------------------- */
 
@@ -130,11 +438,18 @@ class AbilityTemplate extends MeasuredTemplate {
     const center = event.data.getLocalPosition(this.layer);
     const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
     const snapped = canvas.grid.getSnappedPosition(center.x, center.y, interval);
-    const defaultOutOfRangeFillColor = "#3f0607";
-    const defaultFillColor = this.document.flags.fillColor;
+    //const defaultOutOfRangeFillColor = "#696df2";
+    //const defaultFillColor = this.document.flags.fillColor;
 
-    this.document.updateSource({ x: snapped.x, y: snapped.y });
-
+    if (event.ctrlKey)
+	{
+		this.document.updateSource({ x: center.x, y: center.y });
+	}
+	else
+	{
+		this.document.updateSource({ x: snapped.x, y: snapped.y });
+	}
+	
     let objectDistance = 0;
 
     if(this.document.t == 'rect')
@@ -154,11 +469,14 @@ class AbilityTemplate extends MeasuredTemplate {
 
     // Change color of template shape if placement exceeds the range of the spell
     if (objectDistance > this.document.flags.spellrange) {
-      this.document.updateSource({ fillColor: defaultOutOfRangeFillColor });
+      this.document.updateSource({ fillColor: this.document.flags.outOfRangeColor });
     }
-    else { this.document.updateSource({ fillColor: defaultFillColor }); }    
-
+    else { this.document.updateSource({ fillColor: this.document.flags.inRangeColor }); }    
     this.refresh();
+	
+	// Update Targeting
+	this.updateTargets();
+	
     this.#moveTime = now;
   }
 
@@ -174,8 +492,10 @@ class AbilityTemplate extends MeasuredTemplate {
     const delta = canvas.grid.type > CONST.GRID_TYPES.SQUARE ? 30 : 15;
     const snap = event.shiftKey ? delta : 5;
     const update = { direction: this.document.direction + (snap * Math.sign(event.deltaY)) };
-    this.document.updateSource(update);
-    this.refresh();
+	this.document.updateSource(update);
+	this.refresh();
+	// Update Targeting
+	this.updateTargets(); 
   }
 
   /* -------------------------------------------- */
@@ -188,8 +508,11 @@ class AbilityTemplate extends MeasuredTemplate {
     await this._finishPlacement(event);
     const interval = canvas.grid.type === CONST.GRID_TYPES.GRIDLESS ? 0 : 2;
     const destination = canvas.grid.getSnappedPosition(this.document.x, this.document.y, interval);
-    this.document.updateSource(destination);
-    this.#events.resolve(canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [this.document.toObject()]));
+    this.document.updateSource(destination);	
+    // Update Targeting
+	this.updateTargets();
+	this.#events.resolve(canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [this.document.toObject()]));
+	
   }
 
   /* -------------------------------------------- */
@@ -200,6 +523,7 @@ class AbilityTemplate extends MeasuredTemplate {
    */
   async _onCancelPlacement(event) {
     await this._finishPlacement(event);
+	game.user.updateTokenTargets();
     this.#events.reject();
   }
 
@@ -217,8 +541,8 @@ export class PlaceCastShape {
       x: 0,
       y: 0,
       distance: 0,
-      fillColor: dd.action.castShapeProperties.fillColor,
-      flags: { spellrange: 0, actorOrigin_x: 0, actorOrigin_y: 0, orientCenter: false, fillColor: dd.action.castShapeProperties.fillColor }
+      fillColor: dd.action.castShapeProperties.inRangeColor,
+      flags: { spellrange: 0, actorOrigin_x: 0, actorOrigin_y: 0, orientCenter: false, inRangeColor: dd.action.castShapeProperties.inRangeColor, outOfRangeColor: dd.action.castShapeProperties.outOfRangeColor,targetShapeSelection: dd.action.targetShapeSelection.type }
     };
     // Try catch if there is some condition that creates an actor without x,y co-ords.
     try {
@@ -272,9 +596,21 @@ export class PlaceCastShape {
         break;
 
       case "cone":
-        let coneAngle = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeAngle.formula, dd.source);
+		let coneAngle = 0;
         let coneLength = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeLength.formula, dd.source);
-        let conecastRange = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.range.formula, dd.source);
+			
+		if(dd.action.targetShapeConeType.type == "angle")
+		{
+			coneAngle = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeAngle.formula, dd.source);		
+		}
+		else{
+			let conewidth = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.castShapeWidth.formula, dd.source);
+			// conewidth = conewidth * coneLength; // Apply ratio of Y width per X length - Only needed if the width is a ratio dependant on Length.
+			// Normal behavior is to have width or length scale independently, such as with "Cone of Cold"
+			coneAngle = (2*Math.atan((conewidth/2)/coneLength))*180/Math.PI;
+		}
+        
+		let conecastRange = await PlaceCastShape.evaluateFormula(dd.action.castShapeProperties.range.formula, dd.source);
         templateData.t = 'cone';
         templateData.distance = coneLength;
         templateData.angle = coneAngle;
@@ -285,11 +621,9 @@ export class PlaceCastShape {
         console.log("No selected shape");
         break;
     }
-    // XX
     let templates;
     try {
       templates = await (AbilityTemplate.fromItem(dd, templateData))?.drawPreview();
     } catch (err) { console.log(err); }
-    console.log("castshape.js", { templates })
   }
 }
