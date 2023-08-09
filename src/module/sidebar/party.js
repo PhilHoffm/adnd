@@ -378,7 +378,7 @@ export class PartySidebar extends SidebarTab {
                     // if (actor) {
                     if (xpPerMember > 0) {
                         const xpEarned = actor.getFlag("ars", "henchman") ? Math.round(xpPerMember * 0.5) : xpPerMember;
-                        this.awardExperienceToActor(actor, xpEarned);
+                        await this.awardExperienceToActor(actor, xpEarned);
                         await this.addLogEntry(`Granted group experience award of ${xpEarned} to ${actor.name}.`)
                     }
                     const personalAwards = individualAwards.filter((awd) => { return awd.targetId == actor.id });

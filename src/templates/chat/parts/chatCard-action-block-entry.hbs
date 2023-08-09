@@ -62,7 +62,7 @@
                 </button>
             {{/if}}
 
-            {{#includes action.type 'melee||ranged'}}
+            {{#includes action.type 'melee||ranged||thrown'}}
                 <button class="chatCard-button" data-action="action-attack-roll">
                     <div class="flexrow">
                         {{!-- <img class="actionImage" src="{{action.img}}" data-tooltip="{{action.name}}" width="24"height="24" /> --}}
@@ -142,7 +142,7 @@
                 </button>
             {{/if}}
 
-            {{#includes action.type 'cast||melee||ranged'}}
+            {{#includes action.type 'cast||melee||ranged||thrown'}}
                 {{#if (eq action.abilityCheck.type 'none')}}
                     {{!-- Do nothing --}}
                 {{else}}
@@ -160,7 +160,7 @@
             {{/includes}}
         </div>
 
-        {{#includes action.type 'cast||melee||ranged'}}
+        {{#includes action.type 'cast||melee||ranged||thrown'}}
             {{#if (eq action.saveCheck.type 'none')}}
                 {{!-- Do nothing --}}
             {{else}}
