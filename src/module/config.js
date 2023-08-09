@@ -359,6 +359,10 @@ ARS.targetShape = {
     "rectangle": "ARS.targetShape.rectangle"
 };
 
+ARS.targetShapeConeType = {
+    "angle": "ARS.targetShapeConeType.angle",
+	"ratio": "ARS.targetShapeConeType.ratio"    
+};
 ARS.resources = {
     "none": "ARS.resources.none",
     "charged": "ARS.resources.charged",

@@ -92,8 +92,12 @@
             "castshape": {
                 "template": "Template",
                 "fillColor": "Color",
-                "range": "Range",
+				"inRangeColor": "In Range Color",
+				"outOfRangeColor": "Out Of Range Color",
+				"targetSelection": "Target",
+                "range": "Range",				
                 "target": "Target",
+				"conetype": "Type",
                 "shape": "Shape"
             },
             "create": "Create new action",
@@ -624,6 +628,10 @@
 			"ray": "Ray",
             "ray2": "Centered Rectangle",
 			"rectangle": "Rectangle"
+		},
+		"targetShapeConeType":{	
+			"angle": "Angle",
+			"ratio": "Ratio"
 		},
 		"targetShapeSelection":{
 			"none": "None",

@@ -19,7 +19,9 @@
                 {{/includes}}
 
                 {{#includes action.type 'castshape'}}
-                    <div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}
+                    <div class="shape-shape-range">{{localize "ARS.actions.castshape.targetSelection"}}
+                    </div>
+					<div class="shape-shape-range">{{localize "ARS.actions.castshape.range"}}
                     </div>
                 {{/includes}}
                 {{#includes action.type 'cast||castmelee||castranged'}}
@@ -53,6 +55,13 @@
                 {{/includes}}
 
                 {{#includes action.type 'castshape'}}
+					<div class="action-shape-target">
+						<div class="action-shape-target">
+							<select name="targetShapeSelection.type">
+								{{selectOptions config.targetShapeSelection selected=action.targetShapeSelection.type localize=true}}
+							</select>
+						</div>
+					</div>
                     <div class="action-shape-range">
                         <div class="action-shape-range">
                             <input name="castShapeProperties.range.formula" type="text"
@@ -246,8 +255,16 @@
                     {{#if (eq action.targetShape.type 'none') }}
                     {{else}}
                         {{#if (eq action.targetShape.type 'cone') }}
-                            <div class="action-resource-angle">Angle</div>
+						<div style="flex: 0 0 100px" class="action-resource-shape-cone-type">
+							{{localize "ARS.actions.castshape.conetype"}}
+						</div>
+							{{#if (eq action.targetShapeConeType.type 'ratio') }}
+                            <div class="action-resource-width">Width</div>
                             <div class="action-resource-length">Length</div>
+							{{else}}
+							<div class="action-resource-angle">Angle</div>
+                            <div class="action-resource-length">Length</div>
+							{{/if}}
                         {{/if}}
                         {{#if (eq action.targetShape.type 'circle') }}
                             <div class="action-resource-radius">Radius</div>
@@ -281,7 +298,20 @@
 
                     {{/if}}
                     {{#if (eq action.targetShape.type 'cone')}}
-                        <div class="cast-shape-angle">
+						<select style="flex: 0 0 100px;width: 100px;" name="targetShapeConeType.type">
+							{{selectOptions config.targetShapeConeType selected=action.targetShapeConeType.type localize=true}}
+						</select>
+						{{#if (eq action.targetShapeConeType.type 'ratio')}}
+						<div class="cast-shape-width">
+                            <input name="castShapeProperties.castShapeWidth.formula" type="text"
+                                value="{{action.castShapeProperties.castShapeWidth.formula}}" placeholder="+0" />
+                        </div>
+                        <div class="cast-shape-length">
+                            <input name="castShapeProperties.castShapeLength.formula" type="text"
+                                value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
+                        </div>
+						{{else}}
+						<div class="cast-shape-angle">
                             <input name="castShapeProperties.castShapeAngle.formula" type="text"
                                 value="{{action.castShapeProperties.castShapeAngle.formula}}" placeholder="+0" />
                         </div>
@@ -289,8 +319,7 @@
                             <input name="castShapeProperties.castShapeLength.formula" type="text"
                                 value="{{action.castShapeProperties.castShapeLength.formula}}" placeholder="+0" />
                         </div>
-
-
+						{{/if}}
                     {{/if}}
                     {{#if (eq action.targetShape.type 'ray')}}
                         <div class="cast-shape-length">
@@ -328,13 +357,41 @@
                     {{/if}}
                 </div>
 
-                <div class="general-subheader">{{localize "ARS.actions.castshape.fillColor"}}</div>
+				<div class="general-subheader flexrow">
+                    <div class="in-range-color">
+                        {{localize "ARS.actions.castshape.inRangeColor"}}
+                    </div>
+					<div class="out-range-color">
+                        {{localize "ARS.actions.castshape.outOfRangeColor"}}
+                    </div>
+				</div>
+				
                 <div>
                     <div class="flexrow">
-                        <input type="color" value="{{action.castShapeProperties.fillColor}}"
-                            data-edit="castShapeProperties.fillColor" />
-                        <input type="text" value="{{action.castShapeProperties.fillColor}}"
-                            name="castShapeProperties.fillColor" />
+					{{#if action.castShapeProperties.inRangeColor}}
+                        <input type="color" value="{{action.castShapeProperties.inRangeColor}}" placeholder="#696df2"
+                            data-edit="castShapeProperties.inRangeColor" />
+                        <input type="text" value="{{action.castShapeProperties.inRangeColor}}" placeholder="#696df2"
+                            name="castShapeProperties.inRangeColor" />
+                    {{else}}
+						<input type="color" value="#696df2" placeholder="#696df2"
+                            data-edit="castShapeProperties.inRangeColor" />
+                        <input type="text" value="#696df2" placeholder="#696df2"
+                            name="castShapeProperties.inRangeColor" />
+					{{/if}}
+					
+					{{#if action.castShapeProperties.outOfRangeColor}}
+                        <input type="color" value="{{action.castShapeProperties.outOfRangeColor}}" placeholder="#a80000"
+                            data-edit="castShapeProperties.outOfRangeColor" />
+                        <input type="text" value="{{action.castShapeProperties.outOfRangeColor}}" placeholder="#a80000"
+                            name="castShapeProperties.outOfRangeColor" />
+					{{else}}
+						<input type="color" value="#a80000" placeholder="#a80000"
+                            data-edit="castShapeProperties.outOfRangeColor" />
+                        <input type="text" value="#a80000" placeholder="#a80000"
+                            name="castShapeProperties.outOfRangeColor" />
+					
+					{{/if}}
                     </div>
                 </div>
 

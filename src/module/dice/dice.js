@@ -346,8 +346,38 @@ export class DiceManager {
                     `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
                     (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
                     `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
-                    `</div>`
+                    `</div>`,
+					flags: {actor:dd.source,item:dd.item,action:dd.action}
+            });
+        }
 
+        // Chat messages added to support automated animations
+		if (!bSaveCheck && bAbilityCheck || dd?.action?.misc) {
+            const speaker = ChatMessage.getSpeaker({ actor: dd.source });
+            const isFriendly = dd.source.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+            ChatMessage.create({
+                speaker: speaker,
+                content:
+                    `<div class="flexcol" >` +
+                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Ability <b>${dd.action.name}</b></h3></div>` +
+                    (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
+                    `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
+                    `</div>`,
+					flags: {actor:dd.source,item:dd.item,action:dd.action}
+            });
+        }
+		if (bSaveCheck && !bAbilityCheck) {
+            const speaker = ChatMessage.getSpeaker({ actor: dd.source });
+            const isFriendly = dd.source.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+            ChatMessage.create({
+                speaker: speaker,
+                content:
+                    `<div class="flexcol" >` +
+                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
+                    (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
+                    `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
+                    `</div>`,
+					flags: {actor:dd.source,item:dd.item,action:dd.action}
             });
         }
 
@@ -973,6 +1003,7 @@ export class DiceManager {
                 roll: roll,
                 rollMode: dd.situational.rollMode,
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+                flags: {actor:dd.source,item:dd.item,criticaled,fumbled,action:dd.data.sourceAction,targetLoc:targetToken.id}
             };
             ChatMessage.create(chatData);
 
