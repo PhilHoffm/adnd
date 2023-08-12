@@ -654,6 +654,7 @@ export function getAuraInfo(effect) {
             opacity: details.opacity,
             permission: details.permission ?? "all",
             disposition: disposition,
+            faction: details.faction,
         }
     }
 
