@@ -102,7 +102,7 @@ export class DiceManager {
             }
             const roll = await DiceManager.systemRoll(targetActor, targetActor.getRollData(),
                 game.i18n.localize('ARS.chat.check') + ` against ` + game.i18n.localize(`ARS.abilityTypes.${abilityType}`) + `, target ${nTarget}`,
-                dd.formula, nTarget, true, false);
+                dd.formula, nTarget, true, false, '', dd.item, dd.action);
 
             dd.data.roll = roll;
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
@@ -232,7 +232,7 @@ export class DiceManager {
 
             const roll = await DiceManager.systemRoll(targetActor, rollData,
                 `Save versus ` + game.i18n.localize(`ARS.saveTypes.${saveType}`),
-                formula, nTarget, true, true);
+                formula, nTarget, true, true, '', dd.item, dd.action);
 
             dd.data.roll = roll;
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
@@ -350,37 +350,6 @@ export class DiceManager {
                 flags: { actor: dd.source, item: dd.item, action: dd.action }
             });
         }
-
-        // // Chat messages added to support automated animations
-        // if (!bSaveCheck && bAbilityCheck || dd?.action?.misc) {
-        //     const speaker = ChatMessage.getSpeaker({ actor: dd.source });
-        //     const isFriendly = dd.source.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
-        //     ChatMessage.create({
-        //         speaker: speaker,
-        //         content:
-        //             `<div class="flexcol" >` +
-        //             `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Ability <b>${dd.action.name}</b></h3></div>` +
-        //             (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
-        //             `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
-        //             `</div>`,
-        //         flags: { actor: dd.source, item: dd.item, action: dd.action }
-        //     });
-        // }
-        // if (bSaveCheck && !bAbilityCheck) {
-        //     const speaker = ChatMessage.getSpeaker({ actor: dd.source });
-        //     const isFriendly = dd.source.getToken().disposition === game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
-        //     ChatMessage.create({
-        //         speaker: speaker,
-        //         content:
-        //             `<div class="flexcol" >` +
-        //             `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
-        //             (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
-        //             `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
-        //             `</div>`,
-        //         flags: { actor: dd.source, item: dd.item, action: dd.action }
-        //     });
-        // }
-
         //sound triggered using spell sound if configured
         if (dd?.item?.system?.audio?.file) {
             dd.item.playAudio();
@@ -1226,15 +1195,18 @@ export class DiceManager {
      * Give it a target and direction to check. 
      * Ascending means roll >= to target, not ascending means roll <= target.
      * 
-     * @param {Object} source   Actor or Item
+     * @param {Object} source   Actor
      * @param {Object} data     Data path of modifiers
      * @param {String} sLabel   Flavor label for roll
      * @param {String} sFormula  Dice formula
      * @param {Number} nTarget   Target of roll
      * @param {Boolean} skipSituational  skip situational modifier dialog
      * @param {Boolean} bAscendingCheck  Target value is ascending/greater|equal?
+     * @param {String} targetFlavor  modifier tooltip text like "@effects" or whatever modified the roll
+     * @param {Object} item  item used during roll (weapon/item/etc)
+     * @param {Object} action action used during roll
      */
-    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '') {
+    static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '', item = undefined, action = undefined) {
 
 
         console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
@@ -1311,7 +1283,7 @@ export class DiceManager {
                 tooltip: await roll.getTooltip(),
                 "roll": roll,
                 "source": source,
-                "data": data
+                "data": data,
             };
 
             const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-check.hbs", cardData);
@@ -1323,6 +1295,11 @@ export class DiceManager {
                 rollMode: situational.rollMode,
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
                 // sound: (bSuccess ? ARS.sounds.save.success : ARS.sounds.save.failure),
+                flags: {
+                    actor: source,
+                    item: item,
+                    action: action
+                },
             };
             ChatMessage.create(chatData);
             roll.bSuccess = bSuccess;
@@ -1433,7 +1410,7 @@ export class DiceManager {
         }
 
 
-        const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor);
+        const roll = await DiceManager.systemRoll(dd.source, dd.source.getRollData(), dd.label, dd.formula, dd.options.targetNumber, dd.data.event?.ctrlKey, dd.options.rollAscending, targetFlavor, dd.item, dd.action);
 
         // play sound for using skill
         dd.item.playAudio();

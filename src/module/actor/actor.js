@@ -2913,15 +2913,17 @@ export class ARSActor extends Actor {
         if (change.mode == modes.CUSTOM) {
           if (change.key === `system.mods.saves.${saveType}`) {
             const details = JSON.parse(change.value.toLowerCase());
-            if (details.properties && action && action.properties.length) {
-              const actionProperties = action.properties.map(text => text.toLowerCase().trim());
-              const effectProperties = details.properties.split(',').map(text => text.trim());
-              // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
-              for (const actionProperty of actionProperties) {
-                if (effectProperties.includes(actionProperty.toLowerCase())) {
+            // if (details.properties && action && action.properties.length) {
+            if (details.properties) {
+              if (action && action.properties.length) {
+                const actionProperties = action?.properties?.map(text => text.toLowerCase().trim()) || [];
+                const effectProperties = details.properties.split(',').map(text => text.toLowerCase().trim());
+
+                // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
+                if (actionProperties.some(prop => effectProperties.includes(prop))) {
                   effectMods.push(details.formula);
-                  break;
                 }
+
               }
             } else {
               effectMods.push(details.formula);
