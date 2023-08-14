@@ -2905,11 +2905,9 @@ export class ARSActor extends Actor {
     if (this.system?.mods?.saves?.[`${saveType}`])
       effectMods.push(`@mods.saves.${saveType}`);
     const modes = game.ars.const.ACTIVE_EFFECT_MODES;
-    // console.log("actor.js getSaveModifiersFromEffects", { saveType, action })
     // for (const effect of this.effects) {
     for (const effect of this.getActiveEffects()) {
       for (const change of effect.changes) {
-        // console.log("dice.js getSaveModifiersFromEffects change", { change })
         if (change.mode == modes.CUSTOM) {
           if (change.key === `system.mods.saves.${saveType}`) {
             const details = JSON.parse(change.value.toLowerCase());
@@ -2923,7 +2921,6 @@ export class ARSActor extends Actor {
                 if (actionProperties.some(prop => effectProperties.includes(prop))) {
                   effectMods.push(details.formula);
                 }
-
               }
             } else {
               effectMods.push(details.formula);

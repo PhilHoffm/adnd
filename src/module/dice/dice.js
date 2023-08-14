@@ -202,7 +202,8 @@ export class DiceManager {
             let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
             if (modsSelfEffects) {
                 // bonusFormula.push('@selfEffects');
-                bonusFormula.push(`${modsSelfEffects}`);
+                // bonusFormula.push(`${modsSelfEffects}`);
+                bonusFormula.push(...modsSelfEffects);
             }
             if (modsTargetEffects) {
                 // bonusFormula.push('@targetedEffects');
@@ -1170,8 +1171,9 @@ export class DiceManager {
             let sourceActor = this.actor;
             const nTarget = dataset.target;
 
-            // const sFormula = `d20 + @mods.saves.all + @mods.saves.${saveType}`;
-            const sFormula = 'd20+' + sourceActor.getSaveModifiersFromEffects(saveType);
+            const modsFromEffects = sourceActor.getSaveModifiersFromEffects(saveType);
+            const sFormula = `d20${modsFromEffects ? modsFromEffects.join('+') : ''}`;
+
             let label = `Saving versus ${dataset.label}`;
             console.log("dice.js rollSave", { sFormula });
 
