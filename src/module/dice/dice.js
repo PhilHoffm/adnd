@@ -1230,7 +1230,7 @@ export class DiceManager {
     static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '', item = undefined, action = undefined) {
 
 
-        console.trace("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
+        console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
         // as for situational modifier
         const situational = (skipSituational) ? { mod: 0 } : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel);

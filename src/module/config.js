@@ -361,7 +361,7 @@ ARS.targetShape = {
 
 ARS.targetShapeConeType = {
     "angle": "ARS.targetShapeConeType.angle",
-	"ratio": "ARS.targetShapeConeType.ratio"    
+    "ratio": "ARS.targetShapeConeType.ratio"
 };
 ARS.resources = {
     "none": "ARS.resources.none",
@@ -647,7 +647,8 @@ ARS.selectEffectKeys = [
     { name: "system.mods.resists.perdice.all", mode: 2, value: "1" },
 
 
-    { name: "system.mods.saves.all", mode: 2, value: "1" },
+    // { name: "system.mods.saves.all", mode: 2, value: "1" },
+    { name: "system.mods.saves.all", mode: 0, value: '{"formula": "1", "properties": ""}' },
 
     { name: "system.mods.saves.paralyzation", mode: 0, value: '{"formula": "1", "properties": ""}' },
     { name: "system.mods.saves.poison", mode: 0, value: '{"formula": "1", "properties": ""}' },
@@ -1483,6 +1484,22 @@ ARS.saveArrayMap = {
 
     'breath': 3,
     'spell': 4,
+}
+/**
+ * Check a action/spell properties and if it has any of the listed comma delimited 'property'
+ * values then we include the formula in the save test
+ * 
+ * only works with automated saves, not manual saves
+ */
+ARS.saveProperties = {
+    mental: {
+        property: 'mental',
+        formula: '(@abilities.wis.magic)'
+    },
+    dodge: {
+        property: 'dodge',
+        formula: '(-(@abilities.dex.defensive))',
+    },
 }
 // para/poison/Death, Rod/staff/wand, petri/Poly, Breath, Spell
 ARS.npcSaveTable = {

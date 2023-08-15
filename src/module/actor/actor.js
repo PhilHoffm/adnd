@@ -2899,19 +2899,17 @@ export class ARSActor extends Actor {
    */
   getSaveModifiersFromEffects(saveType, action) {
     // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
-    const effectMods = [];
-    if (this.system?.mods?.saves?.all)
-      effectMods.push('@mods.saves.all');
-    if (this.system?.mods?.saves?.[`${saveType}`])
-      effectMods.push(`@mods.saves.${saveType}`);
+    const effectMods = this.getSystemSaveModifiers(action);
+    // if (this.system?.mods?.saves?.all)
+    //   effectMods.push('@mods.saves.all');
+    // if (this.system?.mods?.saves?.[`${saveType}`])
+    //   effectMods.push(`@mods.saves.${saveType}`);
     const modes = game.ars.const.ACTIVE_EFFECT_MODES;
-    // for (const effect of this.effects) {
     for (const effect of this.getActiveEffects()) {
       for (const change of effect.changes) {
         if (change.mode == modes.CUSTOM) {
-          if (change.key === `system.mods.saves.${saveType}`) {
+          if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
             const details = JSON.parse(change.value.toLowerCase());
-            // if (details.properties && action && action.properties.length) {
             if (details.properties) {
               if (action && action.properties.length) {
                 const actionProperties = action?.properties?.map(text => text.toLowerCase().trim()) || [];
@@ -2925,16 +2923,42 @@ export class ARSActor extends Actor {
             } else {
               effectMods.push(details.formula);
             }
-          } else if (change.key === `system.mods.saves.all`) {
-            effectMods.push(change.value);
-          }
 
-        }
-      }
-    }
+            // } else if (change.key === `system.mods.saves.all`) {
+            //   effectMods.push(change.value);
+          } // test change.keys
+        } // test modes
+      } // for changes
+    } // for effects
+
     const sEffectMods = effectMods.length ? `${effectMods.join('+')}` : '';
     console.log("actor.js getSaveModifiersFromEffects", { sEffectMods, effectMods })
     return sEffectMods;
+  }
+
+  /**
+   * 
+   * Return system based "global" saves for things like wis/dex bonuses 
+   * to mental/dodgeable spells for this action
+   * 
+   * @param {*} action 
+   * @returns 
+   */
+  getSystemSaveModifiers(action) {
+    const effectMods = [];
+    // test for "metal" and "dodge" property actions
+    if (action && action.properties.length) {
+      const actionProperties = action.properties.map(text => text.toLowerCase().trim()) || [];
+      for (let key in CONFIG.ARS.saveProperties) {
+        const testProperties = CONFIG.ARS.saveProperties[key].property.split(',').map(text => text.toLowerCase().trim());
+        if (actionProperties.some(prop => testProperties.includes(prop))) {
+          effectMods.push(CONFIG.ARS.saveProperties[key].formula);
+        }
+      }
+    }
+
+    console.log("actor.js getSystemSaveModifiers", { effectMods })
+    return effectMods;
   }
 
   /**
