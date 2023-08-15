@@ -203,19 +203,29 @@ export class DiceManager {
             if (modsSelfEffects) {
                 // bonusFormula.push('@selfEffects');
                 // bonusFormula.push(`${modsSelfEffects}`);
-                bonusFormula.push(...modsSelfEffects);
+                let modsformula = ``;
+                if (modsSelfEffects) {
+                    if (typeof modsSelfEffects === 'string') {
+                        modsformula = `+ ${modsSelfEffects} `;
+                    }
+                    if (Array.isArray(modsSelfEffects)) {
+                        modsformula = modsSelfEffects.join('+')
+                    }
+                }
+
+                bonusFormula.push(modsformula);
             }
             if (modsTargetEffects) {
                 // bonusFormula.push('@targetedEffects');
-                bonusFormula.push(`${modsTargetEffects}`);
+                bonusFormula.push(`${modsTargetEffects} `);
             }
             if (modsAttackerEffects) {
                 // bonusFormula.push('@modsAttackerEffects');
-                bonusFormula.push(`${modsAttackerEffects}`);
+                bonusFormula.push(`${modsAttackerEffects} `);
             }
             if (modsStatusEffects) {
                 bonusFormula.push('@statusEffects');
-                // bonusFormula.push(`${modsStatusEffects}`);
+                // bonusFormula.push(`${ modsStatusEffects } `);
             }
 
             // console.log("dice.js processSave _processSave", { bonusFormula, modsSelfEffects, modsTargetEffects, modsStatusEffects });
@@ -227,12 +237,12 @@ export class DiceManager {
                 // targetStatus: modsStatusEffects,
                 statusEffects: modsStatusEffects ? modsStatusEffects : '',
             });
-            const formula = dd.formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
+            const formula = dd.formula + (bonusFormula.length ? bonusFormula.join('+') : '');
 
             // console.log("dice.js processSave _processSave", { rollData, formula });
 
             const roll = await DiceManager.systemRoll(targetActor, rollData,
-                `Save versus ` + game.i18n.localize(`ARS.saveTypes.${saveType}`),
+                `Save versus ` + game.i18n.localize(`ARS.saveTypes.${saveType} `),
                 formula, nTarget, true, true, '', dd.item, dd.action);
 
             dd.data.roll = roll;
@@ -264,7 +274,7 @@ export class DiceManager {
                 }
             }
 
-            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`ARS.saveTypes.${saveType}`), dd.source);
+            Hooks.call("postRollSave", token, dd.data.roll.bSuccess, game.i18n.localize(`ARS.saveTypes.${saveType} `), dd.source);
         }
 
         console.log("dice.js processSave", { dd });
@@ -287,7 +297,7 @@ export class DiceManager {
      */
     static async rollCastSave(dd) {
         // console.log("dice.js", "rollCastSave", { sourceActor, sourceItem, sourceAction });
-        dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+        dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula} ` : ``);
 
         DiceManager.processSave(dd);
     }
@@ -322,11 +332,11 @@ export class DiceManager {
         }
 
         if (bSaveCheck) {
-            dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula}`;
+            dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula} `;
             DiceManager.processSave(dd);
         }
         if (bAbilityCheck) {
-            dd.options.formula = `${dd.formula} + ${dd.action.abilityCheck.formula}`;
+            dd.options.formula = `${dd.formula} + ${dd.action.abilityCheck.formula} `;
             DiceManager.processAbilityCheck(dd);
         }
 
@@ -343,11 +353,11 @@ export class DiceManager {
             ChatMessage.create({
                 speaker: speaker,
                 content:
-                    `<div class="flexcol" >` +
-                    `<div class="${isFriendly ? '' : 'gm-only-view'}" style="text-align: center;"><h3>Cast <b>${dd.action.name}</b></h3></div>` +
-                    (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}"><h4>${dd.action.misc}</h4></div>` : '') +
-                    `<div class="non-owner-only-view">${game.i18n.localize("ARS.unknownAction")}</div>` +
-                    `</div>`,
+                    `< div class="flexcol" > ` +
+                    `< div class="${isFriendly ? '' : 'gm-only-view'}" style = "text-align: center;" > <h3>Cast <b>${dd.action.name}</b></h3></div > ` +
+                    (dd?.action?.misc ? `< div class="${isFriendly ? '' : 'gm-only-view'}" > <h4>${dd.action.misc}</h4></div > ` : '') +
+                    `< div class="non-owner-only-view" > ${game.i18n.localize("ARS.unknownAction")}</div > ` +
+                    `</div > `,
                 flags: { actor: dd.source, item: dd.item, action: dd.action }
             });
         }
@@ -402,7 +412,7 @@ export class DiceManager {
         }
 
         if (!skipSituational && !dd.data.event.ctrlKey) {
-            let situationalFlavor = dd.item ? await dd.item.getStatBlock() : (dd.action ? `${dd.action.name}` : 'Damaging ...');
+            let situationalFlavor = dd.item ? await dd.item.getStatBlock() : (dd.action ? `${dd.action.name} ` : 'Damaging ...');
             const situational = await dialogManager.getDamage(dd.isDamage ? 'Damage' : 'Heal', 'Cancel', 'Apply Health Adjustment', situationalFlavor);
             if (!situational || isNaN(situational.mod)) return;
             dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
@@ -450,8 +460,8 @@ export class DiceManager {
 
         // only show weapon in flavor if it's truely identified (even if DM)
         (dd.options.label = dd.item ?
-            (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("ARS.unknown")} ${dd.item.type}`) + ` attack` :
-            `(Action) ${dd.action?.name}`);
+            (dd.item.isIdentifiedRaw ? `${dd.item.name} ` : `${game.i18n.localize("ARS.unknown")} ${dd.item.type} `) + ` attack` :
+            `(Action) ${dd.action?.name} `);
         dd.options.isDamage = true;
 
 
@@ -487,10 +497,10 @@ export class DiceManager {
                 DiceManager.rollDamage(dd, target, true)
             }
             else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
-                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? `+ ${dd.action.saveCheck.formula}` : ``);
+                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula} ` : ``);
                 DiceManager.processSave(dd);
             } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula} `;
                 DiceManager.processAbilityCheck(dd);
             }
             //TODO add processCheck entry here
@@ -571,7 +581,7 @@ export class DiceManager {
 
         let nTargetAC = 10;
         let sNameTarget = "Unknown";
-        // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${dd.ac}` : attackType;
+        // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${ dd.ac } ` : attackType;
         if (targetToken) {
             // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
             // default AC is front/melee
@@ -587,10 +597,10 @@ export class DiceManager {
                     //     break;
                     case 'rear':
                         if (['ranged', 'thrown'].includes(attackType)) {
-                            nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac}`] + parseInt(statusEffects.target.acRanged.mod);
+                            nTargetAC = targetToken.actor.system.armorClass[`ranged${dd.ac} `] + parseInt(statusEffects.target.acRanged.mod);
                         } else {
                             // melee is default rear ac
-                            // nTargetAC = targetToken.actor.system.armorClass[`${attackType}${dd.ac}`];
+                            // nTargetAC = targetToken.actor.system.armorClass[`${ attackType }${ dd.ac } `];
                         }
                         break;
 
@@ -631,17 +641,17 @@ export class DiceManager {
             const ammo = await dd.item.getAmmo(true);
             if (ammo && ammo.system?.attack?.modifier) {
                 if (ammo.system.attack.modifier !== '0')
-                    weaponFormulas.push(`${ammo.system.attack.modifier}`);
+                    weaponFormulas.push(`${ammo.system.attack.modifier} `);
             } else if (!ammo && dd.item.system?.attack?.modifier) {
                 if (dd.item.system.attack.modifier !== '0')
-                    weaponFormulas.push(`${dd.item.system.attack.modifier}`);
+                    weaponFormulas.push(`${dd.item.system.attack.modifier} `);
             }
 
             if (ammo && ammo.system?.attack?.magicBonus)
-                weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
+                weaponFormulas.push(`${ammo.system.attack.magicBonus} `);
 
             if (((!ammo) || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
-                weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
+                weaponFormulas.push(`${dd.item.system.attack.magicBonus} `);
             }
 
             switch (attackType) {
@@ -739,7 +749,7 @@ export class DiceManager {
             if (dd.source.system?.mods?.attack?.value)
                 bonusFormula.push("@mods.attack.value");
             if (dd.source.system?.mods?.attack?.[attackType])
-                bonusFormula.push(`@mods.attack.${attackType}`);
+                bonusFormula.push(`@mods.attack.${attackType} `);
 
             let wVaFormula = '';
             if (targetToken && targetToken.actor)
@@ -790,16 +800,16 @@ export class DiceManager {
             // I think we can use the formula @ instead, we'll try.
             if (selfEffects) bonusFormula.push("@selfEffects");
             if (targetEffects) bonusFormula.push("@targetEffects");
-            // if (selfEffects) bonusFormula.push(`${selfEffects}`);
-            // if (targetEffects) bonusFormula.push(`${targetEffects}`);
+            // if (selfEffects) bonusFormula.push(`${ selfEffects } `);
+            // if (targetEffects) bonusFormula.push(`${ targetEffects } `);
 
             // insert attack mods for status effects
             const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
             const targetStatus = targetToken ? attackMods.status.target.value + attackMods.status.target[attackType] : undefined;
             if (selfStatus) bonusFormula.push("@selfStatus");
             if (targetStatus) bonusFormula.push("@targetStatus");
-            // if (selfStatus) bonusFormula.push(`${selfStatus}`);
-            // if (targetStatus) bonusFormula.push(`${targetStatus}`);
+            // if (selfStatus) bonusFormula.push(`${ selfStatus } `);
+            // if (targetStatus) bonusFormula.push(`${ targetStatus } `);
 
             let additionalRollData = {
                 weaponMod: weaponMod,
@@ -815,7 +825,7 @@ export class DiceManager {
             };
             Hooks.callAll("addAttackRollBonuses", dd, targetToken, bonusFormula, additionalRollData);
 
-            const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''}`;
+            const lastFormula = `${formula} ${bonusFormula.length ? "+" + bonusFormula.join("+") : ''} `;
             let roll;
 
             // console.log("dice.js systemAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
@@ -829,7 +839,7 @@ export class DiceManager {
                 roll = await new Roll(lastFormula, rollData, { rollMode: dd.situational.rollMode }).roll({ async: true });
             } catch (err) {
                 console.error(err);
-                ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
+                ui.notifications.error(`Dice roll evaluation failed: ${err.message} `);
                 return null;
             }
             roll.rawformula = formula +
@@ -853,8 +863,8 @@ export class DiceManager {
             const itemName = dd.options.label;
             if (targetToken) {
                 dd.options.label +=
-                    ` against ` +
-                    `<div data-id="${targetToken.id}" class="secure-name">${targetToken.name}</div>`;
+                    ` against` +
+                    `< div data - id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div > `;
                 if (bSuccess) {
 
                     //TODO add in checks for displacement here.
@@ -1036,7 +1046,7 @@ export class DiceManager {
             const dmgMod = game.ars.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0;
 
             // Return damage modifier or empty string if no modifier is found
-            return dmgMod ? `${dmgMod}` : "";
+            return dmgMod ? `${dmgMod} ` : "";
         }
 
         // Calculate damage modifier formula for variant 2
@@ -1057,7 +1067,7 @@ export class DiceManager {
             const dmgMod = game.ars.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0;
 
             // Return damage modifier or empty string if no modifier is found
-            return dmgMod ? `${dmgMod}` : "";
+            return dmgMod ? `${dmgMod} ` : "";
         }
 
         // Check input validity before proceeding
@@ -1136,7 +1146,7 @@ export class DiceManager {
             let sFormula = dataset.roll;
             const nTarget = dataset.target;
 
-            let label = `Checking ${dataset.label}`;
+            let label = `Checking ${dataset.label} `;
 
             if (source.system?.mods?.check?.formula) {
                 sFormula += '- @mods.check.formula';
@@ -1172,9 +1182,18 @@ export class DiceManager {
             const nTarget = dataset.target;
 
             const modsFromEffects = sourceActor.getSaveModifiersFromEffects(saveType);
-            const sFormula = `d20${modsFromEffects ? modsFromEffects.join('+') : ''}`;
+            let modsformula = ``;
+            if (modsFromEffects) {
+                if (typeof modsFromEffects === 'string') {
+                    modsformula = `+ ${modsFromEffects} `;
+                }
+                if (Array.isArray(modsFromEffects)) {
+                    modsformula = modsFromEffects.join('+')
+                }
+            }
+            const sFormula = `d20${modsformula} `;
 
-            let label = `Saving versus ${dataset.label}`;
+            let label = `Saving versus ${dataset.label} `;
             console.log("dice.js rollSave", { sFormula });
 
             const roll = await DiceManager.systemRoll(sourceActor, sourceActor.getRollData(), label, sFormula, nTarget, event.ctrlKey, true);
@@ -1211,7 +1230,7 @@ export class DiceManager {
     static async systemRoll(source = null, data = null, sLabel = "Rolling ", sFormula = "d20", nTarget = 20, skipSituational = false, bAscendingCheck = true, targetFlavor = '', item = undefined, action = undefined) {
 
 
-        console.log("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
+        console.trace("dice.js systemRoll", { source, data, sLabel, sFormula, nTarget, bAscendingCheck });
 
         // as for situational modifier
         const situational = (skipSituational) ? { mod: 0 } : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel);
@@ -1221,7 +1240,7 @@ export class DiceManager {
         if (mod != 0) {
             if (bAscendingCheck) {
                 if (mod)
-                    sFormula += ` + ${mod}`
+                    sFormula += ` + ${mod} `
             } else {
                 // otherwise add to roll
                 nTarget = parseInt(nTarget) + mod;
@@ -1237,7 +1256,7 @@ export class DiceManager {
                 // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
             } catch (err) {
                 console.error(err);
-                ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
+                ui.notifications.error(`Dice roll evaluation failed: ${err.message} `);
                 return null;
             }
             return roll;
@@ -1250,9 +1269,9 @@ export class DiceManager {
 
         if (roll) {
             // roll.rawformula = sFormula;
-            roll.rawformula = `FORMULA:${sFormula}`;
+            roll.rawformula = `FORMULA:${sFormula} `;
             if (!bAscendingCheck || targetFlavor) {
-                roll.rawformula += `<p/>TARGET:${targetFlavor}`;
+                roll.rawformula += `< p /> TARGET:${targetFlavor} `;
                 if (mod)
                     roll.rawformula += '+ @situational';
             }
@@ -1333,7 +1352,7 @@ export class DiceManager {
         // this is an ability check type.
         if (abilityCheck) {
             nTarget = dd.source.system.abilities[dd.item.system.features.ability].value;
-            checkName = game.i18n.localize(`ARS.abilityTypes.${dd.item.system.features.ability}`);
+            checkName = game.i18n.localize(`ARS.abilityTypes.${dd.item.system.features.ability} `);
         } else {
             // this is a skill check, general type
             checkName = dd.item.name;
@@ -1344,7 +1363,7 @@ export class DiceManager {
         const baseTarget = nTarget;
         const targetFormula =
             (slugifyCheckName && dd.source.system.mods.skill?.[slugifyCheckName]) ?
-                `${nTarget}+@mods.skill.${slugifyCheckName}` : nTarget;
+                `${nTarget} +@mods.skill.${slugifyCheckName} ` : nTarget;
         nTarget = utilitiesManager.evaluateFormulaValue(targetFormula, dd.source.getRollData());
         nTarget = parseInt(nTarget);
 
@@ -1359,7 +1378,7 @@ export class DiceManager {
 
 
             if (dd.item.system.features.modifiers[modType]) {
-                mods.push(`@${modType}`);
+                mods.push(`@${modType} `);
                 mod += parseInt(dd.item.system.features.modifiers[modType] || 0);
             }
         });
@@ -1389,19 +1408,19 @@ export class DiceManager {
         }
 
         if (abilityCheck) {
-            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${(-modRoll)}` : '');
+            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${(-modRoll)} ` : '');
         } else {
-            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${modRoll}` : '');
+            dd.options.formula += (dd.options.formula && modRoll ? ' + ' : '') + (modRoll ? `${modRoll} ` : '');
         }
 
-        const targetFlavor = `${baseTarget}` +
+        const targetFlavor = `${baseTarget} ` +
             (dd.source.system.mods.skill?.[slugifyCheckName] ?
-                ` + @mods.skill.${slugifyCheckName}` : '') +
+                ` + @mods.skill.${slugifyCheckName} ` : '') +
             (!abilityCheck ? ` + ` + mods.join(' + ') : '');
 
         // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
         dd.options.targetNumber = nTarget;
-        dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+        dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber} `;
 
 
         if (dd.source.system?.mods?.check?.formula) {
@@ -1438,21 +1457,21 @@ export class DiceManager {
         let nCount = rollValues[1];
         let nSize = rollValues[2];
         if (nCount === 1) {
-            fixedRoll = `${nCount}d${nSize}`
+            fixedRoll = `${nCount}d${nSize} `
         } else {
             const nSizeAdjusted = Math.floor(nSize / nCount);
             const nRemainder = nSize % nCount; // nSize - (nSizeAdjusted * nCount);
 
             if (nCount > nSizeAdjusted) {
-                fixedRoll = `${nSizeAdjusted}d${nCount}`;
+                fixedRoll = `${nSizeAdjusted}d${nCount} `;
             } else {
-                fixedRoll = `${nCount}d${nSizeAdjusted}`;
+                fixedRoll = `${nCount}d${nSizeAdjusted} `;
             }
 
             if (nRemainder > 0) {
-                fixedRoll += `+${nRemainder}`
+                fixedRoll += `+ ${nRemainder} `
             } else if (nRemainder < 0) {
-                fixedRoll += `${nRemainder}`
+                fixedRoll += `${nRemainder} `
             }
         }
 
