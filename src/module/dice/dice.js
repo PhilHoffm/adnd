@@ -864,7 +864,7 @@ export class DiceManager {
             if (targetToken) {
                 dd.options.label +=
                     ` against` +
-                    `< div data - id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div > `;
+                    `<div data-id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div> `;
                 if (bSuccess) {
 
                     //TODO add in checks for displacement here.
@@ -983,7 +983,10 @@ export class DiceManager {
                 roll: roll,
                 rollMode: dd.situational.rollMode,
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
-                flags: { actor: dd.source, item: dd.item, criticaled, fumbled, action: dd.data.sourceAction, targetLoc: targetToken.id }
+                flags: {
+                    actor: dd.source, item: dd.item, criticaled, fumbled,
+                    action: dd.data.sourceAction, targetLoc: targetToken ? targetToken.id : undefined
+                }
             };
             ChatMessage.create(chatData);
 
