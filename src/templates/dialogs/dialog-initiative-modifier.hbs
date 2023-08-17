@@ -1,10 +1,12 @@
 <form>
-  {{#if flavor}}<h3>{{{flavor}}}</h3>{{/if}}
+  {{#if flavor}}
+    <h3>{{{flavor}}}</h3>
+  {{/if}}
   <div class="flexrow">
-      <b>{{question}}</b>
-      <div >
-        <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" data-dtype="Number" />
-      </div>
+    <b>{{question}}</b>
+    <div>
+      <input name="modifier" type="text" value="{{#if defmod}}{{defmod}}{{else}}{{/if}}" data-dtype="Number" />
+    </div>
   </div>
   <div class="flexrow">
     <b>Casting Spell</b>
