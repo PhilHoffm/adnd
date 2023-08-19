@@ -437,6 +437,7 @@ export class ARSTokenDocument extends TokenDocument {
             sightAngle: 360,
             visionMode: 'basic',
         };
+        let detectionModes = token.actor.prototypeToken.detectionModes;
 
         // Iterate through active effects on the token's actor
         for (const effect of token.actor.getActiveEffects()) {
@@ -444,12 +445,14 @@ export class ARSTokenDocument extends TokenDocument {
             for (const change of effect.changes) {
                 // Check if the change affects vision and has a value
                 if (change.key === "special.vision" && change.value.length) {
+                    const details = JSON.parse(change.value.toLowerCase());
+
                     try {
                         // Parse change value as JSON
-                        const details = JSON.parse(change.value.toLowerCase());
                         const range = parseInt(details.range);
                         const sightAngle = parseInt(details.angle) || 360;
                         const visionMode = details.mode || 'basic';
+
 
                         // Update vision settings if the new range is greater
                         if (sight.range < range) {
@@ -461,6 +464,11 @@ export class ARSTokenDocument extends TokenDocument {
                     } catch (err) {
                         // Show error notification if the change value is not formatted correctly
                         ui.notifications.error(`VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`);
+                    }
+
+                    const effectDetectionModes = details.detectionmodes || undefined;
+                    if (effectDetectionModes) {
+                        detectionModes = effectDetectionModes;
                     }
                 }
             }
@@ -495,7 +503,7 @@ export class ARSTokenDocument extends TokenDocument {
                 setSight(token.actor);
             }
         }
-        return sight;
+        return [sight, detectionModes];
     }
     /**
     * Update token vision based on effects applied
@@ -503,14 +511,15 @@ export class ARSTokenDocument extends TokenDocument {
     async updateSight() {
         // If the user is not the game master, exit early
         if (game.user.isGM && game.ars.config.settings.automateVision) {
-            const sight = this.getSightSettings();
+            const [sight, detectionModes] = this.getSightSettings();
             // Check if the actor has the 'blind' status effect
             const blind = this.actor.hasStatusEffect('blind');
 
             // If the actor is not blind, update the token's vision settings
             if (!blind) {
                 try {
-                    await this.update({ sight });
+                    await this.update({ sight, detectionModes });
+                    // await this.update({ detectionModes });
                 } catch (err) {
                     console.warn(`${this.name}'s token update for vision failed. ${err}`);
                 }
