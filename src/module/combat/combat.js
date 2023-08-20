@@ -154,11 +154,7 @@ export class CombatManager {
             let specialMetal = false;
 
             // Calculate target's magic potency resistance.
-            const magicPotencyMod = targetActor?.system?.resistances?.magicpotency ?
-                parseInt(utilitiesManager.evaluateFormulaValue(targetActor.system.resistances.magicpotency, targetActor.getRollData())) : 0;
-            let targetMagicPotency = targetActor?.system?.resistances ?
-                targetActor.system.resistances.weapon.magicpotency : 0;
-            if (targetMagicPotency < magicPotencyMod) targetMagicPotency = magicPotencyMod;
+            let targetMagicPotency = targetActor.magicPotencyDefense();
 
             // Calculate item's magic potency.
             let itemPotency = sourceItem.type === 'weapon' ? sourceItem.system.attack.magicPotency : 0;
@@ -174,13 +170,9 @@ export class CombatManager {
             const itemProperties = sourceItem ? Object.values(sourceItem.system.attributes.properties || []) : [];
 
             // Calculate the effective magic potency.
-            let magicPotency = sourceActor.effectiveMagicPotency();
+            let magicPotency = sourceActor.magicPotencyOffense();
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
-
-            const potencyFormulaValue = sourceActor.system.mods?.formula?.potency?.attack ? utilitiesManager.evaluateFormulaValue(sourceActor.system.mods?.formula?.potency?.attack, sourceActor.getRollData()) : 0;
-            if (potencyFormulaValue && !isNaN(potencyFormulaValue) && potencyFormulaValue > magicPotency)
-                magicPotency = potencyFormulaValue;
 
             // Create a list of properties from the item and action.
             const propertiesList = itemProperties.concat(actionProperties).map(entry => entry.trim().toLowerCase());
@@ -316,7 +308,7 @@ export class CombatManager {
                     if (change.key === `system.mods.${resistanceType}`) {
                         // Parse resistances and compare them to the current damage type
                         const resists = change.value.toLowerCase().split(",").map(text => text.trim());
-                        if (resists.includes(dmgType.toLowerCase())) {
+                        if (resists.includes('all') || resists.includes(dmgType.toLowerCase())) {
                             // Apply the appropriate resistance/immunity/vulnerability modification
                             switch (resistanceType) {
                                 case 'immune':

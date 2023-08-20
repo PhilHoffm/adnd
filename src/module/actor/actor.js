@@ -2395,7 +2395,9 @@ export class ARSActor extends Actor {
 
 
   /**
-   * Calculates the effective magic potency based on the type, hit dice, and system modifiers
+   * Calculates the effective magic potency for attack/damage
+   * 
+   * based on the type, hit dice, and system modifiers
    * 
    * Table 48: Hit Dice Vs. Immunity
    * Hit Dice             Hits creatures requiring
@@ -2408,7 +2410,7 @@ export class ARSActor extends Actor {
    * 
    * return nMod 
    */
-  effectiveMagicPotency() {
+  magicPotencyOffense() {
     // Initialize the magic potency modifier
     let magicPotencyModifier = 0;
 
@@ -2433,21 +2435,47 @@ export class ARSActor extends Actor {
 
     // Get the magic potency system modifier, defaulting to 0 if not set
     const systemMagicPotencyModifier = parseInt(this.system.mods?.magicpotency) || 0;
+    magicPotencyModifier += systemMagicPotencyModifier;
+
+    // get effect potency to hit formula 
+    const potencyFormulaValue = this.system.mods?.formula?.potency?.attack ?
+      utilitiesManager.evaluateFormulaValue(this.system.mods.formula.potency?.attack, this.getRollData()) : 0;
+    if (potencyFormulaValue && !isNaN(potencyFormulaValue))
+      magicPotencyModifier += potencyFormulaValue;
 
     // Set the final magic potency modifier as the greater of the calculated modifier or the system modifier
-    if (!magicPotencyModifier || magicPotencyModifier < systemMagicPotencyModifier) {
-      magicPotencyModifier = systemMagicPotencyModifier;
-    }
+    // if (!magicPotencyModifier || magicPotencyModifier < systemMagicPotencyModifier) {
+    //   magicPotencyModifier = systemMagicPotencyModifier;
+    // }
 
-    // check for 
-    const potencyResistFormula = utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
-    if (potencyResistFormula && !isNaN(potencyResistFormula))
-      magicPotencyModifier += potencyResistFormula;
 
     // Return the final magic potency modifier
     return magicPotencyModifier;
   }
 
+  /**
+   * 
+   * Calculate the total magicPotency RESIST (required to hit)
+   * 
+   * @returns {Number} Calculated total magic potency required to hit this actor
+   */
+  magicPotencyDefense() {
+    // get the base version of magic potency resist (npcs)
+    let potencyResist = this.system?.resistances?.weapon?.magicpotency || 0;
+
+    // check the additional (effects/etc) resistances for magic potency
+    const potencyResistMods = this.system.mods?.resists?.magicpotency || 0;
+    potencyResist += potencyResistMods;
+
+    // check for formula style (effects)
+    const potencyResistFormula =
+      utilitiesManager.evaluateFormulaValue(this.system.mods?.formula?.potency?.resist, this.getRollData()) || 0;
+    if (potencyResistFormula && !isNaN(potencyResistFormula))
+      potencyResist += potencyResistFormula;
+
+    // all added together, return
+    return potencyResist;
+  }
 
   /**
    * 
