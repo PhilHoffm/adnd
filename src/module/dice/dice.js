@@ -323,7 +323,7 @@ export class DiceManager {
             if (!game.user.isGM) return;
         }
         else if (!dd.isCastSpell && dd.action && game.ars.config.chargedActions.includes(dd.action.type) && dd.action.resource.type != 'none') {
-            if (!await utilitiessManager.useActionCharge(dd.source, dd.item, dd.action)) {
+            if (!await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action)) {
                 const resourceUsed = game.i18n.localize(game.ars.config.consumed[dd.action.resource.type] ?? 'uses');
                 console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
                 ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);

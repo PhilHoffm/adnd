@@ -815,15 +815,19 @@ export class ARSActor extends Actor {
     if (Object.values(this.activeClasses).length) {
       let acDexMod = 0;
       this.classes.forEach((classEntry) => {
-        // const newAcDex = parseInt(classEntry.classDetails?.acDex) || 0;
         const newAcDex = parseInt(utilitiesManager.evaluateFormulaValue(classEntry.system.features.acDexFormula, rollData)) || 0;
         if (acDexMod > newAcDex) acDexMod = newAcDex;
       });
-      if (acDexMod) {
-        const dexACOverride = data.mods?.ac?.formula?.dex ? utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.dex, rollData) : 0;
-        data.armorClass.dex = acDexMod;
-      }
+
+      data.armorClass.dex = acDexMod;
     }
+
+    if (data.mods?.ac?.formula?.dex) {
+      const dexACOverride = data.mods?.ac?.formula?.dex ?
+        utilitiesManager.evaluateFormulaValue(data.mods.formula.ac.dex, rollData) : 0;
+      data.armorClass.dex = dexACOverride;
+    }
+
 
     /**
      * ActiveEffect
