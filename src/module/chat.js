@@ -525,8 +525,8 @@ async function chatAction(event) {
         case "cast-roll":
             DiceManager.rollCast(dd);
             break;
-			
-		case "cast-shape-template":
+
+        case "cast-shape-template":
             PlaceCastShape.placeCastShape(dd);
             break;
 
@@ -544,10 +544,14 @@ async function chatAction(event) {
 
         case "use-roll":
             const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action);
-            if (itemUsed) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`, dd.item.img)
+            if (dd.item) {
+                if (itemUsed) {
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`, dd.item.img)
+                } else {
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`, dd.item.img)
+                }
             } else {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`, dd.item.img)
+                ui.notifications.error(`No item found for this use. ${/^Actor\.[^.]*$/.test(dd.action.parentuuid) ? 'Action "use" does not work on actors' : ''}.`)
             }
             break;
 
