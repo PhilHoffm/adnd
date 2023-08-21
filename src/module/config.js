@@ -2384,67 +2384,67 @@ ARS.weaponVarmor = {
 ARS.statusEffects = [
     {
         "id": "encumbrance-light",
-        "label": "EFFECT.encumbrance-light",
+        "label": "STATUSEFFECT.encumbrance-light",
         "icon": "systems/ars/icons/general/encumbrance-light.png"
     },
     {
         "id": "encumbrance-moderate",
-        "label": "EFFECT.encumbrance-moderate",
+        "label": "STATUSEFFECT.encumbrance-moderate",
         "icon": "systems/ars/icons/general/encumbrance-moderate.png"
     },
     {
         "id": "encumbrance-heavy",
-        "label": "EFFECT.encumbrance-heavy",
+        "label": "STATUSEFFECT.encumbrance-heavy",
         "icon": "systems/ars/icons/general/encumbrance-heavy.png"
     },
     {
         "id": "encumbrance-severe",
-        "label": "EFFECT.encumbrance-severe",
+        "label": "STATUSEFFECT.encumbrance-severe",
         "icon": "systems/ars/icons/general/encumbrance-severe.png"
     },
     {
         "id": "cover-25%",
-        "label": "EFFECT.cover25",
+        "label": "STATUSEFFECT.cover25",
         "icon": "systems/ars/icons/svg/shield25.svg"
     },
     {
         "id": "cover-50%",
-        "label": "EFFECT.cover50",
+        "label": "STATUSEFFECT.cover50",
         "icon": "systems/ars/icons/svg/shield50.svg"
     },
     {
         "id": "cover-75%",
-        "label": "EFFECT.cover75",
+        "label": "STATUSEFFECT.cover75",
         "icon": "systems/ars/icons/svg/shield75.svg"
     },
     {
         "id": "cover-90%",
-        "label": "EFFECT.cover90",
+        "label": "STATUSEFFECT.cover90",
         "icon": "systems/ars/icons/svg/shield90.svg"
     },
     {
         "id": "concealed-25%",
-        "label": "EFFECT.concealed25",
+        "label": "STATUSEFFECT.concealed25",
         "icon": "icons/consumables/plants/dried-leaf-stem-herb-brown.webp"
     },
     {
         "id": "concealed-50%",
-        "label": "EFFECT.concealed50",
+        "label": "STATUSEFFECT.concealed50",
         "icon": "icons/consumables/plants/dried-pointy-stems-brown.webp"
     },
     {
         "id": "concealed-75%",
-        "label": "EFFECT.concealed75",
+        "label": "STATUSEFFECT.concealed75",
         "icon": "icons/consumables/plants/grass-dried-bundle-brown.webp"
     },
     {
         "id": "concealed-90%",
-        "label": "EFFECT.concealed90",
+        "label": "STATUSEFFECT.concealed90",
         "icon": "icons/magic/nature/root-vine-barrier-wall-brown.webp"
     },
     {
         "id": "charge",
-        "label": "EFFECT.charge",
+        "label": "STATUSEFFECT.charge",
         "icon": "icons/creatures/mammals/ox-bull-horned-glowing-orange.webp"
     }
 

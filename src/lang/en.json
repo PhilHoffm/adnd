@@ -688,7 +688,7 @@
         "ApplyHalfDamage": "Apply 1/2 Damage to Current Target",
         "ApplyQuarterDamage": "Apply 1/4 Damage to Current Target"
     },
-    "EFFECT": {
+    "STATUSEFFECT": {
         "charge": "Charge",
         "concealed25": "25% Concealed",
         "concealed50": "50% Concealed",

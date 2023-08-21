@@ -141,16 +141,23 @@ export class ARSItemSheet extends ItemSheet {
     // console.log("item.js _prepareSubItems", duplicate(data));
 
     if (data.system.itemList) {
-      // data.system.itemList.forEach((entry) => {
       for (const entry of data.system.itemList) {
         if (!data.item.actor && !entry.uuid) {
           console.log("item-sheet.js _prepareSubItems", `Item ${data.item.name} contains ${entry.name} and it does not have actor/owner and is missing uuid.`, { data, entry });
           continue;
         }
 
-        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
+        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+        // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
+        // const item = data.item.actor ?
+        //   await utilitiesManager.getItem(entry.id) :
+        //   await fromUuid(entry.uuid);
         // console.log("item.js _prepareSubItems===> 1", { item });
         if (item) {
+          // if (!entry.uuid) {
+          entry.uuid = item.uuid;
+          // }
+
           if (!entry.type || entry.type !== item.type) {
             entry.type = item.type;
           }
@@ -159,9 +166,6 @@ export class ARSItemSheet extends ItemSheet {
           }
           if (!entry.img || entry.img !== item.img) {
             entry.img = item.img;
-          }
-          if (!entry.uuid) {
-            entry.uuid = item.uuid;
           }
           if (!entry.id) {
             entry.id = item.id;
@@ -446,7 +450,7 @@ export class ARSItemSheet extends ItemSheet {
 
     bundle.push({ id: created.id, uuid: created.uuid });
 
-    this.object.update({ 'system.itemList': bundle });
+    await this.object.update({ 'system.itemList': bundle });
   }
 
 
