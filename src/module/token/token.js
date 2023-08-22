@@ -445,13 +445,16 @@ export class ARSTokenDocument extends TokenDocument {
             for (const change of effect.changes) {
                 // Check if the change affects vision and has a value
                 if (change.key === "special.vision" && change.value.length) {
-                    const details = JSON.parse(change.value.toLowerCase());
+                    // we need some of these to not have case adjusted
+                    const details = JSON.parse(change.value);
+                    // 
+                    const detailsLowerCase = JSON.parse(change.value.toLowerCase());
 
                     try {
                         // Parse change value as JSON
-                        const range = parseInt(details.range);
-                        const sightAngle = parseInt(details.angle) || 360;
-                        const visionMode = details.mode || 'basic';
+                        const range = parseInt(detailsLowerCase.range);
+                        const sightAngle = parseInt(detailsLowerCase.angle) || 360;
+                        const visionMode = detailsLowerCase.mode || 'basic';
 
 
                         // Update vision settings if the new range is greater
@@ -466,7 +469,7 @@ export class ARSTokenDocument extends TokenDocument {
                         ui.notifications.error(`VISION data field "${change.value}" is formatted incorrectly. It must be at least "sightRange#"`);
                     }
 
-                    const effectDetectionModes = details.detectionmodes || undefined;
+                    const effectDetectionModes = details.detectionModes || undefined;
                     if (effectDetectionModes) {
                         detectionModes = effectDetectionModes;
                     }

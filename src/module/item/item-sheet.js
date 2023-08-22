@@ -147,7 +147,11 @@ export class ARSItemSheet extends ItemSheet {
           continue;
         }
 
-        const item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+        let item = data.item.actor ? data.item.actor.items.get(entry.id) : await utilitiesManager.getItem(entry.id);
+        // if the above fails to find a item lets try from uuid if no id listed.
+        if (!item && !data.item.actor && !entry.id)
+          item = await fromUuid(entry.uuid);
+
         // const item = data.item.actor ? data.item.actor.items.get(entry.id) : await fromUuid(entry.uuid)
         // const item = data.item.actor ?
         //   await utilitiesManager.getItem(entry.id) :
