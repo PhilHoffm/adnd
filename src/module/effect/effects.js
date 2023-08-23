@@ -627,7 +627,16 @@ export function getAuraInfo(effect) {
         // game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY:
         // game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL:
         // game.ars.const.TOKEN_DISPOSITIONS.HOSTILE:
+
+        // default to hostile disposition
         let disposition = game.ars.const.TOKEN_DISPOSITIONS.HOSTILE;
+
+        //TODO: allow comma separated faction list
+        // const friendlyFaction = ['ally', 'friendly', 'friend', 'neutral', 'all'];
+        // const factionsList = details.faction.toLowerCase().split(',').map(text => text.trim());
+        // if (factionsList.some(faction => friendlyFaction.includes(faction))) {
+        //     disposition = game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
+        // }
 
         switch (details.faction) {
             case 'self':

@@ -2724,12 +2724,18 @@ export class ARSActor extends Actor {
           break;
 
         case 'type':
-          const types = actor.type === 'character' ?
-            [actor.details?.race?.name?.toLowerCase()?.trim()] :
-            actor.details.type.toLowerCase().split(',').map(text => text.trim());
-          const triggerTypes = triggerValue?.toLowerCase().split(',').map(text => text.trim());
-          const foundTypeMatch = triggerTypes?.some(typeTrigger => { return types.includes(typeTrigger) })
-          if (foundTypeMatch) _applyModifierFormula(direction, details);
+          let types = actor.type === 'character' ?
+            actor.details?.race?.name?.toLowerCase()?.trim() : undefined;
+          if (actor.type !== 'character') {
+            if (actor.system.details.type) {
+              types = actor.system.details.type.toLowerCase().split(',').map(text => text.trim());;
+            }
+          }
+          if (types?.length) {
+            const triggerTypes = triggerValue?.toLowerCase().split(',').map(text => text.trim());
+            const foundTypeMatch = triggerTypes?.some(typeTrigger => { return types.includes(typeTrigger) })
+            if (foundTypeMatch) _applyModifierFormula(direction, details);
+          }
           break;
 
         case 'size':

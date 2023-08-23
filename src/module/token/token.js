@@ -646,7 +646,19 @@ export class ARSTokenDocument extends TokenDocument {
             // console.log("token.js auraManagement", { tokenDistance })
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura 
-            if ((auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition) && tokenDistance < auraInfo.distance) {
+            let activeTarget =
+                (auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition);
+
+            // self aura
+            // TODO: add various tests for affected faction
+            // if (auraInfo.faction === 'self') {
+            //     if (t.document === token)
+            //         activeTarget = true;
+            // } else {
+            //     activeTarget = false;
+            // }
+
+            if (activeTarget && tokenDistance < auraInfo.distance) {
                 if (game.ars?.config?.settings?.debugMode)
                     console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.name}`, { token, t, effect, auraInfo })
                 //Check that effect isnt applied already
@@ -683,7 +695,9 @@ export class ARSTokenDocument extends TokenDocument {
 
             } else {
                 // token out of aura, remove effects that were applied
-                const matchingIds = t.document.actor?.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID }).map(e => e.id);
+                const matchingIds =
+                    t.document.actor?.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID })
+                        .map(e => e.id);
                 // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                 if (matchingIds.length) {
                     console.log("token.js auraManagement out of AURA REMOVE", { matchingIds })
