@@ -123,6 +123,7 @@
                 "override": "Override",
                 "upgrade": "Upgrade"
             },
+            "expand": "Expand",
             "group": {
                 "create": "Create action in this group"
             },
@@ -657,6 +658,10 @@
             "custom": "Custom"
         },
         "title": "Advanced Roleplaying System",
+        "tooltip": {
+            "expandview": "Click to expand view",
+            "collapseview": "Click to collapse view"
+        },
         "total": "Total",
         "treasureType": "Treasure Type",
         "type": "Type",

@@ -101,6 +101,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     flex-shrink: 1;
   }
 
+  .memslot-collapse {
+    margin: auto;
+  }
+
+  .memslot-expanded {
+    margin-bottom: 10px;
+  }
+
   .initiative-roll-speed {
     flex-grow: 0;
     flex-basis: 25px;

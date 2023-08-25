@@ -218,13 +218,15 @@
                 background-repeat: no-repeat;
                 // height:100%;
                 // background-size: 70px 55px;
-                background-size: 90%;
+                background-size: 100%;
             }
             .armor-icon {
                 background-image: url("icons/general/shield.webp");
+                background-size: 90%;
             }
             .hp-icon {
                 background-image: url("icons/general/health.webp");
+                background-size: 120%;
             }
             .movement-icon {
                 // background-size: 36px 47px;

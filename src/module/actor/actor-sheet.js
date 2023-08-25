@@ -1012,7 +1012,7 @@ export class ARSActorSheet extends ActorSheet {
     const index = li.dataset.index;
     const level = li.dataset.level || 0;
 
-    // console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
+    console.log("actor-sheet.js", "memorizationControl", { element, dataset, li, level, index, type, actionToPerform });
 
 
     if (actionToPerform) {
@@ -1020,8 +1020,17 @@ export class ARSActorSheet extends ActorSheet {
       // if (memSlots[type][level][index].cast && !game.user.isGM)
       //   return ui.notifications.error(`GM is required to toggle use or remove memorized spell for spell slots once it's been used.`)
 
-      if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
+      // if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
+
+      let confirmed = false;
+      if (['toggle-collapse'].includes(actionToPerform)) {
+        // toggle flag to collapse/expand the view of combat tab memorized spells by level
+        const currentExpanded = await this.actor.getFlag("ars", `memslotview.${type}.${level}`);
+        this.actor.setFlag("ars", `memslotview.${type}.${level}`, !currentExpanded);
+      } else {
+        confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
         switch (actionToPerform) {
+
           case "remove":
             memSlots[type][level][index] = {
               name: null,
@@ -1037,9 +1046,10 @@ export class ARSActorSheet extends ActorSheet {
             memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
             break;
         }
-
-        await this.actor.update({ "system.spellInfo.memorization": memSlots })
       }
+
+      if (confirmed)
+        await this.actor.update({ "system.spellInfo.memorization": memSlots })
     }
   }
 
@@ -1800,11 +1810,9 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     // go through each class and add in spell slots for levelIndex
-    // this.actor.classes.forEach((classEntry) => {
     for (const classEntry of this.actor.classes) {
       const currentRanks = Object.values(classEntry.system.ranks);
       const maxLevelIndex = classEntry.system.advancement.length - 1;
-      // if (levelIndex <= currentRanks.length - 1) {
       if (maxLevelIndex >= 0) {
         for (const spellType of ['arcane', 'divine']) {
           // set "effective cast level"
@@ -1813,9 +1821,15 @@ export class ARSActorSheet extends ActorSheet {
           }
 
           // iterate over each level of spell and add slots in total
-          // Object.values(dataBundle.slots[spellType].value).forEach((value, spellLevel) => {
-          // for (const fuckoff of Object.values(dataBundle.slots[spellType].value)((value, spellLevel) => {
           for (let spellLevel = 0; spellLevel < Object.values(dataBundle.slots[spellType].value).length; spellLevel++) {
+
+            // // spell slots will change for this
+            // if (dataBundle.slots[spellType].value[spellLevel] &&
+            //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
+            //   // force the slot to be expanded on character sheet
+            //   this.actor.setFlag("ars", `memslotview.${spellType}.${spellLevel}`, true);
+            // }
+
             dataBundle.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
           }
 

@@ -2725,10 +2725,10 @@ export class ARSActor extends Actor {
 
         case 'type':
           let types = actor.type === 'character' ?
-            actor.details?.race?.name?.toLowerCase()?.trim() : undefined;
+            actor.details?.race?.name?.toLowerCase().split(',').map(text => text.trim()) : undefined;
           if (actor.type !== 'character') {
             if (actor.system.details.type) {
-              types = actor.system.details.type.toLowerCase().split(',').map(text => text.trim());;
+              types = actor.system.details.type.toLowerCase().split(',').map(text => text.trim());
             }
           }
           if (types?.length) {

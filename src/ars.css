@@ -912,6 +912,12 @@ input.resource-percent {
   margin-right: 1px;
   flex-shrink: 1;
 }
+.item-titles .memslot-collapse, .item-list .memslot-collapse {
+  margin: auto;
+}
+.item-titles .memslot-expanded, .item-list .memslot-expanded {
+  margin-bottom: 10px;
+}
 .item-titles .initiative-roll-speed, .item-list .initiative-roll-speed {
   flex-grow: 0;
   flex-basis: 25px;
@@ -1312,13 +1318,15 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 90%;
+  background-size: 100%;
 }
 .character .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .armor-icon {
   background-image: url("icons/general/shield.webp");
+  background-size: 90%;
 }
 .character .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .hp-icon {
   background-image: url("icons/general/health.webp");
+  background-size: 120%;
 }
 .character .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .movement-icon {
   background-image: url("icons/general/leather-boot.webp");
