@@ -3175,7 +3175,7 @@ export class ARSActor extends Actor {
   }
 
   // Function to apply status effects
-  statusModifiers() {
+  statusModifiers(targetToken = undefined) {
     const actor = this;
     const variant = parseInt(game.ars.config.settings.systemVariant);
 
@@ -3271,7 +3271,7 @@ export class ARSActor extends Actor {
     function applyStatusEffect(status, effectFn, statusList) {
       // Check if the current instance has the given status or the status is on an effect
       if (this.hasStatusEffect(status) || isStatusInActiveEffects(status)) {
-        effectFn();
+        effectFn(targetToken);
         // Add the status to the status list if it's not already included
         if (!statusList.includes(status)) {
           statusList.push(status);
@@ -3282,9 +3282,25 @@ export class ARSActor extends Actor {
     const statusEffects = [
       {
         status: 'invisible',
-        effect: () => {
-          statusEffect.attack.value += 2;
-          statusEffect.attacked.value += -4;
+        effect: (targetToken) => {
+
+          if (targetToken) {
+            function isSeeInvisibilityEnabled(array) {
+              console.log("")
+              return array.some(item => item.id === "seeInvisibility" && item.enabled);
+            }
+
+            if (actor.hasStatusEffect('invisible') &&
+              !isSeeInvisibilityEnabled(targetToken.object.detectionModes)) {
+              statusEffect.attack.value += 2;
+            }
+            if (!isSeeInvisibilityEnabled(targetToken.object.detectionModes)) {
+              statusEffect.attacked.value += -4;
+            }
+          } else {
+            statusEffect.attack.value += 2;
+            statusEffect.attacked.value += -4;
+          }
         },
       },
       {

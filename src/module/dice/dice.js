@@ -563,8 +563,8 @@ export class DiceManager {
         let rangeModifier = 0;
 
         const statusEffects = {
-            self: dd.source.statusModifiers(),
-            target: targetToken ? targetToken?.actor.statusModifiers() : undefined,
+            self: dd.source.statusModifiers(targetToken),
+            target: targetToken ? targetToken?.actor.statusModifiers(dd.source.getToken()) : undefined,
         };
         const attackMods = {
             effects: {
