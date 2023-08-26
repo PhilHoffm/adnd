@@ -2570,7 +2570,7 @@ export class ARSActor extends Actor {
 
   /**
   * 
-  * 
+  * GEt trigger type modifiers
   * 
   * @param {*} actor (target)
   * @param {*} thisActor (this)
@@ -3289,16 +3289,21 @@ export class ARSActor extends Actor {
               return array.some(item => item.id === "seeInvisibility" && item.enabled);
             }
 
+            // if person is invis and target doesnt see invis then actor gets +2 to hit them
             if (actor.hasStatusEffect('invisible') &&
               !isSeeInvisibilityEnabled(targetToken.detectionModes)) {
               statusEffect.attack.value += 2;
             }
+            //if the target cannot be seen, they are harder to hit (-4)
             if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
               statusEffect.attacked.value += -4;
+              statusEffect.save.all += 4;
             }
           } else {
             statusEffect.attack.value += 2;
             statusEffect.attacked.value += -4;
+            // v0/v1, couldnt find this in v2 but it probably should be there also
+            statusEffect.save.all += 4;
           }
         },
       },
@@ -3317,6 +3322,9 @@ export class ARSActor extends Actor {
         status: 'stun',
         effect: () => {
           statusEffect.attacked.value += 4;
+          if (variant === 0 || variant === 1) {
+            statusEffect.attack.value += -4;
+          }
         },
       },
       {
