@@ -3284,17 +3284,16 @@ export class ARSActor extends Actor {
         status: 'invisible',
         effect: (targetToken) => {
 
-          if (targetToken) {
+          if (targetToken && targetToken.detectionModes) {
             function isSeeInvisibilityEnabled(array) {
-              console.log("")
               return array.some(item => item.id === "seeInvisibility" && item.enabled);
             }
 
             if (actor.hasStatusEffect('invisible') &&
-              !isSeeInvisibilityEnabled(targetToken.object.detectionModes)) {
+              !isSeeInvisibilityEnabled(targetToken.detectionModes)) {
               statusEffect.attack.value += 2;
             }
-            if (!isSeeInvisibilityEnabled(targetToken.object.detectionModes)) {
+            if (!isSeeInvisibilityEnabled(targetToken.detectionModes)) {
               statusEffect.attacked.value += -4;
             }
           } else {
