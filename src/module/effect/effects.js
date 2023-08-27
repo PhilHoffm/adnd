@@ -135,15 +135,12 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
         return str.replace(regex, () => data.shift());
     }
     const _evaluateFormulaValue = (match, formulaActor, regexCleanup, p1, offset, string) => {
-        console.log("effects.js applyActionEffect ", { match, formulaActor, regexCleanup, p1, offset, string });
+        // console.log("effects.js applyActionEffect ", { match, formulaActor, regexCleanup, p1, offset, string });
         /// evaluate [[1d6]] or [[@valid.formula +3]] in key/value before applying
-        // let formula = p1.replace(/[\{}]/g, '');
-        // let formula = p1.replace(/[\[\[\]\]]/g, '');
         let formula = p1.replace(regexCleanup, '');
-        console.log("effects.js applyActionEffect ", { formula });
+        // console.log("effects.js applyActionEffect ", { formula });
         // const rollData = { system: targetToken.actor.getRollData() };
         //be able to formulate source or target actor using {{}} for source and [[]] for target
-        // const rollData = useSource? sourceActor.getRollData(): targetToken.actor.getRollData();
         const rollData = formulaActor ? formulaActor.getRollData() : null;
         const formulaResult = utilitiesManager.evaluateFormulaValue(formula, rollData);
         // console.log("effects.js applyActionEffect ", { formulaResult });
@@ -152,7 +149,6 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     const _evalKeys = async (changes) => {
         for (let index = 0; index < changes.length; index++) {
             // manage "dice rolls" within the key/value
-            // const regEx = new RegExp("(\\[.*\\])", "ig");
             //be able to formulate source or target actor using {{}} for source and [[]] for target
             const regExSource = new RegExp("({{.*}})", "ig");
             const regExSourceCleanup = /[\{\}]/g;
