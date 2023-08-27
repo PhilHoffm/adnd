@@ -3322,15 +3322,17 @@ export class ARSActor extends Actor {
         status: 'stun',
         effect: () => {
           statusEffect.attacked.value += 4;
-          if (variant === 0 || variant === 1) {
-            statusEffect.attack.value += -4;
-          }
+
+          statusEffect.attack.value += -4;
+          statusEffect.ac.tags.push('rear');
         },
       },
       {
         status: 'paralysis',
         effect: () => {
           statusEffect.attacked.value += 4;
+
+          statusEffect.ac.tags.push('rear');
         },
       },
       {
@@ -3339,12 +3341,15 @@ export class ARSActor extends Actor {
           statusEffect.attacked.melee += 4;
           statusEffect.attacked.ranged += -2;
           statusEffect.attacked.thrown += -2;
+
+          statusEffect.ac.tags.push('rear');
         },
       },
       {
         status: 'restrain',
         effect: () => {
           statusEffect.attacked.value += 2;
+          statusEffect.ac.tags.push('rear');
         },
       },
       {
