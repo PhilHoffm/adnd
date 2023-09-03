@@ -1513,6 +1513,8 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
  * 
  * @param {*} actor 
  * @param {*} copperBaseGiven 
+ * @param {string} [specificCurrencyType] - Optional: The specific type of currency to update or add.
+ * 
  * @returns { change: change }
  * 
  */
@@ -1579,7 +1581,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
 
 //     return { ...change }
 // }
-export async function giveCurrency(actor, copperBaseGiven) {
+export async function giveCurrency(actor, copperBaseGiven, specificCurrencyType = null) {
     const variant = game.ars.config.settings.systemVariant;
     const currencyBaseExchange = ARS.currencyValue[variant];
     const currencies = Object.keys(currencyBaseExchange);
@@ -1603,20 +1605,17 @@ export async function giveCurrency(actor, copperBaseGiven) {
             remainingChange -= (count * currencyBaseExchange[currencyOrder]);
 
             // Try to update the actor's existing currency items
-            let updated = false;
-            for (const coinItem of actor.carriedCurrencyItems) {
+            const coinItem = actor.carriedCurrencyItems.find(coinItem => {
                 const currencyType = coinItem.system.cost.currency.toLowerCase();
-                if (currencyOrder === currencyType) {
-                    const quantity = parseInt(coinItem.system.quantity) || 0;
-                    const newQuantity = quantity + count;
-                    await coinItem.update({ 'system.quantity': newQuantity });
-                    updated = true;
-                    break;
-                }
-            }
-
-            // If not updated, prepare to create a new currency item
-            if (!updated) {
+                return currencyOrder === currencyType && (!specificCurrencyType || specificCurrencyType === currencyType);
+            });
+            if (coinItem) {
+                // update existing coin item
+                const quantity = parseInt(coinItem.system.quantity) || 0;
+                const newQuantity = quantity + count;
+                await coinItem.update({ 'system.quantity': newQuantity });
+            } else {
+                // create coin item
                 change[currencyOrder] += Math.ceil(count);
                 const currencyName = game.i18n.localize(`ARS.currency.short.${currencyOrder}`) || 'Change';
                 const currencyWeight = (1 / ARS.currencyWeight[variant]);
