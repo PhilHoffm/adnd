@@ -3694,6 +3694,54 @@ export class ARSActor extends Actor {
     return lowestACHit(this.matrixSlice);
   }
 
+  /**
+   * 
+   * Give a specific coin type to actor
+   * 
+   * @param {*} actor 
+   * @param {*} copperBaseGiven 
+   * @param {*} currencyType 
+   * @returns 
+   */
+  async giveSpecificCurrency(amount, currencyType) {
+    const variant = game.ars.config.settings.systemVariant;
+    const currencyItems = [];
+    if (amount > 0) {
+      // Try to update the actor's existing currency items
+      const coinItem = this.carriedCurrencyItems.find(coinItem => {
+        const currentCurrencyType = coinItem.system.cost.currency.toLowerCase();
+        return currentCurrencyType === currencyType;
+      });
+      if (coinItem) {
+        // update existing coin item
+        const quantity = parseInt(coinItem.system.quantity) || 0;
+        const newQuantity = quantity + amount;
+        await coinItem.update({ 'system.quantity': newQuantity });
+      } else {
+        // create coin item
+        const currencyName = game.i18n.localize(`ARS.currency.short.${currencyType}`) + ` ${game.i18n.localize("ARS.coins")}` || 'Change';
+        // currencyWeight is how many to a pound so we divide by 1 (so how much per pound)
+        const currencyWeight = (1 / ARS.currencyWeight[variant]);
+        const currencyData = {
+          name: currencyName,
+          type: 'currency',
+          img: ARS.icons.general.currency[currencyType],
+          system: {
+            'quantity': amount,
+            'weight': currencyWeight,
+            cost: {
+              currency: currencyType,
+            },
+          },
+        };
+        currencyItems.push(currencyData);
+      }
+    }
+
+    if (currencyItems.length > 0) {
+      await this.createEmbeddedDocuments("Item", currencyItems, { hideChanges: true });
+    }
+  }
 
 
 } // end export

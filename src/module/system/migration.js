@@ -6,20 +6,11 @@
 import * as debug from "../debug.js";
 
 export function migrationChecks() {
-    const needsUpgrade = '2023.04.01';
+    const needsUpgrade = '2023.08.17';
     const systemMigrationVersion = game.settings.get("ars", "systemMigrationVersion");
     // console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion }, game.system.version);
 
-    // if (!systemMigrationVersion) {
-    //     return game.settings.set("ars", "systemMigrationVersion", game.system.version);
-    // }
-
     const needsMigration = (systemMigrationVersion && isNewerVersion(needsUpgrade, systemMigrationVersion));
-    // if (!needsMigration) {
-    //     // if (game.system.version != systemMigrationVersion)
-    //     //     return game.settings.set("ars", "systemMigrationVersion", game.system.version);
-    //     return;
-    // }
 
     console.log("migration.js migrationChecks", { needsUpgrade, systemMigrationVersion, needsMigration }, game.system.version);
 
@@ -183,9 +174,9 @@ export const migrateActorData = function (actor, migrationData) {
     // Actor Data Updates
     if (actor.system) {
         // _migrateActorMovement(actor, updateData);
-        _migrateActorActions(actor, updateData);
-        _migrateActorEffects(actor, updateData)
-
+        // _migrateActorActions(actor, updateData);
+        // _migrateActorEffects(actor, updateData);
+        _migrateActorCurrency(actor, updateData);
     }
 
     // Migrate Owned Items
@@ -218,9 +209,9 @@ export const migrateItemData = function (item, migrationData) {
     const updateData = {};
 
     // _migrateCost(item, updateData);
-    _migrateItemClass(item, updateData);
-    _migrateItemActions(item, updateData)
-    _migrateItemEffects(item, updateData)
+    // _migrateItemClass(item, updateData);
+    // _migrateItemActions(item, updateData)
+    // _migrateItemEffects(item, updateData)
 
     // console.log(`migration.js migrateItemData ${item.name}`, { updateData })
     return updateData;
@@ -239,31 +230,32 @@ export const migrateSceneData = function (scene, migrationData) {
         const update = {};
 
         // _migrateTokenImage(t, update);
-        _migrateTokenObjects(t, update)
+        console.log("Migrating scene====>", scene);
+        _migrateTokenObjects(t, update, token)
 
         if (Object.keys(update).length) foundry.utils.mergeObject(t, update);
         if (!t.actorId || t.actorLink) {
-            t.actorData = {};
+            t.delta = {};
         }
         else if (!game.actors.has(t.actorId)) {
             t.actorId = null;
-            t.actorData = {};
+            t.delta = {};
         }
         else if (!t.actorLink) {
-            const actorData = duplicate(t.actorData);
+            const actorData = duplicate(t.delta);
             actorData.type = token.actor?.type;
             const update = migrateActorData(actorData, migrationData);
             ["items", "effects"].forEach(embeddedName => {
                 if (!update[embeddedName]?.length) return;
                 const updates = new Map(update[embeddedName].map(u => [u._id, u]));
-                t.actorData[embeddedName].forEach(original => {
+                t.delta[embeddedName].forEach(original => {
                     const update = updates.get(original._id);
                     if (update) foundry.utils.mergeObject(original, update);
                 });
                 delete update[embeddedName];
             });
 
-            foundry.utils.mergeObject(t.actorData, update);
+            foundry.utils.mergeObject(t.delta, update);
         }
         return t;
     });
@@ -278,25 +270,44 @@ export const migrateSceneData = function (scene, migrationData) {
  * @param {*} updateData 
  * @returns 
  */
-function _migrateTokenObjects(token, updateData) {
-    console.log(`migration.js _migrateTokenObjects ${token.name}`, { token, updateData })
+function _migrateTokenObjects(tokenObject, updateData, token) {
+    console.log(`migration.js _migrateTokenObjects ${tokenObject.name}`, { tokenObject, token, updateData })
 
-    // all of this is handled in the migrateActor...
+    _migrateNPCCurrency(token, updateData);
 
-    // if (token.actorData?.system?.actions?.length) {
-    //     _migrateActorActions(token.actorData, updateData);
-    // }
-    // if (token.actorData?.effects?.length) {
-    //     _migrateActorEffects(token.actorData, updateData);
-    // }
-    // if (token.actorData?.items?.length) {
-    //     for (const item of token.actorData.items) {
-    //         _migrateItemActions(item, updateData);
-    //         _migrateItemEffects(item, updateData);
-    //     }
-    // }
     return updateData;
 }
+
+/**
+ * 
+ * NPC currency is a bit different, we only migrate if they are on the map
+ * since currency can be a formula created when dropped
+ * 
+ * @param {*} token 
+ * @param {*} updateData 
+ * @returns 
+ */
+function _migrateNPCCurrency(token, updateData) {
+    console.log(`migration.js _migrateNPCCurrency ${token.name}`, { token, updateData })
+    if (token.uuid.includes('Scene') || token.uuid.includes('Token')) {
+        const actualActor = token.actor;
+        if (actualActor.system.currency) {
+            for (const coin in actualActor.system.currency) {
+                const count = parseInt(actualActor.system.currency[coin]) || 0;
+                if (count > 0) {
+                    console.warn(`Migrating coin type ${coin} for ${actualActor.name} to item style.`);
+                    try {
+                        actualActor.giveSpecificCurrency(count, coin);
+                        actualActor.update({ [`system.currency.${coin}`]: 0 });
+                    } catch (err) {
+                        console.error(err)
+                    }
+                }
+            }
+        }
+    }
+}
+
 /* -------------------------------------------- */
 // /**
 //  * 
@@ -322,6 +333,28 @@ function _migrateTokenObjects(token, updateData) {
 //     }
 //     return updateData;
 // }
+
+function _migrateActorCurrency(actor, updateData) {
+    console.log("migration.js _migrateActorCurrency", { actor, updateData })
+    if (actor.type === 'character') {
+        const actualActor = game.actors.get(actor._id);
+        console.log("_migrateActorCurrency actualActor", actualActor)
+        if (actualActor.system.currency) {
+            for (const coin in actualActor.system.currency) {
+                const count = parseInt(actualActor.system.currency[coin]) || 0;
+                if (count > 0) {
+                    console.warn(`Migrating coin type ${coin} for ${actualActor.name} to item style.`);
+                    try {
+                        actualActor.giveSpecificCurrency(count, coin);
+                        actualActor.update({ [`system.currency.${coin}`]: 0 });
+                    } catch (err) {
+                        console.error(err)
+                    }
+                }
+            }
+        }
+    }
+}
 
 /**
  * 
@@ -719,7 +752,7 @@ function _migrateItemClass(item, updateData) {
     if (['class'].includes(item.type)) {
         if (item.system.features.hpConFormula === "@abilities.con.hp") {
             console.log(`Updating ${item.name} with ${item.system.features.hpConFormula}`);
-            console.log("", { updateData })
+            // console.log("", { updateData })
             mergeObject(updateData, {
                 system: {
                     features: {

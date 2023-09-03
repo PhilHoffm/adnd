@@ -180,7 +180,7 @@ export class ARSItemTrade extends Application {
 
         this.trader.actor.system.tradeInfo = {
             offer: [],
-            currency: [],
+            // currency: [],
             accepted: false,
         };
         this.trader.actor.update({ 'system.tradeInfo': {} })
@@ -219,16 +219,16 @@ export class ARSItemTrade extends Application {
         context.config = ARS;
         context.trader = {
             actor: this.trader.actor,
-            currency: this._buildCurrencyList(this.trader.actor),
+            // currency: this._buildCurrencyList(this.trader.actor),
             offer: await this._buildOffers(this.trader.actor.system.tradeInfo.offer),
-            currencyOffer: this._buildCurrencyOffer(this.trader.actor),
+            // currencyOffer: this._buildCurrencyOffer(this.trader.actor),
             inventory: this._filterTradeableInventoryTypes(this.trader.actor.items, this.trader.actor.system.tradeInfo.offer),
             accepted: this.trader.actor.system.tradeInfo.accepted,
         };
         context.customer = {
             actor: this.customer.actor,
             offer: await this._buildOffers(this.customer.actor.system.tradeInfo?.offer),
-            currencyOffer: this._buildCurrencyOffer(this.customer.actor),
+            // currencyOffer: this._buildCurrencyOffer(this.customer.actor),
             accepted: this.customer.actor.system.tradeInfo?.accepted,
         };
 
@@ -240,8 +240,8 @@ export class ARSItemTrade extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        html.find('.trade-panel #trader-currency .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
-        html.find('.trade-panel #trader-currencyOffer .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
+        // html.find('.trade-panel #trader-currency .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
+        // html.find('.trade-panel #trader-currencyOffer .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
 
         html.find('.trade-panel #trader-inventory .trader-inventory-item').click((event) => this._selectInventory(event, 'trader'));
         // html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
@@ -269,52 +269,52 @@ export class ARSItemTrade extends Application {
     }
 
     // build a list of coins that are not in trade offer
-    _buildCurrencyList(actor) {
-        const currency = Object.keys(duplicate(actor.system.currency))
-            .filter(key => !actor.system.tradeInfo?.currency[key])
-            .reverse()
-            .reduce((obj, key) => {
-                obj[key] = actor.system.currency[key];
-                return obj;
-            }, {});
-        return currency;
-    }
+    // _buildCurrencyList(actor) {
+    //     const currency = Object.keys(duplicate(actor.system.currency))
+    //         .filter(key => !actor.system.tradeInfo?.currency[key])
+    //         .reverse()
+    //         .reduce((obj, key) => {
+    //             obj[key] = actor.system.currency[key];
+    //             return obj;
+    //         }, {});
+    //     return currency;
+    // }
 
     /** build currency object to display in html template */
-    _buildCurrencyOffer(actor) {
-        const currencyOffer = Object.keys(actor.system.tradeInfo.currency);
-        const currency = {};
-        if (currencyOffer && currencyOffer.length) {
-            for (let i = currencyOffer.length - 1; i >= 0; i--) {
-                if (actor.system.tradeInfo.currency[currencyOffer[i]] > 0)
-                    currency[currencyOffer[i]] = actor.system.tradeInfo.currency[currencyOffer[i]];
-            }
-        }
-        return currency;
-    }
+    // _buildCurrencyOffer(actor) {
+    //     const currencyOffer = Object.keys(actor.system.tradeInfo.currency);
+    //     const currency = {};
+    //     if (currencyOffer && currencyOffer.length) {
+    //         for (let i = currencyOffer.length - 1; i >= 0; i--) {
+    //             if (actor.system.tradeInfo.currency[currencyOffer[i]] > 0)
+    //                 currency[currencyOffer[i]] = actor.system.tradeInfo.currency[currencyOffer[i]];
+    //         }
+    //     }
+    //     return currency;
+    // }
     //When player clicks on coin to offer
-    async _selectCoin(event, type) {
-        if (!this.tradeLock) {
+    // async _selectCoin(event, type) {
+    //     if (!this.tradeLock) {
 
-            event.preventDefault();
-            const element = event.currentTarget;
-            const dataset = element.dataset;
-            const coinType = dataset.type;
-            const coinMax = parseInt(this[type].actor.system.currency[coinType]);
-            const coinName = game.i18n.localize(`ARS.currency.${coinType}`);
-            console.log("item-trade.js _selectCoin", { coinType, coinMax, coinName })
-            if (this[type].actor.system.tradeInfo.currency[coinType]) {
-                await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
-            } else {
-                const coins = await dialogManager.getQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
-                if (coins > 0) {
-                    await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: coins })
-                }
-            }
-            this._notifyOfferUpdate();
-            this.render();
-        }
-    }
+    //         event.preventDefault();
+    //         const element = event.currentTarget;
+    //         const dataset = element.dataset;
+    //         const coinType = dataset.type;
+    //         const coinMax = parseInt(this[type].actor.system.currency[coinType]);
+    //         const coinName = game.i18n.localize(`ARS.currency.${coinType}`);
+    //         console.log("item-trade.js _selectCoin", { coinType, coinMax, coinName })
+    //         if (this[type].actor.system.tradeInfo.currency[coinType]) {
+    //             await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
+    //         } else {
+    //             const coins = await dialogManager.getQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
+    //             if (coins > 0) {
+    //                 await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: coins })
+    //             }
+    //         }
+    //         this._notifyOfferUpdate();
+    //         this.render();
+    //     }
+    // }
 
     /** toggle the accepted in trade for trader */
     async _toggleAccepted(event, type) {
@@ -491,7 +491,7 @@ export class ARSItemTrade extends Application {
 
         // add items received from trade
         const itemsListGet = this.customer.actor.system.tradeInfo.offer;
-        const coinsToGet = this.customer.actor.system.tradeInfo.currency;
+        // const coinsToGet = this.customer.actor.system.tradeInfo.currency;
         let sendMessage = false;
         let content = `<div><b>Received From ${this.customer.actor.name}</b></div><div class="traded-list flex">`;
 
@@ -529,26 +529,27 @@ export class ARSItemTrade extends Application {
             } else {
                 utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
             }
-        } else if (coinsToGet && Object.keys(coinsToGet).length) {
-            sendMessage = true;
-            const coinType = Object.keys(coinsToGet);
-            const updates = {};
-            for (let i = 0; i < coinType.length; i++) {
-                if (coinsToGet[coinType[i]] > 0) {
-                    const coins = parseInt(this.trader.actor.system.currency[coinType[i]]) + parseInt(coinsToGet[coinType[i]]);
-                    updates[`system.currency.${coinType[i]}`] = coins;
+            // } 
+            // else if (coinsToGet && Object.keys(coinsToGet).length) {
+            //     sendMessage = true;
+            //     const coinType = Object.keys(coinsToGet);
+            //     const updates = {};
+            //     for (let i = 0; i < coinType.length; i++) {
+            //         if (coinsToGet[coinType[i]] > 0) {
+            //             const coins = parseInt(this.trader.actor.system.currency[coinType[i]]) + parseInt(coinsToGet[coinType[i]]);
+            //             updates[`system.currency.${coinType[i]}`] = coins;
 
-                    content += `<div class="tradeChat-list flexrow">` +
-                        `<a class="action-icon" data-tooltip="${ARS.currency[coinType[i]]}"><img src="${ARS.icons.general.currency[coinType[i]]}"/></a>` +
-                        `<a>${coinsToGet[coinType[i]]} ${coinType[i]}</a>` +
-                        `</div>`;
+            //             content += `<div class="tradeChat-list flexrow">` +
+            //                 `<a class="action-icon" data-tooltip="${ARS.currency[coinType[i]]}"><img src="${ARS.icons.general.currency[coinType[i]]}"/></a>` +
+            //                 `<a>${coinsToGet[coinType[i]]} ${coinType[i]}</a>` +
+            //                 `</div>`;
 
-                    console.log("ITEM-TRADE:", `${this.trader.actor.name} received ${coinsToGet[coinType[i]]} ${coinType[i]}.`);
-                }
-            }
-            if (Object.keys(updates).length) {
-                await this.trader.actor.update(updates);
-            }
+            //             console.log("ITEM-TRADE:", `${this.trader.actor.name} received ${coinsToGet[coinType[i]]} ${coinType[i]}.`);
+            //         }
+            //     }
+            //     if (Object.keys(updates).length) {
+            //         await this.trader.actor.update(updates);
+            //     }
         } else {
             utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
         }
@@ -576,23 +577,23 @@ export class ARSItemTrade extends Application {
     async resolveTraderBarteredItems() {
         // update/delete items from your side of trade
         const itemsListGive = this.trader.actor.system.tradeInfo.offer;
-        const currencySpent = this.trader.actor.system.tradeInfo.currency;
+        // const currencySpent = this.trader.actor.system.tradeInfo.currency;
 
-        if (currencySpent && Object.keys(currencySpent).length) {
-            const coinType = Object.keys(currencySpent);
-            const updates = {};
-            for (let i = 0; i < coinType.length; i++) {
-                if (currencySpent[coinType[i]] > 0) {
-                    let spent = parseInt(this.trader.actor.system.currency[coinType[i]]) - parseInt(currencySpent[coinType[i]]);
-                    if (spent < 0)
-                        spent = 0;
-                    updates[`system.currency.${coinType[i]}`] = spent;
-                }
-            }
-            if (Object.keys(updates).length) {
-                await this.trader.actor.update(updates);
-            }
-        }
+        // if (currencySpent && Object.keys(currencySpent).length) {
+        //     const coinType = Object.keys(currencySpent);
+        //     const updates = {};
+        //     for (let i = 0; i < coinType.length; i++) {
+        //         if (currencySpent[coinType[i]] > 0) {
+        //             let spent = parseInt(this.trader.actor.system.currency[coinType[i]]) - parseInt(currencySpent[coinType[i]]);
+        //             if (spent < 0)
+        //                 spent = 0;
+        //             updates[`system.currency.${coinType[i]}`] = spent;
+        //         }
+        //     }
+        //     if (Object.keys(updates).length) {
+        //         await this.trader.actor.update(updates);
+        //     }
+        // }
 
         const deleteItemIds = [];
         for (const itemData of itemsListGive) {
