@@ -289,13 +289,14 @@ function _migrateTokenObjects(tokenObject, updateData, token) {
  */
 function _migrateNPCCurrency(token, updateData) {
     console.log(`migration.js _migrateNPCCurrency ${token.name}`, { token, updateData })
-    if (token.uuid.includes('Scene') || token.uuid.includes('Token')) {
+    if (token.actor.type !== 'character' &&
+        (token.uuid.includes('Scene') || token.uuid.includes('Token'))) {
         const actualActor = token.actor;
         if (actualActor.system.currency) {
             for (const coin in actualActor.system.currency) {
                 const count = parseInt(actualActor.system.currency[coin]) || 0;
                 if (count > 0) {
-                    console.warn(`Migrating coin type ${coin} for ${actualActor.name} to item style.`);
+                    console.warn(`NPC: Migrating coin type ${coin} for ${actualActor.name} to item style.`);
                     try {
                         actualActor.giveSpecificCurrency(count, coin);
                         actualActor.update({ [`system.currency.${coin}`]: 0 });
@@ -343,7 +344,7 @@ function _migrateActorCurrency(actor, updateData) {
             for (const coin in actualActor.system.currency) {
                 const count = parseInt(actualActor.system.currency[coin]) || 0;
                 if (count > 0) {
-                    console.warn(`Migrating coin type ${coin} for ${actualActor.name} to item style.`);
+                    console.warn(`Character: Migrating coin type ${coin} for ${actualActor.name} to item style.`);
                     try {
                         actualActor.giveSpecificCurrency(count, coin);
                         actualActor.update({ [`system.currency.${coin}`]: 0 });
