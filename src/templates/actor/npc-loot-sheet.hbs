@@ -15,9 +15,9 @@
         </div>
 
         <div class="grouping-border">
-            <div class="item-titles flexrow">
+            {{> "systems/ars/templates/actor/parts/currency-block.hbs" }}
+            {{!-- <div class="item-titles flexrow">
                 <div class="item-header" style="text-align: center;">Coins</div>
-                {{!-- <div class="button-box share-looted-coins" data-tooltip="Share all remaining coins with party">Split<i class="fas fa-balance-scale"></i></div> --}}
             </div>
             <div class="currency flexrow">
                 {{#each system.currency as |value currency|}}
@@ -31,13 +31,13 @@
                         </li>
                     </div>
                 {{/each}}
-            </div>
-            {{#if @root.game.user.isGM}}
+            </div> --}}
+            {{!-- {{#if @root.game.user.isGM}}
             {{else}}
                 <div class="button-box rollable share-looted-coins" data-tooltip="Share all remaining coins with party">
                     <i class="fas fa-balance-scale"></i> {{localize "ARS.currency.split" }}
                 </div>
-            {{/if}}
+            {{/if}} --}}
         </div>
 
         {{!-- end --}}

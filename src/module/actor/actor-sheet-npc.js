@@ -63,18 +63,17 @@ export class ARSNPCSheet extends ARSActorSheet {
 
 
         // clicking share coins button, can't use actual button because of ownership
-        html.find(".share-looted-coins").click(async (event) => {
-            if (await dialogManager.confirm('Split coins with party?', 'Share Coins')) {
-                utilitiesManager.runAsGM({
-                    operation: 'partyShareLootedCoins',
-                    user: game.user.id,
-                    sourceTokenId: this.actor.token.id,
-                });
-            } else {
-                console.log("actor-sheet-lootable.js activateListeners FALSE CONFIRM");
-            }
-            // game.party.shareLootedCoins(this.actor);
-        });
+        // html.find(".share-looted-coins").click(async (event) => {
+        //     if (await dialogManager.confirm('Split coins with party?', 'Share Coins')) {
+        //         utilitiesManager.runAsGM({
+        //             operation: 'partyShareLootedCoins',
+        //             user: game.user.id,
+        //             sourceTokenId: this.actor.token.id,
+        //         });
+        //     } else {
+        //         console.log("actor-sheet-lootable.js activateListeners FALSE CONFIRM");
+        //     }
+        // });
 
     }
 

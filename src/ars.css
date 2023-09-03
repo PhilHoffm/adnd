@@ -438,6 +438,7 @@ legend {
 }
 .character .currency .coin-value, .npc .currency .coin-value, .lootable .currency .coin-value {
   flex-grow: 3;
+  text-align: center;
 }
 .character .currency .control, .npc .currency .control, .lootable .currency .control {
   flex-shrink: 2;

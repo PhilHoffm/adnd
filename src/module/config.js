@@ -192,6 +192,7 @@ ARS.tradeableInventoryTypes = [
     "spell",
     "weapon",
     "container",
+    "currency"
 ];
 ARS.lootableItemTypes = [
     "spell",

@@ -172,9 +172,10 @@
     flex: 0 0 64px;
   }
   .currency {
-
+      
       .coin-value {
         flex-grow:3;
+        text-align: center;
       }
 
       .control {

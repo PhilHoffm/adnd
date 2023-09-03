@@ -1,24 +1,82 @@
-{{!-- <fieldset class="border-top">
-    <legend>{{ localize "ARS.coins" }} </legend> --}}
+{{log "currency-block.hbs this" this}}
+
 <div class="general-header">{{ localize "ARS.coins" }}</div>
 <div class="general-subheader flexrow">
-    {{#each system.currency as |value index|}}
-        <div>
-            {{ localize (concat "ARS.currency.short." index) }}
-        </div>
-    {{/each}}
+    {{#if isNPC}}
+        {{#if token}}
+            {{#each actor.currency as |value coinType|}}
+                <div>
+                    {{ localize (concat "ARS.currency.short." coinType) }}
+                </div>
+            {{/each}}
+        {{else}}
+            {{#each actor.system.currency as |value coinType|}}
+                <div>
+                    {{ localize (concat "ARS.currency.short." coinType) }}
+                </div>
+            {{/each}}
+        {{/if}}
+    {{else}}
+        {{#each actor.currency as |value coinType|}}
+            <div>
+                {{ localize (concat "ARS.currency.short." coinType) }}
+            </div>
+        {{/each}}
+    {{/if}}
 </div>
-<div class="currency flexrow">
-    {{#each system.currency as |value index|}}
-        {{!-- <fieldset class="no-border">
-            <legend>{{ localize (concat "ARS.currency.short." index) }}</legend> --}}
-        {{!-- <div class="general-subheader">{{ localize (concat "ARS.currency.short." index) }}</div> --}}
+
+{{!-- <div class="currency flexrow">
+    {{#each actor.currency as |value coinType|}}
         <div class="flexrow">
-            <div class="coin-value" style="flex-grow: 3;">
-                <input class="coins" name="system.currency.{{index}}" type="text" value="{{value}}" />
+            <div class="coin-value">
+                {{#if @root.isNPC }}
+                    {{#if @root.token}}
+                        <label>{{value}}</label>
+                    {{else}}
+                        {{log "currency-block.hbs value" value}}
+                        {{log "currency-block.hbs coinType" coinType}}
+                        <input class="coins" name="system.currency.{{coinType}}" type="text" value="{{value}}" />
+                    {{/if}}
+                {{else}}
+                    <label>{{value}}</label>
+                {{/if}}
             </div>
         </div>
-        {{!-- </fieldset> --}}
     {{/each}}
 </div>
-{{!-- </fieldset> --}}
+ --}}
+
+<div class="currency flexrow">
+    {{#if isNPC }}
+        {{#if token}}
+            {{!-- npc that is a token uses the currency objects --}}
+            {{#each actor.currency as |value coinType|}}
+                <div class="flexrow">
+                    <div class="coin-value">
+                        <label>{{value}}</label>
+                    </div>
+                </div>
+            {{/each}}
+        {{else}}
+            {{!-- if the npc is not a token then we allow formula in the system.currency that will be created when placed on map --}}
+            {{#each actor.system.currency as |value coinType|}}
+                <div class="flexrow">
+                    <div class="coin-value">
+                        {{log "currency-block.hbs value" value}}
+                        {{log "currency-block.hbs coinType" coinType}}
+                        <input class="coins" name="system.currency.{{coinType}}" type="text" value="{{value}}" />
+                    </div>
+                </div>
+            {{/each}}
+        {{/if}}
+    {{else}}
+        {{!-- non-npcs just get a listing of their currency values --}}
+        {{#each actor.currency as |value coinType|}}
+            <div class="flexrow">
+                <div class="coin-value">
+                    <label>{{value}}</label>
+                </div>
+            </div>
+        {{/each}}
+    {{/if}}
+</div>
