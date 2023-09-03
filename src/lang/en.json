@@ -824,6 +824,7 @@
             "bundle": "Bundle",
             "class": "Class",
             "container": "Container",
+            "currency": "Currency",
             "encounter": "Encounter",
             "item": "Item",
             "potion": "Potion",

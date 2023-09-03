@@ -9,7 +9,9 @@
             <a class="item" data-tab="actions">Actions</a>
         {{/includes}}
 
-        <a class="item" data-tab="attributes">Attributes</a>
+        {{#ifnoteq item.type 'currency'}}
+            <a class="item" data-tab="attributes">Attributes</a>
+        {{/ifnoteq}}
 
         {{#if (eq item.type 'container')}}
             <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
@@ -18,9 +20,10 @@
                 <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
             {{/if}}
         {{/if}}
-        {{#if (eq item.type 'spell')}}
-        {{else}}
-            <a class="item" data-tab="effects">Effects</a>
-        {{/if}}
+
+        {{#includes item.type 'spell||currency'}}
+            {{else}}
+                <a class="item" data-tab="effects">Effects</a>
+        {{/includes}}
     </div>
 </nav>

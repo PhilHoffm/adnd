@@ -291,6 +291,7 @@
          "bundle",
          "container",
          "class",
+         "currency",
          "encounter",
          "potion",
          "proficiency",
@@ -602,6 +603,12 @@
             "value":0,
             "weightreduction":0
          }
+      },
+      "currency": {
+         "templates":[
+            "itemDescription",
+            "itemDetails"
+         ]
       },
       "ability":{
          "templates":[

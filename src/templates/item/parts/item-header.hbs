@@ -22,8 +22,7 @@
 
 <div>
     <div class="item">
-
-        {{#includes item.type 'class||ability||skill||proficiency||bundle||encounter'}}
+        {{#includes item.type 'class||ability||skill||proficiency||bundle||encounter||currency'}}
             {{else}}
                 <div class="item-magic-checks">
                     {{#if item.isOwned}}
@@ -56,18 +55,27 @@
         {{/includes}}
 
 
-        {{#includes item.type 'item||container||armor||weapon||potion||spell'}}
+        {{#includes item.type 'item||container||armor||weapon||potion||spell||currency'}}
             <div class="item-titles">
-                <div class="flexrow item-header">
+                <div class="flexrow item-header item-header-titles">
                     <div class="item-quantity short-number">
                         <label class="resource-label">Quantity</label>
                     </div>
                     <div class="item-weight short-number">
                         <label class="resource-label">Weight</label>
                     </div>
-                    <div class="item-cost longer-number">
+                    {{#includes item.type 'item||container||armor||weapon||potion||spell'}}
+                        <div class="item-cost longer-number">
+                            {{#if item.isIdentified}}
+                                <label class="resource-label longer-number">Cost</label>
+                            {{else}}
+                                <div></div>
+                            {{/if}}
+                        </div>
+                    {{/includes}}
+                    <div class="item-currency short-text">
                         {{#if item.isIdentified}}
-                            <label class="resource-label">Cost</label>
+                            <label class="resource-label short-text">Currency</label>
                         {{else}}
                             <div></div>
                         {{/if}}
@@ -89,10 +97,18 @@
                 <div class="item-weight short-number">
                     <input type="text" name="system.weight" value="{{system.weight}}" data-dtype="Number" />
                 </div>
-                <div class="flexrow item-cost longer-number">
+                {{#includes item.type 'item||container||armor||weapon||potion||spell'}}
+                    <div class="item-cost longer-number">
+                        {{#if item.isIdentified}}
+                            <input class="longer-number" type="number" name="system.cost.value"
+                                value="{{system.cost.value}}" data-dtype="Number" />
+                        {{else}}
+                            <div></div>
+                        {{/if}}
+                    </div>
+                {{/includes}}
+                <div class="item-currency short-text">
                     {{#if item.isIdentified}}
-                        <input class="longer-number" type="number" name="system.cost.value"
-                            value="{{system.cost.value}}" data-dtype="Number" />
                         <select class="selector short-text" name="system.cost.currency">
                             {{#select system.cost.currency}}
                                 {{#each config.currencyAbbrv as |name type|}}

@@ -52,6 +52,7 @@ ARS.icons = {
             "bundle": "icons/containers/chest/chest-worn-oak-tan.webp",
             "class": "icons/skills/trades/academics-merchant-scribe.webp",
             "container": "icons/containers/bags/case-simple-brown.webp",
+            "currency": "icons/commodities/currency/coins-assorted-mix-copper-silver-gold.webp",
             "encounter": "icons/creatures/eyes/lizard-single-slit-green.webp",
             "item": "icons/commodities/leather/leather-bolt-brown.webp",
             "potion": "icons/consumables/potions/bottle-round-corked-pink.webp",
@@ -65,6 +66,9 @@ ARS.icons = {
     }
 }
 
+/**
+ * during import we'll look for these words and highlight them in descriptions
+ */
 ARS.markupPhrases = [
     // "acid",
     "at will",
@@ -177,6 +181,7 @@ ARS.inventoryTypes = [
     "potion",
     "spell",
     "weapon",
+    "currency",
     // "container",
 ];
 
@@ -2091,7 +2096,7 @@ ARS.currencyValue = {
     },
     "1": {
         "cp": 1,
-        "sp": 20,
+        "sp": 10,
         "ep": 100,
         "gp": 200,
         "pp": 1000
@@ -2104,6 +2109,13 @@ ARS.currencyValue = {
         "pp": 500
     }
 }
+ARS.currencyNames = {
+    "cp": "copper",
+    "sp": "silver",
+    "ep": "electrum",
+    "gp": "gold",
+    "pp": "platinum"
+};
 
 ARS.currencyWeight = {
     "0": 10,

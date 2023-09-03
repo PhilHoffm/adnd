@@ -368,63 +368,60 @@ export class ARSItemBrowser extends Application {
      * @param {Boolean} purchase 
      * @returns 
      */
-    async _aquireItem(item, purchase) {
-        console.log("item-browser.js _aquireItem", { item, purchase })
+    async _aquireItem(item, buy) {
+        console.log("item-browser.js _aquireItem", { item, buy })
         if (item) {
             const actor = this._getTargetOfItem();
             if (actor) {
 
                 const count =
                     ['item', 'container', 'potion', 'weapon'].includes(item.type) ?
-                        await dialogManager.getQuantity(0, 10000, 1, `${purchase ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${purchase ? 'Buy' : 'Take'}`, 'Cancel')
+                        await dialogManager.getQuantity(0, 10000, 1, `${buy ? 'Buy' : 'Take'} how many ${item.name}?`, `Aquire Item`, `${buy ? 'Buy' : 'Take'}`, 'Cancel')
                         : 1;
                 if (count && count > 0) {
                     let purchaseDetails = '';
                     let changeDetails = '';
-                    if (purchase) {
+                    if (buy) {
 
                         // console.log("item-browser.js _aquireItem", { count })
-
-                        // const price = (item.system.cost.value * count);
                         const price = (item.retail * count);
                         const currency = item.system.cost.currency;
-                        // const purse = parseInt(actor.system.currency[currency]);
-                        // const [update, details] = utilitiesManager.exactChangePlease(actor.system.currency, price, currency);
-                        const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
+                        const purchase = utilitiesManager.calculateCopperBase(actor.currency, price, currency);
+                        // const purchase = utilitiesManager.calculateCoins(actor.system.currency, price, currency);
                         // console.log("item-browser.js _aquireItem", { purchase })
-                        if (!purchase) {
+                        if (!purchase.canBuy) {
+                            // if (!purchase) {
                             ui.notifications.error(`${actor.name} cannot afford ${price} ${currency} for ${count} ${item.name}`);
                             return;
                         } else {
-                            // const newPurse = purse - price;
-                            // await actor.update({ [`system.currency.${currency}`]: newPurse });
-                            // purchaseDetails = details;
-                            purchaseDetails = Object.entries(purchase.spent)
+                            const buyIt = await utilitiesManager.payCopperBase(actor, purchase.costBase, currency);
+
+                            purchaseDetails = Object.entries(buyIt.spent)
                                 .filter(([, value]) => value > 0)
                                 .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
                                 .join(', ');
 
-                            changeDetails = Object.entries(purchase.change)
+                            changeDetails = Object.entries(buyIt.change)
                                 .filter(([, value]) => value > 0)
                                 .map(([currency, value]) => `${value} ${currency.toUpperCase()}`)
                                 .join(', ');
 
-                            let update = {};
-                            Object.entries(purchase.available)
-                                .map(([currency, value]) => update[`system.currency.${currency}`] = value);
+                            // let update = {};
+                            // Object.entries(purchase.available)
+                            //     .map(([currency, value]) => update[`system.currency.${currency}`] = value);
 
-                            console.log("item-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
+                            // console.log("item-browser.js _aquireItem", { update, purchaseDetails, changeDetails })
 
                             ui.notifications.notify(`${actor.name} purchased ${count} ${item.name} and spent ${purchaseDetails}` + (changeDetails ? ` and received ${changeDetails} in change` : ''));
                             console.log("item-browser.js _aquireItem", `${actor.name} purchased ${count} ${item.name} and ${purchaseDetails}` + (changeDetails ? ` and received ${changeDetails} in change` : ''))
-                            await actor.update(update);
+                            // await actor.update(update);
                         }
                     }
                     const itemData = item.toObject();
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments("Item", [itemData]);
                     console.log("item-browser.js _aquireItem", { itemAquired })
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${purchase ? 'Bought' : 'Took'} ${count} ${itemData.name}` + (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) + (changeDetails ? ` and received ${changeDetails} in change` : '') + '.', itemData.img, game.user.isGM ? 'gmroll' : '');
+                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: actor }), `Aquired Item`, `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` + (purchaseDetails ? ` and spent ${purchaseDetails}` : ``) + (changeDetails ? ` and received ${changeDetails} in change` : '') + '.', itemData.img, game.user.isGM ? 'gmroll' : '');
                     console.log("ITEM-BROWSER", `${actor.name} aquired ${count} ${itemData.name}.`);
                 }
 

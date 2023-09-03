@@ -1295,6 +1295,356 @@ function getCurrentCPTotal(availableCurrency) {
 
     return totalAvailable;
 }
+
+/**
+ * 
+ * Calculate copper base from current carried coins
+ * Calculate copper base for costAmount
+ * 
+ * @param {*} availableCurrency 
+ * @param {*} costAmount 
+ * @param {*} costCurrency 
+ * @returns { avaliable: totalAvailable, costBase: costInBaseValue, canPurchase: (totalAvailable < costInBaseValue) }
+ */
+export function calculateCopperBase(availableCurrency, costAmount, costCurrency) {
+    const variant = game.ars.config.settings.systemVariant;
+    const currencyBaseExchange = ARS.currencyValue[variant];
+
+    // Convert the cost amount and currency type to base value
+    let costInBaseValue = costAmount * currencyBaseExchange[costCurrency];
+
+    // Calculate the total available currency in base value
+    let totalAvailable = 0;
+    for (let currency in availableCurrency) {
+        totalAvailable += availableCurrency[currency] * currencyBaseExchange[currency];
+    }
+
+    return {
+        avaliable: totalAvailable,
+        costBase: costInBaseValue,
+        currencyType: costCurrency,
+        canBuy: (totalAvailable >= costInBaseValue)
+    }
+}
+
+/**
+ * 
+ * Pay for something using costInBase (copper value)
+ * 
+ * adjust quantities of carried currency or 
+ * delete carried currency item until costInBase has been paid.
+ * 
+ * Pay a specified amount from an actor's available currencies.
+ *
+ * @param {Object} actor - The actor from whom the amount will be deducted.
+ * @param {number} costInBase - The total cost in base currency (copper).
+ * @param {string} costCurrency - The currency type for the cost.
+ * @return {Object} An object containing the currencies spent and change remaining.
+ * @returns { spent: spentCurrency, change: changeGiven }
+ */
+// export async function payCopperBase(actor, costInBase, costCurrency) {
+//     const variant = game.ars.config.settings.systemVariant;
+//     const currencyBaseExchange = ARS.currencyValue[variant];
+//     const carriedCurrency = actor.carriedCurrencyItems;
+//     const deleteList = [];
+//     let spentCurrency = {
+//         'cp': 0,
+//         'sp': 0,
+//         'ep': 0,
+//         'gp': 0,
+//         'pp': 0,
+//     };
+//     let change = {
+//         'cp': 0,
+//         'sp': 0,
+//         'ep': 0,
+//         'gp': 0,
+//         'pp': 0,
+//     }
+
+//     let costRemaining = costInBase;
+//     let changeGiven = 0; // copper base change, convert to highest currency and return
+
+//     let currencies = Object.keys(currencyBaseExchange);
+//     // Loop through each currency from lowest to highest
+//     for (let i = 0; i < currencies.length; i++) {
+//         const currencyOrder = currencies[i]; // (cp,sp,ep,gp/etc)
+//         console.log("utilities.js payCopperBase", { currencyOrder })
+//         for (const coinItem of carriedCurrency) {
+//             const currencyType = coinItem.system.cost.currency.toLowerCase();
+//             // if the currency type for this item is the currencyOrder we are using
+//             // then we see if we can use some.
+//             if (currencyOrder === currencyType) {
+//                 console.log("utilities.js payCopperBase", { currencyOrder, currencyType })
+//                 const quantity = parseInt(coinItem.system.quantity) || 0;
+//                 const itemBaseValue = quantity * currencyBaseExchange[currencyType];
+//                 // item value > cost and item currency type is of equal or greater value of the cost currency type
+//                 if (itemBaseValue <= costRemaining &&
+//                     (itemBaseValue >= currencyBaseExchange[costCurrency])) {
+//                     console.log("utilities.js payCopperBase", { itemBaseValue, costRemaining })
+//                     spentCurrency[currencyType] += quantity;
+//                     costRemaining -= itemBaseValue;
+//                     // delete this currency item
+//                     deleteList.push(coinItem.id);
+//                 } else if (itemBaseValue > costRemaining) {
+//                     const remaining = itemBaseValue - costRemaining;
+//                     const diff = itemBaseValue - remaining;
+//                     const remainingBase = remaining % currencyBaseExchange[currencyType];
+//                     const correctChangeRemaining = Math.floor(remaining / currencyBaseExchange[currencyType]);
+
+//                     console.log("utilities.js payCopperBase", { remaining, diff, correctChangeRemaining, remainingBase })
+
+//                     spentCurrency[currencyType] += Math.ceil(diff / currencyBaseExchange[currencyType]);
+
+//                     if (remainingBase) {
+//                         changeGiven += remainingBase;
+//                     }
+//                     costRemaining = 0;
+//                     if (correctChangeRemaining) {
+//                         console.log("utilities.js payCopperBase correctChangeRemaining", { correctChangeRemaining })
+//                         await coinItem.update({ 'system.quantity': correctChangeRemaining });
+//                     } else {
+//                         // delete item
+//                         deleteList.push(coinItem.id);
+//                     }
+
+//                 }
+//             }
+//         }
+//     }
+//     if (deleteList.length) {
+//         console.log("utilities.js payCopperBase deleteList", { deleteList })
+//         await actor.deleteEmbeddedDocuments('Item', deleteList);
+//     }
+//     if (changeGiven)
+//         change = await giveCurrency(actor, changeGiven);
+
+//     console.log("utilities.js payCopperBase", { spentCurrency, costRemaining, changeGiven })
+//     //Just to get data back for now
+//     return { spent: spentCurrency, change: change }
+// }
+/**
+ * Pay a specified amount from an actor's available currencies.
+ *
+ * @param {Object} actor - The actor from whom the amount will be deducted.
+ * @param {number} costInBase - The total cost in base currency (copper).
+ * @param {string} costCurrency - The currency type for the cost.
+ * @return {Object} An object containing the currencies spent and change remaining.
+ */
+export async function payCopperBase(actor, costInBase, costCurrency) {
+    // Get the variant and currency exchange rates from the game settings
+    const variant = game.ars.config.settings.systemVariant;
+    const currencyBaseExchange = ARS.currencyValue[variant];
+    const carriedCurrency = actor.carriedCurrencyItems;
+
+    // Initialize lists for updates and deletions
+    const updateList = [];
+    const deleteList = [];
+
+    // Initialize counters for spent and change
+    let spentCurrency = { 'cp': 0, 'sp': 0, 'ep': 0, 'gp': 0, 'pp': 0 };
+    let change = { 'cp': 0, 'sp': 0, 'ep': 0, 'gp': 0, 'pp': 0 };
+
+    // Initialize remaining cost and change variables
+    let costRemaining = costInBase;
+    let changeGiven = 0;
+
+    // Loop through each type of currency from lowest to highest value
+    for (const currencyOrder of Object.keys(currencyBaseExchange)) {
+
+        // Loop through each carried currency item to find matching types
+        for (const coinItem of carriedCurrency) {
+            const currencyType = coinItem.system.cost.currency.toLowerCase();
+
+            // Skip if the current item's currency type does not match
+            if (currencyOrder !== currencyType) continue;
+
+            // Calculate the item's total value in base currency
+            const quantity = parseInt(coinItem.system.quantity) || 0;
+            const itemBaseValue = quantity * currencyBaseExchange[currencyType];
+
+            // Handle cases where the item's value can be fully used for payment
+            if (itemBaseValue <= costRemaining && itemBaseValue >= currencyBaseExchange[costCurrency]) {
+                spentCurrency[currencyType] += quantity;
+                costRemaining -= itemBaseValue;
+                deleteList.push(coinItem.id);
+
+                // Handle cases where only part of the item's value is needed
+            } else if (itemBaseValue > costRemaining) {
+                const remaining = itemBaseValue - costRemaining;
+                const remainingBase = remaining % currencyBaseExchange[currencyType];
+                const correctChangeRemaining = Math.floor(remaining / currencyBaseExchange[currencyType]);
+
+                spentCurrency[currencyType] += Math.ceil((itemBaseValue - remaining) / currencyBaseExchange[currencyType]);
+                if (remainingBase) changeGiven += remainingBase;
+                costRemaining = 0;
+
+                // Add to update list if some quantity remains, else mark for deletion
+                if (correctChangeRemaining) {
+                    updateList.push({ item: coinItem, quantity: correctChangeRemaining });
+                } else {
+                    deleteList.push(coinItem.id);
+                }
+            }
+        }
+    }
+
+    // Apply all the queued updates and deletions
+    for (const { item, quantity } of updateList) {
+        await item.update({ 'system.quantity': quantity });
+    }
+    if (deleteList.length) {
+        await actor.deleteEmbeddedDocuments('Item', deleteList);
+    }
+
+    // Calculate change if any
+    if (changeGiven) change = await giveCurrency(actor, changeGiven);
+
+    return { spent: spentCurrency, change };
+}
+
+
+/**
+ * 
+ * Give currency to actor of amount copperBaseGiven as copperBase
+ * Will attempt to give highest value currency first looking for
+ * existing currency items of those types, if they do not exist
+ * will create
+ * 
+ * @param {*} actor 
+ * @param {*} copperBaseGiven 
+ * @returns { change: change }
+ * 
+ */
+// export async function giveCurrency(actor, copperBaseGiven) {
+//     const variant = game.ars.config.settings.systemVariant;
+//     const currencyBaseExchange = ARS.currencyValue[variant];
+//     let currencies = Object.keys(currencyBaseExchange);
+//     let change = {
+//         'cp': 0,
+//         'sp': 0,
+//         'ep': 0,
+//         'gp': 0,
+//         'pp': 0,
+//     }
+//     // convert copperbase to largest coin
+//     console.log("utilities.js giveCurrency copperBaseGiven", { copperBaseGiven })
+//     let remainingChange = copperBaseGiven;
+//     // Loop through each currency from highest to lowest
+//     for (let i = currencies.length - 1; i >= 0; i--) {
+//         const currencyOrder = currencies[i]; // (cp,sp,ep,gp/etc)
+//         for (const coinItem of actor.carriedCurrencyItems) {
+//             const currencyType = coinItem.system.cost.currency.toLowerCase();
+//             const quantity = parseInt(coinItem.system.quantity) || 0;
+//             if (currencyOrder === currencyType) {
+//                 const count = Math.floor(remainingChange / currencyBaseExchange[currencyType]);
+//                 // const leftOver = remainingChange % currencyBaseExchange[currencyType];
+//                 remainingChange -= (count * currencyBaseExchange[currencyType]);
+//                 if (count) {
+//                     const newQuantity = quantity + count;
+//                     await coinItem.update({ 'system.quantity': newQuantity });
+//                 }
+//             }
+//         }
+//     }
+//     if (remainingChange) {
+//         const currencyItems = [];
+//         for (let i = currencies.length - 1; i >= 0; i--) {
+//             const currencyOrder = currencies[i]; // (cp,sp,ep,gp/etc)
+//             const count = Math.floor(remainingChange / currencyBaseExchange[currencyOrder]);
+//             // const leftOver = remainingChange % currencyBaseExchange[currencyOrder];
+//             if (count > 0) {
+//                 remainingChange -= (count * currencyBaseExchange[currencyOrder]);
+//                 change[currencyOrder] += Math.ceil(count);
+//                 const currencyName = game.i18n.localize(`ARS.currency.short.${currencyOrder}`) || 'Change'
+//                 const currencyWeight = (1 / ARS.currencyWeight[variant]);
+//                 const currencyData = {
+//                     name: currencyName,
+//                     type: 'currency',
+//                     img: ARS.icons.general.currency[currencyOrder],
+//                     system: {
+//                         'quantity': count,
+//                         'weight': currencyWeight,
+//                         cost: {
+//                             currency: currencyOrder,
+//                         }
+//                     }
+//                 }
+//                 currencyItems.push(currencyData);
+//             }
+//         }
+//         if (currencyItems.length)
+//             await actor.createEmbeddedDocuments("Item", currencyItems, { hideChanges: true });
+//     }
+
+//     return { ...change }
+// }
+export async function giveCurrency(actor, copperBaseGiven) {
+    const variant = game.ars.config.settings.systemVariant;
+    const currencyBaseExchange = ARS.currencyValue[variant];
+    const currencies = Object.keys(currencyBaseExchange);
+    const change = {
+        'cp': 0,
+        'sp': 0,
+        'ep': 0,
+        'gp': 0,
+        'pp': 0,
+    };
+    let remainingChange = copperBaseGiven;
+    const currencyItems = [];
+
+    // Loop through each currency from highest to lowest
+    for (let i = currencies.length - 1; i >= 0; i--) {
+        const currencyOrder = currencies[i];
+        let count = Math.floor(remainingChange / currencyBaseExchange[currencyOrder]);
+        // const leftOver = remainingChange % currencyBaseExchange[currencyOrder];
+        if (count > 0) {
+            // Decrease the remaining change
+            remainingChange -= (count * currencyBaseExchange[currencyOrder]);
+
+            // Try to update the actor's existing currency items
+            let updated = false;
+            for (const coinItem of actor.carriedCurrencyItems) {
+                const currencyType = coinItem.system.cost.currency.toLowerCase();
+                if (currencyOrder === currencyType) {
+                    const quantity = parseInt(coinItem.system.quantity) || 0;
+                    const newQuantity = quantity + count;
+                    await coinItem.update({ 'system.quantity': newQuantity });
+                    updated = true;
+                    break;
+                }
+            }
+
+            // If not updated, prepare to create a new currency item
+            if (!updated) {
+                change[currencyOrder] += Math.ceil(count);
+                const currencyName = game.i18n.localize(`ARS.currency.short.${currencyOrder}`) || 'Change';
+                const currencyWeight = (1 / ARS.currencyWeight[variant]);
+                const currencyData = {
+                    name: currencyName,
+                    type: 'currency',
+                    img: ARS.icons.general.currency[currencyOrder],
+                    system: {
+                        'quantity': count,
+                        'weight': currencyWeight,
+                        cost: {
+                            currency: currencyOrder,
+                        },
+                    },
+                };
+                currencyItems.push(currencyData);
+            }
+        }
+    }
+
+    if (currencyItems.length > 0) {
+        await actor.createEmbeddedDocuments("Item", currencyItems, { hideChanges: true });
+    }
+
+    return { ...change };
+}
+
+
 /**
  * Calculate coins used when buying an amount of a currency type.
  * It prioritizes using smaller coins first or converting the largest currency

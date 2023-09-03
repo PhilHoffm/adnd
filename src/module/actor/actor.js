@@ -419,6 +419,8 @@ export class ARSActor extends Actor {
     //TODO: this._prepare try this?
     this._prepareCharacterItems(this);
 
+    this._calculateAvailableCurrency(this);
+
     // Prepare PC specific 
     if (isPC) {
       this._prepareClassProficiencySlots(data);
@@ -1196,6 +1198,12 @@ export class ARSActor extends Actor {
       return item.system?.location?.state !== 'equipped' && item.system?.location?.state !== 'carried';
     });
 
+    data.carriedCurrencyItems = this.items.filter(function (item) {
+      return (item.system?.location?.state === 'carried') &&
+        (item.type === 'currency') &&
+        (item.system?.quantity > 0)
+    });
+
     data.provisions = data.carried.filter(function (item) {
       return item.system?.attributes?.type.toLowerCase() === 'provisions' ||
         item.system?.attributes?.subtype.toLowerCase() === 'provisions';
@@ -1256,6 +1264,28 @@ export class ARSActor extends Actor {
     }
   }
 
+  /**
+   * 
+   * find all currency carried and store value
+   * 
+   * @param {*} context 
+   */
+  _calculateAvailableCurrency(context) {
+
+    context.currency = {
+      cp: 0,
+      sp: 0,
+      ep: 0,
+      gp: 0,
+      pp: 0,
+    };
+
+    for (const coin of context.carriedCurrencyItems) {
+      const currencyType = coin.system.cost.currency.toLowerCase();
+      context.currency[currencyType] += parseInt(coin.system.quantity) || 0;
+    }
+
+  }
   /**
      * This populates the ability fields for the sheet display and
      * it also populates values that can be used for modifiers such as 

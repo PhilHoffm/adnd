@@ -86,7 +86,7 @@ export default function () {
         if (game.user.isGM) {
             if (item.actor &&
                 (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))) {
-                console.warn("changes include identified state");
+                // console.warn("changes include identified state");
                 const token = item.actor.getToken();
                 if (token) {
                     token.object.updateAuras();

@@ -68,7 +68,7 @@ export class ARSItem extends Item {
   async _prepareContains() {
     // console.log("item.js _prepareContains", this);
     let contains = [];
-    if (this.system.itemList.length) {
+    if (this.system?.itemList?.length) {
       for (const carried of this.system.itemList) {
         try {
           // const subItem = this.actor ? this.actor.items.get(carried.id) : game.items.get(carried.id);
