@@ -331,7 +331,7 @@ export default function () {
             const defeated = (hookData.system.attributes.hp.value <= 0);
             if (!actor.hasStatusEffect('dead') && defeated) {
                 playAudioDeath();
-                if (game.party?.getMembers().length) {
+                if (actor.type === 'npc' && game.party?.getMembers().length) {
                     game.party.addDefeatedAward(actor.getToken());
                 }
             }

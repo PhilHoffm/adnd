@@ -10,8 +10,8 @@
 
     <nav class="sheet-tabs" data-group="primary">
         <div class="tab-items flexrow">
-            <a class="item" data-tab="main">Main</a>
-            <a class="item" data-tab="description">Description</a>
+            <a class="item" data-tab="main">{{ localize "ARS.main" }}</a>
+            <a class="item" data-tab="description">{{ localize "ARS.description" }}</a>
             {{!-- {{#if item.system.itemList.length}}
                 <a class="item" data-tab="contents">{{localize "ARS.contents"}}</a>
             {{/if}} --}}
@@ -37,7 +37,7 @@
                         <div class="item flexrow">
                             <div class="short-field" style="font-size: 1.01em;">#</div>
                             <div class="item-image"></div>
-                            <div class="item-name">Name</div>
+                            <div class="item-name">{{ localize "ARS.name" }}</div>
                             <div class="item-controls"></div>
                         </div>
                     </div>
@@ -60,12 +60,14 @@
                     {{/each}}
                 {{else}}
                     <div class="item flexrow item-header">
-                        <div class="item-name">EMPTY</div>
+                        <div class="item-name">{{ localize "ARS.empty" }}</div>
                     </div>
                 {{/if}}
                 {{!-- </div> --}}
             </div>
-            {{> "systems/ars/templates/actor/parts/currency-block.hbs" }}
+
+            {{!-- {{> "systems/ars/templates/actor/parts/currency-block.hbs" }} --}}
+
         </div>
         <div class="tab main" data-group="primary" data-tab="description">
             <div class="grouping-border">

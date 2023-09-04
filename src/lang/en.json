@@ -10,7 +10,7 @@
         },
         "CharacterName": "Character Name",
         "NPCName": "NPC Name",
-        "Name": "Name",
+        "name": "Name",
         "NewItem": "New {itemType}",
         "abilities": "Abilities",
         "ability": "Ability",
@@ -465,6 +465,7 @@
             "targetac": "AC",
             "targetactip": "Target armor class"
         },
+        "main": "Main",
         "max": "Max",
         "memorize": "Memorize",
         "metalprotections": {

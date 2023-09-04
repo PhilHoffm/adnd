@@ -247,16 +247,17 @@ async function setHealthStatusMarkers(targetActor) {
     if (token) {
         // console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
-        // const alreadyDown = (token.actor?.effects.find(e => e.getFlag("core", "statusId") === 'dead'));
-        // const alreadyDown = token.actor?.effects.some(e => Object.keys(e.statuses).includes('dead'));
         const alreadyDown = token.actor.hasStatusEffect('dead');
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === 'dead');
-        // const defeatedIcon = ARS.icons.general.combat.effects.defeated;
         const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
         // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
-        await token.toggleEffect(effect, { overlay: defeated, active: defeated });
+        if (alreadyDown && defeated) {
+            // dont need to add it, we have it already
+        } else {
+            await token.toggleEffect(effect, { overlay: defeated, active: defeated });
+        }
         // }
     }
 }
