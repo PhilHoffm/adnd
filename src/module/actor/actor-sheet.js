@@ -123,8 +123,8 @@ export class ARSActorSheet extends ActorSheet {
         return this._onDropItem(event, data);
       case "Folder":
         return this._onDropFolder(event, data);
-      case "Coin":
-        return this._onDropCoin(event, data);
+      // case "Coin":
+      //   return this._onDropCoin(event, data);
     }
   }
 
@@ -133,47 +133,47 @@ export class ARSActorSheet extends ActorSheet {
    * @param {Event} event - The drop event
    * @param {Object} data - The data associated with the dropped coins
    */
-  async _onDropCoin(event, data) {
-    if (data.loot) {
-      // Parse the currency count and type
-      const currencyCount = parseInt(data.currencyCount);
-      const currencyType = data.currencyType;
+  // async _onDropCoin(event, data) {
+  //   if (data.loot) {
+  //     // Parse the currency count and type
+  //     const currencyCount = parseInt(data.currencyCount);
+  //     const currencyType = data.currencyType;
 
-      // Get the coin label based on the currency type
-      const coinLabel = game.i18n.localize(game.ars.config.currency[currencyType]);
+  //     // Get the coin label based on the currency type
+  //     const coinLabel = game.i18n.localize(game.ars.config.currency[currencyType]);
 
-      // Determine the loot count based on the currency count
-      let lootCount = currencyCount === 1 ? 1 : await dialogManager.getQuantity(
-        0, currencyCount, 0, `Take how many ${coinLabel} coins (1-${currencyCount})?`, `Loot Coins`
-      );
+  //     // Determine the loot count based on the currency count
+  //     let lootCount = currencyCount === 1 ? 1 : await dialogManager.getQuantity(
+  //       0, currencyCount, 0, `Take how many ${coinLabel} coins (1-${currencyCount})?`, `Loot Coins`
+  //     );
 
-      if (lootCount) {
-        // Get the source token and actor for the loot
-        // const sourceToken = await fromUuid(data.actorUuid);
-        // const sourceActor = sourceToken.actor;
-        const sourceActor = await fromUuid(data.actorUuid);
+  //     if (lootCount) {
+  //       // Get the source token and actor for the loot
+  //       // const sourceToken = await fromUuid(data.actorUuid);
+  //       // const sourceActor = sourceToken.actor;
+  //       const sourceActor = await fromUuid(data.actorUuid);
 
-        // Update the source actor's remaining currency
-        const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
-        await utilitiesManager.runAsGM({
-          sourceFunction: '_onDropCoin',
-          operation: 'actorUpdate',
-          user: game.user.id,
-          targetTokenId: sourceActor.token.id,
-          update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
-        });
+  //       // Update the source actor's remaining currency
+  //       const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
+  //       await utilitiesManager.runAsGM({
+  //         sourceFunction: '_onDropCoin',
+  //         operation: 'actorUpdate',
+  //         user: game.user.id,
+  //         targetTokenId: sourceActor.token.id,
+  //         update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
+  //       });
 
-        // Update the target actor's new currency count
-        const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
-        this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
+  //       // Update the target actor's new currency count
+  //       const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
+  //       this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
 
-        // Send a chat message about the acquired coin
-        utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceActor.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
-      }
-    }
+  //       // Send a chat message about the acquired coin
+  //       utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceActor.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
+  //     }
+  //   }
 
-    return null;
-  }
+  //   return null;
+  // }
 
   /**
    * _onDropActor
@@ -263,13 +263,27 @@ export class ARSActorSheet extends ActorSheet {
       }
       this.actor.isLooting = false;
       return;
-    } // look for "bundle" items dropped on someone and place contents of item only
+    }
     else if (data.type === 'Item') {
       // const item = game.items.get(data.id);
       const item = data.uuid ? await fromUuid(data.uuid) : await utilitiesManager.getItem(data.id);
+      // look for "bundle" items dropped on someone and place contents of item only
       if (item && item.type === 'bundle') {
         await this.handleDroppedBundle(item);
         return null;
+      } else if (item && item.type === 'currency') {
+        // allow combining same currency by dropping it on other 
+        // Get the drop target
+        const dropTarget = event.target.closest("[data-item-id]");
+        const targetId = dropTarget ? dropTarget.dataset.itemId : null;
+        const siblings = this.actor.items.filter(i => { return (i._id !== item._id); });
+        const target = siblings.find(s => s._id === targetId);
+        if (target && target.type === 'currency' &&
+          target.system.cost.currency === item.system.cost.currency) {
+          target.update({ 'system.quantity': target.system.quantity + item.system.quantity });
+          this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+          return null;
+        }
       }
     }
 
@@ -297,9 +311,6 @@ export class ARSActorSheet extends ActorSheet {
 
     // Get the drag source and its siblings
     const source = this.actor.items.get(itemData._id);
-    // const siblings = this.actor.items.filter(i => {
-    //   return (i.type === source.type) && (i._id !== source.da._id);
-    // });
     const siblings = this.actor.items.filter(i => {
       return (i._id !== source._id);
     });
@@ -516,22 +527,36 @@ export class ARSActorSheet extends ActorSheet {
         }
       }
     },
-    // {
-    //   name: "Edit",
-    //   icon: '<i class="actor-sheet fas fa-edit"></i>',
-    //   callback: element => {
-    //     const item = this.actor.items.get(element[0].dataset.id);
-    //     item.sheet.render(true);
-    //   }
-    // },
-    // {
-    //   name: "Delete",
-    //   icon: '<i class="actor-sheet fas fa-trash"></i>',
-    //   callback: element => {
-    //     // console.log("actor-sheet.js weaponCombatContext", element)
-    //     this.actor.deleteEmbeddedDocuments("Item", [element[0].dataset.id]);
-    //   }
-    // }
+  ];
+
+
+  inventoryCurrencyContext = [
+    {
+      name: "Split Currency",
+      icon: '<i class="actor-sheet fas fa-coins"></i>',
+      callback: async (element) => {
+        const itemId = element[0].dataset.id;
+        const itemUuid = element[0].dataset.uuid;
+        console.log("inventoryCurrencyContext", { element, itemId, itemUuid })
+        let item = await fromUuid(itemUuid);
+        if (item) {
+          const count = await dialogManager.getQuantity(0, item.system.quantity, 1, `Split ${item.name} by how much?`, 'Split Coins', 'Split', 'Cancel');
+          console.log("inventoryCurrencyContext", { item, count })
+          if (count > 0) {
+            const coinData = item.toObject();
+            const leftOver = item.system.quantity - count;
+            coinData.system.quantity = count;
+            if (leftOver > 0) {
+              item.update({ 'system.quantity': (item.system.quantity - count) })
+            }
+            else {
+              this.actor.deleteEmbeddedDocuments('Item', [item.id]);
+            }
+            this.actor.createEmbeddedDocuments('Item', [coinData]);
+          }
+        }
+      }
+    },
   ];
 
   _onItemSummary(event) {
@@ -756,6 +781,8 @@ export class ARSActorSheet extends ActorSheet {
       new ContextMenu(html, ".weapon-combat", this.combatItemContext);
       new ContextMenu(html, ".memorization-slot", this.combatItemContext);
       //
+
+      new ContextMenu(html, ".inventory-currency-item", this.inventoryCurrencyContext);
 
     } // end was owner
 
