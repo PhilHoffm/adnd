@@ -247,13 +247,13 @@ async function setHealthStatusMarkers(targetActor) {
     if (token) {
         // console.log("utilities.js setDefeatedStatus", { token });
         const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
-        const alreadyDown = token.actor.hasStatusEffect('dead');
+        const hasDeathStatus = token.actor.hasStatusEffect('dead');
         // find defeated status
         const status = CONFIG.statusEffects.find(e => e.id === 'dead');
         const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
         // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
-        if (alreadyDown && defeated) {
+        if (hasDeathStatus && defeated) {
             // dont need to add it, we have it already
         } else {
             await token.toggleEffect(effect, { overlay: defeated, active: defeated });
