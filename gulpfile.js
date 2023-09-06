@@ -497,7 +497,7 @@ function updateManifest(cb) {
     const result = `${rawURL}/main/package/v${manifest.file.version}/${manifest.file.id}-v${manifest.file.version}.zip`;
 
     manifest.file.url = repoURL;
-    manifest.file.manifest = `${rawURL}/main/package/v${manifest.file.version}/${manifest.name}`;
+    manifest.file.manifest = `${rawURL}/main/${manifestRoot}/${manifest.name}`;
     manifest.file.download = result;
 
     const prettyProjectJson = stringify(manifest.file, { maxLength: 35 });
