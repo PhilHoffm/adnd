@@ -174,8 +174,8 @@ export const migrateActorData = function (actor, migrationData) {
     // Actor Data Updates
     if (actor.system) {
         // _migrateActorMovement(actor, updateData);
-        // _migrateActorActions(actor, updateData);
-        // _migrateActorEffects(actor, updateData);
+        _migrateActorActions(actor, updateData);
+        _migrateActorEffects(actor, updateData);
         _migrateActorCurrency(actor, updateData);
     }
 
@@ -584,7 +584,7 @@ function _migrateEffectChange(object, effect, change, updateData) {
             const opts2 = opts1[0].toLowerCase().split('.').map(text => text.trim());
             const triggerType = opts2[1];
             let saveType = '';
-            if (opts1[1].startsWith('save')) {
+            if (opts1[1]?.startsWith('save')) {
                 // get the saveTypes
                 //save,spell,breath,poison
                 //remove save

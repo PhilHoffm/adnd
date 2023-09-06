@@ -2636,7 +2636,7 @@ export class ARSActor extends Actor {
           "breath": [],
           "spell": [],
 
-        }
+        },
       },
       target: {
         attack: {
@@ -2650,6 +2650,7 @@ export class ARSActor extends Actor {
           ranged: [],
           thrown: [],
           value: [],
+          magicpotency: [],
         },
         save: {
           all: [],
@@ -2663,8 +2664,7 @@ export class ARSActor extends Actor {
           "polymorph": [],
           "breath": [],
           "spell": [],
-
-        }
+        },
       }
     };
 
@@ -2728,6 +2728,11 @@ export class ARSActor extends Actor {
         } else {
           modifiers[direction]['save']['all'].push(details.formula);
         }
+
+        // TODO: add trigger for potency ?
+      } else if (details.type.startsWith('magicpotency')) {
+        modifiers[direction]['damage']['magicpotency'].push(details.formula);
+
       } else {
         ui.notifications.warn(`actor.js getModifiers() unknown resultAction ${details.type}`);
         console.log("actor.js getModifiers", { details })
@@ -2890,6 +2895,7 @@ export class ARSActor extends Actor {
       melee: 0,
       thrown: 0,
       ranged: 0,
+      magicpotency: 0,
       save: {
         all: 0,
         "paralyzation": 0,
@@ -2902,8 +2908,7 @@ export class ARSActor extends Actor {
         "polymorph": 0,
         "breath": 0,
         "spell": 0,
-
-      }
+      },
     };
 
     if (!actor) return atkMods;
@@ -2913,6 +2918,13 @@ export class ARSActor extends Actor {
 
     //TODO consider not evaluating the formula here and leaving it to the roll? We might need to do it here
     // to get the rollData from target/attacker when applied to other side?
+    /**
+     * 
+     * @param {*} thisActor 
+     * @param {*} modsArray 
+     * @param {*} iType 
+     * @param {*} nested 
+     */
     function _updateEffModsHelper(thisActor, modsArray, iType, nested = undefined) {
       // console.log("actor.js _updateEffModsHelper", { thisActor, modsArray, iType, nested })
       if (modsArray && modsArray.length) {
@@ -2942,15 +2954,19 @@ export class ARSActor extends Actor {
         }
         break;
 
-      default:
+      case 'attack':
+      case 'damage':
         _updateEffModsHelper(this, EffectMods[direction][type].value, 'value');
         _updateEffModsHelper(this, EffectMods[direction][type].melee, 'melee');
         _updateEffModsHelper(this, EffectMods[direction][type].thrown, 'thrown');
         _updateEffModsHelper(this, EffectMods[direction][type].ranged, 'ranged');
+        _updateEffModsHelper(this, EffectMods[direction][type].magicpotency, 'magicpotency');
         break;
 
+      default:
+        ui.notifications.error(`Unknown type ${type} in actor.js: getCombatMods`)
+        break;
     }
-    // };
 
     // console.log("actor.js _updateEffModsHelper END", { atkMods })
     return atkMods;

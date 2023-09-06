@@ -33,15 +33,6 @@ export class CombatManager {
         dmgDone,
         ammo = null
     ) {
-        // console.log("combat.js applyDamageAdjustments ", {
-        //     sourceActor,
-        //     targetToken,
-        //     sourceItem,
-        //     sourceAction,
-        //     bDamage,
-        //     dmgDone,
-        // });
-
         // Variables
         let targetActor = targetToken ? targetToken.actor : undefined;
         let damageTotalDone = 0; // Accumulator for total damage done
@@ -150,6 +141,12 @@ export class CombatManager {
     */
     static processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal) {
         if (sourceItem && sourceItem.type === 'weapon') {
+            const attackMods = {
+                effects: {
+                    self: sourceActor.getTargetCombatMods(targetActor, 'damage', sourceItem),
+                    target: targetActor?.getAttackerCombatMods(sourceActor, 'damage', sourceItem),
+                },
+            };
             // Determine if a special metal property is found in the weapon or action.
             let specialMetal = false;
 
@@ -173,7 +170,8 @@ export class CombatManager {
             let magicPotency = sourceActor.magicPotencyOffense();
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
-
+            if (attackMods.effects.self.magicpotency)
+                magicPotency += attackMods.effects.self.magicpotency;
             // Create a list of properties from the item and action.
             const propertiesList = itemProperties.concat(actionProperties).map(entry => entry.trim().toLowerCase());
 
