@@ -1,3 +1,8 @@
-2023/09/08-12:56:59.227 5a18 Recovering log #586
-2023/09/08-12:56:59.365 5a18 Delete type=0 #586
-2023/09/08-12:56:59.365 5a18 Delete type=3 #585
+2023/09/09-13:30:57.572 bf24 Recovering log #591
+2023/09/09-13:30:57.752 bf24 Delete type=0 #591
+2023/09/09-13:30:57.752 bf24 Delete type=3 #589
+2023/09/09-13:31:41.619 c3dc Level-0 table #596: started
+2023/09/09-13:31:41.619 c3dc Level-0 table #596: 0 bytes OK
+2023/09/09-13:31:41.656 c3dc Delete type=0 #594
+2023/09/09-13:31:41.689 c3dc Manual compaction at level-0 from '!journal!8G41wOYAiAruQRvh' @ 72057594037927935 : 1 .. '!journal.pages!8G41wOYAiAruQRvh.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/09/09-13:31:41.689 c3dc Manual compaction at level-1 from '!journal!8G41wOYAiAruQRvh' @ 72057594037927935 : 1 .. '!journal.pages!8G41wOYAiAruQRvh.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
