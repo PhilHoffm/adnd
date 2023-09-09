@@ -1274,7 +1274,7 @@ export class DiceManager {
             // roll.rawformula = sFormula;
             roll.rawformula = `FORMULA:${sFormula} `;
             if (!bAscendingCheck || targetFlavor) {
-                roll.rawformula += `< p /> TARGET:${targetFlavor} `;
+                roll.rawformula += `<p/> TARGET:${targetFlavor} `;
                 if (mod)
                     roll.rawformula += '+ @situational';
             }

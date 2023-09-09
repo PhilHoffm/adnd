@@ -408,6 +408,7 @@
             "weapon": "Weapons"
         },
         "itemattributes": "Item Attributes",
+        "item-browser": "Item Browser",
         "itembrowser": {
             "attack": {
                 "type": "Type"

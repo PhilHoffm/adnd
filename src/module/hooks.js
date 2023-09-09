@@ -93,6 +93,15 @@ export default function () {
                     token.checkForAuras();
                 }
             }
+            if (item.actor) {
+                // GM manages the encumbrance statuses
+                if (item.actor.type === 'character') {
+                    const token = item.actor.getToken();
+                    // deal with automated encumbrance status effects
+                    if (token)
+                        token.updateEncumbranceStatus();
+                }
+            }
         }
     });
 

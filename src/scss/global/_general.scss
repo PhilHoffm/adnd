@@ -1,9 +1,20 @@
-* {
-  // margin: 0;
-  // padding: 0;
-  // box-sizing: border-box;
-  // color: $default-color;
+/* This affects the width of the entire scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
 }
+
+/* This affects the width of the draggable scrolling element (the "thumb") */
+::-webkit-scrollbar-thumb {
+  background: darkgrey;
+  border-radius: 6px;
+}
+
+// * {
+//   margin: 0;
+//   padding: 0;
+//   box-sizing: border-box;
+//   color: $default-color;
+// }
 
 .hidden {
   display: none;
