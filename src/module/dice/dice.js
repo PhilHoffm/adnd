@@ -209,7 +209,7 @@ export class DiceManager {
                         modsformula = `+ ${modsSelfEffects}`;
                     }
                     if (Array.isArray(modsSelfEffects)) {
-                        modsformula = modsSelfEffects.join('+')
+                        modsformula = (modsSelfEffects.length === 1 ? '+' : '') + modsSelfEffects.join('+')
                     }
                 }
 
@@ -237,9 +237,10 @@ export class DiceManager {
                 // targetStatus: modsStatusEffects,
                 statusEffects: modsStatusEffects ? modsStatusEffects : '',
             });
-            const bonusFormulaText = (bonusFormula.length === 1 ? '+' : '') + bonusFormula.join('+');
             const formula = dd.formula +
-                (bonusFormula.length ? (bonusFormula.length === 1 ? '+' : '') + bonusFormula.join('+')
+                (bonusFormula.length ?
+                    (bonusFormula.length === 1 ? '+' : '') +
+                    bonusFormula.join('+')
                     : '');
 
             // console.log("dice.js processSave _processSave", { rollData, formula });
@@ -1194,7 +1195,7 @@ export class DiceManager {
                     modsformula = `+ ${modsFromEffects}`;
                 }
                 if (Array.isArray(modsFromEffects)) {
-                    modsformula = modsFromEffects.join('+')
+                    modsformula = (modsFromEffects.length === 1 ? '+' : '') + modsFromEffects.join('+')
                 }
             }
             const sFormula = `d20${modsformula}`;

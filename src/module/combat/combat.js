@@ -810,7 +810,10 @@ export class CombatManager {
             const rollData = _bonusFormulaHelper(profDamage);
             // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
-            const formulaTail = (bonusFormula.length ? ` + ` + bonusFormula.join('+') : '');
+            const formulaTail = (bonusFormula.length ?
+                (bonusFormula.length === 1 ? '+' : '') +
+                bonusFormula.join('+') :
+                '');
 
             let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + formulaTail;
             let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + formulaTail;
