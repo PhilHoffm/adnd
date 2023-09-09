@@ -264,6 +264,7 @@ export class ARSActorSheet extends ActorSheet {
       const update = remainingQuantity <= 0 ? {} : { 'system.quantity': remainingQuantity };
 
       utilitiesManager.runAsGM({
+        sourceFunction: 'actor-sheet.js handleSourceActor',
         operation,
         user: game.user.id,
         targetTokenId: data.tokenId,
@@ -1256,7 +1257,7 @@ export class ARSActorSheet extends ActorSheet {
             description: `Auto-created for ${itemSource.name}`,
           }
         };
-        this.actor.createEmbeddedDocuments("Item", [itemData], { renderSheet: true });
+        await this.actor.createEmbeddedDocuments("Item", [itemData], { renderSheet: true });
       }
     }
   }
@@ -1825,10 +1826,10 @@ export class ARSActorSheet extends ActorSheet {
    * 
    * @param {*} sourceClass 
    * @param {*} dataBundle 
-   * @param {*} levelIndex 
+   * @param {Boolean} showitems show dialog with items created
    * @returns 
    */
-  async _reconfigureAcademics(source, level) {
+  async _reconfigureAcademics(source, level, showitems = true) {
     const actor = this.actor;
     // console.trace("actor-sheet.js _reconfigureAcademics", { source, level, actor })
     // console.log("actor-sheet.js _reconfigureAcademics", { source, level })
@@ -1872,13 +1873,14 @@ export class ARSActorSheet extends ActorSheet {
     // console.trace("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
     // add any abilities missing
     if (addAbilities.length) {
-      await this.actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
-      await dialogManager.showItems(null, addAbilitiesIds, `Added the following`, `Items Added`)
+      await actor.createEmbeddedDocuments("Item", addAbilities, { keepId: true });
+      if (showitems)
+        await dialogManager.showItems(actor, addAbilitiesIds, `Added the following`, `Items Added (Advancement Change)`)
     }
     // remove any abilities we dont have
     if (removeAbilityIds.length) {
-      await this.actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
-      await dialogManager.showItems(null, removeAbilityIds, `Removed the following`, `Items Added`)
+      await actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
+      await dialogManager.showItems(actor, removeAbilityIds, `Removed the following`, `Items Added (Advancement Change)`)
     }
   }
 

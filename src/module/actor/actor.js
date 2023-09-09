@@ -1802,7 +1802,7 @@ export class ARSActor extends Actor {
                   source.system.itemList.push(utilitiesManager.makeItemListRecord(itm));
                 }
                 if (!contextopt?.hideChanges && !this.isLooting)
-                  await dialogManager.showItems(this, addedSubItemIds, `Included Items`, `Items Added`)
+                  await dialogManager.showItems(this, addedSubItemIds, `Included Items`, `Items Added`);
               }
               // console.log("actor.js createEmbeddedDocuments newList", { newList });
             }
@@ -2792,7 +2792,6 @@ export class ARSActor extends Actor {
           break;
 
         case 'always':
-          console.log("actor.js getModifiers always", { triggerType, details });
           _applyModifierFormula(direction, details);
           break;
 
