@@ -815,8 +815,8 @@ export class CombatManager {
                 bonusFormula.join('+') :
                 '');
 
-            let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + formulaTail;
-            let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + formulaTail;
+            let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + (formulaTail ? `+${formulaTail}` : '');
+            let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + (formulaTail ? `+${formulaTail}` : '');
 
             // console.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
