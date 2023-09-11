@@ -1977,7 +1977,7 @@ export class ARSActor extends Actor {
    * reset all items with daily resets
    * 
    */
-  async longRest() {
+  async longRest(consumeDaily = true) {
     console.log("actor.js longRest:", this.name)
     let updates = [];
     // reset all spell memorizations
@@ -2027,67 +2027,71 @@ export class ARSActor extends Actor {
     // Only execute if game settings allow for food and water consumption and the entity type is 'character'
     if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
 
-      // Prepare an array for chat messages
-      const chatText = [];
+      if (consumeDaily) {
+        // Prepare an array for chat messages
+        const chatText = [];
 
-      // Function to select inventory item to consume
-      const provision = async (type) => {
-        // Get the item ID of the provision type from the system details, or ask user for input if not found
-        const itemId = this.system.details.provisions[type]
-          ? this.system.details.provisions[type]
-          : await dialogManager.getInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`,
-            { inventory: this.provisions });
+        // Function to select inventory item to consume
+        const provision = async (type) => {
+          // Get the item ID of the provision type from the system details, or ask user for input if not found
+          const itemId = this.system.details.provisions[type]
+            ? this.system.details.provisions[type]
+            : await dialogManager.getInventoryItem(this, `Daily ${type}`, `Select ${type} for ${this.name}`,
+              { inventory: this.provisions });
 
-        if (itemId) {
-          const item = this.getEmbeddedDocument('Item', itemId);
+          if (itemId) {
+            const item = this.getEmbeddedDocument('Item', itemId);
 
-          // Check if the item exists and has a quantity greater than 0
-          if (item && parseInt(item.system.quantity) > 0) {
-            // Update the provision id if available
-            this.update({ [`system.details.provisions.${type}`]: item.id });
-            return item;
-          } else {
-            // Clear the provision id if not available
-            this.update({ [`system.details.provisions.-=${type}`]: null });
-          }
-        }
-        return undefined;
-      };
-
-      // Iterate over each type of consumable (Food and Water)
-      for (const type of ['Food', 'Water']) {
-        let isFound = false;
-        let item = undefined;
-
-        while (!isFound) {
-          item = await provision(type.toLowerCase());
-
-          // Check if the item has been provisioned
-          if (item) {
-            isFound = true;
-          } else {
-            // If the choice is empty, confirm if the user wants to select one
-            if (await dialogManager.confirm(`${type} choice is empty, select one?`, `Select ${type} for ${this.name}`)) {
-              isFound = false;
+            // Check if the item exists and has a quantity greater than 0
+            if (item && parseInt(item.system.quantity) > 0) {
+              // Update the provision id if available
+              this.update({ [`system.details.provisions.${type}`]: item.id });
+              return item;
             } else {
-              isFound = true;
+              // Clear the provision id if not available
+              this.update({ [`system.details.provisions.-=${type}`]: null });
             }
           }
-        }
+          return undefined;
+        };
 
-        // If the item exists, update the chat output and decrease the item quantity
-        if (item) {
-          console.log(`${this.name} consumed a use of ${item.name}`)
-          item.update({ "system.quantity": (item.system.quantity - 1) });
-          chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
-        } else {
-          // If the item does not exist, inform the user
-          console.log(`${this.name} did not have ${type} to consume`)
-          chatText.push(`<b>${this.name} did not have ${type} to consume</b>`);
+        // Iterate over each type of consumable (Food and Water)
+        for (const type of ['Food', 'Water']) {
+          let isFound = false;
+          let item = undefined;
+
+          while (!isFound) {
+            item = await provision(type.toLowerCase());
+
+            // Check if the item has been provisioned
+            if (item) {
+              isFound = true;
+            } else {
+              // If the choice is empty, confirm if the user wants to select one
+              if (await dialogManager.confirm(`${type} choice is empty, select one?`, `Select ${type} for ${this.name}`)) {
+                isFound = false;
+              } else {
+                isFound = true;
+              }
+            }
+          }
+
+          // If the item exists, update the chat output and decrease the item quantity
+          if (item) {
+            console.log(`${this.name} consumed a use of ${item.name}`)
+            item.update({ "system.quantity": (item.system.quantity - 1) });
+            chatText.push(`${this.name} consumed a use of ${item.name} with ${item.system.quantity - 1} remaing`);
+          } else {
+            // If the item does not exist, inform the user
+            console.log(`${this.name} did not have ${type} to consume`)
+            chatText.push(`<b>${this.name} did not have ${type} to consume</b>`);
+          }
         }
+        // Output the consumption log to chat
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Daily Food/Water', chatText.join("<p/>"), 'icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp');
+      } else {
+        utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Long Rest', `${this.name} has taken a long rest.<p/>`, 'icons/environment/settlement/tent.webp');
       }
-      // Output the consumption log to chat
-      utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Daily Food/Water', chatText.join("<p/>"), 'icons/consumables/food/bowl-ribs-meat-rice-mash-brown-white.webp');
     }
 
 
@@ -2117,31 +2121,6 @@ export class ARSActor extends Actor {
       return spellsByLevel;
     };
 
-    // const arcaneSpellList = game.collections.get('Item').filter(i =>
-    //   i.type === 'spell' &&
-    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-    //   i.system.type.toLowerCase() === 'arcane');
-    // const divineSpellList = game.collections.get('Item').filter(i =>
-    //   i.type === 'spell' &&
-    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-    //   i.system.type.toLowerCase() === 'divine');
-
-    // const packItems = game.ars.library.packs?.items;
-
-    // // console.log("actor.js _prepareSpellsByLevel", { packItems });
-    // const arcanePackList = packItems?.filter(i =>
-    //   i.type === 'spell' &&
-    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-    //   i.system.type.toLowerCase() === 'arcane');
-    // const divinePackList = packItems?.filter(i =>
-    //   i.type === 'spell' &&
-    //   i.system?.attributes?.type.toLowerCase() !== 'scroll' &&
-    //   i.system.type.toLowerCase() === 'divine');
-
-    // // console.log("actor.js _prepareSpellsByLevel", { arcaneSpellList, divineSpellList, divinePackList, arcanePackList });
-
-    // const arcaneSpells = arcanePackList ? arcaneSpellList.concat(arcanePackList) : arcaneSpellList;
-    // const divineSpells = divinePackList ? divineSpellList.concat(divinePackList) : divineSpellList;
     const filterSpells = (spells, spellType) =>
       spells.filter(
         (i) =>
@@ -2166,22 +2145,6 @@ export class ARSActor extends Actor {
     // console.log("actor.js _prepareSpellsByLevel", { arcaneSpells, divineSpells });
     const spellsByLevel = { arcane: {}, divine: {} };
 
-    // // arcane and local divine spells
-    // for (const typeOfSpell of ['arcane', 'divine']) {
-    //   // check inventory for arcane spells for everyone
-    //   actor.spells.forEach(spell => {
-    //     const spellType = spell.system.type.toLowerCase();
-    //     if (spellType && spellType === typeOfSpell) {
-    //       const spellLevel = spell.system.level;
-    //       //check if the spell is "known" ?
-    //       const spellLearned = spell.system?.learned;
-    //       if ((actor.system.spellInfo.slots[spellType].value[spellLevel])) {
-    //         if ((spellType === 'arcane' && spellLearned) || (spellType === 'divine'))
-    //           _insertSpellByLevel(spellsByLevel, spell, spellType);
-    //       }
-    //     }
-    //   });
-    // } // end for
     for (const typeOfSpell of ["arcane", "divine"]) {
       actor.spells.forEach((spell) => {
         const spellType = spell.system.type.toLowerCase();
@@ -2207,57 +2170,6 @@ export class ARSActor extends Actor {
       });
     }
 
-    // // for divine spells, filter by minor/major focus
-    // let minorFocusFilters = '';
-    // let majorFocusFilters = '';
-    // let majorFilter = [];
-    // let minorFilter = [];
-    // actor.classes.forEach(c => {
-    //   if (c.system.features.focus.minor)
-    //     minorFilter.push(c.system.features.focus.minor.replace(/\s/g, ''))
-    //   if (c.system.features.focus.major)
-    //     majorFilter.push(c.system.features.focus.major.replace(/\s/g, ''))
-    // });
-    // if (minorFilter) minorFocusFilters = minorFilter.join("|").replace(/,/g, '|');
-    // if (majorFilter) majorFocusFilters = majorFilter.join("|").replace(/,/g, '|');
-
-    // // console.log("actor.js _prepareSpellsByLevel", { minorFocusFilters, majorFocusFilters });
-    // if (minorFocusFilters || majorFocusFilters) {
-
-    //   let minorSpells;
-    //   let majorSpells;
-    //   if (minorFocusFilters) {
-    //     //level 1-3
-    //     minorSpells = divineSpells.filter(i => {
-    //       // console.log("actor.js _prepareSpellsByLevel minorSpell sphere:", i.system.sphere);
-    //       return (
-    //         (parseInt(i.system.level) || 0) <= 3 &&
-    //         String(i.system.sphere)?.match(new RegExp(`${minorFocusFilters}`, 'ig')));
-    //     });
-    //     if (minorSpells) {
-    //       minorSpells.forEach(spell => {
-    //         _insertSpellByLevel(spellsByLevel, spell, 'divine');
-    //       });
-    //     }
-    //   }
-    //   if (majorFocusFilters) {
-    //     //level 1-max
-    //     majorSpells = divineSpells.filter(i => {
-    //       // console.log("actor.js _prepareSpellsByLevel majorSpells sphere:", i.system.sphere);
-    //       return (String(i.system.sphere)?.match(new RegExp(`${majorFocusFilters}`, 'ig')));
-    //     });
-
-    //     majorSpells.forEach(spell => {
-    //       _insertSpellByLevel(spellsByLevel, spell, 'divine');
-    //     });
-    //   }
-    //   // console.log("actor.js _prepareSpellsByLevel", { majorSpells, minorSpells });
-    // } else {
-    //   //no major/minor, they get everything
-    //   divineSpells.forEach(spell => {
-    //     _insertSpellByLevel(spellsByLevel, spell, 'divine');
-    //   });
-    // }
 
     /**
      * collect focus (major/minor) that are used to filter spell list for divine spells

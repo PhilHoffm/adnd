@@ -746,7 +746,7 @@ export class ARSActorSheet extends ActorSheet {
 
       html.find(".actor-longrest").click(async (event) => {
         if (await dialogManager.confirm('Perform long rest?', 'Rest')) {
-          this.actor.longRest();
+          this.actor.longRest(await dialogManager.confirm('Consume food/water for this rest?', 'Consume Daily'));
         }
       });
 
