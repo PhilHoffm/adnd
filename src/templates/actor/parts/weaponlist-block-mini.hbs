@@ -3,7 +3,8 @@
         <div class="grouping-border">
             <legend>{{localize "ARS.weapons"}}</legend>
             <div class="hud-actions">
-                <div class="mini-actions-buttons" style="--action-button-size: {{actor.weapons.length}};">
+                {{!-- <div class="mini-actions-buttons" style="--action-button-size: {{actor.weapons.length}};"> --}}
+                <div class="mini-actions-buttons" style="--action-button-size: 10;">
                     {{#each actor.weapons as |item id|}}
                         {{#if item.notAmmo}}
                             <li class="mini-action item flexrow weapon-combat with-background-image"

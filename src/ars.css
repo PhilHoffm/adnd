@@ -469,6 +469,11 @@ legend {
   clear: both;
 }
 
+.hud-mini-popup {
+  padding: 1px;
+  margin: 1px;
+}
+
 .action-sheet-block .actionGroup:nth-of-type(odd) {
   background-color: rgb(230, 229, 224);
 }
@@ -498,7 +503,7 @@ legend {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 400px;
+  max-width: 550px;
   /* 50px x 5 */
   justify-items: center;
   margin: auto;

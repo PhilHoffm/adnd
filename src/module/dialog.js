@@ -213,10 +213,10 @@ export async function showItems(actor = null, itemList = [], text = 'These items
         } else {
             item = await utilitiesManager.getItem(itemId);
         }
-        console.log("dialog.js dialogShowItems item", { item })
+        // console.log("dialog.js dialogShowItems item", { item })
         if (item) items.push(item);
     }
-    console.log("dialog.js dialogShowItems", { text, itemList, items })
+    // console.log("dialog.js dialogShowItems", { text, itemList, items })
     const content = await renderTemplate("systems/ars/templates/dialogs/dialog-show-items.hbs", {
         text,
         items,

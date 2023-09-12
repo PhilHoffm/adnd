@@ -2,7 +2,8 @@
 {{!-- {{log "actions-block-inventory-mini.hbs this" this}} --}}
 {{#if actor.system.itemActionCount}}
   <div class="hud-actions">
-    <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.itemActionCount}};">
+    {{!-- <div class="mini-actions-buttons" style="--action-button-size: {{actor.system.itemActionCount}};"> --}}
+    <div class="mini-actions-buttons" style="--action-button-size: 10;">
       {{#each actor.actionInventory as |item id|}}
         {{!-- {{log "actions-block-inventory-mini.hbs item.name" item.name}}
         {{log "actions-block-inventory-mini.hbs item.system.actionCount" item.system.actionCount}} --}}
