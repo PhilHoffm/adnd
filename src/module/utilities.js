@@ -594,7 +594,7 @@ export function postNPCTokenCreate(token) {
 
     const xpTotal = evaluateFormulaValue(token.actor.system.xp.value, rollData);
 
-    console.log("utilities.js postNPCTokenCreate", { rollData, xpTotal })
+    console.log("utilities.js postNPCTokenCreate", { rollData, xpTotal }, token.actor.system.xp.value)
 
     // set values for updates
     const actorUpdates = {

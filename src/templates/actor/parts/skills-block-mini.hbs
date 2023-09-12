@@ -4,7 +4,7 @@
             <legend>{{localize "ARS.skills"}}</legend>
             <div class="hud-actions">
                 {{!-- <div class="mini-actions-buttons" style="--action-button-size: {{actor.skills.length}};"> --}}
-                <div class="mini-actions-buttons" style="--action-button-size: 10;">
+                <div class="mini-actions-buttons" >
                     {{#each actor.skills as |item id|}}
                         <li class="mini-action item with-background-image" data-id="{{item.id}}"
                             data-type="{{item.type}}" data-tooltip="{{item.name}}"

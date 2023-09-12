@@ -62,8 +62,8 @@
             {{#each actor.system.currency as |value coinType|}}
                 <div class="flexrow">
                     <div class="coin-value">
-                        {{log "currency-block.hbs value" value}}
-                        {{log "currency-block.hbs coinType" coinType}}
+                        {{!-- {{log "currency-block.hbs value" value}}
+                        {{log "currency-block.hbs coinType" coinType}} --}}
                         <input class="coins" name="system.currency.{{coinType}}" type="text" value="{{value}}" />
                     </div>
                 </div>

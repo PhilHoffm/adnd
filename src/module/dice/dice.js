@@ -881,7 +881,16 @@ export class DiceManager {
                     effectsBundle.forEach((effect, efindex) => {
                         if (!effect.disabled && !effect.isSuppressed && bSuccess) { // we check success incase we mirrored this already in the loop
                             effect.changes.forEach(change => {
-                                if (change.key === 'special.mirrorimage' && bSuccess) {
+                                //if has displacement and first attack this combat, it's ignored
+                                if (change.key === 'special.displacement' && bSuccess) {
+                                    const displaced = targetToken?.combatant?.getFlag("ars", "displaced") || undefined
+                                    if (targetToken?.combatant && !displaced) {
+                                        targetToken?.combatant?.setFlag("ars", "displaced", true);
+                                        bSuccess = false;
+                                        dd.options.label += ' DISPLACED ';
+                                    }
+
+                                } else if (change.key === 'special.mirrorimage' && bSuccess) {
                                     const mirrorCount = parseInt(change.value);
                                     if (mirrorCount > 0) {
                                         // check to see if hit mirror or target
@@ -944,7 +953,9 @@ export class DiceManager {
             // check auto-hit/miss for dice
             if (game.ars.config.settings.autohitfail && fumbled) {
                 bSuccess = false;
-            } else if (game.ars.config.settings.autohitfail && criticaled) {
+            } else if (game.ars.config.settings.autohitfail &&
+                criticaled &&
+                !dd.options?.label?.toLowerCase()?.includes('displaced')) {
                 bSuccess = true;
             }
 
