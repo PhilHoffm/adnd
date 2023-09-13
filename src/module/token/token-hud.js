@@ -111,7 +111,8 @@ export async function actionsHUD(token, selected) {
     floatingHudWindow.setAttribute('data-token-uuid', token.document.uuid);
     // floatingHudWindow.style.display = 'flex';
     // floatingHudWindow.style.position = 'absolute';
-    floatingHudWindow.style.width = `${hudWidth}px`;
+    // floatingHudWindow.style.width = `${hudWidth}px`;
+    floatingHudWindow.style.width = 'fit-content';
     floatingHudWindow.style.height = `${hudHeight}px`;
     floatingHudWindow.style.zIndex = '100';
     floatingHudWindow.style.setProperty('left', `${hudLeftPostiion}px`);
