@@ -3,15 +3,23 @@
 <form class="{{cssClass}}" autocomplete="off">
     <div class="character">
         <header class="sheet-header character">
-            <div class="header-fields">
-                <h1 class="character-name"><input name="name" type="text" value="{{actor.name}}" placeholder="Name" />
-                </h1>
+            {{!-- <h1 class="character-name"> --}}
+            <input style="height:100%;flex-grow: 3;font-size:3em;margin:1px;" name="name" type="text"
+                value="{{actor.name}}" placeholder="Name" />
+            {{!-- </h1> --}}
+            <img class="profile-img" style="" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
+            <div class="flexrow" style="height: 60px; max-width: 30px;">
+                <a class="content-link" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
+                    data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
+                    data-type="JournalEntryPage" data-pack={{config.HELP.actor.character.pack}}
+                    data-tooltip="Documentation: Character Sheet"><i class="fas fa-file-lines"></i>?</a>
+                {{#if game.user.isGM}}
+                    <i data-tooltip="Clone Character to NPC"
+                        style="margin-left: auto;margin-top: auto;flex-basis: 15px;flex-grow:0;"
+                        class="clone-covert-actor fa-solid fa-dna"></i>
+                {{/if}}
+
             </div>
-            {{#if game.user.isGM}}
-                <i data-tooltip="Clone Character to NPC" style="flex-basis: 15px;flex-grow: 0;margin-bottom:40px;"
-                    class="clone-covert-actor fa-solid fa-dna"></i>
-            {{/if}}
-            <img class="profile-img" src="{{actor.img}}" data-edit="img" data-tooltip="{{actor.name}}" />
         </header>
 
         <nav class="sheet-tabs" data-group="primary">

@@ -76,6 +76,12 @@ ARS.HELP = {
             hash: "import-actor-tools",
             uuid: "Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.uBCmQMYzQrS7W86L",
             id: "uBCmQMYzQrS7W86L"
+        },
+        character: {
+            pack: 'ars.ruleset-documentation',
+            hash: '',
+            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.EUVFTxQ30N0yfGrW',
+            id: 'EUVFTxQ30N0yfGrW',
         }
     }
 };

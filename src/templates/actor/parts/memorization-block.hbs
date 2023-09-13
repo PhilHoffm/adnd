@@ -33,7 +33,7 @@
                             data-level="{{level}}">
                             <a class="memorization-controls toggle-collapse" data-action="toggle-collapse"
                                 data-tooltip="{{#if (lookup (lookup @root.actor.flags.ars.memslotview spellType) level) }}{{localize "ARS.tooltip.collapseview"}}{{else}}{{localize "ARS.tooltip.expandview"}}{{/if}}">
-                                <i style="vertical-align: middle;font-size: 2em;"
+                                <i style="vertical-align: middle;font-size: 1.4em;"
                                     class="fas {{#if (lookup (lookup @root.actor.flags.ars.memslotview spellType) level) }}fa-caret-down{{else}}fa-caret-right{{/if}}">
                                 </i>
                                 {{ localize "ARS.spell" }} {{localize "ARS.level"}}
