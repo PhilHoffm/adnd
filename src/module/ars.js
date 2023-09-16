@@ -104,6 +104,8 @@ Hooks.once('init', async function () {
   // round/turn time (in seconds)
   CONFIG.time.roundTime = 60;
   CONFIG.time.turnTime = 600;
+  CONFIG.time.hourTime = 3600;
+  CONFIG.time.dayTime = 86400; // 24 hours
 
   // Define custom Entity classes
   CONFIG.Actor.documentClass = ARSActor;

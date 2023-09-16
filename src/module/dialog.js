@@ -351,6 +351,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
                     callback: html => resolve(undefined)
                 }
             },
+            default: "submit",
             close: () => resolve(undefined)
         }, options).render(true);
     });
@@ -412,6 +413,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
                     callback: html => resolve(undefined)
                 }
             },
+            default: "submit",
             close: () => resolve(undefined)
         }, options).render(true);
     });
@@ -477,6 +479,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
                     callback: html => resolve(_onDialogSubmit(html))
                 }
             },
+            default: "submit",
             close: () => resolve({ mod: undefined, rollMode: undefined })
         }, options).render(true);
     });

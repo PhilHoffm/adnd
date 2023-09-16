@@ -455,7 +455,13 @@ export class DiceManager {
 
         // we add the situational prompt here so it's also used for actions
         let situationalFlavor = dd.item ? await dd.item.getStatBlock() : 'Attacking ...';
-        const attackDetails = dd.data?.event?.ctrlKey ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
+        const attackDetails = dd.data?.event?.ctrlKey ?
+            null :
+            await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
+
+        if (!dd.data?.event?.ctrlKey && attackDetails == undefined)
+            return;
+
         dd.options.acLocation = attackDetails?.acLocation || 'normal';
         dd.options.situational = {
             mod: attackDetails?.mod || 0,
