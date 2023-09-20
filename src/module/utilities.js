@@ -1093,6 +1093,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
                 question: 'Modifier',
                 title: 'Initiative',
                 flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
+                action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${item.name}`
             });
         if (actor.sheet)
             actor.sheet.render();
@@ -1153,6 +1154,9 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: !startingTurnIndex, messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode } });
+    if (initOptions.action) {
+        combatant.setFlag('ars', 'init.action', initOptions.action);
+    }
     //dont update turn if combat is already progressed past first person
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
     if (startingTurnIndex) {

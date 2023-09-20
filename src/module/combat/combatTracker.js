@@ -94,7 +94,9 @@ export class ARSCombatTracker extends CombatTracker {
 
             // Roll combatant initiative
             case "rollInitiative":
-                return await utilitiesManager.rollCombatantInitiative(c, combat, event.ctrlKey);
+                return await utilitiesManager.rollCombatantInitiative(
+                    c, combat, event.ctrlKey, { action: 'Basic' }
+                );
 
             // delay turn to end of turn order +1
             case "delayTurn":
@@ -308,6 +310,8 @@ export class ARSCombat extends Combat {
         this.combatants.forEach(entry => {
             // clear saveCache
             this.processOneRoundFlags(entry);
+            // clear init.action from last round
+            entry.unsetFlag('ars', 'init.action');
         });
     }
 
@@ -387,7 +391,8 @@ export class ARSCombat extends Combat {
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
                         if (!lastInitiativeFormula && Number(systemVariant) === 2)
                             formula += ' + @initSizeMod';
-                        await utilitiesManager.rollCombatantInitiative(c, this, true, { formula: formula, rollMode: 'blindroll' });
+                        await utilitiesManager.rollCombatantInitiative(c, this, true,
+                            { formula: formula, rollMode: 'blindroll' });
                     }
                     // roll all !npcs
                     // if (c.isOwner && !c.isNPC && (c.initiative === null)) {
@@ -490,6 +495,17 @@ export async function combatTurn(combat, updateData) {
 
         // const turnCount = getProperty(updateData, "turn");
         // next Combatants Turn
+        if (game.user.isGM) {
+            const actionText = combat.combatant.getFlag('ars', 'init.action');
+            const turnDescription = actionText ? actionText : 'General action';
+            const chatOptions = {
+                rollMode: token.actor.type === 'character' ?
+                    game.settings.get("core", "rollMode") :
+                    'gmroll'
+            }
+            utilitiesManager.chatMessage(ChatMessage.getSpeaker(),
+                `${token.name}s' turn`, `${turnDescription}`, undefined, chatOptions);
+        }
     } else {
         // console.log("combatTracker.js combatTurn");
     }
