@@ -387,12 +387,17 @@ export class ARSCombat extends Combat {
                 for (const c of this.combatants) {
 
                     if (c.isOwner && c.isNPC && (c.initiative === null)) {
-                        const lastInitiativeFormula = c.getFlag("ars", "lastInitiativeFormula");
+                        const lastInitiativeFormula = c.token.getFlag("ars", "lastInitiativeFormula");
+                        const lastAction = c.token.getFlag("ars", "init.action");
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
                         if (!lastInitiativeFormula && Number(systemVariant) === 2)
                             formula += ' + @initSizeMod';
                         await utilitiesManager.rollCombatantInitiative(c, this, true,
-                            { formula: formula, rollMode: 'blindroll' });
+                            {
+                                formula: formula,
+                                rollMode: 'blindroll',
+                                action: lastAction ? lastAction : 'Basic',
+                            });
                     }
                     // roll all !npcs
                     // if (c.isOwner && !c.isNPC && (c.initiative === null)) {
@@ -496,7 +501,10 @@ export async function combatTurn(combat, updateData) {
         // const turnCount = getProperty(updateData, "turn");
         // next Combatants Turn
         if (game.user.isGM) {
-            const actionText = combat.combatant.getFlag('ars', 'init.action');
+            const combatant = combat.combatant;
+            let actionText = combatant.getFlag('ars', 'init.action');
+            // for npc version of this...(we persist theirs for dm benefit)
+            if (!actionText) actionText = combatant.token.getFlag('ars', 'init.action');
             const turnDescription = actionText ? actionText : 'General action';
             const chatOptions = {
                 rollMode: token.actor.type === 'character' ?

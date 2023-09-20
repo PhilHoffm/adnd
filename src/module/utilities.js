@@ -1113,8 +1113,16 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
  */
 export async function rollCombatantInitiative(combatant, combat, ctrlKey = false,
     initOptions = {
-        initSpeedMod: 0, useSpeed: false, useWeapon: false, useSpell: false,
-        casting: false, question: 'Modifier', title: 'Initiative', flavor: 'Rolling Initiative', formula: undefined
+        initSpeedMod: 0,
+        useSpeed: false,
+        useWeapon: false,
+        seSpell: false,
+        casting: false,
+        question: 'Modifier',
+        title: 'Initiative',
+        flavor: 'Rolling Initiative',
+        formula: undefined,
+        action: 'Basic',
     }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     const initSideVSide = game.settings.get("ars", "initSideVSide");
@@ -1138,8 +1146,11 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
     if (initOptions.useSpeed) {
         formula += ` + ${initOptions.initSpeedMod}`
-        if (initOptions.useWeapon)
-            combatant.setFlag("ars", "lastInitiativeFormula", formula);
+        if (initOptions.useWeapon) {
+            // combatant.setFlag("ars", "lastInitiativeFormula", formula);
+            combatant.token.setFlag("ars", "lastInitiativeFormula", formula);
+            combatant.token.setFlag("ars", "init.action", initOptions.action);
+        }
     }
 
     if (combatant.actor?.system?.mods?.initiative)
