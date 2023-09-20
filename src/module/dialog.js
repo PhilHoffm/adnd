@@ -54,6 +54,7 @@ export async function getQuantity(mincount = 0, maxcount = 1, default_amount = 1
                     callback: html => resolve(0)
                 }
             },
+            default: 'submit',
             close: () => resolve(0)
         }, options).render(true);
     });
@@ -142,6 +143,7 @@ export async function getSituational(min = 0, max = 1, defmod = 0, question = 'S
                     callback: html => resolve(_onDialogSubmit(html))
                 }
             },
+            default: 'submit',
             close: () => resolve({ mod: undefined, rollMode: undefined })
         }, options).render(true);
     });
@@ -188,6 +190,7 @@ export async function getInventoryItem(actor, question = 'Select Item Resource',
                     callback: html => resolve('')
                 }
             },
+            default: 'submit',
             close: () => resolve(undefined)
         }, options).render(true);
     });
@@ -233,6 +236,7 @@ export async function showItems(actor = null, itemList = [], text = 'These items
                     callback: html => resolve(undefined)
                 },
             },
+            default: 'submit',
             close: () => resolve(undefined)
         }, options).render(true);
     });
@@ -300,6 +304,7 @@ export async function getString(text = '', question = 'Enter the string:', title
                     callback: html => resolve('')
                 }
             },
+            default: 'submit',
             close: () => resolve('')
         }, options).render(true);
     });

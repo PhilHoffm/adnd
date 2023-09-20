@@ -2436,6 +2436,11 @@ ARS.statusEffects = [
         "icon": "systems/ars/icons/general/encumbrance-severe.png"
     },
     {
+        "id": "encumbrance-max",
+        "label": "STATUSEFFECT.encumbrance-severe",
+        "icon": "systems/ars/icons/general/encumbrance-severe.png"
+    },
+    {
         "id": "cover-25%",
         "label": "STATUSEFFECT.cover25",
         "icon": "systems/ars/icons/svg/shield25.svg"

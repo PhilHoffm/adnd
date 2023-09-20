@@ -36,7 +36,8 @@ export class TradeManager {
                         label: "Cancel",
                         callback: () => resolve(false)
                     }
-                }
+                },
+                default: "accept",
             }).render(true);
         });
 
@@ -93,7 +94,8 @@ async function _getTradeCustomer() {
                         resolve(selectedId);
                     }
                 }
-            }
+            },
+            default: "ok",
         }).render(true);
     });
 

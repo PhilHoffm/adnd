@@ -1015,6 +1015,11 @@ export async function getPackItems(objectType = 'Item', isGM = false) {
         count++;
     };
 
+    SceneNavigation.displayProgressBar({
+        label: `${game.i18n.localize("ARS.loadingItemBrowser")}`,
+        pct: 100
+    });
+
     return packItems;
 }
 

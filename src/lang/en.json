@@ -708,7 +708,8 @@
         "encumbrance-heavy": "Heavy Encumbrance",
         "encumbrance-light": "Light Encumbrance",
         "encumbrance-moderate": "Moderate Encumbrance",
-        "encumbrance-severe": "Severe Encumbrance"
+        "encumbrance-severe": "Severe Encumbrance",
+        "encumbrance-max": "Max/Severe Encumbrance"
     },
     "OWNERSHIP.HintFolder": "Set permissions for all Documents in this folder and sub-folders",
     "SETTINGS": {

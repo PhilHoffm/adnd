@@ -828,6 +828,7 @@ export class PartySidebar extends SidebarTab {
                         callback: html => resolve(undefined)
                     }
                 },
+                default: "submit",
                 close: () => resolve(undefined)
             }, options).render(true);
         });
@@ -878,6 +879,7 @@ export class PartySidebar extends SidebarTab {
                     }
 
                 },
+                default: "submit",
                 close: () => resolve(undefined)
             }, options).render(true);
         });
