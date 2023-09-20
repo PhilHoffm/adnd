@@ -641,7 +641,21 @@ export class ARSActorSheet extends ActorSheet {
         if (this.actor.initiative && !game.user.isGM) {
           ui.notifications.notify('You have already rolled initiative for this round.')
         } else if (!this.actor.getCombatant()) {
-          ui.notifications.notify('You are not in combat.')
+          if (game.user.isGM &&
+            this.actor.type === 'npc' &&
+            item && item.type === 'weapon') {
+            const initFormula = CONFIG.Combat.initiative.formula;
+            const token = this.actor.getToken();
+            if (token) {
+              token.setFlag("ars", "lastInitiativeFormula",
+                `${initFormula} + ${item.system.attack.speed}`);
+              token.setFlag("ars", "init.action",
+                `Attacking with ${item.name}`);
+              ui.notifications.notify('Set default attack for combat rounds.')
+            }
+          } else {
+            ui.notifications.notify('You are not in combat.')
+          }
         } else {
           await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, true);
         }
