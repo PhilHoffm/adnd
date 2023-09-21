@@ -343,6 +343,10 @@
         "deity": "Deity",
         "description": "Description",
         "details": "Details",
+        "dialog": {
+            "getAction": "Initiative Action",
+            "actionDefault": "Undecided"
+        },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
         "dmdescription": "DM Description",

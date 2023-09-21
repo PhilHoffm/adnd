@@ -453,21 +453,24 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         defmod,
         casting,
         CONFIG,
+        actionText: options?.actionText,
         defaultRollMode,
     });
 
     const _onDialogSubmit = (html) => {
         const form = html[0].querySelector("form");
+        let actionText = form.actiontext.value ?? "";
         let modifier = 0;
         let casting = false;
         modifier = parseInt(form.modifier.value);
+
         casting = form.casting.checked;
         // console.log("dialog.js getInitiative casting", { casting }, form.casting)
         if (isNaN(modifier)) modifier = 0;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
         game.user.setFlag("ars", 'situationalInitiative', situationalDice);
-        return { mod: modifier, casting: casting, rollMode: form.rollMode.value };
+        return { mod: modifier, casting: casting, action: actionText, rollMode: form.rollMode.value };
     }
 
     return new Promise(resolve => {
@@ -481,7 +484,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
                 },
                 cancel: {
                     label: 'None',
-                    callback: html => resolve(_onDialogSubmit(html))
+                    callback: html => resolve({ mod: undefined, rollMode: undefined })
                 }
             },
             default: "submit",

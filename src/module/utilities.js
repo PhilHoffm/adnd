@@ -1092,8 +1092,8 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
                 casting: (item.type === 'spell'),
                 question: 'Modifier',
                 title: 'Initiative',
-                flavor: `Rolling Initiative for ${item.name} adding ${initSpeed}`,
-                action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${item.name}`
+                flavor: `Rolling Initiative for ${item.system.attributes.identified ? item.name : (item.alias ? item.alias : 'weapon')} adding ${initSpeed}`,
+                action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${item.system.attributes.identified ? item.name : (item.alias ? item.alias : 'weapon')}`
             });
         if (actor.sheet)
             actor.sheet.render();
@@ -1122,7 +1122,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         title: 'Initiative',
         flavor: 'Rolling Initiative',
         formula: undefined,
-        action: 'Basic',
+        action: game.i18n.localize("ARS.dialog.actionDefault"),
     }) {
     console.log("utilities.js rollCombatantInitiative", { combatant, combat, ctrlKey, initOptions });
     const initSideVSide = game.settings.get("ars", "initSideVSide");
@@ -1132,8 +1132,15 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
         ui.notifications.warn(`You cannot roll initiative more than once.`);
         return;
     }
+    const dialogOptions = { actionText: initOptions.action };
     const init = ctrlKey ? { mod: 0, rollMode: (initOptions?.rollMode ? initOptions.rollMode : '') } :
-        await dialogManager.getInitiative(initOptions.question, initOptions.title, initOptions.flavor, initOptions.casting)
+        await dialogManager.getInitiative(
+            initOptions.question,
+            initOptions.title,
+            initOptions.flavor,
+            initOptions.casting,
+            dialogOptions
+        );
 
     const currentInitiative = combat._getCurrentTurnInitiative();
     const startingTurnIndex = combat.current.turn;
@@ -1144,6 +1151,10 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     }
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
+    // do this incase they adjusted.
+    if (init.action) {
+        initOptions.action = init.action;
+    }
     if (initOptions.useSpeed) {
         formula += ` + ${initOptions.initSpeedMod}`
         if (initOptions.useWeapon) {

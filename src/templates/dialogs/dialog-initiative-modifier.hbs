@@ -1,7 +1,18 @@
+{{log "this->" this}}
 <form>
   {{#if flavor}}
     <h3>{{{flavor}}}</h3>
   {{/if}}
+
+  <div class="flexrow">
+    <b>{{localize "ARS.dialog.getAction"}}</b>
+    <div>
+      <input name="actiontext" type="text"
+        value="{{#if actionText}}{{actionText}}{{else}}{{localize "ARS.dialog.actionDefault"}}{{/if}}"
+        data-dtype="String" />
+    </div>
+  </div>
+
   <div class="flexrow">
     <b>{{question}}</b>
     <div>

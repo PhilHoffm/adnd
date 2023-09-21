@@ -95,8 +95,7 @@ export class ARSCombatTracker extends CombatTracker {
             // Roll combatant initiative
             case "rollInitiative":
                 return await utilitiesManager.rollCombatantInitiative(
-                    c, combat, event.ctrlKey, { action: 'Basic' }
-                );
+                    c, combat, event.ctrlKey);
 
             // delay turn to end of turn order +1
             case "delayTurn":
@@ -396,7 +395,7 @@ export class ARSCombat extends Combat {
                             {
                                 formula: formula,
                                 rollMode: 'blindroll',
-                                action: lastAction ? lastAction : 'Basic',
+                                action: lastAction ? lastAction : 'Automated-Initiative',
                             });
                     }
                     // roll all !npcs
