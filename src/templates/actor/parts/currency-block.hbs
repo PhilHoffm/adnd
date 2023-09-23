@@ -5,20 +5,23 @@
     {{#if isNPC}}
         {{#if token}}
             {{#each actor.currency as |value coinType|}}
-                <div>
+                <div
+                    data-tooltip="Total {{ localize (concat "ARS.currency.short." coinType) }} currency items carried by actor">
                     {{ localize (concat "ARS.currency.short." coinType) }}
                 </div>
             {{/each}}
         {{else}}
             {{#each actor.system.currency as |value coinType|}}
-                <div>
+                <div
+                    data-tooltip="Total {{ localize (concat "ARS.currency.short." coinType) }} currency items carried by actor">
                     {{ localize (concat "ARS.currency.short." coinType) }}
                 </div>
             {{/each}}
         {{/if}}
     {{else}}
         {{#each actor.currency as |value coinType|}}
-            <div>
+            <div
+                data-tooltip="Total {{ localize (concat "ARS.currency.short." coinType) }} currency items carried by actor">
                 {{ localize (concat "ARS.currency.short." coinType) }}
             </div>
         {{/each}}
