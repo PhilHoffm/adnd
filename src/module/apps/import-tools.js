@@ -20,10 +20,15 @@ export class ImportManager {
     static addImportActorButton(app, html) {
         // console.log("import-tools.js addImportFromStatblockButton", { app, html })
         if (game.user.isGM && app.id == "actors") {
+            const flexBlock = $(
+                `<div class='npc-import-buttons' style='display: flex;flex-direction: row;'>` +
+                `</div>`
+            );
+            html.find(".header-actions").append(flexBlock);
+
             const statblockImportButton = $(`<button class='import-manager' data-tooltip='Import NPC by statblock'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import Statblock` +
-                ` <i class='fas fa-file-alt'></i>` +
                 `</button>`);
 
             statblockImportButton.click(function (env) {
@@ -31,12 +36,12 @@ export class ImportManager {
                 ImportManager.showImportFromStatblock();
             });
 
-            html.find(".header-actions").append(statblockImportButton);
+            // html.find(".header-actions").append(statblockImportButton);
+            html.find(".npc-import-buttons").prepend(statblockImportButton);
 
             const npctextbutton = $(`<button class='import-manager' data-tooltip='Import NPC by text'> ` +
                 `<i class='fas fa-user-plus'></i>` +
                 `Import NPCText` +
-                ` <i class='fas fa-book-open'></i>` +
                 `</button>`);
 
             npctextbutton.click(function (env) {
@@ -44,7 +49,8 @@ export class ImportManager {
                 ImportManager.showImportFromNPCtext();
             });
 
-            html.find(".header-actions").append(npctextbutton);
+            // html.find(".header-actions").append(npctextbutton);
+            html.find(".npc-import-buttons").prepend(npctextbutton);
 
         }
     }
