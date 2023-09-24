@@ -1,3 +1,8 @@
 2023/09/24-12:34:08.921 5aac Recovering log #1729
 2023/09/24-12:34:09.033 5aac Delete type=0 #1729
 2023/09/24-12:34:09.034 5aac Delete type=3 #1728
+2023/09/24-12:44:05.037 970 Level-0 table #1733: started
+2023/09/24-12:44:05.037 970 Level-0 table #1733: 0 bytes OK
+2023/09/24-12:44:05.087 970 Delete type=0 #1731
+2023/09/24-12:44:05.087 970 Delete type=3 #722
+2023/09/24-12:44:05.087 970 Manual compaction at level-0 from '!journal!kzvNpONYJCTf5kXR' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
