@@ -1329,7 +1329,13 @@ export class ARSActorSheet extends ActorSheet {
     if (item.contains) {
       // "Contained" items can't be equipped, so if that's the target state, make them carried instead.
       var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;
-      Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
+
+      // this does not work.
+      // Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
+      // use this instead
+      for (const content of item.contains) {
+        await this.setItemLocationState(content, containedItemState)
+      }
     }
 
     await item.update({ 'system.location.state': newState });
