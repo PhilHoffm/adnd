@@ -72,16 +72,18 @@ ARS.icons = {
 ARS.HELP = {
     actor: {
         importtools: {
-            pack: "ars.ruleset-documentation",
+            pack: "advanced-roleplay-system-documentation.ruleset-documentation",
             hash: "import-actor-tools",
-            uuid: "Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.uBCmQMYzQrS7W86L",
-            id: "uBCmQMYzQrS7W86L"
+            uuid: "Compendium.advanced-roleplay-system-documentation.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.uBCmQMYzQrS7W86L",
+            id: "uBCmQMYzQrS7W86L",
+            type: "JournalEntryPage"
         },
         character: {
-            pack: 'ars.ruleset-documentation',
+            pack: 'advanced-roleplay-system-documentation.ruleset-documentation',
             hash: '',
-            uuid: 'Compendium.ars.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.EUVFTxQ30N0yfGrW',
+            uuid: 'Compendium.advanced-roleplay-system-documentation.ruleset-documentation.JournalEntry.kzvNpONYJCTf5kXR.JournalEntryPage.EUVFTxQ30N0yfGrW',
             id: 'EUVFTxQ30N0yfGrW',
+            type: "JournalEntryPage"
         }
     }
 };

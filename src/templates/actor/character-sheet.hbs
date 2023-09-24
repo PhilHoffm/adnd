@@ -11,7 +11,7 @@
             <div class="flexrow" style="height: 60px; max-width: 30px;">
                 <a class="content-link" style="margin-bottom: auto; flex-basis: 15px;flex-grow:0;" draggable="true"
                     data-uuid={{config.HELP.actor.character.uuid}} data-id={{config.HELP.actor.character.id}}
-                    data-type="JournalEntryPage" data-pack={{config.HELP.actor.character.pack}}
+                    data-type={{config.HELP.actor.character.type}} data-pack={{config.HELP.actor.character.pack}}
                     data-tooltip="Documentation: Character Sheet"><i class="fas fa-file-lines"></i>?</a>
                 {{#if game.user.isGM}}
                     <i data-tooltip="Clone Character to NPC"
