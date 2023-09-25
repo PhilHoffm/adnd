@@ -731,10 +731,13 @@ export class DiceManager {
 
         let formula = 'd20';
         // console.log("dice.js systemAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
-        let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() : (dd.item ? await dd.item.getStatBlock() : (dd.action ? dd.action.name : 'Attacking...'));
+        let situationalFlavor = dd.ammo ? await dd.ammo.getStatBlock() :
+            (dd.item ? await dd.item.getStatBlock() :
+                (dd.action ? dd.action.name : 'Attacking...'));
         // should only see this situation dialog if it's an action, not item
         if (!dd.options.situational)
-            dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
+            dd.options.situational = dd.data.event.ctrlKey ? { mod: 0 } :
+                await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor)
         if (isNaN(dd.situational.mod)) return null;
 
 
@@ -872,75 +875,122 @@ export class DiceManager {
 
             const itemName = dd.options.label;
             if (targetToken) {
+
+                /**
+                 * 
+                 * Reduce the change value for chindex by 1
+                 * 
+                 * @param {*} effect 
+                 * @param {*} chindex 
+                 */
+                function effectChangeReductionHelper(effect, chindex) {
+                    const changeBundle = duplicate(effect.changes);
+                    changeBundle[chindex].value -= 1;
+                    effect.update({ 'changes': changeBundle });
+                }
+                /**
+                 * if has stoneskin and roll hits, remove 1 stoneskin and divert attack
+                 * 
+                 * @param {*} effect 
+                 * @param {*} change 
+                 * @param {*} chindex 
+                 * @param {*} dd 
+                 * @param {*} depletedEffect 
+                 */
+                function handleStoneskin(effect, change, chindex, dd, depletedEffect) {
+                    if (bSuccess) {
+                        const stoneCount = parseInt(change.value);
+                        if (stoneCount > 0) {
+                            //STONESKIN HIT
+                            bSuccess = false;
+                            dd.options.label += ' STRUCK STONESKIN ';
+                            if (change.value - 1 <= 0)
+                                depletedEffect.push(effect.id)
+                            else
+                                effectChangeReductionHelper(effect, chindex);
+                        }
+
+                    }
+
+                }
+                /**
+                 * 
+                 * If has mirror image and roll hits, check if it hit mirror, divert attack and remove one
+                 * 
+                 * @param {*} effect 
+                 * @param {*} change 
+                 * @param {*} chindex 
+                 * @param {*} dd 
+                 * @param {*} depletedEffect 
+                 */
+                function handleMirrorImage(effect, change, chindex, dd, depletedEffect) {
+                    if (bSuccess) {
+                        const mirrorCount = parseInt(change.value);
+                        if (mirrorCount > 0) {
+                            // check to see if hit mirror or target
+                            const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
+                            // console.log("dice.js attack mirror image checkRoll!", checkRoll);
+                            if (checkRoll == 1) {
+                                //PC HIT
+                            } else {
+                                //MIRROR HIT
+                                // remove a mirror
+                                bSuccess = false;
+                                dd.options.label += ' STRUCK MIRROR ';
+                                if (change.value - 1 <= 0)
+                                    depletedEffect.push(effect.id)
+                                else
+                                    effectChangeReductionHelper(effect, chindex);
+                            }
+                        }
+                    }
+
+                }
+                /**
+                 * 
+                 * if has displacement and first attack this combat, it's ignored
+                 * 
+                 * @param {*} targetToken 
+                 * @param {*} dd 
+                 */
+                function handleDisplacement(targetToken, dd) {
+                    if (targetToken?.combatant &&
+                        !targetToken?.combatant?.getFlag("ars", `displaced.${dd.source.uuid}`)) {
+
+                        targetToken?.combatant?.setFlag("ars", `displaced.${dd.source.uuid}`, true);
+                        bSuccess = false;
+                        dd.options.label += ' DISPLACED ';
+                    }
+                }
+                //-------
+
                 dd.options.label +=
                     ` against` +
                     `<div data-id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div> `;
-                // if (bSuccess) {
 
-                //TODO add in checks for displacement here.
-
-                // Mirror image/Stoneskin tests
-                let effectsBundle = duplicate(targetToken.actor.effects);
-                // console.log("dice.js attack mirror image effectsBundle", effectsBundle);
+                // Displacement/Mirrorimage/Stoneskin tests
                 let depletedEffect = [];
-                let updatedEffects = false;
-                effectsBundle.forEach((effect, efindex) => {
-                    if (!effect.disabled && !effect.isSuppressed) { // we check success incase we mirrored this already in the loop
-                        effect.changes.forEach(change => {
-                            //if has displacement and first attack this combat, it's ignored
-                            if (targetToken?.combatant &&
-                                change.key === 'special.displacement' &&
-                                !targetToken?.combatant?.getFlag("ars", `displaced.${dd.source.uuid}`)) {
-                                if (targetToken?.combatant) {
-                                    targetToken?.combatant?.setFlag("ars", `displaced.${dd.source.uuid}`, true);
-                                    bSuccess = false;
-                                    dd.options.label += ' DISPLACED ';
-                                }
-
-                            } else if (change.key === 'special.mirrorimage' && bSuccess) {
-                                const mirrorCount = parseInt(change.value);
-                                if (mirrorCount > 0) {
-                                    // check to see if hit mirror or target
-                                    const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
-                                    // console.log("dice.js attack mirror image checkRoll!", checkRoll);
-                                    if (checkRoll == 1) {
-                                        //PC HIT
-                                    } else {
-                                        //MIRROR HIT
-                                        // console.log("dice.js attack mirror image hit", mirrorCount);
-                                        // remove a mirror
-                                        change.value -= 1;
-                                        bSuccess = false;
-                                        updatedEffects = true;
-                                        dd.options.label += ' STRUCK MIRROR ';
-                                        if (change.value <= 0) depletedEffect.push(effect._id);
-                                    }
-                                }
-                            } else if (change.key === 'special.stoneskin' && bSuccess) {
-                                const stoneCount = parseInt(change.value);
-                                if (stoneCount > 0) {
-                                    //STONESKIN HIT
-                                    // console.log("dice.js attack STONESKIN hit", stoneCount);
-                                    // remove a mirror
-                                    change.value -= 1;
-                                    bSuccess = false;
-                                    updatedEffects = true;
-                                    dd.options.label += ' STRUCK STONESKIN ';
-                                    if (change.value <= 0) depletedEffect.push(effect._id);
-                                }
+                for (const [efindex, effect] of targetToken.actor.getActiveEffects().entries()) {
+                    for (const [chindex, change] of effect.changes.entries()) {
+                        const changeKey = change.key.toLowerCase().trim();
+                        switch (changeKey) {
+                            case 'special.displacement': {
+                                handleDisplacement(targetToken, dd);
                             }
-                        });
-                    }
-                }); // end mirror/stone check
-                if (updatedEffects) {
-                    await utilitiesManager.runAsGM({
-                        sourceFunction: 'systemAttackRoll',
-                        operation: 'actorUpdate',
-                        user: game.user.id,
-                        targetTokenId: targetToken.id,
-                        update: { 'effects': effectsBundle },
-                    });
-                }
+                                break;
+                            case 'special.mirrorimage': {
+                                handleMirrorImage(effect, change, chindex, dd, depletedEffect)
+                            }
+                                break;
+                            case 'special.stoneskin': {
+                                handleStoneskin(effect, change, chindex, dd, depletedEffect);
+                            }
+                                break;
+                        }
+
+                    };
+                    // }
+                }; // end mirror/stone check
                 if (depletedEffect.length)
                     await utilitiesManager.runAsGM({
                         operation: 'deleteActiveEffect',
@@ -950,19 +1000,22 @@ export class DiceManager {
                         sourceActorId: dd.source.id,
                         effectIds: depletedEffect,
                     });
-                // }
-                // }
             } else {
                 //sLabel += ", hit AC:" + nACHit;
             }
 
             // console.log("config", game.ars.config)
+
+            // force miss?
+            const labelLower = dd.options?.label?.toLowerCase();
+            const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
+            const forceMissCondition = conditionsMiss.some(condition => labelLower?.includes(condition));
+
             // check auto-hit/miss for dice
             if (game.ars.config.settings.autohitfail && fumbled) {
                 bSuccess = false;
             } else if (game.ars.config.settings.autohitfail &&
-                criticaled &&
-                !dd.options?.label?.toLowerCase()?.includes('displaced')) {
+                criticaled && !forceMissCondition) {
                 bSuccess = true;
             }
 

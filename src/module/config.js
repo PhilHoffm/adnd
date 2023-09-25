@@ -463,6 +463,7 @@ ARS.weaponDamageTypes = {
     "lightning": "ARS.damageTypes.lightning",
     "necrotic": "ARS.damageTypes.necrotic",
     "poison": "ARS.damageTypes.poison",
+    "psionic": "ARS.damageTypes.psionic",
     "radiant": "ARS.damageTypes.radiant",
     "none": "ARS.damageTypes.none"
 };
