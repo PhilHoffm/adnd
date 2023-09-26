@@ -225,6 +225,8 @@ export default function () {
             utilitiesManager.postNPCTokenCreate(token);
         }
         await token.checkForAuras();
+        await token?.updateSight();
+        await token?.updateLight();
     });
 
     function playAudioDeath(rollMode = "publicroll") {

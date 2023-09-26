@@ -31,6 +31,7 @@ export class ARSSettingsCombat extends FormApplication {
             initiativeUseSpeed: await game.settings.get("ars", "initiativeUseSpeed"),
             InitiativeAscending: await game.settings.get("ars", "InitiativeAscending"),
             initSideVSide: await game.settings.get("ars", "initSideVSide"),
+            initManualRolls: await game.settings.get("ars", "initManualRolls"),
             rollInitEachRound: await game.settings.get("ars", "rollInitEachRound"),
 
             useArmorDamage: await game.settings.get("ars", "useArmorDamage"),
@@ -47,6 +48,18 @@ export class ARSSettingsCombat extends FormApplication {
 
     activateListeners(html) {
         super.activateListeners(html);
+
+        document.getElementById('initManualRolls').addEventListener('change', function () {
+            // If 'initManualRolls' is checked, uncheck 'initSideVSide'
+            if (this.checked) {
+                document.getElementById('initSideVSide').checked = false;
+            }
+        });
+        document.getElementById('initSideVSide').addEventListener('change', function () {
+            if (this.checked) {
+                document.getElementById('initManualRolls').checked = false;
+            }
+        });
 
         // // initRoundSound
         // html.find(".file-picker").click(function (event) {

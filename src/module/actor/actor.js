@@ -96,7 +96,7 @@ export class ARSActor extends Actor {
         break;
 
       case 2: {
-        if (this.hasStatusEffect('encumbrance-severe')) {
+        if (this.hasStatusEffect('encumbrance-severe') || this.hasStatusEffect('encumbrance-max')) {
           move = 1;
         } else if (this.hasStatusEffect('encumbrance-heavy')) {
           move = move - Math.floor(move * (2 / 3));
@@ -3503,6 +3503,13 @@ export class ARSActor extends Actor {
         },
         {
           status: 'encumbrance-severe',
+          effect: () => {
+            statusEffect.ac.mod += 3;
+            statusEffect.attack.value += -4;
+          },
+        },
+        {
+          status: 'encumbrance-max',
           effect: () => {
             statusEffect.ac.mod += 3;
             statusEffect.attack.value += -4;

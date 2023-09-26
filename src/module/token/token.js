@@ -457,8 +457,8 @@ export class ARSTokenDocument extends TokenDocument {
                         const visionMode = detailsLowerCase.mode || 'basic';
 
 
-                        // Update vision settings if the new range is greater
-                        if (sight.range < range) {
+                        // Update vision settings if the new range is greater or default is 0
+                        if (sight.range === 0 || sight.range < range) {
                             sight.enabled = true;
                             sight.range = range;
                             sight.sightAngle = sightAngle;

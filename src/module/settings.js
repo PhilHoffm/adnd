@@ -154,6 +154,17 @@ export const registerSystemSettings = function () {
     type: Boolean,
   });
 
+  //const initManualRolls = game.settings.get("ars", "initManualRolls");
+  game.settings.register("ars", "initManualRolls", {
+    name: "SETTINGS.initManualRolls",
+    hint: "SETTINGS.initManualRollsTT",
+    scope: "world",
+    config: false,
+    default: false,
+    restricted: true,
+    type: Boolean,
+  });
+
 
   //const useArmorDamage = game.settings.get("ars", "useArmorDamage");
   game.settings.register("ars", "useArmorDamage", {

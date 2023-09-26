@@ -47,9 +47,18 @@
                 <div class="form-group">
                     <label>{{localize "SETTINGS.initSideVSide"}}</label>
                     <div class="form-fields">
-                        <input type="checkbox" name="initSideVSide" data-dtype="Boolean" {{ checked initSideVSide }}>
+                        <input id="initSideVSide" type="checkbox" name="initSideVSide" data-dtype="Boolean"
+                            {{ checked initSideVSide }}>
                     </div>
                     <p class="notes">{{localize "SETTINGS.initSideVSideTT"}}</p>
+                </div>
+                <div class="form-group">
+                    <label>{{localize "SETTINGS.initManualRolls"}}</label>
+                    <div class="form-fields">
+                        <input id="initManualRolls" type="checkbox" name="initManualRolls" data-dtype="Boolean"
+                            {{ checked initManualRolls }}>
+                    </div>
+                    <p class="notes">{{localize "SETTINGS.initManualRollsTT"}}</p>
                 </div>
                 <div class="form-group">
                     <label>{{localize "SETTINGS.rollInitEachRound"}}</label>

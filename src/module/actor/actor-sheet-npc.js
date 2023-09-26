@@ -113,7 +113,7 @@ export class ARSNPCSheet extends ARSActorSheet {
         // when pc openes the loot window, set opened flag
         utilitiesManager.cleanStaleSheetLocks(this);
         if (game.user.isGM) {
-            super.render(force, options);
+            return super.render(force, options);
         } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-npc.js render',
@@ -123,15 +123,17 @@ export class ARSNPCSheet extends ARSActorSheet {
                 update: { 'system.opened': game.user.id },
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Body', `${game.user.character?.name ?? game.user.name} is looting ${this.object.token.name}`, this.object.token.img);
-            super.render(force, options);
+            return super.render(force, options);
         } else if (!game.paused && game.user.id === this.object.system.opened) {
-            super.render(force, options);
+            return super.render(force, options);
         } else if (!game.paused && this.object.system?.opened && game.user.id !== this.object.system.opened) {
             const userLooting = game.users.get(this.object.system.opened);
             ui.notifications.error(`${this.object.token.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`)
+            return undefined;
         } else if (game.paused) {
             // console.trace("actor-sheet-npc.js looting error", { force, options })
             ui.notifications.error(`${this.object.token.name} cannot be looted while game is paused.`)
+            return undefined;
         }
     }
 

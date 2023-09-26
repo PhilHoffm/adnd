@@ -613,7 +613,7 @@ ARS.selectEffectKeys = [
     // { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
     { name: "special.status", mode: 0, value: 'blind' },
     { name: "special.stoneskin", mode: 0, value: 5 },
-    { name: "special.vision", mode: 0, value: '{"range": 10, "angle": 360, "mode": "basic"}' },
+    { name: "special.vision", mode: 0, value: '{"range": 0, "angle": 360, "mode": "basic"}' },
 
 
     { name: "system.attributes.hp.base", mode: 2, value: "5" },

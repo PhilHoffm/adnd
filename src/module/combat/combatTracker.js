@@ -323,6 +323,7 @@ export class ARSCombat extends Combat {
         if (rollInitEachRound || forceRoll) {
             const systemVariant = game.settings.get("ars", "systemVariant");
             const initSideVSide = game.settings.get("ars", "initSideVSide");
+            const initManualRolls = game.settings.get("ars", "initManualRolls");
             // using this to try and block race condition where system
             // things initiative has started and adds last person in init to roll
             this.beginningOfRound = true;
@@ -332,8 +333,11 @@ export class ARSCombat extends Combat {
             // but foundry isnt aware of new round start rolls versus next person getting initiative, it sees it all the same?
             game.ars.config.muteInitiativeSound = true;
 
-            // roll initiative side v side only
-            if (initSideVSide) {
+            if (initManualRolls) {
+                // Manually roll initiative
+                console.log("Manual initiative mode enabled.");
+            } else if (initSideVSide) {
+                // roll initiative side v side only
                 const _roll = async (formula) => {
                     let roll;
                     try {

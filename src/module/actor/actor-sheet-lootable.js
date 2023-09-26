@@ -89,13 +89,15 @@ export class ARSLootableSheet extends ARSNPCSheet {
                 update: { 'system.opened': game.user.id },
             });
             utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Looting Item', `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`, this.object?.token?.img);
-            super.render(force, options);
+            return super.render(force, options);
         } else if ((this.object.system.opened === game.user.id) || game.user.isGM) {
-            super.render(force, options);
+            return super.render(force, options);
         } else {
             const lootingUser = game.users.get(this.object?.system?.opened)
-            if (lootingUser)
+            if (lootingUser) {
                 ui.notifications.error(`${lootingUser.name} is already looting ${this.object.name}`);
+            }
+            return undefined;
         }
 
     }
