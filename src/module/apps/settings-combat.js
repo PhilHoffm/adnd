@@ -56,6 +56,7 @@ export class ARSSettingsCombat extends FormApplication {
             }
         });
         document.getElementById('initSideVSide').addEventListener('change', function () {
+            // If 'initSideVSide' is checked, uncheck 'initManualRolls'
             if (this.checked) {
                 document.getElementById('initManualRolls').checked = false;
             }
