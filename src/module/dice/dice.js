@@ -362,7 +362,15 @@ export class DiceManager {
                     (dd?.action?.misc ? `<div class="${isFriendly ? '' : 'gm-only-view'}" > <h4>${dd.action.misc}</h4></div> ` : '') +
                     `<div class="non-owner-only-view" > ${game.i18n.localize("ARS.unknownAction")}</div> ` +
                     `</div> `,
-                flags: { actor: dd.source, item: dd.item, action: dd.action }
+                flags: {
+                    'ars': {
+                        'context': {
+                            action: dd.action,
+                            actorUuid: dd.source.uuid,
+                            itemUuid: dd.item.uuid,
+                        }
+                    }
+                }
             });
         }
         //sound triggered using spell sound if configured
@@ -470,8 +478,9 @@ export class DiceManager {
 
         // only show weapon in flavor if it's truely identified (even if DM)
         (dd.options.label = dd.item ?
-            (dd.item.isIdentifiedRaw ? `${dd.item.name}` : `${game.i18n.localize("ARS.unknown")} ${dd.item.type}`) + ` attack` :
-            `(Action) ${dd.action?.name}`);
+            `<div style="display: inline;" data-type='item' data-id="${dd.item.id}" class="secure-name">${dd.item.name}</div> attack` :
+            `(Action) ${dd.action?.name}`
+        );
         dd.options.isDamage = true;
 
 
@@ -1059,8 +1068,17 @@ export class DiceManager {
                 rollMode: dd.situational.rollMode,
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
                 flags: {
-                    actor: dd.source, item: dd.item, criticaled, fumbled,
-                    action: dd.data.sourceAction, targetLoc: targetToken ? targetToken.id : undefined
+                    'ars': {
+                        'context': {
+                            actorUuid: dd.source.uuid,
+                            targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
+                            itemUuid: dd.item.uuid,
+                            criticaled,
+                            fumbled,
+                            action: dd.data.sourceAction,
+                            // targetLoc: (targetToken ? targetToken.id : undefined)
+                        }
+                    }
                 }
             };
             ChatMessage.create(chatData);
@@ -1395,9 +1413,14 @@ export class DiceManager {
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
                 // sound: (bSuccess ? ARS.sounds.save.success : ARS.sounds.save.failure),
                 flags: {
-                    actor: source,
-                    item: item,
-                    action: action
+                    'ars': {
+                        'context': {
+                            action: action,
+                            actorUuid: source.uuid,
+                            itemUuid: item?.uuid,
+
+                        }
+                    }
                 },
             };
             ChatMessage.create(chatData);

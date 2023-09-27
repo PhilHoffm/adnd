@@ -43,54 +43,113 @@ export function renderChatMessages(message, html, data) {
     //     AudioHelper.play({ src: message.data.sound });
 }
 
+// /**
+//  * 
+//  * Hide buttons on cards for non-owners
+//  * 
+//  * @param {*} message 
+//  * @param {*} html 
+//  */
+// function updateForOwnerButtons(message, html) {
+//     const chatCard = html.find(".card-buttons");
+
+//     // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
+
+//     // if (chatCard.length > 0) {
+//     // console.log("chat.js", "renderChatMessages", "data.message.speaker.actor", data.message.speaker.actor);
+//     let actor = game.actors.get(message.speaker.actor);
+
+//     const isOwner = (actor && actor.isOwner);
+//     // const isAuthor = (actor && (actor.id == data.author.id));
+//     const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
+
+//     // Otherwise conceal action buttons except for saving throw
+//     const buttons = chatCard.find("button[data-action]");
+//     buttons.each((i, btn) => {
+//         const buttonAction = btn.dataset.action || "";
+//         switch (buttonAction) {
+//             case "undo-action-effect":
+//             case "undo-healthadjust":
+//                 if (!isGM) btn.style.display = "none";
+//                 break;
+
+//             default:
+//                 if (!isGM && !isOwner) {
+//                     btn.style.display = "none";
+//                 }
+//                 // console.log("chat.js renderChatMessages", { isGM, isOwner })
+//                 break;
+//         }
+//     });
+
+//     const divs = chatCard.find("div.card-buttons");
+
+//     divs.each((i, dv) => {
+//         if (!isGM && !isOwner) {
+//             dv.style.display = "none";
+//         }
+//     });
+
+// }
+
 /**
- * 
- * Hide buttons on cards for non-owners
- * 
- * @param {*} message 
- * @param {*} html 
+ * Update visibility of buttons within a chat card based on user roles.
+ * @param {Object} message - The chat message object.
+ * @param {Object} html - The jQuery HTML object of the chat card.
  */
 function updateForOwnerButtons(message, html) {
     const chatCard = html.find(".card-buttons");
+    if (!chatCard.length) return;
 
-    // const chatMsgId = event.target.closest("[data-message-id]")?.dataset.messageId;
+    // Fetch the actor associated with the message
+    const actor = game.actors.get(message.speaker.actor);
+    const isOwner = Boolean(actor && actor.isOwner);
+    const isGM = game.user.isGM;
 
-    // if (chatCard.length > 0) {
-    // console.log("chat.js", "renderChatMessages", "data.message.speaker.actor", data.message.speaker.actor);
-    let actor = game.actors.get(message.speaker.actor);
+    // Precompute common condition
+    const hideForNonAuthorizedUsers = !isGM && !isOwner;
 
-    const isOwner = (actor && actor.isOwner);
-    // const isAuthor = (actor && (actor.id == data.author.id));
-    const isGM = (game.user.isGM);// || (data.author.id === game.user.id));
+    // Update visibility of buttons
+    updateButtonVisibility(chatCard, hideForNonAuthorizedUsers);
 
-    // Otherwise conceal action buttons except for saving throw
+    // Update visibility of divs within the card
+    updateDivVisibility(chatCard, hideForNonAuthorizedUsers);
+}
+
+/**
+ * Update visibility of buttons within a chat card.
+ * @param {Object} chatCard - The jQuery object representing the chat card.
+ * @param {boolean} condition - The condition for hiding elements.
+ */
+function updateButtonVisibility(chatCard, condition) {
+    const isGM = game.user.isGM;
     const buttons = chatCard.find("button[data-action]");
-    buttons.each((i, btn) => {
+    buttons.each((_, btn) => {
         const buttonAction = btn.dataset.action || "";
         switch (buttonAction) {
             case "undo-action-effect":
             case "undo-healthadjust":
                 if (!isGM) btn.style.display = "none";
                 break;
-
             default:
-                if (!isGM && !isOwner) {
-                    btn.style.display = "none";
-                }
-                // console.log("chat.js renderChatMessages", { isGM, isOwner })
+                if (condition) btn.style.display = "none";
                 break;
         }
     });
-
-    const divs = chatCard.find("div.card-buttons");
-
-    divs.each((i, dv) => {
-        if (!isGM && !isOwner) {
-            dv.style.display = "none";
-        }
-    });
-
 }
+
+/**
+ * Update visibility of divs within a chat card.
+ * @param {Object} chatCard - The jQuery object representing the chat card.
+ * @param {boolean} condition - The condition for hiding elements.
+ */
+function updateDivVisibility(chatCard, condition) {
+    const divs = chatCard.find("div.card-buttons");
+    divs.each((_, dv) => {
+        if (condition) dv.style.display = "none";
+    });
+}
+
 
 
 /**
@@ -155,25 +214,27 @@ function updateForItemIdentification(message, html) {
     if (secureNames) {
         secureNames.each(async (i, secureName) => {
             // console.log("updateForItemIdentification", { secureName }, secureName.parentNode.dataset);
-            const itemId = secureName.parentNode.dataset?.id;
-            const itemType = secureName.parentNode.dataset?.type;
+            // const itemId = secureName.parentNode.dataset?.id;
+            // const itemType = secureName.parentNode.dataset?.type;
+            const secureType = secureName.dataset?.type;
+            const item = message.flags?.ars?.context?.itemUuid ? fromUuidSync(message.flags.ars.context.itemUuid) : undefined
             // console.log("updateForItemIdentification", secureName.innerHTML);
-            if (useItemIdentification && itemType === 'item' && itemId) {
-                const sceneId = message.speaker.scene;
-                const tokenId = message.speaker.token;
-                const scene = sceneId ? game.scenes.get(sceneId) : null;
-                const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
-                const item = await token?.actor.getEmbeddedDocument("Item", itemId);
+            if (item && secureType === 'item' && useItemIdentification) {
+                // if (useItemIdentification && itemType === 'item') {
+                // const sceneId = message.speaker.scene;
+                // const tokenId = message.speaker.token;
+                // const scene = sceneId ? game.scenes.get(sceneId) : null;
+                // const token = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
+                // const item = await token?.actor.getEmbeddedDocument("Item", itemId);
                 // console.log("updateForItemIdentification", { sceneId, tokenId, scene, token, item }, secureName.innerHTML);
                 // we do all this to ensure that we show the item name instead if the item is not identified.
                 // otherwise we leave it as is (probably actionGroup)
                 if (item) {
-                    if (item.isIdentified) {
-                        // leave it alone
-                    } else {
-                        secureName.innerHTML = `${item.name}`;
-                    }
+                    secureName.innerHTML = `${item.name}`;
                 }
+                // if (item) {
+                //     secureName.innerHTML = `${item.name}`;
+                // }
             }
         });
     }
