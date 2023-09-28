@@ -363,7 +363,7 @@ export class DiceManager {
                     `<div class="non-owner-only-view" > ${game.i18n.localize("ARS.unknownAction")}</div> ` +
                     `</div> `,
                 flags: {
-                    'ars': {
+                    'world': {
                         'context': {
                             action: dd.action,
                             actorUuid: dd.source.uuid,
@@ -1068,7 +1068,7 @@ export class DiceManager {
                 rollMode: dd.situational.rollMode,
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
                 flags: {
-                    'ars': {
+                    'world': {
                         'context': {
                             actorUuid: dd.source.uuid,
                             targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
@@ -1413,7 +1413,7 @@ export class DiceManager {
                 type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
                 // sound: (bSuccess ? ARS.sounds.save.success : ARS.sounds.save.failure),
                 flags: {
-                    'ars': {
+                    'world': {
                         'context': {
                             action: action,
                             actorUuid: source.uuid,

@@ -218,7 +218,7 @@ export class ARSChatLog extends ChatLog {
 
         function applyDamageHelper(li, adjustment) {
             const message = game.messages.get(li.data("messageId"));
-            const damage = message.getFlag("ars", "damage");
+            const damage = message.getFlag("world", "damage");
             const adjustedDamage = Math.round(damage * adjustment);
             console.log(`overrides.js _getEntryContextOptions applyDamageHelper ${damage, adjustedDamage}`)
             for (const target of game.user.targets) {
@@ -231,7 +231,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: li => {
                 const message = game.messages.get(li.data("messageId"));
-                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+                return (game.user.isGM && message.getFlag("world", "damage")) ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 1);
@@ -243,7 +243,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: li => {
                 const message = game.messages.get(li.data("messageId"));
-                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+                return (game.user.isGM && message.getFlag("world", "damage")) ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 0.5);
@@ -255,7 +255,7 @@ export class ARSChatLog extends ChatLog {
             icon: '<i class="fa-solid fa-swords"></i>',
             condition: li => {
                 const message = game.messages.get(li.data("messageId"));
-                return (game.user.isGM && message.getFlag("ars", "damage")) ? true : false;
+                return (game.user.isGM && message.getFlag("world", "damage")) ? true : false;
             },
             callback: (li) => {
                 applyDamageHelper(li, 0.25);

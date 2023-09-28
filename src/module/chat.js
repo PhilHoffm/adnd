@@ -217,7 +217,7 @@ function updateForItemIdentification(message, html) {
             // const itemId = secureName.parentNode.dataset?.id;
             // const itemType = secureName.parentNode.dataset?.type;
             const secureType = secureName.dataset?.type;
-            const item = message.flags?.ars?.context?.itemUuid ? fromUuidSync(message.flags.ars.context.itemUuid) : undefined
+            const item = message.flags?.world?.context?.itemUuid ? fromUuidSync(message.flags.world.context.itemUuid) : undefined
             // console.log("updateForItemIdentification", secureName.innerHTML);
             if (item && secureType === 'item' && useItemIdentification) {
                 // if (useItemIdentification && itemType === 'item') {

@@ -1,3 +1,8 @@
-2023/09/26-17:14:44.798 6dac Recovering log #794
-2023/09/26-17:14:44.900 6dac Delete type=0 #794
-2023/09/26-17:14:44.900 6dac Delete type=3 #793
+2023/09/27-23:21:30.688 9814 Recovering log #1872
+2023/09/27-23:21:30.785 9814 Delete type=0 #1872
+2023/09/27-23:21:30.785 9814 Delete type=3 #806
+2023/09/27-23:21:30.785 9814 Delete type=3 #1871
+2023/09/28-00:03:12.288 9de8 Level-0 table #1876: started
+2023/09/28-00:03:12.288 9de8 Level-0 table #1876: 0 bytes OK
+2023/09/28-00:03:12.337 9de8 Delete type=0 #1874
+2023/09/28-00:03:12.605 9de8 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

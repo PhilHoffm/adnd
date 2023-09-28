@@ -526,7 +526,7 @@ export class CombatManager {
             speaker: ChatMessage.getSpeaker(),
             rollMode: rollMode,
             flags: {
-                "ars": {
+                "world": {
                     "damage": bDamage ? -(damageTotalDone) : damageTotalDone,
                     "damageType": damageTypes,
                 }
@@ -555,6 +555,42 @@ export class CombatManager {
      * @param {*} dd 
      */
     static async getRolledDamage(dd) {
+
+        /**
+         * Helper to adjust rolled total for half or x2/x3/x4 changes
+         * 
+         * @param {*} rolledTotal 
+         * @param {*} damageAdjustment 
+         * @returns 
+         */
+        function adjustRolledTotalHelper(rolledTotal, damageAdjustment) {
+            // Ensure the rolledTotal is at least 1
+            rolledTotal = Math.max(rolledTotal, 1);
+
+            if (damageAdjustment === 'half') {
+                // If damage adjustment is half, halve the rolledTotal and round it
+                return Math.max(Math.round(rolledTotal / 2), 1);
+            } else {
+                // Check if the damage adjustment follows the 'xN' pattern (e.g., x2, x3)
+                let match = damageAdjustment.match(/^x(\d+)/i);
+                if (match && match[1]) {
+                    const multiplier = parseInt(match[1], 10);
+                    rolledTotal *= multiplier;
+                    return Math.max(rolledTotal, 1);
+                }
+            }
+
+            // Handle unexpected damage adjustment values
+            console.error(`Unexpected damage adjustment value: ${damageAdjustment}`);
+            return rolledTotal;
+        }
+
+        /**
+         * 
+         * @param {*} localFormula 
+         * @param {*} additionalRollData 
+         * @returns 
+         */
         const _roll = async (localFormula, additionalRollData = undefined) => {
             let roll;
             let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
@@ -566,13 +602,6 @@ export class CombatManager {
                 // console.log("getRolledDamage==>1", duplicate(roll))
                 // console.log("getRolledDamage 1", { roll })
                 if (dd.dmgAdj === 'double') roll.alter(2, 0);
-                // if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
-                //     let match = dd.dmgAdj.match(/^x(\d+)/i);
-                //     if (match && match[1]) {
-                //         const multiplier = parseInt(match[1]);
-                //         rolledTotal *= multiplier;
-                //     }
-                // }            
                 await roll.roll(rollOptions);
                 if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
             } catch (err) {
@@ -607,21 +636,13 @@ export class CombatManager {
             // console.log("combat.js getRolledDamage totals", roll.dice[0].total, roll.total, armorDamage)
 
             let rolledTotal = roll.total;
-            if (dd.dmgAdj === 'half') {
-                rolledTotal = Math.max(Math.round(rolledTotal / 2), 1);
-            } else if (dd.dmgAdj.match(/^x(\d+)/i)) { // look for x2, x3, x4/etc
-                let match = dd.dmgAdj.match(/^x(\d+)/i);
-                if (match && match[1]) {
-                    const multiplier = parseFloat(match[1]);
-                    rolledTotal = rolledTotal * multiplier;
-                    if (rolledTotal < 0) rolledTotal = 1;
-                }
-            }
+            //half or x2/x3/x4
+            rolledTotal = adjustRolledTotalHelper(rolledTotal, dd.dmgAdj);
+
             // damage multipliers from mods.*'
             //TODO add flavor for this
             // multiplier general/all
             if (dd.source.system.mods?.damage?.multiplier?.value) {
-                // console.log("combat.js getRolledDamage totals dd.source.system.mods?.damage?.multiplier?.value", dd.source.system.mods?.damage?.multiplier?.value)
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier.value);
                 rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
@@ -630,20 +651,9 @@ export class CombatManager {
             // multiplier by ranged/melee/thrown
             const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
             if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
-                // console.log("combat.js getRolledDamage totals dd.source.system.mods?.damage?.multiplier?.[attackType]", dd.source.system.mods?.damage?.multiplier?.[attackType])
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier[attackType]);
-                // console.log("combat.js getRolledDamage totals rolledTotal 1", { rolledTotal, multiplier }, rolledTotal * multiplier)
-                // if (multiplier < 0) {
-                //     const reducedTotal = rolledTotal * Math.abs(multiplier);
-                //     rolledTotal = rolledTotal - reducedTotal;
-                //     console.log("combat.js getRolledDamage totals rolledTotal 2", { reducedTotal, rolledTotal })
-                // } else {
-                //     rolledTotal = rolledTotal * multiplier;
-                //     console.log("combat.js getRolledDamage totals rolledTotal 3", { rolledTotal })
-                // }
                 rolledTotal = rolledTotal * multiplier;
                 if (rolledTotal < 0) rolledTotal = 1;
-                // console.log("combat.js getRolledDamage totals rolledTotal 4", rolledTotal)
             }
 
             // moved down here so that the totalValues is applied after situation mods are made so players can see them.

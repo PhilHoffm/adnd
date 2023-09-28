@@ -200,6 +200,14 @@ export async function applyActionEffect(sourceActor, targetToken, action, chatUs
     // let newChanges = action.effect.changes; // loop through changes, update key/value looking for evaluation of things like "[1d8]" or [@system.abilities.str.value/2] sorta things.
     const effect = await targetToken.actor.createEmbeddedDocuments("ActiveEffect", [{
         // flags: statusId ? { core: { statusId } } : {},
+        flags: {
+            'world': {
+                'sourceActor': sourceActor.uuid,
+                //TODO: work on mode to hide certain effects from players but still be active (not supressed/etc)
+                // all=default, gmonly
+                'permissions': 'all',
+            }
+        },
         statuses: statusIds, // status is a Set now
         label: action.name,
         icon: action.img,
