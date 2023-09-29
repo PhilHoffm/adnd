@@ -102,8 +102,26 @@ export async function createARSMacro(dropData, slot) {
             }
             break;
 
+        case 'Compendium': {
+            const command =
+                `//Macro to open a Compendium\n` +
+                `game.packs.get("${dropData.id}").render(true)\n`;
+            const compendium = game.packs.get(dropData.id);
+            if (compendium) {
+                foundry.utils.mergeObject(macroData, {
+                    name: compendium.title,
+                    img: 'icons/svg/book.svg',
+                    command: command,
+                });
+            } else {
+                ui.notifications.error(`Cannot find compendium to open "${dropData.id}".`);
+                return true;
+            }
+        }
+            break;
+
         default:
-            ui.notifications.error(`Macros for for type "${dropData.type}" are not currently supported.`);
+            ui.notifications.error(`Macros for type "${dropData.type}" are not currently supported.`);
             return true;
             break;
     }
