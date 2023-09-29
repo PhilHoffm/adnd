@@ -448,7 +448,7 @@ export async function manageEffectExpirations(worldTime) {
                 if (change.mode == modes.CUSTOM) {
                     // const flagPath = `lastTime.${change.key.slugify({ strict: true })}`;
                     const flagPath = `lastOngoingTime`;
-                    const lastTime = await effect.getFlag("ars", flagPath) ?? 0;
+                    const lastTime = await effect.getFlag("world", flagPath) ?? 0;
                     // const lastTime = change.lastTime ?? 0;
                     const timePassed = lastTime ? (worldTime - lastTime) : (worldTime - startTime);
 
@@ -541,7 +541,7 @@ export async function manageEffectExpirations(worldTime) {
                             //modify last based on remaining so we dont lose 
                             // store any remaining time that wasn't exact
                             const lastChecked = remaining > 0 ? worldTime - remaining : worldTime;
-                            await effect.setFlag("ars", flagPath, lastChecked);
+                            await effect.setFlag("world", flagPath, lastChecked);
                             // change.lastTime = lastChecked;
                             // activatedOngoing = true;
                         } else {

@@ -273,7 +273,7 @@ export class DiceManager {
             } else {
                 // console.log("dice.js processSave FAILED SAVE!", token);
                 // if you fail a save you also get interrupted if casting
-                if (token.document.combatant && token.document.combatant.getFlag("ars", "initCasting")) {
+                if (token.document.combatant && token.document.combatant.getFlag("world", "initCasting")) {
                     utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: token.actor }), 'Casting Interrupted', `${token.name} has casting interrupted`, token.img);
                 }
             }
@@ -964,9 +964,9 @@ export class DiceManager {
                  */
                 function handleDisplacement(targetToken, dd) {
                     if (targetToken?.combatant &&
-                        !targetToken?.combatant?.getFlag("ars", `displaced.${dd.source.uuid}`)) {
+                        !targetToken?.combatant?.getFlag("world", `displaced.${dd.source.uuid}`)) {
 
-                        targetToken?.combatant?.setFlag("ars", `displaced.${dd.source.uuid}`, true);
+                        targetToken?.combatant?.setFlag("world", `displaced.${dd.source.uuid}`, true);
                         bSuccess = false;
                         dd.options.label += ' DISPLACED ';
                     }
@@ -1297,7 +1297,7 @@ export class DiceManager {
             if (!roll.bSuccess) {
                 // if you fail a save you also get interrupted if casting
                 // console.log("dice.js rollSave", { sourceActor }, this);
-                if (this.token?.combatant && this.token.combatant.getFlag("ars", "initCasting")) {
+                if (this.token?.combatant && this.token.combatant.getFlag("world", "initCasting")) {
                     utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: sourceActor }), 'Casting Interrupted', `${sourceActor.name} has casting interrupted`, sourceActor.img);
                 }
             }

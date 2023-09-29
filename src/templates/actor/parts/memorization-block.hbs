@@ -32,16 +32,16 @@
                         <li class="memslot-collapse memslotlevel.{{level}}" data-type="{{spellType}}"
                             data-level="{{level}}">
                             <a class="memorization-controls toggle-collapse" data-action="toggle-collapse"
-                                data-tooltip="{{#if (lookup (lookup @root.actor.flags.ars.memslotview spellType) level) }}{{localize "ARS.tooltip.collapseview"}}{{else}}{{localize "ARS.tooltip.expandview"}}{{/if}}">
+                                data-tooltip="{{#if (lookup (lookup @root.actor.flags.world.memslotview spellType) level) }}{{localize "ARS.tooltip.collapseview"}}{{else}}{{localize "ARS.tooltip.expandview"}}{{/if}}">
                                 <i style="vertical-align: middle;font-size: 1.4em;"
-                                    class="fas {{#if (lookup (lookup @root.actor.flags.ars.memslotview spellType) level) }}fa-caret-down{{else}}fa-caret-right{{/if}}">
+                                    class="fas {{#if (lookup (lookup @root.actor.flags.world.memslotview spellType) level) }}fa-caret-down{{else}}fa-caret-right{{/if}}">
                                 </i>
                                 {{ localize "ARS.spell" }} {{localize "ARS.level"}}
                                 {{level}}
                             </a>
                         </li>
                         <div class="memslot-expanded memslotlevel.{{level}}"
-                            style="display: {{#if (lookup (lookup @root.actor.flags.ars.memslotview spellType) level) }}block{{else}}none{{/if}}">
+                            style="display: {{#if (lookup (lookup @root.actor.flags.world.memslotview spellType) level) }}block{{else}}none{{/if}}">
                             {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                                 <li class="memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                                     data-control-type="memorization" data-id="{{memslot.id}}"

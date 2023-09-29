@@ -33,7 +33,7 @@
                         style="color: {{#if this.combatant.token.object.isTargeted}}rgb(184, 87, 87){{else}}green{{/if}};"></i></a>
             {{/if}}
             {{#if this.owner}}
-                <a class="combatant-control {{#if this.combatant.flags.ars.initCasting}}active{{/if}}"
+                <a class="combatant-control {{#if this.combatant.flags.world.initCasting}}active{{/if}}"
                     data-tooltip="{{localize 'ARS.COMBAT.casting'}}" {{#if @root.user.isGM}}data-control="toggleCasting"
                     {{/if}}><i class="fas fa-magic"></i></a>
                 {{#if this.active}}

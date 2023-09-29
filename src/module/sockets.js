@@ -98,7 +98,7 @@ export class SocketManager {
                 if (game.user.id === context.targetUserId && game.ars.ui.itemtrade) {
                     const customerPlayer = game.users.get(context.senderUserId);
                     if (customerPlayer.isGM) {
-                        const tokenId = customerPlayer.getFlag("ars", 'tradeAsTokenId');
+                        const tokenId = customerPlayer.getFlag("world", 'tradeAsTokenId');
                         const token = canvas.tokens.get(tokenId);
                         const actor = token?.actor;
                         game.ars.ui.itemtrade.setCustomerActor(actor)

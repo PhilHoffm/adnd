@@ -44,7 +44,7 @@ export class TradeManager {
         if (confirmed && game.user.isGM) {
             const user = game.user;
             const tokenId = gmSelectedTokenId;
-            await game.user.setFlag("ars", 'tradeAsTokenId', tokenId);
+            await game.user.setFlag("world", 'tradeAsTokenId', tokenId);
             console.log("game.user", game.user);
         }
 
@@ -54,7 +54,7 @@ export class TradeManager {
     static async getActorFromPlayer(player) {
         let actor = player.character;
         if (player.isGM) {
-            const tokenId = await player.getFlag("ars", 'tradeAsTokenId');
+            const tokenId = await player.getFlag("world", 'tradeAsTokenId');
             const token = canvas.tokens.get(tokenId);
             actor = token.actor;
         }
@@ -101,7 +101,7 @@ async function _getTradeCustomer() {
 
     if (game.user.isGM) {
         const tokenId = gmSelectedTokenId;
-        await game.user.setFlag("ars", 'tradeAsTokenId', tokenId);
+        await game.user.setFlag("world", 'tradeAsTokenId', tokenId);
     }
     const player = game.users.find(u => u.active && u.id === playerID);
     return player;

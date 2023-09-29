@@ -10,7 +10,7 @@
         <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
         <div class="flexrow">
             {{#if item.contains}}
-                {{#if (eq item.flags.ars.display.collapsedState 'none')}}
+                {{#if (eq item.flags.world.display.collapsedState 'none')}}
                     <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
                 {{/if}}
             {{/if}}
@@ -49,7 +49,7 @@
     </li>
     {{#if item.contains}}
         <div class="in-container" data-container-id="{{item.id}}"
-            style="display: {{item.flags.ars.display.collapsedState}}">
+            style="display: {{item.flags.world.display.collapsedState}}">
             {{#each item.contains as |subItem subId|}}
                 {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
             {{/each}}

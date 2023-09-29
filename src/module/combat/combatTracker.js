@@ -83,8 +83,8 @@ export class ARSCombatTracker extends CombatTracker {
 
             // toggle casting state
             case "toggleCasting":
-                await c.setFlag("ars", "initCasting", !c.getFlag("ars", "initCasting"));
-                // await c.token.setFlag("ars", "initCasting", !c.token.getFlag("ars", "initCasting"));
+                await c.setFlag("world", "initCasting", !c.getFlag("world", "initCasting"));
+                // await c.token.setFlag("world", "initCasting", !c.token.getFlag("world", "initCasting"));
                 // this.render();
                 break;
 
@@ -310,7 +310,7 @@ export class ARSCombat extends Combat {
             // clear saveCache
             this.processOneRoundFlags(entry);
             // clear init.action from last round
-            entry.unsetFlag('ars', 'init.action');
+            entry.unsetFlag("world", 'init.action');
         });
     }
 
@@ -390,8 +390,8 @@ export class ARSCombat extends Combat {
                 for (const c of this.combatants) {
 
                     if (c.isOwner && c.isNPC && (c.initiative === null)) {
-                        const lastInitiativeFormula = c.token.getFlag("ars", "lastInitiativeFormula");
-                        const lastAction = c.token.getFlag("ars", "init.action");
+                        const lastInitiativeFormula = c.token.getFlag("world", "lastInitiativeFormula");
+                        const lastAction = c.token.getFlag("world", "init.action");
                         let formula = lastInitiativeFormula ? lastInitiativeFormula : c._getInitiativeFormula();
                         if (!lastInitiativeFormula && Number(systemVariant) === 2)
                             formula += ' + @initSizeMod';
@@ -424,10 +424,10 @@ export class ARSCombat extends Combat {
     processOneRoundFlags(tokenDocument) {
         // console.log("processOneRoundFlags tokenDocument", { tokenDocument });
         // flush saveCache
-        // tokenDocument.unsetFlag("ars", "saveCache");
-        tokenDocument.token.unsetFlag("ars", "saveCache");
+        // tokenDocument.unsetFlag("world", "saveCache");
+        tokenDocument.token.unsetFlag("world", "saveCache");
         //flush is Casting flag
-        tokenDocument.token?.combatant.unsetFlag("ars", "initCasting");
+        tokenDocument.token?.combatant.unsetFlag("world", "initCasting");
     }
 
 } // end Class ARSCombat
@@ -505,9 +505,9 @@ export async function combatTurn(combat, updateData) {
         // next Combatants Turn
         if (game.user.isGM) {
             const combatant = combat.combatant;
-            let actionText = combatant.getFlag('ars', 'init.action');
+            let actionText = combatant.getFlag("world", 'init.action');
             // for npc version of this...(we persist theirs for dm benefit)
-            if (!actionText) actionText = combatant.token.getFlag('ars', 'init.action');
+            if (!actionText) actionText = combatant.token.getFlag("world", 'init.action');
             const turnDescription = actionText ? actionText : 'General action';
             const chatOptions = {
                 rollMode: token.actor.type === 'character' ?

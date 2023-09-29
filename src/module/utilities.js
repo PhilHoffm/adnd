@@ -165,11 +165,11 @@ async function runGMCommand(data) {
             break;
 
         case "unsetFlag":
-            await targetToken.document.unsetFlag("ars", data.flag.tag);
+            await targetToken.document.unsetFlag("world", data.flag.tag);
             break;
 
         case "setFlag":
-            await targetToken.document.setFlag("ars", data.flag.tag, data.flag.data);
+            await targetToken.document.setFlag("world", data.flag.tag, data.flag.data);
             break;
 
         case 'itemUpdate':
@@ -1157,7 +1157,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
-        combatant.setFlag("ars", "initCasting", true);
+        combatant.setFlag("world", "initCasting", true);
     }
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
@@ -1168,9 +1168,9 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     if (initOptions.useSpeed) {
         formula += ` + ${initOptions.initSpeedMod}`
         if (initOptions.useWeapon) {
-            // combatant.setFlag("ars", "lastInitiativeFormula", formula);
-            combatant.token.setFlag("ars", "lastInitiativeFormula", formula);
-            combatant.token.setFlag("ars", "init.action", initOptions.action);
+            // combatant.setFlag("world", "lastInitiativeFormula", formula);
+            combatant.token.setFlag("world", "lastInitiativeFormula", formula);
+            combatant.token.setFlag("world", "init.action", initOptions.action);
         }
     }
 
@@ -1187,7 +1187,7 @@ export async function rollCombatantInitiative(combatant, combat, ctrlKey = false
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
     await combat.rollInitiative([combatant.id], { formula: formula, updateTurn: !startingTurnIndex, messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode } });
     if (initOptions.action) {
-        combatant.setFlag('ars', 'init.action', initOptions.action);
+        combatant.setFlag("world", 'init.action', initOptions.action);
     }
     //dont update turn if combat is already progressed past first person
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);

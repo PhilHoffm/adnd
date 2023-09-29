@@ -99,7 +99,7 @@ export async function getSituational(min = 0, max = 1, defmod = 0, question = 'S
     const defaultRollMode = game.settings.get("core", "rollMode");
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const situationalDice = await game.user.getFlag("ars", 'situationalDice') || [];
+    const situationalDice = await game.user.getFlag("world", 'situationalDice') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
@@ -124,7 +124,7 @@ export async function getSituational(min = 0, max = 1, defmod = 0, question = 'S
         if (modifier > max) modifier = max;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("ars", 'situationalDice', situationalDice);
+        game.user.setFlag("world", 'situationalDice', situationalDice);
         // game.settings.get("core", "rollMode")
         return { mod: modifier, rollMode: form.rollMode.value };
     }
@@ -315,7 +315,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
     // console.log("dialog.js getAttack", { attackLable,cancelLabel,title })
     let defmod = 0;
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const attackDice = await game.user.getFlag("ars", 'getAttack') || [];
+    const attackDice = await game.user.getFlag("world", 'getAttack') || [];
     if (attackDice[title.slugify({ strict: true })]) {
         const mod = parseInt(attackDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -336,7 +336,7 @@ export async function getAttack(attackLable = 'Attack', cancelLabel = game.i18n.
         const acLocation = form.acLocation.value;
 
         attackDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("ars", 'getAttack', attackDice);
+        game.user.setFlag("world", 'getAttack', attackDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, acLocation: acLocation };
         // console.log("dialog.js getAttack", { result })
         return result;
@@ -378,7 +378,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
     let defmod = 0;
 
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const damageDice = await game.user.getFlag("ars", 'getDamage') || [];
+    const damageDice = await game.user.getFlag("world", 'getDamage') || [];
     if (damageDice[title.slugify({ strict: true })]) {
         const mod = parseInt(damageDice[title.slugify({ strict: true })].value) || 0;
         if (mod) defmod = mod;
@@ -399,7 +399,7 @@ export async function getDamage(damageLabel = 'Damage', cancelLabel = game.i18n.
         const dmgAdjustment = form.dmgAdjustment.value;
 
         damageDice[title.slugify({ strict: true })] = { value: modifier };
-        game.user.setFlag("ars", 'getDamage', damageDice);
+        game.user.setFlag("world", 'getDamage', damageDice);
         const result = { mod: modifier, rollMode: form.rollMode.value, dmgAdjustment: dmgAdjustment };
         return result;
     }
@@ -440,7 +440,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
 
     const defaultRollMode = game.settings.get("core", "rollMode");
     // we set a flag on this user that stores this situational value and reuse it if it exists
-    const situationalDice = await game.user.getFlag("ars", 'situationalInitiative') || [];
+    const situationalDice = await game.user.getFlag("world", 'situationalInitiative') || [];
     // console.log("dialog.js dialogGetSituational", situationalDice)
     if (situationalDice[title.slugify({ strict: true })]) {
         const mod = parseInt(situationalDice[title.slugify({ strict: true })].value) || 0;
@@ -469,7 +469,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         if (isNaN(modifier)) modifier = 0;
 
         situationalDice[title.slugify({ strict: true })] = { value: modifier, casting: casting };
-        game.user.setFlag("ars", 'situationalInitiative', situationalDice);
+        game.user.setFlag("world", 'situationalInitiative', situationalDice);
         return { mod: modifier, casting: casting, action: actionText, rollMode: form.rollMode.value };
     }
 

@@ -60,8 +60,8 @@ export class ARSToken extends Token {
 
     updateAuras() {
         // console.log("ARSToken TokenAura _updateAuras 1 ===>", this)
-        if (this.document?.flags?.ars?.aura) {
-            const auraConfig = this.document.flags.ars.aura;
+        if (this.document?.flags?.world?.aura) {
+            const auraConfig = this.document.flags.world.aura;
             if (auraConfig) {
                 // this._checkAuras();
                 if (this.auraContainer?.removeChildren) {
@@ -88,7 +88,7 @@ export class ARSToken extends Token {
         } else {
             // populate defaults some defaults to avoid recreation issues
             if (this.isOwner)
-                this.document.setFlag("ars", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
+                this.document.setFlag("world", "aura", { isEnabled: false, color: '#ffffff', opacity: 0.35, distance: 10, permission: 'gm', });
         }
         this.updateActiveEffectAura();
     }
@@ -662,7 +662,7 @@ export class ARSTokenDocument extends TokenDocument {
                 if (game.ars?.config?.settings?.debugMode)
                     console.log(`token.js auraManagement) ${t.document.name} is within ${token.name}'s aura ${tokenDistance}<=${auraInfo.distance} for effect ${effect.name}`, { token, t, effect, auraInfo })
                 //Check that effect isnt applied already
-                if (!t.document.actor.effects.some(e => { return (e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID) })) {
+                if (!t.document.actor.effects.some(e => { return (e.getFlag("world", "sourceAuraUUID") === sourceAuraUUID) })) {
 
                     // get any effect that starts with ^aura.* so we can apply them for this aura
                     // strip out ^aura. and leave the rest
@@ -696,7 +696,7 @@ export class ARSTokenDocument extends TokenDocument {
             } else {
                 // token out of aura, remove effects that were applied
                 const matchingIds =
-                    t.document.actor?.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") === sourceAuraUUID })
+                    t.document.actor?.effects.filter(e => { return e.getFlag("world", "sourceAuraUUID") === sourceAuraUUID })
                         .map(e => e.id);
                 // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                 if (matchingIds.length) {
@@ -712,15 +712,12 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {*} t 
      */
     async checkForDanglingAuraEffects() {
-        const auraAppliedEffects = this.actor.effects.filter(e => { return e.getFlag("ars", "sourceAuraUUID") });
+        const auraAppliedEffects = this.actor.effects.filter(e => { return e.getFlag("world", "sourceAuraUUID") });
         // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
         if (auraAppliedEffects.length) {
             // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
             for (const ae of auraAppliedEffects) {
-                // console.log("token.js checkForDanglingAuraEffects", { ae }, ae.flags.ars.sourceAuraUUID)
-                // if (ae.flags.ars.sourceAuraUUID) {
-                const effectFromUUID = await fromUuid(ae.flags.ars.sourceAuraUUID)
-                // console.log("token.js checkForDanglingAuraEffects", this.name, { effectFromUUID })
+                const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID)
                 if (!effectFromUUID || (effectFromUUID.disabled || effectFromUUID.isSuppressed)) {
                     // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
                     await this.actor.deleteEmbeddedDocuments("ActiveEffect", [ae.id]).catch(err => console.log(`Cleanup of ${ae.id}: ${err}`));

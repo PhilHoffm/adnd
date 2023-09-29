@@ -377,7 +377,7 @@ export class PartySidebar extends SidebarTab {
                     console.log("party.js _onApplyAwards processing :", actor.name);
                     // if (actor) {
                     if (xpPerMember > 0) {
-                        const xpEarned = actor.getFlag("ars", "henchman") ? Math.round(xpPerMember * 0.5) : xpPerMember;
+                        const xpEarned = actor.getFlag("world", "henchman") ? Math.round(xpPerMember * 0.5) : xpPerMember;
                         await this.awardExperienceToActor(actor, xpEarned);
                         await this.addLogEntry(`Granted group experience award of ${xpEarned} to ${actor.name}.`)
                     }
@@ -547,10 +547,10 @@ export class PartySidebar extends SidebarTab {
         const index = li.dataset.index;
         const actor = game.party.members.get(actorId);
         if (actor) {
-            const isHenchman = actor.getFlag("ars", "henchman");
+            const isHenchman = actor.getFlag("world", "henchman");
             const toggleHenchman = await dialogManager.confirm(`${isHenchman ? 'Deactivate' : 'Activate'} henchman status?`, 'Configure Party Member');
             if (toggleHenchman) {
-                actor.setFlag("ars", "henchman", !isHenchman)
+                actor.setFlag("world", "henchman", !isHenchman)
             }
         }
     }

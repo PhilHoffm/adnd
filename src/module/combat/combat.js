@@ -42,7 +42,7 @@ export class CombatManager {
 
         // Check for the existence of a save cache and if it applies to the current situation
         const saveCache = targetToken
-            ? await targetToken.document.getFlag("ars", "saveCache")
+            ? await targetToken.document.getFlag("world", "saveCache")
             : undefined;
         const halfDamageFromSave =
             saveCache
@@ -538,7 +538,7 @@ export class CombatManager {
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted
-        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("ars", "initCasting")) {
+        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("world", "initCasting")) {
             const combat = targetToken.combatant.combat;
             const currentInitiative = combat._getCurrentTurnInitiative();
             // only show message if target initiative hasnt passed yet
@@ -567,7 +567,10 @@ export class CombatManager {
             // Ensure the rolledTotal is at least 1
             rolledTotal = Math.max(rolledTotal, 1);
 
-            if (damageAdjustment === 'half') {
+            if (['normal', 'max', 'double'].includes(damageAdjustment)) {
+                // handled elsewhere
+                return rolledTotal;
+            } else if (damageAdjustment === 'half') {
                 // If damage adjustment is half, halve the rolledTotal and round it
                 return Math.max(Math.round(rolledTotal / 2), 1);
             } else {
@@ -820,11 +823,11 @@ export class CombatManager {
             const rollData = _bonusFormulaHelper(profDamage);
             // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
 
-            const formulaTail = (bonusFormula.length ?
-                (bonusFormula.length === 1 ? '+' : '') +
-                bonusFormula.join('+') :
-                '');
-
+            // const formulaTail = (bonusFormula.length ?
+            //     (bonusFormula.length === 1 ? '+' : '') +
+            //     bonusFormula.join('+') :
+            //     '');
+            const formulaTail = (bonusFormula.length ? bonusFormula.join('+') : '');
             let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + (formulaTail ? `+${formulaTail}` : '');
             let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + (formulaTail ? `+${formulaTail}` : '');
 

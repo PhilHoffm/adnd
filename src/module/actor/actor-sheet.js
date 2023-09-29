@@ -647,9 +647,9 @@ export class ARSActorSheet extends ActorSheet {
             const initFormula = CONFIG.Combat.initiative.formula;
             const token = this.actor.getToken();
             if (token) {
-              token.setFlag("ars", "lastInitiativeFormula",
+              token.setFlag("world", "lastInitiativeFormula",
                 `${initFormula} + ${item.system.attack.speed}`);
-              token.setFlag("ars", "init.action",
+              token.setFlag("world", "init.action",
                 `Attacking with ${item.name}`);
               ui.notifications.notify('Set default attack for combat rounds.')
             }
@@ -1186,8 +1186,8 @@ export class ARSActorSheet extends ActorSheet {
       let confirmed = false;
       if (['toggle-collapse'].includes(actionToPerform)) {
         // toggle flag to collapse/expand the view of combat tab memorized spells by level
-        const currentExpanded = await this.actor.getFlag("ars", `memslotview.${type}.${level}`);
-        this.actor.setFlag("ars", `memslotview.${type}.${level}`, !currentExpanded);
+        const currentExpanded = await this.actor.getFlag("world", `memslotview.${type}.${level}`);
+        this.actor.setFlag("world", `memslotview.${type}.${level}`, !currentExpanded);
       } else {
         confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
         switch (actionToPerform) {
@@ -1390,9 +1390,9 @@ export class ARSActorSheet extends ActorSheet {
     let parentData = event.currentTarget.parentElement.dataset;
     if (parentData.type == "container") {
       const itemContainer = this.actor.getEmbeddedDocument("Item", parentData.id);
-      const hiddenState = itemContainer.getFlag("ars", 'display.collapsedState') || 'block';
+      const hiddenState = itemContainer.getFlag("world", 'display.collapsedState') || 'block';
       const newState = hiddenState === 'none' ? 'block' : 'none';
-      itemContainer.setFlag("ars", 'display.collapsedState', newState);
+      itemContainer.setFlag("world", 'display.collapsedState', newState);
       // html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
       // console.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
     }
@@ -1995,7 +1995,7 @@ export class ARSActorSheet extends ActorSheet {
             // if (dataBundle.slots[spellType].value[spellLevel] &&
             //   dataBundle.slots[spellType].value[spellLevel] != currentRanks[maxLevelIndex][spellType][spellLevel]) {
             //   // force the slot to be expanded on character sheet
-            //   this.actor.setFlag("ars", `memslotview.${spellType}.${spellLevel}`, true);
+            //   this.actor.setFlag("world", `memslotview.${spellType}.${spellLevel}`, true);
             // }
 
             dataBundle.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];

@@ -115,7 +115,7 @@ export function buildActionGroups(object, data) {
         Object.values(groupList).forEach((entry) => {
 
             const actionList = object.system.actions.filter((action) => { return action.name === entry.name });
-            const collapsedState = object.getFlag("ars", `actions.${entry.name}.display.collapsedState`) || 'none';
+            const collapsedState = object.getFlag("world", `actions.${entry.name}.display.collapsedState`) || 'none';
             data[entry.name] = {
                 // id: randomID(16),
                 // tag: entry.name.slugify({ strict: true }),
@@ -198,16 +198,16 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
         new ActionSheet(object, { actionId: index }).render(true);
     } else {
         let actionBundle = getActions(object);
-		   switch (actionToPerform) {
+        switch (actionToPerform) {
             case "view-source":
                 if (object.sheet) object.sheet.render(true);
                 break;
 
             case "create":
-		        let action = createActionEntry(object, actionBundle.length, actionGroup);
-		        actionBundle.push(action);
-		        updatedActions = true;
-		        break;
+                let action = createActionEntry(object, actionBundle.length, actionGroup);
+                actionBundle.push(action);
+                updatedActions = true;
+                break;
 
             case "moveup":
                 if (index > 0) {
@@ -280,7 +280,7 @@ export function createActionEntry(object, index, actionGroup = "") {
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
     action = mergeObject(action, game.system.template.Item['saveCheck']);
-	action = mergeObject(action, game.system.template.Item['castShapeProperties']);
+    action = mergeObject(action, game.system.template.Item['castShapeProperties']);
     action = mergeObject(action, game.system.template.Item['abilityCheck']);
     if (!action.id) {
         action.id = randomID(16);
@@ -542,9 +542,9 @@ export async function toggleActionView(event) {
 
     const source = (sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject);
 
-    const collapsedState = source.getFlag("ars", `actions.${actionGroup}.display.collapsedState`) || 'none';
+    const collapsedState = source.getFlag("world", `actions.${actionGroup}.display.collapsedState`) || 'none';
     const newState = collapsedState === 'none' ? 'block' : 'none';
-    source.setFlag("ars", `actions.${actionGroup}.display.collapsedState`, newState);
+    source.setFlag("world", `actions.${actionGroup}.display.collapsedState`, newState);
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 

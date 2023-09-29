@@ -68,7 +68,7 @@ export async function actionsHUD(token, selected) {
 
         hudBottomPosition = position.top - hudBottomOffset;
         hudLeftPostiion = position.left;
-        const [hudBottom, hudLeft] = game.user?.getFlag("ars", "floatingHud") || [undefined, undefined];
+        const [hudBottom, hudLeft] = game.user?.getFlag("world", "floatingHud") || [undefined, undefined];
         if (hudBottom || hudLeft) {
             // if previous setting is good, we use it, otherwise we use default
             if (hudLeft > 0 && hudLeft + 100 < viewportWidth &&
@@ -161,7 +161,7 @@ export async function actionsHUD(token, selected) {
             const deltaY = event.clientY - mouseY;
             floatingHudWindow.style.left = `${windowX + deltaX}px`;
             floatingHudWindow.style.top = `${windowY + deltaY}px`;
-            game.user.setFlag("ars", "floatingHud", [windowY + deltaY, windowX + deltaX]);
+            game.user.setFlag("world", "floatingHud", [windowY + deltaY, windowX + deltaX]);
         }
     });
     document.addEventListener('mouseup', function (event) {
