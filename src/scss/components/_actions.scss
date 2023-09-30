@@ -95,6 +95,12 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
     .hud-actions {
       pointer-events: all;
     
+      /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+      .mini-hud-sa, .mini-hud-sd {
+        background-color: black;
+        color: white;
+      }
+
       .mini-actions-buttons {
         color: white;
         -webkit-text-stroke: 0.25px black;

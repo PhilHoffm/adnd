@@ -524,6 +524,11 @@ legend {
 }
 .action-buttons-menu .hud-actions {
   pointer-events: all;
+  /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+}
+.action-buttons-menu .hud-actions .mini-hud-sa, .action-buttons-menu .hud-actions .mini-hud-sd {
+  background-color: black;
+  color: white;
 }
 .action-buttons-menu .hud-actions .mini-actions-buttons {
   color: white;

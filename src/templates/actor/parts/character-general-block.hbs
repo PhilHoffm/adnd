@@ -117,7 +117,7 @@
     <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry"
             data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
     {{#each system.resistances.weapon.metals as |metal index|}}
-        <li class="weapon-metal-protection" data-index={{index}}>
+        <li style="list-style-type: none;" class="weapon-metal-protection" data-index={{index}}>
             <div class="flexrow">
                 <input type="text" name="system.resistances.weapon.metals.{{index}}.type" value="{{metal.type}}" />
                 <div class="npc-resistance-metal">

@@ -565,27 +565,7 @@ export function postNPCTokenCreate(token) {
     const protoSizeHeight = token.actor.prototypeToken.height;
     const customSettingSize = (protoSizeHeight != 1 || protoSizeWidth != 1);
     console.log("_postNPCTokenCreate:createToken:hp", { token, protoSizeHeight, protoSizeWidth, hp }, protoSizeHeight != 1);
-    let sizeSetting = 1;
-    switch (token.actor.system.attributes.size) {
-        case 'tiny':
-            sizeSetting = 0.25;
-            break;
-        case 'small':
-            sizeSetting = 0.5;
-            break;
-        case 'medium':
-            sizeSetting = 1;
-            break;
-        case 'large':
-            sizeSetting = 1;
-            break;
-        case 'huge':
-            sizeSetting = 2;
-            break;
-        case 'gargantuan':
-            sizeSetting = 3;
-            break;
-    }
+    const sizeSetting = ARS.tokenSizeMapping[token.actor.system.attributes.size] ?? 1;
 
     /**
      * do this so we can calculate xp at drop time with current hp for older systems 

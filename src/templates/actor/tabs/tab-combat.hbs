@@ -11,7 +11,7 @@
             {{#if actor.system.specialDefenses}}
                 <div>
                     <b>{{localize "ARS.specialDefenses"}}</b> {{#if actor.system.magicresist}}Magic
-                        Resist {{actor.system.magicresist}} {{/if}}
+                        Resist {{actor.system.magicresist}}{{#if actor.system.specialDefenses}}, {{/if}}{{/if}}
                     {{actor.system.specialDefenses}}
                 </div>
             {{/if}}

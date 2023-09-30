@@ -518,6 +518,14 @@ ARS.sizeTypes = {
     "huge": "ARS.sizeTypes.huge",
     "gargantuan": "ARS.sizeTypes.gargantuan",
 };
+ARS.tokenSizeMapping = {
+    'tiny': 0.25,
+    'small': 0.5,
+    'medium': 1,
+    'large': 1,
+    'huge': 2,
+    'gargantuan': 4,
+};
 ARS.skillTypes = {
     "ascending": "ARS.skillTypes.ascending",
     "decending": "ARS.skillTypes.decending",

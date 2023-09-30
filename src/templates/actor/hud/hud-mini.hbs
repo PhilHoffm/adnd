@@ -3,6 +3,26 @@
 <div class="hud-mini-popup">
     {{!-- actions-block-list-mini --}}
 
+    {{#if (eq actor.type 'npc')}}
+        {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
+            <div class="mini-hud-sdsa-features hud-actions">
+                <div class="grouping-border">
+                    {{#if actor.system.specialAttacks}}
+                        <div class="mini-hud-sa">
+                            SA: {{actor.system.specialAttacks}}
+                        </div>
+                    {{/if}}
+                    {{#if (or actor.system.specialDefenses actor.system.magicresist)}}
+                        <div class="mini-hud-sd">
+                            {{#if actor.system.specialDefenses}}SD: {{actor.system.specialDefenses}} {{/if}}
+                            {{#if actor.system.magicresist}}MR: {{actor.system.magicresist}}{{/if}}
+                        </div>
+                    {{/if}}
+                </div>
+            </div>
+        {{/if}}
+    {{/if}}
+
     {{!-- buttons for actions on the actor --}}
     {{#if actor.system.actions.length}}
         <div class="mini-actions-list card-buttons hud-actions">
@@ -67,7 +87,7 @@
                 <legend>{{localize "ARS.skills"}}</legend>
                 <div class="hud-actions">
                     {{!-- <div class="mini-actions-buttons" style="--action-button-size: {{actor.skills.length}};"> --}}
-                    <div class="mini-actions-buttons" >
+                    <div class="mini-actions-buttons">
                         {{#each actor.skills as |item id|}}
                             <li class="mini-action item with-background-image" data-id="{{item.id}}"
                                 data-type="{{item.type}}" data-tooltip="{{item.name}}"
@@ -93,7 +113,7 @@
                     {{#each system.memorizations as |slotData spellType|}}
                         <div class="hud-actions">
                             {{!-- <div class="mini-actions-buttons" style="--action-button-size: {{slotData.totalSlots}};"> --}}
-                            <div class="mini-actions-buttons" >
+                            <div class="mini-actions-buttons">
                                 {{#each slotData.spellslots.value as |slotCount level| }}
                                     {{#if slotCount}}
                                         {{!-- {{log "memorization-block-mini.hbs slotCount" slotCount}} --}}
