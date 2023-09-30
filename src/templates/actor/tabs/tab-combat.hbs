@@ -9,7 +9,11 @@
                 <div><b>{{localize "ARS.specialAttacks"}}</b> {{actor.system.specialAttacks}}</div>
             {{/if}}
             {{#if actor.system.specialDefenses}}
-                <div><b>{{localize "ARS.specialDefenses"}}</b> {{actor.system.specialDefenses}}</div>
+                <div>
+                    <b>{{localize "ARS.specialDefenses"}}</b> {{#if actor.system.magicresist}}Magic
+                        Resist {{actor.system.magicresist}} {{/if}}
+                    {{actor.system.specialDefenses}}
+                </div>
             {{/if}}
         </div>
     {{/if}}
