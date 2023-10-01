@@ -526,9 +526,18 @@ legend {
   pointer-events: all;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
 }
-.action-buttons-menu .hud-actions .mini-hud-sa, .action-buttons-menu .hud-actions .mini-hud-sd {
-  background-color: black;
+.action-buttons-menu .hud-actions .grouping-border {
   color: white;
+  max-width: 550px;
+  /* Soft limit for individual items */
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
+}
+.action-buttons-menu .hud-actions .grouping-border .mini-hud-sa {
+  background-color: rgb(128, 39, 39);
+}
+.action-buttons-menu .hud-actions .grouping-border .mini-hud-sd {
+  background-color: rgb(33, 4, 139);
 }
 .action-buttons-menu .hud-actions .mini-actions-buttons {
   color: white;

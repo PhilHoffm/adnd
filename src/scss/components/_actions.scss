@@ -5,6 +5,8 @@ $action-background-alt-color: rgb(212, 212, 211);
 
 $hud-background-color: rgba(0, 0, 0, 0.753);
 
+$hud-max-width: 550px;
+
 .action-sheet-block {
   // list-style: none;
   // margin: 0px;
@@ -53,7 +55,7 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
       grid-auto-rows: 50px;
       grid-gap: 1px;
       grid-auto-flow: dense;
-      max-width: 550px; /* 50px x 5 */
+      max-width: $hud-max-width; /* 50px x 5 */
       justify-items: center;
       // max-width:fit-content;
       margin: auto;      
@@ -96,9 +98,18 @@ $hud-background-color: rgba(0, 0, 0, 0.753);
       pointer-events: all;
     
       /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
-      .mini-hud-sa, .mini-hud-sd {
-        background-color: black;
+      .grouping-border {
         color: white;
+        max-width: $hud-max-width; /* Soft limit for individual items */
+        overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+      
+        .mini-hud-sa {
+          background-color: rgb(128, 39, 39);
+        }
+  
+        .mini-hud-sd {
+          background-color: rgb(33, 4, 139);
+        }
       }
 
       .mini-actions-buttons {
