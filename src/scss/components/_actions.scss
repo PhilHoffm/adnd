@@ -71,6 +71,7 @@ $hud-max-width: 550px;
       // margin: 1px;
 
       border: 1px solid grey;
+      // border-radius: 10% / 30%;
       border-radius: 3px;
       background-color: $hud-background-color;
 
@@ -93,12 +94,37 @@ $hud-max-width: 550px;
       width: 50px;
     }
     
-    
+    .hud-mini-popup {
+      border: 2px ridge;
+      background-color: black;
+      // border-radius: 10% / 30%;
+      border-radius: 10px;
+      padding: 1px;
+      margin: 2px;
+  }
+
+   
     .hud-actions {
       pointer-events: all;
-    
+
+      legend {
+        // color: white;
+        // background-color: $hud-background-color;
+        background-color: rgb(77, 77, 77);
+        border: none;
+        margin-bottom: 6px;
+        // border-radius: 15% 15% 0% 0%;
+      }
+  
+      .mini-hud-grouping-border {
+        border: 2px groove;
+        padding: 1px;
+        margin: 2px;
+        border-radius: 10px;
+      }
+      
       /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
-      .grouping-border {
+      .specials-group {
         color: white;
         max-width: $hud-max-width; /* Soft limit for individual items */
         overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
@@ -113,7 +139,9 @@ $hud-max-width: 550px;
       }
 
       .mini-actions-buttons {
+        margin-bottom: 4px;
         color: white;
+        border: none;
         -webkit-text-stroke: 0.25px black;
 
         .with-background-image {

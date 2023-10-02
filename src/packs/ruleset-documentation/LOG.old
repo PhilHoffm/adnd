@@ -1,3 +1,7 @@
-2023/09/30-23:46:50.568 16d8 Recovering log #828
-2023/09/30-23:46:50.682 16d8 Delete type=0 #828
-2023/09/30-23:46:50.683 16d8 Delete type=3 #826
+2023/10/01-21:32:21.603 c810 Recovering log #1943
+2023/10/01-21:32:21.684 c810 Delete type=0 #1943
+2023/10/01-21:32:21.684 c810 Delete type=3 #1941
+2023/10/01-21:33:25.050 c3e4 Level-0 table #1948: started
+2023/10/01-21:33:25.050 c3e4 Level-0 table #1948: 0 bytes OK
+2023/10/01-21:33:25.116 c3e4 Delete type=0 #1946
+2023/10/01-21:33:25.116 c3e4 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
