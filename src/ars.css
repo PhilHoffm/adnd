@@ -531,6 +531,8 @@ legend {
 }
 .action-buttons-menu .hud-actions {
   pointer-events: all;
+  margin-right: 2px;
+  margin-left: 2px;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
 }
 .action-buttons-menu .hud-actions legend {
@@ -540,8 +542,7 @@ legend {
 }
 .action-buttons-menu .hud-actions .mini-hud-grouping-border {
   border: 2px groove;
-  padding: 1px;
-  margin: 2px;
+  padding: 2px;
   border-radius: 10px;
 }
 .action-buttons-menu .hud-actions .specials-group {
@@ -550,6 +551,7 @@ legend {
   /* Soft limit for individual items */
   overflow-wrap: break-word;
   /* Allows the text to wrap onto the next line */
+  margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
   background-color: rgb(128, 39, 39);

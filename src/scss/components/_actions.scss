@@ -106,6 +106,8 @@ $hud-max-width: 550px;
    
     .hud-actions {
       pointer-events: all;
+      margin-right: 2px;
+      margin-left: 2px;
 
       legend {
         // color: white;
@@ -118,8 +120,8 @@ $hud-max-width: 550px;
   
       .mini-hud-grouping-border {
         border: 2px groove;
-        padding: 1px;
-        margin: 2px;
+        padding: 2px;
+        // margin: 4px;
         border-radius: 10px;
       }
       
@@ -128,6 +130,7 @@ $hud-max-width: 550px;
         color: white;
         max-width: $hud-max-width; /* Soft limit for individual items */
         overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+        margin: 3px;
       
         .mini-hud-sa {
           background-color: rgb(128, 39, 39);
