@@ -678,7 +678,7 @@ export class ARSTokenDocument extends TokenDocument {
                     const auraEffects = await t.document.actor.createEmbeddedDocuments("ActiveEffect", [{
                         flags: {
                             core: {},
-                            ars: {
+                            world: {
                                 sourceAuraUUID: sourceAuraUUID,
                             }
                         },
