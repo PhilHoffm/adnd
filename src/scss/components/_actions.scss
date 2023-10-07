@@ -110,18 +110,14 @@ $hud-max-width: 550px;
       margin-left: 2px;
 
       legend {
-        // color: white;
-        // background-color: $hud-background-color;
         background-color: rgb(77, 77, 77);
         border: none;
         margin-bottom: 6px;
-        // border-radius: 15% 15% 0% 0%;
       }
   
       .mini-hud-grouping-border {
         border: 2px groove;
         padding: 2px;
-        // margin: 4px;
         border-radius: 10px;
       }
       
