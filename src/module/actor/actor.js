@@ -2017,6 +2017,30 @@ export class ARSActor extends Actor {
         if (itemActionBundle[act].resource.type === 'charged'
           && itemActionBundle[act].resource.reusetime === 'daily') {
           itemActionBundle[act].resource.count.value = 0;
+        } else if (itemActionBundle[act].resource.type === 'charged' &&
+          itemActionBundle[act].resource.reusetime !== 'daily') {
+          //TODO: track weekly/etc?
+          // const trackTime = itemActionBundle[act].resource.trackTime;
+          // const currentTime = game.time.worldTime;
+          // const diffTime = trackTime - currentTime;
+          // switch (itemActionBundle[act].resource.reusetime) {
+          //   case 'weekly': {
+          //     const weekTime = CONFIG.time.dayTime * 7;
+          //     if (diffTime >= weektime) {
+          //        itemActionBundle[act].resource.trackTime = 0
+          //     }
+          //   }
+          //     break;
+
+          //   case 'monthly': {
+          //     const monthTime = CONFIG.time.dayTime * 30;
+          //     if (diffTime >= monthTime) {
+          //        itemActionBundle[act].resource.trackTime = 0
+          //     }
+          //   }
+          //     break;
+          // }
+
         }
       }
       item.update({

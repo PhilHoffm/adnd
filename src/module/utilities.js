@@ -354,6 +354,11 @@ export async function useActionCharge(actor, itemSource, action) {
     switch (type) {
         case 'charged':
             if ((used + cost) <= max) {
+                //TODO: setFlag for timer on weekly/etc usages?
+                // if (actionBundle[action.index].resource.reusetime !== 'daily'
+                //      && !actionBundle[action.index].resource?.trackTime) {
+                // actionBundle[action.index].resource.trackTime = game.time.worldTime;
+                // }
                 actionBundle[action.index].resource.count.value = (used + cost);
                 itemSource ? await itemSource.update({ "system.actions": actionBundle }) :
                     await actor.update({ "system.actions": actionBundle })
