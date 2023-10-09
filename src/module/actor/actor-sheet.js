@@ -771,7 +771,7 @@ export class ARSActorSheet extends ActorSheet {
       // html.find(".item .item-name").click((event) => this._onItemSummary(event));
 
       html.find('button.apply-experience').on("click", this._applyExperience.bind(this));
-
+        
       // mouseover/out
       html.find('.reveal-hidden').on("mouseover mouseout", this._onToggleHidden.bind(this));
 
