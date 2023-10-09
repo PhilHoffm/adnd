@@ -106,3 +106,16 @@ legend {
   border: 1px solid black;
   color: white;
 }
+
+// change the default css for select to have a white background
+select {
+  // height: calc(var(--form-field-height) + 1px);
+  // background: rgba(0, 0, 0, 0.05);
+  background: white;
+  // border: 1px solid var(--color-border-light-tertiary);
+  // border-radius: 3px;
+  // padding: 0 3px;
+  // text-overflow: ellipsis;
+  // font-family: inherit;
+  // font-size: inherit;
+}

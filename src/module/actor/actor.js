@@ -1699,7 +1699,7 @@ export class ARSActor extends Actor {
   * @returns 
   */
   async deleteEmbeddedDocuments(embeddedName, ids, contextopt) {
-    // console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
+    console.log("actor.js EmbeddedDocuments delete", { embeddedName, ids, contextopt });
     // console.trace();
     if (embeddedName === 'Item') {
       for (const itemId of ids) {
@@ -1724,6 +1724,13 @@ export class ARSActor extends Actor {
     const hpData = this._getClassHPData();
     if (hpData)
       await this.update(hpData)
+
+    // if a item is deleted, recalculate encumbrance, can't seem to trigger this anywhere else.
+    const token = this.getToken();
+    // deal with automated encumbrance status effects
+    if (token)
+      token.updateEncumbranceStatus();
+
     return result;
   }
 

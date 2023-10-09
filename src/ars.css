@@ -93,6 +93,10 @@ legend {
   color: white;
 }
 
+select {
+  background: white;
+}
+
 .window-app {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
@@ -330,7 +334,7 @@ legend {
   margin-right: 2px;
   margin-left: 2px;
 }
-.memorization-slot .memorization-slot-empty {
+.memorization-slot .memorization-slot-empty select {
   background-color: rgba(43, 255, 0, 0.25);
 }
 .memorization-slot .short-spell-field {
