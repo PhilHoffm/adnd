@@ -1059,6 +1059,7 @@ export class DiceManager {
                 "action": dd.action
             };
 
+
             const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-attack.hbs", cardData);
             let chatData = {
                 content: content,
@@ -1072,7 +1073,7 @@ export class DiceManager {
                         'context': {
                             actorUuid: dd.source.uuid,
                             targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
-                            itemUuid: dd.item.uuid,
+                            itemUuid: dd.item?.uuid,
                             criticaled,
                             fumbled,
                             action: dd.data.sourceAction,
