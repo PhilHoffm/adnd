@@ -456,7 +456,7 @@ export async function getInitiative(question = 'Modifier', title = 'Initiative',
         actionText: options?.actionText,
         defaultRollMode,
     });
-
+    
     const _onDialogSubmit = (html) => {
         const form = html[0].querySelector("form");
         let actionText = form.actiontext.value ?? "";
