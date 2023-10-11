@@ -4,10 +4,21 @@
 {{#if (and item.notLootable looting)}}
     {{!-- hide No-Drop items when looting --}}
 {{else}}
-    <li class="item item-entry flexrow reveal-hidden {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}"
-        data-id="{{item.id}}" data-item-id="{{item.id}}" data-type="{{item.type}}" data-loot="{{looting}}"
+    <li class="item item-entry flexrow reveal-hidden 
+        {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}"
+        data-id="{{item.id}}" 
+        data-item-id="{{item.id}}" 
+        data-magic="{{item.system.attributes.magic}}"
+        data-identified="{{item.system.attributes.identified}}"
+        data-location="{{item.system.location.state}}"
+        data-name="{{item.name}}" 
+        data-type="{{item.type}}" 
+        data-loot="{{looting}}"
         data-uuid="{{item.uuid}}">
-        <div class="item-image"><img src="{{item.img}}" data-tooltip="{{item.name}}" /></div>
+
+        <div class="item-image">
+            <img src="{{item.img}}" data-tooltip="{{item.name}}" />
+        </div>
         <div class="flexrow">
             {{#if item.contains}}
                 {{#if (eq item.flags.world.display.collapsedState 'none')}}

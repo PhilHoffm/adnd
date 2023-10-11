@@ -23,12 +23,15 @@
 // #outerContainer #mainContainer {
 //   height:100% !important;
 // }
-.sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs{
+.sheet nav.sheet-tabs,
+.sheet-header nav.sheet-tabs {
   // background-color: $default-background-color !important;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
-  color: $tab-text-color;
+  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
+  // color: $tab-text-color;
+  color: white;
 
-  .tab-items, .tabs {
+  .tab-items,
+  .tabs {
     text-align: center;
     // align-content: center;
     width: 100%;
@@ -36,28 +39,30 @@
   }
 
   .item {
-    border: 1px groove $tab-border-color;
+    // border: 1px groove $tab-border-color;
     // border-radius: 5px;
     align-content: center;
-    padding: 2px;
-    margin: 2px;
+    padding: 3px;
+    margin: 1px;
+    border-radius: 6px 6px 0 0;
+    background: #434f5a;
 
     &:hover,
     &:focus {
-      color: $tab-focus-color;
+      color: white;
       text-shadow: none;
-      background-color: $background-tab-focus;
+      background: #953c3c;
       cursor: pointer;
     }
   }
 
   .item.active {
-      border: 1px groove $tab-active-shadow-color;
-      text-shadow: 2px 2px $tab-active-shadow-color;
-      color: $tab-active-color;
-      background-image: radial-gradient($tab-active-radial1, $tab-active-radial2, $tab-active-radial3);
+    // border: 1px groove $tab-active-shadow-color;
+    text-shadow: 2px 2px $tab-active-shadow-color;
+    color: $tab-active-color;
+    background: #953c3c;
+    // background-image: radial-gradient($tab-active-radial1, $tab-active-radial2, $tab-active-radial3);
   }
-
 }
 
 // this is the background on various/most windows
@@ -66,4 +71,3 @@
 // 	background: url(ui/textured_paper.png) repeat;
 //   // background: white;
 // }
-

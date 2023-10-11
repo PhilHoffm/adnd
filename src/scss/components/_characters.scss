@@ -402,3 +402,84 @@
         min-height: 24px;
     }
 }
+
+/*#region advanced search and filtering prototype - this should eventually be a generic component that can be popped anywhere*/
+
+/* toggle search panel */
+.btn_toggle_search { float: left; }
+
+/* search control generic class */
+.adv_search_control {
+  float: left !important;
+  width: 170px!important;
+  background: white !important;
+  border-radius: 6px!important;
+}
+
+/* advanced search/filtering panel */
+.pnl_search_controls {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  max-height: 27px;
+}
+
+.panel_slide_down {
+  animation: panel_slide_down 0.3s linear both;
+}
+
+.panel_slide_up {
+  animation: panel_slide_up 0.3s linear both;
+}
+
+@keyframes panel_slide_down {
+  0% {
+    visibility: hidden;
+    height: 0;
+  }
+  95% {
+    visibility: visible;
+    height: 250px;
+  }
+  100% {
+    visibility: visible;
+    height: auto;
+  }
+}
+
+@keyframes panel_slide_up {
+  from {
+    visibility: visible;
+    height: 250px;
+  }
+
+  to {
+    visibility: hidden;
+    height: 0;
+  }
+}
+
+/* filtering */
+.filter_weapon .item-entry,
+.filter_armor .item-entry,
+.filter_gear .item-entry,
+.filter_container .item-entry,
+.filter_magic .item-entry,
+.filter_identified .item-entry,
+.filter_unidentified .item-entry,
+.filter_carried .item-entry,
+.filter_equipped .item-entry {
+  display: none;
+}
+
+.filter_weapon li.item-entry[data-type="weapon"], 
+.filter_armor li.item-entry[data-type="armor"],
+.filter_gear li.item-entry[data-type="gear"],
+.filter_container li.item-entry[data-type="container"],
+.filter_magic li.item-entry[data-magic="true"],
+.filter_identified li.item-entry[data-identified="true"],
+.filter_unidentified li.item-entry[data-identified="false"],
+.filter_carried li.item-entry[data-location="carried"],
+.filter_equipped li.item-entry[data-location="equipped"] {
+  display: flex;
+}

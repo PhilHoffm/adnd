@@ -1,4 +1,4 @@
-// import { ARS } from '../config.js';
+import { ARS } from "../config.js";
 import { DiceManager } from "../dice/dice.js";
 // import * as utils from "../utils.js";
 import {
@@ -1089,6 +1089,81 @@ export class ARSActorSheet extends ActorSheet {
                 this._manageProperties.bind(this)
             );
 
+            // #region search and filter prototype
+
+            // controls
+            const searchControls = html.find(".pnl_search_controls");
+            const selFilter = html.find(".sel_inventory_filter");
+            const txtSearch = html.find(".txt_inventory_search");
+            const btnToggleSearchControls = html.find(".btn_toggle_search");
+
+            // toggle panel
+            btnToggleSearchControls.off().click(function () {
+                const down = searchControls.hasClass("panel_slide_down");
+                if (down)
+                    searchControls
+                        .removeClass("panel_slide_down")
+                        .addClass("panel_slide_up");
+                else
+                    searchControls
+                        .removeClass("panel_slide_up")
+                        .addClass("panel_slide_down");
+            });
+
+            // filter
+            selFilter.change(function () {
+                const filter = this.value;
+                const inventoryContainer = html.find(".item-list.inventory");
+                const arFilters = Object.keys(ARS.gearSearchFilters);
+                // const arFilters = [
+                //     "filter_none",
+                //     "filter_weapon",
+                //     "filter_armor",
+                //     "filter_gear",
+                //     "filter_container",
+                //     "filter_magic",
+                //     "filter_identified",
+                //     "filter_unidentified",
+                //     "filter_carried",
+                //     "filter_equipped",
+                // ];
+
+                // reset!
+                inventoryContainer.removeClass(arFilters);
+                if (filter !== "filter_none")
+                    inventoryContainer.addClass(filter);
+            });
+
+            // search
+            txtSearch.keyup(function () {
+                const searchQuery = this.value;
+                const items = html.find(".item-list.inventory .item-entry");
+
+                // reset
+                if (searchQuery === "") {
+                    items.css("display", "");
+                }
+
+                // search
+                else {
+                    // hide all
+                    items.hide();
+
+                    // foreach item search match
+                    items.each(function () {
+                        const row = $(this);
+                        const name = (row.attr("data-name") || "")
+                            .trim()
+                            .toLowerCase();
+                        if (name.includes(searchQuery)) {
+                            row.css("display", "");
+                        }
+                    });
+                }
+            });
+
+            // #endregion
+
             /**
              * This is a context menu for weapons and mem-slots to roll initiative with them
              *
@@ -1619,7 +1694,9 @@ export class ARSActorSheet extends ActorSheet {
 
         const item = this.actor.getEmbeddedDocument("Item", itemId);
 
-        const carriedState = item.system.location.state;
+        // bug: noticed a runtime here - where items 'armor move ceiling item?' had a null location value - added op?.chain for protection for now, suggest always ensure
+        // value here - pass through model with default fallbacks
+        const carriedState = item.system.location?.state;
         const locationState = game.ars.library.const.location;
         let newState = locationState.NOCARRIED;
 
