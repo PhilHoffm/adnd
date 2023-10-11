@@ -64,6 +64,7 @@ legend {
   text-align: center;
   font-weight: bolder;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
+  padding: 5px;
 }
 
 .general-subheader {
@@ -93,7 +94,7 @@ legend {
   color: white;
 }
 
-select {
+select, input[type], textarea {
   background: white;
 }
 
@@ -101,32 +102,39 @@ select {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
-.sheet nav.sheet-tabs, .sheet-header nav.sheet-tabs {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #775b12 20%, #775b12 65%, rgba(255, 255, 255, 0) 100%);
+.sheet nav.sheet-tabs,
+.sheet-header nav.sheet-tabs {
   color: white;
 }
-.sheet nav.sheet-tabs .tab-items, .sheet nav.sheet-tabs .tabs, .sheet-header nav.sheet-tabs .tab-items, .sheet-header nav.sheet-tabs .tabs {
+.sheet nav.sheet-tabs .tab-items,
+.sheet nav.sheet-tabs .tabs,
+.sheet-header nav.sheet-tabs .tab-items,
+.sheet-header nav.sheet-tabs .tabs {
   text-align: center;
   width: 100%;
   height: 100%;
 }
-.sheet nav.sheet-tabs .item, .sheet-header nav.sheet-tabs .item {
-  border: 1px groove black;
+.sheet nav.sheet-tabs .item,
+.sheet-header nav.sheet-tabs .item {
   align-content: center;
-  padding: 2px;
-  margin: 2px;
+  padding: 3px;
+  margin: 1px;
+  border-radius: 6px 6px 0 0;
+  background: #434f5a;
 }
-.sheet nav.sheet-tabs .item:hover, .sheet nav.sheet-tabs .item:focus, .sheet-header nav.sheet-tabs .item:hover, .sheet-header nav.sheet-tabs .item:focus {
-  color: black;
+.sheet nav.sheet-tabs .item:hover, .sheet nav.sheet-tabs .item:focus,
+.sheet-header nav.sheet-tabs .item:hover,
+.sheet-header nav.sheet-tabs .item:focus {
+  color: white;
   text-shadow: none;
-  background-color: lightgray;
+  background: #953c3c;
   cursor: pointer;
 }
-.sheet nav.sheet-tabs .item.active, .sheet-header nav.sheet-tabs .item.active {
-  border: 1px groove rgb(71, 71, 71);
+.sheet nav.sheet-tabs .item.active,
+.sheet-header nav.sheet-tabs .item.active {
   text-shadow: 2px 2px rgb(71, 71, 71);
   color: white;
-  background-image: radial-gradient(rgba(209, 209, 207, 0.662745098), rgba(146, 145, 143, 0.3843137255), rgba(249, 237, 201, 0.4196078431));
+  background: #953c3c;
 }
 
 .grid,
@@ -507,8 +515,7 @@ select {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -551,10 +558,8 @@ select {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -1530,6 +1535,85 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 .character .inventory, .npc .inventory, .lootable .inventory {
   min-height: 24px;
+}
+
+/*#region advanced search and filtering prototype - this should eventually be a generic component that can be popped anywhere*/
+/* toggle search panel */
+.btn_toggle_search {
+  float: left;
+}
+
+/* search control generic class */
+.adv_search_control {
+  float: left !important;
+  width: 170px !important;
+  background: white !important;
+  border-radius: 6px !important;
+}
+
+/* advanced search/filtering panel */
+.pnl_search_controls {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  max-height: 27px;
+}
+
+.panel_slide_down {
+  animation: panel_slide_down 0.3s linear both;
+}
+
+.panel_slide_up {
+  animation: panel_slide_up 0.3s linear both;
+}
+
+@keyframes panel_slide_down {
+  0% {
+    visibility: hidden;
+    height: 0;
+  }
+  95% {
+    visibility: visible;
+    height: 250px;
+  }
+  100% {
+    visibility: visible;
+    height: auto;
+  }
+}
+@keyframes panel_slide_up {
+  from {
+    visibility: visible;
+    height: 250px;
+  }
+  to {
+    visibility: hidden;
+    height: 0;
+  }
+}
+/* filtering */
+.filter_weapon .item-entry,
+.filter_armor .item-entry,
+.filter_gear .item-entry,
+.filter_container .item-entry,
+.filter_magic .item-entry,
+.filter_identified .item-entry,
+.filter_unidentified .item-entry,
+.filter_carried .item-entry,
+.filter_equipped .item-entry {
+  display: none;
+}
+
+.filter_weapon li.item-entry[data-type=weapon],
+.filter_armor li.item-entry[data-type=armor],
+.filter_gear li.item-entry[data-type=gear],
+.filter_container li.item-entry[data-type=container],
+.filter_magic li.item-entry[data-magic=true],
+.filter_identified li.item-entry[data-identified=true],
+.filter_unidentified li.item-entry[data-identified=false],
+.filter_carried li.item-entry[data-location=carried],
+.filter_equipped li.item-entry[data-location=equipped] {
+  display: flex;
 }
 
 .combat-situationals {
