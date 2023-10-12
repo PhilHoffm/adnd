@@ -266,6 +266,11 @@
                 font-weight: 600;
             }
         }        
+        .actions-block-list {
+            .actionGroup.action-list.noCharges {
+                opacity: 0.5;
+            }
+        }
         .combat-bar {
             margin-left: auto;
             font-size: 0.99em;

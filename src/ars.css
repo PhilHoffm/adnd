@@ -1434,6 +1434,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   font-size: 0.98em;
   font-weight: 600;
 }
+.character .tab.combat .actions-block-list .actionGroup.action-list.noCharges, .npc .tab.combat .actions-block-list .actionGroup.action-list.noCharges, .lootable .tab.combat .actions-block-list .actionGroup.action-list.noCharges {
+  opacity: 0.5;
+}
 .character .tab.combat .combat-bar, .npc .tab.combat .combat-bar, .lootable .tab.combat .combat-bar {
   margin-left: auto;
   font-size: 0.99em;
