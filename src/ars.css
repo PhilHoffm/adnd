@@ -1375,6 +1375,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .character .tab.combat .underline, .npc .tab.combat .underline, .lootable .tab.combat .underline {
   border-bottom: 1px solid black;
 }
+.character .tab.combat .weapon-block .noAmmoLeft, .npc .tab.combat .weapon-block .noAmmoLeft, .lootable .tab.combat .weapon-block .noAmmoLeft {
+  opacity: 0.5;
+}
 .character .tab.combat .combat-stats, .npc .tab.combat .combat-stats, .lootable .tab.combat .combat-stats {
   padding: 0px;
   margin-bottom: 10px;

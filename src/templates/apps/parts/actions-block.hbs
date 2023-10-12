@@ -8,10 +8,11 @@
 <div class="action-sheet-block">
     {{#if actions.length}}
         {{#each actionList as |actionGroup actionGroupName|}}
-            {{log "actions-block.hbs actionGroup" actionGroup}}
+            {{!-- {{log "actions-block.hbs actionGroup" actionGroup}}
             {{log "actions-block.hbs actionGroupName" actionGroupName}}
-            {{log "actions-block.hbs actionGroup.data.hasUses" actionGroup.data.hasUses}}
-            <div class="actionGroup action-list {{#if actionGroup.data.hasUses}}hasCharges{{else}}noCharges{{/if}}">
+            {{log "actions-block.hbs actionGroup.data.hasUses" actionGroup.data.hasUses}} --}}
+            <div
+                class="actionGroup action-list {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}hasCharges{{else}}noCharges{{/if}}{{/if}}">
                 <div class="action">
                     <li class="flexrow" data-action-group="{{actionGroupName}}" data-sourceitem-id="{{../item.id}}"
                         data-source-uuid="{{actionGroup.source.uuid}}">
@@ -23,6 +24,7 @@
                             <div class="action-name text-trunc">
                                 {{!-- {{#if ../item.type}}{{capfirst ../item.type}}:{{/if}} {{actionGroupName}} --}}
                                 {{#if ../item.name}}{{../item.name}}:{{/if}} {{actionGroupName}}
+                                {{#if actionGroup.data.hasResource}}{{#if actionGroup.data.hasUses}}(x{{actionGroup.data.hasUses}}){{/if}}{{/if}}
                             </div>
                         </div>
 

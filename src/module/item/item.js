@@ -56,6 +56,9 @@ export class ARSItem extends Item {
             }
             if (this.isOwned) {
                 this.ammo = await this.getAmmo();
+                if (this.ammo) {
+                    this.ammoCount = parseInt(this.ammo.system.quantity) || 0;
+                }
             }
             // // console.log("item.js prepareDerivedData this.actor", this, this.actor);
             // if (this.actor?.data) action.populateFormulaEvals(this.actor, this.system.actions);

@@ -203,6 +203,8 @@
                 "owner": "Owner"
             }
         },
+        "ammo": "Ammo",
+        "no-ammo": "No-Ammo",
         "background": "Background",
         "basehitpoints": "Base Hit Points",
         "cancel": "Cancel",

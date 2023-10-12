@@ -356,31 +356,34 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
     return spellUsed;
 }
 
-/**
- *
- * @param {*} actor
- * @param {*} weapon
- * @returns
- */
-export async function getAmmoRemaining(actor, weapon) {
-    let itemId = weapon.system.resource.itemId;
-    if (!itemId) {
-        itemId = await dialogManager.getInventoryItem(
-            actor,
-            `Ammo for ${weapon.name}`,
-            `Select Ammo`,
-            { inventory: actor.weapons }
-        );
-        if (!itemId) return 0; // If no item id found, assume no ammo left
-    }
-    if (itemId) {
-        let item = actor.items.get(itemId);
-        if (item) {
-            return item.system.quantity;
-        }
-    }
-    return 0; // Default return value indicating no ammo left
-}
+// not sure we need this
+// /**
+//  * Return ammo remaining for weapon
+//  *
+//  * @param {*} actor
+//  * @param {*} weapon
+//  * @returns
+//  */
+// export async function getAmmoRemaining(actor, weapon) {
+//     let itemId = weapon.system.resource.itemId;
+//     if (!itemId) {
+//         // itemId = await dialogManager.getInventoryItem(
+//         //     actor,
+//         //     `Ammo for ${weapon.name}`,
+//         //     `Select Ammo`,
+//         //     { inventory: actor.weapons }
+//         // );
+//         if (!itemId) return 0; // If no item id found, assume no ammo left
+//     }
+//     if (itemId) {
+//         // let item = actor.items.get(itemId);
+//         let item = actor.getEmbeddedDocument("Item", itemId);
+//         if (item) {
+//             return item.system.quantity;
+//         }
+//     }
+//     return 0; // Default return value indicating no ammo left
+// }
 
 /**
  *
@@ -420,6 +423,7 @@ export async function useWeaponAmmo(actor, weapon) {
 }
 
 /**
+ * Return charges remaining for action
  *
  * @param {*} actor
  * @param {*} itemSource
@@ -427,7 +431,11 @@ export async function useWeaponAmmo(actor, weapon) {
  * @returns
  */
 export function getActionCharges(actor, itemSource, action) {
-    console.log("utilities.js hasChargeLeft", { actor, itemSource, action });
+    // console.log("utilities.js getActionCharges", actor?.name, action?.name, {
+    //     actor,
+    //     itemSource,
+    //     action,
+    // });
     if (!actor || !action) return 0;
     const type = action.resource.type;
     const cost = action.resource.count.cost;
@@ -435,11 +443,12 @@ export function getActionCharges(actor, itemSource, action) {
         ? action.resource.count.max
         : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
+    const remaining = max - used;
     let itemId = action.resource.itemId;
 
     switch (type) {
         case "charged":
-            return used + cost <= max;
+            return remaining;
 
         case "item":
         case "powered":
@@ -459,11 +468,12 @@ export function getActionCharges(actor, itemSource, action) {
             if (item) {
                 if (type === "item") {
                     let itemCount = item.system.quantity;
-                    return itemCount - cost >= 0;
+                    return itemCount;
                 } else if (type === "powered") {
                     let poweredUsed = item.system.charges.value;
                     let maxCount = item.system.charges.max;
-                    return poweredUsed + cost <= maxCount;
+                    let poweredRemaining = maxCount - poweredUsed;
+                    return poweredRemaining;
                 }
             } else {
                 return 0;
@@ -473,6 +483,7 @@ export function getActionCharges(actor, itemSource, action) {
         default:
             return 0;
     }
+    return 0;
 }
 
 /**

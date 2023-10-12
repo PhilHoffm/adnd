@@ -200,6 +200,11 @@
             border-bottom: 1px solid black;
         }
 
+        .weapon-block {
+            .noAmmoLeft {
+                opacity: 0.5;
+            }
+        }
         .combat-stats {
             padding: 0px;
             margin-bottom: 10px;
@@ -222,6 +227,7 @@
             }
             .armor-icon {
                 background-image: url("icons/general/shield.webp");
+                // background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url("icons/general/shield.webp");
                 background-size: 90%;
             }
             .hp-icon {

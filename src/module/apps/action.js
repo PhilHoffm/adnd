@@ -107,16 +107,15 @@ export function buildActionGroups(object, data) {
     const groupList = new Array();
     if (object.system.actions?.length) {
         object.system.actions.forEach((action) => {
-            let hasUses = true;
+            let hasUses = -1;
             if (object.documentName === "Item" && actor) {
-                hasUses =
-                    action.resource.type !== "none"
-                        ? utilitiesManager.getActionCharges(
-                              actor,
-                              object,
-                              action
-                          )
-                        : true;
+                if (action.resource.type !== "none") {
+                    hasUses = utilitiesManager.getActionCharges(
+                        actor,
+                        object,
+                        action
+                    );
+                }
             }
             if (!groupList[action.name]) {
                 groupList[action.name] = {
@@ -124,6 +123,7 @@ export function buildActionGroups(object, data) {
                     hasMelee: false,
                     hasCast: false,
                     hasDamage: false,
+                    hasResource: action.resource.type !== "none",
                     hasUses: hasUses,
                 };
             }
