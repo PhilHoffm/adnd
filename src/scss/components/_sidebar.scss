@@ -26,18 +26,18 @@
           }
     
         input, select {
-            color: white;
+            color: black;
         }
-        select {
-            background-color: rgb(131, 127, 127);
-            width: 100px;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            option {
-                background-color: rgb(148, 150, 148);
-            }
-        }
+        // select {
+        //     background-color: rgb(131, 127, 127);
+        //     width: 100px;
+        //     overflow: hidden;
+        //     white-space: nowrap;
+        //     text-overflow: ellipsis;
+        //     option {
+        //         background-color: rgb(148, 150, 148);
+        //     }
+        // }
         // .party-members, .party-awards, .party-logs {
         // }
 

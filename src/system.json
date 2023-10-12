@@ -52,7 +52,7 @@
       "name": "ruleset-documentation",
       "label": "Ruleset Documentation",
       "system": "ars",
-      "path": "packs/ruleset-documentation.db",
+      "path": "packs/ruleset-documentation",
       "type": "JournalEntry",
       "flags": {},
       "ownership": {

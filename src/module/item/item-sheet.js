@@ -320,7 +320,7 @@ export class ARSItemSheet extends ItemSheet {
         });
 
         /**
-         * remove a item from a container
+         * remove a item from a container.
          */
         html.find(".item-takeout").click(async (ev) => {
             function removeSubItem(arr, tag, idToRemove) {

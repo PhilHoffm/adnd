@@ -515,7 +515,8 @@ select, input[type], textarea {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px; /* 50px x 5 */
+  max-width: 550px;
+  /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -558,8 +559,10 @@ select, input[type], textarea {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px; /* Soft limit for individual items */
-  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+  max-width: 550px;
+  /* Soft limit for individual items */
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -1807,17 +1810,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 0, 0.25) 10%, rgba(255, 255, 0, 0.25) 75%, rgba(0, 0, 0, 0) 100%);
 }
 .sidebar-tab .party-tracker input, .sidebar-tab .party-tracker select {
-  color: white;
-}
-.sidebar-tab .party-tracker select {
-  background-color: rgb(131, 127, 127);
-  width: 100px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.sidebar-tab .party-tracker select option {
-  background-color: rgb(148, 150, 148);
+  color: black;
 }
 .sidebar-tab .party-tracker .party-commands .boxed {
   text-align: center;
