@@ -91,8 +91,8 @@
                     <div class="general-subheader award-titles">
                         <li class="flexrow">
                             <div class="award-xp">XP</div>
-                            <div>{{localize "ARS.party.description"}}</div>
-                            <div style="flex: 0 0 100px">{{localize "ARS.party.destination"}}</div>
+                            <div class="text-trunc">{{localize "ARS.party.description"}}</div>
+                            <div style="flex: 0 0 100px; max-width: 100px;">{{localize "ARS.party.destination"}}</div>
                             <div class="control"></div>
                         </li>
                     </div>
@@ -106,7 +106,7 @@
                             <input class="award-text" type="text" value="{{award.text}}"
                                 placeholder="Award description" />
                         </div>
-                        <div style="flex: 0 0 100px">
+                        <div style="flex: 0 0 100px; max-width: 100px;">
                             <select class="award-destination">
                                 {{#select targetId}}
                                     <option value="">{{localize "ARS.party.party"}}</option>
