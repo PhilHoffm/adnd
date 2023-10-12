@@ -20,7 +20,7 @@
         {{#each actor.weapons as |item id|}}
             {{#if item.notAmmo}}
                 {{log "weaponlist-block.hbs item" item}}
-                <li class="item flexrow weapon-combat reveal-hidden {{#if item.ammo}}{{#if item.ammoCount}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
+                <li class="item flexrow weapon-combat reveal-hidden {{#if item.isRanged}}{{#if item.ammoCount}}hasAmmoLeft{{else}}noAmmoLeft{{/if}}{{/if}}"
                     data-control-type="weapon" data-id="{{item.id}}" data-type="{{item.type}}">
                     <div class="item-name rollable flexrow chatCard-roll" data-id="{{item.id}}">
                         {{#if (and @root.actor.needsInitiative @root.game.ars.config.settings.initiativeUseSpeed)}}
@@ -31,7 +31,7 @@
                         {{/if}}
                         <div class="item-image" tabindex="0" role="button" aria-label="{{item.name}}"
                             style="background-image: url('{{item.img}}')"></div>
-                        <div class="text-trunc">{{item.name}}{{#if item.ammo}}
+                        <div class="text-trunc">{{item.name}}{{#if item.isRanged}}
                                 {{#if item.ammoCount}}(x{{item.ammoCount}}){{else}}[{{localize "ARS.no-ammo"}}]{{/if}}{{/if}}
                         </div>
                     </div>

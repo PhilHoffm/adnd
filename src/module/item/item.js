@@ -55,6 +55,12 @@ export class ARSItem extends Item {
                 );
             }
             if (this.isOwned) {
+                if (
+                    this.system?.attack?.type &&
+                    this.system.attack.type !== "melee"
+                ) {
+                    this.isRanged = true;
+                }
                 this.ammo = await this.getAmmo();
                 if (this.ammo) {
                     this.ammoCount = parseInt(this.ammo.system.quantity) || 0;

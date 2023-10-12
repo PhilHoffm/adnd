@@ -386,40 +386,71 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
 // }
 
 /**
+ * Use ammo from a weapon. If ammo runs out, prompts user to select a new ammo item.
  *
- * Use ammo for weapon (range/thrown)
- *
- * @param {*} actor
- * @param {*} weapon
- * @returns
+ * @param {Object} actor - The actor entity using the weapon.
+ * @param {Object} weapon - The weapon entity from which ammo is being used.
+ * @returns {Promise<boolean>} - Returns true if ammo was successfully used, false otherwise.
  */
 export async function useWeaponAmmo(actor, weapon) {
-    // console.log("utilities.js useWeaponAmmo", { actor, weapon })
-    let itemId = weapon.system.resource.itemId;
-    if (!itemId) {
-        itemId = await dialogManager.getInventoryItem(
-            actor,
-            `Ammo for ${weapon.name}`,
-            `Select Ammo`,
-            { inventory: actor.weapons }
-        );
-        if (!itemId) return false;
-        await weapon.update({ "system.resource.itemId": itemId });
-    }
-    if (itemId) {
-        let item = actor.items.get(itemId);
-        if (item) {
-            let itemCount = item.system.quantity;
-            if (itemCount - 1 >= 0) {
-                await item.update({ "system.quantity": itemCount - 1 });
-                return true;
-            } else {
-                await weapon.update({ "system.resource.itemId": "" });
-                return await useWeaponAmmo(actor, weapon);
-            }
+    try {
+        // Use optional chaining to ensure there's no error if weapon is undefined.
+        const ammoItem = weapon?.ammo;
+
+        // Determine the quantity of the current ammo item.
+        const ammoQuantity = ammoItem ? ammoItem.system.quantity : 0;
+
+        // Check if there's a valid ammo item with non-zero quantity.
+        if (ammoItem && ammoQuantity > 0) {
+            await adjustAmmoQuantity(ammoItem, ammoQuantity);
+            return true;
         }
+
+        // If no ammo or quantity is zero, prompt user to select a new ammo item.
+        const newAmmoItemId = await promptForAmmoSelection(actor, weapon);
+        if (!newAmmoItemId) return false;
+
+        // Update weapon with new ammo item's ID.
+        await weapon.update({ "system.resource.itemId": newAmmoItemId });
+
+        // Recursively call this function to handle the newly set ammo.
+        return await useWeaponAmmo(actor, weapon);
+    } catch (error) {
+        console.error("Error in useWeaponAmmo function:", error);
+        return false;
     }
-    return false;
+}
+
+/**
+ * Prompt the user to select a new ammo item from their inventory.
+ *
+ * @param {Object} actor - The actor entity in need of new ammo.
+ * @param {Object} weapon - The weapon entity requiring ammo.
+ * @returns {Promise<string|null>} - Returns the ID of the selected ammo item or null if none was chosen.
+ */
+async function promptForAmmoSelection(actor, weapon) {
+    return dialogManager.getInventoryItem(
+        actor,
+        `Ammo for ${weapon.name}`,
+        `Select Ammo`,
+        { inventory: actor.weapons }
+    );
+}
+
+/**
+ * Adjust the quantity of a given ammo item.
+ *
+ * @param {Object} ammoItem - The ammo item whose quantity needs to be adjusted.
+ * @param {number} currentQuantity - The current quantity of the ammo item.
+ */
+async function adjustAmmoQuantity(ammoItem, currentQuantity) {
+    // If there's more than one ammo item left, decrease its quantity.
+    if (currentQuantity - 1 >= 0) {
+        await ammoItem.update({ "system.quantity": currentQuantity - 1 });
+    } else {
+        // If no ammo is left, remove the ammo item from the weapon.
+        await ammoItem.update({ "system.resource.-=itemId": null });
+    }
 }
 
 /**
