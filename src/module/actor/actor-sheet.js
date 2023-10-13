@@ -2129,10 +2129,13 @@ export class ARSActorSheet extends ActorSheet {
             // if we're processing a class add from a new drag/dropped, we add 1 to the list.
             activeClassCount += processingDrop ? 1 : 0;
 
+            const maxInactiveLevel = this.actor.getMaxInactive();
+            // const maxActiveLevel = this.actor.getMaxActiveLevel();
+
             if (
-                advancement.level > 1 &&
+                advancement.level >= 1 &&
                 deactiveClassCount > 0 &&
-                this.actor.getMaxDeactiveLevel() > advancement.level
+                maxInactiveLevel >= advancement.level
             ) {
                 // this is a dual class character that has not made it past previous class
                 // so they do not get HD rolled

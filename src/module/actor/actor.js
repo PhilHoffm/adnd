@@ -1823,28 +1823,39 @@ export class ARSActor extends Actor {
         return this._getLevel("max", true);
     }
 
+    // get the max level of the inactive
+    getMaxInactive() {
+        return this._getLevel("maxinactive", false);
+    }
     // Consolidated function to reduce code size and improve maintainability
     _getLevel(type, activeOnly = false) {
         // Initialize level according to the required type (min or max)
         let level = type === "max" ? 1 : Number.MAX_SAFE_INTEGER;
+        if (type === "maxinactive") level = 0;
 
         // Iterate over each class entry
         this.classes.forEach((classEntry) => {
             // Get class source from item ID
-            const classSource = this.items.get(classEntry.id);
+            // const classSource = this.items.get(classEntry.id);
 
             // Check if we should consider only active classes
-            if (activeOnly && !classSource.active) return;
+            if (activeOnly && !classEntry.system.active) return;
 
             // Get the advancement bundle length
             const advBundleLength = Object.values(
-                classSource.system.advancement
+                classEntry.system.advancement
             ).length;
 
             // Update the level based on the type and the advancement bundle length
             if (type === "max" && advBundleLength > level) {
                 level = advBundleLength;
             } else if (type === "min" && advBundleLength < level) {
+                level = advBundleLength;
+            } else if (
+                type === "maxinactive" &&
+                advBundleLength > level &&
+                !classEntry.system.active
+            ) {
                 level = advBundleLength;
             }
         });
@@ -1879,22 +1890,6 @@ export class ARSActor extends Actor {
         });
 
         return activeClasses;
-    }
-
-    /**
-     *
-     * @returns max level for deactive class
-     */
-    getMaxDeactiveLevel() {
-        let maxLevel = 1;
-        this.classes.forEach((classEntry) => {
-            const classSource = this.items.get(classEntry.id);
-            const advBundle = Object.values(classSource.system.advancement);
-            if (!classSource.active && advBundle.length > maxLevel)
-                maxLevel = advBundle.length;
-        });
-
-        return maxLevel;
     }
 
     /**
@@ -3797,7 +3792,14 @@ export class ARSActor extends Actor {
                     ][0][1];
                 if (!conBonusWarrior) conBonusWarrior = conBonus;
                 let conBonusTotal = 0;
+                const maxInactiveLevel = this.getMaxInactive();
+                const maxActiveLevel = this.getMaxActiveLevel();
+                const dualClassNotExceeded =
+                    maxInactiveLevel && maxInactiveLevel > maxActiveLevel;
+
                 for (let classEntry of actor.classes) {
+                    if (dualClassNotExceeded && classEntry.system.active)
+                        continue;
                     const usehpConFormula = classEntry.system.features
                         .hpConFormula
                         ? true
@@ -3811,27 +3813,41 @@ export class ARSActor extends Actor {
                         ) || 0;
                     const lastHDLevel =
                         parseInt(classEntry.system.features.lasthitdice) ?? 999;
-                    Object.values(classEntry.system.advancement).forEach(
-                        (entry, index) => {
-                            const addHP =
-                                activeClassCount > 0
-                                    ? Math.ceil(entry.hp / activeClassCount)
-                                    : entry.hp;
-                            const conBonusMod = classEntry.system.features
-                                .bonuscon
-                                ? conBonusWarrior
-                                : conBonus;
-                            if (entry.level <= lastHDLevel)
-                                if (usehpConFormula) {
-                                    conBonusTotal +=
-                                        hpBonusConResult / activeClassCount;
-                                } else {
-                                    conBonusTotal +=
-                                        conBonusMod / activeClassCount;
-                                }
-                            maxHP += addHP;
-                        }
+                    let advancementArray = Object.values(
+                        classEntry.system.advancement
                     );
+                    for (
+                        let index = 0;
+                        index < advancementArray.length;
+                        index++
+                    ) {
+                        let entry = advancementArray[index];
+
+                        if (
+                            maxInactiveLevel &&
+                            classEntry.system.active &&
+                            entry.level <= maxInactiveLevel
+                        )
+                            continue;
+
+                        // Object.values(classEntry.system.advancement).forEach(
+                        //     (entry, index) => {
+                        const addHP =
+                            activeClassCount > 0
+                                ? Math.ceil(entry.hp / activeClassCount)
+                                : entry.hp;
+                        const conBonusMod = classEntry.system.features.bonuscon
+                            ? conBonusWarrior
+                            : conBonus;
+                        if (entry.level <= lastHDLevel)
+                            if (usehpConFormula) {
+                                conBonusTotal +=
+                                    hpBonusConResult / activeClassCount;
+                            } else {
+                                conBonusTotal += conBonusMod / activeClassCount;
+                            }
+                        maxHP += addHP;
+                    }
                 }
                 // add in Constitution HP modifier
                 maxHP += Math.ceil(conBonusTotal);
