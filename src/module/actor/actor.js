@@ -3798,6 +3798,8 @@ export class ARSActor extends Actor {
                     maxInactiveLevel && maxInactiveLevel > maxActiveLevel;
 
                 for (let classEntry of actor.classes) {
+                    // skip class if active and we're still lower level
+                    // than our highest level inactive (dual) class
                     if (dualClassNotExceeded && classEntry.system.active)
                         continue;
                     const usehpConFormula = classEntry.system.features
@@ -3823,15 +3825,13 @@ export class ARSActor extends Actor {
                     ) {
                         let entry = advancementArray[index];
 
+                        // skip levels that are lower than inactive classes (dual class)
                         if (
                             maxInactiveLevel &&
                             classEntry.system.active &&
                             entry.level <= maxInactiveLevel
                         )
                             continue;
-
-                        // Object.values(classEntry.system.advancement).forEach(
-                        //     (entry, index) => {
                         const addHP =
                             activeClassCount > 0
                                 ? Math.ceil(entry.hp / activeClassCount)
