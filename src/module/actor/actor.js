@@ -399,11 +399,13 @@ export class ARSActor extends Actor {
 
     /**@override */
     async _preUpdate(changed, options, user) {
-        // console.log("actor.js _preUpdate()", { changed, options, user })
+        console.log("actor.js _preUpdate()", { changed, options, user });
         const actorSystem = foundry.utils.deepClone(this.system);
-        const updateData = this._getClassHPData(
-            foundry.utils.mergeObject({ system: actorSystem }, changed)
+        const mergedData = foundry.utils.mergeObject(
+            { system: actorSystem },
+            changed
         );
+        const updateData = this._getClassHPData(mergedData);
 
         if (updateData) this.updateSource(updateData);
         return super._preUpdate(changed, options, user);
@@ -3769,9 +3771,9 @@ export class ARSActor extends Actor {
         // console.log("actor.js _getClassHPData", duplicate(actor));
         let updates = null;
         const systemVariant = ARS.settings.systemVariant;
-        if (actor.activeClasses) {
+        if (this.activeClasses) {
             updates = {};
-            const activeClassCount = Object.values(actor.activeClasses).length;
+            const activeClassCount = Object.values(this.activeClasses).length;
             if (activeClassCount) {
                 // unless n/pc has a class we dont mess with this
                 const hpMaxOrig = actor.system.attributes.hp.max;
@@ -3797,7 +3799,7 @@ export class ARSActor extends Actor {
                 const dualClassNotExceeded =
                     maxInactiveLevel && maxInactiveLevel > maxActiveLevel;
 
-                for (let classEntry of actor.classes) {
+                for (let classEntry of this.classes) {
                     // skip class if active and we're still lower level
                     // than our highest level inactive (dual) class
                     if (dualClassNotExceeded && classEntry.system.active)
