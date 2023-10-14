@@ -63,20 +63,23 @@ legend {
 .general-header {
   text-align: center;
   font-weight: bolder;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
-  padding: 5px;
+  background: var(--color-border-dark-4);
+  padding: 3px 0px;
+  font-size: var(--font-size-13);
+  color: #fff;
+  margin: 3px 0 3px 0;
 }
 
 .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.15) 25%, rgba(0, 0, 0, 0.15) 75%, rgba(255, 255, 255, 0) 100%);
+  background: var(--color-border-light-primary);
+  padding: 3px;
 }
 
 .general-footer {
   min-height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 10%, rgb(0, 0, 0) 75%, rgba(0, 0, 0, 0) 100%);
 }
 
 .button-box {
@@ -118,23 +121,23 @@ select, input[type], textarea {
 .sheet-header nav.sheet-tabs .item {
   align-content: center;
   padding: 3px;
-  margin: 1px;
+  margin: 0.5px;
   border-radius: 6px 6px 0 0;
-  background: #434f5a;
+  background: var(--color-border-dark-4);
 }
 .sheet nav.sheet-tabs .item:hover, .sheet nav.sheet-tabs .item:focus,
 .sheet-header nav.sheet-tabs .item:hover,
 .sheet-header nav.sheet-tabs .item:focus {
   color: white;
   text-shadow: none;
-  background: #953c3c;
+  background: var(--color-text-light-7);
   cursor: pointer;
 }
 .sheet nav.sheet-tabs .item.active,
 .sheet-header nav.sheet-tabs .item.active {
   text-shadow: 2px 2px rgb(71, 71, 71);
   color: white;
-  background: #953c3c;
+  background: var(--color-text-light-7);
 }
 
 .grid,
@@ -420,9 +423,8 @@ select, input[type], textarea {
 .character .actor-titles, .npc .actor-titles, .lootable .actor-titles {
   list-style: none;
   margin: 0px;
-  padding: 0px;
-  background-color: rgba(0, 0, 0, 0.25);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
+  padding: 3px;
+  background: var(--color-border-light-primary);
   font-weight: 600;
 }
 .character .actor-titles .actor-header, .npc .actor-titles .actor-header, .lootable .actor-titles .actor-header {
@@ -515,8 +517,7 @@ select, input[type], textarea {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -559,10 +560,8 @@ select, input[type], textarea {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -960,22 +959,31 @@ input.resource-percent {
   font-weight: normal;
 }
 
-.item-titles, .item-list {
+.item-list.combat-memorization-block > * {
+  padding: 4px;
+}
+
+.item-titles,
+.item-list {
   list-style: none;
   margin: 0px;
   padding: 0px;
 }
-.item-titles #context-menu li.context-item, .item-list #context-menu li.context-item {
+.item-titles #context-menu li.context-item,
+.item-list #context-menu li.context-item {
   background: #23221d;
   background-color: #23221d;
 }
-.item-titles li:nth-of-type(odd), .item-list li:nth-of-type(odd) {
+.item-titles li:nth-of-type(odd),
+.item-list li:nth-of-type(odd) {
   background-color: rgb(230, 229, 224);
 }
-.item-titles li:nth-of-type(even), .item-list li:nth-of-type(even) {
+.item-titles li:nth-of-type(even),
+.item-list li:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
 }
-.item-titles .item-container-collapsed, .item-list .item-container-collapsed {
+.item-titles .item-container-collapsed,
+.item-list .item-container-collapsed {
   flex: 0 0 8px;
   height: 8px;
   background-size: 8px;
@@ -983,36 +991,47 @@ input.resource-percent {
   margin-right: 1px;
   flex-shrink: 1;
 }
-.item-titles .memslot-collapse, .item-list .memslot-collapse {
+.item-titles .memslot-collapse,
+.item-list .memslot-collapse {
   margin: auto;
 }
-.item-titles .memslot-expanded, .item-list .memslot-expanded {
+.item-titles .memslot-expanded,
+.item-list .memslot-expanded {
   margin-bottom: 10px;
 }
-.item-titles .initiative-roll-speed, .item-list .initiative-roll-speed {
+.item-titles .initiative-roll-speed,
+.item-list .initiative-roll-speed {
   flex-grow: 0;
   flex-basis: 25px;
 }
-.item-titles .in-container, .item-list .in-container {
+.item-titles .in-container,
+.item-list .in-container {
   margin-left: 10px;
 }
-.item-titles .in-container li:nth-of-type(odd), .item-list .in-container li:nth-of-type(odd) {
+.item-titles .in-container li:nth-of-type(odd),
+.item-list .in-container li:nth-of-type(odd) {
   background-color: rgb(179, 179, 179);
 }
-.item-titles .in-container li:nth-of-type(even), .item-list .in-container li:nth-of-type(even) {
+.item-titles .in-container li:nth-of-type(even),
+.item-list .in-container li:nth-of-type(even) {
   background-color: rgb(172, 172, 172);
 }
-.item-titles .in-container li:first-of-type::before, .item-list .in-container li:first-of-type::before {
+.item-titles .in-container li:first-of-type::before,
+.item-list .in-container li:first-of-type::before {
   height: 50%;
   top: 0;
 }
-.item-titles .in-container li:last-of-type::after, .item-list .in-container li:last-of-type::after {
+.item-titles .in-container li:last-of-type::after,
+.item-list .in-container li:last-of-type::after {
   border: none;
 }
-.item-titles .in-container .item, .item-list .in-container .item {
+.item-titles .in-container .item,
+.item-list .in-container .item {
   position: relative;
 }
-.item-titles .in-container .item::before, .item-titles .in-container .item::after, .item-list .in-container .item::before, .item-list .in-container .item::after {
+.item-titles .in-container .item::before, .item-titles .in-container .item::after,
+.item-list .in-container .item::before,
+.item-list .in-container .item::after {
   position: absolute;
   border-left: 1px solid black;
   top: 0;
@@ -1021,28 +1040,34 @@ input.resource-percent {
   width: 5px;
   content: "";
 }
-.item-titles .in-container .item::before, .item-list .in-container .item::before {
+.item-titles .in-container .item::before,
+.item-list .in-container .item::before {
   border-bottom: 1px solid black;
   top: 0;
 }
-.item-titles .in-container .item::after, .item-list .in-container .item::after {
+.item-titles .in-container .item::after,
+.item-list .in-container .item::after {
   top: 50%;
 }
-.item-titles .item-header, .item-list .item-header {
+.item-titles .item-header,
+.item-list .item-header {
   font-weight: bold;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
 }
-.item-titles .item-subheader, .item-list .item-subheader {
+.item-titles .item-subheader,
+.item-list .item-subheader {
   font-weight: normal;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.15) 25%, rgba(0, 0, 0, 0.15) 75%, rgba(255, 255, 255, 0) 100%);
 }
-.item-titles .item, .item-list .item {
+.item-titles .item,
+.item-list .item {
   height: 25px;
   line-height: 24px;
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
 }
-.item-titles .item .item-name, .item-list .item .item-name {
+.item-titles .item .item-name,
+.item-list .item .item-name {
   flex: 2;
   margin: 0;
   overflow: hidden;
@@ -1050,16 +1075,20 @@ input.resource-percent {
   text-align: left;
   align-items: center;
 }
-.item-titles .item .item-name, .item-list .item .item-name {
+.item-titles .item .item-name,
+.item-list .item .item-name {
   cursor: pointer;
 }
-.item-titles .item .item-name.rollable:hover .item-image, .item-list .item .item-name.rollable:hover .item-image {
+.item-titles .item .item-name.rollable:hover .item-image,
+.item-list .item .item-name.rollable:hover .item-image {
   background-image: url("../../icons/svg/d20-grey.svg") !important;
 }
-.item-titles .item .item-name.rollable .item-image:hover, .item-list .item .item-name.rollable .item-image:hover {
+.item-titles .item .item-name.rollable .item-image:hover,
+.item-list .item .item-name.rollable .item-image:hover {
   background-image: url("../../icons/svg/d20-black.svg") !important;
 }
-.item-titles .item .item-image, .item-list .item .item-image {
+.item-titles .item .item-image,
+.item-list .item .item-image {
   flex: 0 0 24px;
   height: 24px;
   background-size: 24px;
@@ -1067,11 +1096,13 @@ input.resource-percent {
   margin-right: 5px;
   flex-shrink: 1;
 }
-.item-titles .item .icon-row .tooltip, .item-list .item .icon-row .tooltip {
+.item-titles .item .icon-row .tooltip,
+.item-list .item .icon-row .tooltip {
   position: relative;
   display: inline-block;
 }
-.item-titles .item .icon-row .tooltip .tooltip-text, .item-list .item .icon-row .tooltip .tooltip-text {
+.item-titles .item .icon-row .tooltip .tooltip-text,
+.item-list .item .icon-row .tooltip .tooltip-text {
   visibility: hidden;
   background-color: black;
   color: white;
@@ -1081,17 +1112,21 @@ input.resource-percent {
   position: absolute;
   z-index: 1;
 }
-.item-titles .item .icon-row .tooltip:hover .tooltip-text, .item-list .item .icon-row .tooltip:hover .tooltip-text {
+.item-titles .item .icon-row .tooltip:hover .tooltip-text,
+.item-list .item .icon-row .tooltip:hover .tooltip-text {
   visibility: visible;
 }
 
-.item .item-header-input .short-number, .item .item-header-titles .short-number {
+.item .item-header-input .short-number,
+.item .item-header-titles .short-number {
   flex-shrink: 1;
 }
-.item .item-header-input .short-text, .item .item-header-titles .short-text {
+.item .item-header-input .short-text,
+.item .item-header-titles .short-text {
   flex-shrink: 2;
 }
-.item .item-header-input .longer-number, .item .item-header-titles .longer-number {
+.item .item-header-input .longer-number,
+.item .item-header-titles .longer-number {
   flex-grow: 2;
 }
 
@@ -1131,6 +1166,10 @@ input.resource-percent {
 .short-field.quantity input {
   margin: 3px 0;
   border-bottom: none;
+}
+
+a.item-control.item-create {
+  margin-left: 5px;
 }
 
 .item-controls {
@@ -1213,36 +1252,61 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding: 0px;
 }
 
-.character select, .npc select, .lootable select {
+.character select,
+.npc select,
+.lootable select {
   width: 100%;
   padding-top: 1px;
   padding-bottom: 1px;
   margin-left: 2px;
   margin-right: 2px;
 }
-.character .rollable:hover, .character .rollable:focus, .npc .rollable:hover, .npc .rollable:focus, .lootable .rollable:hover, .lootable .rollable:focus {
+.character .rollable:hover, .character .rollable:focus,
+.npc .rollable:hover,
+.npc .rollable:focus,
+.lootable .rollable:hover,
+.lootable .rollable:focus {
   cursor: pointer;
   text-shadow: 0 0 8px red;
 }
-.character .sheet-header h1.character-name, .npc .sheet-header h1.character-name, .lootable .sheet-header h1.character-name {
+.character .sheet-header h1.character-name,
+.npc .sheet-header h1.character-name,
+.lootable .sheet-header h1.character-name {
   width: 100%;
   height: 100%;
 }
-.character .sheet-header h1.character-name input, .npc .sheet-header h1.character-name input, .lootable .sheet-header h1.character-name input {
+.character .sheet-header h1.character-name input,
+.npc .sheet-header h1.character-name input,
+.lootable .sheet-header h1.character-name input {
   width: 95%;
   height: 100%;
 }
-.character .tab.main, .character .tab.attributes, .npc .tab.main, .npc .tab.attributes, .lootable .tab.main, .lootable .tab.attributes {
+.character .tab.main,
+.character .tab.attributes,
+.npc .tab.main,
+.npc .tab.attributes,
+.lootable .tab.main,
+.lootable .tab.attributes {
   text-align: left;
 }
-.character .tab.main .ability-save-grid, .character .tab.attributes .ability-save-grid, .npc .tab.main .ability-save-grid, .npc .tab.attributes .ability-save-grid, .lootable .tab.main .ability-save-grid, .lootable .tab.attributes .ability-save-grid {
+.character .tab.main .ability-save-grid,
+.character .tab.attributes .ability-save-grid,
+.npc .tab.main .ability-save-grid,
+.npc .tab.attributes .ability-save-grid,
+.lootable .tab.main .ability-save-grid,
+.lootable .tab.attributes .ability-save-grid {
   display: grid;
   grid-template-rows: 1fr;
   grid-template-columns: 1fr 21%;
   gap: 0px;
   height: 100%;
 }
-.character .tab.main .ability-tables, .character .tab.attributes .ability-tables, .npc .tab.main .ability-tables, .npc .tab.attributes .ability-tables, .lootable .tab.main .ability-tables, .lootable .tab.attributes .ability-tables {
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
   grid-row-start: 1;
   grid-column-start: 1;
   grid-row-end: 2;
@@ -1250,7 +1314,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin: 1px;
   padding: 1px;
 }
-.character .tab.main .save-stats, .character .tab.attributes .save-stats, .npc .tab.main .save-stats, .npc .tab.attributes .save-stats, .lootable .tab.main .save-stats, .lootable .tab.attributes .save-stats {
+.character .tab.main .save-stats,
+.character .tab.attributes .save-stats,
+.npc .tab.main .save-stats,
+.npc .tab.attributes .save-stats,
+.lootable .tab.main .save-stats,
+.lootable .tab.attributes .save-stats {
   grid-row-start: 1;
   grid-column-start: 2;
   grid-row-end: 2;
@@ -1258,7 +1327,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin: 1px;
   padding: 1px;
 }
-.character .tab.main .save-stats .save-label, .character .tab.attributes .save-stats .save-label, .npc .tab.main .save-stats .save-label, .npc .tab.attributes .save-stats .save-label, .lootable .tab.main .save-stats .save-label, .lootable .tab.attributes .save-stats .save-label {
+.character .tab.main .save-stats .save-label,
+.character .tab.attributes .save-stats .save-label,
+.npc .tab.main .save-stats .save-label,
+.npc .tab.attributes .save-stats .save-label,
+.lootable .tab.main .save-stats .save-label,
+.lootable .tab.attributes .save-stats .save-label {
   text-align: center;
   font-weight: 700;
   flex-grow: 0;
@@ -1269,7 +1343,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin: 1px;
   padding: 1px;
 }
-.character .tab.main .save-stats .save-value, .character .tab.attributes .save-stats .save-value, .npc .tab.main .save-stats .save-value, .npc .tab.attributes .save-stats .save-value, .lootable .tab.main .save-stats .save-value, .lootable .tab.attributes .save-stats .save-value {
+.character .tab.main .save-stats .save-value,
+.character .tab.attributes .save-stats .save-value,
+.npc .tab.main .save-stats .save-value,
+.npc .tab.attributes .save-stats .save-value,
+.lootable .tab.main .save-stats .save-value,
+.lootable .tab.attributes .save-stats .save-value {
   font-weight: normal;
   text-align: center;
   border: 2px solid black;
@@ -1282,142 +1361,308 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin: 1px;
   padding: 1px;
 }
-.character .tab.main .save-box, .character .tab.attributes .save-box, .npc .tab.main .save-box, .npc .tab.attributes .save-box, .lootable .tab.main .save-box, .lootable .tab.attributes .save-box {
+.character .tab.main .save-box,
+.character .tab.attributes .save-box,
+.npc .tab.main .save-box,
+.npc .tab.attributes .save-box,
+.lootable .tab.main .save-box,
+.lootable .tab.attributes .save-box {
   display: grid;
   grid-template-rows: 1fr;
   grid-template-columns: 1fr 1fr;
   gap: 0px;
 }
-.character .tab.main .save-box .saves-recalculate, .character .tab.attributes .save-box .saves-recalculate, .npc .tab.main .save-box .saves-recalculate, .npc .tab.attributes .save-box .saves-recalculate, .lootable .tab.main .save-box .saves-recalculate, .lootable .tab.attributes .save-box .saves-recalculate {
+.character .tab.main .save-box .saves-recalculate,
+.character .tab.attributes .save-box .saves-recalculate,
+.npc .tab.main .save-box .saves-recalculate,
+.npc .tab.attributes .save-box .saves-recalculate,
+.lootable .tab.main .save-box .saves-recalculate,
+.lootable .tab.attributes .save-box .saves-recalculate {
   text-align: right;
 }
-.character .tab.main .flexcol, .character .tab.attributes .flexcol, .npc .tab.main .flexcol, .npc .tab.attributes .flexcol, .lootable .tab.main .flexcol, .lootable .tab.attributes .flexcol {
+.character .tab.main .flexcol,
+.character .tab.attributes .flexcol,
+.npc .tab.main .flexcol,
+.npc .tab.attributes .flexcol,
+.lootable .tab.main .flexcol,
+.lootable .tab.attributes .flexcol {
   padding: 1px;
 }
-.character .tab.main .flexrow, .character .tab.attributes .flexrow, .npc .tab.main .flexrow, .npc .tab.attributes .flexrow, .lootable .tab.main .flexrow, .lootable .tab.attributes .flexrow {
+.character .tab.main .flexrow,
+.character .tab.attributes .flexrow,
+.npc .tab.main .flexrow,
+.npc .tab.attributes .flexrow,
+.lootable .tab.main .flexrow,
+.lootable .tab.attributes .flexrow {
   padding: 1px;
 }
-.character .tab.main .resource, .character .tab.attributes .resource, .npc .tab.main .resource, .npc .tab.attributes .resource, .lootable .tab.main .resource, .lootable .tab.attributes .resource {
+.character .tab.main .resource,
+.character .tab.attributes .resource,
+.npc .tab.main .resource,
+.npc .tab.attributes .resource,
+.lootable .tab.main .resource,
+.lootable .tab.attributes .resource {
   flex-grow: 2;
   border-bottom: 1px solid;
 }
-.character .tab.main .resource-input, .character .tab.attributes .resource-input, .npc .tab.main .resource-input, .npc .tab.attributes .resource-input, .lootable .tab.main .resource-input, .lootable .tab.attributes .resource-input {
+.character .tab.main .resource-input,
+.character .tab.attributes .resource-input,
+.npc .tab.main .resource-input,
+.npc .tab.attributes .resource-input,
+.lootable .tab.main .resource-input,
+.lootable .tab.attributes .resource-input {
   height: 18px;
   border: none;
   border-bottom: 1px solid;
 }
-.character .tab.main label.ability-score, .character .tab.attributes label.ability-score, .npc .tab.main label.ability-score, .npc .tab.attributes label.ability-score, .lootable .tab.main label.ability-score, .lootable .tab.attributes label.ability-score {
+.character .tab.main label.ability-score,
+.character .tab.attributes label.ability-score,
+.npc .tab.main label.ability-score,
+.npc .tab.attributes label.ability-score,
+.lootable .tab.main label.ability-score,
+.lootable .tab.attributes label.ability-score {
   font-size: 1.01em;
 }
-.character .tab.main label, .character .tab.attributes label, .npc .tab.main label, .npc .tab.attributes label, .lootable .tab.main label, .lootable .tab.attributes label {
+.character .tab.main label,
+.character .tab.attributes label,
+.npc .tab.main label,
+.npc .tab.attributes label,
+.lootable .tab.main label,
+.lootable .tab.attributes label {
   font-size: 0.99em;
   font-weight: 600;
 }
-.character .tab.main select, .character .tab.attributes select, .npc .tab.main select, .npc .tab.attributes select, .lootable .tab.main select, .lootable .tab.attributes select {
+.character .tab.main select,
+.character .tab.attributes select,
+.npc .tab.main select,
+.npc .tab.attributes select,
+.lootable .tab.main select,
+.lootable .tab.attributes select {
   height: 100%;
 }
-.character .tab.main .ability-tables, .character .tab.attributes .ability-tables, .npc .tab.main .ability-tables, .npc .tab.attributes .ability-tables, .lootable .tab.main .ability-tables, .lootable .tab.attributes .ability-tables {
+.character .tab.main .ability-tables,
+.character .tab.attributes .ability-tables,
+.npc .tab.main .ability-tables,
+.npc .tab.attributes .ability-tables,
+.lootable .tab.main .ability-tables,
+.lootable .tab.attributes .ability-tables {
   text-align: center;
 }
-.character .tab.main .ability-tables .ability-label, .character .tab.attributes .ability-tables .ability-label, .npc .tab.main .ability-tables .ability-label, .npc .tab.attributes .ability-tables .ability-label, .lootable .tab.main .ability-tables .ability-label, .lootable .tab.attributes .ability-tables .ability-label {
+.character .tab.main .ability-tables .ability-label,
+.character .tab.attributes .ability-tables .ability-label,
+.npc .tab.main .ability-tables .ability-label,
+.npc .tab.attributes .ability-tables .ability-label,
+.lootable .tab.main .ability-tables .ability-label,
+.lootable .tab.attributes .ability-tables .ability-label {
   text-transform: uppercase;
 }
-.character .tab.main .ability-tables .ability-score input, .character .tab.attributes .ability-tables .ability-score input, .npc .tab.main .ability-tables .ability-score input, .npc .tab.attributes .ability-tables .ability-score input, .lootable .tab.main .ability-tables .ability-score input, .lootable .tab.attributes .ability-tables .ability-score input {
+.character .tab.main .ability-tables .ability-score input,
+.character .tab.attributes .ability-tables .ability-score input,
+.npc .tab.main .ability-tables .ability-score input,
+.npc .tab.attributes .ability-tables .ability-score input,
+.lootable .tab.main .ability-tables .ability-score input,
+.lootable .tab.attributes .ability-tables .ability-score input {
   align-items: center;
   font-size: 1.4em;
   width: 38px;
   padding: 0px;
   background-color: #fafafa;
 }
-.character .tab.main .ability-tables table, .character .tab.attributes .ability-tables table, .npc .tab.main .ability-tables table, .npc .tab.attributes .ability-tables table, .lootable .tab.main .ability-tables table, .lootable .tab.attributes .ability-tables table {
+.character .tab.main .ability-tables table,
+.character .tab.attributes .ability-tables table,
+.npc .tab.main .ability-tables table,
+.npc .tab.attributes .ability-tables table,
+.lootable .tab.main .ability-tables table,
+.lootable .tab.attributes .ability-tables table {
   padding: 0px;
   margin: 0px;
 }
-.character .tab.main .ability-tables tr, .character .tab.attributes .ability-tables tr, .npc .tab.main .ability-tables tr, .npc .tab.attributes .ability-tables tr, .lootable .tab.main .ability-tables tr, .lootable .tab.attributes .ability-tables tr {
+.character .tab.main .ability-tables tr,
+.character .tab.attributes .ability-tables tr,
+.npc .tab.main .ability-tables tr,
+.npc .tab.attributes .ability-tables tr,
+.lootable .tab.main .ability-tables tr,
+.lootable .tab.attributes .ability-tables tr {
   border-top: none;
 }
-.character .tab.main .ability-tables .fields, .character .tab.attributes .ability-tables .fields, .npc .tab.main .ability-tables .fields, .npc .tab.attributes .ability-tables .fields, .lootable .tab.main .ability-tables .fields, .lootable .tab.attributes .ability-tables .fields {
+.character .tab.main .ability-tables .fields,
+.character .tab.attributes .ability-tables .fields,
+.npc .tab.main .ability-tables .fields,
+.npc .tab.attributes .ability-tables .fields,
+.lootable .tab.main .ability-tables .fields,
+.lootable .tab.attributes .ability-tables .fields {
   padding: 4px;
   font-size: smaller;
 }
-.character .tab.main .ability-tables .fields tr:nth-of-type(odd), .character .tab.attributes .ability-tables .fields tr:nth-of-type(odd), .npc .tab.main .ability-tables .fields tr:nth-of-type(odd), .npc .tab.attributes .ability-tables .fields tr:nth-of-type(odd), .lootable .tab.main .ability-tables .fields tr:nth-of-type(odd), .lootable .tab.attributes .ability-tables .fields tr:nth-of-type(odd) {
+.character .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.character .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
+.npc .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.npc .tab.attributes .ability-tables .fields tr:nth-of-type(odd),
+.lootable .tab.main .ability-tables .fields tr:nth-of-type(odd),
+.lootable .tab.attributes .ability-tables .fields tr:nth-of-type(odd) {
   background-color: rgb(230, 229, 224);
 }
-.character .tab.main .ability-tables .fields tr:nth-of-type(even), .character .tab.attributes .ability-tables .fields tr:nth-of-type(even), .npc .tab.main .ability-tables .fields tr:nth-of-type(even), .npc .tab.attributes .ability-tables .fields tr:nth-of-type(even), .lootable .tab.main .ability-tables .fields tr:nth-of-type(even), .lootable .tab.attributes .ability-tables .fields tr:nth-of-type(even) {
+.character .tab.main .ability-tables .fields tr:nth-of-type(even),
+.character .tab.attributes .ability-tables .fields tr:nth-of-type(even),
+.npc .tab.main .ability-tables .fields tr:nth-of-type(even),
+.npc .tab.attributes .ability-tables .fields tr:nth-of-type(even),
+.lootable .tab.main .ability-tables .fields tr:nth-of-type(even),
+.lootable .tab.attributes .ability-tables .fields tr:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
 }
-.character .tab.main .ability-tables th, .character .tab.attributes .ability-tables th, .npc .tab.main .ability-tables th, .npc .tab.attributes .ability-tables th, .lootable .tab.main .ability-tables th, .lootable .tab.attributes .ability-tables th {
+.character .tab.main .ability-tables th,
+.character .tab.attributes .ability-tables th,
+.npc .tab.main .ability-tables th,
+.npc .tab.attributes .ability-tables th,
+.lootable .tab.main .ability-tables th,
+.lootable .tab.attributes .ability-tables th {
   padding: 0px;
   margin: 0px;
 }
-.character .tab.main .ability-tables th .percent, .character .tab.attributes .ability-tables th .percent, .npc .tab.main .ability-tables th .percent, .npc .tab.attributes .ability-tables th .percent, .lootable .tab.main .ability-tables th .percent, .lootable .tab.attributes .ability-tables th .percent {
+.character .tab.main .ability-tables th .percent,
+.character .tab.attributes .ability-tables th .percent,
+.npc .tab.main .ability-tables th .percent,
+.npc .tab.attributes .ability-tables th .percent,
+.lootable .tab.main .ability-tables th .percent,
+.lootable .tab.attributes .ability-tables th .percent {
   width: 10%;
 }
-.character .tab.main .ability-tables td, .character .tab.attributes .ability-tables td, .npc .tab.main .ability-tables td, .npc .tab.attributes .ability-tables td, .lootable .tab.main .ability-tables td, .lootable .tab.attributes .ability-tables td {
+.character .tab.main .ability-tables td,
+.character .tab.attributes .ability-tables td,
+.npc .tab.main .ability-tables td,
+.npc .tab.attributes .ability-tables td,
+.lootable .tab.main .ability-tables td,
+.lootable .tab.attributes .ability-tables td {
   border: 1px groove black;
   border-bottom: none;
   padding: 0px;
   margin: 0px;
 }
-.character .tab.main .ability-tables td input.percent, .character .tab.attributes .ability-tables td input.percent, .npc .tab.main .ability-tables td input.percent, .npc .tab.attributes .ability-tables td input.percent, .lootable .tab.main .ability-tables td input.percent, .lootable .tab.attributes .ability-tables td input.percent {
+.character .tab.main .ability-tables td input.percent,
+.character .tab.attributes .ability-tables td input.percent,
+.npc .tab.main .ability-tables td input.percent,
+.npc .tab.attributes .ability-tables td input.percent,
+.lootable .tab.main .ability-tables td input.percent,
+.lootable .tab.attributes .ability-tables td input.percent {
   border: none;
   border-bottom: 1px solid;
   font-weight: 200;
   width: 40px;
   padding: 1px;
 }
-.character .tab.main .ability-tables td .percent, .character .tab.attributes .ability-tables td .percent, .npc .tab.main .ability-tables td .percent, .npc .tab.attributes .ability-tables td .percent, .lootable .tab.main .ability-tables td .percent, .lootable .tab.attributes .ability-tables td .percent {
+.character .tab.main .ability-tables td .percent,
+.character .tab.attributes .ability-tables td .percent,
+.npc .tab.main .ability-tables td .percent,
+.npc .tab.attributes .ability-tables td .percent,
+.lootable .tab.main .ability-tables td .percent,
+.lootable .tab.attributes .ability-tables td .percent {
   width: 10%;
 }
-.character .tab.combat, .npc .tab.combat, .lootable .tab.combat {
+.character .tab.combat,
+.npc .tab.combat,
+.lootable .tab.combat {
   font-size: smaller;
 }
-.character .tab.combat .underline, .npc .tab.combat .underline, .lootable .tab.combat .underline {
+.character .tab.combat .underline,
+.npc .tab.combat .underline,
+.lootable .tab.combat .underline {
   border-bottom: 1px solid black;
 }
-.character .tab.combat .weapon-block .noAmmoLeft, .npc .tab.combat .weapon-block .noAmmoLeft, .lootable .tab.combat .weapon-block .noAmmoLeft {
+.character .tab.combat .weapon-block .noAmmoLeft,
+.npc .tab.combat .weapon-block .noAmmoLeft,
+.lootable .tab.combat .weapon-block .noAmmoLeft {
   opacity: 0.5;
 }
-.character .tab.combat .combat-stats, .npc .tab.combat .combat-stats, .lootable .tab.combat .combat-stats {
+.character .tab.combat .combat-stats,
+.npc .tab.combat .combat-stats,
+.lootable .tab.combat .combat-stats {
   padding: 0px;
-  margin-bottom: 10px;
+  margin-bottom: 23px;
   height: 80px;
 }
-.character .tab.combat .combat-stats .combat-box, .npc .tab.combat .combat-stats .combat-box, .lootable .tab.combat .combat-stats .combat-box {
+.character .tab.combat .combat-stats .combat-box,
+.npc .tab.combat .combat-stats .combat-box,
+.lootable .tab.combat .combat-stats .combat-box {
   height: 100%;
   justify-content: flex-start;
   align-items: center;
 }
-.character .tab.combat .combat-stats .armor-icon, .character .tab.combat .combat-stats .hp-icon, .character .tab.combat .combat-stats .movement-icon, .character .tab.combat .combat-stats .thaco-icon, .npc .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .thaco-icon, .lootable .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .thaco-icon {
+.character .tab.combat .combat-stats .armor-icon,
+.character .tab.combat .combat-stats .hp-icon,
+.character .tab.combat .combat-stats .movement-icon,
+.character .tab.combat .combat-stats .thaco-icon,
+.npc .tab.combat .combat-stats .armor-icon,
+.npc .tab.combat .combat-stats .hp-icon,
+.npc .tab.combat .combat-stats .movement-icon,
+.npc .tab.combat .combat-stats .thaco-icon,
+.lootable .tab.combat .combat-stats .armor-icon,
+.lootable .tab.combat .combat-stats .hp-icon,
+.lootable .tab.combat .combat-stats .movement-icon,
+.lootable .tab.combat .combat-stats .thaco-icon {
   margin-right: 3px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100%;
 }
-.character .tab.combat .combat-stats .armor-icon, .npc .tab.combat .combat-stats .armor-icon, .lootable .tab.combat .combat-stats .armor-icon {
+.character .tab.combat .combat-stats .armor-icon,
+.npc .tab.combat .combat-stats .armor-icon,
+.lootable .tab.combat .combat-stats .armor-icon {
   background-image: url("icons/general/shield.webp");
   background-size: 90%;
 }
-.character .tab.combat .combat-stats .hp-icon, .npc .tab.combat .combat-stats .hp-icon, .lootable .tab.combat .combat-stats .hp-icon {
+.character .tab.combat .combat-stats .hp-icon,
+.npc .tab.combat .combat-stats .hp-icon,
+.lootable .tab.combat .combat-stats .hp-icon {
   background-image: url("icons/general/health.webp");
   background-size: 120%;
 }
-.character .tab.combat .combat-stats .movement-icon, .npc .tab.combat .combat-stats .movement-icon, .lootable .tab.combat .combat-stats .movement-icon {
+.character .tab.combat .combat-stats .movement-icon,
+.npc .tab.combat .combat-stats .movement-icon,
+.lootable .tab.combat .combat-stats .movement-icon {
   background-image: url("icons/general/leather-boot.webp");
 }
-.character .tab.combat .combat-stats .thaco-icon, .npc .tab.combat .combat-stats .thaco-icon, .lootable .tab.combat .combat-stats .thaco-icon {
+.character .tab.combat .combat-stats .thaco-icon,
+.npc .tab.combat .combat-stats .thaco-icon,
+.lootable .tab.combat .combat-stats .thaco-icon {
   background-image: url("icons/general/combat.webp");
 }
-.character .tab.combat .combat-stats .hp-value, .character .tab.combat .combat-stats .ac-value, .character .tab.combat .combat-stats .movement-value, .character .tab.combat .combat-stats .thaco-value, .npc .tab.combat .combat-stats .hp-value, .npc .tab.combat .combat-stats .ac-value, .npc .tab.combat .combat-stats .movement-value, .npc .tab.combat .combat-stats .thaco-value, .lootable .tab.combat .combat-stats .hp-value, .lootable .tab.combat .combat-stats .ac-value, .lootable .tab.combat .combat-stats .movement-value, .lootable .tab.combat .combat-stats .thaco-value {
+.character .tab.combat .combat-stats .hp-value,
+.character .tab.combat .combat-stats .ac-value,
+.character .tab.combat .combat-stats .movement-value,
+.character .tab.combat .combat-stats .thaco-value,
+.npc .tab.combat .combat-stats .hp-value,
+.npc .tab.combat .combat-stats .ac-value,
+.npc .tab.combat .combat-stats .movement-value,
+.npc .tab.combat .combat-stats .thaco-value,
+.lootable .tab.combat .combat-stats .hp-value,
+.lootable .tab.combat .combat-stats .ac-value,
+.lootable .tab.combat .combat-stats .movement-value,
+.lootable .tab.combat .combat-stats .thaco-value {
   align-self: center;
   font-size: 1.75em;
   font-weight: 600;
 }
-.character .tab.combat .combat-stats .variant, .character .tab.combat .combat-stats .hp-value, .character .tab.combat .combat-stats .ac-value, .character .tab.combat .combat-stats .movement-value, .character .tab.combat .combat-stats .thaco-value, .npc .tab.combat .combat-stats .variant, .npc .tab.combat .combat-stats .hp-value, .npc .tab.combat .combat-stats .ac-value, .npc .tab.combat .combat-stats .movement-value, .npc .tab.combat .combat-stats .thaco-value, .lootable .tab.combat .combat-stats .variant, .lootable .tab.combat .combat-stats .hp-value, .lootable .tab.combat .combat-stats .ac-value, .lootable .tab.combat .combat-stats .movement-value, .lootable .tab.combat .combat-stats .thaco-value {
+.character .tab.combat .combat-stats .variant,
+.character .tab.combat .combat-stats .hp-value,
+.character .tab.combat .combat-stats .ac-value,
+.character .tab.combat .combat-stats .movement-value,
+.character .tab.combat .combat-stats .thaco-value,
+.npc .tab.combat .combat-stats .variant,
+.npc .tab.combat .combat-stats .hp-value,
+.npc .tab.combat .combat-stats .ac-value,
+.npc .tab.combat .combat-stats .movement-value,
+.npc .tab.combat .combat-stats .thaco-value,
+.lootable .tab.combat .combat-stats .variant,
+.lootable .tab.combat .combat-stats .hp-value,
+.lootable .tab.combat .combat-stats .ac-value,
+.lootable .tab.combat .combat-stats .movement-value,
+.lootable .tab.combat .combat-stats .thaco-value {
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-stats label, .npc .tab.combat .combat-stats label, .lootable .tab.combat .combat-stats label {
+.character .tab.combat .combat-stats label,
+.npc .tab.combat .combat-stats label,
+.lootable .tab.combat .combat-stats label {
   text-align: center;
   margin: 4px;
   height: 50px;
@@ -1425,124 +1670,193 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   flex-grow: 0;
   font-weight: bolder;
 }
-.character .tab.combat .combat-stats .combat-value, .npc .tab.combat .combat-stats .combat-value, .lootable .tab.combat .combat-stats .combat-value {
+.character .tab.combat .combat-stats .combat-value,
+.npc .tab.combat .combat-stats .combat-value,
+.lootable .tab.combat .combat-stats .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
   font-weight: normal;
 }
-.character .tab.combat .combat-stats .combat-label, .npc .tab.combat .combat-stats .combat-label, .lootable .tab.combat .combat-stats .combat-label {
+.character .tab.combat .combat-stats .combat-label,
+.npc .tab.combat .combat-stats .combat-label,
+.lootable .tab.combat .combat-stats .combat-label {
   padding: 4px;
   border-right: 1px solid black;
   font-size: 0.98em;
   font-weight: 600;
 }
-.character .tab.combat .actions-block-list .actionGroup.action-list.noCharges, .npc .tab.combat .actions-block-list .actionGroup.action-list.noCharges, .lootable .tab.combat .actions-block-list .actionGroup.action-list.noCharges {
+.character .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
+.npc .tab.combat .actions-block-list .actionGroup.action-list.noCharges,
+.lootable .tab.combat .actions-block-list .actionGroup.action-list.noCharges {
   opacity: 0.5;
 }
-.character .tab.combat .combat-bar, .npc .tab.combat .combat-bar, .lootable .tab.combat .combat-bar {
+.character .tab.combat .combat-bar,
+.npc .tab.combat .combat-bar,
+.lootable .tab.combat .combat-bar {
   margin-left: auto;
   font-size: 0.99em;
 }
-.character .tab.combat .combat-bar .combat-value, .npc .tab.combat .combat-bar .combat-value, .lootable .tab.combat .combat-bar .combat-value {
+.character .tab.combat .combat-bar .combat-value,
+.npc .tab.combat .combat-bar .combat-value,
+.lootable .tab.combat .combat-bar .combat-value {
   text-align: center;
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .combat-bar .combat-label, .npc .tab.combat .combat-bar .combat-label, .lootable .tab.combat .combat-bar .combat-label {
+.character .tab.combat .combat-bar .combat-label,
+.npc .tab.combat .combat-bar .combat-label,
+.lootable .tab.combat .combat-bar .combat-label {
   font-weight: 700;
 }
-.character .tab.combat .combat-bar .bar, .npc .tab.combat .combat-bar .bar, .lootable .tab.combat .combat-bar .bar {
+.character .tab.combat .combat-bar .bar,
+.npc .tab.combat .combat-bar .bar,
+.lootable .tab.combat .combat-bar .bar {
   margin: 2px;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .bar-right, .npc .tab.combat .combat-bar .bar-right, .lootable .tab.combat .combat-bar .bar-right {
+.character .tab.combat .combat-bar .bar-right,
+.npc .tab.combat .combat-bar .bar-right,
+.lootable .tab.combat .combat-bar .bar-right {
   margin: 2px;
   margin-left: auto;
   flex-basis: 20px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block, .npc .tab.combat .combat-bar .initiative-block, .lootable .tab.combat .combat-bar .initiative-block {
+.character .tab.combat .combat-bar .initiative-block,
+.npc .tab.combat .combat-bar .initiative-block,
+.lootable .tab.combat .combat-bar .initiative-block {
   margin-left: 5px;
   flex-basis: 30px;
   flex-grow: 0;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative, .npc .tab.combat .combat-bar .initiative-block .roll-initiative, .lootable .tab.combat .combat-bar .initiative-block .roll-initiative {
+.character .tab.combat .combat-bar .initiative-block .roll-initiative,
+.npc .tab.combat .combat-bar .initiative-block .roll-initiative,
+.lootable .tab.combat .combat-bar .initiative-block .roll-initiative {
   flex-basis: 30px;
   flex-grow: 0;
   font-size: 1.09em;
 }
-.character .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .character .tab.combat .combat-bar .initiative-block .roll-initiative:focus, .npc .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .npc .tab.combat .combat-bar .initiative-block .roll-initiative:focus, .lootable .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .lootable .tab.combat .combat-bar .initiative-block .roll-initiative:focus {
+.character .tab.combat .combat-bar .initiative-block .roll-initiative:hover, .character .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
+.npc .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
+.npc .tab.combat .combat-bar .initiative-block .roll-initiative:focus,
+.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:hover,
+.lootable .tab.combat .combat-bar .initiative-block .roll-initiative:focus {
   text-shadow: 0 0 8px red;
   cursor: pointer;
 }
-.character .tab.combat .matrix-block, .npc .tab.combat .matrix-block, .lootable .tab.combat .matrix-block {
+.character .tab.combat .matrix-block,
+.npc .tab.combat .matrix-block,
+.lootable .tab.combat .matrix-block {
   text-align: center;
   font-size: smaller;
 }
-.character .tab.combat .matrix-block .matrix-label, .npc .tab.combat .matrix-block .matrix-label, .lootable .tab.combat .matrix-block .matrix-label {
+.character .tab.combat .matrix-block .matrix-label,
+.npc .tab.combat .matrix-block .matrix-label,
+.lootable .tab.combat .matrix-block .matrix-label {
   font-weight: 700;
 }
-.character .tab.combat .matrix-block .matrix-label .ac-label, .npc .tab.combat .matrix-block .matrix-label .ac-label, .lootable .tab.combat .matrix-block .matrix-label .ac-label {
+.character .tab.combat .matrix-block .matrix-label .ac-label,
+.npc .tab.combat .matrix-block .matrix-label .ac-label,
+.lootable .tab.combat .matrix-block .matrix-label .ac-label {
   border-bottom: 1px solid black;
   border-top: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .matrix-label .roll-label, .npc .tab.combat .matrix-block .matrix-label .roll-label, .lootable .tab.combat .matrix-block .matrix-label .roll-label {
+.character .tab.combat .matrix-block .matrix-label .roll-label,
+.npc .tab.combat .matrix-block .matrix-label .roll-label,
+.lootable .tab.combat .matrix-block .matrix-label .roll-label {
   border-bottom: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .ac, .character .tab.combat .matrix-block .hit, .npc .tab.combat .matrix-block .ac, .npc .tab.combat .matrix-block .hit, .lootable .tab.combat .matrix-block .ac, .lootable .tab.combat .matrix-block .hit {
+.character .tab.combat .matrix-block .ac,
+.character .tab.combat .matrix-block .hit,
+.npc .tab.combat .matrix-block .ac,
+.npc .tab.combat .matrix-block .hit,
+.lootable .tab.combat .matrix-block .ac,
+.lootable .tab.combat .matrix-block .hit {
   padding: 1px;
 }
-.character .tab.combat .matrix-block .ac, .npc .tab.combat .matrix-block .ac, .lootable .tab.combat .matrix-block .ac {
+.character .tab.combat .matrix-block .ac,
+.npc .tab.combat .matrix-block .ac,
+.lootable .tab.combat .matrix-block .ac {
   border-top: 1px solid black;
   border-left: 1px solid black;
   border-right: 1px solid black;
 }
-.character .tab.combat .matrix-block .hit, .npc .tab.combat .matrix-block .hit, .lootable .tab.combat .matrix-block .hit {
+.character .tab.combat .matrix-block .hit,
+.npc .tab.combat .matrix-block .hit,
+.lootable .tab.combat .matrix-block .hit {
   border: 1px solid black;
 }
-.character .tab.items, .npc .tab.items, .lootable .tab.items {
+.character .tab.items,
+.npc .tab.items,
+.lootable .tab.items {
   font-size: smaller;
 }
-.character .tab.items .currency .coin-value input.coins, .npc .tab.items .currency .coin-value input.coins, .lootable .tab.items .currency .coin-value input.coins {
+.character .tab.items .currency .coin-value input.coins,
+.npc .tab.items .currency .coin-value input.coins,
+.lootable .tab.items .currency .coin-value input.coins {
   border: none;
   border-bottom: 1px solid black;
 }
-.character .tab.proficiencies, .npc .tab.proficiencies, .lootable .tab.proficiencies {
+.character .tab.proficiencies,
+.npc .tab.proficiencies,
+.lootable .tab.proficiencies {
   font-size: smaller;
 }
-.character .tab.details, .npc .tab.details, .lootable .tab.details {
+.character .tab.details,
+.npc .tab.details,
+.lootable .tab.details {
   font-size: smaller;
   text-align: center;
 }
-.character .tab.details .effect-list-types, .npc .tab.details .effect-list-types, .lootable .tab.details .effect-list-types {
+.character .tab.details .effect-list-types,
+.npc .tab.details .effect-list-types,
+.lootable .tab.details .effect-list-types {
   border-bottom: 1px groove black;
 }
-.character .tab.details .class-list li:nth-of-type(odd), .npc .tab.details .class-list li:nth-of-type(odd), .lootable .tab.details .class-list li:nth-of-type(odd) {
+.character .tab.details .class-list li:nth-of-type(odd),
+.npc .tab.details .class-list li:nth-of-type(odd),
+.lootable .tab.details .class-list li:nth-of-type(odd) {
   background-color: rgb(230, 229, 224);
 }
-.character .tab.details .class-list li:nth-of-type(even), .npc .tab.details .class-list li:nth-of-type(even), .lootable .tab.details .class-list li:nth-of-type(even) {
+.character .tab.details .class-list li:nth-of-type(even),
+.npc .tab.details .class-list li:nth-of-type(even),
+.lootable .tab.details .class-list li:nth-of-type(even) {
   background-color: rgb(212, 212, 211);
 }
-.character .tab.details .class-list .class-controls, .npc .tab.details .class-list .class-controls, .lootable .tab.details .class-list .class-controls {
+.character .tab.details .class-list .class-controls,
+.npc .tab.details .class-list .class-controls,
+.lootable .tab.details .class-list .class-controls {
   flex: 0 0 50px;
   font-size: 0.99em;
 }
-.character .tab.description .desc-label, .character .tab.description .desc-value, .npc .tab.description .desc-label, .npc .tab.description .desc-value, .lootable .tab.description .desc-label, .lootable .tab.description .desc-value {
+.character .tab.description .desc-label,
+.character .tab.description .desc-value,
+.npc .tab.description .desc-label,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-label,
+.lootable .tab.description .desc-value {
   margin-left: 5px;
+  margin-bottom: 5px;
 }
-.character .tab.description .desc-label, .npc .tab.description .desc-label, .lootable .tab.description .desc-label {
+.character .tab.description .desc-label,
+.npc .tab.description .desc-label,
+.lootable .tab.description .desc-label {
   flex-basis: 50px;
   flex-grow: 0;
   font-weight: 700;
 }
-.character .tab.description .desc-value, .npc .tab.description .desc-value, .lootable .tab.description .desc-value {
+.character .tab.description .desc-value,
+.npc .tab.description .desc-value,
+.lootable .tab.description .desc-value {
   flex-grow: 1;
 }
-.character .inventory, .npc .inventory, .lootable .inventory {
+.character .inventory,
+.npc .inventory,
+.lootable .inventory {
   min-height: 24px;
 }
 
@@ -1550,6 +1864,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 /* toggle search panel */
 .btn_toggle_search {
   float: left;
+  margin-left: 3px;
 }
 
 /* search control generic class */
@@ -1803,19 +2118,24 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .sidebar-tab .party-tracker .general-header {
   text-align: center;
   font-weight: bolder;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 0, 0, 0.25) 25%, rgba(255, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
+  background: var(--color-border-dark-4);
+  padding: 3px 0px;
+  font-size: var(--font-size-13);
+  color: #fff;
+  margin: 3px 0 3px 0;
 }
 .sidebar-tab .party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(128, 0, 0, 0.15) 25%, rgba(128, 0, 0, 0.15) 75%, rgba(255, 255, 255, 0) 100%);
+  background: var(--color-border-light-primary);
+  padding: 3px;
 }
 .sidebar-tab .party-tracker .general-footer {
   min-height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 0, 0.25) 10%, rgba(255, 255, 0, 0.25) 75%, rgba(0, 0, 0, 0) 100%);
 }
-.sidebar-tab .party-tracker input, .sidebar-tab .party-tracker select {
+.sidebar-tab .party-tracker input,
+.sidebar-tab .party-tracker select {
   color: black;
 }
 .sidebar-tab .party-tracker .party-commands .boxed {

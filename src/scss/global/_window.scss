@@ -39,29 +39,25 @@
   }
 
   .item {
-    // border: 1px groove $tab-border-color;
-    // border-radius: 5px;
     align-content: center;
     padding: 3px;
-    margin: 1px;
+    margin: .5px;
     border-radius: 6px 6px 0 0;
-    background: #434f5a;
+    background: var(--color-border-dark-4);
 
     &:hover,
     &:focus {
-      color: white;
-      text-shadow: none;
-      background: #953c3c;
-      cursor: pointer;
+        color: white;
+        text-shadow: none;
+        background: var(--color-text-light-7);
+        cursor: pointer;
     }
   }
 
   .item.active {
-    // border: 1px groove $tab-active-shadow-color;
-    text-shadow: 2px 2px $tab-active-shadow-color;
-    color: $tab-active-color;
-    background: #953c3c;
-    // background-image: radial-gradient($tab-active-radial1, $tab-active-radial2, $tab-active-radial3);
+    text-shadow: 2px 2px rgb(71, 71, 71);
+    color: white;
+    background: var(--color-text-light-7);
   }
 }
 
