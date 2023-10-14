@@ -475,20 +475,16 @@ export function getActionCharges(actor, itemSource, action) {
         : evaluateFormulaValue(action.resource.count.max, actor.getRollData());
     let used = parseInt(action.resource.count.value);
     const remaining = max - used;
+    const remainingUses = Math.floor(remaining / cost);
     let itemId = action.resource.itemId;
 
     switch (type) {
         case "charged":
-            return remaining;
+            return remainingUses;
 
         case "item":
         case "powered":
             if (!itemId && type !== "powered") {
-                // itemId = await dialogManager.getInventoryItem(
-                //     actor,
-                //     `Resource for ${action.name}`,
-                //     `Select Resource`
-                // );
                 if (!itemId) return 0;
             } else if (!itemId && type === "powered" && itemSource) {
                 itemId = itemSource.id;
@@ -498,13 +494,17 @@ export function getActionCharges(actor, itemSource, action) {
 
             if (item) {
                 if (type === "item") {
-                    let itemCount = item.system.quantity;
-                    return itemCount;
+                    const itemCount = item.system.quantity;
+                    const itemCountUses = Math.floor(itemCount / cost);
+                    return itemCountUses;
                 } else if (type === "powered") {
-                    let poweredUsed = item.system.charges.value;
-                    let maxCount = item.system.charges.max;
-                    let poweredRemaining = maxCount - poweredUsed;
-                    return poweredRemaining;
+                    const poweredUsed = item.system.charges.value;
+                    const maxCount = item.system.charges.max;
+                    const poweredRemaining = maxCount - poweredUsed;
+                    const powerRemainingUses = Math.floor(
+                        poweredRemaining / cost
+                    );
+                    return powerRemainingUses;
                 }
             } else {
                 return 0;
