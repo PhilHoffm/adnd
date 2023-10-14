@@ -517,8 +517,7 @@ select, input[type], textarea {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -561,10 +560,8 @@ select, input[type], textarea {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -2119,18 +2116,18 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin: 1px;
 }
 .sidebar-tab .party-tracker .general-header {
-  text-align: center;
+  text-align: left;
+  padding-left: 5px;
+  font-size: 1rem;
   font-weight: bolder;
   background: var(--color-border-dark-4);
-  padding: 3px 0px;
-  font-size: var(--font-size-13);
   color: #fff;
   margin: 3px 0 3px 0;
 }
 .sidebar-tab .party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: var(--color-border-light-primary);
+  background: var(--color-border-dark-tertiary);
   padding: 3px;
 }
 .sidebar-tab .party-tracker .general-footer {
@@ -2144,7 +2141,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .sidebar-tab .party-tracker .party-commands .boxed {
   text-align: center;
   font-size: 0.75rem;
-  border: 1px ridge rgb(87, 29, 29);
+  border: 0.5px solid var(--color-bg-btn-minor-active);
+  border-radius: 6px;
+  margin-right: 2px;
 }
 .sidebar-tab .party-tracker .party-commands .boxed:hover, .sidebar-tab .party-tracker .party-commands .boxed:focus {
   background-color: grey;
@@ -2186,6 +2185,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 .sidebar-tab .party-tracker .party-awards .award-xp {
   flex-shrink: 1;
+}
+.sidebar-tab .party-tracker select.award-destination {
+  width: 100px;
 }
 
 article.journal-entry-page, .editor {
