@@ -1,18 +1,19 @@
-.character, .npc, .lootable {
-
+.character,
+.npc,
+.lootable {
     select {
-        width:100%;
+        width: 100%;
         padding-top: 1px;
         padding-bottom: 1px;
         margin-left: 2px;
         margin-right: 2px;
-      }
-      
+    }
+
     .rollable {
         &:hover,
         &:focus {
-          cursor: pointer;
-          text-shadow: 0 0 8px red;
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
         }
     }
 
@@ -21,37 +22,38 @@
             width: 100%;
             height: 100%;
             input {
-              width: 95%;
-              height: 100%;
+                width: 95%;
+                height: 100%;
             }
         }
     }
 
-    .tab.main, .tab.attributes {
+    .tab.main,
+    .tab.attributes {
         text-align: left;
 
         .ability-save-grid {
-            display: grid; 
+            display: grid;
 
             grid-template-rows: 1fr;
             grid-template-columns: 1fr 21%;
-            
+
             gap: 0px;
-            height: 100%;            
+            height: 100%;
         }
         .ability-tables {
             grid-row-start: 1;
             grid-column-start: 1;
-         
+
             grid-row-end: 2;
             grid-column-end: 2;
             margin: 1px;
             padding: 1px;
-         }
-         .save-stats {
+        }
+        .save-stats {
             grid-row-start: 1;
             grid-column-start: 2;
-         
+
             grid-row-end: 2;
             grid-column-end: 3;
             margin: 1px;
@@ -68,7 +70,7 @@
 
                 grid-row-start: 1;
                 grid-column-start: 1;
-             
+
                 grid-row-end: 2;
                 grid-column-end: 2;
                 margin: 1px;
@@ -79,28 +81,27 @@
                 text-align: center;
                 border: 2px solid black;
                 border-radius: 12px;
-                padding: 2px;     
+                padding: 2px;
 
                 grid-row-start: 1;
                 grid-column-start: 2;
-             
+
                 grid-row-end: 2;
                 grid-column-end: 3;
                 margin: 1px;
                 padding: 1px;
             }
-
-         }
-         .save-box {
-            display: grid; 
+        }
+        .save-box {
+            display: grid;
             grid-template-rows: 1fr;
             grid-template-columns: 1fr 1fr;
             gap: 0px;
-            // height: 100%;            
+            // height: 100%;
             .saves-recalculate {
                 text-align: right;
             }
-         }
+        }
 
         .flexcol {
             padding: 1px;
@@ -147,7 +148,6 @@
             table {
                 padding: 0px;
                 margin: 0px;
-
             }
             tr {
                 border-top: none;
@@ -155,13 +155,12 @@
             .fields {
                 tr:nth-of-type(odd) {
                     background-color: $item-background-color;
-                  }
-                
-                  tr:nth-of-type(even) {
+                }
+
+                tr:nth-of-type(even) {
                     background-color: $item-background-alt-color;
-                  }
-    
-    
+                }
+
                 padding: 4px;
                 font-size: smaller;
             }
@@ -188,13 +187,11 @@
                     width: 10%;
                 }
             }
-
         }
- 
     }
-    
+
     .tab.combat {
-        font-size:smaller;
+        font-size: smaller;
 
         .underline {
             border-bottom: 1px solid black;
@@ -207,17 +204,20 @@
         }
         .combat-stats {
             padding: 0px;
-            margin-bottom: 10px;
+            margin-bottom: 23px;
             height: 80px;
-              
+
             .combat-box {
-                height:100%;
+                height: 100%;
                 justify-content: flex-start;
                 align-items: center;
                 // flex-wrap: wrap;
             }
 
-            .armor-icon,.hp-icon,.movement-icon,.thaco-icon {
+            .armor-icon,
+            .hp-icon,
+            .movement-icon,
+            .thaco-icon {
                 margin-right: 3px;
                 background-position: center;
                 background-repeat: no-repeat;
@@ -242,12 +242,19 @@
                 background-image: url("icons/general/combat.webp");
             }
 
-            .hp-value, .ac-value, .movement-value, .thaco-value {
+            .hp-value,
+            .ac-value,
+            .movement-value,
+            .thaco-value {
                 align-self: center;
                 font-size: 1.75em;
                 font-weight: 600;
             }
-            .variant, .hp-value, .ac-value, .movement-value, .thaco-value {
+            .variant,
+            .hp-value,
+            .ac-value,
+            .movement-value,
+            .thaco-value {
                 flex-basis: 20px;
                 flex-grow: 0;
             }
@@ -271,7 +278,7 @@
                 font-size: 0.98em;
                 font-weight: 600;
             }
-        }        
+        }
         .actions-block-list {
             .actionGroup.action-list.noCharges {
                 opacity: 0.5;
@@ -290,12 +297,11 @@
             .combat-label {
                 font-weight: 700;
             }
-    
+
             .bar {
                 margin: 2px;
                 flex-basis: 20px;
                 flex-grow: 0;
-
             }
             .bar-right {
                 margin: 2px;
@@ -314,12 +320,11 @@
                     font-size: 1.09em;
                     &:hover,
                     &:focus {
-                      text-shadow: 0 0 8px red;
-                      cursor: pointer;
-                    }      
+                        text-shadow: 0 0 8px red;
+                        cursor: pointer;
+                    }
                 }
             }
-            
         }
 
         .matrix-block {
@@ -338,8 +343,9 @@
                     border-right: 1px solid black;
                 }
             }
-            .ac, .hit {
-                padding :1px;
+            .ac,
+            .hit {
+                padding: 1px;
             }
             .ac {
                 border-top: 1px solid black;
@@ -350,12 +356,10 @@
                 border: 1px solid black;
             }
         }
-
     }
 
     .tab.items {
-        
-        font-size:smaller;
+        font-size: smaller;
 
         .currency {
             .coin-value {
@@ -366,13 +370,13 @@
             }
         }
     }
-    
+
     .tab.proficiencies {
-        font-size:smaller;
+        font-size: smaller;
     }
 
     .tab.details {
-        font-size:smaller;
+        font-size: smaller;
         text-align: center;
         .effect-list-types {
             border-bottom: 1px groove black;
@@ -380,11 +384,11 @@
         .class-list {
             li:nth-of-type(odd) {
                 background-color: $item-background-color;
-              }
-            
-              li:nth-of-type(even) {
+            }
+
+            li:nth-of-type(even) {
                 background-color: $item-background-alt-color;
-              }            
+            }
             .class-controls {
                 flex: 0 0 50px;
                 font-size: 0.99em;
@@ -393,11 +397,12 @@
     }
 
     .tab.description {
-    
         // .desc-block  {
         // }
-        .desc-label, .desc-value {
+        .desc-label,
+        .desc-value {
             margin-left: 5px;
+            margin-bottom: 5px;
         }
         .desc-label {
             flex-basis: 50px;
@@ -417,57 +422,60 @@
 /*#region advanced search and filtering prototype - this should eventually be a generic component that can be popped anywhere*/
 
 /* toggle search panel */
-.btn_toggle_search { float: left; }
+.btn_toggle_search {
+    float: left;
+    margin-left: 3px;
+}
 
 /* search control generic class */
 .adv_search_control {
-  float: left !important;
-  width: 170px!important;
-  background: white !important;
-  border-radius: 6px!important;
+    float: left !important;
+    width: 170px !important;
+    background: white !important;
+    border-radius: 6px !important;
 }
 
 /* advanced search/filtering panel */
 .pnl_search_controls {
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  max-height: 27px;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    max-height: 27px;
 }
 
 .panel_slide_down {
-  animation: panel_slide_down 0.3s linear both;
+    animation: panel_slide_down 0.3s linear both;
 }
 
 .panel_slide_up {
-  animation: panel_slide_up 0.3s linear both;
+    animation: panel_slide_up 0.3s linear both;
 }
 
 @keyframes panel_slide_down {
-  0% {
-    visibility: hidden;
-    height: 0;
-  }
-  95% {
-    visibility: visible;
-    height: 250px;
-  }
-  100% {
-    visibility: visible;
-    height: auto;
-  }
+    0% {
+        visibility: hidden;
+        height: 0;
+    }
+    95% {
+        visibility: visible;
+        height: 250px;
+    }
+    100% {
+        visibility: visible;
+        height: auto;
+    }
 }
 
 @keyframes panel_slide_up {
-  from {
-    visibility: visible;
-    height: 250px;
-  }
+    from {
+        visibility: visible;
+        height: 250px;
+    }
 
-  to {
-    visibility: hidden;
-    height: 0;
-  }
+    to {
+        visibility: hidden;
+        height: 0;
+    }
 }
 
 /* filtering */
@@ -480,10 +488,10 @@
 .filter_unidentified .item-entry,
 .filter_carried .item-entry,
 .filter_equipped .item-entry {
-  display: none;
+    display: none;
 }
 
-.filter_weapon li.item-entry[data-type="weapon"], 
+.filter_weapon li.item-entry[data-type="weapon"],
 .filter_armor li.item-entry[data-type="armor"],
 .filter_gear li.item-entry[data-type="gear"],
 .filter_container li.item-entry[data-type="container"],
@@ -492,5 +500,5 @@
 .filter_unidentified li.item-entry[data-identified="false"],
 .filter_carried li.item-entry[data-location="carried"],
 .filter_equipped li.item-entry[data-location="equipped"] {
-  display: flex;
+    display: flex;
 }

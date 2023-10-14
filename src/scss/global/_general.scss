@@ -69,24 +69,24 @@ legend {
 }
 
 .general-header {
-  text-align: center;
-  font-weight: bolder;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
-  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgb(158, 121, 0) 25%, rgb(158, 121, 0) 75%, rgba(255,255,255,0) 100%);
-  padding: 5px;
-}
-.general-subheader {
-  text-align: center;
-  font-weight: bold;
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-subheader 25%, $c-subheader 75%, rgba(255,255,255,0) 100%);
-  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgb(207, 161, 10) 25%, rgb(207, 161, 10)  75%, rgba(255,255,255,0) 100%);
-}
+    text-align: center;
+    font-weight: bolder;
+    background: var(--color-border-dark-4);
+    padding: 3px 0px;
+    font-size: var(--font-size-13);
+    color: #fff;
+    margin: 3px 0 3px 0;
+  }
+  .general-subheader {
+    text-align: center;
+    font-weight: bold;
+    background: var(--color-border-light-primary);
+    padding: 3px;
+  }
 
 .general-footer {
   min-height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
-  // background: linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
 }
 
 .button-box {
