@@ -90,7 +90,7 @@ export default function () {
     });
 
     Hooks.on("updateItem", (item, context, diff, id) => {
-        console.log("hooks.js updateItem", { item, context, diff, id });
+        // console.log("hooks.js updateItem", { item, context, diff, id });
         if (game.user.isGM) {
             if (
                 item.actor &&
