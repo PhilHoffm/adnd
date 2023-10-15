@@ -1,23 +1,23 @@
 .window-app {
-  font-family: $font-primary;
-  // background-image: url(ui/Paperbrown.PNG) !important;
-  // background-color: $default-background-color;
-  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  // background-size: cover;
+    font-family: $font-primary;
+    // background-image: url(ui/Paperbrown.PNG) !important;
+    // background-color: $default-background-color;
+    // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+    // background-size: cover;
 }
 
 .window-content {
-  // background-image: url(ui/parchment02_light.png) !important;
-  // background-image: url(ui/parchment.jpg) !important;
-  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  // background-size: cover;
+    // background-image: url(ui/parchment02_light.png) !important;
+    // background-image: url(ui/parchment.jpg) !important;
+    // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+    // background-size: cover;
 }
 
 .character {
-  // background-image: url(ui/Paperbrown.PNG) !important;
-  // background-image: url(ui/parchment.jpg) !important;
-  // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
-  // background-size: cover;
+    // background-image: url(ui/Paperbrown.PNG) !important;
+    // background-image: url(ui/parchment.jpg) !important;
+    // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
+    // background-size: cover;
 }
 
 // #outerContainer #mainContainer {
@@ -25,40 +25,40 @@
 // }
 .sheet nav.sheet-tabs,
 .sheet-header nav.sheet-tabs {
-  // background-color: $default-background-color !important;
-  // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
-  // color: $tab-text-color;
-  color: white;
-
-  .tab-items,
-  .tabs {
-    text-align: center;
-    // align-content: center;
-    width: 100%;
-    height: 100%;
-  }
-
-  .item {
-    align-content: center;
-    padding: 3px;
-    margin: .5px;
-    border-radius: 6px 6px 0 0;
-    background: var(--color-border-dark-4);
-
-    &:hover,
-    &:focus {
-        color: white;
-        text-shadow: none;
-        background: var(--color-text-light-7);
-        cursor: pointer;
-    }
-  }
-
-  .item.active {
-    text-shadow: 2px 2px rgb(71, 71, 71);
+    // background-color: $default-background-color !important;
+    // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
+    // color: $tab-text-color;
     color: white;
-    background: var(--color-text-light-7);
-  }
+
+    .tab-items,
+    .tabs {
+        text-align: center;
+        // align-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .item {
+        align-content: center;
+        padding: 3px;
+        margin: 0.5px;
+        border-radius: 6px 6px 0 0;
+        background: #784848;
+        color: white;
+
+        &:hover,
+        &:focus {
+            text-shadow: none;
+            color: var(--color-border-dark-1);
+            background: var(--color-border-light-highlight);
+            cursor: pointer;
+        }
+    }
+    .item.active {
+        text-shadow: none;
+        color: var(--color-border-dark-1);
+        background: var(--color-border-light-highlight);
+    }
 }
 
 // this is the background on various/most windows

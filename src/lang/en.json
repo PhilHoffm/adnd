@@ -478,7 +478,7 @@
         "matrix": {
             "hitroll": "ROLL",
             "hitrolltip": "Attack roll required to hit target armorclass",
-            "matrixTitle": "Combat Matrix",
+            "matrixTitle": "Matrix",
             "targetac": "AC",
             "targetactip": "Target armor class"
         },

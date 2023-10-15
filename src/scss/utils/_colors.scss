@@ -1,18 +1,23 @@
 $c-white: #fff;
 $c-black: #000;
 $c-dark: rgba(0, 0, 0, 0.7);
-$c-mid: rgba(0, 0, 0, 0.250);
-$c-subheader: rgba(0, 0, 0, 0.150);
+$c-mid: rgba(0, 0, 0, 0.25);
+$c-subheader: rgba(0, 0, 0, 0.15);
 
-.fa-times, .fa-minus, .fa-asterisk, .fa-exclamation-triangle {
-    color:red;
+.fa-times,
+.fa-minus,
+.fa-asterisk,
+.fa-exclamation-triangle {
+    color: red;
 }
-.fa-plus, .fa-check-circle, .fa-scroll, .fa-thumbs-up {
-    color:green;
+.fa-plus,
+.fa-check-circle,
+.fa-scroll,
+.fa-thumbs-up {
+    color: #21e121;
 }
 
-
-$goldenrod-color: #DAA520;
+$goldenrod-color: #daa520;
 
 $default-background-color: #775b12;
 $default-color: black;
@@ -33,13 +38,12 @@ $background-tab-focus: lightgray;
 // $tab-active-radial2:rgba(68, 68, 68, 0.514);
 // $tab-active-radial3:rgba(253, 253, 253, 0.288);
 
-$tab-active-radial1:#d1d1cfa9;
-$tab-active-radial2:#92918f62;
-$tab-active-radial3:#f9edc96b;
+$tab-active-radial1: #d1d1cfa9;
+$tab-active-radial2: #92918f62;
+$tab-active-radial3: #f9edc96b;
 
 // $tab-active-color: white;
 // $tab-active-color: #ddcb9d;
 $tab-active-color: white;
 // $tab-active-shadow-color:black;
-$tab-active-shadow-color:rgb(71, 71, 71);
-
+$tab-active-shadow-color: rgb(71, 71, 71);
