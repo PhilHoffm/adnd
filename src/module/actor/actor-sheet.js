@@ -1113,31 +1113,43 @@ export class ARSActorSheet extends ActorSheet {
             // filter
             selFilter.change(function () {
                 const filter = this.value;
-                const inventoryContainer = html.find(".item-list.inventory");
-                const arFilters = Object.keys(ARS.gearSearchFilters);
-                // const arFilters = [
-                //     "filter_none",
-                //     "filter_weapon",
-                //     "filter_armor",
-                //     "filter_gear",
-                //     "filter_container",
-                //     "filter_magic",
-                //     "filter_identified",
-                //     "filter_unidentified",
-                //     "filter_carried",
-                //     "filter_equipped",
-                // ];
+                const items = html.find(".item-list.inventory .item-entry");
 
-                // reset!
-                inventoryContainer.removeClass(arFilters);
-                if (filter !== "filter_none")
-                    inventoryContainer.addClass(filter);
+                // reset
+                if (filter === "none") {
+                    items.css("display", "");
+                } else {
+                    // hide all
+                    items.hide();
+
+                    // foreach item search match
+                    items.each(function () {
+                        const row = $(this);
+                        const type = (row.attr("data-type") || "")
+                            .trim()
+                            .toLowerCase();
+                        if (type === filter) {
+                            row.parents(".in-container").css("display", "");
+                            row.css("display", "");
+                        }
+                    });
+                }
+
+                // always trigger a keyup on search
+                txtSearch.keyup();
             });
 
             // search
             txtSearch.keyup(function () {
+                // search string
                 const searchQuery = this.value;
-                const items = html.find(".item-list.inventory .item-entry");
+                const filter = selFilter.val();
+
+                // get all items - if filter is on, filter list items by type!
+                let items = html.find(".item-list.inventory .item-entry");
+                if (filter !== "none") {
+                    items = items.filter(`[data-type="${filter}"]`);
+                }
 
                 // reset
                 if (searchQuery === "") {
@@ -1149,13 +1161,16 @@ export class ARSActorSheet extends ActorSheet {
                     // hide all
                     items.hide();
 
-                    // foreach item search match
+                    // foreach item - search match
                     items.each(function () {
                         const row = $(this);
                         const name = (row.attr("data-name") || "")
                             .trim()
                             .toLowerCase();
+
+                        // name includes query, expose item
                         if (name.includes(searchQuery)) {
+                            row.parents(".in-container").css("display", "");
                             row.css("display", "");
                         }
                     });

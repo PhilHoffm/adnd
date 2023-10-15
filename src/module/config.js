@@ -553,16 +553,16 @@ ARS.locationStates.fasicons = {
 };
 
 ARS.gearSearchFilters = {
-    filter_none: "ARS.gearSearchFilters.none",
-    filter_weapon: "ARS.gearSearchFilters.weapon",
-    filter_armor: "ARS.gearSearchFilters.armor",
-    filter_gear: "ARS.gearSearchFilters.gear",
-    filter_container: "ARS.gearSearchFilters.container",
-    filter_magic: "ARS.gearSearchFilters.magic",
-    filter_indentified: "ARS.gearSearchFilters.identified",
-    filter_unidentified: "ARS.gearSearchFilters.unidentified",
-    filter_equipped: "ARS.gearSearchFilters.equipped",
-    filter_carried: "ARS.gearSearchFilters.carried",
+    none: "ARS.gearSearchFilters.none",
+    weapon: "ARS.gearSearchFilters.weapon",
+    armor: "ARS.gearSearchFilters.armor",
+    gear: "ARS.gearSearchFilters.gear",
+    container: "ARS.gearSearchFilters.container",
+    magic: "ARS.gearSearchFilters.magic",
+    indentified: "ARS.gearSearchFilters.identified",
+    unidentified: "ARS.gearSearchFilters.unidentified",
+    equipped: "ARS.gearSearchFilters.equipped",
+    carried: "ARS.gearSearchFilters.carried",
 };
 
 /**

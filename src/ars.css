@@ -1,9 +1,15 @@
-.fa-times, .fa-minus, .fa-asterisk, .fa-exclamation-triangle {
+.fa-times,
+.fa-minus,
+.fa-asterisk,
+.fa-exclamation-triangle {
   color: red;
 }
 
-.fa-plus, .fa-check-circle, .fa-scroll, .fa-thumbs-up {
-  color: green;
+.fa-plus,
+.fa-check-circle,
+.fa-scroll,
+.fa-thumbs-up {
+  color: #21e121;
 }
 
 /* Global styles */
@@ -33,7 +39,8 @@ fieldset.border-top {
   border-top: 1px solid #000;
 }
 
-fieldset.no-border, fieldset.border-none {
+fieldset.no-border,
+fieldset.border-none {
   border: none;
 }
 
@@ -61,13 +68,14 @@ legend {
 }
 
 .general-header {
-  text-align: center;
+  text-align: left;
   font-weight: bolder;
-  background: var(--color-border-dark-4);
+  background: #784848;
   padding: 3px 0px;
   font-size: var(--font-size-13);
   color: #fff;
   margin: 3px 0 3px 0;
+  padding-left: 6px;
 }
 
 .general-subheader {
@@ -97,8 +105,23 @@ legend {
   color: white;
 }
 
-select, input[type], textarea {
+select,
+input[type],
+textarea {
   background: white;
+}
+
+input[type=range] {
+  background: transparent;
+}
+
+input[disabled] {
+  border: 1px solid var(--color-border-light-tertiary);
+  background: #ccc;
+}
+
+ol.subdirectory {
+  margin-left: 10px;
 }
 
 .window-app {
@@ -123,21 +146,22 @@ select, input[type], textarea {
   padding: 3px;
   margin: 0.5px;
   border-radius: 6px 6px 0 0;
-  background: var(--color-border-dark-4);
+  background: #784848;
+  color: white;
 }
 .sheet nav.sheet-tabs .item:hover, .sheet nav.sheet-tabs .item:focus,
 .sheet-header nav.sheet-tabs .item:hover,
 .sheet-header nav.sheet-tabs .item:focus {
-  color: white;
   text-shadow: none;
-  background: var(--color-text-light-7);
+  color: var(--color-border-dark-1);
+  background: var(--color-border-light-highlight);
   cursor: pointer;
 }
 .sheet nav.sheet-tabs .item.active,
 .sheet-header nav.sheet-tabs .item.active {
-  text-shadow: 2px 2px rgb(71, 71, 71);
-  color: white;
-  background: var(--color-text-light-7);
+  text-shadow: none;
+  color: var(--color-border-dark-1);
+  background: var(--color-border-light-highlight);
 }
 
 .grid,
@@ -344,19 +368,22 @@ select, input[type], textarea {
   margin-bottom: 0px;
   margin-right: 2px;
   margin-left: 2px;
+  text-align: center;
 }
 .memorization-slot .memorization-slot-empty select {
   background-color: rgba(43, 255, 0, 0.25);
 }
 .memorization-slot .short-spell-field {
-  flex-basis: 40px;
   flex-grow: 0;
   text-align: center;
+  flex-basis: 40px;
+  flex-grow: 0;
+  text-align: left;
 }
 .memorization-slot .long-spell-field {
   flex-grow: 2;
-  text-align: center;
   margin-right: 3px;
+  text-align: center;
 }
 
 .memorization-used {
@@ -398,40 +425,58 @@ select, input[type], textarea {
   text-overflow: ellipsis;
 }
 
-.character .tab-item, .npc .tab-item, .lootable .tab-item {
+.character .tab-item,
+.npc .tab-item,
+.lootable .tab-item {
   display: inline-block;
   text-align: center;
   text-decoration: none;
   color: inherit;
 }
-.character .tab-item .icon-text-container, .npc .tab-item .icon-text-container, .lootable .tab-item .icon-text-container {
+.character .tab-item .icon-text-container,
+.npc .tab-item .icon-text-container,
+.lootable .tab-item .icon-text-container {
   display: inline-block;
   text-align: center;
 }
-.character .tab-item .fas, .npc .tab-item .fas, .lootable .tab-item .fas {
+.character .tab-item .fas,
+.npc .tab-item .fas,
+.lootable .tab-item .fas {
   display: block;
 }
-.character .actorname, .npc .actorname, .lootable .actorname {
+.character .actorname,
+.npc .actorname,
+.lootable .actorname {
   font-size: 2em;
 }
-.character .race-background-block .itemsbytype-align-title, .npc .race-background-block .itemsbytype-align-title, .lootable .race-background-block .itemsbytype-align-title {
+.character .race-background-block .itemsbytype-align-title,
+.npc .race-background-block .itemsbytype-align-title,
+.lootable .race-background-block .itemsbytype-align-title {
   text-align: center;
 }
-.character .actor-titles.center, .npc .actor-titles.center, .lootable .actor-titles.center {
+.character .actor-titles.center,
+.npc .actor-titles.center,
+.lootable .actor-titles.center {
   text-align: center;
 }
-.character .actor-titles, .npc .actor-titles, .lootable .actor-titles {
+.character .actor-titles,
+.npc .actor-titles,
+.lootable .actor-titles {
   list-style: none;
   margin: 0px;
   padding: 3px;
   background: var(--color-border-light-primary);
   font-weight: 600;
 }
-.character .actor-titles .actor-header, .npc .actor-titles .actor-header, .lootable .actor-titles .actor-header {
+.character .actor-titles .actor-header,
+.npc .actor-titles .actor-header,
+.lootable .actor-titles .actor-header {
   font-weight: bold;
   background-color: rgba(0, 0, 0, 0.25);
 }
-.character .actor-titles .actor-image, .npc .actor-titles .actor-image, .lootable .actor-titles .actor-image {
+.character .actor-titles .actor-image,
+.npc .actor-titles .actor-image,
+.lootable .actor-titles .actor-image {
   flex: 0 0 24px;
   height: 24px;
   background-size: 24px;
@@ -439,13 +484,17 @@ select, input[type], textarea {
   margin-right: 5px;
   flex-shrink: 1;
 }
-.character .actor-titles .actor, .npc .actor-titles .actor, .lootable .actor-titles .actor {
+.character .actor-titles .actor,
+.npc .actor-titles .actor,
+.lootable .actor-titles .actor {
   height: 25px;
   line-height: 24px;
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
 }
-.character .actor-titles .actor .actor-name, .npc .actor-titles .actor .actor-name, .lootable .actor-titles .actor .actor-name {
+.character .actor-titles .actor .actor-name,
+.npc .actor-titles .actor .actor-name,
+.lootable .actor-titles .actor .actor-name {
   flex: 2;
   margin: 0;
   overflow: hidden;
@@ -454,21 +503,31 @@ select, input[type], textarea {
   align-items: center;
   font-weight: 600;
 }
-.character .share-looted-coins, .npc .share-looted-coins, .lootable .share-looted-coins {
+.character .share-looted-coins,
+.npc .share-looted-coins,
+.lootable .share-looted-coins {
   text-align: center;
   font-size: 1.02em;
 }
-.character .actor-lootable-portrait, .npc .actor-lootable-portrait, .lootable .actor-lootable-portrait {
+.character .actor-lootable-portrait,
+.npc .actor-lootable-portrait,
+.lootable .actor-lootable-portrait {
   flex: 0 0 64px;
 }
-.character .currency .coin-value, .npc .currency .coin-value, .lootable .currency .coin-value {
+.character .currency .coin-value,
+.npc .currency .coin-value,
+.lootable .currency .coin-value {
   flex-grow: 3;
   text-align: center;
 }
-.character .currency .control, .npc .currency .control, .lootable .currency .control {
+.character .currency .control,
+.npc .currency .control,
+.lootable .currency .control {
   flex-shrink: 2;
 }
-.character .currency .coin-type, .npc .currency .coin-type, .lootable .currency .coin-type {
+.character .currency .coin-type,
+.npc .currency .coin-type,
+.lootable .currency .coin-type {
   flex-shrink: 1;
 }
 
@@ -517,8 +576,7 @@ select, input[type], textarea {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -561,10 +619,8 @@ select, input[type], textarea {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -1863,11 +1919,39 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   min-height: 24px;
 }
 
+.item-damage.text-trunc,
+.item-type.text-trunc {
+  text-align: center;
+}
+
+.items-list.effects-list {
+  text-align: left;
+}
+
+.effect-source {
+  text-align: left;
+}
+
+.item-titles .item,
+.item-list .item {
+  height: 30px;
+  line-height: 24px;
+  padding: 1px 0;
+  border-bottom: 1px solid #bbb;
+}
+
+.carried-weight.actor-titles.flexrow {
+  height: 30px;
+  display: flex;
+  align-content: center;
+  background: #ebebeb;
+}
+
 /*#region advanced search and filtering prototype - this should eventually be a generic component that can be popped anywhere*/
 /* toggle search panel */
 .btn_toggle_search {
   float: left;
-  margin-left: 3px;
+  margin-right: 10px;
 }
 
 /* search control generic class */
@@ -1918,31 +2002,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
     height: 0;
   }
 }
-/* filtering */
-.filter_weapon .item-entry,
-.filter_armor .item-entry,
-.filter_gear .item-entry,
-.filter_container .item-entry,
-.filter_magic .item-entry,
-.filter_identified .item-entry,
-.filter_unidentified .item-entry,
-.filter_carried .item-entry,
-.filter_equipped .item-entry {
-  display: none;
-}
-
-.filter_weapon li.item-entry[data-type=weapon],
-.filter_armor li.item-entry[data-type=armor],
-.filter_gear li.item-entry[data-type=gear],
-.filter_container li.item-entry[data-type=container],
-.filter_magic li.item-entry[data-magic=true],
-.filter_identified li.item-entry[data-identified=true],
-.filter_unidentified li.item-entry[data-identified=false],
-.filter_carried li.item-entry[data-location=carried],
-.filter_equipped li.item-entry[data-location=equipped] {
-  display: flex;
-}
-
+/*#endregion*/
 .combat-situationals {
   margin: 1px;
 }

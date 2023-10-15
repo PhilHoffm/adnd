@@ -1,12 +1,12 @@
 /* This affects the width of the entire scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
+    width: 12px;
 }
 
 /* This affects the width of the draggable scrolling element (the "thumb") */
 ::-webkit-scrollbar-thumb {
-  background: darkgrey;
-  border-radius: 6px;
+    background: darkgrey;
+    border-radius: 6px;
 }
 
 // * {
@@ -17,7 +17,7 @@
 // }
 
 .hidden {
-  display: none;
+    display: none;
 }
 
 // ol, ul, li {
@@ -29,94 +29,108 @@
 //   padding-bottom: 2px;
 // }
 
-
 .grouping-border {
-  border: 2px groove;
-  padding: 1px;
-  margin: 6px;
+    border: 2px groove;
+    padding: 1px;
+    margin: 6px;
 }
 
 fieldset.border-top {
-  border: none;
-  border-top: 1px solid #000;
+    border: none;
+    border-top: 1px solid #000;
 }
 
-fieldset.no-border, fieldset.border-none {
-  border:none;
+fieldset.no-border,
+fieldset.border-none {
+    border: none;
 }
 
 fieldset.border-bottom {
-  border: none;
-  border-bottom: 1px solid #000;
+    border: none;
+    border-bottom: 1px solid #000;
 }
 
 fieldset {
-  border: 1px solid #000;
-  padding-top: 3px;
-  margin: 1px;
-  margin-top: 2px;
+    border: 1px solid #000;
+    padding-top: 3px;
+    margin: 1px;
+    margin-top: 2px;
 }
 
 legend {
-  font-weight: 600;
-  text-align: center;
-  align-items: center;
-  align-content: center;
-  align-self: center;
-  justify-content: center;
-  justify-items: center;
-  justify-self: center;  
+    font-weight: 600;
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    align-self: center;
+    justify-content: center;
+    justify-items: center;
+    justify-self: center;
 }
 
 .general-header {
-    text-align: center;
+    text-align: left;
     font-weight: bolder;
-    background: var(--color-border-dark-4);
+    background: #784848;
     padding: 3px 0px;
     font-size: var(--font-size-13);
     color: #fff;
     margin: 3px 0 3px 0;
-  }
-  .general-subheader {
+    padding-left: 6px;
+}
+.general-subheader {
     text-align: center;
     font-weight: bold;
     background: var(--color-border-light-primary);
     padding: 3px;
-  }
+}
 
 .general-footer {
-  min-height: 3px;
-  width: 100%;
+    min-height: 3px;
+    width: 100%;
 }
 
 .button-box {
-  background-color: rgba(206, 162, 67, 0.514);
-  border: 3px outset grey;
+    background-color: rgba(206, 162, 67, 0.514);
+    border: 3px outset grey;
 }
-// this is the css for inline-roll clickables 
+// this is the css for inline-roll clickables
 // a.inline-roll {
 //   margin: 5px;
 // }
 
 .playerlist-trade-button {
-  line-height: inherit;
-  font-size: 0.85rem;
-  width: calc(100% - 0.5rem);
-  margin: 0.25rem;
-  background: rgba(60, 60, 60, 0.6);
-  border: 1px solid black;
-  color: white;
+    line-height: inherit;
+    font-size: 0.85rem;
+    width: calc(100% - 0.5rem);
+    margin: 0.25rem;
+    background: rgba(60, 60, 60, 0.6);
+    border: 1px solid black;
+    color: white;
 }
 
 // change the default css for select to have a white background
-select, input[type], textarea {
-  // height: calc(var(--form-field-height) + 1px);
-  // background: rgba(0, 0, 0, 0.05);
-  background: white;
-  // border: 1px solid var(--color-border-light-tertiary);
-  // border-radius: 3px;
-  // padding: 0 3px;
-  // text-overflow: ellipsis;
-  // font-family: inherit;
-  // font-size: inherit;
+select,
+input[type],
+textarea {
+    // height: calc(var(--form-field-height) + 1px);
+    // background: rgba(0, 0, 0, 0.05);
+    background: white;
+    // border: 1px solid var(--color-border-light-tertiary);
+    // border-radius: 3px;
+    // padding: 0 3px;
+    // text-overflow: ellipsis;
+    // font-family: inherit;
+    // font-size: inherit;
+}
+input[type="range"] {
+    background: transparent;
+}
+input[disabled] {
+    border: 1px solid var(--color-border-light-tertiary);
+    background: #ccc;
+}
+
+ol.subdirectory {
+    margin-left: 10px;
 }
