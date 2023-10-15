@@ -238,6 +238,7 @@
         },
         "choose": "Choose",
         "class": {
+            "add": "Add",
             "addlevel": "Add level",
             "addrank": "Add rank to class for advancement",
             "classTitle": "Class",
