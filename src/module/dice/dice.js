@@ -2083,7 +2083,11 @@ export class DiceManager {
 
         // console.log("dice.js rollSkillCheck", { modFormula, slugifyCheckName, modRoll, modSlug }, dd.options.formula);
         dd.options.targetNumber = nTarget;
-        dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+        if (dd.item.name === checkName) {
+            dd.options.label = `Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+        } else {
+            dd.options.label = `${dd.item.name}: Checking ${checkName}, target at or ${targetType} ${dd.options.targetNumber}`;
+        }
 
         if (dd.source.system?.mods?.check?.formula) {
             dd.options.formula += `${
