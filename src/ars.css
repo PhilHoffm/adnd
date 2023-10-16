@@ -1855,6 +1855,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .lootable .tab.combat .matrix-block .hit {
   border: 1px solid black;
 }
+.character .tab.combat .matrix-block.flexrow .flexcol:hover,
+.npc .tab.combat .matrix-block.flexrow .flexcol:hover,
+.lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
+  background: rgb(56, 54, 54);
+  color: white;
+}
 .character .tab.items,
 .npc .tab.items,
 .lootable .tab.items {
