@@ -16,7 +16,9 @@
         </div>
         {{#each actor.classes as |item id|}}
             {{!-- {{log "actor/classlist-block.hbs item----------->" item}} --}}
-            <li style="align-items:center;text-align: center;" class="class item flexrow" data-id="{{item.id}}">
+            <li style="align-items:center;text-align: center;"
+                class="class item flexrow {{#if item.system.active}}active{{else}}inactive{{/if}}"
+                data-id="{{item.id}}">
 
                 <div class="short-field"><img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                 </div>

@@ -382,6 +382,9 @@
             border-bottom: 1px groove black;
         }
         .class-list {
+            .inactive {
+                opacity: 0.5;
+            }
             li:nth-of-type(odd) {
                 background-color: $item-background-color;
             }

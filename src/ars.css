@@ -1882,6 +1882,11 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .lootable .tab.details .effect-list-types {
   border-bottom: 1px groove black;
 }
+.character .tab.details .class-list .inactive,
+.npc .tab.details .class-list .inactive,
+.lootable .tab.details .class-list .inactive {
+  opacity: 0.5;
+}
 .character .tab.details .class-list li:nth-of-type(odd),
 .npc .tab.details .class-list li:nth-of-type(odd),
 .lootable .tab.details .class-list li:nth-of-type(odd) {
