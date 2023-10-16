@@ -1,3 +1,6 @@
-2023/10/15-18:50:07.423 d7d4 Recovering log #999
-2023/10/15-18:50:07.502 d7d4 Delete type=0 #999
-2023/10/15-18:50:07.502 d7d4 Delete type=3 #997
+2023/10/15-22:43:04.165 2194 Table #938: 26 entries OK
+2023/10/15-22:43:04.169 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-000989: OK
+2023/10/15-22:43:04.171 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-001002: OK
+2023/10/15-22:43:04.173 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-001004: OK
+2023/10/15-22:43:04.177 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-002033: OK
+2023/10/15-22:43:04.182 2194 **** Repaired leveldb C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation; recovered 1 files; 36226 bytes. Some data may have been lost. ****
