@@ -1156,7 +1156,7 @@ export class ARSActorSheet extends ActorSheet {
                     items.css("display", "");
                 }
 
-                // search
+                // search query
                 else {
                     // hide all
                     items.hide();
