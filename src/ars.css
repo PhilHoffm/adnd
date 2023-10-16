@@ -149,8 +149,14 @@ ol.subdirectory {
   background: #784848;
   color: white;
 }
-.sheet nav.sheet-tabs .item:hover, .sheet nav.sheet-tabs .item:focus,
-.sheet-header nav.sheet-tabs .item:hover,
+.sheet nav.sheet-tabs .item:hover,
+.sheet-header nav.sheet-tabs .item:hover {
+  text-shadow: none;
+  color: var(--color-border-dark-1);
+  background: var(--color-border-light-secondary);
+  cursor: pointer;
+}
+.sheet nav.sheet-tabs .item:focus,
 .sheet-header nav.sheet-tabs .item:focus {
   text-shadow: none;
   color: var(--color-border-dark-1);

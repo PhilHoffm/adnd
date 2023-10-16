@@ -46,7 +46,12 @@
         background: #784848;
         color: white;
 
-        &:hover,
+        &:hover {
+            text-shadow: none;
+            color: var(--color-border-dark-1);
+            background: var(--color-border-light-secondary);
+            cursor: pointer;
+        }        
         &:focus {
             text-shadow: none;
             color: var(--color-border-dark-1);
