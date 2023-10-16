@@ -1550,7 +1550,7 @@ export class ARSActor extends Actor {
      * @param {*} data
      */
     _buildAbilityFields(data) {
-        const systemVariant = ARS.settings.systemVariant;
+        const systemVariant = parseInt(ARS.settings.systemVariant);
 
         // console.log("_buildAbilityFields", { data })
 
@@ -1602,6 +1602,32 @@ export class ARSActor extends Actor {
                     acc.fields[propName] = field;
                     // set values
                     acc[propName] = field.value;
+                    //TODO: We can muck with 0/1e str open here
+                    // swap out the value with a readable version for sheet
+                    // then use [1d6,2,1d0,0] for table value?
+                    // die roll for normal doors, chance to open (1-2), die roll for held doors, chance to open (0-0)
+                    // this would allow
+                    // @abilities.str.open.0 to be dice to roll
+                    // @abilities.str.open.1 target for normal open
+                    // @abilities.str.open.2 to be dice to roll for held doors
+                    // @abilities.str.open.3 target for held open
+                    // Skill item Formula input should get parsed so @abilities.str.open.0 should work there.
+                    //
+                    // if (
+                    //     (systemVariant == 0 || systemVariant == 1) &&
+                    //     key === "str" &&
+                    //     index == 4
+                    // ) {
+                    //     console.log(
+                    //         `actor.js buildFields() variant=${systemVariant} key=${key}, index=${index}`,
+                    //         acc,
+                    //         field,
+                    //         index,
+                    //         systemVariant
+                    //     );
+                    //     // acc.fields[propName].value = "FIX-THIS";
+                    // }
+
                     return acc;
                 }, {});
         }
