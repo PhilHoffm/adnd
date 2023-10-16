@@ -2267,7 +2267,7 @@ article.journal-entry-page, .editor {
   box-sizing: content-box;
   border-width: 5px;
   border-style: inset;
-  border-image: linear-gradient(to right, rgba(173, 154, 100, 0.8156862745), rgba(243, 198, 75, 0.3215686275));
+  border-image: linear-gradient(to right, rgb(173 30 30 / 82%), rgb(173 30 30 / 82%));
   border-image-slice: 1;
   padding: 5px;
 }
