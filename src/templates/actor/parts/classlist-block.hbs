@@ -30,14 +30,16 @@
                 <div class="class-level-exp">{{item.system.xp}} / {{item.classDetails.neededxp}}</div>
                 {{!-- <div class="class-level-exp">{{item.classDetails.neededxp}}</div> --}}
                 <div class="class-controls flex-text-center flexrow">
-                    <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.addlevel" }}"
-                        class="class-control class-addlevel" data-action="addlevel">
-                        <a><i class="fas fa-plus"></i></a>
-                    </div>
-                    <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.removelevel" }}"
-                        class="class-control class-removelevel" data-action="removelevel">
-                        <a><i class="fas fa-minus"></i></a>
-                    </div>
+                    {{#if item.system.active}}
+                        <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.addlevel" }}"
+                            class="class-control class-addlevel" data-action="addlevel">
+                            <a><i class="fas fa-plus"></i></a>
+                        </div>
+                        <div style="border: 1px outset;" data-tooltip="{{ localize "ARS.class.removelevel" }}"
+                            class="class-control class-removelevel" data-action="removelevel">
+                            <a><i class="fas fa-minus"></i></a>
+                        </div>
+                    {{/if}}
                 </div>
                 <div class="item-controls">
                     <a class="item-control item-edit" data-tooltip="{{ localize "ARS.class.edit" }}"><i
