@@ -253,7 +253,7 @@ export class ARSActorSheet extends ActorSheet {
             const item = await getItemFromUuid(data.uuid);
             if (!item) return null;
 
-            const count = item.system.quantity;
+            const count = item.system?.quantity || 1;
             const lootCount =
                 count === 1
                     ? 1
@@ -261,8 +261,13 @@ export class ARSActorSheet extends ActorSheet {
                           0,
                           count,
                           count,
-                          `Loot how many (0-${count})?`,
-                          `Looting ${item.system.name}`
+                          game.user.isGM
+                              ? `Give how many (0-${count})?`
+                              : `Loot how many (0-${count})?`,
+                          game.user.isGM
+                              ? `Transfering ${item.system.name}`
+                              : `Looting ${item.system.name}`,
+                          game.user.isGM ? "Give" : ""
                       );
 
             if (!lootCount) return;
@@ -286,7 +291,7 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
-                `${this.actor.name} looted ${lootCount} ${itemName} from ${
+                `${this.actor.name} ${game.user.isGM?'received':'looted'} ${lootCount} ${itemName} from ${
                     sourceActor?.name ?? UNKNOWN_SOURCE
                 }.`,
                 data.data.img
@@ -312,13 +317,13 @@ export class ARSActorSheet extends ActorSheet {
                 sourceFunction: "actor-sheet.js handleSourceActor",
                 operation,
                 user: game.user.id,
-                targetTokenId: data.tokenId,
+                targetTokenId: sourceActor.getToken().id,
                 targetItemId: data.itemId,
                 update,
             });
         }
 
-        if (data.type === ITEM_TYPE.GENERIC && data.loot) {
+        if (data.type === ITEM_TYPE.GENERIC && (data.loot || game.user.isGM)) {
             this.actor.isLooting = true;
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
