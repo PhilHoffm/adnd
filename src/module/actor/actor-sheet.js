@@ -291,7 +291,9 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
-                `${this.actor.name} ${game.user.isGM?'received':'looted'} ${lootCount} ${itemName} from ${
+                `${this.actor.name} ${
+                    game.user.isGM ? "received" : "looted"
+                } ${lootCount} ${itemName} from ${
                     sourceActor?.name ?? UNKNOWN_SOURCE
                 }.`,
                 data.data.img
@@ -323,18 +325,29 @@ export class ARSActorSheet extends ActorSheet {
             });
         }
 
-        if (data.type === ITEM_TYPE.GENERIC && (data.loot || game.user.isGM)) {
+        const sourceActor = await getSourceActor(data.actorUuid);
+        const droppedItem = await getItemFromUuid(data.uuid);
+        if (
+            data.type === ITEM_TYPE.GENERIC &&
+            game.user.isGM &&
+            sourceActor != this.actor &&
+            droppedItem.type !== "bundle"
+        ) {
+            const item = await handleLootItem.call(this, event, data);
+            if (item) await super._onDropItem(event, data);
+            return;
+        } else if (data.type === ITEM_TYPE.GENERIC && data.loot) {
             this.actor.isLooting = true;
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
             this.actor.isLooting = false;
             return;
         } else if (data.type === ITEM_TYPE.GENERIC) {
-            const item = await getItemFromUuid(data.uuid);
-            if (item && item.type === ITEM_TYPE.BUNDLE) {
-                await this.handleDroppedBundle(item);
+            // const item = await getItemFromUuid(data.uuid);
+            if (droppedItem.type === ITEM_TYPE.BUNDLE) {
+                await this.handleDroppedBundle(droppedItem);
                 return null;
-            } else if (item && item.type === ITEM_TYPE.CURRENCY) {
+            } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY) {
                 // Handle currency combining...
                 // (Your existing code for combining currency here)
                 // allow combining same currency by dropping it on other
@@ -348,13 +361,17 @@ export class ARSActorSheet extends ActorSheet {
                 if (
                     target &&
                     target.type === "currency" &&
-                    target.system.cost.currency === item.system.cost.currency
+                    target.system.cost.currency ===
+                        droppedItem.system.cost.currency
                 ) {
                     target.update({
                         "system.quantity":
-                            target.system.quantity + item.system.quantity,
+                            target.system.quantity +
+                            droppedItem.system.quantity,
                     });
-                    this.actor.deleteEmbeddedDocuments("Item", [item.id]);
+                    this.actor.deleteEmbeddedDocuments("Item", [
+                        droppedItem.id,
+                    ]);
                     return null;
                 }
             }
@@ -367,109 +384,6 @@ export class ARSActorSheet extends ActorSheet {
         return super._onDropItem(event, data);
     }
 
-    // /** @override */
-    // /**
-    //  *
-    //  * We override this so we can ask for quantity taken when "looting" body/chest/etc
-    //  *
-    //  * @param {*} event
-    //  * @param {*} data
-    //  * @returns
-    //  */
-    // async _onDropItem(event, data) {
-    //   console.log("actor-sheet.js _onDropItem", { event, data });
-
-    //   if (data.type === 'Item' && data.loot) {
-    //     this.actor.isLooting = true;
-    //     const item = await fromUuid(data.uuid);
-    //     // let count = data.data.system.quantity;
-    //     let count = item.system.quantity;
-    //     // ask how many to take
-    //     const lootCount = count == 1 ? 1 : await dialogManager.getQuantity(0, count, count,
-    //       `Loot how many (0-${count})?`, `Looting ${item.system.name}`);
-    //     if (lootCount) {
-    //       // change the quantity of the item to the amount taken
-    //       data.data = item.toObject();
-    //       data.data.system.quantity = lootCount;
-
-    //       // get actor/owner of item looted
-    //       const sourceActor = await fromUuid(data.actorUuid);
-
-    //       await super._onDropItem(event, data);
-
-    //       // item coming from actor
-    //       if (sourceActor) {
-    //         // drag/dropping item on same actor they are looting, nope
-    //         if (sourceActor == this.actor) {
-    //           this.actor.isLooting = false;
-    //           return;
-    //         }
-    //         // get the original item
-    //         // const item = await sourceActor.getEmbeddedDocument("Item", data.itemId);
-    //         // const item = await fromUuid(data.uuid);
-    //         let sourceItemCount = parseInt(item.system.quantity)
-    //         let remainingQuantity = (sourceItemCount - lootCount)
-    //         // if (lootCount && sourceItemCount) {
-    //         if (remainingQuantity <= 0) {
-    //           utilitiesManager.runAsGM({
-    //             operation: 'deleteEmbeddedDocuments',
-    //             user: game.user.id,
-    //             targetTokenId: data.tokenId,
-    //             targetItemId: data.itemId,
-    //           });
-    //         } else {
-    //           // update the removed quantity
-    //           utilitiesManager.runAsGM({
-    //             operation: 'itemUpdate',
-    //             user: game.user.id,
-    //             targetTokenId: data.tokenId,
-    //             targetItemId: data.itemId,
-    //             update: { 'system.quantity': remainingQuantity },
-    //           });
-    //         }
-    //         // }
-    //       }
-    //       // we let the default methods of putting the item on the actor from here
-    //       // since we dont have the item yet we have to check if it's ID'd.
-    //       const itemName = item.system.attributes.identified ?
-    //         item.name : `${game.i18n.localize("ARS.unknown")} ${data.type}`;
-    //       utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Item`, `${this.actor.name} looted ${lootCount} ${itemName} from ${sourceActor.name ?? 'Unknown-SourceActor-OnDrop'}.`, data.data.img)
-    //     }
-    //     this.actor.isLooting = false;
-    //     return;
-    //   }
-    //   else if (data.type === 'Item') {
-    //     // const item = game.items.get(data.id);
-    //     const item = data.uuid ? await fromUuid(data.uuid) : await utilitiesManager.getItem(data.id);
-    //     // look for "bundle" items dropped on someone and place contents of item only
-    //     if (item && item.type === 'bundle') {
-    //       await this.handleDroppedBundle(item);
-    //       return null;
-    //     } else if (item && item.type === 'currency') {
-    //       // allow combining same currency by dropping it on other
-    //       // Get the drop target
-    //       const dropTarget = event.target.closest("[data-item-id]");
-    //       const targetId = dropTarget ? dropTarget.dataset.itemId : null;
-    //       const siblings = this.actor.items.filter(i => { return (i._id !== item._id); });
-    //       const target = siblings.find(s => s._id === targetId);
-    //       if (target && target.type === 'currency' &&
-    //         target.system.cost.currency === item.system.cost.currency) {
-    //         target.update({ 'system.quantity': target.system.quantity + item.system.quantity });
-    //         this.actor.deleteEmbeddedDocuments('Item', [item.id]);
-    //         return null;
-    //       }
-    //     }
-    //   }
-
-    //   // console.log("actor-sheet.js _onDropItem _isFromSameActor", (await this._isFromSameActor(data)));
-
-    //   // if data.data exists it will be used to create the item and wont have a parent.
-    //   if (data.hasOwnProperty('data') && data.hasOwnProperty('uuid'))
-    //     delete data.data;
-
-    //   return super._onDropItem(event, data);
-    // }
-
     /**@override */
     /**
      *
@@ -481,7 +395,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     //TODO revisit this and split out container management?
     async _onSortItem(event, itemData) {
-        console.log("actor-sheet.js _onSortItem ", { event, itemData });
+        console.trace("actor-sheet.js _onSortItem ", { event, itemData });
 
         // Get the drag source and its siblings
         const source = this.actor.items.get(itemData._id);
