@@ -2623,13 +2623,27 @@ export class ARSActor extends Actor {
             const spellId = spell.id;
             if (!spellsByLevel[spellType][spellLevel])
                 spellsByLevel[spellType][spellLevel] = {};
-            spellsByLevel[spellType][spellLevel][spellId] = spell.name;
+
+            let spellInfo = spell.name;
+            let isLearned = true;
+            let isOwned = spell.isOwned && spell.isOwner;
+
+            if (spellType === "arcane" && !spell?.system?.learned) {
+                isLearned = false;
+            }
+
+            spellsByLevel[spellType][spellLevel][spellId] = {
+                spellInfo,
+                isLearned,
+                isOwned,
+            };
+            // spellsByLevel[spellType][spellLevel][spellId] = spell.name;
 
             // Sort the entries by spell.name value
             spellsByLevel[spellType][spellLevel] = Object.fromEntries(
                 Object.entries(spellsByLevel[spellType][spellLevel]).sort(
                     (a, b) => {
-                        return a[1].localeCompare(b[1]);
+                        return a[1].spellInfo.localeCompare(b[1].spellInfo);
                     }
                 )
             );
@@ -2670,13 +2684,13 @@ export class ARSActor extends Actor {
                 const spellType = spell.system.type.toLowerCase();
                 if (spellType === typeOfSpell) {
                     const spellLevel = spell.system.level;
-                    const spellLearned = spell.system?.learned;
+                    // const spellLearned = spell.system?.learned;
                     const isSpellAvailable =
                         actor.system.spellInfo.slots[spellType].value[
                             spellLevel
                         ];
-                    const isArcaneSpell =
-                        spellType === "arcane" && spellLearned;
+                    // const isArcaneSpell = spellType === "arcane" && spellLearned;
+                    const isArcaneSpell = spellType === "arcane";
                     const isDivineSpell = spellType === "divine";
 
                     if (isSpellAvailable && (isArcaneSpell || isDivineSpell)) {
@@ -2784,7 +2798,7 @@ export class ARSActor extends Actor {
             insertSpells(spellsByLevel, divineSpells, "divine");
         }
 
-        // console.log("actor.js _prepareSpellsByLevel 1", { spellsByLevel });
+        // console.log("actor.js _prepareSpellsByLevel ", { spellsByLevel });
         return spellsByLevel;
     } // end spellsByLevel
 
