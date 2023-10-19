@@ -291,9 +291,7 @@ export class ARSActorSheet extends ActorSheet {
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
-                `${this.actor.name} ${
-                    game.user.isGM ? "received" : "looted"
-                } ${lootCount} ${itemName} from ${
+                `${this.actor.name} ${game.user.isGM?'received':'looted'} ${lootCount} ${itemName} from ${
                     sourceActor?.name ?? UNKNOWN_SOURCE
                 }.`,
                 data.data.img

@@ -105,9 +105,32 @@
                                                         {{localize "ARS.level"}} {{level}}
                                                         {{localize (concat "ARS.spellTypes." spellType)}} Slot
                                                     </option>
-                                                    {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |name id|}}
-                                                        <option value="{{id}}">{{name}}</option>
-                                                    {{/each}}
+                                                    {{!-- <optgroup label="Owned">
+                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                            {{#if entry.isOwned}}
+                                                                <option value="{{id}}">{{entry.spellInfo}}</option>
+                                                            {{/if}}
+                                                        {{/each}}
+                                                    </optgroup> --}}
+                                                    <optgroup label="Learned">
+                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                            {{#if entry.isLearned}}
+                                                                <option value="{{id}}">
+                                                                    {{entry.spellInfo}}{{#if entry.isOwned}}
+                                                                        (Owned){{/if}}</option>
+                                                            {{/if}}
+                                                        {{/each}}
+                                                    </optgroup>
+                                                    <optgroup label="Not-Learned">
+                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                            {{#if entry.isLearned}}
+                                                            {{else}}
+                                                                <option value="{{id}}">
+                                                                    {{entry.spellInfo}}{{#if entry.isOwned}}
+                                                                        (Owned){{/if}}</option>
+                                                            {{/if}}
+                                                        {{/each}}
+                                                    </optgroup>
                                                 {{/select}}
                                             </select>
                                         </div>
