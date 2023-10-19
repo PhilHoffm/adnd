@@ -1,14 +1,5 @@
-2023/10/15-22:43:04.165 2194 Table #938: 26 entries OK
-2023/10/15-22:43:04.169 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-000989: OK
-2023/10/15-22:43:04.171 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-001002: OK
-2023/10/15-22:43:04.173 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-001004: OK
-2023/10/15-22:43:04.177 2194 Archiving C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-002033: OK
-2023/10/15-22:43:04.182 2194 **** Repaired leveldb C:\Users\Spencer Gresoro\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation; recovered 1 files; 36226 bytes. Some data may have been lost. ****
-2023/10/15-23:28:23.703 8198 Recovering log #1006
-2023/10/15-23:28:23.778 8198 Delete type=0 #1006
-2023/10/15-23:28:23.778 8198 Delete type=3 #1004
-2023/10/15-23:35:57.318 96d4 Level-0 table #1011: started
-2023/10/15-23:35:57.318 96d4 Level-0 table #1011: 0 bytes OK
-2023/10/15-23:35:57.360 96d4 Delete type=0 #1009
-2023/10/15-23:35:57.360 96d4 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2023/10/15-23:35:57.360 96d4 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/10/18-18:57:15.880 5e58 Log #940: 0 ops saved to Table #941 OK
+2023/10/18-18:57:15.883 5e58 Archiving C:\Users\spenc\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/000940.log: OK
+2023/10/18-18:57:15.890 5e58 Table #938: 26 entries OK
+2023/10/18-18:57:15.900 5e58 Archiving C:\Users\spenc\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation/MANIFEST-001012: OK
+2023/10/18-18:57:15.911 5e58 **** Repaired leveldb C:\Users\spenc\AppData\Local\FoundryVTT\Data\systems\ars\packs\ruleset-documentation; recovered 1 files; 36226 bytes. Some data may have been lost. ****
