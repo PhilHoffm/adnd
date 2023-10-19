@@ -1,5 +1,6 @@
 {{#if actor.hasSpellSlots}}
     {{!-- <div class="disabled-grouping-border"> --}}
+    {{log "memorization-block.hbs this" this}}
     <div class="spells-list">
         {{#each system.memorizations as |slotData spellType|}}
             {{!-- {{log "memorization-block.hbs slotData" slotData}} --}}
@@ -112,25 +113,47 @@
                                                             {{/if}}
                                                         {{/each}}
                                                     </optgroup> --}}
-                                                    <optgroup label="Learned">
-                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
-                                                            {{#if entry.isLearned}}
-                                                                <option value="{{id}}">
-                                                                    {{entry.spellInfo}}{{#if entry.isOwned}}
-                                                                        (Owned){{/if}}</option>
-                                                            {{/if}}
-                                                        {{/each}}
-                                                    </optgroup>
-                                                    <optgroup label="Not-Learned">
-                                                        {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
-                                                            {{#if entry.isLearned}}
-                                                            {{else}}
-                                                                <option value="{{id}}">
-                                                                    {{entry.spellInfo}}{{#if entry.isOwned}}
-                                                                        (Owned){{/if}}</option>
-                                                            {{/if}}
-                                                        {{/each}}
-                                                    </optgroup>
+                                                    {{#if (eq spellType 'arcane')}}
+                                                        <optgroup label={{localize "ARS.available"}}>
+                                                            {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                                {{#if entry.isLearned}}
+                                                                    <option value="{{id}}">
+                                                                        {{entry.spellInfo}}{{#if entry.isOwned}}{{#if @root.isGM}}({{localize "ARS.owned"}}){{/if}}{{/if}}
+                                                                    </option>
+                                                                {{/if}}
+                                                            {{/each}}
+                                                        </optgroup>
+                                                        <optgroup label={{localize "ARS.notlearned"}}>
+                                                            {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                                {{#if entry.isLearned}}
+                                                                {{else}}
+                                                                    <option value="{{id}}">
+                                                                        {{entry.spellInfo}}{{#if entry.isOwned}}{{#if @root.isGM}}({{localize "ARS.owned"}}){{/if}}{{/if}}
+                                                                    </option>
+                                                                {{/if}}
+                                                            {{/each}}
+                                                        </optgroup>
+                                                    {{else}}
+                                                        <optgroup label={{localize "ARS.owned"}}>
+                                                            {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                                {{#if entry.isOwned}}
+                                                                    <option value="{{id}}">
+                                                                        {{entry.spellInfo}}
+                                                                    </option>
+                                                                {{/if}}
+                                                            {{/each}}
+                                                        </optgroup>
+                                                        <optgroup label={{localize "ARS.available"}}>
+                                                            {{#each (lookup (lookup @root.actor.spellsByLevel spellType) level) as |entry id|}}
+                                                                {{#if entry.isOwned}}
+                                                                {{else}}
+                                                                    <option value="{{id}}">
+                                                                        {{entry.spellInfo}}
+                                                                    </option>
+                                                                {{/if}}
+                                                            {{/each}}
+                                                        </optgroup>
+                                                    {{/if}}
                                                 {{/select}}
                                             </select>
                                         </div>
