@@ -31,11 +31,13 @@
 }
 
 .hitSuccess {
-    background-color: rgb(216, 209, 157);
+    // background-color: rgb(216, 209, 157);
+    background-color: rgb(198, 218, 198);
 }
 
 .hitFailed {
-    background-color: rgb(198, 202, 218);
+    // background-color: rgb(198, 202, 218);
+    background-color: rgb(194, 167, 167);
 }
 
 .hpdamage {
@@ -154,6 +156,24 @@
           .chatCard-description-full {
             white-space: wrap ;
           }  
+
+          .check-result {
+            border: 2px solid white; 
+            margin: 5px; 
+            padding: 10px; 
+            width: auto; 
+            text-align: center;
+            border-radius: 8px;             
+          }
+          
+          .attack-results {
+            border: 2px solid white; 
+            margin: 5px; 
+            padding: 10px; 
+            width: auto; 
+            text-align: center;
+            border-radius: 8px;             
+          }
 
         .spell-card {
             .grid-container {

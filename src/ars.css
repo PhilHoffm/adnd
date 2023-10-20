@@ -13,6 +13,23 @@
 }
 
 /* Global styles */
+:root {
+  --ars_navy: #2a2e75;
+  --ars_purple_dark: #25163f;
+  --ars_purple_light: #2e2631;
+  --ars_purple_light2: #7c6378;
+  --ars_red: #e22522;
+  --ars_yellow: #e8dbae;
+  --ars_highlight: #e3dadc;
+}
+
+.ars_frame {
+  background-color: brown;
+  border: 2px solid var(--ars_purple_light);
+  outline: 5px solid var(--ars_red);
+  outline-offset: -20px;
+}
+
 /* This affects the width of the entire scrollbar */
 ::-webkit-scrollbar {
   width: 12px;
@@ -70,7 +87,8 @@ legend {
 .general-header {
   text-align: left;
   font-weight: bolder;
-  background: #784848;
+  background: var(--ars_purple_dark);
+  border: 0.5px solid var(--ars_red);
   padding: 3px 0px;
   font-size: var(--font-size-13);
   color: #fff;
@@ -128,6 +146,12 @@ ol.subdirectory {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
+.window-content {
+  outline: 2px solid var(--ars_red);
+  outline-offset: -3px;
+  padding: 10px !important;
+}
+
 .sheet nav.sheet-tabs,
 .sheet-header nav.sheet-tabs {
   color: white;
@@ -146,7 +170,7 @@ ol.subdirectory {
   padding: 3px;
   margin: 0.5px;
   border-radius: 6px 6px 0 0;
-  background: #784848;
+  background: var(--ars_purple_dark);
   color: white;
 }
 .sheet nav.sheet-tabs .item:hover,
@@ -2053,11 +2077,11 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 .hitSuccess {
-  background-color: rgb(216, 209, 157);
+  background-color: rgb(198, 218, 198);
 }
 
 .hitFailed {
-  background-color: rgb(198, 202, 218);
+  background-color: rgb(194, 167, 167);
 }
 
 .hpdamage {
@@ -2161,6 +2185,22 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .chat-message .message-content .chatCard-description-full {
   white-space: wrap;
 }
+.chat-message .message-content .check-result {
+  border: 2px solid white;
+  margin: 5px;
+  padding: 10px;
+  width: auto;
+  text-align: center;
+  border-radius: 8px;
+}
+.chat-message .message-content .attack-results {
+  border: 2px solid white;
+  margin: 5px;
+  padding: 10px;
+  width: auto;
+  text-align: center;
+  border-radius: 8px;
+}
 .chat-message .message-content .spell-card .grid-container {
   display: inline-grid;
   grid-template-columns: auto auto;
@@ -2200,14 +2240,13 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding-left: 5px;
   font-size: 1rem;
   font-weight: bolder;
-  background: var(--color-border-dark-4);
+  background: transparent;
   color: #fff;
   margin: 3px 0 3px 0;
 }
 .sidebar-tab .party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: var(--color-border-dark-tertiary);
   padding: 3px;
 }
 .sidebar-tab .party-tracker .general-footer {
