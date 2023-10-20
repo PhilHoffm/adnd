@@ -582,8 +582,7 @@ ol.subdirectory {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -626,10 +625,8 @@ ol.subdirectory {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -1858,6 +1855,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .lootable .tab.combat .matrix-block .hit {
   border: 1px solid black;
 }
+.character .tab.combat .matrix-block.flexrow .flexcol:hover,
+.npc .tab.combat .matrix-block.flexrow .flexcol:hover,
+.lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
+  background: rgb(56, 54, 54);
+  color: white;
+}
 .character .tab.items,
 .npc .tab.items,
 .lootable .tab.items {
@@ -2275,33 +2278,52 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   width: 100px;
 }
 
-article.journal-entry-page, .editor {
+article.journal-entry-page,
+.editor {
   background: white;
   box-sizing: content-box;
   border-width: 5px;
   border-style: inset;
-  border-image: linear-gradient(to right, rgba(173, 154, 100, 0.8156862745), rgba(243, 198, 75, 0.3215686275));
+  border-image: linear-gradient(to right, rgba(173, 30, 30, 0.82), rgba(173, 30, 30, 0.82));
   border-image-slice: 1;
   padding: 5px;
 }
-article.journal-entry-page section.journal-page-content, article.journal-entry-page .editor-content, .editor section.journal-page-content, .editor .editor-content {
+article.journal-entry-page section.journal-page-content,
+article.journal-entry-page .editor-content,
+.editor section.journal-page-content,
+.editor .editor-content {
   margin: 20px;
 }
-article.journal-entry-page section.journal-page-content img, article.journal-entry-page .editor-content img, .editor section.journal-page-content img, .editor .editor-content img {
+article.journal-entry-page section.journal-page-content img,
+article.journal-entry-page .editor-content img,
+.editor section.journal-page-content img,
+.editor .editor-content img {
   border: 5px groove;
 }
-article.journal-entry-page section.journal-page-content h1, article.journal-entry-page .editor-content h1, .editor section.journal-page-content h1, .editor .editor-content h1 {
+article.journal-entry-page section.journal-page-content h1,
+article.journal-entry-page .editor-content h1,
+.editor section.journal-page-content h1,
+.editor .editor-content h1 {
   border-bottom: 3px double black;
   color: rgb(204, 3, 3);
 }
-article.journal-entry-page section.journal-page-content h2, article.journal-entry-page .editor-content h2, .editor section.journal-page-content h2, .editor .editor-content h2 {
+article.journal-entry-page section.journal-page-content h2,
+article.journal-entry-page .editor-content h2,
+.editor section.journal-page-content h2,
+.editor .editor-content h2 {
   border-bottom: 3px double black;
   color: rgb(146, 3, 3);
 }
-article.journal-entry-page section.journal-page-content h3, article.journal-entry-page .editor-content h3, .editor section.journal-page-content h3, .editor .editor-content h3 {
+article.journal-entry-page section.journal-page-content h3,
+article.journal-entry-page .editor-content h3,
+.editor section.journal-page-content h3,
+.editor .editor-content h3 {
   color: rgb(7, 118, 245);
 }
-article.journal-entry-page section.journal-page-content h4, article.journal-entry-page .editor-content h4, .editor section.journal-page-content h4, .editor .editor-content h4 {
+article.journal-entry-page section.journal-page-content h4,
+article.journal-entry-page .editor-content h4,
+.editor section.journal-page-content h4,
+.editor .editor-content h4 {
   color: rgb(7, 118, 245);
 }
 

@@ -356,6 +356,12 @@
                 border: 1px solid black;
             }
         }
+
+        // nice little interactive matrix
+        .matrix-block.flexrow .flexcol:hover {
+            background: rgb(56, 54, 54);
+            color: white;
+        }
     }
 
     .tab.items {
@@ -421,7 +427,6 @@
         min-height: 24px;
     }
 }
-
 
 // todo: Mike, put these where you think they should go! I'm using best guess
 .item-damage.text-trunc,
