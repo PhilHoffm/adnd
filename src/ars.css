@@ -582,7 +582,8 @@ ol.subdirectory {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px; /* 50px x 5 */
+  max-width: 550px;
+  /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -625,8 +626,10 @@ ol.subdirectory {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px; /* Soft limit for individual items */
-  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+  max-width: 550px;
+  /* Soft limit for individual items */
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -2053,11 +2056,11 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 .hitSuccess {
-  background-color: rgb(216, 209, 157);
+  background-color: rgb(198, 218, 198);
 }
 
 .hitFailed {
-  background-color: rgb(198, 202, 218);
+  background-color: rgb(194, 167, 167);
 }
 
 .hpdamage {
@@ -2162,6 +2165,14 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   white-space: wrap;
 }
 .chat-message .message-content .check-result {
+  border: 2px solid white;
+  margin: 5px;
+  padding: 10px;
+  width: auto;
+  text-align: center;
+  border-radius: 8px;
+}
+.chat-message .message-content .attack-results {
   border: 2px solid white;
   margin: 5px;
   padding: 10px;

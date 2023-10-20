@@ -48,7 +48,10 @@
                 {{else}}
                     by {{difference}}
                 {{/if}}
-
+            </div>
+            <div class="attack-results"
+                style="{{#if succeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
+                {{#if succeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
             </div>
         </div>
     </div>
