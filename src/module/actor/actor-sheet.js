@@ -739,6 +739,47 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     activateListeners(html) {
+        // #region controls - this is what i mean by grouping and caching - if you need to ref. these controls again, they're cached
+		// additionally, with it all grouped like this, you can get a birdseye of all contorls upfront, makes it alot clearer
+
+        let dragLinks = html.find("#drag-link"),
+            invItems = html.find("li.item"),
+            invLootCoins = html.find("li.coin-loot"),
+            btnLongrest = html.find(".actor-longrest"),
+            btnInit = html.find(".roll-initiative"),
+            btnApplyExp = html.find("button.apply-experience"),
+            revealHidden = html.find(".reveal-hidden"),
+            btnCreateItem = html.find(".item-create"),
+            btnItemEdit = html.find(".item-edit"),
+            btnProfMissing = html.find(".click-prof-missing"),
+            btnProvisionsEdit = html.find(".item-provisions-edit"),
+            btnProvisionsDelete = html.find(".item-provisions-delete"),
+            btnProvisionsSelect = html.find(".item-provisions-select"),
+            btnItemPreview = html.find(".item-preview"),
+            btnItemView = html.find(".item-view"),
+            btnItemDelete = html.find(".item-delete"),
+            btnAbilityCheck = html.find(".ability-check"),
+            btnSaveCheck = html.find(".save-check"),
+            btnSpellCardRoll = html.find(".spellCard-roll"),
+            btnChatCardRoll = html.find(".chatCard-roll"),
+            btnActionCardRoll = html.find(".actionCard-roll"),
+            btnEffectControl = html.find(".effect-control"),
+            btnMemorizationControls = html.find(".memorization-controls"),
+            btnMemspellSelect = html.find(".memspell-select"),
+            actionSheetBlock = html.find(".action-sheet-block"),
+            btnActionControls = html.find(".action-controls"),
+            btnActionToggleView = html.find(".action-toggle-view"),
+            btnClassControl = html.find(".class-control"),
+            btnWeaponMetalControls = html.find(".weapon-metal-controls"),
+            btnItemLocationControls = html.find(".item-location-controls"),
+            btnItemImage = html.find(".item-image"),
+            btnCloneCovertActor = html.find(".clone-covert-actor"),
+            btnGeneralPropertiesControls = html.find(
+                ".general-properties-controls"
+            );
+
+        // #endregion
+
         super.activateListeners(html);
 
         // allow drag/drop of token from npc-sheet to link
@@ -755,7 +796,9 @@ export class ARSActorSheet extends ActorSheet {
                 })
             );
         };
-        html.find("#drag-link").each((i, draglink) => {
+
+        // draglinks
+        dragLinks.each((i, draglink) => {
             draglink.setAttribute("draggable", true);
             draglink.addEventListener("dragstart", _dragLinkHandler, false);
         });
@@ -765,12 +808,12 @@ export class ARSActorSheet extends ActorSheet {
 
         // Item Dragging
         let _dragHandler = (ev) => this._onDragItemStart(ev);
-        html.find("li.item").each((i, li) => {
+        invItems.each((i, li) => {
             // console.log("actor-sheet.js _dragHandler", [li])
             li.setAttribute("draggable", true);
             li.addEventListener("dragstart", _dragHandler, false);
         });
-        html.find("li.coin-loot").each((i, li) => {
+        invLootCoins.each((i, li) => {
             // console.log("actor-sheet.js _dragHandler", [li])
             li.setAttribute("draggable", true);
             li.addEventListener("dragstart", _dragHandler, false);
@@ -778,7 +821,7 @@ export class ARSActorSheet extends ActorSheet {
 
         // owner specific listeners
         if (this.actor.isOwner) {
-            html.find(".actor-longrest").click(async (event) => {
+            btnLongrest.click(async (event) => {
                 if (await dialogManager.confirm("Perform long rest?", "Rest")) {
                     this.actor.longRest(
                         await dialogManager.confirm(
@@ -789,34 +832,28 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
 
-            html.find(".roll-initiative").click((event) =>
-                this._initiativeRoll(event)
-            );
+            btnInit.click((event) => this._initiativeRoll(event));
 
-            //TODO switch to a non-jquery for all the event listeners at some point
+            // TODO switch to a non-jquery for all the event listeners at some point
+            // Todo: ^ create shorthand utility to perform basic dom operations...like the below, shorthand because trust me, vanilla js can be longwinded as shit
             // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
             // html.find(".item .item-name").click((event) => this._onItemSummary(event));
-
-            html.find("button.apply-experience").on(
-                "click",
-                this._applyExperience.bind(this)
-            );
+            btnApplyExp.on("click", this._applyExperience.bind(this));
 
             // mouseover/out
-            html.find(".reveal-hidden").on(
+            revealHidden.on(
                 "mouseover mouseout",
                 this._onToggleHidden.bind(this)
             );
 
             // Add Inventory Item
-            html.find(".item-create").click(this._onItemCreate.bind(this));
+            btnCreateItem.click(this._onItemCreate.bind(this));
+
             // click add for missing weapon prof in action tab
-            html.find(".click-prof-missing").click(
-                this._onMissingProficiency.bind(this)
-            );
+            btnProfMissing.click(this._onMissingProficiency.bind(this));
 
             // Update Inventory Item
-            html.find(".item-edit").click((ev) => {
+            btnItemEdit.click((ev) => {
                 const li = $(ev.currentTarget).parents(".item");
                 // const item = this.actor.items.get(li.data("id"));
                 const item = this.actor.getEmbeddedDocument(
@@ -831,7 +868,9 @@ export class ARSActorSheet extends ActorSheet {
                 }
                 item.sheet.render(true);
             });
-            html.find(".item-provisions-edit").click((event) => {
+
+            // provision edit
+            btnProvisionsEdit.click((event) => {
                 const element = event.currentTarget;
                 const li = element.closest("li");
                 const item = this.actor.getEmbeddedDocument(
@@ -847,7 +886,8 @@ export class ARSActorSheet extends ActorSheet {
                 item.sheet.render(true);
             });
 
-            html.find(".item-provisions-delete").click(async (event) => {
+            // provision delete
+            btnProvisionsDelete.click(async (event) => {
                 const element = event.currentTarget;
                 const li = element.closest("li");
                 const type = li.dataset.type;
@@ -865,7 +905,7 @@ export class ARSActorSheet extends ActorSheet {
                     }
                 }
             });
-            html.find(".item-provisions-select").click(async (event) => {
+            btnProvisionsSelect.click(async (event) => {
                 const element = event.currentTarget;
                 const type = element.dataset.type;
 
@@ -887,7 +927,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
 
-            html.find(".item-preview").click((event) => {
+            btnItemPreview.click((event) => {
                 const element = event.currentTarget;
                 // console.log("actor-sheet.js item-view", { element })
                 const li = element.closest("li");
@@ -905,7 +945,7 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             // item-view, used for pack items in memorization-slots
-            html.find(".item-view").click(async (ev) => {
+            btnItemView.click(async (ev) => {
                 const li = $(ev.currentTarget).parents(".item");
                 const item = await utilitiesManager.getItem(li.data("id"));
                 if (!item) {
@@ -917,72 +957,60 @@ export class ARSActorSheet extends ActorSheet {
                 item.sheet.render(true);
             });
 
-            html.find(".item-delete").click((event) =>
-                this._confirmItemDelete(event)
-            );
+            btnItemDelete.click((event) => this._confirmItemDelete(event));
 
             // Rollable abilities.
-            html.find(".ability-check").click(
-                DiceManager.rollAbility.bind(this)
-            );
-            html.find(".save-check").click(DiceManager.rollSave.bind(this));
+            btnAbilityCheck.click(DiceManager.rollAbility.bind(this));
+            btnSaveCheck.click(DiceManager.rollSave.bind(this));
             // html.find('.skill-check').click(this._rollSkillCheck.bind(this));
 
             // Roll handlers, click handlers, etc. would go here.
-            html.find(".spellCard-roll").click(this._itemChatRoll.bind(this));
-            html.find(".chatCard-roll").click(this._itemChatRoll.bind(this));
-            // direct action roll
-            html.find(".actionCard-roll").click(
+            btnSpellCardRoll.click(this._itemChatRoll.bind(this));
+            btnChatCardRoll.click(this._itemChatRoll.bind(this));
+            btnActionCardRoll.click(
+                // direct action roll
                 this._actionChatRoll.bind(this)
             );
 
             // Active Effect management
-            //TODO switch to a non-jquery for all the event listeners at some point
+            // TODO switch to a non-jquery for all the event listeners at some point
             // html[0].querySelector(".effect-control").addEventListener("click", ev => onManageActiveEffect(ev, this.document));
-            html.find(".effect-control").click((ev) =>
+            btnEffectControl.click((ev) =>
                 onManageActiveEffect(ev, this.document)
             );
 
             // memorization controls
-            html.find(".memorization-controls").click(
-                this.memorizationControl.bind(this)
-            );
-            html.find(".memspell-select").change(
-                this._onSelectedSpell.bind(this)
-            );
+            btnMemorizationControls.click(this.memorizationControl.bind(this));
+
+            btnMemspellSelect.change(this._onSelectedSpell.bind(this));
             // this is no longer used in favor of combo box selection
             // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
 
             // html.find('.action-block').on("drop", this._onDropAction.bind(this));
-            html.find(".action-sheet-block").on(
-                "drop",
-                this._onDropAction.bind(this)
-            );
+
+            actionSheetBlock.on("drop", this._onDropAction.bind(this));
 
             // management links for action data
-            html.find(".action-controls").click(
-                this._onManage_action.bind(this)
-            );
 
-            html.find(".action-toggle-view").click(
+            btnActionControls.click(this._onManage_action.bind(this));
+
+            btnActionToggleView.click(
                 actionManager.toggleActionView.bind(this)
             );
 
             // management of class options
-            html.find(".class-control").click(this._classControl.bind(this));
 
-            html.find(".weapon-metal-controls").click(
-                this._manageWeaponMetals.bind(this)
-            );
+            btnClassControl.click(this._classControl.bind(this));
 
-            html.find(".item-location-controls").click(
+            btnWeaponMetalControls.click(this._manageWeaponMetals.bind(this));
+
+            btnItemLocationControls.click(
                 this._itemLocationControls.bind(this)
             );
-            html.find(".item-image").click((event) =>
-                this.onItemImageClicked(event, html)
-            );
 
-            html.find(".clone-covert-actor").click(async (event) => {
+            btnItemImage.click((event) => this.onItemImageClicked(event, html));
+
+            btnCloneCovertActor.click(async (event) => {
                 const newType =
                     this.actor.type === "character" ? "npc" : "character";
                 if (
@@ -1004,7 +1032,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
 
-            html.find(".general-properties-controls").click(
+            btnGeneralPropertiesControls.click(
                 this._manageProperties.bind(this)
             );
 
@@ -1075,7 +1103,7 @@ export class ARSActorSheet extends ActorSheet {
                     items.css("display", "");
                 }
 
-                // search
+                // search query
                 else {
                     // hide all
                     items.hide();
