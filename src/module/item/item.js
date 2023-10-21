@@ -503,7 +503,7 @@ export class ARSItem extends Item {
      */
     async getStatBlock() {
         //TODO make this look pretty, add image?
-        let statblock = `<div style="text-align:center;border: 2px groove grey"><b>${this.name}</b>`;
+        let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
         const ammo =
             game.ars.config.settings.systemVariant == "0"

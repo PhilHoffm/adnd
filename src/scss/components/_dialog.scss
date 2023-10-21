@@ -1,12 +1,10 @@
-
 .dialog {
     .dialog-content {
-
         .flexrow {
             align-items: center;
         }
         select {
-            width:98%;
+            width: 98%;
             padding-top: 1px;
             padding-bottom: 1px;
             margin-left: 2px;
@@ -18,11 +16,25 @@
             flex-grow: 0;
             font-size: 0.99em;
             margin-right: 5px;
-            
+
             img {
-                vertical-align:middle;
+                vertical-align: middle;
             }
         }
-    
     }
+}
+
+form.attack_dialog .flexrow {
+    margin-bottom: 3px;
+}
+
+.attack_dialog .lbl_attack_dialog {
+    background: #fff;
+    border: 1px solid var(--ars_navy);
+    margin-bottom: 4px;
+}
+
+.attack_dialog input[name="modifier"] {
+    margin-left: 2px;
+    width: 25%;
 }
