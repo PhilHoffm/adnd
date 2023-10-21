@@ -13,6 +13,23 @@
 }
 
 /* Global styles */
+:root {
+  --ars_navy: #2a2e75;
+  --ars_purple_dark: #25163f;
+  --ars_purple_light: #2e2631;
+  --ars_purple_light2: #7c6378;
+  --ars_red: #e22522;
+  --ars_yellow: #e8dbae;
+  --ars_highlight: #e3dadc;
+}
+
+.ars_frame {
+  background-color: brown;
+  border: 2px solid var(--ars_purple_light);
+  outline: 5px solid var(--ars_red);
+  outline-offset: -20px;
+}
+
 /* This affects the width of the entire scrollbar */
 ::-webkit-scrollbar {
   width: 12px;
@@ -70,7 +87,8 @@ legend {
 .general-header {
   text-align: left;
   font-weight: bolder;
-  background: #784848;
+  background: var(--ars_purple_dark);
+  border: 0.5px solid var(--ars_red);
   padding: 3px 0px;
   font-size: var(--font-size-13);
   color: #fff;
@@ -128,6 +146,12 @@ ol.subdirectory {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
+.window-content {
+  outline: 2px solid var(--ars_red);
+  outline-offset: -3px;
+  padding: 10px !important;
+}
+
 .sheet nav.sheet-tabs,
 .sheet-header nav.sheet-tabs {
   color: white;
@@ -146,7 +170,7 @@ ol.subdirectory {
   padding: 3px;
   margin: 0.5px;
   border-radius: 6px 6px 0 0;
-  background: #784848;
+  background: var(--ars_purple_dark);
   color: white;
 }
 .sheet nav.sheet-tabs .item:hover,
@@ -582,8 +606,7 @@ ol.subdirectory {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
+  max-width: 550px; /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -626,10 +649,8 @@ ol.subdirectory {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  max-width: 550px; /* Soft limit for individual items */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -842,6 +863,21 @@ div.action-resource-trunc > select {
 }
 .dialog .dialog-content .dialog-icon img {
   vertical-align: middle;
+}
+
+form.attack_dialog .flexrow {
+  margin-bottom: 3px;
+}
+
+.attack_dialog .lbl_attack_dialog {
+  background: #fff;
+  border: 1px solid var(--ars_navy);
+  margin-bottom: 4px;
+}
+
+.attack_dialog input[name=modifier] {
+  margin-left: 2px;
+  width: 25%;
 }
 
 .item-form {
@@ -2212,14 +2248,13 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding-left: 5px;
   font-size: 1rem;
   font-weight: bolder;
-  background: var(--color-border-dark-4);
+  background: transparent;
   color: #fff;
   margin: 3px 0 3px 0;
 }
 .sidebar-tab .party-tracker .general-subheader {
   text-align: center;
   font-weight: bold;
-  background: var(--color-border-dark-tertiary);
   padding: 3px;
 }
 .sidebar-tab .party-tracker .general-footer {

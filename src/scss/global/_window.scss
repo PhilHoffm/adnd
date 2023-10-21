@@ -11,6 +11,9 @@
     // background-image: url(ui/parchment.jpg) !important;
     // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
     // background-size: cover;
+    outline: 2px solid var(--ars_red);
+    outline-offset: -3px;
+    padding: 10px !important;
 }
 
 .character {
@@ -43,7 +46,7 @@
         padding: 3px;
         margin: 0.5px;
         border-radius: 6px 6px 0 0;
-        background: #784848;
+        background: var(--ars_purple_dark);
         color: white;
 
         &:hover {
@@ -51,7 +54,7 @@
             color: var(--color-border-dark-1);
             background: var(--color-border-light-secondary);
             cursor: pointer;
-        }        
+        }
         &:focus {
             text-shadow: none;
             color: var(--color-border-dark-1);
