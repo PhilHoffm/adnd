@@ -1004,6 +1004,10 @@ input.resource-percent {
   border-bottom: none;
 }
 
+.selected_item {
+  background-color: #82ab82 !important;
+}
+
 .item-magic-checks {
   flex: 0 0 24px;
   overflow: hidden;
