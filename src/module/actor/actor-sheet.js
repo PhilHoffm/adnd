@@ -149,53 +149,6 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     /**
-     * Handle dropping coins onto the actor sheet
-     * @param {Event} event - The drop event
-     * @param {Object} data - The data associated with the dropped coins
-     */
-    // async _onDropCoin(event, data) {
-    //   if (data.loot) {
-    //     // Parse the currency count and type
-    //     const currencyCount = parseInt(data.currencyCount);
-    //     const currencyType = data.currencyType;
-
-    //     // Get the coin label based on the currency type
-    //     const coinLabel = game.i18n.localize(game.ars.config.currency[currencyType]);
-
-    //     // Determine the loot count based on the currency count
-    //     let lootCount = currencyCount === 1 ? 1 : await dialogManager.getQuantity(
-    //       0, currencyCount, 0, `Take how many ${coinLabel} coins (1-${currencyCount})?`, `Loot Coins`
-    //     );
-
-    //     if (lootCount) {
-    //       // Get the source token and actor for the loot
-    //       // const sourceToken = await fromUuid(data.actorUuid);
-    //       // const sourceActor = sourceToken.actor;
-    //       const sourceActor = await fromUuid(data.actorUuid);
-
-    //       // Update the source actor's remaining currency
-    //       const sourceCountRemaining = sourceActor.system.currency[currencyType] - lootCount;
-    //       await utilitiesManager.runAsGM({
-    //         sourceFunction: '_onDropCoin',
-    //         operation: 'actorUpdate',
-    //         user: game.user.id,
-    //         targetTokenId: sourceActor.token.id,
-    //         update: { [`system.currency.${currencyType}`]: sourceCountRemaining },
-    //       });
-
-    //       // Update the target actor's new currency count
-    //       const newTargetCount = parseInt(this.actor.system.currency[currencyType]) + parseInt(lootCount);
-    //       this.actor.update({ [`system.currency.${currencyType}`]: newTargetCount });
-
-    //       // Send a chat message about the acquired coin
-    //       utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.actor }), `Aquired Coin`, `${this.actor.name} looted ${lootCount} ${currencyType} from ${sourceActor.name}.`, 'icons/commodities/currency/coins-plain-stack-gold-yellow.webp');
-    //     }
-    //   }
-
-    //   return null;
-    // }
-
-    /**
      * _onDropActor
      *
      * @param {*} event
@@ -740,7 +693,7 @@ export class ARSActorSheet extends ActorSheet {
     /** @override */
     activateListeners(html) {
         // #region controls - this is what i mean by grouping and caching - if you need to ref. these controls again, they're cached
-		// additionally, with it all grouped like this, you can get a birdseye of all contorls upfront, makes it alot clearer
+        // additionally, with it all grouped like this, you can get a birdseye of all contorls upfront, makes it alot clearer
 
         let dragLinks = html.find("#drag-link"),
             invItems = html.find("li.item"),
@@ -1587,26 +1540,6 @@ export class ARSActorSheet extends ActorSheet {
         ) {
             this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
         }
-
-        // let d = new Dialog({
-        //   title: game.i18n.localize('ARS.confirm'),
-        //   content: game.i18n.localize('ARS.areyousure'),
-        //   buttons: {
-        //     yes: {
-        //       icon: '<i class="fas fa-check"></i>',
-        //       label: game.i18n.localize('ARS.yes'),
-        //       callback: () => this._onItemDelete(event)
-        //     },
-        //     cancel: {
-        //       icon: '<i class="fas fa-times"></i>',
-        //       label: game.i18n.localize('ARS.cancel'),
-        //     }
-        //   },
-        //   default: "cancel",
-        //   //render: html => console.log("Register interactivity in the rendered dialog"),
-        //   //close: html => console.log("This always is logged no matter which option is chosen")
-        // });
-        // d.render(true);
     }
 
     /**

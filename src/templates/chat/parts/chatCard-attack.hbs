@@ -7,6 +7,10 @@
     <div class="general-header">{{localize "ARS.chat.attack" }}</div>
     <div class="attackResult {{#if succeded}}hitSuccess{{else}}hitFailed{{/if}}">
         <div style="text-align: center;">
+            <div class="attack-results"
+                style="{{#if succeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
+                {{#if succeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
+            </div>
             {{#if flavor}}
                 <div style="text-align: center;" class="dice-flavor attack-flavor">
                     {{{flavor}}}
@@ -48,10 +52,6 @@
                 {{else}}
                     by {{difference}}
                 {{/if}}
-            </div>
-            <div class="attack-results"
-                style="{{#if succeded}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-                {{#if succeded}}{{localize "ARS.hit"}}{{else}}{{localize "ARS.missed"}}{{/if}}
             </div>
         </div>
     </div>

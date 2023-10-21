@@ -653,17 +653,6 @@ export class ARSItemSheet extends ItemSheet {
         return false;
     }
 
-    // /**
-    //  * Open the ActionSheet window to edit a record
-    //  *
-    //  * @param {*} event
-    //  */
-    // _onActionEdit(event) {
-    //   event.preventDefault();
-    //   const actionId = event.currentTarget.dataset.id;
-    //   new ActionSheet(this.item, { actionId: actionId }).render(true);
-    // }
-
     /**
      * Toggle hidden controls on mouseover event.
      *
