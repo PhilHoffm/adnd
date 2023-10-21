@@ -157,24 +157,16 @@
             white-space: wrap ;
           }  
 
-          .check-result {
+          .check-result, .attack-results {
             border: 2px solid white; 
             margin: 5px; 
             padding: 10px; 
             width: auto; 
             text-align: center;
-            border-radius: 8px;             
+            border-radius: 8px;   
+            font-size: 1.5em;          
           }
           
-          .attack-results {
-            border: 2px solid white; 
-            margin: 5px; 
-            padding: 10px; 
-            width: auto; 
-            text-align: center;
-            border-radius: 8px;             
-          }
-
         .spell-card {
             .grid-container {
                 display: inline-grid;

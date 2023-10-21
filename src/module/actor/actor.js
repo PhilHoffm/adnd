@@ -973,8 +973,8 @@ export class ARSActor extends Actor {
             data.armorClass.dex = acDexMod;
         }
 
-        if (data.mods?.ac?.formula?.dex) {
-            const dexACOverride = data.mods?.ac?.formula?.dex
+        if (data.mods?.formula?.ac?.dex) {
+            const dexACOverride = data.mods.formula.ac.dex
                 ? utilitiesManager.evaluateFormulaValue(
                       data.mods.formula.ac.dex,
                       rollData

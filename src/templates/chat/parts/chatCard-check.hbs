@@ -3,6 +3,10 @@
 
 <div class="sheet-card">
     <div class="testResult {{#if passedcheck}}succeedCheck{{else}}failedCheck{{/if}}">
+        <div class="check-result"
+            style="{{#if passedcheck}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
+            {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
+        </div>
         {{#if flavor}}
             <div style="text-align: center;" class="check-flavor dice-flavor">
                 {{{flavor}}}
@@ -12,12 +16,8 @@
             {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}} {{#if difference}}by
                 {{difference}}{{/if}}, {{localize "ARS.target"}} {{targetnumber}}
         </div>
-        <div class="check-result"
-            style="{{#if passedcheck}}background-color: #2bce46;{{else}}background-color: #d90005;color: white;{{/if}}">
-            {{#if passedcheck}}{{localize "ARS.succeded"}}{{else}}{{localize "ARS.failed"}}{{/if}}
-        </div>
     </div>
 
     {{> "systems/ars/templates/chat/parts/chatCard-dice-roll.hbs" roll=roll}}
-    
+
 </div>
