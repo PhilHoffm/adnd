@@ -145,12 +145,6 @@ ol.subdirectory {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
-.window-content {
-  outline: 2px solid var(--ars_red);
-  outline-offset: -3px;
-  padding: 10px !important;
-}
-
 .sheet nav.sheet-tabs,
 .sheet-header nav.sheet-tabs {
   color: white;
