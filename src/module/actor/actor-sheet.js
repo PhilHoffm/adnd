@@ -1030,7 +1030,8 @@ export class ARSActorSheet extends ActorSheet {
                             isMagic = (row.attr("data-magic") || "").trim().toLowerCase() === 'true',
                             location =  (row.attr("data-location") || "").trim().toLowerCase(),
                             identified = (row.attr("data-identified") || "").trim().toLowerCase() === 'true';                             
-                        // data-magic="false" data-identified="true" data-location="carried"
+                        
+                        // filter
                         switch(filter) {
                             case 'weapon':
                             case 'armor':
