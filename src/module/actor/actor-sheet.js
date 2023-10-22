@@ -1025,14 +1025,65 @@ export class ARSActorSheet extends ActorSheet {
 
                     // foreach item search match
                     items.each(function () {
-                        const row = $(this);
-                        const type = (row.attr("data-type") || "")
-                            .trim()
-                            .toLowerCase();
-                        if (type === filter) {
-                            row.parents(".in-container").css("display", "");
-                            row.css("display", "");
+                        let row = $(this),
+                            type = (row.attr("data-type") || "").trim().toLowerCase(),
+                            isMagic = (row.attr("data-magic") || "").trim().toLowerCase() === 'true',
+                            location =  (row.attr("data-identified") || "").trim().toLowerCase(),
+                            identified = (row.attr("data-location") || "").trim().toLowerCase() === true;
+                                                         
+                        // data-magic="false" data-identified="true" data-location="carried"
+                        switch(filter) {
+                            case 'weapon':
+                            case 'armor':
+                            case 'gear':
+                            case 'container': {
+                                if (type  === filter) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'magic' {
+                                if (isMagic) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'indentified': 
+                            case 'unidentified': {
+                                if (filter === 'indentified' && identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                else if (filter === 'unidentified' && !identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'unidentified': {                           
+                                if (!identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'equipped': 
+                            case 'carried': {
+                           
+                                if (filter === 'equipped' && location === 'equipped') {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                else if (filter === 'carried' && location === 'carried') {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }                                            
                         }
+                         
                     });
                 }
 
