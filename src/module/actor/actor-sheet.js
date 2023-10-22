@@ -1028,9 +1028,8 @@ export class ARSActorSheet extends ActorSheet {
                         let row = $(this),
                             type = (row.attr("data-type") || "").trim().toLowerCase(),
                             isMagic = (row.attr("data-magic") || "").trim().toLowerCase() === 'true',
-                            location =  (row.attr("data-identified") || "").trim().toLowerCase(),
-                            identified = (row.attr("data-location") || "").trim().toLowerCase() === true;
-                                                         
+                            location =  (row.attr("data-location") || "").trim().toLowerCase(),
+                            identified = (row.attr("data-identified") || "").trim().toLowerCase() === 'true';                             
                         // data-magic="false" data-identified="true" data-location="carried"
                         switch(filter) {
                             case 'weapon':
@@ -1043,7 +1042,7 @@ export class ARSActorSheet extends ActorSheet {
                                 }
                                 break;
                             }
-                            case 'magic' {
+                            case 'magic': {
                                 if (isMagic) {
                                     row.parents(".in-container").css("display", "");
                                     row.css("display", "");
