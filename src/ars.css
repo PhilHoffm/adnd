@@ -191,6 +191,8 @@ ol.subdirectory {
   text-shadow: none;
   color: var(--color-border-dark-1);
   background: var(--color-border-light-highlight);
+  border: 1px solid rgba(42, 46, 117, 0.431372549);
+  border-bottom: none;
 }
 
 .grid,
