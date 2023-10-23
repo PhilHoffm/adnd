@@ -25,15 +25,11 @@
 // }
 .sheet nav.sheet-tabs,
 .sheet-header nav.sheet-tabs {
-    // background-color: $default-background-color !important;
-    // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $default-background-color 20%, $default-background-color 65%, rgba(255,255,255,0) 100%);
-    // color: $tab-text-color;
     color: white;
 
     .tab-items,
     .tabs {
         text-align: center;
-        // align-content: center;
         width: 100%;
         height: 100%;
     }
@@ -42,9 +38,10 @@
         align-content: center;
         padding: 3px;
         margin: 0.5px;
-        border-radius: 6px 6px 0 0;
+        border-radius: 4px 4px 0 0;
         background: var(--ars_purple_dark);
         color: white;
+        font-size: var(--font-size-13);
 
         &:hover {
             text-shadow: none;

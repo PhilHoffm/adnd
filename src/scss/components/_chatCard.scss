@@ -2,7 +2,7 @@
     margin: 1px;
     input {
         text-align: center;
-        width:24px;
+        width: 24px;
         border-top: none;
         border-left: none;
         border-right: none;
@@ -48,7 +48,13 @@
     background-color: aquamarine;
 }
 
-.attackResult, .rolledText, .testResult, .hpadjustment, .undoButton, .spellCard-name, .weaponCard-name {
+.attackResult,
+.rolledText,
+.testResult,
+.hpadjustment,
+.undoButton,
+.spellCard-name,
+.weaponCard-name {
     justify-content: center;
     text-align: center;
     align-items: center;
@@ -83,23 +89,25 @@
     }
     div:nth-of-type(even) {
         background-color: $item-background-alt-color;
-    } 
-    
+    }
+
     .tradeChat-list {
-            padding: 1px;
+        padding: 1px;
     }
 }
-.action-card, .weapon-card , .actionChat-list, .tradeChat-list {
+.action-card,
+.weapon-card,
+.actionChat-list,
+.tradeChat-list {
     .action-icon {
         flex-basis: 25px;
         flex-grow: 0;
         font-size: 0.99em;
         padding-right: 3px;
         img {
-            vertical-align:middle;
+            vertical-align: middle;
         }
     }
-
 }
 
 .chat-message.img.chat-profile-img {
@@ -114,13 +122,12 @@
         flex-basis: 25px;
         flex-grow: 0;
         img {
-            vertical-align:middle;
+            vertical-align: middle;
         }
     }
 }
 
 .chat-message {
-
     button {
         border-radius: 8px;
     }
@@ -128,45 +135,46 @@
     select {
         border-radius: 8px;
     }
-    .hpadjustment, .testResult {
+    .hpadjustment,
+    .testResult {
         margin: 5px;
         margin-bottom: 10px;
     }
     .message-content {
-
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);
         // }
         .action-title {
             font-weight: bold;
             font-size: 1.3em;
-            color:red;
+            color: red;
             text-align: center;
         }
 
         .chatCard-description {
-            margin-bottom :2px;              
-          }
-          .chatCard-description-short {
+            margin-bottom: 2px;
+        }
+        .chatCard-description-short {
             min-height: 5px;
             max-height: 90px;
-            overflow: hidden ;
-            text-overflow: ellipsis ;  
-          }     
-          .chatCard-description-full {
-            white-space: wrap ;
-          }  
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chatCard-description-full {
+            white-space: wrap;
+        }
 
-          .check-result, .attack-results {
-            border: 2px solid white; 
-            margin: 5px; 
-            padding: 10px; 
-            width: auto; 
+        .check-result,
+        .attack-results {
+            border: 2px solid white;
+            margin: 5px;
+            padding: 10px;
+            width: auto;
             text-align: center;
-            border-radius: 8px;   
-            font-size: 1.5em;          
-          }
-          
+            border-radius: 8px;
+            font-size: 1.5em;
+        }
+
         .spell-card {
             .grid-container {
                 display: inline-grid;
@@ -176,22 +184,22 @@
                 background-color: rgba(255, 255, 255, 0.8);
                 padding: 1px;
                 width: 100%;
-              }     
+            }
 
-              .grid-item {
+            .grid-item {
                 padding: 1px;
                 text-align: left;
-                white-space: nowrap ;
-                overflow: hidden ;
-                text-overflow: ellipsis ;                
-              }                
-   
-              .spell-title {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .spell-title {
                 font-weight: bold;
                 font-size: 1.3em;
-                color:red;
+                color: red;
                 text-align: center;
-              }
+            }
         }
     }
 }

@@ -22,19 +22,17 @@
             }
         }
     }
-}
-
-form.attack_dialog .flexrow {
-    margin-bottom: 3px;
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: auto;
+    }
+    input[name="modifier"] {
+        margin-left: 2px;
+        width: 25%;
+    }
 }
 
 .attack_dialog .lbl_attack_dialog {
     background: #fff;
     border: 1px solid var(--ars_navy);
     margin-bottom: 4px;
-}
-
-.attack_dialog input[name="modifier"] {
-    margin-left: 2px;
-    width: 25%;
 }

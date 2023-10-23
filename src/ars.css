@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Friz Quadrata:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
 .fa-times,
 .fa-minus,
 .fa-asterisk,
@@ -86,7 +87,7 @@ legend {
 
 .general-header {
   text-align: left;
-  font-weight: bolder;
+  font-weight: normal;
   background: var(--ars_purple_dark);
   padding: 3px 0px;
   font-size: var(--font-size-13);
@@ -97,7 +98,7 @@ legend {
 
 .general-subheader {
   text-align: center;
-  font-weight: bold;
+  font-weight: normal;
   background: var(--color-border-light-primary);
   padding: 3px;
 }
@@ -126,6 +127,7 @@ select,
 input[type],
 textarea {
   background: white;
+  margin: 2px 2px 2px 0px !important;
 }
 
 input[type=range] {
@@ -142,7 +144,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Friz Quadrata", sans-serif;
 }
 
 .sheet nav.sheet-tabs,
@@ -162,9 +164,10 @@ ol.subdirectory {
   align-content: center;
   padding: 3px;
   margin: 0.5px;
-  border-radius: 6px 6px 0 0;
+  border-radius: 4px 4px 0 0;
   background: var(--ars_purple_dark);
   color: white;
+  font-size: var(--font-size-13);
 }
 .sheet nav.sheet-tabs .item:hover,
 .sheet-header nav.sheet-tabs .item:hover {
@@ -859,9 +862,12 @@ div.action-resource-trunc > select {
 .dialog .dialog-content .dialog-icon img {
   vertical-align: middle;
 }
-
-form.attack_dialog .flexrow {
-  margin-bottom: 3px;
+.dialog input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: auto;
+}
+.dialog input[name=modifier] {
+  margin-left: 2px;
+  width: 25%;
 }
 
 .attack_dialog .lbl_attack_dialog {
@@ -870,13 +876,8 @@ form.attack_dialog .flexrow {
   margin-bottom: 4px;
 }
 
-.attack_dialog input[name=modifier] {
-  margin-left: 2px;
-  width: 25%;
-}
-
 .item-form {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Friz Quadrata", sans-serif;
 }
 
 #action-sheet > section > form > section > div.short-editor > div > div {
@@ -1017,7 +1018,7 @@ input.resource-percent {
   min-height: 470px;
 }
 .sheet.item select {
-  width: 100%;
+  width: 97%;
   padding-top: 1px;
   padding-bottom: 1px;
   margin-left: 2px;
@@ -1070,7 +1071,7 @@ input.resource-percent {
 .item-list {
   list-style: none;
   margin: 0px;
-  padding: 0px;
+  padding: 1px 0;
 }
 .item-titles #context-menu li.context-item,
 .item-list #context-menu li.context-item {
@@ -1155,12 +1156,14 @@ input.resource-percent {
 .item-titles .item-header,
 .item-list .item-header {
   font-weight: bold;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
+  background: var(--ars_purple_dark);
+  padding-left: 5px;
+  color: white;
 }
 .item-titles .item-subheader,
 .item-list .item-subheader {
   font-weight: normal;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.15) 25%, rgba(0, 0, 0, 0.15) 75%, rgba(255, 255, 255, 0) 100%);
+  background: var(--color-border-light-primary);
 }
 .item-titles .item,
 .item-list .item {
@@ -2106,7 +2109,13 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   background-color: aquamarine;
 }
 
-.attackResult, .rolledText, .testResult, .hpadjustment, .undoButton, .spellCard-name, .weaponCard-name {
+.attackResult,
+.rolledText,
+.testResult,
+.hpadjustment,
+.undoButton,
+.spellCard-name,
+.weaponCard-name {
   justify-content: center;
   text-align: center;
   align-items: center;
@@ -2146,13 +2155,19 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding: 1px;
 }
 
-.action-card .action-icon, .weapon-card .action-icon, .actionChat-list .action-icon, .tradeChat-list .action-icon {
+.action-card .action-icon,
+.weapon-card .action-icon,
+.actionChat-list .action-icon,
+.tradeChat-list .action-icon {
   flex-basis: 25px;
   flex-grow: 0;
   font-size: 0.99em;
   padding-right: 3px;
 }
-.action-card .action-icon img, .weapon-card .action-icon img, .actionChat-list .action-icon img, .tradeChat-list .action-icon img {
+.action-card .action-icon img,
+.weapon-card .action-icon img,
+.actionChat-list .action-icon img,
+.tradeChat-list .action-icon img {
   vertical-align: middle;
 }
 
@@ -2177,7 +2192,8 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .chat-message select {
   border-radius: 8px;
 }
-.chat-message .hpadjustment, .chat-message .testResult {
+.chat-message .hpadjustment,
+.chat-message .testResult {
   margin: 5px;
   margin-bottom: 10px;
 }
@@ -2199,7 +2215,8 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .chat-message .message-content .chatCard-description-full {
   white-space: wrap;
 }
-.chat-message .message-content .check-result, .chat-message .message-content .attack-results {
+.chat-message .message-content .check-result,
+.chat-message .message-content .attack-results {
   border: 2px solid white;
   margin: 5px;
   padding: 10px;
@@ -2246,7 +2263,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   text-align: left;
   padding-left: 5px;
   font-size: 1rem;
-  font-weight: bolder;
+  font-weight: normal;
   background: transparent;
   color: #fff;
   margin: 3px 0 3px 0;
@@ -2320,11 +2337,14 @@ article.journal-entry-page,
 .editor {
   background: white;
   box-sizing: content-box;
-  border-width: 5px;
+  border-width: 3px;
   border-style: inset;
   border-image: linear-gradient(to right, rgba(173, 30, 30, 0.82), rgba(173, 30, 30, 0.82));
   border-image-slice: 1;
   padding: 5px;
+  margin-left: 115px;
+  margin-right: 15px;
+  margin: 20px;
 }
 article.journal-entry-page section.journal-page-content,
 article.journal-entry-page .editor-content,
