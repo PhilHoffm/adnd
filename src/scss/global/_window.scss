@@ -11,9 +11,6 @@
     // background-image: url(ui/parchment.jpg) !important;
     // background-image: linear-gradient(to bottom right, $background-dark, $background-light) !important;
     // background-size: cover;
-    outline: 2px solid var(--ars_red);
-    outline-offset: -3px;
-    padding: 10px !important;
 }
 
 .character {
@@ -66,6 +63,8 @@
         text-shadow: none;
         color: var(--color-border-dark-1);
         background: var(--color-border-light-highlight);
+        border: 1px solid #2a2e756e;
+        border-bottom: none;
     }
 }
 

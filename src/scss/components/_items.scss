@@ -4,6 +4,10 @@ $item-background-alt-color: rgb(212, 212, 211);
 $contained-item-background-color: rgb(179, 179, 179);
 $contained-item-background-alt-color: rgb(172, 172, 172);
 
+.selected_item {
+    background-color: #82ab82 !important;
+}
+
 .item-magic-checks {
     flex: 0 0 24px;
     overflow: hidden;
