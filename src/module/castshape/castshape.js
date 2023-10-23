@@ -945,12 +945,14 @@ export class PlaceCastShape {
 
                 if (dd.action.targetShapeConeType?.type == "angle") {
                     coneAngle = await PlaceCastShape.evaluateFormula(
-                        dd.action.castShapeProperties.castShapeAngle.formula,
+                        dd.action.castShapeProperties.castShapeAngle?.formula ??
+                            20,
                         dd.source
                     );
                 } else {
                     let conewidth = await PlaceCastShape.evaluateFormula(
-                        dd.action.castShapeProperties.castShapeWidth.formula,
+                        dd.action.castShapeProperties.castShapeWidth?.formula ??
+                            10,
                         dd.source
                     );
                     // conewidth = conewidth * coneLength; // Apply ratio of Y width per X length - Only needed if the width is a ratio dependant on Length.
