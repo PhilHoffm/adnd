@@ -692,9 +692,17 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     activateListeners(html) {
-        // #region controls - this is what i mean by grouping and caching - if you need to ref. these controls again, they're cached
-        // additionally, with it all grouped like this, you can get a birdseye of all contorls upfront, makes it alot clearer
 
+        // example:
+        // item selection - ctrl + click using event delegation static @form container
+        // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
+        html.on("click.select", ".item-entry", function (e) {
+            const item = $(this);
+            const ctrl = e.ctrlKey;
+            if (ctrl) item.toggleClass("selected_item");
+        });
+
+        // #region controls
         let dragLinks = html.find("#drag-link"),
             invItems = html.find("li.item"),
             invLootCoins = html.find("li.coin-loot"),
@@ -729,7 +737,11 @@ export class ARSActorSheet extends ActorSheet {
             btnCloneCovertActor = html.find(".clone-covert-actor"),
             btnGeneralPropertiesControls = html.find(
                 ".general-properties-controls"
-            );
+            ),
+            searchControls = html.find(".pnl_search_controls"),
+            selFilter = html.find(".sel_inventory_filter"),
+            txtSearch = html.find(".txt_inventory_search"),
+            btnToggleSearchControls = html.find(".btn_toggle_search");
 
         // #endregion
 
@@ -788,7 +800,6 @@ export class ARSActorSheet extends ActorSheet {
             btnInit.click((event) => this._initiativeRoll(event));
 
             // TODO switch to a non-jquery for all the event listeners at some point
-            // Todo: ^ create shorthand utility to perform basic dom operations...like the below, shorthand because trust me, vanilla js can be longwinded as shit
             // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
             // html.find(".item .item-name").click((event) => this._onItemSummary(event));
             btnApplyExp.on("click", this._applyExperience.bind(this));
@@ -858,6 +869,8 @@ export class ARSActorSheet extends ActorSheet {
                     }
                 }
             });
+
+            // provision selection
             btnProvisionsSelect.click(async (event) => {
                 const element = event.currentTarget;
                 const type = element.dataset.type;
@@ -880,7 +893,11 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
 
+            // preview an item
             btnItemPreview.click((event) => {
+                // augmented with ctrl - just return
+                if (event.ctrlKey) return;
+
                 const element = event.currentTarget;
                 // console.log("actor-sheet.js item-view", { element })
                 const li = element.closest("li");
@@ -910,6 +927,7 @@ export class ARSActorSheet extends ActorSheet {
                 item.sheet.render(true);
             });
 
+            // delete item button
             btnItemDelete.click((event) => this._confirmItemDelete(event));
 
             // Rollable abilities.
@@ -934,35 +952,25 @@ export class ARSActorSheet extends ActorSheet {
 
             // memorization controls
             btnMemorizationControls.click(this.memorizationControl.bind(this));
-
             btnMemspellSelect.change(this._onSelectedSpell.bind(this));
             // this is no longer used in favor of combo box selection
             // html.find('.memorization-slot-empty').on("drop", this._onDropSpell.bind(this));
-
             // html.find('.action-block').on("drop", this._onDropAction.bind(this));
 
-            actionSheetBlock.on("drop", this._onDropAction.bind(this));
-
             // management links for action data
-
+            actionSheetBlock.on("drop", this._onDropAction.bind(this));
             btnActionControls.click(this._onManage_action.bind(this));
-
             btnActionToggleView.click(
                 actionManager.toggleActionView.bind(this)
             );
 
             // management of class options
-
             btnClassControl.click(this._classControl.bind(this));
-
             btnWeaponMetalControls.click(this._manageWeaponMetals.bind(this));
-
             btnItemLocationControls.click(
                 this._itemLocationControls.bind(this)
             );
-
             btnItemImage.click((event) => this.onItemImageClicked(event, html));
-
             btnCloneCovertActor.click(async (event) => {
                 const newType =
                     this.actor.type === "character" ? "npc" : "character";
@@ -984,18 +992,11 @@ export class ARSActorSheet extends ActorSheet {
                     );
                 }
             });
-
             btnGeneralPropertiesControls.click(
                 this._manageProperties.bind(this)
             );
 
-            // #region search and filter prototype
-
-            // controls
-            const searchControls = html.find(".pnl_search_controls");
-            const selFilter = html.find(".sel_inventory_filter");
-            const txtSearch = html.find(".txt_inventory_search");
-            const btnToggleSearchControls = html.find(".btn_toggle_search");
+            // #region search and filte
 
             // toggle panel
             btnToggleSearchControls.off().click(function () {
@@ -1024,14 +1025,65 @@ export class ARSActorSheet extends ActorSheet {
 
                     // foreach item search match
                     items.each(function () {
-                        const row = $(this);
-                        const type = (row.attr("data-type") || "")
-                            .trim()
-                            .toLowerCase();
-                        if (type === filter) {
-                            row.parents(".in-container").css("display", "");
-                            row.css("display", "");
+                        let row = $(this),
+                            type = (row.attr("data-type") || "").trim().toLowerCase(),
+                            isMagic = (row.attr("data-magic") || "").trim().toLowerCase() === 'true',
+                            location =  (row.attr("data-location") || "").trim().toLowerCase(),
+                            identified = (row.attr("data-identified") || "").trim().toLowerCase() === 'true';                             
+                        
+                        // filter
+                        switch(filter) {
+                            case 'weapon':
+                            case 'armor':
+                            case 'gear':
+                            case 'container': {
+                                if (type  === filter) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'magic': {
+                                if (isMagic) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'indentified': 
+                            case 'unidentified': {
+                                if (filter === 'indentified' && identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                else if (filter === 'unidentified' && !identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'unidentified': {                           
+                                if (!identified) {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }
+                            case 'equipped': 
+                            case 'carried': {
+                           
+                                if (filter === 'equipped' && location === 'equipped') {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                else if (filter === 'carried' && location === 'carried') {
+                                    row.parents(".in-container").css("display", "");
+                                    row.css("display", "");
+                                }
+                                break;
+                            }                                            
                         }
+                         
                     });
                 }
 

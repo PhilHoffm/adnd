@@ -31,6 +31,7 @@
 //   padding: 0;
 //   box-sizing: border-box;
 //   color: --default-color;
+//   color: --default-color;
 // }
 
 .hidden {
@@ -89,7 +90,7 @@ legend {
     text-align: left;
     font-weight: bolder;
     background: var(--ars_purple_dark);
-    border: 0.5px solid var(--ars_red);
+    // border: 0.5px solid var(--ars_red);
     padding: 3px 0px;
     font-size: var(--font-size-13);
     color: #fff;
@@ -152,3 +153,4 @@ input[disabled] {
 ol.subdirectory {
     margin-left: 10px;
 }
+
