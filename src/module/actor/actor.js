@@ -2124,6 +2124,9 @@ export class ARSActor extends Actor {
                     );
                     if (combine) {
                         const addQuantity = parseInt(newItem.system.quantity);
+                        // this is a way to avoid double checking encumbrance, we check
+                        // at end of creation.
+                        itemFound.skipEncumbranceCheck = true;
                         await itemFound.update({
                             "system.quantity":
                                 parseInt(itemFound.system.quantity) +
@@ -2290,6 +2293,10 @@ export class ARSActor extends Actor {
                 // console.log("actor.js createEmbeddedDocuments", error);
             }
 
+            // item added, recalculate encumbrance, can't seem to trigger this anywhere else.
+            const token = this.getToken();
+            // deal with automated encumbrance status effects
+            if (token) token.updateEncumbranceStatus();
             return items;
         }
         return undefined;
