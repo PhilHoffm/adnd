@@ -695,6 +695,9 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     activateListeners(html) {
+        this.html = html;
+        this.initializeCollapseables(html);
+
         // example:
         // item selection - ctrl + click using event delegation static @form container
         // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
@@ -765,9 +768,9 @@ export class ARSActorSheet extends ActorSheet {
         };
 
         // draglinks
-        dragLinks.each((i, draglink) => {
-            draglink.setAttribute("draggable", true);
-            draglink.addEventListener("dragstart", _dragLinkHandler, false);
+        dragLinks.each(function () {
+            this.setAttribute("draggable", true);
+            this.addEventListener("dragstart", _dragLinkHandler, false);
         });
 
         // Everything below here is only needed if the sheet is editable
@@ -775,15 +778,15 @@ export class ARSActorSheet extends ActorSheet {
 
         // Item Dragging
         let _dragHandler = (ev) => this._onDragItemStart(ev);
-        invItems.each((i, li) => {
+        invItems.each(function () {
             // console.log("actor-sheet.js _dragHandler", [li])
-            li.setAttribute("draggable", true);
-            li.addEventListener("dragstart", _dragHandler, false);
+            this.setAttribute("draggable", true);
+            this.addEventListener("dragstart", _dragHandler, false);
         });
-        invLootCoins.each((i, li) => {
+        invLootCoins.each(function () {
             // console.log("actor-sheet.js _dragHandler", [li])
-            li.setAttribute("draggable", true);
-            li.addEventListener("dragstart", _dragHandler, false);
+            this.setAttribute("draggable", true);
+            this.addEventListener("dragstart", _dragHandler, false);
         });
 
         // owner specific listeners
@@ -792,7 +795,7 @@ export class ARSActorSheet extends ActorSheet {
                 if (await dialogManager.confirm("Perform long rest?", "Rest")) {
                     this.actor.longRest(
                         await dialogManager.confirm(
-                            "Consume food/water for this rest?",
+                            "Consume provisions for this rest?",
                             "Consume Daily"
                         )
                     );
@@ -801,8 +804,6 @@ export class ARSActorSheet extends ActorSheet {
 
             btnInit.click((event) => this._initiativeRoll(event));
 
-            // TODO switch to a non-jquery for all the event listeners at some point
-            // html[0].querySelector(".item .item-name").addEventListener("click", event => this._onItemSummary(event));
             // html.find(".item .item-name").click((event) => this._onItemSummary(event));
             btnApplyExp.on("click", this._applyExperience.bind(this));
 
@@ -1187,6 +1188,78 @@ export class ARSActorSheet extends ActorSheet {
         this._disableOverriddenFields(html);
     }
 
+    /**
+     * Initialize collapsables
+     */
+    initializeCollapseables(html) {
+        // Initialize each list item and associated div based on local storage for memslots
+        // const listItems = document.querySelectorAll(".memslot-collapse");
+        // const listItems = html.find(".memslot-collapse").toArray();
+        const listItems = html[0].querySelectorAll(".memslot-collapse");
+
+        listItems.forEach((item) => {
+            const spellType = item.getAttribute("data-type");
+            const level = item.getAttribute("data-level");
+            const key = `${spellType}-${level}`;
+            this.toggleMemorizationCollapseable(html, key, true);
+        });
+    }
+
+    /**
+     *
+     * Toggle memorization collapseable or initialize (skipSet)
+     *
+     * @param {*} localKey
+     * @param {*} skipSet
+     *
+     */
+    toggleMemorizationCollapseable(html, localKey, skipSet = false) {
+        const id = this.actor.id;
+        const saveKey = `${id}-${localKey}}`;
+
+        const tooltipElem = html.find(`#tooltip-${localKey}`)[0];
+        const iconElem = html.find(`#icon-${localKey}`)[0];
+        const expandElem = html.find(`#expand-${localKey}`)[0];
+
+        // const tooltipElem = document.getElementById(`tooltip-${localKey}`);
+        // const iconElem = document.getElementById(`icon-${localKey}`);
+        // const expandElem = document.getElementById(`expand-${localKey}`);
+
+        const localStorageData = localStorage.getItem(saveKey);
+        let isCollapsed =
+            localStorageData === "true" ||
+            localStorageData === undefined ||
+            localStorageData === null;
+
+        if (!skipSet) localStorage.setItem(saveKey, !isCollapsed);
+        const currentCollapsed = skipSet ? isCollapsed : !isCollapsed;
+        if (currentCollapsed) {
+            tooltipElem.setAttribute(
+                "data-tooltip",
+                game.i18n.localize("ARS.tooltip.expandview")
+            );
+            iconElem.classList.remove("fa-caret-down");
+            iconElem.classList.add("fa-caret-right");
+            expandElem.style.display = "none";
+        } else {
+            tooltipElem.setAttribute(
+                "data-tooltip",
+                game.i18n.localize("ARS.tooltip.collapseview")
+            );
+            iconElem.classList.remove("fa-caret-right");
+            iconElem.classList.add("fa-caret-down");
+            expandElem.style.display = "block";
+        }
+        // console.log("actor-sheet.js toggleMemorizationCollapseable", {
+        //     html,
+        //     tooltipElem,
+        //     iconElem,
+        //     expandElem,
+        //     isCollapsed,
+        //     currentCollapsed,
+        //     localKey,
+        // });
+    }
     /* -------------------------------------------- */
 
     /**
@@ -1481,15 +1554,15 @@ export class ARSActorSheet extends ActorSheet {
         const index = li.dataset.index;
         const level = li.dataset.level || 0;
 
-        console.log("actor-sheet.js", "memorizationControl", {
-            element,
-            dataset,
-            li,
-            level,
-            index,
-            type,
-            actionToPerform,
-        });
+        // console.log("actor-sheet.js memorizationControl", {
+        //     element,
+        //     dataset,
+        //     li,
+        //     level,
+        //     index,
+        //     type,
+        //     actionToPerform,
+        // });
 
         if (actionToPerform) {
             let memSlots = foundry.utils.deepClone(
@@ -1502,16 +1575,9 @@ export class ARSActorSheet extends ActorSheet {
 
             let confirmed = false;
             if (["toggle-collapse"].includes(actionToPerform)) {
-                // toggle flag to collapse/expand the view of combat tab memorized spells by level
-                const currentExpanded = await this.actor.getFlag(
-                    "world",
-                    `memslotview.${type}.${level}`
-                );
-                this.actor.setFlag(
-                    "world",
-                    `memslotview.${type}.${level}`,
-                    !currentExpanded
-                );
+                const rootHtml = $(element).closest(".app");
+                const localKey = `${type}-${level}`;
+                this.toggleMemorizationCollapseable(rootHtml, localKey);
             } else {
                 confirmed = await dialogManager.confirm(
                     `Are you sure you want to ${actionToPerform} this spell?`
