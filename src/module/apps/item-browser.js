@@ -292,7 +292,7 @@ export class ARSItemBrowser extends Application {
                 }
             }
         }
-    }
+    } // end activeListeners
 
     /** @override to add item population */
     async _render(force = false, options = {}) {

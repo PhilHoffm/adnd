@@ -90,7 +90,7 @@ export default function () {
     });
 
     Hooks.on("updateItem", (item, context, diff, id) => {
-        // console.log("hooks.js updateItem", { item, context, diff, id });
+        console.log("hooks.js updateItem", { item, context, diff, id });
         if (game.user.isGM) {
             if (
                 item.actor &&
@@ -106,7 +106,10 @@ export default function () {
             }
             if (item.actor) {
                 // GM manages the encumbrance statuses
-                if (["character", "npc"].includes(item.actor.type)) {
+                if (
+                    !item.skipEncumbranceCheck &&
+                    ["character", "npc"].includes(item.actor.type)
+                ) {
                     const token = item.actor.getToken();
                     // deal with automated encumbrance status effects
                     if (token) token.updateEncumbranceStatus();
