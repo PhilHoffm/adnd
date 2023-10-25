@@ -237,9 +237,12 @@ export class ARSActorSheet extends ActorSheet {
                 lootCount
             );
 
-            const itemName = item.system.attributes.identified
-                ? item.name
-                : `${game.i18n.localize("ARS.unknown")} ${ITEM_TYPE.GENERIC}`;
+            const itemName =
+                game.user.isGM || item.system.attributes.identified
+                    ? item.name
+                    : `${game.i18n.localize("ARS.unknown")} ${
+                          ITEM_TYPE.GENERIC
+                      }`;
 
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
@@ -692,7 +695,6 @@ export class ARSActorSheet extends ActorSheet {
 
     /** @override */
     activateListeners(html) {
-
         // example:
         // item selection - ctrl + click using event delegation static @form container
         // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
@@ -1026,64 +1028,100 @@ export class ARSActorSheet extends ActorSheet {
                     // foreach item search match
                     items.each(function () {
                         let row = $(this),
-                            type = (row.attr("data-type") || "").trim().toLowerCase(),
-                            isMagic = (row.attr("data-magic") || "").trim().toLowerCase() === 'true',
-                            location =  (row.attr("data-location") || "").trim().toLowerCase(),
-                            identified = (row.attr("data-identified") || "").trim().toLowerCase() === 'true';                             
-                        
+                            type = (row.attr("data-type") || "")
+                                .trim()
+                                .toLowerCase(),
+                            isMagic =
+                                (row.attr("data-magic") || "")
+                                    .trim()
+                                    .toLowerCase() === "true",
+                            location = (row.attr("data-location") || "")
+                                .trim()
+                                .toLowerCase(),
+                            identified =
+                                (row.attr("data-identified") || "")
+                                    .trim()
+                                    .toLowerCase() === "true";
+
                         // filter
-                        switch(filter) {
-                            case 'weapon':
-                            case 'armor':
-                            case 'gear':
-                            case 'container': {
-                                if (type  === filter) {
-                                    row.parents(".in-container").css("display", "");
+                        switch (filter) {
+                            case "weapon":
+                            case "armor":
+                            case "gear":
+                            case "container": {
+                                if (type === filter) {
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
                                 }
                                 break;
                             }
-                            case 'magic': {
+                            case "magic": {
                                 if (isMagic) {
-                                    row.parents(".in-container").css("display", "");
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
                                 }
                                 break;
                             }
-                            case 'indentified': 
-                            case 'unidentified': {
-                                if (filter === 'indentified' && identified) {
-                                    row.parents(".in-container").css("display", "");
+                            case "indentified":
+                            case "unidentified": {
+                                if (filter === "indentified" && identified) {
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
-                                }
-                                else if (filter === 'unidentified' && !identified) {
-                                    row.parents(".in-container").css("display", "");
+                                } else if (
+                                    filter === "unidentified" &&
+                                    !identified
+                                ) {
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
                                 }
                                 break;
                             }
-                            case 'unidentified': {                           
+                            case "unidentified": {
                                 if (!identified) {
-                                    row.parents(".in-container").css("display", "");
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
                                 }
                                 break;
                             }
-                            case 'equipped': 
-                            case 'carried': {
-                           
-                                if (filter === 'equipped' && location === 'equipped') {
-                                    row.parents(".in-container").css("display", "");
+                            case "equipped":
+                            case "carried": {
+                                if (
+                                    filter === "equipped" &&
+                                    location === "equipped"
+                                ) {
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
-                                }
-                                else if (filter === 'carried' && location === 'carried') {
-                                    row.parents(".in-container").css("display", "");
+                                } else if (
+                                    filter === "carried" &&
+                                    location === "carried"
+                                ) {
+                                    row.parents(".in-container").css(
+                                        "display",
+                                        ""
+                                    );
                                     row.css("display", "");
                                 }
                                 break;
-                            }                                            
+                            }
                         }
-                         
                     });
                 }
 

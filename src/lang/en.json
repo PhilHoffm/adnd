@@ -456,6 +456,7 @@
                 "ac": "AC",
                 "type": "Type"
             },
+            "refreshCompendiums": "Refresh Compendiums",
             "school": "School",
             "sphere": "Sphere",
             "type": "Type",
