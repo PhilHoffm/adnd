@@ -370,7 +370,7 @@ export class DiceManager {
             });
             const formula =
                 dd.formula +
-                (bonusFormula.length ? bonusFormula.join("+") : "");
+                (bonusFormula.length ? ` + ${bonusFormula.join("+")}` : "");
 
             // console.log("dice.js processSave _processSave", { rollData, formula });
 
@@ -518,7 +518,11 @@ export class DiceManager {
         }
 
         if (bSaveCheck) {
-            dd.options.formula = `${dd.formula} + ${dd.action.saveCheck.formula}`;
+            dd.options.formula =
+                dd.options.formula +
+                (dd.action.saveCheck.formula
+                    ? `+ ${dd.action.saveCheck.formula}`
+                    : "");
             DiceManager.processSave(dd);
         }
         if (bAbilityCheck) {
