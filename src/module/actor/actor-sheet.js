@@ -1192,16 +1192,21 @@ export class ARSActorSheet extends ActorSheet {
      * Initialize collapsables
      */
     initializeCollapseables(html) {
-        // Initialize each list item and associated div based on local storage for memslots
-        // const listItems = document.querySelectorAll(".memslot-collapse");
-        // const listItems = html.find(".memslot-collapse").toArray();
+        //initialize memslot state
         const listItems = html[0].querySelectorAll(".memslot-collapse");
-
         listItems.forEach((item) => {
             const spellType = item.getAttribute("data-type");
             const level = item.getAttribute("data-level");
             const key = `${spellType}-${level}`;
             this.toggleMemorizationCollapseable(html, key, true);
+        });
+
+        // initialize containers
+        const listContainers = html[0].querySelectorAll(".container-collapse");
+        listContainers.forEach((item) => {
+            const containerId = item.getAttribute("data-container-id");
+            const containerKey = containerId;
+            this.toggleInventoryCollapseable(html, containerKey, true);
         });
     }
 
@@ -1217,9 +1222,9 @@ export class ARSActorSheet extends ActorSheet {
         const id = this.actor.id;
         const saveKey = `${id}-${localKey}}`;
 
-        const tooltipElem = html.find(`#tooltip-${localKey}`)[0];
-        const iconElem = html.find(`#icon-${localKey}`)[0];
-        const expandElem = html.find(`#expand-${localKey}`)[0];
+        const tooltipElem = html.find(`#memslot-tooltip-${localKey}`)[0];
+        const iconElem = html.find(`#memslot-icon-${localKey}`)[0];
+        const expandElem = html.find(`#memslot-expand-${localKey}`)[0];
 
         // const tooltipElem = document.getElementById(`tooltip-${localKey}`);
         // const iconElem = document.getElementById(`icon-${localKey}`);
@@ -1259,6 +1264,47 @@ export class ARSActorSheet extends ActorSheet {
         //     currentCollapsed,
         //     localKey,
         // });
+    }
+
+    /**
+     *
+     * toggle collapsing containers and store state in localStorage
+     *
+     * @param {*} html
+     * @param {*} localKey
+     * @param {*} skipSet
+     * @returns
+     */
+    toggleInventoryCollapseable(html, localKey, skipSet = false) {
+        const id = this.actor.id;
+        const saveKey = `${id}-${localKey}}`;
+
+        const expandElem = html.find(
+            `#inventory-container-expand-${localKey}`
+        )[0];
+
+        const iconElem = html.find(`#inventory-container-icon-${localKey}`)[0];
+
+        // container with nothing in it
+        if (!iconElem) return;
+
+        const localStorageData = localStorage.getItem(saveKey);
+        let isCollapsed =
+            localStorageData === "true" ||
+            localStorageData === undefined ||
+            localStorageData === null;
+
+        if (!skipSet) localStorage.setItem(saveKey, !isCollapsed);
+        const currentCollapsed = skipSet ? isCollapsed : !isCollapsed;
+        if (currentCollapsed) {
+            iconElem.classList?.remove("fa-caret-down");
+            iconElem.classList.add("fa-caret-right");
+            expandElem.style.display = "none";
+        } else {
+            iconElem.classList?.remove("fa-caret-right");
+            iconElem.classList.add("fa-caret-down");
+            expandElem.style.display = "block";
+        }
     }
     /* -------------------------------------------- */
 
@@ -1780,17 +1826,13 @@ export class ARSActorSheet extends ActorSheet {
     async onItemImageClicked(event, html) {
         let parentData = event.currentTarget.parentElement.dataset;
         if (parentData.type == "container") {
-            const itemContainer = this.actor.getEmbeddedDocument(
-                "Item",
-                parentData.id
-            );
-            const hiddenState =
-                itemContainer.getFlag("world", "display.collapsedState") ||
-                "block";
-            const newState = hiddenState === "none" ? "block" : "none";
-            itemContainer.setFlag("world", "display.collapsedState", newState);
-            // html.find(`.in-container[data-container-id='${parentData.id}']`).toggle();
-            // console.log("actor-sheet.js onItemImageClicked", { itemContainer, hiddenState, newState, parentData }, parentData.id)
+            const rootHtml = $(event.currentTarget).closest(".app");
+
+            const containerId = html
+                .find(`#inventory-container-expand-${parentData.itemId}`)[0]
+                .getAttribute("data-container-id");
+            if (containerId)
+                this.toggleInventoryCollapseable(rootHtml, containerId);
         }
     }
 
