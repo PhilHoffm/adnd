@@ -5,25 +5,18 @@
     {{!-- hide No-Drop items when looting --}}
 {{else}}
     <li class="item item-entry flexrow reveal-hidden 
-        {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}"
-        data-id="{{item.id}}" 
-        data-item-id="{{item.id}}" 
-        data-magic="{{item.system.attributes.magic}}"
-        data-identified="{{item.system.attributes.identified}}"
-        data-location="{{item.system.location.state}}"
-        data-name="{{item.name}}" 
-        data-type="{{item.type}}" 
-        data-loot="{{looting}}"
-        data-uuid="{{item.uuid}}">
+        {{#if (eq item.type 'currency')}} inventory-currency-item {{/if}}" data-id="{{item.id}}"
+        data-item-id="{{item.id}}" data-magic="{{item.system.attributes.magic}}"
+        data-identified="{{item.system.attributes.identified}}" data-location="{{item.system.location.state}}"
+        data-name="{{item.name}}" data-type="{{item.type}}" data-loot="{{looting}}" data-uuid="{{item.uuid}}">
 
         <div class="item-image">
             <img src="{{item.img}}" data-tooltip="{{item.name}}" />
         </div>
         <div class="flexrow">
             {{#if item.contains}}
-                {{#if (eq item.flags.world.display.collapsedState 'none')}}
-                    <div class="item-container-collapsed"><i class="fas fa-caret-right"></i></div>
-                {{/if}}
+                <div class="item-container-collapsed"><i class="fas fa-caret-right"
+                        id="inventory-container-icon-{{item.id}}"></i></div>
             {{/if}}
             <div class="item-name text-trunc {{item.css}} item-preview">
                 <h4>
@@ -59,8 +52,8 @@
         </div>
     </li>
     {{#if item.contains}}
-        <div class="in-container" data-container-id="{{item.id}}"
-            style="display: {{item.flags.world.display.collapsedState}}">
+        <div class="container-collapse in-container" data-container-id="{{item.id}}"
+            id="inventory-container-expand-{{item.id}}" style="display:none">
             {{#each item.contains as |subItem subId|}}
                 {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
             {{/each}}
