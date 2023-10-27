@@ -145,6 +145,16 @@ export function buildActionGroups(object, data) {
             const actionList = object.system.actions.filter((action) => {
                 return action.name === entry.name;
             });
+
+            // const saveKey = `${object.id}-${entry}`;
+            // const localStorageData = localStorage.getItem(saveKey);
+            // let isCollapsed =
+            //     localStorageData === "none" ||
+            //     localStorageData === undefined ||
+            //     localStorageData === null;
+
+            // const collapsedState = isCollapsed;
+
             const collapsedState =
                 object.getFlag(
                     "world",
@@ -662,16 +672,43 @@ export async function toggleActionView(event) {
     // console.log("action.js toggleActionView", { event })
 
     const element = event.currentTarget;
-    const dataset = element.dataset;
+    // const dataset = element.dataset;
     const li = element.closest("li");
-    const actionGroup = li.dataset.actionGroup;
-    const sourceUuid = li.dataset.sourceUuid;
+    // const actionGroup = li.dataset.actionGroup;
+    const sourceUuid = li.getAttribute("data-source-uuid");
     const sourceObject = await fromUuid(sourceUuid);
+
+    const actionGroup = li.getAttribute("data-action-group");
 
     const source =
         sourceObject.documentName === "Token"
             ? sourceObject.actor
             : sourceObject;
+
+    // const rootHtml = $(element).closest(".action-block");
+    // const iconElem = rootHtml.find(
+    //     `#action-icon-${encodeURIComponent(actionGroup)}`
+    // )[0];
+    // const expandElem = rootHtml.find(
+    //     `#action-expand-${encodeURIComponent(actionGroup)}`
+    // )[0];
+
+    // const saveKey = `${source.id}-${actionGroup}`;
+    // const localStorageData = localStorage.getItem(saveKey);
+    // let isCollapsed =
+    //     localStorageData === "none" ||
+    //     localStorageData === undefined ||
+    //     localStorageData === null;
+
+    //toggle collapse
+    // const currentCollapsed = isCollapsed ? "block" : "none";
+
+    // localStorage.setItem(saveKey, currentCollapsed);
+    // const groupAction = (sourceObject.system.actionList[
+    //     actionGroup
+    // ].collapsedState = currentCollapsed);
+
+    //--
 
     const collapsedState =
         source.getFlag(
@@ -684,6 +721,16 @@ export async function toggleActionView(event) {
         `actions.${actionGroup}.display.collapsedState`,
         newState
     );
+
+    // if (newState === "none") {
+    //     iconElem.classList?.remove("fa-caret-down");
+    //     iconElem.classList.add("fa-caret-right");
+    //     expandElem.style.display = "none";
+    // } else {
+    //     iconElem.classList?.remove("fa-caret-right");
+    //     iconElem.classList.add("fa-caret-down");
+    //     expandElem.style.display = "block";
+    // }
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 }

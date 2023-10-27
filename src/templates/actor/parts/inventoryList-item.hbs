@@ -53,8 +53,7 @@
     </li>
     {{#if item.contains}}
         <div class="container-collapse in-container" data-container-id="{{item.id}}"
-            id="inventory-container-expand-{{item.id}}" style="display:none"
-            {{!-- style="display: {{item.flags.world.display.collapsedState}}" --}}>
+            id="inventory-container-expand-{{item.id}}" style="display:none">
             {{#each item.contains as |subItem subId|}}
                 {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=subItem config=@root.config}}
             {{/each}}
