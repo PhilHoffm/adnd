@@ -1,7 +1,7 @@
-import * as debug from "../debug.js";
-import * as utilitiesManager from "../utilities.js";
-import * as effectManager from "../effect/effects.js";
-import { ARS } from "../config.js";
+import * as debug from '../debug.js';
+import * as utilitiesManager from '../utilities.js';
+import * as effectManager from '../effect/effects.js';
+import { ARS } from '../config.js';
 
 /**
  * Token is a PlaceableObject and we need to manipulate certain views of things for it.
@@ -19,35 +19,24 @@ export class ARSToken extends Token {
 
     get hasAura() {
         if (this.document.actor) {
-            const auraEffects = this.document.actor
-                .getActiveEffects()
-                .filter((effect) => {
-                    return effect.changes.some((changes) => {
-                        return changes.key.toLowerCase() === "special.aura";
-                    });
+            const auraEffects = this.document.actor.getActiveEffects().filter((effect) => {
+                return effect.changes.some((changes) => {
+                    return changes.key.toLowerCase() === 'special.aura';
                 });
+            });
             return auraEffects;
         }
         return undefined;
     }
 
     get isFriendly() {
-        return (
-            this.document.disposition ==
-            game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY
-        );
+        return this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.FRIENDLY;
     }
     get isNeutral() {
-        return (
-            this.document.disposition ==
-            game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL
-        );
+        return this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.NEUTRAL;
     }
     get isHostile() {
-        return (
-            this.document.disposition ==
-            game.ars.const.TOKEN_DISPOSITIONS.HOSTILE
-        );
+        return this.document.disposition == game.ars.const.TOKEN_DISPOSITIONS.HOSTILE;
     }
 
     /**@override */
@@ -74,24 +63,21 @@ export class ARSToken extends Token {
             if (auraConfig) {
                 // this._checkAuras();
                 if (this.auraContainer?.removeChildren) {
-                    this.auraContainer
-                        .removeChildren()
-                        .forEach((a) => a.destroy());
+                    this.auraContainer.removeChildren().forEach((a) => a.destroy());
                 }
                 if (auraConfig.isEnabled) {
                     let hasPermission = false;
                     if (
                         !auraConfig.permission ||
-                        auraConfig.permission === "all" ||
-                        (auraConfig.permission === "gm" && game.user.isGM)
+                        auraConfig.permission === 'all' ||
+                        (auraConfig.permission === 'gm' && game.user.isGM)
                     ) {
                         hasPermission = true;
                     } else {
-                        hasPermission =
-                            !!this.document?.actor?.testUserPermission(
-                                game.user,
-                                auraConfig.permission.toUpperCase()
-                            );
+                        hasPermission = !!this.document?.actor?.testUserPermission(
+                            game.user,
+                            auraConfig.permission.toUpperCase()
+                        );
                     }
 
                     // console.log("ARSToken TokenAura _updateAuras 2 ===>", { auraConfig, hasPermission })
@@ -112,12 +98,12 @@ export class ARSToken extends Token {
         } else {
             // populate defaults some defaults to avoid recreation issues
             if (this.isOwner)
-                this.document.setFlag("world", "aura", {
+                this.document.setFlag('world', 'aura', {
                     isEnabled: false,
-                    color: "#ffffff",
+                    color: '#ffffff',
                     opacity: 0.35,
                     distance: 10,
-                    permission: "gm",
+                    permission: 'gm',
                 });
         }
         this.updateActiveEffectAura();
@@ -126,26 +112,21 @@ export class ARSToken extends Token {
     updateActiveEffectAura() {
         if (this.document.actor) {
             // get all the aura effects that are active
-            const auraEffects = this.document.actor
-                ?.getActiveEffects()
-                .filter((effect) => {
-                    return effect.changes.some((changes) => {
-                        return changes.key.toLowerCase() === "special.aura";
-                    });
+            const auraEffects = this.document.actor?.getActiveEffects().filter((effect) => {
+                return effect.changes.some((changes) => {
+                    return changes.key.toLowerCase() === 'special.aura';
                 });
+            });
 
             // console.log("token.js updateActiveEffectAura", { auraEffects });
 
             for (const effect of auraEffects) {
-                const auraInfo = effectManager.getAuraInfo(
-                    effect,
-                    this.document
-                );
+                const auraInfo = effectManager.getAuraInfo(effect, this.document);
 
                 let hasPermission = false;
                 const permissionLowerCase = auraInfo?.permission?.toLowerCase();
                 switch (permissionLowerCase) {
-                    case "all":
+                    case 'all':
                         {
                             hasPermission = true;
                         }
@@ -155,7 +136,7 @@ export class ARSToken extends Token {
                     //     hasPermission = game.user.isGM;
                     // } break;
 
-                    case "owner":
+                    case 'owner':
                         {
                             hasPermission = this.actor?.isOwner;
                         }
@@ -170,20 +151,12 @@ export class ARSToken extends Token {
                 // console.log("token.js updateActiveEffectAura", { distance, color, faction, isSquare, opacity })
                 // if (auraInfo && (auraInfo.visibleAura || game.user.isGM)) {
                 if (auraInfo && hasPermission) {
-                    const aura = new TokenAura(
-                        this,
-                        auraInfo.distance,
-                        auraInfo.color,
-                        auraInfo.isSquare,
-                        auraInfo.opacity
-                    );
+                    const aura = new TokenAura(this, auraInfo.distance, auraInfo.color, auraInfo.isSquare, auraInfo.opacity);
                     this.auraContainer.addChild(aura);
                 }
             }
         } else {
-            ui.notifications.error(
-                `Token: ${this.name} does not have an associated actor.`
-            );
+            ui.notifications.error(`Token: ${this.name} does not have an associated actor.`);
         }
     }
 
@@ -322,7 +295,7 @@ class TokenAura extends PIXI.Graphics {
         if (!this.reverseMaskfilter) {
             this.reverseMaskfilter = ReverseMaskFilter.create({
                 uMaskSampler: canvas.primary.tokensRenderTexture,
-                channel: "a",
+                channel: 'a',
             });
             this.reverseMaskfilter.blendMode = PIXI.BLEND_MODES.NORMAL;
         }
@@ -349,11 +322,9 @@ export class ARSTokenDocument extends TokenDocument {
      */
     getName() {
         // console.log("token.js getName() ARSTokenDocument", this)
-        if (["npc", "lootable"].includes(this?.actor?.type)) {
+        if (['npc', 'lootable'].includes(this?.actor?.type)) {
             if (!game.user.isGM && !this.actor.isIdentified) {
-                return this.actor?.alias
-                    ? this.actor.alias
-                    : game.i18n.localize("ARS.unknownActor");
+                return this.actor?.alias ? this.actor.alias : game.i18n.localize('ARS.unknownActor');
             }
         }
         return this.name;
@@ -385,31 +356,31 @@ export class ARSTokenDocument extends TokenDocument {
          */
         // const checkThese = ['attributes', 'abilities', 'details', 'power'];
         const ignoreThese = [
-            "contains",
-            "containedIn",
-            "config",
-            "matrix",
-            "classes",
-            "inventory",
-            "memorizations",
-            "spellInfo",
-            "actionInventory",
-            "gear",
-            "containers",
-            "skills",
-            "weapons",
-            "spells",
-            "races",
-            "rank",
-            "proficiencies",
-            "activeClasses",
-            "armorClass",
-            "abilityList",
-            "actionList",
-            "actions",
-            "itemActionCount",
-            "mods",
-            "actionCount",
+            'contains',
+            'containedIn',
+            'config',
+            'matrix',
+            'classes',
+            'inventory',
+            'memorizations',
+            'spellInfo',
+            'actionInventory',
+            'gear',
+            'containers',
+            'skills',
+            'weapons',
+            'spells',
+            'races',
+            'rank',
+            'proficiencies',
+            'activeClasses',
+            'armorClass',
+            'abilityList',
+            'actionList',
+            'actions',
+            'itemActionCount',
+            'mods',
+            'actionCount',
         ];
 
         let reducedData = duplicate(data);
@@ -436,7 +407,7 @@ export class ARSTokenDocument extends TokenDocument {
             bright: token.actor.prototypeToken.light.bright || 0,
             angle: token.actor.prototypeToken.light.angle || 0,
             alpha: token.actor.prototypeToken.light.alpha || 0.5,
-            color: token.actor.prototypeToken.light.color || "#FFFFFF",
+            color: token.actor.prototypeToken.light.color || '#FFFFFF',
             luminosity: token.actor.prototypeToken.light.luminosity,
             animation: {
                 type: token.actor.prototypeToken.light.animation.type || 0,
@@ -448,12 +419,10 @@ export class ARSTokenDocument extends TokenDocument {
             // Loop through each change in the effect
             for (const change of effect.changes) {
                 // If the change key is special.light and has a value
-                if (change.key === "special.light" && change.value.length) {
+                if (change.key === 'special.light' && change.value.length) {
                     try {
                         const details = JSON.parse(change.value.toLowerCase());
-                        const color = ARS.htmlBasicColors[details.color]
-                            ? ARS.htmlBasicColors[details.color]
-                            : details.color;
+                        const color = ARS.htmlBasicColors[details.color] ? ARS.htmlBasicColors[details.color] : details.color;
                         const dim = parseInt(details.dim) || 0;
                         const bright = parseInt(details.bright) || dim;
                         const angle = parseInt(details.angle) || 360;
@@ -468,10 +437,8 @@ export class ARSTokenDocument extends TokenDocument {
                             light.bright = bright;
                             light.angle = angle;
                             light.color = color;
-                            light.luminosity = isNaN(luminosity)
-                                ? token.light.luminosity
-                                : luminosity;
-                            light.animation.type = animationType ?? "";
+                            light.luminosity = isNaN(luminosity) ? token.light.luminosity : luminosity;
+                            light.animation.type = animationType ?? '';
                             light.alpha = alpha;
                         }
                     } catch (err) {
@@ -511,7 +478,7 @@ export class ARSTokenDocument extends TokenDocument {
             enabled: false,
             range: 0,
             sightAngle: 360,
-            visionMode: "basic",
+            visionMode: 'basic',
         };
         let detectionModes = token.actor.prototypeToken.detectionModes;
 
@@ -520,20 +487,17 @@ export class ARSTokenDocument extends TokenDocument {
             // Iterate through effect changes
             for (const change of effect.changes) {
                 // Check if the change affects vision and has a value
-                if (change.key === "special.vision" && change.value.length) {
+                if (change.key === 'special.vision' && change.value.length) {
                     // we need some of these to not have case adjusted
                     const details = JSON.parse(change.value);
                     //
-                    const detailsLowerCase = JSON.parse(
-                        change.value.toLowerCase()
-                    );
+                    const detailsLowerCase = JSON.parse(change.value.toLowerCase());
 
                     try {
                         // Parse change value as JSON
                         const range = parseInt(detailsLowerCase.range);
-                        const sightAngle =
-                            parseInt(detailsLowerCase.angle) || 360;
-                        const visionMode = detailsLowerCase.mode || "basic";
+                        const sightAngle = parseInt(detailsLowerCase.angle) || 360;
+                        const visionMode = detailsLowerCase.mode || 'basic';
 
                         // Update vision settings if the new range is greater or default is 0
                         if (sight.range === 0 || sight.range < range) {
@@ -549,8 +513,7 @@ export class ARSTokenDocument extends TokenDocument {
                         );
                     }
 
-                    const effectDetectionModes =
-                        details.detectionModes || undefined;
+                    const effectDetectionModes = details.detectionModes || undefined;
                     if (effectDetectionModes) {
                         detectionModes = effectDetectionModes;
                     }
@@ -571,10 +534,9 @@ export class ARSTokenDocument extends TokenDocument {
             let visionRange = 0;
 
             // Handle NPC vision settings
-            if (token.actor.type === "npc") {
+            if (token.actor.type === 'npc') {
                 const visionCheck = `${token.actor.system?.specialDefenses} ${token.actor.system?.specialAttacks}`;
-                const [match, ...remain] =
-                    visionCheck.match(/vision (\d+)/i) || [];
+                const [match, ...remain] = visionCheck.match(/vision (\d+)/i) || [];
                 visionRange = match ? parseInt(remain[0]) : 0;
 
                 if (visionRange) {
@@ -584,7 +546,7 @@ export class ARSTokenDocument extends TokenDocument {
                     setSight(token.actor);
                 }
                 // Handle character vision settings
-            } else if (token.actor.type === "character") {
+            } else if (token.actor.type === 'character') {
                 setSight(token.actor);
             }
         }
@@ -598,7 +560,7 @@ export class ARSTokenDocument extends TokenDocument {
         if (game.user.isGM && game.ars.config.settings.automateVision) {
             const [sight, detectionModes] = this.getSightSettings();
             // Check if the actor has the 'blind' status effect
-            const blind = this.actor.hasStatusEffect("blind");
+            const blind = this.actor.hasStatusEffect('blind');
 
             // If the actor is not blind, update the token's vision settings
             if (!blind) {
@@ -606,9 +568,7 @@ export class ARSTokenDocument extends TokenDocument {
                     await this.update({ sight, detectionModes });
                     // await this.update({ detectionModes });
                 } catch (err) {
-                    console.warn(
-                        `${this.name}'s token update for vision failed. ${err}`
-                    );
+                    console.warn(`${this.name}'s token update for vision failed. ${err}`);
                 }
             }
         }
@@ -629,9 +589,7 @@ export class ARSTokenDocument extends TokenDocument {
         const sourceDocument = this;
         // console.log("token.js getDistance", { sourceDocument, tokenDocument })
         if (!tokenDocument) {
-            ui.notifications.error(
-                `token.js getDistance() requires tokenDocument target [${tokenDocument}]`
-            );
+            ui.notifications.error(`token.js getDistance() requires tokenDocument target [${tokenDocument}]`);
             return {};
         }
 
@@ -646,20 +604,14 @@ export class ARSTokenDocument extends TokenDocument {
         const gridUnits = canvas.scene.grid.units;
 
         // // figure out the size of the tokens so we can account for it's space
-        const sourceDisplacement =
-            Math.max(sourceDocument.height, sourceDocument.width) / 2;
-        const targetDisplacement =
-            Math.max(tokenDocument.height, tokenDocument.width) / 2;
+        const sourceDisplacement = Math.max(sourceDocument.height, sourceDocument.width) / 2;
+        const targetDisplacement = Math.max(tokenDocument.height, tokenDocument.width) / 2;
 
         const tokenDisplacement = sourceDisplacement + targetDisplacement;
         let tokenSpace = tokenDisplacement * gridSize;
 
-        const sourceCenter = positions
-            ? positions.source.center
-            : sourceToken.center;
-        const targetCenter = positions
-            ? positions.target.center
-            : targetToken.center;
+        const sourceCenter = positions ? positions.source.center : sourceToken.center;
+        const targetCenter = positions ? positions.target.center : targetToken.center;
         const ray = new Ray(sourceCenter, targetCenter);
 
         // console.log({ sourceToken, targetToken, positions }, `token.js Center ${sourceToken.name}: X:${sourceCenter.x} Y:${sourceCenter.y} and ${targetToken.name}: X:${targetCenter.x} Y:${targetCenter.y}`);
@@ -685,12 +637,9 @@ export class ARSTokenDocument extends TokenDocument {
         }
 
         // const rayDistance = Math.abs(ray.dx);
-        const between =
-            range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
+        const between = range > 0 ? Math.floor((range / gridSize) * gridDistance) : 0;
         if (game.ars?.config?.settings?.debugMode)
-            console.log(
-                `Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`
-            );
+            console.log(`Distance between ${sourceToken.name} and ${targetToken.name} is ${between} ${gridUnits}`);
         return between;
     }
 
@@ -700,20 +649,15 @@ export class ARSTokenDocument extends TokenDocument {
      * to relevant faction it affects.
      */
     async checkForAuras(hookData = undefined) {
-        if (["character", "npc"].includes(this?.actor?.type)) {
+        if (['character', 'npc'].includes(this?.actor?.type)) {
             if (game.ars?.config?.settings?.debugMode)
-                console.log(
-                    "token.js checkForAuras START->",
-                    { hookData },
-                    this.name,
-                    this
-                );
+                console.log('token.js checkForAuras START->', { hookData }, this.name, this);
             for (const tokenObj of canvas.tokens?.placeables) {
                 const token = tokenObj.document;
                 const allEffects = token.actor?.getActiveEffects();
                 const auraEffects = allEffects.filter((effect) => {
                     return effect.changes.some((changes) => {
-                        return changes.key.toLowerCase() === "special.aura";
+                        return changes.key.toLowerCase() === 'special.aura';
                     });
                 });
 
@@ -738,15 +682,11 @@ export class ARSTokenDocument extends TokenDocument {
         // console.log("token.js auraManagement", { effect, auraInfo })
         if (auraInfo) {
             // if token.object.center doesn't exist, the token is probably being/deleted or loaded in another scene
-            const tokenDistance = token?.object?.center
-                ? token.getDistance(t.document, positions)
-                : Infinity;
+            const tokenDistance = token?.object?.center ? token.getDistance(t.document, positions) : Infinity;
             // console.log("token.js auraManagement", { tokenDistance })
 
             // check that token disposition matches what aura is suppose to effect and they are in the aura
-            let activeTarget =
-                auraInfo.faction === "all" ||
-                t.document.disposition === auraInfo.disposition;
+            let activeTarget = auraInfo.faction === 'all' || t.document.disposition === auraInfo.disposition;
 
             // self aura
             // TODO: add various tests for affected faction
@@ -766,46 +706,40 @@ export class ARSTokenDocument extends TokenDocument {
                 //Check that effect isnt applied already
                 if (
                     !t.document.actor.effects.some((e) => {
-                        return (
-                            e.getFlag("world", "sourceAuraUUID") ===
-                            sourceAuraUUID
-                        );
+                        return e.getFlag('world', 'sourceAuraUUID') === sourceAuraUUID;
                     })
                 ) {
                     // get any effect that starts with ^aura.* so we can apply them for this aura
                     // strip out ^aura. and leave the rest
                     const auraChanges = effect.changes
-                        .filter((c) => c.key.toLowerCase().startsWith("aura."))
+                        .filter((c) => c.key.toLowerCase().startsWith('aura.'))
                         .map((oC) => {
                             const aC = duplicate(oC);
-                            aC.key = aC.key
-                                .toLowerCase()
-                                ?.replace(/^aura\./, "");
+                            aC.key = aC.key.toLowerCase()?.replace(/^aura\./, '');
                             return aC;
                         });
 
                     // create effect with relevant "changes" entries.
-                    const auraEffects =
-                        await t.document.actor.createEmbeddedDocuments(
-                            "ActiveEffect",
-                            [
-                                {
-                                    flags: {
-                                        core: {},
-                                        world: {
-                                            sourceAuraUUID: sourceAuraUUID,
-                                        },
+                    const auraEffects = await t.document.actor.createEmbeddedDocuments(
+                        'ActiveEffect',
+                        [
+                            {
+                                flags: {
+                                    core: {},
+                                    world: {
+                                        sourceAuraUUID: sourceAuraUUID,
                                     },
-                                    label: `AURA:${effect.name}`,
-                                    icon: effect.icon,
-                                    origin: `${token.actor.uuid}`,
-                                    "duration.startTime": game.time.worldTime,
-                                    transfer: false,
-                                    changes: auraChanges,
                                 },
-                            ],
-                            { parent: t.document.actor }
-                        );
+                                label: `AURA:${effect.name}`,
+                                icon: effect.icon,
+                                origin: `${token.actor.uuid}`,
+                                'duration.startTime': game.time.worldTime,
+                                transfer: false,
+                                changes: auraChanges,
+                            },
+                        ],
+                        { parent: t.document.actor }
+                    );
                 } else {
                     // token already had the effect
                 }
@@ -813,21 +747,15 @@ export class ARSTokenDocument extends TokenDocument {
                 // token out of aura, remove effects that were applied
                 const matchingIds = t.document.actor?.effects
                     .filter((e) => {
-                        return (
-                            e.getFlag("world", "sourceAuraUUID") ===
-                            sourceAuraUUID
-                        );
+                        return e.getFlag('world', 'sourceAuraUUID') === sourceAuraUUID;
                     })
                     .map((e) => e.id);
                 // console.log(`token.js checkForAuras matchingIds for ${t.document.name}`, { matchingIds })
                 if (matchingIds.length) {
-                    console.log("token.js auraManagement out of AURA REMOVE", {
+                    console.log('token.js auraManagement out of AURA REMOVE', {
                         matchingIds,
                     });
-                    await t.document.actor.deleteEmbeddedDocuments(
-                        "ActiveEffect",
-                        matchingIds
-                    );
+                    await t.document.actor.deleteEmbeddedDocuments('ActiveEffect', matchingIds);
                 }
             }
         }
@@ -839,36 +767,23 @@ export class ARSTokenDocument extends TokenDocument {
      */
     async checkForDanglingAuraEffects() {
         const auraAppliedEffects = this.actor.effects.filter((e) => {
-            return e.getFlag("world", "sourceAuraUUID");
+            return e.getFlag('world', 'sourceAuraUUID');
         });
         // console.log(`token.js checkForDanglingAuraEffects`, this.name, { auraAppliedEffects })
         if (auraAppliedEffects.length) {
             // console.log("token.js checkForDanglingAuraEffects", { auraAppliedEffects })
             for (const ae of auraAppliedEffects) {
-                const effectFromUUID = await fromUuid(
-                    ae.flags.world.sourceAuraUUID
-                );
-                if (
-                    !effectFromUUID ||
-                    effectFromUUID.disabled ||
-                    effectFromUUID.isSuppressed
-                ) {
+                const effectFromUUID = await fromUuid(ae.flags.world.sourceAuraUUID);
+                if (!effectFromUUID || effectFromUUID.disabled || effectFromUUID.isSuppressed) {
                     // console.log(`token.js checkForDanglingAuraEffects removing AE`, this.name, { ae }, ae.uuid)
                     await this.actor
-                        .deleteEmbeddedDocuments("ActiveEffect", [ae.id])
-                        .catch((err) =>
-                            console.log(`Cleanup of ${ae.id}: ${err}`)
-                        );
+                        .deleteEmbeddedDocuments('ActiveEffect', [ae.id])
+                        .catch((err) => console.log(`Cleanup of ${ae.id}: ${err}`));
                 } else if (effectFromUUID) {
                     const object = effectFromUUID.parent;
-                    if (["npc", "character"].includes(object.type)) {
+                    if (['npc', 'character'].includes(object.type)) {
                         const token = object.getToken();
-                        if (token != this)
-                            await this.auraManagement(
-                                token,
-                                this.object,
-                                effectFromUUID
-                            );
+                        if (token != this) await this.auraManagement(token, this.object, effectFromUUID);
                     }
                 }
                 // }
@@ -883,22 +798,17 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {boolean} disable - A boolean parameter to decide whether to disable the update or not. Default is `false`.
      */
     updateEncumbranceStatus(disable = false) {
-        const shouldUpdate =
-            disable || game.ars.config.settings.automateEncumbrance;
+        const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
         if (!shouldUpdate) return;
 
-        console.trace("updateEncumbranceStatus START");
+        console.trace('updateEncumbranceStatus START');
         // `encumbranceState` holds the current encumbrance state of the actor
         const encumbranceState = this.actor.encumbrance;
 
         // `tokenObj` is the object that we are operating on
         const tokenObj = this.object;
 
-        const hasValidTokenAndState =
-            !disable &&
-            tokenObj &&
-            encumbranceState &&
-            encumbranceState !== "unencumbered";
+        const hasValidTokenAndState = !disable && tokenObj && encumbranceState && encumbranceState !== 'unencumbered';
 
         if (hasValidTokenAndState) {
             const encumbranceName = `encumbrance-${encumbranceState}`;
@@ -918,9 +828,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     applyStatusEffect(statusId, tokenObj) {
         if (!this.actor.hasStatusEffect(statusId)) {
-            const status = CONFIG.statusEffects.find(
-                (effect) => effect.id === statusId
-            );
+            const status = CONFIG.statusEffects.find((effect) => effect.id === statusId);
             if (status) {
                 tokenObj.toggleEffect(status, { overlay: false, active: true });
             }
@@ -935,10 +843,7 @@ export class ARSTokenDocument extends TokenDocument {
      */
     removeOtherEffects(statusId, tokenObj) {
         ARS.statusEffects.forEach((effect) => {
-            if (
-                effect.id !== statusId &&
-                this.actor.hasStatusEffect(effect.id)
-            ) {
+            if (effect.id !== statusId && this.actor.hasStatusEffect(effect.id)) {
                 this.removeEffect(effect.id, tokenObj);
             }
         });
@@ -951,9 +856,7 @@ export class ARSTokenDocument extends TokenDocument {
      * @param {object} tokenObj - The object to remove the status from.
      */
     removeEffect(statusId, tokenObj) {
-        const statusToRemove = CONFIG.statusEffects.find(
-            (effect) => effect.id === statusId
-        );
+        const statusToRemove = CONFIG.statusEffects.find((effect) => effect.id === statusId);
         if (statusToRemove) {
             tokenObj.toggleEffect(statusToRemove, {
                 overlay: false,
@@ -993,10 +896,8 @@ export class ARSTokenLayer extends TokenLayer {
         // console.log("overrides.js _onDropActorData", { event, data });
 
         // Ensure the user has permission to drop the actor and create a Token
-        if (!game.user.can("TOKEN_CREATE")) {
-            return ui.notifications.warn(
-                `You do not have permission to create new Tokens!`
-            );
+        if (!game.user.can('TOKEN_CREATE')) {
+            return ui.notifications.warn(`You do not have permission to create new Tokens!`);
         }
 
         //** new code -cel
@@ -1006,29 +907,18 @@ export class ARSTokenLayer extends TokenLayer {
         // Acquire dropped data and import the actor
         if (!actor) actor = await Actor.implementation.fromDropData(data);
         if (!actor.isOwner) {
-            return ui.notifications.warn(
-                `You do not have permission to create a new Token for the ${actor.name} Actor.`
-            );
+            return ui.notifications.warn(`You do not have permission to create a new Token for the ${actor.name} Actor.`);
         }
         if (actor.compendium) {
             const actorData = game.actors.fromCompendium(actor);
             // actor = await Actor.implementation.create(actorData);
             //** new piece -cel
-            actor = await Actor.implementation.create(
-                { ...actorData, id: data.id, _id: data.id },
-                { keepId: true }
-            );
-            const dumpfolder = await utilitiesManager.getFolder(
-                "Map Drops",
-                "Actor"
-            );
+            actor = await Actor.implementation.create({ ...actorData, id: data.id, _id: data.id }, { keepId: true });
+            const dumpfolder = await utilitiesManager.getFolder('Map Drops', 'Actor');
             // console.log("overrides.js _onDropActorData", { dumpfolder });
             // actor.update({ 'folder': dumpfolder.id });
             // without the delay see .hud errors
-            const _timeout = setTimeout(
-                () => actor.update({ folder: dumpfolder.id }),
-                300
-            );
+            const _timeout = setTimeout(() => actor.update({ folder: dumpfolder.id }), 300);
             //** end new piece -cel
         }
 
@@ -1049,12 +939,7 @@ export class ARSTokenLayer extends TokenLayer {
         else {
             const hw = canvas.grid.w / 2;
             const hh = canvas.grid.h / 2;
-            td.updateSource(
-                canvas.grid.getSnappedPosition(
-                    td.x - td.width * hw,
-                    td.y - td.height * hh
-                )
-            );
+            td.updateSource(canvas.grid.getSnappedPosition(td.x - td.width * hw, td.y - td.height * hh));
         }
         // Validate the final position
         if (!canvas.dimensions.rect.contains(td.x, td.y)) return false;

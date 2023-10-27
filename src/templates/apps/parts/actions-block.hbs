@@ -31,7 +31,7 @@
                         <div class="action-control-buttons short-field">
                             <a class="action-controls action-toggle-view" data-action="toggle-view">
                                 {{!-- <i style="vertical-align: middle;" class="fas {{#if (eq actionGroup.collapsedState 'none')}}fa-caret-right{{else}}fa-caret-down{{/if}}"></i> --}}
-                                <i id="action-icon-{{actionGroupName}}" style="vertical-align: middle;"
+                                <i id="action-icon-{{actionGroup.tag}}" style="vertical-align: middle;"
                                     class="fas fa-caret-right"></i>
                             </a>
                         </div>
@@ -54,7 +54,7 @@
                 </div>
 
                 <div class="action-collapse" style="display: {{actionGroup.collapsedState}}"
-                    id="action-expand-{{actionGroupName}}" data-action-group="{{actionGroupName}}">
+                    id="action-expand-{{actionGroup.tag}}" data-action-group="{{actionGroupName}}">
                     {{#each actionGroup.actions as |action gindex|}}
                         {{!-- {{log "actions-block.hbs action===>" action}} --}}
                         <div class="action-header action-items">
