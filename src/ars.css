@@ -2005,11 +2005,16 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   background: #ebebeb;
 }
 
-/*#region advanced search and filtering prototype - this should eventually be a generic component that can be popped anywhere*/
+.general-header .fas.fa-plus {
+  float: right;
+  margin-right: 10px;
+  margin-top: 1px;
+}
+
+/* #region advanced search and filtering */
 /* toggle search panel */
 .btn_toggle_search {
-  float: left;
-  margin-right: 10px;
+  margin-left: 10px;
 }
 
 /* search control generic class */
@@ -2022,45 +2027,38 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 /* advanced search/filtering panel */
 .pnl_search_controls {
-  height: 0;
   overflow: hidden;
-  visibility: hidden;
-  max-height: 27px;
+  max-height: 30px;
+  margin-bottom: 0px;
 }
 
-.panel_slide_down {
-  animation: panel_slide_down 0.3s linear both;
-}
-
-.panel_slide_up {
-  animation: panel_slide_up 0.3s linear both;
-}
-
-@keyframes panel_slide_down {
-  0% {
-    visibility: hidden;
-    height: 0;
-  }
-  95% {
-    visibility: visible;
-    height: 250px;
-  }
-  100% {
-    visibility: visible;
-    height: auto;
-  }
-}
-@keyframes panel_slide_up {
-  from {
-    visibility: visible;
-    height: 250px;
-  }
-  to {
-    visibility: hidden;
-    height: 0;
-  }
-}
 /*#endregion*/
+/* #region generic collapsible system */
+.ars_clps {
+  padding-left: 5px;
+}
+
+.ars_clps:before {
+  font-family: "Font Awesome 6 Pro";
+  content: "\f0d7";
+  font-weight: 900;
+  font-size: 1.1em;
+  margin-right: 5px;
+}
+
+.ars_clps.ars_clps_on:before {
+  content: "\f0da";
+}
+
+.ars_clps_container {
+  display: block;
+}
+
+.ars_clps.ars_clps_on + .ars_clps_container {
+  display: none !important;
+}
+
+/* #endregion */
 .combat-situationals {
   margin: 1px;
 }
