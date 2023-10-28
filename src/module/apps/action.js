@@ -1,7 +1,7 @@
-import { ARS } from "../config.js";
-import { DiceManager } from "../dice/dice.js";
-import * as debug from "../debug.js";
-import * as utilitiesManager from "../utilities.js";
+import { ARS } from '../config.js';
+import { DiceManager } from '../dice/dice.js';
+import * as debug from '../debug.js';
+import * as utilitiesManager from '../utilities.js';
 
 /**
  *
@@ -12,7 +12,7 @@ import * as utilitiesManager from "../utilities.js";
  *
  *
  */
-import { ActionSheet } from "../apps/action-sheet.js";
+import { ActionSheet } from '../apps/action-sheet.js';
 
 /**
  *
@@ -35,7 +35,7 @@ export function prepareDerivedData(object) {
     }).then(() => {
         // this counts how many inventory actions we have across all items for
         // the token-hud layout
-        if (["character", "npc"].includes(object.type)) {
+        if (['character', 'npc'].includes(object.type)) {
             const inventoryActions = (items) => {
                 let itemCount = 0;
                 items.forEach((item) => {
@@ -50,9 +50,7 @@ export function prepareDerivedData(object) {
             //     return item.system?.location?.state === 'equipped' || item.system?.location?.state === 'carried'
             // }));
             // object.system.itemActionCount = inventoryActions(object.items);
-            object.system.itemActionCount = inventoryActions(
-                object.actionInventory
-            );
+            object.system.itemActionCount = inventoryActions(object.actionInventory);
         }
 
         object.system?.actions?.forEach((action) => {
@@ -60,14 +58,12 @@ export function prepareDerivedData(object) {
             // add in a escaped tooltip to display
             if (action?.effect?.changes) {
                 // action.effect.toolTip = encodeURIComponent(action.effect.changes.map(change => `[${change.key}/${change.value}]`).join(', '));
-                let tooltip = action.effect.changes
-                    .map((change) => `(${change.key}/${change.value})`)
-                    .join(", ");
+                let tooltip = action.effect.changes.map((change) => `(${change.key}/${change.value})`).join(', ');
                 if (tooltip) {
                     // these because foundry tries to parse our a dice roll so we stop it in tooltip
                     // tooltip = tooltip.replace(/(\[\[)/, '[');
                     // tooltip = tooltip.replace(/(\]\])/, ']');
-                    tooltip = tooltip.replace(/[\[\[\]\]]/g, "");
+                    tooltip = tooltip.replace(/[\[\[\]\]]/g, '');
                 }
                 action.effect.toolTip = tooltip;
             }
@@ -92,15 +88,11 @@ export function prepareDerivedData(object) {
 export function buildActionGroups(object, data) {
     // console.log("action.js buildActionGroups", { object, game });
     let actor = object.actor;
-    if (
-        !game.user.isGM &&
-        object.documentName === "Item" &&
-        !object.isIdentified
-    ) {
+    if (!game.user.isGM && object.documentName === 'Item' && !object.isIdentified) {
         object.system.actionCount = 0;
         return data;
     }
-    if (object.documentName === "Actor") {
+    if (object.documentName === 'Actor') {
         actor = object;
     }
 
@@ -108,13 +100,9 @@ export function buildActionGroups(object, data) {
     if (object.system.actions?.length) {
         object.system.actions.forEach((action) => {
             let hasUses = -1;
-            if (object.documentName === "Item" && actor) {
-                if (action.resource.type !== "none") {
-                    hasUses = utilitiesManager.getActionCharges(
-                        actor,
-                        object,
-                        action
-                    );
+            if (object.documentName === 'Item' && actor) {
+                if (action.resource.type !== 'none') {
+                    hasUses = utilitiesManager.getActionCharges(actor, object, action);
                 }
             }
             if (!groupList[action.name]) {
@@ -123,20 +111,15 @@ export function buildActionGroups(object, data) {
                     hasMelee: false,
                     hasCast: false,
                     hasDamage: false,
-                    hasResource: action.resource.type !== "none",
+                    hasResource: action.resource.type !== 'none',
                     hasUses: hasUses,
                 };
             }
 
             if (groupList[action.name]) {
-                if (action.type === "cast" && !groupList[action.name].hasCast)
-                    groupList[action.name].hasCast = true;
-                if (action.type === "melee" && !groupList[action.name].hasMelee)
-                    groupList[action.name].hasMelee = true;
-                if (
-                    ["damage", "heal"].includes(action.type) &&
-                    !groupList[action.name].hasDamage
-                )
+                if (action.type === 'cast' && !groupList[action.name].hasCast) groupList[action.name].hasCast = true;
+                if (action.type === 'melee' && !groupList[action.name].hasMelee) groupList[action.name].hasMelee = true;
+                if (['damage', 'heal'].includes(action.type) && !groupList[action.name].hasDamage)
                     groupList[action.name].hasDamage = true;
             }
         });
@@ -146,33 +129,26 @@ export function buildActionGroups(object, data) {
                 return action.name === entry.name;
             });
 
-            // const saveKey = `${object.id}-${entry}`;
+            const tag = entry.name.slugify({ strict: true });
+            // const saveKey = `${object.id}-${tag}`;
             // const localStorageData = localStorage.getItem(saveKey);
-            // let isCollapsed =
-            //     localStorageData === "none" ||
-            //     localStorageData === undefined ||
-            //     localStorageData === null;
-
+            // let isCollapsed = localStorageData === 'none' || localStorageData === undefined || localStorageData === null;
             // const collapsedState = isCollapsed;
 
-            const collapsedState =
-                object.getFlag(
-                    "world",
-                    `actions.${entry.name}.display.collapsedState`
-                ) || "none";
+            const collapsedState = object.getFlag('world', `actions.${entry.name}.display.collapsedState`) || 'none';
             data[entry.name] = {
                 // id: randomID(16),
-                // tag: entry.name.slugify({ strict: true }),
-                img: actionList[0]?.img ?? "icons/svg/d20-grey.svg",
+                tag: tag,
+                img: actionList[0]?.img ?? 'icons/svg/d20-grey.svg',
                 source: object,
-                collapsedState: collapsedState ? collapsedState : "none",
+                collapsedState: collapsedState ? collapsedState : 'none',
                 actions: actionList,
                 description: actionList
                     .filter((action) => {
                         return action.description ? action.description : false;
                     })
                     .map((c) => c.description)
-                    .join("<p/>"),
+                    .join('<p/>'),
                 data: entry,
             };
         });
@@ -190,9 +166,7 @@ export function buildActionGroups(object, data) {
  */
 export function getActions(object) {
     // console.log("action.js getActions", { object });
-    let actionBundle = foundry.utils.deepClone(
-        getProperty(object, "system.actions") || []
-    );
+    let actionBundle = foundry.utils.deepClone(getProperty(object, 'system.actions') || []);
     return Object.values(actionBundle);
 }
 
@@ -216,7 +190,7 @@ export function getAction(object, actionId) {
  */
 export async function setActions(object, actionBundle) {
     // console.log("action.js setActions", { object, actionBundle });
-    return await object.update({ "system.actions": actionBundle });
+    return await object.update({ 'system.actions': actionBundle });
 }
 
 /**
@@ -240,12 +214,8 @@ export function reIndexActions(actionBundle) {
  * @param {Number} index  The index number of the action to manipulate
  * @param {String} actionToPerform The action to be performed, create, moveup (action order), movedown, edit or delete.
  */
-export async function onManage_action(
-    object,
-    actionToPerform = "create",
-    { index, actionId = "", actionGroup = "" }
-) {
-    console.log("action.js onManage_action", {
+export async function onManage_action(object, actionToPerform = 'create', { index, actionId = '', actionGroup = '' }) {
+    console.log('action.js onManage_action', {
         object,
         index,
         actionToPerform,
@@ -254,35 +224,26 @@ export async function onManage_action(
     });
 
     let updatedActions = false;
-    if (actionToPerform === "edit") {
+    if (actionToPerform === 'edit') {
         new ActionSheet(object, { actionId: index }).render(true);
     } else {
         let actionBundle = getActions(object);
         switch (actionToPerform) {
-            case "view-source":
+            case 'view-source':
                 if (object.sheet) object.sheet.render(true);
                 break;
 
-            case "create":
-                let action = createActionEntry(
-                    object,
-                    actionBundle.length,
-                    actionGroup
-                );
+            case 'create':
+                let action = createActionEntry(object, actionBundle.length, actionGroup);
                 actionBundle.push(action);
                 updatedActions = true;
                 break;
 
-            case "moveup":
+            case 'moveup':
                 if (index > 0) {
-                    const sourceAction = actionBundle.find(
-                        (action) => action.id === actionId
-                    );
+                    const sourceAction = actionBundle.find((action) => action.id === actionId);
                     for (let i = index - 1; i >= 0; i--) {
-                        if (
-                            actionBundle[i].name === sourceAction.name &&
-                            actionBundle[i].id !== sourceAction.id
-                        ) {
+                        if (actionBundle[i].name === sourceAction.name && actionBundle[i].id !== sourceAction.id) {
                             const moveThis = actionBundle[i];
                             actionBundle[i] = sourceAction;
                             actionBundle[index] = moveThis;
@@ -294,21 +255,12 @@ export async function onManage_action(
                 }
                 break;
 
-            case "movedown":
+            case 'movedown':
                 if (index < actionBundle.length - 1) {
                     //
-                    const sourceAction = actionBundle.find(
-                        (action) => action.id === actionId
-                    );
-                    for (
-                        let i = parseInt(index) + 1;
-                        i < actionBundle.length;
-                        i++
-                    ) {
-                        if (
-                            actionBundle[i].name === sourceAction.name &&
-                            actionBundle[i].id !== sourceAction.id
-                        ) {
+                    const sourceAction = actionBundle.find((action) => action.id === actionId);
+                    for (let i = parseInt(index) + 1; i < actionBundle.length; i++) {
+                        if (actionBundle[i].name === sourceAction.name && actionBundle[i].id !== sourceAction.id) {
                             const moveThis = actionBundle[i];
                             actionBundle[i] = sourceAction;
                             actionBundle[index] = moveThis;
@@ -320,11 +272,11 @@ export async function onManage_action(
                 }
                 break;
 
-            case "edit":
+            case 'edit':
                 // should never get here.
                 break;
 
-            case "delete":
+            case 'delete':
                 actionBundle.splice(index, 1);
                 reIndexActions(actionBundle);
                 updatedActions = true;
@@ -346,29 +298,23 @@ export async function onManage_action(
  * @param {String} actionGroup ActionGroup name for display grouping
  * @returns
  */
-export function createActionEntry(object, index, actionGroup = "") {
-    let action = duplicate(game.system.template.Item["action"]);
+export function createActionEntry(object, index, actionGroup = '') {
+    let action = duplicate(game.system.template.Item['action']);
     if (action.templates instanceof Array) {
         action.templates.forEach((t) => {
-            action = mergeObject(
-                action,
-                game.system.template.Item.templates[t]
-            );
+            action = mergeObject(action, game.system.template.Item.templates[t]);
         });
     }
 
     // add save and ability check templates into action as well, will be action[x].save/action[x].abilityCheck
-    action = mergeObject(action, game.system.template.Item["saveCheck"]);
-    action = mergeObject(
-        action,
-        game.system.template.Item["castShapeProperties"]
-    );
-    action = mergeObject(action, game.system.template.Item["abilityCheck"]);
+    action = mergeObject(action, game.system.template.Item['saveCheck']);
+    action = mergeObject(action, game.system.template.Item['castShapeProperties']);
+    action = mergeObject(action, game.system.template.Item['abilityCheck']);
     if (!action.id) {
         action.id = randomID(16);
     }
     delete action.templates;
-    let actionName = "unknown";
+    let actionName = 'unknown';
     if (actionGroup) {
         actionName = actionGroup;
     } else if (object && object.name) {
@@ -394,29 +340,16 @@ export function createActionEntry(object, index, actionGroup = "") {
  * @param {Array} damageList Array of damage strings ['1d6','1d4+2']
  *
  */
-export async function createActionForNPCToken(
-    token,
-    damageList,
-    actionName = "Attack"
-) {
+export async function createActionForNPCToken(token, damageList, actionName = 'Attack') {
     // console.log("createActionForNPCToken", { token, damageList, actionName });
     if (damageList && damageList.length) {
         // console.log("createActionForNPCToken:START");
-        let actionBundle = Object.values(
-            foundry.utils.deepClone(
-                getProperty(token.actor, "system.actions") || []
-            )
-        );
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(token.actor, 'system.actions') || []));
 
-        createActionFromDamage(
-            token.actor,
-            damageList,
-            actionBundle,
-            actionName
-        );
+        createActionFromDamage(token.actor, damageList, actionBundle, actionName);
 
         // token.update({ "actorData.system.actions": actionBundle });
-        token.actor.update({ "system.actions": actionBundle });
+        token.actor.update({ 'system.actions': actionBundle });
     }
 }
 /**
@@ -427,20 +360,14 @@ export async function createActionForNPCToken(
  * @param {Array/object} damageList
  * @param {String} actionName
  */
-export async function createActionForActor(
-    actor,
-    damageList,
-    actionName = "Attack"
-) {
+export async function createActionForActor(actor, damageList, actionName = 'Attack') {
     // console.log("createActionForActor", { actor, damageList, actionName });
     if (damageList && damageList.length) {
-        let actionBundle = Object.values(
-            foundry.utils.deepClone(getProperty(actor, "system.actions") || [])
-        );
+        let actionBundle = Object.values(foundry.utils.deepClone(getProperty(actor, 'system.actions') || []));
 
         createActionFromDamage(actor, damageList, actionBundle, actionName);
 
-        await actor.update({ "system.actions": actionBundle });
+        await actor.update({ 'system.actions': actionBundle });
     }
 }
 
@@ -453,21 +380,10 @@ export async function createActionForActor(
  * @param {String} actionName
  * @returns
  */
-export async function createActionForActionBundle(
-    actionBundle,
-    damageList,
-    actionName = "Attack",
-    actionSpeed = 0
-) {
+export async function createActionForActionBundle(actionBundle, damageList, actionName = 'Attack', actionSpeed = 0) {
     // console.log("createActionForActionBundle", { actionBundle, damageList, actionName });
     if (damageList && damageList.length) {
-        createActionFromDamage(
-            null,
-            damageList,
-            actionBundle,
-            actionName,
-            actionSpeed
-        );
+        createActionFromDamage(null, damageList, actionBundle, actionName, actionSpeed);
         return actionBundle;
     }
 }
@@ -481,32 +397,26 @@ export async function createActionForActionBundle(
  * @param {String} actionName
  * @returns
  */
-function createActionFromDamage(
-    object,
-    damageList,
-    actionBundle,
-    actionName = "Attack",
-    actionSpeed = 0
-) {
+function createActionFromDamage(object, damageList, actionBundle, actionName = 'Attack', actionSpeed = 0) {
     // console.log("createActionFromDamage", { object, damageList, actionBundle, actionName });
     // create "attack" action first, default to melee/str based
     let action = createActionEntry(object, actionBundle.length);
     action.name = actionName;
     action.speed = actionSpeed;
-    action.type = "melee";
-    action.ability = "none";
-    action.abilityCheck.type = "none";
-    action.saveCheck.type = "none";
+    action.type = 'melee';
+    action.ability = 'none';
+    action.abilityCheck.type = 'none';
+    action.saveCheck.type = 'none';
     action.img = ARS.icons.general.combat[action.type];
     actionBundle.push(action);
 
-    const _actionDamage = (dmg, dmgType = "slashing") => {
+    const _actionDamage = (dmg, dmgType = 'slashing') => {
         let actionDamage;
         // console.log("createActionFromDamage", { object, dmg, actionBundle });
         // console.log("createActionFromDamage:dmg", dmg);
         if (dmg) {
             actionDamage = createActionEntry(object, actionBundle.length);
-            let diceString = "";
+            let diceString = '';
             try {
                 const match = dmg.match(/^(\d+[\-]\d+$)/) || null;
                 if (match && match[1]) diceString = match[1];
@@ -520,11 +430,11 @@ function createActionFromDamage(
 
             actionDamage.name = actionName;
             actionDamage.damagetype = dmgType;
-            actionDamage.type = "damage";
-            actionDamage.ability = "none";
+            actionDamage.type = 'damage';
+            actionDamage.ability = 'none';
             actionDamage.formula = diceString;
-            actionDamage.abilityCheck.type = "none";
-            actionDamage.saveCheck.type = "none";
+            actionDamage.abilityCheck.type = 'none';
+            actionDamage.saveCheck.type = 'none';
             actionDamage.img = ARS.icons.general.combat[action.type];
         } else {
             // console.log("createActionFromDamage", { object, dmg, actionBundle });
@@ -555,7 +465,7 @@ export async function populateFormulaEvals(object, actions) {
     // console.log("action.js populateFormulaEvals", { object, actions }, object.documentName);
     if (actions) {
         let rollData = object.getRollData();
-        if (object.documentName === "Item" && object.isOwned) {
+        if (object.documentName === 'Item' && object.isOwned) {
             rollData = object.actor.getRollData();
         }
         for (const action of actions) {
@@ -596,28 +506,22 @@ export async function copyActionsToObject(object, sourceObject) {
             // If this is the first action or a charged action, add extra information from the source object
             if (index == 0 || ARS.chargedActions.includes(action.type)) {
                 // Add extra spell notes for objects of type 'spell'
-                let preDescriptionText = "";
-                if (sourceObject.type === "spell") {
+                let preDescriptionText = '';
+                if (sourceObject.type === 'spell') {
                     function createLine(property, label) {
-                        return property ? `${label}: ${property}<p />` : "";
+                        return property ? `${label}: ${property}<p />` : '';
                     }
 
                     const lines = [
-                        createLine(sourceObject.system.type, "Type"),
-                        createLine(sourceObject.system.school, "School"),
-                        createLine(sourceObject.system.sphere, "Sphere"),
-                        createLine(sourceObject.system.level, "Level"),
-                        createLine(
-                            sourceObject.system.castingTime,
-                            "Cast Time"
-                        ),
-                        createLine(sourceObject.system.range, "Range"),
-                        createLine(
-                            sourceObject.system.durationText,
-                            "Duration"
-                        ),
-                        createLine(sourceObject.system.save, "Save"),
-                        createLine(sourceObject.system.areaOfEffect, "AOE"),
+                        createLine(sourceObject.system.type, 'Type'),
+                        createLine(sourceObject.system.school, 'School'),
+                        createLine(sourceObject.system.sphere, 'Sphere'),
+                        createLine(sourceObject.system.level, 'Level'),
+                        createLine(sourceObject.system.castingTime, 'Cast Time'),
+                        createLine(sourceObject.system.range, 'Range'),
+                        createLine(sourceObject.system.durationText, 'Duration'),
+                        createLine(sourceObject.system.save, 'Save'),
+                        createLine(sourceObject.system.areaOfEffect, 'AOE'),
                     ];
 
                     // Add components information if any of the components exist
@@ -627,29 +531,21 @@ export async function copyActionsToObject(object, sourceObject) {
                         sourceObject.system.components.material
                     ) {
                         lines.push(
-                            `Components: ${
-                                sourceObject.system.components.verbal ? "V" : ""
-                            }${
-                                sourceObject.system.components.somatic
-                                    ? "S"
-                                    : ""
-                            }${
-                                sourceObject.system.components.material
-                                    ? "M"
-                                    : ""
-                            }<p />`
+                            `Components: ${sourceObject.system.components.verbal ? 'V' : ''}${
+                                sourceObject.system.components.somatic ? 'S' : ''
+                            }${sourceObject.system.components.material ? 'M' : ''}<p />`
                         );
                     }
 
-                    preDescriptionText = lines.join("");
+                    preDescriptionText = lines.join('');
                 } // end spell type
 
                 // Combine preDescriptionText, source object description, and action description
                 copiedAction.description =
-                    (preDescriptionText ? preDescriptionText : "") +
+                    (preDescriptionText ? preDescriptionText : '') +
                     sourceObject.system.description +
-                    (action.description ? action.description : "");
-                copiedAction.img = sourceObject.img || "";
+                    (action.description ? action.description : '');
+                copiedAction.img = sourceObject.img || '';
             }
             actionBundle.push(copiedAction);
         });
@@ -673,63 +569,41 @@ export async function toggleActionView(event) {
 
     const element = event.currentTarget;
     // const dataset = element.dataset;
-    const li = element.closest("li");
+    const li = element.closest('li');
     // const actionGroup = li.dataset.actionGroup;
-    const sourceUuid = li.getAttribute("data-source-uuid");
+    const sourceUuid = li.getAttribute('data-source-uuid');
     const sourceObject = await fromUuid(sourceUuid);
 
-    const actionGroup = li.getAttribute("data-action-group");
+    const actionGroup = li.getAttribute('data-action-group');
 
-    const source =
-        sourceObject.documentName === "Token"
-            ? sourceObject.actor
-            : sourceObject;
+    const source = sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject;
 
-    // const rootHtml = $(element).closest(".action-block");
-    // const iconElem = rootHtml.find(
-    //     `#action-icon-${encodeURIComponent(actionGroup)}`
-    // )[0];
-    // const expandElem = rootHtml.find(
-    //     `#action-expand-${encodeURIComponent(actionGroup)}`
-    // )[0];
+    // const rootHtml = $(element).closest('.action-block');
+    // const iconElem = rootHtml.find(`#action-icon-${encodeURIComponent(actionGroup)}`)[0];
+    // const expandElem = rootHtml.find(`#action-expand-${encodeURIComponent(actionGroup)}`)[0];
 
     // const saveKey = `${source.id}-${actionGroup}`;
     // const localStorageData = localStorage.getItem(saveKey);
-    // let isCollapsed =
-    //     localStorageData === "none" ||
-    //     localStorageData === undefined ||
-    //     localStorageData === null;
+    // let isCollapsed = localStorageData === 'none' || localStorageData === undefined || localStorageData === null;
 
-    //toggle collapse
-    // const currentCollapsed = isCollapsed ? "block" : "none";
+    // // toggle collapse
+    // const currentCollapsed = isCollapsed ? 'block' : 'none';
 
     // localStorage.setItem(saveKey, currentCollapsed);
-    // const groupAction = (sourceObject.system.actionList[
-    //     actionGroup
-    // ].collapsedState = currentCollapsed);
+    // const groupAction = (sourceObject.system.actionList[actionGroup].collapsedState = currentCollapsed);
 
-    //--
+    const collapsedState = source.getFlag('world', `actions.${actionGroup}.display.collapsedState`) || 'none';
+    const newState = collapsedState === 'none' ? 'block' : 'none';
+    source.setFlag('world', `actions.${actionGroup}.display.collapsedState`, newState);
 
-    const collapsedState =
-        source.getFlag(
-            "world",
-            `actions.${actionGroup}.display.collapsedState`
-        ) || "none";
-    const newState = collapsedState === "none" ? "block" : "none";
-    source.setFlag(
-        "world",
-        `actions.${actionGroup}.display.collapsedState`,
-        newState
-    );
-
-    // if (newState === "none") {
-    //     iconElem.classList?.remove("fa-caret-down");
-    //     iconElem.classList.add("fa-caret-right");
-    //     expandElem.style.display = "none";
+    // if (newState === 'none') {
+    //     iconElem.classList?.remove('fa-caret-down');
+    //     iconElem.classList.add('fa-caret-right');
+    //     expandElem.style.display = 'none';
     // } else {
-    //     iconElem.classList?.remove("fa-caret-right");
-    //     iconElem.classList.add("fa-caret-down");
-    //     expandElem.style.display = "block";
+    //     iconElem.classList?.remove('fa-caret-right');
+    //     iconElem.classList.add('fa-caret-down');
+    //     expandElem.style.display = 'block';
     // }
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
