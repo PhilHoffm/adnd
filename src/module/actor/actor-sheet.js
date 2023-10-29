@@ -1,15 +1,12 @@
-import { ARS } from "../config.js";
-import { DiceManager } from "../dice/dice.js";
+import { ARS } from '../config.js';
+import { DiceManager } from '../dice/dice.js';
 // import * as utils from "../utils.js";
-import {
-    onManageActiveEffect,
-    prepareActiveEffectCategories,
-} from "../effect/effects.js";
-import * as actionManager from "../apps/action.js";
-import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "../dialog.js";
-import { ARSDicer } from "../dice/dicer.js";
-import * as debug from "../debug.js";
+import { onManageActiveEffect, prepareActiveEffectCategories } from '../effect/effects.js';
+import * as actionManager from '../apps/action.js';
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import { ARSDicer } from '../dice/dicer.js';
+import * as debug from '../debug.js';
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -24,17 +21,17 @@ export class ARSActorSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ["ars", "sheet", "actor"],
-            template: "systems/ars/templates/actor/character-sheet.hbs",
+            classes: ['ars', 'sheet', 'actor'],
+            template: 'systems/ars/templates/actor/character-sheet.hbs',
             actor: this.actor, // for actor access in character-sheet.hbs
             width: 550,
             height: 900,
             // height: "auto",
             tabs: [
                 {
-                    navSelector: ".sheet-tabs",
-                    contentSelector: ".sheet-body",
-                    initial: "main",
+                    navSelector: '.sheet-tabs',
+                    contentSelector: '.sheet-body',
+                    initial: 'main',
                 },
             ],
             // dragDrop: [{ dragSelector: ".item-list .item", dropSelector: "form" }],
@@ -49,24 +46,21 @@ export class ARSActorSheet extends ActorSheet {
     async getData() {
         const sheetData = super.getData();
 
-        console.log("actor-sheet.js getData", { sheetData }, this);
+        console.log('actor-sheet.js getData', { sheetData }, this);
 
         // Data bundle object contains all the necessary data for the actor sheet
         const dataBundle = {
             isGM: game.user.isGM,
-            isNPC: this.actor.type === "npc",
-            isPC: this.actor.type === "character",
-            cssClass: this.actor.owner ? "editable" : "locked",
+            isNPC: this.actor.type === 'npc',
+            isPC: this.actor.type === 'character',
+            cssClass: this.actor.owner ? 'editable' : 'locked',
             owner: this.actor.isOwner,
             editable: this.isEditable,
             config: CONFIG.ARS,
             const: CONST,
             game: game,
 
-            enrichedBiography: await TextEditor.enrichHTML(
-                this.object.system.details.biography.value,
-                { async: true }
-            ),
+            enrichedBiography: await TextEditor.enrichHTML(this.object.system.details.biography.value, { async: true }),
             actor: this.object,
             token: this.token,
             effects: this.actor.effects,
@@ -76,16 +70,12 @@ export class ARSActorSheet extends ActorSheet {
             // Check if the actor has any actions or action inventory
             hasActions:
                 this.actor.system?.actions?.length > 0 ||
-                this.actor.actionInventory.some(
-                    (item) => item.system?.actions?.length > 0
-                ),
+                this.actor.actionInventory.some((item) => item.system?.actions?.length > 0),
         };
 
         if (this.actor.isOwner) {
             // Prepare active effects
-            dataBundle.effects = prepareActiveEffectCategories(
-                this.actor.effects
-            );
+            dataBundle.effects = prepareActiveEffectCategories(this.actor.effects);
 
             // Prepare ability and save labels, weapon proficiency indicators, and matrix
             this._prepareAbilityAndSaveLabels(dataBundle);
@@ -98,10 +88,7 @@ export class ARSActorSheet extends ActorSheet {
         // await Promise.allSettled(sourceNamePromises);
 
         // Populate formula evaluations and prepare action items
-        await actionManager.populateFormulaEvals(
-            this.actor,
-            this.actor.system.actions
-        );
+        await actionManager.populateFormulaEvals(this.actor, this.actor.system.actions);
         await this._prepareActionItems();
 
         return dataBundle;
@@ -114,7 +101,7 @@ export class ARSActorSheet extends ActorSheet {
         const data = TextEditor.getDragEventData(event);
         const actor = this.actor;
 
-        console.log("actor-sheet.js _onDrop", { event, data });
+        console.log('actor-sheet.js _onDrop', { event, data });
 
         /**
          * A hook event that fires when some useful data is dropped onto an ActorSheet.
@@ -124,7 +111,7 @@ export class ARSActorSheet extends ActorSheet {
          * @param {ActorSheet} sheet The ActorSheet application
          * @param {object} data      The data that has been dropped onto the sheet
          */
-        const allowed = Hooks.call("dropActorSheetData", actor, this, data);
+        const allowed = Hooks.call('dropActorSheetData', actor, this, data);
         if (allowed === false) return;
 
         return this._handleOnDrop(event, data);
@@ -133,15 +120,15 @@ export class ARSActorSheet extends ActorSheet {
     // handle the ondrop w/data
     _handleOnDrop(event, data) {
         // Handle different data types
-        console.log("actor-sheet.js _handleOnDrop", { event, data });
+        console.log('actor-sheet.js _handleOnDrop', { event, data });
         switch (data.type) {
-            case "ActiveEffect":
+            case 'ActiveEffect':
                 return this._onDropActiveEffect(event, data);
-            case "Actor":
+            case 'Actor':
                 return this._onDropActor(event, data);
-            case "Item":
+            case 'Item':
                 return this._onDropItem(event, data);
-            case "Folder":
+            case 'Folder':
                 return this._onDropFolder(event, data);
             // case "Coin":
             //   return this._onDropCoin(event, data);
@@ -156,9 +143,9 @@ export class ARSActorSheet extends ActorSheet {
      * @returns
      */
     async _onDropActor(event, data) {
-        if (data.type === "Actor") {
+        if (data.type === 'Actor') {
             const actor = game.actors.get(data.id);
-            if (actor.type === "lootable") {
+            if (actor.type === 'lootable') {
                 await this.handleDroppedLootable(actor);
             }
         }
@@ -167,24 +154,24 @@ export class ARSActorSheet extends ActorSheet {
     }
 
     async _onDropItem(event, data) {
-        console.log("actor-sheet.js _onDropItem", { event, data });
+        console.log('actor-sheet.js _onDropItem', { event, data });
 
         // Define constants for item types
         const ITEM_TYPE = {
-            GENERIC: "Item",
-            BUNDLE: "bundle",
-            CURRENCY: "currency",
+            GENERIC: 'Item',
+            BUNDLE: 'bundle',
+            CURRENCY: 'currency',
         };
 
         // Error messages or fallback values
-        const UNKNOWN_SOURCE = "Unknown-SourceActor-OnDrop";
+        const UNKNOWN_SOURCE = 'Unknown-SourceActor-OnDrop';
 
         async function getItemFromUuid(uuid) {
             try {
                 return await fromUuid(uuid);
             } catch (error) {
-                ui.notifications.error("Failed to fetch item by UUID:", error);
-                console.error("Failed to fetch item by UUID:", error);
+                ui.notifications.error('Failed to fetch item by UUID:', error);
+                console.error('Failed to fetch item by UUID:', error);
                 return null;
             }
         }
@@ -193,11 +180,8 @@ export class ARSActorSheet extends ActorSheet {
             try {
                 return await fromUuid(uuid);
             } catch (error) {
-                ui.notifications.error(
-                    "Failed to fetch source actor by UUID:",
-                    error
-                );
-                console.error("Failed to fetch source actor by UUID:", error);
+                ui.notifications.error('Failed to fetch source actor by UUID:', error);
+                console.error('Failed to fetch source actor by UUID:', error);
                 return null;
             }
         }
@@ -214,13 +198,9 @@ export class ARSActorSheet extends ActorSheet {
                           0,
                           count,
                           count,
-                          game.user.isGM
-                              ? `Give how many (0-${count})?`
-                              : `Loot how many (0-${count})?`,
-                          game.user.isGM
-                              ? `Transfering ${item.system.name}`
-                              : `Looting ${item.system.name}`,
-                          game.user.isGM ? "Give" : ""
+                          game.user.isGM ? `Give how many (0-${count})?` : `Loot how many (0-${count})?`,
+                          game.user.isGM ? `Transfering ${item.name}` : `Looting ${item.name}`,
+                          game.user.isGM ? 'Give' : 'Aquire'
                       );
 
             if (!lootCount) return;
@@ -229,27 +209,17 @@ export class ARSActorSheet extends ActorSheet {
             data.data.system.quantity = lootCount;
 
             const sourceActor = await getSourceActor(data.actorUuid);
-            await handleSourceActor.call(
-                this,
-                sourceActor,
-                data,
-                item,
-                lootCount
-            );
+            await handleSourceActor.call(this, sourceActor, data, item, lootCount);
 
             const itemName =
                 game.user.isGM || item.system.attributes.identified
                     ? item.name
-                    : `${game.i18n.localize("ARS.unknown")} ${
-                          ITEM_TYPE.GENERIC
-                      }`;
+                    : `${game.i18n.localize('ARS.unknown')} ${ITEM_TYPE.GENERIC}`;
 
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker({ actor: this.actor }),
                 `Acquired Item`,
-                `${this.actor.name} ${
-                    game.user.isGM ? "received" : "looted"
-                } ${lootCount} ${itemName} from ${
+                `${this.actor.name} ${game.user.isGM ? 'received' : 'looted'} ${lootCount} ${itemName} from ${
                     sourceActor?.name ?? UNKNOWN_SOURCE
                 }.`,
                 data.data.img
@@ -260,19 +230,12 @@ export class ARSActorSheet extends ActorSheet {
         async function handleSourceActor(sourceActor, data, item, lootCount) {
             if (!sourceActor || sourceActor === this.actor) return;
 
-            const remainingQuantity =
-                parseInt(item.system.quantity) - lootCount;
-            const operation =
-                remainingQuantity <= 0
-                    ? "deleteEmbeddedDocuments"
-                    : "itemUpdate";
-            const update =
-                remainingQuantity <= 0
-                    ? {}
-                    : { "system.quantity": remainingQuantity };
+            const remainingQuantity = parseInt(item.system.quantity) - lootCount;
+            const operation = remainingQuantity <= 0 ? 'deleteEmbeddedDocuments' : 'itemUpdate';
+            const update = remainingQuantity <= 0 ? {} : { 'system.quantity': remainingQuantity };
 
             utilitiesManager.runAsGM({
-                sourceFunction: "actor-sheet.js handleSourceActor",
+                sourceFunction: 'actor-sheet.js handleSourceActor',
                 operation,
                 user: game.user.id,
                 targetTokenId: sourceActor.getToken().id,
@@ -283,12 +246,7 @@ export class ARSActorSheet extends ActorSheet {
 
         const sourceActor = await getSourceActor(data.actorUuid);
         const droppedItem = await getItemFromUuid(data.uuid);
-        if (
-            data.type === ITEM_TYPE.GENERIC &&
-            game.user.isGM &&
-            sourceActor != this.actor &&
-            droppedItem.type !== "bundle"
-        ) {
+        if (data.type === ITEM_TYPE.GENERIC && game.user.isGM && sourceActor != this.actor && droppedItem.type !== 'bundle') {
             const item = await handleLootItem.call(this, event, data);
             if (item) await super._onDropItem(event, data);
             return;
@@ -308,32 +266,23 @@ export class ARSActorSheet extends ActorSheet {
                 // (Your existing code for combining currency here)
                 // allow combining same currency by dropping it on other
                 // Get the drop target
-                const dropTarget = event.target.closest("[data-item-id]");
+                const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
                 const siblings = this.actor.items.filter((i) => {
                     return i._id !== item._id;
                 });
                 const target = siblings.find((s) => s._id === targetId);
-                if (
-                    target &&
-                    target.type === "currency" &&
-                    target.system.cost.currency ===
-                        droppedItem.system.cost.currency
-                ) {
+                if (target && target.type === 'currency' && target.system.cost.currency === droppedItem.system.cost.currency) {
                     target.update({
-                        "system.quantity":
-                            target.system.quantity +
-                            droppedItem.system.quantity,
+                        'system.quantity': target.system.quantity + droppedItem.system.quantity,
                     });
-                    this.actor.deleteEmbeddedDocuments("Item", [
-                        droppedItem.id,
-                    ]);
+                    this.actor.deleteEmbeddedDocuments('Item', [droppedItem.id]);
                     return null;
                 }
             }
         }
 
-        if (data.hasOwnProperty("data") && data.hasOwnProperty("uuid")) {
+        if (data.hasOwnProperty('data') && data.hasOwnProperty('uuid')) {
             delete data.data;
         }
 
@@ -351,7 +300,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     //TODO revisit this and split out container management?
     async _onSortItem(event, itemData) {
-        console.trace("actor-sheet.js _onSortItem ", { event, itemData });
+        console.trace('actor-sheet.js _onSortItem ', { event, itemData });
 
         // Get the drag source and its siblings
         const source = this.actor.items.get(itemData._id);
@@ -359,11 +308,11 @@ export class ARSActorSheet extends ActorSheet {
             return i._id !== source._id;
         });
         // Get the drop target
-        const dropTarget = event.target.closest("[data-item-id]");
+        const dropTarget = event.target.closest('[data-item-id]');
         const targetId = dropTarget ? dropTarget.dataset.itemId : null;
         const target = siblings.find((s) => s._id === targetId);
 
-        console.log("actor-sheet.js _onSortItem ", {
+        console.log('actor-sheet.js _onSortItem ', {
             dropTarget,
             targetId,
             target,
@@ -375,14 +324,9 @@ export class ARSActorSheet extends ActorSheet {
         if (!target) {
             // drag/drop outside of container removes item
             return this._removeItemFromContainer(source);
-        } else if (target.type === "container") {
-            if (
-                source.containedIn != null &&
-                source.containedIn.id == target.id
-            ) {
-                console.log(
-                    "tried to drag item to container it was already in"
-                );
+        } else if (target.type === 'container') {
+            if (source.containedIn != null && source.containedIn.id == target.id) {
+                console.log('tried to drag item to container it was already in');
                 return;
             }
 
@@ -405,17 +349,14 @@ export class ARSActorSheet extends ActorSheet {
 
             // Don't allow someone to drop a container inside a container it contains
             if (containsItem(source, target)) {
-                console.log(
-                    "prevented container from being placed in a container it contains"
-                );
+                console.log('prevented container from being placed in a container it contains');
                 return;
             }
 
             this._removeItemFromContainer(source);
 
-            const bundle =
-                foundry.utils.deepClone(target.system.itemList) || [];
-            console.log("bundle", bundle);
+            const bundle = foundry.utils.deepClone(target.system.itemList) || [];
+            console.log('bundle', bundle);
 
             bundle.push(utilitiesManager.makeItemListRecord(source));
 
@@ -424,15 +365,10 @@ export class ARSActorSheet extends ActorSheet {
             await source.update({
                 // had to remove the containedIn piece, if we do that we get "expandedObject errors" because of depth
                 // 'containedIn': target,
-                "system.location.state": source.isEquipped
-                    ? "carried"
-                    : source.system.location.state,
+                'system.location.state': source.isEquipped ? 'carried' : source.system.location.state,
             });
-            await target.update({ "system.itemList": bundle });
-        } else if (
-            source.inContainer &&
-            target.inContainer != source.inContainer
-        ) {
+            await target.update({ 'system.itemList': bundle });
+        } else if (source.inContainer && target.inContainer != source.inContainer) {
             // dropped on item that isnt in same container as source, remove us from this container
             this._removeItemFromContainer(source);
         }
@@ -448,7 +384,7 @@ export class ARSActorSheet extends ActorSheet {
                 return update;
             });
             // Perform the update
-            return this.actor.updateEmbeddedDocuments("Item", updateData);
+            return this.actor.updateEmbeddedDocuments('Item', updateData);
         }
         // end _onSortItem
     }
@@ -465,7 +401,7 @@ export class ARSActorSheet extends ActorSheet {
                 return sub.id != item.id;
             });
             delete item.containedIn;
-            await containedIn.update({ "system.itemList": newBundle });
+            await containedIn.update({ 'system.itemList': newBundle });
         }
     }
 
@@ -501,12 +437,8 @@ export class ARSActorSheet extends ActorSheet {
         for (let [key, abil] of Object.entries(data.system.abilities)) {
             // added sanity check on off chance someone adds additional ability like oh, ".dexvalue" by mistake/on purpose ;)
             if (CONFIG.ARS.abilitiesShort?.[key]) {
-                abil.label = game.i18n.localize(
-                    data.config.abilitiesShort[key]
-                );
-                abil.labelExtended = game.i18n.localize(
-                    data.config.abilities[key]
-                );
+                abil.label = game.i18n.localize(data.config.abilitiesShort[key]);
+                abil.labelExtended = game.i18n.localize(data.config.abilities[key]);
             }
         }
 
@@ -576,7 +508,7 @@ export class ARSActorSheet extends ActorSheet {
 
     combatItemContext = [
         {
-            name: "Roll Initiative",
+            name: 'Roll Initiative',
             icon: '<i class="actor-sheet fas fa-dice"></i>',
             callback: async (element) => {
                 const itemId = element[0].dataset.id;
@@ -584,42 +516,21 @@ export class ARSActorSheet extends ActorSheet {
                 let item = this.actor.items.get(itemId);
                 if (!item && itemUuid) item = await fromUuid(itemUuid);
                 if (this.actor.initiative && !game.user.isGM) {
-                    ui.notifications.notify(
-                        "You have already rolled initiative for this round."
-                    );
+                    ui.notifications.notify('You have already rolled initiative for this round.');
                 } else if (!this.actor.getCombatant()) {
-                    if (
-                        game.user.isGM &&
-                        this.actor.type === "npc" &&
-                        item &&
-                        item.type === "weapon"
-                    ) {
+                    if (game.user.isGM && this.actor.type === 'npc' && item && item.type === 'weapon') {
                         const initFormula = CONFIG.Combat.initiative.formula;
                         const token = this.actor.getToken();
                         if (token) {
-                            token.setFlag(
-                                "world",
-                                "lastInitiativeFormula",
-                                `${initFormula} + ${item.system.attack.speed}`
-                            );
-                            token.setFlag(
-                                "world",
-                                "init.action",
-                                `Attacking with ${item.name}`
-                            );
-                            ui.notifications.notify(
-                                "Set default attack for combat rounds."
-                            );
+                            token.setFlag('world', 'lastInitiativeFormula', `${initFormula} + ${item.system.attack.speed}`);
+                            token.setFlag('world', 'init.action', `Attacking with ${item.name}`);
+                            ui.notifications.notify('Set default attack for combat rounds.');
                         }
                     } else {
-                        ui.notifications.notify("You are not in combat.");
+                        ui.notifications.notify('You are not in combat.');
                     }
                 } else {
-                    await utilitiesManager.rollInitiativeWithSpeed(
-                        this.actor,
-                        item,
-                        true
-                    );
+                    await utilitiesManager.rollInitiativeWithSpeed(this.actor, item, true);
                 }
             },
         },
@@ -627,12 +538,12 @@ export class ARSActorSheet extends ActorSheet {
 
     inventoryCurrencyContext = [
         {
-            name: "Split Currency",
+            name: 'Split Currency',
             icon: '<i class="actor-sheet fas fa-coins"></i>',
             callback: async (element) => {
                 const itemId = element[0].dataset.id;
                 const itemUuid = element[0].dataset.uuid;
-                console.log("inventoryCurrencyContext", {
+                console.log('inventoryCurrencyContext', {
                     element,
                     itemId,
                     itemUuid,
@@ -644,25 +555,23 @@ export class ARSActorSheet extends ActorSheet {
                         item.system.quantity,
                         1,
                         `Split ${item.name} by how much?`,
-                        "Split Coins",
-                        "Split",
-                        "Cancel"
+                        'Split Coins',
+                        'Split',
+                        'Cancel'
                     );
-                    console.log("inventoryCurrencyContext", { item, count });
+                    console.log('inventoryCurrencyContext', { item, count });
                     if (count > 0) {
                         const coinData = item.toObject();
                         const leftOver = item.system.quantity - count;
                         coinData.system.quantity = count;
                         if (leftOver > 0) {
                             item.update({
-                                "system.quantity": item.system.quantity - count,
+                                'system.quantity': item.system.quantity - count,
                             });
                         } else {
-                            this.actor.deleteEmbeddedDocuments("Item", [
-                                item.id,
-                            ]);
+                            this.actor.deleteEmbeddedDocuments('Item', [item.id]);
                         }
-                        this.actor.createEmbeddedDocuments("Item", [coinData]);
+                        this.actor.createEmbeddedDocuments('Item', [coinData]);
                     }
                 }
             },
@@ -701,52 +610,50 @@ export class ARSActorSheet extends ActorSheet {
         // example:
         // item selection - ctrl + click using event delegation static @form container
         // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
-        html.on("click.select", ".item-entry", function (e) {
+        html.on('click.select', '.item-entry', function (e) {
             const item = $(this);
             const ctrl = e.ctrlKey;
-            if (ctrl) item.toggleClass("selected_item");
+            if (ctrl) item.toggleClass('selected_item');
         });
 
         // #region controls
-        let dragLinks = html.find("#drag-link"),
-            invItems = html.find("li.item"),
-            invLootCoins = html.find("li.coin-loot"),
-            btnLongrest = html.find(".actor-longrest"),
-            btnInit = html.find(".roll-initiative"),
-            btnApplyExp = html.find("button.apply-experience"),
-            revealHidden = html.find(".reveal-hidden"),
-            btnCreateItem = html.find(".item-create"),
-            btnItemEdit = html.find(".item-edit"),
-            btnProfMissing = html.find(".click-prof-missing"),
-            btnProvisionsEdit = html.find(".item-provisions-edit"),
-            btnProvisionsDelete = html.find(".item-provisions-delete"),
-            btnProvisionsSelect = html.find(".item-provisions-select"),
-            btnItemPreview = html.find(".item-preview"),
-            btnItemView = html.find(".item-view"),
-            btnItemDelete = html.find(".item-delete"),
-            btnAbilityCheck = html.find(".ability-check"),
-            btnSaveCheck = html.find(".save-check"),
-            btnSpellCardRoll = html.find(".spellCard-roll"),
-            btnChatCardRoll = html.find(".chatCard-roll"),
-            btnActionCardRoll = html.find(".actionCard-roll"),
-            btnEffectControl = html.find(".effect-control"),
-            btnMemorizationControls = html.find(".memorization-controls"),
-            btnMemspellSelect = html.find(".memspell-select"),
-            actionSheetBlock = html.find(".action-sheet-block"),
-            btnActionControls = html.find(".action-controls"),
-            btnActionToggleView = html.find(".action-toggle-view"),
-            btnClassControl = html.find(".class-control"),
-            btnWeaponMetalControls = html.find(".weapon-metal-controls"),
-            btnItemLocationControls = html.find(".item-location-controls"),
-            btnItemImage = html.find(".item-image"),
-            btnCloneCovertActor = html.find(".clone-covert-actor"),
-            btnGeneralPropertiesControls = html.find(
-                ".general-properties-controls"
-            ),
-            searchControls = html.find(".pnl_search_controls"),
-            selFilter = html.find(".sel_inventory_filter"),
-            txtSearch = html.find(".txt_inventory_search"),
-            btnToggleSearchControls = html.find(".btn_toggle_search");
+        let dragLinks = html.find('#drag-link'),
+            invItems = html.find('li.item'),
+            invLootCoins = html.find('li.coin-loot'),
+            btnLongrest = html.find('.actor-longrest'),
+            btnInit = html.find('.roll-initiative'),
+            btnApplyExp = html.find('button.apply-experience'),
+            revealHidden = html.find('.reveal-hidden'),
+            btnCreateItem = html.find('.item-create'),
+            btnItemEdit = html.find('.item-edit'),
+            btnProfMissing = html.find('.click-prof-missing'),
+            btnProvisionsEdit = html.find('.item-provisions-edit'),
+            btnProvisionsDelete = html.find('.item-provisions-delete'),
+            btnProvisionsSelect = html.find('.item-provisions-select'),
+            btnItemPreview = html.find('.item-preview'),
+            btnItemView = html.find('.item-view'),
+            btnItemDelete = html.find('.item-delete'),
+            btnAbilityCheck = html.find('.ability-check'),
+            btnSaveCheck = html.find('.save-check'),
+            btnSpellCardRoll = html.find('.spellCard-roll'),
+            btnChatCardRoll = html.find('.chatCard-roll'),
+            btnActionCardRoll = html.find('.actionCard-roll'),
+            btnEffectControl = html.find('.effect-control'),
+            btnMemorizationControls = html.find('.memorization-controls'),
+            btnMemspellSelect = html.find('.memspell-select'),
+            actionSheetBlock = html.find('.action-sheet-block'),
+            btnActionControls = html.find('.action-controls'),
+            btnActionToggleView = html.find('.action-toggle-view'),
+            btnClassControl = html.find('.class-control'),
+            btnWeaponMetalControls = html.find('.weapon-metal-controls'),
+            btnItemLocationControls = html.find('.item-location-controls'),
+            btnItemImage = html.find('.item-image'),
+            btnCloneCovertActor = html.find('.clone-covert-actor'),
+            btnGeneralPropertiesControls = html.find('.general-properties-controls'),
+            searchControls = html.find('.pnl_search_controls'),
+            selFilter = html.find('.sel_inventory_filter'),
+            txtSearch = html.find('.txt_inventory_search'),
+            btnToggleSearchControls = html.find('.btn_toggle_search');
 
         // #endregion
 
@@ -754,11 +661,11 @@ export class ARSActorSheet extends ActorSheet {
 
         // allow drag/drop of token from npc-sheet to link
         let _dragLinkHandler = (event) => {
-            console.log("actor-sheet.js _dragLinkHandler", { event }, this);
+            console.log('actor-sheet.js _dragLinkHandler', { event }, this);
             event.dataTransfer.setData(
-                "text/plain",
+                'text/plain',
                 JSON.stringify({
-                    type: "Actor",
+                    type: 'Actor',
                     pack: this.actor.pack,
                     id: this.actor.id,
                     // data: this.actor.toObject(),
@@ -769,8 +676,8 @@ export class ARSActorSheet extends ActorSheet {
 
         // draglinks
         dragLinks.each(function () {
-            this.setAttribute("draggable", true);
-            this.addEventListener("dragstart", _dragLinkHandler, false);
+            this.setAttribute('draggable', true);
+            this.addEventListener('dragstart', _dragLinkHandler, false);
         });
 
         // Everything below here is only needed if the sheet is editable
@@ -780,38 +687,30 @@ export class ARSActorSheet extends ActorSheet {
         let _dragHandler = (ev) => this._onDragItemStart(ev);
         invItems.each(function () {
             // console.log("actor-sheet.js _dragHandler", [li])
-            this.setAttribute("draggable", true);
-            this.addEventListener("dragstart", _dragHandler, false);
+            this.setAttribute('draggable', true);
+            this.addEventListener('dragstart', _dragHandler, false);
         });
         invLootCoins.each(function () {
             // console.log("actor-sheet.js _dragHandler", [li])
-            this.setAttribute("draggable", true);
-            this.addEventListener("dragstart", _dragHandler, false);
+            this.setAttribute('draggable', true);
+            this.addEventListener('dragstart', _dragHandler, false);
         });
 
         // owner specific listeners
         if (this.actor.isOwner) {
             btnLongrest.click(async (event) => {
-                if (await dialogManager.confirm("Perform long rest?", "Rest")) {
-                    this.actor.longRest(
-                        await dialogManager.confirm(
-                            "Consume provisions for this rest?",
-                            "Consume Daily"
-                        )
-                    );
+                if (await dialogManager.confirm('Perform long rest?', 'Rest')) {
+                    this.actor.longRest(await dialogManager.confirm('Consume provisions for this rest?', 'Consume Daily'));
                 }
             });
 
             btnInit.click((event) => this._initiativeRoll(event));
 
             // html.find(".item .item-name").click((event) => this._onItemSummary(event));
-            btnApplyExp.on("click", this._applyExperience.bind(this));
+            btnApplyExp.on('click', this._applyExperience.bind(this));
 
             // mouseover/out
-            revealHidden.on(
-                "mouseover mouseout",
-                this._onToggleHidden.bind(this)
-            );
+            revealHidden.on('mouseover mouseout', this._onToggleHidden.bind(this));
 
             // Add Inventory Item
             btnCreateItem.click(this._onItemCreate.bind(this));
@@ -821,16 +720,11 @@ export class ARSActorSheet extends ActorSheet {
 
             // Update Inventory Item
             btnItemEdit.click((ev) => {
-                const li = $(ev.currentTarget).parents(".item");
+                const li = $(ev.currentTarget).parents('.item');
                 // const item = this.actor.items.get(li.data("id"));
-                const item = this.actor.getEmbeddedDocument(
-                    "Item",
-                    li.data("id")
-                );
+                const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
                 if (!item) {
-                    ui.notifications.error(
-                        `Item cannot be found in inventory.`
-                    );
+                    ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
                 }
                 item.sheet.render(true);
@@ -839,15 +733,10 @@ export class ARSActorSheet extends ActorSheet {
             // provision edit
             btnProvisionsEdit.click((event) => {
                 const element = event.currentTarget;
-                const li = element.closest("li");
-                const item = this.actor.getEmbeddedDocument(
-                    "Item",
-                    li.dataset.id
-                );
+                const li = element.closest('li');
+                const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
                 if (!item) {
-                    ui.notifications.error(
-                        `Item cannot be found in inventory.`
-                    );
+                    ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
                 }
                 item.sheet.render(true);
@@ -856,16 +745,11 @@ export class ARSActorSheet extends ActorSheet {
             // provision delete
             btnProvisionsDelete.click(async (event) => {
                 const element = event.currentTarget;
-                const li = element.closest("li");
+                const li = element.closest('li');
                 const type = li.dataset.type;
 
                 if (type) {
-                    if (
-                        await dialogManager.confirm(
-                            `Remove daily ${type} item`,
-                            "Confirm"
-                        )
-                    ) {
+                    if (await dialogManager.confirm(`Remove daily ${type} item`, 'Confirm')) {
                         this.actor.update({
                             [`system.details.provisions.-=${type}`]: null,
                         });
@@ -879,13 +763,10 @@ export class ARSActorSheet extends ActorSheet {
                 const type = element.dataset.type;
 
                 if (type) {
-                    const itemId = await dialogManager.getInventoryItem(
-                        this.actor,
-                        `Select ${type}`,
-                        `${type} Item`,
-                        { inventory: this.actor.provisions }
-                    );
-                    const item = this.actor.getEmbeddedDocument("Item", itemId);
+                    const itemId = await dialogManager.getInventoryItem(this.actor, `Select ${type}`, `${type} Item`, {
+                        inventory: this.actor.provisions,
+                    });
+                    const item = this.actor.getEmbeddedDocument('Item', itemId);
                     if (item) {
                         this.actor.update({
                             [`system.details.provisions.${type}`]: item.id,
@@ -903,15 +784,10 @@ export class ARSActorSheet extends ActorSheet {
 
                 const element = event.currentTarget;
                 // console.log("actor-sheet.js item-view", { element })
-                const li = element.closest("li");
-                const item = this.actor.getEmbeddedDocument(
-                    "Item",
-                    li.dataset.id
-                );
+                const li = element.closest('li');
+                const item = this.actor.getEmbeddedDocument('Item', li.dataset.id);
                 if (!item) {
-                    ui.notifications.error(
-                        `Item cannot be found in inventory.`
-                    );
+                    ui.notifications.error(`Item cannot be found in inventory.`);
                     return;
                 }
                 item.sheet.render(true, { editable: false });
@@ -919,12 +795,10 @@ export class ARSActorSheet extends ActorSheet {
 
             // item-view, used for pack items in memorization-slots
             btnItemView.click(async (ev) => {
-                const li = $(ev.currentTarget).parents(".item");
-                const item = await utilitiesManager.getItem(li.data("id"));
+                const li = $(ev.currentTarget).parents('.item');
+                const item = await utilitiesManager.getItem(li.data('id'));
                 if (!item) {
-                    ui.notifications.error(
-                        `Item cannot be found in world inventory.`
-                    );
+                    ui.notifications.error(`Item cannot be found in world inventory.`);
                     return;
                 }
                 item.sheet.render(true);
@@ -949,9 +823,7 @@ export class ARSActorSheet extends ActorSheet {
             // Active Effect management
             // TODO switch to a non-jquery for all the event listeners at some point
             // html[0].querySelector(".effect-control").addEventListener("click", ev => onManageActiveEffect(ev, this.document));
-            btnEffectControl.click((ev) =>
-                onManageActiveEffect(ev, this.document)
-            );
+            btnEffectControl.click((ev) => onManageActiveEffect(ev, this.document));
 
             // memorization controls
             btnMemorizationControls.click(this.memorizationControl.bind(this));
@@ -961,26 +833,21 @@ export class ARSActorSheet extends ActorSheet {
             // html.find('.action-block').on("drop", this._onDropAction.bind(this));
 
             // management links for action data
-            actionSheetBlock.on("drop", this._onDropAction.bind(this));
+            actionSheetBlock.on('drop', this._onDropAction.bind(this));
             btnActionControls.click(this._onManage_action.bind(this));
-            btnActionToggleView.click(
-                actionManager.toggleActionView.bind(this)
-            );
+            btnActionToggleView.click(actionManager.toggleActionView.bind(this));
 
             // management of class options
             btnClassControl.click(this._classControl.bind(this));
             btnWeaponMetalControls.click(this._manageWeaponMetals.bind(this));
-            btnItemLocationControls.click(
-                this._itemLocationControls.bind(this)
-            );
+            btnItemLocationControls.click(this._itemLocationControls.bind(this));
             btnItemImage.click((event) => this.onItemImageClicked(event, html));
             btnCloneCovertActor.click(async (event) => {
-                const newType =
-                    this.actor.type === "character" ? "npc" : "character";
+                const newType = this.actor.type === 'character' ? 'npc' : 'character';
                 if (
                     await dialogManager.confirm(
                         `Are you sure you want to clone and convert ${this.actor.name} to a ${newType}?`,
-                        "Clone Conversion"
+                        'Clone Conversion'
                     )
                 ) {
                     const actorData = this.actor.toObject();
@@ -995,33 +862,25 @@ export class ARSActorSheet extends ActorSheet {
                     );
                 }
             });
-            btnGeneralPropertiesControls.click(
-                this._manageProperties.bind(this)
-            );
+            btnGeneralPropertiesControls.click(this._manageProperties.bind(this));
 
             // #region search and filte
 
             // toggle panel
             btnToggleSearchControls.off().click(function () {
-                const down = searchControls.hasClass("panel_slide_down");
-                if (down)
-                    searchControls
-                        .removeClass("panel_slide_down")
-                        .addClass("panel_slide_up");
-                else
-                    searchControls
-                        .removeClass("panel_slide_up")
-                        .addClass("panel_slide_down");
+                const down = searchControls.hasClass('panel_slide_down');
+                if (down) searchControls.removeClass('panel_slide_down').addClass('panel_slide_up');
+                else searchControls.removeClass('panel_slide_up').addClass('panel_slide_down');
             });
 
             // filter
             selFilter.change(function () {
                 const filter = this.value;
-                const items = html.find(".item-list.inventory .item-entry");
+                const items = html.find('.item-list.inventory .item-entry');
 
                 // reset
-                if (filter === "none") {
-                    items.css("display", "");
+                if (filter === 'none') {
+                    items.css('display', '');
                 } else {
                     // hide all
                     items.hide();
@@ -1029,96 +888,56 @@ export class ARSActorSheet extends ActorSheet {
                     // foreach item search match
                     items.each(function () {
                         let row = $(this),
-                            type = (row.attr("data-type") || "")
-                                .trim()
-                                .toLowerCase(),
-                            isMagic =
-                                (row.attr("data-magic") || "")
-                                    .trim()
-                                    .toLowerCase() === "true",
-                            location = (row.attr("data-location") || "")
-                                .trim()
-                                .toLowerCase(),
-                            identified =
-                                (row.attr("data-identified") || "")
-                                    .trim()
-                                    .toLowerCase() === "true";
+                            type = (row.attr('data-type') || '').trim().toLowerCase(),
+                            isMagic = (row.attr('data-magic') || '').trim().toLowerCase() === 'true',
+                            location = (row.attr('data-location') || '').trim().toLowerCase(),
+                            identified = (row.attr('data-identified') || '').trim().toLowerCase() === 'true';
 
                         // filter
                         switch (filter) {
-                            case "weapon":
-                            case "armor":
-                            case "gear":
-                            case "container": {
+                            case 'weapon':
+                            case 'armor':
+                            case 'gear':
+                            case 'container': {
                                 if (type === filter) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
                                 }
                                 break;
                             }
-                            case "magic": {
+                            case 'magic': {
                                 if (isMagic) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
                                 }
                                 break;
                             }
-                            case "indentified":
-                            case "unidentified": {
-                                if (filter === "indentified" && identified) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
-                                } else if (
-                                    filter === "unidentified" &&
-                                    !identified
-                                ) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
+                            case 'indentified':
+                            case 'unidentified': {
+                                if (filter === 'indentified' && identified) {
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
+                                } else if (filter === 'unidentified' && !identified) {
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
                                 }
                                 break;
                             }
-                            case "unidentified": {
+                            case 'unidentified': {
                                 if (!identified) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
                                 }
                                 break;
                             }
-                            case "equipped":
-                            case "carried": {
-                                if (
-                                    filter === "equipped" &&
-                                    location === "equipped"
-                                ) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
-                                } else if (
-                                    filter === "carried" &&
-                                    location === "carried"
-                                ) {
-                                    row.parents(".in-container").css(
-                                        "display",
-                                        ""
-                                    );
-                                    row.css("display", "");
+                            case 'equipped':
+                            case 'carried': {
+                                if (filter === 'equipped' && location === 'equipped') {
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
+                                } else if (filter === 'carried' && location === 'carried') {
+                                    row.parents('.in-container').css('display', '');
+                                    row.css('display', '');
                                 }
                                 break;
                             }
@@ -1137,14 +956,14 @@ export class ARSActorSheet extends ActorSheet {
                 const filter = selFilter.val();
 
                 // get all items - if filter is on, filter list items by type!
-                let items = html.find(".item-list.inventory .item-entry");
-                if (filter !== "none") {
+                let items = html.find('.item-list.inventory .item-entry');
+                if (filter !== 'none') {
                     items = items.filter(`[data-type="${filter}"]`);
                 }
 
                 // reset
-                if (searchQuery === "") {
-                    items.css("display", "");
+                if (searchQuery === '') {
+                    items.css('display', '');
                 }
 
                 // search query
@@ -1155,14 +974,12 @@ export class ARSActorSheet extends ActorSheet {
                     // foreach item - search match
                     items.each(function () {
                         const row = $(this);
-                        const name = (row.attr("data-name") || "")
-                            .trim()
-                            .toLowerCase();
+                        const name = (row.attr('data-name') || '').trim().toLowerCase();
 
                         // name includes query, expose item
                         if (name.includes(searchQuery)) {
-                            row.parents(".in-container").css("display", "");
-                            row.css("display", "");
+                            row.parents('.in-container').css('display', '');
+                            row.css('display', '');
                         }
                     });
                 }
@@ -1174,15 +991,11 @@ export class ARSActorSheet extends ActorSheet {
              * This is a context menu for weapons and mem-slots to roll initiative with them
              *
              */
-            new ContextMenu(html, ".weapon-combat", this.combatItemContext);
-            new ContextMenu(html, ".memorization-slot", this.combatItemContext);
+            new ContextMenu(html, '.weapon-combat', this.combatItemContext);
+            new ContextMenu(html, '.memorization-slot', this.combatItemContext);
             //
 
-            new ContextMenu(
-                html,
-                ".inventory-currency-item",
-                this.inventoryCurrencyContext
-            );
+            new ContextMenu(html, '.inventory-currency-item', this.inventoryCurrencyContext);
         } // end was owner
 
         this._disableOverriddenFields(html);
@@ -1193,18 +1006,18 @@ export class ARSActorSheet extends ActorSheet {
      */
     initializeCollapseables(html) {
         //initialize memslot state
-        const listItems = html[0].querySelectorAll(".memslot-collapse");
+        const listItems = html[0].querySelectorAll('.memslot-collapse');
         listItems.forEach((item) => {
-            const spellType = item.getAttribute("data-type");
-            const level = item.getAttribute("data-level");
+            const spellType = item.getAttribute('data-type');
+            const level = item.getAttribute('data-level');
             const key = `${spellType}-${level}`;
             this.toggleMemorizationCollapseable(html, key, true);
         });
 
         // initialize containers
-        const listContainers = html[0].querySelectorAll(".container-collapse");
+        const listContainers = html[0].querySelectorAll('.container-collapse');
         listContainers.forEach((item) => {
-            const containerId = item.getAttribute("data-container-id");
+            const containerId = item.getAttribute('data-container-id');
             const containerKey = containerId;
             this.toggleInventoryCollapseable(html, containerKey, true);
         });
@@ -1231,29 +1044,20 @@ export class ARSActorSheet extends ActorSheet {
         // const expandElem = document.getElementById(`expand-${localKey}`);
 
         const localStorageData = localStorage.getItem(saveKey);
-        let isCollapsed =
-            localStorageData === "true" ||
-            localStorageData === undefined ||
-            localStorageData === null;
+        let isCollapsed = localStorageData === 'true' || localStorageData === undefined || localStorageData === null;
 
         if (!skipSet) localStorage.setItem(saveKey, !isCollapsed);
         const currentCollapsed = skipSet ? isCollapsed : !isCollapsed;
         if (currentCollapsed) {
-            tooltipElem.setAttribute(
-                "data-tooltip",
-                game.i18n.localize("ARS.tooltip.expandview")
-            );
-            iconElem.classList.remove("fa-caret-down");
-            iconElem.classList.add("fa-caret-right");
-            expandElem.style.display = "none";
+            tooltipElem.setAttribute('data-tooltip', game.i18n.localize('ARS.tooltip.expandview'));
+            iconElem.classList.remove('fa-caret-down');
+            iconElem.classList.add('fa-caret-right');
+            expandElem.style.display = 'none';
         } else {
-            tooltipElem.setAttribute(
-                "data-tooltip",
-                game.i18n.localize("ARS.tooltip.collapseview")
-            );
-            iconElem.classList.remove("fa-caret-right");
-            iconElem.classList.add("fa-caret-down");
-            expandElem.style.display = "block";
+            tooltipElem.setAttribute('data-tooltip', game.i18n.localize('ARS.tooltip.collapseview'));
+            iconElem.classList.remove('fa-caret-right');
+            iconElem.classList.add('fa-caret-down');
+            expandElem.style.display = 'block';
         }
         // console.log("actor-sheet.js toggleMemorizationCollapseable", {
         //     html,
@@ -1279,9 +1083,7 @@ export class ARSActorSheet extends ActorSheet {
         const id = this.actor.id;
         const saveKey = `${id}-${localKey}}`;
 
-        const expandElem = html.find(
-            `#inventory-container-expand-${localKey}`
-        )[0];
+        const expandElem = html.find(`#inventory-container-expand-${localKey}`)[0];
 
         const iconElem = html.find(`#inventory-container-icon-${localKey}`)[0];
 
@@ -1289,21 +1091,18 @@ export class ARSActorSheet extends ActorSheet {
         if (!iconElem) return;
 
         const localStorageData = localStorage.getItem(saveKey);
-        let isCollapsed =
-            localStorageData === "true" ||
-            localStorageData === undefined ||
-            localStorageData === null;
+        let isCollapsed = localStorageData === 'true' || localStorageData === undefined || localStorageData === null;
 
         if (!skipSet) localStorage.setItem(saveKey, !isCollapsed);
         const currentCollapsed = skipSet ? isCollapsed : !isCollapsed;
         if (currentCollapsed) {
-            iconElem.classList?.remove("fa-caret-down");
-            iconElem.classList.add("fa-caret-right");
-            expandElem.style.display = "none";
+            iconElem.classList?.remove('fa-caret-down');
+            iconElem.classList.add('fa-caret-right');
+            expandElem.style.display = 'none';
         } else {
-            iconElem.classList?.remove("fa-caret-right");
-            iconElem.classList.add("fa-caret-down");
-            expandElem.style.display = "block";
+            iconElem.classList?.remove('fa-caret-right');
+            iconElem.classList.add('fa-caret-down');
+            expandElem.style.display = 'block';
         }
     }
     /* -------------------------------------------- */
@@ -1318,26 +1117,24 @@ export class ARSActorSheet extends ActorSheet {
         event.preventDefault();
         const element = event.currentTarget;
         const dataset = element.dataset;
-        const li = element.closest("li");
+        const li = element.closest('li');
         const index = li?.dataset?.index || undefined;
         const action = dataset.action;
 
-        const propertiesBundle = foundry.utils.deepClone(
-            Object.values(this.object.system.properties || [])
-        );
+        const propertiesBundle = foundry.utils.deepClone(Object.values(this.object.system.properties || []));
         switch (action) {
-            case "create":
-                propertiesBundle.push("");
+            case 'create':
+                propertiesBundle.push('');
                 await this.object.update({
-                    "system.properties": propertiesBundle,
+                    'system.properties': propertiesBundle,
                 });
                 break;
 
-            case "remove":
+            case 'remove':
                 if (index) {
                     propertiesBundle.splice(index, 1);
                     await this.object.update({
-                        "system.properties": propertiesBundle,
+                        'system.properties': propertiesBundle,
                     });
                 }
                 break;
@@ -1353,15 +1150,13 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _onDropAction(event) {
         event.preventDefault();
-        console.log("actor-sheet.js _onDropAction", { event });
+        console.log('actor-sheet.js _onDropAction', { event });
 
-        const data = JSON.parse(
-            event.originalEvent.dataTransfer.getData("text/plain")
-        );
+        const data = JSON.parse(event.originalEvent.dataTransfer.getData('text/plain'));
 
-        if (data && data.type === "Item") {
+        if (data && data.type === 'Item') {
             const item = await fromUuid(data.uuid);
-            if (item && item.type === "spell") {
+            if (item && item.type === 'spell') {
                 event.stopPropagation();
                 actionManager.copyActionsToObject(this.object, item);
             }
@@ -1374,41 +1169,41 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} event
      */
     async _onDragItemStart(event) {
-        console.log("actor-sheet.js _onDragItemStart", [event]);
-        const rootAttr = event.currentTarget.getAttribute("root");
+        console.log('actor-sheet.js _onDragItemStart', [event]);
+        const rootAttr = event.currentTarget.getAttribute('root');
         const element = event.currentTarget;
-        const li = element.closest("li");
+        const li = element.closest('li');
         const itemId = li.dataset.id;
         const itemUuid = li.dataset.uuid;
         const type = li.dataset.type;
         const currencyType = li.dataset.currency;
         const currencyCount = li.dataset.count;
-        const owned = li.dataset?.owned === "true" || false;
-        const loot = li.dataset?.loot === "true" || false;
+        const owned = li.dataset?.owned === 'true' || false;
+        const loot = li.dataset?.loot === 'true' || false;
 
         // specific to memslots
         const controlType = li.dataset.controlType;
         const index = li.dataset.index;
         const level = li.dataset.level;
 
-        console.log("actor-sheet.js _onDragItemStart", {
+        console.log('actor-sheet.js _onDragItemStart', {
             itemId,
             itemUuid,
             type,
             owned,
         });
 
-        if (controlType === "memorization") {
+        if (controlType === 'memorization') {
             // ui.notifications.warn(`Memorization slots are not currently able to be set as macros.`);
             const itemSource = owned
-                ? await this.actor.getEmbeddedDocument("Item", itemId)
+                ? await this.actor.getEmbeddedDocument('Item', itemId)
                 : await utilitiesManager.getItem(itemId); //await this.actor._getSpellById(game.ars.library.spells[type].all, itemId);
             const item = itemSource.toObject();
 
             event.dataTransfer.setData(
-                "text/plain",
+                'text/plain',
                 JSON.stringify({
-                    type: "Memorization",
+                    type: 'Memorization',
                     actorId: this.actor.id,
                     actorUuid: this.actor.uuid,
                     id: itemId,
@@ -1424,34 +1219,23 @@ export class ARSActorSheet extends ActorSheet {
                 })
             );
         } else {
-            console.log("actor-sheet.js _onDragItemStart", { itemId });
+            console.log('actor-sheet.js _onDragItemStart', { itemId });
             if (itemId) {
-                const itemSource = this.actor.getEmbeddedDocument(
-                    "Item",
-                    itemId
-                );
+                const itemSource = this.actor.getEmbeddedDocument('Item', itemId);
                 if (itemSource) {
                     const droppedItem = itemSource.toObject();
-                    console.log(
-                        "actor-sheet.js _onDragItemStart",
-                        { itemSource, droppedItem, loot },
-                        this.actor.id
-                    );
+                    console.log('actor-sheet.js _onDragItemStart', { itemSource, droppedItem, loot }, this.actor.id);
                     event.dataTransfer.setData(
-                        "text/plain",
+                        'text/plain',
                         JSON.stringify({
-                            type: "Item",
+                            type: 'Item',
                             id: itemSource.id,
                             uuid: itemSource.uuid,
                             loot: loot,
                             actorId: itemSource.parent?.id,
                             actorUuid: itemSource.parent?.uuid,
                             tokenId: this.actor?.token?.id,
-                            sceneId:
-                                this.actor?.token?.parent.documentName ===
-                                "Scene"
-                                    ? this.actor.token.parent.id
-                                    : "",
+                            sceneId: this.actor?.token?.parent.documentName === 'Scene' ? this.actor.token.parent.id : '',
                             // data: droppedItem,
                             itemUuid: itemSource.uuid,
                             itemId: itemSource.id,
@@ -1461,17 +1245,14 @@ export class ARSActorSheet extends ActorSheet {
                 }
             } else if (currencyType && currencyCount) {
                 event.dataTransfer.setData(
-                    "text/plain",
+                    'text/plain',
                     JSON.stringify({
-                        type: "Coin",
+                        type: 'Coin',
                         loot: loot,
                         actorId: this.actor.id,
                         actorUuid: this.actor.uuid,
                         tokenId: this.actor?.token?.id,
-                        sceneId:
-                            this.actor?.token?.parent?.documentName === "Scene"
-                                ? this.actor.token.parent.id
-                                : "",
+                        sceneId: this.actor?.token?.parent?.documentName === 'Scene' ? this.actor.token.parent.id : '',
                         currencyCount: currencyCount,
                         currencyType: currencyType,
                     })
@@ -1487,12 +1268,11 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} event
      */
     async _applyExperience(event) {
-        console.log("actor-sheet.js _applyExperience", { event });
+        console.log('actor-sheet.js _applyExperience', { event });
         const xpToApply = this.actor.system.applyxp;
         const xp = this.actor.system.xp;
         const classCount = this.actor.getActiveClassCount();
-        if (!classCount)
-            ui.notifications.error(`No class to apply experience towards.`);
+        if (!classCount) ui.notifications.error(`No class to apply experience towards.`);
         if (xpToApply > 0 && classCount > 0) {
             const xpPerClass = Math.round(xpToApply / classCount);
             this.actor.classes.forEach((classEntry) => {
@@ -1500,12 +1280,9 @@ export class ARSActorSheet extends ActorSheet {
                 if (classEntry.system.active) {
                     const xpBonus = classEntry.system.xpbonus;
                     // calculate for bonus/penalty xp for this class
-                    const xpModifiedPerClass = xpBonus
-                        ? xpPerClass + Math.round(xpPerClass * (xpBonus * 0.01))
-                        : xpPerClass;
-                    const newXPTotal =
-                        classEntry.system.xp + xpModifiedPerClass;
-                    classEntry.update({ "system.xp": newXPTotal });
+                    const xpModifiedPerClass = xpBonus ? xpPerClass + Math.round(xpPerClass * (xpBonus * 0.01)) : xpPerClass;
+                    const newXPTotal = classEntry.system.xp + xpModifiedPerClass;
+                    classEntry.update({ 'system.xp': newXPTotal });
                     let chatData = {
                         content: `
                 <div><h2>Applied Experience</h2></div>    
@@ -1519,7 +1296,7 @@ export class ARSActorSheet extends ActorSheet {
                 }
             });
             // applyxp used, reset to 0
-            this.actor.update({ "system.applyxp": 0 });
+            this.actor.update({ 'system.applyxp': 0 });
         }
     }
 
@@ -1533,11 +1310,11 @@ export class ARSActorSheet extends ActorSheet {
         // console.log("actor-sheet.js _onSelectedSpell", { event });
 
         const element = event.currentTarget;
-        const li = element.closest("li");
+        const li = element.closest('li');
         const dataset = li.dataset;
         const actor = this.actor;
         const spellId = element.value;
-        console.log("actor-sheet.js _onSelectedSpell", {
+        console.log('actor-sheet.js _onSelectedSpell', {
             event,
             element,
             dataset,
@@ -1551,7 +1328,7 @@ export class ARSActorSheet extends ActorSheet {
 
         // get item id (spell) as item
         let campaignItem = false;
-        let item = this.actor.getEmbeddedDocument("Item", spellId);
+        let item = this.actor.getEmbeddedDocument('Item', spellId);
         // spell isnt local so we check the global list
         if (!item) {
             item = await utilitiesManager.getItem(spellId); // this.actor._getSpellById(game.ars.library.spells[type].all, spellId);
@@ -1565,9 +1342,7 @@ export class ARSActorSheet extends ActorSheet {
         }
         // console.log("actor-sheet.js _onSelectedSpell", { item });
 
-        let memSlots = foundry.utils.deepClone(
-            actor.system.spellInfo.memorization
-        );
+        let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
         if (!memSlots[type][level]) memSlots[type][level] = new Array();
 
         memSlots[type][level][index] = {
@@ -1580,7 +1355,7 @@ export class ARSActorSheet extends ActorSheet {
             owned: item.isOwned,
         };
 
-        await this.actor.update({ "system.spellInfo.memorization": memSlots });
+        await this.actor.update({ 'system.spellInfo.memorization': memSlots });
     }
     /**
      *
@@ -1595,7 +1370,7 @@ export class ARSActorSheet extends ActorSheet {
         const element = event.currentTarget;
         const dataset = element.dataset;
         const actionToPerform = dataset.action;
-        const li = element.closest("li");
+        const li = element.closest('li');
         const type = li.dataset.type;
         const index = li.dataset.index;
         const level = li.dataset.level || 0;
@@ -1611,25 +1386,21 @@ export class ARSActorSheet extends ActorSheet {
         // });
 
         if (actionToPerform) {
-            let memSlots = foundry.utils.deepClone(
-                this.actor.system.spellInfo.memorization
-            );
+            let memSlots = foundry.utils.deepClone(this.actor.system.spellInfo.memorization);
             // if (memSlots[type][level][index].cast && !game.user.isGM)
             //   return ui.notifications.error(`GM is required to toggle use or remove memorized spell for spell slots once it's been used.`)
 
             // if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
 
             let confirmed = false;
-            if (["toggle-collapse"].includes(actionToPerform)) {
-                const rootHtml = $(element).closest(".app");
+            if (['toggle-collapse'].includes(actionToPerform)) {
+                const rootHtml = $(element).closest('.app');
                 const localKey = `${type}-${level}`;
                 this.toggleMemorizationCollapseable(rootHtml, localKey);
             } else {
-                confirmed = await dialogManager.confirm(
-                    `Are you sure you want to ${actionToPerform} this spell?`
-                );
+                confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
                 switch (actionToPerform) {
-                    case "remove":
+                    case 'remove':
                         memSlots[type][level][index] = {
                             name: null,
                             img: null,
@@ -1640,16 +1411,15 @@ export class ARSActorSheet extends ActorSheet {
                         };
                         break;
 
-                    case "toggle":
-                        memSlots[type][level][index].cast =
-                            !memSlots[type][level][index].cast;
+                    case 'toggle':
+                        memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
                         break;
                 }
             }
 
             if (confirmed)
                 await this.actor.update({
-                    "system.spellInfo.memorization": memSlots,
+                    'system.spellInfo.memorization': memSlots,
                 });
         }
     }
@@ -1672,7 +1442,7 @@ export class ARSActorSheet extends ActorSheet {
         const name = `New ${type.capitalize()}`;
         //const bNPC = (this.actor.type === 'npc');
 
-        console.log("actor-sheet.js _onItemCreate event", { header, type });
+        console.log('actor-sheet.js _onItemCreate event', { header, type });
 
         //const name = game.i18n.format(ARS.NewItem, {itemType: type.capitalize()})
         // Prepare the item object.
@@ -1681,9 +1451,7 @@ export class ARSActorSheet extends ActorSheet {
             type: type,
         };
         // console.log("actor-sheet.js _onItemCreate itemData", itemData);
-        const items = await this.actor.createEmbeddedDocuments("Item", [
-            itemData,
-        ]);
+        const items = await this.actor.createEmbeddedDocuments('Item', [itemData]);
         // open up the item when it's made
         items[0].sheet.render(true);
     }
@@ -1697,19 +1465,14 @@ export class ARSActorSheet extends ActorSheet {
     async _onMissingProficiency(event) {
         event.preventDefault();
         const element = event.currentTarget;
-        const li = element.closest("li");
+        const li = element.closest('li');
         const itemId = li.dataset.id;
-        const itemSource = this.actor.getEmbeddedDocument("Item", itemId);
+        const itemSource = this.actor.getEmbeddedDocument('Item', itemId);
         if (itemSource) {
-            if (
-                await dialogManager.confirm(
-                    `Create proficiency for ${itemSource.name}?`,
-                    "Auto-Create Weapon Proficiency"
-                )
-            ) {
+            if (await dialogManager.confirm(`Create proficiency for ${itemSource.name}?`, 'Auto-Create Weapon Proficiency')) {
                 let itemData = {
                     name: itemSource.name,
-                    type: "proficiency",
+                    type: 'proficiency',
                     // img: CONFIG.ARS.icons.general.proficiency.weapon,
                     data: {
                         cost: 1,
@@ -1717,7 +1480,7 @@ export class ARSActorSheet extends ActorSheet {
                         description: `Auto-created for ${itemSource.name}`,
                     },
                 };
-                await this.actor.createEmbeddedDocuments("Item", [itemData], {
+                await this.actor.createEmbeddedDocuments('Item', [itemData], {
                     renderSheet: true,
                 });
             }
@@ -1730,17 +1493,15 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _confirmItemDelete(event) {
         // console.log("actor-sheet.js", "_confirmItemDelete");
-        const li = $(event.currentTarget).parents(".item");
-        const item = this.actor.getEmbeddedDocument("Item", li.data("id"));
+        const li = $(event.currentTarget).parents('.item');
+        const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
         if (
             await dialogManager.confirm(
-                `<b>Delete ${item.name} ${
-                    item?.system?.itemList?.length ? " (and its contents)" : ""
-                }</b><p/>Are you sure?`,
-                "Confirm Delete"
+                `<b>Delete ${item.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`,
+                'Confirm Delete'
             )
         ) {
-            this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
+            this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
         }
     }
 
@@ -1749,10 +1510,10 @@ export class ARSActorSheet extends ActorSheet {
      * @param {Event} event
      */
     _onItemDelete(event) {
-        const li = $(event.currentTarget).parents(".item");
+        const li = $(event.currentTarget).parents('.item');
         // console.log("actor-sheet.js _onItemDelete", { li });
         // console.log("actor-sheet.js _onItemDelete li.data(id)", li.data("id"));
-        this.actor.deleteEmbeddedDocuments("Item", [li.data("id")]);
+        this.actor.deleteEmbeddedDocuments('Item', [li.data('id')]);
         li.slideUp(200, () => this.render(false));
     }
 
@@ -1762,10 +1523,7 @@ export class ARSActorSheet extends ActorSheet {
         // If the item is a container, we need to set the state for everything under it too.
         if (item.contains) {
             // "Contained" items can't be equipped, so if that's the target state, make them carried instead.
-            var containedItemState =
-                newState == locationState.EQUIPPED
-                    ? locationState.CARRIED
-                    : newState;
+            var containedItemState = newState == locationState.EQUIPPED ? locationState.CARRIED : newState;
 
             // this does not work.
             // Promise.all(item.contains.map(i => this.setItemLocationState(i, containedItemState)));
@@ -1775,7 +1533,7 @@ export class ARSActorSheet extends ActorSheet {
             }
         }
 
-        await item.update({ "system.location.state": newState });
+        await item.update({ 'system.location.state': newState });
     }
 
     /**
@@ -1786,10 +1544,10 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _itemLocationControls(event) {
         // console.log("actor-sheet.js _itemLocationControls", { event });
-        const li = $(event.currentTarget).parents(".item");
-        const itemId = li.data("id");
+        const li = $(event.currentTarget).parents('.item');
+        const itemId = li.data('id');
 
-        const item = this.actor.getEmbeddedDocument("Item", itemId);
+        const item = this.actor.getEmbeddedDocument('Item', itemId);
 
         // bug: noticed a runtime here - where items 'armor move ceiling item?' had a null location value - added op?.chain for protection for now, suggest always ensure
         // value here - pass through model with default fallbacks
@@ -1814,7 +1572,7 @@ export class ARSActorSheet extends ActorSheet {
         }
 
         await this.setItemLocationState(item, newState);
-        Hooks.call("updateItemLocationState", this.actor, item);
+        Hooks.call('updateItemLocationState', this.actor, item);
     }
 
     /**
@@ -1825,14 +1583,13 @@ export class ARSActorSheet extends ActorSheet {
      */
     async onItemImageClicked(event, html) {
         let parentData = event.currentTarget.parentElement.dataset;
-        if (parentData.type == "container") {
-            const rootHtml = $(event.currentTarget).closest(".app");
+        if (parentData.type == 'container') {
+            const rootHtml = $(event.currentTarget).closest('.app');
 
             const containerId = html
                 .find(`#inventory-container-expand-${parentData.itemId}`)[0]
-                .getAttribute("data-container-id");
-            if (containerId)
-                this.toggleInventoryCollapseable(rootHtml, containerId);
+                .getAttribute('data-container-id');
+            if (containerId) this.toggleInventoryCollapseable(rootHtml, containerId);
         }
     }
 
@@ -1848,26 +1605,24 @@ export class ARSActorSheet extends ActorSheet {
         const dataset = element.dataset;
         const action = dataset.action;
 
-        const metalBundle = foundry.utils.deepClone(
-            Object.values(this.actor.system.resistances.weapon.metals) || []
-        );
+        const metalBundle = foundry.utils.deepClone(Object.values(this.actor.system.resistances.weapon.metals) || []);
         switch (action) {
-            case "create":
+            case 'create':
                 metalBundle.push({
-                    type: "Silver",
-                    protection: "full",
+                    type: 'Silver',
+                    protection: 'full',
                 });
                 await this.actor.update({
-                    "system.resistances.weapon.metals": metalBundle,
+                    'system.resistances.weapon.metals': metalBundle,
                 });
                 break;
 
-            case "remove":
-                const li = element.closest("li");
+            case 'remove':
+                const li = element.closest('li');
                 const index = li.dataset.index;
                 metalBundle.splice(index, 1);
                 await this.actor.update({
-                    "system.resistances.weapon.metals": metalBundle,
+                    'system.resistances.weapon.metals': metalBundle,
                 });
                 break;
         }
@@ -1883,7 +1638,7 @@ export class ARSActorSheet extends ActorSheet {
         // console.log("actor-sheet.js _actionChatRoll", { event });
 
         // console.log("actor-sheet.js _actionChatRoll this", this)
-        const li = event.currentTarget.closest("li");
+        const li = event.currentTarget.closest('li');
         const actionGroup = li.dataset.actionGroup;
         const itemId = li.dataset.sourceitemId;
 
@@ -1891,12 +1646,12 @@ export class ARSActorSheet extends ActorSheet {
 
         let item;
         if (itemId) {
-            item = this.actor.getEmbeddedDocument("Item", itemId);
+            item = this.actor.getEmbeddedDocument('Item', itemId);
         }
 
         const data = {
             actionGroup: actionGroup,
-            type: "action",
+            type: 'action',
             item: item,
         };
 
@@ -1914,25 +1669,19 @@ export class ARSActorSheet extends ActorSheet {
      * @private
      */
     async _itemChatRoll(event) {
-        console.log("actor-sheet.js _itemChatRoll", event);
+        console.log('actor-sheet.js _itemChatRoll', event);
 
-        const itemID = event.currentTarget.closest(".item").dataset.id;
-        const itemIdPath = event.currentTarget.closest(".item");
+        const itemID = event.currentTarget.closest('.item').dataset.id;
+        const itemIdPath = event.currentTarget.closest('.item');
         let slotIndex,
             slotType,
             slotLevel,
             slotCast = undefined;
 
-        if (event.currentTarget.closest(".memorization-slot")) {
-            slotIndex =
-                event.currentTarget.closest(".memorization-slot").dataset
-                    .index || undefined;
-            slotType =
-                event.currentTarget.closest(".memorization-slot").dataset
-                    .type || undefined;
-            slotLevel =
-                event.currentTarget.closest(".memorization-slot").dataset
-                    .level || undefined;
+        if (event.currentTarget.closest('.memorization-slot')) {
+            slotIndex = event.currentTarget.closest('.memorization-slot').dataset.index || undefined;
+            slotType = event.currentTarget.closest('.memorization-slot').dataset.type || undefined;
+            slotLevel = event.currentTarget.closest('.memorization-slot').dataset.level || undefined;
             slotCast = true;
         }
 
@@ -1947,10 +1696,7 @@ export class ARSActorSheet extends ActorSheet {
             }
 
             if (!item) {
-                ui.notifications.error(
-                    `Spell item is no longer present in this slot.`,
-                    { permanent: true }
-                );
+                ui.notifications.error(`Spell item is no longer present in this slot.`, { permanent: true });
                 return;
             } else {
                 data = {
@@ -1977,13 +1723,10 @@ export class ARSActorSheet extends ActorSheet {
 
         // console.log("actor-sheet.js _itemChatRoll", { item });
         // if using initiativeUseSpeed and actor has not rolled initiative, will trigger roll with casttime or speed factor
-        const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(
-            this.actor,
-            item
-        );
+        const rolledInitiative = await utilitiesManager.rollInitiativeWithSpeed(this.actor, item);
         if (!rolledInitiative) {
             // if we didnt roll init then do weapon/spell bits
-            if (item.type === "weapon") {
+            if (item.type === 'weapon') {
                 // dialog for weapon use
                 this.actor._makeAttackWithItem(event, item);
             } else {
@@ -1999,14 +1742,14 @@ export class ARSActorSheet extends ActorSheet {
      * @param {Event} event
      */
     _onToggleHidden(event) {
-        const li = event.currentTarget.closest("li");
-        let hidden = event.currentTarget.getElementsByClassName("item-control");
+        const li = event.currentTarget.closest('li');
+        let hidden = event.currentTarget.getElementsByClassName('item-control');
         if (!hidden.length) {
             // we look for li's parent and then from there look for item-control otherwise
-            hidden = li.parentNode.getElementsByClassName("item-control");
+            hidden = li.parentNode.getElementsByClassName('item-control');
         }
         $.each(hidden, function (index, value) {
-            $(value).toggleClass("hidden");
+            $(value).toggleClass('hidden');
         });
     }
 
@@ -2023,31 +1766,25 @@ export class ARSActorSheet extends ActorSheet {
         // const item = this.object;
         const dataset = element.dataset;
         const actionToPerform = dataset.action;
-        const li = element.closest("li");
+        const li = element.closest('li');
         let index = 0;
         let itemId;
         // let actionGroup;
         // let actionId;
         const actionInfo = {
             index: 0,
-            actionGroup: "",
-            actionId: "",
+            actionGroup: '',
+            actionId: '',
         };
         if (li) {
             actionInfo.actionId = li.dataset.actionId;
             actionInfo.index = li.dataset.id;
-            actionInfo.actionGroup = li.dataset.actionGroup || "";
+            actionInfo.actionGroup = li.dataset.actionGroup || '';
             itemId = li.dataset.sourceitemId;
         }
-        let item = itemId
-            ? this.actor.getEmbeddedDocument("Item", itemId)
-            : undefined;
+        let item = itemId ? this.actor.getEmbeddedDocument('Item', itemId) : undefined;
         let sourceObject = item ? item : this.actor;
-        return actionManager.onManage_action(
-            sourceObject,
-            actionToPerform,
-            actionInfo
-        );
+        return actionManager.onManage_action(sourceObject, actionToPerform, actionInfo);
     }
 
     /**
@@ -2063,7 +1800,7 @@ export class ARSActorSheet extends ActorSheet {
         const element = event.currentTarget;
         const dataset = element.dataset;
         const actionToPerform = dataset.action;
-        const itemId = element.closest("li")?.dataset.id || undefined;
+        const itemId = element.closest('li')?.dataset.id || undefined;
         const actor = this.actor;
 
         // const itemId = element.closest("li")?.dataset.id || undefined;
@@ -2071,27 +1808,21 @@ export class ARSActorSheet extends ActorSheet {
         // console.log("actor-sheet.js _classControl", { event, element, actionToPerform, itemId, actor, sourceClass });
 
         if (
-            await dialogManager.confirm(
-                `${
-                    actionToPerform === "addlevel" ? "Add" : "Remove"
-                } level for ${sourceClass.name} ? `
-            )
+            await dialogManager.confirm(`${actionToPerform === 'addlevel' ? 'Add' : 'Remove'} level for ${sourceClass.name} ? `)
         ) {
             // console.log("actor-sheet.js _classControl dialogConfirm", { actionToPerform })
             switch (actionToPerform) {
-                case "addlevel":
+                case 'addlevel':
                     await this._addLevel(sourceClass);
                     break;
 
-                case "removelevel":
+                case 'removelevel':
                     await this._removeLevel(sourceClass);
                     break;
 
                 default:
-                    ui.notifications.warn(
-                        `actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`
-                    );
-                    console.log("actor-sheet.js _classControl INVALID ACTION", {
+                    ui.notifications.warn(`actor-sheet.js _classControl INVALID ACTION: ${actionToPerform}`);
+                    console.log('actor-sheet.js _classControl INVALID ACTION', {
                         actionToPerform,
                         element,
                         dataset,
@@ -2099,7 +1830,7 @@ export class ARSActorSheet extends ActorSheet {
                     break;
             }
         } else {
-            console.log("actor-sheet.js _classControl FALSE CONFIRM");
+            console.log('actor-sheet.js _classControl FALSE CONFIRM');
         }
     }
 
@@ -2116,18 +1847,12 @@ export class ARSActorSheet extends ActorSheet {
     async _updateForLevelChange(sourceClass, levelup, processingDrop = false) {
         // console.trace("actor-sheet.js _updateForLevelChange", { sourceClass, levelup, processingDrop });
         // the advancement records from all level ups
-        let advancementBundle = Object.values(
-            foundry.utils.deepClone(sourceClass.system.advancement)
-        );
+        let advancementBundle = Object.values(foundry.utils.deepClone(sourceClass.system.advancement));
         // console.log("actor-sheet.js _updateForLevelChange 1", { advancementBundle });
         // the record we store on the class item to track what happened in this level
-        let advancement = levelup
-            ? {}
-            : advancementBundle[advancementBundle.length - 1];
+        let advancement = levelup ? {} : advancementBundle[advancementBundle.length - 1];
         // const level = levelup ? advancementBundle.length + 1 : (advancementBundle[advancementBundle.length - 2].level || 1);
-        const level = levelup
-            ? advancementBundle.length + 1
-            : advancementBundle.length - 1 || 1;
+        const level = levelup ? advancementBundle.length + 1 : advancementBundle.length - 1 || 1;
         const levelIndex = level - 1;
         advancement.level = level;
 
@@ -2135,23 +1860,13 @@ export class ARSActorSheet extends ActorSheet {
         const currentLevel = advancementBundle.length;
 
         if (levelup && currentLevel >= maxLevel) {
-            ui.notifications.error(
-                `Already highest level in "${sourceClass.name}".`
-            );
+            ui.notifications.error(`Already highest level in "${sourceClass.name}".`);
         } else if (!levelup && currentLevel <= 1) {
-            ui.notifications.error(
-                `Already lowest level in "${sourceClass.name}".`
-            );
+            ui.notifications.error(`Already lowest level in "${sourceClass.name}".`);
         } else {
             // dataBundle, advancementBundle, advancement =
             //   this._reconfigureHealth(sourceClass, dataBundle, advancementBundle, advancement, levelup);
-            await this._configureHealth(
-                sourceClass,
-                advancementBundle,
-                advancement,
-                levelup,
-                processingDrop
-            );
+            await this._configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop);
             // console.log("actor-sheet.js", "_updateForLevelChange dataBundle=--", duplicate(dataBundle));
 
             // pop last entry in advancement records if removing level
@@ -2163,7 +1878,7 @@ export class ARSActorSheet extends ActorSheet {
             //this needs to be updated before updateFromClasses is run
             // console.log("actor-sheet.js _updateForLevelChange 2", { advancementBundle });
             await sourceClass.update({
-                "system.advancement": advancementBundle,
+                'system.advancement': advancementBundle,
             });
 
             // update for classes data
@@ -2201,21 +1916,11 @@ export class ARSActorSheet extends ActorSheet {
      * @param {*} levelup
      * @returns
      */
-    async _configureHealth(
-        sourceClass,
-        advancementBundle,
-        advancement,
-        levelup,
-        processingDrop
-    ) {
+    async _configureHealth(sourceClass, advancementBundle, advancement, levelup, processingDrop) {
         const currentRanks = Object.values(sourceClass.system.ranks);
         if (levelup) {
-            let activeClassCount = Object.values(
-                this.actor.activeClasses
-            ).length;
-            const deactiveClassCount = Object.values(
-                this.actor.deactiveClasses
-            ).length;
+            let activeClassCount = Object.values(this.actor.activeClasses).length;
+            const deactiveClassCount = Object.values(this.actor.deactiveClasses).length;
 
             // console.log("actor-sheet.js _configureHealth", activeClassCount, deactiveClassCount);
 
@@ -2225,11 +1930,7 @@ export class ARSActorSheet extends ActorSheet {
             const maxInactiveLevel = this.actor.getMaxInactive();
             // const maxActiveLevel = this.actor.getMaxActiveLevel();
 
-            if (
-                advancement.level >= 1 &&
-                deactiveClassCount > 0 &&
-                maxInactiveLevel >= advancement.level
-            ) {
+            if (advancement.level >= 1 && deactiveClassCount > 0 && maxInactiveLevel >= advancement.level) {
                 // this is a dual class character that has not made it past previous class
                 // so they do not get HD rolled
                 advancement.hp = 0;
@@ -2237,10 +1938,7 @@ export class ARSActorSheet extends ActorSheet {
                 const levelIndex = advancement.level - 1;
 
                 const hpFormula = currentRanks[levelIndex].hdformula;
-                const roll = await new Roll(
-                    String(hpFormula),
-                    this.actor.getRollData()
-                ).roll({ async: true });
+                const roll = await new Roll(String(hpFormula), this.actor.getRollData()).roll({ async: true });
                 let speaker = ChatMessage.getSpeaker({ actor: this.actor });
                 // we calculate hp based on number classes/etc in _prepareClassData using the advancement[] array
                 const addHP = roll.total;
@@ -2255,18 +1953,16 @@ export class ARSActorSheet extends ActorSheet {
             }
         } else {
             if (advancementBundle.length) {
-                const previousHP =
-                    advancementBundle[advancementBundle.length - 1].hp;
-                let newMaxHP = (this.actor.system.attributes.hp.max -=
-                    previousHP);
+                const previousHP = advancementBundle[advancementBundle.length - 1].hp;
+                let newMaxHP = (this.actor.system.attributes.hp.max -= previousHP);
                 let newValueHP = this.actor.system.attributes.hp.value;
                 // dataBundle.attributes.hp.max -= previousHP;
                 if (this.actor.system.attributes.hp.value > newMaxHP) {
                     newValueHP = newMaxHP;
                 }
                 const updates = {
-                    "system.attributes.hp.max": newMaxHP,
-                    "system.attributes.hp.value": newValueHP,
+                    'system.attributes.hp.max': newMaxHP,
+                    'system.attributes.hp.value': newValueHP,
                 };
                 await this.actor.update(updates);
             }
@@ -2322,17 +2018,14 @@ export class ARSActorSheet extends ActorSheet {
             if (classEntry != sourceClass) {
                 currentLevelIndex = this.actor.getClassLevel(classEntry) - 1;
             }
-            console.log("actor.js _reconfigureSaves", {
+            console.log('actor.js _reconfigureSaves', {
                 currentLevelIndex,
                 classEntry,
             });
             for (let [key, saveType] of Object.entries(saves)) {
                 const currentRanks = Object.values(classEntry.system.ranks);
                 // console.log("actor.js _reconfigureSaves", { key, saveType, currentRanks })
-                if (
-                    currentLevelIndex >= 0 &&
-                    currentLevelIndex <= currentRanks.length - 1
-                ) {
+                if (currentLevelIndex >= 0 && currentLevelIndex <= currentRanks.length - 1) {
                     const classSaveValue = currentRanks[currentLevelIndex][key];
                     if (saveType.value > classSaveValue) {
                         saves[key].value = classSaveValue;
@@ -2346,7 +2039,7 @@ export class ARSActorSheet extends ActorSheet {
         for (let [key, cSaveType] of Object.entries(saveBundle)) {
             saveBundle[key].value = saves[key].value;
         }
-        await this.actor.update({ "system.saves": saveBundle });
+        await this.actor.update({ 'system.saves': saveBundle });
     }
 
     /**
@@ -2371,19 +2064,13 @@ export class ARSActorSheet extends ActorSheet {
         for (const subItem of source.system.itemList) {
             const subItemLevel = parseInt(subItem.level) || 0;
             // console.log("actor-sheet.js _reconfigureAcademics", { subItem })
-            let abilityItem = this.actor.getEmbeddedDocument(
-                "Item",
-                subItem.id
-            );
+            let abilityItem = this.actor.getEmbeddedDocument('Item', subItem.id);
             // console.log("actor-sheet.js _reconfigureAcademics", { abilityItem })
             // we have ability and yet we're to low for it now
             if (abilityItem && subItemLevel > level) {
                 removeAbilityIds.push(subItem.id);
                 // dont have ability but we can use it
-            } else if (
-                !abilityItem &&
-                (!subItemLevel || subItemLevel <= level)
-            ) {
+            } else if (!abilityItem && (!subItemLevel || subItemLevel <= level)) {
                 // const newAbility = game.items.get(subItem.id);
                 // let newAbility = await utilitiesManager.getItem(subItem.id);
                 // if (!newAbility) newAbility = await fromUuid(subItem.uuid);
@@ -2396,23 +2083,21 @@ export class ARSActorSheet extends ActorSheet {
 
                 // console.log("actor-sheet.js _reconfigureAcademics", { newAbility })
                 if (newAbility) {
-                    const newAbilityData = foundry.utils.deepClone(
-                        newAbility.toObject()
-                    );
+                    const newAbilityData = foundry.utils.deepClone(newAbility.toObject());
                     addAbilities.push(newAbilityData);
                     addAbilitiesIds.push(newAbility.id);
                 }
             }
         }
 
-        if (source.type === "race") {
+        if (source.type === 'race') {
             const raceSize = source.system.attributes.size;
-            await actor.update({ "system.attributes.size": raceSize });
+            await actor.update({ 'system.attributes.size': raceSize });
         }
         // console.trace("actor-sheet.js _reconfigureAcademics", { addAbilities, removeAbilityIds })
         // add any abilities missing
         if (addAbilities.length) {
-            await actor.createEmbeddedDocuments("Item", addAbilities, {
+            await actor.createEmbeddedDocuments('Item', addAbilities, {
                 keepId: true,
             });
             if (showitems)
@@ -2425,13 +2110,8 @@ export class ARSActorSheet extends ActorSheet {
         }
         // remove any abilities we dont have
         if (removeAbilityIds.length) {
-            await actor.deleteEmbeddedDocuments("Item", removeAbilityIds);
-            await dialogManager.showItems(
-                actor,
-                removeAbilityIds,
-                `Removed the following`,
-                `Items Added (Advancement Change)`
-            );
+            await actor.deleteEmbeddedDocuments('Item', removeAbilityIds);
+            await dialogManager.showItems(actor, removeAbilityIds, `Removed the following`, `Items Added (Advancement Change)`);
         }
     }
 
@@ -2469,12 +2149,9 @@ export class ARSActorSheet extends ActorSheet {
             const maxLevelIndex = classEntry.system.advancement.length - 1;
             const index = maxLevelIndex < 0 ? 0 : maxLevelIndex;
             // console.log("actor.js _reconfigureAttributes", { currentRanks, maxLevelIndex, index })
-            if (currentRanks[index]?.ac && currentRanks[index].ac < ac)
-                ac = currentRanks[index].ac;
-            if (currentRanks[index]?.thaco && currentRanks[index].thaco < thaco)
-                thaco = currentRanks[index].thaco;
-            if (currentRanks[index]?.move && currentRanks[index].move > move)
-                move = currentRanks[index].move;
+            if (currentRanks[index]?.ac && currentRanks[index].ac < ac) ac = currentRanks[index].ac;
+            if (currentRanks[index]?.thaco && currentRanks[index].thaco < thaco) thaco = currentRanks[index].thaco;
+            if (currentRanks[index]?.move && currentRanks[index].move > move) move = currentRanks[index].move;
         });
 
         // dataBundle.attributes.ac.value = ac;
@@ -2484,9 +2161,9 @@ export class ARSActorSheet extends ActorSheet {
         // console.log("actor.js _reconfigureAttributes", { ac, thaco, move })
 
         const updates = {
-            "system.attributes.ac.value": ac,
-            "system.attributes.thaco.value": thaco,
-            "system.attributes.movement.value": move,
+            'system.attributes.ac.value': ac,
+            'system.attributes.thaco.value': thaco,
+            'system.attributes.movement.value': move,
         };
 
         await this.actor.update(updates);
@@ -2500,16 +2177,14 @@ export class ARSActorSheet extends ActorSheet {
         // console.log("actor-sheet.js _reconfigureSpellInfo", { dataBundle, levelIndex });
         let dataBundle = foundry.utils.deepClone(this.actor.system.spellInfo);
 
-        for (const spellType of ["arcane", "divine"]) {
+        for (const spellType of ['arcane', 'divine']) {
             // set spell cast level to 0
             dataBundle.level[spellType].value = 0;
             // iterate over each level of spell reset to 0
 
-            Object.values(dataBundle.slots[spellType].value).forEach(
-                (value, spellLevel) => {
-                    dataBundle.slots[spellType].value[spellLevel] = 0;
-                }
-            );
+            Object.values(dataBundle.slots[spellType].value).forEach((value, spellLevel) => {
+                dataBundle.slots[spellType].value[spellLevel] = 0;
+            });
         }
 
         // go through each class and add in spell slots for levelIndex
@@ -2517,21 +2192,16 @@ export class ARSActorSheet extends ActorSheet {
             const currentRanks = Object.values(classEntry.system.ranks);
             const maxLevelIndex = classEntry.system.advancement.length - 1;
             if (maxLevelIndex >= 0) {
-                for (const spellType of ["arcane", "divine"]) {
+                for (const spellType of ['arcane', 'divine']) {
                     // set "effective cast level"
-                    if (
-                        dataBundle.level[spellType].value <
-                        currentRanks[maxLevelIndex].casterlevel[spellType]
-                    ) {
-                        dataBundle.level[spellType].value =
-                            currentRanks[maxLevelIndex].casterlevel[spellType];
+                    if (dataBundle.level[spellType].value < currentRanks[maxLevelIndex].casterlevel[spellType]) {
+                        dataBundle.level[spellType].value = currentRanks[maxLevelIndex].casterlevel[spellType];
                     }
 
                     // iterate over each level of spell and add slots in total
                     for (
                         let spellLevel = 0;
-                        spellLevel <
-                        Object.values(dataBundle.slots[spellType].value).length;
+                        spellLevel < Object.values(dataBundle.slots[spellType].value).length;
                         spellLevel++
                     ) {
                         // // spell slots will change for this
@@ -2541,18 +2211,17 @@ export class ARSActorSheet extends ActorSheet {
                         //   this.actor.setFlag("world", `memslotview.${spellType}.${spellLevel}`, true);
                         // }
 
-                        dataBundle.slots[spellType].value[spellLevel] +=
-                            currentRanks[maxLevelIndex][spellType][spellLevel];
+                        dataBundle.slots[spellType].value[spellLevel] += currentRanks[maxLevelIndex][spellType][spellLevel];
                     }
                 }
             }
         }
 
-        await this.actor.update({ "system.spellInfo": dataBundle });
+        await this.actor.update({ 'system.spellInfo': dataBundle });
     }
 
     async handleDroppedBundle(bundle) {
-        console.log("actor-sheet.js handleDroppedBundle", { bundle });
+        console.log('actor-sheet.js handleDroppedBundle', { bundle });
         await this.handleCurrencyCopy(bundle.system.currency);
         let itemList = bundle.system.itemList;
         if (itemList.length) {
@@ -2591,10 +2260,7 @@ export class ARSActorSheet extends ActorSheet {
             });
 
             if (createSubItems.length) {
-                await this.actor.createEmbeddedDocuments(
-                    "Item",
-                    createSubItems
-                );
+                await this.actor.createEmbeddedDocuments('Item', createSubItems);
             }
         }
     }
@@ -2607,8 +2273,7 @@ export class ARSActorSheet extends ActorSheet {
                     currentCoin = 0;
                 }
                 this.actor.update({
-                    [`system.currency.${coin}`]:
-                        currentCoin + parseInt(currency[coin]),
+                    [`system.currency.${coin}`]: currentCoin + parseInt(currency[coin]),
                 });
             }
         });
@@ -2620,20 +2285,16 @@ export class ARSActorSheet extends ActorSheet {
      * @protected
      */
     _disableOverriddenFields(html) {
-        for (const override of Object.keys(
-            foundry.utils.flattenObject(this.actor.overrides)
-        )) {
+        for (const override of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
             // const proficiencyToggles = {
             //   ability: /system\.abilities\.([^.]+)\.proficient/,
             //   skill: /system\.skills\.([^.]+)\.value/,
             //   tool: /system\.tools\.([^.]+)\.value/
             // };
 
-            html.find(
-                `input[name="${override}"],select[name="${override}"]`
-            ).each((i, el) => {
+            html.find(`input[name="${override}"],select[name="${override}"]`).each((i, el) => {
                 el.disabled = true;
-                el.dataset.tooltip = "ARS.ActiveEffectOverrideWarning";
+                el.dataset.tooltip = 'ARS.ActiveEffectOverrideWarning';
             });
 
             // for ( const [key, regex] of Object.entries(proficiencyToggles) ) {
