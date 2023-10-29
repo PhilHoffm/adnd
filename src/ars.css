@@ -901,16 +901,27 @@ div.action-resource-trunc > select {
 #item-browser-sheet .search-filters-box {
   background-color: rgb(199, 199, 199);
 }
-#item-browser-sheet .item-header, #item-browser-sheet .filter-titles {
+#item-browser-sheet .item-header,
+#item-browser-sheet .filter-titles {
   text-transform: uppercase;
 }
 #item-browser-sheet .item-browser-sheet {
   padding: 6px;
 }
-#item-browser-sheet .filter-item-type, #item-browser-sheet .filter-source {
+#item-browser-sheet .filter-item-type,
+#item-browser-sheet .filter-source {
   flex-shrink: 1;
 }
-#item-browser-sheet .item-filter-value, #item-browser-sheet .item-filter-header, #item-browser-sheet .filter-name, #item-browser-sheet .item-weapon, #item-browser-sheet .item-item, #item-browser-sheet .item-wt, #item-browser-sheet .item-level, #item-browser-sheet .item-ac, #item-browser-sheet .item-skill, #item-browser-sheet .item-weapon-type {
+#item-browser-sheet .item-filter-value,
+#item-browser-sheet .item-filter-header,
+#item-browser-sheet .filter-name,
+#item-browser-sheet .item-weapon,
+#item-browser-sheet .item-item,
+#item-browser-sheet .item-wt,
+#item-browser-sheet .item-level,
+#item-browser-sheet .item-ac,
+#item-browser-sheet .item-skill,
+#item-browser-sheet .item-weapon-type {
   margin-right: 5px;
   white-space: nowrap;
   overflow: hidden;
@@ -922,7 +933,10 @@ div.action-resource-trunc > select {
 #item-browser-sheet .item-filter-header {
   text-transform: uppercase;
 }
-#item-browser-sheet .item-filter-level, #item-browser-sheet .item-filter-header-level, #item-browser-sheet .item-wt, #item-browser-sheet .item-cost {
+#item-browser-sheet .item-filter-level,
+#item-browser-sheet .item-filter-header-level,
+#item-browser-sheet .item-wt,
+#item-browser-sheet .item-cost {
   text-align: center;
 }
 #item-browser-sheet .item-list-controls {
@@ -953,11 +967,11 @@ div.action-resource-trunc > select {
 }
 
 .resource-label {
-  font-weight: bold;
+  font-weight: normal;
 }
 
 .resource-label-ability {
-  font-weight: bold;
+  font-weight: normal;
   text-transform: uppercase;
   font-size: 1.5em;
 }
@@ -985,7 +999,7 @@ input.resource-percent {
 }
 
 .resource-title {
-  font-weight: bold;
+  font-weight: normal;
   text-align: center;
 }
 
@@ -1040,6 +1054,7 @@ input.resource-percent {
 .sheet.item .item-check-label {
   margin-top: auto;
   margin-bottom: auto;
+  margin-right: 5px;
 }
 .sheet.item .skill-mod-field {
   flex-basis: 60px;
@@ -1155,15 +1170,17 @@ input.resource-percent {
 }
 .item-titles .item-header,
 .item-list .item-header {
-  font-weight: bold;
+  font-weight: normal;
+  font-size: var(--font-size-13);
   background: var(--ars_purple_dark);
-  padding-left: 5px;
+  padding: 3px 0px 3px 6px;
   color: white;
 }
 .item-titles .item-subheader,
 .item-list .item-subheader {
-  font-weight: normal;
-  background: var(--color-border-light-primary);
+  font-weight: bold;
+  font-size: var(--font-size-12);
+  margin-top: 5px;
 }
 .item-titles .item,
 .item-list .item {
@@ -1181,16 +1198,16 @@ input.resource-percent {
   text-align: left;
   align-items: center;
 }
-.item-titles .item .item-name,
-.item-list .item .item-name {
+.item-titles .item .item-check-label .item-name,
+.item-list .item .item-check-label .item-name {
   cursor: pointer;
 }
-.item-titles .item .item-name.rollable:hover .item-image,
-.item-list .item .item-name.rollable:hover .item-image {
+.item-titles .item .item-check-label .item-name.rollable:hover .item-image,
+.item-list .item .item-check-label .item-name.rollable:hover .item-image {
   background-image: url("../../icons/svg/d20-grey.svg") !important;
 }
-.item-titles .item .item-name.rollable .item-image:hover,
-.item-list .item .item-name.rollable .item-image:hover {
+.item-titles .item .item-check-label .item-name.rollable .item-image:hover,
+.item-list .item .item-check-label .item-name.rollable .item-image:hover {
   background-image: url("../../icons/svg/d20-black.svg") !important;
 }
 .item-titles .item .item-image,
@@ -1774,7 +1791,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   height: 50px;
   flex-basis: 50px;
   flex-grow: 0;
-  font-weight: bolder;
+  font-weight: normal;
 }
 .character .tab.combat .combat-stats .combat-value,
 .npc .tab.combat .combat-stats .combat-value,

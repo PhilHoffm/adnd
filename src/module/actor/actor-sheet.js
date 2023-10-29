@@ -290,6 +290,8 @@ export class ARSActorSheet extends ActorSheet {
                 const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
                 const siblings = this.actor.items.filter((i) => {
+
+                    // todo: runtime - try dropping a gold coin in a small pouch, item is undefined
                     return i._id !== item._id;
                 });
                 const target = siblings.find((s) => s._id === targetId);

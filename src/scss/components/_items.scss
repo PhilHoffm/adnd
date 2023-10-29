@@ -39,7 +39,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .general-properties-row:after {
-        content: "";
+        content: '';
         display: table;
         clear: both;
     }
@@ -47,6 +47,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     .item-check-label {
         margin-top: auto;
         margin-bottom: auto;
+        margin-right: 5px;
     }
     .skill-mod-field {
         flex-basis: 60px;
@@ -154,7 +155,7 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
                 height: 50%;
                 left: -5px;
                 width: 5px;
-                content: "";
+                content: '';
             }
 
             &::before {
@@ -169,15 +170,17 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
     }
 
     .item-header {
-        font-weight: bold;
+        font-weight: normal;
+        font-size: var(--font-size-13);
         background: var(--ars_purple_dark);
-        padding-left: 5px;
+        padding: 3px 0px 3px 6px;
         color: white;
     }
 
     .item-subheader {
-        font-weight: normal;
-        background: var(--color-border-light-primary);
+        font-weight: bold;
+        font-size: var(--font-size-12);
+        margin-top: 5px;
     }
 
     .item {
@@ -194,14 +197,14 @@ $contained-item-background-alt-color: rgb(172, 172, 172);
             text-align: left;
             align-items: center;
         }
-
+        .item-check-label
         .item-name {
             cursor: pointer;
             &.rollable:hover .item-image {
-                background-image: url("../../icons/svg/d20-grey.svg") !important;
+                background-image: url('../../icons/svg/d20-grey.svg') !important;
             }
             &.rollable .item-image:hover {
-                background-image: url("../../icons/svg/d20-black.svg") !important;
+                background-image: url('../../icons/svg/d20-black.svg') !important;
             }
         }
 
