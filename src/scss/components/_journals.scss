@@ -6,9 +6,8 @@
 article.journal-entry-page,
 .editor {
     background: white;
-
     box-sizing: content-box;
-    border-width: 5px;
+    border-width: 3px;
     border-style: inset;
     border-image: linear-gradient(
         to right,
@@ -17,9 +16,9 @@ article.journal-entry-page,
     );
     border-image-slice: 1;
     padding: 5px;
-    // margin-left: 115px;
-    // margin-right: 15px;
-    // margin: 20px;
+    margin-left: 115px;
+    margin-right: 15px;
+    margin: 20px;
 
     section.journal-page-content,
     .editor-content {

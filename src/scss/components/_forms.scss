@@ -1,5 +1,5 @@
 .item-form {
-  font-family: $font-primary;
+    font-family: $font-primary;
 }
 
 // .character {
@@ -11,21 +11,21 @@
 //     flex-wrap: wrap;
 //     justify-content: flex-start;
 //     margin-bottom: 2px;
-  
+
 //     .profile-img {
 //       flex: 0 0 100px;
 //       height: 100px;
 //       margin-right: 10px;
 //     }
-  
+
 //     .header-fields {
 //       flex: 1;
 //     }
-  
+
 //     h1.itemname {
 //       padding: 1px;
 //     }
-  
+
 //     h1.charname {
 //       height: 30px;
 //       padding: 0px;
@@ -38,7 +38,7 @@
 //       }
 //     }
 //   }
-  
+
 // }
 
 // .sheet nav.sheet-tabs {
@@ -84,102 +84,113 @@
 
 // on action sheet, the misc text field
 #action-sheet > section > form > section > div.short-editor > div > div {
-  min-height: 150px;
+    min-height: 150px;
 }
 
 .editor {
-  height: 100%;
- 
-  .editor-content {
-    min-height: 300px;
-  }
+    height: 100%;
+
+    .editor-content {
+        min-height: 300px;
+    }
 }
 
 .tox {
-  .tox-editor-container {
-    background: $c-white;
-  }
+    .tox-editor-container {
+        background: $c-white;
+    }
 
-  .tox-edit-area {
-    padding: 0 4px;
-  }
+    .tox-edit-area {
+        padding: 0 4px;
+    }
 }
 
 #item-browser-sheet {
-
-  .search-filters-box {
-    background-color: rgb(199, 199, 199);
-  }
-  .item-header, .filter-titles {
-    text-transform: uppercase;
-  }
-
-  .item-browser-sheet {
-    padding: 6px;
-  }
-  
-  .filter-item-type, .filter-source {
-    flex-shrink: 1;
-  }
-
-  .item-filter-value,.item-filter-header,.filter-name, .item-weapon, .item-item, .item-wt, .item-level, .item-ac,.item-skill,.item-weapon-type {
-    margin-right: 5px;
-    white-space: nowrap ;
-    overflow: hidden ;
-    text-overflow: ellipsis ;
-  }
-
-  .filter-name {
-    flex-grow: 3;
-  }
-
-  .item-filter-header {
-    // flex-shrink: 2;
-    text-transform: uppercase;
-  }
-
-  // .item-filter-value, .item-wt, .item-level, .item-ac,.item-skill, .item-item,.item-weapon-type {
-  //   flex-shrink: 2;
-  // }
-
-  .item-filter-level, .item-filter-header-level, .item-wt, .item-cost {
-    text-align: center;
-  }
-
-  .item-list-controls {
-    flex: 0 0 53px;
-    flex-grow: 0;
-    flex-shrink: 0;
-    text-align: right;
-  }
-
-  .rollable {
-    &:hover,
-    &:focus {
-      cursor: pointer;
-      text-shadow: 0 0 8px red;
+    .search-filters-box {
+        background-color: rgb(199, 199, 199);
     }
-  }
+    .item-header,
+    .filter-titles {
+        text-transform: uppercase;
+    }
 
+    .item-browser-sheet {
+        padding: 6px;
+    }
 
-  .filter-search {
-    flex-basis: 25px;
-    flex-grow: 0;
-    text-align: center;
-    &:hover,
-    &:focus {
-      cursor: pointer;
-      text-shadow: 0 0 8px red;
-    }    
-  }  
+    .filter-item-type,
+    .filter-source {
+        flex-shrink: 1;
+    }
+
+    .item-filter-value,
+    .item-filter-header,
+    .filter-name,
+    .item-weapon,
+    .item-item,
+    .item-wt,
+    .item-level,
+    .item-ac,
+    .item-skill,
+    .item-weapon-type {
+        margin-right: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .filter-name {
+        flex-grow: 3;
+    }
+
+    .item-filter-header {
+        // flex-shrink: 2;
+        text-transform: uppercase;
+    }
+
+    // .item-filter-value, .item-wt, .item-level, .item-ac,.item-skill, .item-item,.item-weapon-type {
+    //   flex-shrink: 2;
+    // }
+
+    .item-filter-level,
+    .item-filter-header-level,
+    .item-wt,
+    .item-cost {
+        text-align: center;
+    }
+
+    .item-list-controls {
+        flex: 0 0 53px;
+        flex-grow: 0;
+        flex-shrink: 0;
+        text-align: right;
+    }
+
+    .rollable {
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
+
+    .filter-search {
+        flex-basis: 25px;
+        flex-grow: 0;
+        text-align: center;
+        &:hover,
+        &:focus {
+            cursor: pointer;
+            text-shadow: 0 0 8px red;
+        }
+    }
 }
 
-
 .effect-change {
-  textarea {
-    min-height: 80px;
-    min-width: 100px;
-    max-width: 200px;
-    max-height: 100px;
- }
+    textarea {
+        min-height: 80px;
+        min-width: 100px;
+        max-width: 200px;
+        max-height: 100px;
+    }
 }

@@ -269,6 +269,8 @@ export class ARSActorSheet extends ActorSheet {
                 const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
                 const siblings = this.actor.items.filter((i) => {
+
+                    // todo: runtime - try dropping a gold coin in a small pouch, item is undefined
                     return i._id !== item._id;
                 });
                 const target = siblings.find((s) => s._id === targetId);
@@ -610,13 +612,14 @@ export class ARSActorSheet extends ActorSheet {
         // example:
         // item selection - ctrl + click using event delegation static @form container
         // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
-        html.on('click.select', '.item-entry', function (e) {
-            const item = $(this);
-            const ctrl = e.ctrlKey;
-            if (ctrl) item.toggleClass('selected_item');
-        });
+        // html.on("click.select", ".item-entry", function (e) {
+        //     const item = $(this);
+        //     const ctrl = e.ctrlKey;
+        //     if (ctrl) item.toggleClass("selected_item");
+        // });
 
         // #region controls
+
         let dragLinks = html.find('#drag-link'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
@@ -653,9 +656,23 @@ export class ARSActorSheet extends ActorSheet {
             searchControls = html.find('.pnl_search_controls'),
             selFilter = html.find('.sel_inventory_filter'),
             txtSearch = html.find('.txt_inventory_search'),
-            btnToggleSearchControls = html.find('.btn_toggle_search');
+            btnToggleSearchControls = html.find('.btn_toggle_search'),
+            btnCollapsible = html.find('.ars_clps');
 
         // #endregion
+
+        // collapsible containers
+        btnCollapsible.click(function () {
+            let header = $(this),
+                container = header.next('.ars_clps_container'),
+                open = container.is(':visible');
+
+            if (open) header.addClass('ars_clps_on');
+            else header.removeClass('ars_clps_on');
+
+            // container.toggle();
+            return false;
+        });
 
         super.activateListeners(html);
 
@@ -867,10 +884,9 @@ export class ARSActorSheet extends ActorSheet {
             // #region search and filte
 
             // toggle panel
-            btnToggleSearchControls.off().click(function () {
-                const down = searchControls.hasClass('panel_slide_down');
-                if (down) searchControls.removeClass('panel_slide_down').addClass('panel_slide_up');
-                else searchControls.removeClass('panel_slide_up').addClass('panel_slide_down');
+            btnToggleSearchControls.click(function () {
+                searchControls.toggle();
+                return false;
             });
 
             // filter
@@ -1586,9 +1602,9 @@ export class ARSActorSheet extends ActorSheet {
         if (parentData.type == 'container') {
             const rootHtml = $(event.currentTarget).closest('.app');
 
-            const containerId = html
-                .find(`#inventory-container-expand-${parentData.itemId}`)[0]
-                .getAttribute('data-container-id');
+            // runtime, undefined trying to call getAttribute, use .attr
+            const containerId = html.find(`#inventory-container-expand-${parentData.itemId}`).attr('data-container-id');
+
             if (containerId) this.toggleInventoryCollapseable(rootHtml, containerId);
         }
     }

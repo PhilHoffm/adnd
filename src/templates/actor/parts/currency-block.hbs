@@ -1,8 +1,9 @@
 {{log "currency-block.hbs this" this}}
 
-<div class="general-header">{{ localize "ARS.coins" }}</div>
-<div class="general-subheader flexrow">
-    {{#if isNPC}}
+<div class="general-header ars_clps">{{ localize "ARS.coins" }}</div>
+<div class="ars_clps_container">
+    <div class="general-subheader flexrow">
+        {{#if isNPC}}
         {{#if token}}
             {{#each actor.currency as |value coinType|}}
                 <div
@@ -26,9 +27,9 @@
             </div>
         {{/each}}
     {{/if}}
-</div>
+    </div>
 
-{{!-- <div class="currency flexrow">
+    {{!-- <div class="currency flexrow">
     {{#each actor.currency as |value coinType|}}
         <div class="flexrow">
             <div class="coin-value">
@@ -49,8 +50,8 @@
 </div>
  --}}
 
-<div class="currency flexrow">
-    {{#if isNPC }}
+    <div class="currency flexrow">
+        {{#if isNPC }}
         {{#if token}}
             {{!-- npc that is a token uses the currency objects --}}
             {{#each actor.currency as |value coinType|}}
@@ -82,4 +83,5 @@
             </div>
         {{/each}}
     {{/if}}
+    </div>
 </div>
