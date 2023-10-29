@@ -1,3 +1,8 @@
-2023/10/28-19:30:04.595 bba4 Recovering log #1139
-2023/10/28-19:30:04.710 bba4 Delete type=0 #1139
-2023/10/28-19:30:04.710 bba4 Delete type=3 #1138
+2023/10/29-12:09:50.142 ace4 Recovering log #1144
+2023/10/29-12:09:50.399 ace4 Delete type=0 #1144
+2023/10/29-12:09:50.399 ace4 Delete type=3 #1142
+2023/10/29-12:11:27.843 4f64 Level-0 table #1149: started
+2023/10/29-12:11:27.843 4f64 Level-0 table #1149: 0 bytes OK
+2023/10/29-12:11:27.884 4f64 Delete type=0 #1147
+2023/10/29-12:11:27.960 4f64 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/10/29-12:11:27.960 4f64 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

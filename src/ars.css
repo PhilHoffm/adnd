@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Friz Quadrata:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
 .fa-times,
 .fa-minus,
 .fa-asterisk,
@@ -144,7 +143,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Friz Quadrata", sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 .sheet nav.sheet-tabs,
@@ -604,7 +603,8 @@ ol.subdirectory {
   grid-auto-rows: 50px;
   grid-gap: 1px;
   grid-auto-flow: dense;
-  max-width: 550px; /* 50px x 5 */
+  max-width: 550px;
+  /* 50px x 5 */
   justify-items: center;
   margin: auto;
   list-style: none;
@@ -647,8 +647,10 @@ ol.subdirectory {
 }
 .action-buttons-menu .hud-actions .specials-group {
   color: white;
-  max-width: 550px; /* Soft limit for individual items */
-  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+  max-width: 550px;
+  /* Soft limit for individual items */
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
   margin: 3px;
 }
 .action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
@@ -877,7 +879,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: "Friz Quadrata", sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 #action-sheet > section > form > section > div.short-editor > div > div {

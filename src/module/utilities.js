@@ -1,9 +1,9 @@
-import { ARS } from "./config.js";
-import * as effectManager from "./effect/effects.js";
-import * as actionManager from "./apps/action.js";
-import * as initLibrary from "./library.js";
-import * as dialogManager from "./dialog.js";
-import * as debug from "./debug.js";
+import { ARS } from './config.js';
+import * as effectManager from './effect/effects.js';
+import * as actionManager from './apps/action.js';
+import * as initLibrary from './library.js';
+import * as dialogManager from './dialog.js';
+import * as debug from './debug.js';
 
 /**
  *
@@ -13,7 +13,7 @@ import * as debug from "./debug.js";
  * @returns
  */
 export function capitalize(s) {
-    if (typeof s !== "string") return "";
+    if (typeof s !== 'string') return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -43,12 +43,12 @@ export async function runAsGM(data = {}) {
         // send data to socket and look for GM to run the command for user
         const dataPacket = {
             requestId: randomID(16),
-            type: "runAsGM",
+            type: 'runAsGM',
             ...data,
         };
         // Emit a socket event
-        console.trace("runAsGM", { data, dataPacket });
-        await game.socket.emit("system.ars", dataPacket);
+        console.trace('runAsGM', { data, dataPacket });
+        await game.socket.emit('system.ars', dataPacket);
     }
 }
 
@@ -62,12 +62,10 @@ export async function processGMCommand(data = {}) {
     // const findGM = game.user === game.users.filter((user) => user.isGM && user.active).sort((a, b) => a.id - b.id)[0];
     const activeGMs = game.users.filter((user) => user.isGM && user.active);
     const findGM = activeGMs.length ? activeGMs[0] : null;
-    console.trace("processGMCommand", { data, activeGMs, findGM });
+    console.trace('processGMCommand', { data, activeGMs, findGM });
     if (!findGM) {
         ui.notifications.error(`No GM connected to process requested command.`);
-        console.trace(
-            "processGMCommand No GM connected to process requested command."
-        );
+        console.trace('processGMCommand No GM connected to process requested command.');
     }
     // check to see if the GM we found is the person we've emit'd to and if so run command.
     else if (findGM.id === game.user.id) {
@@ -96,12 +94,7 @@ export async function processGMCommand(data = {}) {
             await runGMCommand(data);
         } else {
             // requestId already processed
-            console.log(
-                "utilities.js",
-                "processGMCommand",
-                "Unknown asGM request DUPLICATE ",
-                { data }
-            );
+            console.log('utilities.js', 'processGMCommand', 'Unknown asGM request DUPLICATE ', { data });
             ui.notifications.error(`Duplicate asGM request command.`, {
                 permanent: true,
             });
@@ -116,55 +109,39 @@ export async function processGMCommand(data = {}) {
  * @param {Object} data
  */
 async function runGMCommand(data) {
-    console.log("utilitis.js runGMCommand", { data });
+    console.log('utilitis.js runGMCommand', { data });
 
-    const sourceActor = data.sourceActorId
-        ? game.actors.get(data.sourceActorId)
-        : undefined;
-    const sourceToken = data.sourceTokenId
-        ? canvas.tokens.get(data.sourceTokenId)
-        : undefined;
-    const targetActor = data.targetActorId
-        ? game.actors.get(data.targetActorId)
-        : undefined;
-    const targetToken = data.targetTokenId
-        ? canvas.tokens.get(data.targetTokenId)
-        : undefined;
+    const sourceActor = data.sourceActorId ? game.actors.get(data.sourceActorId) : undefined;
+    const sourceToken = data.sourceTokenId ? canvas.tokens.get(data.sourceTokenId) : undefined;
+    const targetActor = data.targetActorId ? game.actors.get(data.targetActorId) : undefined;
+    const targetToken = data.targetTokenId ? canvas.tokens.get(data.targetTokenId) : undefined;
     const targetItemId = data.targetItemId ? data.targetItemId : undefined;
 
     // console.log("utilitis.js runGMCommand", { sourceActor, sourceToken, targetActor, targetToken, targetItemId })
     switch (data.operation) {
-        case "game.party.updateMember":
+        case 'game.party.updateMember':
             if (data.sourceActorId) {
                 game.party.updateMember(data.sourceActorId);
             }
             break;
 
-        case "deleteEmbeddedDocuments":
+        case 'deleteEmbeddedDocuments':
             if (targetActor && targetItemId) {
-                targetActor.deleteEmbeddedDocuments("Item", [targetItemId], {
+                targetActor.deleteEmbeddedDocuments('Item', [targetItemId], {
                     hideChanges: true,
                 });
             } else if (targetToken && targetItemId) {
-                targetToken.actor.deleteEmbeddedDocuments(
-                    "Item",
-                    [targetItemId],
-                    { hideChanges: true }
-                );
+                targetToken.actor.deleteEmbeddedDocuments('Item', [targetItemId], { hideChanges: true });
             }
             break;
 
-        case "createEmbeddedDocuments":
+        case 'createEmbeddedDocuments':
             if (targetActor && data.itemData) {
-                await targetActor.createEmbeddedDocuments(
-                    "Item",
-                    [data.itemData],
-                    { hideChanges: true }
-                );
+                await targetActor.createEmbeddedDocuments('Item', [data.itemData], { hideChanges: true });
             }
             break;
 
-        case "updateActiveEffect":
+        case 'updateActiveEffect':
             {
                 //TODO: Do we need something like this?
                 // if (targetActor && data.update) {
@@ -175,14 +152,11 @@ async function runGMCommand(data) {
             }
             break;
 
-        case "deleteActiveEffect":
-            await targetToken.actor.deleteEmbeddedDocuments(
-                "ActiveEffect",
-                data.effectIds
-            );
+        case 'deleteActiveEffect':
+            await targetToken.actor.deleteEmbeddedDocuments('ActiveEffect', data.effectIds);
             break;
 
-        case "applyActionEffect":
+        case 'applyActionEffect':
             await effectManager.applyActionEffect(
                 sourceToken ? sourceToken.actor : sourceActor,
                 targetToken,
@@ -191,41 +165,31 @@ async function runGMCommand(data) {
             );
             break;
 
-        case "adjustTargetHealth":
+        case 'adjustTargetHealth':
             await setActorHealth(targetToken.actor, data.targetHPresult);
             if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
             break;
 
-        case "unsetFlag":
-            await targetToken.document.unsetFlag("world", data.flag.tag);
+        case 'unsetFlag':
+            await targetToken.document.unsetFlag('world', data.flag.tag);
             break;
 
-        case "setFlag":
-            await targetToken.document.setFlag(
-                "world",
-                data.flag.tag,
-                data.flag.data
-            );
+        case 'setFlag':
+            await targetToken.document.setFlag('world', data.flag.tag, data.flag.data);
             break;
 
-        case "itemUpdate":
+        case 'itemUpdate':
             let itemToUpdate;
             if (targetActor && targetItemId && data.update) {
-                itemToUpdate = await targetActor.getEmbeddedDocument(
-                    "Item",
-                    targetItemId
-                );
+                itemToUpdate = await targetActor.getEmbeddedDocument('Item', targetItemId);
                 if (itemToUpdate) itemToUpdate.update(data.update);
             } else if (targetToken && targetItemId && data.update) {
-                itemToUpdate = await targetToken.actor.getEmbeddedDocument(
-                    "Item",
-                    targetItemId
-                );
+                itemToUpdate = await targetToken.actor.getEmbeddedDocument('Item', targetItemId);
                 if (itemToUpdate) itemToUpdate.update(data.update);
             }
             break;
 
-        case "actorUpdate":
+        case 'actorUpdate':
             if (targetActor && data.update) {
                 await targetActor.update(data.update);
             } else if (targetToken && data.update) {
@@ -233,7 +197,7 @@ async function runGMCommand(data) {
             }
             break;
 
-        case "partyAddLogEntry":
+        case 'partyAddLogEntry':
             if (data.text && game.party?.addLogEntry) {
                 await game.party.addLogEntry(data.text);
             }
@@ -246,11 +210,7 @@ async function runGMCommand(data) {
         //     break;
 
         default:
-            console.log(
-                "utilities.js processGMCommand Unknown asGM/runGMCommand request ",
-                data.operation,
-                { data }
-            );
+            console.log('utilities.js processGMCommand Unknown asGM/runGMCommand request ', data.operation, { data });
             break;
     }
 }
@@ -284,8 +244,8 @@ export function adjustActorHealth(actor, adjustment) {
  * @param {*} value  The new value of target tokens health
  */
 export async function setActorHealth(targetActor, value) {
-    console.log("utilities.js setActorHealth", { targetActor, value });
-    await targetActor.update({ "system.attributes.hp.value": value });
+    console.log('utilities.js setActorHealth', { targetActor, value });
+    await targetActor.update({ 'system.attributes.hp.value': value });
     // set status markers for health values
     setHealthStatusMarkers(targetActor);
 }
@@ -302,14 +262,11 @@ async function setHealthStatusMarkers(targetActor) {
     const token = targetActor.getToken().object;
     if (token) {
         // console.log("utilities.js setDefeatedStatus", { token });
-        const defeated =
-            targetActor.system.attributes.hp.value <=
-            targetActor.system.attributes.hp.min;
-        const hasDeathStatus = token.actor.hasStatusEffect("dead");
+        const defeated = targetActor.system.attributes.hp.value <= targetActor.system.attributes.hp.min;
+        const hasDeathStatus = token.actor.hasStatusEffect('dead');
         // find defeated status
-        const status = CONFIG.statusEffects.find((e) => e.id === "dead");
-        const effect =
-            token.actor && status ? status : CONFIG.controlIcons.defeated;
+        const status = CONFIG.statusEffects.find((e) => e.id === 'dead');
+        const effect = token.actor && status ? status : CONFIG.controlIcons.defeated;
         // check to see if they need defeated mark or remove defeated mark
         // if ((!defeated && alreadyDown) || (defeated && !alreadyDown)) {
         if (hasDeathStatus && defeated) {
@@ -330,16 +287,10 @@ async function setHealthStatusMarkers(targetActor) {
  * @param {String} slotType arcaneSlots or divineSlots
  * @param {Boolean} bValue  Set true or false
  */
-export async function memslotSetUse(
-    actor,
-    slotType,
-    slotLevel,
-    slotIndex,
-    bValue
-) {
+export async function memslotSetUse(actor, slotType, slotLevel, slotIndex, bValue) {
     let memSlots = foundry.utils.deepClone(actor.system.spellInfo.memorization);
     memSlots[slotType][slotLevel][slotIndex].cast = bValue;
-    await actor.update({ "system.spellInfo.memorization": memSlots });
+    await actor.update({ 'system.spellInfo.memorization': memSlots });
 }
 
 /**
@@ -350,9 +301,7 @@ export async function memslotSetUse(
  */
 export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
     // console.log("utilitis.js  isMemslotUsed", { actor, slotType, slotLevel, slotIndex });
-    const spellUsed =
-        actor.system.spellInfo.memorization[slotType][slotLevel][slotIndex]
-            ?.cast || false;
+    const spellUsed = actor.system.spellInfo.memorization[slotType][slotLevel][slotIndex]?.cast || false;
     return spellUsed;
 }
 
@@ -411,12 +360,12 @@ export async function useWeaponAmmo(actor, weapon) {
         if (!newAmmoItemId) return false;
 
         // Update weapon with new ammo item's ID.
-        await weapon.update({ "system.resource.itemId": newAmmoItemId });
+        await weapon.update({ 'system.resource.itemId': newAmmoItemId });
 
         // Recursively call this function to handle the newly set ammo.
         return await useWeaponAmmo(actor, weapon);
     } catch (error) {
-        console.error("Error in useWeaponAmmo function:", error);
+        console.error('Error in useWeaponAmmo function:', error);
         return false;
     }
 }
@@ -429,12 +378,7 @@ export async function useWeaponAmmo(actor, weapon) {
  * @returns {Promise<string|null>} - Returns the ID of the selected ammo item or null if none was chosen.
  */
 async function promptForAmmoSelection(actor, weapon) {
-    return dialogManager.getInventoryItem(
-        actor,
-        `Ammo for ${weapon.name}`,
-        `Select Ammo`,
-        { inventory: actor.weapons }
-    );
+    return dialogManager.getInventoryItem(actor, `Ammo for ${weapon.name}`, `Select Ammo`, { inventory: actor.weapons });
 }
 
 /**
@@ -446,10 +390,10 @@ async function promptForAmmoSelection(actor, weapon) {
 async function adjustAmmoQuantity(ammoItem, currentQuantity) {
     // If there's more than one ammo item left, decrease its quantity.
     if (currentQuantity - 1 >= 0) {
-        await ammoItem.update({ "system.quantity": currentQuantity - 1 });
+        await ammoItem.update({ 'system.quantity': currentQuantity - 1 });
     } else {
         // If no ammo is left, remove the ammo item from the weapon.
-        await ammoItem.update({ "system.resource.-=itemId": null });
+        await ammoItem.update({ 'system.resource.-=itemId': null });
     }
 }
 
@@ -479,31 +423,29 @@ export function getActionCharges(actor, itemSource, action) {
     let itemId = action.resource.itemId;
 
     switch (type) {
-        case "charged":
+        case 'charged':
             return remainingUses;
 
-        case "item":
-        case "powered":
-            if (!itemId && type !== "powered") {
+        case 'item':
+        case 'powered':
+            if (!itemId && type !== 'powered') {
                 if (!itemId) return 0;
-            } else if (!itemId && type === "powered" && itemSource) {
+            } else if (!itemId && type === 'powered' && itemSource) {
                 itemId = itemSource.id;
             }
-            let item = actor.getEmbeddedDocument("Item", itemId);
-            if (!item && itemSource && type === "powered") item = itemSource;
+            let item = actor.getEmbeddedDocument('Item', itemId);
+            if (!item && itemSource && type === 'powered') item = itemSource;
 
             if (item) {
-                if (type === "item") {
+                if (type === 'item') {
                     const itemCount = item.system.quantity;
                     const itemCountUses = Math.floor(itemCount / cost);
                     return itemCountUses;
-                } else if (type === "powered") {
+                } else if (type === 'powered') {
                     const poweredUsed = item.system.charges.value;
                     const maxCount = item.system.charges.max;
                     const poweredRemaining = maxCount - poweredUsed;
-                    const powerRemainingUses = Math.floor(
-                        poweredRemaining / cost
-                    );
+                    const powerRemainingUses = Math.floor(poweredRemaining / cost);
                     return powerRemainingUses;
                 }
             } else {
@@ -526,7 +468,7 @@ export function getActionCharges(actor, itemSource, action) {
  * @returns
  */
 export async function useActionCharge(actor, itemSource, action) {
-    console.log("utilities.js useActionCharge", { actor, action });
+    console.log('utilities.js useActionCharge', { actor, action });
     let actionBundle = itemSource
         ? foundry.utils.deepClone(itemSource.system.actions)
         : foundry.utils.deepClone(actor.system.actions);
@@ -539,7 +481,7 @@ export async function useActionCharge(actor, itemSource, action) {
     let used = parseInt(action.resource.count.value);
     let itemId = action.resource.itemId;
 
-    console.log("utilities.js useActionCharge", {
+    console.log('utilities.js useActionCharge', {
         type,
         cost,
         max,
@@ -548,7 +490,7 @@ export async function useActionCharge(actor, itemSource, action) {
     });
 
     switch (type) {
-        case "charged":
+        case 'charged':
             if (used + cost <= max) {
                 //TODO: setFlag for timer on weekly/etc usages?
                 // if (actionBundle[action.index].resource.reusetime !== 'daily'
@@ -556,11 +498,13 @@ export async function useActionCharge(actor, itemSource, action) {
                 // actionBundle[action.index].resource.trackTime = game.time.worldTime;
                 // }
                 actionBundle[action.index].resource.count.value = used + cost;
+                if (!actionBundle[action.index].resource.trackTime)
+                    actionBundle[action.index].resource.trackTime = game.time.worldTime;
                 itemSource
                     ? await itemSource.update({
-                          "system.actions": actionBundle,
+                          'system.actions': actionBundle,
                       })
-                    : await actor.update({ "system.actions": actionBundle });
+                    : await actor.update({ 'system.actions': actionBundle });
                 // console.log("utilities.js useActionCharge TRUE")
                 return true;
             } else {
@@ -569,59 +513,55 @@ export async function useActionCharge(actor, itemSource, action) {
             }
             break;
 
-        case "item":
-        case "powered":
-            if (!itemId && type !== "powered") {
-                itemId = await dialogManager.getInventoryItem(
-                    actor,
-                    `Resource for ${action.name}`,
-                    `Select Resource`
-                );
+        case 'item':
+        case 'powered':
+            if (!itemId && type !== 'powered') {
+                itemId = await dialogManager.getInventoryItem(actor, `Resource for ${action.name}`, `Select Resource`);
                 if (!itemId) return false;
                 actionBundle[action.index].resource.itemId = itemId;
                 if (itemSource) {
-                    await itemSource.update({ "system.actions": actionBundle });
+                    await itemSource.update({ 'system.actions': actionBundle });
                 } else {
-                    await actor.update({ "system.actions": actionBundle });
+                    await actor.update({ 'system.actions': actionBundle });
                 }
-            } else if (!itemId && type === "powered" && itemSource) {
+            } else if (!itemId && type === 'powered' && itemSource) {
                 actionBundle[action.index].resource.itemId = itemSource.id;
-                await itemSource.update({ "system.actions": actionBundle });
+                await itemSource.update({ 'system.actions': actionBundle });
             }
-            let item = await actor.getEmbeddedDocument("Item", itemId);
-            if (!item && itemSource && type === "powered") item = itemSource;
+            let item = await actor.getEmbeddedDocument('Item', itemId);
+            if (!item && itemSource && type === 'powered') item = itemSource;
 
             if (item) {
-                if (type === "item") {
+                if (type === 'item') {
                     let itemCount = item.system.quantity;
                     // console.log("utilities.js useActionCharge itemCount", itemCount)
                     if (itemCount - cost >= 0) {
                         // console.log("utilities.js useActionCharge itemCount - cost", (itemCount - cost))
                         await item.update({
-                            "system.quantity": itemCount - cost,
+                            'system.quantity': itemCount - cost,
                         });
                         return true;
                     } else {
                         // no more left, remove this item so next time it prompts to select
                         if (itemCount <= 0) {
-                            actionBundle[action.index].resource.itemId = "";
+                            actionBundle[action.index].resource.itemId = '';
                             itemSource
                                 ? await itemSource.update({
-                                      "system.actions": actionBundle,
+                                      'system.actions': actionBundle,
                                   })
                                 : await actor.update({
-                                      "system.actions": actionBundle,
+                                      'system.actions': actionBundle,
                                   });
                         }
                         return false;
                     }
-                } else if (type === "powered") {
+                } else if (type === 'powered') {
                     // we use charges from another item to power this action
                     let poweredUsed = item.system.charges.value;
                     let maxCount = item.system.charges.max;
                     if (poweredUsed + cost <= maxCount) {
                         const newUsed = poweredUsed + cost;
-                        await item.update({ "system.charges.value": newUsed });
+                        await item.update({ 'system.charges.value': newUsed });
                         return true;
                     } else {
                         return false;
@@ -644,12 +584,8 @@ export async function useActionCharge(actor, itemSource, action) {
  * @param {*} data
  * @returns
  */
-export async function evaluateFormulaValueAsync(
-    formula,
-    data = {},
-    options = {}
-) {
-    console.log("utilities.js evaluateFormulaValue", { formula, data });
+export async function evaluateFormulaValueAsync(formula, data = {}, options = {}) {
+    console.log('utilities.js evaluateFormulaValue', { formula, data });
     if (formula) {
         let fRoll;
         try {
@@ -657,20 +593,14 @@ export async function evaluateFormulaValueAsync(
             fRoll = await new Roll(String(formula), data).roll({ async: true });
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            ui.notifications.error(
-                `utilities.js evaluateFormulaValue() formula process error: ${err}`
-            );
-            console.log(
-                "utilities.js evaluateFormulaValue formula process error",
-                { err, formula, data }
-            );
+            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
+            console.log('utilities.js evaluateFormulaValue formula process error', { err, formula, data });
             return 0;
         }
 
         // console.log("utilities.js evaluateFormulaValue 1", { fRoll });
         if (options && options.showRoll) {
-            if (game.dice3d)
-                await game.dice3d.showForRoll(fRoll, game.user, true);
+            if (game.dice3d) await game.dice3d.showForRoll(fRoll, game.user, true);
         }
         return fRoll.total; // round it off
     } else {
@@ -695,13 +625,8 @@ export function evaluateFormulaValue(formula, data = {}, options = {}) {
             fRoll = new Roll(String(formula), data).roll({ async: false });
             // console.log("utilities.js evaluateFormulaValue 2", { formula, data, fRoll });
         } catch (err) {
-            ui.notifications.error(
-                `utilities.js evaluateFormulaValue() formula process error: ${err}`
-            );
-            console.log(
-                "utilities.js evaluateFormulaValue formula process error",
-                { err }
-            );
+            ui.notifications.error(`utilities.js evaluateFormulaValue() formula process error: ${err}`);
+            console.log('utilities.js evaluateFormulaValue formula process error', { err });
             return 0;
         }
         if (options && options.showRoll) {
@@ -728,7 +653,7 @@ export function postNPCTokenCreate(token) {
     const hitdice = String(token.actor.system.hitdice);
     const hpCalc = String(token.actor.system.hpCalculation);
     const hpStatic = parseInt(token.actor.system.attributes.hp.value);
-    let formula = "";
+    let formula = '';
 
     let hp = 0;
     if (hpStatic > 0) {
@@ -739,7 +664,7 @@ export function postNPCTokenCreate(token) {
         const aHitDice = hitdice.match(/^(\d+)(.*)/);
         const sHitDice = aHitDice[1];
         const sRemaining = aHitDice[2];
-        formula = sHitDice + "d8" + sRemaining;
+        formula = sHitDice + 'd8' + sRemaining;
     }
 
     if (!hpStatic) {
@@ -749,16 +674,16 @@ export function postNPCTokenCreate(token) {
     // at least 1 hp
     hp = Math.max(hp, 1);
 
-    console.log("_postNPCTokenCreate:createToken:hp", { hp });
+    console.log('_postNPCTokenCreate:createToken:hp', { hp });
 
-    const npcNumberedNames = game.settings.get("ars", "npcNumberedNames");
-    let newName = "";
+    const npcNumberedNames = game.settings.get('ars', 'npcNumberedNames');
+    let newName = '';
     if (npcNumberedNames) {
         // set NPC name # with random value so they can be called out
         const MaxRandom = 25;
         const npcTokens = token.collection
             ? token.collection.filter(function (mapObject) {
-                  return mapObject?.actor?.type === "npc";
+                  return mapObject?.actor?.type === 'npc';
               })
             : [];
         let randomRange = MaxRandom + npcTokens.length;
@@ -766,10 +691,9 @@ export function postNPCTokenCreate(token) {
 
         do {
             loops += 1;
-            const nNumber =
-                Math.floor(Math.random() * (randomRange + loops)) + 1;
+            const nNumber = Math.floor(Math.random() * (randomRange + loops)) + 1;
             // if the name contains #XX remove it, happens when you copy/paste a existing npc token
-            let sName = token.name.replace(/#\d+/, "");
+            let sName = token.name.replace(/#\d+/, '');
             sName = `${sName} #${nNumber}`;
             const matchedNPCs = npcTokens.filter(function (npcToken) {
                 return npcToken.name.toLowerCase() === sName.toLowerCase();
@@ -780,22 +704,17 @@ export function postNPCTokenCreate(token) {
             if (loops > 100) {
                 newName = `${token.name} #xXxXxX`;
             }
-        } while (newName == "");
+        } while (newName == '');
     } else {
         newName = token.name;
     }
 
     // if we have a list of damage entries and nothing in actions or no weapons, create some
-    const damageList = token.actor.system.damage.match(
-        /(\d+[\-dD]\d+([\-\+]\d+)?)/g
-    );
+    const damageList = token.actor.system.damage.match(/(\d+[\-dD]\d+([\-\+]\d+)?)/g);
     // token.actor.weapons
     // if (damageList?.length && token.actor.system?.weapons?.length < 1) {
     if (damageList?.length && token.actor?.weapons?.length < 1) {
-        if (
-            !token.actor.system.actions ||
-            token.actor.system.actions?.length < 1
-        ) {
+        if (!token.actor.system.actions || token.actor.system.actions?.length < 1) {
             actionManager.createActionForNPCToken(token, damageList);
         }
     }
@@ -804,13 +723,8 @@ export function postNPCTokenCreate(token) {
     const protoSizeWidth = token.actor.prototypeToken.width;
     const protoSizeHeight = token.actor.prototypeToken.height;
     const customSettingSize = protoSizeHeight != 1 || protoSizeWidth != 1;
-    console.log(
-        "_postNPCTokenCreate:createToken:hp",
-        { token, protoSizeHeight, protoSizeWidth, hp },
-        protoSizeHeight != 1
-    );
-    const sizeSetting =
-        ARS.tokenSizeMapping[token.actor.system.attributes.size] ?? 1;
+    console.log('_postNPCTokenCreate:createToken:hp', { token, protoSizeHeight, protoSizeWidth, hp }, protoSizeHeight != 1);
+    const sizeSetting = ARS.tokenSizeMapping[token.actor.system.attributes.size] ?? 1;
 
     /**
      * do this so we can calculate xp at drop time with current hp for older systems
@@ -829,41 +743,36 @@ export function postNPCTokenCreate(token) {
 
     const xpTotal = evaluateFormulaValue(token.actor.system.xp.value, rollData);
 
-    console.log(
-        "utilities.js postNPCTokenCreate",
-        { rollData, xpTotal },
-        token.actor.system.xp.value
-    );
+    console.log('utilities.js postNPCTokenCreate', { rollData, xpTotal }, token.actor.system.xp.value);
 
     // set values for updates
     const actorUpdates = {
-        "system.attributes.hp.value": hp,
-        "system.attributes.hp.max": hp,
-        "system.attributes.hp.min": 0,
-        "system.xp.value": xpTotal,
+        'system.attributes.hp.value': hp,
+        'system.attributes.hp.max': hp,
+        'system.attributes.hp.min': 0,
+        'system.xp.value': xpTotal,
         name: newName,
     };
     const tokenUpdates = {
         name: newName,
         width: customSettingSize ? protoSizeWidth : sizeSetting,
         height: customSettingSize ? protoSizeHeight : sizeSetting,
-        "xp.value": xpTotal,
+        'xp.value': xpTotal,
     };
 
     // generate coin formulas when spawning npc
     for (const coin in token.actor.system.currency) {
         const formula = token.actor.system.currency[coin];
         if (formula) {
-            const coinValue =
-                parseInt(evaluateFormulaValue(formula, null)) || 0;
+            const coinValue = parseInt(evaluateFormulaValue(formula, null)) || 0;
             // actorUpdates[`system.currency.${coin}`] = coinValue;
             token.actor.giveSpecificCurrency(coinValue, coin);
         }
     }
     // console.log("utilities.js postNPCTokenCreate", { actorUpdates, tokenUpdates })
     // use this for token update instead?
-    Hooks.call("arsUpdateToken", this, token, tokenUpdates, 300);
-    Hooks.call("arsUpdateActor", token.actor, actorUpdates);
+    Hooks.call('arsUpdateToken', this, token, tokenUpdates, 300);
+    Hooks.call('arsUpdateActor', token.actor, actorUpdates);
 }
 
 /**
@@ -963,12 +872,10 @@ export async function getItemByName(name) {
  */
 export async function getPackItem(itemId) {
     let item;
-    const allItemPacks = game.packs.filter((i) => i.metadata.type === "Item");
+    const allItemPacks = game.packs.filter((i) => i.metadata.type === 'Item');
     // console.log("utilities.js getPackItem", { allItemPacks });
     for (const pack of allItemPacks) {
-        const foundItem = await game.packs
-            .get(pack.collection)
-            .getDocument(itemId);
+        const foundItem = await game.packs.get(pack.collection).getDocument(itemId);
         if (foundItem) {
             if (game.user.isGM || pack.visible) {
                 item = foundItem;
@@ -1046,7 +953,7 @@ export async function initializeLibrary() {
  * @param {Number} sortNumber "0"
  * @returns Folder
  */
-export async function getFolder(folderName, type, sort = "a", sortNumber = 0) {
+export async function getFolder(folderName, type, sort = 'a', sortNumber = 0) {
     let folder;
     // const folderList = game.folders.filter(a => { a.name === folderName && a.type == type });
     const foundFolder = game.folders.getName(folderName);
@@ -1058,7 +965,7 @@ export async function getFolder(folderName, type, sort = "a", sortNumber = 0) {
         let folderData = {
             name: folderName,
             type: type,
-            sorting: "a",
+            sorting: 'a',
             sort: 0,
         };
         const rootFolder = await Folder.implementation.create(folderData);
@@ -1078,13 +985,13 @@ export async function getFolder(folderName, type, sort = "a", sortNumber = 0) {
  */
 export async function deleteSaveCache(targetToken) {
     await runAsGM({
-        operation: "unsetFlag",
+        operation: 'unsetFlag',
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
         // sourceActorId: sourceActor.id,
         flag: {
-            tag: "saveCache",
+            tag: 'saveCache',
         },
     });
 }
@@ -1098,14 +1005,14 @@ export async function deleteSaveCache(targetToken) {
  */
 export async function setSaveCache(sourceActor, targetToken) {
     await runAsGM({
-        operation: "setFlag",
+        operation: 'setFlag',
         user: game.user.id,
         targetTokenId: targetToken.id,
         targetActorId: targetToken.actor.id,
         sourceActorId: sourceActor.id,
         flag: {
-            tag: "saveCache",
-            data: { save: "halve", sourceId: sourceActor.id },
+            tag: 'saveCache',
+            data: { save: 'halve', sourceId: sourceActor.id },
         },
     });
 }
@@ -1123,19 +1030,16 @@ export function chatMessage(
     speaker = ChatMessage.getSpeaker(),
     title = `Message`,
     message = `Forgot something...`,
-    img = "",
-    chatCustomData = { rollMode: game.settings.get("core", "rollMode") }
+    img = '',
+    chatCustomData = { rollMode: game.settings.get('core', 'rollMode') }
 ) {
-    let imageHTML = "";
+    let imageHTML = '';
     if (img) {
         imageHTML = `<div class="a25-image"><img src="${img}" height="64"/></div>`;
     }
     let chatData = {
         title: title,
-        content:
-            `<div><h2>${title}</h2></div>` +
-            `${imageHTML ? imageHTML : ""}` +
-            `<div>${message}</div>`,
+        content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
         type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
@@ -1143,8 +1047,7 @@ export function chatMessage(
     mergeObject(chatData, { ...chatCustomData });
 
     //use user current setting? game.settings.get("core", "rollMode")
-    if (chatCustomData.rollMode)
-        ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);
+    if (chatCustomData.rollMode) ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);
     ChatMessage.create(chatData);
 }
 
@@ -1158,20 +1061,17 @@ export function chatMessage(
  * @param {*} roll
  */
 export async function chatMessageForSideVSideInitiative(speaker, title, roll) {
-    const content = await renderTemplate(
-        "systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs",
-        {
-            title,
-            roll,
-        }
-    );
+    const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-sidevside-roll.hbs', {
+        title,
+        roll,
+    });
 
     let chatData = {
         title: title,
         content: content,
         user: game.user.id,
         roll: roll,
-        rollMode: game.settings.get("core", "rollMode"),
+        rollMode: game.settings.get('core', 'rollMode'),
         speaker: speaker,
         type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
     };
@@ -1209,20 +1109,20 @@ export function makeItemListRecord(itm) {
  * @param {*} count
  * @returns Integer (seconds)
  */
-export function convertTimeToSeconds(count = 1, type = "round") {
+export function convertTimeToSeconds(count = 1, type = 'round') {
     // console.log("utilities.js convertTimeToSeconds", { count, type })
     let timeMultiplier = 60;
     switch (type) {
         // turn is 10 rounds
-        case "turn":
+        case 'turn':
             timeMultiplier = 600;
             break;
         // hour is 6 turns
-        case "hour":
+        case 'hour':
             timeMultiplier = 3600;
             break;
         // day is 24 hours
-        case "day":
+        case 'day':
             timeMultiplier = 86400;
             break;
 
@@ -1244,18 +1144,16 @@ export function convertTimeToSeconds(count = 1, type = "round") {
  * @param {Boolean} gmOnly  Default false
  * @returns
  */
-export async function getPackItems(objectType = "Item", isGM = false) {
+export async function getPackItems(objectType = 'Item', isGM = false) {
     // console.log("utilities.js getPackItems", { objectType, isGM })
-    const allItemPacks = game.packs.filter(
-        (i) => i.metadata.type === objectType
-    );
+    const allItemPacks = game.packs.filter((i) => i.metadata.type === objectType);
     // console.log("utilities.js getPackItems", { allItemPacks }, typeof allItemPacks, allItemPacks.length)
     const maxPacks = allItemPacks.length;
     let packItems = [];
     let count = 1;
 
     SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize("ARS.loadingItemBrowser")}`,
+        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         pct: ((count / allItemPacks.length) * 100).toFixed(0),
     });
 
@@ -1263,9 +1161,7 @@ export async function getPackItems(objectType = "Item", isGM = false) {
         // console.log("utilities.js getPackItems", { pack }, pack.collection, pack.index.size)
         if (pack.visible) {
             SceneNavigation.displayProgressBar({
-                label: `${game.i18n.localize("ARS.loadingItemBrowser")}: ${
-                    pack.title
-                }`,
+                label: `${game.i18n.localize('ARS.loadingItemBrowser')}: ${pack.title}`,
                 pct: ((count / allItemPacks.length) * 100).toFixed(0),
             });
 
@@ -1277,7 +1173,7 @@ export async function getPackItems(objectType = "Item", isGM = false) {
     }
 
     SceneNavigation.displayProgressBar({
-        label: `${game.i18n.localize("ARS.loadingItemBrowser")}`,
+        label: `${game.i18n.localize('ARS.loadingItemBrowser')}`,
         pct: 100,
     });
 
@@ -1299,15 +1195,15 @@ export async function cleanStaleSheetLocks(sheet) {
         // console.log("utilities.js cleanStaleSheetLocks", { lockedBy });
         if (!lockedBy || !lockedBy?.active) {
             await runAsGM({
-                sourceFunction: "cleanSheetLocks",
-                operation: "actorUpdate",
+                sourceFunction: 'cleanSheetLocks',
+                operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: sheet.object.token.id,
-                update: { "system.opened": null },
+                update: { 'system.opened': null },
             });
         }
     }
-    console.log("utilities.js cleanStaleSheetLocks end");
+    console.log('utilities.js cleanStaleSheetLocks end');
 }
 
 /**
@@ -1319,29 +1215,23 @@ export async function cleanStaleSheetLocks(sheet) {
  * @returns
  */
 export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
-    console.log("utilities.js rollInitiativeWithSpeed", {
+    console.log('utilities.js rollInitiativeWithSpeed', {
         actor,
         item,
         manualRoll,
     });
-    const initiativeUseSpeed = game.settings.get("ars", "initiativeUseSpeed");
-    if (
-        initiativeUseSpeed &&
-        item &&
-        actor.getCombatant() &&
-        (!actor.initiative || (actor.initiative && manualRoll))
-    ) {
+    const initiativeUseSpeed = game.settings.get('ars', 'initiativeUseSpeed');
+    if (initiativeUseSpeed && item && actor.getCombatant() && (!actor.initiative || (actor.initiative && manualRoll))) {
         const combatant = actor.getCombatant();
         let initSpeed = 0;
         switch (item.type) {
-            case "weapon":
+            case 'weapon':
                 //TODO: Apply prof mods to speeds?
                 initSpeed = parseInt(item.system.attack.speed) || 0;
                 break;
-            case "spell":
+            case 'spell':
                 const spellCastInit = parseInt(item.system.castingTime);
-                if (Number(item.system.castingTime) || spellCastInit === 0)
-                    initSpeed = spellCastInit;
+                if (Number(item.system.castingTime) || spellCastInit === 0) initSpeed = spellCastInit;
                 // assume its 1 round, turn/hour/etc so it doesn't really need a speed cept last.
                 else initSpeed = 99;
                 break;
@@ -1350,34 +1240,21 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
                 return false;
                 break;
         }
-        await rollCombatantInitiative(
-            combatant,
-            combatant.combat,
-            event.ctrlKey,
-            {
-                initSpeedMod: initSpeed,
-                useSpeed: true,
-                useWeapon: item.type === "weapon",
-                useSpell: item.type === "spell",
-                casting: item.type === "spell",
-                question: "Modifier",
-                title: "Initiative",
-                flavor: `Rolling Initiative for ${
-                    item.system.attributes.identified
-                        ? item.name
-                        : item.alias
-                        ? item.alias
-                        : "weapon"
-                } adding ${initSpeed}`,
-                action: `${item.type === "spell" ? "Casting" : "Attack with"} ${
-                    item.system.attributes.identified
-                        ? item.name
-                        : item.alias
-                        ? item.alias
-                        : "weapon"
-                }`,
-            }
-        );
+        await rollCombatantInitiative(combatant, combatant.combat, event.ctrlKey, {
+            initSpeedMod: initSpeed,
+            useSpeed: true,
+            useWeapon: item.type === 'weapon',
+            useSpell: item.type === 'spell',
+            casting: item.type === 'spell',
+            question: 'Modifier',
+            title: 'Initiative',
+            flavor: `Rolling Initiative for ${
+                item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+            } adding ${initSpeed}`,
+            action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
+                item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
+            }`,
+        });
         if (actor.sheet) actor.sheet.render();
 
         return true;
@@ -1403,20 +1280,20 @@ export async function rollCombatantInitiative(
         useWeapon: false,
         seSpell: false,
         casting: false,
-        question: "Modifier",
-        title: "Initiative",
-        flavor: "Rolling Initiative",
+        question: 'Modifier',
+        title: 'Initiative',
+        flavor: 'Rolling Initiative',
         formula: undefined,
-        action: game.i18n.localize("ARS.dialog.actionDefault"),
+        action: game.i18n.localize('ARS.dialog.actionDefault'),
     }
 ) {
-    console.log("utilities.js rollCombatantInitiative", {
+    console.log('utilities.js rollCombatantInitiative', {
         combatant,
         combat,
         ctrlKey,
         initOptions,
     });
-    const initSideVSide = game.settings.get("ars", "initSideVSide");
+    const initSideVSide = game.settings.get('ars', 'initSideVSide');
 
     // if (!game.user.isGM && (combatant.initiative !== null || combat.current.turn !== 0)) {
     if (!game.user.isGM && combatant.initiative !== null) {
@@ -1427,7 +1304,7 @@ export async function rollCombatantInitiative(
     const init = ctrlKey
         ? {
               mod: 0,
-              rollMode: initOptions?.rollMode ? initOptions.rollMode : "",
+              rollMode: initOptions?.rollMode ? initOptions.rollMode : '',
           }
         : await dialogManager.getInitiative(
               initOptions.question,
@@ -1442,7 +1319,7 @@ export async function rollCombatantInitiative(
 
     if (isNaN(init.mod)) return null;
     if (init.casting) {
-        combatant.setFlag("world", "initCasting", true);
+        combatant.setFlag('world', 'initCasting', true);
     }
     const initFormula = combatant._getInitiativeFormula();
     let formula = initOptions.formula ? initOptions.formula : `${initFormula}`;
@@ -1454,22 +1331,17 @@ export async function rollCombatantInitiative(
         formula += ` + ${initOptions.initSpeedMod}`;
         if (initOptions.useWeapon) {
             // combatant.setFlag("world", "lastInitiativeFormula", formula);
-            combatant.token.setFlag("world", "lastInitiativeFormula", formula);
-            combatant.token.setFlag("world", "init.action", initOptions.action);
+            combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
+            combatant.token.setFlag('world', 'init.action', initOptions.action);
         }
     }
 
-    if (combatant.actor?.system?.mods?.initiative)
-        formula += " + @mods.initiative";
-    if (combatant.actor.initiativeModifier) formula += " + @initStatusMod";
+    if (combatant.actor?.system?.mods?.initiative) formula += ' + @mods.initiative';
+    if (combatant.actor.initiativeModifier) formula += ' + @initStatusMod';
     if (init.mod) formula += ` + ${init.mod}`;
     if (!combat.beginningOfRound && combat.current.turn && currentInitiative) {
         formula += ` +${currentInitiative + 1}`;
-    } else if (
-        !combat.beginningOfRound &&
-        combat.current.turn &&
-        !currentInitiative
-    ) {
+    } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
         formula += ` +${combat._getLastInInitiative() + 1}`;
     }
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
@@ -1479,25 +1351,17 @@ export async function rollCombatantInitiative(
         messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
-        combatant.setFlag("world", "init.action", initOptions.action);
+        combatant.setFlag('world', 'init.action', initOptions.action);
     }
     //dont update turn if combat is already progressed past first person
     // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "TURN:", startingTurnIndex, "ROLLEDTURN:", combatant.index, "INIT:", combatant.initiative);
     if (startingTurnIndex) {
         if (combatant.index < startingTurnIndex) {
-            console.log(
-                "utilities.js rollCombatantInitiative",
-                "SET TO :",
-                combatant.index
-            );
+            console.log('utilities.js rollCombatantInitiative', 'SET TO :', combatant.index);
             await combat.update({ turn: combatant.index });
         }
     } else {
-        console.log(
-            "utilities.js rollCombatantInitiative",
-            "SET TO DEFAULT:",
-            0
-        );
+        console.log('utilities.js rollCombatantInitiative', 'SET TO DEFAULT:', 0);
         await combat.update({ turn: 0 });
     }
     // return combat.current.turn ? combat : await combat.update({ turn: 0 });
@@ -1630,8 +1494,7 @@ function getCurrentCPTotal(availableCurrency) {
     const currencyBaseExchange = ARS.currencyValue[variant];
     let totalAvailable = 0;
     for (let currency in availableCurrency) {
-        totalAvailable +=
-            availableCurrency[currency] * currencyBaseExchange[currency];
+        totalAvailable += availableCurrency[currency] * currencyBaseExchange[currency];
     }
 
     return totalAvailable;
@@ -1647,11 +1510,7 @@ function getCurrentCPTotal(availableCurrency) {
  * @param {*} costCurrency
  * @returns { avaliable: totalAvailable, costBase: costInBaseValue, canPurchase: (totalAvailable < costInBaseValue) }
  */
-export function calculateCopperBase(
-    availableCurrency,
-    costAmount,
-    costCurrency
-) {
+export function calculateCopperBase(availableCurrency, costAmount, costCurrency) {
     const variant = game.ars.config.settings.systemVariant;
     const currencyBaseExchange = ARS.currencyValue[variant];
 
@@ -1661,8 +1520,7 @@ export function calculateCopperBase(
     // Calculate the total available currency in base value
     let totalAvailable = 0;
     for (let currency in availableCurrency) {
-        totalAvailable +=
-            availableCurrency[currency] * currencyBaseExchange[currency];
+        totalAvailable += availableCurrency[currency] * currencyBaseExchange[currency];
     }
 
     return {
@@ -1720,10 +1578,7 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
             const itemBaseValue = quantity * currencyBaseExchange[currencyType];
 
             // Handle cases where the item's value can be fully used for payment
-            if (
-                itemBaseValue <= costRemaining &&
-                itemBaseValue >= currencyBaseExchange[costCurrency]
-            ) {
+            if (itemBaseValue <= costRemaining && itemBaseValue >= currencyBaseExchange[costCurrency]) {
                 spentCurrency[currencyType] += quantity;
                 costRemaining -= itemBaseValue;
                 deleteList.push(coinItem.id);
@@ -1731,16 +1586,10 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
                 // Handle cases where only part of the item's value is needed
             } else if (itemBaseValue > costRemaining) {
                 const remaining = itemBaseValue - costRemaining;
-                const remainingBase =
-                    remaining % currencyBaseExchange[currencyType];
-                const correctChangeRemaining = Math.floor(
-                    remaining / currencyBaseExchange[currencyType]
-                );
+                const remainingBase = remaining % currencyBaseExchange[currencyType];
+                const correctChangeRemaining = Math.floor(remaining / currencyBaseExchange[currencyType]);
 
-                spentCurrency[currencyType] += Math.ceil(
-                    (itemBaseValue - remaining) /
-                        currencyBaseExchange[currencyType]
-                );
+                spentCurrency[currencyType] += Math.ceil((itemBaseValue - remaining) / currencyBaseExchange[currencyType]);
                 if (remainingBase) changeGiven += remainingBase;
                 costRemaining = 0;
 
@@ -1759,10 +1608,10 @@ export async function payCopperBase(actor, costInBase, costCurrency) {
 
     // Apply all the queued updates and deletions
     for (const { item, quantity } of updateList) {
-        await item.update({ "system.quantity": quantity });
+        await item.update({ 'system.quantity': quantity });
     }
     if (deleteList.length) {
-        await actor.deleteEmbeddedDocuments("Item", deleteList);
+        await actor.deleteEmbeddedDocuments('Item', deleteList);
     }
 
     // Calculate change if any
@@ -1801,34 +1650,31 @@ export async function giveCurrency(actor, copperBaseGiven) {
     // Loop through each currency from highest to lowest
     for (let i = currencies.length - 1; i >= 0; i--) {
         const currencyOrder = currencies[i];
-        let count = Math.floor(
-            remainingChange / currencyBaseExchange[currencyOrder]
-        );
+        let count = Math.floor(remainingChange / currencyBaseExchange[currencyOrder]);
         // const leftOver = remainingChange % currencyBaseExchange[currencyOrder];
         if (count > 0) {
             // Decrease the remaining change
             remainingChange -= count * currencyBaseExchange[currencyOrder];
             // Try to update the actor's existing currency items
             const coinItem = actor.carriedCurrencyItems.find((coinItem) => {
-                const currencyType =
-                    coinItem.system.cost.currency.toLowerCase();
+                const currencyType = coinItem.system.cost.currency.toLowerCase();
                 return currencyOrder === currencyType;
             });
             if (coinItem) {
                 // update existing coin item
                 const quantity = parseInt(coinItem.system.quantity) || 0;
                 const newQuantity = quantity + count;
-                await coinItem.update({ "system.quantity": newQuantity });
+                await coinItem.update({ 'system.quantity': newQuantity });
             } else {
                 // create coin item
                 change[currencyOrder] += Math.ceil(count);
                 const currencyName =
-                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) +
-                        ` ${game.i18n.localize("ARS.coins")}` || "Change";
+                    game.i18n.localize(`ARS.currency.short.${currencyOrder}`) + ` ${game.i18n.localize('ARS.coins')}` ||
+                    'Change';
                 const currencyWeight = 1 / ARS.currencyWeight[variant];
                 const currencyData = {
                     name: currencyName,
-                    type: "currency",
+                    type: 'currency',
                     img: ARS.icons.general.currency[currencyOrder],
                     system: {
                         quantity: count,
@@ -1844,7 +1690,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
     }
 
     if (currencyItems.length > 0) {
-        await actor.createEmbeddedDocuments("Item", currencyItems, {
+        await actor.createEmbeddedDocuments('Item', currencyItems, {
             hideChanges: true,
         });
     }
@@ -1946,7 +1792,7 @@ export async function giveCurrency(actor, copperBaseGiven) {
  * @returns
  */
 export function escapeRegExp(string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // $& means the whole matched string
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // $& means the whole matched string
 }
 
 /**
@@ -1962,32 +1808,27 @@ export function escapeRegExp(string) {
  * @param {*} matchToType Only compare itemToMatch against items of this type (optional) i.e. look for a name of weapon itemToMatch in proficiency item names
  * @returns
  */
-export function findSimilarItem(
-    targetActor,
-    itemToMatch,
-    itemTypes = ["item", "weapon"],
-    matchToType = null
-) {
+export function findSimilarItem(targetActor, itemToMatch, itemTypes = ['item', 'weapon'], matchToType = null) {
     const MIN_WORD_LENGTH = 3;
     const ignoreAttributeTypes = [
         // "alchemical",
-        "ammunition",
+        'ammunition',
         // "animal",
         // "art",
         // "clothing",
-        "daily food and lodging",
+        'daily food and lodging',
         // "equipment packs",
         // "gear",
         // "gem",
         // "jewelry",
-        "provisions",
+        'provisions',
         // "scroll",
         // "service",
-        "herb or spice",
+        'herb or spice',
         // "tack and Harness",
-        "tool",
+        'tool',
         // "transport",
-        "other",
+        'other',
     ];
 
     // console.log("utilities.js findSimilarItem", { targetActor, itemToMatch, itemTypes, matchToType });
@@ -1995,8 +1836,7 @@ export function findSimilarItem(
     //if this isnt a item type valid to look for, return not found
     if (
         (itemTypes.length && !itemTypes.includes(itemToMatch.type)) ||
-        (itemToMatch?.system?.attributes?.magic &&
-            !itemToMatch?.system?.attributes?.identified)
+        (itemToMatch?.system?.attributes?.magic && !itemToMatch?.system?.attributes?.identified)
     ) {
         return undefined;
     }
@@ -2004,10 +1844,8 @@ export function findSimilarItem(
     // if only matching a item, only look at specific attribute types, not everything
     if (
         !matchToType &&
-        !["type", "subtype"].some((attr) =>
-            ignoreAttributeTypes.includes(
-                itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? ""
-            )
+        !['type', 'subtype'].some((attr) =>
+            ignoreAttributeTypes.includes(itemToMatch?.system?.attributes?.[attr]?.toLowerCase() ?? '')
         )
     ) {
         return undefined;
@@ -2016,32 +1854,18 @@ export function findSimilarItem(
     function matchWords(nameWord, queryWord) {
         const sanitizedName = escapeRegExp(nameWord);
         const sanitizedQuery = escapeRegExp(queryWord);
-        const nameRegex = new RegExp(`\\b${sanitizedName}\\b`, "i");
-        const queryRegex = new RegExp(`\\b${sanitizedQuery}\\b`, "i");
+        const nameRegex = new RegExp(`\\b${sanitizedName}\\b`, 'i');
+        const queryRegex = new RegExp(`\\b${sanitizedQuery}\\b`, 'i');
         return nameRegex.test(sanitizedQuery) || queryRegex.test(sanitizedName);
     }
 
     function escapeRegExp(str) {
-        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
     /**search for every piece of item.name in every part of the object name in the list of objects     */
     function searchObjectsByName(queryItem, objectList) {
-        const ignoreWords = [
-            "and",
-            "art",
-            "day",
-            "etc",
-            "from",
-            "for",
-            "gem",
-            "level",
-            "night",
-            "per",
-            "the",
-            "tun",
-            "was",
-        ];
+        const ignoreWords = ['and', 'art', 'day', 'etc', 'from', 'for', 'gem', 'level', 'night', 'per', 'the', 'tun', 'was'];
         const escapedQuery = escapeRegExp(queryItem.name);
         const filteredList = objectList.filter((obj) => {
             const { id, type, name } = obj;
@@ -2050,27 +1874,14 @@ export function findSimilarItem(
             const nameWords = name
                 .toLowerCase()
                 .split(/[\s,]+/)
-                .filter(
-                    (w) =>
-                        w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w)
-                );
+                .filter((w) => w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w));
             const queryWords = escapedQuery
                 .toLowerCase()
                 .split(/[\s,]+/)
-                .filter(
-                    (w) =>
-                        w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w)
-                );
-            const matchType = matchToType
-                ? type === matchToType
-                : queryItem.type === type;
+                .filter((w) => w.length >= MIN_WORD_LENGTH && !ignoreWords.includes(w));
+            const matchType = matchToType ? type === matchToType : queryItem.type === type;
 
-            return (
-                matchType &&
-                queryWords.some((qWord) =>
-                    nameWords.some((nWord) => matchWords(nWord, qWord))
-                )
-            );
+            return matchType && queryWords.some((qWord) => nameWords.some((nWord) => matchWords(nWord, qWord)));
         });
 
         return filteredList;
@@ -2095,15 +1906,15 @@ export function findSimilarItem(
 export function textCleanPaste(text) {
     let newText = text;
     // remove double space
-    newText = newText.replace(/ {2,}/g, " ");
+    newText = newText.replace(/ {2,}/g, ' ');
     // remove double space
-    newText = newText.replace(/[\s]+[\r\n]/g, "\r\n");
+    newText = newText.replace(/[\s]+[\r\n]/g, '\r\n');
     // unwrap lines ending in -
-    newText = newText.replace(/-(?:\s*[\n\r])/g, "");
+    newText = newText.replace(/-(?:\s*[\n\r])/g, '');
     // remove CRs for lines w/o .
-    newText = newText.replace(/(?<!\.|\.\s)[\n\r]/g, " ");
+    newText = newText.replace(/(?<!\.|\.\s)[\n\r]/g, ' ');
     // replace EOL with <p/>
-    newText = newText.replace(/[\n\r]+/g, "<p/>");
+    newText = newText.replace(/[\n\r]+/g, '<p/>');
     // clean up highbit chars and replace with ascii
     newText = this.replaceHighBitChars(newText);
 
@@ -2120,81 +1931,78 @@ export function textCleanPaste(text) {
 export function replaceHighBitChars(inputString) {
     // Define a lookup table for high-bit characters and their ASCII equivalents
     const highBitToAsciiMap = {
-        Á: "A",
-        á: "a",
-        Â: "A",
-        â: "a",
-        Ã: "A",
-        ã: "a",
-        Ä: "A",
-        ä: "a",
-        Å: "A",
-        å: "a",
-        Æ: "AE",
-        æ: "ae",
-        Ç: "C",
-        ç: "c",
-        È: "E",
-        è: "e",
-        É: "E",
-        é: "e",
-        Ê: "E",
-        ê: "e",
-        Ë: "E",
-        ë: "e",
-        Ì: "I",
-        ì: "i",
-        Í: "I",
-        í: "i",
-        Î: "I",
-        î: "i",
-        Ï: "I",
-        ï: "i",
-        Ð: "D",
-        ð: "d",
-        Ñ: "N",
-        ñ: "n",
-        Ò: "O",
-        ò: "o",
-        Ó: "O",
-        ó: "o",
-        Ô: "O",
-        ô: "o",
-        Õ: "O",
-        õ: "o",
-        Ö: "O",
-        ö: "o",
-        Ø: "O",
-        ø: "o",
-        Ù: "U",
-        ù: "u",
-        Ú: "U",
-        ú: "u",
-        Û: "U",
-        û: "u",
-        Ü: "U",
-        ü: "u",
-        Ý: "Y",
-        ý: "y",
-        Þ: "P",
-        þ: "p",
-        ß: "s",
-        Œ: "OE",
-        œ: "oe",
-        Š: "S",
-        š: "s",
-        Ÿ: "Y",
-        ž: "z",
-        Ž: "Z",
-        ƒ: "f",
-        "—": "--", // Add em dash to its ASCII equivalent
+        Á: 'A',
+        á: 'a',
+        Â: 'A',
+        â: 'a',
+        Ã: 'A',
+        ã: 'a',
+        Ä: 'A',
+        ä: 'a',
+        Å: 'A',
+        å: 'a',
+        Æ: 'AE',
+        æ: 'ae',
+        Ç: 'C',
+        ç: 'c',
+        È: 'E',
+        è: 'e',
+        É: 'E',
+        é: 'e',
+        Ê: 'E',
+        ê: 'e',
+        Ë: 'E',
+        ë: 'e',
+        Ì: 'I',
+        ì: 'i',
+        Í: 'I',
+        í: 'i',
+        Î: 'I',
+        î: 'i',
+        Ï: 'I',
+        ï: 'i',
+        Ð: 'D',
+        ð: 'd',
+        Ñ: 'N',
+        ñ: 'n',
+        Ò: 'O',
+        ò: 'o',
+        Ó: 'O',
+        ó: 'o',
+        Ô: 'O',
+        ô: 'o',
+        Õ: 'O',
+        õ: 'o',
+        Ö: 'O',
+        ö: 'o',
+        Ø: 'O',
+        ø: 'o',
+        Ù: 'U',
+        ù: 'u',
+        Ú: 'U',
+        ú: 'u',
+        Û: 'U',
+        û: 'u',
+        Ü: 'U',
+        ü: 'u',
+        Ý: 'Y',
+        ý: 'y',
+        Þ: 'P',
+        þ: 'p',
+        ß: 's',
+        Œ: 'OE',
+        œ: 'oe',
+        Š: 'S',
+        š: 's',
+        Ÿ: 'Y',
+        ž: 'z',
+        Ž: 'Z',
+        ƒ: 'f',
+        '—': '--', // Add em dash to its ASCII equivalent
     };
 
     // Replace high-bit characters with their ASCII equivalents
-    const asciiString = inputString.replace(
-        /[^\x00-\x7F]/g,
-        (char) => highBitToAsciiMap[char] || char
-    );
+    const asciiString = inputString.replace(/[^\x00-\x7F]/g, (char) => highBitToAsciiMap[char] || char);
 
     return asciiString;
 }
@@ -2219,15 +2027,9 @@ export function textAddSimpleMarkup(text) {
     newText = replaceVsAndVrs(newText);
 
     // replace Word: with <h3>word</h3>
-    newText = newText.replace(
-        /<p\/>([\w\/]+):/gim,
-        (match, word) => `<h2>${word}</h2>`
-    );
+    newText = newText.replace(/<p\/>([\w\/]+):/gim, (match, word) => `<h2>${word}</h2>`);
     // replace dice roll strings with inline roll
-    newText = newText.replace(
-        /(\d+)?d(\d+)([+-]\d+)?/gm,
-        (match) => `[[/roll ${match}]]`
-    );
+    newText = newText.replace(/(\d+)?d(\d+)([+-]\d+)?/gm, (match) => `[[/roll ${match}]]`);
 
     newText = textAddBoldTags(newText, ARS.markupPhrases);
 
@@ -2235,8 +2037,8 @@ export function textAddSimpleMarkup(text) {
 }
 
 export function textAddBoldTags(text, phrases) {
-    const regexPhrases = phrases.join("|");
-    const regex = new RegExp(`[^.!?]*(?:${regexPhrases})[^.!?]*[.!?]`, "gi");
+    const regexPhrases = phrases.join('|');
+    const regex = new RegExp(`[^.!?]*(?:${regexPhrases})[^.!?]*[.!?]`, 'gi');
 
     return text.replace(regex, (match) => `<b>${match}</b>`);
 }
@@ -2252,16 +2054,14 @@ export function textAddBoldTags(text, phrases) {
  */
 export function convertToDiceRoll(range) {
     // Split the range into min and max, then convert them to numbers
-    const [min, max] = range.split("-").map(Number);
+    const [min, max] = range.split('-').map(Number);
 
     // Array of valid dice types (number of sides)
     const validDiceTypes = [2, 4, 6, 8, 10, 12, 20, 100];
 
     // Check if the range is valid (max should be greater or equal to min)
     if (max < min) {
-        throw new Error(
-            "Invalid range: Max value should be greater than or equal to Min value"
-        );
+        throw new Error('Invalid range: Max value should be greater than or equal to Min value');
     }
 
     // Calculate the difference between max and min values
@@ -2282,17 +2082,11 @@ export function convertToDiceRoll(range) {
                 // Calculate min and max values for the current configuration
                 const minValue = count + modifier;
                 const maxValue = count * dice + modifier;
-                const currentDifference = Math.abs(
-                    maxValue - minValue + 1 - difference
-                );
+                const currentDifference = Math.abs(maxValue - minValue + 1 - difference);
 
                 // Check if the current configuration satisfies the input range
                 // and has a smaller difference than the best configuration found so far
-                if (
-                    min >= minValue &&
-                    max <= maxValue &&
-                    currentDifference < bestDifference
-                ) {
+                if (min >= minValue && max <= maxValue && currentDifference < bestDifference) {
                     bestDifference = currentDifference;
                     numberOfSides = dice;
                     numberOfDice = count;
@@ -2303,7 +2097,7 @@ export function convertToDiceRoll(range) {
     }
 
     // Generate the modifier string based on the bestModifier value
-    const modifierString = bestModifier > 0 ? `+${bestModifier}` : "";
+    const modifierString = bestModifier > 0 ? `+${bestModifier}` : '';
 
     // Return the dice roll string with the optimal configuration
     return `${numberOfDice}d${numberOfSides}${modifierString}`;
@@ -2315,15 +2109,13 @@ export function effectiveLevel(hitDice) {
     // Helper function to extract hit dice value and modifier from the hit dice string
     function helperGetHitDice(hitDice) {
         const hitDiceString = String(hitDice);
-        const [, hitDiceValue, , modifierType, modifierValue] =
-            hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
+        const [, hitDiceValue, , modifierType, modifierValue] = hitDiceString.match(/^(\d+)(([+\-])(\d+))?/);
 
         if (hitDiceValue) {
             const parsedHitDiceValue = parseInt(hitDiceValue);
-            const parsedModifierType = modifierType || "";
+            const parsedModifierType = modifierType || '';
             const parsedModifierValue = modifierValue || 0;
-            const calculatedModifierValue =
-                parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
+            const calculatedModifierValue = parseInt(`${parsedModifierType}${parsedModifierValue}`) || 0;
 
             return [parsedHitDiceValue, calculatedModifierValue];
         }
@@ -2351,8 +2143,7 @@ export function effectiveLevel(hitDice) {
         }
     } else {
         const bonusHD = Math.floor(modValue / 4);
-        effectiveHD =
-            hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
+        effectiveHD = hdValue + bonusHD + (modValue > 0 ? 1 : modValue < 0 ? -1 : 0);
     }
 
     // Ensure the effective HD is within the valid range of 0 to 21

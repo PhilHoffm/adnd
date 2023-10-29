@@ -2099,40 +2099,59 @@ export class ARSActor extends Actor {
         }
 
         // scan inventory of actor for items with daily resets actions
+        let updateBundle = false;
         for (const item of this.items) {
             const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
             for (let act = 0; act < itemActionBundle.length; act++) {
                 if (itemActionBundle[act].resource.type === 'charged' && itemActionBundle[act].resource.reusetime === 'daily') {
                     itemActionBundle[act].resource.count.value = 0;
+                    utilitiesManager.chatMessage(
+                        ChatMessage.getSpeaker({ actor: this }),
+                        'Recharged',
+                        `${this.name}'s ${itemActionBundle[act].name} has recharged.`,
+                        this.img
+                    );
+                    updateBundle = true;
                 } else if (
                     itemActionBundle[act].resource.type === 'charged' &&
                     itemActionBundle[act].resource.reusetime !== 'daily'
                 ) {
                     //TODO: track weekly/etc?
-                    // const trackTime = itemActionBundle[act].resource.trackTime;
-                    // const currentTime = game.time.worldTime;
-                    // const diffTime = trackTime - currentTime;
-                    // switch (itemActionBundle[act].resource.reusetime) {
-                    //   case 'weekly': {
-                    //     const weekTime = CONFIG.time.dayTime * 7;
-                    //     if (diffTime >= weektime) {
-                    //        itemActionBundle[act].resource.trackTime = 0
-                    //     }
-                    //   }
-                    //     break;
-                    //   case 'monthly': {
-                    //     const monthTime = CONFIG.time.dayTime * 30;
-                    //     if (diffTime >= monthTime) {
-                    //        itemActionBundle[act].resource.trackTime = 0
-                    //     }
-                    //   }
-                    //     break;
-                    // }
+                    const trackTime = itemActionBundle[act].resource.trackTime;
+                    if (!trackTime) continue;
+                    const currentTime = game.time.worldTime;
+                    const diffTime = currentTime - trackTime;
+                    let resetCharges = false;
+                    switch (itemActionBundle[act].resource.reusetime) {
+                        case 'weekly':
+                            {
+                                resetCharges = diffTime >= CONFIG.time.weekTime;
+                            }
+                            break;
+                        case 'monthly':
+                            {
+                                resetCharges = diffTime >= CONFIG.time.monthTime;
+                            }
+                            break;
+                    }
+                    if (resetCharges) {
+                        utilitiesManager.chatMessage(
+                            ChatMessage.getSpeaker({ actor: this }),
+                            'Recharged',
+                            `${this.name}'s ${itemActionBundle[act].name} has recharged. (${itemActionBundle[act].resource.reusetime})`,
+                            this.img
+                        );
+
+                        itemActionBundle[act].resource.trackTime = 0;
+                        itemActionBundle[act].resource.count.value = 0;
+                        updateBundle = true;
+                    }
                 }
             }
-            item.update({
-                'system.actions': itemActionBundle,
-            });
+            if (updateBundle)
+                item.update({
+                    'system.actions': itemActionBundle,
+                });
         }
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
