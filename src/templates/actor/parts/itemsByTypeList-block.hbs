@@ -2,13 +2,13 @@
 {{!-- {{log "itemByTypeList-block.hbs" this}} --}}
 {{#each itemsByTypeList as |category id|}}
     {{!-- <fieldset class="border-top"> --}}
-    <div class="general-header">
+    <div class="general-header ars_clps">
         {{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create"
             data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a>
     </div>
     {{!-- <legend>{{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create"
             data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend> --}}
-    <div class="category inventory">
+    <div class="category inventory ars_clps_container">
 
         {{#if (lookup ../actor (lookup ../config.inventoryTypeMaps category))}}
             <div class="item item-list">

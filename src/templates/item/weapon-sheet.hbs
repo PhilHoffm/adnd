@@ -17,7 +17,7 @@
         <div class="tab" data-group="primary" data-tab="description">
 
             <div class="item item-titles">
-                <div style="text-align: center;" class="item-header">Attack</div>
+                <div style="text-align: left;" class="item-header">Attack</div>
                 <div class="item-subheader weapon-attack">
                     <div class="flexrow">
                         <label>Type</label>
@@ -44,7 +44,7 @@
 
             {{#ifnoteq system.attack.type 'melee'}}
                 <div class="item item-titles">
-                    <div style="text-align: center;">
+                    <div style="text-align: left;">
                         <div class="item-header">Ranged</div>
                     </div>
                     {{!-- <div class="item-header-weapon flexrow"> --}}
@@ -95,7 +95,7 @@
             {{/ifnoteq}}
 
             <div class="item item-titles">
-                <div style="text-align: center;">
+                <div style="text-align: left;">
                     <div class="item-header">Damage</div>
                 </div>
                 {{!-- <div class="item-header-weapon flexrow"> --}}
@@ -155,7 +155,7 @@
 
             {{#if item.isIdentified}}
                 <div class="item item-titles">
-                    <div style="text-align: center;">
+                    <div style="text-align: left;">
                         <div class="item-header">Magic</div>
                     </div>
                     {{!-- <div class="item-header-weapon flexrow"> --}}
