@@ -8,27 +8,6 @@ import * as dialogManager from '../dialog.js';
 import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 
-// one object to drive them all, one object to bind them, one object to state them all, and in the memory bind them
-// const stateUtil = (uid) => {
-
-//     get: (uid, key) => {
-//         const obj = JSON.parse(localStorage.get(`state-settings-${uid}`)) || {};
-//         return obj.key;
-
-//     }
-//     set: (uid, key, value) {
-//         const o = JSON.parse(localStorage.get(`state-settings-${uid}`)) || {};
-//         o[key] = value;
-//         localStorage.set(`state-settings-${uid}`, o);
-//     }
-
-//     // public api
-//     return {
-//         get,
-//         set
-//     }
-// };
-
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -220,8 +199,8 @@ export class ARSActorSheet extends ActorSheet {
                           count,
                           count,
                           game.user.isGM ? `Give how many (0-${count})?` : `Loot how many (0-${count})?`,
-                          game.user.isGM ? `Transfering ${item.system.name}` : `Looting ${item.system.name}`,
-                          game.user.isGM ? 'Give' : ''
+                          game.user.isGM ? `Transfering ${item.name}` : `Looting ${item.name}`,
+                          game.user.isGM ? 'Give' : 'Aquire'
                       );
 
             if (!lootCount) return;
