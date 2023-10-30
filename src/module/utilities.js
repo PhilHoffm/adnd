@@ -1070,19 +1070,20 @@ export function chatMessagePrivate(
     img = '',
     chatCustomData = { rollMode: game.settings.get('core', 'rollMode') }
 ) {
-    let imageHTML = '';
-    if (img) {
-        imageHTML = `<div class="a25-image"><img src="${img}" height="64"/></div>`;
+    if (!targetUsers) {
+        throw new Error('utilities.js, chatMessagePrivate() missing targetUsers');
     }
-    let chatData = {
+
+    const imageHTML = img ? `<div class="a25-image"><img src="${img}" height="64"/></div>` : '';
+    const chatData = {
         title: title,
-        content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
+        content: `<div><h2>${title}</h2></div>` + `${imageHTML}` + `<div>${message}</div>`,
         user: game.user.id,
         speaker: speaker,
         type: CONST.CHAT_MESSAGE_TYPES.WHISPER,
         whisper: targetUsers.map((u) => u.id),
+        ...chatCustomData,
     };
-    mergeObject(chatData, { ...chatCustomData });
 
     //use user current setting? game.settings.get("core", "rollMode")
     if (chatCustomData.rollMode) ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);

@@ -2098,20 +2098,56 @@ export class ARSActor extends Actor {
             }
         }
 
+        // function _sendNoticeHelper(actor, objectName, reuseTime) {
+        //     const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
+        //     const activeOwners = game.users.filter((user) => user.active && filteredIDs.includes(user.id));
+        //     const message = `${actor.name}'s ${objectName} has recharged. (${reuseTime})`;
+
+        //     utilitiesManager.chatMessagePrivate(
+        //         activeOwners,
+        //         ChatMessage.getSpeaker({ actor: actor }),
+        //         'Recharged',
+        //         message,
+        //         actor.img,
+        //         { message }
+        //     );
+        // }
+
+        const consolidatedMessagesByActor = {};
         function _sendNoticeHelper(actor, objectName, reuseTime) {
             const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
             const activeOwners = game.users.filter((user) => user.active && filteredIDs.includes(user.id));
-            const message = `${actor.name}'s ${objectName} has recharged. (${reuseTime})`;
+            const message = `<div>${objectName} has recharged. (${reuseTime})</div>`;
 
-            utilitiesManager.chatMessagePrivate(
-                activeOwners,
-                ChatMessage.getSpeaker({ actor: actor }),
-                'Recharged',
-                message,
-                actor.img,
-                { message }
-            );
+            if (!consolidatedMessagesByActor[actor.id]) {
+                consolidatedMessagesByActor[actor.id] = {
+                    messages: [],
+                    owners: [],
+                };
+            }
+            consolidatedMessagesByActor[actor.id].messages.push(message);
+            consolidatedMessagesByActor[actor.id].owners = [
+                ...new Set([...consolidatedMessagesByActor[actor.id].owners, ...activeOwners]),
+            ];
         }
+
+        function _sendConsolidatedMessagesByActor() {
+            Object.keys(consolidatedMessagesByActor).forEach((actorId) => {
+                const actor = game.actors.get(actorId);
+                const activeOwners = consolidatedMessagesByActor[actorId].owners;
+                const messagesForActor = consolidatedMessagesByActor[actorId].messages.join(' ');
+
+                utilitiesManager.chatMessagePrivate(
+                    activeOwners,
+                    ChatMessage.getSpeaker({ actor: actor }),
+                    `${actor.name}, Recharged`,
+                    messagesForActor,
+                    actor.img,
+                    { message: messagesForActor }
+                );
+            });
+        }
+
         // scan inventory of actor for items with daily resets actions
         let updateBundle = false;
         for (const item of this.items) {
@@ -2143,11 +2179,15 @@ export class ARSActor extends Actor {
                     }
                 }
             }
+            // only update this item if changes made
             if (updateBundle)
                 item.update({
                     'system.actions': itemActionBundle,
                 });
-        }
+        } // end for
+
+        // only send messages if changes made, bulk
+        if (updateBundle) _sendConsolidatedMessagesByActor();
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
         if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
