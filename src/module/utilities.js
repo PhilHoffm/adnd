@@ -1053,6 +1053,43 @@ export function chatMessage(
 
 /**
  *
+ * Send a private message to list of "targetUsers"
+ *
+ * @param {Object} targetUsers
+ * @param {*} speaker
+ * @param {String} title
+ * @param {String} message
+ * @param {String} img
+ * @param {Object} chatCustomData
+ */
+export function chatMessagePrivate(
+    targetUsers = undefined,
+    speaker = ChatMessage.getSpeaker(),
+    title = `Message`,
+    message = `Forgot something...`,
+    img = '',
+    chatCustomData = { rollMode: game.settings.get('core', 'rollMode') }
+) {
+    let imageHTML = '';
+    if (img) {
+        imageHTML = `<div class="a25-image"><img src="${img}" height="64"/></div>`;
+    }
+    let chatData = {
+        title: title,
+        content: `<div><h2>${title}</h2></div>` + `${imageHTML ? imageHTML : ''}` + `<div>${message}</div>`,
+        user: game.user.id,
+        speaker: speaker,
+        type: CONST.CHAT_MESSAGE_TYPES.WHISPER,
+        whisper: targetUsers.map((u) => u.id),
+    };
+    mergeObject(chatData, { ...chatCustomData });
+
+    //use user current setting? game.settings.get("core", "rollMode")
+    if (chatCustomData.rollMode) ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);
+    ChatMessage.create(chatData);
+}
+/**
+ *
  * Simple message for SideVSide initiative rolls
  *
  * @param {*} speaker

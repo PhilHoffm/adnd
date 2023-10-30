@@ -2098,19 +2098,30 @@ export class ARSActor extends Actor {
             }
         }
 
+        function _sendNoticeHelper(actor, objectName, reuseTime) {
+            const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
+            const activeOwners = game.users.filter((user) => user.active && filteredIDs.includes(user.id));
+            const message = `${actor.name}'s ${objectName} has recharged. (${reuseTime})`;
+
+            utilitiesManager.chatMessagePrivate(
+                activeOwners,
+                ChatMessage.getSpeaker({ actor: actor }),
+                'Recharged',
+                message,
+                actor.img,
+                { message }
+            );
+        }
         // scan inventory of actor for items with daily resets actions
         let updateBundle = false;
         for (const item of this.items) {
             const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
             for (let act = 0; act < itemActionBundle.length; act++) {
+                const reuseTime = itemActionBundle[act].resource.reusetime;
+
                 if (itemActionBundle[act].resource.type === 'charged' && itemActionBundle[act].resource.reusetime === 'daily') {
                     itemActionBundle[act].resource.count.value = 0;
-                    utilitiesManager.chatMessage(
-                        ChatMessage.getSpeaker({ actor: this }),
-                        'Recharged',
-                        `${this.name}'s ${itemActionBundle[act].name} has recharged.`,
-                        this.img
-                    );
+                    _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
                     updateBundle = true;
                 } else if (
                     itemActionBundle[act].resource.type === 'charged' &&
@@ -2121,27 +2132,11 @@ export class ARSActor extends Actor {
                     if (!trackTime) continue;
                     const currentTime = game.time.worldTime;
                     const diffTime = currentTime - trackTime;
-                    let resetCharges = false;
-                    switch (itemActionBundle[act].resource.reusetime) {
-                        case 'weekly':
-                            {
-                                resetCharges = diffTime >= CONFIG.time.weekTime;
-                            }
-                            break;
-                        case 'monthly':
-                            {
-                                resetCharges = diffTime >= CONFIG.time.monthTime;
-                            }
-                            break;
-                    }
-                    if (resetCharges) {
-                        utilitiesManager.chatMessage(
-                            ChatMessage.getSpeaker({ actor: this }),
-                            'Recharged',
-                            `${this.name}'s ${itemActionBundle[act].name} has recharged. (${itemActionBundle[act].resource.reusetime})`,
-                            this.img
-                        );
-
+                    if (
+                        (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
+                        (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime)
+                    ) {
+                        _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
                         itemActionBundle[act].resource.trackTime = 0;
                         itemActionBundle[act].resource.count.value = 0;
                         updateBundle = true;
