@@ -2113,6 +2113,11 @@ export class ARSActor extends Actor {
         //     );
         // }
 
+        /**
+         * these _send* helpers take the notices for the recharged ability,
+         * consoliates them by actor and by game.user.id owners of said actor
+         * that are active to send the least amount of chat entries as it can.
+         */
         const consolidatedMessagesByActor = {};
         function _sendNoticeHelper(actor, objectName, reuseTime) {
             const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
