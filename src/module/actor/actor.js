@@ -3136,7 +3136,7 @@ export class ARSActor extends Actor {
      * @param {*} action
      * @returns String
      */
-    getSaveModifiersFromEffects(saveType, action) {
+    getSaveModifiersFromEffects(saveType, action = null, sourceItem = null) {
         // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
         const effectMods = this.getSystemSaveModifiers(action);
         // if (this.system?.mods?.saves?.all)
@@ -3150,12 +3150,38 @@ export class ARSActor extends Actor {
                     if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
                         const details = JSON.parse(change.value.toLowerCase());
                         if (details.properties) {
-                            if (action && action.properties.length) {
+                            if (
+                                (action && action.properties.length) ||
+                                sourceItem.type === 'spell' ||
+                                sourceItem.system.attributes?.properties.length
+                            ) {
                                 const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
-                                const effectProperties = details.properties.split(',').map((text) => text.toLowerCase().trim());
+                                const effectProperties = details.properties
+                                    ?.split(',')
+                                    .map((text) => text.toLowerCase().trim());
+                                const itemProperties = sourceItem
+                                    ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
+                                          text.toLowerCase().trim()
+                                      )
+                                    : [];
 
-                                // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
-                                if (actionProperties.some((prop) => effectProperties.includes(prop))) {
+                                // Function to handle the string splitting, trimming and lower-casing
+                                const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
+                                let spellSchoolProperties = [];
+                                if (sourceItem && sourceItem.type === 'spell') {
+                                    const { school, sphere } = sourceItem.system;
+                                    // Check if 'school' and 'sphere' exist and are not empty strings
+                                    const processedSchool = school ? processStudy(school) : [];
+                                    const processedSphere = sphere ? processStudy(sphere) : [];
+                                    // Process school and spheres properties and concatenate them
+                                    spellSchoolProperties = [...processedSchool, ...processedSphere];
+                                }
+
+                                // Assuming actionProperties, itemProperties, and spellSchoolProperties are arrays
+                                const sourceProperties = [...actionProperties, ...itemProperties, ...spellSchoolProperties];
+
+                                // Check if any property in sourceProperties is included in effectProperties
+                                if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
                                     effectMods.push(details.formula);
                                 }
                             }

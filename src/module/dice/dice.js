@@ -244,7 +244,7 @@ export class DiceManager {
             if (saveMods.status.target?.[`${saveType}`]) modsStatusEffects += saveMods.status.target[`${saveType}`];
 
             const nTarget = targetActor.system.saves[saveType].value;
-            let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action);
+            let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action, dd.item);
             if (modsSelfEffects) {
                 // bonusFormula.push('@selfEffects');
                 // bonusFormula.push(`${modsSelfEffects}`);
