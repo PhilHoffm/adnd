@@ -2190,3 +2190,95 @@ export function effectiveLevel(hitDice) {
     // Return the effective HD
     return effectiveHD;
 }
+
+// Main function to convert journal folders to journal entries with pages
+export async function convertJournalFoldersToPages() {
+    // Object to hold the gathered journal data
+    const journalData = {};
+
+    // Function to gather journal data recursively
+    async function gatherJournalData(folder, parentKey = null) {
+        // Log the folder being processed
+        console.log('utilities.js convertJournalFoldersToPages gatherJournalData ', { folder });
+
+        // Determine folder name
+        const folderName = folder.name || 'Unnamed Folder';
+
+        // Create a unique key for the folder
+        const folderKey = `${folderName}_${folder.id}`;
+
+        // Determine effective parent based on folder depth
+        const effectiveParentKey = folder.depth > 2 ? parentKey : folderKey;
+
+        // Initialize or update journalData for the effective parent
+        if (!journalData[effectiveParentKey]) {
+            journalData[effectiveParentKey] = {
+                name: folderName,
+                pages: [],
+                parent: effectiveParentKey,
+            };
+        }
+
+        // Retrieve journals in the folder
+        const journalEntries = folder?.contents;
+        console.log('utilities.js convertJournalFoldersToPages ', { journalEntries });
+
+        // Process each journal entry in the folder
+        if (journalEntries?.length) {
+            for (const journal of journalEntries) {
+                // const journalName = journal.name || `${folderName}: Unnamed Journal`;
+                for (const page of journal.pages) {
+                    journalData[effectiveParentKey].pages.push({
+                        ...page.toObject(),
+                        sort: journal.sort,
+                        sorting: journal.sorting,
+                    });
+                }
+            }
+        }
+
+        // Process child folders
+        const childFolders = folder.children;
+        console.log('utilities.js convertJournalFoldersToPages ', { childFolders });
+
+        if (childFolders?.length) {
+            for (const childFolder of childFolders) {
+                console.log('utilities.js convertJournalFoldersToPages ', { childFolder });
+                await gatherJournalData(childFolder.folder, folderKey);
+            }
+        }
+    }
+
+    // Function to create journal entries based on the gathered data
+    async function createJournalEntries() {
+        // Create a new root folder for all the new Journal Entries
+        const newRootFolder = await Folder.create({
+            name: 'Converted Journals',
+            type: 'JournalEntry',
+            parent: null,
+        });
+
+        for (const [key, data] of Object.entries(journalData)) {
+            console.log('utilities.js convertJournalFoldersToPages Creating Journal Entry: ', data.name, { data });
+            await JournalEntry.implementation.create({
+                name: data.name,
+                pages: data.pages,
+                folder: newRootFolder.id,
+                sort: data.sort,
+                sorting: data.sorting,
+            });
+        }
+    }
+
+    // Get root-level journal folders
+    const rootFolders = game.folders.filter((f) => f.type === 'JournalEntry' && f.folder === null);
+    console.log('utilities.js convertJournalFoldersToPages ', { rootFolders });
+
+    // Process each root-level folder
+    for (const folder of rootFolders) {
+        await gatherJournalData(folder);
+    }
+
+    // Create journal entries after all data has been gathered
+    await createJournalEntries();
+}
