@@ -2098,42 +2098,101 @@ export class ARSActor extends Actor {
             }
         }
 
+        // function _sendNoticeHelper(actor, objectName, reuseTime) {
+        //     const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
+        //     const activeOwners = game.users.filter((user) => user.active && filteredIDs.includes(user.id));
+        //     const message = `${actor.name}'s ${objectName} has recharged. (${reuseTime})`;
+
+        //     utilitiesManager.chatMessagePrivate(
+        //         activeOwners,
+        //         ChatMessage.getSpeaker({ actor: actor }),
+        //         'Recharged',
+        //         message,
+        //         actor.img,
+        //         { message }
+        //     );
+        // }
+
+        /**
+         * these _send* helpers take the notices for the recharged ability,
+         * consoliates them by actor and by game.user.id owners of said actor
+         * that are active to send the least amount of chat entries as it can.
+         */
+        const consolidatedMessagesByActor = {};
+        function _sendNoticeHelper(actor, objectName, reuseTime) {
+            const filteredIDs = Object.keys(actor.ownership).filter((id) => actor.ownership[id] >= 3);
+            const activeOwners = game.users.filter((user) => user.active && filteredIDs.includes(user.id));
+            const message = `<div>${objectName} has recharged. (${reuseTime})</div>`;
+
+            if (!consolidatedMessagesByActor[actor.id]) {
+                consolidatedMessagesByActor[actor.id] = {
+                    messages: [],
+                    owners: [],
+                };
+            }
+            consolidatedMessagesByActor[actor.id].messages.push(message);
+            consolidatedMessagesByActor[actor.id].owners = [
+                ...new Set([...consolidatedMessagesByActor[actor.id].owners, ...activeOwners]),
+            ];
+        }
+
+        function _sendConsolidatedMessagesByActor() {
+            Object.keys(consolidatedMessagesByActor).forEach((actorId) => {
+                const actor = game.actors.get(actorId);
+                const activeOwners = consolidatedMessagesByActor[actorId].owners;
+                const messagesForActor = consolidatedMessagesByActor[actorId].messages.join(' ');
+
+                utilitiesManager.chatMessagePrivate(
+                    activeOwners,
+                    ChatMessage.getSpeaker({ actor: actor }),
+                    `${actor.name}, Recharged`,
+                    messagesForActor,
+                    actor.img,
+                    { message: messagesForActor }
+                );
+            });
+        }
+
         // scan inventory of actor for items with daily resets actions
+        let updateBundle = false;
         for (const item of this.items) {
             const itemActionBundle = foundry.utils.deepClone(item.system.actions) || [];
             for (let act = 0; act < itemActionBundle.length; act++) {
+                const reuseTime = itemActionBundle[act].resource.reusetime;
+
                 if (itemActionBundle[act].resource.type === 'charged' && itemActionBundle[act].resource.reusetime === 'daily') {
                     itemActionBundle[act].resource.count.value = 0;
+                    _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
+                    updateBundle = true;
                 } else if (
                     itemActionBundle[act].resource.type === 'charged' &&
                     itemActionBundle[act].resource.reusetime !== 'daily'
                 ) {
                     //TODO: track weekly/etc?
-                    // const trackTime = itemActionBundle[act].resource.trackTime;
-                    // const currentTime = game.time.worldTime;
-                    // const diffTime = trackTime - currentTime;
-                    // switch (itemActionBundle[act].resource.reusetime) {
-                    //   case 'weekly': {
-                    //     const weekTime = CONFIG.time.dayTime * 7;
-                    //     if (diffTime >= weektime) {
-                    //        itemActionBundle[act].resource.trackTime = 0
-                    //     }
-                    //   }
-                    //     break;
-                    //   case 'monthly': {
-                    //     const monthTime = CONFIG.time.dayTime * 30;
-                    //     if (diffTime >= monthTime) {
-                    //        itemActionBundle[act].resource.trackTime = 0
-                    //     }
-                    //   }
-                    //     break;
-                    // }
+                    const trackTime = itemActionBundle[act].resource.trackTime;
+                    if (!trackTime) continue;
+                    const currentTime = game.time.worldTime;
+                    const diffTime = currentTime - trackTime;
+                    if (
+                        (reuseTime === 'weekly' && diffTime >= CONFIG.time.weekTime) ||
+                        (reuseTime === 'monthly' && diffTime >= CONFIG.time.monthTime)
+                    ) {
+                        _sendNoticeHelper(this, itemActionBundle[act].name, reuseTime);
+                        itemActionBundle[act].resource.trackTime = 0;
+                        itemActionBundle[act].resource.count.value = 0;
+                        updateBundle = true;
+                    }
                 }
             }
-            item.update({
-                'system.actions': itemActionBundle,
-            });
-        }
+            // only update this item if changes made
+            if (updateBundle)
+                item.update({
+                    'system.actions': itemActionBundle,
+                });
+        } // end for
+
+        // only send messages if changes made, bulk
+        if (updateBundle) _sendConsolidatedMessagesByActor();
 
         // Only execute if game settings allow for food and water consumption and the entity type is 'character'
         if (game.ars.config.settings.consumeFoodWater && this.type === 'character') {
@@ -3077,7 +3136,7 @@ export class ARSActor extends Actor {
      * @param {*} action
      * @returns String
      */
-    getSaveModifiersFromEffects(saveType, action) {
+    getSaveModifiersFromEffects(saveType, action = null, sourceItem = null) {
         // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
         const effectMods = this.getSystemSaveModifiers(action);
         // if (this.system?.mods?.saves?.all)
@@ -3091,12 +3150,38 @@ export class ARSActor extends Actor {
                     if (change.key === `system.mods.saves.all` || change.key === `system.mods.saves.${saveType}`) {
                         const details = JSON.parse(change.value.toLowerCase());
                         if (details.properties) {
-                            if (action && action.properties.length) {
+                            if (
+                                (action && action.properties.length) ||
+                                sourceItem.type === 'spell' ||
+                                sourceItem.system.attributes?.properties?.length
+                            ) {
                                 const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
-                                const effectProperties = details.properties.split(',').map((text) => text.toLowerCase().trim());
+                                const effectProperties = details.properties
+                                    ?.split(',')
+                                    .map((text) => text.toLowerCase().trim());
+                                const itemProperties = sourceItem
+                                    ? Object.values(sourceItem.system?.attributes?.properties).map((text) =>
+                                          text.toLowerCase().trim()
+                                      )
+                                    : [];
 
-                                // see if the properties of the effect save mod matchines the property of the action such as "fire" or "charm"
-                                if (actionProperties.some((prop) => effectProperties.includes(prop))) {
+                                // Function to handle the string splitting, trimming and lower-casing
+                                const processStudy = (str) => str.split(/,|\//).map((text) => text.toLowerCase().trim());
+                                let spellSchoolProperties = [];
+                                if (sourceItem && sourceItem.type === 'spell') {
+                                    const { school, sphere } = sourceItem.system;
+                                    // Check if 'school' and 'sphere' exist and are not empty strings
+                                    const processedSchool = school ? processStudy(school) : [];
+                                    const processedSphere = sphere ? processStudy(sphere) : [];
+                                    // Process school and spheres properties and concatenate them
+                                    spellSchoolProperties = [...processedSchool, ...processedSphere];
+                                }
+
+                                // Assuming actionProperties, itemProperties, and spellSchoolProperties are arrays
+                                const sourceProperties = [...actionProperties, ...itemProperties, ...spellSchoolProperties];
+
+                                // Check if any property in sourceProperties is included in effectProperties
+                                if (sourceProperties.some((prop) => effectProperties.includes(prop))) {
                                     effectMods.push(details.formula);
                                 }
                             }

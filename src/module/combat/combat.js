@@ -1,7 +1,6 @@
-import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "../dialog.js";
-import * as debug from "../debug.js";
-
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import * as debug from '../debug.js';
 
 export class CombatManager {
     // This function applies damage adjustments to a target based on various factors.
@@ -12,7 +11,7 @@ export class CombatManager {
      * This function applies damage adjustments to a target based on various factors.
      * It takes into account resistances, vulnerabilities, immunities, and damage absorption.
      * It returns an object containing the total damage, damage types, and absorbed damage.
-     * 
+     *
      * @param {Object} sourceActor - Source of the damage
      * @param {Object} targetToken - Target of the damage
      * @param {Object} sourceItem - Source item used for the damage
@@ -21,18 +20,10 @@ export class CombatManager {
      * @param {Array} dmgDone - Array of damage entries
      * @param {Object} ammo - Ammo object, if applicable
      * @returns {Object} - { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal }
-     * 
-    */
+     *
+     */
 
-    static async applyDamageAdjustments(
-        sourceActor,
-        targetToken,
-        sourceItem,
-        sourceAction,
-        bDamage,
-        dmgDone,
-        ammo = null
-    ) {
+    static async applyDamageAdjustments(sourceActor, targetToken, sourceItem, sourceAction, bDamage, dmgDone, ammo = null) {
         // Variables
         let targetActor = targetToken ? targetToken.actor : undefined;
         let damageTotalDone = 0; // Accumulator for total damage done
@@ -41,13 +32,10 @@ export class CombatManager {
         let clearSaveCache = false; // Boolean to control save cache deletion
 
         // Check for the existence of a save cache and if it applies to the current situation
-        const saveCache = targetToken
-            ? await targetToken.document.getFlag("world", "saveCache")
-            : undefined;
-        const halfDamageFromSave =
-            saveCache
-                ? saveCache.save === "halve" && saveCache.sourceId === String(sourceActor.id)
-                : false;
+        const saveCache = targetToken ? await targetToken.document.getFlag('world', 'saveCache') : undefined;
+        const halfDamageFromSave = saveCache
+            ? saveCache.save === 'halve' && saveCache.sourceId === String(sourceActor.id)
+            : false;
 
         // Process damage entries
         for (let entry of dmgDone) {
@@ -59,10 +47,7 @@ export class CombatManager {
 
             // Apply damage adjustments if bDamage is true and targetActor exists
             if (bDamage && targetActor) {
-                rollTotal = CombatManager.processHalfDamageFromSave(
-                    rollTotal,
-                    halfDamageFromSave
-                );
+                rollTotal = CombatManager.processHalfDamageFromSave(rollTotal, halfDamageFromSave);
                 rollTotal = CombatManager.processWeaponMagicAndMetalResists(
                     sourceActor,
                     sourceItem,
@@ -71,28 +56,11 @@ export class CombatManager {
                     targetActor,
                     rollTotal
                 );
-                rollTotal = CombatManager.processPerDiceResists(
-                    entry,
-                    targetActor,
-                    rollTotal
-                );
-                rollTotal = CombatManager.processResistsByAmount(
-                    targetActor,
-                    damageType,
-                    rollTotal
-                );
-                rollTotal = CombatManager.processImmVulnResists(
-                    targetToken,
-                    rollTotal,
-                    damageType
-                );
+                rollTotal = CombatManager.processPerDiceResists(entry, targetActor, rollTotal);
+                rollTotal = CombatManager.processResistsByAmount(targetActor, damageType, rollTotal);
+                rollTotal = CombatManager.processImmVulnResists(targetToken, rollTotal, damageType);
 
-                const absorbResults = await CombatManager.processAbsorbDamage(
-                    targetToken,
-                    sourceActor,
-                    damageType,
-                    rollTotal
-                );
+                const absorbResults = await CombatManager.processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal);
                 rollTotal = absorbResults.rollTotal;
                 absorbedTotal += absorbResults.absorbedTotal;
             }
@@ -113,13 +81,12 @@ export class CombatManager {
         return { total: damageTotalDone, types: damageTypes, absorbed: absorbedTotal };
     }
 
-
     /**
-    * Process half damage from saving throw.
-    * @param {number} rollTotal - The total damage before processing half damage from saving throw.
-    * @param {boolean} halfDamageFromSave - Indicates whether half damage should be applied based on a saving throw.
-    * @return {number} The updated rollTotal after processing half damage from saving throw.
-    */
+     * Process half damage from saving throw.
+     * @param {number} rollTotal - The total damage before processing half damage from saving throw.
+     * @param {boolean} halfDamageFromSave - Indicates whether half damage should be applied based on a saving throw.
+     * @return {number} The updated rollTotal after processing half damage from saving throw.
+     */
     static processHalfDamageFromSave(rollTotal, halfDamageFromSave) {
         if (halfDamageFromSave) {
             return Math.round(rollTotal * 0.5);
@@ -127,18 +94,17 @@ export class CombatManager {
         return rollTotal;
     }
 
-
     /**
-    * Process weapon magic and metal resistances to determine the adjusted roll total.
-    *
-    * @param {Object} sourceActor - The actor using the weapon.
-    * @param {Object} sourceItem - The weapon item being used.
-    * @param {Object} ammo - The ammunition being used, if any.
-    * @param {Object} sourceAction - The action being performed with the weapon.
-    * @param {Object} targetActor - The target actor being attacked.
-    * @param {number} rollTotal - The initial roll total before adjustments.
-    * @returns {number} - The adjusted roll total after applying resistances.
-    */
+     * Process weapon magic and metal resistances to determine the adjusted roll total.
+     *
+     * @param {Object} sourceActor - The actor using the weapon.
+     * @param {Object} sourceItem - The weapon item being used.
+     * @param {Object} ammo - The ammunition being used, if any.
+     * @param {Object} sourceAction - The action being performed with the weapon.
+     * @param {Object} targetActor - The target actor being attacked.
+     * @param {number} rollTotal - The initial roll total before adjustments.
+     * @returns {number} - The adjusted roll total after applying resistances.
+     */
     static processWeaponMagicAndMetalResists(sourceActor, sourceItem, ammo, sourceAction, targetActor, rollTotal) {
         if (sourceItem && sourceItem.type === 'weapon') {
             const attackMods = {
@@ -170,13 +136,13 @@ export class CombatManager {
             let magicPotency = sourceActor.magicPotencyOffense();
             if (actionPotency > magicPotency) magicPotency = actionPotency;
             if (itemPotency > magicPotency) magicPotency = itemPotency;
-            if (attackMods.effects.self.magicpotency)
-                magicPotency += attackMods.effects.self.magicpotency;
+            if (attackMods.effects.self.magicpotency) magicPotency += attackMods.effects.self.magicpotency;
             // Create a list of properties from the item and action.
-            const propertiesList = itemProperties.concat(actionProperties).map(entry => entry.trim().toLowerCase());
+            const propertiesList = itemProperties.concat(actionProperties).map((entry) => entry.trim().toLowerCase());
 
             // Check for metal resistances in the target.
-            const metals = targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
+            const metals =
+                targetActor.type === 'npc' ? Object.values(targetActor.system.resistances?.weapon?.metals) : undefined;
             if (metals && metals.length && propertiesList && propertiesList.length) {
                 for (const metal of metals) {
                     if (propertiesList.includes(metal.type.toLowerCase().trim())) {
@@ -195,7 +161,7 @@ export class CombatManager {
             }
 
             // If no special metal is found and magic potency is less than target magic potency, set roll total to 0.
-            if (!specialMetal && (magicPotency < targetMagicPotency)) {
+            if (!specialMetal && magicPotency < targetMagicPotency) {
                 rollTotal = 0;
             }
         }
@@ -203,13 +169,13 @@ export class CombatManager {
     }
 
     /**
-   * Process Per-dice Resistance Modifications
-   *
-   * @param {Object} entry - The entry object containing roll and damage type information.
-   * @param {Object} targetActor - The target actor object containing system modifier information.
-   * @param {Number} rollTotal - The initial roll total to be modified.
-   * @returns {Number} - The modified roll total after applying per-dice resistance.
-   */
+     * Process Per-dice Resistance Modifications
+     *
+     * @param {Object} entry - The entry object containing roll and damage type information.
+     * @param {Object} targetActor - The target actor object containing system modifier information.
+     * @param {Number} rollTotal - The initial roll total to be modified.
+     * @returns {Number} - The modified roll total after applying per-dice resistance.
+     */
     static processPerDiceResists(entry, targetActor, rollTotal) {
         // Store the resistPerDiceValue, if any.
         let resistPerDiceValue;
@@ -235,14 +201,14 @@ export class CombatManager {
             rollTotal = 0;
             const perRollTotal = entry.roll.total;
             const diceRollResults = entry.roll.dice[0].total ? entry.roll.dice[0].total : 0;
-            const otherTerms = diceRollResults ? (perRollTotal - diceRollResults) : 0;
+            const otherTerms = diceRollResults ? perRollTotal - diceRollResults : 0;
 
             // Iterate through all dice in the roll.
             for (const dieRoll of entry.roll.dice) {
                 // Iterate through each individual result of the die roll.
                 for (const perRolled of dieRoll.results) {
                     // Update rollTotal by adding the maximum of the modified roll result and 1.
-                    rollTotal += Math.max((perRolled.result + (parseInt(resistsPerDice))), 1);
+                    rollTotal += Math.max(perRolled.result + parseInt(resistsPerDice), 1);
                 }
             }
             // Add otherTerms back to the rollTotal.
@@ -251,7 +217,6 @@ export class CombatManager {
 
         return rollTotal;
     }
-
 
     /**
      * Process damage resistance for a target actor based on the given damage type.
@@ -283,15 +248,14 @@ export class CombatManager {
         return rollTotal; // Return the updated rollTotal.
     }
 
-
     /**
-    * Process immunities, resistances, and vulnerabilities for a target token based on a given damage type.
-    *
-    * @param {Token} targetToken - The target token to process the immunities, resistances, and vulnerabilities for.
-    * @param {number} rollTotal - The initial damage roll total.
-    * @param {string} damageType - The type of damage being dealt (e.g. 'fire', 'cold', 'slashing', etc.).
-    * @returns {number} - The modified damage roll total after processing immunities, resistances, and vulnerabilities.
-    */
+     * Process immunities, resistances, and vulnerabilities for a target token based on a given damage type.
+     *
+     * @param {Token} targetToken - The target token to process the immunities, resistances, and vulnerabilities for.
+     * @param {number} rollTotal - The initial damage roll total.
+     * @param {string} damageType - The type of damage being dealt (e.g. 'fire', 'cold', 'slashing', etc.).
+     * @returns {number} - The modified damage roll total after processing immunities, resistances, and vulnerabilities.
+     */
     static processImmVulnResists(targetToken, rollTotal, damageType) {
         // Helper function to apply resistance/immunity/vulnerability modifications to the damage roll total
         function _resistHelper(targetActor, rollTotal, resistanceType = 'resist', dmgType) {
@@ -300,12 +264,14 @@ export class CombatManager {
             let newTotal = rollTotal; // Initialize the new total as the original roll total
 
             // Search for a matching effect
-            findOneMatch:
-            for (const effect of targetActor.getActiveEffects()) {
+            findOneMatch: for (const effect of targetActor.getActiveEffects()) {
                 for (const change of effect.changes) {
                     if (change.key === `system.mods.${resistanceType}`) {
                         // Parse resistances and compare them to the current damage type
-                        const resists = change.value.toLowerCase().split(",").map(text => text.trim());
+                        const resists = change.value
+                            .toLowerCase()
+                            .split(',')
+                            .map((text) => text.trim());
                         if (resists.includes('all') || resists.includes(dmgType.toLowerCase())) {
                             // Apply the appropriate resistance/immunity/vulnerability modification
                             switch (resistanceType) {
@@ -336,16 +302,15 @@ export class CombatManager {
         return rollTotal; // Return the updated rollTotal after applying all modifications
     }
 
-
     /**
-    * Processes the absorption of damage for a given target, source, and damage type.
-    *
-    * @param {*} targetToken - The target token to process damage absorption for.
-    * @param {*} sourceActor - The source actor responsible for the damage.
-    * @param {*} damageType - The type of damage being dealt.
-    * @param {*} rollTotal - The total amount of damage being dealt.
-    * @returns - An object containing the updated rollTotal and the total absorbed damage.
-    */
+     * Processes the absorption of damage for a given target, source, and damage type.
+     *
+     * @param {*} targetToken - The target token to process damage absorption for.
+     * @param {*} sourceActor - The source actor responsible for the damage.
+     * @param {*} damageType - The type of damage being dealt.
+     * @param {*} rollTotal - The total amount of damage being dealt.
+     * @returns - An object containing the updated rollTotal and the total absorbed damage.
+     */
     static async processAbsorbDamage(targetToken, sourceActor, damageType, rollTotal) {
         let absorbedTotal = 0; // Total absorbed damage.
         let depletedEffect = []; // Array of depleted effect IDs.
@@ -356,18 +321,20 @@ export class CombatManager {
             if (!effect.disabled && !effect.isSuppressed) {
                 effect.changes.forEach((change, index) => {
                     if (rollTotal > 0 && change.key === 'special.absorb') {
-
                         const rollTotalOrig = rollTotal;
                         const details = JSON.parse(change.value.toLowerCase());
                         details.amount = parseInt(details.amount);
                         if (details.amount && details.damagetype) {
                             updatedEffects = true;
-                            if (details.damagetype === damageType ||
+                            if (
+                                details.damagetype === damageType ||
                                 details.damagetype === 'none' ||
-                                details.damagetype === 'all') {
+                                details.damagetype === 'all'
+                            ) {
                                 let amountleft = details.amount; // Remaining absorption amount for the current effect.
                                 const absorbDiff = rollTotal - details.amount;
-                                if (absorbDiff < 0) { // absorbed it all, save the rest
+                                if (absorbDiff < 0) {
+                                    // absorbed it all, save the rest
                                     amountleft = Math.abs(absorbDiff);
                                     absorbedTotal += rollTotal;
                                     rollTotal = 0;
@@ -397,7 +364,7 @@ export class CombatManager {
                 operation: 'actorUpdate',
                 user: game.user.id,
                 targetTokenId: targetToken.id,
-                update: { 'effects': effectsBundle },
+                update: { effects: effectsBundle },
             });
         }
 
@@ -421,36 +388,50 @@ export class CombatManager {
     //---------------------------
 
     /**
-     * 
+     *
      * Make a chat card for incoming damage and send it.
-     * 
+     *
      * //TODO: Add absorb output to this, consolidate damage into object rDMG.bDamage, rDMG.rolled/etc
-     * 
-     * @param {*} sourceActor 
-     * @param {*} targetToken 
-     * @param {*} bDamage 
-     * @param {*} rolled 
-     * @param {*} damageTotalDone 
-     * @param {*} damageTypes 
-     * @param {*} damageFlavor 
-     * @param {*} sourceName 
-     * @param {*} rollMode 
+     *
+     * @param {*} sourceActor
+     * @param {*} targetToken
+     * @param {*} bDamage
+     * @param {*} rolled
+     * @param {*} damageTotalDone
+     * @param {*} damageTypes
+     * @param {*} damageFlavor
+     * @param {*} sourceName
+     * @param {*} rollMode
      */
-    static async sendHealthAdjustChatCard(sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor = '', sourceName = '', rollMode = game.settings.get("core", "rollMode")) {
+    static async sendHealthAdjustChatCard(
+        sourceActor,
+        targetToken,
+        bDamage,
+        rolled,
+        damageTotalDone,
+        damageTypes,
+        damageFlavor = '',
+        sourceName = '',
+        rollMode = game.settings.get('core', 'rollMode')
+    ) {
         // console.log("combat.js sendHealthAdjustChatCard", { sourceActor, targetToken, bDamage, rolled, damageTotalDone, damageTypes, damageFlavor, sourceName, rollMode })
-        let damageTypesLocalized = []
+        let damageTypesLocalized = [];
         damageTypes.forEach((dmgType) => {
-            damageTypesLocalized.push(bDamage ? game.i18n.localize("ARS.damageTypes." + dmgType) : '');
+            damageTypesLocalized.push(bDamage ? game.i18n.localize('ARS.damageTypes.' + dmgType) : '');
         });
 
         const damageTypeString = damageTypesLocalized.join();
-        const formulasString = rolled?.formulas.join(" + ");
-        const rawFormulasString = rolled?.rawformulas.join(" + ");
-        const resultsString = rolled?.results.join(" + ");
-        const totalsString = rolled?.totals.join(" + ");
-        const diceHTMLToolTips = rolled.rolls ? await Promise.all(rolled.rolls.map(async (roll) => {
-            return await roll.getTooltip()
-        })) : null;
+        const formulasString = rolled?.formulas.join(' + ');
+        const rawFormulasString = rolled?.rawformulas.join(' + ');
+        const resultsString = rolled?.results.join(' + ');
+        const totalsString = rolled?.totals.join(' + ');
+        const diceHTMLToolTips = rolled.rolls
+            ? await Promise.all(
+                  rolled.rolls.map(async (roll) => {
+                      return await roll.getTooltip();
+                  })
+              )
+            : null;
         // console.log("healthAdjust diceHTMLToolTips ", { diceHTMLToolTips })
 
         let sFlavor = undefined;
@@ -465,9 +446,9 @@ export class CombatManager {
             // console.log("combat.js applyDamageAndChat", { targetToken, sNameTarget, hpPath, nHPAdjustment, nTargetHPOriginalValue, nTargetHPResult });
 
             if (bDamage) {
-                nTargetHPResult = Math.clamped((hpPath.value - nHPAdjustment), hpPath.min, hpPath.max);
+                nTargetHPResult = Math.clamped(hpPath.value - nHPAdjustment, hpPath.min, hpPath.max);
             } else {
-                nTargetHPResult = Math.clamped((hpPath.value + nHPAdjustment), hpPath.min, hpPath.max);
+                nTargetHPResult = Math.clamped(hpPath.value + nHPAdjustment, hpPath.min, hpPath.max);
             }
 
             nHPDiff = Math.abs(nTargetHPOriginalValue - nTargetHPResult);
@@ -479,21 +460,23 @@ export class CombatManager {
                 user: game.user.id,
                 targetTokenId: targetToken.id,
                 targetActorId: targetToken.actor.id,
-                targetHPresult: nTargetHPResult
+                targetHPresult: nTargetHPResult,
             });
 
             //TODO this needs to be made more understandable !!
             sFlavor =
                 `<div data-id="${targetToken?.id}" class="secure-name">${sNameTarget}</div>` +
                 `<a data-value="${rolled?.totalValues}" class="secure-value">${damageTotalDone}</a> ` +
-                `${damageTypeString}${(bDamage ? " damage" : " healing")}` +
-                `${(damageFlavor ? `<div>${damageFlavor}</div>` : "")}`;
+                `${damageTypeString}${bDamage ? ' damage' : ' healing'}` +
+                `${damageFlavor ? `<div>${damageFlavor}</div>` : ''}`;
         } else {
             // no target
             // dont think I need secure-value here cause it should always show flat value w/o target
             sFlavor =
                 `<div data-id="${targetToken?.id}" class="secure-name">${sourceName}</div>` +
-                `<a data-value="${rolled?.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${(bDamage ? " damage" : " healing")}${(damageFlavor ? ` ${damageFlavor}` : "")}`;
+                `<a data-value="${rolled?.totalValues}" class="secure-value">${damageTotalDone}</a> ${damageTypeString}${
+                    bDamage ? ' damage' : ' healing'
+                }${damageFlavor ? ` ${damageFlavor}` : ''}`;
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: sourceActor });
@@ -503,22 +486,22 @@ export class CombatManager {
             result: resultsString,
             diceToolTip: diceHTMLToolTips?.join(''),
             total: rolled?.totalValues,
-        }
+        };
         let cardData = {
             speaker: speaker,
             flavor: sFlavor,
             tooltip: resultsString,
             isDamage: bDamage,
             adjustment: nHPDiff,
-            "roll": roll,
-            "sourceActorId": sourceActor.id,
-            "targetActorId": targetToken?.actor.id,
-            "targetToken": targetToken,
-            "owner": sourceActor.id,
-            "game": game,
+            roll: roll,
+            sourceActorId: sourceActor.id,
+            targetActorId: targetToken?.actor.id,
+            targetToken: targetToken,
+            owner: sourceActor.id,
+            game: game,
         };
 
-        const content = await renderTemplate("systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs", cardData);
+        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs', cardData);
 
         let chatData = {
             content: content,
@@ -526,11 +509,11 @@ export class CombatManager {
             speaker: ChatMessage.getSpeaker(),
             rollMode: rollMode,
             flags: {
-                "world": {
-                    "damage": bDamage ? -(damageTotalDone) : damageTotalDone,
-                    "damageType": damageTypes,
-                }
-            }
+                world: {
+                    damage: bDamage ? -damageTotalDone : damageTotalDone,
+                    damageType: damageTypes,
+                },
+            },
             // roll: roll,
         };
         ChatMessage.applyRollMode(chatData, rollMode);
@@ -538,30 +521,35 @@ export class CombatManager {
         ChatMessage.create(chatData);
 
         //Check is the target his was casting and warn if interrupted
-        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag("world", "initCasting")) {
+        if (bDamage && targetToken?.combatant && targetToken.combatant.getFlag('world', 'initCasting')) {
             const combat = targetToken.combatant.combat;
             const currentInitiative = combat._getCurrentTurnInitiative();
             // only show message if target initiative hasnt passed yet
             if (targetToken.combatant.initiative && currentInitiative < targetToken.combatant.initiative) {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: targetToken.actor }), 'Casting Interrupted', `${targetToken.name} has casting interrupted`, targetToken.img, { rollMode: rollMode });
+                utilitiesManager.chatMessage(
+                    ChatMessage.getSpeaker({ actor: targetToken.actor }),
+                    'Casting Interrupted',
+                    `${targetToken.name} has casting interrupted`,
+                    targetToken.img,
+                    { rollMode: rollMode }
+                );
             }
         }
     } // end makeHealthAdjustChatCard
 
     /**
-     * 
+     *
      * Gets the damaged rolled
-     * 
-     * @param {*} dd 
+     *
+     * @param {*} dd
      */
     static async getRolledDamage(dd) {
-
         /**
          * Helper to adjust rolled total for half or x2/x3/x4 changes
-         * 
-         * @param {*} rolledTotal 
-         * @param {*} damageAdjustment 
-         * @returns 
+         *
+         * @param {*} rolledTotal
+         * @param {*} damageAdjustment
+         * @returns
          */
         function adjustRolledTotalHelper(rolledTotal, damageAdjustment) {
             // Ensure the rolledTotal is at least 1
@@ -589,15 +577,15 @@ export class CombatManager {
         }
 
         /**
-         * 
-         * @param {*} localFormula 
-         * @param {*} additionalRollData 
-         * @returns 
+         *
+         * @param {*} localFormula
+         * @param {*} additionalRollData
+         * @returns
          */
         const _roll = async (localFormula, additionalRollData = undefined) => {
             let roll;
             let rollOptions = { maximize: dd.dmgAdj === 'max', async: true };
-            const rawRollData = duplicate(dd.source.getRollData())
+            const rawRollData = duplicate(dd.source.getRollData());
             const rollData = additionalRollData ? mergeObject(rawRollData, additionalRollData) : rawRollData;
             // console.log("combat.js getRolledDamage _roll", { localFormula, rollData });
             try {
@@ -652,7 +640,7 @@ export class CombatManager {
             }
 
             // multiplier by ranged/melee/thrown
-            const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+            const attackType = dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
             if (dd.source.system.mods?.damage?.multiplier?.[attackType]) {
                 const multiplier = parseFloat(dd.source.system.mods.damage.multiplier[attackType]);
                 rolledTotal = rolledTotal * multiplier;
@@ -674,7 +662,7 @@ export class CombatManager {
                 dmg: rolledTotal,
                 type: damageType,
                 // roll: roll, sendHealthAdjustChatCard
-                roll: roll
+                roll: roll,
             });
         } // end for damageFormulas
 
@@ -684,10 +672,10 @@ export class CombatManager {
 
     /**
      * Populate damage formulas
-     * 
-     * @param {*} targetToken 
-     * @param {*} dd 
-     * @returns 
+     *
+     * @param {*} targetToken
+     * @param {*} dd
+     * @returns
      */
     static async getDamageFormulas(targetToken, dd) {
         const sourceActor = dd.source;
@@ -701,30 +689,36 @@ export class CombatManager {
         //TODO: effects/status dont work on actions for damage, because they do aoe/etc we dont have a target, revisit this someday
         function _bonusFormulaHelper(profDamage = 0) {
             // melee/thrown/ranged
-            const attackType = (dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type);
+            const attackType = dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
 
             // insert @mods
-            if (dd.source.system?.mods?.damage?.value)
-                bonusFormula.push("@mods.damage.value");
+            if (dd.source.system?.mods?.damage?.value) bonusFormula.push('@mods.damage.value');
             // actions dont have a type of damage, just "damage"
             // if (dd.item && dd.options.isWeapon && dd.source.system?.mods?.damage?.[attackType])
-            if (dd.source.system?.mods?.damage?.[attackType])
-                bonusFormula.push(`@mods.damage.${attackType}`);
+            if (dd.source.system?.mods?.damage?.[attackType]) bonusFormula.push(`@mods.damage.${attackType}`);
 
             // insert attack mods for effects
             const selfEffects = attackMods.effects.self.value + (dd.item ? attackMods.effects.self?.[attackType] : 0);
             // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
-            const targetEffects = dd.item ? (targetToken ? attackMods.effects.target.value + attackMods.effects.target?.[attackType] : 0) : 0;
+            const targetEffects = dd.item
+                ? targetToken
+                    ? attackMods.effects.target.value + attackMods.effects.target?.[attackType]
+                    : 0
+                : 0;
 
-            if (selfEffects) bonusFormula.push("@selfEffects");
-            if (targetEffects) bonusFormula.push("@targetEffects");
+            if (selfEffects) bonusFormula.push('@selfEffects');
+            if (targetEffects) bonusFormula.push('@targetEffects');
 
             // insert attack mods for status effects
             const selfStatus = attackMods.status.self.value + (dd.item ? attackMods.status.self?.[attackType] : 0);
             // when using action (not weapon) to damage we dont check target.*.damage style effects because they do aoe damage
-            const targetStatus = dd.item ? (targetToken ? attackMods.status.target.value + attackMods.status.target?.[attackType] : 0) : 0;
-            if (selfStatus) bonusFormula.push("@selfStatus");
-            if (targetStatus) bonusFormula.push("@targetStatus");
+            const targetStatus = dd.item
+                ? targetToken
+                    ? attackMods.status.target.value + attackMods.status.target?.[attackType]
+                    : 0
+                : 0;
+            if (selfStatus) bonusFormula.push('@selfStatus');
+            if (targetStatus) bonusFormula.push('@targetStatus');
 
             const rollData = {
                 profs: profDamage,
@@ -733,13 +727,13 @@ export class CombatManager {
                 targetEffects: targetEffects,
                 selfStatus: selfStatus,
                 targetStatus: targetStatus,
-            }
+            };
 
             return rollData;
         }
 
         let damageFormulas, largeDamageFormulas;
-        let damageFlavor = "";
+        let damageFlavor = '';
         if (damageStyle !== 'normal') {
             // damageFlavor = damageFlavor ? `${damageFlavor} <b>${damageStyle}</b>` : `<b>${damageStyle}</b>`;
             damageFlavor = `<b>${damageStyle}</b>`;
@@ -747,7 +741,7 @@ export class CombatManager {
 
         const statusEffects = {
             self: dd.source.statusModifiers(),
-            target: targetToken?.actor.statusModifiers()
+            target: targetToken?.actor.statusModifiers(),
         };
         const attackMods = {
             effects: {
@@ -757,8 +751,8 @@ export class CombatManager {
             status: {
                 self: statusEffects.self.damage,
                 target: statusEffects.target?.damage,
-            }
-        }
+            },
+        };
 
         let profDamage = 0;
         if (sourceItem?.type === 'weapon') {
@@ -766,13 +760,16 @@ export class CombatManager {
             for (const profItem of sourceActor.proficiencies) {
                 for (const weapon of Object.values(profItem.system.appliedto)) {
                     if (weapon.id === sourceItem.id) {
-                        const weaponDamageMod = utilitiesManager.evaluateFormulaValue(profItem.system.damage, sourceActor.getRollData(), { showRoll: true });
+                        const weaponDamageMod = utilitiesManager.evaluateFormulaValue(
+                            profItem.system.damage,
+                            sourceActor.getRollData(),
+                            { showRoll: true }
+                        );
                         profDamage += weaponDamageMod;
                     }
                 }
             } // end profs check
         }
-
 
         if (dd.options.isWeapon && sourceItem && sourceItem.type === 'weapon') {
             // add in magic bonus damage
@@ -782,42 +779,43 @@ export class CombatManager {
             const largeWeaponFormulaDamage = sourceItem.system.damage.large || weaponFormulaDamage;
 
             // addin bonus magic damage if the weapon is identified
-            const formulaDamage = weaponFormulaDamage +
-                ((weaponFormulaBonusDamage) ? ` + ${weaponFormulaBonusDamage}` : "");
+            const formulaDamage = weaponFormulaDamage + (weaponFormulaBonusDamage ? ` + ${weaponFormulaBonusDamage}` : '');
 
-            const largeFormulaDamage = largeWeaponFormulaDamage +
-                ((weaponFormulaBonusDamage) ? ` + ${weaponFormulaBonusDamage}` : "");
+            const largeFormulaDamage =
+                largeWeaponFormulaDamage + (weaponFormulaBonusDamage ? ` + ${weaponFormulaBonusDamage}` : '');
 
             // include ammo
             const ammo = await dd.item.getAmmo(true);
-            let ammoFormulaDmg = ammo ? ammo.system.damage.normal +
-                ((ammo.system.damage.magicBonus) ? `+ ${ammo.system.damage.magicBonus}` : "") : '';
+            let ammoFormulaDmg = ammo
+                ? ammo.system.damage.normal + (ammo.system.damage.magicBonus ? `+ ${ammo.system.damage.magicBonus}` : '')
+                : '';
 
             // if item is ranged weapon also apply it's bonus
-            if (weaponFormulaBonusDamage && ammoFormulaDmg && dd.item.system.attack.type === 'ranged') ammoFormulaDmg = `${ammoFormulaDmg} + ${weaponFormulaBonusDamage}`;
-            let ammoLargeFormulaDmg = ammo ? ammo.system.damage.large +
-                ((ammo.system.damage.magicBonus) ? `+ ${ammo.system.damage.magicBonus}` : "") : '';
+            if (weaponFormulaBonusDamage && ammoFormulaDmg && dd.item.system.attack.type === 'ranged')
+                ammoFormulaDmg = `${ammoFormulaDmg} + ${weaponFormulaBonusDamage}`;
+            let ammoLargeFormulaDmg = ammo
+                ? ammo.system.damage.large + (ammo.system.damage.magicBonus ? `+ ${ammo.system.damage.magicBonus}` : '')
+                : '';
             // if item is ranged weapon also apply it's bonus
-            if (weaponFormulaBonusDamage && ammoLargeFormulaDmg && dd.item.system.attack.type === 'ranged') ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
+            if (weaponFormulaBonusDamage && ammoLargeFormulaDmg && dd.item.system.attack.type === 'ranged')
+                ammoLargeFormulaDmg = `${ammoLargeFormulaDmg} + ${weaponFormulaBonusDamage}`;
 
             // console.log("combat.js rollDamage", { sourceActor, targetToken, targetActor, sourceItem, bDamage, weaponFormulaDamage, weaponFormulaBonusDamage, formulaDamage, largeFormulaDamage })
 
-            if (profDamage) bonusFormula.push("@profs");
-            if (dd.situational.mod) bonusFormula.push("@situational");
+            if (profDamage) bonusFormula.push('@profs');
+            if (dd.situational.mod) bonusFormula.push('@situational');
 
             switch (sourceItem.system.attack.type) {
-                case "melee":
-                    if (dd.source.system.abilities.str.dmg)
-                        bonusFormula.push("@abilities.str.dmg");
-                    break
-                case "thrown":
-                    if (dd.source.system.abilities.str.dmg)
-                        bonusFormula.push("@abilities.str.dmg");
-                    break
-                case "ranged":
-                    break
+                case 'melee':
+                    if (dd.source.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
+                    break;
+                case 'thrown':
+                    if (dd.source.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
+                    break;
+                case 'ranged':
+                    break;
                 default:
-                    break
+                    break;
             }
 
             const rollData = _bonusFormulaHelper(profDamage);
@@ -827,30 +825,35 @@ export class CombatManager {
             //     (bonusFormula.length === 1 ? '+' : '') +
             //     bonusFormula.join('+') :
             //     '');
-            const formulaTail = (bonusFormula.length ? bonusFormula.join('+') : '');
+            const formulaTail = bonusFormula.length ? bonusFormula.join('+') : '';
             let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + (formulaTail ? `+${formulaTail}` : '');
-            let largeFormulaCalcs = (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + (formulaTail ? `+${formulaTail}` : '');
+            let largeFormulaCalcs =
+                (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + (formulaTail ? `+${formulaTail}` : '');
 
             // console.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
-            damageFormulas = [{
-                formula: formulaCalcs,
-                // rawformula: `${formulaDamage}${rawFormulaTail}`,
-                rawformula: `${formulaCalcs}`,
-                type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
-                rollData: rollData,
-            }];
-            largeDamageFormulas = [{
-                formula: largeFormulaCalcs,
-                // rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
-                rawformula: `${largeFormulaCalcs}`,
-                type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
-                rollData: rollData,
-            }];
+            damageFormulas = [
+                {
+                    formula: formulaCalcs,
+                    // rawformula: `${formulaDamage}${rawFormulaTail}`,
+                    rawformula: `${formulaCalcs}`,
+                    type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
+                    rollData: rollData,
+                },
+            ];
+            largeDamageFormulas = [
+                {
+                    formula: largeFormulaCalcs,
+                    // rawformula: `${largeFormulaDamage}${rawFormulaTail}`,
+                    rawformula: `${largeFormulaCalcs}`,
+                    type: ammo ? ammo.system.damage.type : sourceItem.system.damage.type,
+                    rollData: rollData,
+                },
+            ];
 
             const otherdmg = Object.values(ammo ? ammo.system.damage.otherdmg : sourceItem.system.damage.otherdmg);
             if (otherdmg.length) {
-                otherdmg.forEach(partFormula => {
+                otherdmg.forEach((partFormula) => {
                     damageFormulas.push({
                         formula: partFormula.formula,
                         rawformula: partFormula.formula,
@@ -863,31 +866,28 @@ export class CombatManager {
                     });
                 });
             }
-
-        }
-        else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
+        } else if (sourceAction && (sourceAction.type === 'damage' || sourceAction.type === 'heal')) {
             // console.log("getDamageFormulas", { sourceAction })
             let formulaDamage = sourceAction.formula;
 
-            if (dd.situational.mod) bonusFormula.push("@situational");
-            if (profDamage) bonusFormula.push("@profs");
+            if (dd.situational.mod) bonusFormula.push('@situational');
+            if (profDamage) bonusFormula.push('@profs');
 
             if (sourceAction.type !== 'damage') {
-                if (dd.source.system?.mods?.heal?.value)
-                    bonusFormula.push("@mods.heal.value");
+                if (dd.source.system?.mods?.heal?.value) bonusFormula.push('@mods.heal.value');
             } else {
                 switch (sourceAction.ability) {
-                    case "str":
-                        bonusFormula.push("@abilities.str.dmg");
+                    case 'str':
+                        bonusFormula.push('@abilities.str.dmg');
                         break;
-                    case "dex":
+                    case 'dex':
                         break;
 
-                    case "none":
+                    case 'none':
                         break;
 
                     default:
-                        break
+                        break;
                 }
             }
             const otherdmg = Object.values(sourceAction.otherdmg);
@@ -898,7 +898,7 @@ export class CombatManager {
 
             let formulaCalcs;
             if (bonusFormula.length) {
-                formulaCalcs = formulaDamage + " + " + bonusFormula.join(" + ")
+                formulaCalcs = formulaDamage + ' + ' + bonusFormula.join(' + ');
             } else {
                 formulaCalcs = formulaDamage;
             }
@@ -906,15 +906,17 @@ export class CombatManager {
             const rawformula = `${formulaCalcs}`;
             // const rawformula = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + @situational` : '');
             // formulaCalcs = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + ${dd.situational.mod}` : '');
-            damageFormulas = [{
-                formula: formulaCalcs,
-                rawformula: rawformula,
-                type: sourceAction.damagetype,
-                rollData: rollData,
-            }];
+            damageFormulas = [
+                {
+                    formula: formulaCalcs,
+                    rawformula: rawformula,
+                    type: sourceAction.damagetype,
+                    rollData: rollData,
+                },
+            ];
 
             if (otherdmg.length) {
-                otherdmg.forEach(partFormula => {
+                otherdmg.forEach((partFormula) => {
                     damageFormulas.push({
                         formula: partFormula.formula,
                         rawformula: partFormula.formula,
@@ -924,37 +926,44 @@ export class CombatManager {
             }
         }
 
-
-        const returnData = { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas };
+        const returnData = {
+            damageFlavor: damageFlavor,
+            damageFormulas: damageFormulas,
+            largeDamageFormulas: largeDamageFormulas,
+        };
         // console.log("getDamageFormulas", { damageFlavor: damageFlavor, damageFormulas: damageFormulas, largeDamageFormulas: largeDamageFormulas })
         return returnData;
     }
 
     /**
-     * 
+     *
      * system variant 2 uses armor damage system, 1 armor damage per die of damage
-     * 
-     * @param {*} target 
-     * @param {*} dd 
+     *
+     * @param {*} target
+     * @param {*} dd
      */
     static armorDamage(target, dd) {
         // system variant 2 uses armor damage system, 1 armor damage per die of damage
         if (game.ars.config.settings.systemVariant == '2' && game.ars.config.settings.useArmorDamage) {
             let armorDamageTotal = 0;
-            dd.data.rolled.armorDamage.forEach(i => armorDamageTotal += i);
-            console.log("combat.js armor damage", { target, armorDamageTotal });
+            dd.data.rolled.armorDamage.forEach((i) => (armorDamageTotal += i));
+            console.log('combat.js armor damage', { target, armorDamageTotal });
             if (target?.actor?.armors && armorDamageTotal) {
-                target.actor.armors.forEach(armor => {
+                target.actor.armors.forEach((armor) => {
                     // .system.protection.points
                     if (armor.system.protection.points.value > 0) {
-                        const newAP = (armor.system.protection.points.value - armorDamageTotal);
-                        armor.update({ 'system.protection.points.value': Math.max(0, newAP) })
+                        const newAP = armor.system.protection.points.value - armorDamageTotal;
+                        armor.update({ 'system.protection.points.value': Math.max(0, newAP) });
                         if (newAP < 1) {
-                            dialogManager.showNotification(`Your <b>${armor.name}</b> is no longer functional.`, 'OK', 'Protection Broken')
+                            dialogManager.showNotification(
+                                `Your <b>${armor.name}</b> is no longer functional.`,
+                                'OK',
+                                'Protection Broken'
+                            );
                             // utilitiesManager.chatMessage(ChatMessage.getSpeaker(), 'Protection Broken', `Your ${armor.name} is no longer functional.`)
                         }
                     }
-                })
+                });
             }
         }
     }
