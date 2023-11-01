@@ -500,6 +500,7 @@
         "move": "Move",
         "movebase": "Move Base",
         "movement": "Movement",
+        "moveabbrv": "MV",
         "name": "Name",
         "no": "No",
         "no-ammo": "No-Ammo",

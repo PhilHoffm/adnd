@@ -382,6 +382,13 @@ ol.subdirectory {
 .flexcol .flex6 {
   flex: 6;
 }
+.flexcol .text-trunc {
+  flex-shrink: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* Styles limited to ars sheets */
 .memorization-slot {

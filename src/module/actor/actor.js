@@ -468,13 +468,13 @@ export class ARSActor extends Actor {
         this.system.initStatusMod = this.initiativeModifier;
         this.system.initSizeMod = this.initiativeModifierForSize;
 
-        if (game.user.isGM) {
-            // this is a backhanded way to make sure the party-tracker entry
-            // is current.
-            if (isPC && game.party?.getMembers().length) {
-                game.party.updateMember();
-            }
-        }
+        // if (game.user.isGM) {
+        //     // this is a backhanded way to make sure the party-tracker entry
+        //     // is current.
+        //     if (isPC && game.party?.getMembers().length) {
+        //         game.party.updateMember();
+        //     }
+        // }
         // console.log("actor.js prepareDerivedData", this);
     }
 

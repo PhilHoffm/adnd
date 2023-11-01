@@ -119,11 +119,11 @@ async function runGMCommand(data) {
 
     // console.log("utilitis.js runGMCommand", { sourceActor, sourceToken, targetActor, targetToken, targetItemId })
     switch (data.operation) {
-        case 'game.party.updateMember':
-            if (data.sourceActorId) {
-                game.party.updateMember(data.sourceActorId);
-            }
-            break;
+        // case 'game.party.updateMember':
+        //     if (data.sourceActorId) {
+        //         game.party.updateMember(data.sourceActorId);
+        //     }
+        //     break;
 
         case 'deleteEmbeddedDocuments':
             if (targetActor && targetItemId) {

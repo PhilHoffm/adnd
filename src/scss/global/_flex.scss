@@ -119,4 +119,12 @@
     .flex6 {
         flex: 6;
     }
+
+    .text-trunc {
+        flex-shrink: 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
