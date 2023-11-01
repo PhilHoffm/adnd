@@ -111,7 +111,7 @@ export function buildActionGroups(object, data) {
                     hasMelee: false,
                     hasCast: false,
                     hasDamage: false,
-                    hasResource: action.resource.type !== 'none',
+                    hasResource: action.resource?.type !== 'none',
                     hasUses: hasUses,
                 };
             }
@@ -129,7 +129,7 @@ export function buildActionGroups(object, data) {
                 return action.name === entry.name;
             });
 
-            const tag = entry.name.slugify({ strict: true });
+            const tag = entry.name ? entry.name.slugify({ strict: true }) : undefined;
             // const saveKey = `${object.id}-${tag}`;
             // const localStorageData = localStorage.getItem(saveKey);
             // let isCollapsed = localStorageData === 'none' || localStorageData === undefined || localStorageData === null;

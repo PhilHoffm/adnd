@@ -2190,3 +2190,6 @@ export function effectiveLevel(hitDice) {
     // Return the effective HD
     return effectiveHD;
 }
+
+// export async function dothis() {
+// }
