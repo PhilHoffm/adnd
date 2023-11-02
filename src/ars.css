@@ -588,113 +588,6 @@ ol.subdirectory {
   background-color: rgb(212, 212, 211);
 }
 
-/* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
-.specials-group {
-  color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
-  margin: 3px;
-}
-.specials-group .mini-hud-sa {
-  background-color: rgb(128, 39, 39);
-}
-.specials-group .mini-hud-sd {
-  background-color: rgb(33, 4, 139);
-}
-
-.action-buttons-menu {
-  display: flex;
-  flex-direction: row;
-  flex-flow: wrap;
-}
-.action-buttons-menu legend {
-  color: white;
-  background-color: rgba(0, 0, 0, 0.753);
-}
-.action-buttons-menu .mini-actions-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1px;
-  margin: auto;
-  list-style: none;
-  border: 1px solid grey;
-  border-radius: 3px;
-  background-color: rgba(0, 0, 0, 0.753);
-}
-.action-buttons-menu .mini-action-button {
-  height: 50px;
-  width: 100%;
-  word-wrap: break-word;
-  box-shadow: 0 0 0 3px white;
-}
-.action-buttons-menu li.mini-action {
-  height: 49px;
-  width: 50px;
-}
-.action-buttons-menu .hud-mini-popup {
-  border: 2px ridge;
-  background-color: black;
-  border-radius: 10px;
-  padding: 1px;
-  margin: 2px;
-}
-.action-buttons-menu .hud-actions {
-  pointer-events: all;
-  margin-right: 2px;
-  margin-left: 2px;
-}
-.action-buttons-menu .hud-actions legend {
-  background-color: rgb(77, 77, 77);
-  border: none;
-  margin-bottom: 6px;
-}
-.action-buttons-menu .hud-actions .mini-hud-grouping-border {
-  border: 2px groove;
-  padding: 2px;
-  border-radius: 10px;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons {
-  margin-bottom: 4px;
-  color: white;
-  border: none;
-  -webkit-text-stroke: 0.25px black;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
-  background-size: 100%;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image .item-name {
-  text-shadow: 0 0 3px #918c8c;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .no-image {
-  color: black;
-  background-color: rgb(194, 192, 192);
-  -webkit-text-stroke: 0.25px white;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .no-image .item-name {
-  text-shadow: 0 0 3px #918c8c;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
-  border: 1px groove;
-  text-align: center;
-  font-size: 0.8em;
-}
-.action-buttons-menu .hud-actions .mini-actions-buttons .action-name:hover, .action-buttons-menu .hud-actions .mini-actions-buttons .action-name:focus {
-  color: black;
-  background-color: whitesmoke;
-  cursor: pointer;
-}
-.action-buttons-menu .hud-actions .action-name {
-  border: 1px groove;
-  text-align: center;
-  font-size: 0.8em;
-}
-.action-buttons-menu .hud-actions .action-name:hover, .action-buttons-menu .hud-actions .action-name:focus {
-  background-color: whitesmoke;
-  cursor: pointer;
-}
-
 #action-sheet.action-name {
   flex: auto 1;
 }
@@ -829,29 +722,111 @@ div.action-resource-trunc > select {
   flex-shrink: 1;
 }
 
-#floatingHudWindow {
-  display: flex;
-  position: absolute;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-#floatingHudWindow .floating-hud-drag-handle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background-color: black;
+/* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+.specials-group {
   color: white;
-  cursor: move;
-  border-radius: 50%;
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
+  margin: 3px;
 }
-#floatingHudWindow .mini-actions-list,
-#floatingHudWindow .mini-weapon-list,
-#floatingHudWindow .mini-skills-list,
-#floatingHudWindow .mini-spells-list {
-  flex-grow: 0;
+.specials-group .mini-hud-sa {
+  background-color: rgb(128, 39, 39);
+}
+.specials-group .mini-hud-sd {
+  background-color: rgb(33, 4, 139);
+}
+
+.action-buttons-menu {
+  display: flex;
+  flex-direction: row;
+  flex-flow: wrap;
+}
+.action-buttons-menu legend {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.753);
+}
+.action-buttons-menu .mini-actions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  margin: auto;
+  list-style: none;
+  border: 1px solid grey;
+  border-radius: 3px;
+  background-color: rgba(0, 0, 0, 0.753);
+}
+.action-buttons-menu .mini-action-button {
+  height: 50px;
+  width: 100%;
+  word-wrap: break-word;
+  box-shadow: 0 0 0 3px white;
+}
+.action-buttons-menu li.mini-action {
+  height: 49px;
+  width: 50px;
+}
+.action-buttons-menu .hud-mini-popup {
+  border: 2px ridge;
+  background-color: black;
+  border-radius: 10px;
+  padding: 1px;
+  margin: 2px;
+}
+.action-buttons-menu .hud-actions {
+  pointer-events: all;
+  margin-right: 2px;
+  margin-left: 2px;
+}
+.action-buttons-menu .hud-actions legend {
+  background-color: rgb(77, 77, 77);
+  border: none;
+  margin-bottom: 6px;
+}
+.action-buttons-menu .hud-actions .mini-hud-grouping-border {
+  border: 2px groove;
+  padding: 2px;
+  border-radius: 10px;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons {
+  margin-bottom: 4px;
+  color: white;
+  border: none;
+  -webkit-text-stroke: 0.25px black;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
+  background-size: 100%;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image .item-name {
+  text-shadow: 0 0 3px #918c8c;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .no-image {
+  color: black;
+  background-color: rgb(194, 192, 192);
+  -webkit-text-stroke: 0.25px white;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .no-image .item-name {
+  text-shadow: 0 0 3px #918c8c;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
+  border: 1px groove;
+  text-align: center;
+  font-size: 0.8em;
+}
+.action-buttons-menu .hud-actions .mini-actions-buttons .action-name:hover, .action-buttons-menu .hud-actions .mini-actions-buttons .action-name:focus {
+  color: black;
+  background-color: whitesmoke;
+  cursor: pointer;
+}
+.action-buttons-menu .hud-actions .action-name {
+  border: 1px groove;
+  text-align: center;
+  font-size: 0.8em;
+}
+.action-buttons-menu .hud-actions .action-name:hover, .action-buttons-menu .hud-actions .action-name:focus {
+  background-color: whitesmoke;
+  cursor: pointer;
 }
 
 .dialog .dialog-content .flexrow {

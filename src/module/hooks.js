@@ -88,8 +88,8 @@ export default function () {
     });
 
     Hooks.on('updateItem', (item, context, diff, id) => {
-        console.log('hooks.js updateItem', { item, context, diff, id });
         if (game.user.isGM) {
+            console.log('hooks.js updateItem', { item, context, diff, id });
             if (
                 item.actor &&
                 (context?.system?.attributes?.hasOwnProperty('identified') || context?.system?.hasOwnProperty('location'))
@@ -410,12 +410,14 @@ export default function () {
             }
         });
 
-        migrationChecks();
-
         // last thing we do is initiallize the party-tracker bits
-        game.party.initializePartyTracker();
+        if (game.user.isGM) {
+            migrationChecks();
 
-        changeLogChecks();
+            game.party.initializePartyTracker();
+
+            changeLogChecks();
+        }
         // addTradeButton();
     });
 
@@ -539,7 +541,9 @@ export default function () {
      */
     Hooks.on('arsUpdateActor', (actor, data) => {
         console.log('hooks.js Hook: arsUpdateActor', { actor, data });
-        const _timeout1 = setTimeout(async () => await actor.update(data), 300);
+        if (actor.isOwner) {
+            const _timeout1 = setTimeout(async () => await actor.update(data), 300);
+        }
     });
     /**
      *
@@ -641,17 +645,16 @@ export default function () {
         console.log('hooks.js controlToken', { token, selected });
 
         // only GM can see the quick buttons
-        if (game.user.isGM) {
-            // if (token?.actor?.type !== 'lootable') actionsHUD(token, selected);
+        // if (game.user.isGM) {
+        // if (token?.actor?.type !== 'lootable') actionsHUD(token, selected);
+        if (game.user.isGM || game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
-                console.log(`hooks.js Name=${token.actor.name} ID: ${token.id}`);
                 if (selected) {
-                    console.log(`hooks.js CREATING Name=${token.actor.name} ID: ${token.id}`);
+                    token?.arsCombatHud?.closeHud();
                     const combathud = new ARSCombatHUD(token).createHud();
                     token.arsCombatHud = combathud;
                 } else {
                     if (token.arsCombatHud) {
-                        console.log(`hooks.js CLOSING Name=${token.actor.name} ID: ${token.id}`);
                         token.arsCombatHud.closeHud();
                         delete token.arsCombatHud;
                     } else {

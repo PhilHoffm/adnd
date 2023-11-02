@@ -12,17 +12,18 @@
 
 /* Styles limited to ars sheets */
 // .ars {
-  @import 'components/actors';
-  @import 'components/actions';
-  @import 'components/dialog';
-  @import 'components/forms';
-  @import 'components/resource';
-  @import 'components/items';
-  @import 'components/npcs';
-  @import 'components/characters';
-  @import 'components/chatCard';
-  @import 'components/tables';
-  @import 'components/sidebar';
-  @import 'components/journals';
-  @import 'components/apps';
+@import 'components/actors';
+@import 'components/actions';
+@import 'components/combathud';
+@import 'components/dialog';
+@import 'components/forms';
+@import 'components/resource';
+@import 'components/items';
+@import 'components/npcs';
+@import 'components/characters';
+@import 'components/chatCard';
+@import 'components/tables';
+@import 'components/sidebar';
+@import 'components/journals';
+@import 'components/apps';
 // }

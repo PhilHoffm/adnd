@@ -18,11 +18,13 @@
             {{/if}}
         {{else}}
             <div class="mini-hud-sd">
-                {{actor.name}}, {{ localize "ARS.classname" }} {{actor.system.classname}} :
+                {{ localize "ARS.classname" }} {{actor.system.classname}}
+                {{!-- {{actor.name}}, {{ localize "ARS.classname" }} {{actor.system.classname}} --}}
+                {{!-- :
                 {{localize "ARS.armorclass"}} {{actor.system.armorClass.normal}} /
                 {{localize "ARS.hp"}}
                 {{actor.system.attributes.hp.value}} / {{localize "ARS.move"}}
-                {{actor.system.attributes.movement.value}} {{actor.system.attributes.movement.unit}}
+                {{actor.system.attributes.movement.value}} {{actor.system.attributes.movement.unit}} --}}
             </div>
         {{/if}}
     </div>

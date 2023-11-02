@@ -21,15 +21,27 @@ export class ARSCombatHUD extends Application {
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
-            id: 'ars-combathud',
+            // id: randomID(16),
             classes: ['ars'],
             template: 'systems/ars/templates/apps/combat-hud-mini.hbs',
-            title: 'CombatHUD',
+            title: 'Combat HUD',
             height: 'auto',
             width: 600,
             resizable: true,
         });
     } // end defaultOptions
+
+    get id() {
+        return `ars-combat-hud-${this.token.id}`;
+    }
+    get title() {
+        const move =
+            this.actor.type === 'npc'
+                ? this.actor.system.movement
+                : `${this.actor.system.attributes.movement.value} ${this.actor.system.attributes.movement.unit}`;
+
+        return `${this.actor.name}, AC:${this.actor.system.armorClass.normal} / HP:${this.actor.system.attributes.hp.value} / MV:${move}`;
+    }
 
     getData() {
         const context = {
@@ -47,19 +59,9 @@ export class ARSCombatHUD extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        console.log('activateListeners=>>>>>>>>>>>>>', html[0]);
         //listeners for button clicks
         // weapon/skills
-        // const chatCardRoll = html[0].querySelectorAll('.chatCard-roll');
-        // chatCardRoll.forEach((chatCard) => {
-        //     chatCard.addEventListener('click', (event) => {
-        //         this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(event);
-        //     });
-        //     // chatCard.addEventListener("contextmenu", function (event) { actor.sheet.combatItemContext });
-        // });
-
         // Attach click event listeners to elements with the 'chatCard-roll' class
-
         const chatCardRoll = html.find('.chatCard-roll');
         chatCardRoll.each((i, chatCard) => {
             chatCard.addEventListener('click', (event) => {
@@ -94,7 +96,9 @@ export class ARSCombatHUD extends Application {
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = document.documentElement.clientHeight;
 
-        let hudTopPosition, hudLeftPostion;
+        let hudTopPosition,
+            hudLeftPostion,
+            hudWidth = this?.position?.width || 600;
         if (game.settings.get('ars', 'floatingHudStaticPosition')) {
             const hudBottomOffset = 100;
             const element = document.getElementById('ui-bottom');
@@ -106,10 +110,11 @@ export class ARSCombatHUD extends Application {
                 hudLeft = undefined;
             const saveKey = `${game.user.id}-token-hud-location`;
             try {
-                [hudTop, hudLeft] = JSON.parse(localStorage.getItem(saveKey));
+                [hudTop, hudLeft, hudWidth] = JSON.parse(localStorage.getItem(saveKey));
             } catch (err) {}
 
-            console.log('OPENING.....localStorage', { hudTop, hudLeft });
+            if (!hudWidth) hudWidth = this?.position?.width || 600;
+            // console.log('OPENING.....localStorage', { hudTop, hudLeft });
 
             if (hudTop || hudLeft) {
                 // if previous setting is good, we use it, otherwise we use default
@@ -143,11 +148,12 @@ export class ARSCombatHUD extends Application {
                 hudLeftPostion = Math.round(viewportWidth / 2);
             }
         }
-        console.log('OPENING.....WINDOW', { hudLeftPostion, hudTopPosition });
+        // console.log('OPENING.....WINDOW', { hudLeftPostion, hudTopPosition });
         this.element.css({ left: hudLeftPostion, top: hudTopPosition });
         // this.setPosition({ left: hudLeftPostion, top: hudTopPosition, height: 'auto', width: 600, zIndex: 100, scale: 1 });
         this.position.left = hudLeftPostion;
         this.position.top = hudTopPosition;
+        this.position.width = hudWidth;
 
         this.render(true);
         return this;
@@ -157,23 +163,21 @@ export class ARSCombatHUD extends Application {
         if (this.rendered) {
             const windowX = this.position.left;
             const windowY = this.position.top;
+            const windowW = this.position.width;
 
-            console.log('Saving Window Position...', { windowX, windowY }, this.position);
+            // console.log('Saving Window Position...', { windowX, windowY }, this.position);
             const saveKey = `${game.user.id}-token-hud-location`;
-            localStorage.setItem(saveKey, JSON.stringify([windowY, windowX]));
+            localStorage.setItem(saveKey, JSON.stringify([windowY, windowX, windowW]));
         }
     }
 
     close() {
-        // const windowX = parseFloat(getComputedStyle(this.element[0]).left);
-        // const windowY = parseFloat(getComputedStyle(this.element[0]).top);
         this.#saveWindowPosition();
         super.close();
     }
 
     closeHud() {
         delete this.token.actor.apps[this.appId];
-        this.#saveWindowPosition();
-        // this.close();
+        this.close();
     }
 }

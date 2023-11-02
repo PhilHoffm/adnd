@@ -96,12 +96,14 @@ export class PartySidebar extends SidebarTab {
                <p>***</p>\n
                `);
         }
-        //TODO: Testing
+
         const membersMap = new Map();
         partyMembers.forEach((member) => {
             const actor = game.actors.get(member.id);
-            actor.apps[this.appId] = this;
-            membersMap.set(member.id, actor);
+            if (actor) {
+                actor.apps[this.appId] = this;
+                membersMap.set(member.id, actor);
+            }
         });
         this.members = membersMap;
 
