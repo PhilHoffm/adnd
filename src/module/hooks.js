@@ -21,7 +21,7 @@ import { addPartyTab } from './sidebar/party.js';
 import { addBrowserButton } from './apps/item-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
-import { ARSCombatHUD } from './token/token-hud-class.js';
+import { ARSCombatHUD } from './apps/token-hud-class.js';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';

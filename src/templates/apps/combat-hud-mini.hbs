@@ -1,36 +1,35 @@
 {{log "hud-mini.hbs this" this}}
 
+<div class="mini-hud-sdsa-features hud-actions">
+    <div class="mini-hud-grouping-border specials-group">
+        {{#if (eq actor.type 'npc')}}
+            {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
+                {{#if actor.system.specialAttacks}}
+                    <div class="mini-hud-sa">
+                        SA: {{actor.system.specialAttacks}}
+                    </div>
+                {{/if}}
+                {{#if (or actor.system.specialDefenses actor.system.magicresist)}}
+                    <div class="mini-hud-sd">
+                        {{#if actor.system.specialDefenses}}SD: {{actor.system.specialDefenses}} {{/if}}
+                        {{#if actor.system.magicresist}}MR: {{actor.system.magicresist}}{{/if}}
+                    </div>
+                {{/if}}
+            {{/if}}
+        {{else}}
+            <div class="mini-hud-sd">
+                {{actor.name}}, {{ localize "ARS.classname" }} {{actor.system.classname}} :
+                {{localize "ARS.armorclass"}} {{actor.system.armorClass.normal}} /
+                {{localize "ARS.hp"}}
+                {{actor.system.attributes.hp.value}} / {{localize "ARS.move"}}
+                {{actor.system.attributes.movement.value}} {{actor.system.attributes.movement.unit}}
+            </div>
+        {{/if}}
+    </div>
+</div>
+
 <div class="action-buttons-menu hud-mini-popup">
     {{!-- actions-block-list-mini --}}
-
-    <div class="mini-hud-sdsa-features hud-actions">
-        <div class="mini-hud-grouping-border specials-group">
-            {{#if (eq actor.type 'npc')}}
-                {{#if (or actor.system.specialAttacks actor.system.specialDefenses actor.system.magicresist)}}
-                    {{#if actor.system.specialAttacks}}
-                        <div class="mini-hud-sa">
-                            SA: {{actor.system.specialAttacks}}
-                        </div>
-                    {{/if}}
-                    {{#if (or actor.system.specialDefenses actor.system.magicresist)}}
-                        <div class="mini-hud-sd">
-                            {{#if actor.system.specialDefenses}}SD: {{actor.system.specialDefenses}} {{/if}}
-                            {{#if actor.system.magicresist}}MR: {{actor.system.magicresist}}{{/if}}
-                        </div>
-                    {{/if}}
-                {{/if}}
-            {{else}}
-                <div class="mini-hud-sd">
-                    {{actor.name}}, {{ localize "ARS.classname" }} {{actor.system.classname}} :
-                    {{localize "ARS.armorclass"}} {{actor.system.armorClass.normal}} /
-                    {{localize "ARS.hp"}}
-                    {{actor.system.attributes.hp.value}} / {{localize "ARS.move"}}
-                    {{actor.system.attributes.movement.value}} {{actor.system.attributes.movement.unit}}
-                </div>
-            {{/if}}
-        </div>
-    </div>
-
     {{!-- buttons for actions on the actor --}}
     {{#if actor.system.actions.length}}
         <div class="mini-actions-list card-buttons hud-actions">

@@ -588,31 +588,35 @@ ol.subdirectory {
   background-color: rgb(212, 212, 211);
 }
 
+/* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+.specials-group {
+  color: white;
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
+  margin: 3px;
+}
+.specials-group .mini-hud-sa {
+  background-color: rgb(128, 39, 39);
+}
+.specials-group .mini-hud-sd {
+  background-color: rgb(33, 4, 139);
+}
+
 .action-buttons-menu {
-  bottom: 150px;
   display: flex;
   flex-direction: row;
-  flex-flow: wrap-reverse;
-  max-width: 55%;
-  font-weight: 600;
-  margin-left: 0px;
-  padding: 0px 0.5rem;
-  position: absolute;
+  flex-flow: wrap;
 }
 .action-buttons-menu legend {
   color: white;
   background-color: rgba(0, 0, 0, 0.753);
 }
 .action-buttons-menu .mini-actions-buttons {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
-  grid-template-rows: repeat(auto-fit, 50px);
-  grid-auto-rows: 50px;
-  grid-gap: 1px;
-  grid-auto-flow: dense;
-  max-width: 550px;
-  /* 50px x 5 */
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
   margin: auto;
   list-style: none;
   border: 1px solid grey;
@@ -640,7 +644,6 @@ ol.subdirectory {
   pointer-events: all;
   margin-right: 2px;
   margin-left: 2px;
-  /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
 }
 .action-buttons-menu .hud-actions legend {
   background-color: rgb(77, 77, 77);
@@ -651,20 +654,6 @@ ol.subdirectory {
   border: 2px groove;
   padding: 2px;
   border-radius: 10px;
-}
-.action-buttons-menu .hud-actions .specials-group {
-  color: white;
-  max-width: 550px;
-  /* Soft limit for individual items */
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
-  margin: 3px;
-}
-.action-buttons-menu .hud-actions .specials-group .mini-hud-sa {
-  background-color: rgb(128, 39, 39);
-}
-.action-buttons-menu .hud-actions .specials-group .mini-hud-sd {
-  background-color: rgb(33, 4, 139);
 }
 .action-buttons-menu .hud-actions .mini-actions-buttons {
   margin-bottom: 4px;

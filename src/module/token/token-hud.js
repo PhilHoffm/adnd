@@ -57,7 +57,7 @@ export async function actionsHUD(token, selected) {
 
     const hudWidth = 600;
     const hudHeight = 50;
-    let hudBottomPosition, hudLeftPostiion;
+    let hudBottomPosition, hudLeftPostion;
     //position the floating hud above the macro bar
     if (game.settings.get('ars', 'floatingHudStaticPosition')) {
         const hudBottomOffset = 100;
@@ -65,7 +65,7 @@ export async function actionsHUD(token, selected) {
         const position = element.getBoundingClientRect();
 
         hudBottomPosition = position.top - hudBottomOffset;
-        hudLeftPostiion = position.left;
+        hudLeftPostion = position.left;
         let hudBottom = undefined,
             hudLeft = undefined;
         const saveKey = `${game.user.id}-token-hud-location`;
@@ -77,7 +77,7 @@ export async function actionsHUD(token, selected) {
             // if previous setting is good, we use it, otherwise we use default
             if (hudLeft > 0 && hudLeft + 100 < viewportWidth && hudBottom + 100 < viewportHeight) {
                 hudBottomPosition = hudBottom;
-                hudLeftPostiion = hudLeft;
+                hudLeftPostion = hudLeft;
             }
         }
     } else {
@@ -91,7 +91,7 @@ export async function actionsHUD(token, selected) {
 
         const tokenHudOffset = 35;
         hudBottomPosition = bottom + tokenHudOffset;
-        hudLeftPostiion = left;
+        hudLeftPostion = left;
 
         //to far down
         if (bottom + tokenHudOffset > viewportHeight) {
@@ -99,11 +99,11 @@ export async function actionsHUD(token, selected) {
         }
         //to far left
         if (left < 0) {
-            hudLeftPostiion = right;
+            hudLeftPostion = right;
         }
         //to far right
         if (left + 100 > viewportWidth) {
-            hudLeftPostiion = Math.round(viewportWidth / 2);
+            hudLeftPostion = Math.round(viewportWidth / 2);
         }
         //
     }
@@ -118,7 +118,7 @@ export async function actionsHUD(token, selected) {
     floatingHudWindow.style.width = 'fit-content';
     floatingHudWindow.style.height = `${hudHeight}px`;
     floatingHudWindow.style.zIndex = '100';
-    floatingHudWindow.style.setProperty('left', `${hudLeftPostiion}px`);
+    floatingHudWindow.style.setProperty('left', `${hudLeftPostion}px`);
     floatingHudWindow.style.setProperty('top', `${hudBottomPosition}px`);
 
     // Add the floating window to the document
