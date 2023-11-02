@@ -11,6 +11,8 @@ export class ARSCombatHUD extends Application {
         this.token = token;
         this.actor = token.actor;
         token.actor.apps[this.appId] = this;
+
+        console.log('token-hud-class.js CREATED');
     } // end constructor
 
     /** @override */
@@ -21,7 +23,7 @@ export class ARSCombatHUD extends Application {
         return foundry.utils.mergeObject(super.defaultOptions, {
             id: 'ars-combathud',
             classes: ['ars'],
-            template: 'systems/ars/templates/apps/hud-mini.hbs',
+            template: 'systems/ars/templates/apps/combat-hud-mini.hbs',
             title: 'CombatHUD',
             height: 'auto',
             width: 'auto',
@@ -29,7 +31,7 @@ export class ARSCombatHUD extends Application {
         });
     } // end defaultOptions
 
-    async getData() {
+    getData() {
         const context = {
             token: this.token,
             actor: this.actor,
@@ -78,5 +80,11 @@ export class ARSCombatHUD extends Application {
         // console.log('token-hud-class.js createHud()', { token, actor });
         if (!actor || (!actor.isOwner && !game.user.isGM)) return;
         this.render(true);
+        return this;
     } // end createHud
+
+    closeHud() {
+        delete this.token.actor.apps[this.appId];
+        this.close();
+    }
 }

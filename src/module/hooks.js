@@ -638,32 +638,27 @@ export default function () {
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
-        // console.log("hooks.js controlToken", { token, selected })
+        console.log('hooks.js controlToken', { token, selected });
 
         // only GM can see the quick buttons
         if (game.user.isGM) {
-            if (token?.actor?.type !== 'lootable') actionsHUD(token, selected);
-            // if (token?.actor?.type !== 'lootable') {
-            //     console.log(`Name=${token.actor.name} ID: ${token.id}`);
-            //     if (selected) {
-            //         if (game.user.arsCombatHud) {
-            //             console.log(
-            //                 `arsCombatHud Name=${game.user.arsCombatHud.token.actor.name} ID: ${game.user.arsCombatHud.token.id}`
-            //             );
-            //             await game.user.arsCombatHud.close();
-            //             delete game.user.arsCombatHud;
-            //         }
-            //         const combathud = new ARSCombatHUD(token);
-            //         game.user.arsCombatHud = combathud;
-            //         combathud.createHud();
-            //     } else {
-            //         if (game.user.arsCombatHud) {
-            //             // game.user.arsCombatHud.render(false);
-            //             await game.user.arsCombatHud.close();
-            //             delete game.user.arsCombatHud;
-            //         }
-            //     }
-            // }
+            // if (token?.actor?.type !== 'lootable') actionsHUD(token, selected);
+            if (token?.actor?.type !== 'lootable') {
+                console.log(`hooks.js Name=${token.actor.name} ID: ${token.id}`);
+                if (selected) {
+                    console.log(`hooks.js CREATING Name=${token.actor.name} ID: ${token.id}`);
+                    const combathud = new ARSCombatHUD(token).createHud();
+                    token.arsCombatHud = combathud;
+                } else {
+                    if (token.arsCombatHud) {
+                        console.log(`hooks.js CLOSING Name=${token.actor.name} ID: ${token.id}`);
+                        token.arsCombatHud.closeHud();
+                        delete token.arsCombatHud;
+                    } else {
+                        console.log(`hooks.js NOTHING TO CLOSE Name=${token.actor.name} ID: ${token.id}`);
+                    }
+                }
+            }
         }
     });
 
