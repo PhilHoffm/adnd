@@ -789,22 +789,26 @@ div.action-resource-trunc > select {
   text-align: center;
 }
 
-.action-titles, .action-list {
+.action-titles,
+.action-list {
   list-style: none;
   margin: 0px;
   padding: 0px;
 }
-.action-titles .action-header, .action-list .action-header {
+.action-titles .action-header,
+.action-list .action-header {
   font-weight: bold;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
 }
-.action-titles .action, .action-list .action {
+.action-titles .action,
+.action-list .action {
   height: 25px;
   line-height: 24px;
   padding: 1px 0;
   border-bottom: 1px solid #bbb;
 }
-.action-titles .action .action-name, .action-list .action .action-name {
+.action-titles .action .action-name,
+.action-list .action .action-name {
   flex: 2;
   margin: 0;
   overflow: hidden;
@@ -812,16 +816,22 @@ div.action-resource-trunc > select {
   text-align: left;
   align-items: center;
 }
-.action-titles .action .action-name, .action-list .action .action-name {
+.action-titles .action .action-name,
+.action-list .action .action-name {
   cursor: pointer;
 }
-.action-titles .action .action-name.rollable:hover .item-image, .action-titles .action .action-name.rollable:hover .action-image, .action-list .action .action-name.rollable:hover .item-image, .action-list .action .action-name.rollable:hover .action-image {
+.action-titles .action .action-name.rollable:hover .item-image, .action-titles .action .action-name.rollable:hover .action-image,
+.action-list .action .action-name.rollable:hover .item-image,
+.action-list .action .action-name.rollable:hover .action-image {
   background-image: url("../../icons/svg/d20-grey.svg") !important;
 }
-.action-titles .action .action-name.rollable .item-image:hover, .action-titles .action .action-name.rollable .action-image:hover, .action-list .action .action-name.rollable .item-image:hover, .action-list .action .action-name.rollable .action-image:hover {
+.action-titles .action .action-name.rollable .item-image:hover, .action-titles .action .action-name.rollable .action-image:hover,
+.action-list .action .action-name.rollable .item-image:hover,
+.action-list .action .action-name.rollable .action-image:hover {
   background-image: url("../../icons/svg/d20-black.svg") !important;
 }
-.action-titles .action .action-image, .action-list .action .action-image {
+.action-titles .action .action-image,
+.action-list .action .action-image {
   flex: 0 0 24px;
   height: 24px;
   background-size: 24px;
@@ -848,7 +858,10 @@ div.action-resource-trunc > select {
   cursor: move;
   border-radius: 50%;
 }
-#floatingHudWindow .mini-actions-list, #floatingHudWindow .mini-weapon-list, #floatingHudWindow .mini-skills-list, #floatingHudWindow .mini-spells-list {
+#floatingHudWindow .mini-actions-list,
+#floatingHudWindow .mini-weapon-list,
+#floatingHudWindow .mini-skills-list,
+#floatingHudWindow .mini-spells-list {
   flex-grow: 0;
 }
 

@@ -1,17 +1,18 @@
 import { ARS } from '../config.js';
-import * as utilitiesManager from "../utilities.js";
-import * as dialogManager from "../dialog.js";
-import * as debug from "../debug.js"
-import { SocketManager } from "../sockets.js";
+import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
+import * as debug from '../debug.js';
+import { SocketManager } from '../sockets.js';
 
 export class TradeManager {
     static async showDialogTradeConfirmation(tradeUser) {
-
-        const tokens = canvas.scene.tokens.filter(token => {
-            return !game.users.find(user => { return tradeUser.character?.id === token?.actor?.id });
+        const tokens = canvas.scene.tokens.filter((token) => {
+            return !game.users.find((user) => {
+                return tradeUser.character?.id === token?.actor?.id;
+            });
         });
 
-        const content = await renderTemplate("systems/ars/templates/dialogs/dialog-trade-requested.hbs", {
+        const content = await renderTemplate('systems/ars/templates/dialogs/dialog-trade-requested.hbs', {
             tradeUser,
             customerUser: game.user,
             tokens: tokens,
@@ -20,59 +21,57 @@ export class TradeManager {
         let gmSelectedTokenId = null;
         const confirmed = await new Promise((resolve, reject) => {
             new Dialog({
-                title: "Trade Requested",
+                title: 'Trade Requested',
                 content: content,
                 buttons: {
                     accept: {
-                        label: "Accept",
-                        callback: html => {
-                            if (game.user.isGM)
-                                gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
+                        label: 'Accept',
+                        callback: (html) => {
+                            if (game.user.isGM) gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
                             resolve(true);
-                        }
-
+                        },
                     },
                     cancel: {
-                        label: "Cancel",
-                        callback: () => resolve(false)
-                    }
+                        label: 'Cancel',
+                        callback: () => resolve(false),
+                    },
                 },
-                default: "accept",
+                default: 'accept',
             }).render(true);
         });
 
         if (confirmed && game.user.isGM) {
             const user = game.user;
             const tokenId = gmSelectedTokenId;
-            await game.user.setFlag("world", 'tradeAsTokenId', tokenId);
-            console.log("game.user", game.user);
+            await game.user.setFlag('world', 'tradeAsTokenId', tokenId);
+            console.log('game.user', game.user);
         }
 
-        return (confirmed);
+        return confirmed;
     }
 
     static async getActorFromPlayer(player) {
         let actor = player.character;
         if (player.isGM) {
-            const tokenId = await player.getFlag("world", 'tradeAsTokenId');
+            const tokenId = await player.getFlag('world', 'tradeAsTokenId');
             const token = canvas.tokens.get(tokenId);
             actor = token.actor;
         }
 
         return actor;
     }
-
 } // end TradeManager
 
-
 async function _getTradeCustomer() {
-    const possibleCustomers = game.users.filter(u => u.active && u !== game.user);
+    const possibleCustomers = game.users.filter((u) => u.active && u !== game.user);
     // only list tokens that are not owned by connected game.users
-    const tokens = canvas.scene.tokens.filter(token => {
-        return !game.users.find(user => { return user.character?.id === token?.actor?.id });
+    const tokens = canvas.scene.tokens.filter((token) => {
+        return !game.users.find((user) => {
+            return user.character?.id === token?.actor?.id;
+        });
     });
 
-    const content = await renderTemplate("systems/ars/templates/dialogs/dialog-trade-make-request.hbs", {
+    const content = await renderTemplate('systems/ars/templates/dialogs/dialog-trade-make-request.hbs', {
         trader: game.user,
         tokens: tokens,
         customers: possibleCustomers,
@@ -81,29 +80,28 @@ async function _getTradeCustomer() {
     let gmSelectedTokenId = null;
     const playerID = await new Promise((resolve, reject) => {
         new Dialog({
-            title: "Select a Player",
+            title: 'Select a Player',
             content: content,
             buttons: {
                 ok: {
-                    label: "Select",
-                    callback: html => {
+                    label: 'Select',
+                    callback: (html) => {
                         let selectedId = html.find('#trade-player-select')[0].value;
-                        if (game.user.isGM)
-                            gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
+                        if (game.user.isGM) gmSelectedTokenId = html.find('#gm-selected-token')[0].value;
                         console.log(`Selected player ID: ${selectedId}`);
                         resolve(selectedId);
-                    }
-                }
+                    },
+                },
             },
-            default: "ok",
+            default: 'ok',
         }).render(true);
     });
 
     if (game.user.isGM) {
         const tokenId = gmSelectedTokenId;
-        await game.user.setFlag("world", 'tradeAsTokenId', tokenId);
+        await game.user.setFlag('world', 'tradeAsTokenId', tokenId);
     }
-    const player = game.users.find(u => u.active && u.id === playerID);
+    const player = game.users.find((u) => u.active && u.id === playerID);
     return player;
 }
 //** get actor to place item on */
@@ -134,7 +132,9 @@ export function addTradeButton() {
 
     // tradeButton.click(async function (env) {
     tradeButton.addEventListener('click', async function (env) {
-        const playerConnected = game.users.some(u => { return (u.active && u !== game.user) });
+        const playerConnected = game.users.some((u) => {
+            return u.active && u !== game.user;
+        });
         if (playerConnected) {
             // console.log("item-trade.js tradeButton", { env })
             const player = await _getTradeCustomer();
@@ -145,7 +145,7 @@ export function addTradeButton() {
             if (!trader) {
                 ui.notifications.error(`Must control an actor to trade items.`);
             }
-            const itemtrade = new ARSItemTrade({ trader: trader, customer: player })
+            const itemtrade = new ARSItemTrade({ trader: trader, customer: player });
             if (itemtrade) {
                 game.ars.ui.itemtrade = itemtrade;
                 itemtrade._requestTradeWithPlayer();
@@ -164,8 +164,8 @@ export function addTradeButton() {
  */
 export class ARSItemTrade extends Application {
     constructor(params) {
-        super(params)
-        console.log("item-trade.js ARSItemTrade constructor", { params });
+        super(params);
+        console.log('item-trade.js ARSItemTrade constructor', { params });
         this.tradeLock = false;
 
         this.trader = {
@@ -185,30 +185,30 @@ export class ARSItemTrade extends Application {
             // currency: [],
             accepted: false,
         };
-        this.trader.actor.update({ 'system.tradeInfo': {} })
+        this.trader.actor.update({ 'system.tradeInfo': {} });
 
-        console.log("item-trade.js ARSItemTrade this", this);
+        console.log('item-trade.js ARSItemTrade this', this);
     }
 
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             resizable: true,
             minimizable: true,
-            id: "item-trade-sheet",
-            classes: ["ars", "item-trade"],
-            title: "Trade",
-            template: "systems/ars/templates/apps/item-trade.hbs",
+            id: 'item-trade-sheet',
+            classes: ['ars', 'item-trade'],
+            title: 'Trade',
+            template: 'systems/ars/templates/apps/item-trade.hbs',
             width: 700,
             height: 830,
-            scrollY: [".list"],
+            scrollY: ['.list'],
         });
     }
 
     /** set customer actor because they are GM  */
     setCustomerActor(actor) {
-        console.log("setCustomerActor", { actor })
+        console.log('setCustomerActor', { actor });
         this.customer.actor = actor;
-        console.log("setCustomerActor", this.customer)
+        console.log('setCustomerActor', this.customer);
     }
 
     /** @override */
@@ -245,7 +245,9 @@ export class ARSItemTrade extends Application {
         // html.find('.trade-panel #trader-currency .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
         // html.find('.trade-panel #trader-currencyOffer .trader-offer-coin').click((event) => this._selectCoin(event, 'trader'));
 
-        html.find('.trade-panel #trader-inventory .trader-inventory-item').click((event) => this._selectInventory(event, 'trader'));
+        html.find('.trade-panel #trader-inventory .trader-inventory-item').click((event) =>
+            this._selectInventory(event, 'trader')
+        );
         // html.find('.trade-panel #customer-inventory .customer-inventory-item').click((event) => this._selectInventory(event, 'customer'));
 
         html.find('.trade-panel .trader-accept-button').click((event) => this._toggleAccepted(event, 'trader'));
@@ -261,68 +263,22 @@ export class ARSItemTrade extends Application {
     _filterTradeableInventoryTypes(inventory, offer) {
         return inventory
             .filter(function (item) {
-                return !offer.some(function (offerItem) {
-                    return offerItem.uuid === item.uuid;
-                }) && ARS.tradeableInventoryTypes.includes(item.type);
+                return (
+                    !offer.some(function (offerItem) {
+                        return offerItem.uuid === item.uuid;
+                    }) && ARS.tradeableInventoryTypes.includes(item.type)
+                );
             })
             .sort(function (a, b) {
                 return a.name.localeCompare(b.name);
             });
     }
 
-    // build a list of coins that are not in trade offer
-    // _buildCurrencyList(actor) {
-    //     const currency = Object.keys(duplicate(actor.system.currency))
-    //         .filter(key => !actor.system.tradeInfo?.currency[key])
-    //         .reverse()
-    //         .reduce((obj, key) => {
-    //             obj[key] = actor.system.currency[key];
-    //             return obj;
-    //         }, {});
-    //     return currency;
-    // }
-
-    /** build currency object to display in html template */
-    // _buildCurrencyOffer(actor) {
-    //     const currencyOffer = Object.keys(actor.system.tradeInfo.currency);
-    //     const currency = {};
-    //     if (currencyOffer && currencyOffer.length) {
-    //         for (let i = currencyOffer.length - 1; i >= 0; i--) {
-    //             if (actor.system.tradeInfo.currency[currencyOffer[i]] > 0)
-    //                 currency[currencyOffer[i]] = actor.system.tradeInfo.currency[currencyOffer[i]];
-    //         }
-    //     }
-    //     return currency;
-    // }
-    //When player clicks on coin to offer
-    // async _selectCoin(event, type) {
-    //     if (!this.tradeLock) {
-
-    //         event.preventDefault();
-    //         const element = event.currentTarget;
-    //         const dataset = element.dataset;
-    //         const coinType = dataset.type;
-    //         const coinMax = parseInt(this[type].actor.system.currency[coinType]);
-    //         const coinName = game.i18n.localize(`ARS.currency.${coinType}`);
-    //         console.log("item-trade.js _selectCoin", { coinType, coinMax, coinName })
-    //         if (this[type].actor.system.tradeInfo.currency[coinType]) {
-    //             await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: 0 })
-    //         } else {
-    //             const coins = await dialogManager.getQuantity(0, coinMax, coinMax, `How many ${coinName} (0-${coinMax})?`, `Trade ${coinName} Coins`, 'Offer');
-    //             if (coins > 0) {
-    //                 await this[type].actor.update({ [`system.tradeInfo.currency.${coinType}`]: coins })
-    //             }
-    //         }
-    //         this._notifyOfferUpdate();
-    //         this.render();
-    //     }
-    // }
-
     /** toggle the accepted in trade for trader */
     async _toggleAccepted(event, type) {
         if (!this.tradeLock) {
             event.preventDefault();
-            await this[type].actor.update({ 'system.tradeInfo.accepted': !this[type].actor.system.tradeInfo.accepted })
+            await this[type].actor.update({ 'system.tradeInfo.accepted': !this[type].actor.system.tradeInfo.accepted });
 
             //update DB entry that both sides see
             this._notifyTradeUpdate({});
@@ -331,19 +287,18 @@ export class ARSItemTrade extends Application {
     }
     /**
      * toggles the item in trade offer
-     * 
-     * @param {*} event 
-     * @param {*} type 
+     *
+     * @param {*} event
+     * @param {*} type
      */
     async _selectInventory(event, type) {
         if (!this.tradeLock) {
-
             event.preventDefault();
             const element = event.currentTarget;
             const dataset = element.dataset;
             const itemUuid = dataset.uuid;
 
-            console.log("item-trade.js _selectInventory", { event, type, element, dataset, itemUuid });
+            console.log('item-trade.js _selectInventory', { event, type, element, dataset, itemUuid });
 
             async function toggleTradeItem(item, array) {
                 let itemExists = false;
@@ -360,18 +315,25 @@ export class ARSItemTrade extends Application {
                     if (maxcount > 0) {
                         let count = 1;
                         if (maxcount > 1) {
-                            count = await dialogManager.getQuantity(1, maxcount, maxcount, `Trade how many?`, `Trading ${item.name}`, `Offer`, 'Cancel');
+                            count = await dialogManager.getQuantity(
+                                1,
+                                maxcount,
+                                maxcount,
+                                `Trade how many?`,
+                                `Trading ${item.name}`,
+                                `Offer`,
+                                'Cancel'
+                            );
                         }
-                        if (count)
-                            array.push({ uuid: item.uuid, quantity: count });
+                        if (count) array.push({ uuid: item.uuid, quantity: count });
                     } else {
-                        ui.notifications.error(`${item.name} none left, cannot be traded.`)
+                        ui.notifications.error(`${item.name} none left, cannot be traded.`);
                     }
                 }
             }
 
             const tradeItem = await fromUuid(itemUuid);
-            const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer)
+            const offerBundle = Object.values(this[type].actor.system.tradeInfo.offer);
             await toggleTradeItem(tradeItem, offerBundle);
             await this[type].actor.update({
                 'system.tradeInfo.offer': offerBundle,
@@ -388,19 +350,16 @@ export class ARSItemTrade extends Application {
         }
     }
 
-
     /**
-     * 
+     *
      * Clicked cancel trade button
-     * 
-     * @param {*} event 
+     *
+     * @param {*} event
      */
     async _cancelTrade(event) {
         if (!this.tradeLock) {
-
             event.preventDefault();
             if (await dialogManager.confirm(`Are you sure you want to cancel your trade?`)) {
-
                 SocketManager.notify(game.user.id, this.customer.userId, 'tradeCancelled', {});
                 this.tradeCancelled(true);
             }
@@ -409,41 +368,42 @@ export class ARSItemTrade extends Application {
 
     /**
      * Take array of uuids and create array of actual items
-     * 
-     * 
-     * @param {*} itemsArray 
-     * @returns 
+     *
+     *
+     * @param {*} itemsArray
+     * @returns
      */
     async _buildOffers(itemsArray) {
         const items = [];
-        if (!itemsArray)
-            return items;
+        if (!itemsArray) return items;
 
         for (let i = 0; i < itemsArray.length; i++) {
             const item = await fromUuid(itemsArray[i].uuid);
             // items.push(item);
             items.push({ uuid: item.uuid, name: item.name, img: item.img, quantity: itemsArray[i].quantity });
         }
-        return items.sort((a, b) => { return a.name.localeCompare(b.name) });
+        return items.sort((a, b) => {
+            return a.name.localeCompare(b.name);
+        });
     }
 
     //notify over sockets that the accept trade was changed and force reload
     async _notifyTradeUpdate(context = {}) {
-        console.log("item-trade.js _notifyTradeUpdate", { context });
+        console.log('item-trade.js _notifyTradeUpdate', { context });
 
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeAcceptUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
-            ...context
+            ...context,
         });
     }
     //notify over sockets that the accept trade was changed
     async _notifyOfferUpdate(context = {}) {
-        console.log("item-trade.js tradeOfferUpdated", { context });
+        console.log('item-trade.js tradeOfferUpdated', { context });
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeOfferUpdated', {
             fromActorId: this.trader.actor.id,
             targetActorId: this.customer.actor.id,
-            ...context
+            ...context,
         });
     }
 
@@ -460,11 +420,11 @@ export class ARSItemTrade extends Application {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeCustomerAcceptedRequest', {});
     }
 
-    /** 
-     * 
+    /**
+     *
      * We cannot clean up items on trader end till other side has collected them first.
-     * 
-     * notify that we've received the trade items and they can process removals of items they gave 
+     *
+     * notify that we've received the trade items and they can process removals of items they gave
      * */
     async _notifyCompletedReceivingItems() {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeCompletedReceiving', {
@@ -475,17 +435,15 @@ export class ARSItemTrade extends Application {
 
     /**
      * Cancel trade and close windows.
-     * 
+     *
      * @param {*} bySelf Boolean Was this cancelled by trader?
      */
     tradeCancelled(bySelf = false) {
         if (!this.tradeLock) {
-
             ui.notifications.error(`Trade cancelled` + (bySelf ? '' : ' by trading partner') + `.`);
             this._cleanUpData();
         }
     }
-
 
     //trade the items now
     async initiateTrade() {
@@ -513,47 +471,39 @@ export class ARSItemTrade extends Application {
             }
             // get clean copy before its modified in createEmbeddedDocuments
             const itemsTraderReceived = duplicate(itemsGet);
-            await this.trader.actor.createEmbeddedDocuments("Item", itemsGet);
+            await this.trader.actor.createEmbeddedDocuments('Item', itemsGet);
             if (itemsTraderReceived.length) {
                 sendMessage = true;
-                itemsTraderReceived.forEach(item => {
+                itemsTraderReceived.forEach((item) => {
                     // chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `Traded ${this.customer.actor.name} for `, `${item.system.quantity} ${item.name}.`, item.img);
 
-                    content += `<div class="tradeChat-list flexrow">` +
-                        `<a class="action-icon" data-tooltip="${item.system.attributes.identified ? item.name : item.alias}"><img src="${item.img}"/></a>` +
+                    content +=
+                        `<div class="tradeChat-list flexrow">` +
+                        `<a class="action-icon" data-tooltip="${
+                            item.system.attributes.identified ? item.name : item.alias
+                        }"><img src="${item.img}"/></a>` +
                         `<a> ${item.system.quantity} ${item.system.attributes.identified ? item.name : item.alias}</a>` +
                         `</div>`;
 
-                    console.log("ITEM-TRADE:", `${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`);
+                    console.log(
+                        'ITEM-TRADE:',
+                        `${this.trader.actor.name} traded ${this.customer.actor.name} for ${item.system.quantity} ${item.name}.`
+                    );
                 });
                 content += '</div>';
-
             } else {
-                utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
+                utilitiesManager.chatMessage(
+                    ChatMessage.getSpeaker({ actor: this.trader.actor }),
+                    `${this.customer.actor.name} Trade`,
+                    `Completed.`
+                );
             }
-            // } 
-            // else if (coinsToGet && Object.keys(coinsToGet).length) {
-            //     sendMessage = true;
-            //     const coinType = Object.keys(coinsToGet);
-            //     const updates = {};
-            //     for (let i = 0; i < coinType.length; i++) {
-            //         if (coinsToGet[coinType[i]] > 0) {
-            //             const coins = parseInt(this.trader.actor.system.currency[coinType[i]]) + parseInt(coinsToGet[coinType[i]]);
-            //             updates[`system.currency.${coinType[i]}`] = coins;
-
-            //             content += `<div class="tradeChat-list flexrow">` +
-            //                 `<a class="action-icon" data-tooltip="${ARS.currency[coinType[i]]}"><img src="${ARS.icons.general.currency[coinType[i]]}"/></a>` +
-            //                 `<a>${coinsToGet[coinType[i]]} ${coinType[i]}</a>` +
-            //                 `</div>`;
-
-            //             console.log("ITEM-TRADE:", `${this.trader.actor.name} received ${coinsToGet[coinType[i]]} ${coinType[i]}.`);
-            //         }
-            //     }
-            //     if (Object.keys(updates).length) {
-            //         await this.trader.actor.update(updates);
-            //     }
         } else {
-            utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: this.trader.actor }), `${this.customer.actor.name} Trade`, `Completed.`);
+            utilitiesManager.chatMessage(
+                ChatMessage.getSpeaker({ actor: this.trader.actor }),
+                `${this.customer.actor.name} Trade`,
+                `Completed.`
+            );
         }
 
         if (sendMessage) {
@@ -563,8 +513,8 @@ export class ARSItemTrade extends Application {
                 speaker: ChatMessage.getSpeaker({ actor: this.trader.actor }),
                 type: game.ars.const.CHAT_MESSAGE_TYPES.OTHER,
             };
-            //use user current setting? game.settings.get("core", "rollMode") 
-            const rollMode = game.settings.get("core", "rollMode")
+            //use user current setting? game.settings.get("core", "rollMode")
+            const rollMode = game.settings.get('core', 'rollMode');
             if (rollMode) ChatMessage.applyRollMode(chatData, rollMode);
             ChatMessage.create(chatData);
         }
@@ -572,43 +522,25 @@ export class ARSItemTrade extends Application {
         this._notifyCompletedReceivingItems();
     }
 
-
     /**
      * We cannot clean up items on our end till other side has collected them first.
      */
     async resolveTraderBarteredItems() {
         // update/delete items from your side of trade
         const itemsListGive = this.trader.actor.system.tradeInfo.offer;
-        // const currencySpent = this.trader.actor.system.tradeInfo.currency;
-
-        // if (currencySpent && Object.keys(currencySpent).length) {
-        //     const coinType = Object.keys(currencySpent);
-        //     const updates = {};
-        //     for (let i = 0; i < coinType.length; i++) {
-        //         if (currencySpent[coinType[i]] > 0) {
-        //             let spent = parseInt(this.trader.actor.system.currency[coinType[i]]) - parseInt(currencySpent[coinType[i]]);
-        //             if (spent < 0)
-        //                 spent = 0;
-        //             updates[`system.currency.${coinType[i]}`] = spent;
-        //         }
-        //     }
-        //     if (Object.keys(updates).length) {
-        //         await this.trader.actor.update(updates);
-        //     }
-        // }
 
         const deleteItemIds = [];
         for (const itemData of itemsListGive) {
             const item = await fromUuid(itemData.uuid);
-            console.log("item-trade.js initiateTrade itemsListGive", { itemData, item })
-            const count = (item.system.quantity - itemData.quantity);
+            console.log('item-trade.js initiateTrade itemsListGive', { itemData, item });
+            const count = item.system.quantity - itemData.quantity;
             if (count > 0) {
                 await item.update({ 'system.quantity': count });
             } else {
-                deleteItemIds.push(item.id)
+                deleteItemIds.push(item.id);
             }
         }
-        await this.trader.actor.deleteEmbeddedDocuments("Item", deleteItemIds);
+        await this.trader.actor.deleteEmbeddedDocuments('Item', deleteItemIds);
         ui.notifications.notify(`Trade completed.`);
         this._cleanUpData();
     }
@@ -621,17 +553,15 @@ export class ARSItemTrade extends Application {
         await this.trader.actor.update({
             'system.tradeInfo.offer': [],
             'system.tradeInfo.accepted': false,
-        })
+        });
         this.close();
         delete this;
-
     }
     /** @override to automate both sides accepted so trade */
     async render(force, options) {
         super.render(force, options);
         // if both have accepted initiate trade
-        if (this.trader.actor.system.tradeInfo.accepted &&
-            this.customer.actor.system.tradeInfo.accepted) {
+        if (this.trader.actor.system.tradeInfo.accepted && this.customer.actor.system.tradeInfo.accepted) {
             this.initiateTrade();
         }
     }
