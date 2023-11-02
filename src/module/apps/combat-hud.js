@@ -1,7 +1,7 @@
 import * as debug from '../debug.js';
 
 /**
- * Class for token-hud
+ * Class for Combat Hud
  *
  */
 
@@ -11,8 +11,6 @@ export class ARSCombatHUD extends Application {
         this.token = token;
         this.actor = token.actor;
         token.actor.apps[this.appId] = this;
-
-        console.log('token-hud-class.js CREATED');
     } // end constructor
 
     /** @override */
@@ -108,7 +106,7 @@ export class ARSCombatHUD extends Application {
             hudLeftPostion = position.left;
             let hudTop = undefined,
                 hudLeft = undefined;
-            const saveKey = `${game.user.id}-token-hud-location`;
+            const saveKey = `${game.user.id}-combat-hud-location`;
             try {
                 [hudTop, hudLeft, hudWidth] = JSON.parse(localStorage.getItem(saveKey));
             } catch (err) {}
@@ -166,7 +164,7 @@ export class ARSCombatHUD extends Application {
             const windowW = this.position.width;
 
             // console.log('Saving Window Position...', { windowX, windowY }, this.position);
-            const saveKey = `${game.user.id}-token-hud-location`;
+            const saveKey = `${game.user.id}-combat-hud-location`;
             localStorage.setItem(saveKey, JSON.stringify([windowY, windowX, windowW]));
         }
     }

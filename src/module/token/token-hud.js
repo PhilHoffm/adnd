@@ -68,7 +68,7 @@ export async function actionsHUD(token, selected) {
         hudLeftPostion = position.left;
         let hudBottom = undefined,
             hudLeft = undefined;
-        const saveKey = `${game.user.id}-token-hud-location`;
+        const saveKey = `${game.user.id}-combat-hud-location`;
         try {
             [hudBottom, hudLeft] = JSON.parse(localStorage.getItem(saveKey));
         } catch (err) {}
@@ -108,7 +108,7 @@ export async function actionsHUD(token, selected) {
         //
     }
 
-    // console.log("token-hud.js", { left, right, top, bottom, viewportHeight, viewportWidth })
+    // console.log("combat-hud.js", { left, right, top, bottom, viewportHeight, viewportWidth })
     floatingHudWindow.id = 'floatingHudWindow';
     floatingHudWindow.classList.add('action-buttons-menu');
     floatingHudWindow.setAttribute('data-token-uuid', token.document.uuid);
@@ -176,7 +176,7 @@ export async function actionsHUD(token, selected) {
         if (!isDragging) {
             const deltaX = event.clientX - mouseX;
             const deltaY = event.clientY - mouseY;
-            const saveKey = `${game.user.id}-token-hud-location`;
+            const saveKey = `${game.user.id}-combat-hud-location`;
             const writeHudBottom = windowY + deltaY;
             const writeHudLeft = windowX + deltaX;
             localStorage.setItem(saveKey, JSON.stringify([writeHudBottom, writeHudLeft]));

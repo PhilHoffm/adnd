@@ -34,7 +34,7 @@ export function prepareDerivedData(object) {
         resolve();
     }).then(() => {
         // this counts how many inventory actions we have across all items for
-        // the token-hud layout
+        // the combat-hud layout
         if (['character', 'npc'].includes(object.type)) {
             const inventoryActions = (items) => {
                 let itemCount = 0;

@@ -15,13 +15,12 @@ import * as dialogManager from './dialog.js';
 import * as combatTracker from './combat/combatTracker.js';
 import * as initLibrary from './library.js';
 import * as encounterManager from './item/encounter.js';
-import { actionsHUD } from './token/token-hud.js';
 import * as debug from './debug.js';
 import { addPartyTab } from './sidebar/party.js';
 import { addBrowserButton } from './apps/item-browser.js';
 import { addTradeButton } from './apps/item-trade.js';
 import { ARSItemBrowser } from './apps/item-browser.js';
-import { ARSCombatHUD } from './apps/token-hud-class.js';
+import { ARSCombatHUD } from './apps/combat-hud.js';
 import { migrationChecks, changeLogChecks } from './system/migration.js';
 import { ImportManager } from './apps/import-tools.js';
 import { SocketManager } from './sockets.js';
@@ -642,11 +641,7 @@ export default function () {
 
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
-        console.log('hooks.js controlToken', { token, selected });
-
-        // only GM can see the quick buttons
-        // if (game.user.isGM) {
-        // if (token?.actor?.type !== 'lootable') actionsHUD(token, selected);
+        // console.log('hooks.js controlToken', { token, selected });
         if (game.user.isGM || game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
