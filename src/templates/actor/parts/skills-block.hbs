@@ -1,10 +1,12 @@
-{{!-- {{log "skills-block.hbs" data}} --}}
+{{log "skills-block.hbs" this}}
+
 {{!-- <fieldset class="border-top"> --}}
 {{!-- <legend>{{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="skill"
             data-type="skill"><i class="fas fa-plus"></i></a></legend> --}}
-<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.skills}} ars_clps_on{{/if}}" data-vs-control="skills">
-    {{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="skill"
-        data-type="skill"><i class="fas fa-plus"></i></a>
+<div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'skills-' tab))}} ars_clps_on{{/if}}"
+    data-vs-control="skills-{{tab}}">
+    {{ localize "ARS.skills" }} <a class="item-control item-create" data-tooltip="Create item" data-type="skill"><i
+            class="fas fa-plus"></i></a>
 </div>
 <div class="category ars_clps_container">
     <div class="item-list">
