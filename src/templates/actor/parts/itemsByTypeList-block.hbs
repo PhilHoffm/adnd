@@ -2,7 +2,7 @@
 {{!-- {{log "itemByTypeList-block.hbs" this}} --}}
 {{#each itemsByTypeList as |category id|}}
     {{!-- <fieldset class="border-top"> --}}
-    <div class="general-header ars_clps">
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.proficiency}} ars_clps_on{{/if}}" data-vs-control="proficiency">
         {{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create"
             data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a>
     </div>

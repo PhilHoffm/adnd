@@ -18,35 +18,29 @@ class ActorViewState {
      * @param {object} objViewData -
      */
     constructor(viewStateData = {}) {
-        // extendable
-        const collapseData = viewStateData.collapsed;
-
         // todo: there can/will be other state types, like text, checked, ect.
         // default fallbacks and validation
-        //
         this.collapsed = {
-            combat: collapseData.combat || false,
-            weapons: collapseData.weapons || false,
-            spells: collapseData.spells || false,
-            actions: collapseData.actions || false,
-            skills: collapseData.skills || false,
-
-            // ... you get the idea
-            // coins: collapseData.combat || false,
-            // daily: collapseData.combat || false,
-            // equipment: collapseData.combat || false,
-            // proficiency: collapseData.combat || false,
-            // abilities: collapseData.combat || false,
-            // skills: collapseData.combat || false,
-            // effects: collapseData.combat || false,
-            // race: collapseData.combat || false,
-            // background: collapseData.combat || false,
-            // class: collapseData.combat || false,
-            // combat: collapseData.combat || false,
-            // experience: collapseData.combat || false,
-            // proficiency: collapseData.combat || false,
-            // spellSlots: collapseData.combat || false,
-            // properties: collapseData.combat || false,
+            combat: viewStateData?.collapsed?.combat || false,
+            weapons: viewStateData?.collapsed?.weapons || false,
+            spells: viewStateData?.collapsed?.spells || false, // todo: not working, why? the data is correct
+            actions: viewStateData?.collapsed?.actions || false,
+            skills: viewStateData?.collapsed?.skills || false,
+            coins: viewStateData?.collapsed?.coins || false,
+            dailyfoodwater: viewStateData?.collapsed?.dailyfoodwater || false,
+            equipment: viewStateData?.collapsed?.equipment || false,
+            proficiency: viewStateData?.collapsed?.proficiency || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            abilities: viewStateData?.collapsed?.abilities || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            skills: viewStateData?.collapsed?.skills || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            effects: viewStateData?.collapsed?.effects || false,
+            race: viewStateData?.collapsed?.race || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            background: viewStateData?.collapsed?.background || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            class: viewStateData?.collapsed?.class || false,
+            combatDetails: viewStateData?.collapsed?.combatDetails || false,
+            exp: viewStateData?.collapsed?.exp || false,
+            proficiencyDetails: viewStateData?.collapsed?.proficiencyDetails || false,
+            slotsperlevel: viewStateData?.collapsed?.slotsperlevel || false,
+            properties: viewStateData?.collapsed?.properties || false,
         };
     }
 
@@ -56,7 +50,7 @@ class ActorViewState {
      * @returns ActorViewState
      */
     static getViewState(actor) {
-        // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate in all cases
+        // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
         const currentViewStateData = actor.getFlag('world', 'viewState');
         this._viewState = new ActorViewState(currentViewStateData);
         actor.setFlag('world', 'viewState', this._viewState);
@@ -75,10 +69,12 @@ class ActorViewState {
 
         // todo: up in the air, where is the best hijack, suggestions ranged to even set to user object, which frankly seems great
         // skip render bit ~ lets discuss
-        actor.skipRender = true;
+        window.skipRender = true;
 
-        // set flag
+        // update viewState data to actor (flags)
         actor.setFlag('world', 'viewState', this._viewState);
+
+        return false;
     }
 }
 
@@ -113,6 +109,15 @@ export class ARSActorSheet extends ActorSheet {
         });
     }
 
+    // todo: REVIEW ME MIKE
+    /** @override to apply/manage locking lootable npc */
+    async render(force, options) {
+        if (window.skipRender) {
+            window.skipRender = false;
+            return undefined;
+        }
+        return super.render(force, options);
+    }
     /**
      * @override
      * getData function is an asynchronous function that prepares and returns data for the actor sheet

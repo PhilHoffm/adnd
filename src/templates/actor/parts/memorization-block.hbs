@@ -1,12 +1,14 @@
 {{#if actor.hasSpellSlots}}
     {{!-- <div class="disabled-grouping-border"> --}}
     {{log "memorization-block.hbs this" this}}
+    
     <div class="spells-list">
         {{#each system.memorizations as |slotData spellType|}}
+
             {{!-- {{log "memorization-block.hbs slotData" slotData}} --}}
             {{!-- <fieldset class="border-top">
                     <legend>{{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}</legend> --}}
-            <div class="general-header ars_clps">
+            <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.spells}} ars_clps_on{{/if}}" data-vs-control="spells">
                 {{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}
             </div>
             <div class="item-list combat-memorization-block ars_clps_container" style="margin-bottom: 3px;">

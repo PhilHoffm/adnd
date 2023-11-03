@@ -121,7 +121,7 @@
             <div class="tab details" data-group="primary" data-tab="details">
                 {{!-- <fieldset>
                     <legend>{{ localize "ARS.effects" }}</legend> --}}
-                <div class="general-header ars_clps">{{ localize "ARS.effects" }}</div>
+                <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.effects}} ars_clps_on{{/if}}" data-vs-control="effects">{{ localize "ARS.effects" }}</div>
                 <div class="ars_clps_container" style="margin-bottom: 5px;">
                     {{> "systems/ars/templates/effects/parts/active-effects.hbs"}}
                 </div>

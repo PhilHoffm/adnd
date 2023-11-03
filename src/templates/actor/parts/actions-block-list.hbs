@@ -1,7 +1,7 @@
 {{!-- {{log "actions-block-inventory.hbs actor" actor}}
 {{log "actions-block-inventory.hbs data" data}}
 {{log "actions-block-inventory.hbs actionList" actionList}} --}}
-<div class="general-header ars_clps">
+<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.actions}} ars_clps_on{{/if}}" data-vs-control="actions">
     {{ localize "ARS.actions.actionsTitle" }} <a class="item-control action-controls action-create"
         data-tooltip="{{ localize "ARS.actions.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
 </div>
