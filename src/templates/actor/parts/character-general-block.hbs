@@ -3,7 +3,7 @@
 {{#if isPC}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.combat" }}</legend> --}}
-    <div class="general-header ars_clps">{{ localize "ARS.combat" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.combatDetails}} ars_clps_on{{/if}}" data-vs-control="combatDetails">{{ localize "ARS.combat" }}</div>
     {{!-- PC stuff --}}
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
@@ -49,7 +49,7 @@
     {{!-- </fieldset> --}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.exp" }}</legend> --}}
-    <div class="general-header ars_clps">{{ localize "ARS.exp" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.exp}} ars_clps_on{{/if}}" data-vs-control="exp">{{ localize "ARS.exp" }}</div>
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
             <label class="general-xp">Total Earned</label>
@@ -73,7 +73,7 @@
     {{!-- </fieldset> --}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.actorsheet.general.proficiency" }}</legend> --}}
-    <div class="general-header ars_clps">{{ localize "ARS.actorsheet.general.proficiency" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.proficiencyDetails}} ars_clps_on{{/if}}" data-vs-control="proficiencyDetails">{{ localize "ARS.actorsheet.general.proficiency" }}</div>
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
             <label class="general-label">{{localize "ARS.actorsheet.general.penalty"}}</label>
@@ -154,7 +154,7 @@
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.slotsperlevel" }}</legend> --}}
 
-<div class="general-header ars_clps">{{ localize "ARS.slotsperlevel" }}</div>
+<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.slotsperlevel}} ars_clps_on{{/if}}" data-vs-control="slotsperlevel">{{ localize "ARS.slotsperlevel" }}</div>
 
 <div class="ars_clps_container">
     <div class="general-subheader center flexrow">
@@ -212,7 +212,7 @@
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
             data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend> --}}
-<div class="general-header ars_clps">{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
+<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.properties}} ars_clps_on{{/if}}" data-vs-control="properties">{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
         data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
 <div class="general-properties-row ars_clps_container">
     {{#if system.properties }}

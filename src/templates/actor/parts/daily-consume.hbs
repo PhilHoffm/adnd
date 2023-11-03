@@ -1,7 +1,7 @@
 {{#if game.ars.config.settings.consumeFoodWater}}
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.dailyfoodwater" }}</legend> --}}
-    <div class="general-header ars_clps">{{ localize "ARS.dailyfoodwater" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.dailyfoodwater}} ars_clps_on{{/if}}" data-vs-control="dailyfoodwater">{{ localize "ARS.dailyfoodwater" }}</div>
 
     <div class="ars_clps_container">
         <div style="text-align: center;align-items:center;align-content:center;" class="general-subheader flexrow">

@@ -8,6 +8,77 @@ import * as dialogManager from '../dialog.js';
 import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 
+// todo: shelve this somewhere nice when done
+class ViewState {
+    // private
+    _viewState;
+
+    /**
+     * @summary: Model the viewState - constructor providing defaults and ensuring that the data is always valid and in the correct format
+     * @param {object} objViewData -
+     */
+    constructor(viewStateData = {}) {
+        // todo: there can/will be other state types, like text, checked, ect.
+        // default fallbacks and validation
+        this.collapsed = {
+            combat: viewStateData?.collapsed?.combat || false,
+            weapons: viewStateData?.collapsed?.weapons || false,
+            spells: viewStateData?.collapsed?.spells || false,  
+            actions: viewStateData?.collapsed?.actions || false,
+            skills: viewStateData?.collapsed?.skills || false,
+            coins: viewStateData?.collapsed?.coins || false,
+            dailyfoodwater: viewStateData?.collapsed?.dailyfoodwater || false,
+            equipment: viewStateData?.collapsed?.equipment || false,
+            proficiency: viewStateData?.collapsed?.proficiency || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            abilities: viewStateData?.collapsed?.abilities || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            skills: viewStateData?.collapsed?.skills || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            effects: viewStateData?.collapsed?.effects || false,
+            race: viewStateData?.collapsed?.race || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            background: viewStateData?.collapsed?.background || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            class: viewStateData?.collapsed?.class || false,
+            combatDetails: viewStateData?.collapsed?.combatDetails || false,
+            exp: viewStateData?.collapsed?.exp || false,
+            proficiencyDetails: viewStateData?.collapsed?.proficiencyDetails || false,
+            slotsperlevel: viewStateData?.collapsed?.slotsperlevel || false,
+            properties: viewStateData?.collapsed?.properties || false,
+        };
+    }
+
+    /**
+     * @summary: get viewState data (if it exists), parse it out if applicable, always return fresh object
+     * @param {*} actor - actor object
+     * @returns ActorViewState
+     */
+    static getViewState(actor) {
+        // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
+        const currentViewStateData = actor.getFlag('world', 'viewState');
+        this._viewState = new ViewState(currentViewStateData);
+        actor.setFlag('world', 'viewState', this._viewState);
+        return this._viewState;
+    }
+
+    /**
+     * @summary: save viewstate data
+     * @param {object} obj - actor, item ...
+     * @param {string} type - type of viewstate data, collapsed, checked ...
+     * @param {string} control - target control
+     * @param {*} value - new value, could be boolean, could be string... depends on type
+     */
+    static setViewState(obj, type, control, value) {
+
+        // update value for type.control - i.e. collapsed.weapons
+        this._viewState[type][control] = value;
+
+        // todo: up in the air, where is the best hijack, suggestions ranged to even set to user object, which frankly seems great
+        // skip render bit ~ lets discuss
+        window.skipRender = true;
+
+        // update viewState data to actor (flags)
+        obj.setFlag('world', 'viewState', this._viewState);
+
+    }
+}
+
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -39,11 +110,24 @@ export class ARSActorSheet extends ActorSheet {
         });
     }
 
+    // todo: REVIEW ME MIKE
+    /** @override to apply/manage locking lootable npc */
+    async render(force, options) {
+        if (window.skipRender) {
+            window.skipRender = false;
+            return undefined;
+        }
+        return super.render(force, options);
+    }
     /**
      * @override
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
      */
     async getData() {
+        // todo: better hook to put this in ? this seems like the best place but what do I know...
+        // get/set viewstate for lifespan of app
+        ViewState.getViewState(this.actor);
+
         const sheetData = super.getData();
 
         console.log('actor-sheet.js getData', { sheetData }, this);
@@ -269,7 +353,6 @@ export class ARSActorSheet extends ActorSheet {
                 const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
                 const siblings = this.actor.items.filter((i) => {
-
                     // todo: runtime - try dropping a gold coin in a small pouch, item is undefined
                     return i._id !== item._id;
                 });
@@ -609,18 +692,10 @@ export class ARSActorSheet extends ActorSheet {
         this.html = html;
         this.initializeCollapseables(html);
 
-        // example:
-        // item selection - ctrl + click using event delegation static @form container
-        // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
-        // html.on("click.select", ".item-entry", function (e) {
-        //     const item = $(this);
-        //     const ctrl = e.ctrlKey;
-        //     if (ctrl) item.toggleClass("selected_item");
-        // });
-
         // #region controls
 
-        let dragLinks = html.find('#drag-link'),
+        let actor = this.actor,
+            dragLinks = html.find('#drag-link'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
             btnLongrest = html.find('.actor-longrest'),
@@ -665,12 +740,17 @@ export class ARSActorSheet extends ActorSheet {
         btnCollapsible.click(function () {
             let header = $(this),
                 container = header.next('.ars_clps_container'),
-                open = container.is(':visible');
+                open = container.is(':visible'),
+                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
 
+            // collapsed toggle
             if (open) header.addClass('ars_clps_on');
             else header.removeClass('ars_clps_on');
 
-            // container.toggle();
+            // update viewState data
+            ViewState.setViewState(actor, 'collapsed', control, open);
+
+            // dont bubble
             return false;
         });
 
