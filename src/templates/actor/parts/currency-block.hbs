@@ -1,6 +1,6 @@
 {{log "currency-block.hbs this" this}}
 
-<div class="general-header ars_clps">{{ localize "ARS.coins" }}</div>
+<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.coins}} ars_clps_on{{/if}}" data-vs-control="coins">{{ localize "ARS.coins" }}</div>
 <div class="ars_clps_container">
     <div class="general-subheader flexrow">
         {{#if isNPC}}
