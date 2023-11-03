@@ -9,9 +9,9 @@ import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 
 // todo: shelve this somewhere nice when done
-class ActorViewState {
+class ViewState {
     // private
-    #_viewState;
+    _viewState;
 
     /**
      * @summary: Model the viewState - constructor providing defaults and ensuring that the data is always valid and in the correct format
@@ -23,7 +23,7 @@ class ActorViewState {
         this.collapsed = {
             combat: viewStateData?.collapsed?.combat || false,
             weapons: viewStateData?.collapsed?.weapons || false,
-            spells: viewStateData?.collapsed?.spells || false, // todo: not working, why? the data is correct
+            spells: viewStateData?.collapsed?.spells || false,  
             actions: viewStateData?.collapsed?.actions || false,
             skills: viewStateData?.collapsed?.skills || false,
             coins: viewStateData?.collapsed?.coins || false,
@@ -52,18 +52,20 @@ class ActorViewState {
     static getViewState(actor) {
         // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
         const currentViewStateData = actor.getFlag('world', 'viewState');
-        this._viewState = new ActorViewState(currentViewStateData);
+        this._viewState = new ViewState(currentViewStateData);
         actor.setFlag('world', 'viewState', this._viewState);
         return this._viewState;
     }
 
     /**
      * @summary: save viewstate data
+     * @param {object} obj - actor, item ...
      * @param {string} type - type of viewstate data, collapsed, checked ...
      * @param {string} control - target control
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
-    static setViewState(actor, type, control, value) {
+    static setViewState(obj, type, control, value) {
+
         // update value for type.control - i.e. collapsed.weapons
         this._viewState[type][control] = value;
 
@@ -72,9 +74,8 @@ class ActorViewState {
         window.skipRender = true;
 
         // update viewState data to actor (flags)
-        actor.setFlag('world', 'viewState', this._viewState);
+        obj.setFlag('world', 'viewState', this._viewState);
 
-        return false;
     }
 }
 
@@ -125,7 +126,7 @@ export class ARSActorSheet extends ActorSheet {
     async getData() {
         // todo: better hook to put this in ? this seems like the best place but what do I know...
         // get/set viewstate for lifespan of app
-        ActorViewState.getViewState(this.actor);
+        ViewState.getViewState(this.actor);
 
         const sheetData = super.getData();
 
@@ -747,7 +748,7 @@ export class ARSActorSheet extends ActorSheet {
             else header.removeClass('ars_clps_on');
 
             // update viewState data
-            ActorViewState.setViewState(actor, 'collapsed', control, open);
+            ViewState.setViewState(actor, 'collapsed', control, open);
 
             // dont bubble
             return false;
