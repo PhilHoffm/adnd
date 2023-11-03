@@ -1,71 +1,71 @@
-{{!-- {{log "inventoryList-Sorted-block.hbs this" this}} --}}
+{{log "inventoryList-Sorted-block.hbs this" this}}
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.equipment" }}<a class="item-control item-create" data-tooltip="Create item"
             data-type="item"><i class="fas fa-plus"></i></a></legend> --}}
 
-    {{!-- inventory header --}}
-    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.equipment}} ars_clps_on{{/if}}" data-vs-control="equipment">{{ localize "ARS.equipment" }}
-        <a class="btn_toggle_search" data-tooltip="Open Search Panel">
-            <i class="fas fa-search"></i>
-        </a>
-        <a class="item-control item-create" data-tooltip="Create item" data-type="item">
-            <i class="fas fa-plus"></i>
-        </a>
+{{!-- inventory header --}}
+<div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'equipment-' tab))}} ars_clps_on{{/if}}"
+    data-vs-control="equipment-{{tab}}">{{ localize "ARS.equipment" }}
+    <a class="btn_toggle_search" data-tooltip="Open Search Panel">
+        <i class="fas fa-search"></i>
+    </a>
+    <a class="item-control item-create" data-tooltip="Create item" data-type="item">
+        <i class="fas fa-plus"></i>
+    </a>
+</div>
+
+{{!-- inventory wrapper --}}
+<div class="category inventory ars_clps_container">
+
+    {{!-- advanced search and filter --}}
+    <div class="pnl_search_controls">
+
+        <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
+            {{selectOptions config.gearSearchFilters selected=value localize=true}}
+        </select>
+        <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search"
+            title="Search Inventory" />
     </div>
 
-    {{!-- inventory wrapper --}}
-    <div class="category inventory ars_clps_container">
-
-        {{!-- advanced search and filter --}}
-        <div class="pnl_search_controls">
-
-            <select class="sel_inventory_filter adv_search_control" title="Filter Inventory">
-                {{selectOptions config.gearSearchFilters selected=value localize=true}}
-            </select>
-            <input class="txt_inventory_search adv_search_control" type="text" placeholder="Search"
-                title="Search Inventory" />
-        </div>
-
-        {{!-- inventory list --}}
-        <div class="item-list inventory">
-            <div class="general-subheader flexrow">
-                <div class="short-field"></div>
-                <div class="item-name-details flexrow">
-                    <div>
-                        <div class="item-name">{{localize "ARS.name"}}</div>
-                    </div>
-                    <div class="item-location">
-                        <div data-tooltip="{{localize " ARS.inventoryItemCarryState" }}"><i
-                                class="fas fa-shopping-bag"></i>
-                        </div>
+    {{!-- inventory list --}}
+    <div class="item-list inventory">
+        <div class="general-subheader flexrow">
+            <div class="short-field"></div>
+            <div class="item-name-details flexrow">
+                <div>
+                    <div class="item-name">{{localize "ARS.name"}}</div>
+                </div>
+                <div class="item-location">
+                    <div data-tooltip="{{localize " ARS.inventoryItemCarryState" }}"><i class="fas fa-shopping-bag"></i>
                     </div>
                 </div>
-                <div class="short-field"><i class="fas fa-hashtag"></i></div>
-                <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
-                <div class="item-controls"></div>
             </div>
-
-            {{#each actor.inventoryItems as |item id|}}
-                {{#if item.containedIn}}
-                {{else}}
-                    {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item
-                    config=@root.config}}
-                {{/if}}
-            {{/each}}
+            <div class="short-field"><i class="fas fa-hashtag"></i></div>
+            <div class="short-field"><i class="fas fa-weight-hanging"></i></div>
+            <div class="item-controls"></div>
         </div>
-        <div class="general-footer"></div>
-        <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
-            <div style="text-align:left;" data-tooltip="Weight allowance/carry">
-                {{localize "ARS.max"}} {{actor.maxWeight}}
-                {{!-- {{#if (eq @root.config.settings.systemVariant '2')}} --}}
-                {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
-                {{!-- {{/if}} --}}
-                {{!-- {{localize "ARS.max"}} {{actor.maxWeight}} --}}
-            </div>
-            <div style="text-align:right;" data-tooltip="Carried weight total">
-                {{localize "ARS.total"}} {{actor.carriedweight}}
-            </div>
+
+        {{#each actor.inventoryItems as |item id|}}
+            {{#if item.containedIn}}
+            {{else}}
+                {{> "systems/ars/templates/actor/parts/inventoryList-item.hbs" looting=../looting isGM=@root.isGM item=item
+                    config=@root.config}}
+            {{/if}}
+        {{/each}}
+    </div>
+    <div class="general-footer"></div>
+    <div style="margin-top:1px" class="carried-weight actor-titles flexrow">
+        <div style="text-align:left;" data-tooltip="Weight allowance/carry">
+            {{localize "ARS.max"}} {{actor.maxWeight}}
+            {{!-- {{#if (eq @root.config.settings.systemVariant '2')}} --}}
+            {{ localize (concat "ARS.abilityFields.str.encumbrance." actor.encumbrance) }}
+            {{!-- {{/if}} --}}
+            {{!-- {{localize "ARS.max"}} {{actor.maxWeight}} --}}
+        </div>
+        <div style="text-align:right;" data-tooltip="Carried weight total">
+            {{localize "ARS.total"}} {{actor.carriedweight}}
         </div>
     </div>
-    {{!--
+</div>
+{{!--
 </fieldset> --}}
