@@ -477,11 +477,11 @@ export default function () {
     });
     Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
         // console.log('hooks.js Hook: updateCombat START ', {
-            combat,
-            updateData,
-            options,
-            userId,
-        });
+        //     combat,
+        //     updateData,
+        //     options,
+        //     userId,
+        // });
         await combatTracker.combatTurn(combat, updateData);
 
         for (const actor of game.combat.combatants.map((co) => co.actor)) {
@@ -493,11 +493,11 @@ export default function () {
 
     Hooks.on('combatTurn', async (combat, updateData, options, userId) => {
         // console.log('hooks.js Hook: combatTurn START ', {
-            combat,
-            updateData,
-            options,
-            userId,
-        });
+        //     combat,
+        //     updateData,
+        //     options,
+        //     userId,
+        // });
     });
 
     Hooks.on('preDeleteCombat', async (combat, updateData, options, userId) => {
