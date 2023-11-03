@@ -1,4 +1,5 @@
 import * as debug from '../debug.js';
+import { prepareActiveEffectCategories } from '../effect/effects.js';
 
 /**
  * Class for Combat Hud
@@ -20,12 +21,13 @@ export class ARSCombatHUD extends Application {
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             // id: randomID(16),
-            classes: ['ars'],
+            classes: ['ars', 'ars-combat-hud'],
             template: 'systems/ars/templates/apps/combat-hud-mini.hbs',
             title: 'Combat HUD',
             height: 'auto',
             width: 600,
             resizable: true,
+            // scollY: ['ars-combat-hud'],
         });
     } // end defaultOptions
 
@@ -42,6 +44,7 @@ export class ARSCombatHUD extends Application {
     }
 
     getData() {
+        const effects = this.actor.getActiveEffects().filter((eff) => eff.isTemporary);
         const context = {
             token: this.token,
             actor: this.actor,
@@ -49,6 +52,8 @@ export class ARSCombatHUD extends Application {
             actions: this.actor.system.actions,
             actionList: this.actor.system.actionList,
             actionCount: Object.keys(this.actor.system.actionList).length,
+            effects: effects,
+            hasTempEffects: effects.length,
         };
 
         return context;
