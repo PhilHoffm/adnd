@@ -1,6 +1,7 @@
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.weapons" }}</legend> --}}
-<div class="general-header ars_clps">{{ localize "ARS.weapons" }}</div>
+
+<div class="general-header ars_clps {{#if actor.flags.world.viewState.collapsed.weapons}}ars_clps_on{{/if}}" data-vs-control="weapons">{{ localize "ARS.weapons" }}</div>
 <div class="category ars_clps_container">
     <div class="item-list">
 

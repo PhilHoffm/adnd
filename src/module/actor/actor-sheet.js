@@ -8,6 +8,80 @@ import * as dialogManager from '../dialog.js';
 import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 
+// todo: shelve this somewhere nice when done
+class ActorViewState {
+    // private
+    #_viewState;
+
+    /**
+     * @summary: Model the viewState - constructor providing defaults and ensuring that the data is always valid and in the correct format
+     * @param {object} objViewData -
+     */
+    constructor(viewStateData = {}) {
+        // extendable
+        const collapseData = viewStateData.collapsed;
+
+        // todo: there can/will be other state types, like text, checked, ect.
+        // default fallbacks and validation
+        //
+        this.collapsed = {
+            combat: collapseData.combat || false,
+            weapons: collapseData.weapons || false,
+            spells: collapseData.spells || false,
+            actions: collapseData.actions || false,
+            skills: collapseData.skills || false,
+
+            // ... you get the idea
+            // coins: collapseData.combat || false,
+            // daily: collapseData.combat || false,
+            // equipment: collapseData.combat || false,
+            // proficiency: collapseData.combat || false,
+            // abilities: collapseData.combat || false,
+            // skills: collapseData.combat || false,
+            // effects: collapseData.combat || false,
+            // race: collapseData.combat || false,
+            // background: collapseData.combat || false,
+            // class: collapseData.combat || false,
+            // combat: collapseData.combat || false,
+            // experience: collapseData.combat || false,
+            // proficiency: collapseData.combat || false,
+            // spellSlots: collapseData.combat || false,
+            // properties: collapseData.combat || false,
+        };
+    }
+
+    /**
+     * @summary: get viewState data (if it exists), parse it out if applicable, always return fresh object
+     * @param {*} actor - actor object
+     * @returns ActorViewState
+     */
+    static getViewState(actor) {
+        // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate in all cases
+        const currentViewStateData = actor.getFlag('world', 'viewState');
+        this._viewState = new ActorViewState(currentViewStateData);
+        actor.setFlag('world', 'viewState', this._viewState);
+        return this._viewState;
+    }
+
+    /**
+     * @summary: save viewstate data
+     * @param {string} type - type of viewstate data, collapsed, checked ...
+     * @param {string} control - target control
+     * @param {*} value - new value, could be boolean, could be string... depends on type
+     */
+    static setViewState(actor, type, control, value) {
+        // update value for type.control - i.e. collapsed.weapons
+        this._viewState[type][control] = value;
+
+        // todo: up in the air, where is the best hijack, suggestions ranged to even set to user object, which frankly seems great
+        // skip render bit ~ lets discuss
+        actor.skipRender = true;
+
+        // set flag
+        actor.setFlag('world', 'viewState', this._viewState);
+    }
+}
+
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -44,6 +118,10 @@ export class ARSActorSheet extends ActorSheet {
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
      */
     async getData() {
+        // todo: better hook to put this in ? this seems like the best place but what do I know...
+        // get/set viewstate for lifespan of app
+        ActorViewState.getViewState(this.actor);
+
         const sheetData = super.getData();
 
         console.log('actor-sheet.js getData', { sheetData }, this);
@@ -269,7 +347,6 @@ export class ARSActorSheet extends ActorSheet {
                 const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
                 const siblings = this.actor.items.filter((i) => {
-
                     // todo: runtime - try dropping a gold coin in a small pouch, item is undefined
                     return i._id !== item._id;
                 });
@@ -609,18 +686,10 @@ export class ARSActorSheet extends ActorSheet {
         this.html = html;
         this.initializeCollapseables(html);
 
-        // example:
-        // item selection - ctrl + click using event delegation static @form container
-        // I'd try to make it too where activate listeners fires only once for lifespan of the sheet - you shouldnt have to rebind
-        // html.on("click.select", ".item-entry", function (e) {
-        //     const item = $(this);
-        //     const ctrl = e.ctrlKey;
-        //     if (ctrl) item.toggleClass("selected_item");
-        // });
-
         // #region controls
 
-        let dragLinks = html.find('#drag-link'),
+        let actor = this.actor,
+            dragLinks = html.find('#drag-link'),
             invItems = html.find('li.item'),
             invLootCoins = html.find('li.coin-loot'),
             btnLongrest = html.find('.actor-longrest'),
@@ -665,12 +734,17 @@ export class ARSActorSheet extends ActorSheet {
         btnCollapsible.click(function () {
             let header = $(this),
                 container = header.next('.ars_clps_container'),
-                open = container.is(':visible');
+                open = container.is(':visible'),
+                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
 
+            // collapsed toggle
             if (open) header.addClass('ars_clps_on');
             else header.removeClass('ars_clps_on');
 
-            // container.toggle();
+            // update viewState data
+            ActorViewState.setViewState(actor, 'collapsed', control, open);
+
+            // dont bubble
             return false;
         });
 
