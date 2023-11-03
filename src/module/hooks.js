@@ -476,7 +476,7 @@ export default function () {
         // console.log("hooks.js Hook: createCombat START ", { combat, updateData, options, userId });
     });
     Hooks.on('updateCombat', async (combat, updateData, options, userId) => {
-        console.log('hooks.js Hook: updateCombat START ', {
+        // console.log('hooks.js Hook: updateCombat START ', {
             combat,
             updateData,
             options,
@@ -492,7 +492,7 @@ export default function () {
     });
 
     Hooks.on('combatTurn', async (combat, updateData, options, userId) => {
-        console.log('hooks.js Hook: combatTurn START ', {
+        // console.log('hooks.js Hook: combatTurn START ', {
             combat,
             updateData,
             options,
