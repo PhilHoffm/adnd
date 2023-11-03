@@ -366,11 +366,15 @@ export class ARSActor extends Actor {
     /**@override */
     async _preUpdate(changed, options, user) {
         console.log('actor.js _preUpdate()', { changed, options, user });
-        const actorSystem = foundry.utils.deepClone(this.system);
-        const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
-        const updateData = this._getClassHPData(mergedData);
+        let updateData = undefined;
+        if (this.isOwner) {
+            const actorSystem = foundry.utils.deepClone(this.system);
+            const mergedData = foundry.utils.mergeObject({ system: actorSystem }, changed);
+            updateData = this._getClassHPData(mergedData);
 
-        if (updateData) this.updateSource(updateData);
+            if (updateData) this.updateSource(updateData);
+        }
+
         return super._preUpdate(changed, options, user);
     }
 
@@ -382,9 +386,10 @@ export class ARSActor extends Actor {
 
     /**@override so that we can make sure that items updated such as class/abilities hp calcs will be managed */
     _onUpdateDescendantDocuments(embeddedName, documents, result, options, userId) {
-        // console.log("actor.js _onUpdateEmbeddedDocuments", { embeddedName, documents, result, options, userId })
+        console.log('actor.js _onUpdateDescendantDocuments', { embeddedName, documents, result, options, userId });
         super._onUpdateDescendantDocuments(embeddedName, documents, result, options, userId);
 
+        if (!this.isOwner) return;
         const promise = new Promise((resolve) => {
             resolve(this._getClassHPData());
         });
@@ -468,13 +473,13 @@ export class ARSActor extends Actor {
         this.system.initStatusMod = this.initiativeModifier;
         this.system.initSizeMod = this.initiativeModifierForSize;
 
-        if (game.user.isGM) {
-            // this is a backhanded way to make sure the party-tracker entry
-            // is current.
-            if (isPC && game.party?.getMembers().length) {
-                game.party.updateMember();
-            }
-        }
+        // if (game.user.isGM) {
+        //     // this is a backhanded way to make sure the party-tracker entry
+        //     // is current.
+        //     if (isPC && game.party?.getMembers().length) {
+        //         game.party.updateMember();
+        //     }
+        // }
         // console.log("actor.js prepareDerivedData", this);
     }
 

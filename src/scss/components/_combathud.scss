@@ -1,0 +1,185 @@
+.ars-combat-hud {
+    // overflow-y: auto;
+
+    .main-mini-combat-hud {
+        // padding: 3px;
+        margin: -8px;
+        margin-bottom: 10px;
+    }
+
+    /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+    .specials-group {
+        color: white;
+        overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+
+        .mini-hud-sa {
+            padding: 2px;
+            background-color: rgb(128, 39, 39);
+        }
+
+        .mini-hud-sd {
+            padding: 2px;
+            background-color: rgb(33, 4, 139);
+        }
+    }
+
+    $effect-image-size: 24px;
+    .mini-hud-effect {
+        padding: 1px;
+        background-color: rgb(0, 77, 4);
+        display: flex;
+        justify-content: flex-start; /* Add this line */
+
+        .effect-image {
+            flex: 0 0 $effect-image-size;
+            height: $effect-image-size;
+            background-size: $effect-image-size;
+            border: none;
+            // margin-right: 5px;
+            flex-shrink: 1;
+        }
+    }
+
+    .action-buttons-menu {
+        display: flex;
+        flex-direction: row;
+        flex-flow: wrap;
+
+        legend {
+            color: white;
+            background-color: $hud-background-color;
+        }
+
+        // .mini-actions-buttons {
+        //     display: flex;
+        //     flex-wrap: wrap;
+        //     justify-content: center;
+        //     align-items: center;
+        //     gap: 1px;
+        //     margin: auto;
+        //     list-style: none;
+        //     border: 1px solid grey;
+        //     border-radius: 3px;
+        //     background-color: $hud-background-color;
+        // }
+
+        .mini-action-button {
+            padding: 1px;
+            margin: 1px;
+            height: 50px;
+            width: 100%;
+            word-wrap: break-word;
+            box-shadow: 0 0 0 3px white;
+        }
+
+        li.mini-action {
+            height: 49px;
+            width: 50px;
+        }
+
+        .hud-mini-popup {
+            // border: 2px ridge;
+            background-color: black;
+            // border-radius: 10px;
+            padding: 1px;
+            margin: 2px;
+        }
+
+        .hud-actions {
+            pointer-events: all;
+            margin: 2px;
+
+            legend {
+                background-color: rgb(77, 77, 77);
+                border: none;
+                margin-bottom: 6px;
+            }
+
+            .mini-actions-buttons {
+                margin-bottom: 4px;
+                color: white;
+                border: none;
+                // -webkit-text-stroke: 0.25px black;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 1px;
+                margin: auto;
+                list-style: none;
+                background-color: $hud-background-color;
+
+                .with-background-image {
+                    background-size: 100%;
+                    .item-name {
+                        text-shadow: 0 0 3px #ffffff;
+                    }
+                }
+
+                .no-image {
+                    color: black;
+                    background-color: rgb(194, 192, 192);
+                    -webkit-text-stroke: 0.25px white;
+                    .item-name {
+                        text-shadow: 0 0 3px #918c8c;
+                    }
+                }
+
+                .action-name {
+                    border: 1px groove;
+                    text-align: center;
+                    font-size: 0.8em;
+                    &:hover,
+                    &:focus {
+                        color: black;
+                        background-color: whitesmoke;
+                        cursor: pointer;
+                    }
+                }
+            }
+
+            .action-name {
+                border: 1px groove;
+                text-align: center;
+                font-size: 0.8em;
+                // font-weight: bold;
+                &:hover,
+                &:focus {
+                    background-color: whitesmoke;
+                    cursor: pointer;
+                }
+            }
+        }
+    } // end action-buttons-menu
+
+    // #floatingHudWindow {
+    //     display: flex;
+    //     position: absolute;
+    //     flex-wrap: wrap;
+    //     justify-content: flex-start;
+    //     align-items: flex-start;
+
+    //     .floating-hud-drag-handle {
+    //         display: flex;
+    //         align-items: center;
+    //         justify-content: center;
+    //         width: 30px;
+    //         height: 30px;
+    //         background-color: black;
+    //         color: white;
+    //         cursor: move;
+    //         border-radius: 50%;
+    //     }
+    //     .mini-actions-list,
+    //     .mini-weapon-list,
+    //     .mini-skills-list,
+    //     .mini-spells-list {
+    //         flex-grow: 0;
+    //         // border-radius: 95%;
+    //         // box-shadow:0 0 0 2px white;
+    //         // .grouping-border {
+    //         //   border-radius: 95%;
+    //         // }
+    //     }
+    // }
+}

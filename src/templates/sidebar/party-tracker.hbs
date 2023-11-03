@@ -70,6 +70,12 @@
                         <a class="member-remove control" data-tooltip="Remove party member"><i
                                 class="fas fa-minus"></i></a>
                     </li>
+                    <div style="font-size:small" class="text-trunc">
+                        {{member.system.classname}}, {{localize "ARS.armorclassabbr"}}:
+                        {{member.system.armorClass.normal}}, {{localize "ARS.hp"}}:
+                        {{member.system.attributes.hp.value}}, {{localize "ARS.moveabbrv"}}:
+                        {{member.system.attributes.movement.value}} {{member.system.attributes.movement.unit}}
+                    </div>
                 {{/each}}
             </nav>
         </div>
