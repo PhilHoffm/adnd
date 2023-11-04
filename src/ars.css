@@ -731,8 +731,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 2px;
@@ -746,8 +745,7 @@ div.action-resource-trunc > select {
   padding: 1px;
   background-color: rgb(0, 77, 4);
   display: flex;
-  justify-content: flex-start;
-  /* Add this line */
+  justify-content: flex-start; /* Add this line */
 }
 .ars-combat-hud .mini-hud-effect .effect-image {
   flex: 0 0 24px;

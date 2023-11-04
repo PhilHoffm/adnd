@@ -8,106 +8,97 @@ import * as dialogManager from '../dialog.js';
 import { ARSDicer } from '../dice/dicer.js';
 import * as debug from '../debug.js';
 
-// todo: shelve this somewhere nice when done
 class ViewState {
-    // private
-    _viewState;
-
     /**
      * @summary: Model the viewState - constructor providing defaults and ensuring that the data is always valid and in the correct format
-     * @param {object} objViewData -
+     * @param {object} currentViewStateData -
      */
-    constructor(viewStateData = {}) {
-        // todo: there can/will be other state types, like text, checked, ect.
-        // default fallbacks and validation
+    constructor(currentViewStateData = {}) {
+        // collapsable views
         this.collapsed = {
-            combat: viewStateData?.collapsed?.combat || false,
-            weapons: viewStateData?.collapsed?.weapons || false,
-            spells: viewStateData?.collapsed?.spells || false,
+            'combat': currentViewStateData?.collapsed?.['combat'] || false,
+            'weapons': currentViewStateData?.collapsed?.['weapons'] || false,
+            'spells': currentViewStateData?.collapsed?.['spells'] || false,
+            'spells-arcane': currentViewStateData?.collapsed?.['spells-arcane'] || false,
+            'spellsbylevel-arcane0': currentViewStateData?.collapsed?.['spellsbylevel-arcane0'] || false,
+            'spellsbylevel-arcane1': currentViewStateData?.collapsed?.['spellsbylevel-arcane1'] || false,
+            'spellsbylevel-arcane2': currentViewStateData?.collapsed?.['spellsbylevel-arcane2'] || false,
+            'spellsbylevel-arcane3': currentViewStateData?.collapsed?.['spellsbylevel-arcane3'] || false,
+            'spellsbylevel-arcane4': currentViewStateData?.collapsed?.['spellsbylevel-arcane4'] || false,
+            'spellsbylevel-arcane5': currentViewStateData?.collapsed?.['spellsbylevel-arcane5'] || false,
+            'spellsbylevel-arcane6': currentViewStateData?.collapsed?.['spellsbylevel-arcane6'] || false,
+            'spellsbylevel-arcane7': currentViewStateData?.collapsed?.['spellsbylevel-arcane7'] || false,
+            'spellsbylevel-arcane8': currentViewStateData?.collapsed?.['spellsbylevel-arcane8'] || false,
+            'spellsbylevel-arcane9': currentViewStateData?.collapsed?.['spellsbylevel-arcane9'] || false,
+            'spells-divine': currentViewStateData?.collapsed?.['spells-divine'] || false,
+            'spellsbylevel-divine0': currentViewStateData?.collapsed?.['spellsbylevel-divine0'] || false,
+            'spellsbylevel-divine1': currentViewStateData?.collapsed?.['spellsbylevel-divine1'] || false,
+            'spellsbylevel-divine2': currentViewStateData?.collapsed?.['spellsbylevel-divine2'] || false,
+            'spellsbylevel-divine3': currentViewStateData?.collapsed?.['spellsbylevel-divine3'] || false,
+            'spellsbylevel-divine4': currentViewStateData?.collapsed?.['spellsbylevel-divine4'] || false,
+            'spellsbylevel-divine5': currentViewStateData?.collapsed?.['spellsbylevel-divine5'] || false,
+            'spellsbylevel-divine6': currentViewStateData?.collapsed?.['spellsbylevel-divine6'] || false,
+            'spellsbylevel-divine7': currentViewStateData?.collapsed?.['spellsbylevel-divine7'] || false,
+            'actions': currentViewStateData?.collapsed?.['actions'] || false,
+            'actions-combat': currentViewStateData?.collapsed?.['actions-combat'] || false,
+            'skills': currentViewStateData?.collapsed?.['skills'] || false,
+            'skills-combat': currentViewStateData?.collapsed?.['skills-combat'] || false,
+            'skills-proficiencies': currentViewStateData?.collapsed?.['skills-proficiencies'] || false,
+            'coins': currentViewStateData?.collapsed?.['coins'] || false,
+            'dailyfoodwater': currentViewStateData?.collapsed?.['dailyfoodwater'] || false,
+            'equipment': currentViewStateData?.collapsed?.['equipment'] || false,
+            'equipment-proficiencies': currentViewStateData?.collapsed?.['equipment-proficiencies'] || false,
+            'proficiency': currentViewStateData?.collapsed?.['proficiency'] || false,
+            'abilities': currentViewStateData?.collapsed?.['abilities'] || false,
+            'skills': currentViewStateData?.collapsed?.['skills'] || false,
+            'effects': currentViewStateData?.collapsed?.['effects'] || false,
+            'race': currentViewStateData?.collapsed?.['race'] || false,
+            'background': currentViewStateData?.collapsed?.['background'] || false,
+            'class': currentViewStateData?.collapsed?.['class'] || false,
+            'combatDetails': currentViewStateData?.collapsed?.['combatDetails'] || false,
+            'exp': currentViewStateData?.collapsed?.['exp'] || false,
+            'proficiencyDetails': currentViewStateData?.collapsed?.['proficiencyDetails'] || false,
+            'slotsperlevel': currentViewStateData?.collapsed?.['slotsperlevel'] || false,
+            'properties': currentViewStateData?.collapsed?.['properties'] || false,
+        };
 
-            'spells-arcane': viewStateData?.collapsed?.['spells-arcane'] || false,
-            'spellsbylevel-arcane0': viewStateData?.collapsed?.['spellsbylevel-arcane0'] || false,
-            'spellsbylevel-arcane1': viewStateData?.collapsed?.['spellsbylevel-arcane1'] || false,
-            'spellsbylevel-arcane2': viewStateData?.collapsed?.['spellsbylevel-arcane2'] || false,
-            'spellsbylevel-arcane3': viewStateData?.collapsed?.['spellsbylevel-arcane3'] || false,
-            'spellsbylevel-arcane4': viewStateData?.collapsed?.['spellsbylevel-arcane4'] || false,
-            'spellsbylevel-arcane5': viewStateData?.collapsed?.['spellsbylevel-arcane5'] || false,
-            'spellsbylevel-arcane6': viewStateData?.collapsed?.['spellsbylevel-arcane6'] || false,
-            'spellsbylevel-arcane7': viewStateData?.collapsed?.['spellsbylevel-arcane7'] || false,
-            'spellsbylevel-arcane8': viewStateData?.collapsed?.['spellsbylevel-arcane8'] || false,
-            'spellsbylevel-arcane9': viewStateData?.collapsed?.['spellsbylevel-arcane9'] || false,
-
-            'spells-divine': viewStateData?.collapsed?.['spells-divine'] || false,
-            'spellsbylevel-divine0': viewStateData?.collapsed?.['spellsbylevel-divine0'] || false,
-            'spellsbylevel-divine1': viewStateData?.collapsed?.['spellsbylevel-divine1'] || false,
-            'spellsbylevel-divine2': viewStateData?.collapsed?.['spellsbylevel-divine2'] || false,
-            'spellsbylevel-divine3': viewStateData?.collapsed?.['spellsbylevel-divine3'] || false,
-            'spellsbylevel-divine4': viewStateData?.collapsed?.['spellsbylevel-divine4'] || false,
-            'spellsbylevel-divine5': viewStateData?.collapsed?.['spellsbylevel-divine5'] || false,
-            'spellsbylevel-divine6': viewStateData?.collapsed?.['spellsbylevel-divine6'] || false,
-            'spellsbylevel-divine7': viewStateData?.collapsed?.['spellsbylevel-divine7'] || false,
-
-            actions: viewStateData?.collapsed?.actions || false,
-            // actions-combat
-            'actions-combat': viewStateData?.collapsed?.['actions-combat'] || false,
-
-            skills: viewStateData?.collapsed?.skills || false,
-            // skills-combat
-            'skills-combat': viewStateData?.collapsed?.['skills-combat'] || false,
-            // skills-proficiencies
-            'skills-proficiencies': viewStateData?.collapsed?.['skills-proficiencies'] || false,
-
-            coins: viewStateData?.collapsed?.coins || false,
-            dailyfoodwater: viewStateData?.collapsed?.dailyfoodwater || false,
-            equipment: viewStateData?.collapsed?.equipment || false,
-            // equipment-proficiencies
-            'equipment-proficiencies': viewStateData?.collapsed?.['equipment-proficiencies'] || false,
-
-            proficiency: viewStateData?.collapsed?.proficiency || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            abilities: viewStateData?.collapsed?.abilities || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            skills: viewStateData?.collapsed?.skills || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            effects: viewStateData?.collapsed?.effects || false,
-            race: viewStateData?.collapsed?.race || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            background: viewStateData?.collapsed?.background || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            class: viewStateData?.collapsed?.class || false,
-            combatDetails: viewStateData?.collapsed?.combatDetails || false,
-            exp: viewStateData?.collapsed?.exp || false,
-            proficiencyDetails: viewStateData?.collapsed?.proficiencyDetails || false,
-            slotsperlevel: viewStateData?.collapsed?.slotsperlevel || false,
-            properties: viewStateData?.collapsed?.properties || false,
+        // search and filter
+        this.searchAndFilter = {
+            'inv-search': '',
+            'inv-filter': '',
         };
     }
 
     /**
-     * @summary: get viewState data (if it exists), parse it out if applicable, always return fresh object
-     * @param {*} actor - actor object
-     * @returns ActorViewState
+     * @summary: init viewstate by retrieving current viewstate data (if any stored on object), validating it and resetting the flag to the object (new instance)
+     * @param {object} obj - actor, item ...
      */
-    static getViewState(actor) {
+    static initViewState(obj) {
         // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
-        const currentViewStateData = actor.getFlag('world', 'viewState');
-        this._viewState = new ViewState(currentViewStateData);
-        actor.setFlag('world', 'viewState', this._viewState);
-        return this._viewState;
+        const currentViewStateData = obj.getFlag('world', 'viewState');
+        const newInstance = new ViewState(currentViewStateData);
+        obj.setFlag('world', 'viewState', newInstance);
     }
 
     /**
-     * @summary: save viewstate data
+     * @summary: update the viewstate data and save it too the object
      * @param {object} obj - actor, item ...
      * @param {string} type - type of viewstate data, collapsed, checked ...
      * @param {string} control - target control
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
-    static setViewState(obj, type, control, value) {
-        // update value for type.control - i.e. collapsed.weapons
-        this._viewState[type][control] = value;
-
-        // todo: up in the air, where is the best hijack, suggestions ranged to even set to user object, which frankly seems great
+    static updateViewState(obj, type, control, value) {
         // skip render bit ~ lets discuss
         window.skipRender = true;
 
-        // update viewState data to actor (flags)
-        obj.setFlag('world', 'viewState', this._viewState);
+        // get current viewstate data
+        const viewStateData = obj.getFlag('world', 'viewState');
+
+        // update value for type.control - i.e. collapsed.weapons
+        viewStateData[type][control] = value;
+
+        // update viewState data to obj (flags)
+        obj.setFlag('world', 'viewState', viewStateData);
     }
 }
 
@@ -156,9 +147,8 @@ export class ARSActorSheet extends ActorSheet {
      * getData function is an asynchronous function that prepares and returns data for the actor sheet
      */
     async getData() {
-        // todo: better hook to put this in ? this seems like the best place but what do I know...
         // get/set viewstate for lifespan of app
-        ViewState.getViewState(this.actor);
+        ViewState.initViewState(this.actor);
 
         const sheetData = super.getData();
 
@@ -780,7 +770,7 @@ export class ARSActorSheet extends ActorSheet {
             else header.removeClass('ars_clps_on');
 
             // update viewState data
-            ViewState.setViewState(actor, 'collapsed', control, open);
+            ViewState.updateViewState(actor, 'collapsed', control, open);
 
             // dont bubble
             return false;
