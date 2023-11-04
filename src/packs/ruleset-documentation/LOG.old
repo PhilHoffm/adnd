@@ -1,19 +1,8 @@
-<<<<<<< HEAD
-2023/11/03-12:51:35.788 9aac Recovering log #1204
-2023/11/03-12:51:35.899 9aac Delete type=0 #1204
-2023/11/03-12:51:35.900 9aac Delete type=3 #1202
-2023/11/03-13:03:23.617 9138 Level-0 table #1209: started
-2023/11/03-13:03:23.617 9138 Level-0 table #1209: 0 bytes OK
-2023/11/03-13:03:23.658 9138 Delete type=0 #1207
-2023/11/03-13:03:23.817 9138 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2023/11/03-13:03:23.817 9138 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-=======
-2023/11/03-12:42:06.593 2f44 Recovering log #1200
-2023/11/03-12:42:06.813 2f44 Delete type=0 #1200
-2023/11/03-12:42:06.814 2f44 Delete type=3 #1198
-2023/11/03-12:51:05.032 9138 Level-0 table #1205: started
-2023/11/03-12:51:05.032 9138 Level-0 table #1205: 0 bytes OK
-2023/11/03-12:51:05.149 9138 Delete type=0 #1203
-2023/11/03-12:51:05.265 9138 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
-2023/11/03-12:51:05.265 9138 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
->>>>>>> main
+2023/11/03-18:17:06.967 840c Recovering log #1216
+2023/11/03-18:17:07.100 840c Delete type=0 #1216
+2023/11/03-18:17:07.100 840c Delete type=3 #1214
+2023/11/03-18:17:42.365 9138 Level-0 table #1221: started
+2023/11/03-18:17:42.365 9138 Level-0 table #1221: 0 bytes OK
+2023/11/03-18:17:42.407 9138 Delete type=0 #1219
+2023/11/03-18:17:42.448 9138 Manual compaction at level-0 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)
+2023/11/03-18:17:42.448 9138 Manual compaction at level-1 from '!folders!U2Ldt7aJweDVZVtI' @ 72057594037927935 : 1 .. '!journal.pages!kzvNpONYJCTf5kXR.zYTMKaYSzDqohEDH' @ 0 : 0; will stop at (end)

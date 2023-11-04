@@ -5,11 +5,6 @@
     <div class="spells-list">
 
         {{#each system.memorizations as |slotData spellType|}}
-
-            {{!-- {{log "memorization-block.hbs slotData" slotData}} --}}
-            {{!-- <fieldset class="border-top">
-                    <legend>{{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}</legend> --}}
-
             <div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'spells-' (toLowerCase spellType))) }} ars_clps_on{{/if}}"
                 data-vs-control="spells-{{spellType}}">
                 {{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}
@@ -35,20 +30,14 @@
                 {{#each slotData.spellslots.value as |slotCount level| }}
                     {{!-- {{log "memorization-block.hbs slotCount" slotCount}} --}}
                     {{#if slotCount}}
-                        <li class="memslot-collapse memslotlevel.{{level}}" data-type="{{spellType}}"
+                        <li class="memslot-collapse memslotlevel.{{level}} ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat (concat 'spellsbylevel-' (toLowerCase spellType) level))) }} ars_clps_on{{/if}}"
+                            data-vs-control="spellsbylevel-{{spellType}}{{level}}" data-type="{{spellType}}"
                             data-level="{{level}}">
-                            <a class="memorization-controls toggle-collapse" data-action="toggle-collapse"
-                                data-tooltip="" id="memslot-tooltip-{{spellType}}-{{level}}">
-                                <i style="vertical-align: middle;font-size: 1.4em;" class="fas fa-caret-right"
-                                    id="memslot-icon-{{spellType}}-{{level}}">
-                                </i>
-                                {{ localize "ARS.spell" }} {{localize "ARS.level"}}
-                                {{level}}
+                            {{ localize "ARS.spell" }} {{localize "ARS.level"}}
+                            {{level}}
                             </a>
                         </li>
-                        <div class="memslot-expanded memslotlevel.{{level}}"
-                            {{!-- style="display: {{#if (lookup (lookup @root.actor.flags.world.memslotview spellType) level) }}block{{else}}none{{/if}}"  --}}
-                            style="display:none" id="memslot-expand-{{spellType}}-{{level}}">
+                        <div class="ars_clps_container">
                             {{#each (lookup slotData.memslots level) as | memslot slotindex|}}
                                 <li class="memorization-slot item reveal-hidden flexrow{{#if memslot.cast}} memorization-used{{/if}}"
                                     data-control-type="memorization" data-id="{{memslot.id}}"

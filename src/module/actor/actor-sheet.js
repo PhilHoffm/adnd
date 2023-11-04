@@ -23,18 +23,52 @@ class ViewState {
         this.collapsed = {
             combat: viewStateData?.collapsed?.combat || false,
             weapons: viewStateData?.collapsed?.weapons || false,
-            spells: viewStateData?.collapsed?.spells || false,  
+            spells: viewStateData?.collapsed?.spells || false,
+
+            'spells-arcane': viewStateData?.collapsed?.['spells-arcane'] || false,
+            'spellsbylevel-arcane0': viewStateData?.collapsed?.['spellsbylevel-arcane0'] || false,
+            'spellsbylevel-arcane1': viewStateData?.collapsed?.['spellsbylevel-arcane1'] || false,
+            'spellsbylevel-arcane2': viewStateData?.collapsed?.['spellsbylevel-arcane2'] || false,
+            'spellsbylevel-arcane3': viewStateData?.collapsed?.['spellsbylevel-arcane3'] || false,
+            'spellsbylevel-arcane4': viewStateData?.collapsed?.['spellsbylevel-arcane4'] || false,
+            'spellsbylevel-arcane5': viewStateData?.collapsed?.['spellsbylevel-arcane5'] || false,
+            'spellsbylevel-arcane6': viewStateData?.collapsed?.['spellsbylevel-arcane6'] || false,
+            'spellsbylevel-arcane7': viewStateData?.collapsed?.['spellsbylevel-arcane7'] || false,
+            'spellsbylevel-arcane8': viewStateData?.collapsed?.['spellsbylevel-arcane8'] || false,
+            'spellsbylevel-arcane9': viewStateData?.collapsed?.['spellsbylevel-arcane9'] || false,
+
+            'spells-divine': viewStateData?.collapsed?.['spells-divine'] || false,
+            'spellsbylevel-divine0': viewStateData?.collapsed?.['spellsbylevel-divine0'] || false,
+            'spellsbylevel-divine1': viewStateData?.collapsed?.['spellsbylevel-divine1'] || false,
+            'spellsbylevel-divine2': viewStateData?.collapsed?.['spellsbylevel-divine2'] || false,
+            'spellsbylevel-divine3': viewStateData?.collapsed?.['spellsbylevel-divine3'] || false,
+            'spellsbylevel-divine4': viewStateData?.collapsed?.['spellsbylevel-divine4'] || false,
+            'spellsbylevel-divine5': viewStateData?.collapsed?.['spellsbylevel-divine5'] || false,
+            'spellsbylevel-divine6': viewStateData?.collapsed?.['spellsbylevel-divine6'] || false,
+            'spellsbylevel-divine7': viewStateData?.collapsed?.['spellsbylevel-divine7'] || false,
+
             actions: viewStateData?.collapsed?.actions || false,
+            // actions-combat
+            'actions-combat': viewStateData?.collapsed?.['actions-combat'] || false,
+
             skills: viewStateData?.collapsed?.skills || false,
+            // skills-combat
+            'skills-combat': viewStateData?.collapsed?.['skills-combat'] || false,
+            // skills-proficiencies
+            'skills-proficiencies': viewStateData?.collapsed?.['skills-proficiencies'] || false,
+
             coins: viewStateData?.collapsed?.coins || false,
             dailyfoodwater: viewStateData?.collapsed?.dailyfoodwater || false,
             equipment: viewStateData?.collapsed?.equipment || false,
+            // equipment-proficiencies
+            'equipment-proficiencies': viewStateData?.collapsed?.['equipment-proficiencies'] || false,
+
             proficiency: viewStateData?.collapsed?.proficiency || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
             abilities: viewStateData?.collapsed?.abilities || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
             skills: viewStateData?.collapsed?.skills || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
             effects: viewStateData?.collapsed?.effects || false,
-            race: viewStateData?.collapsed?.race || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
-            background: viewStateData?.collapsed?.background || false,  // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            race: viewStateData?.collapsed?.race || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
+            background: viewStateData?.collapsed?.background || false, // todo: these share the same template so I cant target - solution is we need to generate the .general-headers with the correct attribute by type while looping/creation
             class: viewStateData?.collapsed?.class || false,
             combatDetails: viewStateData?.collapsed?.combatDetails || false,
             exp: viewStateData?.collapsed?.exp || false,
@@ -65,7 +99,6 @@ class ViewState {
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
     static setViewState(obj, type, control, value) {
-
         // update value for type.control - i.e. collapsed.weapons
         this._viewState[type][control] = value;
 
@@ -75,7 +108,6 @@ class ViewState {
 
         // update viewState data to actor (flags)
         obj.setFlag('world', 'viewState', this._viewState);
-
     }
 }
 
@@ -1101,15 +1133,6 @@ export class ARSActorSheet extends ActorSheet {
      * Initialize collapsables
      */
     initializeCollapseables(html) {
-        //initialize memslot state
-        const listItems = html[0].querySelectorAll('.memslot-collapse');
-        listItems.forEach((item) => {
-            const spellType = item.getAttribute('data-type');
-            const level = item.getAttribute('data-level');
-            const key = `${spellType}-${level}`;
-            this.toggleMemorizationCollapseable(html, key, true);
-        });
-
         // initialize containers
         const listContainers = html[0].querySelectorAll('.container-collapse');
         listContainers.forEach((item) => {
@@ -1117,53 +1140,6 @@ export class ARSActorSheet extends ActorSheet {
             const containerKey = containerId;
             this.toggleInventoryCollapseable(html, containerKey, true);
         });
-    }
-
-    /**
-     *
-     * Toggle memorization collapseable or initialize (skipSet)
-     *
-     * @param {*} localKey
-     * @param {*} skipSet
-     *
-     */
-    toggleMemorizationCollapseable(html, localKey, skipSet = false) {
-        const id = this.actor.id;
-        const saveKey = `${id}-${localKey}}`;
-
-        const tooltipElem = html.find(`#memslot-tooltip-${localKey}`)[0];
-        const iconElem = html.find(`#memslot-icon-${localKey}`)[0];
-        const expandElem = html.find(`#memslot-expand-${localKey}`)[0];
-
-        // const tooltipElem = document.getElementById(`tooltip-${localKey}`);
-        // const iconElem = document.getElementById(`icon-${localKey}`);
-        // const expandElem = document.getElementById(`expand-${localKey}`);
-
-        const localStorageData = localStorage.getItem(saveKey);
-        let isCollapsed = localStorageData === 'true' || localStorageData === undefined || localStorageData === null;
-
-        if (!skipSet) localStorage.setItem(saveKey, !isCollapsed);
-        const currentCollapsed = skipSet ? isCollapsed : !isCollapsed;
-        if (currentCollapsed) {
-            tooltipElem.setAttribute('data-tooltip', game.i18n.localize('ARS.tooltip.expandview'));
-            iconElem.classList.remove('fa-caret-down');
-            iconElem.classList.add('fa-caret-right');
-            expandElem.style.display = 'none';
-        } else {
-            tooltipElem.setAttribute('data-tooltip', game.i18n.localize('ARS.tooltip.collapseview'));
-            iconElem.classList.remove('fa-caret-right');
-            iconElem.classList.add('fa-caret-down');
-            expandElem.style.display = 'block';
-        }
-        // console.log("actor-sheet.js toggleMemorizationCollapseable", {
-        //     html,
-        //     tooltipElem,
-        //     iconElem,
-        //     expandElem,
-        //     isCollapsed,
-        //     currentCollapsed,
-        //     localKey,
-        // });
     }
 
     /**
@@ -1489,28 +1465,22 @@ export class ARSActorSheet extends ActorSheet {
             // if (await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`)) {
 
             let confirmed = false;
-            if (['toggle-collapse'].includes(actionToPerform)) {
-                const rootHtml = $(element).closest('.app');
-                const localKey = `${type}-${level}`;
-                this.toggleMemorizationCollapseable(rootHtml, localKey);
-            } else {
-                confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
-                switch (actionToPerform) {
-                    case 'remove':
-                        memSlots[type][level][index] = {
-                            name: null,
-                            img: null,
-                            id: null,
-                            uuid: null,
-                            cast: false,
-                            level: level,
-                        };
-                        break;
+            confirmed = await dialogManager.confirm(`Are you sure you want to ${actionToPerform} this spell?`);
+            switch (actionToPerform) {
+                case 'remove':
+                    memSlots[type][level][index] = {
+                        name: null,
+                        img: null,
+                        id: null,
+                        uuid: null,
+                        cast: false,
+                        level: level,
+                    };
+                    break;
 
-                    case 'toggle':
-                        memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
-                        break;
-                }
+                case 'toggle':
+                    memSlots[type][level][index].cast = !memSlots[type][level][index].cast;
+                    break;
             }
 
             if (confirmed)
