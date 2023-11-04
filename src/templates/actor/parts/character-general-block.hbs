@@ -3,7 +3,8 @@
 {{#if isPC}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.combat" }}</legend> --}}
-    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.combatDetails}} ars_clps_on{{/if}}" data-vs-control="combatDetails">{{ localize "ARS.combat" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.combatDetails}} ars_clps_on{{/if}}"
+        data-vs-control="combatDetails">{{ localize "ARS.combat" }}</div>
     {{!-- PC stuff --}}
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
@@ -24,16 +25,17 @@
                     value="{{system.attributes.ac.value}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div>
-                <input class="resource" type="number" name="system.attributes.hp.base" value="{{system.attributes.hp.base}}"
-                    data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
+                <input class="resource" type="number" name="system.attributes.hp.base"
+                    value="{{system.attributes.hp.base}}" data-dtype="Number" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.attributes.hp.value"
                     value="{{system.attributes.hp.value}}" data-dtype="Number" />
             </div>
             <div>
-                <input class="resource" type="number" name="system.attributes.hp.max" value="{{system.attributes.hp.max}}"
-                    data-dtype="Number" {{#unless isGM}}readonly{{else}}{{#if actor.classes}}readonly{{/if}}{{/unless}} />
+                <input class="resource" type="number" name="system.attributes.hp.max"
+                    value="{{system.attributes.hp.max}}" data-dtype="Number"
+                    {{#unless isGM}}readonly{{else}}{{#if actor.classes}}readonly{{/if}}{{/unless}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.attributes.thaco.value"
@@ -45,11 +47,12 @@
             </div>
         </div>
     </div>
-    
+
     {{!-- </fieldset> --}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.exp" }}</legend> --}}
-    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.exp}} ars_clps_on{{/if}}" data-vs-control="exp">{{ localize "ARS.exp" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.exp}} ars_clps_on{{/if}}"
+        data-vs-control="exp">{{ localize "ARS.exp" }}</div>
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
             <label class="general-xp">Total Earned</label>
@@ -60,20 +63,22 @@
                 <input type="number" name="system.xp" value="{{system.xp}}" {{#unless isGM}}readonly{{/unless}} />
             </div>
             <div class="flexrow">
-                <input type="number" name="system.applyxp" value="{{system.applyxp}}" {{#unless isGM}}readonly{{/unless}} />
+                <input type="number" name="system.applyxp" value="{{system.applyxp}}"
+                    {{#unless isGM}}readonly{{/unless}} />
                 {{#if system.applyxp}}
-                    <button style="line-height:normal;" class="apply-experience" data-tooltip="Apply awarded experience"><i
-                            class="fas fa-trophy"></i><label
+                    <button style="line-height:normal;" class="apply-experience"
+                        data-tooltip="Apply awarded experience"><i class="fas fa-trophy"></i><label
                             class="general-xpearned">{{localize "ARS.apply"}}</label></button>
                 {{/if}}
             </div>
         </div>
     </div>
-    
+
     {{!-- </fieldset> --}}
     {{!-- <fieldset class="border-top">
         <legend>{{ localize "ARS.actorsheet.general.proficiency" }}</legend> --}}
-    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.proficiencyDetails}} ars_clps_on{{/if}}" data-vs-control="proficiencyDetails">{{ localize "ARS.actorsheet.general.proficiency" }}</div>
+    <div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.proficiencyDetails}} ars_clps_on{{/if}}"
+        data-vs-control="proficiencyDetails">{{ localize "ARS.actorsheet.general.proficiency" }}</div>
     <div class="ars_clps_container">
         <div class="general-subheader flexrow">
             <label class="general-label">{{localize "ARS.actorsheet.general.penalty"}}</label>
@@ -100,7 +105,7 @@
             </div>
         </div>
     </div>
-    
+
     {{!-- </fieldset> --}}
 
 
@@ -116,16 +121,18 @@
         </div>
         <div class="general-config flexrow">
             <div>
-                <input class="resource" type="number" name="system.attributes.hp.max" value="{{system.attributes.hp.max}}"
-                    data-dtype="Number" {{#if @root.actor.classes}}readonly{{/if}} />
+                <input class="resource" type="number" name="system.attributes.hp.max"
+                    value="{{system.attributes.hp.max}}" data-dtype="Number"
+                    {{#if @root.actor.classes}}readonly{{/if}} />
             </div>
             <div>
                 <input class="resource" type="number" name="system.resistances.weapon.magicpotency"
                     value="{{system.resistances.weapon.magicpotency}}" data-dtype="Number" />
             </div>
         </div>
-        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a class="weapon-metal-controls create-entry"
-                data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+        <div class="title weapon-metal-label">Weapon Substance Vulnerability<a
+                class="weapon-metal-controls create-entry" data-tooltip="{{localize "ARS.add" }}"
+                data-action="create"><i class="fas fa-plus"></i></a></div>
         {{#each system.resistances.weapon.metals as |metal index|}}
             <li style="list-style-type: none;" class="weapon-metal-protection" data-index={{index}}>
                 <div class="flexrow">
@@ -148,22 +155,23 @@
         {{/each}}
         {{!-- </fieldset> --}}
     </div>
-    
+
 {{/if}}
 
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.slotsperlevel" }}</legend> --}}
 
-<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.slotsperlevel}} ars_clps_on{{/if}}" data-vs-control="slotsperlevel">{{ localize "ARS.slotsperlevel" }}</div>
+<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.slotsperlevel}} ars_clps_on{{/if}}"
+    data-vs-control="slotsperlevel">{{ localize "ARS.slotsperlevel" }}</div>
 
 <div class="ars_clps_container">
     <div class="general-subheader center flexrow">
-    <div style="flex-grow: 2;" class="class-spelltype" data-tooltip="Spell class type">Type</div>
-    <div class="class-casterlevel" data-tooltip="Caster Level">Level</div>
-    <div class="class-null"></div>
-    {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
-        <div class="class-spell-levelX">{{index}}</div>
-    {{/each}}
+        <div style="flex-grow: 2;" class="class-spelltype" data-tooltip="Spell class type">Type</div>
+        <div class="class-casterlevel" data-tooltip="Caster Level">Level</div>
+        <div class="class-null"></div>
+        {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
+            <div class="class-spell-levelX">{{index}}</div>
+        {{/each}}
     </div>
     <div class="class-rank-header">
         <div class="flexrow">
@@ -175,7 +183,7 @@
                     value="{{system.spellInfo.level.arcane.value}}" data-dtype="Number" />
             </div>
             <div>
-                
+
             </div>
             {{#each system.spellInfo.slots.arcane.value as |lvl index| }}
                 <div class="class-spell-levelX">
@@ -212,8 +220,10 @@
 {{!-- <fieldset class="border-top">
     <legend>{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
             data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend> --}}
-<div class="general-header ars_clps{{#if actor.flags.world.viewState.collapsed.properties}} ars_clps_on{{/if}}" data-vs-control="properties">{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
-        data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></div>
+<div class="general-header ars_clps{{#if (lookup actor.flags.world.viewState.collapsed.properties (concat 'properties-' tab) )}} ars_clps_on{{/if}}"
+    data-vs-control="properties-" {{tab}}>{{ localize "ARS.properties" }} <a
+        class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create"><i
+            class="fas fa-plus"></i></a></div>
 <div class="general-properties-row ars_clps_container">
     {{#if system.properties }}
         {{#each system.properties as |property index|}}

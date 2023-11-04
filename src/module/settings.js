@@ -527,7 +527,7 @@ export const registerSystemSettings = function () {
         hint: 'SETTINGS.floatingHudAllowPlayerTT',
         scope: 'client',
         config: true,
-        default: false,
+        default: true,
         restricted: true,
         type: Boolean,
         onChange: (floatingHudAllowPlayer) => {

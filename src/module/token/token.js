@@ -801,7 +801,7 @@ export class ARSTokenDocument extends TokenDocument {
         const shouldUpdate = disable || game.ars.config.settings.automateEncumbrance;
         if (!shouldUpdate) return;
 
-        console.trace('updateEncumbranceStatus START');
+        // console.trace('updateEncumbranceStatus START');
         // `encumbranceState` holds the current encumbrance state of the actor
         const encumbranceState = this.actor.encumbrance;
 

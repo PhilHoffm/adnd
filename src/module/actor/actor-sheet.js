@@ -417,7 +417,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     //TODO revisit this and split out container management?
     async _onSortItem(event, itemData) {
-        console.trace('actor-sheet.js _onSortItem ', { event, itemData });
+        // console.trace('actor-sheet.js _onSortItem ', { event, itemData });
 
         // Get the drag source and its siblings
         const source = this.actor.items.get(itemData._id);
@@ -950,8 +950,6 @@ export class ARSActorSheet extends ActorSheet {
             );
 
             // Active Effect management
-            // TODO switch to a non-jquery for all the event listeners at some point
-            // html[0].querySelector(".effect-control").addEventListener("click", ev => onManageActiveEffect(ev, this.document));
             btnEffectControl.click((ev) => onManageActiveEffect(ev, this.document));
 
             // memorization controls
