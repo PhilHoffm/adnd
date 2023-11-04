@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Friz Quadrata:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
 .fa-times,
 .fa-minus,
 .fa-asterisk,
@@ -144,7 +143,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Friz Quadrata", sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 .sheet nav.sheet-tabs,
@@ -871,7 +870,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: "Friz Quadrata", sans-serif;
+  font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
 #action-sheet > section > form > section > div.short-editor > div > div {
