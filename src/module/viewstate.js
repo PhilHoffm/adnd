@@ -49,6 +49,8 @@ export class ViewState {
             'proficiencyDetails',
             'slotsperlevel',
             'properties',
+            'itembytypelist-ability',
+            'itembytypelist-proficiency',
         ];
 
         this.collapsed = Object.fromEntries(keys.map((key) => [key, viewStateData?.collapsed?.[key] ?? false]));
