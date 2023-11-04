@@ -212,14 +212,9 @@
         </div>
     </div>
 </div>
-
-
 {{!-- </fieldset> --}}
 
 {{!-- properties --}}
-{{!-- <fieldset class="border-top">
-    <legend>{{ localize "ARS.properties" }} <a class="general-properties-controls create-entry"
-            data-tooltip="{{localize "ARS.add" }}" data-action="create"><i class="fas fa-plus"></i></a></legend> --}}
 <div class="general-header ars_clps{{#if (lookup actor.flags.world.viewState.collapsed.properties (concat 'properties-' tab) )}} ars_clps_on{{/if}}"
     data-vs-control="properties-" {{tab}}>{{ localize "ARS.properties" }} <a
         class="general-properties-controls create-entry" data-tooltip="{{localize "ARS.add" }}" data-action="create"><i
