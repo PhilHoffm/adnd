@@ -1,19 +1,15 @@
-{{!-- <fieldset> --}}
 {{log "itemByTypeList-block.hbs" this}}
-{{#each itemsByTypeList as |category id|}}
-    {{!-- <fieldset class="border-top"> --}}
-    <div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'proficiency-' tab))}} ars_clps_on{{/if}}"
-        data-vs-control="proficiency-{{tab}}">
-        {{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create"
-            data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a>
+{{#each itemsByTypeList as |catagory id|}}
+    <div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat (concat 'itembytypelist-' @root.tab) catagory)) }} ars_clps_on{{/if}}"
+        data-vs-control="itembytypelist-{{@root.tab}}{{catagory}}">
+        {{ localize (concat "ARS.inventoryTypes." catagory) }}<a class="item-control item-create"
+            data-tooltip="Create item" data-type="{{catagory}}"><i class="fas fa-plus"></i></a>
     </div>
-    {{!-- <legend>{{ localize (concat "ARS.inventoryTypes." category) }}<a class="item-control item-create"
-            data-tooltip="Create item" data-type="{{category}}"><i class="fas fa-plus"></i></a></legend> --}}
-    <div class="category inventory ars_clps_container">
+    <div class="catagory inventory ars_clps_container">
 
-        {{#if (lookup ../actor (lookup ../config.inventoryTypeMaps category))}}
+        {{#if (lookup ../actor (lookup ../config.inventoryTypeMaps catagory))}}
             <div class="item item-list">
-                {{#each (lookup ../actor (lookup ../config.inventoryTypeMaps category)) as |item id|}}
+                {{#each (lookup ../actor (lookup ../config.inventoryTypeMaps catagory)) as |item id|}}
                     <li class="item item-entry flexrow reveal-hidden" data-uuid="{{item.uuid}}" data-id="{{item.id}}"
                         data-type="{{item.type}}">
                         <div class="item-image" data-id="{{item.id}}"><img src="{{item.img}}"
@@ -32,8 +28,4 @@
             </div>
         {{/if}}
     </div>
-    {{!-- {{/if}} --}}
-    {{!-- </fieldset> --}}
-    {{!-- <div class="general-footer"></div> --}}
 {{/each}}
-{{!-- </fieldset> --}}
