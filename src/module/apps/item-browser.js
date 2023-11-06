@@ -153,12 +153,14 @@ export class ARSItemBrowser extends Application {
     async getData() {
         const data = await super.getData();
 
+        data.documentTypes = ['all', ...game.system.documentTypes.Item];
         data.this = this;
         data.filters = this.filters;
         data.game = game;
         data.config = ARS;
 
         data.items = this.items;
+
         // filter item list by source
         if (this.filters.source && this.filters.source !== 'all') {
             data.items = data.items.filter((i) => {
@@ -169,7 +171,7 @@ export class ARSItemBrowser extends Application {
         data.items = data.items.filter(
             (i) =>
                 i.isIdentified &&
-                i.type === this.filters.type &&
+                (i.type === this.filters.type || this.filters.type === 'all') &&
                 (!this.filters.general.name || i.name.match(new RegExp(`${this.filters.general.name}`, 'ig')))
         );
 
