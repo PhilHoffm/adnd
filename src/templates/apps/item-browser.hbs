@@ -21,9 +21,9 @@
                 <div class="filter-item-type">
                     <select class="filter-item-type" name="item-type">
                         {{#select 'item-type'}}
-                            <option value="{{filters.type}}">{{localize filters.type}}</option>
+                            <option value="{{filters.type}}">{{capfirst (localize filters.type)}}</option>
                             {{#each @root.documentTypes}}
-                                <option value="{{this}}">{{localize this}}</option>
+                                <option value="{{this}}">{{capfirst (localize this)}}</option>
                             {{/each}}
                         {{/select}}
                     </select>
