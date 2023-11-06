@@ -102,7 +102,6 @@ export async function processGMCommand(data = {}) {
     }
 }
 
-// sdfsdf
 /**
  *
  * Run command as GM, final leg (after sending it to socket or directly executed by GM)
@@ -1387,7 +1386,7 @@ export async function rollCombatantInitiative(
     await combat.rollInitiative([combatant.id], {
         formula: formula,
         updateTurn: !startingTurnIndex,
-        messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode },
+        messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode},
     });
     if (initOptions.action) {
         combatant.setFlag('world', 'init.action', initOptions.action);
