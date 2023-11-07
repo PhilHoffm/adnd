@@ -21,7 +21,7 @@
         overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 
         .mini-hud-sa {
-            padding: 2px;
+            padding: 2px 0px 2px 8px;
             background-color: rgb(128, 39, 39);
         }
 
@@ -97,7 +97,7 @@
             border: none;
             margin: 0px;
         }
-
+        .mini-actions-list .mini-action .action-name,
         .item-name {
             color: #fff;
             background: var(--color-border-dark-1);

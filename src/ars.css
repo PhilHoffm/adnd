@@ -742,7 +742,7 @@ div.action-resource-trunc > select {
   overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
-  padding: 2px;
+  padding: 2px 0px 2px 8px;
   background-color: rgb(128, 39, 39);
 }
 .ars-combat-hud .specials-group .mini-hud-sd {
@@ -805,6 +805,7 @@ div.action-resource-trunc > select {
   border: none;
   margin: 0px;
 }
+.ars-combat-hud .action-buttons-menu .mini-actions-list .mini-action .action-name,
 .ars-combat-hud .action-buttons-menu .item-name {
   color: #fff;
   background: var(--color-border-dark-1);
@@ -828,7 +829,6 @@ div.action-resource-trunc > select {
   gap: 1px;
   margin: auto;
   list-style: none;
-  /* background-color: rgba(0, 0, 0, 0.753); */
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
   background-size: 100%;
