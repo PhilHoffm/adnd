@@ -828,7 +828,7 @@ div.action-resource-trunc > select {
   gap: 1px;
   margin: auto;
   list-style: none;
-  background-color: rgba(0, 0, 0, 0.753);
+  /* background-color: rgba(0, 0, 0, 0.753); */
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
   background-size: 100%;
