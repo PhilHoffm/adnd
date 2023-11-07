@@ -235,7 +235,20 @@ export class ARSActorSheet extends ActorSheet {
                 `${this.actor.name} ${game.user.isGM ? 'received' : 'looted'} ${lootCount} ${itemName} from ${
                     sourceActor?.name ?? UNKNOWN_SOURCE
                 }.`,
-                data.data.img
+                data.data.img,
+                {
+                    flags: {
+                        world: {
+                            item: {
+                                item,
+                            },
+                            sourceActor: {
+                                sourceActor,
+                            }
+                        },
+                    },
+                    rollMode: game.user.isGM ? 'selfroll' : undefined,
+                }
             );
             return item;
         }

@@ -171,6 +171,7 @@ export class ARSItemTrade extends Application {
         this.trader = {
             actor: params.trader,
             userId: game.user.id,
+            appId: this.appId,
         };
 
         if (params.customer) {
@@ -184,9 +185,11 @@ export class ARSItemTrade extends Application {
             offer: [],
             // currency: [],
             accepted: false,
+            appId: this.appId,
         };
         this.trader.actor.update({ 'system.tradeInfo': {} });
 
+        this.apps = [];
         console.log('item-trade.js ARSItemTrade this', this);
     }
 
@@ -418,6 +421,7 @@ export class ARSItemTrade extends Application {
 
     _customerAcceptedTradeRequest() {
         SocketManager.notify(game.user.id, this.customer.userId, 'tradeCustomerAcceptedRequest', {});
+        this.apps[this.customer.actor.system.tradeInfo.appId] = this;
     }
 
     /**
