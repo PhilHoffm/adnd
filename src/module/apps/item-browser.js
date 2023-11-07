@@ -458,7 +458,7 @@ export class ARSItemBrowser extends Application {
                     itemData.system.quantity = count;
                     const itemAquired = await actor.createEmbeddedDocuments('Item', [itemData]);
                     console.log('item-browser.js _aquireItem', { itemAquired });
-                    utilitiesManager.chatMessage(
+                    const msg = utilitiesManager.chatMessage(
                         ChatMessage.getSpeaker({ actor: actor }),
                         `Aquired Item`,
                         `${buy ? 'Bought' : 'Took'} ${count} ${itemData.name}` +
@@ -466,7 +466,21 @@ export class ARSItemBrowser extends Application {
                             (changeDetails ? ` and received ${changeDetails} in change` : '') +
                             '.',
                         itemData.img,
-                        game.user.isGM ? 'gmroll' : ''
+                        {
+                            flags: {
+                                world: {
+                                    item: {
+                                        itemAquired,
+                                    },
+                                    details: {
+                                        purchased: buy,
+                                        spent: purchaseDetails,
+                                        change: changeDetails,
+                                    },
+                                },
+                            },
+                            rollMode: game.user.isGM ? 'selfroll' : '',
+                        }
                     );
                     console.log('ITEM-BROWSER', `${actor.name} aquired ${count} ${itemData.name}.`);
                 }

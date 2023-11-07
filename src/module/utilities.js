@@ -1046,9 +1046,11 @@ export function chatMessage(
     };
     mergeObject(chatData, { ...chatCustomData });
 
+    console.log('utilities.js chatMessage()', { speaker, title, message, img, chatCustomData, chatData });
+
     //use user current setting? game.settings.get("core", "rollMode")
     if (chatCustomData.rollMode) ChatMessage.applyRollMode(chatData, chatCustomData.rollMode);
-    ChatMessage.create(chatData);
+    return ChatMessage.create(chatData);
 }
 
 /**
@@ -1386,7 +1388,7 @@ export async function rollCombatantInitiative(
     await combat.rollInitiative([combatant.id], {
         formula: formula,
         updateTurn: !startingTurnIndex,
-        messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode},
+        messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
         combatant.setFlag('world', 'init.action', initOptions.action);

@@ -503,11 +503,12 @@ export class ARSItemSheet extends ItemSheet {
                 ) {
                     const bundle = foundry.utils.deepClone(this.object.system.itemList || []);
                     bundle.push({
+                        // id: data.id ? data.id : data.uuid.split('.').pop(),
                         id: data.id,
                         uuid: data.uuid,
                         sourceuuid: this.object.uuid,
                     });
-                    console.log('item-sheet.js _onDrop bundle', bundle, data);
+                    console.log('item-sheet.js _onDrop itemList', bundle, data);
                     this.object.update({ 'system.itemList': bundle });
                 } else {
                     console.log('item-sheet.js _onDrop already there or is self !', { data }, this.item);
