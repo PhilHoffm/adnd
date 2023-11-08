@@ -6,14 +6,17 @@ import * as actionManager from '../apps/action.js';
  * @implements {FormApplication}
  */
 export class ActionSheet extends FormApplication {
+    constructor(object = {}, options = {}) {
+        super(object, options);
+    }
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             actionId: undefined,
-            classes: ['ars'],
+            classes: ['ars', 'action-sheet'],
             closeOnSubmit: false,
             height: 400,
-            id: 'action-sheet',
+            // id: 'action-sheet',
             resizable: true,
             submitOnChange: true,
             submitOnClose: true,
@@ -23,6 +26,9 @@ export class ActionSheet extends FormApplication {
         });
     }
 
+    get id() {
+        return `${this.object.id}_${this.object.system?.actions[this.options.actionId].id}`;
+    }
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);

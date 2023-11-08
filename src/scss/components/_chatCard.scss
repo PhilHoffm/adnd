@@ -117,7 +117,8 @@
     margin-right: 10px;
 }
 
-.message-content {
+.message-content,
+.window-content {
     .a25-image {
         flex-basis: 25px;
         flex-grow: 0;
@@ -127,7 +128,8 @@
     }
 }
 
-.chat-message {
+.chat-message,
+.app.window-app.ars {
     button {
         border-radius: 8px;
     }
@@ -140,6 +142,7 @@
         margin: 5px;
         margin-bottom: 10px;
     }
+    .window-content,
     .message-content {
         // .weapon-card {
         //     background-color: rgb(201, 184, 165);

@@ -11,9 +11,8 @@ export class ARSCardPopout extends Application {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             classes: ['ars'],
-            height: '600',
-            width: '300',
-            id: 'cardpopoutid',
+            height: '450',
+            width: '330',
             resizable: true,
             template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
             title: 'Card Popout',
@@ -29,10 +28,10 @@ export class ARSCardPopout extends Application {
     };
 
     get id() {
-        return `${this.item.type}_${this.item.uuid}`;
+        return `${this.item.type}_${this.item.id}`;
     }
     get title() {
-        return `${utilitiesManager.capitalize(this.item.type)} Popout`;
+        return `${utilitiesManager.capitalize(this.item.type)} ${this.item.name}`;
     }
 
     get template() {
@@ -40,8 +39,10 @@ export class ARSCardPopout extends Application {
     }
     async getData() {
         let context = await super.getData();
+        this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
+        console.log('cardPopout.js ', { context }, this);
         return context;
     }
 }

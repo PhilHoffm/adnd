@@ -29,7 +29,7 @@ export class ARSCombatHUD extends Application {
             resizable: true,
             // scollY: ['ars-combat-hud'],
         });
-    } // end defaultOptions
+    } // end defaultOptions  d
 
     get id() {
         return `ars-combat-hud-${this.token.id}`;

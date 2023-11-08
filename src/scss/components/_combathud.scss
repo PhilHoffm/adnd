@@ -15,6 +15,16 @@
         margin-bottom: 10px;
     }
 
+    .mini-weapon-list {
+        .noAmmoLeft {
+            opacity: 0.5;
+        }
+    }
+    .mini-actions-list {
+        .noCharges {
+            opacity: 0.5;
+        }
+    }
     /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
     .specials-group {
         color: white;

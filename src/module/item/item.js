@@ -326,8 +326,8 @@ export class ARSItem extends Item {
         const templateType = data.type ? data.type : this.type;
         chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
 
-        // const popoutCard = new ARSCardPopout(cardData);
-        // popoutCard.render(true);
+        const popoutCard = new ARSCardPopout(cardData);
+        popoutCard.render(true);
 
         return ChatMessage.create(chatData);
     }
