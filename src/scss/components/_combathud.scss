@@ -1,8 +1,16 @@
 .ars-combat-hud {
-    // overflow-y: auto;
+    background: transparent;
+    box-shadow: none;
+
+    .window-header {
+        background: var(--ars_purple_dark);
+    }
+
+    .window-content {
+        background: transparent;
+    }
 
     .main-mini-combat-hud {
-        // padding: 3px;
         margin: -8px;
         margin-bottom: 10px;
     }
@@ -13,29 +21,28 @@
         overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 
         .mini-hud-sa {
-            padding: 2px;
+            padding: 2px 0px 2px 8px;
             background-color: rgb(128, 39, 39);
         }
 
         .mini-hud-sd {
-            padding: 2px;
-            background-color: rgb(33, 4, 139);
+            padding: 2px 0px 2px 8px;
+            background-color: var(--ars_navy);
         }
     }
 
     $effect-image-size: 24px;
     .mini-hud-effect {
         padding: 1px;
-        background-color: rgb(0, 77, 4);
+        background-color: var(--ars_purple_dark);
         display: flex;
-        justify-content: flex-start; /* Add this line */
+        justify-content: flex-start;
 
         .effect-image {
             flex: 0 0 $effect-image-size;
             height: $effect-image-size;
             background-size: $effect-image-size;
             border: none;
-            // margin-right: 5px;
             flex-shrink: 1;
         }
     }
@@ -47,21 +54,13 @@
 
         legend {
             color: white;
-            background-color: $hud-background-color;
+            background-color: var(--ars_red);
+            font-size: var(--font-size-12);
+            margin-bottom: 5px;
         }
-
-        // .mini-actions-buttons {
-        //     display: flex;
-        //     flex-wrap: wrap;
-        //     justify-content: center;
-        //     align-items: center;
-        //     gap: 1px;
-        //     margin: auto;
-        //     list-style: none;
-        //     border: 1px solid grey;
-        //     border-radius: 3px;
-        //     background-color: $hud-background-color;
-        // }
+        .item-titles {
+            padding: 0;
+        }
 
         .mini-action-button {
             padding: 1px;
@@ -69,45 +68,61 @@
             height: 50px;
             width: 100%;
             word-wrap: break-word;
-            box-shadow: 0 0 0 3px white;
+            border: 0.5px solid #fff;
+            overflow: hidden;
+
+            .memorization-slot {
+                border: none;
+            }
         }
 
         li.mini-action {
-            height: 49px;
+            height: 50px;
             width: 50px;
+
+            &:hover,
+            &:focus {
+                transform: scale(1.2);
+                cursor: pointer;
+            }
         }
 
         .hud-mini-popup {
-            // border: 2px ridge;
             background-color: black;
-            // border-radius: 10px;
             padding: 1px;
             margin: 2px;
+        }
+
+        .memorization-slot {
+            border: none;
+            margin: 0px;
+        }
+        .mini-actions-list .mini-action .action-name,
+        .item-name {
+            color: #fff;
+            background: var(--color-border-dark-1);
+            height: 15px;
+            position: relative;
+            top: 32px;
+            overflow: hidden;
         }
 
         .hud-actions {
             pointer-events: all;
             margin: 2px;
 
-            legend {
-                background-color: rgb(77, 77, 77);
-                border: none;
-                margin-bottom: 6px;
-            }
-
             .mini-actions-buttons {
                 margin-bottom: 4px;
                 color: white;
                 border: none;
-                // -webkit-text-stroke: 0.25px black;
                 display: flex;
                 flex-wrap: wrap;
-                justify-content: center;
+                justify-content: left;
                 align-items: center;
                 gap: 1px;
                 margin: auto;
                 list-style: none;
-                background-color: $hud-background-color;
+                // background-color: $hud-background-color;
 
                 .with-background-image {
                     background-size: 100%;
@@ -126,60 +141,11 @@
                 }
 
                 .action-name {
-                    border: 1px groove;
+                    border: 0.5px solid #666;
                     text-align: center;
                     font-size: 0.8em;
-                    &:hover,
-                    &:focus {
-                        color: black;
-                        background-color: whitesmoke;
-                        cursor: pointer;
-                    }
-                }
-            }
-
-            .action-name {
-                border: 1px groove;
-                text-align: center;
-                font-size: 0.8em;
-                // font-weight: bold;
-                &:hover,
-                &:focus {
-                    background-color: whitesmoke;
-                    cursor: pointer;
                 }
             }
         }
     } // end action-buttons-menu
-
-    // #floatingHudWindow {
-    //     display: flex;
-    //     position: absolute;
-    //     flex-wrap: wrap;
-    //     justify-content: flex-start;
-    //     align-items: flex-start;
-
-    //     .floating-hud-drag-handle {
-    //         display: flex;
-    //         align-items: center;
-    //         justify-content: center;
-    //         width: 30px;
-    //         height: 30px;
-    //         background-color: black;
-    //         color: white;
-    //         cursor: move;
-    //         border-radius: 50%;
-    //     }
-    //     .mini-actions-list,
-    //     .mini-weapon-list,
-    //     .mini-skills-list,
-    //     .mini-spells-list {
-    //         flex-grow: 0;
-    //         // border-radius: 95%;
-    //         // box-shadow:0 0 0 2px white;
-    //         // .grouping-border {
-    //         //   border-radius: 95%;
-    //         // }
-    //     }
-    // }
 }

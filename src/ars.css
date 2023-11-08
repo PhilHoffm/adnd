@@ -723,7 +723,15 @@ div.action-resource-trunc > select {
 }
 
 .ars-combat-hud {
+  background: transparent;
+  box-shadow: none;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
+}
+.ars-combat-hud .window-header {
+  background: var(--ars_purple_dark);
+}
+.ars-combat-hud .window-content {
+  background: transparent;
 }
 .ars-combat-hud .main-mini-combat-hud {
   margin: -8px;
@@ -731,23 +739,21 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
-  padding: 2px;
+  padding: 2px 0px 2px 8px;
   background-color: rgb(128, 39, 39);
 }
 .ars-combat-hud .specials-group .mini-hud-sd {
-  padding: 2px;
-  background-color: rgb(33, 4, 139);
+  padding: 2px 0px 2px 8px;
+  background-color: var(--ars_navy);
 }
 .ars-combat-hud .mini-hud-effect {
   padding: 1px;
-  background-color: rgb(0, 77, 4);
+  background-color: var(--ars_purple_dark);
   display: flex;
   justify-content: flex-start;
-  /* Add this line */
 }
 .ars-combat-hud .mini-hud-effect .effect-image {
   flex: 0 0 24px;
@@ -763,7 +769,12 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .action-buttons-menu legend {
   color: white;
-  background-color: rgba(0, 0, 0, 0.753);
+  background-color: var(--ars_red);
+  font-size: var(--font-size-12);
+  margin-bottom: 5px;
+}
+.ars-combat-hud .action-buttons-menu .item-titles {
+  padding: 0;
 }
 .ars-combat-hud .action-buttons-menu .mini-action-button {
   padding: 1px;
@@ -771,25 +782,41 @@ div.action-resource-trunc > select {
   height: 50px;
   width: 100%;
   word-wrap: break-word;
-  box-shadow: 0 0 0 3px white;
+  border: 0.5px solid #fff;
+  overflow: hidden;
+}
+.ars-combat-hud .action-buttons-menu .mini-action-button .memorization-slot {
+  border: none;
 }
 .ars-combat-hud .action-buttons-menu li.mini-action {
-  height: 49px;
+  height: 50px;
   width: 50px;
+}
+.ars-combat-hud .action-buttons-menu li.mini-action:hover, .ars-combat-hud .action-buttons-menu li.mini-action:focus {
+  transform: scale(1.2);
+  cursor: pointer;
 }
 .ars-combat-hud .action-buttons-menu .hud-mini-popup {
   background-color: black;
   padding: 1px;
   margin: 2px;
 }
+.ars-combat-hud .action-buttons-menu .memorization-slot {
+  border: none;
+  margin: 0px;
+}
+.ars-combat-hud .action-buttons-menu .mini-actions-list .mini-action .action-name,
+.ars-combat-hud .action-buttons-menu .item-name {
+  color: #fff;
+  background: var(--color-border-dark-1);
+  height: 15px;
+  position: relative;
+  top: 32px;
+  overflow: hidden;
+}
 .ars-combat-hud .action-buttons-menu .hud-actions {
   pointer-events: all;
   margin: 2px;
-}
-.ars-combat-hud .action-buttons-menu .hud-actions legend {
-  background-color: rgb(77, 77, 77);
-  border: none;
-  margin-bottom: 6px;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons {
   margin-bottom: 4px;
@@ -797,12 +824,11 @@ div.action-resource-trunc > select {
   border: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: left;
   align-items: center;
   gap: 1px;
   margin: auto;
   list-style: none;
-  background-color: rgba(0, 0, 0, 0.753);
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .with-background-image {
   background-size: 100%;
@@ -819,23 +845,9 @@ div.action-resource-trunc > select {
   text-shadow: 0 0 3px #918c8c;
 }
 .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name {
-  border: 1px groove;
+  border: 0.5px solid #666;
   text-align: center;
   font-size: 0.8em;
-}
-.ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name:hover, .ars-combat-hud .action-buttons-menu .hud-actions .mini-actions-buttons .action-name:focus {
-  color: black;
-  background-color: whitesmoke;
-  cursor: pointer;
-}
-.ars-combat-hud .action-buttons-menu .hud-actions .action-name {
-  border: 1px groove;
-  text-align: center;
-  font-size: 0.8em;
-}
-.ars-combat-hud .action-buttons-menu .hud-actions .action-name:hover, .ars-combat-hud .action-buttons-menu .hud-actions .action-name:focus {
-  background-color: whitesmoke;
-  cursor: pointer;
 }
 
 .dialog .dialog-content .flexrow {
