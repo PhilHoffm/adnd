@@ -73,9 +73,7 @@
             </div>
         {{/if}}
 
-
         {{!-- weaponslist --}}
-
         <div class="mini-weapon-list hud-actions">
             {{#if actor.weapons.length}}
                 <div class="mini-hud-grouping-border">
@@ -101,7 +99,6 @@
         </div>
 
         {{!-- skillslist --}}
-
         <div class="mini-skills-list hud-actions">
             {{#if actor.skills.length}}
                 <div class="mini-hud-grouping-border">
@@ -122,7 +119,6 @@
         </div>
 
         {{!-- memorizationlist --}}
-
         <div class="mini-spells-list hud-actions">
             {{#if actor.hasSpellSlots}}
                 <div class="mini-hud-grouping-border">
@@ -142,7 +138,7 @@
                                                         data-index="{{slotindex}}" data-type="{{spellType}}"
                                                         data-owned="{{memslot.owned}}" data-tooltip="{{memslot.name}}"
                                                         style="background-image: url('{{memslot.img}}')">
-                                                        <div class="mini-action-button action-name item-name rollable spellCard-roll"
+                                                        <div class="mini-action-button action-name rollable spellCard-roll"
                                                             data-id="{{memslot.id}}">
                                                             <div class="item-name">{{memslot.name}}</div>
                                                         </div>

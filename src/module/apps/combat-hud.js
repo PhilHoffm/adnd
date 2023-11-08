@@ -62,31 +62,11 @@ export class ARSCombatHUD extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        //listeners for button clicks
-        // weapon/skills
-        // Attach click event listeners to elements with the 'chatCard-roll' class
-        const chatCardRoll = html.find('.chatCard-roll');
-        chatCardRoll.each((i, chatCard) => {
-            chatCard.addEventListener('click', (event) => {
-                // Assuming `_itemChatRoll` is a method on this.actor.sheet that handles the event
-                this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(event);
-            });
-        });
+        const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll, .actionCard-roll');
 
-        // Attach click event listeners to elements with the 'spellCard-roll' class
-        const spellCardRoll = html.find('.spellCard-roll');
-        spellCardRoll.each((i, spellCard) => {
-            $(spellCard).on('click', (event) => {
-                this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(event);
-            });
-        });
-
-        // Attach click event listeners to elements with the 'actionCard-roll' class
-        const actionCardRoll = html.find('.actionCard-roll');
-        actionCardRoll.each((i, actionCard) => {
-            $(actionCard).on('click', (event) => {
-                this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(event);
-            });
+        // weapon/skills/spells...
+        btnMiniHud.click((e) => {
+            this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(e);
         });
     } // end activateListeners
 
