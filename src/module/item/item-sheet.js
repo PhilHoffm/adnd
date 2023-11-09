@@ -220,8 +220,6 @@ export class ARSItemSheet extends ItemSheet {
     activateListeners(html) {
         super.activateListeners(html);
 
-        console.log('activateListeners ITEM=>>>>>>>>>>>>>', html[0]);
-
         // this only works for compendium/world items
         if (!this.item.isOwned) {
             let _dragLinkHandler = (event) => {

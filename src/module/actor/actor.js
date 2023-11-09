@@ -3144,10 +3144,6 @@ export class ARSActor extends Actor {
     getSaveModifiersFromEffects(saveType, action = null, sourceItem = null) {
         // const effectMods = ['@mods.saves.all', `@mods.saves.${saveType}`];
         const effectMods = this.getSystemSaveModifiers(action);
-        // if (this.system?.mods?.saves?.all)
-        //   effectMods.push('@mods.saves.all');
-        // if (this.system?.mods?.saves?.[`${saveType}`])
-        //   effectMods.push(`@mods.saves.${saveType}`);
         const modes = game.ars.const.ACTIVE_EFFECT_MODES;
         for (const effect of this.getActiveEffects()) {
             for (const change of effect.changes) {
@@ -3157,8 +3153,8 @@ export class ARSActor extends Actor {
                         if (details.properties) {
                             if (
                                 (action && action.properties.length) ||
-                                sourceItem.type === 'spell' ||
-                                sourceItem.system.attributes?.properties?.length
+                                (sourceItem &&
+                                    (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
                             ) {
                                 const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
                                 const effectProperties = details.properties

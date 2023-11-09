@@ -565,12 +565,12 @@ ol.subdirectory {
   flex-shrink: 1;
 }
 
-#action-sheet .general-properties-column {
+.action-sheet .general-properties-column {
   float: left;
   width: 33.33%;
   padding: 5px;
 }
-#action-sheet .general-properties-row:after {
+.action-sheet .general-properties-row:after {
   content: "";
   display: table;
   clear: both;
@@ -588,11 +588,11 @@ ol.subdirectory {
   background-color: rgb(212, 212, 211);
 }
 
-#action-sheet.action-name {
+.action-sheet.action-name {
   flex: auto 1;
 }
 
-#action-sheet .action-image {
+.action-sheet .action-image {
   flex: 0 0 24px;
   height: 24px;
   width: 24px;
@@ -736,6 +736,12 @@ div.action-resource-trunc > select {
 .ars-combat-hud .main-mini-combat-hud {
   margin: -8px;
   margin-bottom: 10px;
+}
+.ars-combat-hud .mini-weapon-list .noAmmoLeft {
+  opacity: 0.5;
+}
+.ars-combat-hud .mini-actions-list .noCharges {
+  opacity: 0.5;
 }
 .ars-combat-hud .specials-group {
   color: white;
@@ -888,7 +894,7 @@ div.action-resource-trunc > select {
   font-family: "Book Antiqua", "Sitka", sans-serif;
 }
 
-#action-sheet > section > form > section > div.short-editor > div > div {
+.action-sheet > section > form > section > div.short-editor > div > div {
   min-height: 150px;
 }
 
@@ -2201,45 +2207,69 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 10px;
 }
 
-.message-content .a25-image {
+.message-content .a25-image,
+.window-content .a25-image {
   flex-basis: 25px;
   flex-grow: 0;
 }
-.message-content .a25-image img {
+.message-content .a25-image img,
+.window-content .a25-image img {
   vertical-align: middle;
 }
 
-.chat-message button {
+.chat-message button,
+.app.window-app.ars button {
   border-radius: 8px;
 }
-.chat-message select {
+.chat-message select,
+.app.window-app.ars select {
   border-radius: 8px;
 }
 .chat-message .hpadjustment,
-.chat-message .testResult {
+.chat-message .testResult,
+.app.window-app.ars .hpadjustment,
+.app.window-app.ars .testResult {
   margin: 5px;
   margin-bottom: 10px;
 }
-.chat-message .message-content .action-title {
+.chat-message .window-content .action-title,
+.chat-message .message-content .action-title,
+.app.window-app.ars .window-content .action-title,
+.app.window-app.ars .message-content .action-title {
   font-weight: bold;
   font-size: 1.3em;
   color: red;
   text-align: center;
 }
-.chat-message .message-content .chatCard-description {
+.chat-message .window-content .chatCard-description,
+.chat-message .message-content .chatCard-description,
+.app.window-app.ars .window-content .chatCard-description,
+.app.window-app.ars .message-content .chatCard-description {
   margin-bottom: 2px;
 }
-.chat-message .message-content .chatCard-description-short {
+.chat-message .window-content .chatCard-description-short,
+.chat-message .message-content .chatCard-description-short,
+.app.window-app.ars .window-content .chatCard-description-short,
+.app.window-app.ars .message-content .chatCard-description-short {
   min-height: 5px;
   max-height: 90px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.chat-message .message-content .chatCard-description-full {
+.chat-message .window-content .chatCard-description-full,
+.chat-message .message-content .chatCard-description-full,
+.app.window-app.ars .window-content .chatCard-description-full,
+.app.window-app.ars .message-content .chatCard-description-full {
   white-space: wrap;
 }
+.chat-message .window-content .check-result,
+.chat-message .window-content .attack-results,
 .chat-message .message-content .check-result,
-.chat-message .message-content .attack-results {
+.chat-message .message-content .attack-results,
+.app.window-app.ars .window-content .check-result,
+.app.window-app.ars .window-content .attack-results,
+.app.window-app.ars .message-content .check-result,
+.app.window-app.ars .message-content .attack-results {
   border: 2px solid white;
   margin: 5px;
   padding: 10px;
@@ -2248,7 +2278,10 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   border-radius: 8px;
   font-size: 1.5em;
 }
-.chat-message .message-content .spell-card .grid-container {
+.chat-message .window-content .spell-card .grid-container,
+.chat-message .message-content .spell-card .grid-container,
+.app.window-app.ars .window-content .spell-card .grid-container,
+.app.window-app.ars .message-content .spell-card .grid-container {
   display: inline-grid;
   grid-template-columns: auto auto;
   border: 1px groove;
@@ -2257,14 +2290,20 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding: 1px;
   width: 100%;
 }
-.chat-message .message-content .spell-card .grid-item {
+.chat-message .window-content .spell-card .grid-item,
+.chat-message .message-content .spell-card .grid-item,
+.app.window-app.ars .window-content .spell-card .grid-item,
+.app.window-app.ars .message-content .spell-card .grid-item {
   padding: 1px;
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.chat-message .message-content .spell-card .spell-title {
+.chat-message .window-content .spell-card .spell-title,
+.chat-message .message-content .spell-card .spell-title,
+.app.window-app.ars .window-content .spell-card .spell-title,
+.app.window-app.ars .message-content .spell-card .spell-title {
   font-weight: bold;
   font-size: 1.3em;
   color: red;

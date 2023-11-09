@@ -29,7 +29,7 @@ export class ARSCombatHUD extends Application {
             resizable: true,
             // scollY: ['ars-combat-hud'],
         });
-    } // end defaultOptions
+    } // end defaultOptions  d
 
     get id() {
         return `ars-combat-hud-${this.token.id}`;
@@ -62,7 +62,12 @@ export class ARSCombatHUD extends Application {
     activateListeners(html) {
         super.activateListeners(html);
 
-        const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll, .actionCard-roll');
+        const btnMiniHud = html.find('.chatCard-roll, .spellCard-roll');
+        const btnMiniHudAction = html.find('.actionCard-roll');
+        // Actions...
+        btnMiniHudAction.click((e) => {
+            this.actor.sheet._actionChatRoll.bind(this.actor.sheet)(e);
+        });
 
         // weapon/skills/spells...
         btnMiniHud.click((e) => {

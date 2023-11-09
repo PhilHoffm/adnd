@@ -1,11 +1,12 @@
-import { ARS } from "../config.js";
-import * as actionManager from "../apps/action.js";
-import { DiceManager } from "../dice/dice.js";
-import * as effectManager from "../effect/effects.js";
-import * as utilitiesManager from "../utilities.js";
-import * as action from "../apps/action.js";
-import * as debug from "../debug.js";
-import { ARSDicer } from "../dice/dicer.js";
+import { ARS } from '../config.js';
+import * as actionManager from '../apps/action.js';
+import { DiceManager } from '../dice/dice.js';
+import * as effectManager from '../effect/effects.js';
+import * as utilitiesManager from '../utilities.js';
+import * as action from '../apps/action.js';
+import { ARSCardPopout } from '../apps/cardPopout.js';
+import * as debug from '../debug.js';
+import { ARSDicer } from '../dice/dicer.js';
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -14,11 +15,11 @@ import { ARSDicer } from "../dice/dicer.js";
 export class ARSItem extends Item {
     chatTemplate = {
         // "armor": "systems/ars/templates/chat/parts/chatCard-armor.hbs",
-        skill: "systems/ars/templates/chat/parts/chatCard-skill.hbs",
-        weapon: "systems/ars/templates/chat/parts/chatCard-weapon.hbs",
-        spell: "systems/ars/templates/chat/parts/chatCard-spell.hbs",
-        action: "systems/ars/templates/chat/parts/chatCard-action.hbs",
-        potion: "systems/ars/templates/chat/parts/chatCard-action.hbs",
+        skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
+        weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
+        spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
         // "power": "systems/ars/templates/chat/parts/chatCard-power.hbs"
     };
 
@@ -47,18 +48,12 @@ export class ARSItem extends Item {
                 this.isOwned &&
                 this.system.quantity > 0 &&
                 !game.ars.config.nonInventoryTypes.includes(this.type) &&
-                (this.system.location.state === "equipped" ||
-                    this.system.location.state === "carried")
+                (this.system.location.state === 'equipped' || this.system.location.state === 'carried')
             ) {
-                this.system.carriedweight = parseFloat(
-                    (this.system.quantity * this.system.weight).toFixed(2)
-                );
+                this.system.carriedweight = parseFloat((this.system.quantity * this.system.weight).toFixed(2));
             }
             if (this.isOwned) {
-                if (
-                    this.system?.attack?.type &&
-                    this.system.attack.type !== "melee"
-                ) {
+                if (this.system?.attack?.type && this.system.attack.type !== 'melee') {
                     this.isRanged = true;
                 }
                 this.ammo = await this.getAmmo();
@@ -98,8 +93,8 @@ export class ARSItem extends Item {
                         ? await fromUuid(carried.uuid)
                         : game.items.get(carried.id);
 
-                    if (this.name.includes("Armour"))
-                        console.log("item.js _prepareContainers", this.name, {
+                    if (this.name.includes('Armour'))
+                        console.log('item.js _prepareContainers', this.name, {
                             carried,
                             subItem,
                         });
@@ -150,9 +145,7 @@ export class ARSItem extends Item {
         if (profs && profs.length) {
             for (const prof of profs) {
                 if (prof.system?.attributes?.conditionals)
-                    for (const cond of Object.values(
-                        prof.system.attributes.conditionals
-                    )) {
+                    for (const cond of Object.values(prof.system.attributes.conditionals)) {
                         conditionals.push(cond);
                     }
             }
@@ -167,16 +160,12 @@ export class ARSItem extends Item {
         if (game.user.isGM) {
             return true;
         } else {
-            const identified = this.system?.attributes
-                ? this.system.attributes.identified
-                : true;
+            const identified = this.system?.attributes ? this.system.attributes.identified : true;
             return identified;
         }
     }
     get isIdentifiedRaw() {
-        const identified = this.system?.attributes
-            ? this.system.attributes.identified
-            : true;
+        const identified = this.system?.attributes ? this.system.attributes.identified : true;
         return identified;
     }
     get notIdentified() {
@@ -189,31 +178,21 @@ export class ARSItem extends Item {
         return this.system?.attributes ? !this.system.attributes.magic : true;
     }
     get isArmor() {
-        return (
-            this.type === "armor" &&
-            this.system?.protection?.type.toLowerCase() === "armor"
-        );
+        return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'armor';
     }
     get isShield() {
-        const fuck = this.type === "armor";
-        const off = this.system?.protection?.type.toLowerCase() === "shield";
-        return (
-            this.type === "armor" &&
-            this.system?.protection?.type.toLowerCase() === "shield"
-        );
+        const fuck = this.type === 'armor';
+        const off = this.system?.protection?.type.toLowerCase() === 'shield';
+        return this.type === 'armor' && this.system?.protection?.type.toLowerCase() === 'shield';
     }
     get isWornArmor() {
-        return (
-            this.isArmor && ["equipped"].includes(this.system?.location?.state)
-        );
+        return this.isArmor && ['equipped'].includes(this.system?.location?.state);
     }
     get isWornShield() {
         const fuck = this.isShield;
-        const off = ["equipped"].includes(this.system?.location?.state);
+        const off = ['equipped'].includes(this.system?.location?.state);
 
-        return (
-            this.isShield && ["equipped"].includes(this.system?.location?.state)
-        );
+        return this.isShield && ['equipped'].includes(this.system?.location?.state);
     }
     // /** @override */
     // get name() {
@@ -238,20 +217,8 @@ export class ARSItem extends Item {
         if (!game.ars.config.settings.identificationItem) return this.name;
 
         if (game.user.isGM) return `${this.name}`;
-        if (
-            [
-                "item",
-                "armor",
-                "container",
-                "potion",
-                "spell",
-                "weapon",
-            ].includes(this.type) &&
-            !this.isIdentified
-        ) {
-            return this.alias
-                ? this.alias
-                : `${game.i18n.localize("ARS.unknown")} ${this.type}`;
+        if (['item', 'armor', 'container', 'potion', 'spell', 'weapon'].includes(this.type) && !this.isIdentified) {
+            return this.alias ? this.alias : `${game.i18n.localize('ARS.unknown')} ${this.type}`;
         }
         return this.name;
     }
@@ -272,12 +239,8 @@ export class ARSItem extends Item {
     //getter to return if this is ammo
     get isAmmo() {
         if (
-            ["ammunition"].includes(
-                this.system?.attributes?.type.toLowerCase()
-            ) ||
-            ["ammunition"].includes(
-                this.system?.attributes?.subtype.toLowerCase()
-            )
+            ['ammunition'].includes(this.system?.attributes?.type.toLowerCase()) ||
+            ['ammunition'].includes(this.system?.attributes?.subtype.toLowerCase())
         ) {
             return true;
         }
@@ -290,34 +253,29 @@ export class ARSItem extends Item {
     //getter for css used for items
     get css() {
         return [
-            !this.isIdentifiedRaw && game.user.isGM ? "gm-unidentified" : "",
-            this.isMagic && this.isIdentified ? "magic" : "",
-        ].filterJoin(" ");
+            !this.isIdentifiedRaw && game.user.isGM ? 'gm-unidentified' : '',
+            this.isMagic && this.isIdentified ? 'magic' : '',
+        ].filterJoin(' ');
     }
     /**
      * is this item equpped?
      */
     get isEquipped() {
-        return this.isOwned && this.system.location?.state === "equipped";
+        return this.isOwned && this.system.location?.state === 'equipped';
     }
 
     /** getter to return "retail" price (with margin) or item */
     get retail() {
-        const margin = game.settings.get("ars", "itemBrowserMargin");
+        const margin = game.settings.get('ars', 'itemBrowserMargin');
         let itemAtCost = parseInt(this.system?.cost?.value) ?? 0;
         if (isNaN(itemAtCost)) itemAtCost = 0;
         // convert -100 to 100 to percent and get value markup/down value
-        return itemAtCost
-            ? Math.ceil(itemAtCost + itemAtCost * (margin * 0.01))
-            : 0;
+        return itemAtCost ? Math.ceil(itemAtCost + itemAtCost * (margin * 0.01)) : 0;
     }
 
     /** getter to return boolean if this item can be looted */
     get lootable() {
-        return (
-            this.system?.attributes?.type !== "No-Drop" &&
-            this.system?.attributes?.subtype !== "No-Drop"
-        );
+        return this.system?.attributes?.type !== 'No-Drop' && this.system?.attributes?.subtype !== 'No-Drop';
     }
     get notLootable() {
         return !this.lootable;
@@ -341,7 +299,7 @@ export class ARSItem extends Item {
      * @param {*} data
      */
     async _chatRoll(data = {}) {
-        console.log("item.js _chatRoll");
+        console.log('item.js _chatRoll');
         let chatData = {
             user: game.user.id,
             speaker: ChatMessage.getSpeaker(),
@@ -349,10 +307,7 @@ export class ARSItem extends Item {
 
         // console.log("item.js _chatRoll", { data });
 
-        await actionManager.populateFormulaEvals(
-            data.sourceActor,
-            data.actions
-        );
+        await actionManager.populateFormulaEvals(data.sourceActor, data.actions);
 
         const rAG = this.system.actionList[this.system.actions[0]?.name];
         let cardData = {
@@ -369,10 +324,10 @@ export class ARSItem extends Item {
         };
 
         const templateType = data.type ? data.type : this.type;
-        chatData.content = await renderTemplate(
-            this.chatTemplate[templateType],
-            cardData
-        );
+        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
+
+        const popoutCard = new ARSCardPopout(cardData);
+        popoutCard.render(true);
 
         return ChatMessage.create(chatData);
     }
@@ -386,10 +341,10 @@ export class ARSItem extends Item {
     async runMacro(macroData = {}) {
         const actor = this.actor;
 
-        console.log("item.js runMacro", { actor, macroData }, this);
+        console.log('item.js runMacro', { actor, macroData }, this);
 
         switch (this.type) {
-            case "skill":
+            case 'skill':
                 const dd = ARSDicer.create(
                     {
                         sourceActor: actor,
@@ -400,12 +355,12 @@ export class ARSItem extends Item {
                 DiceManager.rollSkillCheck(dd);
                 break;
 
-            case "weapon":
+            case 'weapon':
                 actor._makeAttackWithItem(null, this);
                 break;
 
-            case "spell":
-            case "memorization":
+            case 'spell':
+            case 'memorization':
                 // actor might not exist for a spell since it can use
                 // spells from World or Compendium directly
                 // so it has to exist in the macroData
@@ -441,36 +396,29 @@ export class ARSItem extends Item {
             // set quantity to 1 if it's set to 0
             // console.log("item.js postCreateItem", this);
             if (!this.system.quantity) {
-                updates["system.quantity"] = 1;
+                updates['system.quantity'] = 1;
             }
             // look for inventory items, set default equip state
             if (!game.ars.config.nonInventoryTypes.includes(this.type)) {
                 switch (this.type) {
-                    case "armor":
-                    case "weapon":
-                        updates["system.location.state"] =
-                            game.ars.library.const.location.EQUIPPED;
+                    case 'armor':
+                    case 'weapon':
+                        updates['system.location.state'] = game.ars.library.const.location.EQUIPPED;
                         break;
                     default:
-                        updates["system.location.state"] =
-                            game.ars.library.const.location.CARRIED;
+                        updates['system.location.state'] = game.ars.library.const.location.CARRIED;
                         break;
                 }
             }
 
-            if (["background", "race"].includes(this.type)) {
-                this.actor.sheet._reconfigureAcademics(
-                    this,
-                    this.actor.getMaxLevel(),
-                    false
-                );
+            if (['background', 'race'].includes(this.type)) {
+                this.actor.sheet._reconfigureAcademics(this, this.actor.getMaxLevel(), false);
             }
             console.log(`${this.actor.name} added ${this.name} to inventory.`);
         }
 
         // set a defailt icon when first made
-        if (!this.img || this.img === "icons/svg/item-bag.svg")
-            updates["img"] = CONFIG.ARS.icons.general.items[this.type];
+        if (!this.img || this.img === 'icons/svg/item-bag.svg') updates['img'] = CONFIG.ARS.icons.general.items[this.type];
         // console.log("item.js postCreateItem ", { updates });
         this.update(updates);
     }
@@ -485,12 +433,12 @@ export class ARSItem extends Item {
      */
     async getAmmo(ammoIsWeapon = false) {
         let ammo = null;
-        if (this.isOwned && this.actor && this.type === "weapon") {
+        if (this.isOwned && this.actor && this.type === 'weapon') {
             const ammoId = this.system?.resource?.itemId;
             if (ammoId) {
-                ammo = await this.actor.getEmbeddedDocument("Item", ammoId);
+                ammo = await this.actor.getEmbeddedDocument('Item', ammoId);
                 // only return ammo if it's a weapon if ammoIsWeapon
-                if (ammo && ammo.type !== "weapon" && ammoIsWeapon) ammo = null;
+                if (ammo && ammo.type !== 'weapon' && ammoIsWeapon) ammo = null;
             }
         }
         return ammo;
@@ -505,21 +453,13 @@ export class ARSItem extends Item {
         //TODO make this look pretty, add image?
         let statblock = `<div class="lbl_attack_dialog" style="text-align:center;"><b>${this.name}</b>`;
         // ARS.has one range/dmg for ammo so we use weapon otherwise we use ammo for variants
-        const ammo =
-            game.ars.config.settings.systemVariant == "0"
-                ? this
-                : await this.getAmmo(true);
-        const item =
-            game.ars.config.settings.systemVariant == "0"
-                ? this
-                : ammo
-                ? ammo
-                : this;
+        const ammo = game.ars.config.settings.systemVariant == '0' ? this : await this.getAmmo(true);
+        const item = game.ars.config.settings.systemVariant == '0' ? this : ammo ? ammo : this;
         if (item?.system?.attack?.type && item.isIdentified) {
             statblock += ` #ATK <b>${item.system.attack.perRound}</b> SPD <b>${this.system.attack.speed}</b>`;
 
             switch (item.system.attack.type) {
-                case "ranged":
+                case 'ranged':
                     const ranged = await this.getRange();
                     statblock += ` RNG <b>${ranged.short}/${ranged.medium}/${ranged.long}</b>`;
                     break;
@@ -529,7 +469,7 @@ export class ARSItem extends Item {
             }
         }
 
-        statblock += "</div>";
+        statblock += '</div>';
         return statblock;
     }
 
@@ -541,8 +481,8 @@ export class ARSItem extends Item {
         const ammo = await this.getAmmo(true);
         let ranged = null;
         switch (this.system?.attack?.type) {
-            case "thrown":
-            case "ranged":
+            case 'thrown':
+            case 'ranged':
                 // juggle things around to allow ammo w/o range mods to default to weapon range mods
                 ranged = {
                     short: this.system?.attack?.range?.short || 0,
@@ -552,15 +492,9 @@ export class ARSItem extends Item {
                 if (ammo) {
                     // set things to ammo's if they exist, otherwise use the weapon range
                     ranged = {
-                        short: !ammo.system?.attack?.range?.short
-                            ? ranged.short
-                            : ammo.system.attack.range.short,
-                        medium: !ammo.system?.attack?.range?.medium
-                            ? ranged.medium
-                            : ammo.system.attack.range.medium,
-                        long: !ammo.system?.attack?.range?.long
-                            ? ranged.long
-                            : ammo.system.attack.range.long,
+                        short: !ammo.system?.attack?.range?.short ? ranged.short : ammo.system.attack.range.short,
+                        medium: !ammo.system?.attack?.range?.medium ? ranged.medium : ammo.system.attack.range.medium,
+                        long: !ammo.system?.attack?.range?.long ? ranged.long : ammo.system.attack.range.long,
                     };
                 }
                 // sanity checks
@@ -573,7 +507,7 @@ export class ARSItem extends Item {
                 break;
         }
 
-        console.log("item.js getRange", { ranged });
+        console.log('item.js getRange', { ranged });
         return ranged;
     }
 
@@ -589,10 +523,7 @@ export class ARSItem extends Item {
      */
     getItemUseOnlyEffects() {
         // console.log("item.js getItemUseOnlyEffects", this)
-        const activeEffects = this.effects.filter(
-            (effect) =>
-                !effect.disabled && !effect.isSuppressed && !effect.transfer
-        );
+        const activeEffects = this.effects.filter((effect) => !effect.disabled && !effect.isSuppressed && !effect.transfer);
         return activeEffects;
     }
 
@@ -622,17 +553,15 @@ export class ARSItem extends Item {
     }
 
     // Function that plays an audio clip based on roll success or failure
-    playCheck(rollMode = "publicroll", success = false, crit = false) {
-        console.log("playCheck", { rollMode, success, crit });
+    playCheck(rollMode = 'publicroll', success = false, crit = false) {
+        console.log('playCheck', { rollMode, success, crit });
         // Ternary operator to select appropriate audio file based on success or failure of roll
-        const audioFile = success
-            ? this.system.audio.success
-            : this.system.audio.failure;
+        const audioFile = success ? this.system.audio.success : this.system.audio.failure;
 
         // If there is an audio file, proceed
         if (audioFile) {
             // Array of valid roll modes
-            const validRollModes = ["publicroll", "selfroll", "gmroll"];
+            const validRollModes = ['publicroll', 'selfroll', 'gmroll'];
 
             // Checks if roll mode is valid
             if (validRollModes.includes(rollMode)) {
@@ -649,7 +578,7 @@ export class ARSItem extends Item {
                     };
 
                     // If roll is public, audio is played to all users
-                    const isPublicRoll = rollMode === "publicroll";
+                    const isPublicRoll = rollMode === 'publicroll';
 
                     // Call AudioHelper to play audio
                     AudioHelper.play(audioParams, isPublicRoll);
@@ -668,12 +597,9 @@ export class ARSItem extends Item {
      */
     refreshEffects() {
         const actor = this.parent;
-        console.log("item.js refreshEffects", { actor }, this);
-        const removeIds = actor.effects
-            .filter((effect) => effect?.origin?.endsWith(this.uuid))
-            .map((effect) => effect.id);
-        if (removeIds.length)
-            actor.deleteEmbeddedDocuments("ActiveEffect", removeIds);
+        console.log('item.js refreshEffects', { actor }, this);
+        const removeIds = actor.effects.filter((effect) => effect?.origin?.endsWith(this.uuid)).map((effect) => effect.id);
+        if (removeIds.length) actor.deleteEmbeddedDocuments('ActiveEffect', removeIds);
         const effectCreateData = [];
         for (let e of this.effects) {
             if (!e.transfer) continue;
@@ -681,6 +607,6 @@ export class ARSItem extends Item {
             effectData.origin = this.uuid;
             effectCreateData.push(effectData);
         }
-        actor.createEmbeddedDocuments("ActiveEffect", effectCreateData);
+        actor.createEmbeddedDocuments('ActiveEffect', effectCreateData);
     }
 } //

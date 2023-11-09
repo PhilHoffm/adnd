@@ -32,11 +32,11 @@ $hud-max-width: 550px;
 //     text-align: left;
 // }
 
-#action-sheet.action-name {
+.action-sheet.action-name {
     flex: auto 1;
 }
 
-#action-sheet {
+.action-sheet {
     .action-image {
         // flex: auto 1;
         flex: 0 0 24px;

@@ -21,13 +21,14 @@
             {{else}}
                 <div class="flexrow" data-tooltip="Alias used when Actor not identified">
                     <label
-                        style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label><input
-                        style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
-                        placeholder="Alias Name" />
+                        style="flex-grow:0; margin-top:auto;margin-bottom:auto;margin-right:5px;">{{localize "ARS.alias"}}</label>{{#if game.user.isGM}}<input
+                            style="flex-grow:2;" name="system.alias" type="text" value="{{system.alias}}"
+                            placeholder="Alias Name" />{{/if}}
                 </div>
             {{/if}}
-            <div><input class="npc-identification" type="checkbox" name="system.attributes.identified"
-                    {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}</div>
+            <div>{{#if game.user.isGM}} <input class="npc-identification" type="checkbox"
+                        name="system.attributes.identified"
+                        {{ checked system.attributes.identified }} />{{localize "ARS.identified"}}{{/if}}</div>
         </div>
 
         <nav class="sheet-tabs" data-group="primary">

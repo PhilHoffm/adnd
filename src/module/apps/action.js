@@ -225,7 +225,7 @@ export async function onManage_action(object, actionToPerform = 'create', { inde
 
     let updatedActions = false;
     if (actionToPerform === 'edit') {
-        new ActionSheet(object, { actionId: index }).render(true);
+        const actionSheet = new ActionSheet(object, { actionId: index }).render(true);
     } else {
         let actionBundle = getActions(object);
         switch (actionToPerform) {

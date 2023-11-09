@@ -1,0 +1,50 @@
+import * as utilitiesManager from '../utilities.js';
+
+export class ARSCardPopout extends Application {
+    constructor(context, options = {}) {
+        super(options);
+        this.item = context.item;
+        this.context = context;
+        this.actor = context.sourceActor;
+        this.token = context.sourceToken;
+    }
+
+    /** @override */
+    static get defaultOptions() {
+        return mergeObject(super.defaultOptions, {
+            classes: ['ars'],
+            height: '450',
+            width: '330',
+            resizable: true,
+            template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
+            title: 'Card Popout',
+        });
+    }
+
+    static cardTemplate = {
+        skill: 'systems/ars/templates/chat/parts/chatCard-skill.hbs',
+        weapon: 'systems/ars/templates/chat/parts/chatCard-weapon.hbs',
+        spell: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
+        action: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+        potion: 'systems/ars/templates/chat/parts/chatCard-action.hbs',
+    };
+
+    get id() {
+        return `${this.item.type}_${this.item.id}`;
+    }
+    get title() {
+        return `(${this.actor.name}) ${utilitiesManager.capitalize(this.item.type)}: ${this.item.name}`;
+    }
+
+    get template() {
+        return this.constructor.cardTemplate[this.item.type];
+    }
+    async getData() {
+        let context = await super.getData();
+        this.context.isPopout = true;
+        context = mergeObject(context, this.context);
+
+        console.log('cardPopout.js ', { context }, this);
+        return context;
+    }
+}
