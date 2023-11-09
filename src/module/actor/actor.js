@@ -3,6 +3,7 @@ import { ARSDicer } from '../dice/dicer.js';
 import { DiceManager } from '../dice/dice.js';
 import * as action from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
+import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
@@ -1553,6 +1554,8 @@ export class ARSActor extends Actor {
         };
 
         chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
+
+        const popoutCard = new ARSCardPopout(cardData).render(true);
 
         return ChatMessage.create(chatData);
     }

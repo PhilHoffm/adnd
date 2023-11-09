@@ -1626,6 +1626,7 @@ export class ARSActorSheet extends ActorSheet {
             actionGroup: actionGroup,
             type: 'action',
             item: item,
+            event: event,
         };
 
         const actionSource = item ? item : this.actor;

@@ -9,9 +9,12 @@
     {{log "DEBUG chatCard-action.hbs actionGroupData-->" actionGroupData}} --}}
 
     <div class="action-card item">
-        <div class="non-owner-only-view">
-            {{localize "ARS.unknownAction"}}
-        </div>
+        {{#if isPopout}}
+        {{else}}
+            <div class="non-owner-only-view">
+                {{localize "ARS.unknownAction"}}
+            </div>
+        {{/if}}
         <div class="owner-only-view">
             <div class="action-name" data-type="item" data-id="{{item.id}}">
                 <div class="secure-name">{{#if item.name}}{{item.name}}{{/if}}</div>
