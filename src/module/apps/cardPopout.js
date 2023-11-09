@@ -5,6 +5,8 @@ export class ARSCardPopout extends Application {
         super(options);
         this.item = context.item;
         this.context = context;
+        this.actor = context.sourceActor;
+        this.token = context.sourceToken;
     }
 
     /** @override */
@@ -31,7 +33,7 @@ export class ARSCardPopout extends Application {
         return `${this.item.type}_${this.item.id}`;
     }
     get title() {
-        return `${utilitiesManager.capitalize(this.item.type)} ${this.item.name}`;
+        return `(${this.actor.name}) ${utilitiesManager.capitalize(this.item.type)}: ${this.item.name}`;
     }
 
     get template() {

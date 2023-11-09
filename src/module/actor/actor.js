@@ -3153,8 +3153,8 @@ export class ARSActor extends Actor {
                         if (details.properties) {
                             if (
                                 (action && action.properties.length) ||
-                                sourceItem?.type === 'spell' ||
-                                sourceItem.system.attributes?.properties?.length
+                                (sourceItem &&
+                                    (sourceItem?.type === 'spell' || sourceItem.system.attributes?.properties?.length))
                             ) {
                                 const actionProperties = action?.properties?.map((text) => text.toLowerCase().trim()) || [];
                                 const effectProperties = details.properties

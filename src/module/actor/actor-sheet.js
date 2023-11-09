@@ -244,7 +244,7 @@ export class ARSActorSheet extends ActorSheet {
                             },
                             sourceActor: {
                                 sourceActor,
-                            }
+                            },
                         },
                     },
                     rollMode: game.user.isGM ? 'selfroll' : undefined,
@@ -289,14 +289,13 @@ export class ARSActorSheet extends ActorSheet {
                 return null;
             } else if (droppedItem && droppedItem.type === ITEM_TYPE.CURRENCY) {
                 // Handle currency combining...
-                // (Your existing code for combining currency here)
                 // allow combining same currency by dropping it on other
                 // Get the drop target
                 const dropTarget = event.target.closest('[data-item-id]');
                 const targetId = dropTarget ? dropTarget.dataset.itemId : null;
+                // get everything but the thing we're dropping
                 const siblings = this.actor.items.filter((i) => {
-                    // todo: runtime - try dropping a gold coin in a small pouch, item is undefined
-                    return i._id !== item._id;
+                    return i._id !== droppedItem._id;
                 });
                 const target = siblings.find((s) => s._id === targetId);
                 if (target && target.type === 'currency' && target.system.cost.currency === droppedItem.system.cost.currency) {

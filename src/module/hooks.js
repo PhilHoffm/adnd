@@ -354,7 +354,7 @@ export default function () {
                 }
             });
 
-            if (!game.user.isGM) {
+            if (!game.user.isGM && actor.token?.object) {
                 actor.token.object.draw();
             }
         }
@@ -746,7 +746,7 @@ export default function () {
                 sourceFunction: 'hooks.js: _unlockSheet',
                 operation: 'actorUpdate',
                 user: game.user.id,
-                targetTokenId: sheet.object.token.id,
+                targetTokenId: sheet.object?.token?.id,
                 update: { 'system.opened': null },
             });
         }
