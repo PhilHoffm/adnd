@@ -871,6 +871,7 @@ div.action-resource-trunc > select {
 }
 .dialog input[type=number]::-webkit-inner-spin-button {
   -webkit-appearance: auto;
+  opacity: 1;
 }
 .dialog input[name=modifier] {
   margin-left: 2px;
