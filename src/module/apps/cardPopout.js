@@ -3,6 +3,8 @@ import * as utilitiesManager from '../utilities.js';
 
 export class ARSCardPopout extends Application {
     constructor(context, options = {}) {
+        console.log('ARSCardPopout constructor', { context, options });
+
         super(options);
         this.item = context.item;
         this.context = foundry.utils.deepClone(context);
@@ -11,6 +13,8 @@ export class ARSCardPopout extends Application {
 
         this.position.left = context.event.clientX;
         this.position.top = context.event.clientY;
+
+        console.log('ARSCardPopout constructor', this);
     }
 
     /** @override */
@@ -41,7 +45,13 @@ export class ARSCardPopout extends Application {
     }
 
     get template() {
-        return this.constructor.cardTemplate[this.item.type];
+        let hbsfile = this.constructor.cardTemplate['action'];
+        try {
+            hbsfile = this.constructor.cardTemplate[this.item.type] ?? this.constructor.cardTemplate['action'];
+        } catch (err) {
+            console.error(`cardPopout.js template error: ${err}`);
+        }
+        return hbsfile;
     }
     async getData() {
         let context = await super.getData();
@@ -51,7 +61,7 @@ export class ARSCardPopout extends Application {
         context.itemDescription = await TextEditor.enrichHTML(this.item.system.description, { async: true });
         context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
 
-        console.log('cardPopout.js ', { context }, this);
+        // console.log('cardPopout.js ', { context }, this);
         return context;
     }
 

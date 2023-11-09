@@ -145,7 +145,8 @@ export class DiceManager {
                 false,
                 '',
                 dd.item,
-                dd.action
+                dd.action,
+                dd.event
             );
 
             dd.data.roll = roll;
@@ -296,7 +297,8 @@ export class DiceManager {
                 true,
                 '',
                 dd.item,
-                dd.action
+                dd.action,
+                dd.event
             );
 
             dd.data.roll = roll;
@@ -1355,7 +1357,11 @@ export class DiceManager {
                 sFormula,
                 nTarget,
                 event.ctrlKey,
-                false
+                false,
+                undefined,
+                undefined,
+                undefined,
+                event
             );
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
         }
@@ -1402,7 +1408,11 @@ export class DiceManager {
                 sFormula,
                 nTarget,
                 event.ctrlKey,
-                true
+                true,
+                undefined,
+                undefined,
+                undefined,
+                event
             );
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
             if (!roll.bSuccess) {
@@ -1448,7 +1458,8 @@ export class DiceManager {
         bAscendingCheck = true,
         targetFlavor = '',
         item = undefined,
-        action = undefined
+        action = undefined,
+        event = undefined
     ) {
         console.log('dice.js systemRoll', {
             source,
@@ -1462,7 +1473,7 @@ export class DiceManager {
         // as for situational modifier
         const situational = skipSituational
             ? { mod: 0 }
-            : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel, undefined, dd.event);
+            : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel, undefined, event);
         const mod = situational.mod;
         // if "undefined" they clicked close
         if (isNaN(mod)) return null;
@@ -1673,7 +1684,8 @@ export class DiceManager {
             dd.options.rollAscending,
             targetFlavor,
             dd.item,
-            dd.action
+            dd.action,
+            dd.event
         );
 
         // play sound for using skill
