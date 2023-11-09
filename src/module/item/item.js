@@ -299,7 +299,7 @@ export class ARSItem extends Item {
      * @param {*} data
      */
     async _chatRoll(data = {}) {
-        console.log('item.js _chatRoll');
+        console.log('item.js _chatRoll', { data });
         let chatData = {
             user: game.user.id,
             speaker: ChatMessage.getSpeaker(),
@@ -326,8 +326,7 @@ export class ARSItem extends Item {
         const templateType = data.type ? data.type : this.type;
         chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
 
-        const popoutCard = new ARSCardPopout(cardData);
-        popoutCard.render(true);
+        const popoutCard = new ARSCardPopout(cardData).render(true);
 
         return ChatMessage.create(chatData);
     }

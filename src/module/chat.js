@@ -1,18 +1,18 @@
-import * as debug from "./debug.js"
-import * as actionManager from "./apps/action.js";
-import { DiceManager } from "./dice/dice.js";
-import { PlaceCastShape } from "./castshape/castshape.js";
-import * as effectManager from "./effect/effects.js";
-import * as utilitiesManager from "./utilities.js";
-import { ARSDicer } from "./dice/dicer.js";
+import * as debug from './debug.js';
+import * as actionManager from './apps/action.js';
+import { DiceManager } from './dice/dice.js';
+import { PlaceCastShape } from './castshape/castshape.js';
+import * as effectManager from './effect/effects.js';
+import * as utilitiesManager from './utilities.js';
+import { ARSDicer } from './dice/dicer.js';
 
 /**
- * 
+ *
  * Hide/show buttons based on user type (isGM/etc)
- * 
- * @param {*} message 
- * @param {*} html 
- * @param {*} data 
+ *
+ * @param {*} message
+ * @param {*} html
+ * @param {*} data
  */
 export function renderChatMessages(message, html, data) {
     // console.log("chat.js", "-------------------renderChatMessages-----------------------", { message, html, data });
@@ -30,7 +30,7 @@ export function renderChatMessages(message, html, data) {
     updateForGMOnlyViews(message, html);
 
     // hide owner-view-only class from non-owners
-    updateForOwnerOnlyViews(message, html)
+    updateForOwnerOnlyViews(message, html);
 
     // hide blind rolls from chat if not owner or GM
     updateForBlindRolls(message, html);
@@ -44,11 +44,11 @@ export function renderChatMessages(message, html, data) {
 }
 
 // /**
-//  * 
+//  *
 //  * Hide buttons on cards for non-owners
-//  * 
-//  * @param {*} message 
-//  * @param {*} html 
+//  *
+//  * @param {*} message
+//  * @param {*} html
 //  */
 // function updateForOwnerButtons(message, html) {
 //     const chatCard = html.find(".card-buttons");
@@ -98,7 +98,7 @@ export function renderChatMessages(message, html, data) {
  * @param {Object} html - The jQuery HTML object of the chat card.
  */
 function updateForOwnerButtons(message, html) {
-    const chatCard = html.find(".card-buttons");
+    const chatCard = html.find('.card-buttons');
     if (!chatCard.length) return;
 
     // Fetch the actor associated with the message
@@ -123,16 +123,16 @@ function updateForOwnerButtons(message, html) {
  */
 function updateButtonVisibility(chatCard, condition) {
     const isGM = game.user.isGM;
-    const buttons = chatCard.find("button[data-action]");
+    const buttons = chatCard.find('button[data-action]');
     buttons.each((_, btn) => {
-        const buttonAction = btn.dataset.action || "";
+        const buttonAction = btn.dataset.action || '';
         switch (buttonAction) {
-            case "undo-action-effect":
-            case "undo-healthadjust":
-                if (!isGM) btn.style.display = "none";
+            case 'undo-action-effect':
+            case 'undo-healthadjust':
+                if (!isGM) btn.style.display = 'none';
                 break;
             default:
-                if (condition) btn.style.display = "none";
+                if (condition) btn.style.display = 'none';
                 break;
         }
     });
@@ -144,48 +144,44 @@ function updateButtonVisibility(chatCard, condition) {
  * @param {boolean} condition - The condition for hiding elements.
  */
 function updateDivVisibility(chatCard, condition) {
-    const divs = chatCard.find("div.card-buttons");
+    const divs = chatCard.find('div.card-buttons');
     divs.each((_, dv) => {
-        if (condition) dv.style.display = "none";
+        if (condition) dv.style.display = 'none';
     });
 }
-
-
 
 /**
  * Hides class "owner-only-view" from non-owners
  * Shows class "non-owner-only-view" to non-owners
- * 
- * @param {*} message 
- * @param {*} html 
+ *
+ * @param {*} message
+ * @param {*} html
  */
 function updateForOwnerOnlyViews(message, html) {
     const actor = game.actors.get(message.speaker.actor);
-    const isOwner = (actor && actor.isOwner);
+    const isOwner = actor && actor.isOwner;
 
     // console.log("chat.js updateForOwnerOnlyViews", { message, actor, isOwner })
 
     // owner-only-view
     html.find('.owner-only-view').each((i, onlyOwner) => {
-        if (!game.user.isGM && !isOwner)
-            onlyOwner.setAttribute("style", "display:none;");
+        if (!game.user.isGM && !isOwner) onlyOwner.setAttribute('style', 'display:none;');
     });
     // alternatively if non-owner-only-view and owner, hide that and let non-owners see it
     html.find('.non-owner-only-view').each((i, onlyOwner) => {
-        if (game.user.isGM || isOwner)
-            onlyOwner.setAttribute("style", "display:none;");
+        if (game.user.isGM || isOwner) onlyOwner.setAttribute('style', 'display:none;');
     });
 }
 
 /**
- * 
+ *
  * Only show secure values to GM
- * 
- * @param {*} message 
- * @param {*} html 
+ *
+ * @param {*} message
+ * @param {*} html
  */
 function updateForSecureValues(message, html) {
-    const secureValues = html.find(".secure-value");
+    const secureValues = html.find('.secure-value');
     // console.log("updateForSecureValues", { secureValues })
     if (secureValues) {
         secureValues.each(async (i, secureValue) => {
@@ -201,15 +197,15 @@ function updateForSecureValues(message, html) {
 }
 
 /**
- * 
+ *
  * Replace secure-name class items with proper name if not identified
- * 
- * @param {*} message 
- * @param {*} html 
+ *
+ * @param {*} message
+ * @param {*} html
  */
 function updateForItemIdentification(message, html) {
     const useItemIdentification = game.ars.config.settings.identificationItem;
-    const secureNames = html.find(".secure-name");
+    const secureNames = html.find('.secure-name');
     // console.log("updateForItemIdentification", { secureNames })
     if (secureNames) {
         secureNames.each(async (i, secureName) => {
@@ -217,7 +213,9 @@ function updateForItemIdentification(message, html) {
             // const itemId = secureName.parentNode.dataset?.id;
             // const itemType = secureName.parentNode.dataset?.type;
             const secureType = secureName.dataset?.type;
-            const item = message.flags?.world?.context?.itemUuid ? fromUuidSync(message.flags.world.context.itemUuid) : undefined
+            const item = message.flags?.world?.context?.itemUuid
+                ? fromUuidSync(message.flags.world.context.itemUuid)
+                : undefined;
             // console.log("updateForItemIdentification", secureName.innerHTML);
             if (item && secureType === 'item' && useItemIdentification) {
                 // if (useItemIdentification && itemType === 'item') {
@@ -241,17 +239,16 @@ function updateForItemIdentification(message, html) {
 }
 
 /**
- * 
+ *
  * Hide any chat entries block entries that are marked gm-only-view if not GM
- * 
- * @param {*} message 
- * @param {*} html 
+ *
+ * @param {*} message
+ * @param {*} html
  */
 function updateForGMOnlyViews(message, html) {
     // gm-only-view
     html.find('.gm-only-view').each((i, onlyGM) => {
-        if (!game.user.isGM)
-            onlyGM.setAttribute("style", "display:none;");
+        if (!game.user.isGM) onlyGM.setAttribute('style', 'display:none;');
     });
 }
 // hide blind roll chat (even tho they can't see the roll) from players to remove
@@ -261,17 +258,17 @@ function updateForBlindRolls(message, html) {
     // if blind roll and not GM then hide the message
     if (!message.isContentVisible && !message.isAuthor && !game.user.isGM) {
         //chat-message message flexcol whisper blind
-        html.css("display", "none");
+        html.css('display', 'none');
     }
 }
 /**
- * 
+ *
  * show safe names to pcs or real names if identified
- * 
+ *
  * show real names to DMs
- * 
- * @param {*} message 
- * @param {*} html 
+ *
+ * @param {*} message
+ * @param {*} html
  */
 export function updateForNPCIdentification(message, html) {
     const useActorIdentification = game.ars.config.settings.identificationActor;
@@ -280,7 +277,7 @@ export function updateForNPCIdentification(message, html) {
     const scene = sceneId ? game.scenes.get(sceneId) : null;
     const msgSourceToken = scene ? scene.tokens.find((tk) => tk.id === tokenId) : null;
 
-    const secureNames = html.find(".secure-name");
+    const secureNames = html.find('.secure-name');
     // console.log("chat.js _showSecureName", { secureNames })
     if (secureNames)
         secureNames.each((i, secureName) => {
@@ -289,25 +286,31 @@ export function updateForNPCIdentification(message, html) {
             const itemType = secureName.parentNode.dataset?.type;
             if (itemType !== 'item') {
                 // console.log("chat.js _showSecureName", { msgTokenId })
-                if (useActorIdentification && !msgTokenId && !game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
+                if (
+                    useActorIdentification &&
+                    !msgTokenId &&
+                    !game.user.isGM &&
+                    !msgSourceToken?.actor.isIdentified &&
+                    msgSourceToken?.disposition !== 1
+                ) {
                     // console.log("chat.js _showSecureName 1", { secureName })
                     // secureName.innerHTML = msgSourceToken.actor.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
-                    secureName.innerHTML = msgSourceToken?.actor?.alias ? msgSourceToken.actor.alias : `${game.i18n.localize("ARS.unknownActor")}`;
+                    secureName.innerHTML = msgSourceToken?.actor?.alias
+                        ? msgSourceToken.actor.alias
+                        : `${game.i18n.localize('ARS.unknownActor')}`;
                 } else if (useActorIdentification && msgTokenId) {
                     const token = scene ? scene.tokens.find((tk) => tk.id === msgTokenId) : null;
                     if (token) {
-                        secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user 
+                        secureName.innerHTML = `${token.name}`; // we do this here so the name is based on this game.user
                     } else if (!game.user.isGM && !msgSourceToken?.actor.isIdentified && msgSourceToken?.disposition !== 1) {
-                        secureName.innerHTML = `${game.i18n.localize("ARS.unknownActor")}`;
+                        secureName.innerHTML = `${game.i18n.localize('ARS.unknownActor')}`;
                     }
-
                 } else {
                     // do nothing, leave it as whatever had been set
                 }
             }
         });
 }
-
 
 // we dont use this but I was testing it out to see how it worked out
 //
@@ -368,39 +371,35 @@ export function updateForNPCIdentification(message, html) {
 //     }));
 // }
 
-
 export function chatListeners(html) {
     // html.on('click', '.card-buttons button', this.chatAction.bind(this));
-    html.on('click', ".chatCard-expand-view", _onToggleCardDescription);
+    html.on('click', '.chatCard-expand-view', _onToggleCardDescription);
     // html.find('.spellCard-description').click(event => _onToggleSpellDescription(event, html));
     html.on('click', '.card-buttons button', chatAction);
 }
 
-
 // toggle between long/short spell description
-function _onToggleCardDescription(event) {
+export function _onToggleCardDescription(event) {
     const element = event.currentTarget;
     // toggle FA icon
-    $(element).find(".fas").toggleClass("fa-compress-alt fa-expand-alt");
+    $(element).find('.fas').toggleClass('fa-compress-alt fa-expand-alt');
 
-    const desc = $(element).parents(".chatCard-description");
+    const desc = $(element).parents('.chatCard-description');
     // desc.find(".chatCard-expand-view").toggleClass('fa-compress-alt fa-expand-alt');
-    const shortDesc = desc.find(".chatCard-description-short");
-    const fullDesc = desc.find(".chatCard-description-full");
+    const shortDesc = desc.find('.chatCard-description-short');
+    const fullDesc = desc.find('.chatCard-description-full');
     shortDesc.toggle();
     fullDesc.toggle();
-
 }
 
-
 /**
-  * 
-  * This is the general function used when buttons are clicked in chat. Lots of various
-  * options have to be accounted for.
-  * 
-  * @param {*} event 
-  */
-async function chatAction(event) {
+ *
+ * This is the general function used when buttons are clicked in chat. Lots of various
+ * options have to be accounted for.
+ *
+ * @param {*} event
+ */
+export async function chatAction(event) {
     // console.log("chat.js chatAction - START", { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
@@ -410,7 +409,7 @@ async function chatAction(event) {
     const dmgAdjustment = element.closest('.card-buttons').querySelector('select[name="damage-adjustment"]')?.value;
 
     // get this chatCard ID incase we want to delete (used for undo buttons)
-    const cmId = event.target.closest("[data-message-id]")?.dataset.messageId;
+    const cmId = event.target.closest('[data-message-id]')?.dataset.messageId;
     const message = game.messages.get(cmId);
 
     // what command are we doing?
@@ -420,8 +419,8 @@ async function chatAction(event) {
     // console.log("chat.js chatAction", { parentDataset });
 
     // options specific to buttons
-    const closest = event.currentTarget.closest(".card-buttons");
-    const bCastSpell = !closest.classList.contains("chatCard-action");
+    const closest = event.currentTarget.closest('.card-buttons');
+    const bCastSpell = !closest.classList.contains('chatCard-action');
 
     // console.log("item.js chatAction bCast", { event, element, dataset, performAction, parentDataset, bCastSpell });
     // an "action" record
@@ -449,10 +448,8 @@ async function chatAction(event) {
     if (!sourceActor && sourceActorId) {
         sourceActor = game.actors.get(sourceActorId) || null;
     }
-    if (!sourceToken)
-        sourceToken = canvas.tokens.get(message?.speaker?.token);
-    if (!sourceActor)
-        sourceActor = game.actors.get(message?.speaker?.actor) || null;
+    if (!sourceToken) sourceToken = canvas.tokens.get(message?.speaker?.token);
+    if (!sourceActor) sourceActor = game.actors.get(message?.speaker?.actor) || null;
     // console.log("item.js chatAction actors", { sourceActor, sourceToken });
 
     if (targetTokenId) {
@@ -462,11 +459,10 @@ async function chatAction(event) {
 
     // console.log("item.js chatAction datas", { sourceActor, sourceToken, targetToken, targetActor });
 
-
     if (!sourceActor) {
         // author had some issues with this with his module.
-        if (!game.modules.get("roll-new-character-stats")?.active)
-            ui.notifications.error(`Unable to find originating chat cards token/actor. [${sourceTokenId}/${sourceActorId}]`)
+        if (!game.modules.get('roll-new-character-stats')?.active)
+            ui.notifications.error(`Unable to find originating chat cards token/actor. [${sourceTokenId}/${sourceActorId}]`);
         return;
     }
 
@@ -485,7 +481,7 @@ async function chatAction(event) {
     }
 
     // action item or from actor
-    const sourceAction = (item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId));
+    const sourceAction = item ? actionManager.getAction(item, actionId) : actionManager.getAction(sourceActor, actionId);
 
     const dd = ARSDicer.create(
         {
@@ -503,32 +499,32 @@ async function chatAction(event) {
 
             slotIndex: slotIndex,
             slotType: slotType,
-            slotLevel: slotLevel
-        });
+            slotLevel: slotLevel,
+        }
+    );
 
-    console.log("item.js ARSDicer", { dd, performAction })
+    console.log('item.js ARSDicer', { dd, performAction });
     switch (performAction) {
-
-        case "action-attack-roll":
+        case 'action-attack-roll':
             dd.options.isWeapon = false;
             dd.options.isAction = true;
             DiceManager.rollAttack(dd);
             break;
 
-        case "action-damage-roll":
+        case 'action-damage-roll':
             dd.options.isWeapon = false;
             dd.options.isAction = true;
             DiceManager.rollDamage(dd);
             break;
 
-        case "action-heal-roll":
+        case 'action-heal-roll':
             dd.options.isDamage = false;
             dd.options.isWeapon = false;
             dd.options.isAction = true;
             DiceManager.rollDamage(dd);
             break;
 
-        case "action-effect-roll":
+        case 'action-effect-roll':
             dd.options.isWeapon = false;
             dd.options.isAction = true;
             if (sourceActor) {
@@ -538,7 +534,7 @@ async function chatAction(event) {
             }
             break;
 
-        case "undo-action-effect":
+        case 'undo-action-effect':
             dd.options.isWeapon = false;
             dd.options.isAction = true;
             if (targetActor) {
@@ -549,75 +545,92 @@ async function chatAction(event) {
             }
             break;
 
-        case "undo-healthadjust":
+        case 'undo-healthadjust':
             if (game.user.isGM) {
-                const bDamage = (parentDataset.isDamage === 'true');
+                const bDamage = parentDataset.isDamage === 'true';
                 const adjustment = parseInt(parentDataset.hpAdjustment);
                 let hpPath = targetActor.system.attributes.hp;
 
-                console.log("item.js undo-healthadjust", { targetActor, bDamage, adjustment, hpPath });
+                console.log('item.js undo-healthadjust', { targetActor, bDamage, adjustment, hpPath });
 
                 // if it was damage, then we heal, if it was heal, we damage
                 const newValue = bDamage ? hpPath.value + adjustment : hpPath.value - adjustment;
                 const nTargetHPResult = Math.clamped(newValue, hpPath.min, hpPath.max);
 
-                console.log("item.js undo-healthadjust", { newValue, nTargetHPResult });
+                console.log('item.js undo-healthadjust', { newValue, nTargetHPResult });
 
                 await utilitiesManager.setActorHealth(targetActor, nTargetHPResult);
                 if (targetToken.hasActiveHUD) canvas.tokens.hud.render();
-                ui.notifications.notify((bDamage ? "Restored" : "Removed") + ` ${adjustment} health on ${targetActor.name}.`, 'info');
+                ui.notifications.notify(
+                    (bDamage ? 'Restored' : 'Removed') + ` ${adjustment} health on ${targetActor.name}.`,
+                    'info'
+                );
                 // delete the chatCard since we used undo button
                 game.messages.get(cmId).delete();
             }
             break;
 
-        case "attack-roll":
+        case 'attack-roll':
             dd.options.isWeapon = true;
             dd.options.isAction = false;
             DiceManager.rollAttack(dd);
             break;
 
-        case "healthchange-roll":
+        case 'healthchange-roll':
             dd.options.isWeapon = true;
             dd.options.isAction = false;
             DiceManager.rollDamage(dd);
             break;
 
-        case "cast-roll":
+        case 'cast-roll':
             DiceManager.rollCast(dd);
             break;
 
-        case "cast-shape-template":
+        case 'cast-shape-template':
             PlaceCastShape.placeCastShape(dd);
             break;
 
-        case "save-roll":
+        case 'save-roll':
             DiceManager.rollCastSave(dd);
             break;
 
-        case "ability-roll":
+        case 'ability-roll':
             DiceManager.rollCastAbility(dd);
             break;
 
-        case "skill-roll":
+        case 'skill-roll':
             DiceManager.rollSkillCheck(dd);
             break;
 
-        case "use-roll":
+        case 'use-roll':
             const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action);
             if (dd.item) {
                 if (itemUsed) {
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} used ${dd.item.name}`, dd.item.img)
+                    utilitiesManager.chatMessage(
+                        ChatMessage.getSpeaker({ actor: dd.source }),
+                        `${dd.item.name}`,
+                        `${dd.source.name} used ${dd.item.name}`,
+                        dd.item.img
+                    );
                 } else {
-                    utilitiesManager.chatMessage(ChatMessage.getSpeaker({ actor: dd.source }), `${dd.item.name}`, `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`, dd.item.img)
+                    utilitiesManager.chatMessage(
+                        ChatMessage.getSpeaker({ actor: dd.source }),
+                        `${dd.item.name}`,
+                        `${dd.source.name} tried to use <b>${dd.item.name}</b> but no more uses remain.`,
+                        dd.item.img
+                    );
                 }
             } else {
-                ui.notifications.error(`No item found for this use. ${/^Actor\.[^.]*$/.test(dd.action.parentuuid) ? 'Action "use" does not work on actors' : ''}.`)
+                ui.notifications.error(
+                    `No item found for this use. ${
+                        /^Actor\.[^.]*$/.test(dd.action.parentuuid) ? 'Action "use" does not work on actors' : ''
+                    }.`
+                );
             }
             break;
 
         default:
-            console.log("item.js chatAction unknown performAction", { performAction })
+            console.log('item.js chatAction unknown performAction', { performAction });
             break;
     }
 }

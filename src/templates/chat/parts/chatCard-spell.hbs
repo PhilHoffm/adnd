@@ -1,11 +1,14 @@
-{{!-- {{log "chatCard-spell.hbs THIS-->" this}}
+{{log "chatCard-spell.hbs THIS-->" this}}
 {{log "chatCard-spell.hbs actions-->" actions}}
-{{log "chatCard-spell.hbs item-->" item}} --}}
+{{log "chatCard-spell.hbs item-->" item}}
 
 <div class="sheet-card" style="background: rgb(240, 239, 209);">
-    <div class="non-owner-only-view">
-        {{localize "ARS.unknownAction"}}
-    </div>
+    {{#if isPopout}}
+    {{else}}
+        <div class="non-owner-only-view">
+            {{localize "ARS.unknownAction"}}
+        </div>
+    {{/if}}
     <div class="owner-only-view">
         {{!-- <fieldset class="border-top"> --}}
         {{!-- <legend>{{localize "ARS.spell" }}</legend> --}}
@@ -60,12 +63,20 @@
             </div>
             <div class="chatCard-description">
                 <div style="display: block" class="chatCard-description-short">
-                    {{{ item.system.description }}}
+                    {{#if isPopout}}
+                        {{{ itemDescription }}}
+                    {{else}}
+                        {{{ item.system.description }}}
+                    {{/if}}
                 </div>
                 <div style="display: none" class="chatCard-description-full">
-                    {{{ item.system.description }}}
+                    {{#if isPopout}}
+                        {{{ itemDescription }}}
+                    {{else}}
+                        {{{ item.system.description }}}
+                    {{/if}}
                 </div>
-                {{#if item.system.description}}
+                {{#if (or item.system.description itemDescription)}}
                     <div class="chatCard-expand-view"><i class="fas fa-expand-alt"></i></div>
                 {{/if}}
                 {{!-- <div class="chatCard-expand-view"><i class="fas fa-compress-alt"></i></div> --}}

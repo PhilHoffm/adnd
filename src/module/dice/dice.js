@@ -497,7 +497,8 @@ export class DiceManager {
                 dd.isDamage ? 'Damage' : 'Heal',
                 'Cancel',
                 'Apply Health Adjustment',
-                situationalFlavor
+                situationalFlavor,
+                dd.event
             );
             if (!situational || isNaN(situational.mod)) return;
             dd.options.dmgAdjustment = situational?.dmgAdjustment || 'normal';
@@ -537,7 +538,7 @@ export class DiceManager {
         let situationalFlavor = dd.item ? await dd.item.getStatBlock() : 'Attacking ...';
         const attackDetails = dd.data?.event?.ctrlKey
             ? null
-            : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
+            : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor, dd.event);
 
         if (!dd.data?.event?.ctrlKey && attackDetails == undefined) return;
 
@@ -820,7 +821,7 @@ export class DiceManager {
         if (!dd.options.situational)
             dd.options.situational = dd.data.event.ctrlKey
                 ? { mod: 0 }
-                : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor);
+                : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor, dd.event);
         if (isNaN(dd.situational.mod)) return null;
 
         const _roll = async () => {
@@ -1461,7 +1462,7 @@ export class DiceManager {
         // as for situational modifier
         const situational = skipSituational
             ? { mod: 0 }
-            : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel);
+            : await dialogManager.getSituational(-10000, 10000, 0, `Modifier`, sLabel, undefined, dd.event);
         const mod = situational.mod;
         // if "undefined" they clicked close
         if (isNaN(mod)) return null;
