@@ -1,12 +1,16 @@
+import * as chatManager from '../chat.js';
 import * as utilitiesManager from '../utilities.js';
 
 export class ARSCardPopout extends Application {
     constructor(context, options = {}) {
         super(options);
         this.item = context.item;
-        this.context = context;
+        this.context = foundry.utils.deepClone(context);
         this.actor = context.sourceActor;
         this.token = context.sourceToken;
+
+        this.position.left = context.event.clientX;
+        this.position.top = context.event.clientY;
     }
 
     /** @override */
@@ -44,7 +48,16 @@ export class ARSCardPopout extends Application {
         this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
+        context.itemDescription = await TextEditor.enrichHTML(this.item.system.description, { async: true });
+        context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
+
         console.log('cardPopout.js ', { context }, this);
         return context;
+    }
+
+    activateListeners(html) {
+        super.activateListeners(html);
+        html.on('click', '.chatCard-expand-view', chatManager._onToggleCardDescription);
+        html.on('click', '.card-buttons button', chatManager.chatAction);
     }
 }
