@@ -4,7 +4,7 @@
             data-type="item"><i class="fas fa-plus"></i></a></legend> --}}
 
 {{!-- inventory header --}}
-<div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'equipment-' tab))}} ars_clps_on{{/if}}"
+<div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'equipment-' tab))}} ars_clps_on{{/if}}"
     data-vs-control="equipment-{{tab}}">{{ localize "ARS.equipment" }}
     <a class="btn_toggle_search" data-tooltip="Open Search Panel">
         <i class="fas fa-search"></i>

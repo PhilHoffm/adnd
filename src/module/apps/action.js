@@ -130,12 +130,13 @@ export function buildActionGroups(object, data) {
             });
 
             const tag = entry.name ? entry.name.slugify({ strict: true }) : undefined;
-            // const saveKey = `${object.id}-${tag}`;
-            // const localStorageData = localStorage.getItem(saveKey);
-            // let isCollapsed = localStorageData === 'none' || localStorageData === undefined || localStorageData === null;
-            // const collapsedState = isCollapsed;
 
-            const collapsedState = object.getFlag('world', `actions.${entry.name}.display.collapsedState`) || 'none';
+            const collapsedState = object.getFlag('ars', `actions.${entry.name}.display.collapsedState`) || 'none';
+
+            //TODO: move to game.user*
+            // const dataKey = `viewState.${object.id}.collapsedState`;
+            // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
+
             data[entry.name] = {
                 // id: randomID(16),
                 tag: tag,
@@ -578,33 +579,13 @@ export async function toggleActionView(event) {
 
     const source = sourceObject.documentName === 'Token' ? sourceObject.actor : sourceObject;
 
-    // const rootHtml = $(element).closest('.action-block');
-    // const iconElem = rootHtml.find(`#action-icon-${encodeURIComponent(actionGroup)}`)[0];
-    // const expandElem = rootHtml.find(`#action-expand-${encodeURIComponent(actionGroup)}`)[0];
-
-    // const saveKey = `${source.id}-${actionGroup}`;
-    // const localStorageData = localStorage.getItem(saveKey);
-    // let isCollapsed = localStorageData === 'none' || localStorageData === undefined || localStorageData === null;
-
-    // // toggle collapse
-    // const currentCollapsed = isCollapsed ? 'block' : 'none';
-
-    // localStorage.setItem(saveKey, currentCollapsed);
-    // const groupAction = (sourceObject.system.actionList[actionGroup].collapsedState = currentCollapsed);
-
-    const collapsedState = source.getFlag('world', `actions.${actionGroup}.display.collapsedState`) || 'none';
+    //TODO: move to game.user*
+    const dataKey = `viewState.${source.id}.collapsedState`;
+    const collapsedState = source.getFlag('ars', `actions.${actionGroup}.display.collapsedState`) || 'none';
+    // const collapsedState = game.user.getFlag('ars', dataKey) || 'none';
     const newState = collapsedState === 'none' ? 'block' : 'none';
-    source.setFlag('world', `actions.${actionGroup}.display.collapsedState`, newState);
-
-    // if (newState === 'none') {
-    //     iconElem.classList?.remove('fa-caret-down');
-    //     iconElem.classList.add('fa-caret-right');
-    //     expandElem.style.display = 'none';
-    // } else {
-    //     iconElem.classList?.remove('fa-caret-right');
-    //     iconElem.classList.add('fa-caret-down');
-    //     expandElem.style.display = 'block';
-    // }
+    source.setFlag('ars', `actions.${actionGroup}.display.collapsedState`, newState);
+    game.user.setFlag('ars', dataKey, newState);
 
     // console.log("action.js toggleActionView", { element, dataset, li, sourceUuid, sourceObject, source, collapsedState, newState })
 }
