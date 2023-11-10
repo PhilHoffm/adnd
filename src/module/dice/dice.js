@@ -233,6 +233,7 @@ export class DiceManager {
             // console.log("dice.js processSave _processSave", { saveMods, statusEffects });
 
             let bonusFormula = [];
+            // let rawFormulas = [];
             let modsTargetEffects = saveMods.effects.target?.save?.all || 0;
             if (saveMods.effects.target?.save?.[`${saveType}`])
                 modsTargetEffects += saveMods.effects.target.save[`${saveType}`];
@@ -245,7 +246,8 @@ export class DiceManager {
             if (saveMods.status.target?.[`${saveType}`]) modsStatusEffects += saveMods.status.target[`${saveType}`];
 
             const nTarget = targetActor.system.saves[saveType].value;
-            let modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action, dd.item);
+            const _modsSelfEffects = targetActor.getSaveModifiersFromEffects(saveType, dd.action, dd.item);
+            let modsSelfEffects = _modsSelfEffects;
             if (modsSelfEffects) {
                 // bonusFormula.push('@selfEffects');
                 // bonusFormula.push(`${modsSelfEffects}`);
@@ -259,15 +261,18 @@ export class DiceManager {
                     }
                 }
 
+                modsSelfEffects = modsformula;
+                // if we have nested formulas things like dwarf con formulas dont get calculated correctly
+                // so we insert the formula flat instead of putting it in @selfEffects for pretty view
                 bonusFormula.push(modsformula);
             }
             if (modsTargetEffects) {
-                // bonusFormula.push('@targetedEffects');
-                bonusFormula.push(`${modsTargetEffects}`);
+                bonusFormula.push('@targetedEffects');
+                // bonusFormula.push(`${modsTargetEffects}`);
             }
             if (modsAttackerEffects) {
-                // bonusFormula.push('@modsAttackerEffects');
-                bonusFormula.push(`${modsAttackerEffects}`);
+                bonusFormula.push('@attackerEffects');
+                // bonusFormula.push(`${modsAttackerEffects}`);
             }
             if (modsStatusEffects) {
                 bonusFormula.push('@statusEffects');
@@ -278,12 +283,14 @@ export class DiceManager {
             //TODO: create temp rollData with mods from effects against specific type (fire, lighting/etc)?
             const rawRollData = targetActor.getRollData();
             const rollData = mergeObject(rawRollData, {
-                targetedEffects: modsTargetEffects,
-                selfEffects: modsSelfEffects,
+                targetedEffects: modsTargetEffects ? modsTargetEffects : undefined,
+                attackerEffects: modsAttackerEffects ? modsAttackerEffects : undefined,
+                selfEffects: modsSelfEffects ? modsSelfEffects : undefined,
                 // targetStatus: modsStatusEffects,
                 statusEffects: modsStatusEffects ? modsStatusEffects : '',
             });
             const formula = dd.formula + (bonusFormula.length ? ` + ${bonusFormula.join('+')}` : '');
+            // const rawformula = dd.formula + (rawFormulas.length ? ` + ${rawFormulas.join('+')}` : '');
 
             // console.log("dice.js processSave _processSave", { rollData, formula });
 
@@ -300,7 +307,7 @@ export class DiceManager {
                 dd.action,
                 dd.event
             );
-
+            console.log('dice.js processSave _processSave', { roll });
             dd.data.roll = roll;
             DiceManager.playAudioCheck(roll.bSuccess, roll.rollMode);
 
