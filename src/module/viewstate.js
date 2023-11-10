@@ -68,9 +68,12 @@ export class ViewState {
      */
     static initViewState(obj) {
         // get current viewstate data, if any. Its always passed through the constructor to rebuild/validate and return fresh copy
-        const currentViewStateData = obj.getFlag('world', 'viewState');
+        // const currentViewStateData = obj.getFlag('world', 'viewState');
+        const dataKey = `viewState.${obj.id}`;
+        const currentViewStateData = game.user.getFlag('ars', dataKey);
         const newInstance = new ViewState(currentViewStateData);
-        obj.setFlag('world', 'viewState', newInstance);
+        // obj.setFlag('world', 'viewState', newInstance);
+        game.user.setFlag('ars', dataKey, newInstance);
     }
 
     /**
@@ -83,14 +86,16 @@ export class ViewState {
     static updateViewState(obj, type, control, value) {
         // skip render bit ~ lets discuss
         window.skipRender = true;
+        const dataKey = `viewState.${obj.id}`;
 
         // get current viewstate data
-        const viewStateData = obj.getFlag('world', 'viewState');
-
+        // const viewStateData = obj.getFlag('world', 'viewState');
+        const viewStateData = game.user.getFlag('ars', dataKey);
         // update value for type.control - i.e. collapsed.weapons
         viewStateData[type][control] = value;
 
         // update viewState data to obj (flags)
-        obj.setFlag('world', 'viewState', viewStateData);
+        // obj.setFlag('world', 'viewState', viewStateData);
+        game.user.setFlag('ars', dataKey, viewStateData);
     }
 }

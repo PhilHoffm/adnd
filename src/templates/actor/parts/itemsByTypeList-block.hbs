@@ -1,6 +1,6 @@
 {{log "itemByTypeList-block.hbs" this}}
 {{#each itemsByTypeList as |catagory id|}}
-    <div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat (concat 'itembytypelist-' @root.tab) catagory)) }} ars_clps_on{{/if}}"
+    <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat (concat 'itembytypelist-' @root.tab) catagory)) }} ars_clps_on{{/if}}"
         data-vs-control="itembytypelist-{{@root.tab}}{{catagory}}">
         {{ localize (concat "ARS.inventoryTypes." catagory) }}<a class="item-control item-create"
             data-tooltip="Create item" data-type="{{catagory}}"><i class="fas fa-plus"></i></a>

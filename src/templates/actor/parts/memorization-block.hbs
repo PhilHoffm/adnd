@@ -5,7 +5,7 @@
     <div class="spells-list">
 
         {{#each system.memorizations as |slotData spellType|}}
-            <div class="general-header ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat 'spells-' (toLowerCase spellType))) }} ars_clps_on{{/if}}"
+            <div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'spells-' (toLowerCase spellType))) }} ars_clps_on{{/if}}"
                 data-vs-control="spells-{{spellType}}">
                 {{ localize "ARS.spells" }} - {{localize (concat "ARS.spellTypes." spellType)}}
             </div>
@@ -30,7 +30,7 @@
                 {{#each slotData.spellslots.value as |slotCount level| }}
                     {{!-- {{log "memorization-block.hbs slotCount" slotCount}} --}}
                     {{#if slotCount}}
-                        <li class="memslot-collapse memslotlevel.{{level}} ars_clps{{#if (lookup @root.actor.flags.world.viewState.collapsed (concat (concat 'spellsbylevel-' (toLowerCase spellType) level))) }} ars_clps_on{{/if}}"
+                        <li class="memslot-collapse memslotlevel.{{level}} ars_clps{{#if (getViewState @root.actor.id (concat  (concat 'spellsbylevel-' (toLowerCase spellType) level))) }} ars_clps_on{{/if}}"
                             data-vs-control="spellsbylevel-{{spellType}}{{level}}" data-type="{{spellType}}"
                             data-level="{{level}}">
                             {{ localize "ARS.spell" }} {{localize "ARS.level"}}
