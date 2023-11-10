@@ -2,7 +2,7 @@
 
 {{!-- <fieldset> --}}
 {{!-- <legend>{{ actionGroupData.data.name }}</legend> --}}
-<div class="general-header">{{ actionGroupData.data.name }}</div>
+{{!-- <div class="general-header">{{ actionGroupData.data.name }}</div> --}}
 {{#if actionGroupData.description}}
     <div class="chatCard-description">
         <div style="display: block" class="chatCard-description-short">
@@ -54,7 +54,7 @@
                     <div class="flexrow">
                         <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
                         <div class="center-text text-trunc">{{localize "ARS.chat.cast"}}
-                            {{#if (eq action.saveCheck.type 'none')}}{{else}} (versus
+                            {{#if (eq action.saveCheck.type 'none')}}{{else}} ( Versus
                                 {{localize (concat "ARS.saveTypes." action.saveCheck.type)}}
                                 {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}){{/if}}
                         </div>
@@ -85,7 +85,7 @@
                                     {{else}}/{{ action.damagetype }}
                                     {{/if}}">
                     <div style="min-width:0;flex-shrink:0;" class="flexrow">
-                        <div class="short-field">
+                        <div class="short-field action-icon">
                             <img class="" src="{{action.img}}" data-tooltip="{{action.name}}" />
                         </div>
                         <div class="center-text text-trunc">
@@ -167,10 +167,10 @@
                 <div class="text-trunc" data-owner-id="{{@root.owner}}" data-source-actor-id="{{@root.sourceActor.id}}"
                     data-source-token-id="{{@root.sourceToken.id}}" data-item-id="{{@root.item.id}}"
                     data-action-id="{{action.index}}">
-                    <button data-action="save-roll">
+                    <button class="chatCard-button" data-action="save-roll">
                         <div class="flexrow">
                             <div class="action-icon"><img src="{{action.img}}" data-tooltip="{{action.name}}" /></div>
-                            <div class="center-text text-trunc">{{localize "ARS.chat.save"}} vrs
+                            <div class="center-text text-trunc">{{localize "ARS.chat.save"}} vs
                                 {{localize (concat "ARS.saveTypes." action.saveCheck.type)}}
                                 {{#if action.saveCheck.formula}}{{action.saveCheck.formula}}{{/if}}
                             </div>
