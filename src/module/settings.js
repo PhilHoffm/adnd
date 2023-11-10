@@ -301,7 +301,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'playRoundSound', {
         name: 'SETTINGS.initRoundSound',
         hint: 'SETTINGS.initRoundSoundTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: true,
         type: Boolean,
@@ -320,7 +320,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'playTurnSound', {
         name: 'SETTINGS.initTurnSound',
         hint: 'SETTINGS.initTurnSoundTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: true,
         type: Boolean,
@@ -345,7 +345,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioPlayTriggers', {
         name: 'SETTINGS.audioPlayTriggers',
         hint: 'SETTINGS.audioPlayTriggersTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: true,
         type: Boolean,
@@ -370,7 +370,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerCheckSuccess', {
         name: 'SETTINGS.audioTriggerCheckSuccess',
         hint: 'SETTINGS.audioTriggerCheckSuccessTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.save.success,
         onChange: (audioTriggerCheckSuccess) => {
@@ -382,7 +382,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerCheckFail', {
         name: 'SETTINGS.audioTriggerCheckFail',
         hint: 'SETTINGS.audioTriggerCheckFailTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.save.failure,
         onChange: (audioTriggerCheckFail) => {
@@ -394,7 +394,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerMeleeHit', {
         name: 'SETTINGS.audioTriggerMeleeHit',
         hint: 'SETTINGS.audioTriggerMeleeHitTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['melee-hit'],
         onChange: (audioTriggerMeleeHit) => {
@@ -406,7 +406,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerMeleeMiss', {
         name: 'SETTINGS.audioTriggerMeleeMiss',
         hint: 'SETTINGS.audioTriggerMeleeMissTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['melee-miss'],
         onChange: (audioTriggerMeleeMiss) => {
@@ -418,7 +418,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerMeleeCrit', {
         name: 'SETTINGS.audioTriggerMeleeCrit',
         hint: 'SETTINGS.audioTriggerMeleeCritTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['melee-hit-crit'],
         onChange: (audioTriggerMeleeCrit) => {
@@ -430,7 +430,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerRangeHit', {
         name: 'SETTINGS.audioTriggerRangeHit',
         hint: 'SETTINGS.audioTriggerRangeHitTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['missile-hit'],
         onChange: (audioTriggerRangeHit) => {
@@ -442,7 +442,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerRangeMiss', {
         name: 'SETTINGS.audioTriggerRangeMiss',
         hint: 'SETTINGS.audioTriggerRangeMissTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['missile-miss'],
         onChange: (audioTriggerRangeMiss) => {
@@ -454,7 +454,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerRangeCrit', {
         name: 'SETTINGS.audioTriggerRangeCrit',
         hint: 'SETTINGS.audioTriggerRangeCritTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['missile-hit-crit'],
         onChange: (audioTriggerRangeCrit) => {
@@ -466,7 +466,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerCast', {
         name: 'SETTINGS.audioTriggerCast',
         hint: 'SETTINGS.audioTriggerCastTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat['cast-spell'],
         onChange: (audioTriggerCast) => {
@@ -478,7 +478,7 @@ export const registerSystemSettings = function () {
     game.settings.register('ars', 'audioTriggerDeath', {
         name: 'SETTINGS.audioTriggerDeath',
         hint: 'SETTINGS.audioTriggerDeathTT',
-        scope: 'client',
+        scope: 'world',
         config: false,
         default: ARS.sounds.combat.death,
         onChange: (audioTriggerDeath) => {
