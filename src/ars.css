@@ -2090,6 +2090,82 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 /* #endregion */
+.chatCard-button {
+  height: 34px !important;
+  width: 99% !important;
+  margin-bottom: 2px !important;
+}
+
+.chatCard-button:hover {
+  box-shadow: none !important;
+  background-color: var(--color-border-dark-4);
+  color: white;
+}
+
+.chatCard-button .flexrow .action-icon {
+  flex-basis: 32px;
+  margin-left: -3px;
+}
+
+.spell-card.item > div.flexrow > div {
+  flex-basis: 50px;
+}
+
+.a25-image img {
+  border-radius: 8px 0 0 8px;
+}
+
+.general-subheader.spell-title {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px !important;
+  color: var(--color-border-dark-2) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-card > div {
+  border: 1px solid #ccc !important;
+  border-radius: 8px !important;
+  margin-top: 1px;
+}
+
+.spell-card .spell-details,
+.spell-card .chat-description {
+  padding: 10px !important;
+}
+
+.chatCard-description {
+  background: rgb(240, 239, 209);
+  padding: 8px;
+}
+
+.chatCard-expand-view {
+  height: 15px;
+}
+
+.action-card .fa-expand-alt::after {
+  content: "Expand Details:";
+  font-size: var(--font-size-13);
+  font-family: var(--font-primary);
+  margin-left: 5px;
+  font-weight: 100;
+}
+
+.action-card .fa-compress-alt::after {
+  content: "";
+}
+
+.action-card .fa-expand-alt:before,
+.action-card .fa-compress-alt::before {
+  content: "\f424";
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-left: -5px;
+  background: #bfbfbf;
+}
+
 .combat-situationals {
   margin: 1px;
 }
@@ -2219,11 +2295,11 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .chat-message button,
 .app.window-app.ars button {
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .chat-message select,
 .app.window-app.ars select {
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .chat-message .hpadjustment,
 .chat-message .testResult,

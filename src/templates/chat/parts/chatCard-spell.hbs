@@ -1,8 +1,8 @@
 {{log "chatCard-spell.hbs THIS-->" this}}
 {{log "chatCard-spell.hbs actions-->" actions}}
 {{log "chatCard-spell.hbs item-->" item}}
-
-<div class="sheet-card" style="background: rgb(240, 239, 209);">
+ 
+<div class="sheet-card" >
     {{#if isPopout}}
     {{else}}
         <div class="non-owner-only-view">
@@ -12,11 +12,11 @@
     <div class="owner-only-view">
         {{!-- <fieldset class="border-top"> --}}
         {{!-- <legend>{{localize "ARS.spell" }}</legend> --}}
-        <div class="general-header">{{localize "ARS.spell" }}</div>
+        {{!-- <div class="general-header">{{localize "ARS.spell" }}</div> --}}
         <div class="action-card spell-card item">
-            <div class="flexrow">
+            <div class="flexrow spell-card-image-title">
                 <div class="a25-image" style="">
-                    <img src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
+                    <img src="{{item.img}}" data-tooltip="{{item.name}}" width="50" height="50" />
                 </div>
                 <div class="general-subheader spell-title">
                     {{#if item.pack}}
@@ -31,44 +31,44 @@
                 </div>
             </div>
 
-            <div class="grid-container">
-                <div class="grid-item" data-tooltip="{{item.system.range}}">Rng {{item.system.range}}</div>
+            <div class="grid-container spell-details">
+                <div class="grid-item" data-tooltip="{{item.system.range}}"><strong>Rng:</strong> {{item.system.range}}</div>
 
                 {{!-- <div class="grid-item">2</div> --}}
 
                 <div class="grid-item">
-                    Comp
-                    {{#if item.system.components.verbal}}V{{/if}}
-                    {{#if item.system.components.somatic}}S{{/if}}
+                    <strong>Comp:</strong>
+                    {{#if item.system.components.verbal}}V,{{/if}}
+                    {{#if item.system.components.somatic}}S,{{/if}}
                     {{#if item.system.components.material}}M{{/if}}
                 </div>
 
-                <div class="grid-item" data-tooltip="{{item.system.durationText}}">Dur {{item.system.durationText}}
+                <div class="grid-item" data-tooltip="{{item.system.durationText}}"><strong>Dur:</strong> {{item.system.durationText}}
                 </div>
 
                 {{!-- <div class="grid-item">5
                         <img class="actionImage" src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                     </div> --}}
 
-                <div class="grid-item" data-tooltip="{{item.system.castingTime}}">Cast {{item.system.castingTime}}
+                <div class="grid-item" data-tooltip="{{item.system.castingTime}}"><strong>Cast:</strong> {{item.system.castingTime}}
                 </div>
 
-                <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}">AE {{item.system.areaOfEffect}}
+                <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}"><strong>AE:</strong> {{item.system.areaOfEffect}}
                 </div>
 
                 {{!-- <div class="grid-item">8</div> --}}
 
-                <div class="grid-item" data-tooltip="{{item.system.save}}">Save {{item.system.save}}</div>
+                <div class="grid-item" data-tooltip="{{item.system.save}}"><strong>Save:</strong> {{item.system.save}}</div>
 
             </div>
             <div class="chatCard-description">
-                <div style="display: block" class="chatCard-description-short">
+                {{!-- <div style="display: block" class="chatCard-description-short">
                     {{#if isPopout}}
                         {{{ itemDescription }}}
                     {{else}}
                         {{{ item.system.description }}}
                     {{/if}}
-                </div>
+                </div> --}}
                 <div style="display: none" class="chatCard-description-full">
                     {{#if isPopout}}
                         {{{ itemDescription }}}

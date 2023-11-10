@@ -290,7 +290,7 @@ export class DiceManager {
             const roll = await DiceManager.systemRoll(
                 targetActor,
                 rollData,
-                `Save versus ` + game.i18n.localize(`ARS.saveTypes.${saveType}`),
+                `Save Versus ` + game.i18n.localize(`ARS.saveTypes.${saveType}`),
                 formula,
                 nTarget,
                 true,
