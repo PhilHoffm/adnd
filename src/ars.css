@@ -2090,48 +2090,8 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 /* #endregion */
-.chatCard-button {
-  height: 34px !important;
-  width: 99% !important;
-  margin-bottom: 2px !important;
-}
-
-.chatCard-button:hover {
-  box-shadow: none !important;
-  background-color: var(--color-border-dark-4);
-  color: white;
-}
-
-.chatCard-button .flexrow .action-icon {
-  flex-basis: 32px;
-  margin-left: -3px;
-}
-
-.spell-card.item > div.flexrow > div {
-  flex-basis: 50px;
-}
-
-.a25-image img {
-  border-radius: 8px 0 0 8px;
-}
-
-.general-subheader.spell-title {
-  background-color: rgba(255, 255, 255, 0.8);
-  border-radius: 8px !important;
-  color: var(--color-border-dark-2) !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.action-card > div {
-  border: 1px solid #ccc !important;
-  border-radius: 8px !important;
-  margin-top: 1px;
-}
-
-.spell-card .spell-details,
-.spell-card .chat-description {
+.sheet-card .spell-details,
+.sheet-card .chat-description {
   padding: 10px !important;
 }
 
@@ -2144,7 +2104,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   height: 15px;
 }
 
-.action-card .fa-expand-alt::after {
+.sheet-card .fa-expand-alt::after {
   content: "Expand Details:";
   font-size: var(--font-size-13);
   font-family: var(--font-primary);
@@ -2152,12 +2112,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   font-weight: 100;
 }
 
-.action-card .fa-compress-alt::after {
+.sheet-card .fa-compress-alt::after {
   content: "";
 }
 
-.action-card .fa-expand-alt:before,
-.action-card .fa-compress-alt::before {
+.sheet-card .fa-expand-alt:before,
+.sheet-card .fa-compress-alt::before {
   content: "\f424";
   padding: 5px;
   border: 1px solid #ccc;
@@ -2241,9 +2201,25 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   font-size: larger;
 }
 
+.card-buttons {
+  margin-top: 4px;
+}
+
 .chatCard-button {
-  height: 29px;
-  width: 100%;
+  height: 34px;
+  width: 99%;
+  margin-bottom: 2px !important;
+}
+
+.chatCard-button:hover {
+  box-shadow: none !important;
+  background-color: var(--color-border-light-primary);
+  color: white;
+}
+
+.chatCard-button .flexrow .action-icon {
+  flex-basis: 32px;
+  margin-left: -3px;
 }
 
 .traded-list {
@@ -2260,9 +2236,23 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding: 1px;
 }
 
+.action-card .general-subheader,
+.weapon-card .general-subheader,
+.actionChat-list .general-subheader,
+.skill-card .general-subheader,
+.tradeChat-list .general-subheader {
+  background-color: white;
+  color: var(--color-border-dark-2) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-primary);
+  font-weight: 900 !important;
+}
 .action-card .action-icon,
 .weapon-card .action-icon,
 .actionChat-list .action-icon,
+.skill-card .action-icon,
 .tradeChat-list .action-icon {
   flex-basis: 25px;
   flex-grow: 0;
@@ -2272,6 +2262,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .action-card .action-icon img,
 .weapon-card .action-icon img,
 .actionChat-list .action-icon img,
+.skill-card .action-icon img,
 .tradeChat-list .action-icon img {
   vertical-align: middle;
 }
@@ -2285,8 +2276,9 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .message-content .a25-image,
 .window-content .a25-image {
-  flex-basis: 25px;
+  flex-basis: 50px;
   flex-grow: 0;
+  background-color: var(--color-text-dark-primary);
 }
 .message-content .a25-image img,
 .window-content .a25-image img {
