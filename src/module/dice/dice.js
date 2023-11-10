@@ -1390,20 +1390,24 @@ export class DiceManager {
             let modsformula = ``;
             if (modsFromEffects) {
                 if (typeof modsFromEffects === 'string') {
-                    modsformula = `+ ${modsFromEffects}`;
+                    modsformula = `${modsFromEffects}`;
                 }
                 if (Array.isArray(modsFromEffects)) {
                     modsformula = (modsFromEffects.length === 1 ? '+' : '') + modsFromEffects.join('+');
                 }
             }
-            const sFormula = `d20${modsformula}`;
+            let sFormula = `d20`;
+            if (modsformula) {
+                sFormula += ' + @modsFromEffects';
+            }
+            // const sFormula = `d20${modsformula}`;
 
             let label = `Saving versus ${dataset.label}`;
             console.log('dice.js rollSave', { sFormula });
 
             const roll = await DiceManager.systemRoll(
                 sourceActor,
-                sourceActor.getRollData(),
+                mergeObject(sourceActor.getRollData(), { modsFromEffects: `(${modsformula})` }),
                 label,
                 sFormula,
                 nTarget,
@@ -1479,7 +1483,11 @@ export class DiceManager {
         if (isNaN(mod)) return null;
         if (mod != 0) {
             if (bAscendingCheck) {
-                if (mod) sFormula += ` + ${mod}`;
+                // if (mod) sFormula += ` + ${mod}`;
+                if (mod) {
+                    data = mergeObject(data, { situational: mod });
+                    sFormula += ' + @situational';
+                }
             } else {
                 // otherwise add to roll
                 nTarget = parseInt(nTarget) + mod;

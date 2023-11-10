@@ -1384,11 +1384,11 @@ export async function rollCombatantInitiative(
     } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
         formula += ` +${combat._getLastInInitiative() + 1}`;
     }
-    // console.log("utilities.js rollCombatantInitiative", { formula, combat, combatant }, "COMBAT:", duplicate(combat));
+    console.log('utilities.js rollCombatantInitiative', { formula, combat, combatant });
     await combat.rollInitiative([combatant.id], {
         formula: formula,
         updateTurn: !startingTurnIndex,
-        messageOptions: { flavor: initOptions.flavor, rollMode: init.rollMode },
+        messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
         combatant.setFlag('world', 'init.action', initOptions.action);

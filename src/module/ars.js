@@ -24,6 +24,7 @@ import {
     ARSActiveEffectConfig,
     ARSRollTableConfig,
     ARSChatLog,
+    ARSRoll,
 } from './overrides.js';
 // Applications
 import { ARSActorSheet } from './actor/actor-sheet.js';
@@ -122,6 +123,7 @@ Hooks.once('init', async function () {
     CONFIG.time.monthTime = CONFIG.time.dayTime * 30;
 
     // Define custom Entity classes
+    CONFIG.Dice.rolls[0] = ARSRoll;
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Combat.documentClass = ARSCombat;

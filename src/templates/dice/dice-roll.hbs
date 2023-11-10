@@ -1,0 +1,11 @@
+{{log "dice/dice-roll.hbs" this}}
+<div class="dice-roll">
+    {{#if flavor}}
+        <div class="dice-flavor">{{flavor}}</div>
+    {{/if}}
+    <div class="dice-result">
+        <div data-tooltip="{{flags.ars.dice}}" class="dice-formula">{{formula}}</div>
+        {{{tooltip}}}
+        <h4 class="dice-total">{{total}}</h4>
+    </div>
+</div>

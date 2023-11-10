@@ -531,3 +531,45 @@ export class ARSActiveEffectConfig extends ActiveEffectConfig {
         }
     }
 } // end ARSActiveEffectConfig
+
+export class ARSRoll extends Roll {
+    constructor(formula, data = {}, options = {}) {
+        super(formula, data, options);
+
+        this.rawformula = formula;
+        console.log('overrides.js class Roll constructor()', { formula, data, options });
+    }
+
+    static CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';
+    static TOOLTIP_TEMPLATE = 'systems/ars/templates/dice/tooltip.hbs';
+
+    async getTooltip() {
+        const parts = this.dice.map((d) => d.getTooltipData());
+        console.log('overrides.js class Roll getTooltip()', { parts }, this);
+        return renderTemplate(this.constructor.TOOLTIP_TEMPLATE, { parts, rawformula: this.rawformula });
+    }
+
+    /**
+     * Render a Roll instance to HTML
+     * @param {object} [options={}]               Options which affect how the Roll is rendered
+     * @param {string} [options.flavor]             Flavor text to include
+     * @param {string} [options.template]           A custom HTML template path
+     * @param {boolean} [options.isPrivate=false]   Is the Roll displayed privately?
+     * @returns {Promise<string>}                 The rendered HTML template as a string
+     */
+
+    async render({ flavor, template = this.constructor.CHAT_TEMPLATE, isPrivate = false } = {}) {
+        if (!this._evaluated) await this.evaluate({ async: true });
+        const chatData = {
+            formula: isPrivate ? '???' : this._formula,
+            flavor: isPrivate ? null : flavor,
+            user: game.user.id,
+            rawformula: this.rawformula,
+            tooltip: isPrivate ? '' : await this.getTooltip(),
+            total: isPrivate ? '?' : Math.round(this.total * 100) / 100,
+        };
+
+        console.log('overrides.js class Roll render()', { flavor, template, chatData }, this);
+        return renderTemplate(template, chatData);
+    }
+}
