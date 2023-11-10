@@ -745,7 +745,8 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word;
+  /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 2px 0px 2px 8px;
