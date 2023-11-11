@@ -1406,8 +1406,7 @@ export class ARSActorSheet extends ActorSheet {
      * @private
      */
     async _onItemCreate(event) {
-        // event.preventDefault();
-        // event.stopPropagation();
+        
         event.stopImmediatePropagation();
         // console.log("actor-sheet.js _onItemCreate event", event);
         const header = event.currentTarget;
@@ -1737,8 +1736,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _onManage_action(event) {
         // console.log("actor-sheet.js _onManage_action", { event });
-
-        event.preventDefault();
+        event.stopImmediatePropagation();
         const element = event.currentTarget;
         // const item = this.object;
         const dataset = element.dataset;

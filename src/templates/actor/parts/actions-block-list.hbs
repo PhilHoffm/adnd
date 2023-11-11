@@ -1,6 +1,6 @@
 {{log "actions-block-list.hbs this" this}}
 {{!-- TODO: this needs to be addressed, the collapser blocks add item --}}
-<div class="general-header ars_clpsDISABLE{{#if (getViewState @root.actor.id (concat 'actions-' tab))}} ars_clps_on{{/if}}"
+<div class="general-header ars_clps{{#if (getViewState @root.actor.id (concat 'actions-' tab))}} ars_clps_on{{/if}}"
     data-vs-control="actions-{{tab}}">
     {{ localize "ARS.actions.actionsTitle" }} <a class="item-control action-controls action-create"
         data-tooltip="{{ localize "ARS.actions.create" }}" data-action="create"><i class="fas fa-plus"></i></a>
