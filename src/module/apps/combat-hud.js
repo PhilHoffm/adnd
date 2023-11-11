@@ -28,12 +28,22 @@ export class ARSCombatHUD extends Application {
             width: 600,
             resizable: true,
             // scollY: ['ars-combat-hud'],
+            dragDrop: [
+                {
+                    dragSelector: '.mini-weapon-list .mini-action-button',
+                    dropSelector: null,
+                },
+                // { dragSelector: '.memorization-slot' },
+                // { dragSelector: '.actionCard-roll .rollable', dropSelector: null },
+            ],
+            // dragDrop: [{ dropSelector: 'action-block' }],
         });
     } // end defaultOptions  d
 
     get id() {
         return `ars-combat-hud-${this.token.id}`;
     }
+
     get title() {
         const move =
             this.actor.type === 'npc'
@@ -74,6 +84,47 @@ export class ARSCombatHUD extends Application {
             this.actor.sheet._itemChatRoll.bind(this.actor.sheet)(e);
         });
     } // end activateListeners
+
+    _onDragStart(event) {
+        console.log('combat-hud.js _onDragStart', { event });
+        // const rootAttr = event.target.getAttribute('root');
+        const itemId = event.target.getAttribute('data-id');
+        console.log('combat-hud.js _onDragStart', { itemId });
+        const item = this.actor.getEmbeddedDocument('Item', itemId);
+        if (item) {
+            console.log('combat-hud.js _onDragStart', { item });
+            event.dataTransfer.setData(
+                'text/plain',
+                JSON.stringify({
+                    type: 'Item',
+                    actorId: this.actor.id,
+                    actorUuid: this.actor.uuid,
+                    id: item.id,
+                    uuid: item.uuid,
+                    macroData: {
+                        type: item.type,
+                        // index: index,
+                        // level: level,
+                        img: item.img,
+                        name: item.name,
+                    },
+                    // root: rootAttr,
+                })
+            );
+        }
+    }
+
+    _onDragDrop(event) {
+        console.log('combat-hud.js _onDragDrop', { event });
+    }
+    _canDragStart(event) {
+        console.log('combat-hud.js _canDragStart', { event });
+        return true;
+    }
+    _canDragDrop(event) {
+        console.log('combat-hud.js _canDragDrop', { event });
+        return false;
+    }
 
     createHud() {
         const token = this.token;
