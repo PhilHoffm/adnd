@@ -2293,6 +2293,13 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .window-content .a25-image img {
   vertical-align: middle;
 }
+.message-content .dice-flavor,
+.window-content .dice-flavor {
+  font-weight: bold;
+  font-size: 1.2em;
+  text-align: center;
+  background-color: cadetblue;
+}
 
 .chat-message button,
 .app.window-app.ars button {
@@ -2339,12 +2346,16 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .chatCard-description-full {
   white-space: wrap;
 }
+.chat-message .window-content .dice-flavor,
 .chat-message .window-content .check-result,
 .chat-message .window-content .attack-results,
+.chat-message .message-content .dice-flavor,
 .chat-message .message-content .check-result,
 .chat-message .message-content .attack-results,
+.app.window-app.ars .window-content .dice-flavor,
 .app.window-app.ars .window-content .check-result,
 .app.window-app.ars .window-content .attack-results,
+.app.window-app.ars .message-content .dice-flavor,
 .app.window-app.ars .message-content .check-result,
 .app.window-app.ars .message-content .attack-results {
   border: 2px solid white;

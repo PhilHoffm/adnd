@@ -314,7 +314,9 @@ export class ARSCombat extends Combat {
             actor: combatant.actor,
             roll,
             tooltip,
-            flavor: game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
+            flavor: messageOptions.flavor
+                ? messageOptions.flavor
+                : game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
             rawformula: roll.rawformula,
             formula: roll.formula,
             total: roll.total,

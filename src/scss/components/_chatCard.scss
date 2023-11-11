@@ -199,6 +199,12 @@
             vertical-align: middle;
         }
     }
+    .dice-flavor {
+        font-weight: bold;
+        font-size: 1.2em;
+        text-align: center;
+        background-color: cadetblue;
+    }
 }
 
 .chat-message,
@@ -240,6 +246,7 @@
             white-space: wrap;
         }
 
+        .dice-flavor,
         .check-result,
         .attack-results {
             border: 2px solid white;

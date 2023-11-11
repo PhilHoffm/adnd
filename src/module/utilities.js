@@ -1288,9 +1288,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             casting: item.type === 'spell',
             question: 'Modifier',
             title: 'Initiative',
-            flavor: `Rolling Initiative for ${
-                item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
-            } adding ${initSpeed}`,
+            flavor: `Initiative for ${item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'}`,
             action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
                 item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
             }`,
@@ -1369,7 +1367,7 @@ export async function rollCombatantInitiative(
     }
     if (initOptions.useSpeed) {
         // formula += ` + ${initOptions.initSpeedMod}`;
-        formula += ` + @speedfactor`;
+        formula += ` + ${initOptions.useWeapon ? '@speedfactor' : '@casttime'}`;
         if (initOptions.useWeapon) {
             // combatant.setFlag("world", "lastInitiativeFormula", formula);
             combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
@@ -1396,6 +1394,7 @@ export async function rollCombatantInitiative(
     // });
     const rollData = mergeObject(combatant.actor?.getRollData(), {
         speedfactor: initOptions.initSpeedMod,
+        casttime: initOptions.initSpeedMod,
         situational: init.mod,
         initOutOfTurn: currentInitiative + 1,
         initLate: combat._getLastInInitiative() + 1,
