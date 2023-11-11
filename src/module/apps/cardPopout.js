@@ -16,8 +16,11 @@ export class ARSCardPopout extends Application {
         this.actionGroups = context.actionGroups;
         this.actions = context.actions;
 
+        let cardType = this.item?.type;
+        if (context.type) cardType = context.type;
+
         this.properCard = {
-            type: this?.item?.type ? this.item.type : 'action',
+            type: cardType,
             id: this?.item ? this.item.id : this.actor.id,
             name: this.item ? this.item.name : this?.actionGroup,
             description: this.item ? this.item.system.description : context?.actionGroupData?.description,
@@ -69,9 +72,13 @@ export class ARSCardPopout extends Application {
         this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
-        if (context?.actionGroupData?.description)
+        // if there is a source item we want to override the description and use that.
+        if (this.item?.system?.description && context.actionGroupData) {
+            context.itemDescription = await TextEditor.enrichHTML(this.item.system.description, { async: true });
             context.actionGroupData.description = await TextEditor.enrichHTML(this.properCard.description, { async: true });
-        context.itemDescription = await TextEditor.enrichHTML(this.properCard.description, { async: true });
+        } else if (context?.actionGroupData?.description)
+            context.actionGroupData.description = await TextEditor.enrichHTML(this.properCard.description, { async: true });
+        else context.itemDescription = await TextEditor.enrichHTML(this.properCard.description, { async: true });
 
         // context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
 

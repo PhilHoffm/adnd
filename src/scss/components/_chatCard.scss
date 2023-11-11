@@ -157,6 +157,7 @@
 .weapon-card,
 .actionChat-list,
 .skill-card,
+.dice-roll,
 .tradeChat-list {
     .general-subheader {
         background-color: var(--ars_purple_dark);
@@ -168,7 +169,7 @@
         font-weight: 900 !important;
         border-radius: 0 5px 5px 0;
         padding-right: 40px;
-        font-size: 1.0em!important;
+        font-size: 1em !important;
     }
     .short-field {
         img {
@@ -225,6 +226,7 @@
     .testResult {
         margin-bottom: 10px;
     }
+
     .window-content,
     .message-content {
         // .weapon-card {
@@ -272,11 +274,15 @@
             }
         }
 
-        .initiative-flavor {
-            font-weight: bold;
-            font-size: 1.3em;
-            text-align: center;
-            background-color: cadetblue;
+        .dice-roll {
+            .initiative-flavor {
+                font-weight: bold;
+                font-size: 1.3em;
+                text-align: center;
+                // background-color: cadetblue;
+                color: white;
+                padding: 1px;
+            }
         }
 
         .spell-card {
