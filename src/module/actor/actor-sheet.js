@@ -677,24 +677,6 @@ export class ARSActorSheet extends ActorSheet {
 
         // #endregion
 
-        // collapsible containers
-        btnCollapsible.click(function (event) {
-            let header = $(this),
-                container = header.next('.ars_clps_container'),
-                open = container.is(':visible'),
-                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
-
-            // collapsed toggle
-            if (open) header.addClass('ars_clps_on');
-            else header.removeClass('ars_clps_on');
-
-            // update viewState data
-            ViewState.updateViewState(actor, 'collapsed', control, open);
-
-            // dont bubble
-            return false;
-        });
-
         super.activateListeners(html);
 
         // allow drag/drop of token from npc-sheet to link
@@ -732,6 +714,24 @@ export class ARSActorSheet extends ActorSheet {
             // console.log("actor-sheet.js _dragHandler", [li])
             this.setAttribute('draggable', true);
             this.addEventListener('dragstart', _dragHandler, false);
+        });
+
+        // collapsible containers
+        btnCollapsible.click(function () {
+            let header = $(this),
+                container = header.next('.ars_clps_container'),
+                open = container.is(':visible'),
+                control = header.attr('data-vs-control'); // pull the correct property from the attribute on the node, should be object (parse with json.parse) to support multiple types of state!
+
+            // collapsed toggle
+            if (open) header.addClass('ars_clps_on');
+            else header.removeClass('ars_clps_on');
+
+            // update viewState data
+            ViewState.updateViewState(actor, 'collapsed', control, open);
+
+            // dont bubble
+            return false;
         });
 
         // owner specific listeners
@@ -1406,8 +1406,7 @@ export class ARSActorSheet extends ActorSheet {
      * @private
      */
     async _onItemCreate(event) {
-        // event.preventDefault();
-        // event.stopPropagation();
+        
         event.stopImmediatePropagation();
         // console.log("actor-sheet.js _onItemCreate event", event);
         const header = event.currentTarget;
@@ -1473,7 +1472,7 @@ export class ARSActorSheet extends ActorSheet {
         const item = this.actor.getEmbeddedDocument('Item', li.data('id'));
         if (
             await dialogManager.confirm(
-                `<b>Delete ${item.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`,
+                `<b>Delete ${item?.name} ${item?.system?.itemList?.length ? ' (and its contents)' : ''}</b><p/>Are you sure?`,
                 'Confirm Delete'
             )
         ) {
@@ -1737,8 +1736,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _onManage_action(event) {
         // console.log("actor-sheet.js _onManage_action", { event });
-
-        event.preventDefault();
+        event.stopImmediatePropagation();
         const element = event.currentTarget;
         // const item = this.object;
         const dataset = element.dataset;
