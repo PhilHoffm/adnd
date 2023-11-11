@@ -745,8 +745,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 2px 0px 2px 8px;
@@ -2260,6 +2259,8 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   font-family: var(--font-primary);
   font-weight: 900 !important;
   border-radius: 0 5px 5px 0;
+  padding-right: 40px;
+  font-size: 1em !important;
 }
 .action-card .short-field img,
 .attack-card .short-field img,
