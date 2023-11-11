@@ -69,6 +69,7 @@ export class ARSCardPopout extends Application {
         this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
+        context.actionGroupData.description = await TextEditor.enrichHTML(this.properCard.description, { async: true });
         context.itemDescription = await TextEditor.enrichHTML(this.properCard.description, { async: true });
 
         // context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
