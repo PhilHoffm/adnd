@@ -143,7 +143,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Sans-serif", "Book Antiqua", "Sitka";
 }
 
 .sheet nav.sheet-tabs,
@@ -891,7 +891,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Sans-serif", "Book Antiqua", "Sitka";
 }
 
 .action-sheet > section > form > section > div.short-editor > div > div {
@@ -2298,24 +2298,6 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 10px;
 }
 
-.message-content .a25-image,
-.window-content .a25-image {
-  flex-basis: 50px;
-  flex-grow: 0;
-  background-color: var(--color-text-dark-primary);
-}
-.message-content .a25-image img,
-.window-content .a25-image img {
-  vertical-align: middle;
-}
-.message-content .dice-flavor,
-.window-content .dice-flavor {
-  font-weight: bold;
-  font-size: 1.2em;
-  text-align: center;
-  background-color: cadetblue;
-}
-
 .chat-message button,
 .app.window-app.ars button {
   border-radius: 5px;
@@ -2380,6 +2362,29 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   text-align: center;
   border-radius: 5px;
   font-size: 1.5em;
+}
+.chat-message .window-content .a25-image,
+.chat-message .message-content .a25-image,
+.app.window-app.ars .window-content .a25-image,
+.app.window-app.ars .message-content .a25-image {
+  flex-basis: 50px;
+  flex-grow: 0;
+  background-color: var(--color-text-dark-primary);
+}
+.chat-message .window-content .a25-image img,
+.chat-message .message-content .a25-image img,
+.app.window-app.ars .window-content .a25-image img,
+.app.window-app.ars .message-content .a25-image img {
+  vertical-align: middle;
+}
+.chat-message .window-content .initiative-flavor,
+.chat-message .message-content .initiative-flavor,
+.app.window-app.ars .window-content .initiative-flavor,
+.app.window-app.ars .message-content .initiative-flavor {
+  font-weight: bold;
+  font-size: 1.3em;
+  text-align: center;
+  background-color: cadetblue;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,

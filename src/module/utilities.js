@@ -1292,6 +1292,7 @@ export async function rollInitiativeWithSpeed(actor, item, manualRoll = false) {
             action: `${item.type === 'spell' ? 'Casting' : 'Attack with'} ${
                 item.system.attributes.identified ? item.name : item.alias ? item.alias : 'weapon'
             }`,
+            img: item.img,
         });
         if (actor.sheet) actor.sheet.render();
 
@@ -1323,6 +1324,7 @@ export async function rollCombatantInitiative(
         flavor: 'Rolling Initiative',
         formula: undefined,
         action: game.i18n.localize('ARS.dialog.actionDefault'),
+        img: 'icons/svg/d10-grey.svg',
     }
 ) {
     console.log('utilities.js rollCombatantInitiative', {
@@ -1403,7 +1405,7 @@ export async function rollCombatantInitiative(
         formula: formula,
         updateTurn: !startingTurnIndex,
         rollData: rollData,
-        messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
+        messageOptions: { img: initOptions.img, rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
         combatant.setFlag('world', 'init.action', initOptions.action);
