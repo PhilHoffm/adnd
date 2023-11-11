@@ -300,9 +300,12 @@ export class ARSItem extends Item {
      */
     async _chatRoll(data = {}) {
         console.log('item.js _chatRoll', { data });
+
+        const sourceKeyTag = this.uuid;
         let chatData = {
             user: game.user.id,
             speaker: ChatMessage.getSpeaker(),
+            flags: { 'ars.chatCard.sourceId': sourceKeyTag },
         };
 
         // console.log("item.js _chatRoll", { data });
@@ -323,11 +326,19 @@ export class ARSItem extends Item {
             ...data,
         };
 
-        const templateType = data.type ? data.type : this.type;
-        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
-
+        // make the popout card for them to view (this is the window card, not the card in chat)
         const popoutCard = new ARSCardPopout(cardData).render(true);
 
+        // check the last message in chat to see if it matches this item, dont reprint if so.
+        let lastMsg = game.messages.contents.length - 1;
+        let lastEntry = game.messages.contents[lastMsg];
+        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+        if (lastMsgSourceId === sourceKeyTag) {
+            console.warn(`${this.name} is already in the chat output as last message.`);
+            return null;
+        }
+        const templateType = data.type ? data.type : this.type;
+        chatData.content = await renderTemplate(this.chatTemplate[templateType], cardData);
         return ChatMessage.create(chatData);
     }
 
