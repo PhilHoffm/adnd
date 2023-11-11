@@ -643,7 +643,6 @@ export class ARSActorSheet extends ActorSheet {
             btnInit = html.find('.roll-initiative'),
             btnApplyExp = html.find('button.apply-experience'),
             revealHidden = html.find('.reveal-hidden'),
-            btnCreateItem = html.find('.item-create'),
             btnItemEdit = html.find('.item-edit'),
             btnProfMissing = html.find('.click-prof-missing'),
             btnProvisionsEdit = html.find('.item-provisions-edit'),
@@ -673,12 +672,13 @@ export class ARSActorSheet extends ActorSheet {
             selFilter = html.find('.sel_inventory_filter'),
             txtSearch = html.find('.txt_inventory_search'),
             btnToggleSearchControls = html.find('.btn_toggle_search'),
-            btnCollapsible = html.find('.ars_clps');
+            btnCollapsible = html.find('.ars_clps'),
+            btnCreateItem = html.find('.item-create');
 
         // #endregion
 
         // collapsible containers
-        btnCollapsible.click(function () {
+        btnCollapsible.click(function (event) {
             let header = $(this),
                 container = header.next('.ars_clps_container'),
                 open = container.is(':visible'),
@@ -1406,7 +1406,9 @@ export class ARSActorSheet extends ActorSheet {
      * @private
      */
     async _onItemCreate(event) {
-        event.preventDefault();
+        // event.preventDefault();
+        // event.stopPropagation();
+        event.stopImmediatePropagation();
         // console.log("actor-sheet.js _onItemCreate event", event);
         const header = event.currentTarget;
         // Get the type of item to create.
@@ -1427,7 +1429,7 @@ export class ARSActorSheet extends ActorSheet {
         const items = await this.actor.createEmbeddedDocuments('Item', [itemData]);
         // open up the item when it's made
         items[0].sheet.render(true);
-        return false;
+        // return false;
     }
 
     /**
