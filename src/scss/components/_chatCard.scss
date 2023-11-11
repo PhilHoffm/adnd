@@ -1,68 +1,41 @@
-.chatCard-button {
-    height: 34px !important;
-    width: 99% !important;
-    margin-bottom: 2px !important;
-}
-.chatCard-button:hover {
-    box-shadow: none !important;
-    background-color: var(--color-border-dark-4);
-    color: white;
-}
-.chatCard-button .flexrow .action-icon {
-    flex-basis: 32px;
-    margin-left: -3px;
+
+.attack-result-container {
+    text-align: center;
+    padding: 5px;
 }
 
-.spell-card.item > div.flexrow > div {
-    flex-basis: 50px;
-}
-.a25-image img {
-    border-radius: 8px 0 0 8px;
-}
-
-.general-subheader.spell-title {
-    background-color: rgba(255, 255, 255, 0.8);
-    border-radius: 8px !important;
-
-    color: var(--color-border-dark-2) !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.check-flavor.dice-flavor {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 5px;
 }
 
-.action-card > div {
-    border: 1px solid #ccc !important;
-    border-radius: 8px !important;
-    margin-top: 1px;
+.check-test {
+    margin-bottom: 10px;
 }
 
-.spell-card .spell-details,
-.spell-card .chat-description {
+.sheet-card .spell-details,
+.sheet-card .chat-description {
     padding: 10px !important;
-}
-
-.chatCard-description {
-    background: rgb(240, 239, 209);
-    padding: 8px;
 }
 
 .chatCard-expand-view {
     height: 15px;
 }
 
-.action-card .fa-expand-alt::after {
+.sheet-card .fa-expand-alt::after {
     content: 'Expand Details:';
     font-size: var(--font-size-13);
     font-family: var(--font-primary);
     margin-left: 5px;
     font-weight: 100;
 }
-.action-card .fa-compress-alt::after {
+.sheet-card .fa-compress-alt::after {
     content: '';
 }
 
-.action-card .fa-expand-alt:before,
-.action-card .fa-compress-alt::before {
+.sheet-card .fa-expand-alt:before,
+.sheet-card .fa-compress-alt::before {
     content: '\f424';
     padding: 5px;
     border: 1px solid #ccc;
@@ -148,9 +121,21 @@
     font-size: larger;
 }
 
+.card-buttons {
+    margin-top: 4px;
+}
 .chatCard-button {
-    height: 29px;
-    width: 100%;
+    height: 34px;
+    width: 99%;
+    margin-bottom: 2px !important;
+}
+.chatCard-button:hover {
+    box-shadow: none !important;
+    background-color: var(--color-border-light-primary);
+    color: white;
+}
+.chatCard-button .flexrow .action-icon {
+    flex-basis: 32px;
 }
 
 .traded-list {
@@ -169,9 +154,26 @@
     }
 }
 .action-card,
+.attack-card,
 .weapon-card,
 .actionChat-list,
+.skill-card,
 .tradeChat-list {
+    .general-subheader {
+        background-color: var(--ars_purple_dark);
+        color: white !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-primary);
+        font-weight: 900 !important;
+        border-radius: 0 5px 5px 0;
+    }
+    .short-field {
+        img {
+            border: none;
+        }
+    }
     .action-icon {
         flex-basis: 25px;
         flex-grow: 0;
@@ -179,6 +181,7 @@
         padding-right: 3px;
         img {
             vertical-align: middle;
+            border: none;
         }
     }
 }
@@ -193,8 +196,9 @@
 .message-content,
 .window-content {
     .a25-image {
-        flex-basis: 25px;
+        flex-basis: 50px;
         flex-grow: 0;
+        background-color: var(--color-text-dark-primary);
         img {
             vertical-align: middle;
         }
@@ -210,15 +214,14 @@
 .chat-message,
 .app.window-app.ars {
     button {
-        border-radius: 4px;
+        border-radius: 5px;
     }
 
     select {
-        border-radius: 4px;
+        border-radius: 5px;
     }
     .hpadjustment,
     .testResult {
-        margin: 5px;
         margin-bottom: 10px;
     }
     .window-content,
@@ -229,12 +232,15 @@
         .action-title {
             font-weight: bold;
             font-size: 1.3em;
-            color: red;
             text-align: center;
         }
 
         .chatCard-description {
+            margin-top: 2px;
             margin-bottom: 2px;
+            background: rgb(240, 239, 209);
+            padding: 8px;
+            border-radius: 5px;
         }
         .chatCard-description-short {
             min-height: 5px;
@@ -249,12 +255,10 @@
         .dice-flavor,
         .check-result,
         .attack-results {
-            border: 2px solid white;
-            margin: 5px;
             padding: 10px;
             width: auto;
             text-align: center;
-            border-radius: 8px;
+            border-radius: 5px;
             font-size: 1.5em;
         }
 
@@ -262,7 +266,7 @@
             .grid-container {
                 display: inline-grid;
                 grid-template-columns: auto auto;
-                border: 1px groove;
+                margin-top: 2px;
                 border-radius: 5px;
                 background-color: rgba(255, 255, 255, 0.8);
                 padding: 1px;

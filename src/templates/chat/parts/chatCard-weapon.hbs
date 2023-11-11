@@ -1,33 +1,20 @@
 <div class="sheet-card" style="background: rgb(240, 239, 209);">
-    {{!-- {{log "chatCard-weapon.hbs THIS-->" this}}  --}}
+    
     {{!-- <fieldset class="border-top"> --}}
     {{!-- <legend>{{localize "ARS.chatCard.ChatContextDamage" }}</legend> --}}
     <div class="general-header">{{localize "ARS.chatCard.ChatContextDamage" }}</div>
     <div class="weapon-card item">
 
-        <div class="flexrow">
-            <div class="a25-image" style="">
-                <img src="{{item.img}}"
-                    data-tooltip="{{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " item.type)}}{{/if}}"
-                    width="24" height="24" />
-            </div>
-            <div class="action-title">
-                {{!-- <div class="weapon-name">
-                    {{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " item.type)}}{{/if}}
-                </div> --}}
-                <div class="secure-name" data-type="item" data-id="{{item.id}}">
-                    {{item.name}}
-                </div>
-            </div>
-        </div>
-
+        
         {{#if item.system.description}}
+
+            
             <div class="chatCard-description">
-                <div style="display: block" class="chatCard-description-short">
+                {{!-- <div style="display: block" class="chatCard-description-short">
                     {{#if item.isIdentifiedRaw}}
                         {{{ item.system.description }}}
                     {{/if}}
-                </div>
+                </div> --}}
                 <div style="display: none" class="chatCard-description-full">
                     {{#if item.isIdentifiedRaw}}
                         {{{ item.system.description }}}
@@ -42,7 +29,7 @@
         <div class="card-buttons" data-actor-id="{{owner}}" data-source-actor-id="{{sourceActor.id}}"
             data-item-id="{{item.id}}" data-source-token-id="{{sourceToken.id}}">
 
-            <button data-action="healthchange-roll" data-forceLarge="false">
+            <button class="chatCard-button" data-action="healthchange-roll" data-forceLarge="false">
                 <div class="flexrow">
                     <div class="action-icon"><img src="{{localize config.icons.general.combat.damage}}" /></div>
                     {{#if item.ammo}}
@@ -58,7 +45,6 @@
             </button>
 
         </div>
-
 
     </div>
     {{!-- </fieldset> --}}
