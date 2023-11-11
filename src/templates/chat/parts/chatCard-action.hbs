@@ -16,9 +16,12 @@
             </div>
         {{/if}}
         <div class="owner-only-view">
-            <div class="action-name" data-type="item" data-id="{{item.id}}">
-                <div class="secure-name">{{#if item.name}}{{item.name}}{{/if}}</div>
-            </div>
+            {{#if isPopout}}
+            {{else}}
+                <div class="action-name" data-type="item" data-id="{{item.id}}">
+                    <div class="secure-name">{{#if item.name}}{{item.name}}{{/if}}</div>
+                </div>
+            {{/if}}
             <div class="card-buttons chatCard-action">
                 {{> "systems/ars/templates/chat/parts/chatCard-actions-block.hbs" config=system.config }}
             </div>

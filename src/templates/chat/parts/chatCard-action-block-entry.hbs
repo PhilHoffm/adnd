@@ -1,5 +1,24 @@
-{{!-- {{log "chatCard-action-block-entry.hbs this" this}} --}}
+{{log "chatCard-action-block-entry.hbs this" this}}
 
+
+{{#ifnoteq actionGroupData.source.type 'spell'}}
+    <div class="flexrow action-card-image-title">
+        <div class="a25-image" style="">
+            <img src="{{#if actionGroupData.img}}{{actionGroupData.img}}{{else}}{{item.img}}{{/if}}"
+                data-tooltip="{{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}"
+                width="50" height="50" />
+        </div>
+        <div class="general-subheader action-title">
+            {{#if item}}
+                {{#if item.isOwned}}
+                    {{item.name}}
+                {{/if}}
+            {{else}}
+                {{#if actionGroupData.name}}{{actionGroupData.name}}{{else}}{{actionGroup}}{{/if}}
+            {{/if}}
+        </div>
+    </div>
+{{/ifnoteq}}
 {{!-- <fieldset> --}}
 {{!-- <legend>{{ actionGroupData.data.name }}</legend> --}}
 {{!-- <div class="general-header">{{ actionGroupData.data.name }}</div> --}}

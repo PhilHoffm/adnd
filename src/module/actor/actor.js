@@ -1519,14 +1519,16 @@ export class ARSActor extends Actor {
 
     /**
      *
-     * _chatRoll: create chatCard for action/item/etc
+     * _chatRoll: create chatCard for action
      *
      * @param {*} data
      */
     async _chatRoll(data = {}, actionSource = this) {
+        const actionKeyTag = `${this.id}_${data.actionGroup}`;
         let chatData = {
             speaker: ChatMessage.getSpeaker(),
             user: game.user.id,
+            flags: { 'ars.chatCard.sourceId': actionKeyTag },
         };
 
         const token = this.getToken();
@@ -1553,10 +1555,18 @@ export class ARSActor extends Actor {
             sourceToken: token,
         };
 
-        chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
-
         const popoutCard = new ARSCardPopout(cardData).render(true);
 
+        // check the last message in chat to see if it matches this item, dont reprint if so.
+        let lastMsg = game.messages.contents.length - 1;
+        let lastEntry = game.messages.contents[lastMsg];
+        const lastMsgSourceId = lastEntry?.flags?.ars?.chatCard?.sourceId;
+        if (lastMsgSourceId === actionKeyTag) {
+            console.warn(`${data.actionGroup} is already in the chat output as last message.`);
+            return null;
+        }
+
+        chatData.content = await renderTemplate(this.chatTemplate[data.type], cardData);
         return ChatMessage.create(chatData);
     }
 

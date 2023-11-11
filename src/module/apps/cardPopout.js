@@ -4,24 +4,36 @@ import * as utilitiesManager from '../utilities.js';
 export class ARSCardPopout extends Application {
     constructor(context, options = {}) {
         console.log('ARSCardPopout constructor', { context, options });
+        super(options); // Ensure the parent class is designed to handle the options
 
-        super(options);
-        this.item = context.item;
+        // Validating context object
+        if (!context) {
+            throw new Error('Context is required');
+        }
+
+        // Basic property initialization with validation
+        this.item = context.item || null;
         this.context = foundry.utils.deepClone(context);
-        this.actor = context.sourceActor;
-        this.token = context.sourceToken;
+        this.actor = context.sourceActor || null;
+        this.token = context.sourceToken || null;
 
-        this.actionGroup = context.actionGroup;
-        this.actionGroupData = context.actionGroupData;
-        this.actionGroups = context.actionGroups;
-        this.actions = context.actions;
+        // Additional properties
+        this.actionGroup = context.actionGroup || null;
+        this.actionGroupData = context.actionGroupData || null;
+        this.actionGroups = context.actionGroups || null;
+        this.actions = context.actions || null;
 
+        // Streamlined conditional assignment for cardType
+        let cardType = context.type || this.item?.type;
+
+        // ProperCard setup with checks
         this.properCard = {
-            type: this?.item?.type ? this.item.type : 'action',
-            id: this?.item ? this.item.id : this.actor.id,
-            name: this.item ? this.item.name : this?.actionGroup,
-            description: this.item ? this.item.system.description : context?.actionGroupData?.description,
+            type: cardType,
+            id: this.item ? this.item.id : this.actor ? this.actor.id : null,
+            name: this.item ? this.item.name : this.actionGroup || '',
+            description: this.item ? this.item.system.description : context?.actionGroupData?.description || '',
         };
+
         this.position.left = context.event.clientX;
         this.position.top = context.event.clientY;
 
@@ -69,13 +81,22 @@ export class ARSCardPopout extends Application {
         this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
-        if (context?.actionGroupData?.description)
-            context.actionGroupData.description = await TextEditor.enrichHTML(this.properCard.description, { async: true });
-        context.itemDescription = await TextEditor.enrichHTML(this.properCard.description, { async: true });
+        const descriptionSource =
+            this.item?.system?.description && context.actionGroupData
+                ? this.item.system.description
+                : this.properCard.description;
 
-        // context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
+        if (descriptionSource) {
+            const enrichedDescription = await TextEditor.enrichHTML(descriptionSource, { async: true });
 
-        // console.log('cardPopout.js ', { context }, this);
+            if (this.item?.system?.description && context.actionGroupData) {
+                context.itemDescription = enrichedDescription;
+                context.actionGroupData.description = enrichedDescription;
+            } else {
+                context.itemDescription = enrichedDescription;
+            }
+        }
+
         return context;
     }
 

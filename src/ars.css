@@ -2250,6 +2250,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .weapon-card .general-subheader,
 .actionChat-list .general-subheader,
 .skill-card .general-subheader,
+.dice-roll .general-subheader,
 .tradeChat-list .general-subheader {
   background-color: var(--ars_purple_dark);
   color: white !important;
@@ -2267,6 +2268,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .weapon-card .short-field img,
 .actionChat-list .short-field img,
 .skill-card .short-field img,
+.dice-roll .short-field img,
 .tradeChat-list .short-field img {
   border: none;
 }
@@ -2275,6 +2277,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .weapon-card .action-icon,
 .actionChat-list .action-icon,
 .skill-card .action-icon,
+.dice-roll .action-icon,
 .tradeChat-list .action-icon {
   flex-basis: 25px;
   flex-grow: 0;
@@ -2286,6 +2289,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .weapon-card .action-icon img,
 .actionChat-list .action-icon img,
 .skill-card .action-icon img,
+.dice-roll .action-icon img,
 .tradeChat-list .action-icon img {
   vertical-align: middle;
   border: none;
@@ -2377,14 +2381,15 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .a25-image img {
   vertical-align: middle;
 }
-.chat-message .window-content .initiative-flavor,
-.chat-message .message-content .initiative-flavor,
-.app.window-app.ars .window-content .initiative-flavor,
-.app.window-app.ars .message-content .initiative-flavor {
+.chat-message .window-content .dice-roll .initiative-flavor,
+.chat-message .message-content .dice-roll .initiative-flavor,
+.app.window-app.ars .window-content .dice-roll .initiative-flavor,
+.app.window-app.ars .message-content .dice-roll .initiative-flavor {
   font-weight: bold;
   font-size: 1.3em;
   text-align: center;
-  background-color: cadetblue;
+  color: white;
+  padding: 1px;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
