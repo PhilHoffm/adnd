@@ -745,8 +745,7 @@ div.action-resource-trunc > select {
 }
 .ars-combat-hud .specials-group {
   color: white;
-  overflow-wrap: break-word;
-  /* Allows the text to wrap onto the next line */
+  overflow-wrap: break-word; /* Allows the text to wrap onto the next line */
 }
 .ars-combat-hud .specials-group .mini-hud-sa {
   padding: 2px 0px 2px 8px;
@@ -2091,14 +2090,24 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 /* #endregion */
+.attack-result-container {
+  text-align: center;
+  padding: 5px;
+}
+
+.check-flavor.dice-flavor {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
+.check-test {
+  margin-bottom: 10px;
+}
+
 .sheet-card .spell-details,
 .sheet-card .chat-description {
   padding: 10px !important;
-}
-
-.chatCard-description {
-  background: rgb(240, 239, 209);
-  padding: 8px;
 }
 
 .chatCard-expand-view {
@@ -2220,7 +2229,6 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .chatCard-button .flexrow .action-icon {
   flex-basis: 32px;
-  margin-left: -3px;
 }
 
 .traded-list {
@@ -2238,19 +2246,30 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 }
 
 .action-card .general-subheader,
+.attack-card .general-subheader,
 .weapon-card .general-subheader,
 .actionChat-list .general-subheader,
 .skill-card .general-subheader,
 .tradeChat-list .general-subheader {
-  background-color: white;
-  color: var(--color-border-dark-2) !important;
+  background-color: var(--ars_purple_dark);
+  color: white !important;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-primary);
   font-weight: 900 !important;
+  border-radius: 0 5px 5px 0;
+}
+.action-card .short-field img,
+.attack-card .short-field img,
+.weapon-card .short-field img,
+.actionChat-list .short-field img,
+.skill-card .short-field img,
+.tradeChat-list .short-field img {
+  border: none;
 }
 .action-card .action-icon,
+.attack-card .action-icon,
 .weapon-card .action-icon,
 .actionChat-list .action-icon,
 .skill-card .action-icon,
@@ -2261,11 +2280,13 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   padding-right: 3px;
 }
 .action-card .action-icon img,
+.attack-card .action-icon img,
 .weapon-card .action-icon img,
 .actionChat-list .action-icon img,
 .skill-card .action-icon img,
 .tradeChat-list .action-icon img {
   vertical-align: middle;
+  border: none;
 }
 
 .chat-message.img.chat-profile-img {
@@ -2288,17 +2309,16 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 
 .chat-message button,
 .app.window-app.ars button {
-  border-radius: 4px;
+  border-radius: 5px;
 }
 .chat-message select,
 .app.window-app.ars select {
-  border-radius: 4px;
+  border-radius: 5px;
 }
 .chat-message .hpadjustment,
 .chat-message .testResult,
 .app.window-app.ars .hpadjustment,
 .app.window-app.ars .testResult {
-  margin: 5px;
   margin-bottom: 10px;
 }
 .chat-message .window-content .action-title,
@@ -2307,14 +2327,17 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .action-title {
   font-weight: bold;
   font-size: 1.3em;
-  color: red;
   text-align: center;
 }
 .chat-message .window-content .chatCard-description,
 .chat-message .message-content .chatCard-description,
 .app.window-app.ars .window-content .chatCard-description,
 .app.window-app.ars .message-content .chatCard-description {
+  margin-top: 2px;
   margin-bottom: 2px;
+  background: rgb(240, 239, 209);
+  padding: 8px;
+  border-radius: 5px;
 }
 .chat-message .window-content .chatCard-description-short,
 .chat-message .message-content .chatCard-description-short,
@@ -2339,12 +2362,10 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .window-content .attack-results,
 .app.window-app.ars .message-content .check-result,
 .app.window-app.ars .message-content .attack-results {
-  border: 2px solid white;
-  margin: 5px;
   padding: 10px;
   width: auto;
   text-align: center;
-  border-radius: 8px;
+  border-radius: 5px;
   font-size: 1.5em;
 }
 .chat-message .window-content .spell-card .grid-container,
@@ -2353,7 +2374,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .spell-card .grid-container {
   display: inline-grid;
   grid-template-columns: auto auto;
-  border: 1px groove;
+  margin-top: 2px;
   border-radius: 5px;
   background-color: rgba(255, 255, 255, 0.8);
   padding: 1px;

@@ -5,25 +5,10 @@
     <div class="general-header">{{localize "ARS.chatCard.ChatContextDamage" }}</div>
     <div class="weapon-card item">
 
-        <div class="flexrow">
-            <div class="a25-image" style="">
-                <img src="{{item.img}}"
-                    data-tooltip="{{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " item.type)}}{{/if}}"
-                    width="50" height="50" />
-            </div>
-            <div class="action-title general-subheader">
-                {{!-- <div class="weapon-name">
-                    {{#if item.isIdentifiedRaw}}{{{item.name}}}{{else}}{{concat (localize "ARS.unknown") (concat " " item.type)}}{{/if}}
-                </div> --}}
-                <div class="secure-name" data-type="item" data-id="{{item.id}}">
-                    {{item.name}}
-                </div>
-            </div>
-        </div>
-
+        
         {{#if item.system.description}}
 
-            {{log "ITEM DESCRIPTION?????" item.system.description}} 
+            
             <div class="chatCard-description">
                 {{!-- <div style="display: block" class="chatCard-description-short">
                     {{#if item.isIdentifiedRaw}}
@@ -60,7 +45,6 @@
             </button>
 
         </div>
-
 
     </div>
     {{!-- </fieldset> --}}
