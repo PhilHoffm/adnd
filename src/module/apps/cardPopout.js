@@ -11,6 +11,17 @@ export class ARSCardPopout extends Application {
         this.actor = context.sourceActor;
         this.token = context.sourceToken;
 
+        this.actionGroup = context.actionGroup;
+        this.actionGroupData = context.actionGroupData;
+        this.actionGroups = context.actionGroups;
+        this.actions = context.actions;
+
+        this.properCard = {
+            type: this?.item?.type ? this.item.type : 'action',
+            id: this?.item ? this.item.id : this.actor.id,
+            name: this.item ? this.item.name : this?.actionGroup,
+            description: this.item ? this.item.system.description : context?.actionGroupData?.description,
+        };
         this.position.left = context.event.clientX;
         this.position.top = context.event.clientY;
 
@@ -38,16 +49,16 @@ export class ARSCardPopout extends Application {
     };
 
     get id() {
-        return `${this.item.type}_${this.item.id}`;
+        return `${this.properCard.type}_${this.properCard.id}`;
     }
     get title() {
-        return `(${this.actor.name}) ${utilitiesManager.capitalize(this.item.type)}: ${this.item.name}`;
+        return `[${this.actor.name}] ${utilitiesManager.capitalize(this.properCard.type)}: ${this.properCard.name}`;
     }
 
     get template() {
         let hbsfile = this.constructor.cardTemplate['action'];
         try {
-            hbsfile = this.constructor.cardTemplate[this.item.type] ?? this.constructor.cardTemplate['action'];
+            hbsfile = this.constructor.cardTemplate[this.properCard.type] ?? this.constructor.cardTemplate['action'];
         } catch (err) {
             console.error(`cardPopout.js template error: ${err}`);
         }
@@ -58,8 +69,10 @@ export class ARSCardPopout extends Application {
         this.context.isPopout = true;
         context = mergeObject(context, this.context);
 
-        context.itemDescription = await TextEditor.enrichHTML(this.item.system.description, { async: true });
-        context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
+        context.actionGroupData.description = await TextEditor.enrichHTML(this.properCard.description, { async: true });
+        context.itemDescription = await TextEditor.enrichHTML(this.properCard.description, { async: true });
+
+        // context.itemDescriptionTrunc = await TextEditor.enrichHTML(this.item.system.description, { async: true });
 
         // console.log('cardPopout.js ', { context }, this);
         return context;

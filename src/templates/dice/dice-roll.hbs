@@ -1,7 +1,20 @@
 {{log "dice/dice-roll.hbs" this}}
 <div class="dice-roll">
     {{#if flavor}}
-        <div class="dice-flavor">{{flavor}}</div>
+        <div class="flexrow dice-flavor {{#if isInitiative}}initiative-flavor{{/if}}">
+            {{#if img}}
+                <div class="a25-image">
+                    <img src="{{img}}" data-tooltip="{{localize "ARS.d10"}}" width="50" height="50">
+                </div>
+            {{/if}}
+            <div>{{flavor}}</div>
+        </div>
+    {{else}}
+        {{#if img}}
+            <div class="dice-flavor a25-image {{#if isInitiative}}initiative-flavor{{/if}}">
+                <img src="{{img}}" data-tooltip="{{localize "ARS.d10"}}" width="50" height="50">
+            </div>
+        {{/if}}
     {{/if}}
     <div class="dice-result">
         <div data-tooltip="{{rawformula}}" class="dice-formula">{{formula}}</div>
