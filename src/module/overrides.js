@@ -98,6 +98,13 @@ export class ARSCombatant extends Combatant {
         // return !this.actor || !this.players.length;
         return !this.actor || this.actor.type === 'npc';
     }
+
+    getInitiativeRoll(formula, rollData = undefined) {
+        console.log('overrides.js getInitiativeRoll()', { formula, rollData }, this);
+        formula = formula || this._getInitiativeFormula();
+        const rollContext = rollData ? rollData : this.actor?.getRollData() || {};
+        return Roll.create(formula, rollContext);
+    }
 }
 
 /**

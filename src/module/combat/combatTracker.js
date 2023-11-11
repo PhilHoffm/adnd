@@ -237,6 +237,138 @@ export class ARSCombat extends Combat {
     //     return this;
     // }
 
+    async rollInitiativeIndividual(
+        combatant,
+        { formula = null, updateTurn = true, rollData = undefined, messageOptions = {} } = {}
+    ) {
+        console.log('combatTracker.js rollInitiativeIndividual() ', { combatant, formula, updateTurn, messageOptions });
+        const rawformula = formula;
+        // Structure input data
+        const currentId = this.combatant?.id;
+        const chatRollMode = game.settings.get('core', 'rollMode');
+
+        // Get Combatant data (non-strictly)
+        if (!combatant?.isOwner) return null;
+
+        // Produce an initiative roll for the Combatant
+        const roll = combatant.getInitiativeRoll(formula, rollData);
+        await roll.evaluate({ async: true });
+        const updates = [{ _id: combatant.id, initiative: roll.total }];
+
+        //00000000000000000000
+        // const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
+        // let cardData = {
+        //     isGM: game.user.isGM,
+        //     config: game.ars.config,
+        //     speaker: sourceSpeaker,
+        //     flavor: dd.options.label,
+        //     succeded: bSuccess,
+        //     targetnumber: nTargetAC,
+        //     hitnumber: nACHit,
+        //     rolledcheck: roll.total,
+        //     difference: Math.abs(nTargetAC - nACHit),
+        //     fumble: fumbled,
+        //     critical: criticaled,
+        //     tooltip: await roll.getTooltip(),
+        //     roll: roll,
+        //     source: dd.source,
+        //     target: targetToken,
+        //     targetname: sNameTarget,
+        //     weapon: dd.item ? dd.item : dd.action,
+        //     weaponname: itemName,
+        //     action: dd.action,
+        // };
+
+        // const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
+        // let chatData = {
+        //     content: content,
+        //     user: game.user.id,
+        //     speaker: sourceSpeaker,
+        //     roll: roll,
+        //     rollMode: dd.situational.rollMode,
+        //     type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+        //     flags: {
+        //         world: {
+        //             context: {
+        //                 actorUuid: dd.source.uuid,
+        //                 targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
+        //                 itemUuid: dd.item?.uuid,
+        //                 criticaled,
+        //                 fumbled,
+        //                 action: dd.data.sourceAction,
+        //                 // targetLoc: (targetToken ? targetToken.id : undefined)
+        //             },
+        //         },
+        //     },
+        // };
+        // ChatMessage.create(chatData);
+        //0000000000000000000000
+
+        // Construct chat message data
+        const toolHTML = await roll.getTooltip();
+        const tooltip = await TextEditor.enrichHTML(toolHTML);
+        console.log('combatTracker.js rollInitiativeIndividual() ', { toolHTML, tooltip }, roll.getTooltip());
+        const content = await renderTemplate('systems/ars/templates/dice/dice-roll.hbs', {
+            ARS,
+            isGM: game.user.isGM,
+            actor: combatant.actor,
+            roll,
+            tooltip,
+            flavor: game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
+            rawformula: roll.rawformula,
+            formula: roll.formula,
+            total: roll.total,
+        });
+        const chatData = {
+            content: content,
+            user: game.user.id,
+            speaker: ChatMessage.getSpeaker({
+                actor: combatant.actor,
+                token: combatant.token,
+                alias: combatant.name,
+            }),
+            roll: roll,
+            rollMode: chatRollMode,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+        };
+        // let messageData = foundry.utils.mergeObject(
+        //     {
+        //         speaker: ChatMessage.getSpeaker({
+        //             actor: combatant.actor,
+        //             token: combatant.token,
+        //             alias: combatant.name,
+        //         }),
+        //         roll: roll,
+        //         flavor: game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),
+        //         flags: {
+        //             'core.initiativeRoll': true,
+        //             'ars.dice.rawformula': formula,
+        //         },
+        //     },
+        //     messageOptions
+        // );
+        // const chatData = await roll.toMessage(messageData, { create: false });
+
+        // If the combatant is hidden, use a private roll unless an alternative rollMode was explicitly requested
+        chatData.rollMode =
+            'rollMode' in messageOptions
+                ? messageOptions.rollMode
+                : combatant.hidden
+                ? CONST.DICE_ROLL_MODES.PRIVATE
+                : chatRollMode;
+
+        // Update multiple combatants
+        await this.updateEmbeddedDocuments('Combatant', updates);
+
+        // Ensure the turn order remains with the same combatant
+        if (updateTurn && currentId) {
+            await this.update({ turn: this.turns.findIndex((t) => t.id === currentId) });
+        }
+
+        ChatMessage.create(chatData);
+        return this;
+    }
+
     /**
      * Sort initiative lowest to highest
      *
