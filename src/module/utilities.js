@@ -1368,7 +1368,8 @@ export async function rollCombatantInitiative(
         initOptions.action = init.action;
     }
     if (initOptions.useSpeed) {
-        formula += ` + ${initOptions.initSpeedMod}`;
+        // formula += ` + ${initOptions.initSpeedMod}`;
+        formula += ` + @speedfactor`;
         if (initOptions.useWeapon) {
             // combatant.setFlag("world", "lastInitiativeFormula", formula);
             combatant.token.setFlag('world', 'lastInitiativeFormula', formula);
@@ -1378,16 +1379,31 @@ export async function rollCombatantInitiative(
 
     if (combatant.actor?.system?.mods?.initiative) formula += ' + @mods.initiative';
     if (combatant.actor.initiativeModifier) formula += ' + @initStatusMod';
-    if (init.mod) formula += ` + ${init.mod}`;
+    // if (init.mod) formula += ` + ${init.mod}`;
+    if (init.mod) formula += ` + @situational`;
     if (!combat.beginningOfRound && combat.current.turn && currentInitiative) {
-        formula += ` +${currentInitiative + 1}`;
+        // formula += ` +${currentInitiative + 1}`;
+        formula += ` + @initOutOfTurn`;
     } else if (!combat.beginningOfRound && combat.current.turn && !currentInitiative) {
-        formula += ` +${combat._getLastInInitiative() + 1}`;
+        // formula += ` +${combat._getLastInInitiative() + 1}`;
+        formula += ` + @initLate`;
     }
     console.log('utilities.js rollCombatantInitiative', { formula, combat, combatant });
-    await combat.rollInitiative([combatant.id], {
+    // await combat.rollInitiative([combatant.id], {
+    //     formula: formula,
+    //     updateTurn: !startingTurnIndex,
+    //     messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
+    // });
+    const rollData = mergeObject(combatant.actor?.getRollData(), {
+        speedfactor: initOptions.initSpeedMod,
+        situational: init.mod,
+        initOutOfTurn: currentInitiative + 1,
+        initLate: combat._getLastInInitiative() + 1,
+    });
+    await combat.rollInitiativeIndividual(combatant, {
         formula: formula,
         updateTurn: !startingTurnIndex,
+        rollData: rollData,
         messageOptions: { rawformula: formula, flavor: initOptions.flavor, rollMode: init.rollMode },
     });
     if (initOptions.action) {
