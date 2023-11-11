@@ -314,6 +314,7 @@ export class ARSCombat extends Combat {
             actor: combatant.actor,
             roll,
             tooltip,
+            img: messageOptions?.img ?? 'icons/svg/d10-grey.svg',
             flavor: messageOptions.flavor
                 ? messageOptions.flavor
                 : game.i18n.format('COMBAT.RollsInitiative', { name: combatant.name }),

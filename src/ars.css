@@ -2297,24 +2297,6 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 10px;
 }
 
-.message-content .a25-image,
-.window-content .a25-image {
-  flex-basis: 50px;
-  flex-grow: 0;
-  background-color: var(--color-text-dark-primary);
-}
-.message-content .a25-image img,
-.window-content .a25-image img {
-  vertical-align: middle;
-}
-.message-content .dice-flavor,
-.window-content .dice-flavor {
-  font-weight: bold;
-  font-size: 1.2em;
-  text-align: center;
-  background-color: cadetblue;
-}
-
 .chat-message button,
 .app.window-app.ars button {
   border-radius: 5px;
@@ -2379,6 +2361,29 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   text-align: center;
   border-radius: 5px;
   font-size: 1.5em;
+}
+.chat-message .window-content .a25-image,
+.chat-message .message-content .a25-image,
+.app.window-app.ars .window-content .a25-image,
+.app.window-app.ars .message-content .a25-image {
+  flex-basis: 50px;
+  flex-grow: 0;
+  background-color: var(--color-text-dark-primary);
+}
+.chat-message .window-content .a25-image img,
+.chat-message .message-content .a25-image img,
+.app.window-app.ars .window-content .a25-image img,
+.app.window-app.ars .message-content .a25-image img {
+  vertical-align: middle;
+}
+.chat-message .window-content .dice-flavor,
+.chat-message .message-content .dice-flavor,
+.app.window-app.ars .window-content .dice-flavor,
+.app.window-app.ars .message-content .dice-flavor {
+  font-weight: bold;
+  font-size: 1.3em;
+  text-align: center;
+  background-color: cadetblue;
 }
 .chat-message .window-content .spell-card .grid-container,
 .chat-message .message-content .spell-card .grid-container,
