@@ -1427,6 +1427,7 @@ export class ARSActorSheet extends ActorSheet {
         const items = await this.actor.createEmbeddedDocuments('Item', [itemData]);
         // open up the item when it's made
         items[0].sheet.render(true);
+        return false;
     }
 
     /**
