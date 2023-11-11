@@ -143,7 +143,7 @@ ol.subdirectory {
 }
 
 .window-app {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Sans-serif", "Book Antiqua", "Sitka";
 }
 
 .sheet nav.sheet-tabs,
@@ -892,7 +892,7 @@ div.action-resource-trunc > select {
 }
 
 .item-form {
-  font-family: "Book Antiqua", "Sitka", sans-serif;
+  font-family: "Sans-serif", "Book Antiqua", "Sitka";
 }
 
 .action-sheet > section > form > section > div.short-editor > div > div {
@@ -2376,10 +2376,10 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .app.window-app.ars .message-content .a25-image img {
   vertical-align: middle;
 }
-.chat-message .window-content .dice-flavor,
-.chat-message .message-content .dice-flavor,
-.app.window-app.ars .window-content .dice-flavor,
-.app.window-app.ars .message-content .dice-flavor {
+.chat-message .window-content .initiative-flavor,
+.chat-message .message-content .initiative-flavor,
+.app.window-app.ars .window-content .initiative-flavor,
+.app.window-app.ars .message-content .initiative-flavor {
   font-weight: bold;
   font-size: 1.3em;
   text-align: center;
