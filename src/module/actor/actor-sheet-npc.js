@@ -96,7 +96,7 @@ export class ARSNPCSheet extends ARSActorSheet {
         utilitiesManager.cleanStaleSheetLocks(this);
         if (game.user.isGM || this.actor.isOwner) {
             return super.render(force, options);
-        } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened && this.object.type === 'npc') {
+        } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened) {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-npc.js render',
                 operation: 'actorUpdate',
@@ -106,12 +106,12 @@ export class ARSNPCSheet extends ARSActorSheet {
             });
             utilitiesManager.chatMessage(
                 ChatMessage.getSpeaker(),
-                'Looting Body',
+                `Looting ${this.object.type === 'lootable' ? 'Item' : 'Body'}`,
                 `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
                 this.object?.token?.img
             );
             return super.render(force, options);
-        } else if (this.object.type === 'npc' && !game.paused && game.user.id === this.object.system.opened) {
+        } else if (!game.paused && game.user.id === this.object.system.opened) {
             return super.render(force, options);
         } else if (
             this.object.type === 'npc' &&
@@ -124,7 +124,7 @@ export class ARSNPCSheet extends ARSActorSheet {
                 `${this.object?.token?.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`
             );
             return undefined;
-        } else if (this.object.type === 'npc' && game.paused) {
+        } else if (game.paused) {
             // console.trace("actor-sheet-npc.js looting error", { force, options })
             ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
             return undefined;

@@ -77,12 +77,13 @@ export class ARSLootableSheet extends ARSNPCSheet {
                 targetTokenId: this.object?.token?.id,
                 update: { 'system.opened': game.user.id },
             });
-            utilitiesManager.chatMessage(
-                ChatMessage.getSpeaker(),
-                'Looting Item',
-                `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
-                this.object?.token?.img
-            );
+            if (this.object.system.opened === game.user.id)
+                utilitiesManager.chatMessage(
+                    ChatMessage.getSpeaker(),
+                    'Looting Item',
+                    `${game.user.character?.name ?? game.user.name} is looting ${this.object?.token?.name}`,
+                    this.object?.token?.img
+                );
             return super.render(force, options);
         } else if ((this.object.type === 'lootable' && this.object.system.opened === game.user.id) || game.user.isGM) {
             return super.render(force, options);

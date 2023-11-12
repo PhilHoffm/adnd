@@ -1,8 +1,8 @@
 {{log "chatCard-spell.hbs THIS-->" this}}
 {{log "chatCard-spell.hbs actions-->" actions}}
 {{log "chatCard-spell.hbs item-->" item}}
- 
-<div class="sheet-card" >
+
+<div class="sheet-card">
     {{#if isPopout}}
     {{else}}
         <div class="non-owner-only-view">
@@ -20,19 +20,28 @@
                 </div>
                 <div class="general-subheader spell-title">
                     {{#if item.pack}}
-                        @Compendium[{{item.pack}}.{{item.id}}]
+                        {{#if isPopout}}
+                            {{{item.packLink}}}
+                        {{else}}
+                            @Compendium[{{item.pack}}.{{item.id}}]
+                        {{/if}}
                     {{else}}
                         {{#if item.isOwned}}
                             {{item.name}}
                         {{else}}
-                            @Item[{{item.id}}]
+                            {{#if isPopout}}
+                                {{{item.itemLink}}}
+                            {{else}}
+                                @Item[{{item.id}}]
+                            {{/if}}
                         {{/if}}
                     {{/if}}
                 </div>
             </div>
 
             <div class="grid-container spell-details">
-                <div class="grid-item" data-tooltip="{{item.system.range}}"><strong>Rng:</strong> {{item.system.range}}</div>
+                <div class="grid-item" data-tooltip="{{item.system.range}}"><strong>Rng:</strong> {{item.system.range}}
+                </div>
 
                 {{!-- <div class="grid-item">2</div> --}}
 
@@ -43,22 +52,26 @@
                     {{#if item.system.components.material}}M{{/if}}
                 </div>
 
-                <div class="grid-item" data-tooltip="{{item.system.durationText}}"><strong>Dur:</strong> {{item.system.durationText}}
+                <div class="grid-item" data-tooltip="{{item.system.durationText}}"><strong>Dur:</strong>
+                    {{item.system.durationText}}
                 </div>
 
                 {{!-- <div class="grid-item">5
                         <img class="actionImage" src="{{item.img}}" data-tooltip="{{item.name}}" width="24" height="24" />
                     </div> --}}
 
-                <div class="grid-item" data-tooltip="{{item.system.castingTime}}"><strong>Cast:</strong> {{item.system.castingTime}}
+                <div class="grid-item" data-tooltip="{{item.system.castingTime}}"><strong>Cast:</strong>
+                    {{item.system.castingTime}}
                 </div>
 
-                <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}"><strong>AE:</strong> {{item.system.areaOfEffect}}
+                <div class="grid-item" data-tooltip="{{item.system.areaOfEffect}}"><strong>AE:</strong>
+                    {{item.system.areaOfEffect}}
                 </div>
 
                 {{!-- <div class="grid-item">8</div> --}}
 
-                <div class="grid-item" data-tooltip="{{item.system.save}}"><strong>Save:</strong> {{item.system.save}}</div>
+                <div class="grid-item" data-tooltip="{{item.system.save}}"><strong>Save:</strong> {{item.system.save}}
+                </div>
 
             </div>
             <div class="chatCard-description">

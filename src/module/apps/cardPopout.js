@@ -98,6 +98,12 @@ export class ARSCardPopout extends Application {
             }
         }
 
+        if (this.item && this.item?.pack)
+            this.item.packLink = await TextEditor.enrichHTML(`@Compendium[${this.item.pack}.${this.item.id}]`, { async: true });
+
+        if (this.item && !this.item?.isOwned)
+            this.item.itemLink = await TextEditor.enrichHTML(`@Item[${this.item.id}]`, { async: true });
+
         return context;
     }
 
