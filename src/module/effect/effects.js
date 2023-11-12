@@ -10,7 +10,7 @@ import { ARS } from '../config.js';
  * @param {Actor|Item} owner      The owning entity which manages this effect
  */
 export async function onManageActiveEffect(event, owner) {
-    event.preventDefault();
+    event.stopImmediatePropagation();
     const a = event.currentTarget;
     const li = a.closest('li');
     const effect = li.dataset.effectId ? owner.effects.get(li.dataset.effectId) : null;
