@@ -44,8 +44,8 @@ export class ARSCardPopout extends Application {
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
             classes: ['ars', 'popoutCard'],
-            height: '450',
-            width: '330',
+            // height: '450',
+            // width: '330',
             resizable: true,
             template: 'systems/ars/templates/chat/parts/chatCard-spell.hbs',
             title: 'Card Popout',

@@ -2,6 +2,17 @@
     background: transparent;
     box-shadow: none;
 
+    .window-resizable-handle {
+        display: none;
+    }
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.37);
+        .window-resizable-handle {
+            display: block;
+        }
+    }
+
     .window-header {
         background: var(--ars_purple_dark);
     }
