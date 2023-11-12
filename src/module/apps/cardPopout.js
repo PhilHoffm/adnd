@@ -3,6 +3,7 @@ import * as utilitiesManager from '../utilities.js';
 
 export class ARSCardPopout extends Application {
     constructor(context, options = {}) {
+        const _mousePosOffset = 50;
         console.log('ARSCardPopout constructor', { context, options });
         super(options); // Ensure the parent class is designed to handle the options
 
@@ -34,8 +35,8 @@ export class ARSCardPopout extends Application {
             description: this.item ? this.item.system.description : context?.actionGroupData?.description || '',
         };
 
-        this.position.left = context.event.clientX;
-        this.position.top = context.event.clientY;
+        this.position.left = context.event.clientX + _mousePosOffset;
+        this.position.top = context.event.clientY + _mousePosOffset;
 
         console.log('ARSCardPopout constructor', this);
     }
