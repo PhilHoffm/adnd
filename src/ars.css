@@ -2303,6 +2303,10 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   margin-right: 10px;
 }
 
+.app.window-app.ars.popoutCard {
+  height: unset !important;
+}
+
 .chat-message button,
 .app.window-app.ars button {
   border-radius: 5px;

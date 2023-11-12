@@ -169,7 +169,7 @@
         font-weight: 900 !important;
         border-radius: 0 5px 5px 0;
         padding-right: 40px;
-        font-size: 1.0em!important;
+        font-size: 1em !important;
     }
     .short-field {
         img {
@@ -212,6 +212,10 @@
 //         background-color: cadetblue;
 //     }
 // }
+
+.app.window-app.ars.popoutCard {
+    height: unset !important;
+}
 
 .chat-message,
 .app.window-app.ars {
