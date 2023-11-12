@@ -1,14 +1,18 @@
-
-.character, .npc {
-    table, tr, th, td {
+.character,
+.npc {
+    table,
+    tr,
+    th,
+    td {
         padding: 1px;
         // text-align: center;
         .table-headers {
-            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
+            // background: linear-gradient(90deg, rgba(255,255,255,0) 0%, $c-mid 25%, $c-mid 75%, rgba(255,255,255,0) 100%);
+            background: transparent;
         }
     }
 }
-  
+
 // .row-stripe tr{
 //   background-color: #ffffff;
 // }
