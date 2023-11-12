@@ -43,7 +43,7 @@ export class ARSCardPopout extends Application {
     /** @override */
     static get defaultOptions() {
         return mergeObject(super.defaultOptions, {
-            classes: ['ars'],
+            classes: ['ars', 'popoutCard'],
             height: '450',
             width: '330',
             resizable: true,
