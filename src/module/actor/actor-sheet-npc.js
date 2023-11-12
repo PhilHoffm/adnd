@@ -60,19 +60,6 @@ export class ARSNPCSheet extends ARSActorSheet {
             html.find('.saves-recalculate').click((event) => this._recalculateSaves(event));
             html.find('.npc-thaco-calculate').click((event) => this._calculateTHACO(event));
         }
-
-        // clicking share coins button, can't use actual button because of ownership
-        // html.find(".share-looted-coins").click(async (event) => {
-        //     if (await dialogManager.confirm('Split coins with party?', 'Share Coins')) {
-        //         utilitiesManager.runAsGM({
-        //             operation: 'partyShareLootedCoins',
-        //             user: game.user.id,
-        //             sourceTokenId: this.actor.token.id,
-        //         });
-        //     } else {
-        //         console.log("actor-sheet-lootable.js activateListeners FALSE CONFIRM");
-        //     }
-        // });
     }
 
     /**
@@ -109,7 +96,7 @@ export class ARSNPCSheet extends ARSActorSheet {
         utilitiesManager.cleanStaleSheetLocks(this);
         if (game.user.isGM || this.actor.isOwner) {
             return super.render(force, options);
-        } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened) {
+        } else if (force && !game.user.isGM && !game.paused && !this.object.system.opened && this.object.type === 'npc') {
             utilitiesManager.runAsGM({
                 sourceFunction: 'actor-sheet-npc.js render',
                 operation: 'actorUpdate',
@@ -124,15 +111,20 @@ export class ARSNPCSheet extends ARSActorSheet {
                 this.object?.token?.img
             );
             return super.render(force, options);
-        } else if (!game.paused && game.user.id === this.object.system.opened) {
+        } else if (this.object.type === 'npc' && !game.paused && game.user.id === this.object.system.opened) {
             return super.render(force, options);
-        } else if (!game.paused && this.object.system?.opened && game.user.id !== this.object.system.opened) {
+        } else if (
+            this.object.type === 'npc' &&
+            !game.paused &&
+            this.object.system?.opened &&
+            game.user.id !== this.object.system.opened
+        ) {
             const userLooting = game.users.get(this.object.system.opened);
             ui.notifications.error(
                 `${this.object?.token?.name} is already being looted by ${userLooting ? userLooting.name : '[Disconnected?]'}.`
             );
             return undefined;
-        } else if (game.paused) {
+        } else if (this.object.type === 'npc' && game.paused) {
             // console.trace("actor-sheet-npc.js looting error", { force, options })
             ui.notifications.error(`${this.object?.token?.name} cannot be looted while game is paused.`);
             return undefined;
