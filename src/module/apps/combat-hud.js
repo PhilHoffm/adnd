@@ -41,7 +41,8 @@ export class ARSCombatHUD extends Application {
     } // end defaultOptions  d
 
     get id() {
-        return `ars-combat-hud-${this.token.id}`;
+        const defaultId = game.user.isGM ? game.user.id : `ars-combat-hud-${this.token.id}`;
+        return defaultId;
     }
 
     get title() {
