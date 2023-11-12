@@ -1736,7 +1736,7 @@ export class ARSActorSheet extends ActorSheet {
      */
     async _onManage_action(event) {
         // console.log("actor-sheet.js _onManage_action", { event });
-        event.stopImmediatePropagation();
+        event.stopPropagation();
         const element = event.currentTarget;
         // const item = this.object;
         const dataset = element.dataset;
