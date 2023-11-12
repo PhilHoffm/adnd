@@ -642,7 +642,7 @@ export default function () {
     /** hook triggers when user clicks on token. */
     Hooks.on('controlToken', async (token, selected) => {
         // console.log('hooks.js controlToken', { token, selected });
-        if (game.user.isGM || game.settings.get('ars', 'floatingHudAllowPlayer')) {
+        if (game.settings.get('ars', 'floatingHudAllowPlayer')) {
             if (token?.actor?.type !== 'lootable') {
                 if (selected) {
                     token?.arsCombatHud?.closeHud();
