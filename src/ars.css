@@ -727,6 +727,15 @@ div.action-resource-trunc > select {
   box-shadow: none;
   /* Specific styling for elements under 'mini-hud-sa' and 'mini-hud-sd' classes */
 }
+.ars-combat-hud .window-resizable-handle {
+  display: none;
+}
+.ars-combat-hud:hover {
+  background-color: rgba(0, 0, 0, 0.37);
+}
+.ars-combat-hud:hover .window-resizable-handle {
+  display: block;
+}
 .ars-combat-hud .window-header {
   background: var(--ars_purple_dark);
 }
@@ -2300,10 +2309,6 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   height: 64px;
   width: 64px;
   margin-right: 10px;
-}
-
-.app.window-app.ars.popoutCard {
-  height: unset !important;
 }
 
 .chat-message button,
