@@ -39,16 +39,7 @@ export class ARSActorSheet extends ActorSheet {
             // dragDrop: [{ dropSelector: 'action-block' }],
         });
     }
-
-    // todo: REVIEW ME MIKE
-    /** @override to apply/manage locking lootable npc */
-    async render(force, options) {
-        if (window.skipRender) {
-            window.skipRender = false;
-            return undefined;
-        }
-        return super.render(force, options);
-    }
+     
     /**
      * @override
      * getData function is an asynchronous function that prepares and returns data for the actor sheet

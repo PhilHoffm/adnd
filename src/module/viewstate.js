@@ -4,7 +4,9 @@ export class ViewState {
      * @param {object} currentViewStateData -
      */
     constructor(viewStateData = {}) {
-        const keys = [
+
+        // collapse data for user tracked with these properties
+        const collapseKeys = [
             'abilities',
             'actions',
             'actions-combat',
@@ -53,13 +55,15 @@ export class ViewState {
             'weapons',
         ];
 
-        this.collapsed = Object.fromEntries(keys.map((key) => [key, viewStateData?.collapsed?.[key] ?? false]));
+        // collapsed
+        this.collapsed = Object.fromEntries(collapseKeys.map((key) => [key, viewStateData?.collapsed?.[key] ?? false]));
 
-        // search and filter
-        this.searchAndFilter = {
-            'inv-search': '',
-            'inv-filter': '',
-        };
+        // todo: implement - record search/filter states and perhaps many others
+        // const searchAndFilterKeys = [
+        //     'inv-search',
+        //     'inv-filter'
+        // ];
+        // this.searchAndFilter = Object.fromEntries(searchAndFilterKeys.map((key) => [key, viewStateData?.searchAndFilter?.[key] ?? false]));
     }
 
     /**
@@ -84,18 +88,17 @@ export class ViewState {
      * @param {*} value - new value, could be boolean, could be string... depends on type
      */
     static updateViewState(obj, type, control, value) {
-        // skip render bit ~ lets discuss
-        window.skipRender = true;
+         
+        // key
         const dataKey = `viewState.${obj.id}`;
 
         // get current viewstate data
-        // const viewStateData = obj.getFlag('world', 'viewState');
         const viewStateData = game.user.getFlag('ars', dataKey);
+
         // update value for type.control - i.e. collapsed.weapons
         viewStateData[type][control] = value;
 
         // update viewState data to obj (flags)
-        // obj.setFlag('world', 'viewState', viewStateData);
         game.user.setFlag('ars', dataKey, viewStateData);
     }
 }

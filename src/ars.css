@@ -1942,6 +1942,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
   background: rgb(56, 54, 54);
   color: white;
+  scale: 1.3;
 }
 .character .tab.items,
 .npc .tab.items,
@@ -2433,11 +2434,25 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   text-align: center;
 }
 
-.character table, .character tr, .character th, .character td, .npc table, .npc tr, .npc th, .npc td {
+.character table,
+.character tr,
+.character th,
+.character td,
+.npc table,
+.npc tr,
+.npc th,
+.npc td {
   padding: 1px;
 }
-.character table .table-headers, .character tr .table-headers, .character th .table-headers, .character td .table-headers, .npc table .table-headers, .npc tr .table-headers, .npc th .table-headers, .npc td .table-headers {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.25) 25%, rgba(0, 0, 0, 0.25) 75%, rgba(255, 255, 255, 0) 100%);
+.character table .table-headers,
+.character tr .table-headers,
+.character th .table-headers,
+.character td .table-headers,
+.npc table .table-headers,
+.npc tr .table-headers,
+.npc th .table-headers,
+.npc td .table-headers {
+  background: transparent;
 }
 
 .sidebar-tab .party-tracker {
