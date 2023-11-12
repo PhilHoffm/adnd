@@ -1941,6 +1941,7 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
 .lootable .tab.combat .matrix-block.flexrow .flexcol:hover {
   background: rgb(56, 54, 54);
   color: white;
+  scale: 1.3;
 }
 .character .tab.items,
 .npc .tab.items,
