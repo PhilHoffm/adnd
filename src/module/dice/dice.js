@@ -4,6 +4,7 @@ import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollDamage, ARSRollInitiative, ARSRollWeaponDamage } from './rolls.js';
 
 export class DiceManager {
     // export { default as DamageRoll } from "./damage.js";

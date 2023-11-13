@@ -24,8 +24,10 @@ import {
     ARSActiveEffectConfig,
     ARSRollTableConfig,
     ARSChatLog,
-    ARSRoll,
 } from './overrides.js';
+
+import { ARSRoll } from './dice/rolls.js';
+
 // Applications
 import { ARSActorSheet } from './actor/actor-sheet.js';
 import { ARSLootableSheet } from './actor/actor-sheet-lootable.js';

@@ -7,6 +7,7 @@ import { ARSCardPopout } from '../apps/cardPopout.js';
 import * as effectManager from '../effect/effects.js';
 import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
+import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollDamage, ARSRollInitiative, ARSRollWeaponDamage } from '../dice/rolls.js';
 
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
@@ -2649,6 +2650,9 @@ export class ARSActor extends Actor {
         // let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
         // const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
         // if (attackDetails || byPass) {
+
+        // const testRoll = new ARSRollAttack(this.getToken(), item, undefined, '', {}).getAttackMods();
+
         const dd = ARSDicer.create(
             {
                 event: event,

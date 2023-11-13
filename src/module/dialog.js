@@ -103,7 +103,7 @@ export async function confirm(question = `<p>Are you sure?</p>`, title = 'Confir
  * @param {*} title
  * @param {*} flavor
  * @param {*} options
- * @returns Number
+ * @returns { mod, rollMode }
  */
 export async function getSituational(
     min = 0,
@@ -351,13 +351,13 @@ export async function getString(text = '', question = 'Enter the string:', title
 
 /**
  *
- * @param {*} attackLable
+ * @param {*} attackLabel
  * @param {*} cancelLabel
  * @param {*} title
  * @param {*} flavor
  * @param {*} event
  * @param {*} options
- * @returns
+ * @returns { mod, rollMode, acLocation }
  */
 export async function getAttack(
     attackLable = 'Attack',

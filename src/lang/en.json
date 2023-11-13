@@ -355,7 +355,11 @@
         "details": "Details",
         "dialog": {
             "actionDefault": "Undecided",
-            "getAction": "Initiative Action"
+            "getAction": "Initiative Action",
+            "attackdetails": "Attack Details",
+            "modifier":"Modifier",
+            "attack":"Attack",
+            "cancel":"Cancel"
         },
         "dicevisibility": "Dice Visibility",
         "diet": "Diet",
