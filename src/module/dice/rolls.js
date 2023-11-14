@@ -1,9 +1,13 @@
 import { ARSItem } from '../item/item.js';
+import * as utilitiesManager from '../utilities.js';
 
 /**
  *  Roll extended entries
  */
 
+/**
+ * ARS Base Roll
+ */
 export class ARSRollBase extends Roll {
     constructor(formula, data = {}, options = {}) {
         super(formula, data, options);
@@ -13,6 +17,9 @@ export class ARSRollBase extends Roll {
     }
 }
 
+/**
+ * ARSRoll defaul
+ */
 export class ARSRoll extends ARSRollBase {
     static CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';
     static TOOLTIP_TEMPLATE = 'systems/ars/templates/dice/tooltip.hbs';
@@ -48,6 +55,11 @@ export class ARSRoll extends ARSRollBase {
     }
 }
 
+/**
+ *
+ * Roll Attack
+ *
+ */
 export class ARSRollAttack extends ARSRollBase {
     constructor(token, weapon, target, formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
@@ -241,13 +253,13 @@ export class ARSRollAttack extends ARSRollBase {
         console.log('roll.js getAttackMods()', { weaponProfData });
         //TODO: get situational mods
         // const situational = await this.getAttackSitational();
-
         //TODO: get positional attack mods (front/rear/ranged/no-shield/no-dex/etc)
         //TODO: calculate ability score mods
         //TODO: calculate effect mods
         //TODO: calculate weapon v armors mods
         //TODO: calculate ranged mods
         //TODO: adjust this.formula for calculated adjustments
+
     }
 
     /**

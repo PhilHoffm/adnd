@@ -2437,6 +2437,12 @@ td.npc-data-input, td.npc-data-label, th.npc-data-input, th.npc-data-label {
   color: red;
   text-align: center;
 }
+.chat-message .window-content .spell-card .spell-title .content-link,
+.chat-message .message-content .spell-card .spell-title .content-link,
+.app.window-app.ars .window-content .spell-card .spell-title .content-link,
+.app.window-app.ars .message-content .spell-card .spell-title .content-link {
+  background-color: black;
+}
 
 .character table,
 .character tr,

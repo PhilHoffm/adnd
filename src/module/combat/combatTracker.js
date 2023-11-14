@@ -6,6 +6,7 @@ import { CombatManager } from './combat.js';
 import { SocketManager } from '../sockets.js';
 
 export class ARSCombatTracker extends CombatTracker {
+    
     /** @inheritdoc */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {

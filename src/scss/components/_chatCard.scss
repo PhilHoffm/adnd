@@ -313,6 +313,11 @@
                 font-size: 1.3em;
                 color: red;
                 text-align: center;
+
+                // when linking items players dont own in spell cards
+                .content-link {
+                    background-color: black;
+                }
             }
         }
     }
