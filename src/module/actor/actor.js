@@ -2651,7 +2651,16 @@ export class ARSActor extends Actor {
         // const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
         // if (attackDetails || byPass) {
 
-        // const testRoll = new ARSRollAttack(this.getToken(), item, undefined, '', {}).getAttackMods();
+        // const source = this.getToken();
+        // if (game.user.targets.size)
+        //     for (const target of game.user.targets) {
+        //         const testRoll = await new ARSRollAttack(source, item, target, '', {}).getAttackMods();
+        //         console.log('actor.js _makeAttackWithItem', { source, testRoll, target });
+        //     }
+        // else {
+        //     const testRoll = await new ARSRollAttack(source, item, undefined, '', {}).getAttackMods();
+        //     console.log('actor.js _makeAttackWithItem', { source, testRoll });
+        // }
 
         const dd = ARSDicer.create(
             {

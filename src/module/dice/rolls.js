@@ -1,5 +1,6 @@
 import { ARSItem } from '../item/item.js';
 import * as utilitiesManager from '../utilities.js';
+import * as dialogManager from '../dialog.js';
 
 /**
  *  Roll extended entries
@@ -72,94 +73,96 @@ export class ARSRollAttack extends ARSRollBase {
 
         // this.formula = formula;
         this.rawformula = formula;
-        this.rollData = rollData;
+        // this.rollData = rollData;
         this.rollOptions = options;
+        this.rollMode = '';
         this.weapon = weapon instanceof ARSItem ? weapon : undefined;
         this.action = weapon instanceof ARSItem ? undefined : weapon;
+        this.attackType = this.weapon ? this.weapon.system.attack.type : this.action.type;
+
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
             : `(Action) ${this.action?.name}`;
 
+        this.targets = game.user.targets;
         this.target = target;
-        this.targetAcLocation = 'normal';
-        this.targetAC = 10;
-
-        this.statusEffects = {};
-        this.attackMods = {};
         this.situationalMod = 0;
+    }
+
+    get isWeaponValid() {
+        return this.weapon && this.weapon.type === 'weapon';
+    }
+    get hasTarget() {
+        return this.target != null;
     }
 
     /**
      * Get the target ac to hit
      *
-     * @returns
+     * @returns {Number} targetAc
      */
-    getTargetAc() {
-        const attackType = this.weapon ? this.weapon.system.attack.type : this.action.type;
-        this.targetAC = this.target.actor.system.armorClass[this.targetAcLocation];
-        switch (this.acLocation) {
-            case 'rear':
-                if (['ranged', 'thrown'].includes(attackType)) {
-                    this.targetAC =
-                        this.target.actor.system.armorClass[`ranged${this.acLocation}`] +
-                        parseInt(this.statusEffects.target.acRanged.mod);
-                } else {
-                    // melee is default rear ac
-                }
-                break;
+    getTargetAc(target) {
+        let targetAC = 10;
+        if (target) {
+            const statusEffects = this.getStatusMods(target);
+            targetAC = target.actor.system.armorClass[this.targetAcLocation];
+            switch (this.targetAcLocation) {
+                case 'rear':
+                    if (['ranged', 'thrown'].includes(this.attackType)) {
+                        targetAC =
+                            target.actor.system.armorClass[`ranged${this.targetAcLocation}`] +
+                            parseInt(statusEffects.target.acRanged.mod);
+                    } else {
+                        // melee is default rear ac
+                    }
+                    break;
 
-            default: // normal
-                if (['ranged', 'thrown'].includes(attackType)) {
-                    this.targetAC =
-                        this.target.actor.system.armorClass['ranged'] + parseInt(this.statusEffects.target.acRanged.mod);
-                }
-                break;
+                default: // normal
+                    if (['ranged', 'thrown'].includes(this.attackType)) {
+                        targetAC = target.actor.system.armorClass['ranged'] + parseInt(statusEffects.target.acRanged.mod);
+                    }
+                    break;
+            }
+            //apply modifiers to AC if status mods exist for it
+            targetAC += parseInt(statusEffects.target.ac.mod);
         }
-        //apply modifiers to AC if status mods exist for it
-        this.targetAC += parseInt(this.statusEffects.target.ac.mod);
-
-        return this.targetAC;
+        return targetAC;
     }
 
     /**
      *
      * Dialog: Prompt user for situational attack mods
      *
-     * @returns { mod, rollMode, acLocation }
+     * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
-    async getAttackSitational() {
-        const flavor = this.weapon && this.weapon instanceof ARSitem ? await this.item.getStatBlock() : 'Attacking ...';
+    async getWeaponAttackSitational() {
+        const flavor = this.weapon ? await this.weapon.getStatBlock() : 'Attacking ...';
 
         const situational = await dialogManager.getAttack(
             game.i18n.localize('ARS.dialog.attack'),
             game.i18n.localize('ARS.dialog.cancel'),
             game.i18n.localize('ARS.dialog.attackdetails'),
             flavor,
-            options?.event
+            this.options?.event
         );
-        this.targetAcLocation = situational.acLocation;
+        this.targetAcLocation = situational.acLocation ?? 'normal';
         this.situationalMod = situational.mod;
+        this.rollMode = situational.rollode;
 
         return situational;
-    }
-
-    isWeaponValid() {
-        return this.weapon && this.weapon.type === 'weapon';
     }
 
     /**
      *
      * Get the mods from attack effects
      *
-     * @returns attackMods
+     * @returns {Object} attackMods
      */
-    getAttackEffectMods() {
+    getAttackEffectMods(target) {
         const attackMods = {
             effects: {
-                self: this.token.actor.getTargetCombatMods(this.target?.actor, 'attack', this.weapon),
-                target: this.target
-                    ? this.target?.actor.getAttackerCombatMods(this.token.actor, 'attack', this.weapon)
-                    : undefined,
+                self: this.token.actor.getTargetCombatMods(target?.actor, 'attack', this.weapon),
+                target: target ? target?.actor.getAttackerCombatMods(this.token.actor, 'attack', this.weapon) : undefined,
             },
             status: {
                 self: statusEffects.self.attack,
@@ -167,35 +170,56 @@ export class ARSRollAttack extends ARSRollBase {
             },
         };
 
-        this.attackMods = attackMods;
-        return this.attackMods;
+        return attackMods;
     }
 
     /**
      *
      * Get the mods for status effects
      *
-     * @returns statusEffects
+     * @returns {Object} statusEffects
      *
      */
-    getStatusMods() {
+    getStatusMods(target) {
         const statusEffects = {
-            self: this.token.actor.statusModifiers(this.target),
-            target: this.target ? this.target?.actor.statusModifiers(this.token.actor.getToken()) : undefined,
+            self: this.token.actor.statusModifiers(target),
+            target: target ? target?.actor.statusModifiers(this.token) : undefined,
         };
         this.statusEffects = statusEffects;
 
-        return this.statusEffects;
+        return statusEffects;
     }
 
-    getPositionalMods() {}
-    getAbilityScoreMods() {}
+    /**
+     *
+     * Get formula for attack modifiers
+     *
+     * @returns {Array} formula
+     */
+    getAbilityScoreFormula() {
+        let bonusFormula = [];
+        switch (this.attackType) {
+            case 'melee':
+                if (this.token.actor.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
+                break;
+            case 'thrown':
+            case 'ranged':
+                if (this.attackType === 'thrown' && this.token.actor.system.abilities.str.hit)
+                    bonusFormula.push('@abilities.str.hit');
+                if (this.token.actor.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
+                break;
+            default:
+                break;
+        }
+        if (bonusFormula.length) return bonusFormula;
+        else return undefined;
+    }
 
     /**
      *
      * Build Weapon formula/rollData for actors proficiencies
      *
-     * @returns { formula, rollData }
+     * @returns { {Array} formula, {Object} rollData }
      *
      */
     getWeaponProficiencyFormula() {
@@ -229,7 +253,8 @@ export class ARSRollAttack extends ARSRollBase {
             }
         }
 
-        return { formula: proficiencyFormula, rollData: proficiencyRollData };
+        if (proficiencyFormula.length) return { formula: proficiencyFormula, rollData: proficiencyRollData };
+        else return undefined;
     }
 
     /**
@@ -244,22 +269,223 @@ export class ARSRollAttack extends ARSRollBase {
         );
     }
 
-    getWeaponVersusArmorMods() {}
-    getRangedAttackMods() {}
+    /**
+     *
+     *
+     * Helper functions to get weapon v armor
+     *
+     * Return a modifier formula when using a weapon type versus a armor type
+     *
+     *
+     * @param {Object} sourceActor attacker
+     * @param {Object} targetActor target
+     * @param {Object} weaponUsed weapon item used to attack
+     * @returns
+     */
+    getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
+        console.log('getWVAMod', { sourceActor, targetActor, weaponUsed });
+
+        if (weaponUsed) actionDmgType = weaponUsed.system.damage.type;
+
+        // Validate the input to check if all required variables are present
+        function isValidInput(sourceActor, targetActor) {
+            return sourceActor && targetActor;
+        }
+
+        // Find worn armor for the target actor
+        function findArmor(targetActor) {
+            return targetActor.armors.find((armor) => armor.isWornArmor);
+        }
+
+        // Find worn shield for the target actor
+        function findShield(targetActor) {
+            return targetActor.armors.find((shield) => shield.isWornShield);
+        }
+
+        // Calculate damage modifier formula for variant 1
+        function getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn) {
+            // Get weapon style or default to empty string
+            if (!weaponUsed || weaponUsed.type !== 'weapon') return '';
+
+            const weaponStyle = weaponUsed.system?.weaponstyle ?? '';
+
+            // Return empty formula if no armor is worn or weapon style is missing
+            if (!armorWorn || !weaponStyle) {
+                return 0;
+            }
+
+            // Calculate armor class type considering the worn shield
+            let acType = shieldWorn ? armorWorn.system.protection.ac - 1 : armorWorn.system.protection.ac;
+            acType = Math.max(0, Math.min(10, acType));
+
+            // Fetch damage modifier based on variant, weapon style, and armor class type
+            const variant = 1;
+            const dmgMod = game.ars.config.weaponVarmor[variant]?.[weaponStyle]?.[acType] ?? 0;
+
+            // Return damage modifier or empty string if no modifier is found
+            return dmgMod;
+        }
+
+        // Calculate damage modifier formula for variant 2
+        function getFormulaForVariant2(weaponUsed, armorWorn, damageType) {
+            // Return empty formula if no armor is worn
+            if (!armorWorn || !damageType) {
+                return 0;
+            }
+
+            // Get armor style or default to empty string
+            const armorStyle = armorWorn.system?.armorstyle ?? '';
+            if (!armorStyle) {
+                return 0;
+            }
+
+            // Fetch damage modifier based on variant, armor style, and damage type
+            const variant = 2;
+            const dmgMod = game.ars.config.weaponVarmor[variant]?.[armorStyle]?.[damageType] ?? 0;
+
+            // Return damage modifier or empty string if no modifier is found
+            return dmgMod;
+        }
+
+        // Check input validity before proceeding
+        if (!isValidInput(sourceActor, targetActor)) {
+            return '';
+        }
+
+        // Fetch the game variant and worn armor and shield
+        const variant = parseInt(game.ars.config.settings.systemVariant);
+        const wVaEnabled = game.settings.get('ars', 'weaponVarmor');
+        const armorWorn = findArmor(targetActor);
+        const shieldWorn = findShield(targetActor);
+
+        // Calculate attack modifier based on the game variant
+        if (wVaEnabled) {
+            if (variant <= 1) {
+                return getFormulaForVariant1(weaponUsed, armorWorn, shieldWorn);
+            } else if (variant === 2) {
+                return getFormulaForVariant2(weaponUsed, armorWorn, actionDmgType);
+            }
+        }
+
+        return 0;
+    }
+
+    /**
+     *
+     * Get the formula for weapon versus armor
+     *
+     * @param {*} target
+     * @returns { {Array} formula, {Object} rollData }
+     */
+    getWeaponVersusArmorFormula(target) {
+        let bonusFormula = [];
+        let wvaMod = 0;
+        if (target) {
+            switch (this.variant) {
+                case 0:
+                case 1:
+                    {
+                        wvaMod = this.getWVAMod(this.token.actor, target.actor, this.weapon);
+                    }
+                    break;
+
+                case 2:
+                    {
+                        let wvAdmgType = 'slashing';
+                        if (this.weapon) {
+                            wvAdmgType = this.weapon.system?.damage?.type ?? 'slashing';
+                        } else if (this.action) {
+                            // Normalize the action name by converting it to lower case and trimming whitespace
+                            const aName = this.action.name.toLowerCase().trim();
+                            // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
+                            const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
+                            // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
+                            const bludgeonRegex =
+                                /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
+                            // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
+                            const slashRegex = /(?:slash)/;
+
+                            if (slashRegex.test(aName)) {
+                                wvAdmgType = 'slashing';
+                            } else if (pierceRegex.test(aName)) {
+                                wvAdmgType = 'piercing';
+                            } else if (bludgeonRegex.test(aName)) {
+                                wvAdmgType = 'bludgeoning';
+                            }
+                            // default is slashing
+                        }
+                        wvaMod = this.getWVAMod(this.token.actor, target.actor, undefined, wvAdmgType);
+                    }
+                    break;
+
+                default:
+                    break;
+            }
+            if (wvaMod) bonusFormula.push('@WvsA');
+        }
+        if (wvaMod) return { formula: bonusFormula, rollData: { WvsA: wvaMod } };
+        return undefined;
+    }
+
+    /**
+     *
+     * Get ranged attack modifiers
+     *
+     * @param {*} target
+     * @returns { formula, rollData }
+     */
+    async getRangedAttackFormula(target) {
+        let rangeModifier = 0;
+        let bonusFormula = [];
+        //check range and apply @range
+        if (target?.document) {
+            const distance = this.token.getDistance(target.document);
+            const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
+            if (combatAutomateRangeMods && distance) {
+                const range = await this.weapon.getRange();
+                // ARS.rangeModifiers.short/medium/long
+                if (distance >= 0 && distance <= range.short) {
+                    rangeModifier = ARS.rangeModifiers.short;
+                } else if (distance >= range.short && distance <= range.medium) {
+                    rangeModifier = ARS.rangeModifiers.medium;
+                } else if (distance >= range.medium && distance <= range.long) {
+                    rangeModifier = ARS.rangeModifiers.long;
+                } else if (distance > range.long) {
+                    rangeModifier = ARS.rangeModifiers.long;
+                }
+                if (rangeModifier) bonusFormula.push('@range');
+            }
+        }
+        if (rangeModifier) return { formula: bonusFormula, rollData: { range: rangeModifier } };
+        else return undefined;
+    }
 
     async getAttackMods() {
-        //TODO: calculate weapon profs mods
-        const weaponProfData = this.getWeaponProficiencyFormula();
-        console.log('roll.js getAttackMods()', { weaponProfData });
-        //TODO: get situational mods
-        // const situational = await this.getAttackSitational();
-        //TODO: get positional attack mods (front/rear/ranged/no-shield/no-dex/etc)
-        //TODO: calculate ability score mods
-        //TODO: calculate effect mods
-        //TODO: calculate weapon v armors mods
-        //TODO: calculate ranged mods
-        //TODO: adjust this.formula for calculated adjustments
+        console.log('rolls.js getAttackMods() this', this);
 
+        const situational = await this.getWeaponAttackSitational();
+        console.log('rolls.js getAttackMods()', { situational });
+
+        const abilityFormula = this.getAbilityScoreFormula();
+        console.log('rolls.js getAttackMods() this', { abilityFormula });
+
+        const profFormula = this.getWeaponProficiencyFormula();
+        console.log('rolls.js getAttackMods()', { profFormula });
+
+        const wvaFormula = this.getWeaponVersusArmorFormula(this.target);
+        console.log('rolls.js getAttackMods()', { wvaFormula });
+
+        const rangedFormula = await this.getRangedAttackFormula(this.target);
+        console.log('rolls.js getAttackMods()', { rangedFormula });
+
+        const targetAc = this.getTargetAc(this.target);
+        console.log('rolls.js getAttackMods()', { targetAc });
+
+        //TODO: calculate effect mods (this is per target)
+
+        //TODO: calculate weapon v armors mods (per target)
+
+        //TODO: adjust this.formula for calculated adjustments
     }
 
     /**
