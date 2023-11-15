@@ -6,6 +6,47 @@ import * as dialogManager from '../dialog.js';
 import * as debug from '../debug.js';
 import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollDamage, ARSRollInitiative, ARSRollWeaponDamage } from './rolls.js';
 
+/**
+ *
+ * Attack with weapon, action, make save, check, cast spell
+ *
+ */
+export class ARSDice {
+    constructor(token, weapon, options = {}) {
+        console.log('dice.js ARSDice constructor', { token, weapon, options });
+        this.token = token;
+        this.weapon = weapon?.type === 'weapon' ? weapon : undefined;
+        this.options = options;
+        console.log('dice.js ARSDice constructor', this);
+    }
+
+    async makeWeaponAttack() {
+        async function _makeAttack(target) {
+            if (this.weapon && game.ars.config.ammoAttacks.includes(this.weapon.system.attack.type)) {
+                if (!(await utilitiesManager.useWeaponAmmo(this.token.actor, this.weapon))) {
+                    const resourceUsed = game.i18n.localize(game.ars.config.consumed['item']);
+                    console.log(`dice.js makeWeaponAttack ${this.weapon.name} has no more ${resourceUsed} left.`);
+                    ui.notifications.error(`${this.weapon.name} has no more ${resourceUsed} left.`);
+                    if (!game.user.isGM) return;
+                }
+            }
+            const attackRoll = new ARSRollAttack(this.token, this.weapon, target, 'd20', this.token.actor.getRollData(), {
+                skipSitiational: this.options?.event?.ctrlKey,
+            });
+            await attackRoll.rollAttackAsync();
+            console.log('actor.js makeWeaponAttack', { attackRoll });
+        }
+
+        if (!game.user.targets.size) {
+            await _makeAttack.bind(this)(undefined);
+        } else {
+            for (const target of game.user.targets) {
+                await _makeAttack.bind(this)(target);
+            }
+        }
+    }
+}
+
 export class DiceManager {
     // export { default as DamageRoll } from "./damage.js";
 
@@ -1614,7 +1655,8 @@ export class DiceManager {
         } else {
             // this is a skill check, general type
             checkName = dd.item.name;
-            slugifyCheckName = checkName.slugify({ strict: true });
+            // slugifyCheckName = checkName.slugify({ strict: true });
+            slugifyCheckName = utilitiesManager.safeKey(checkName);
             nTarget = dd.item.system.features.target;
         }
         // save this for flavor text output

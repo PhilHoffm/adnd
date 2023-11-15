@@ -1,6 +1,6 @@
 import { ARS } from '../config.js';
 import { ARSDicer } from '../dice/dicer.js';
-import { DiceManager } from '../dice/dice.js';
+import { ARSDice, DiceManager } from '../dice/dice.js';
 import * as action from '../apps/action.js';
 import * as utilitiesManager from '../utilities.js';
 import { ARSCardPopout } from '../apps/cardPopout.js';
@@ -2646,21 +2646,8 @@ export class ARSActor extends Actor {
      */
     async _makeAttackWithItem(event, item) {
         // const byPass = event?.ctrlKey;
-
-        // let situationalFlavor = item ? await item.getStatBlock() : 'Attacking ...';
-        // const attackDetails = byPass ? null : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor);
-        // if (attackDetails || byPass) {
-
-        // const source = this.getToken();
-        // if (game.user.targets.size)
-        //     for (const target of game.user.targets) {
-        //         const testRoll = await new ARSRollAttack(source, item, target, '', {}).getAttackMods();
-        //         console.log('actor.js _makeAttackWithItem', { source, testRoll, target });
-        //     }
-        // else {
-        //     const testRoll = await new ARSRollAttack(source, item, undefined, '', {}).getAttackMods();
-        //     console.log('actor.js _makeAttackWithItem', { source, testRoll });
-        // }
+        const source = this.getToken();
+        // const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
 
         const dd = ARSDicer.create(
             {

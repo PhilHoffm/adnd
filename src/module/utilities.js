@@ -2205,5 +2205,30 @@ export function effectiveLevel(hitDice) {
     return effectiveHD;
 }
 
+/**
+ * Converts a given string into a format safe for use as an object key.
+ *
+ * @param {string} str The string to be converted.
+ * @return {string} A string safe for use as an object key.
+ */
+export function safeKey(str) {
+    // Replace spaces with underscores and remove special characters
+    let key = str.slugify({ strict: true });
+    key = key
+        .toLowerCase()
+        .replace(/\s+/g, '_') // Replace spaces with underscores
+        .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+        .replace(/\-\-+/g, '_') // Replace multiple hyphens with single underscore
+        .replace(/^-+/, '') // Trim hyphens from the start
+        .replace(/-+$/, '');
+
+    // Ensure the key does not start with a digit
+    if (/^\d/.test(key)) {
+        key = '_' + key;
+    }
+
+    return key;
+}
+
 // export async function dothis() {
 // }
