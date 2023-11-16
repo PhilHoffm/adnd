@@ -14,13 +14,34 @@ import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollDamage, ARSRollInitiative, 
 export class ARSDice {
     constructor(token, weapon, options = {}) {
         console.log('dice.js ARSDice constructor', { token, weapon, options });
+
+        this.options = options;
+
         this.token = token;
         this.weapon = weapon?.type === 'weapon' ? weapon : undefined;
-        this.options = options;
+
+        //TODO: deal with actions
+        this.action = undefined;
+
+        //TODO: going to need this probably.
+        this.item = undefined;
+
         console.log('dice.js ARSDice constructor', this);
     }
 
+    /**
+     *
+     * Make an attack with a weapon
+     *
+     */
     async makeWeaponAttack() {
+        /**
+         *
+         * Helper function to make an attack for targets
+         *
+         * @param {*} target
+         * @returns
+         */
         async function _makeAttack(target) {
             if (this.weapon && game.ars.config.ammoAttacks.includes(this.weapon.system.attack.type)) {
                 if (!(await utilitiesManager.useWeaponAmmo(this.token.actor, this.weapon))) {
@@ -35,6 +56,8 @@ export class ARSDice {
             });
             await attackRoll.rollAttackAsync();
             console.log('actor.js makeWeaponAttack', { attackRoll });
+            const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
+            this._sendAttackMessage(attackRoll, label, hitSuccess);
         }
 
         if (!game.user.targets.size) {
@@ -44,6 +67,214 @@ export class ARSDice {
                 await _makeAttack.bind(this)(target);
             }
         }
+    }
+
+    /**
+     *
+     * Send message for an attack.
+     *
+     * @param {*} roll
+     * @param {*} label
+     * @param {*} hitSuccess
+     * @returns
+     */
+    async _sendAttackMessage(roll, label, hitSuccess) {
+        // force miss?
+        // const labelLower = label?.toLowerCase();
+        // const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
+        // const forceMissCondition = conditionsMiss.some((condition) => labelLower?.includes(condition));
+
+        // check auto-hit/miss for dice
+        if (game.ars.config.settings.autohitfail && fumbled) {
+            roll.success = false;
+        } else if (game.ars.config.settings.autohitfail && criticaled && !forceMissCondition) {
+            roll.success = true;
+        }
+
+        roll.success = hitSuccess;
+        roll.criticaled = criticaled;
+        roll.fumbled = fumbled;
+
+        roll.diceToolTip = await roll.getTooltip();
+
+        // Create a Chat Message
+        const sourceSpeaker = ChatMessage.getSpeaker({ actor: this.token.source });
+        let cardData = {
+            isGM: game.user.isGM,
+            config: game.ars.config,
+            speaker: sourceSpeaker,
+            flavor: `${roll.label}${label}`,
+            succeded: roll.success,
+            targetnumber: roll.targetAc,
+            hitnumber: roll.acHit,
+            rolledcheck: roll.total,
+            difference: Math.abs(roll.targetAc - roll.acHit),
+            fumble: fumbled,
+            critical: criticaled,
+            tooltip: await roll.getTooltip(),
+            roll: roll,
+            source: this.token.actor,
+            target: target,
+            weapon: this.weapon,
+            // action: dd.action,
+        };
+
+        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
+        let chatData = {
+            content: content,
+            user: game.user.id,
+            speaker: sourceSpeaker,
+            roll: roll,
+            rollMode: roll.rollMode,
+            type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+            flags: {
+                world: {
+                    context: {
+                        actorUuid: this.token.actor.uuid,
+                        targetTokenUuid: token?.document ? token.document.uuid : undefined,
+                        itemUuid: this.weapon?.uuid,
+                        criticaled,
+                        fumbled,
+                        // action: dd.data.sourceAction,
+                    },
+                },
+            },
+        };
+        return ChatMessage.create(chatData);
+    }
+
+    /**
+     *
+     * Checks for specials like stoneskin/mirror/displacement that adjust
+     * whether hit actually hit or not
+     *
+     * @param {*} target
+     * @param {*} roll
+     * @returns { label, hitSuccess }
+     */
+    async _handleOnHitSpecials(target, roll) {
+        let label = '';
+        let hitSuccess = roll.success;
+
+        if (!target) return { label, hitSuccess };
+
+        /**
+         *
+         * Reduce the change value for chindex by 1
+         *
+         * @param {*} effect
+         * @param {*} chindex
+         *
+         */
+        function effectChangeReductionHelper(effect, chindex) {
+            const changeBundle = duplicate(effect.changes);
+            changeBundle[chindex].value -= 1;
+            effect.update({ changes: changeBundle });
+        }
+
+        /**
+         * if has stoneskin and roll hits, remove 1 stoneskin and divert attack
+         *
+         * @param {*} effect
+         * @param {*} change
+         * @param {*} chindex
+         * @param {*} depletedEffect
+         *
+         */
+        function handleStoneskin(effect, change, chindex, depletedEffect) {
+            if (hitSuccess) {
+                const stoneCount = parseInt(change.value);
+                if (stoneCount > 0) {
+                    //STONESKIN HIT
+                    hitSuccess = false;
+                    label += ' STRUCK STONESKIN ';
+                    if (change.value - 1 <= 0) depletedEffect.push(effect.id);
+                    else effectChangeReductionHelper(effect, chindex);
+                }
+            }
+        }
+
+        /**
+         *
+         * If has mirror image and roll hits, check if it hit mirror, divert attack and remove one
+         *
+         * @param {*} effect
+         * @param {*} change
+         * @param {*} chindex
+         * @param {*} depletedEffect
+         */
+        function handleMirrorImage(effect, change, chindex, depletedEffect) {
+            if (hitSuccess) {
+                const mirrorCount = parseInt(change.value);
+                if (mirrorCount > 0) {
+                    // check to see if hit mirror or target
+                    const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
+                    // console.log("dice.js attack mirror image checkRoll!", checkRoll);
+                    if (checkRoll == 1) {
+                        //PC HIT
+                    } else {
+                        //MIRROR HIT
+                        // remove a mirror
+                        hitSuccess = false;
+                        label += ' STRUCK MIRROR ';
+                        if (change.value - 1 <= 0) depletedEffect.push(effect.id);
+                        else effectChangeReductionHelper(effect, chindex);
+                    }
+                }
+            }
+        }
+        /**
+         *
+         * if has displacement and first attack this combat, it's ignored
+         *
+         * @param {*} targetToken
+         *
+         */
+        function handleDisplacement(targetToken) {
+            if (targetToken?.combatant && !targetToken?.combatant?.getFlag('world', `displaced.${this.token.actor.uuid}`)) {
+                targetToken?.combatant?.setFlag('world', `displaced.${this.token.actor.uuid}`, true);
+                hitSuccess = false;
+                label += ' DISPLACED ';
+            }
+        }
+
+        label += ` against <div data-id="${target.id}" class="secure-name">${target.name}</div> `;
+
+        // Displacement/Mirrorimage/Stoneskin tests
+        let depletedEffect = [];
+        for (const [efindex, effect] of target.actor.getActiveEffects().entries()) {
+            for (const [chindex, change] of effect.changes.entries()) {
+                const changeKey = change.key.toLowerCase().trim();
+                switch (changeKey) {
+                    case 'special.displacement':
+                        {
+                            handleDisplacement.bind(this)(target);
+                        }
+                        break;
+                    case 'special.mirrorimage':
+                        {
+                            handleMirrorImage.bind(this)(effect, change, chindex, depletedEffect);
+                        }
+                        break;
+                    case 'special.stoneskin':
+                        {
+                            handleStoneskin.bind(this)(effect, change, chindex, depletedEffect);
+                        }
+                        break;
+                }
+            }
+            // }
+        } // end mirror/stone check
+        if (depletedEffect.length)
+            await utilitiesManager.runAsGM({
+                operation: 'deleteActiveEffect',
+                user: game.user.id,
+                targetActorId: target.actor.id,
+                targetTokenId: target.id,
+                sourceActorId: this.token.actor.id,
+                effectIds: depletedEffect,
+            });
+        return { label, hitSuccess };
     }
 }
 
