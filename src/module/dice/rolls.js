@@ -72,14 +72,14 @@ export class ARSRollAttack extends ARSRollBase {
 
         this.actor = token?.actor;
         this.token = token;
-        this.thaco = token.actor.system.attributes?.thaco?.value ?? 20;
+        this.thaco = token.actor?.system?.attributes?.thaco?.value ?? 20;
 
         this.rollData = rollData;
         this.rollOptions = options;
         this.rollMode = 'publicroll';
         this.weapon = weapon instanceof ARSItem ? weapon : undefined;
         this.action = weapon instanceof ARSItem ? undefined : weapon;
-        this.attackType = this.weapon ? this.weapon.system.attack.type : this.action.type;
+        this.attackType = this.weapon ? this.weapon.system.attack.type : 'melee';
 
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
@@ -579,7 +579,7 @@ export class ARSRollAttack extends ARSRollBase {
         this.success = acHit <= this.targetAc;
         this.acHit = acHit;
 
-        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
         return roll;
     }
 }

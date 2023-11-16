@@ -79,16 +79,19 @@ export class ARSDice {
         } else {
             switch (roll.attackType) {
                 case 'melee':
-                    ARSDice.playAudioMelee(roll.success, roll.rollMode, roll.critical);
+                    this._playAudioMelee(roll.success, roll.rollMode, roll.critical);
                     break;
 
                 default:
-                    ARSDice.playAudioMissile(roll.success, roll.rollMode, roll.critical);
+                    this._playAudioMissile(roll.success, roll.rollMode, roll.critical);
                     break;
             }
         }
     }
 
+    // add a slight delay to playing sound when
+    // using DiceSoNice
+    static PLAY_AUDIO_DELAY_3D = 1800;
     /**
      *
      * Play melee attack sound
@@ -97,10 +100,9 @@ export class ARSDice {
      * @param {*} rollMode
      * @param {*} crit
      */
-    static playAudioMelee(success = true, rollMode = 'publicroll', crit = false) {
+    _playAudioMelee(success = true, rollMode = 'publicroll', crit = false) {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
-        // console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
         if (audioPlayTriggers) {
             const audioTriggerMeleeHit = game.settings.get('ars', 'audioTriggerMeleeHit');
             const audioTriggerMeleeCrit = game.settings.get('ars', 'audioTriggerMeleeCrit');
@@ -116,7 +118,7 @@ export class ARSDice {
                             },
                             rollMode === 'publicroll'
                         ),
-                    game.dice3d ? 500 : 0
+                    game.dice3d ? this.constructor.PLAY_AUDIO_DELAY_3D : 0
                 );
             }
         }
@@ -128,7 +130,7 @@ export class ARSDice {
      * @param {*} rollMode
      * @param {*} crit
      */
-    static playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
+    _playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
         const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
         const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
         console.log('dice.js playAudioMissile', {
@@ -153,7 +155,7 @@ export class ARSDice {
                             },
                             rollMode === 'publicroll'
                         ),
-                    game.dice3d ? 500 : 0
+                    game.dice3d ? this.constructor.PLAY_AUDIO_DELAY_3D : 0
                 );
             }
         }

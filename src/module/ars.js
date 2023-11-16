@@ -26,7 +26,7 @@ import {
     ARSChatLog,
 } from './overrides.js';
 
-import { ARSRoll } from './dice/rolls.js';
+import { ARSRollBase, ARSRoll, ARSRollAttack } from './dice/rolls.js';
 
 // Applications
 import { ARSActorSheet } from './actor/actor-sheet.js';
@@ -126,6 +126,8 @@ Hooks.once('init', async function () {
 
     // Define custom Entity classes
     CONFIG.Dice.rolls[0] = ARSRoll;
+    CONFIG.Dice.rolls[1] = ARSRollBase;
+    CONFIG.Dice.rolls[2] = ARSRollAttack;
     CONFIG.Actor.documentClass = ARSActor;
     CONFIG.Item.documentClass = ARSItem;
     CONFIG.Combat.documentClass = ARSCombat;
