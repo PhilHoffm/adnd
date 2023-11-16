@@ -2647,25 +2647,24 @@ export class ARSActor extends Actor {
     async _makeAttackWithItem(event, item) {
         // const byPass = event?.ctrlKey;
         const source = this.getToken();
-        // const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
+        const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
 
-        const dd = ARSDicer.create(
-            {
-                event: event,
-                sourceActor: this,
-                sourceItem: item,
-                sourceAction: null,
-            },
-            {
-                isCastSpell: false,
-                isWeapon: true,
-                isAction: false,
-                // acLocation: attackDetails ? attackDetails.acLocation : 'normal',
-                // situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
-            }
-        );
-        DiceManager.rollAttack(dd);
-        // }
+        // const dd = ARSDicer.create(
+        //     {
+        //         event: event,
+        //         sourceActor: this,
+        //         sourceItem: item,
+        //         sourceAction: null,
+        //     },
+        //     {
+        //         isCastSpell: false,
+        //         isWeapon: true,
+        //         isAction: false,
+        //         // acLocation: attackDetails ? attackDetails.acLocation : 'normal',
+        //         // situational: { mod: attackDetails ? attackDetails.mod : 0, rollMode: attackDetails ? attackDetails.rollMode : undefined },
+        //     }
+        // );
+        // DiceManager.rollAttack(dd);
     }
 
     /**

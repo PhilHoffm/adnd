@@ -588,6 +588,7 @@ ARS.selectEffectKeys = [
     // { name: "special.status", actionOnly: true, mode: 0, value: 'blind' },
     { name: 'special.status', mode: 0, value: 'blind' },
     { name: 'special.stoneskin', mode: 0, value: 5 },
+    { name: 'special.displacement', mode: 0, value: '' },
     {
         name: 'special.vision',
         mode: 0,

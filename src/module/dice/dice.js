@@ -79,21 +79,19 @@ export class ARSDice {
      * @returns
      */
     async _sendAttackMessage(roll, label, hitSuccess) {
-        // force miss?
-        // const labelLower = label?.toLowerCase();
-        // const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
-        // const forceMissCondition = conditionsMiss.some((condition) => labelLower?.includes(condition));
+        // force miss if displaced/mirror/stoneskin even on 20
+        const labelLower = label?.toLowerCase();
+        const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
+        const forceMissCondition = conditionsMiss.some((condition) => labelLower?.includes(condition));
 
         // check auto-hit/miss for dice
-        if (game.ars.config.settings.autohitfail && fumbled) {
+        if (game.ars.config.settings.autohitfail && roll.fumble) {
             roll.success = false;
-        } else if (game.ars.config.settings.autohitfail && criticaled && !forceMissCondition) {
+        } else if (game.ars.config.settings.autohitfail && roll.critical && !forceMissCondition) {
             roll.success = true;
         }
 
         roll.success = hitSuccess;
-        roll.criticaled = criticaled;
-        roll.fumbled = fumbled;
 
         roll.diceToolTip = await roll.getTooltip();
 
@@ -109,12 +107,12 @@ export class ARSDice {
             hitnumber: roll.acHit,
             rolledcheck: roll.total,
             difference: Math.abs(roll.targetAc - roll.acHit),
-            fumble: fumbled,
-            critical: criticaled,
+            fumble: roll.fumble,
+            critical: roll.critical,
             tooltip: await roll.getTooltip(),
             roll: roll,
             source: this.token.actor,
-            target: target,
+            target: roll.target,
             weapon: this.weapon,
             // action: dd.action,
         };
@@ -131,10 +129,10 @@ export class ARSDice {
                 world: {
                     context: {
                         actorUuid: this.token.actor.uuid,
-                        targetTokenUuid: token?.document ? token.document.uuid : undefined,
+                        targetTokenUuid: roll.target?.document ? roll.target.document.uuid : undefined,
                         itemUuid: this.weapon?.uuid,
-                        criticaled,
-                        fumbled,
+                        criticaled: roll.critical,
+                        fumbled: roll.fumble,
                         // action: dd.data.sourceAction,
                     },
                 },
@@ -1384,8 +1382,8 @@ export class DiceManager {
 
             roll.rollMode = dd.options.situational.rollMode;
             roll.bSuccess = bSuccess;
-            roll.criticaled = criticaled;
-            roll.fumbled = fumbled;
+            roll.critical = criticaled;
+            roll.fumble;
 
             roll.diceToolTip = await roll.getTooltip();
 
