@@ -57,6 +57,7 @@ export class ARSDice {
             await attackRoll.rollAttackAsync();
             console.log('actor.js makeWeaponAttack', { attackRoll });
             const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
+            this._playAttackSounds(attackRoll);
             this._sendAttackMessage(attackRoll, label, hitSuccess);
         }
 
@@ -69,6 +70,94 @@ export class ARSDice {
         }
     }
 
+    /**
+     * Check and play sounds for an attack with weapon
+     */
+    _playAttackSounds(roll) {
+        if (this.weapon?.system?.audio?.success && this.weapon?.system?.audio?.failure) {
+            this.weapon.playCheck(roll.rollMode, roll.success, roll.critical);
+        } else {
+            switch (roll.attackType) {
+                case 'melee':
+                    ARSDice.playAudioMelee(roll.success, roll.rollMode, roll.critical);
+                    break;
+
+                default:
+                    ARSDice.playAudioMissile(roll.success, roll.rollMode, roll.critical);
+                    break;
+            }
+        }
+    }
+
+    /**
+     *
+     * Play melee attack sound
+     *
+     * @param {*} success
+     * @param {*} rollMode
+     * @param {*} crit
+     */
+    static playAudioMelee(success = true, rollMode = 'publicroll', crit = false) {
+        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+        // console.log("dice.js playAudioMelee", { success, rollMode, crit, audioPlayTriggers, audioTriggersVolume }, ARS.sounds.combat['melee-hit'], ARS.sounds.combat['melee-miss'])
+        if (audioPlayTriggers) {
+            const audioTriggerMeleeHit = game.settings.get('ars', 'audioTriggerMeleeHit');
+            const audioTriggerMeleeCrit = game.settings.get('ars', 'audioTriggerMeleeCrit');
+            const audioTriggerMeleeMiss = game.settings.get('ars', 'audioTriggerMeleeMiss');
+
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(
+                    async () =>
+                        AudioHelper.play(
+                            {
+                                src: success ? (crit ? audioTriggerMeleeCrit : audioTriggerMeleeHit) : audioTriggerMeleeMiss,
+                                volume: audioTriggersVolume,
+                            },
+                            rollMode === 'publicroll'
+                        ),
+                    game.dice3d ? 500 : 0
+                );
+            }
+        }
+    }
+    /**
+     *
+     * Play missile attack sound
+     * @param {*} success
+     * @param {*} rollMode
+     * @param {*} crit
+     */
+    static playAudioMissile(success = true, rollMode = 'publicroll', crit = false) {
+        const audioPlayTriggers = game.settings.get('ars', 'audioPlayTriggers');
+        const audioTriggersVolume = game.settings.get('ars', 'audioTriggersVolume');
+        console.log('dice.js playAudioMissile', {
+            success,
+            rollMode,
+            crit,
+            audioPlayTriggers,
+            audioTriggersVolume,
+        });
+        if (audioPlayTriggers) {
+            const audioTriggerRangeHit = game.settings.get('ars', 'audioTriggerRangeHit');
+            const audioTriggerRangeMiss = game.settings.get('ars', 'audioTriggerRangeMiss');
+            const audioTriggerRangeCrit = game.settings.get('ars', 'audioTriggerRangeCrit');
+
+            if (['publicroll', 'selfroll', 'gmroll'].includes(rollMode)) {
+                const _waitforit = setTimeout(
+                    async () =>
+                        AudioHelper.play(
+                            {
+                                src: success ? (crit ? audioTriggerRangeCrit : audioTriggerRangeHit) : audioTriggerRangeMiss,
+                                volume: audioTriggersVolume,
+                            },
+                            rollMode === 'publicroll'
+                        ),
+                    game.dice3d ? 500 : 0
+                );
+            }
+        }
+    }
     /**
      *
      * Send message for an attack.

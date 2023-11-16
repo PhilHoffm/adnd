@@ -1,3 +1,4 @@
+import { ARS } from '../config.js';
 import { ARSItem } from '../item/item.js';
 import * as utilitiesManager from '../utilities.js';
 import * as dialogManager from '../dialog.js';
