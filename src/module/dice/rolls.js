@@ -64,8 +64,8 @@ export class ARSRoll extends ARSRollBase {
  *
  */
 export class ARSRollAttack extends ARSRollBase {
-    constructor(token, weapon, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollAttack constructor', { token, weapon, target, formula, rollData, options });
+    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollAttack constructor', { token, attackObject, target, formula, rollData, options });
         super(formula, rollData, options);
 
         this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
@@ -77,9 +77,11 @@ export class ARSRollAttack extends ARSRollBase {
         this.rollData = rollData;
         this.rollOptions = options;
         this.rollMode = 'publicroll';
-        this.weapon = weapon instanceof ARSItem ? weapon : undefined;
-        this.action = weapon instanceof ARSItem ? undefined : weapon;
-        this.attackType = this.weapon ? this.weapon.system.attack.type : 'melee';
+        this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
+        // if it's not a item then it has to be Action.
+        this.action = attackObject instanceof ARSItem ? undefined : attackObject;
+        this.actionSource = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : undefined;
+        this.attackType = this.weapon ? this.weapon.system.attack.type : this?.action?.type;
 
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
@@ -343,7 +345,7 @@ export class ARSRollAttack extends ARSRollBase {
     getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
         console.log('getWVAMod', { sourceActor, targetActor, weaponUsed });
 
-        if (weaponUsed) actionDmgType = weaponUsed.system.damage.type;
+        if (weaponUsed && weaponUsed.type === 'weapon') actionDmgType = weaponUsed.system.damage.type;
 
         // Validate the input to check if all required variables are present
         function isValidInput(sourceActor, targetActor) {
@@ -438,6 +440,26 @@ export class ARSRollAttack extends ARSRollBase {
     getWeaponVersusArmorFormula(target) {
         let bonusFormula = [];
         let wvaMod = 0;
+
+        function _actionWvADamageTypeHelper() {
+            // Normalize the action name by converting it to lower case and trimming whitespace
+            const aName = this.action.name.toLowerCase().trim();
+            // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
+            const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
+            // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
+            const bludgeonRegex = /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
+            // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
+            const slashRegex = /(?:slash)/;
+
+            if (slashRegex.test(aName)) {
+                wvAdmgType = 'slashing';
+            } else if (pierceRegex.test(aName)) {
+                wvAdmgType = 'piercing';
+            } else if (bludgeonRegex.test(aName)) {
+                wvAdmgType = 'bludgeoning';
+            }
+            // default is slashing
+        }
         if (target) {
             switch (this.variant) {
                 case 0:
@@ -453,26 +475,10 @@ export class ARSRollAttack extends ARSRollBase {
                         if (this.weapon) {
                             wvAdmgType = this.weapon.system?.damage?.type ?? 'slashing';
                         } else if (this.action) {
-                            // Normalize the action name by converting it to lower case and trimming whitespace
-                            const aName = this.action.name.toLowerCase().trim();
-                            // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
-                            const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
-                            // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
-                            const bludgeonRegex =
-                                /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
-                            // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
-                            const slashRegex = /(?:slash)/;
-
-                            if (slashRegex.test(aName)) {
-                                wvAdmgType = 'slashing';
-                            } else if (pierceRegex.test(aName)) {
-                                wvAdmgType = 'piercing';
-                            } else if (bludgeonRegex.test(aName)) {
-                                wvAdmgType = 'bludgeoning';
-                            }
+                            wvAdmgType = _actionWvADamageTypeHelper.bind(this);
                             // default is slashing
                         }
-                        wvaMod = this.getWVAMod(this.token.actor, target.actor, undefined, wvAdmgType);
+                        wvaMod = this.getWVAMod(this.token.actor, target.actor, this.weapon, wvAdmgType);
                     }
                     break;
 
@@ -499,7 +505,7 @@ export class ARSRollAttack extends ARSRollBase {
         if (target?.document && ['ranged', 'thrown'].includes(this.attackType)) {
             const distance = this.token.getDistance(target.document);
             const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
-            if (combatAutomateRangeMods && distance) {
+            if (combatAutomateRangeMods && distance && this.weapon) {
                 const range = await this.weapon.getRange();
                 // ARS.rangeModifiers.short/medium/long
                 if (distance >= 0 && distance <= range.short) {
@@ -544,7 +550,8 @@ export class ARSRollAttack extends ARSRollBase {
 
         // build formula and rollData for calculated adjustments
         // Initialize formula with abilityFormula or empty string
-        let formula = abilityFormula.join(' + ') || '';
+        let formula = '';
+        if (abilityFormula?.length) formula = abilityFormula.join(' + ') || '';
         // Define an array of formula types
         const formulaTypes = [situational, profFormula, wvaFormula, rangedFormula, effectFormula];
         // Build formula string and merge rollData
@@ -566,7 +573,34 @@ export class ARSRollAttack extends ARSRollBase {
         console.log('rolls.js getAttackMods  this', this);
     }
 
+    /**
+     * Roll attack with weapon
+     *
+     * @returns {Object} roll
+     */
     async rollAttackAsync() {
+        await this.getAttackMods();
+
+        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+
+        const acHit = this.token.actor.acHit(this.total);
+        const naturalRoll = this.dice[0].total;
+
+        this.fumble = naturalRoll == 1;
+        this.critical = naturalRoll == 20;
+        this.success = acHit <= this.targetAc;
+        this.acHit = acHit;
+
+        // if (game.dice3d) await game.dice3d.showForRoll(roll, game.user);
+        return roll;
+    }
+
+    /**
+     * Roll attack with action
+     * 
+     * @returns {Object} roll
+     */
+    async rollActionAttackAsync() {
         await this.getAttackMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });

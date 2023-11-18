@@ -1,4 +1,5 @@
 import { ARS } from '../config.js';
+import { ARSItem } from '../item/item.js';
 import * as utilitiesManager from '../utilities.js';
 import * as effectManager from '../effect/effects.js';
 import { CombatManager } from '../combat/combat.js';
@@ -12,21 +13,46 @@ import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollDamage, ARSRollInitiative, 
  *
  */
 export class ARSDice {
-    constructor(token, weapon, options = {}) {
-        console.log('dice.js ARSDice constructor', { token, weapon, options });
+    constructor(token, attackObject, options = {}) {
+        console.log('dice.js ARSDice constructor', { token, attackObject, options });
 
         this.options = options;
 
         this.token = token;
-        this.weapon = weapon?.type === 'weapon' ? weapon : undefined;
-
-        //TODO: deal with actions
-        this.action = undefined;
-
-        //TODO: going to need this probably.
-        this.item = undefined;
+        this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
+        // if it's not a item then it has to be Action.
+        this.action = attackObject instanceof ARSItem ? undefined : attackObject;
+        this.item = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : this.weapon;
 
         console.log('dice.js ARSDice constructor', this);
+    }
+
+    async makeActionAttack() {
+        if (!(await utilitiesManager.useActionCharge(this.token.actor, this.item, this.action))) {
+            const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
+            console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
+            ui.notifications.error(`${this.action.name} has no more ${resourceUsed} left.`);
+            if (!game.user.isGM) return;
+        }
+
+        async function _makeAction(target) {
+            const attackRoll = new ARSRollAttack(this.token, this.action, target, 'd20', this.token.actor.getRollData(), {
+                skipSitiational: this.options?.event?.ctrlKey,
+            });
+            await attackRoll.rollActionAttackAsync();
+            console.log('actor.js makeActionAttack', { attackRoll });
+            const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
+            this._playAttackSounds(attackRoll);
+            this._sendAttackMessage(attackRoll, label, hitSuccess);
+        }
+
+        if (!game.user.targets.size) {
+            await _makeAction.bind(this)(undefined);
+        } else {
+            for (const target of game.user.targets) {
+                await _makeAction.bind(this)(target);
+            }
+        }
     }
 
     /**
@@ -894,120 +920,120 @@ export class DiceManager {
         }
     }
 
-    /**
-     * Attack roll
-     *
-     * @param {*} sourceActor
-     * @param {*} sourceItem
-     */
-    static async rollAttack(dd) {
-        // const aTargets = game.user.targets || undefined; // these are "targeted"
+    // /**
+    //  * Attack roll
+    //  *
+    //  * @param {*} sourceActor
+    //  * @param {*} sourceItem
+    //  */
+    // static async rollAttack(dd) {
+    //     // const aTargets = game.user.targets || undefined; // these are "targeted"
 
-        console.log('dice.js rollAttack', { dd });
+    //     console.log('dice.js rollAttack', { dd });
 
-        // we add the situational prompt here so it's also used for actions
-        let situationalFlavor = dd.item ? await dd.item.getStatBlock() : 'Attacking ...';
-        const attackDetails = dd.data?.event?.ctrlKey
-            ? null
-            : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor, dd.event);
+    //     // we add the situational prompt here so it's also used for actions
+    //     let situationalFlavor = dd.item ? await dd.item.getStatBlock() : 'Attacking ...';
+    //     const attackDetails = dd.data?.event?.ctrlKey
+    //         ? null
+    //         : await dialogManager.getAttack('Attack', 'Cancel', 'Attack Details', situationalFlavor, dd.event);
 
-        if (!dd.data?.event?.ctrlKey && attackDetails == undefined) return;
+    //     if (!dd.data?.event?.ctrlKey && attackDetails == undefined) return;
 
-        dd.options.acLocation = attackDetails?.acLocation || 'normal';
-        dd.options.situational = {
-            mod: attackDetails?.mod || 0,
-            rollMode: attackDetails?.rollMode || undefined,
-        };
+    //     dd.options.acLocation = attackDetails?.acLocation || 'normal';
+    //     dd.options.situational = {
+    //         mod: attackDetails?.mod || 0,
+    //         rollMode: attackDetails?.rollMode || undefined,
+    //     };
 
-        // only show weapon in flavor if it's truely identified (even if DM)
-        dd.options.label = dd.item
-            ? `<div style="display: inline;" data-type='item' data-id="${dd.item.id}" class="secure-name">${dd.item.name}</div> attack`
-            : `(Action) ${dd.action?.name}`;
-        dd.options.isDamage = true;
+    //     // only show weapon in flavor if it's truely identified (even if DM)
+    //     dd.options.label = dd.item
+    //         ? `<div style="display: inline;" data-type='item' data-id="${dd.item.id}" class="secure-name">${dd.item.name}</div> attack`
+    //         : `(Action) ${dd.action?.name}`;
+    //     dd.options.isDamage = true;
 
-        async function _processRollAttack(target) {
-            dd.data.targetToken = target;
+    //     async function _processRollAttack(target) {
+    //         dd.data.targetToken = target;
 
-            let roll = await DiceManager.systemAttackRoll(dd, target);
-            dd.data.roll = roll;
+    //         let roll = await DiceManager.systemAttackRoll(dd, target);
+    //         dd.data.roll = roll;
 
-            const autoDamage = game.settings.get('ars', 'autoDamage');
-            const autoCheck = game.settings.get('ars', 'autoCheck');
+    //         const autoDamage = game.settings.get('ars', 'autoDamage');
+    //         const autoCheck = game.settings.get('ars', 'autoCheck');
 
-            // melee/thrown/ranged
-            const attackType = dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
+    //         // melee/thrown/ranged
+    //         const attackType = dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
 
-            if (dd?.item?.system?.audio?.success && dd?.item?.system?.audio?.failure) {
-                dd.item.playCheck(roll.rollMode, roll.bSuccess, roll.criticaled);
-            } else {
-                switch (attackType) {
-                    case 'melee':
-                        DiceManager.playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
-                        break;
+    //         if (dd?.item?.system?.audio?.success && dd?.item?.system?.audio?.failure) {
+    //             dd.item.playCheck(roll.rollMode, roll.bSuccess, roll.criticaled);
+    //         } else {
+    //             switch (attackType) {
+    //                 case 'melee':
+    //                     DiceManager.playAudioMelee(roll.bSuccess, roll.rollMode, roll.criticaled);
+    //                     break;
 
-                    default:
-                        DiceManager.playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
-                        break;
-                }
-            }
+    //                 default:
+    //                     DiceManager.playAudioMissile(roll.bSuccess, roll.rollMode, roll.criticaled);
+    //                     break;
+    //             }
+    //         }
 
-            if (roll.bSuccess && dd.item && autoDamage) {
-                DiceManager.rollDamage(dd, target, true);
-            } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
-                DiceManager.rollDamage(dd, target, true);
-            } else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
-                dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula}` : ``);
-                DiceManager.processSave(dd);
-            } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
-                dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
-                DiceManager.processAbilityCheck(dd);
-            }
-            //TODO add processCheck entry here
+    //         if (roll.bSuccess && dd.item && autoDamage) {
+    //             DiceManager.rollDamage(dd, target, true);
+    //         } else if (roll.bSuccess && autoDamage && (dd.action.type === 'damage' || dd.action.type === 'heal')) {
+    //             DiceManager.rollDamage(dd, target, true);
+    //         } else if (roll.bSuccess && dd.action && autoCheck && dd.action.saveCheck.type !== 'none') {
+    //             dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula}` : ``);
+    //             DiceManager.processSave(dd);
+    //         } else if (roll.bSuccess && dd.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+    //             dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+    //             DiceManager.processAbilityCheck(dd);
+    //         }
+    //         //TODO add processCheck entry here
 
-            Hooks.call('postRollAttack', target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
-        }
+    //         Hooks.call('postRollAttack', target, dd.data.roll.bSuccess, dd.source, dd.item, dd.action);
+    //     }
 
-        // if this is a weapon with ammo, use it
-        if (dd.item && dd.options.isWeapon && game.ars.config.ammoAttacks.includes(dd.item.system.attack.type)) {
-            if (!(await utilitiesManager.useWeaponAmmo(dd.source, dd.item))) {
-                const resourceUsed = game.i18n.localize(game.ars.config.consumed['item']);
-                console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
-                ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
-                if (!game.user.isGM) return;
-            }
-        }
-        // if this is an action with a "charged" use track it
-        else if (
-            dd.action &&
-            dd.options.isAction &&
-            game.ars.config.chargedActions.includes(dd.action.type) &&
-            dd.action.resource.type != 'none'
-        ) {
-            if (!(await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action))) {
-                const resourceUsed = game.i18n.localize(game.ars.config.consumed[dd.action.resource.type] ?? 'uses');
-                console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
-                ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
-                if (!game.user.isGM) return;
-            }
-        }
+    //     // if this is a weapon with ammo, use it
+    //     if (dd.item && dd.options.isWeapon && game.ars.config.ammoAttacks.includes(dd.item.system.attack.type)) {
+    //         if (!(await utilitiesManager.useWeaponAmmo(dd.source, dd.item))) {
+    //             const resourceUsed = game.i18n.localize(game.ars.config.consumed['item']);
+    //             console.log(`dice.js rollAttack ${dd.item.name} has no more ${resourceUsed} left.`);
+    //             ui.notifications.error(`${dd.item.name} has no more ${resourceUsed} left.`);
+    //             if (!game.user.isGM) return;
+    //         }
+    //     }
+    //     // if this is an action with a "charged" use track it
+    //     else if (
+    //         dd.action &&
+    //         dd.options.isAction &&
+    //         game.ars.config.chargedActions.includes(dd.action.type) &&
+    //         dd.action.resource.type != 'none'
+    //     ) {
+    //         if (!(await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action))) {
+    //             const resourceUsed = game.i18n.localize(game.ars.config.consumed[dd.action.resource.type] ?? 'uses');
+    //             console.log(`dice.js rollAttack ${dd.action.name} has no more ${resourceUsed} left.`);
+    //             ui.notifications.error(`${dd.action.name} has no more ${resourceUsed} left.`);
+    //             if (!game.user.isGM) return;
+    //         }
+    //     }
 
-        if (dd.targets.size > 0) {
-            dd.targets.forEach((target) => _processRollAttack(target));
-        } else {
-            DiceManager.systemAttackRoll(dd, null);
-        }
+    //     if (dd.targets.size > 0) {
+    //         dd.targets.forEach((target) => _processRollAttack(target));
+    //     } else {
+    //         DiceManager.systemAttackRoll(dd, null);
+    //     }
 
-        // if this was a weapon item we popup the damage chatCard after attack
-        // if (dd.item) {
-        //     if (dd.item.type === 'weapon') {
-        //         dd.item._chatRoll({
-        //             item: dd.item,
-        //             sourceActor: dd.source,
-        //             sourceToken: dd.source.token,
-        //         });
-        //     }
-        // }
-    }
+    //     // if this was a weapon item we popup the damage chatCard after attack
+    //     // if (dd.item) {
+    //     //     if (dd.item.type === 'weapon') {
+    //     //         dd.item._chatRoll({
+    //     //             item: dd.item,
+    //     //             sourceActor: dd.source,
+    //     //             sourceToken: dd.source.token,
+    //     //         });
+    //     //     }
+    //     // }
+    // }
 
     /**
      *

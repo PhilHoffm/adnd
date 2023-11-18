@@ -1,10 +1,10 @@
 import * as debug from './debug.js';
 import * as actionManager from './apps/action.js';
-import { DiceManager } from './dice/dice.js';
+import { ARSDicer } from './dice/dicer.js';
+import { ARSDice, DiceManager } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
-import { ARSDicer } from './dice/dicer.js';
 
 /**
  *
@@ -400,7 +400,7 @@ export function _onToggleCardDescription(event) {
  * @param {*} event
  */
 export async function chatAction(event) {
-    // console.log("chat.js chatAction - START", { event }, this);
+    console.log('chat.js chatAction - START', { event }, this);
     event.preventDefault();
     const element = event.currentTarget;
     const dataset = element.dataset;
@@ -506,9 +506,11 @@ export async function chatAction(event) {
     console.log('item.js ARSDicer', { dd, performAction });
     switch (performAction) {
         case 'action-attack-roll':
-            dd.options.isWeapon = false;
-            dd.options.isAction = true;
-            DiceManager.rollAttack(dd);
+            // dd.options.isWeapon = false;
+            // dd.options.isAction = true;
+            // DiceManager.rollAttack(dd);
+            const sourceToken = sourceActor.getToken();
+            const diceAction = await new ARSDice(sourceToken, sourceAction, { event }).makeActionAttack();
             break;
 
         case 'action-damage-roll':
@@ -570,11 +572,14 @@ export async function chatAction(event) {
             }
             break;
 
-        case 'attack-roll':
-            dd.options.isWeapon = true;
-            dd.options.isAction = false;
-            DiceManager.rollAttack(dd);
-            break;
+        //this isnt used
+        // case 'attack-roll':
+        //     // dd.options.isWeapon = true;
+        //     // dd.options.isAction = false;
+        //     // DiceManager.rollAttack(dd);
+        //     const source = dd.source.getToken();
+        //     const diceAction = await new ARSDice(source, item, { event }).makeWeaponAttack();
+        //     break;
 
         case 'healthchange-roll':
             dd.options.isWeapon = true;

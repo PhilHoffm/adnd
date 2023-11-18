@@ -14,6 +14,8 @@ import * as utilitiesManager from '../utilities.js';
  */
 import { ActionSheet } from '../apps/action-sheet.js';
 
+//TODO: make this a class!!!!
+
 /**
  *
  * This really isnt a prepareDerivedData but the idea works
