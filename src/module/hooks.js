@@ -112,11 +112,11 @@ export default function () {
     });
 
     Hooks.on('updateActiveEffect', async (effect, options, id) => {
-        console.log('hooks.js updateActiveEffect----------------------->', {
-            effect,
-            options,
-            id,
-        });
+        // console.log('hooks.js updateActiveEffect----------------------->', {
+        //     effect,
+        //     options,
+        //     id,
+        // });
         const auraFound = effect.changes.find((c) => c.key.toLowerCase() === 'special.aura');
         if (auraFound) {
             if (game.user.isGM) {
@@ -133,8 +133,6 @@ export default function () {
                     }
                 }
             }
-            // console.log("hooks.js updateActiveEffect", { auraFound });
-            // canvas.tokens.placeables.forEach(t => {
             for (const t of canvas.tokens.placeables) {
                 if (t.hasAura) {
                     t.updateAuras();
@@ -144,8 +142,6 @@ export default function () {
         if (!game.user.isGM) return;
         console.log('hooks.js updateActiveEffect', { effect, options, id });
         if (['character', 'npc'].includes(effect.parent.type)) {
-            // effect.parent.updateTokenLight();
-            // effect.parent.updateTokenVision();
             if (effect?.parent?.documentName === 'Actor') {
                 effect.parent.getToken()?.updateLight();
                 effect.parent.getToken()?.updateSight();
