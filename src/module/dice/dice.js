@@ -27,64 +27,62 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
+    /**
+     * wrapper function to fire off generic Action attack with parameters in right place
+     */
     async makeActionAttack() {
-        if (!(await utilitiesManager.useActionCharge(this.token.actor, this.item, this.action))) {
-            const resourceUsed = game.i18n.localize(game.ars.config.consumed[this.action.resource.type] ?? 'uses');
-            console.log(`dice.js rollAttack ${this.action.name} has no more ${resourceUsed} left.`);
-            ui.notifications.error(`${this.action.name} has no more ${resourceUsed} left.`);
-            if (!game.user.isGM) return;
-        }
-
-        async function _makeAction(target) {
-            const attackRoll = new ARSRollAttack(this.token, this.action, target, 'd20', this.token.actor.getRollData(), {
-                skipSitiational: this.options?.event?.ctrlKey,
-            });
-            await attackRoll.rollActionAttackAsync();
-            console.log('actor.js makeActionAttack', { attackRoll });
-            const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
-            this._playAttackSounds(attackRoll);
-            this._sendAttackMessage(attackRoll, label, hitSuccess);
-        }
-
-        if (!game.user.targets.size) {
-            await _makeAction.bind(this)(undefined);
-        } else {
-            for (const target of game.user.targets) {
-                await _makeAction.bind(this)(target);
-            }
-        }
+        this.makeGenericAttack(this.action, utilitiesManager.useActionCharge, ARSRollAttack.prototype.rollActionAttackAsync);
     }
 
     /**
      *
-     * Make an attack with a weapon
+     * wrapper function to fire off generic Weapon attack with parameters in right place
      *
      */
     async makeWeaponAttack() {
-        /**
-         *
-         * Helper function to make an attack for targets
-         *
-         * @param {*} target
-         * @returns
-         */
+        this.makeGenericAttack(this.weapon, utilitiesManager.useWeaponAmmo, ARSRollAttack.prototype.rollAttackAsync);
+    }
+
+    /**
+     * Make an attack by either weapon or action
+     *
+     * @param {*} weaponOrAction weapon or action used
+     * @param {*} useResourceFunction useActionCharge() or useWeaponAmmo()
+     * @param {*} rollFunction rollAttackAsync() rollActionAttackAsync()
+     */
+    async makeGenericAttack(weaponOrAction, useResourceFunction, rollFunction) {
         async function _makeAttack(target) {
-            if (this.weapon && game.ars.config.ammoAttacks.includes(this.weapon.system.attack.type)) {
-                if (!(await utilitiesManager.useWeaponAmmo(this.token.actor, this.weapon))) {
-                    const resourceUsed = game.i18n.localize(game.ars.config.consumed['item']);
-                    console.log(`dice.js makeWeaponAttack ${this.weapon.name} has no more ${resourceUsed} left.`);
-                    ui.notifications.error(`${this.weapon.name} has no more ${resourceUsed} left.`);
-                    if (!game.user.isGM) return;
-                }
-            }
-            const attackRoll = new ARSRollAttack(this.token, this.weapon, target, 'd20', this.token.actor.getRollData(), {
+            console.log('dice.js makeGenericAttack', this.token, { weaponOrAction, target }, this);
+
+            //Create dice roll object
+            const attackRoll = new ARSRollAttack(this.token, weaponOrAction, target, 'd20', this.token.actor.getRollData(), {
+                event: this.options?.event,
                 skipSitiational: this.options?.event?.ctrlKey,
             });
-            await attackRoll.rollAttackAsync();
-            console.log('actor.js makeWeaponAttack', { attackRoll });
+
+            // get attack modifiers and situation input dialog values
+            await attackRoll.getAttackMods();
+
+            // check has ammo/charges
+            if (!(await useResourceFunction(this.token.actor, weaponOrAction, this.item))) {
+                const resourceType = weaponOrAction.system?.attack?.type || weaponOrAction.resource?.type;
+                const resourceUsed = game.i18n.localize(game.ars.config.consumed[resourceType] ?? 'uses');
+                console.log(`dice.js makeGenericAttack ${weaponOrAction.name} has no more ${resourceUsed} left.`);
+                ui.notifications.error(`${weaponOrAction.name} has no more ${resourceUsed} left.`);
+                if (!game.user.isGM) return;
+            }
+
+            // roll dice!
+            await rollFunction.call(attackRoll);
+
+            // deal with stoneskin/mirror image/displacement
             const { label, hitSuccess } = await this._handleOnHitSpecials(target, attackRoll);
+
+            // play audio/show message
             this._playAttackSounds(attackRoll);
             this._sendAttackMessage(attackRoll, label, hitSuccess);
+
+            //TODO: add auto damage/checks/saves
         }
 
         if (!game.user.targets.size) {

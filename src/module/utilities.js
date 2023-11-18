@@ -342,6 +342,7 @@ export function isMemslotUsed(actor, slotType, slotLevel, slotIndex) {
  * @returns {Promise<boolean>} - Returns true if ammo was successfully used, false otherwise.
  */
 export async function useWeaponAmmo(actor, weapon) {
+    if (!game.ars.config.ammoAttacks.includes(weapon.system.attack.type)) return true;
     try {
         // Use optional chaining to ensure there's no error if weapon is undefined.
         const ammoItem = weapon?.ammo;
@@ -467,8 +468,8 @@ export function getActionCharges(actor, itemSource, action) {
  * @param {*} action
  * @returns
  */
-export async function useActionCharge(actor, itemSource, action) {
-    console.log('utilities.js useActionCharge', { actor, action });
+export async function useActionCharge(actor, action, itemSource) {
+    console.log('utilities.js useActionCharge', { actor, action, itemSource });
     let actionBundle = itemSource
         ? foundry.utils.deepClone(itemSource.system.actions)
         : foundry.utils.deepClone(actor.system.actions);

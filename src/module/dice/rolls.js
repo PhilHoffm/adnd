@@ -69,7 +69,7 @@ export class ARSRollAttack extends ARSRollBase {
         super(formula, rollData, options);
 
         this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
-
+        this.event = options?.event;
         this.actor = token?.actor;
         this.token = token;
         this.thaco = token.actor?.system?.attributes?.thaco?.value ?? 20;
@@ -152,7 +152,7 @@ export class ARSRollAttack extends ARSRollBase {
             game.i18n.localize('ARS.dialog.cancel'),
             game.i18n.localize('ARS.dialog.attackdetails'),
             flavor,
-            this.options?.event
+            this.event
         );
         if (situational) {
             this.targetAcLocation = situational.acLocation ?? 'normal';
@@ -579,7 +579,7 @@ export class ARSRollAttack extends ARSRollBase {
      * @returns {Object} roll
      */
     async rollAttackAsync() {
-        await this.getAttackMods();
+        // await this.getAttackMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
 
@@ -597,11 +597,11 @@ export class ARSRollAttack extends ARSRollBase {
 
     /**
      * Roll attack with action
-     * 
+     *
      * @returns {Object} roll
      */
     async rollActionAttackAsync() {
-        await this.getAttackMods();
+        // await this.getAttackMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
 
