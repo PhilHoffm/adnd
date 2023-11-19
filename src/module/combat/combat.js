@@ -819,18 +819,10 @@ export class CombatManager {
             }
 
             const rollData = _bonusFormulaHelper(profDamage);
-            // console.log("combat.js getDamageFormulas", { bonusFormula, rollData, attackMods });
-
-            // const formulaTail = (bonusFormula.length ?
-            //     (bonusFormula.length === 1 ? '+' : '') +
-            //     bonusFormula.join('+') :
-            //     '');
             const formulaTail = bonusFormula.length ? bonusFormula.join('+') : '';
             let formulaCalcs = (ammoFormulaDmg ? ammoFormulaDmg : formulaDamage) + (formulaTail ? `+${formulaTail}` : '');
             let largeFormulaCalcs =
                 (ammoLargeFormulaDmg ? ammoLargeFormulaDmg : largeFormulaDamage) + (formulaTail ? `+${formulaTail}` : '');
-
-            // console.log("combat.js getDamageFormulas", { formulaCalcs, largeFormulaCalcs, ammoFormulaDmg, ammoLargeFormulaDmg })
 
             damageFormulas = [
                 {
@@ -894,7 +886,6 @@ export class CombatManager {
             // Need to see if the bonusFormula exists and append if so
 
             const rollData = _bonusFormulaHelper(profDamage);
-            // console.log("combat.js getDamageFormulas 2", { bonusFormula, rollData, attackMods });
 
             let formulaCalcs;
             if (bonusFormula.length) {
@@ -904,8 +895,6 @@ export class CombatManager {
             }
 
             const rawformula = `${formulaCalcs}`;
-            // const rawformula = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + @situational` : '');
-            // formulaCalcs = `${formulaCalcs}` + (dd.situational.mod != 0 ? ` + ${dd.situational.mod}` : '');
             damageFormulas = [
                 {
                     formula: formulaCalcs,

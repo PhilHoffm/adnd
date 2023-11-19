@@ -5,6 +5,7 @@ import { ARSDice, DiceManager } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
+import { ARSRollDamage } from './dice/rolls.js';
 
 /**
  *
@@ -582,6 +583,18 @@ export async function chatAction(event) {
         //     break;
 
         case 'healthchange-roll':
+            const damageSourceToken = sourceActor.getToken();
+            const damageDiceRoll = new ARSRollDamage(
+                damageSourceToken,
+                item,
+                game.user.targets.values().next().value,
+                '',
+                damageSourceToken.actor.getRollData(),
+                { event: event }
+            );
+            console.log('chat.js chatAction healthchange-roll', { damageSourceToken, item, damageDiceRoll });
+            await damageDiceRoll.getDamageMods();
+
             dd.options.isWeapon = true;
             dd.options.isAction = false;
             DiceManager.rollDamage(dd);

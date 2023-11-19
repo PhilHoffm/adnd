@@ -357,8 +357,10 @@
             "actionDefault": "Undecided",
             "getAction": "Initiative Action",
             "attackdetails": "Attack Details",
+            "damagedetails": "Damage/Heal Details",
             "modifier":"Modifier",
             "attack":"Attack",
+            "damage": "Damage",
             "cancel":"Cancel"
         },
         "dicevisibility": "Dice Visibility",

@@ -11,12 +11,17 @@ import * as dialogManager from '../dialog.js';
  * ARS Base Roll
  */
 export class ARSRollBase extends Roll {
-    constructor(formula, data = {}, options = {}) {
-        super(formula, data, options);
+    constructor(formula, rollData = {}, options = {}) {
+        super(formula, rollData, options);
+
+        this.event = options?.event;
+        this.rollData = rollData;
+        this.rollOptions = options;
+        this.rollMode = 'publicroll';
 
         this.rawformula = formula;
         this.originalFormula = formula;
-        console.log('rolls.js class ARSRollBase constructor()', this, { formula, data, options });
+        console.log('rolls.js class ARSRollBase constructor()', this, { formula, rollData, options });
     }
 }
 
@@ -24,6 +29,11 @@ export class ARSRollBase extends Roll {
  * ARSRoll defaul
  */
 export class ARSRoll extends ARSRollBase {
+    constructor(formula, rollData = {}, options = {}) {
+        super(formula, rollData, options);
+        this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
+    }
+
     static CHAT_TEMPLATE = 'systems/ars/templates/dice/dice-roll.hbs';
     static TOOLTIP_TEMPLATE = 'systems/ars/templates/dice/tooltip.hbs';
 
@@ -59,37 +69,287 @@ export class ARSRoll extends ARSRollBase {
 }
 
 /**
- *
- * Roll Attack
- *
+ * ARSRollCombat base class for attack/damage rolls
  */
-export class ARSRollAttack extends ARSRollBase {
+export class ARSRollCombat extends ARSRollBase {
     constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
-        console.log('rolls.js ARSRollAttack constructor', { token, attackObject, target, formula, rollData, options });
         super(formula, rollData, options);
-
-        this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
-        this.event = options?.event;
         this.actor = token?.actor;
         this.token = token;
-        this.thaco = token.actor?.system?.attributes?.thaco?.value ?? 20;
 
-        this.rollData = rollData;
-        this.rollOptions = options;
-        this.rollMode = 'publicroll';
         this.weapon = attackObject instanceof ARSItem ? attackObject : undefined;
         // if it's not a item then it has to be Action.
         this.action = attackObject instanceof ARSItem ? undefined : attackObject;
         this.actionSource = attackObject?.parentuuid ? fromUuidSync(attackObject.parentuuid) : undefined;
         this.attackType = this.weapon ? this.weapon.system.attack.type : this?.action?.type;
 
+        this.targets = game.user.targets;
+        this.target = target;
+        this.situationalMod = 0;
+    }
+
+    get isWeaponValid() {
+        return this.weapon && this.weapon.type === 'weapon';
+    }
+    get hasTarget() {
+        return this.target != null;
+    }
+    /**
+     *
+     * Check if token is prof with this.weapon
+     *
+     * @returns {Boolean}
+     */
+    isProficientWithWeapon(token) {
+        return token.actor.proficiencies.some((profItem) =>
+            Object.values(profItem.system.appliedto).some((weapon) => weapon.id === this.weapon.id)
+        );
+    }
+    /**
+     *
+     * Get the mods for status conditions
+     *
+     * @returns {Object} statusEffects
+     * {
+            "self": {
+                "value": 0,
+                "melee": 0,
+                "ranged": 0,
+                "thrown": 0,
+                "tags": []
+            },
+            "target": {
+                "value": 0,
+                "melee": 0,
+                "ranged": 0,
+                "thrown": 0,
+                "tags": []
+            }
+        }
+     * 
+     *
+     */
+    getStatusMods(target) {
+        const statusEffects = {
+            self: this.token.actor.statusModifiers(target),
+            target: target ? target?.actor.statusModifiers(this.token) : undefined,
+        };
+        this.statusEffects = statusEffects;
+
+        return statusEffects;
+    }
+
+    /**
+     *
+     * Get the mods from combat effects including status conditions
+     *
+     * @param {*} target
+     * @param {*} mode
+     * @returns {Object}
+     * 
+     * {
+            "effects": {
+                "self": {
+                    "value": 0,
+                    "melee": 0,
+                    "thrown": 0,
+                    "ranged": 0,
+                    "magicpotency": 0,
+                    "save": {
+                        "all": 0,
+                        "paralyzation": 0,
+                        "poison": 0,
+                        "death": 0,
+                        "rod": 0,
+                        "staff": 0,
+                        "wand": 0,
+                        "petrification": 0,
+                        "polymorph": 0,
+                        "breath": 0,
+                        "spell": 0
+                    }
+                },
+                "target": {
+                    "value": 0,
+                    "melee": 0,
+                    "thrown": 0,
+                    "ranged": 0,
+                    "magicpotency": 0,
+                    "save": {
+                        "all": 0,
+                        "paralyzation": 0,
+                        "poison": 0,
+                        "death": 0,
+                        "rod": 0,
+                        "staff": 0,
+                        "wand": 0,
+                        "petrification": 0,
+                        "polymorph": 0,
+                        "breath": 0,
+                        "spell": 0
+                    }
+                }
+            },
+            "status": {
+                "self": {
+                    "value": 0,
+                    "melee": 0,
+                    "ranged": 0,
+                    "thrown": 0,
+                    "tags": []
+                },
+                "target": {
+                    "value": 0,
+                    "melee": 0,
+                    "ranged": 0,
+                    "thrown": 0,
+                    "tags": []
+                }
+            }
+        }
+     */
+    getCombatEffectMods(target, mode = 'attack') {
+        const statusEffects = this.getStatusMods(target);
+
+        const attackMods = {
+            effects: {
+                self: this.token.actor.getTargetCombatMods(target?.actor, mode, this.weapon),
+                target: target ? target?.actor.getAttackerCombatMods(this.token.actor, mode, this.weapon) : undefined,
+            },
+            status: {
+                self: statusEffects.self.attack,
+                target: target ? statusEffects.target.attacked : undefined,
+            },
+        };
+
+        return attackMods;
+    }
+
+    getWeaponProficiencyFormula(mode = 'hit') {
+        const proficiencyFormula = [];
+        let proficiencyRollData = {};
+
+        if (this.isWeaponValid) {
+            // Iterate over proficiencies and calculate modifiers
+            for (const profItem of this.token.actor.proficiencies) {
+                for (const weapon of Object.values(profItem.system.appliedto)) {
+                    if (weapon.id === this.weapon.id) {
+                        const profName = profItem?.name ? utilitiesManager.safeKey(profItem?.name) : undefined;
+                        // formula within formula cause issues, such as if "profItem.system.hit" was "@ranks.levels.thief"
+                        // so we evaluate formula and add it as a calculated formula under the prof name
+                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(
+                            profItem.system[mode],
+                            this.token.actor.getRollData()
+                        );
+                        if (profName && weaponHitMod) {
+                            proficiencyFormula.push(`@${profName}`);
+                            proficiencyRollData[profName] = weaponHitMod;
+                        }
+                    }
+                }
+            }
+
+            // Check proficiency with the weapon
+            if (mode == 'hit' && !this.isProficientWithWeapon(this.token)) {
+                const profPenalty = parseInt(this.token.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
+                const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
+                if (weaponNameKey) {
+                    const profName = `${weaponNameKey}_nonproficient`;
+                    proficiencyFormula.push(`@${profName}`);
+                    proficiencyRollData[profName] = profPenalty;
+                } else {
+                    ui.notifications.error(
+                        `ARSRollCombat:getWeaponProficiencyFormula: Weapon has no safe key name. [${this.weapon.name}]`
+                    );
+                }
+            }
+        }
+
+        if (proficiencyFormula.length) return { formula: proficiencyFormula, rollData: proficiencyRollData };
+        else return undefined;
+    }
+
+    /**
+     * //TODO: make it so the tooltip is obscured for magic on non-ID'd items???
+     * Calculates attack bonuses from both a weapon and its ammunition.
+     * Returns an object with formula and roll data if any bonuses exist.
+     */
+    async getWeaponFormulas(mode = 'attack') {
+        let bonusFormula = [];
+        let ammo,
+            ammoMod = 0,
+            weaponMod = 0,
+            ammoMagic = 0,
+            weaponMagic = 0;
+
+        try {
+            // Get ammo on weapon if it exists
+            ammo = await this.weapon.getAmmo(true);
+        } catch (error) {
+            console.error('Error retrieving ammo data:', error);
+            // Handle error or set ammo to a default value if necessary
+        }
+
+        // Check if ammo exists and calculate relevant modifiers
+        if (ammo) {
+            ammoMod = ammo.system[mode].modifier || 0;
+            ammoMagic = ammo.system[mode].magicBonus || 0;
+
+            if (ammoMod != '0') bonusFormula.push('@ammoMod');
+            if (ammoMagic) bonusFormula.push('@ammoMagic');
+        }
+
+        // Calculate weapon modifiers if no ammo or weapon is ranged
+        if (!ammo || this.weapon.system.attack.type === 'ranged') {
+            weaponMod = mode == 'attack' ? this.weapon.system[mode].modifier || 0 : 0;
+            weaponMagic = this.weapon.system[mode].magicBonus || 0;
+
+            if (weaponMod != '0') bonusFormula.push('@weaponMod');
+            if (weaponMagic) bonusFormula.push('@weaponMagic');
+        }
+
+        // Return structured data if there are any bonuses
+        if (bonusFormula.length) {
+            return {
+                formula: bonusFormula,
+                rollData: {
+                    ammoMod,
+                    weaponMod,
+                    ammoMagic,
+                    weaponMagic,
+                },
+            };
+        }
+
+        // Return a consistent structure even when there are no bonuses ?
+        // return {
+        //     formula: [],
+        //     rollData: {
+        //         ammoMod: 0,
+        //         weaponMod: 0,
+        //         ammoMagic: 0,
+        //         weaponMagic: 0,
+        //     },
+        // };
+        return undefined;
+    }
+} // end ARSRollCombat
+/**
+ *
+ * Roll Attack
+ *
+ */
+export class ARSRollAttack extends ARSRollCombat {
+    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollAttack constructor', { token, attackObject, target, formula, rollData, options });
+        super(token, attackObject, target, formula, rollData, options);
+
+        this.thaco = token.actor?.system?.attributes?.thaco?.value ?? 20;
+
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
             : `(Action) ${this.action?.name}`;
 
-        this.targets = game.user.targets;
-        this.target = target;
-        this.situationalMod = 0;
         this.targetAcLocation = 'normal';
         this.targetAc = 10;
         this.critical = false;
@@ -99,19 +359,12 @@ export class ARSRollAttack extends ARSRollBase {
         console.log('rolls.js ARSRollAttack constructor', this);
     }
 
-    get isWeaponValid() {
-        return this.weapon && this.weapon.type === 'weapon';
-    }
-    get hasTarget() {
-        return this.target != null;
-    }
-
     /**
      * Get the target ac to hit
      *
      * @returns {Number} targetAc
      */
-    getTargetAc(target) {
+    _getTargetAc(target) {
         if (target) {
             const statusEffects = this.getStatusMods(target);
             this.targetAc = target.actor.system.armorClass[this.targetAcLocation];
@@ -144,7 +397,7 @@ export class ARSRollAttack extends ARSRollBase {
      *
      * @returns { {Number} mod, {String} rollMode, {String} acLocation }
      */
-    async getWeaponAttackSitational() {
+    async _getWeaponAttackSitational() {
         const flavor = this.weapon ? await this.weapon.getStatBlock() : 'Attacking ...';
 
         const situational = await dialogManager.getAttack(
@@ -163,76 +416,6 @@ export class ARSRollAttack extends ARSRollBase {
         if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
         else return undefined;
     }
-
-    //TODO: make it so the tooltip is obscured for magic on non-ID'd items???
-    /**
-     * 
-     * Get weapon attack modifers (normal and magic)
-     * 
-     * @returns {
-                formula: bonusFormula,
-                rollData: {
-                    ammo: ammo.system.attack.modifier ?? 0,
-                    weapon: this.weapon.system.attack.modifier ?? 0,
-                    ammoMagic: ammo.system.attack.magicBonus ?? 0,
-                    weaponMagic: this.weapon.system.attack.magicBonus ?? 0,
-                }
-     */
-    async getWeaponFormulas() {
-        let bonusFormula = [];
-        //get ammo on weapon if exists
-        const ammo = await this.weapon.getAmmo(true);
-        // calculate ammo standard modifier
-        if (ammo && ammo.system?.attack?.modifier) {
-            if (ammo.system.attack.modifier != '0') bonusFormula.push('@ammoMod');
-        } else if (!ammo && this.weapon.system?.attack?.modifier) {
-            // if not ammo then calculate weapon modifier
-            if (this.weapon.system.attack.modifier != '0') bonusFormula.push('@weaponMod');
-        }
-
-        if (ammo && ammo.system?.attack?.magicBonus) bonusFormula.push('@ammoMagic');
-
-        if ((!ammo || (ammo && this.weapon.system.attack.type === 'ranged')) && this.weapon.system.attack.magicBonus) {
-            bonusFormula.push('@weaponMagic');
-        }
-
-        if (bonusFormula.length) {
-            return {
-                formula: bonusFormula,
-                rollData: {
-                    ammoMod: ammo ? ammo.system.attack.modifier : 0,
-                    weaponMod: this.weapon ? this.weapon.system.attack.modifier : 0,
-                    ammoMagic: ammo ? ammo.system.attack.magicBonus : 0,
-                    weaponMagic: this.weapon ? this.weapon.system.attack.magicBonus : 0,
-                },
-            };
-        } else {
-            return undefined;
-        }
-    }
-    /**
-     *
-     * Get the mods from attack effects
-     *
-     * @returns {Object} attackMods
-     */
-    getAttackEffectMods(target) {
-        const statusEffects = this.getStatusMods(target);
-
-        const attackMods = {
-            effects: {
-                self: this.token.actor.getTargetCombatMods(target?.actor, 'attack', this.weapon),
-                target: target ? target?.actor.getAttackerCombatMods(this.token.actor, 'attack', this.weapon) : undefined,
-            },
-            status: {
-                self: statusEffects.self.attack,
-                target: target ? statusEffects.target.attacked : undefined,
-            },
-        };
-
-        return attackMods;
-    }
-
     /**
      *
      * Get the formulas for target.* and attack.* and status effect/ids.
@@ -240,10 +423,10 @@ export class ARSRollAttack extends ARSRollBase {
      * @param {Object} target
      * @returns { {Array} formula, {Object} rollData}
      */
-    getAttackEffectFormula(target) {
+    _getAttackEffectFormula(target) {
         let bonusFormula = [];
 
-        const attackMods = this.getAttackEffectMods(target);
+        const attackMods = this.getCombatEffectMods(target);
 
         // insert attack mods for effects
         const selfEffects = attackMods.effects.self.value + attackMods.effects.self[this.attackType];
@@ -265,26 +448,9 @@ export class ARSRollAttack extends ARSRollBase {
             targetStatus: targetStatus ? targetStatus : '',
         };
 
-        console.log('rolls.js getAttackEffectFormula', { attackMods });
+        console.log('rolls.js _getAttackEffectFormula', { attackMods });
         if (bonusFormula.length) return { formula: bonusFormula, rollData };
         else return undefined;
-    }
-
-    /**
-     *
-     * Get the mods for status effects
-     *
-     * @returns {Object} statusEffects
-     *
-     */
-    getStatusMods(target) {
-        const statusEffects = {
-            self: this.token.actor.statusModifiers(target),
-            target: target ? target?.actor.statusModifiers(this.token) : undefined,
-        };
-        this.statusEffects = statusEffects;
-
-        return statusEffects;
     }
 
     /**
@@ -293,7 +459,7 @@ export class ARSRollAttack extends ARSRollBase {
      *
      * @returns {Array} formula
      */
-    getAbilityScoreFormula() {
+    _getAbilityScoreFormula() {
         let bonusFormula = [];
         switch (this.attackType) {
             case 'melee':
@@ -314,69 +480,6 @@ export class ARSRollAttack extends ARSRollBase {
 
     /**
      *
-     * Build Weapon formula/rollData for actors proficiencies
-     *
-     * @returns { {Array} formula, {Object} rollData }
-     *
-     */
-    getWeaponProficiencyFormula() {
-        const proficiencyFormula = [];
-        let proficiencyRollData = {};
-
-        if (this.isWeaponValid) {
-            // Iterate over proficiencies and calculate modifiers
-            for (const profItem of this.token.actor.proficiencies) {
-                for (const weapon of Object.values(profItem.system.appliedto)) {
-                    if (weapon.id === this.weapon.id) {
-                        const profName = profItem?.name ? utilitiesManager.safeKey(profItem?.name) : undefined;
-                        // formula within formula cause issues, such as if "profItem.system.hit" was "@ranks.levels.thief"
-                        // so we evaluate formula and add it as a calculated formula under the prof name
-                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(
-                            profItem.system.hit,
-                            this.token.actor.getRollData()
-                        );
-                        if (profName && weaponHitMod) {
-                            proficiencyFormula.push(`@${profName}`);
-                            proficiencyRollData[profName] = weaponHitMod;
-                        }
-                    }
-                }
-            }
-
-            // Check proficiency with the weapon
-            if (!this.isProficientWithWeapon(this.token)) {
-                const profPenalty = parseInt(this.token.actor.system?.attributes?.proficiencies?.weapon?.penalty, 10) || 0;
-                const weaponNameKey = utilitiesManager.safeKey(this.weapon.name);
-                if (weaponNameKey) {
-                    const profName = `${weaponNameKey}_nonproficient`;
-                    proficiencyFormula.push(`@${profName}`);
-                    proficiencyRollData[profName] = profPenalty;
-                } else {
-                    ui.notifications.error(
-                        `ARSRollAttack:getWeaponProficiencyFormula: Weapon has no safe key name. [${this.weapon.name}]`
-                    );
-                }
-            }
-        }
-
-        if (proficiencyFormula.length) return { formula: proficiencyFormula, rollData: proficiencyRollData };
-        else return undefined;
-    }
-
-    /**
-     *
-     * Check if token is prof with this.weapon
-     *
-     * @returns {Boolean}
-     */
-    isProficientWithWeapon(token) {
-        return token.actor.proficiencies.some((profItem) =>
-            Object.values(profItem.system.appliedto).some((weapon) => weapon.id === this.weapon.id)
-        );
-    }
-
-    /**
-     *
      *
      * Helper functions to get weapon v armor
      *
@@ -388,8 +491,8 @@ export class ARSRollAttack extends ARSRollBase {
      * @param {Object} weaponUsed weapon item used to attack
      * @returns
      */
-    getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
-        console.log('getWVAMod', { sourceActor, targetActor, weaponUsed });
+    _getWVAMod(sourceActor, targetActor, weaponUsed, actionDmgType = undefined) {
+        console.log('_getWVAMod', { sourceActor, targetActor, weaponUsed });
 
         if (weaponUsed && weaponUsed.type === 'weapon') actionDmgType = weaponUsed.system.damage.type;
 
@@ -483,7 +586,7 @@ export class ARSRollAttack extends ARSRollBase {
      * @param {*} target
      * @returns { {Array} formula, {Object} rollData }
      */
-    getWeaponVersusArmorFormula(target) {
+    _getWeaponVersusArmorFormula(target) {
         let bonusFormula = [];
         let wvaMod = 0;
 
@@ -511,7 +614,7 @@ export class ARSRollAttack extends ARSRollBase {
                 case 0:
                 case 1:
                     {
-                        wvaMod = this.getWVAMod(this.token.actor, target.actor, this.weapon);
+                        wvaMod = this._getWVAMod(this.token.actor, target.actor, this.weapon);
                     }
                     break;
 
@@ -524,7 +627,7 @@ export class ARSRollAttack extends ARSRollBase {
                             wvAdmgType = _actionWvADamageTypeHelper.bind(this);
                             // default is slashing
                         }
-                        wvaMod = this.getWVAMod(this.token.actor, target.actor, this.weapon, wvAdmgType);
+                        wvaMod = this._getWVAMod(this.token.actor, target.actor, this.weapon, wvAdmgType);
                     }
                     break;
 
@@ -544,7 +647,7 @@ export class ARSRollAttack extends ARSRollBase {
      * @param {*} target
      * @returns { formula, rollData }
      */
-    async getRangedAttackFormula(target) {
+    async _getRangedAttackFormula(target) {
         let rangeModifier = 0;
         let bonusFormula = [];
         //check range and apply @range
@@ -573,28 +676,28 @@ export class ARSRollAttack extends ARSRollBase {
     async getAttackMods() {
         console.log('rolls.js getAttackMods() this', this);
 
-        const situational = this.options.skipSitiational ? undefined : await this.getWeaponAttackSitational();
+        const situational = this.options.skipSitiational ? undefined : await this._getWeaponAttackSitational();
         console.log('rolls.js getAttackMods()', { situational });
 
-        const abilityFormula = this.getAbilityScoreFormula();
+        const abilityFormula = this._getAbilityScoreFormula();
         console.log('rolls.js getAttackMods() this', { abilityFormula });
 
-        const profFormula = this.getWeaponProficiencyFormula();
+        const profFormula = this.getWeaponProficiencyFormula('hit');
         console.log('rolls.js getAttackMods()', { profFormula });
 
-        const weaponFormula = await this.getWeaponFormulas();
-        console.log('rolls.js getWeaponFormulas()', { weaponFormula });
+        const weaponFormula = await this.getWeaponFormulas('attack');
+        console.log('rolls.js _getWeaponFormulas()', { weaponFormula });
 
-        const wvaFormula = this.getWeaponVersusArmorFormula(this.target);
+        const wvaFormula = this._getWeaponVersusArmorFormula(this.target);
         console.log('rolls.js getAttackMods()', { wvaFormula });
 
-        const rangedFormula = await this.getRangedAttackFormula(this.target);
+        const rangedFormula = await this._getRangedAttackFormula(this.target);
         console.log('rolls.js getAttackMods()', { rangedFormula });
 
-        const effectFormula = this.getAttackEffectFormula(this.target);
-        console.log('rolls.js getAttackEffectFormula()', { effectFormula });
+        const effectFormula = this._getAttackEffectFormula(this.target);
+        console.log('rolls.js _getAttackEffectFormula()', { effectFormula });
 
-        const targetAc = this.getTargetAc(this.target);
+        const targetAc = this._getTargetAc(this.target);
         console.log('rolls.js getAttackMods()', { targetAc });
 
         // build formula and rollData for calculated adjustments
@@ -606,7 +709,7 @@ export class ARSRollAttack extends ARSRollBase {
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
-            if (ft) {
+            if (ft && ft.formula.length) {
                 formula += (formula ? ' + ' : '') + ft.formula.join(' + ');
                 rollData = mergeObject(rollData, ft.rollData);
             }
@@ -667,7 +770,167 @@ export class ARSRollAttack extends ARSRollBase {
     }
 }
 
-export class ARSRollWeaponDamage extends ARSRollBase {}
+export class ARSRollDamage extends ARSRollCombat {
+    constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
+        console.log('rolls.js ARSRollDamage constructor', { token, attackObject, target, formula, rollData, options });
+        super(token, attackObject, target, formula, rollData, options);
 
-export class ARSRollDamage extends ARSRollBase {}
+        this.label = this.weapon
+            ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
+            : `(Action) ${this.action?.name}`;
+
+        this.damageStyle = 'normal';
+        console.log('rolls.js ARSRollDamage constructor', this);
+    }
+
+    /**
+     *
+     * Dialog: Prompt user for situational attack mods
+     *
+     * @returns { {Number} mod, {String} rollMode, {String} acLocation }
+     */
+    async _getWeaponDamageSitational() {
+        const flavor = this.weapon ? await this.weapon.getStatBlock() : this.action ? `${this.action.name}` : 'Damaging ...';
+
+        const situational = await dialogManager.getDamage(
+            game.i18n.localize('ARS.dialog.damage'),
+            game.i18n.localize('ARS.dialog.cancel'),
+            game.i18n.localize('ARS.dialog.damagedetails'),
+            flavor,
+            this.event
+        );
+        if (situational) {
+            this.damageStyle = situational.dmgAdjustment ?? '';
+            this.situationalMod = situational.mod;
+            this.rollMode = situational.rollMode;
+        }
+
+        if (situational && situational.mod) return { formula: ['@situational'], rollData: { situational: situational.mod } };
+        else return undefined;
+    }
+    /**
+     *
+     * Get damage formula from effects and status conditions
+     *
+     * @param {*} target
+     * @returns
+     */
+    _getDamageEffectFormula(target) {
+        let bonusFormula = [];
+
+        const damageMods = this.getCombatEffectMods(target, 'damage');
+
+        const selfEffects = damageMods.effects.self.value + (this.weapon ? damageMods.effects.self?.[this.attackType] : 0);
+        const selfStatus = damageMods.status.self.value + (this.weapon ? damageMods.status.self?.[this.attackType] : 0);
+
+        const targetEffects = this.weapon
+            ? target
+                ? damageMods.effects.target.value + damageMods.effects.target?.[this.attackType]
+                : 0
+            : 0;
+        const targetStatus = this.weapon
+            ? target
+                ? damageMods.status.target.value + damageMods.status.target?.[this.attackType]
+                : 0
+            : 0;
+
+        if (selfEffects) bonusFormula.push('@selfEffects');
+        if (targetEffects) bonusFormula.push('@targetEffects');
+        if (selfStatus) bonusFormula.push('@selfStatus');
+        if (targetStatus) bonusFormula.push('@targetStatus');
+
+        const rollData = {
+            selfEffects: selfEffects,
+            targetEffects: targetEffects,
+            selfStatus: selfStatus ? selfStatus : '',
+            targetStatus: targetStatus ? targetStatus : '',
+        };
+
+        console.log('rolls.js ARSRollDamage _getDamageEffectFormula', { damageMods });
+        if (bonusFormula.length) return { formula: bonusFormula, rollData };
+        else return undefined;
+    }
+
+    /**
+     *
+     * Get formula for damage modifiers
+     *
+     * @returns {Array} formula
+     */
+    _getAbilityScoreFormula() {
+        let bonusFormula = [];
+        switch (this.attackType) {
+            case 'melee':
+            case 'thrown':
+                if (this.token.actor.system.abilities.str.dmg) bonusFormula.push('@abilities.str.dmg');
+                break;
+
+            default:
+                break;
+        }
+        if (bonusFormula.length) return bonusFormula;
+        else return undefined;
+    }
+
+    /**
+     *
+     * Get the room damage formula for this weapon
+     *
+     * @param {*} target
+     */
+    _getWeaponDamageFormula(target) {
+        const largeFormula = this.weapon.system.damage.large;
+        const normalFormula = this.weapon.system.damage.normal;
+        let formula = normalFormula;
+        if (target && target.actor.isLarge) {
+            formula = largeFormula;
+        }
+        return formula;
+    }
+
+    async getDamageMods() {
+        console.log('rolls.js getDamageMods() this', this);
+
+        const situational = this.options.skipSitiational ? undefined : await this._getWeaponDamageSitational();
+        console.log('rolls.js getDamageMods()', { situational });
+
+        const weaponFormula = await this.getWeaponFormulas('damage');
+        console.log('rolls.js getDamageMods()', { weaponFormula });
+
+        const abilityFormula = this._getAbilityScoreFormula();
+        console.log('rolls.js getDamageMods()', { abilityFormula });
+
+        const profFormula = this.getWeaponProficiencyFormula('damage');
+        console.log('rolls.js getDamageMods()', { profFormula });
+
+        const effectFormula = this._getDamageEffectFormula(this.target);
+        console.log('rolls.js getDamageMods()', { effectFormula });
+
+        // build formula and rollData for calculated adjustments
+        // Initialize formula with abilityFormula or empty string
+        let formula = this._getWeaponDamageFormula(this.target);
+
+        if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
+        // Define an array of formula types
+        const formulaTypes = [situational, weaponFormula, profFormula, effectFormula];
+        // Build formula string and merge rollData
+        let rollData = foundry.utils.deepClone(this.rollData);
+        formulaTypes.forEach((ft) => {
+            if (ft && ft.formula.length) {
+                formula += ' + ' + ft.formula.join(' + ');
+                rollData = mergeObject(rollData, ft.rollData);
+            }
+        });
+
+        console.log('rolls.js getDamageMods', { formula, rollData });
+        // rework the formula/terms for the modifiers.
+        if (formula) {
+            this.rawformula = formula;
+            this.terms = this.constructor.parse(this.rawformula, rollData);
+            this._formula = this.resetFormula();
+        }
+        console.log('rolls.js getDamageMods  this', this, { formula });
+    }
+}
+
 export class ARSRollInitiative extends ARSRollBase {}
