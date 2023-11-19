@@ -82,7 +82,21 @@ export class ARSDice {
             this._playAttackSounds(attackRoll);
             this._sendAttackMessage(attackRoll, label, hitSuccess);
 
-            //TODO: add auto damage/checks/saves
+            //TODO: add auto damage/checks/saves, needs damage class first
+            // const autoDamage = game.settings.get('ars', 'autoDamage');
+            // const autoCheck = game.settings.get('ars', 'autoCheck');
+            // if (attackRoll.success && this.weapon && autoDamage) {
+            //     // DiceManager.rollDamage(dd, target, true);
+            // } else if (attackRoll.success && autoDamage && (this.action.type === 'damage' || this.action.type === 'heal')) {
+            //     // DiceManager.rollDamage(dd, target, true);
+            // } else if (attackRoll.success && this.action && autoCheck && this.action.saveCheck.type !== 'none') {
+            //     // dd.options.formula = `d20` + (dd.action.saveCheck.formula ? ` + ${dd.action.saveCheck.formula}` : ``);
+            //     // DiceManager.processSave(dd);
+            // } else if (attackRoll.success && this.action && autoCheck && dd.action.abilityCheck.type !== 'none') {
+            //     // dd.options.formula = `d20 + ${dd.action.abilityCheck.formula}`;
+            //     // DiceManager.processAbilityCheck(dd);
+            // }
+            // //TODO add processCheck entry here
         }
 
         if (!game.user.targets.size) {
@@ -348,6 +362,15 @@ export class ARSDice {
                 targetToken?.combatant?.setFlag('world', `displaced.${this.token.actor.uuid}`, true);
                 hitSuccess = false;
                 label += ' DISPLACED ';
+            } else {
+                if (game.user.isGM)
+                    ui.notifications.warn(
+                        `${targetToken.name} has displacement but not in combat, GM must track occurance manually.`,
+                        { permanent: true }
+                    );
+                console.warn(
+                    `dice.js: handleDisplacement: ${targetToken.name} has displacement but not in combat, GM must track occurance manually.`
+                );
             }
         }
 
@@ -1033,527 +1056,527 @@ export class DiceManager {
     //     // }
     // }
 
-    /**
-     *
-     * Roll an attack
-     *
-     * @param {*} dd DicerData
-     * @param {*} targetToken Token of this target
-     * @returns
-     */
-    static async systemAttackRoll(dd, targetToken) {
-        const nTHACO = dd.source.system.attributes.thaco.value;
-        // console.log("dice.js systemAttackRoll", { dd, targetToken })
-        let bonusFormula = [];
-        let proficientWithWeapon = false;
-        let profHit = 0;
-        let rangeModifier = 0;
+    // /**
+    //  *
+    //  * Roll an attack
+    //  *
+    //  * @param {*} dd DicerData
+    //  * @param {*} targetToken Token of this target
+    //  * @returns
+    //  */
+    // static async systemAttackRoll(dd, targetToken) {
+    //     const nTHACO = dd.source.system.attributes.thaco.value;
+    //     // console.log("dice.js systemAttackRoll", { dd, targetToken })
+    //     let bonusFormula = [];
+    //     let proficientWithWeapon = false;
+    //     let profHit = 0;
+    //     let rangeModifier = 0;
 
-        const statusEffects = {
-            self: dd.source.statusModifiers(targetToken),
-            target: targetToken ? targetToken?.actor.statusModifiers(dd.source.getToken()) : undefined,
-        };
-        const attackMods = {
-            effects: {
-                self: dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
-                target: targetToken ? targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined,
-            },
-            status: {
-                self: statusEffects.self.attack,
-                target: targetToken ? statusEffects.target.attacked : undefined,
-            },
-        };
+    //     const statusEffects = {
+    //         self: dd.source.statusModifiers(targetToken),
+    //         target: targetToken ? targetToken?.actor.statusModifiers(dd.source.getToken()) : undefined,
+    //     };
+    //     const attackMods = {
+    //         effects: {
+    //             self: dd.source.getTargetCombatMods(targetToken?.actor, 'attack', dd.item),
+    //             target: targetToken ? targetToken?.actor.getAttackerCombatMods(dd.source, 'attack', dd.item) : undefined,
+    //         },
+    //         status: {
+    //             self: statusEffects.self.attack,
+    //             target: targetToken ? statusEffects.target.attacked : undefined,
+    //         },
+    //     };
 
-        const attackType = dd.item && dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
+    //     const attackType = dd.item && dd.options.isWeapon ? dd.item.system.attack.type : dd.action.type;
 
-        let nTargetAC = 10;
-        let sNameTarget = 'Unknown';
-        // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${ dd.ac }` : attackType;
-        if (targetToken) {
-            // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
-            // default AC is front/melee
-            nTargetAC = targetToken.actor.system.armorClass[dd.ac];
-            // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
-            if (dd.ac === 'normal' && statusEffects.target.ac.tags.length) {
-                nTargetAC = targetToken.actor.system.armorClass[statusEffects.target.ac.tags[0]];
-            }
-            if (attackType) {
-                switch (dd.ac) {
-                    // case 'shieldless':
-                    //     nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
-                    //     break;
-                    case 'rear':
-                        if (['ranged', 'thrown'].includes(attackType)) {
-                            nTargetAC =
-                                targetToken.actor.system.armorClass[`ranged${dd.ac}`] +
-                                parseInt(statusEffects.target.acRanged.mod);
-                        } else {
-                            // melee is default rear ac
-                            // nTargetAC = targetToken.actor.system.armorClass[`${ attackType }${ dd.ac }`];
-                        }
-                        break;
+    //     let nTargetAC = 10;
+    //     let sNameTarget = 'Unknown';
+    //     // let acType = ['ranged', 'thrown'].includes(attackType) ? `ranged${ dd.ac }` : attackType;
+    //     if (targetToken) {
+    //         // nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+    //         // default AC is front/melee
+    //         nTargetAC = targetToken.actor.system.armorClass[dd.ac];
+    //         // we only use tags if attack is normal, we can't stack positional attacks and status tags (nodex/etc)
+    //         if (dd.ac === 'normal' && statusEffects.target.ac.tags.length) {
+    //             nTargetAC = targetToken.actor.system.armorClass[statusEffects.target.ac.tags[0]];
+    //         }
+    //         if (attackType) {
+    //             switch (dd.ac) {
+    //                 // case 'shieldless':
+    //                 //     nTargetAC = targetToken.actor.system.armorClass[dd.ac] + parseInt(statusEffects.target.ac.mod);
+    //                 //     break;
+    //                 case 'rear':
+    //                     if (['ranged', 'thrown'].includes(attackType)) {
+    //                         nTargetAC =
+    //                             targetToken.actor.system.armorClass[`ranged${dd.ac}`] +
+    //                             parseInt(statusEffects.target.acRanged.mod);
+    //                     } else {
+    //                         // melee is default rear ac
+    //                         // nTargetAC = targetToken.actor.system.armorClass[`${ attackType }${ dd.ac }`];
+    //                     }
+    //                     break;
 
-                    default: // normal
-                        if (['ranged', 'thrown'].includes(attackType)) {
-                            nTargetAC =
-                                targetToken.actor.system.armorClass['ranged'] + parseInt(statusEffects.target.acRanged.mod);
-                        }
-                        break;
-                }
-            }
-            //apply modifiers to AC if status mods exist for it
-            nTargetAC += parseInt(statusEffects.target.ac.mod);
-            sNameTarget = targetToken.name || targetToken.actor.name;
+    //                 default: // normal
+    //                     if (['ranged', 'thrown'].includes(attackType)) {
+    //                         nTargetAC =
+    //                             targetToken.actor.system.armorClass['ranged'] + parseInt(statusEffects.target.acRanged.mod);
+    //                     }
+    //                     break;
+    //             }
+    //         }
+    //         //apply modifiers to AC if status mods exist for it
+    //         nTargetAC += parseInt(statusEffects.target.ac.mod);
+    //         sNameTarget = targetToken.name || targetToken.actor.name;
 
-            // console.log("dice.js systemAttackRoll", { nTargetAC })
-        }
+    //         // console.log("dice.js systemAttackRoll", { nTargetAC })
+    //     }
 
-        // if this is a weapon, apply tohit mods to both actions and weapon use
-        if (dd.item && dd.item.type === 'weapon') {
-            // get the modifiers for hit from proficiencies
-            for (const profItem of dd.source.proficiencies) {
-                for (const weapon of Object.values(profItem.system.appliedto)) {
-                    if (weapon.id === dd.item.id) {
-                        const weaponHitMod = utilitiesManager.evaluateFormulaValue(
-                            profItem.system.hit,
-                            dd.source.getRollData()
-                        );
-                        profHit += weaponHitMod;
-                        proficientWithWeapon = true;
-                    }
-                }
-            } // end profs check
-            if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
-        }
+    //     // if this is a weapon, apply tohit mods to both actions and weapon use
+    //     if (dd.item && dd.item.type === 'weapon') {
+    //         // get the modifiers for hit from proficiencies
+    //         for (const profItem of dd.source.proficiencies) {
+    //             for (const weapon of Object.values(profItem.system.appliedto)) {
+    //                 if (weapon.id === dd.item.id) {
+    //                     const weaponHitMod = utilitiesManager.evaluateFormulaValue(
+    //                         profItem.system.hit,
+    //                         dd.source.getRollData()
+    //                     );
+    //                     profHit += weaponHitMod;
+    //                     proficientWithWeapon = true;
+    //                 }
+    //             }
+    //         } // end profs check
+    //         if (!proficientWithWeapon) profHit += parseInt(dd.source.system?.attributes?.proficiencies?.weapon?.penalty) || 0;
+    //     }
 
-        let weaponFormulas = [];
+    //     let weaponFormulas = [];
 
-        if (dd.item && dd.options.isWeapon) {
-            // add in modifier to hit from identified magic items
-            const ammo = await dd.item.getAmmo(true);
-            if (ammo && ammo.system?.attack?.modifier) {
-                if (ammo.system.attack.modifier !== '0') weaponFormulas.push(`${ammo.system.attack.modifier}`);
-            } else if (!ammo && dd.item.system?.attack?.modifier) {
-                if (dd.item.system.attack.modifier !== '0') weaponFormulas.push(`${dd.item.system.attack.modifier}`);
-            }
+    //     if (dd.item && dd.options.isWeapon) {
+    //         // add in modifier to hit from identified magic items
+    //         const ammo = await dd.item.getAmmo(true);
+    //         if (ammo && ammo.system?.attack?.modifier) {
+    //             if (ammo.system.attack.modifier !== '0') weaponFormulas.push(`${ammo.system.attack.modifier}`);
+    //         } else if (!ammo && dd.item.system?.attack?.modifier) {
+    //             if (dd.item.system.attack.modifier !== '0') weaponFormulas.push(`${dd.item.system.attack.modifier}`);
+    //         }
 
-            if (ammo && ammo.system?.attack?.magicBonus) weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
+    //         if (ammo && ammo.system?.attack?.magicBonus) weaponFormulas.push(`${ammo.system.attack.magicBonus}`);
 
-            if ((!ammo || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
-                weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
-            }
+    //         if ((!ammo || (ammo && dd.item.system.attack.type === 'ranged')) && dd.item.system.attack.magicBonus) {
+    //             weaponFormulas.push(`${dd.item.system.attack.magicBonus}`);
+    //         }
 
-            switch (attackType) {
-                case 'melee':
-                    if (dd.source.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
-                    break;
-                case 'thrown':
-                case 'ranged':
-                    if (attackType === 'thrown' && dd.source.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
-                    if (dd.source.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
+    //         switch (attackType) {
+    //             case 'melee':
+    //                 if (dd.source.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
+    //                 break;
+    //             case 'thrown':
+    //             case 'ranged':
+    //                 if (attackType === 'thrown' && dd.source.system.abilities.str.hit) bonusFormula.push('@abilities.str.hit');
+    //                 if (dd.source.system.abilities.dex.missile) bonusFormula.push('@abilities.dex.missile');
 
-                    //check range and apply @range
-                    if (targetToken?.document) {
-                        const distance = dd.source.getToken().getDistance(targetToken.document);
-                        const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
-                        if (combatAutomateRangeMods && distance) {
-                            const range = await dd.item.getRange();
-                            // ARS.rangeModifiers.short/medium/long
-                            if (distance >= 0 && distance <= range.short) {
-                                rangeModifier = ARS.rangeModifiers.short;
-                            } else if (distance >= range.short && distance <= range.medium) {
-                                rangeModifier = ARS.rangeModifiers.medium;
-                            } else if (distance >= range.medium && distance <= range.long) {
-                                rangeModifier = ARS.rangeModifiers.long;
-                            } else if (distance > range.long) {
-                                rangeModifier = ARS.rangeModifiers.long;
-                            }
-                            if (rangeModifier) bonusFormula.push('@range');
-                        }
-                    }
+    //                 //check range and apply @range
+    //                 if (targetToken?.document) {
+    //                     const distance = dd.source.getToken().getDistance(targetToken.document);
+    //                     const combatAutomateRangeMods = game.settings.get('ars', 'combatAutomateRangeMods');
+    //                     if (combatAutomateRangeMods && distance) {
+    //                         const range = await dd.item.getRange();
+    //                         // ARS.rangeModifiers.short/medium/long
+    //                         if (distance >= 0 && distance <= range.short) {
+    //                             rangeModifier = ARS.rangeModifiers.short;
+    //                         } else if (distance >= range.short && distance <= range.medium) {
+    //                             rangeModifier = ARS.rangeModifiers.medium;
+    //                         } else if (distance >= range.medium && distance <= range.long) {
+    //                             rangeModifier = ARS.rangeModifiers.long;
+    //                         } else if (distance > range.long) {
+    //                             rangeModifier = ARS.rangeModifiers.long;
+    //                         }
+    //                         if (rangeModifier) bonusFormula.push('@range');
+    //                     }
+    //                 }
 
-                    break;
-                default:
-                    break;
-            }
-        } else if (dd.action && dd.options.isAction) {
-            if (dd.action.formula) bonusFormula.push(dd.action.formula);
-            switch (dd.action.type) {
-                case 'melee':
-                    if (dd.action.ability === 'str') {
-                        bonusFormula.push('@abilities.str.hit');
-                    }
-                    break;
-                case 'thrown':
-                    if (dd.action.ability === 'str') {
-                        bonusFormula.push('@abilities.str.hit');
-                    }
-                    if (dd.action.ability === 'dex') {
-                        bonusFormula.push('@abilities.dex.missile');
-                    }
-                    break;
-                case 'ranged':
-                    if (dd.action.ability === 'dex') {
-                        bonusFormula.push('@abilities.dex.missile');
-                    }
-                    break;
+    //                 break;
+    //             default:
+    //                 break;
+    //         }
+    //     } else if (dd.action && dd.options.isAction) {
+    //         if (dd.action.formula) bonusFormula.push(dd.action.formula);
+    //         switch (dd.action.type) {
+    //             case 'melee':
+    //                 if (dd.action.ability === 'str') {
+    //                     bonusFormula.push('@abilities.str.hit');
+    //                 }
+    //                 break;
+    //             case 'thrown':
+    //                 if (dd.action.ability === 'str') {
+    //                     bonusFormula.push('@abilities.str.hit');
+    //                 }
+    //                 if (dd.action.ability === 'dex') {
+    //                     bonusFormula.push('@abilities.dex.missile');
+    //                 }
+    //                 break;
+    //             case 'ranged':
+    //                 if (dd.action.ability === 'dex') {
+    //                     bonusFormula.push('@abilities.dex.missile');
+    //                 }
+    //                 break;
 
-                default:
-                    break;
-            }
-        }
+    //             default:
+    //                 break;
+    //         }
+    //     }
 
-        let formula = 'd20';
-        // console.log("dice.js systemAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
-        let situationalFlavor = dd.ammo
-            ? await dd.ammo.getStatBlock()
-            : dd.item
-            ? await dd.item.getStatBlock()
-            : dd.action
-            ? dd.action.name
-            : 'Attacking...';
-        // should only see this situation dialog if it's an action, not item
-        if (!dd.options.situational)
-            dd.options.situational = dd.data.event.ctrlKey
-                ? { mod: 0 }
-                : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor, dd.event);
-        if (isNaN(dd.situational.mod)) return null;
+    //     let formula = 'd20';
+    //     // console.log("dice.js systemAttackRoll", { dd }, dd.options.situational, dd.data.event.ctrlKey)
+    //     let situationalFlavor = dd.ammo
+    //         ? await dd.ammo.getStatBlock()
+    //         : dd.item
+    //         ? await dd.item.getStatBlock()
+    //         : dd.action
+    //         ? dd.action.name
+    //         : 'Attacking...';
+    //     // should only see this situation dialog if it's an action, not item
+    //     if (!dd.options.situational)
+    //         dd.options.situational = dd.data.event.ctrlKey
+    //             ? { mod: 0 }
+    //             : await dialogManager.getSituational(-10000, 100000, 0, `Modifier`, `Attack`, situationalFlavor, dd.event);
+    //     if (isNaN(dd.situational.mod)) return null;
 
-        const _roll = async () => {
-            let weaponMod = 0;
+    //     const _roll = async () => {
+    //         let weaponMod = 0;
 
-            if (profHit) bonusFormula.push('@proficiency');
-            if (weaponFormulas.length) {
-                bonusFormula.push('@weaponMod');
-                // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
-                // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
-                // that this method doesn't show the rolls for these
-                weaponMod = utilitiesManager.evaluateFormulaValue(weaponFormulas.join('+'), dd.source.getRollData());
-            }
+    //         if (profHit) bonusFormula.push('@proficiency');
+    //         if (weaponFormulas.length) {
+    //             bonusFormula.push('@weaponMod');
+    //             // doing this hear keeps the view matching the @mod order, otherwise if the weapon mod formula has
+    //             // additional like "4 + 1d3" they will be offset and might confuse. The con of doing this is
+    //             // that this method doesn't show the rolls for these
+    //             weaponMod = utilitiesManager.evaluateFormulaValue(weaponFormulas.join('+'), dd.source.getRollData());
+    //         }
 
-            if (dd.situational.mod != 0) bonusFormula.push('@situational');
+    //         if (dd.situational.mod != 0) bonusFormula.push('@situational');
 
-            // melee/thrown/ranged
-            const attackType = dd.item && dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type;
+    //         // melee/thrown/ranged
+    //         const attackType = dd.item && dd.item.type === 'weapon' ? dd.item.system.attack.type : dd.action.type;
 
-            // insert @mods
-            if (dd.source.system?.mods?.attack?.value) bonusFormula.push('@mods.attack.value');
-            if (dd.source.system?.mods?.attack?.[attackType]) bonusFormula.push(`@mods.attack.${attackType}`);
+    //         // insert @mods
+    //         if (dd.source.system?.mods?.attack?.value) bonusFormula.push('@mods.attack.value');
+    //         if (dd.source.system?.mods?.attack?.[attackType]) bonusFormula.push(`@mods.attack.${attackType}`);
 
-            let wVaFormula = '';
-            if (targetToken && targetToken.actor)
-                switch (game.ars.config.settings.systemVariant) {
-                    case '0':
-                    case '1':
-                        {
-                            wVaFormula = DiceManager.getWVAMod(
-                                dd.source,
-                                targetToken.actor,
-                                dd.options.isWeapon ? dd.item : undefined
-                            );
-                        }
-                        break;
+    //         let wVaFormula = '';
+    //         if (targetToken && targetToken.actor)
+    //             switch (game.ars.config.settings.systemVariant) {
+    //                 case '0':
+    //                 case '1':
+    //                     {
+    //                         wVaFormula = DiceManager.getWVAMod(
+    //                             dd.source,
+    //                             targetToken.actor,
+    //                             dd.options.isWeapon ? dd.item : undefined
+    //                         );
+    //                     }
+    //                     break;
 
-                    case '2':
-                        {
-                            let wvAdmgType = 'slashing';
-                            if (dd.options.isWeapon && dd.item) {
-                                wvAdmgType = dd.item.system?.damage?.type ?? 'slashing';
-                            } else if (dd.action) {
-                                // Normalize the action name by converting it to lower case and trimming whitespace
-                                const aName = dd.action.name.toLowerCase().trim();
-                                // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
-                                const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
-                                // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
-                                const bludgeonRegex =
-                                    /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
-                                // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
-                                const slashRegex = /(?:slash)/;
+    //                 case '2':
+    //                     {
+    //                         let wvAdmgType = 'slashing';
+    //                         if (dd.options.isWeapon && dd.item) {
+    //                             wvAdmgType = dd.item.system?.damage?.type ?? 'slashing';
+    //                         } else if (dd.action) {
+    //                             // Normalize the action name by converting it to lower case and trimming whitespace
+    //                             const aName = dd.action.name.toLowerCase().trim();
+    //                             // Create a regular expression to match piercing attack types ('bite', 'horn', 'talon')
+    //                             const pierceRegex = /(?:arrow|bolt|spear|bite|horn|pierc|stab|poke|talon)/;
+    //                             // Create a regular expression to match bludgeoning attack types ('tail', 'fist', 'rock', 'stone', 'smash')
+    //                             const bludgeonRegex =
+    //                                 /(?:buffet|bludgeon|club|hammer|mace|staff|crush|tail|fist|punch|rock|stone|smash|slam)/;
+    //                             // dont need a huge list here, default is slash. adding "slash" to be able to enforce slashing
+    //                             const slashRegex = /(?:slash)/;
 
-                                if (slashRegex.test(aName)) {
-                                    wvAdmgType = 'slashing';
-                                } else if (pierceRegex.test(aName)) {
-                                    wvAdmgType = 'piercing';
-                                } else if (bludgeonRegex.test(aName)) {
-                                    wvAdmgType = 'bludgeoning';
-                                }
-                                // default is slashing
-                            }
-                            wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, undefined, wvAdmgType);
-                        }
-                        break;
+    //                             if (slashRegex.test(aName)) {
+    //                                 wvAdmgType = 'slashing';
+    //                             } else if (pierceRegex.test(aName)) {
+    //                                 wvAdmgType = 'piercing';
+    //                             } else if (bludgeonRegex.test(aName)) {
+    //                                 wvAdmgType = 'bludgeoning';
+    //                             }
+    //                             // default is slashing
+    //                         }
+    //                         wVaFormula = DiceManager.getWVAMod(dd.source, targetToken.actor, undefined, wvAdmgType);
+    //                     }
+    //                     break;
 
-                    default:
-                        break;
-                }
-            if (wVaFormula) bonusFormula.push('@WvsA');
+    //                 default:
+    //                     break;
+    //             }
+    //         if (wVaFormula) bonusFormula.push('@WvsA');
 
-            // insert attack mods for effects
-            const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
-            const targetEffects = targetToken
-                ? attackMods.effects.target.value + attackMods.effects.target[attackType]
-                : undefined;
-            // I think we can use the formula @ instead, we'll try.
-            if (selfEffects) bonusFormula.push('@selfEffects');
-            if (targetEffects) bonusFormula.push('@targetEffects');
-            // if (selfEffects) bonusFormula.push(`${ selfEffects }`);
-            // if (targetEffects) bonusFormula.push(`${ targetEffects }`);
+    //         // insert attack mods for effects
+    //         const selfEffects = attackMods.effects.self.value + attackMods.effects.self[attackType];
+    //         const targetEffects = targetToken
+    //             ? attackMods.effects.target.value + attackMods.effects.target[attackType]
+    //             : undefined;
+    //         // I think we can use the formula @ instead, we'll try.
+    //         if (selfEffects) bonusFormula.push('@selfEffects');
+    //         if (targetEffects) bonusFormula.push('@targetEffects');
+    //         // if (selfEffects) bonusFormula.push(`${ selfEffects }`);
+    //         // if (targetEffects) bonusFormula.push(`${ targetEffects }`);
 
-            // insert attack mods for status effects
-            const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
-            const targetStatus = targetToken
-                ? attackMods.status.target.value + attackMods.status.target[attackType]
-                : undefined;
-            if (selfStatus) bonusFormula.push('@selfStatus');
-            if (targetStatus) bonusFormula.push('@targetStatus');
-            // if (selfStatus) bonusFormula.push(`${ selfStatus }`);
-            // if (targetStatus) bonusFormula.push(`${ targetStatus }`);
+    //         // insert attack mods for status effects
+    //         const selfStatus = attackMods.status.self.value + attackMods.status.self[attackType];
+    //         const targetStatus = targetToken
+    //             ? attackMods.status.target.value + attackMods.status.target[attackType]
+    //             : undefined;
+    //         if (selfStatus) bonusFormula.push('@selfStatus');
+    //         if (targetStatus) bonusFormula.push('@targetStatus');
+    //         // if (selfStatus) bonusFormula.push(`${ selfStatus }`);
+    //         // if (targetStatus) bonusFormula.push(`${ targetStatus }`);
 
-            let additionalRollData = {
-                weaponMod: weaponMod,
-                WvsA: wVaFormula ? wVaFormula : undefined,
-                proficiency: profHit,
-                situational: dd?.situational?.mod,
-                range: rangeModifier,
-                // targeted: targeted,
-                selfEffects: selfEffects,
-                targetEffects: targetEffects,
-                selfStatus: selfStatus ? selfStatus : '',
-                targetStatus: targetStatus ? targetStatus : '',
-            };
-            Hooks.callAll('addAttackRollBonuses', dd, targetToken, bonusFormula, additionalRollData);
+    //         let additionalRollData = {
+    //             weaponMod: weaponMod,
+    //             WvsA: wVaFormula ? wVaFormula : undefined,
+    //             proficiency: profHit,
+    //             situational: dd?.situational?.mod,
+    //             range: rangeModifier,
+    //             // targeted: targeted,
+    //             selfEffects: selfEffects,
+    //             targetEffects: targetEffects,
+    //             selfStatus: selfStatus ? selfStatus : '',
+    //             targetStatus: targetStatus ? targetStatus : '',
+    //         };
+    //         Hooks.callAll('addAttackRollBonuses', dd, targetToken, bonusFormula, additionalRollData);
 
-            const lastFormula = `${formula} ${bonusFormula.length ? '+' + bonusFormula.join('+') : ''}`;
-            let roll;
+    //         const lastFormula = `${formula} ${bonusFormula.length ? '+' + bonusFormula.join('+') : ''}`;
+    //         let roll;
 
-            // console.log("dice.js systemAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
+    //         // console.log("dice.js systemAttackRoll _roll", { statusEffects, selfEffects, targetEffects, selfStatus, targetStatus })
 
-            // build rollData for @formulas with temp data we need to reference
-            const rawRollData = duplicate(dd.source.getRollData());
-            const rollData = mergeObject(rawRollData, additionalRollData);
+    //         // build rollData for @formulas with temp data we need to reference
+    //         const rawRollData = duplicate(dd.source.getRollData());
+    //         const rollData = mergeObject(rawRollData, additionalRollData);
 
-            // console.log("dice.js systemAttackRoll rollData", { rollData })
-            try {
-                roll = await new Roll(lastFormula, rollData, {
-                    rollMode: dd.situational.rollMode,
-                }).roll({ async: true });
-            } catch (err) {
-                console.error(err);
-                ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
-                return null;
-            }
-            roll.rawformula = formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
+    //         // console.log("dice.js systemAttackRoll rollData", { rollData })
+    //         try {
+    //             roll = await new Roll(lastFormula, rollData, {
+    //                 rollMode: dd.situational.rollMode,
+    //             }).roll({ async: true });
+    //         } catch (err) {
+    //             console.error(err);
+    //             ui.notifications.error(`Dice roll evaluation failed: ${err.message}`);
+    //             return null;
+    //         }
+    //         roll.rawformula = formula + (bonusFormula.length ? '+' + bonusFormula.join('+') : '');
 
-            return roll;
-        };
+    //         return roll;
+    //     };
 
-        let roll = await _roll();
+    //     let roll = await _roll();
 
-        // Create a Chat Message
-        if (roll) {
-            // const nACHit = dd.source.acHitByTHACO(roll.total);
-            const nACHit = dd.source.acHit(roll.total);
-            const naturalRoll = roll.dice[0].total;
-            // console.log("dice.js attack roll natural roll = ", naturalRoll);
-            const fumbled = naturalRoll == 1;
-            const criticaled = naturalRoll == 20;
-            let bSuccess = nACHit <= nTargetAC;
+    //     // Create a Chat Message
+    //     if (roll) {
+    //         // const nACHit = dd.source.acHitByTHACO(roll.total);
+    //         const nACHit = dd.source.acHit(roll.total);
+    //         const naturalRoll = roll.dice[0].total;
+    //         // console.log("dice.js attack roll natural roll = ", naturalRoll);
+    //         const fumbled = naturalRoll == 1;
+    //         const criticaled = naturalRoll == 20;
+    //         let bSuccess = nACHit <= nTargetAC;
 
-            const itemName = dd.options.label;
-            if (targetToken) {
-                /**
-                 *
-                 * Reduce the change value for chindex by 1
-                 *
-                 * @param {*} effect
-                 * @param {*} chindex
-                 */
-                function effectChangeReductionHelper(effect, chindex) {
-                    const changeBundle = duplicate(effect.changes);
-                    changeBundle[chindex].value -= 1;
-                    effect.update({ changes: changeBundle });
-                }
-                /**
-                 * if has stoneskin and roll hits, remove 1 stoneskin and divert attack
-                 *
-                 * @param {*} effect
-                 * @param {*} change
-                 * @param {*} chindex
-                 * @param {*} dd
-                 * @param {*} depletedEffect
-                 */
-                function handleStoneskin(effect, change, chindex, dd, depletedEffect) {
-                    if (bSuccess) {
-                        const stoneCount = parseInt(change.value);
-                        if (stoneCount > 0) {
-                            //STONESKIN HIT
-                            bSuccess = false;
-                            dd.options.label += ' STRUCK STONESKIN ';
-                            if (change.value - 1 <= 0) depletedEffect.push(effect.id);
-                            else effectChangeReductionHelper(effect, chindex);
-                        }
-                    }
-                }
-                /**
-                 *
-                 * If has mirror image and roll hits, check if it hit mirror, divert attack and remove one
-                 *
-                 * @param {*} effect
-                 * @param {*} change
-                 * @param {*} chindex
-                 * @param {*} dd
-                 * @param {*} depletedEffect
-                 */
-                function handleMirrorImage(effect, change, chindex, dd, depletedEffect) {
-                    if (bSuccess) {
-                        const mirrorCount = parseInt(change.value);
-                        if (mirrorCount > 0) {
-                            // check to see if hit mirror or target
-                            const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
-                            // console.log("dice.js attack mirror image checkRoll!", checkRoll);
-                            if (checkRoll == 1) {
-                                //PC HIT
-                            } else {
-                                //MIRROR HIT
-                                // remove a mirror
-                                bSuccess = false;
-                                dd.options.label += ' STRUCK MIRROR ';
-                                if (change.value - 1 <= 0) depletedEffect.push(effect.id);
-                                else effectChangeReductionHelper(effect, chindex);
-                            }
-                        }
-                    }
-                }
-                /**
-                 *
-                 * if has displacement and first attack this combat, it's ignored
-                 *
-                 * @param {*} targetToken
-                 * @param {*} dd
-                 */
-                function handleDisplacement(targetToken, dd) {
-                    if (targetToken?.combatant && !targetToken?.combatant?.getFlag('world', `displaced.${dd.source.uuid}`)) {
-                        targetToken?.combatant?.setFlag('world', `displaced.${dd.source.uuid}`, true);
-                        bSuccess = false;
-                        dd.options.label += ' DISPLACED ';
-                    }
-                }
-                //-------
+    //         const itemName = dd.options.label;
+    //         if (targetToken) {
+    //             /**
+    //              *
+    //              * Reduce the change value for chindex by 1
+    //              *
+    //              * @param {*} effect
+    //              * @param {*} chindex
+    //              */
+    //             function effectChangeReductionHelper(effect, chindex) {
+    //                 const changeBundle = duplicate(effect.changes);
+    //                 changeBundle[chindex].value -= 1;
+    //                 effect.update({ changes: changeBundle });
+    //             }
+    //             /**
+    //              * if has stoneskin and roll hits, remove 1 stoneskin and divert attack
+    //              *
+    //              * @param {*} effect
+    //              * @param {*} change
+    //              * @param {*} chindex
+    //              * @param {*} dd
+    //              * @param {*} depletedEffect
+    //              */
+    //             function handleStoneskin(effect, change, chindex, dd, depletedEffect) {
+    //                 if (bSuccess) {
+    //                     const stoneCount = parseInt(change.value);
+    //                     if (stoneCount > 0) {
+    //                         //STONESKIN HIT
+    //                         bSuccess = false;
+    //                         dd.options.label += ' STRUCK STONESKIN ';
+    //                         if (change.value - 1 <= 0) depletedEffect.push(effect.id);
+    //                         else effectChangeReductionHelper(effect, chindex);
+    //                     }
+    //                 }
+    //             }
+    //             /**
+    //              *
+    //              * If has mirror image and roll hits, check if it hit mirror, divert attack and remove one
+    //              *
+    //              * @param {*} effect
+    //              * @param {*} change
+    //              * @param {*} chindex
+    //              * @param {*} dd
+    //              * @param {*} depletedEffect
+    //              */
+    //             function handleMirrorImage(effect, change, chindex, dd, depletedEffect) {
+    //                 if (bSuccess) {
+    //                     const mirrorCount = parseInt(change.value);
+    //                     if (mirrorCount > 0) {
+    //                         // check to see if hit mirror or target
+    //                         const checkRoll = Math.floor(Math.random() * (mirrorCount + 1)) + 1;
+    //                         // console.log("dice.js attack mirror image checkRoll!", checkRoll);
+    //                         if (checkRoll == 1) {
+    //                             //PC HIT
+    //                         } else {
+    //                             //MIRROR HIT
+    //                             // remove a mirror
+    //                             bSuccess = false;
+    //                             dd.options.label += ' STRUCK MIRROR ';
+    //                             if (change.value - 1 <= 0) depletedEffect.push(effect.id);
+    //                             else effectChangeReductionHelper(effect, chindex);
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //             /**
+    //              *
+    //              * if has displacement and first attack this combat, it's ignored
+    //              *
+    //              * @param {*} targetToken
+    //              * @param {*} dd
+    //              */
+    //             function handleDisplacement(targetToken, dd) {
+    //                 if (targetToken?.combatant && !targetToken?.combatant?.getFlag('world', `displaced.${dd.source.uuid}`)) {
+    //                     targetToken?.combatant?.setFlag('world', `displaced.${dd.source.uuid}`, true);
+    //                     bSuccess = false;
+    //                     dd.options.label += ' DISPLACED ';
+    //                 }
+    //             }
+    //             //-------
 
-                dd.options.label +=
-                    ` against` + `<div data-id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div> `;
+    //             dd.options.label +=
+    //                 ` against` + `<div data-id="${targetToken.id}" class="secure-name" > ${targetToken.name}</div> `;
 
-                // Displacement/Mirrorimage/Stoneskin tests
-                let depletedEffect = [];
-                for (const [efindex, effect] of targetToken.actor.getActiveEffects().entries()) {
-                    for (const [chindex, change] of effect.changes.entries()) {
-                        const changeKey = change.key.toLowerCase().trim();
-                        switch (changeKey) {
-                            case 'special.displacement':
-                                {
-                                    handleDisplacement(targetToken, dd);
-                                }
-                                break;
-                            case 'special.mirrorimage':
-                                {
-                                    handleMirrorImage(effect, change, chindex, dd, depletedEffect);
-                                }
-                                break;
-                            case 'special.stoneskin':
-                                {
-                                    handleStoneskin(effect, change, chindex, dd, depletedEffect);
-                                }
-                                break;
-                        }
-                    }
-                    // }
-                } // end mirror/stone check
-                if (depletedEffect.length)
-                    await utilitiesManager.runAsGM({
-                        operation: 'deleteActiveEffect',
-                        user: game.user.id,
-                        targetActorId: targetToken.actor.id,
-                        targetTokenId: targetToken.id,
-                        sourceActorId: dd.source.id,
-                        effectIds: depletedEffect,
-                    });
-            } else {
-                //sLabel += ", hit AC:" + nACHit;
-            }
+    //             // Displacement/Mirrorimage/Stoneskin tests
+    //             let depletedEffect = [];
+    //             for (const [efindex, effect] of targetToken.actor.getActiveEffects().entries()) {
+    //                 for (const [chindex, change] of effect.changes.entries()) {
+    //                     const changeKey = change.key.toLowerCase().trim();
+    //                     switch (changeKey) {
+    //                         case 'special.displacement':
+    //                             {
+    //                                 handleDisplacement(targetToken, dd);
+    //                             }
+    //                             break;
+    //                         case 'special.mirrorimage':
+    //                             {
+    //                                 handleMirrorImage(effect, change, chindex, dd, depletedEffect);
+    //                             }
+    //                             break;
+    //                         case 'special.stoneskin':
+    //                             {
+    //                                 handleStoneskin(effect, change, chindex, dd, depletedEffect);
+    //                             }
+    //                             break;
+    //                     }
+    //                 }
+    //                 // }
+    //             } // end mirror/stone check
+    //             if (depletedEffect.length)
+    //                 await utilitiesManager.runAsGM({
+    //                     operation: 'deleteActiveEffect',
+    //                     user: game.user.id,
+    //                     targetActorId: targetToken.actor.id,
+    //                     targetTokenId: targetToken.id,
+    //                     sourceActorId: dd.source.id,
+    //                     effectIds: depletedEffect,
+    //                 });
+    //         } else {
+    //             //sLabel += ", hit AC:" + nACHit;
+    //         }
 
-            // console.log("config", game.ars.config)
+    //         // console.log("config", game.ars.config)
 
-            // force miss?
-            const labelLower = dd.options?.label?.toLowerCase();
-            const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
-            const forceMissCondition = conditionsMiss.some((condition) => labelLower?.includes(condition));
+    //         // force miss?
+    //         const labelLower = dd.options?.label?.toLowerCase();
+    //         const conditionsMiss = ['displaced', 'struck mirror', 'struck stoneskin'];
+    //         const forceMissCondition = conditionsMiss.some((condition) => labelLower?.includes(condition));
 
-            // check auto-hit/miss for dice
-            if (game.ars.config.settings.autohitfail && fumbled) {
-                bSuccess = false;
-            } else if (game.ars.config.settings.autohitfail && criticaled && !forceMissCondition) {
-                bSuccess = true;
-            }
+    //         // check auto-hit/miss for dice
+    //         if (game.ars.config.settings.autohitfail && fumbled) {
+    //             bSuccess = false;
+    //         } else if (game.ars.config.settings.autohitfail && criticaled && !forceMissCondition) {
+    //             bSuccess = true;
+    //         }
 
-            roll.rollMode = dd.options.situational.rollMode;
-            roll.bSuccess = bSuccess;
-            roll.critical = criticaled;
-            roll.fumble;
+    //         roll.rollMode = dd.options.situational.rollMode;
+    //         roll.bSuccess = bSuccess;
+    //         roll.critical = criticaled;
+    //         roll.fumble;
 
-            roll.diceToolTip = await roll.getTooltip();
+    //         roll.diceToolTip = await roll.getTooltip();
 
-            // Create a Chat Message
-            const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
-            let cardData = {
-                isGM: game.user.isGM,
-                config: game.ars.config,
-                speaker: sourceSpeaker,
-                flavor: dd.options.label,
-                succeded: bSuccess,
-                targetnumber: nTargetAC,
-                hitnumber: nACHit,
-                rolledcheck: roll.total,
-                difference: Math.abs(nTargetAC - nACHit),
-                fumble: fumbled,
-                critical: criticaled,
-                tooltip: await roll.getTooltip(),
-                roll: roll,
-                source: dd.source,
-                target: targetToken,
-                targetname: sNameTarget,
-                weapon: dd.item ? dd.item : dd.action,
-                weaponname: itemName,
-                action: dd.action,
-            };
+    //         // Create a Chat Message
+    //         const sourceSpeaker = ChatMessage.getSpeaker({ actor: dd.source });
+    //         let cardData = {
+    //             isGM: game.user.isGM,
+    //             config: game.ars.config,
+    //             speaker: sourceSpeaker,
+    //             flavor: dd.options.label,
+    //             succeded: bSuccess,
+    //             targetnumber: nTargetAC,
+    //             hitnumber: nACHit,
+    //             rolledcheck: roll.total,
+    //             difference: Math.abs(nTargetAC - nACHit),
+    //             fumble: fumbled,
+    //             critical: criticaled,
+    //             tooltip: await roll.getTooltip(),
+    //             roll: roll,
+    //             source: dd.source,
+    //             target: targetToken,
+    //             targetname: sNameTarget,
+    //             weapon: dd.item ? dd.item : dd.action,
+    //             weaponname: itemName,
+    //             action: dd.action,
+    //         };
 
-            const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
-            let chatData = {
-                content: content,
-                user: game.user.id,
-                speaker: sourceSpeaker,
-                roll: roll,
-                rollMode: dd.situational.rollMode,
-                type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
-                flags: {
-                    world: {
-                        context: {
-                            actorUuid: dd.source.uuid,
-                            targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
-                            itemUuid: dd.item?.uuid,
-                            criticaled,
-                            fumbled,
-                            action: dd.data.sourceAction,
-                            // targetLoc: (targetToken ? targetToken.id : undefined)
-                        },
-                    },
-                },
-            };
-            ChatMessage.create(chatData);
+    //         const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-attack.hbs', cardData);
+    //         let chatData = {
+    //             content: content,
+    //             user: game.user.id,
+    //             speaker: sourceSpeaker,
+    //             roll: roll,
+    //             rollMode: dd.situational.rollMode,
+    //             type: game.ars.const.CHAT_MESSAGE_TYPES.ROLL,
+    //             flags: {
+    //                 world: {
+    //                     context: {
+    //                         actorUuid: dd.source.uuid,
+    //                         targetTokenUuid: targetToken?.document ? targetToken.document.uuid : undefined,
+    //                         itemUuid: dd.item?.uuid,
+    //                         criticaled,
+    //                         fumbled,
+    //                         action: dd.data.sourceAction,
+    //                         // targetLoc: (targetToken ? targetToken.id : undefined)
+    //                     },
+    //                 },
+    //             },
+    //         };
+    //         ChatMessage.create(chatData);
 
-            // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
-        }
-        return roll;
-    }
+    //         // roll.toMessage({ speaker: speaker, flavor: sLabel }, {});
+    //     }
+    //     return roll;
+    // }
 
     /**
      *

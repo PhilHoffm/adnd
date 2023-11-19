@@ -37,9 +37,9 @@
                         {{/each}}
                     {{/select}}
                 </select>
-                <input name="system.attack.speed" type="text" value="{{system.attack.speed}}" data-dtype="Number" />
+                <input name="system.attack.speed" type="number" value="{{system.attack.speed}}" data-dtype="Number" />
                 <input name="system.attack.perRound" type="text" value="{{system.attack.perRound}}" />
-                <input name="system.attack.modifier" type="text" value="{{system.attack.modifier}}" />
+                <input name="system.attack.modifier" type="number" value="{{system.attack.modifier}}" data-dtype="Number"/>
             </div>
 
             {{#ifnoteq system.attack.type 'melee'}}

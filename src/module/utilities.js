@@ -470,6 +470,9 @@ export function getActionCharges(actor, itemSource, action) {
  */
 export async function useActionCharge(actor, action, itemSource) {
     console.log('utilities.js useActionCharge', { actor, action, itemSource });
+
+    if (!game.ars.config.chargedActions.includes(action.type) || action.resource.type == 'none') return true;
+
     let actionBundle = itemSource
         ? foundry.utils.deepClone(itemSource.system.actions)
         : foundry.utils.deepClone(actor.system.actions);

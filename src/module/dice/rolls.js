@@ -164,6 +164,52 @@ export class ARSRollAttack extends ARSRollBase {
         else return undefined;
     }
 
+    //TODO: make it so the tooltip is obscured for magic on non-ID'd items???
+    /**
+     * 
+     * Get weapon attack modifers (normal and magic)
+     * 
+     * @returns {
+                formula: bonusFormula,
+                rollData: {
+                    ammo: ammo.system.attack.modifier ?? 0,
+                    weapon: this.weapon.system.attack.modifier ?? 0,
+                    ammoMagic: ammo.system.attack.magicBonus ?? 0,
+                    weaponMagic: this.weapon.system.attack.magicBonus ?? 0,
+                }
+     */
+    async getWeaponFormulas() {
+        let bonusFormula = [];
+        //get ammo on weapon if exists
+        const ammo = await this.weapon.getAmmo(true);
+        // calculate ammo standard modifier
+        if (ammo && ammo.system?.attack?.modifier) {
+            if (ammo.system.attack.modifier != '0') bonusFormula.push('@ammoMod');
+        } else if (!ammo && this.weapon.system?.attack?.modifier) {
+            // if not ammo then calculate weapon modifier
+            if (this.weapon.system.attack.modifier != '0') bonusFormula.push('@weaponMod');
+        }
+
+        if (ammo && ammo.system?.attack?.magicBonus) bonusFormula.push('@ammoMagic');
+
+        if ((!ammo || (ammo && this.weapon.system.attack.type === 'ranged')) && this.weapon.system.attack.magicBonus) {
+            bonusFormula.push('@weaponMagic');
+        }
+
+        if (bonusFormula.length) {
+            return {
+                formula: bonusFormula,
+                rollData: {
+                    ammoMod: ammo ? ammo.system.attack.modifier : 0,
+                    weaponMod: this.weapon ? this.weapon.system.attack.modifier : 0,
+                    ammoMagic: ammo ? ammo.system.attack.magicBonus : 0,
+                    weaponMagic: this.weapon ? this.weapon.system.attack.magicBonus : 0,
+                },
+            };
+        } else {
+            return undefined;
+        }
+    }
     /**
      *
      * Get the mods from attack effects
@@ -536,6 +582,9 @@ export class ARSRollAttack extends ARSRollBase {
         const profFormula = this.getWeaponProficiencyFormula();
         console.log('rolls.js getAttackMods()', { profFormula });
 
+        const weaponFormula = await this.getWeaponFormulas();
+        console.log('rolls.js getWeaponFormulas()', { weaponFormula });
+
         const wvaFormula = this.getWeaponVersusArmorFormula(this.target);
         console.log('rolls.js getAttackMods()', { wvaFormula });
 
@@ -553,7 +602,7 @@ export class ARSRollAttack extends ARSRollBase {
         let formula = '';
         if (abilityFormula?.length) formula = abilityFormula.join(' + ') || '';
         // Define an array of formula types
-        const formulaTypes = [situational, profFormula, wvaFormula, rangedFormula, effectFormula];
+        const formulaTypes = [situational, weaponFormula, profFormula, wvaFormula, rangedFormula, effectFormula];
         // Build formula string and merge rollData
         let rollData = foundry.utils.deepClone(this.rollData);
         formulaTypes.forEach((ft) => {
