@@ -221,12 +221,6 @@ export default function () {
     Hooks.on('deleteToken', async function (token, options, id) {
         console.log('Hooks:deleteToken', { token, options, id });
         if (!game.user.isGM) return;
-        // check for effects attached to this token's auras
-        // const _timeout2 = setTimeout(async () => {
-        // for (const t of canvas.tokens?.placeables) {
-        //     t.document.checkForDanglingAuraEffects();
-        // }
-        // }, 1500);
         token.checkForAuras();
     });
     /**
