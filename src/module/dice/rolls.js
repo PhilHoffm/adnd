@@ -1034,7 +1034,10 @@ export class ARSRollDamage extends ARSRollCombat {
         console.log('rolls.js rollDamage START');
         await this.getDamageMods();
 
-        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+        let rollOptions = { rollMode: this.rollMode, maximize: this.damageStyle === 'max', async: true };
+
+        if (this.damageStyle === 'double') this.alter(2, 0);
+        const roll = await this.roll(rollOptions);
         if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
         console.log('rolls.js rollDamage  this', this, { roll });

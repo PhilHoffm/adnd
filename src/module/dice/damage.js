@@ -39,44 +39,46 @@ export class ARSDamage {
     // });
 
     async applyDamageAdjustments() {
-        // Variables
-        let damageTotalDone = 0; // Accumulator for total damage done
+        let damageTotalDone = this.roll.total; // Accumulator for total damage done
         let absorbedTotal = 0; // Accumulator for total damage absorbed
-        let clearSaveCache = false; // Boolean to control save cache deletion
+        if (this.target) {
+            // Variables
+            let clearSaveCache = false; // Boolean to control save cache deletion
 
-        // Check for the existence of a save cache and if it applies to the current situation
-        const saveCache = this.target ? await this.target.document.getFlag('world', 'saveCache') : undefined;
-        const halfDamageFromSave = saveCache
-            ? saveCache.save === 'halve' && saveCache.sourceId === String(this.token.actor.id)
-            : false;
+            // Check for the existence of a save cache and if it applies to the current situation
+            const saveCache = this.target ? await this.target.document.getFlag('world', 'saveCache') : undefined;
+            const halfDamageFromSave = saveCache
+                ? saveCache.save === 'halve' && saveCache.sourceId === String(this.token.actor.id)
+                : false;
 
-        // Process damage entries
-        let rollTotal = this.roll.total; // Damage roll total for the current entry
+            // Process damage entries
+            let rollTotal = this.roll.total; // Damage roll total for the current entry
 
-        // Apply damage adjustments if bDamage is true and targetActor exists
-        if (this.isDamage && this.target.actor) {
-            rollTotal = this._processHalfDamageFromSave(rollTotal, halfDamageFromSave);
-            rollTotal = this._processWeaponMagicAndMetalResists(rollTotal);
-            rollTotal = this._processPerDiceResists(rollTotal);
-            rollTotal = this._processResistsByAmount(rollTotal);
-            rollTotal = this._processImmVulnResists(rollTotal);
+            // Apply damage adjustments if bDamage is true and targetActor exists
+            if (this.isDamage && this.target.actor) {
+                rollTotal = this._processHalfDamageFromSave(rollTotal, halfDamageFromSave);
+                rollTotal = this._processWeaponMagicAndMetalResists(rollTotal);
+                rollTotal = this._processPerDiceResists(rollTotal);
+                rollTotal = this._processResistsByAmount(rollTotal);
+                rollTotal = this._processImmVulnResists(rollTotal);
 
-            const absorbResults = await this._processAbsorbDamage(rollTotal);
-            rollTotal = absorbResults.rollTotal;
-            absorbedTotal = absorbResults.absorbedTotal;
+                const absorbResults = await this._processAbsorbDamage(rollTotal);
+                rollTotal = absorbResults.rollTotal;
+                absorbedTotal = absorbResults.absorbedTotal;
+            }
+
+            // Delete save cache and reset clearSaveCache flag if necessary
+            if (clearSaveCache) {
+                utilitiesManager.deleteSaveCache(this.target);
+                clearSaveCache = false;
+            }
+
+            // Update the total damage done
+            damageTotalDone += Math.round(rollTotal);
+
+            // Update clearSaveCache flag based on halfDamageFromSave
+            if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
         }
-
-        // Delete save cache and reset clearSaveCache flag if necessary
-        if (clearSaveCache) {
-            utilitiesManager.deleteSaveCache(this.target);
-            clearSaveCache = false;
-        }
-
-        // Update the total damage done
-        damageTotalDone += Math.round(rollTotal);
-
-        // Update clearSaveCache flag based on halfDamageFromSave
-        if (!clearSaveCache) clearSaveCache = halfDamageFromSave;
 
         this.totalDamage = damageTotalDone;
         this.totalAbsorbed = absorbedTotal;
@@ -379,6 +381,8 @@ export class ARSDamage {
      * @returns {Number} hp difference
      */
     applyDamageToActor() {
+        if (!this.target) return 0;
+
         //TODO: allow below 0 for PCs?
         let hpAdjustment = Math.max(this.totalDamage, 0);
         let hpDifference = 0,
@@ -414,9 +418,9 @@ export class ARSDamage {
      * @param {String} flavor
      */
     async sendDamageChatCard(hpDifference, flavor = '') {
-        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : 'healing';
+        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : '';
 
-        const diceHTMLToolTips = this.roll.getTooltip();
+        const diceHTMLToolTips = await this.roll.getTooltip();
         let context =
             `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
             `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
@@ -432,17 +436,17 @@ export class ARSDamage {
         }
 
         let speaker = ChatMessage.getSpeaker({ actor: this.token.actor });
-        const roll = {
-            formula: this.roll.formula,
-            rawformula: this.roll.rawformula,
-            result: this.roll.result,
-            diceToolTip: diceHTMLToolTips,
-            total: this.roll.total,
-        };
+        // const roll = {
+        //     formula: this.roll.formula,
+        //     rawformula: this.roll.rawformula,
+        //     result: this.roll.result,
+        //     diceToolTip: diceHTMLToolTips,
+        //     total: this.roll.total,
+        // };
         let cardData = {
             speaker: speaker,
             flavor: context,
-            tooltip: this.roll.result,
+            tooltip: this.roll.resultt,
             isDamage: this.isDamage,
             adjustment: hpDifference,
             roll: this.roll,
