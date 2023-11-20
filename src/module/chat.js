@@ -514,21 +514,28 @@ export async function chatAction(event) {
             break;
 
         case 'action-damage-roll':
-            dd.options.isWeapon = false;
-            dd.options.isAction = true;
-            DiceManager.rollDamage(dd);
+            //TODO: testing here
+            const diceActionDamage = await new ARSDice(sourceToken, sourceAction, { event: event }).makeDamageRoll(true);
+            console.log('chat.js chatAction healthchange-roll', { diceActionDamage });
+
+            // dd.options.isWeapon = false;
+            // dd.options.isAction = true;
+            // DiceManager.rollDamage(dd);
             break;
 
         case 'action-heal-roll':
-            dd.options.isDamage = false;
-            dd.options.isWeapon = false;
-            dd.options.isAction = true;
-            DiceManager.rollDamage(dd);
+            const diceActionHeale = await new ARSDice(sourceToken ? sourceToken : sourceActor.getToken(), sourceAction, {
+                event: event,
+            }).makeDamageRoll(false);
+            console.log('chat.js chatAction healthchange-roll', { diceActionHeale });
+
+            // dd.options.isDamage = false;
+            // dd.options.isWeapon = false;
+            // dd.options.isAction = true;
+            // DiceManager.rollDamage(dd);
             break;
 
         case 'action-effect-roll':
-            dd.options.isWeapon = false;
-            dd.options.isAction = true;
             if (sourceActor) {
                 effectManager.applyEffect(sourceToken ? sourceToken.actor : sourceActor, sourceAction);
             } else {
@@ -537,8 +544,6 @@ export async function chatAction(event) {
             break;
 
         case 'undo-action-effect':
-            dd.options.isWeapon = false;
-            dd.options.isAction = true;
             if (targetActor) {
                 effectManager.undoEffect(targetActor, effectId);
                 game.messages.get(cmId).delete();
@@ -586,9 +591,10 @@ export async function chatAction(event) {
             const diceWeaponDamage = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll(true);
             console.log('chat.js chatAction healthchange-roll', { diceWeaponDamage });
             //end
-            dd.options.isWeapon = true;
-            dd.options.isAction = false;
-            DiceManager.rollDamage(dd);
+
+            // dd.options.isWeapon = true;
+            // dd.options.isAction = false;
+            // DiceManager.rollDamage(dd);
             break;
 
         case 'cast-roll':
@@ -612,7 +618,7 @@ export async function chatAction(event) {
             break;
 
         case 'use-roll':
-            const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.item, dd.action);
+            const itemUsed = await utilitiesManager.useActionCharge(dd.source, dd.action, dd.item);
             if (dd.item) {
                 if (itemUsed) {
                     utilitiesManager.chatMessage(

@@ -374,21 +374,15 @@ export class ARSDamage {
 
     /**
      *
-     * @param {*} flavor
+     * Apply the actual damage taken to the actor
+     *
+     * @returns {Number} hp difference
      */
-    async sendDamageChatCard(flavor = '') {
-        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : 'healing';
-
-        const diceHTMLToolTips = this.roll.getTooltip();
+    applyDamageToActor() {
+        //TODO: allow below 0 for PCs?
         let hpAdjustment = Math.max(this.totalDamage, 0);
-        let hpDifference = 0;
-        let updatedHP;
-        let context =
-            `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
-            `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
-                this.isDamage ? ' damage' : ' healing'
-            }${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
-
+        let hpDifference = 0,
+            updatedHP;
         if (this.target) {
             const hpAttributes = this.target.actor.system.attributes.hp;
             const originalHP = hpAttributes.value;
@@ -399,16 +393,37 @@ export class ARSDamage {
                 : Math.clamped(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
 
             hpDifference = Math.abs(originalHP - updatedHP);
+        }
 
-            utilitiesManager.runAsGM({
-                sourceFunction: 'sendDamageChatCard',
-                operation: 'adjustTargetHealth',
-                user: game.user.id,
-                targetTokenId: this.target.id,
-                targetActorId: this.target.actor.id,
-                targetHPresult: updatedHP,
-            });
+        utilitiesManager.runAsGM({
+            sourceFunction: 'sendDamageChatCard',
+            operation: 'adjustTargetHealth',
+            user: game.user.id,
+            targetTokenId: this.target.id,
+            targetActorId: this.target.actor.id,
+            targetHPresult: updatedHP,
+        });
 
+        return hpDifference;
+    }
+    /**
+     *
+     * Create chat card message with details, using hpdiff for undo click
+     *
+     * @param {Number} hpDifference
+     * @param {String} flavor
+     */
+    async sendDamageChatCard(hpDifference, flavor = '') {
+        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : 'healing';
+
+        const diceHTMLToolTips = this.roll.getTooltip();
+        let context =
+            `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
+            `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
+                this.isDamage ? ' damage' : ' healing'
+            }${flavor ? ` ${flavor.toUpperCase()}` : ''}`;
+
+        if (this.target) {
             context =
                 `<div data-id="${this.target?.id}" class="secure-name">${this.target.name}</div>` +
                 `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ` +

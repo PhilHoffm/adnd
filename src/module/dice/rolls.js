@@ -303,43 +303,48 @@ export class ARSRollCombat extends ARSRollBase {
             ammoMagic = 0,
             weaponMagic = 0;
 
-        try {
-            // Get ammo on weapon if it exists
-            ammo = await this.weapon.getAmmo(true);
-        } catch (error) {
-            console.error('Error retrieving ammo data:', error);
-            // Handle error or set ammo to a default value if necessary
-        }
+        if (this.weapon) {
+            try {
+                // Get ammo on weapon if it exists
+                ammo = await this.weapon.getAmmo(true);
+            } catch (error) {
+                console.error('Error retrieving ammo data:', error);
+                // Handle error or set ammo to a default value if necessary
+            }
 
-        // Check if ammo exists and calculate relevant modifiers
-        if (ammo) {
-            ammoMod = ammo.system[mode].modifier || 0;
-            ammoMagic = ammo.system[mode].magicBonus || 0;
+            // Check if ammo exists and calculate relevant modifiers
+            if (ammo) {
+                ammoMod = ammo.system[mode].modifier || 0;
+                ammoMagic = ammo.system[mode].magicBonus || 0;
 
-            if (ammoMod != '0') bonusFormula.push('@ammoMod');
-            if (ammoMagic) bonusFormula.push('@ammoMagic');
-        }
+                if (ammoMod != '0') bonusFormula.push('@ammoMod');
+                if (ammoMagic) bonusFormula.push('@ammoMagic');
+            }
 
-        // Calculate weapon modifiers if no ammo or weapon is ranged
-        if (!ammo || this.weapon.system.attack.type === 'ranged') {
-            weaponMod = mode == 'attack' ? this.weapon.system[mode].modifier || 0 : 0;
-            weaponMagic = this.weapon.system[mode].magicBonus || 0;
+            // Calculate weapon modifiers if no ammo or weapon is ranged
+            if (!ammo || this.weapon.system.attack.type === 'ranged') {
+                weaponMod = mode == 'attack' ? this.weapon.system[mode].modifier || 0 : 0;
+                weaponMagic = this.weapon.system[mode].magicBonus || 0;
 
-            if (weaponMod != '0') bonusFormula.push('@weaponMod');
-            if (weaponMagic) bonusFormula.push('@weaponMagic');
-        }
+                if (weaponMod != '0') bonusFormula.push('@weaponMod');
+                if (weaponMagic) bonusFormula.push('@weaponMagic');
+            }
 
-        // Return structured data if there are any bonuses
-        if (bonusFormula.length) {
-            return {
-                formula: bonusFormula,
-                rollData: {
-                    ammoMod,
-                    weaponMod,
-                    ammoMagic,
-                    weaponMagic,
-                },
-            };
+            // Return structured data if there are any bonuses
+            if (bonusFormula.length) {
+                return {
+                    formula: bonusFormula,
+                    rollData: {
+                        ammoMod,
+                        weaponMod,
+                        ammoMagic,
+                        weaponMagic,
+                    },
+                };
+            }
+        } else if (this.action) {
+            // actions only have a damage formula
+            return undefined;
         }
 
         // Return a consistent structure even when there are no bonuses ?
@@ -920,21 +925,33 @@ export class ARSRollDamage extends ARSRollCombat {
      * @param {*} target
      */
     _getWeaponDamageFormula(target) {
-        const largeFormula = this.weapon.system.damage.large;
-        const normalFormula = this.weapon.system.damage.normal;
-        let formula = normalFormula;
-        if (target && target.actor.isLarge) {
-            formula = largeFormula;
+        let damageType = '';
+        let formula = '1d1';
+        if (this.weapon) {
+            const largeFormula = this.weapon.system.damage.large;
+            const normalFormula = this.weapon.system.damage.normal;
+            formula = normalFormula;
+            if (target && target.actor.isLarge) {
+                formula = largeFormula;
+            }
+            damageType = this.weapon.system.damage.type;
+        } else if (this.action) {
+            formula = this.action.formula;
+            damageType = this.action.damagetype;
+        } else {
+            ui.notifications.error('rolls.js _getWeaponDamageFormula: No weapon or action for damage.');
+            console.error('rolls.js _getWeaponDamageFormula: No weapon or action for damage.');
         }
-        return [{ formula, damageType: this.weapon.system.damage.type }];
+        return [{ formula, damageType }];
     }
 
     _getAdditionalDamageFormula() {
         let formulas = [];
-        for (const key in this.weapon.system.damage.otherdmg) {
+        const otherDmg = this.weapon ? this.weapon.system.damage.otherdmg : this.action.otherdmg;
+        for (const key in otherDmg) {
             // Check if the property actually exists on the object
-            if (this.weapon.system.damage.otherdmg.hasOwnProperty(key)) {
-                const entry = this.weapon.system.damage.otherdmg[key];
+            if (otherDmg.hasOwnProperty(key)) {
+                const entry = otherDmg[key];
                 if (entry.formula) {
                     formulas.push({ formula: entry.formula, damageType: entry.type });
                 }

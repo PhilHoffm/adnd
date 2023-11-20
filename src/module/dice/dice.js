@@ -43,9 +43,16 @@ export class ARSDice {
      */
     async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
-            const damageDiceRoll = new ARSRollDamage(this.token, this.weapon, target, '', this.token.actor.getRollData(), {
-                event: this.options?.event,
-            });
+            const damageDiceRoll = new ARSRollDamage(
+                this.token,
+                this.weapon ? this.weapon : this.action,
+                target,
+                '',
+                this.token.actor.getRollData(),
+                {
+                    event: this.options?.event,
+                }
+            );
             await damageDiceRoll.rollDamage();
             console.log('dice.js makeDamageRoll', { damageDiceRoll });
 
@@ -60,10 +67,10 @@ export class ARSDice {
                 this.options
             ).applyDamageAdjustments();
             console.log('dice.js makeDamageRoll', { arsdmg });
-
+            const diff = arsdmg.applyDamageToActor();
             // send damage chat message
             let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
-            arsdmg.sendDamageChatCard(weaponDmgFlavor);
+            arsdmg.sendDamageChatCard(diff, weaponDmgFlavor);
 
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
@@ -88,7 +95,8 @@ export class ARSDice {
                     ).applyDamageAdjustments();
                     console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
                     // send damage chat message
-                    dmgOther.sendDamageChatCard('Other');
+                    const otherDiff = dmgOther.applyDamageToActor();
+                    dmgOther.sendDamageChatCard(otherDiff, 'Other');
                 }
             }
         }
