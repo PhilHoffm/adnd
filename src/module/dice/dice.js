@@ -27,6 +27,46 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
+    async makeDamageRoll() {
+        async function _makeDamage(target) {
+            const damageDiceRoll = new ARSRollDamage(this.token, this.weapon, target, '', this.token.actor.getRollData(), {
+                event: this.options?.event,
+            });
+            await damageDiceRoll.rollDamage();
+            console.log('dice.js makeDamageRoll', { damageDiceRoll });
+
+            //TODO: apply damage from weapon
+            //const dmg = damageDiceRoll.total
+            //const dmgType = this.formulas[0].damagetype;
+
+            // send damage chat message
+            // if we have other damage on weapon process with simple rolls
+            if (damageDiceRoll.formulas.length > 1) {
+                for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
+                    console.log('dice.js makeDamageRoll OTHER', damageDiceRoll.formulas[i].formula);
+                    const _rolledOtherDMG = await new ARSRoll(
+                        damageDiceRoll.formulas[i].formula,
+                        this.token.actor.getRollData(),
+                        this.options
+                    ).roll();
+                    //TODO: apply damage from other
+                    //const otherDmg = _rolledOtherDMG.total;
+                    //const otherDmgType = damageDiceRoll.formulas[i].damagetype;
+                    // send damage chat message
+                    console.log('dice.js makeDamageRoll OTHER', { _rolledOtherDMG });
+                }
+            }
+        }
+
+        if (!game.user.targets.size) {
+            await _makeDamage.bind(this)(undefined);
+        } else {
+            for (const target of game.user.targets) {
+                await _makeDamage.bind(this)(target);
+            }
+        }
+        return this;
+    }
     /**
      * wrapper function to fire off generic Action attack with parameters in right place
      */

@@ -510,8 +510,7 @@ export async function chatAction(event) {
             // dd.options.isWeapon = false;
             // dd.options.isAction = true;
             // DiceManager.rollAttack(dd);
-            const attackSourceToken = sourceActor.getToken();
-            const diceAction = await new ARSDice(attackSourceToken, sourceAction, { event }).makeActionAttack();
+            const diceAction = await new ARSDice(sourceToken, sourceAction, { event }).makeActionAttack();
             break;
 
         case 'action-damage-roll':
@@ -584,17 +583,8 @@ export async function chatAction(event) {
 
         case 'healthchange-roll':
             //TODO: this is temp to see results
-            const damageSourceToken = sourceActor.getToken();
-            const damageDiceRoll = new ARSRollDamage(
-                damageSourceToken,
-                item,
-                game.user.targets.values().next().value,
-                '',
-                damageSourceToken.actor.getRollData(),
-                { event: event }
-            );
-            console.log('chat.js chatAction healthchange-roll', { damageSourceToken, item, damageDiceRoll });
-            await damageDiceRoll.getDamageMods();
+            const diceTest123 = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll();
+            console.log('chat.js chatAction healthchange-roll', { diceTest123 });
             //end
             dd.options.isWeapon = true;
             dd.options.isAction = false;

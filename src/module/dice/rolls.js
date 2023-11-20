@@ -887,7 +887,7 @@ export class ARSRollDamage extends ARSRollCombat {
         if (target && target.actor.isLarge) {
             formula = largeFormula;
         }
-        return [{ formula, damagetype: this.weapon.system.damage.type }];
+        return [{ formula, damageType: this.weapon.system.damage.type }];
     }
 
     _getAdditionalDamageFormula() {
@@ -910,6 +910,15 @@ export class ARSRollDamage extends ARSRollCombat {
         const formulas = weaponDamage.concat(additionalDamage);
         this.formulas = formulas;
         return formulas;
+    }
+
+    #extractMultiplier(str) {
+        const match = str.match(/x(\d)/);
+        if (match) {
+            return match[1];
+        } else {
+            return null;
+        }
     }
 
     /**
@@ -937,8 +946,11 @@ export class ARSRollDamage extends ARSRollCombat {
 
         // build formula and rollData for calculated adjustments
         let formula = formulas[0].formula;
+        let multiplier = this.#extractMultiplier(this.damageStyle);
+        if (this.damageStyle === 'half') multiplier = 0.5;
+        // if there is a multiplier we only apply it to dice roll, no other mods get multiplied
+        if (multiplier) formula = `floor((${formula})*${multiplier})`;
         // Initialize formula with abilityFormula or empty string
-        //TODO: we might want to hold back inserting this and wait to see if we have multiplier?
         if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
 
         // Define an array of formula types
@@ -960,6 +972,18 @@ export class ARSRollDamage extends ARSRollCombat {
             this._formula = this.resetFormula();
         }
         console.log('rolls.js getDamageMods  this', this, { formula });
+    }
+
+    async rollDamage() {
+        console.log('rolls.js rollDamage START');
+        await this.getDamageMods();
+
+        const roll = await this.roll({ async: true, rollMode: this.rollMode });
+
+        console.log('rolls.js rollDamage  this', this, { roll });
+
+        console.log('rolls.js rollDamage END');
+        return roll;
     }
 }
 
