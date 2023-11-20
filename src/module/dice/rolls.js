@@ -775,6 +775,8 @@ export class ARSRollDamage extends ARSRollCombat {
         console.log('rolls.js ARSRollDamage constructor', { token, attackObject, target, formula, rollData, options });
         super(token, attackObject, target, formula, rollData, options);
 
+        this.formulas = []; // weapons/actions can have additional damage formula attached.
+
         this.label = this.weapon
             ? `<div style="display: inline;" data-type='item' data-id="${this.weapon.id}" class="secure-name">${this.weapon.name}</div> attack`
             : `(Action) ${this.action?.name}`;
@@ -885,9 +887,34 @@ export class ARSRollDamage extends ARSRollCombat {
         if (target && target.actor.isLarge) {
             formula = largeFormula;
         }
-        return formula;
+        return [{ formula, damagetype: this.weapon.system.damage.type }];
     }
 
+    _getAdditionalDamageFormula() {
+        let formulas = [];
+        for (const key in this.weapon.system.damage.otherdmg) {
+            // Check if the property actually exists on the object
+            if (this.weapon.system.damage.otherdmg.hasOwnProperty(key)) {
+                const entry = this.weapon.system.damage.otherdmg[key];
+                if (entry.formula) {
+                    formulas.push({ formula: entry.formula, damageType: entry.type });
+                }
+            }
+        }
+        return formulas;
+    }
+
+    _getAllDamageFormulas(target) {
+        const weaponDamage = this._getWeaponDamageFormula(target);
+        const additionalDamage = this._getAdditionalDamageFormula();
+        const formulas = weaponDamage.concat(additionalDamage);
+        this.formulas = formulas;
+        return formulas;
+    }
+
+    /**
+     * Get damage formula and all modifiers for weapon damage
+     */
     async getDamageMods() {
         console.log('rolls.js getDamageMods() this', this);
 
@@ -906,11 +933,14 @@ export class ARSRollDamage extends ARSRollCombat {
         const effectFormula = this._getDamageEffectFormula(this.target);
         console.log('rolls.js getDamageMods()', { effectFormula });
 
-        // build formula and rollData for calculated adjustments
-        // Initialize formula with abilityFormula or empty string
-        let formula = this._getWeaponDamageFormula(this.target);
+        const formulas = this._getAllDamageFormulas(this.target);
 
+        // build formula and rollData for calculated adjustments
+        let formula = formulas[0].formula;
+        // Initialize formula with abilityFormula or empty string
+        //TODO: we might want to hold back inserting this and wait to see if we have multiplier?
         if (abilityFormula?.length) formula += ' + ' + abilityFormula.join(' + ') || '';
+
         // Define an array of formula types
         const formulaTypes = [situational, weaponFormula, profFormula, effectFormula];
         // Build formula string and merge rollData

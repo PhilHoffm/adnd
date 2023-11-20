@@ -583,6 +583,7 @@ export async function chatAction(event) {
         //     break;
 
         case 'healthchange-roll':
+            //TODO: this is temp to see results
             const damageSourceToken = sourceActor.getToken();
             const damageDiceRoll = new ARSRollDamage(
                 damageSourceToken,
@@ -594,7 +595,7 @@ export async function chatAction(event) {
             );
             console.log('chat.js chatAction healthchange-roll', { damageSourceToken, item, damageDiceRoll });
             await damageDiceRoll.getDamageMods();
-
+            //end
             dd.options.isWeapon = true;
             dd.options.isAction = false;
             DiceManager.rollDamage(dd);
