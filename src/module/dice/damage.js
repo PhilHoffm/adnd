@@ -1,4 +1,5 @@
 import { ARSItem } from '../item/item.js';
+import * as utilitiesManager from '../utilities.js';
 
 export class ARSDamage {
     /**
@@ -370,4 +371,106 @@ export class ARSDamage {
             absorbedTotal, // Return the absorbedTotal
         };
     }
+
+    /**
+     *
+     * @param {*} flavor
+     */
+    async sendDamageChatCard(flavor = '') {
+        const damageTypeLocalized = this.isDamage ? game.i18n.localize('ARS.damageTypes.' + this.damagetype) : 'healing';
+
+        const diceHTMLToolTips = this.roll.getTooltip();
+        let hpAdjustment = Math.max(this.totalDamage, 0);
+        let hpDifference = 0;
+        let context =
+            `<div data-id="${this.target?.id}" class="secure-name">${this.token.name}</div>` +
+            `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ${damageTypeLocalized}${
+                this.isDamage ? ' damage' : ' healing'
+            }${flavor ? ` ${flavor}` : ''}`;
+
+        if (this.target) {
+            const hpAttributes = this.target.actor.system.attributes.hp;
+            const originalHP = hpAttributes.value;
+            let updatedHP;
+
+            // Apply damage or healing, ensuring HP stays within defined bounds
+            updatedHP = this.isDamage
+                ? Math.clamped(originalHP - hpAdjustment, hpAttributes.min, hpAttributes.max)
+                : Math.clamped(originalHP + hpAdjustment, hpAttributes.min, hpAttributes.max);
+
+            hpDifference = Math.abs(originalHP - updatedHP);
+
+            utilitiesManager.runAsGM({
+                sourceFunction: 'sendHealthAdjustChatCard',
+                operation: 'adjustTargetHealth',
+                user: game.user.id,
+                targetTokenId: this.target.id,
+                targetActorId: this.target.actor.id,
+                targetHPresult: hpDifference,
+            });
+
+            context =
+                `<div data-id="${this.target?.id}" class="secure-name">${this.target.name}</div>` +
+                `<a data-value="${this.roll.total}" class="secure-value">${this.totalDamage}</a> ` +
+                `${damageTypeLocalized}${this.isDamage ? ' damage' : ' healing'}` +
+                `${flavor ? `<div>${flavor}</div>` : ''}`;
+        }
+
+        let speaker = ChatMessage.getSpeaker({ actor: this.token.actor });
+        const roll = {
+            formula: this.roll.formula,
+            rawformula: this.roll.rawformula,
+            result: this.roll.result,
+            diceToolTip: diceHTMLToolTips,
+            total: this.roll.total,
+        };
+        let cardData = {
+            speaker: speaker,
+            flavor: context,
+            tooltip: this.roll.result,
+            isDamage: this.isDamage,
+            adjustment: hpDifference,
+            roll: this.roll,
+            sourceActorId: this.token.actor.id,
+            targetActorId: this.target?.actor.id,
+            targetToken: this.target,
+            owner: this.token.actor.id,
+            game: game,
+        };
+
+        const content = await renderTemplate('systems/ars/templates/chat/parts/chatCard-healthAdjust.hbs', cardData);
+
+        let chatData = {
+            content: content,
+            user: game.user.id,
+            speaker: speaker,
+            rollMode: this.roll.rollMode,
+            flags: {
+                world: {
+                    damage: this.isDamage ? -this.totalDamage : this.totalDamage,
+                    damageType: this.damagetype,
+                },
+            },
+            // roll: roll,
+        };
+        ChatMessage.applyRollMode(chatData, this.roll.rollMode);
+        // const chatCard = await ChatMessage.create(chatData);
+        ChatMessage.create(chatData);
+
+        //Check is the target his was casting and warn if interrupted
+        if (this.isDamage && this.target?.combatant && this.target.combatant.getFlag('world', 'initCasting')) {
+            const combat = this.target.combatant.combat;
+            const currentInitiative = combat._getCurrentTurnInitiative();
+            // only show message if target initiative hasnt passed yet
+            if (this.target.combatant.initiative && currentInitiative < this.target.combatant.initiative) {
+                utilitiesManager.chatMessage(
+                    ChatMessage.getSpeaker({ actor: this.target.actor }),
+                    'Casting Interrupted',
+                    `${this.target.name} has casting interrupted`,
+                    this.target.img,
+                    { rollMode: this.roll.rollMode }
+                );
+            }
+        }
+    } // end makeHealthAdjustChatCard
 }

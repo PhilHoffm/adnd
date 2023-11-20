@@ -5,7 +5,7 @@ import { ARSDice, DiceManager } from './dice/dice.js';
 import { PlaceCastShape } from './castshape/castshape.js';
 import * as effectManager from './effect/effects.js';
 import * as utilitiesManager from './utilities.js';
-import { ARSRollDamage } from './dice/rolls.js';
+import { ARSRollAttack, ARSRollDamage } from './dice/rolls.js';
 
 /**
  *
@@ -583,8 +583,8 @@ export async function chatAction(event) {
 
         case 'healthchange-roll':
             //TODO: this is temp to see results
-            const diceTest123 = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll(true);
-            console.log('chat.js chatAction healthchange-roll', { diceTest123 });
+            const diceWeaponDamage = await new ARSDice(sourceToken, item, { event: event }).makeDamageRoll(true);
+            console.log('chat.js chatAction healthchange-roll', { diceWeaponDamage });
             //end
             dd.options.isWeapon = true;
             dd.options.isAction = false;

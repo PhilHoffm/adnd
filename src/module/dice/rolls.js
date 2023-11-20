@@ -11,6 +11,12 @@ import * as dialogManager from '../dialog.js';
  * ARS Base Roll
  */
 export class ARSRollBase extends Roll {
+    /**
+     *
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
 
@@ -29,6 +35,12 @@ export class ARSRollBase extends Roll {
  * ARSRoll defaul
  */
 export class ARSRoll extends ARSRollBase {
+    /**
+     *
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
         this.variant = parseInt(game.ars.config.settings.systemVariant) ?? 0;
@@ -72,6 +84,15 @@ export class ARSRoll extends ARSRollBase {
  * ARSRollCombat base class for attack/damage rolls
  */
 export class ARSRollCombat extends ARSRollBase {
+    /**
+     *
+     * @param {*} token
+     * @param {*} attackObject
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
         super(formula, rollData, options);
         this.actor = token?.actor;
@@ -340,6 +361,15 @@ export class ARSRollCombat extends ARSRollBase {
  *
  */
 export class ARSRollAttack extends ARSRollCombat {
+    /**
+     *
+     * @param {*} token
+     * @param {*} attackObject
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
         console.log('rolls.js ARSRollAttack constructor', { token, attackObject, target, formula, rollData, options });
         super(token, attackObject, target, formula, rollData, options);
@@ -771,6 +801,15 @@ export class ARSRollAttack extends ARSRollCombat {
 }
 
 export class ARSRollDamage extends ARSRollCombat {
+    /**
+     *
+     * @param {*} token
+     * @param {*} attackObject
+     * @param {*} target
+     * @param {*} formula
+     * @param {*} rollData
+     * @param {*} options
+     */
     constructor(token, attackObject, target, formula, rollData = {}, options = {}) {
         console.log('rolls.js ARSRollDamage constructor', { token, attackObject, target, formula, rollData, options });
         super(token, attackObject, target, formula, rollData, options);
@@ -979,6 +1018,7 @@ export class ARSRollDamage extends ARSRollCombat {
         await this.getDamageMods();
 
         const roll = await this.roll({ async: true, rollMode: this.rollMode });
+        if (game.dice3d) await game.dice3d.showForRoll(roll, game.user, true);
 
         console.log('rolls.js rollDamage  this', this, { roll });
 

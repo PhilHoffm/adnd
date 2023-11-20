@@ -14,6 +14,12 @@ import { ARSRoll, ARSRollAttack, ARSRollBase, ARSRollCombat, ARSRollDamage, ARSR
  *
  */
 export class ARSDice {
+    /**
+     *
+     * @param {*} token
+     * @param {*} attackObject
+     * @param {*} options
+     */
     constructor(token, attackObject, options = {}) {
         console.log('dice.js ARSDice constructor', { token, attackObject, options });
 
@@ -28,6 +34,13 @@ export class ARSDice {
         console.log('dice.js ARSDice constructor', this);
     }
 
+    /**
+     *
+     * Roll and apply damage
+     *
+     * @param {Boolean} isDamage
+     * @returns
+     */
     async makeDamageRoll(isDamage) {
         async function _makeDamage(target) {
             const damageDiceRoll = new ARSRollDamage(this.token, this.weapon, target, '', this.token.actor.getRollData(), {
@@ -49,6 +62,9 @@ export class ARSDice {
             console.log('dice.js makeDamageRoll', { arsdmg });
 
             // send damage chat message
+            let weaponDmgFlavor = damageDiceRoll.damageStyle != 'normal' ? damageDiceRoll.damageStyle : '';
+            arsdmg.sendDamageChatCard(weaponDmgFlavor);
+
             // if we have other damage on weapon process with simple rolls
             if (damageDiceRoll.formulas.length > 1) {
                 for (let i = 1; i < damageDiceRoll.formulas.length; i++) {
@@ -58,8 +74,8 @@ export class ARSDice {
                         this.token.actor.getRollData(),
                         this.options
                     ).roll();
-                    //TODO: apply damage from other
-                    //const otherDmg = _rolledOtherDMG.total;
+                    if (game.dice3d) await game.dice3d.showForRoll(_rolledOtherDMG, game.user, true);
+
                     const otherDmgType = damageDiceRoll.formulas[i].damageType;
                     const dmgOther = await new ARSDamage(
                         isDamage,
@@ -70,9 +86,9 @@ export class ARSDice {
                         _rolledOtherDMG,
                         this.options
                     ).applyDamageAdjustments();
-                    console.log('dice.js makeDamageRoll', { dmgOther });
+                    console.log('dice.js makeDamageRoll', { dmgOther, _rolledOtherDMG });
                     // send damage chat message
-                    console.log('dice.js makeDamageRoll OTHER', { _rolledOtherDMG });
+                    dmgOther.sendDamageChatCard('Other');
                 }
             }
         }
